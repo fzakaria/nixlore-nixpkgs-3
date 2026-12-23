@@ -1,1866 +1,2404 @@
 From: "Paul Joubert" <paul@trespaul.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] doc: fix spaces after list markers
-Date: Wed, 23 Dec 2026 14:13:42 +0000
-Message-ID: <606426.patch.0a79e5bcca21@nixpkgs.nixlore.dev>
-In-Reply-To: <606426@nixpkgs.nixlore.dev>
-References: <606426@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] doc: add missing code block languages
+Date: Wed, 23 Dec 2026 14:15:39 +0000
+Message-ID: <606429.patch.8f6b19847b3f@nixpkgs.nixlore.dev>
+In-Reply-To: <606429@nixpkgs.nixlore.dev>
+References: <606429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606426/commits/0a79e5bcca214cbb30d6a12222a02a1f8777d16c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606429/commits/8f6b19847b3f56724db6f45d7666a1d27d0d0ed2
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223141342.NAVyPUbi5IVFCgNrIzOrrR1kef9BHCBT1vr5S-HBrZE@z>
+Message-ID: <20261223141539.MZNyR_Q_EbsgsGqBps9djYLYe0jup2Gj655i_1qQ_8g@z>
 
 ---
- doc/build-helpers/special/buildenv.section.md |  56 +-
- doc/stdenv/cross-compilation.chapter.md       |   6 +-
- doc/using/configuration.chapter.md            | 212 ++++----
- doc/using/overlays.chapter.md                 |  54 +-
- .../development/meta-attributes.section.md    |  24 +-
- .../option-declarations.section.md            |   4 +-
- .../development/settings-options.section.md   |  14 +-
- .../development/writing-modules.chapter.md    |   8 +-
- .../installing-behind-a-proxy.section.md      |  30 +-
- .../installing-from-other-distro.section.md   | 148 +++---
- .../installing-virtualbox-guest.section.md    |  16 +-
- .../manual/installation/installing.chapter.md | 492 +++++++++---------
- .../manual/installation/obtaining.chapter.md  |  12 +-
- .../manual/installation/upgrading.chapter.md  |  26 +-
- pkgs/development/haskell-modules/HACKING.md   | 202 +++----
- 15 files changed, 652 insertions(+), 652 deletions(-)
+ .github/workflows/README.md                   |  2 +-
+ CONTRIBUTING.md                               | 12 ++--
+ ci/eval/README.md                             |  6 +-
+ doc/README.md                                 |  4 +-
+ doc/build-helpers/fetchers.chapter.md         |  2 +-
+ .../images/dockertools.section.md             |  4 +-
+ .../trivial-build-helpers.chapter.md          | 10 +--
+ doc/hooks/installAgentSkills.section.md       |  2 +-
+ doc/languages-frameworks/agda.section.md      |  8 +--
+ doc/languages-frameworks/chicken.section.md   |  4 +-
+ doc/languages-frameworks/cosmic.section.md    |  2 +-
+ doc/languages-frameworks/cuelang.section.md   |  2 +-
+ doc/languages-frameworks/factor.section.md    |  2 +-
+ doc/languages-frameworks/haskell.section.md   |  4 +-
+ .../javascript.section.md                     |  2 +-
+ doc/languages-frameworks/lisp.section.md      |  8 +--
+ doc/languages-frameworks/maven.section.md     |  2 +-
+ doc/languages-frameworks/python.section.md    | 12 ++--
+ doc/languages-frameworks/tcl.section.md       |  9 ++-
+ doc/languages-frameworks/vim.section.md       |  4 +-
+ doc/packages/build-support.md                 |  2 +-
+ doc/packages/darwin-builder.section.md        | 12 ++--
+ doc/packages/krita.section.md                 |  2 +-
+ doc/packages/steam.section.md                 |  4 +-
+ doc/stdenv/cross-compilation.chapter.md       |  4 +-
+ doc/stdenv/meta.chapter.md                    |  2 +-
+ doc/stdenv/passthru.chapter.md                |  2 +-
+ doc/stdenv/stdenv.chapter.md                  | 24 +++----
+ doc/styleguide.md                             |  4 +-
+ lib/README.md                                 |  2 +-
+ lib/fileset/README.md                         |  4 +-
+ maintainers/scripts/README.md                 |  4 +-
+ maintainers/scripts/auto-rebase/README.md     |  2 +-
+ maintainers/scripts/bootstrap-files/README.md | 14 ++--
+ nixos/README.md                               |  2 +-
+ .../configuration/subversion.chapter.md       |  2 +-
+ .../manual/configuration/wireless.section.md  |  6 +-
+ .../manual/configuration/x-windows.chapter.md |  6 +-
+ .../contributing-to-this-manual.chapter.md    |  8 +--
+ .../manual/development/option-def.section.md  |  2 +-
+ ...nning-nixos-tests-interactively.section.md |  8 +--
+ .../writing-nixos-tests.section.md            | 10 +--
+ nixos/maintainers/scripts/azure-new/README.md |  2 +-
+ nixos/modules/security/tpm2.md                | 20 ++++--
+ nixos/modules/services/backup/borgbackup.md   |  2 +-
+ .../services/databases/foundationdb.md        |  2 +-
+ .../modules/services/databases/postgresql.md  |  2 +-
+ .../services/desktop-managers/gnome.md        |  2 +-
+ nixos/modules/services/editors/emacs.md       |  8 +--
+ .../services/matrix/mautrix-discord.md        |  2 +-
+ nixos/modules/services/matrix/synapse.md      |  2 +-
+ nixos/modules/services/misc/weechat.md        |  2 +-
+ nixos/modules/services/networking/dsnet.md    | 26 +++----
+ nixos/modules/services/networking/onedrive.md |  2 +-
+ nixos/modules/services/networking/pleroma.md  |  2 +-
+ nixos/modules/services/web-apps/davis.md      |  2 +-
+ nixos/modules/services/web-apps/ente.md       |  4 +-
+ nixos/modules/services/web-apps/matomo.md     |  2 +-
+ nixos/modules/services/web-apps/nextcloud.md  |  2 +-
+ nixos/modules/services/web-apps/pict-rs.md    |  2 +-
+ nixos/modules/services/web-apps/youtrack.md   |  2 +-
+ nixos/modules/system/boot/clevis.md           |  6 +-
+ pkgs/README.md                                |  4 +-
+ .../cluster/k3s/docs/CLUSTER_UPKEEP.md        | 28 +++++---
+ .../networking/cluster/k3s/docs/USAGE.md      |  6 +-
+ .../cluster/k3s/docs/examples/INTEL.md        | 42 +++++------
+ .../cluster/k3s/docs/examples/NVIDIA.md       | 72 ++++++++++---------
+ .../cluster/k3s/docs/examples/STORAGE.md      | 46 +++++++-----
+ .../networking/cluster/rke2/README.md         |  2 +-
+ pkgs/by-name/README.md                        |  6 +-
+ pkgs/by-name/az/azure-cli/README.md           |  4 +-
+ pkgs/by-name/cl/cloudquery/README.md          |  2 +-
+ pkgs/by-name/ni/nixos-render-docs/README.md   |  2 +-
+ pkgs/by-name/sa/sage/README.md                | 14 ++--
+ .../sw/switch-to-configuration-ng/README.md   |  2 +-
+ pkgs/development/cuda-modules/README.md       |  2 +-
+ .../cuda-modules/packages/cuda_nvcc/README.md |  2 +-
+ pkgs/servers/nextcloud/packages/README.md     |  6 +-
+ .../web-apps/wordpress/packages/README.md     |  2 +-
+ pkgs/tools/package-management/nix/README.md   | 10 +--
+ .../typesetting/tex/texlive/UPGRADING.md      |  6 +-
+ 81 files changed, 307 insertions(+), 272 deletions(-)
 
-diff --git a/doc/build-helpers/special/buildenv.section.md b/doc/build-helpers/special/buildenv.section.md
-index f9d04f7f5309..2613b5113c33 100644
---- a/doc/build-helpers/special/buildenv.section.md
-+++ b/doc/build-helpers/special/buildenv.section.md
-@@ -27,45 +27,45 @@ Unless otherwise noted, arguments can be overridden directly using [`<pkg>.overr
-     The argument `paths` is passed as attribute `passthru.paths` to prevent unexpected context pollution.
-     `passthru.paths` can be overridden with `<pkg>.overrideAttrs`.
+diff --git a/.github/workflows/README.md b/.github/workflows/README.md
+index 3458e78b5577..cff99496f728 100644
+--- a/.github/workflows/README.md
++++ b/.github/workflows/README.md
+@@ -58,7 +58,7 @@ Thus, it is important how to construct the group keys:
  
---   `extraOutputsToInstall` (default to `[ ]`):
--    Package outputs to include in addition to what `meta.outputsToInstall` specifies.
-+- `extraOutputsToInstall` (default to `[ ]`):
-+  Package outputs to include in addition to what `meta.outputsToInstall` specifies.
+ This results in a key with the following semantics:
  
---   `includeClosures` (default to `false`):
--    Whether to include closures of all input paths.
--    The list of the closure paths are constructed with `writeClosure`.
--    They are installed with lower priority and with build-time exceptions silenced.
-+- `includeClosures` (default to `false`):
-+  Whether to include closures of all input paths.
-+  The list of the closure paths are constructed with `writeClosure`.
-+  They are installed with lower priority and with build-time exceptions silenced.
+-```
++```text
+ <running-workflow>-<triggering-workflow>-<triggered-event>-<pull-request/fallback>
+ ```
  
---   `extraPrefix` (default to `""`):
--    Root the result in directory `"$out${extraPrefix}"`, e.g. `"/share"`.
-+- `extraPrefix` (default to `""`):
-+  Root the result in directory `"$out${extraPrefix}"`, e.g. `"/share"`.
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index 190f316e959a..913bd6fd8188 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -84,13 +84,13 @@ This section describes how changes can be proposed with a pull request (PR).
  
---   `ignoreCollisions` (default: `false`):
--    Don't fail the build upon content collisions.
-+- `ignoreCollisions` (default: `false`):
-+  Don't fail the build upon content collisions.
+ 5. Push your commits to your fork of Nixpkgs:
  
---   `checkCollisionContents` (default: `true`):
--    If there is a collision, check whether the contents and permissions match; and only if not, throw a collision error.
-+- `checkCollisionContents` (default: `true`):
-+  If there is a collision, check whether the contents and permissions match; and only if not, throw a collision error.
+-   ```
++   ```bash
+    git push --set-upstream origin HEAD
+    ```
  
---   `ignoreSingleFileOutputs` (default: `false`):
--    Don't fail the build upon single-file outputs.
-+- `ignoreSingleFileOutputs` (default: `false`):
-+  Don't fail the build upon single-file outputs.
+    The above command will output a link to directly do the next step:
  
---   `manifest` (default: `""`):
--    The manifest file (if any).
--    A symlink `$out/manifest` will be created to it.
-+- `manifest` (default: `""`):
-+  The manifest file (if any).
-+  A symlink `$out/manifest` will be created to it.
+-   ```
++   ```text
+    remote: Create a pull request for 'update-hello' on GitHub by visiting:
+    remote:      https://github.com/myUser/nixpkgs/pull/new/update-hello
+    ```
+@@ -110,7 +110,7 @@ This section describes how changes can be proposed with a pull request (PR).
  
---   `pathsToLink` (default: `[ "/" ]`):
--    The paths (relative to each element of `paths`) that we want to symlink (e.g., `["/bin"]`).
--    Any file outside the directories in this list won't be symlinked into the produced environment.
-+- `pathsToLink` (default: `[ "/" ]`):
-+  The paths (relative to each element of `paths`) that we want to symlink (e.g., `["/bin"]`).
-+  Any file outside the directories in this list won't be symlinked into the produced environment.
+    - To add new commits, repeat steps 3-4 and push the result:
  
---   `postBuild` (default: `""`):
--    Shell commands to run after building the symlink tree.
-+- `postBuild` (default: `""`):
-+  Shell commands to run after building the symlink tree.
+-     ```
++     ```bash
+      git push
+      ```
  
---   `passthru` and `meta` (default: `{ }`):
--    `stdenv.mkDerivation`-supported attributes not passing down to `builtins.derivation`.
-+- `passthru` and `meta` (default: `{ }`):
-+  `stdenv.mkDerivation`-supported attributes not passing down to `builtins.derivation`.
+@@ -118,7 +118,7 @@ This section describes how changes can be proposed with a pull request (PR).
+      Useful Git commands for this are `git commit --patch --amend` and `git rebase --interactive`.
+      With a rewritten history you need to force-push the commits:
  
---   `derivationArgs` (default: `{ }`):
--    Additional `stdenv.mkDerivation` arguments, such as `nativeBuildInputs`/`buildInputs` for `postBuild` dependencies and setup hooks.
-+- `derivationArgs` (default: `{ }`):
-+  Additional `stdenv.mkDerivation` arguments, such as `nativeBuildInputs`/`buildInputs` for `postBuild` dependencies and setup hooks.
+-     ```
++     ```bash
+      git push --force-with-lease
+      ```
  
--    `derivationArgs` is not passed down to `stdenv.mkDerivation`.
--    Override its attributes directly via `<pkg>.overrideAttrs` and reference directly via `finalAttrs`.
-+  `derivationArgs` is not passed down to `stdenv.mkDerivation`.
-+  Override its attributes directly via `<pkg>.overrideAttrs` and reference directly via `finalAttrs`.
+@@ -510,7 +510,7 @@ See [this section][staging] for how such changes propagate between the branches.
+ Only changes to *supported* releases may be accepted.
+ The oldest supported release (`YYMM`) can be found using
  
- ## Build-time exceptions {#sec-buildEnv-exceptions}
+-```
++```bash
+ nix-instantiate --eval -A lib.trivial.oldestSupportedRelease
+ ```
  
+@@ -631,7 +631,7 @@ CI [enforces](./.github/workflows/lint.yml) all Nix files to be formatted using
+ 
+ You can ensure this locally using either of these commands:
+ 
+-```
++```bash
+ nix fmt
+ nix develop --command treefmt
+ nix-shell --run treefmt
+diff --git a/ci/eval/README.md b/ci/eval/README.md
+index 607e99d9587c..7cd8ed47f37f 100644
+--- a/ci/eval/README.md
++++ b/ci/eval/README.md
+@@ -4,7 +4,7 @@ The code in this directory is used by the [eval.yml](../../.github/workflows/eva
+ 
+ Furthermore it also allows local evaluation using:
+ 
+-```
++```bash
+ nix-build ci -A eval.baseline
+ ```
+ 
+@@ -34,13 +34,13 @@ Note that 16GB memory is the recommended minimum, while with less than 8GB memor
+ 
+ To compare two commits locally, first run the following on the baseline commit:
+ 
+-```
++```bash
+ nix-build ci -A eval.baseline --out-link baseline
+ ```
+ 
+ Then, on the commit with your changes:
+ 
+-```
++```bash
+ nix-build ci -A eval.full --arg baseline ./baseline
+ ```
+ 
+diff --git a/doc/README.md b/doc/README.md
+index 843c255d48dc..147afd1ef2a3 100644
+--- a/doc/README.md
++++ b/doc/README.md
+@@ -68,7 +68,7 @@ To test redirects, perform a browser refresh, as browsers do not re-run client J
+ 
+ - If creating a commit purely for documentation changes, format the commit message in the following way:
+ 
+-  ```
++  ```text
+   doc/component: (documentation summary)
+ 
+   (Motivation for change, relevant links, additional information.)
+@@ -185,7 +185,7 @@ Keep examples as the last nested heading, and link to the examples wherever appl
+ The purpose of this convention is to provide a familiar structure for navigating the manual, so any reader can expect to find content related to inputs in an "inputs" heading, examples in an "examples" heading, and so on.
+ An example:
+ 
+-```
++```markdown
+ ## buildImage
+ 
+ Some explanation about the function here.
+diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+index fbdb219a8dee..2337789324a9 100644
+--- a/doc/build-helpers/fetchers.chapter.md
++++ b/doc/build-helpers/fetchers.chapter.md
+@@ -1068,7 +1068,7 @@ requireFile {
+ 
+ results in this error message:
+ 
+-```
++```text
+ ***
+ Unfortunately, we cannot download file jdk-11.0.10_linux-x64_bin.tar.gz automatically.
+ Please go to https://www.oracle.com/java/technologies/javase-jdk11-downloads.html to download it yourself, and add it to the Nix store
+diff --git a/doc/build-helpers/images/dockertools.section.md b/doc/build-helpers/images/dockertools.section.md
+index bf9553b2ee57..c3f36d10de06 100644
+--- a/doc/build-helpers/images/dockertools.section.md
++++ b/doc/build-helpers/images/dockertools.section.md
+@@ -739,7 +739,7 @@ A final layer will be created only with symlinks for the `hello` package.
+ 
+ The image generated will have the following directory structure (some directories were collapsed for readability):
+ 
+-```
++```text
+ ├── bin
+ │   └── hello → /nix/store/zhl06z4lrfrkw5rp0hnjjfrgsclzvxpm-hello-2.12.1/bin/hello
+ ├── nix
+@@ -774,7 +774,7 @@ dockerTools.streamLayeredImage {
+ 
+ After building this package, the image will have the following directory structure:
+ 
+-```
++```text
+ ├── bin
+ │   └── hello → /nix/store/zhl06z4lrfrkw5rp0hnjjfrgsclzvxpm-hello-2.12.1/bin/hello
+ └── share
+diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
+index dfa02147647a..4293fb9dc418 100644
+--- a/doc/build-helpers/trivial-build-helpers.chapter.md
++++ b/doc/build-helpers/trivial-build-helpers.chapter.md
+@@ -45,7 +45,7 @@ The following [`runCommand*` variants] exist: `runCommand`, `runCommandCC`, and
+ 
+ ### Type {#trivial-builder-runCommandWith-Type}
+ 
+-```
++```text
+ runCommandWith :: {
+   name :: name;
+   stdenv? :: Derivation;
+@@ -125,7 +125,7 @@ See the note on [`runCommandWith`] about `runLocal`.
+ 
+ ### Type {#trivial-builder-runCommand-Type}
+ 
+-```
++```text
+ runCommand      :: String -> AttrSet -> String -> Derivation
+ runCommandCC    :: String -> AttrSet -> String -> Derivation
+ runCommandLocal :: String -> AttrSet -> String -> Derivation
+@@ -885,7 +885,7 @@ symlinkJoin {
+ 
+ This creates a derivation with a directory structure like the following:
+ 
+-```
++```text
+ /nix/store/sglsr5g079a5235hy29da3mq3hv8sjmm-myexample
+ |-- bin
+ |   |-- hello -> /nix/store/qy93dp4a3rqyn2mz63fbxjg228hffwyw-hello-2.10/bin/hello
+@@ -914,7 +914,7 @@ writeClosure [ (writeScriptBin "hi" (lib.getExe hello)) ]
+ 
+ produces an output path `/nix/store/<hash>-runtime-deps` containing
+ 
+-```
++```text
+ /nix/store/<hash>-hello-2.10
+ /nix/store/<hash>-hi
+ /nix/store/<hash>-libidn2-2.3.0
+@@ -938,7 +938,7 @@ writeDirectReferencesToFile (writeScriptBin "hi" (lib.getExe hello))
+ 
+ produces an output path `/nix/store/<hash>-runtime-references` containing
+ 
+-```
++```text
+ /nix/store/<hash>-hello-2.10
+ ```
+ 
+diff --git a/doc/hooks/installAgentSkills.section.md b/doc/hooks/installAgentSkills.section.md
+index a52a2b114073..4c3eda5ccbd1 100644
+--- a/doc/hooks/installAgentSkills.section.md
++++ b/doc/hooks/installAgentSkills.section.md
+@@ -37,7 +37,7 @@ NB: passing a SKILL.md file directly as the first argument will fail as skills o
+ 
+ Where `skills/skill-xyz` may look like:
+ 
+-```
++```yaml
+ skills/skill-xyz:
+   - SKILL.md
+   - scripts/
+diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
+index a809e596c928..8c6ce9553945 100644
+--- a/doc/languages-frameworks/agda.section.md
++++ b/doc/languages-frameworks/agda.section.md
+@@ -99,7 +99,7 @@ To tell Agda to use a library we have some options:
+ 
+ - Write a `my-library.agda-lib` file for the project you are working on which may look like:
+ 
+-  ```
++  ```text
+   name: my-library
+   include: .
+   depend: standard-library
+@@ -237,7 +237,7 @@ See [https://github.com/agda/agda/issues/4613](https://githcub.com/agda/agda/iss
+ 
+ In the pull request adding this library, you can test whether it builds correctly by writing in a comment:
+ 
+-```
++```text
+ @ofborg build agdaPackages.my-library
+ ```
+ 
+@@ -250,7 +250,7 @@ In `nixpkgs` we are typically among the first to notice this, since we have buil
+ 
+ In a pull request updating e.g. the standard library, you should write the following comment:
+ 
+-```
++```text
+ @ofborg build agdaPackages.standard-library.passthru.tests
+ ```
+ 
+@@ -259,7 +259,7 @@ This will build all reverse dependencies of the standard library, for example `a
+ In some cases it is useful to build *all* Agda packages.
+ This can be done with the following Github comment:
+ 
+-```
++```text
+ @ofborg build agda.passthru.tests.allPackages
+ ```
+ 
+diff --git a/doc/languages-frameworks/chicken.section.md b/doc/languages-frameworks/chicken.section.md
+index 3435d3135ab8..1de6ed23b81b 100644
+--- a/doc/languages-frameworks/chicken.section.md
++++ b/doc/languages-frameworks/chicken.section.md
+@@ -78,7 +78,7 @@ Compiling `(import foo)` loads the import library of `foo` into the compiler, so
+ For CHICKEN 5 and 6, the egg set is generated from upstream's list of latest egg releases, so there is no list of eggs to curate in Nixpkgs: every egg published for that release is included.
+ The generated metadata lives in the release directory's `deps.toml`, and is regenerated by running the shared `update.sh` script with the release to update:
+ 
+-```
++```shellsession
+ $ cd pkgs/development/compilers/chicken/common/
+ $ ./update.sh 6
+ ```
+@@ -94,7 +94,7 @@ CHICKEN 4 predates the workflow above: its much smaller set is generated with [e
+ The list is `pkgs/development/compilers/chicken/4/eggs.scm`; the first section lists eggs which are required by `egg2nix` itself, all other eggs go into the second section.
+ After editing, regenerate the set:
+ 
+-```
++```shellsession
+ $ nix-shell -p chickenPackages_4.egg2nix
+ $ cd pkgs/development/compilers/chicken/4/
+ $ egg2nix eggs.scm > eggs.nix
+diff --git a/doc/languages-frameworks/cosmic.section.md b/doc/languages-frameworks/cosmic.section.md
+index d3abe826faf4..ada76bd68ac8 100644
+--- a/doc/languages-frameworks/cosmic.section.md
++++ b/doc/languages-frameworks/cosmic.section.md
+@@ -114,7 +114,7 @@ The `libcosmicAppHook` automatically sets up the `VERGEN_GIT_COMMIT_DATE` enviro
+ However, some applications may explicitly require additional Vergen environment variables.
+ Without these properly set, you may encounter build failures with errors like:
+ 
+-```
++```text
+ >   cargo:rerun-if-env-changed=VERGEN_GIT_COMMIT_DATE
+ >   cargo:rerun-if-env-changed=VERGEN_GIT_SHA
+ >
+diff --git a/doc/languages-frameworks/cuelang.section.md b/doc/languages-frameworks/cuelang.section.md
+index 1b7d0f63b4de..ad78b2688635 100644
+--- a/doc/languages-frameworks/cuelang.section.md
++++ b/doc/languages-frameworks/cuelang.section.md
+@@ -69,7 +69,7 @@ It can be any format that `cue vet` supports, i.e. YAML or JSON for example.
+ 
+ Here is an example, named `example.json`, given the following JSON:
+ 
+-```
++```json
+ { "field1": "abc" }
+ ```
+ 
+diff --git a/doc/languages-frameworks/factor.section.md b/doc/languages-frameworks/factor.section.md
+index 68b9fa512729..0ef796098a9a 100644
+--- a/doc/languages-frameworks/factor.section.md
++++ b/doc/languages-frameworks/factor.section.md
+@@ -135,7 +135,7 @@ factorPackages.buildFactorApplication (finalAttrs: {
+ 
+ The `buildFactorApplication` function expects the following source structure for a package `foo-1.0` and produces a `/bin/foo` application:
+ 
+-```
++```text
+ foo-1.0/
+   foo/
+     foo.factor
+diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+index 60311a1254c3..bd6c2378540f 100644
+--- a/doc/languages-frameworks/haskell.section.md
++++ b/doc/languages-frameworks/haskell.section.md
+@@ -761,7 +761,7 @@ for this to work.
+ 
+   Importing the `Paths_*` module may cause builds to fail with this message:
+ 
+-  ```
++  ```text
+   error: output '/nix/store/64k8iw0ryz76qpijsnl9v87fb26v28z8-my-haskell-package-1.0.0.0' is not allowed to refer to the following paths:
+            /nix/store/5q5s4a07gaz50h04zpfbda8xjs8wrnhg-ghc-9.6.3
+   ```
+@@ -776,7 +776,7 @@ for this to work.
+ 
+   Then use `strings` to determine which libraries are responsible:
+ 
+-  ```
++  ```shellsession
+   $ nix-build ...
+   $ strings result/bin/my-haskell-binary | grep /nix/store/
+   ...
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+index 50448e1b2a6b..54b03ed0ae36 100644
+--- a/doc/languages-frameworks/javascript.section.md
++++ b/doc/languages-frameworks/javascript.section.md
+@@ -436,7 +436,7 @@ If `sourceRoot` is different between the parent derivation and `fetchPnpmDeps`,
+ 
+ Assuming the directory structure below, you can define `sourceRoot` and `pnpmRoot`:
+ 
+-```
++```text
+ .
+ ├── frontend
+ │   ├── ...
+diff --git a/doc/languages-frameworks/lisp.section.md b/doc/languages-frameworks/lisp.section.md
+index 58cd15f67650..fe423f2effb6 100644
+--- a/doc/languages-frameworks/lisp.section.md
++++ b/doc/languages-frameworks/lisp.section.md
+@@ -25,7 +25,7 @@ The most common way to use the library is to run ad-hoc wrappers like this:
+ 
+ Then, in a shell:
+ 
+-```
++```shellsession
+ $ sbcl
+ * (load (sb-ext:posix-getenv "ASDF"))
+ * (asdf:load-system 'alexandria)
+@@ -62,7 +62,7 @@ This works by parsing its `releases.txt` and `systems.txt` files, which are publ
+ The import process is implemented in the `import` directory as Common Lisp code in the `org.lispbuilds.nix` ASDF system.
+ To run the script, one can execute `ql-import.lisp`:
+ 
+-```
++```bash
+ cd pkgs/development/lisp-modules
+ nix-shell --run 'sbcl --script ql-import.lisp'
+ ```
+@@ -206,13 +206,13 @@ Unfortunately, in this case an ad-hoc solution becomes necessary.
+ 
+ Wrappers can be built using the `withPackages` function of Common Lisp implementations (`abcl`, `ecl`, `sbcl` etc.):
+ 
+-```
++```bash
+ nix-shell -p 'sbcl.withPackages (ps: [ ps.alexandria ps.bordeaux-threads ])'
+ ```
+ 
+ Such a wrapper can then be used like this:
+ 
+-```
++```shellsession
+ $ sbcl
+ * (load (sb-ext:posix-getenv "ASDF"))
+ * (asdf:load-system 'alexandria)
+diff --git a/doc/languages-frameworks/maven.section.md b/doc/languages-frameworks/maven.section.md
+index 494c60a7d71f..cc805c0ebd54 100644
+--- a/doc/languages-frameworks/maven.section.md
++++ b/doc/languages-frameworks/maven.section.md
+@@ -62,7 +62,7 @@ After setting `maven.buildMavenPackage`, we then do standard Java `.jar` install
+ 
+ ### Overriding Maven package attributes {#maven-overriding-package-attributes}
+ 
+-```
++```text
+ overrideMavenAttrs :: (AttrSet -> Derivation) | ((AttrSet -> Attrset) -> Derivation) -> Derivation
+ ```
+ 
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 47ef9766ebba..0128962e3ce1 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -529,7 +529,7 @@ python3.buildEnv.override {
+ 
+ and running `nix-build` will create
+ 
+-```
++```text
+ /nix/store/cf1xhjwzmdki7fasgr4kz6di72ykicl5-python-2.7.8-env
+ ```
+ 
+@@ -1426,7 +1426,7 @@ This can be done by either removing the package version range or by removing the
+ This can be done using the `pythonRelaxDepsHook` hook.
+ For example, given the following `requirements.txt` file:
+ 
+-```
++```text
+ pkg1<1.0
+ pkg2
+ pkg3>=1.0,<=2.0
+@@ -1446,7 +1446,7 @@ we can do:
+ 
+ which would result in the following `requirements.txt` file:
+ 
+-```
++```text
+ pkg1
+ pkg3
+ ```
+@@ -1459,7 +1459,7 @@ Another option is to pass `true`, that will relax/remove all dependencies, for e
+ 
+ which would result in the following `requirements.txt` file:
+ 
+-```
++```text
+ pkg1
+ pkg2
+ pkg3
+@@ -1712,7 +1712,7 @@ newpkgs.inkscape
+ 
+ Executing `python setup.py bdist_wheel` in a `nix-shell`fails with
+ 
+-```
++```text
+ ValueError: ZIP does not support timestamps before 1980
+ ```
+ 
+@@ -1743,7 +1743,7 @@ nix-shell --run "unset SOURCE_DATE_EPOCH; python3 setup.py bdist_wheel"
+ 
+ If you get the following error:
+ 
+-```
++```text
+ could not create '/nix/store/6l1bvljpy8gazlsw2aw9skwwp4pmvyxw-python-2.7.8/etc':
+ Permission denied
+ ```
+diff --git a/doc/languages-frameworks/tcl.section.md b/doc/languages-frameworks/tcl.section.md
+index 9f09ac1f323d..cec5f77ce24b 100644
+--- a/doc/languages-frameworks/tcl.section.md
++++ b/doc/languages-frameworks/tcl.section.md
+@@ -19,8 +19,13 @@ If you are using `mkTclDerivation`, `--enable-stubs` will be automatically added
+ 
+ Here is a simple package example to be called with `tclPackages.callPackage`.
+ 
+-```
+-{ lib, fetchzip, mkTclDerivation, openssl }:
++```nix
++{
++  lib,
++  fetchzip,
++  mkTclDerivation,
++  openssl,
++}:
+ 
+ mkTclDerivation (finalAttrs: {
+   pname = "tcltls";
+diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+index 14375d640c0a..606f9f36fbe3 100644
+--- a/doc/languages-frameworks/vim.section.md
++++ b/doc/languages-frameworks/vim.section.md
+@@ -211,13 +211,13 @@ The updater script accepts plugin arguments in different formats:
+ 
+ You can use the updater script to generate basic packages out of a custom vim plugin list:
+ 
+-```
++```sh
+ nix-shell -p vimPluginsUpdater --run vim-plugins-updater -i vim-plugin-names -o generated.nix --no-commit
+ ```
+ 
+ with the contents of `vim-plugin-names` being for example:
+ 
+-```
++```text
+ repo,branch,alias
+ pwntester/octo.nvim,,
+ ```
+diff --git a/doc/packages/build-support.md b/doc/packages/build-support.md
+index c044b7d25ffa..2f81a81f97ed 100644
+--- a/doc/packages/build-support.md
++++ b/doc/packages/build-support.md
+@@ -69,7 +69,7 @@ replaceVars ./say-goodbye.sh {
+ 
+ such that `$out` will result in something like the following:
+ 
+-```
++```bash
+ #! /nix/store/s30jrpgav677fpc9yvkqsib70xfmx7xi-bash-5.2p26/bin/bash
+ 
+ echo @unchanged@
+diff --git a/doc/packages/darwin-builder.section.md b/doc/packages/darwin-builder.section.md
+index 2e169470736d..667c54c8f110 100644
+--- a/doc/packages/darwin-builder.section.md
++++ b/doc/packages/darwin-builder.section.md
+@@ -18,7 +18,7 @@ See the [example](#sec-darwin-builder-example-flake).
+ You will also need to be a trusted user for your Nix installation.
+ In other words, your `/etc/nix/nix.conf` should have something like:
+ 
+-```
++```ini
+ extra-trusted-users = <your username goes here>
+ ```
+ 
+@@ -30,7 +30,7 @@ $ nix run nixpkgs#darwin.linux-builder
+ 
+ That will prompt you to enter your `sudo` password:
+ 
+-```
++```ShellSession
+ + sudo --reset-timestamp /nix/store/…-install-credentials.sh ./keys
+ Password:
+ ```
+@@ -38,7 +38,7 @@ Password:
+ … so that it can install a private key used to `ssh` into the build server.
+ After that the script will launch the virtual machine and automatically log you in as the `builder` user:
+ 
+-```
++```text
+ <<< Welcome to NixOS 22.11.20220901.1bd8d11 (aarch64) - ttyAMA0 >>>
+ 
+ Run 'nixos-help' for the NixOS manual.
+@@ -54,7 +54,7 @@ nixos login: builder (automatic login)
+ To delegate builds to the remote builder, add the following options to your
+ `nix.conf` file:
+ 
+-```
++```ini
+ # - Replace ${ARCH} with either aarch64 or x86_64 to match your host machine
+ # - Replace ${MAX_JOBS} with the maximum number of builds (pick 4 if you're not sure)
+ builders = ssh-ng://builder@linux-builder ${ARCH}-linux /etc/nix/builder_ed25519 ${MAX_JOBS} - - - c3NoLWVkMjU1MTkgQUFBQUMzTnphQzFsWkRJMU5URTVBQUFBSUpCV2N4Yi9CbGFxdDFhdU90RStGOFFVV3JVb3RpQzVxQkorVXVFV2RWQ2Igcm9vdEBuaXhvcwo=
+@@ -65,7 +65,7 @@ builders-use-substitutes = true
+ 
+ To allow Nix to connect to the default remote builder, which does not run on port 22, you will also need to create a new file at `/etc/ssh/ssh_config.d/100-linux-builder.conf`:
+ 
+-```
++```ssh
+ Host linux-builder
+   Hostname localhost
+   HostKeyAlias linux-builder
+@@ -238,7 +238,7 @@ For example, you could enable Docker or X11 forwarding to your Darwin host.
+ The `linux-builder` package exposes the attributes `nixosConfig` and `nixosOptions` that allow you to inspect the generated NixOS configuration in the `nix repl`.
+ For example:
+ 
+-```
++```text
+ $ nix repl --file ~/src/nixpkgs --argstr system aarch64-darwin
+ 
+ nix-repl> darwin.linux-builder.nixosConfig.nix.package
+diff --git a/doc/packages/krita.section.md b/doc/packages/krita.section.md
+index 004a777fab0b..023f284b09e3 100644
+--- a/doc/packages/krita.section.md
++++ b/doc/packages/krita.section.md
+@@ -26,7 +26,7 @@ If you want to add plugins instead of replacing, you can read the list of previo
+ 
+ ### Example structure of a binary plugin {#krita-binary-plugin-structure}
+ 
+-```
++```text
+ /nix/store/00000000000000000000000000000000-krita-plugin-example-1.2.3
+ └── lib
+    └── kritaplugins
+diff --git a/doc/packages/steam.section.md b/doc/packages/steam.section.md
+index ad8b0c494110..cbd54645a875 100644
+--- a/doc/packages/steam.section.md
++++ b/doc/packages/steam.section.md
+@@ -38,7 +38,7 @@ Use `programs.steam.enable = true;` if you want to add steam to `systemPackages`
+   - Steam ships statically linked with a version of `libcrypto` that conflicts with the one dynamically loaded by radeonsi_dri.so.
+     If you get the error:
+ 
+-    ```
++    ```text
+     steam.sh: line 713: 7842 Segmentation fault (core dumped)
+     ```
+ 
+@@ -49,6 +49,6 @@ Use `programs.steam.enable = true;` if you want to add steam to `systemPackages`
+ The FHS-compatible chroot used for Steam can also be used to run other Linux games that expect a FHS environment.
+ To use it, install the `steam-run` package and run the game with:
+ 
+-```
++```bash
+ steam-run ./foo
+ ```
 diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
-index 58dc24c30063..4437a1ff1958 100644
+index 6b4174f6e6a9..b35ff0edf04a 100644
 --- a/doc/stdenv/cross-compilation.chapter.md
 +++ b/doc/stdenv/cross-compilation.chapter.md
-@@ -425,11 +425,11 @@ In other words, many of the edges are redundant as far as connectivity is concer
- This hinges on the type of bootstrapping we do.
- Currently for cross it is:
- 
--1.  `(native, native, native)`
-+1. `(native, native, native)`
- 
--2.  `(native, native, foreign)`
-+2. `(native, native, foreign)`
- 
--3.  `(native, foreign, foreign)`
-+3. `(native, foreign, foreign)`
- 
- In each stage, `pkgsBuildHost` refers to the previous stage, `pkgsBuildBuild` refers to the one before that, and `pkgsHostTarget` refers to the current one, and `pkgsTargetTarget` refers to the next one.
- When there is no previous or next stage, they instead refer to the current stage.
-diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
-index b0d435815985..da5fe571409b 100644
---- a/doc/using/configuration.chapter.md
-+++ b/doc/using/configuration.chapter.md
-@@ -3,15 +3,15 @@
- Nix comes with certain defaults about which packages can and cannot be installed, based on a package's metadata.
- By default, Nix will prevent installation if any of the following criteria are true:
- 
---   The package is thought to be broken, and has had its `meta.broken` set to `true`.
-+- The package is thought to be broken, and has had its `meta.broken` set to `true`.
- 
---   The package isn't intended to run on the given system, as none of its `meta.platforms` match the given system.
-+- The package isn't intended to run on the given system, as none of its `meta.platforms` match the given system.
- 
---   The package's `meta.license` is set to a license which is considered to be unfree.
-+- The package's `meta.license` is set to a license which is considered to be unfree.
- 
---   The package has known security vulnerabilities but has not or can not be updated for some reason, and a list of issues has been entered into the package's `meta.knownVulnerabilities`.
-+- The package has known security vulnerabilities but has not or can not be updated for some reason, and a list of issues has been entered into the package's `meta.knownVulnerabilities`.
- 
---   There are problems for packages which must be acknowledged, e.g. deprecation notices.
-+- There are problems for packages which must be acknowledged, e.g. deprecation notices.
- 
- Each of these criteria can be altered in the Nixpkgs configuration.
- 
-@@ -35,10 +35,10 @@ Most unfree licenses prohibit either executing or distributing the software.
- The `NIXPKGS_CONFIG` environment variable can override the configuration file location.
- Nixpkgs resolves the config in this order:
- 
--1.  `$NIXPKGS_CONFIG`, if set and the file exists.
--2.  `~/.config/nixpkgs/config.nix`, if it exists.
--3.  `~/.nixpkgs/config.nix` (legacy), if it exists.
--4.  Empty configuration.
-+1. `$NIXPKGS_CONFIG`, if set and the file exists.
-+2. `~/.config/nixpkgs/config.nix`, if it exists.
-+3. `~/.nixpkgs/config.nix` (legacy), if it exists.
-+4. Empty configuration.
- 
- On NixOS, `NIXPKGS_CONFIG` points to `/etc/nix/nixpkgs-config.nix` system-wide.
- Drop a file there to apply configuration to `nix-env`, `nix-shell`, and other user-level commands.
-@@ -52,41 +52,41 @@ Flakes ignore it; pass `config` directly when importing `nixpkgs`.
- 
- There are several ways to try compiling a package which has been marked as broken.
- 
---   For allowing the build of a broken package once, you can use an environment variable for a single invocation of the nix tools:
-+- For allowing the build of a broken package once, you can use an environment variable for a single invocation of the nix tools:
- 
--    ```ShellSession
--    $ export NIXPKGS_ALLOW_BROKEN=1
--    ```
-+  ```ShellSession
-+  $ export NIXPKGS_ALLOW_BROKEN=1
-+  ```
- 
---   For permanently allowing broken packages with a specific name to be built, you may add a corresponding `problems.handlers` to your user's configuration file, for example:
-+- For permanently allowing broken packages with a specific name to be built, you may add a corresponding `problems.handlers` to your user's configuration file, for example:
- 
--    ```nix
--    {
--      problems.handlers.hello.broken = "warn"; # or "ignore"
--    }
--    ```
-+  ```nix
-+  {
-+    problems.handlers.hello.broken = "warn"; # or "ignore"
-+  }
-+  ```
- 
---   For permanently allowing all broken packages to be built, you may add `allowBroken = true;` to your user's configuration file, like this:
-+- For permanently allowing all broken packages to be built, you may add `allowBroken = true;` to your user's configuration file, like this:
- 
--    ```nix
--    { allowBroken = true; }
--    ```
-+  ```nix
-+  { allowBroken = true; }
-+  ```
- 
- ## Installing packages on unsupported systems {#sec-allow-unsupported-system}
- 
- There are also two ways to try compiling a package which has been marked as unsupported for the given system.
- 
---   For allowing the build of an unsupported package once, you can use an environment variable for a single invocation of the nix tools:
-+- For allowing the build of an unsupported package once, you can use an environment variable for a single invocation of the nix tools:
- 
--    ```ShellSession
--    $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
--    ```
-+  ```ShellSession
-+  $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
-+  ```
- 
---   For permanently allowing unsupported packages to be built, you may add `allowUnsupportedSystem = true;` to your user's configuration file, like this:
-+- For permanently allowing unsupported packages to be built, you may add `allowUnsupportedSystem = true;` to your user's configuration file, like this:
- 
--    ```nix
--    { allowUnsupportedSystem = true; }
--    ```
-+  ```nix
-+  { allowUnsupportedSystem = true; }
-+  ```
- 
- The difference between a package being unsupported on some system and being broken is admittedly a bit fuzzy.
- If a program *ought* to work on a certain platform, but doesn't, the platform should be included in `meta.platforms`, but marked as broken with e.g.  `meta.broken = !hostPlatform.isWindows`.
-@@ -102,82 +102,82 @@ By default unfree software cannot be installed and doesn't show up in searches.
- 
- There are several ways to tweak how Nix handles a package which has been marked as unfree.
- 
---   To temporarily allow all unfree packages, you can use an environment variable for a single invocation of the nix tools:
-+- To temporarily allow all unfree packages, you can use an environment variable for a single invocation of the nix tools:
- 
--    ```ShellSession
--    $ export NIXPKGS_ALLOW_UNFREE=1
--    ```
-+  ```ShellSession
-+  $ export NIXPKGS_ALLOW_UNFREE=1
-+  ```
- 
---   To allow specific unfree packages, add their names to your Nixpkgs configuration file:
-+- To allow specific unfree packages, add their names to your Nixpkgs configuration file:
- 
--    ```nix
--    {
--      allowUnfreePackages = [
--        "fence"
--        "roon-server"
--        "vscode"
--      ];
--    }
--    ```
-+  ```nix
-+  {
-+    allowUnfreePackages = [
-+      "fence"
-+      "roon-server"
-+      "vscode"
-+    ];
-+  }
-+  ```
- 
--    `allowUnfreePackages` permits the listed unfree packages.
-+  `allowUnfreePackages` permits the listed unfree packages.
- 
--    In NixOS modules, lists set through `nixpkgs.config.allowUnfreePackages` merge additively across modules.
--    Declare your unfree exceptions in the same modules that triggered them.
-+  In NixOS modules, lists set through `nixpkgs.config.allowUnfreePackages` merge additively across modules.
-+  Declare your unfree exceptions in the same modules that triggered them.
- 
--    To allow unfree packages programmatically:
-+  To allow unfree packages programmatically:
- 
--    ```nix
--    { lib, ... }:
--    {
--      allowUnfreePredicate = pkg: lib.hasPrefix "roon" (lib.getName pkg);
--    }
--    ```
-+  ```nix
-+  { lib, ... }:
-+  {
-+    allowUnfreePredicate = pkg: lib.hasPrefix "roon" (lib.getName pkg);
-+  }
-+  ```
- 
--    This permits packages such as `roon-bridge` and `roon-server`.
-+  This permits packages such as `roon-bridge` and `roon-server`.
- 
--    To combine the list and predicate, set both options:
-+  To combine the list and predicate, set both options:
- 
--    ```nix
--    { lib, ... }:
--    {
--      allowUnfreePackages = [
--        "fence"
--        "vscode"
--      ];
--      allowUnfreePredicate = pkg: lib.hasPrefix "roon" (lib.getName pkg);
--    }
--    ```
-+  ```nix
-+  { lib, ... }:
-+  {
-+    allowUnfreePackages = [
-+      "fence"
-+      "vscode"
-+    ];
-+    allowUnfreePredicate = pkg: lib.hasPrefix "roon" (lib.getName pkg);
-+  }
-+  ```
- 
--    This permits unfree packages that match either option.
-+  This permits unfree packages that match either option.
- 
---   It is also possible to allow and block licenses that are specifically acceptable or not acceptable, using `allowlistedLicenses` and `blocklistedLicenses`, respectively.
-+- It is also possible to allow and block licenses that are specifically acceptable or not acceptable, using `allowlistedLicenses` and `blocklistedLicenses`, respectively.
- 
--    The following example configuration allowlists the licenses `amd` and `wtfpl`:
-+  The following example configuration allowlists the licenses `amd` and `wtfpl`:
- 
--    ```nix
--    {
--      allowlistedLicenses = with lib.licenses; [
--        amd
--        wtfpl
--      ];
--    }
--    ```
-+  ```nix
-+  {
-+    allowlistedLicenses = with lib.licenses; [
-+      amd
-+      wtfpl
-+    ];
-+  }
-+  ```
- 
--    The following example configuration blocklists the `gpl3Only` and `agpl3Only` licenses:
-+  The following example configuration blocklists the `gpl3Only` and `agpl3Only` licenses:
- 
--    ```nix
--    {
--      blocklistedLicenses = with lib.licenses; [
--        agpl3Only
--        gpl3Only
--      ];
--    }
--    ```
-+  ```nix
-+  {
-+    blocklistedLicenses = with lib.licenses; [
-+      agpl3Only
-+      gpl3Only
-+    ];
-+  }
-+  ```
- 
--    Note that `allowlistedLicenses` only applies to unfree licenses unless `allowUnfree` is enabled.
--    It is not a generic allowlist for all types of licenses.
--    `blocklistedLicenses` applies to all licenses.
-+  Note that `allowlistedLicenses` only applies to unfree licenses unless `allowUnfree` is enabled.
-+  It is not a generic allowlist for all types of licenses.
-+  `blocklistedLicenses` applies to all licenses.
- 
- A complete list of licenses can be found in the file [`nixpkgs/lib/licenses/licenses.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses/licenses.nix) of the nixpkgs tree.
- 
-@@ -185,31 +185,31 @@ A complete list of licenses can be found in the file [`nixpkgs/lib/licenses/lice
- 
- There are several ways to tweak how Nix handles a package which has been marked as insecure.
- 
---   To temporarily allow all insecure packages, you can use an environment variable for a single invocation of the nix tools:
-+- To temporarily allow all insecure packages, you can use an environment variable for a single invocation of the nix tools:
- 
--    ```ShellSession
--    $ export NIXPKGS_ALLOW_INSECURE=1
--    ```
-+  ```ShellSession
-+  $ export NIXPKGS_ALLOW_INSECURE=1
-+  ```
- 
---   It is possible to permanently allow individual insecure packages, while still blocking other insecure packages by default using the `permittedInsecurePackages` configuration option in the user configuration file.
-+- It is possible to permanently allow individual insecure packages, while still blocking other insecure packages by default using the `permittedInsecurePackages` configuration option in the user configuration file.
- 
--    The following example configuration permits the installation of the hypothetically insecure package `hello`, version `1.2.3`:
-+  The following example configuration permits the installation of the hypothetically insecure package `hello`, version `1.2.3`:
- 
--    ```nix
--    { permittedInsecurePackages = [ "hello-1.2.3" ]; }
--    ```
-+  ```nix
-+  { permittedInsecurePackages = [ "hello-1.2.3" ]; }
-+  ```
- 
---   It is also possible to create a custom policy around which insecure packages to allow and deny, by overriding the `allowInsecurePredicate` configuration option.
-+- It is also possible to create a custom policy around which insecure packages to allow and deny, by overriding the `allowInsecurePredicate` configuration option.
- 
--    The `allowInsecurePredicate` option is a function which accepts a package and returns a boolean, much like `allowUnfreePredicate`.
-+  The `allowInsecurePredicate` option is a function which accepts a package and returns a boolean, much like `allowUnfreePredicate`.
- 
--    The following configuration example allows any version of the `ovftool` package:
-+  The following configuration example allows any version of the `ovftool` package:
- 
--    ```nix
--    { allowInsecurePredicate = pkg: builtins.elem (lib.getName pkg) [ "ovftool" ]; }
--    ```
-+  ```nix
-+  { allowInsecurePredicate = pkg: builtins.elem (lib.getName pkg) [ "ovftool" ]; }
-+  ```
- 
--    Note that `permittedInsecurePackages` is only checked if `allowInsecurePredicate` is not specified.
-+  Note that `permittedInsecurePackages` is only checked if `allowInsecurePredicate` is not specified.
- 
- ## Packages with problems {#sec-problems}
- 
-diff --git a/doc/using/overlays.chapter.md b/doc/using/overlays.chapter.md
-index f1ca5de20cbe..b4e79ea54921 100644
---- a/doc/using/overlays.chapter.md
-+++ b/doc/using/overlays.chapter.md
-@@ -24,24 +24,24 @@ Further overlays can be added by calling the `pkgs.extend` or `pkgs.appendOverla
- 
- The list of overlays is determined as follows.
- 
--1.  First, if an [`overlays` argument](#sec-overlays-argument) to the Nixpkgs function itself is given, then that is used and no path lookup will be performed.
-+1. First, if an [`overlays` argument](#sec-overlays-argument) to the Nixpkgs function itself is given, then that is used and no path lookup will be performed.
- 
--2.  Otherwise, if the Nix path entry `<nixpkgs-overlays>` exists, we look for overlays at that path, as described below.
-+2. Otherwise, if the Nix path entry `<nixpkgs-overlays>` exists, we look for overlays at that path, as described below.
- 
--    See the [section on `NIX_PATH`](https://nixos.org/manual/nix/stable/command-ref/env-common.html#env-NIX_PATH) in the Nix manual for more details on how to set a value for `<nixpkgs-overlays>.`
-+   See the [section on `NIX_PATH`](https://nixos.org/manual/nix/stable/command-ref/env-common.html#env-NIX_PATH) in the Nix manual for more details on how to set a value for `<nixpkgs-overlays>.`
- 
--3.  If one of `~/.config/nixpkgs/overlays.nix` and `~/.config/nixpkgs/overlays/` exists, then we look for overlays at that path, as described below.
-+3. If one of `~/.config/nixpkgs/overlays.nix` and `~/.config/nixpkgs/overlays/` exists, then we look for overlays at that path, as described below.
-    It is an error if both exist.
- 
- If we are looking for overlays at a path, then there are two cases:
- 
---   If the path is a file, then the file is imported as a Nix expression and used as the list of overlays.
-+- If the path is a file, then the file is imported as a Nix expression and used as the list of overlays.
- 
---   If the path is a directory, then we take the content of the directory, order it lexicographically, and attempt to interpret each as an overlay by:
-+- If the path is a directory, then we take the content of the directory, order it lexicographically, and attempt to interpret each as an overlay by:
- 
--    -   Importing the file, if it is a `.nix` file.
-+  - Importing the file, if it is a `.nix` file.
- 
--    -   Importing a top-level `default.nix` file, if it is a directory.
-+  - Importing a top-level `default.nix` file, if it is a directory.
- 
- Because overlays that are set in NixOS configuration do not affect non-NixOS operations such as `nix-env`, the `overlays.nix` option provides a convenient way to use the same overlays for a NixOS system configuration and user configuration: the same file can be used as `overlays.nix` and imported as the value of `nixpkgs.overlays`.
- 
-@@ -86,30 +86,30 @@ Nixpkgs has what we call `alternatives`, which are configured through overlays.
- In Nixpkgs, we have multiple implementations of the BLAS/LAPACK numerical linear algebra interfaces.
- They are:
- 
---   [OpenBLAS](https://www.openblas.net/)
-+- [OpenBLAS](https://www.openblas.net/)
- 
--    The Nixpkgs attribute is `openblas` for ILP64 (integer width = 64 bits) and `openblasCompat` for LP64 (integer width = 32 bits).
--    `openblasCompat` is the default.
-+  The Nixpkgs attribute is `openblas` for ILP64 (integer width = 64 bits) and `openblasCompat` for LP64 (integer width = 32 bits).
-+  `openblasCompat` is the default.
- 
---   [LAPACK reference](https://www.netlib.org/lapack/) (also provides BLAS and CBLAS)
-+- [LAPACK reference](https://www.netlib.org/lapack/) (also provides BLAS and CBLAS)
- 
--    The Nixpkgs attribute is `lapack-reference`.
-+  The Nixpkgs attribute is `lapack-reference`.
- 
---   [Intel MKL](https://software.intel.com/en-us/mkl) (only works on the x86_64 architecture, unfree)
-+- [Intel MKL](https://software.intel.com/en-us/mkl) (only works on the x86_64 architecture, unfree)
- 
--    The Nixpkgs attribute is `mkl`.
-+  The Nixpkgs attribute is `mkl`.
- 
---   [BLIS](https://github.com/flame/blis)
-+- [BLIS](https://github.com/flame/blis)
- 
--    BLIS, available through the attribute `blis`, is a framework for linear algebra kernels.
--    In addition, it implements the BLAS interface.
-+  BLIS, available through the attribute `blis`, is a framework for linear algebra kernels.
-+  In addition, it implements the BLAS interface.
- 
---   [AMD BLIS/LIBFLAME](https://developer.amd.com/amd-aocl/blas-library/) (optimized for modern AMD x86_64 CPUs)
-+- [AMD BLIS/LIBFLAME](https://developer.amd.com/amd-aocl/blas-library/) (optimized for modern AMD x86_64 CPUs)
- 
--    The AMD fork of the BLIS library, with attribute `amd-blis`, extends BLIS with optimizations for modern AMD CPUs.
--    The changes are usually submitted to the upstream BLIS project after some time.
--    However, AMD BLIS typically provides some performance improvements on AMD Zen CPUs.
--    The complementary AMD LIBFLAME library, with attribute `amd-libflame`, provides a LAPACK implementation.
-+  The AMD fork of the BLIS library, with attribute `amd-blis`, extends BLIS with optimizations for modern AMD CPUs.
-+  The changes are usually submitted to the upstream BLIS project after some time.
-+  However, AMD BLIS typically provides some performance improvements on AMD Zen CPUs.
-+  The complementary AMD LIBFLAME library, with attribute `amd-libflame`, provides a LAPACK implementation.
- 
- Introduced in [PR #83888](https://github.com/NixOS/nixpkgs/pull/83888), we are able to override the `blas` and `lapack` packages to use different implementations, through the `blasProvider` and `lapackProvider` argument.
- This can be used to select a different provider.
-@@ -184,12 +184,12 @@ stdenv.mkDerivation {
- All programs that are built with [MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface) support use the generic attribute `mpi` as an input.
- At the moment Nixpkgs natively provides the following MPI implementations:
- 
---   [Open MPI](https://www.open-mpi.org/) (default), attribute name
--    `openmpi`
-+- [Open MPI](https://www.open-mpi.org/) (default), attribute name
-+  `openmpi`
- 
---   [MPICH](https://www.mpich.org/), attribute name `mpich`
-+- [MPICH](https://www.mpich.org/), attribute name `mpich`
- 
---   [MVAPICH](https://mvapich.cse.ohio-state.edu/), attribute name `mvapich`
-+- [MVAPICH](https://mvapich.cse.ohio-state.edu/), attribute name `mvapich`
- 
- To provide MPI enabled applications that use `MPICH`, instead of the default `Open MPI`, use the following overlay:
- 
-diff --git a/nixos/doc/manual/development/meta-attributes.section.md b/nixos/doc/manual/development/meta-attributes.section.md
-index 7043ccd937d0..8919af2a33e3 100644
---- a/nixos/doc/manual/development/meta-attributes.section.md
-+++ b/nixos/doc/manual/development/meta-attributes.section.md
-@@ -32,23 +32,23 @@ Each of the meta-attributes must be defined at most once per module file.
+@@ -445,13 +445,13 @@ This is why the bootstrapping stages leading up to the final stages are ignored
+ 
+ If one looks at the 3 platform triples, one can see that they overlap such that one could put them together into a chain like:
+ 
+-```
++```text
+ (native, native, native, foreign, foreign)
+ ```
+ 
+ If one imagines the saturating self references at the end being replaced with infinite stages, and then overlays those platform triples, one ends up with the infinite tuple:
+ 
+-```
++```text
+ (native..., native, native, native, foreign, foreign, foreign...)
+ ```
+ 
+diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+index 0558f2d51187..a9cc36ba6da2 100644
+--- a/doc/stdenv/meta.chapter.md
++++ b/doc/stdenv/meta.chapter.md
+@@ -392,7 +392,7 @@ It is used to identify software in National Vulnerabilities Database (NVD, https
+ 
+ Current version of CPE 2.3 consists of 13 parts:
+ 
+-```
++```text
+ cpe:2.3:a:<vendor>:<product>:<version>:<update>:<edition>:<language>:<sw_edition>:<target_sw>:<target_hw>:<other>
+ ```
+ 
+diff --git a/doc/stdenv/passthru.chapter.md b/doc/stdenv/passthru.chapter.md
+index 79dba57537e2..cd838c008cda 100644
+--- a/doc/stdenv/passthru.chapter.md
++++ b/doc/stdenv/passthru.chapter.md
+@@ -35,7 +35,7 @@ in
+ hello.baz.value1
+ ```
+ 
+-```
++```text
+ 4
+ ```
+ :::
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index a5ec8cef1783..3ecee294903f 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -394,7 +394,7 @@ This probably seems a bit obtuse, but so is the bash code that actually implemen
+ 
+ <!-- This is written as an ascii art table because the CSS was introducing so much space it was unreadable and doesn't support double lines -->
+ 
+-```
++```text
+   h |   t  || i=-1 |  i=0 |  i=1
+ ----|------||------|------|-----
+  -1 |  -1  ||   x  |  -1  |  -1
+@@ -407,7 +407,7 @@ This probably seems a bit obtuse, but so is the bash code that actually implemen
+ 
+ :::
+ 
+-```
++```text
+ let mapOffset(h, t, i) = i + (if i <= 0 then h else t - 1)
+ 
+ propagated-dep(h0, t0, A, B)
+@@ -420,7 +420,7 @@ propagated-dep(mapOffset(h0, t0, h1),
+                A, C)
+ ```
+ 
+-```
++```text
+ let mapOffset(h, t, i) = i + (if i <= 0 then h else t - 1)
+ 
+ dep(h0, t0, A, B)
+@@ -433,7 +433,7 @@ propagated-dep(mapOffset(h0, t0, h1),
+                A, C)
+ ```
+ 
+-```
++```text
+ propagated-dep(h, t, A, B)
+ ----------------------------- Propagated dependencies count as dependencies
+ dep(h, t, A, B)
+@@ -443,7 +443,7 @@ Some explanation of this monstrosity is in order.
+ In the common case of `nativeBuildInputs` or `buildInputs`, the target offset of a dependency is one greater than the host offset: `t = h + 1`.
+ That means that:
+ 
+-```
++```text
+ let f(h, t, i) = i + (if i <= 0 then h else t - 1)
+ let f(h, h + 1, i) = i + (if i <= 0 then h else (h + 1) - 1)
+ let f(h, h + 1, i) = i + (if i <= 0 then h else h)
+@@ -1624,7 +1624,7 @@ The [generic builder][generic-builder] populates `PATH` from inputs of the deriv
+ 
+ Multiple paths can be specified.
+ 
+-```
++```text
+ patchShebangs [--build | --host] PATH...
+ ```
+ 
+@@ -1843,7 +1843,7 @@ This may be a security hole if the format string came from untrusted input and c
+ 
+ This needs to be turned off or fixed for errors similar to:
+ 
+-```
++```text
+ /tmp/nix-build-zynaddsubfx-2.5.2.drv-0/zynaddsubfx-2.5.2/src/UI/guimain.cpp:571:28: error: format not a string literal and no format arguments [-Werror=format-security]
+          printf(help_message);
+                             ^
+@@ -1858,7 +1858,7 @@ In the best case this turns code injection vulnerabilities into denial of servic
+ 
+ This needs to be turned off or fixed for errors similar to:
+ 
+-```
++```text
+ bin/blib.a(bios_console.o): In function `bios_handle_cup':
+ /tmp/nix-build-ipxe-20141124-5cbdc41.drv-0/ipxe-5cbdc41/src/arch/i386/firmware/pcbios/bios_console.c:86: undefined reference to `__stack_chk_fail'
+ ```
+@@ -1876,7 +1876,7 @@ In this case, set `env.NIX_CFLAGS_COMPILE` to `-Wno-error=warning-type`.
+ 
+ This needs to be turned off or fixed for errors similar to:
+ 
+-```
++```text
+ malloc.c:404:15: error: return type is an incomplete type
+ malloc.c:410:19: error: storage size of 'ms' isn't known
+ 
+@@ -1911,7 +1911,7 @@ The compiler will is most cases complain that PIC is not supported for a specifi
+ 
+ This needs to be turned off or fixed for assembler errors similar to:
+ 
+-```
++```text
+ ccbLfRgg.s: Assembler messages:
+ ccbLfRgg.s:33: Error: missing or invalid displacement expression `private_key_len@GOTOFF'
+ ```
+@@ -1946,7 +1946,7 @@ This flag can break dynamic shared object loading.
+ For instance, the module systems of Xorg and PHP are incompatible with this flag.
+ Programs incompatible with this flag often fail at runtime due to missing symbols, like:
+ 
+-```
++```text
+ intel_drv.so: undefined symbol: vgaHWFreeHWRec
+ ```
+ 
+@@ -2023,7 +2023,7 @@ Use of this flag is controversial as it can prevent tools that detect uninitiali
+ 
+ This should be turned off or fixed for build errors such as:
+ 
+-```
++```text
+ sorry, unimplemented: __builtin_clear_padding not supported for variable length aggregates
+ ```
+ 
+diff --git a/doc/styleguide.md b/doc/styleguide.md
+index 2acb2d661857..63fadecb5db3 100644
+--- a/doc/styleguide.md
++++ b/doc/styleguide.md
+@@ -332,13 +332,13 @@ Put each sentence in its own line.
+ 
+ **Don't:**
+ 
+-```
++```markdown
+ Write short sentences. One per unit of thought.
+ ```
+ 
+ **Do:**
+ 
+-```
++```markdown
+ Write short sentences.
+ One per unit of thought.
+ ```
+diff --git a/lib/README.md b/lib/README.md
+index ff8d337382cf..694de19f2e7c 100644
+--- a/lib/README.md
++++ b/lib/README.md
+@@ -147,7 +147,7 @@ fileset/tests.sh
+ 
+ - Format the commit messages in the following way:
+ 
+-  ```
++  ```text
+   lib.(section): (init | add additional argument | refactor | etc)
+ 
+   (Motivation for change. Additional information.)
+diff --git a/lib/fileset/README.md b/lib/fileset/README.md
+index 2171e86ce1a8..fe2425eda2ac 100644
+--- a/lib/fileset/README.md
++++ b/lib/fileset/README.md
+@@ -24,7 +24,7 @@ Non-goals are:
+ 
+ Tests are declared in [`tests.sh`](./tests.sh) and can be run using
+ 
+-```
++```bash
+ ./tests.sh
+ ```
+ 
+@@ -32,7 +32,7 @@ Tests are declared in [`tests.sh`](./tests.sh) and can be run using
+ 
+ A simple benchmark against the HEAD commit can be run using
+ 
+-```
++```bash
+ ./benchmark.sh HEAD
+ ```
+ 
+diff --git a/maintainers/scripts/README.md b/maintainers/scripts/README.md
+index a9d02e2b95e5..25ca6b72d9ec 100644
+--- a/maintainers/scripts/README.md
++++ b/maintainers/scripts/README.md
+@@ -13,8 +13,8 @@ What follows is a (very incomplete) overview of available scripts.
+ 
+ This allows looking up a maintainer's attrset (including GitHub and Matrix handles, email address etc.) based on any of their handles, more correctly and robustly than text search through `maintainer-list.nix`.
+ 
+-```
+-❯ ./get-maintainer.sh nicoo
++```shellsession
++$ ./get-maintainer.sh nicoo
+ {
+   "email": "nicoo@debian.org",
+   "github": "nicoonoclaste",
+diff --git a/maintainers/scripts/auto-rebase/README.md b/maintainers/scripts/auto-rebase/README.md
+index 0d4a9817a474..4c36e093d88b 100644
+--- a/maintainers/scripts/auto-rebase/README.md
++++ b/maintainers/scripts/auto-rebase/README.md
+@@ -9,7 +9,7 @@ This is convenient for resolving merge conflicts for pull requests after e.g. tr
+ 
+ To run the tests in the [test directory](./test):
+ 
+-```
++```shellsession
+ $ cd test
+ $ nix-shell
+ nix-shell> ./run.sh
+diff --git a/maintainers/scripts/bootstrap-files/README.md b/maintainers/scripts/bootstrap-files/README.md
+index 546c9284d0fe..456dac8a98e7 100644
+--- a/maintainers/scripts/bootstrap-files/README.md
++++ b/maintainers/scripts/bootstrap-files/README.md
+@@ -22,25 +22,25 @@ Infra team members with S3 access can upload as follows:
+ 
+ 1. Clone or navigate to the [nixos-infra](https://github.com/NixOS/nixos-infra) repository and enter the `terraform` directory:
+ 
+-   ```
++   ```shellsession
+    $ cd nixos-infra/terraform
+    ```
+ 
+ 2. Authenticate with AWS SSO:
+ 
+-   ```
++   ```shellsession
+    $ aws sso login
+    ```
+ 
+ 3. Realize the build output locally (fetch from hydra cache):
+ 
+-   ```
++   ```shellsession
+    $ nix-store --realize /nix/store/<hash>-stdenv-bootstrap-tools
+    ```
+ 
+ 4. Upload to S3 with public-read ACL:
+ 
+-   ```
++   ```shellsession
+    $ aws s3 cp --recursive --acl public-read \
+        /nix/store/<hash>-stdenv-bootstrap-tools/on-server/ \
+        s3://nixpkgs-tarballs/stdenv/<target>/<nixpkgs-revision>/
+@@ -48,7 +48,7 @@ Infra team members with S3 access can upload as follows:
+ 
+ 5. Verify the upload by downloading and checking hashes:
+ 
+-   ```
++   ```shellsession
+    $ aws s3 cp --recursive s3://nixpkgs-tarballs/stdenv/<target>/<nixpkgs-revision>/ ./
+    $ sha256sum bootstrap-tools.tar.xz busybox
+    $ sha256sum /nix/store/<hash>-stdenv-bootstrap-tools/on-server/*
+@@ -64,13 +64,13 @@ To get the tarballs updated let's use an example `i686-unknown-linux-gnu` target
+ 
+ 1. Create a local update:
+ 
+-   ```
++   ```shellsession
+    $ maintainers/scripts/bootstrap-files/refresh-tarballs.bash --commit --targets=i686-unknown-linux-gnu
+    ```
+ 
+ 2. Test the update locally. I'll build local `hello` derivation with the result:
+ 
+-   ```
++   ```shellsession
+    $ nix-build -A hello --argstr system i686-linux
+    ```
+ 
+diff --git a/nixos/README.md b/nixos/README.md
+index e342d8aacebb..8e8b47f5fc62 100644
+--- a/nixos/README.md
++++ b/nixos/README.md
+@@ -14,7 +14,7 @@ And do `sudo nixos-rebuild test -I nixpkgs=<path to your local nixpkgs folder> -
+ 
+ - Format the commit messages in the following way:
+ 
+-  ```
++  ```text
+   nixos/(module): (init module | add setting | refactor | etc)
+ 
+   (Motivation for change. Link to release notes. Additional information.)
+diff --git a/nixos/doc/manual/configuration/subversion.chapter.md b/nixos/doc/manual/configuration/subversion.chapter.md
+index a63c621098c9..0c8d5a4c1349 100644
+--- a/nixos/doc/manual/configuration/subversion.chapter.md
++++ b/nixos/doc/manual/configuration/subversion.chapter.md
+@@ -87,7 +87,7 @@ $ htpasswd -s PASSWORD_FILE USER_NAME
+ 
+ The file describing access permissions `ACCESS_FILE` will look something like the following:
+ 
+-```
++```text
+ [/]
+ * = r
+ 
+diff --git a/nixos/doc/manual/configuration/wireless.section.md b/nixos/doc/manual/configuration/wireless.section.md
+index 0a78761c49c1..06ba135727f2 100644
+--- a/nixos/doc/manual/configuration/wireless.section.md
++++ b/nixos/doc/manual/configuration/wireless.section.md
+@@ -75,7 +75,7 @@ network={
+ Other wpa_supplicant configuration can be set using the {option}`extraConfig` option, either globally or per-network.
+ For example:
+ 
+-```
++```nix
+ {
+   networking.wireless.extraConfig = ''
+     # Enable MAC address randomization by default
+@@ -118,7 +118,7 @@ For example:
+ 
+ where `/run/secrets/wireless.conf` contains
+ 
+-```
++```ini
+ psk_home=mypassword
+ pass_work=myworkpassword
+ ```
+@@ -174,7 +174,7 @@ if [](#opt-networking.wireless.interfaces) has been set.
+ 
+ Networks with more sophisticated authentication protocols can be configured using the free-form `auth` option, for example:
+ 
+-```
++```nix
+ {
+   networking.wireless.networks = {
+     eduroam.auth = ''
+diff --git a/nixos/doc/manual/configuration/x-windows.chapter.md b/nixos/doc/manual/configuration/x-windows.chapter.md
+index b5c91dd88935..e254c04181d4 100644
+--- a/nixos/doc/manual/configuration/x-windows.chapter.md
++++ b/nixos/doc/manual/configuration/x-windows.chapter.md
+@@ -243,7 +243,7 @@ As a first example, we are going to create a layout based on the basic US layout
+ 
+ Create a file called `us-greek` with the following content (under a directory called `symbols`; it's an XKB peculiarity that will help with testing):
+ 
+-```
++```text
+ xkb_symbols "us-greek"
+ {
+   include "us(basic)"            // includes the base US keys
+@@ -295,7 +295,7 @@ A layout can have several other components besides `xkb_symbols`, for example we
+ 
+ Use the *xev* utility from `pkgs.xev` to find the codes of the keys of interest, then create a `media-key` file to hold the keycodes definitions
+ 
+-```
++```text
+ xkb_keycodes "media"
+ {
+  <volUp>   = 123;
+@@ -305,7 +305,7 @@ xkb_keycodes "media"
+ 
+ Now use the newly define keycodes in `media-sym`:
+ 
+-```
++```text
+ xkb_symbols "media"
+ {
+  key.type = "ONE_LEVEL";
+diff --git a/nixos/doc/manual/contributing-to-this-manual.chapter.md b/nixos/doc/manual/contributing-to-this-manual.chapter.md
+index f1a0ec087c30..eec152e7e3c4 100644
+--- a/nixos/doc/manual/contributing-to-this-manual.chapter.md
++++ b/nixos/doc/manual/contributing-to-this-manual.chapter.md
+@@ -30,7 +30,7 @@ To load the development utilities automatically when entering that directory, [s
+ 
+ Make sure that your local files aren't added to Git history by adding the following lines to `.git/info/exclude` at the root of the Nixpkgs repository:
+ 
+-```
++```text
+ /**/.envrc
+ /**/.direnv
+ ```
+@@ -101,7 +101,7 @@ In any manpage, commands, flags and arguments to the *current* executable should
+ 
+ When an argument is used in an example it should be marked up with `Ar` again to differentiate it from a constant. For example, a command with a `--host name` option that calls ssh to retrieve the host's local time would signify this thusly:
+ 
+-```
++```man
+ This will run
+ .Ic ssh Ar name Ic time
+ to retrieve the remote time.
+@@ -122,7 +122,7 @@ In free text names and complete invocations of other commands (e.g. `ssh` or `ta
+ 
+ Larger code blocks or those that cannot be shown inline should use indented literal display block markup for their contents, i.e.
+ 
+-```
++```man
+ .Bd -literal -offset indent
+ ...
+ .Ed
+@@ -130,7 +130,7 @@ Larger code blocks or those that cannot be shown inline should use indented lite
+ 
+ Contents of code blocks may be marked up further, e.g. if they refer to arguments that will be substituted into them:
+ 
+-```
++```man
+ .Bd -literal -offset indent
+ {
+   config.networking.hostname = "\c
+diff --git a/nixos/doc/manual/development/option-def.section.md b/nixos/doc/manual/development/option-def.section.md
+index 020fdacefbad..f70ff989db5d 100644
+--- a/nixos/doc/manual/development/option-def.section.md
++++ b/nixos/doc/manual/development/option-def.section.md
+@@ -187,7 +187,7 @@ The following shows an example configuration that yields an error with the custo
+ 
+ evaluating the module yields the following error:
+ 
+-```
++```text
+ error: Cannot merge definitions of `foo'. Definition values:
+ - In `file.nix': 13
+ - In `custom place': 42
+diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+index b51d4c9272c1..234a29ed6479 100644
+--- a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
++++ b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+@@ -13,7 +13,7 @@ $ ./result/bin/nixos-test-driver
+ ::: {.note}
+ Tests using `systemd-nspawn` container machines require root privileges to run interactively, since the driver calls `systemd-nspawn` directly to start the containers:
+ 
+-```
++```shellsession
+ $ sudo ./result/bin/nixos-test-driver
+ [...]
+ >>>
+@@ -80,13 +80,13 @@ This configures root login with an empty password.
+ On the host-side a UNIX domain-socket is used with [vhost-device-vsock](https://github.com/rust-vmm/vhost-device/blob/main/vhost-device-vsock/README.md).
+ That way, it's not necessary to assign system-wide unique vsock numbers.
+ 
+-```
++```shellsession
+ $ ssh vsock-mux//tmp/path/to/host -o User=root
+ ```
+ 
+ The socket paths are printed when starting the test driver:
+ 
+-```
++```text
+ Note: this requires systemd-ssh-proxy(1) to be enabled (default on NixOS 25.05 and newer).
+     machine:  ssh -o User=root vsock-mux//tmp/tmpg1rp9nti/machine_host.socket
+ ```
+@@ -95,7 +95,7 @@ On non-NixOS systems you'll probably need to enable the SSH config from {manpage
+ 
+ During a test-run, it's possible to print the SSH commands again by running
+ 
+-```
++```text
+ In [2]: dump_machine_ssh()
+ SSH backdoor enabled, the machines can be accessed like this:
+ Note: this requires systemd-ssh-proxy(1) to be enabled (default on NixOS 25.05 and newer).
+diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
+index ce8104866544..34487e8682bf 100644
+--- a/nixos/doc/manual/development/writing-nixos-tests.section.md
++++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
+@@ -454,20 +454,20 @@ Suppose you have the following test module:
+ 
+ The test will fail with an output like this:
+ 
+-```
++```text
+ vm-test-run-foo> !!! Breakpoint reached, run 'sudo /nix/store/eeeee-attach/bin/attach <PID>'
+ ```
+ 
+ You can then enter the sandbox shell:
+ 
+-```
++```text
+ $ sudo /nix/store/eeeee-attach/bin/attach <PID>
+ bash#
+ ```
+ 
+ There, you can attach to a [`pdb`](https://docs.python.org/3/library/pdb.html) session to step through the Python test script:
+ 
+-```
++```text
+ bash# socat readline tcp:127.0.0.1:4444
+ pdb$
+ ```
+@@ -487,7 +487,7 @@ This feature is mostly intended to debug flaky test failures that aren't reprodu
+ If you set the [`sshBackdoor.enable`](#test-opt-sshBackdoor.enable) option, QEMU virtual machines will open an SSH backdoor based on AF_VSOCK (see [](#sec-nixos-test-ssh-access)).
+ Once you are in the sandbox shell, you can access the VMs (for example, `machine`) with SSH over vsock:
+ 
+-```
++```text
+ bash# ssh -F ./ssh_config -o User=root vsock-mux//tmp/.../machine_host.socket
+ ```
+ 
+@@ -501,7 +501,7 @@ Once the container starts, it will print instructions on how to log into the con
+ If the test fails, attach to the sandbox as described above, and then use the provided SSH command to log into the container.
+ For example:
+ 
+-```
++```text
+ $ sudo /nix/store/eeeee-attach <PID>
+ bash# ssh -o User=root -o ProxyCommand="socat - UNIX-CLIENT:/run/systemd/nspawn/unix-export/machine/ssh" bash
+ [root@machine:~]# hostname
+diff --git a/nixos/maintainers/scripts/azure-new/README.md b/nixos/maintainers/scripts/azure-new/README.md
+index 255cac6a302e..c4d02db5c05a 100644
+--- a/nixos/maintainers/scripts/azure-new/README.md
++++ b/nixos/maintainers/scripts/azure-new/README.md
+@@ -26,7 +26,7 @@ $ ./upload-image.sh ./examples/basic/image.nix
+ 
+ Take the output, boot an Azure VM:
+ 
+-```
++```text
+ img="/subscriptions/.../..." # use output from last command
+ ./boot-vm.sh "${img}"
+ ...
+diff --git a/nixos/modules/security/tpm2.md b/nixos/modules/security/tpm2.md
+index e4975c9aef72..08f19362ca4e 100644
+--- a/nixos/modules/security/tpm2.md
++++ b/nixos/modules/security/tpm2.md
+@@ -82,25 +82,29 @@ They include:
+ 
+ A typical configuration is:
+ 
+-```
+-security.tpm2 = {
++```nix
++{
++  security.tpm2 = {
+     enable = true;
+     pkcs11.enable = true;
+ 
+     tctiEnvironment.enable = true;
++  };
  }
  ```
  
---   `maintainers` contains a list of the module maintainers.
-+- `maintainers` contains a list of the module maintainers.
+ Or to use the `tpm2-abrmd` resource manager:
  
---   `doc` points to a valid [Nixpkgs-flavored CommonMark](https://nixos.org/manual/nixpkgs/unstable/#sec-contributing-markup) file containing the module documentation.
--    Its contents is automatically added to [](#ch-services).
--    Changes to a module documentation have to be checked to not break building the NixOS manual:
-+- `doc` points to a valid [Nixpkgs-flavored CommonMark](https://nixos.org/manual/nixpkgs/unstable/#sec-contributing-markup) file containing the module documentation.
-+  Its contents is automatically added to [](#ch-services).
-+  Changes to a module documentation have to be checked to not break building the NixOS manual:
+-```
+-security.tpm2 = {
++```nix
++{
++  security.tpm2 = {
+     enable = true;
+     abrmd.enable = true;
+     pkcs11.enable = true;
  
--    ```bash
--    nix-build nixos/release.nix -A manual.x86_64-linux
+     tctiEnvironment.enable = true;
+     tctiEnvironment.interface = "tabrmd";
++  };
+ }
+ ```
+ 
+@@ -120,10 +124,12 @@ A reasonable FAPI config file is shipped by default and available in `/etc/tpm2-
+ The `tss2` command line utility in `tpm2-tools` will use this file by default.
+ If you wish to customize it, you can do so like this:
+ 
+-```
+-security.tpm2.fapi = {
++```nix
++{
++  security.tpm2.fapi = {
+     profileName = "P_RSA2048SHA256";
+-};
++  };
++}
+ ```
+ 
+ This example changes the cryptographic profile from the default P_ECCP256SHA256 to P_RSA2048SHA256.
+diff --git a/nixos/modules/services/backup/borgbackup.md b/nixos/modules/services/backup/borgbackup.md
+index 7dba25a263c1..8d230b31d266 100644
+--- a/nixos/modules/services/backup/borgbackup.md
++++ b/nixos/modules/services/backup/borgbackup.md
+@@ -102,7 +102,7 @@ We assume that you have stored a secret passphrasse in the file {file}`/run/keys
+ 
+ The following few commands (run as root) let you test your backup.
+ 
+-```
++```shellsession
+ > nixos-rebuild switch
+ ...restarting the following units: polkit.service
+ > systemctl restart borgbackup-job-backupToLocalServer
+diff --git a/nixos/modules/services/databases/foundationdb.md b/nixos/modules/services/databases/foundationdb.md
+index 207b53b4c269..6a3bd822e094 100644
+--- a/nixos/modules/services/databases/foundationdb.md
++++ b/nixos/modules/services/databases/foundationdb.md
+@@ -178,7 +178,7 @@ After you have a key and certificate file in place, it is not enough to simply s
+ This is as simple as adding the suffix {command}`:tls` to your cluster coordinator configuration, after the port number.
+ For example, assuming you have a coordinator on localhost with the default configuration, simply specifying:
+ 
+-```
++```text
+ XXXXXX:XXXXXX@127.0.0.1:4500:tls
+ ```
+ 
+diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
+index 828a2338eb20..d988347b2590 100644
+--- a/nixos/modules/services/databases/postgresql.md
++++ b/nixos/modules/services/databases/postgresql.md
+@@ -165,7 +165,7 @@ Major PostgreSQL upgrades require a downtime and a few imperative steps to be ca
+ This is the case because each major version has some internal changes in the databases' state.
+ Because of that, NixOS places the state into {file}`/var/lib/postgresql/$psqlSchema` where `$psqlSchema` can be obtained like this:
+ 
+-```
++```shellsession
+ $ nix-instantiate --eval -A postgresql_15.psqlSchema
+ "15"
+ ```
+diff --git a/nixos/modules/services/desktop-managers/gnome.md b/nixos/modules/services/desktop-managers/gnome.md
+index 1db99c635fa6..15fc37080495 100644
+--- a/nixos/modules/services/desktop-managers/gnome.md
++++ b/nixos/modules/services/desktop-managers/gnome.md
+@@ -100,7 +100,7 @@ Icon themes and GTK themes don't require any special option to install in NixOS.
+ You can add them to [](#opt-environment.systemPackages) and switch to them with GNOME Tweaks.
+ If you'd like to do this manually in dconf, change the values of the following keys:
+ 
+-```
++```text
+ /org/gnome/desktop/interface/gtk-theme
+ /org/gnome/desktop/interface/icon-theme
+ ```
+diff --git a/nixos/modules/services/editors/emacs.md b/nixos/modules/services/editors/emacs.md
+index 44b3cd68918a..3ffde5c86b1a 100644
+--- a/nixos/modules/services/editors/emacs.md
++++ b/nixos/modules/services/editors/emacs.md
+@@ -150,7 +150,7 @@ The list of available packages in the various ELPA repositories can be seen with
+ 
+ ### Querying Emacs packages
+ 
+-```
++```bash
+ nix-env -f "<nixpkgs>" -qaP -A emacs.pkgs.elpaPackages
+ nix-env -f "<nixpkgs>" -qaP -A emacs.pkgs.melpaPackages
+ nix-env -f "<nixpkgs>" -qaP -A emacs.pkgs.melpaStablePackages
+@@ -270,7 +270,7 @@ Ensure that the Emacs server is enabled, either by customizing the {var}`server-
+ 
+ To connect to the Emacs daemon, run one of the following:
+ 
+-```
++```bash
+ emacsclient FILENAME
+ emacsclient --create-frame  # opens a new frame (window)
+ emacsclient --create-frame --tty  # opens a new frame on the current terminal
+@@ -287,7 +287,7 @@ To make sure {var}`EDITOR` refers to the Emacs wrapper script, remove any existi
+ 
+ If you have formed certain bad habits when editing files, these can be corrected with a shell alias to the wrapper script:
+ 
+-```
++```bash
+ alias vi=$EDITOR
+ ```
+ 
+@@ -305,7 +305,7 @@ In the case where Emacs daemon is not wanted for all users, it is possible to in
+ 
+ To enable the {command}`systemd` user service for just the currently logged in user, run:
+ 
+-```
++```bash
+ systemctl --user enable emacs
+ ```
+ 
+diff --git a/nixos/modules/services/matrix/mautrix-discord.md b/nixos/modules/services/matrix/mautrix-discord.md
+index 66fc54caea8b..3314196d9ba4 100644
+--- a/nixos/modules/services/matrix/mautrix-discord.md
++++ b/nixos/modules/services/matrix/mautrix-discord.md
+@@ -138,7 +138,7 @@ See the [bridge encryption documentation](https://docs.mau.fi/bridges/general/en
+ 
+ where  `/run/secrets/mautrix-discord-env` contains
+ 
+-```
++```env
+ SHARED_SECRET=aProtectedSecret
+ ```
+ 
+diff --git a/nixos/modules/services/matrix/synapse.md b/nixos/modules/services/matrix/synapse.md
+index d99d639d300c..6300143d4cf0 100644
+--- a/nixos/modules/services/matrix/synapse.md
++++ b/nixos/modules/services/matrix/synapse.md
+@@ -158,7 +158,7 @@ Instead it's recommended to deploy the secret in an additional file like this:
+ 
+   - Create a file with the following contents:
+ 
 -    ```
++    ```yaml
+     registration_shared_secret: your-very-secret-secret
+     ```
+ 
+diff --git a/nixos/modules/services/misc/weechat.md b/nixos/modules/services/misc/weechat.md
+index 1cc73a206399..78bc5687c6ab 100644
+--- a/nixos/modules/services/misc/weechat.md
++++ b/nixos/modules/services/misc/weechat.md
+@@ -34,7 +34,7 @@ To explicitly allow your another user to attach to this session, the `screenrc`
+ 
+ Now, the session can be re-attached like this:
+ 
+-```
++```bash
+ screen -x weechat/weechat-screen
+ ```
+ 
+diff --git a/nixos/modules/services/networking/dsnet.md b/nixos/modules/services/networking/dsnet.md
+index 172b1518f559..b93968e10048 100644
+--- a/nixos/modules/services/networking/dsnet.md
++++ b/nixos/modules/services/networking/dsnet.md
+@@ -11,19 +11,21 @@ This happens automatically when required.
+ 
+ This way it is possible to decide what to let dnset manage and what parts you want to keep declaratively.
+ 
+-```
+-services.dsnet = {
+-  enable = true;
+-  settings = {
+-    ExternalHostname = "vpn.example.com";
+-    Network = "10.171.90.0/24";
+-    Network6 = "";
+-    IP = "10.171.90.1";
+-    IP6 = "";
+-    DNS = "10.171.90.1";
+-    Networks = [ "0.0.0.0/0" ];
++```nix
++{
++  services.dsnet = {
++    enable = true;
++    settings = {
++      ExternalHostname = "vpn.example.com";
++      Network = "10.171.90.0/24";
++      Network6 = "";
++      IP = "10.171.90.1";
++      IP6 = "";
++      DNS = "10.171.90.1";
++      Networks = [ "0.0.0.0/0" ];
++    };
+   };
+-
++}
+ ```
+ 
+ See <https://github.com/naggie/dsnet> for more information.
+diff --git a/nixos/modules/services/networking/onedrive.md b/nixos/modules/services/networking/onedrive.md
+index 2fecc30db141..8096feeb9f17 100644
+--- a/nixos/modules/services/networking/onedrive.md
++++ b/nixos/modules/services/networking/onedrive.md
+@@ -14,7 +14,7 @@ Follow the steps in documentation of the onedrive client to setup your accounts.
+ To use the service with multiple accounts, create a file named `onedrive-launcher` in `~/.config` and add the filename of the config directory, relative to `~/.config`.
+ For example, if you have two OneDrive accounts with configs in `~/.config/onedrive_bob_work` and `~/.config/onedrive_bob_personal`, add the following lines:
+ 
+-```
++```text
+ onedrive_bob_work
+ # Not in use:
+ # onedrive_bob_office365
+diff --git a/nixos/modules/services/networking/pleroma.md b/nixos/modules/services/networking/pleroma.md
+index 02eca680c5ea..9b47b9ca8ccb 100644
+--- a/nixos/modules/services/networking/pleroma.md
++++ b/nixos/modules/services/networking/pleroma.md
+@@ -94,7 +94,7 @@ Secrets must be moved into a file pointed by [](#opt-services.pleroma.secretConf
+ This file can be created copying the previously generated `config.exs` file and then removing all the settings, except the secrets.
+ This is an example
+ 
+-```
++```elixir
+ # Pleroma instance passwords
+ 
+ import Config
+diff --git a/nixos/modules/services/web-apps/davis.md b/nixos/modules/services/web-apps/davis.md
+index b679ab6a495d..eaf166a0b457 100644
+--- a/nixos/modules/services/web-apps/davis.md
++++ b/nixos/modules/services/web-apps/davis.md
+@@ -13,7 +13,7 @@ $ cat /dev/urandom | tr -dc a-zA-Z0-9 | fold -w 48 | head -n 1
+ 
+ After that, `davis` can be deployed like this:
+ 
+-```
++```nix
+ {
+   services.davis = {
+     enable = true;
+diff --git a/nixos/modules/services/web-apps/ente.md b/nixos/modules/services/web-apps/ente.md
+index 9306d4802b55..73dbaca2d97d 100644
+--- a/nixos/modules/services/web-apps/ente.md
++++ b/nixos/modules/services/web-apps/ente.md
+@@ -94,8 +94,8 @@ Beware that the first created account will be considered to be the admin account
+ 
+ If you have configured smtp, you will get a mail with a verification code, otherwise you can find the code in the server logs.
+ 
+-```
+-journalctl -eu ente
++```shellsession
++$ journalctl -eu ente
+ [...]
+ ente # [  157.145165] ente[982]: INFO[0141]email.go:130 sendViaTransmail Skipping sending email to a@a.a: Verification code: 134033
+ ```
+diff --git a/nixos/modules/services/web-apps/matomo.md b/nixos/modules/services/web-apps/matomo.md
+index 9db2304a6241..00b116fe6fd1 100644
+--- a/nixos/modules/services/web-apps/matomo.md
++++ b/nixos/modules/services/web-apps/matomo.md
+@@ -10,7 +10,7 @@ An automatic setup is not supported by Matomo, so you need to configure Matomo i
+ You also need to configure a MariaDB or MySQL database and -user for Matomo yourself, and enter those credentials in your browser.
+ You can use passwordless database authentication via the UNIX_SOCKET authentication plugin with the following SQL commands:
+ 
+-```
++```mariadb
+ # For MariaDB
+ INSTALL PLUGIN unix_socket SONAME 'auth_socket';
+ CREATE DATABASE matomo;
+diff --git a/nixos/modules/services/web-apps/nextcloud.md b/nixos/modules/services/web-apps/nextcloud.md
+index 564a0f211bed..2c4d90497680 100644
+--- a/nixos/modules/services/web-apps/nextcloud.md
++++ b/nixos/modules/services/web-apps/nextcloud.md
+@@ -154,7 +154,7 @@ Please make sure to read the release notes when upgrading.
+ 
+     Symptoms are errors like this after a deployment that disappear after a few minutes:
+ 
+-    ```
++    ```text
+     Warning: file_get_contents(/run/secrets/nextcloud_db_password): Failed to open stream: No such file or directory in /nix/store/lqw657xbh6h67ccv9cgv104qhcs1i2vw-nextcloud-config.php on line 11
+ 
+     Warning: http_response_code(): Cannot set response code - headers already sent (output started at /nix/store/lqw657xbh6h67ccv9cgv104qhcs1i2vw-nextcloud-config.php:11) in /nix/store/ikxpaq7kjdhpr4w7cgl1n28kc2gvlhg6-nextcloud-29.0.7/lib/base.php on line 639
+diff --git a/nixos/modules/services/web-apps/pict-rs.md b/nixos/modules/services/web-apps/pict-rs.md
+index c72fe42df9cd..b9cf69726c27 100644
+--- a/nixos/modules/services/web-apps/pict-rs.md
++++ b/nixos/modules/services/web-apps/pict-rs.md
+@@ -78,7 +78,7 @@ pict-rs offers the following endpoints:
+ 
+     An example of usage could be
+ 
+-    ```
++    ```text
+     GET /image/process.jpg?src=asdf.png&thumbnail=256&blur=3.0
+     ```
+ 
+diff --git a/nixos/modules/services/web-apps/youtrack.md b/nixos/modules/services/web-apps/youtrack.md
+index f2347caeefcb..91ea0266b29e 100644
+--- a/nixos/modules/services/web-apps/youtrack.md
++++ b/nixos/modules/services/web-apps/youtrack.md
+@@ -9,7 +9,7 @@ You need a token to access it.
+ You can find this token in the log of the `youtrack` service.
+ The log line looks like
+ 
+-```
++```text
+ * JetBrains YouTrack 2023.3 Configuration Wizard will be available on [http://127.0.0.1:8090/?wizard_token=somelongtoken] after start
+ ```
+ 
+diff --git a/nixos/modules/system/boot/clevis.md b/nixos/modules/system/boot/clevis.md
+index 50d5ba5a658e..e111f771152f 100644
+--- a/nixos/modules/system/boot/clevis.md
++++ b/nixos/modules/system/boot/clevis.md
+@@ -13,7 +13,7 @@ JWE files have to be created through the clevis command line.
+ 
+ Secrets are pinned against the presence of a TPM2 device, for example:
+ 
+-```
++```bash
+ echo -n hi | clevis encrypt tpm2 '{}' > hi.jwe
+ ```
+ 
+@@ -21,7 +21,7 @@ echo -n hi | clevis encrypt tpm2 '{}' > hi.jwe
+ 
+ Secrets are pinned against the presence of a Tang server, for example:
+ 
+-```
++```bash
+ echo -n hi | clevis encrypt tang '{"url": "http://tang.local"}' > hi.jwe
+ ```
+ 
+@@ -30,7 +30,7 @@ echo -n hi | clevis encrypt tang '{"url": "http://tang.local"}' > hi.jwe
+ Using Shamir's Secret Sharing ([sss](https://en.wikipedia.org/wiki/Shamir%27s_secret_sharing)), secrets are pinned using a combination of the two preceding policies.
+ For example:
+ 
+-```
++```bash
+ echo -n hi | clevis encrypt sss \
+ '{"t": 2, "pins": {"tpm2": {"pcr_ids": "0"}, "tang": {"url": "http://tang.local"}}}' \
+ > hi.jwe
+diff --git a/pkgs/README.md b/pkgs/README.md
+index 8a84397adefb..7f69ea09ce3a 100644
+--- a/pkgs/README.md
++++ b/pkgs/README.md
+@@ -179,7 +179,7 @@ To add a package to Nixpkgs:
+ 
+ - Format the commit messages in the following way:
+ 
+-  ```
++  ```text
+   (pkg-name): (from -> to | init at version | refactor | etc)
+ 
+   (Motivation for change. Link to release notes. Additional information.)
+@@ -730,7 +730,7 @@ We use jbidwatcher as an example for a discontinued project here.
+ 
+     Example commit message:
+ 
+-    ```
++    ```text
+     jbidwatcher: remove
+ 
+     project was discontinued in march 2021. the program does not work anymore because ebay changed the login.
+diff --git a/pkgs/applications/networking/cluster/k3s/docs/CLUSTER_UPKEEP.md b/pkgs/applications/networking/cluster/k3s/docs/CLUSTER_UPKEEP.md
+index 6b5d717de25e..e3587b4c1381 100644
+--- a/pkgs/applications/networking/cluster/k3s/docs/CLUSTER_UPKEEP.md
++++ b/pkgs/applications/networking/cluster/k3s/docs/CLUSTER_UPKEEP.md
+@@ -27,8 +27,10 @@ Disable K3s instances on **all** hosts:
+ 
+ In NixOS configuration, set:
+ 
+-```
+- services.k3s.enable = false;
++```nix
++{
++  services.k3s.enable = false;
++}
+ ```
+ 
+ Rebuild the NixOS configuration.
+@@ -39,14 +41,14 @@ To delete K3s files:
+ 
+ Dismount kubelet:
+ 
+-```
++```bash
+  KUBELET_PATH=$(mount | grep kubelet | cut -d' ' -f3);
+  ${KUBELET_PATH:+umount $KUBELET_PATH}
+ ```
+ 
+ Delete k3s data:
+ 
+-```
++```bash
+  rm -rf /etc/rancher/{k3s,node};
+  rm -rf /var/lib/{rancher/k3s,kubelet,longhorn,etcd,cni}
+ ```
+@@ -57,15 +59,17 @@ Ensure **all** K3s instances are stopped, because a single instance can re-seed
+ 
+ Disable etcd database in NixOS configuration:
+ 
+-```
+- services.etcd.enable = false;
++```nix
++{
++  services.etcd.enable = false;
++}
+ ```
+ 
+ Rebuild NixOS.
+ 
+ Delete etcd files:
+ 
+-```
++```bash
+  rm -rf /var/lib/etcd/
+ ```
+ 
+@@ -73,7 +77,7 @@ Reboot the hosts.
+ 
+ In NixOS configuration:
+ 
+-```
++```text
+  Re-enable Etcd first. Rebuild NixOS. Verify service health. (systemctl status etcd)
+  Re-enable K3s second. Rebuild NixOS. Verify service health. (systemctl status k3s)
+ ```
+@@ -89,10 +93,14 @@ If the k3s.service/k3s server does not start and gives you the error FATA[0000]
+ 
+ To fix the problem, you can add these things to your configuration.nix.
+ 
+-```
++```nix
++{
+   boot.kernelParams = [
+-    "cgroup_enable=cpuset" "cgroup_memory=1" "cgroup_enable=memory"
++    "cgroup_enable=cpuset"
++    "cgroup_memory=1"
++    "cgroup_enable=memory"
+   ];
++}
+ ```
+ 
+ ### FailedKillPod: failed to get network "cbr0" cached result
+diff --git a/pkgs/applications/networking/cluster/k3s/docs/USAGE.md b/pkgs/applications/networking/cluster/k3s/docs/USAGE.md
+index 77c805f5e292..53a0f03c3bf7 100644
+--- a/pkgs/applications/networking/cluster/k3s/docs/USAGE.md
++++ b/pkgs/applications/networking/cluster/k3s/docs/USAGE.md
+@@ -2,7 +2,7 @@
+ 
+ ## Single Node
+ 
+-```
++```nix
+ {
+   networking.firewall.allowedTCPPorts = [
+     6443 # k3s: required so that pods can reach the API server (running on port 6443 by default)
+@@ -29,7 +29,7 @@ It is simple to create a cluster of multiple nodes in a highly available setup (
+ 
+ The first node is configured like this:
+ 
+-```
++```nix
+ {
+   services.k3s = {
+     enable = true;
+@@ -42,7 +42,7 @@ The first node is configured like this:
+ 
+ Any other subsequent nodes can be added with a slightly different config:
+ 
+-```
++```nix
+ {
+   services.k3s = {
+     enable = true;
+diff --git a/pkgs/applications/networking/cluster/k3s/docs/examples/INTEL.md b/pkgs/applications/networking/cluster/k3s/docs/examples/INTEL.md
+index 50088e656aa7..0548ff73b030 100644
+--- a/pkgs/applications/networking/cluster/k3s/docs/examples/INTEL.md
++++ b/pkgs/applications/networking/cluster/k3s/docs/examples/INTEL.md
+@@ -13,21 +13,23 @@ This article makes the following assumptions:
+ 
+ Add the following NixOS configuration to enable the Intel driver (necessary on headless deployments):
+ 
+-```
+-services.xserver.videoDrivers = [ "i915" ];
++```nix
++{
++  services.xserver.videoDrivers = [ "i915" ];
++}
+ ```
+ 
+ After rebuilding the configuration, reboot the host for the driver to be assigned to the GPU.
+ Use the following command to ensure the GPU is using the i915 kernel:
+ 
+-```
++```bash
+ sudo lspci -k
+ ```
+ 
+ For example, the output looks like this on a host with the Intel Arc A770:
+ 
+-```
+-❯ sudo lspci -k | grep -A 3 'Arc'
++```shellsession
++$ sudo lspci -k | grep -A 3 'Arc'
+ 03:00.0 VGA compatible controller: Intel Corporation DG2 [Arc A770] (rev 08)
+         Subsystem: ASRock Incorporation Device 6010
+         Kernel driver in use: i915
+@@ -43,7 +45,7 @@ NFD allows for GPU capabilities on a node to be automatically discovered if a di
+ 
+ The following commands will install NFD in the cluster (assumes `curl`, `jq` and `kubectl` are all installed/configured):
+ 
+-```
++```bash
+ # Use the latest release
+ export LATEST_RELEASE=$(curl -s https://api.github.com/repos/intel/intel-device-plugins-for-kubernetes/releases/latest | jq -r '.tag_name')
+ 
+@@ -56,14 +58,14 @@ kubectl apply -k "https://github.com/intel/intel-device-plugins-for-kubernetes/d
+ NFD should automatically apply relevant labels to your node.
+ This can be verified with the following command:
+ 
+-```
++```bash
+ kubectl get nodes -o yaml | grep gpu.intel.com | sort -u
+ ```
+ 
+ Output should look similar to the following:
+ 
+-```
+-❯ kubectl get nodes -o yaml | grep gpu.intel.com | sort -u
++```shellsession
++$ kubectl get nodes -o yaml | grep gpu.intel.com | sort -u
+       gpu.intel.com/device-id.0300-56a0.count: "1"
+       gpu.intel.com/device-id.0300-56a0.present: "true"
+       gpu.intel.com/family: A_Series
+@@ -76,7 +78,7 @@ Output should look similar to the following:
+ 
+ Now, GPU-enabled pods can be run with this configuration:
+ 
+-```
++```yaml
+ spec:
+   containers:
+     resources:
+@@ -91,7 +93,7 @@ spec:
+ In the default configuration, only one pod can use the GPU.
+ To enable multiple pods to use the GPU, apply the following Kustomize patch:
+ 
+-```
++```yaml
+ patches:
+ - target:
+     kind: DaemonSet
+@@ -105,7 +107,7 @@ patches:
+ 
+ Or, manually edit the `intel-gpu-plugin` DaemonSet to run with `-shared-dev-num=10` (or however many max pods can access the GPU), like so:
+ 
+-```
++```yaml
+ apiVersion: apps/v1
+ kind: DaemonSet
+ metadata:
+@@ -119,14 +121,14 @@ spec:
+ 
+ Verify the number has been applied like so:
+ 
+-```
++```bash
+ kubectl get nodes -o yaml | grep gpu.intel.com/i915 | sort -u
+ ```
+ 
+ For example, in this configuration, up to 10 pods can use the GPU:
+ 
+-```
+-❯ kubectl get nodes -o yaml | grep gpu.intel.com/i915 | sort -u
++```shellsession
++$ kubectl get nodes -o yaml | grep gpu.intel.com/i915 | sort -u
+     gpu.intel.com/i915: "10"
+ ```
+ 
+@@ -134,7 +136,7 @@ For example, in this configuration, up to 10 pods can use the GPU:
+ 
+ This is a complete pod configuration for reference/testing:
+ 
+-```
++```yaml
+ ---
+ apiVersion: v1
+ kind: Pod
+@@ -156,19 +158,19 @@ spec:
+ 
+ Once the pod is running, use the following command to test that the GPU is available:
+ 
+-```
++```bash
+ kubectl exec -n default -it pod/intel-gpu-test -- ls /dev/dri
+ ```
+ 
+ If the GPU is available, the output will look like the following:
+ 
+-```
+-❯ kubectl exec -n default -it pod/intel-gpu-test -- ls /dev/dri
++```shellsession
++$ kubectl exec -n default -it pod/intel-gpu-test -- ls /dev/dri
+ by-path  card1  renderD128
+ ```
+ 
+ Delete the pod so as to not count against the GPU limit:
+ 
+-```
++```bash
+ kubectl delete -n default pod/intel-gpu-test
+ ```
+diff --git a/pkgs/applications/networking/cluster/k3s/docs/examples/NVIDIA.md b/pkgs/applications/networking/cluster/k3s/docs/examples/NVIDIA.md
+index 3163024ec595..e58094c0f020 100644
+--- a/pkgs/applications/networking/cluster/k3s/docs/examples/NVIDIA.md
++++ b/pkgs/applications/networking/cluster/k3s/docs/examples/NVIDIA.md
+@@ -4,34 +4,38 @@
+ 
+ ## Enable the Nvidia driver
+ 
+-```
+-hardware.nvidia = {
+-  open = true;
+-  package = config.boot.kernelPackages.nvidiaPackages.stable; # change to match your kernel
+-  nvidiaSettings = true;
+-};
+-
+-# Hack for getting the nvidia driver recognized
+-services.xserver = {
+-  enable = false;
+-  videoDrivers = [ "nvidia" ];
+-};
+-
+-nixpkgs.config.allowUnfreePackages = [
+-  "nvidia-x11"
+-  "nvidia-settings"
+-];
++```nix
++{ config, ... }: {
++  hardware.nvidia = {
++    open = true;
++    package = config.boot.kernelPackages.nvidiaPackages.stable; # change to match your kernel
++    nvidiaSettings = true;
++  };
++
++  # Hack for getting the nvidia driver recognized
++  services.xserver = {
++    enable = false;
++    videoDrivers = [ "nvidia" ];
++  };
++
++  nixpkgs.config.allowUnfreePackages = [
++    "nvidia-x11"
++    "nvidia-settings"
++  ];
++}
+ ```
+ 
+ Also, enable the Nvidia container toolkit:
+ 
+-```
+-hardware.nvidia-container-toolkit.enable = true;
+-hardware.nvidia-container-toolkit.mount-nvidia-executables = true;
++```nix
++{ pkgs, ... }: {
++  hardware.nvidia-container-toolkit.enable = true;
++  hardware.nvidia-container-toolkit.mount-nvidia-executables = true;
+ 
+-environment.systemPackages = with pkgs; [
+-  nvidia-container-toolkit
+-];
++  environment.systemPackages = with pkgs; [
++    nvidia-container-toolkit
++  ];
++}
+ ```
+ 
+ Rebuild your NixOS configuration.
+@@ -40,7 +44,7 @@ Rebuild your NixOS configuration.
+ 
+ Use the following command to ensure the GPU is accessible:
+ 
+-```
++```bash
+ nvidia-smi
+ ```
+ 
+@@ -48,7 +52,7 @@ If there is an error in the output, a reboot may be required for the driver to b
+ 
+ Additionally, `lspci -k` can be used to ensure the driver has been assigned to the GPU:
+ 
+-```
++```shellsession
+ # lspci -k | grep -i nvidia
+ 
+ 01:00.0 VGA compatible controller: NVIDIA Corporation TU106 [GeForce RTX 2060 Rev. A] (rev a1)
+@@ -60,7 +64,7 @@ Additionally, `lspci -k` can be used to ensure the driver has been assigned to t
+ 
+ You now need to create a new file in `/var/lib/rancher/k3s/agent/etc/containerd/config.toml.tmpl` with the following:
+ 
+-```
++```toml
+ {{ template "base" . }}
+ 
+ [plugins."io.containerd.grpc.v1.cri".containerd.runtimes.nvidia]
+@@ -84,19 +88,19 @@ metadata:
+ 
+ Restart k3s:
+ 
+-```
++```bash
+ systemctl restart k3s.service
+ ```
+ 
+ Ensure that the Nvidia runtime is detected by k3s:
+ 
+-```
++```bash
+ grep nvidia /var/lib/rancher/k3s/agent/etc/containerd/config.toml
+ ```
+ 
+ Apply the DaemonSet in the [generic-cdi-plugin README](https://github.com/OlfillasOdikno/generic-cdi-plugin):
+ 
+-```
++```yaml
+ apiVersion: v1
+ kind: Namespace
+ metadata:
+@@ -153,7 +157,7 @@ spec:
+ 
+ Apply the following node label (replace `#CHANGEME` with your node name):
+ 
+-```
++```yaml
+ kind: Node
+ apiVersion: v1
+ metadata:
+@@ -164,7 +168,7 @@ metadata:
+ 
+ Now, GPU-enabled pods can be run with this configuration:
+ 
+-```
++```yaml
+ spec:
+   runtimeClassName: nvidia
+   containers:
+@@ -179,7 +183,7 @@ spec:
+ 
+ This is a complete pod configuration for reference/testing:
+ 
+-```
++```yaml
+ ---
+ apiVersion: v1
+ kind: Pod
+@@ -207,13 +211,13 @@ spec:
+ 
+ Once the pod is running, use the following command to test that the GPU was detected:
+ 
+-```
++```bash
+ kubectl exec -n default -it pod/gpu-test -- nvidia-smi
+ ```
+ 
+ If successful, the output will look like the following:
+ 
+-```
++```text
+ Thu Sep 25 04:17:42 2025
+ 
+ +-----------------------------------------------------------------------------------------+
+diff --git a/pkgs/applications/networking/cluster/k3s/docs/examples/STORAGE.md b/pkgs/applications/networking/cluster/k3s/docs/examples/STORAGE.md
+index 9ee99bbb2acd..5abcd258865d 100644
+--- a/pkgs/applications/networking/cluster/k3s/docs/examples/STORAGE.md
++++ b/pkgs/applications/networking/cluster/k3s/docs/examples/STORAGE.md
+@@ -6,24 +6,26 @@ The following are some NixOS specific considerations for specific storage mechan
+ 
+ NixOS configuration required for Longhorn:
+ 
+-```
+-environment.systemPackages = [ pkgs.nfs-utils ];
+-services.openiscsi = {
+-  enable = true;
+-  name = "${config.networking.hostName}-initiatorhost";
+-};
++```nix
++{ pkgs, config, ... }: {
++  environment.systemPackages = [ pkgs.nfs-utils ];
++  services.openiscsi = {
++    enable = true;
++    name = "${config.networking.hostName}-initiatorhost";
++  };
++}
+ ```
+ 
+ The Longhorn container has trouble with the NixOS path.
+ Solution is to override PATH environment variable, such as:
+ 
+-```
++```yaml
+ PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/run/wrappers/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin
+ ```
+ 
+ **Kyverno Policy for Fixing Longhorn Container for NixOS**
+ 
+-```
++```yaml
+ ---
+ apiVersion: v1
+ kind: ConfigMap
+@@ -75,17 +77,21 @@ spec:
+ 
+ NixOS configuration required for NFS:
+ 
+-```
+-boot.supportedFilesystems = [ "nfs" ];
+-services.rpcbind.enable = true;
++```nix
++{
++  boot.supportedFilesystems = [ "nfs" ];
++  services.rpcbind.enable = true;
++}
+ ```
+ 
+ ## Rook/Ceph
+ 
+ In order to support Rook/Ceph, the following NixOS kernelModule configuration is required:
+ 
+-```
++```nix
++{
+   boot.kernelModules = [ "rbd" ];
++}
+ ```
+ 
+ ## ZFS ContainerD Support
+@@ -94,16 +100,18 @@ The [ZFS snapshotter](https://github.com/containerd/zfs) can be enabled for k3s'
+ 
+ For example:
+ 
+-```bash
++```shellsession
+ $ zfs create -o mountpoint=/var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.zfs <zpool name>/containerd
+ ```
+ 
+ You can now configure k3s to use zfs by passing the `--snapshotter` flag.
+ 
+-```
+-services.k3s = {
+-  ...
+-  extraFlags = [
+-    "--snapshotter=zfs"
+-  ];
++```nix
++{
++  services.k3s = {
++    extraFlags = [
++      "--snapshotter=zfs"
++    ];
++  };
++}
+ ```
+diff --git a/pkgs/applications/networking/cluster/rke2/README.md b/pkgs/applications/networking/cluster/rke2/README.md
+index 484810234601..a420904e4d7b 100644
+--- a/pkgs/applications/networking/cluster/rke2/README.md
++++ b/pkgs/applications/networking/cluster/rke2/README.md
+@@ -40,7 +40,7 @@ In order to update an RKE2 package, you call the update script and pass it the m
+ 
+ For example, to update `rke2_1_34`:
+ 
+-```
++```bash
+ ./pkgs/applications/networking/cluster/rke2/update-script.sh 34
+ ```
+ 
+diff --git a/pkgs/by-name/README.md b/pkgs/by-name/README.md
+index 5a182a80eb01..b928fe533b77 100644
+--- a/pkgs/by-name/README.md
++++ b/pkgs/by-name/README.md
+@@ -10,7 +10,7 @@ However if the implicit attribute defaults need to be changed for a package, thi
+ 
+ The top-level package `pkgs.some-package` may be declared by setting up this file structure:
+ 
+-```
++```text
+ pkgs
+ └── by-name
+    ├── so
+@@ -46,7 +46,7 @@ You can also split up the package definition into more files in the same directo
+ 
+ Once defined, the package can be built from the Nixpkgs root directory using:
+ 
+-```
++```bash
+ nix-build -A some-package
+ ```
+ 
+@@ -125,7 +125,7 @@ This is done using the [`nixpkgs-vet` tool](https://github.com/NixOS/nixpkgs-vet
+ 
+ You can locally emulate the CI check using
+ 
+-```
++```shellsession
+ $ ./ci/nixpkgs-vet.sh master
+ ```
+ 
+diff --git a/pkgs/by-name/az/azure-cli/README.md b/pkgs/by-name/az/azure-cli/README.md
+index 8a55c3903649..bb189ac608fc 100644
+--- a/pkgs/by-name/az/azure-cli/README.md
++++ b/pkgs/by-name/az/azure-cli/README.md
+@@ -6,7 +6,7 @@
+ - Check out the changes made to the azure-cli [setup.py](https://github.com/Azure/azure-cli/blob/dev/src/azure-cli/setup.py) since the last release
+ - Try to build the CLI, will likely fail with `ModuleNotFoundError`, for example
+ 
+-  ```
++  ```text
+    ModuleNotFoundError: No module named 'azure.mgmt.storage.v2023_05_01'
+   ```
+ 
+@@ -14,7 +14,7 @@
+ - Check the referenced module (`azure-mgmt-storage`) in the setup.py
+ - Find the actual version required, for example
+ 
+-  ```
++  ```text
+     'azure-mgmt-storage==21.2.0',
+   ```
+ 
+diff --git a/pkgs/by-name/cl/cloudquery/README.md b/pkgs/by-name/cl/cloudquery/README.md
+index b8aabc8ad404..1070ca857f0a 100644
+--- a/pkgs/by-name/cl/cloudquery/README.md
++++ b/pkgs/by-name/cl/cloudquery/README.md
+@@ -5,7 +5,7 @@ The architecture makes it easy to add, maintain, and version CloudQuery plugins
+ 
+ ## Directory Structure
+ 
+-```
++```text
+ cloudquery/
+ ├── package.nix             # Main CLI package with plugin builders and withPlugins function
+ ├── plugins/
+diff --git a/pkgs/by-name/ni/nixos-render-docs/README.md b/pkgs/by-name/ni/nixos-render-docs/README.md
+index b83f1648a648..06fc7ff59891 100644
+--- a/pkgs/by-name/ni/nixos-render-docs/README.md
++++ b/pkgs/by-name/ni/nixos-render-docs/README.md
+@@ -89,7 +89,7 @@ We can use this argument to set up multipage rendering of the manuals.
+ 
+ For example
+ 
+-~~~
++~~~markdown
+ ```{=include=} appendix html:into-file=//release-notes.html
+ release-notes/release-notes.md
+ ```
+diff --git a/pkgs/by-name/sa/sage/README.md b/pkgs/by-name/sa/sage/README.md
+index 075403111213..092901696099 100644
+--- a/pkgs/by-name/sa/sage/README.md
++++ b/pkgs/by-name/sa/sage/README.md
+@@ -25,17 +25,17 @@ If the build broke as a result of a package update, try those solutions in order
+ - fix the problem yourself.
+   First clone the sagemath source and then check out the sage version you want to patch:
+ 
+-```
+-[user@localhost ~]$ git clone https://github.com/sagemath/sage.git
+-[user@localhost ~]$ cd sage
+-[user@localhost sage]$ git checkout 9.8 # substitute the relevant version here
++```bash
++git clone https://github.com/sagemath/sage.git
++cd sage
++git checkout 9.8 # substitute the relevant version here
+ ```
+ 
+ Then make the needed changes and generate a patch with `git diff`:
+ 
+-```
+-[user@localhost ~]$ <make changes>
+-[user@localhost ~]$ git diff -u > /path/to/nixpkgs/pkgs/by-name/sa/sage/patches/name-of-patch.patch
++```bash
++# make changes
++git diff -u > /path/to/nixpkgs/pkgs/by-name/sa/sage/patches/name-of-patch.patch
+ ```
+ 
+ Now just add the patch to `sage-src.nix` and test your changes.
+diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/README.md b/pkgs/by-name/sw/switch-to-configuration-ng/README.md
+index cc5ab2dd1113..abb5b33cd130 100644
+--- a/pkgs/by-name/sw/switch-to-configuration-ng/README.md
++++ b/pkgs/by-name/sw/switch-to-configuration-ng/README.md
+@@ -7,7 +7,7 @@ For more information on what happens during a switch, see [what-happens-during-a
+ 
+ ## Build in a devshell
+ 
+-```
++```bash
+ cd ./pkgs/by-name/sw/switch-to-configuration-ng
+ nix-shell ../../../.. -A switch-to-configuration-ng
+ cargo build
+diff --git a/pkgs/development/cuda-modules/README.md b/pkgs/development/cuda-modules/README.md
+index 38e872e8253d..cfe923d2882d 100644
+--- a/pkgs/development/cuda-modules/README.md
++++ b/pkgs/development/cuda-modules/README.md
+@@ -52,7 +52,7 @@ It must be enabled with `config.enableCudaDriverCompat = true`.
+ Up to CUDA 13.3, `cuda_compat` is part of the CUDA manifest.
+ Starting with CUDA 13.4, NVIDIA only lists `cuda_compat_orin` (Jetson) there, and publishes `cuda_compat` under the `nvidia-driver` redistributable directory instead:
+ 
+-```
++```text
+ https://developer.download.nvidia.com/compute/nvidia-driver/redist/cuda_compat/<redistSystem>/cuda_compat-<redistSystem>-<driverVersion>_cuda<major.minor>-archive.tar.xz
+ ```
+ 
+diff --git a/pkgs/development/cuda-modules/packages/cuda_nvcc/README.md b/pkgs/development/cuda-modules/packages/cuda_nvcc/README.md
+index 21d7f2c8642e..08c0e67955fb 100644
+--- a/pkgs/development/cuda-modules/packages/cuda_nvcc/README.md
++++ b/pkgs/development/cuda-modules/packages/cuda_nvcc/README.md
+@@ -14,7 +14,7 @@ Without the wrapper, these paths in the Nix store make `cuda_nvcc` and the build
+ 
+ `cuobjdump -elf` shows the note (abridged):
+ 
+-```
++```text
+ .section .note.nv.tkinfo
+     Tool Name: nvlink
+     Tool Version: Cuda compilation tools, release 13.4, V13.4.92
+diff --git a/pkgs/servers/nextcloud/packages/README.md b/pkgs/servers/nextcloud/packages/README.md
+index 88e2f29d6803..df14e2c2ddb7 100644
+--- a/pkgs/servers/nextcloud/packages/README.md
++++ b/pkgs/servers/nextcloud/packages/README.md
+@@ -2,7 +2,7 @@
+ 
+ To regenerate the nixpkgs nextcloudPackages set, run:
+ 
+-```
++```bash
+ ./generate.sh
+ ```
+ 
+@@ -21,7 +21,7 @@ The id corresponds to the last part in the app url, for example `breezedark` for
+ 
+ Then regenerate the nixpkgs nextcloudPackages set by running:
+ 
+-```
++```bash
+ ./generate.sh
+ ```
+ 
+@@ -34,7 +34,7 @@ After that you can commit and submit the changes in a pull request.
+ The apps will be available in the namespace `nextcloud31Packages.apps` (and for older versions of Nextcloud similarly).
+ Using it together with the Nextcloud module could look like this:
+ 
+-```
++```nix
+ {
+   services.nextcloud = {
+     enable = true;
+diff --git a/pkgs/servers/web-apps/wordpress/packages/README.md b/pkgs/servers/web-apps/wordpress/packages/README.md
+index 0d6512abbc89..e816211defb4 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/README.md
++++ b/pkgs/servers/web-apps/wordpress/packages/README.md
+@@ -14,7 +14,7 @@ For available translations and language codes see the [upstream translation repo
+ 
+ To regenerate the nixpkgs wordpressPackages set, run:
+ 
+-```
++```bash
+ ./generate.sh
+ ```
+ 
+diff --git a/pkgs/tools/package-management/nix/README.md b/pkgs/tools/package-management/nix/README.md
+index 3be541a4f56b..957f60b4b7bc 100644
+--- a/pkgs/tools/package-management/nix/README.md
++++ b/pkgs/tools/package-management/nix/README.md
+@@ -16,13 +16,13 @@ Branch to merge into: **master**, then backport to **release-$nixos-version** if
+ 
+ The update script bumps every `nix_2_X` to its newest patch release, refreshes the fallback paths for `stable`, and updates `git`, making one commit for each:
+ 
+-```
++```bash
+ ./pkgs/tools/package-management/nix/update-all.sh
+ ```
+ 
+ If you update by hand and the series is `stable`, refresh the fallback paths as well:
+ 
+-```
++```bash
+ # Replace $version with the full Nix version, e.g. 2.35.6
+ curl https://releases.nixos.org/nix/nix-$version/fallback-paths.nix > nixos/modules/installer/tools/nix-fallback-paths.nix
+ ```
+@@ -47,13 +47,13 @@ If you lack the hardware, ask others for help, or request access to the Nix comm
+ 
+ Build the packages that depend on the changed attributes:
+ 
+-```
++```bash
+ nixpkgs-review pr <your-pull-request>
+ ```
+ 
+ Run the package's own tests:
+ 
+-```
++```bash
+ # Replace $version with the release series, e.g. 2_35
+ nix-build -A nixVersions.nix_$version.tests
+ ```
+@@ -65,7 +65,7 @@ On Linux, `misc`, `upgrade` and `simpleUefiSystemdBoot` in that set are NixOS te
+ When `stable` changes, also run the NixOS tests that use it.
+ Besides the installer, these cover the experimental features that are widely used in practice (`flakes`, `nix-command`, `ca-derivations`, `auto-allocate-uids`, `local-overlay-store`) and remote stores:
+ 
+-```
++```bash
+ nix-build --keep-going \
+   -A nixosTests.installer.simple \
+   -A nixosTests.installer.simpleUefiGrub \
+diff --git a/pkgs/tools/typesetting/tex/texlive/UPGRADING.md b/pkgs/tools/typesetting/tex/texlive/UPGRADING.md
+index 5659d492cbc9..35653271c848 100644
+--- a/pkgs/tools/typesetting/tex/texlive/UPGRADING.md
++++ b/pkgs/tools/typesetting/tex/texlive/UPGRADING.md
+@@ -79,7 +79,7 @@ In case of a mismatch, copy the "correct" license lists reported by the test int
+ There are some other useful tests that haven't been mentioned before.
+ Build them with
+ 
+-```
++```bash
+ nix-build ../../../../.. -A tests.texlive --no-out-link
+ ```
+ 
+@@ -103,13 +103,13 @@ Since the tests cannot catch all runtime dependencies, you should grep the `$TEX
+ 
+ - Calls to `exec $interpreter`
+ 
+-  ```
 +  ```bash
-+  nix-build nixos/release.nix -A manual.x86_64-linux
-+  ```
+   grep -IRS 'exec ' "$TEXMFDIST/scripts" | cut -d: -f2 | sort -u | less -S
+   ```
  
---  `buildDocsInSandbox` indicates whether the option documentation for the module can be built in a derivation sandbox.
--    This option is currently only honored for modules shipped by nixpkgs.
--    User modules and modules taken from `extraModules` are always built outside of the sandbox, as has been the case in previous releases.
-+- `buildDocsInSandbox` indicates whether the option documentation for the module can be built in a derivation sandbox.
-+   This option is currently only honored for modules shipped by nixpkgs.
-+   User modules and modules taken from `extraModules` are always built outside of the sandbox, as has been the case in previous releases.
+ - Calls to Ghostscripts (see `needsGhostscript` in `combine.nix`)
  
--   Building NixOS option documentation in a sandbox allows caching of the built documentation, which greatly decreases the amount of time needed to evaluate a system configuration that has NixOS documentation enabled.
-+  Building NixOS option documentation in a sandbox allows caching of the built documentation, which greatly decreases the amount of time needed to evaluate a system configuration that has NixOS documentation enabled.
-   The sandbox also restricts which attributes may be referenced by documentation attributes (such as option descriptions) to the `options` and `lib` module arguments and the `pkgs.formats` attribute of the `pkgs` argument, `config` and the rest of `pkgs` are disallowed and will cause doc build failures when used.
-   This restriction is necessary because we cannot reproduce the full nixpkgs instantiation with configuration and overlays from a system configuration inside the sandbox.
-   The `options` argument only includes options of modules that are also built inside the sandbox, referencing an option of a module that isn't built in the sandbox is also forbidden.
- 
--   The default is `true` and should usually not be changed; set it to `false` only if the module requires access to `pkgs` in its documentation (e.g. because it loads information from a linked package to build an option type) or if its documentation depends on other modules that also aren't sandboxed (e.g. by using types defined in the other module).
-+  The default is `true` and should usually not be changed; set it to `false` only if the module requires access to `pkgs` in its documentation (e.g. because it loads information from a linked package to build an option type) or if its documentation depends on other modules that also aren't sandboxed (e.g. by using types defined in the other module).
-diff --git a/nixos/doc/manual/development/option-declarations.section.md b/nixos/doc/manual/development/option-declarations.section.md
-index ff4065fe0e32..e3eb63897f26 100644
---- a/nixos/doc/manual/development/option-declarations.section.md
-+++ b/nixos/doc/manual/development/option-declarations.section.md
-@@ -182,9 +182,9 @@ There is a central display manager module for generic display manager options an
- 
- There are two approaches we could take with this module structure:
- 
---   Configuring the display managers independently by adding an enable option to every display manager module backend. (NixOS)
-+- Configuring the display managers independently by adding an enable option to every display manager module backend. (NixOS)
- 
---   Configuring the display managers in the central module by adding an option to select which display manager backend to use.
-+- Configuring the display managers in the central module by adding an option to select which display manager backend to use.
- 
- Both approaches have problems.
- 
-diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
-index 95da8d9821f0..c54f86aad524 100644
---- a/nixos/doc/manual/development/settings-options.section.md
-+++ b/nixos/doc/manual/development/settings-options.section.md
-@@ -3,18 +3,18 @@
- Many programs have configuration files where program-specific settings can be declared.
- File formats can be separated into two categories:
- 
---   Nix-representable ones: These can trivially be mapped to a subset of Nix syntax.
-+- Nix-representable ones: These can trivially be mapped to a subset of Nix syntax.
- E.g. JSON is an example, since its values like `{"foo":{"bar":10}}` can be mapped directly to Nix: `{ foo = { bar = 10; }; }`.
- Other examples are INI, YAML and TOML.
- The following section explains the convention for these settings.
- 
---   Non-nix-representable ones: These can't be trivially mapped to a subset of Nix syntax.
--    Most generic programming languages are in this group, e.g. bash, since the statement `if true; then echo hi; fi` doesn't have a trivial representation in Nix.
-+- Non-nix-representable ones: These can't be trivially mapped to a subset of Nix syntax.
-+  Most generic programming languages are in this group, e.g. bash, since the statement `if true; then echo hi; fi` doesn't have a trivial representation in Nix.
- 
--    Currently there are no fixed conventions for these, but it is common to have a `configFile` option for setting the configuration file path directly.
--    The default value of `configFile` can be an auto-generated file, with convenient options for controlling the contents.
--    For example an option of type `attrsOf str` can be used for representing environment variables which generates a section like `export FOO="foo"`.
--    Often it can also be useful to also include an `extraConfig` option of type `lines` to allow arbitrary text after the autogenerated part of the file.
-+  Currently there are no fixed conventions for these, but it is common to have a `configFile` option for setting the configuration file path directly.
-+  The default value of `configFile` can be an auto-generated file, with convenient options for controlling the contents.
-+  For example an option of type `attrsOf str` can be used for representing environment variables which generates a section like `export FOO="foo"`.
-+  Often it can also be useful to also include an `extraConfig` option of type `lines` to allow arbitrary text after the autogenerated part of the file.
- 
- ## Nix-representable Formats (JSON, YAML, TOML, INI, ...) {#sec-settings-nix-representable}
- 
-diff --git a/nixos/doc/manual/development/writing-modules.chapter.md b/nixos/doc/manual/development/writing-modules.chapter.md
-index 8306c8876f36..58dffec23a47 100644
---- a/nixos/doc/manual/development/writing-modules.chapter.md
-+++ b/nixos/doc/manual/development/writing-modules.chapter.md
-@@ -48,17 +48,17 @@ The structure of full NixOS modules is shown in [Example: Structure of NixOS Mod
- 
- The meaning of each part is as follows.
- 
---   The first line makes the current Nix expression a function.
-+- The first line makes the current Nix expression a function.
- The variable `pkgs` contains Nixpkgs (by default, it takes the `nixpkgs` entry of `NIX_PATH`, see the [Nix manual](https://nixos.org/manual/nix/stable/#sec-common-env) for further details), while `config` contains the full system configuration.
- This line can be omitted if there is no reference to `pkgs` and `config` inside the module.
- 
---   This `imports` list enumerates the paths to other NixOS modules that should be included in the evaluation of the system configuration.
-+- This `imports` list enumerates the paths to other NixOS modules that should be included in the evaluation of the system configuration.
- A default set of modules is defined in the file `modules/module-list.nix`.
- These don't need to be added in the import list.
- 
---   The attribute `options` is a nested set of *option declarations* (described below).
-+- The attribute `options` is a nested set of *option declarations* (described below).
- 
---   The attribute `config` is a nested set of *option definitions* (also described below).
-+- The attribute `config` is a nested set of *option definitions* (also described below).
- 
- [Example: NixOS Module for the "locate" Service](#locate-example) shows a module that handles the regular update of the "locate" database, an index of all files in the file system.
- This module declares two options that can be defined by other modules (typically the user's `configuration.nix`): `services.locate.enable` (whether the database should be updated) and `services.locate.interval` (when the update should be done).
-diff --git a/nixos/doc/manual/installation/installing-behind-a-proxy.section.md b/nixos/doc/manual/installation/installing-behind-a-proxy.section.md
-index ad93c19e6ae3..1e6481252b0b 100644
---- a/nixos/doc/manual/installation/installing-behind-a-proxy.section.md
-+++ b/nixos/doc/manual/installation/installing-behind-a-proxy.section.md
-@@ -2,24 +2,24 @@
- 
- To install NixOS behind a proxy, do the following before running `nixos-install`.
- 
--1.  Update proxy configuration in `/mnt/etc/nixos/configuration.nix` to keep the internet accessible after reboot.
-+1. Update proxy configuration in `/mnt/etc/nixos/configuration.nix` to keep the internet accessible after reboot.
- 
--    ```nix
--    {
--      networking.proxy.default = "http://user:password@proxy:port/";
--      networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
--    }
--    ```
-+   ```nix
-+   {
-+     networking.proxy.default = "http://user:password@proxy:port/";
-+     networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-+   }
-+   ```
- 
--1.  Setup the proxy environment variables in the shell where you are running `nixos-install`.
-+1. Setup the proxy environment variables in the shell where you are running `nixos-install`.
- 
--    ```ShellSession
--    # proxy_url="http://user:password@proxy:port/"
--    # export http_proxy="$proxy_url"
--    # export HTTP_PROXY="$proxy_url"
--    # export https_proxy="$proxy_url"
--    # export HTTPS_PROXY="$proxy_url"
--    ```
-+   ```ShellSession
-+   # proxy_url="http://user:password@proxy:port/"
-+   # export http_proxy="$proxy_url"
-+   # export HTTP_PROXY="$proxy_url"
-+   # export https_proxy="$proxy_url"
-+   # export HTTPS_PROXY="$proxy_url"
-+   ```
- 
- ::: {.note}
- If you are switching networks with different proxy configurations, use the `specialisation` option in `configuration.nix` to switch proxies at runtime.
-diff --git a/nixos/doc/manual/installation/installing-from-other-distro.section.md b/nixos/doc/manual/installation/installing-from-other-distro.section.md
-index a08fb3ae653f..49e3b55ff11e 100644
---- a/nixos/doc/manual/installation/installing-from-other-distro.section.md
-+++ b/nixos/doc/manual/installation/installing-from-other-distro.section.md
-@@ -3,113 +3,113 @@
- Because Nix (the package manager) & Nixpkgs (the Nix packages collection) can both be installed on any (most?) Linux distributions, they can be used to install NixOS in various creative ways.
- You can, for instance:
- 
--1.  Install NixOS on another partition, from your existing Linux distribution (without the use of a USB or optical device!)
-+1. Install NixOS on another partition, from your existing Linux distribution (without the use of a USB or optical device!)
- 
--1.  Install NixOS on your hard drive from the Live CD of any Linux distribution.
-+1. Install NixOS on your hard drive from the Live CD of any Linux distribution.
- 
- The steps for these are the same:
- 
--1.  Install the Nix package manager:
-+1. Install the Nix package manager:
- 
--    Short version:
-+   Short version:
- 
--    ```bash
--    curl -L https://nixos.org/nix/install | sh
--    . $HOME/.nix-profile/etc/profile.d/nix.sh # …or open a fresh shell
--    ```
-+   ```bash
-+   curl -L https://nixos.org/nix/install | sh
-+   . $HOME/.nix-profile/etc/profile.d/nix.sh # …or open a fresh shell
-+   ```
- 
--    More details in the [Nix manual](https://nixos.org/nix/manual/#chap-quick-start)
-+   More details in the [Nix manual](https://nixos.org/nix/manual/#chap-quick-start)
- 
--1.  Switch to the NixOS channel:
-+1. Switch to the NixOS channel:
- 
--    If you've just installed Nix on a non-NixOS distribution, you will be on the `nixpkgs` channel by default.
-+   If you've just installed Nix on a non-NixOS distribution, you will be on the `nixpkgs` channel by default.
- 
--    ```ShellSession
--    $ nix-channel --list
--    nixpkgs https://channels.nixos.org/nixpkgs-unstable
--    ```
-+   ```ShellSession
-+   $ nix-channel --list
-+   nixpkgs https://channels.nixos.org/nixpkgs-unstable
-+   ```
- 
--    As that channel gets released without running the NixOS tests, it will be safer to use the `nixos-*` channels instead:
-+   As that channel gets released without running the NixOS tests, it will be safer to use the `nixos-*` channels instead:
- 
--    ```bash
--    nix-channel --add https://channels.nixos.org/nixos-<version> nixpkgs
--    ```
-+   ```bash
-+   nix-channel --add https://channels.nixos.org/nixos-<version> nixpkgs
-+   ```
- 
--    Where `<version>` corresponds to the latest version available on [channels.nixos.org](https://channels.nixos.org/).
-+   Where `<version>` corresponds to the latest version available on [channels.nixos.org](https://channels.nixos.org/).
- 
--    You must run `$ nix-channel --update` for the channel change to take effect.
-+   You must run `$ nix-channel --update` for the channel change to take effect.
- 
--1.  Install the NixOS installation tools:
-+1. Install the NixOS installation tools:
- 
--    You'll need `nixos-generate-config` and `nixos-install`, but this also makes some man pages and `nixos-enter` available, just in case you want to chroot into your NixOS partition.
--    NixOS installs these by default, but you don't have NixOS yet..
-+   You'll need `nixos-generate-config` and `nixos-install`, but this also makes some man pages and `nixos-enter` available, just in case you want to chroot into your NixOS partition.
-+   NixOS installs these by default, but you don't have NixOS yet..
- 
--    ```bash
--    nix-env -f '<nixpkgs>' -iA nixos-install-tools
--    ```
-+   ```bash
-+   nix-env -f '<nixpkgs>' -iA nixos-install-tools
-+   ```
- 
--1.  Prepare your target partition:
-+1. Prepare your target partition:
- 
--    At this point it is time to prepare your target partition.
--    Please refer to the partitioning, file-system creation, and mounting steps
--    of [](#sec-installation)
-+   At this point it is time to prepare your target partition.
-+   Please refer to the partitioning, file-system creation, and mounting steps
-+   of [](#sec-installation)
- 
--1.  Generate your NixOS configuration:
-+1. Generate your NixOS configuration:
- 
--    ```bash
--    sudo `which nixos-generate-config` --root /mnt
--    ```
-+   ```bash
-+   sudo `which nixos-generate-config` --root /mnt
-+   ```
- 
--    You'll probably want to edit the configuration files.
--    Refer to the `nixos-generate-config` step in [](#sec-installation) for more information.
-+   You'll probably want to edit the configuration files.
-+   Refer to the `nixos-generate-config` step in [](#sec-installation) for more information.
- 
--    Consider setting up the NixOS bootloader to give you the ability to boot on your existing Linux partition.
--    For instance, if you're using GRUB and your existing distribution is running Ubuntu, you may want to add something like this to your `configuration.nix`:
-+   Consider setting up the NixOS bootloader to give you the ability to boot on your existing Linux partition.
-+   For instance, if you're using GRUB and your existing distribution is running Ubuntu, you may want to add something like this to your `configuration.nix`:
- 
--    ```nix
--    {
--      boot.loader.grub.extraEntries = ''
--        menuentry "Ubuntu" {
--          search --set=ubuntu --fs-uuid 3cc3e652-0c1f-4800-8451-033754f68e6e
--          configfile "($ubuntu)/boot/grub/grub.cfg"
--        }
--      '';
--    }
--    ```
-+   ```nix
-+   {
-+     boot.loader.grub.extraEntries = ''
-+       menuentry "Ubuntu" {
-+         search --set=ubuntu --fs-uuid 3cc3e652-0c1f-4800-8451-033754f68e6e
-+         configfile "($ubuntu)/boot/grub/grub.cfg"
-+       }
-+     '';
-+   }
-+   ```
- 
--    (You can find the appropriate UUID for your partition in `/dev/disk/by-uuid`)
-+   (You can find the appropriate UUID for your partition in `/dev/disk/by-uuid`)
- 
--1.  Create the `nixbld` group and user on your original distribution:
-+1. Create the `nixbld` group and user on your original distribution:
- 
--    ```bash
--    sudo groupadd -g 30000 nixbld
--    sudo useradd -u 30000 -g nixbld -G nixbld nixbld
--    ```
-+   ```bash
-+   sudo groupadd -g 30000 nixbld
-+   sudo useradd -u 30000 -g nixbld -G nixbld nixbld
-+   ```
- 
--1.  Download/build/install NixOS:
-+1. Download/build/install NixOS:
- 
--    ::: {.warning}
--    Once you complete this step, you might no longer be able to boot on existing systems without the help of a rescue USB drive or similar.
--    :::
-+   ::: {.warning}
-+   Once you complete this step, you might no longer be able to boot on existing systems without the help of a rescue USB drive or similar.
-+   :::
- 
--    ::: {.note}
--    On some distributions there are separate PATHS for programs intended only for root.
--    In order for the installation to succeed, you might have to use `PATH="$PATH:/usr/sbin:/sbin"` in the following command.
--    :::
-+   ::: {.note}
-+   On some distributions there are separate PATHS for programs intended only for root.
-+   In order for the installation to succeed, you might have to use `PATH="$PATH:/usr/sbin:/sbin"` in the following command.
-+   :::
- 
--    ```bash
--    sudo PATH="$PATH" `which nixos-install` --root /mnt
--    ```
-+   ```bash
-+   sudo PATH="$PATH" `which nixos-install` --root /mnt
-+   ```
- 
--    Again, please refer to the `nixos-install` step in [](#sec-installation) for more information.
-+   Again, please refer to the `nixos-install` step in [](#sec-installation) for more information.
- 
--    That should be it for installation to another partition!
-+   That should be it for installation to another partition!
- 
--1.  Optionally, you may want to clean up your non-NixOS distribution:
-+1. Optionally, you may want to clean up your non-NixOS distribution:
- 
--    ```bash
--    sudo userdel nixbld
--    sudo groupdel nixbld
--    ```
-+   ```bash
-+   sudo userdel nixbld
-+   sudo groupdel nixbld
-+   ```
- 
--    If you do not wish to keep the Nix package manager installed either, run something like `sudo rm -rv ~/.nix-* /nix` and remove the line that the Nix installer added to your `~/.profile`.
-+   If you do not wish to keep the Nix package manager installed either, run something like `sudo rm -rv ~/.nix-* /nix` and remove the line that the Nix installer added to your `~/.profile`.
-diff --git a/nixos/doc/manual/installation/installing-virtualbox-guest.section.md b/nixos/doc/manual/installation/installing-virtualbox-guest.section.md
-index 735274cae797..7a8b117dd131 100644
---- a/nixos/doc/manual/installation/installing-virtualbox-guest.section.md
-+++ b/nixos/doc/manual/installation/installing-virtualbox-guest.section.md
-@@ -3,21 +3,21 @@
- Installing NixOS into a VirtualBox guest is convenient for users who want to try NixOS without installing it on bare metal.
- If you want to set up a VirtualBox guest, follow these instructions:
- 
--1.  Add a New Machine in VirtualBox with OS Type "Linux / Other Linux"
-+1. Add a New Machine in VirtualBox with OS Type "Linux / Other Linux"
- 
--1.  Base Memory Size: 768 MB or higher.
-+1. Base Memory Size: 768 MB or higher.
- 
--1.  New Hard Disk of 10 GB or higher.
-+1. New Hard Disk of 10 GB or higher.
- 
--1.  Mount the CD-ROM with the NixOS ISO (by clicking on CD/DVD-ROM)
-+1. Mount the CD-ROM with the NixOS ISO (by clicking on CD/DVD-ROM)
- 
--1.  Click on Settings / System / Processor and enable PAE/NX
-+1. Click on Settings / System / Processor and enable PAE/NX
- 
--1.  Click on Settings / System / Acceleration and enable "VT-x/AMD-V" acceleration
-+1. Click on Settings / System / Acceleration and enable "VT-x/AMD-V" acceleration
- 
--1.  Click on Settings / Display / Screen and select VMSVGA as Graphics Controller
-+1. Click on Settings / Display / Screen and select VMSVGA as Graphics Controller
- 
--1.  Save the settings, start the virtual machine, and continue installation like normal
-+1. Save the settings, start the virtual machine, and continue installation like normal
- 
- There are a few modifications you should make in configuration.nix.
- Enable booting:
-diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
-index fd3cfaf9828e..8ae6c5739cf1 100644
---- a/nixos/doc/manual/installation/installing.chapter.md
-+++ b/nixos/doc/manual/installation/installing.chapter.md
-@@ -4,100 +4,100 @@
- 
- To begin the installation, you have to boot your computer from the install drive.
- 
--1.   Plug in the install drive.
--     Then turn on or restart your computer.
--
--2.   Open the boot menu by pressing the appropriate key, which is usually shown on the display on early boot.
--     Select the USB flash drive (the option usually contains the word "USB").
--     If you choose the incorrect drive, your computer will likely continue to boot as normal.
--     In that case restart your computer and pick a different drive.
--
--     ::: {.note}
--     The key to open the boot menu is different across computer brands and even models.
--     It can be [F12]{.keycap}, but also [F1]{.keycap}, [F9]{.keycap}, [F10]{.keycap}, [Enter]{.keycap}, [Del]{.keycap}, [Esc]{.keycap} or another function key.
--     If you are unsure and don't see it on the early boot screen, you can search online for your computers brand, model followed by "boot from usb".
--     The computer might not even have that feature, so you have to go into the BIOS/UEFI settings to change the boot order.
--     Again, search online for details about your specific computer model.
--
--     For Apple computers with Intel processors press and hold the [⌥]{.keycap} (Option or Alt) key until you see the boot menu.
--     On Apple silicon press and hold the power button.
--     :::
--
--     ::: {.note}
--     If your computer supports both BIOS and UEFI boot, choose the UEFI option.
--     You will likely need to disable "Secure Boot" to use the UEFI option.
--     The exact steps vary by device manufacturer but generally "Secure Boot" will be listed under "Boot", "Security" or "Advanced" in the BIOS/UEFI menu.
--     :::
--
--     ::: {.note}
--     If you use a CD for the installation, the computer will probably boot from it automatically.
--     If not, choose the option containing the word "CD" from the boot menu.
--     :::
--
--3.   Shortly after selecting the appropriate boot drive, you should be presented with a menu with different installer options.
--     Leave the default and wait (or press [Enter]{.keycap} to speed up).
--
--4.   The graphical images will start their corresponding desktop environment and the graphical installer, which can take some time.
--     The minimal images will boot to a command line.
--     You have to follow the instructions in [](#sec-installation-manual) there.
-+1. Plug in the install drive.
-+   Then turn on or restart your computer.
-+
-+2. Open the boot menu by pressing the appropriate key, which is usually shown on the display on early boot.
-+   Select the USB flash drive (the option usually contains the word "USB").
-+   If you choose the incorrect drive, your computer will likely continue to boot as normal.
-+   In that case restart your computer and pick a different drive.
-+
-+   ::: {.note}
-+   The key to open the boot menu is different across computer brands and even models.
-+   It can be [F12]{.keycap}, but also [F1]{.keycap}, [F9]{.keycap}, [F10]{.keycap}, [Enter]{.keycap}, [Del]{.keycap}, [Esc]{.keycap} or another function key.
-+   If you are unsure and don't see it on the early boot screen, you can search online for your computers brand, model followed by "boot from usb".
-+   The computer might not even have that feature, so you have to go into the BIOS/UEFI settings to change the boot order.
-+   Again, search online for details about your specific computer model.
-+
-+   For Apple computers with Intel processors press and hold the [⌥]{.keycap} (Option or Alt) key until you see the boot menu.
-+   On Apple silicon press and hold the power button.
-+   :::
-+
-+   ::: {.note}
-+   If your computer supports both BIOS and UEFI boot, choose the UEFI option.
-+   You will likely need to disable "Secure Boot" to use the UEFI option.
-+   The exact steps vary by device manufacturer but generally "Secure Boot" will be listed under "Boot", "Security" or "Advanced" in the BIOS/UEFI menu.
-+   :::
-+
-+   ::: {.note}
-+   If you use a CD for the installation, the computer will probably boot from it automatically.
-+   If not, choose the option containing the word "CD" from the boot menu.
-+   :::
-+
-+3. Shortly after selecting the appropriate boot drive, you should be presented with a menu with different installer options.
-+   Leave the default and wait (or press [Enter]{.keycap} to speed up).
-+
-+4. The graphical images will start their corresponding desktop environment and the graphical installer, which can take some time.
-+   The minimal images will boot to a command line.
-+   You have to follow the instructions in [](#sec-installation-manual) there.
- 
- ## Graphical Installation {#sec-installation-graphical}
- 
- The graphical installer is recommended for desktop users and will guide you through the installation.
- 
--1.   In the "Welcome" screen, you can select the language of the Installer and the installed system.
-+1. In the "Welcome" screen, you can select the language of the Installer and the installed system.
- 
--     ::: {.tip}
--     Leaving the language as "American English" will make it easier to search for error messages in a search engine or to report an issue.
--     :::
-+   ::: {.tip}
-+   Leaving the language as "American English" will make it easier to search for error messages in a search engine or to report an issue.
-+   :::
- 
--2.   Next you should choose your location to have the timezone set correctly.
--     You can actually click on the map!
-+2. Next you should choose your location to have the timezone set correctly.
-+   You can actually click on the map!
- 
--     ::: {.note}
--     The installer will use an online service to guess your location based on your public IP address.
--     :::
-+   ::: {.note}
-+   The installer will use an online service to guess your location based on your public IP address.
-+   :::
- 
--3.   Then you can select the keyboard layout.
--     The default keyboard model should work well with most desktop keyboards.
--     If you have a special keyboard or notebook, your model might be in the list.
--     Select the language you are most comfortable typing in.
-+3. Then you can select the keyboard layout.
-+   The default keyboard model should work well with most desktop keyboards.
-+   If you have a special keyboard or notebook, your model might be in the list.
-+   Select the language you are most comfortable typing in.
- 
--4.   On the "Users" screen, you have to type in your display name, login name and password.
--     You can also enable an option to automatically login to the desktop.
-+4. On the "Users" screen, you have to type in your display name, login name and password.
-+   You can also enable an option to automatically login to the desktop.
- 
--5.   Then you have the option to choose a desktop environment.
--     If you want to create a custom setup with a window manager, you can select "No desktop".
-+5. Then you have the option to choose a desktop environment.
-+   If you want to create a custom setup with a window manager, you can select "No desktop".
- 
--     ::: {.tip}
--     If you don't have a favorite desktop and don't know which one to choose, you can stick to either GNOME or Plasma.
--     They have a quite different design, so you should choose whichever you like better.
--     They are both popular choices and well tested on NixOS.
--     :::
-+   ::: {.tip}
-+   If you don't have a favorite desktop and don't know which one to choose, you can stick to either GNOME or Plasma.
-+   They have a quite different design, so you should choose whichever you like better.
-+   They are both popular choices and well tested on NixOS.
-+   :::
- 
--6.   You have the option to allow unfree software in the next screen.
-+6. You have the option to allow unfree software in the next screen.
- 
--7.   The easiest option in the "Partitioning" screen is "Erase disk", which will delete all data from the selected disk and install the system on it.
--     Also select "Swap (with Hibernation)" in the dropdown below it.
--     You have the option to encrypt the whole disk with LUKS.
-+7. The easiest option in the "Partitioning" screen is "Erase disk", which will delete all data from the selected disk and install the system on it.
-+   Also select "Swap (with Hibernation)" in the dropdown below it.
-+   You have the option to encrypt the whole disk with LUKS.
- 
--     ::: {.note}
--     At the top left you see if the Installer was booted with BIOS or UEFI.
--     If you know your system supports UEFI and it shows "BIOS", reboot with the correct option.
--     :::
-+   ::: {.note}
-+   At the top left you see if the Installer was booted with BIOS or UEFI.
-+   If you know your system supports UEFI and it shows "BIOS", reboot with the correct option.
-+   :::
- 
--     ::: {.warning}
--     Make sure you have selected the correct disk at the top and that no valuable data is still on the disk! It will be deleted when formatting the disk.
--     :::
-+   ::: {.warning}
-+   Make sure you have selected the correct disk at the top and that no valuable data is still on the disk! It will be deleted when formatting the disk.
-+   :::
- 
--8.   Check the choices you made in the "Summary" and click "Install".
-+8. Check the choices you made in the "Summary" and click "Install".
- 
--     ::: {.note}
--     The installation takes about 15 minutes.
--     The time varies based on the selected desktop environment, internet connection speed and disk write speed.
--     :::
-+   ::: {.note}
-+   The installation takes about 15 minutes.
-+   The time varies based on the selected desktop environment, internet connection speed and disk write speed.
-+   :::
- 
--9.  When the install is complete, remove the USB flash drive and reboot into your new system!
-+9. When the install is complete, remove the USB flash drive and reboot into your new system!
- 
- ## Manual Installation {#sec-installation-manual}
- 
-@@ -164,42 +164,42 @@ Here's an example partition scheme for UEFI, using `/dev/sda` as the device.
- You can safely ignore `parted`'s informational message about needing to update /etc/fstab.
- :::
- 
--1.  Create a *GPT* partition table.
-+1. Create a *GPT* partition table.
- 
--    ```bash
--    parted /dev/sda -- mklabel gpt
--    ```
-+   ```bash
-+   parted /dev/sda -- mklabel gpt
-+   ```
- 
--2.  Add the *root* partition.
--    This will fill the disk except for the end part, where the swap will live, and the space left in front (512MiB) which will be used by the boot partition.
-+2. Add the *root* partition.
-+   This will fill the disk except for the end part, where the swap will live, and the space left in front (512MiB) which will be used by the boot partition.
- 
--    ```bash
--    parted /dev/sda -- mkpart root ext4 512MB -8GB
--    ```
-+   ```bash
-+   parted /dev/sda -- mkpart root ext4 512MB -8GB
-+   ```
- 
--3.  Next, add a *swap* partition.
--    The size required will vary according to needs, here a 8GB one is created.
-+3. Next, add a *swap* partition.
-+   The size required will vary according to needs, here a 8GB one is created.
- 
--    ```bash
--    parted /dev/sda -- mkpart swap linux-swap -8GB 100%
--    ```
-+   ```bash
-+   parted /dev/sda -- mkpart swap linux-swap -8GB 100%
-+   ```
- 
--    ::: {.note}
--    The swap partition size rules are no different than for other Linux distributions.
--    :::
-+   ::: {.note}
-+   The swap partition size rules are no different than for other Linux distributions.
-+   :::
- 
--4.  Finally, the *boot* partition.
--    NixOS by default uses the ESP (EFI system partition) as its */boot* partition.
--    It uses the initially reserved 512MiB at the start of the disk.
-+4. Finally, the *boot* partition.
-+   NixOS by default uses the ESP (EFI system partition) as its */boot* partition.
-+   It uses the initially reserved 512MiB at the start of the disk.
- 
--    ```bash
--    parted /dev/sda -- mkpart ESP fat32 1MB 512MB
--    parted /dev/sda -- set 3 esp on
--    ```
--    ::: {.note}
--    In case you decided to not create a swap partition, replace `3` by `2`.
--    To be sure of the id number of ESP, run `parted --list`.
--    :::
-+   ```bash
-+   parted /dev/sda -- mkpart ESP fat32 1MB 512MB
-+   parted /dev/sda -- set 3 esp on
-+   ```
-+   ::: {.note}
-+   In case you decided to not create a swap partition, replace `3` by `2`.
-+   To be sure of the id number of ESP, run `parted --list`.
-+   :::
- 
- Once complete, you can follow with
- [](#sec-installation-manual-partitioning-formatting).
-@@ -214,36 +214,36 @@ Here's an example partition scheme for Legacy Boot, using `/dev/sda` as the devi
- You can safely ignore `parted`'s informational message about needing to update /etc/fstab.
- :::
- 
--1.  Create a *MBR* partition table.
-+1. Create a *MBR* partition table.
- 
--    ```bash
--    parted /dev/sda -- mklabel msdos
--    ```
-+   ```bash
-+   parted /dev/sda -- mklabel msdos
-+   ```
- 
--2.  Add the *root* partition.
--    This will fill the disk except for the end part, where the swap will live.
-+2. Add the *root* partition.
-+   This will fill the disk except for the end part, where the swap will live.
- 
--    ```bash
--    parted /dev/sda -- mkpart primary 1MB -8GB
--    ```
-+   ```bash
-+   parted /dev/sda -- mkpart primary 1MB -8GB
-+   ```
- 
--3.  Set the root partition's boot flag to on.
--    This allows the disk to be booted from.
-+3. Set the root partition's boot flag to on.
-+   This allows the disk to be booted from.
- 
--    ```bash
--    parted /dev/sda -- set 1 boot on
--    ```
-+   ```bash
-+   parted /dev/sda -- set 1 boot on
-+   ```
- 
--4.  Finally, add a *swap* partition.
--    The size required will vary according to needs, here a 8GB one is created.
-+4. Finally, add a *swap* partition.
-+   The size required will vary according to needs, here a 8GB one is created.
- 
--    ```bash
--    parted /dev/sda -- mkpart primary linux-swap -8GB 100%
--    ```
-+   ```bash
-+   parted /dev/sda -- mkpart primary linux-swap -8GB 100%
-+   ```
- 
--    ::: {.note}
--    The swap partition size rules are no different than for other Linux distributions.
--    :::
-+   ::: {.note}
-+   The swap partition size rules are no different than for other Linux distributions.
-+   :::
- 
- Once complete, you can follow with
- [](#sec-installation-manual-partitioning-formatting).
-@@ -255,188 +255,188 @@ Once complete, you can follow with
- ::: {.note}
- If you want to create LVM volumes, encrypted filesystem, or RAID devices, do it now before formatting.
- 
---   For creating LVM volumes, the LVM commands, e.g., `pvcreate`, `vgcreate`, and `lvcreate`.
-+- For creating LVM volumes, the LVM commands, e.g., `pvcreate`, `vgcreate`, and `lvcreate`.
- 
---   For creating an encrypted filesystem for your *root* partition see [LUKS encryption](#sec-luks-file-systems).
-+- For creating an encrypted filesystem for your *root* partition see [LUKS encryption](#sec-luks-file-systems).
- 
---   For creating software RAID devices, use `mdadm`.
-+- For creating software RAID devices, use `mdadm`.
- :::
- 
- Use the following commands:
- 
---   For creating an ext4 partition:
-+- For creating an ext4 partition:
- 
--    ```bash
--    mkfs.ext4 -L nixos -i 8192 /dev/sda1
--    ```
+-  ```
 +  ```bash
-+  mkfs.ext4 -L nixos -i 8192 /dev/sda1
-+  ```
- 
--    This creates an ext4 partition at `/dev/sda1`, adds the label "nixos" and `-i` configures our recommended bytes-per-inode ratio.
-+  This creates an ext4 partition at `/dev/sda1`, adds the label "nixos" and `-i` configures our recommended bytes-per-inode ratio.
- 
--    ::: {.note}
--    Nix stores contain a large amount of small files which may exhaust the default ext4 inode allocation.
--    The recommended lower bytes-per-inode ratio costs roughly 1.6% of usable space but doubles the number of inodes, allowing the partition to store twice as many files.
--    :::
-+  ::: {.note}
-+  Nix stores contain a large amount of small files which may exhaust the default ext4 inode allocation.
-+  The recommended lower bytes-per-inode ratio costs roughly 1.6% of usable space but doubles the number of inodes, allowing the partition to store twice as many files.
-+  :::
- 
---   For creating swap partitions:
-+- For creating swap partitions:
- 
--    ```bash
--    mkswap -L swap /dev/sda2
--    ```
-+  ```bash
-+  mkswap -L swap /dev/sda2
-+  ```
- 
--    Again `-L` is used to add the "swap" Label to the partition.
-+  Again `-L` is used to add the "swap" Label to the partition.
- 
---   **UEFI systems**:
-+- **UEFI systems**:
- 
--    For creating boot partitions:
-+  For creating boot partitions:
- 
--    ```bash
--    mkfs.fat -F 32 -n boot /dev/sda3
--    ```
-+  ```bash
-+  mkfs.fat -F 32 -n boot /dev/sda3
-+  ```
- 
--    The `-F 32` flag selects the FAT32 filesystem and `-n` assigns the "boot" label to the partition.
-+  The `-F 32` flag selects the FAT32 filesystem and `-n` assigns the "boot" label to the partition.
- 
- ### Installing {#sec-installation-manual-installing}
- 
- []{#sec-installation-installing} <!-- legacy anchor -->
- 
--1.  Mount the target file system on which NixOS should be installed on `/mnt`, e.g.
-+1. Mount the target file system on which NixOS should be installed on `/mnt`, e.g.
- 
--    ```bash
--    mount /dev/disk/by-label/nixos /mnt
--    ```
-+   ```bash
-+   mount /dev/disk/by-label/nixos /mnt
-+   ```
- 
--2.  **UEFI systems**
-+2. **UEFI systems**
- 
--    Mount the boot file system on `/mnt/boot`, e.g.
-+   Mount the boot file system on `/mnt/boot`, e.g.
- 
--    ```bash
--    mkdir -p /mnt/boot
--    mount -o umask=077 /dev/disk/by-label/boot /mnt/boot
--    ```
-+   ```bash
-+   mkdir -p /mnt/boot
-+   mount -o umask=077 /dev/disk/by-label/boot /mnt/boot
-+   ```
- 
--3.  If your machine has a limited amount of memory, you may want to activate swap devices now (`swapon device`).
--    The installer (or rather, the build actions that it may spawn) may need quite a bit of RAM, depending on your configuration.
-+3. If your machine has a limited amount of memory, you may want to activate swap devices now (`swapon device`).
-+   The installer (or rather, the build actions that it may spawn) may need quite a bit of RAM, depending on your configuration.
- 
--    ```bash
--    swapon /dev/sda2
--    ```
-+   ```bash
-+   swapon /dev/sda2
-+   ```
- 
--4.  You now need to create a file `/mnt/etc/nixos/configuration.nix` that specifies the intended configuration of the system.
--    This is because NixOS has a *declarative* configuration model: you create or edit a description of the desired configuration of your system, and then NixOS takes care of making it happen.
--    The syntax of the NixOS configuration file is described in [](#sec-configuration-syntax), while a list of available configuration options appears in [](#ch-options).
--    A minimal example is shown in [Example: NixOS Configuration](#ex-config).
-+4. You now need to create a file `/mnt/etc/nixos/configuration.nix` that specifies the intended configuration of the system.
-+   This is because NixOS has a *declarative* configuration model: you create or edit a description of the desired configuration of your system, and then NixOS takes care of making it happen.
-+   The syntax of the NixOS configuration file is described in [](#sec-configuration-syntax), while a list of available configuration options appears in [](#ch-options).
-+   A minimal example is shown in [Example: NixOS Configuration](#ex-config).
- 
--    This command accepts an optional `--flake` option, to also generate a `flake.nix` file, if you want to set up a flake-based configuration.
-+   This command accepts an optional `--flake` option, to also generate a `flake.nix` file, if you want to set up a flake-based configuration.
- 
--    The command `nixos-generate-config` can generate an initial configuration file for you:
-+   The command `nixos-generate-config` can generate an initial configuration file for you:
- 
--    ```bash
--    nixos-generate-config --root /mnt
--    ```
-+   ```bash
-+   nixos-generate-config --root /mnt
-+   ```
- 
--    You should then edit `/mnt/etc/nixos/configuration.nix` to suit your needs:
-+   You should then edit `/mnt/etc/nixos/configuration.nix` to suit your needs:
- 
--    ```bash
--    nano /mnt/etc/nixos/configuration.nix
--    ```
-+   ```bash
-+   nano /mnt/etc/nixos/configuration.nix
-+   ```
- 
--    If you're using the graphical ISO image, other editors may be available (such as `vim`).
--    If you have network access, you can also install other editors -- for instance, you can install Emacs by running `nix-env -f '<nixpkgs>' -iA emacs`.
-+   If you're using the graphical ISO image, other editors may be available (such as `vim`).
-+   If you have network access, you can also install other editors -- for instance, you can install Emacs by running `nix-env -f '<nixpkgs>' -iA emacs`.
- 
--    BIOS systems
-+   BIOS systems
- 
--    :   You *must* set the option [](#opt-boot.loader.grub.device) to specify on which disk the GRUB boot loader is to be installed.
--        Without it, NixOS cannot boot.
-+   :   You *must* set the option [](#opt-boot.loader.grub.device) to specify on which disk the GRUB boot loader is to be installed.
-+       Without it, NixOS cannot boot.
- 
--        If there are other operating systems running on the machine before installing NixOS, the [](#opt-boot.loader.grub.useOSProber) option can be set to `true` to automatically add them to the grub menu.
-+       If there are other operating systems running on the machine before installing NixOS, the [](#opt-boot.loader.grub.useOSProber) option can be set to `true` to automatically add them to the grub menu.
- 
--    UEFI systems
-+   UEFI systems
- 
--    :   You must select a boot-loader, either systemd-boot or GRUB.
--        The recommended option is systemd-boot: set the option [](#opt-boot.loader.systemd-boot.enable) to `true`.
--        `nixos-generate-config` should do this automatically for new configurations when booted in UEFI mode.
-+   :   You must select a boot-loader, either systemd-boot or GRUB.
-+       The recommended option is systemd-boot: set the option [](#opt-boot.loader.systemd-boot.enable) to `true`.
-+       `nixos-generate-config` should do this automatically for new configurations when booted in UEFI mode.
- 
--        You may want to look at the options starting with
--        [`boot.loader.efi`](#opt-boot.loader.efi.canTouchEfiVariables) and
--        [`boot.loader.systemd-boot`](#opt-boot.loader.systemd-boot.enable)
--        as well.
-+       You may want to look at the options starting with
-+       [`boot.loader.efi`](#opt-boot.loader.efi.canTouchEfiVariables) and
-+       [`boot.loader.systemd-boot`](#opt-boot.loader.systemd-boot.enable)
-+       as well.
- 
--        If you want to use GRUB, set
--        [](#opt-boot.loader.grub.device) to `nodev` and
--        [](#opt-boot.loader.grub.efiSupport) to `true`.
-+       If you want to use GRUB, set
-+       [](#opt-boot.loader.grub.device) to `nodev` and
-+       [](#opt-boot.loader.grub.efiSupport) to `true`.
- 
--        With systemd-boot, you should not need any special configuration to detect other installed systems.
--        With GRUB, set [](#opt-boot.loader.grub.useOSProber) to `true`, but this will only detect windows partitions, not other Linux distributions.
--        If you dual boot another Linux distribution, use systemd-boot instead.
-+       With systemd-boot, you should not need any special configuration to detect other installed systems.
-+       With GRUB, set [](#opt-boot.loader.grub.useOSProber) to `true`, but this will only detect windows partitions, not other Linux distributions.
-+       If you dual boot another Linux distribution, use systemd-boot instead.
- 
--    If you need to configure networking for your machine the configuration options are described in [](#sec-networking).
--    In particular, while wifi is supported on the installation image, it is not enabled by default in the configuration generated by `nixos-generate-config`.
-+   If you need to configure networking for your machine the configuration options are described in [](#sec-networking).
-+   In particular, while wifi is supported on the installation image, it is not enabled by default in the configuration generated by `nixos-generate-config`.
- 
--    Another critical option is `fileSystems`, specifying the file systems that need to be mounted by NixOS.
--    However, you typically don't need to set it yourself, because `nixos-generate-config` sets it automatically in `/mnt/etc/nixos/hardware-configuration.nix` from your currently mounted file systems.
--    (The configuration file `hardware-configuration.nix` is included from `configuration.nix` and will be overwritten by future invocations of `nixos-generate-config`; thus, you generally should not modify it.)
--    Additionally, you may want to look at [Hardware configuration for known-hardware](https://github.com/NixOS/nixos-hardware) at this point or after installation.
-+   Another critical option is `fileSystems`, specifying the file systems that need to be mounted by NixOS.
-+   However, you typically don't need to set it yourself, because `nixos-generate-config` sets it automatically in `/mnt/etc/nixos/hardware-configuration.nix` from your currently mounted file systems.
-+   (The configuration file `hardware-configuration.nix` is included from `configuration.nix` and will be overwritten by future invocations of `nixos-generate-config`; thus, you generally should not modify it.)
-+   Additionally, you may want to look at [Hardware configuration for known-hardware](https://github.com/NixOS/nixos-hardware) at this point or after installation.
- 
--    ::: {.note}
--    Depending on your hardware configuration or type of file system, you may need to set the option `boot.initrd.kernelModules` to include the kernel modules that are necessary for mounting the root file system, otherwise the installed system will not be able to boot.
--    (If this happens, boot from the installation media again, mount the target file system on `/mnt`, fix `/mnt/etc/nixos/configuration.nix` and rerun `nixos-install`.) In most cases, `nixos-generate-config` will figure out the required modules.
--    :::
-+   ::: {.note}
-+   Depending on your hardware configuration or type of file system, you may need to set the option `boot.initrd.kernelModules` to include the kernel modules that are necessary for mounting the root file system, otherwise the installed system will not be able to boot.
-+   (If this happens, boot from the installation media again, mount the target file system on `/mnt`, fix `/mnt/etc/nixos/configuration.nix` and rerun `nixos-install`.) In most cases, `nixos-generate-config` will figure out the required modules.
-+   :::
- 
--5.  Do the installation:
-+5. Do the installation:
- 
--    ```bash
--    nixos-install
--    ```
-+   ```bash
-+   nixos-install
-+   ```
- 
--    This will install your system based on the configuration you provided.
--    If anything fails due to a configuration problem or any other issue (such as a network outage while downloading binaries from the NixOS binary cache), you can re-run `nixos-install` after fixing your `configuration.nix`.
-+   This will install your system based on the configuration you provided.
-+   If anything fails due to a configuration problem or any other issue (such as a network outage while downloading binaries from the NixOS binary cache), you can re-run `nixos-install` after fixing your `configuration.nix`.
- 
--    If you opted for a flake-based configuration, you will need to pass the `--flake` here as well and specify the name of the configuration as used in the `flake.nix` file.
--    For the default generated flake, this is `nixos`.
-+   If you opted for a flake-based configuration, you will need to pass the `--flake` here as well and specify the name of the configuration as used in the `flake.nix` file.
-+   For the default generated flake, this is `nixos`.
- 
--    ```bash
--    nixos-install --flake 'path/to/flake.nix#nixos'
--    ```
-+   ```bash
-+   nixos-install --flake 'path/to/flake.nix#nixos'
-+   ```
- 
--    As the last step, `nixos-install` will ask you to set the password for the `root` user, e.g.
-+   As the last step, `nixos-install` will ask you to set the password for the `root` user, e.g.
- 
--    ```plain
--    setting root password...
--    New password: ***
--    Retype new password: ***
--    ```
-+   ```plain
-+   setting root password...
-+   New password: ***
-+   Retype new password: ***
-+   ```
- 
--    If you have a user account declared in your `configuration.nix` and plan to log in using this user, set a password before rebooting, e.g. for the `alice` user:
-+   If you have a user account declared in your `configuration.nix` and plan to log in using this user, set a password before rebooting, e.g. for the `alice` user:
- 
--    ```bash
--    nixos-enter --root /mnt -c 'passwd alice'
--    ```
-+   ```bash
-+   nixos-enter --root /mnt -c 'passwd alice'
-+   ```
- 
--    ::: {.note}
--    For unattended installations, it is possible to use `nixos-install --no-root-passwd` in order to disable the password prompt entirely.
--    :::
-+   ::: {.note}
-+   For unattended installations, it is possible to use `nixos-install --no-root-passwd` in order to disable the password prompt entirely.
-+   :::
- 
--6.  If everything went well:
-+6. If everything went well:
- 
--    ```bash
--    reboot
--    ```
-+   ```bash
-+   reboot
-+   ```
- 
--7.  You should now be able to boot into the installed NixOS.
--    The GRUB boot menu shows a list of *available configurations* (initially just one).
--    Every time you change the NixOS configuration (see [Changing Configuration](#sec-changing-config)), a new item is added to the menu.
--    This allows you to easily roll back to a previous configuration if something goes wrong.
-+7. You should now be able to boot into the installed NixOS.
-+   The GRUB boot menu shows a list of *available configurations* (initially just one).
-+   Every time you change the NixOS configuration (see [Changing Configuration](#sec-changing-config)), a new item is added to the menu.
-+   This allows you to easily roll back to a previous configuration if something goes wrong.
- 
--    Use your declared user account to log in.
--    If you didn't declare one, you should still be able to log in using the `root` user.
-+   Use your declared user account to log in.
-+   If you didn't declare one, you should still be able to log in using the `root` user.
- 
--    ::: {.note}
--    Some graphical display managers such as SDDM do not allow `root` login by default, so you might need to switch to TTY.
--    Refer to [](#sec-user-management) for details on declaring user accounts.
--    :::
-+   ::: {.note}
-+   Some graphical display managers such as SDDM do not allow `root` login by default, so you might need to switch to TTY.
-+   Refer to [](#sec-user-management) for details on declaring user accounts.
-+   :::
- 
--    You may also want to install some software.
--    This will be covered in [](#sec-package-management).
-+   You may also want to install some software.
-+   This will be covered in [](#sec-package-management).
- 
- ### Installation summary {#sec-installation-manual-summary}
- 
-diff --git a/nixos/doc/manual/installation/obtaining.chapter.md b/nixos/doc/manual/installation/obtaining.chapter.md
-index 7c13ae004787..118b309ab7dd 100644
---- a/nixos/doc/manual/installation/obtaining.chapter.md
-+++ b/nixos/doc/manual/installation/obtaining.chapter.md
-@@ -8,11 +8,11 @@ NixOS might not work very well on such systems.
- 
- As an alternative to installing NixOS yourself, you can get a running NixOS system through several other means:
- 
---   Using virtual appliances in Open Virtualization Format (OVF) that can be imported into VirtualBox.
--    These are available from the [NixOS download page](https://nixos.org/download.html#nixos-virtualbox).
-+- Using virtual appliances in Open Virtualization Format (OVF) that can be imported into VirtualBox.
-+  These are available from the [NixOS download page](https://nixos.org/download.html#nixos-virtualbox).
- 
---   Using AMIs for Amazon's EC2.
--    To find one for your region, please refer to the [download page](https://nixos.org/download.html#nixos-amazon).
-+- Using AMIs for Amazon's EC2.
-+  To find one for your region, please refer to the [download page](https://nixos.org/download.html#nixos-amazon).
- 
---   Using NixOps, the NixOS-based cloud deployment tool, which allows you to provision VirtualBox and EC2 NixOS instances from declarative specifications.
--    Check out the [NixOps homepage](https://nixos.org/nixops) for details.
-+- Using NixOps, the NixOS-based cloud deployment tool, which allows you to provision VirtualBox and EC2 NixOS instances from declarative specifications.
-+  Check out the [NixOps homepage](https://nixos.org/nixops) for details.
-diff --git a/nixos/doc/manual/installation/upgrading.chapter.md b/nixos/doc/manual/installation/upgrading.chapter.md
-index c86318ea3d36..ab196d820446 100644
---- a/nixos/doc/manual/installation/upgrading.chapter.md
-+++ b/nixos/doc/manual/installation/upgrading.chapter.md
-@@ -5,19 +5,19 @@ A channel is a Nix mechanism for distributing Nix expressions and associated bin
- The NixOS channels are updated automatically from NixOS's Git repository after certain tests have passed and a selection of packages has been built successfully (see `nixos/release-combined.nix` and `nixos/release-small.nix`).
- These channels are:
- 
---   *Stable channels*, such as [`nixos-26.11`](https://channels.nixos.org/nixos-26.11).
--    These only get conservative bug fixes and package upgrades.
--    For instance, a channel update may cause the Linux kernel on your system to be upgraded from 4.19.34 to 4.19.38 (a minor bug fix), but not from 4.19.x to 4.20.x (a major change that has the potential to break things).
--    Stable channels are generally maintained until the next stable branch is created.
--
---   The *unstable channel*, [`nixos-unstable`](https://channels.nixos.org/nixos-unstable).
--    This corresponds to NixOS's main development branch, and may thus see radical changes between channel updates.
--    It's not recommended for production systems.
--
---   *Small channels*, such as [`nixos-26.11-small`](https://channels.nixos.org/nixos-26.11-small) or [`nixos-unstable-small`](https://channels.nixos.org/nixos-unstable-small).
--    These are identical to the stable and unstable channels described above, except that they contain fewer binary packages.
--    This means they get updated faster than the regular channels (for instance, when a critical security patch is committed to NixOS's source tree), but may require more packages to be built from source than usual.
--    They're mostly intended for server environments and as such contain few GUI applications.
-+- *Stable channels*, such as [`nixos-26.11`](https://channels.nixos.org/nixos-26.11).
-+  These only get conservative bug fixes and package upgrades.
-+  For instance, a channel update may cause the Linux kernel on your system to be upgraded from 4.19.34 to 4.19.38 (a minor bug fix), but not from 4.19.x to 4.20.x (a major change that has the potential to break things).
-+  Stable channels are generally maintained until the next stable branch is created.
-+
-+- The *unstable channel*, [`nixos-unstable`](https://channels.nixos.org/nixos-unstable).
-+  This corresponds to NixOS's main development branch, and may thus see radical changes between channel updates.
-+  It's not recommended for production systems.
-+
-+- *Small channels*, such as [`nixos-26.11-small`](https://channels.nixos.org/nixos-26.11-small) or [`nixos-unstable-small`](https://channels.nixos.org/nixos-unstable-small).
-+  These are identical to the stable and unstable channels described above, except that they contain fewer binary packages.
-+  This means they get updated faster than the regular channels (for instance, when a critical security patch is committed to NixOS's source tree), but may require more packages to be built from source than usual.
-+  They're mostly intended for server environments and as such contain few GUI applications.
- 
- To see what channels are available, go to <https://channels.nixos.org>.
- (Note that the URIs of the various channels redirect to a directory that contains the channel's latest version and includes ISO images and VirtualBox appliances.)
-diff --git a/pkgs/development/haskell-modules/HACKING.md b/pkgs/development/haskell-modules/HACKING.md
-index 3338e9bf0d64..d3b273e6dbe2 100644
---- a/pkgs/development/haskell-modules/HACKING.md
-+++ b/pkgs/development/haskell-modules/HACKING.md
-@@ -21,31 +21,31 @@ It is described at the end of this document.
- 
- In this section we create the PR for merging `haskell-updates` into `staging`.
- 
--1.  Make sure the `haskell-updates` branch is up-to-date with a *merge base* of `staging` and `master`.
--    `haskell-updates` is not based *on* `staging`, so that it can share binary cache with `master`.
-+1. Make sure the `haskell-updates` branch is up-to-date with a *merge base* of `staging` and `master`.
-+   `haskell-updates` is not based *on* `staging`, so that it can share binary cache with `master`.
- 
--1.  Update the Stackage Nightly resolver used by Nixpkgs and create a commit:
-+1. Update the Stackage Nightly resolver used by Nixpkgs and create a commit:
- 
--    ```bash
--    ./maintainers/scripts/haskell/update-stackage.sh --do-commit
--    ```
-+   ```bash
-+   ./maintainers/scripts/haskell/update-stackage.sh --do-commit
-+   ```
- 
--1.  Update the Hackage package set used by Nixpkgs and create a commit:
-+1. Update the Hackage package set used by Nixpkgs and create a commit:
- 
--    ```bash
--    ./maintainers/scripts/haskell/update-hackage.sh --do-commit
--    ```
-+   ```bash
-+   ./maintainers/scripts/haskell/update-hackage.sh --do-commit
-+   ```
- 
--1.  Regenerate the Haskell package set used in Nixpkgs and create a commit:
-+1. Regenerate the Haskell package set used in Nixpkgs and create a commit:
- 
--    ```bash
--    ./maintainers/scripts/haskell/regenerate-hackage-packages.sh --do-commit
--    ```
-+   ```bash
-+   ./maintainers/scripts/haskell/regenerate-hackage-packages.sh --do-commit
-+   ```
- 
--1.  Push these commits to the `haskell-updates` branch of the NixOS/nixpkgs repository.
-+1. Push these commits to the `haskell-updates` branch of the NixOS/nixpkgs repository.
- 
--1.  Open a PR on Nixpkgs for merging `haskell-updates` into `staging`.
--    The recommended PR title and body text are described in the `merge-and-open-pr.sh` section.
-+1. Open a PR on Nixpkgs for merging `haskell-updates` into `staging`.
-+   The recommended PR title and body text are described in the `merge-and-open-pr.sh` section.
- 
- ## Notify Maintainers and Fix Broken Packages
- 
-@@ -115,20 +115,20 @@ Some of these packages may have a maintainer in Nixpkgs.
- If these maintainers have not been given 7 days to fix up their package, then make sure to remove those packages from the list before continuing.
- After saving and exiting the editor, the following will happen:
- 
---   Packages from the list will be added to [`configuration-hackage2nix/broken.yaml`](configuration-hackage2nix/broken.yaml).
--    This is a list of Haskell packages that are known to be broken.
-+- Packages from the list will be added to [`configuration-hackage2nix/broken.yaml`](configuration-hackage2nix/broken.yaml).
-+  This is a list of Haskell packages that are known to be broken.
- 
---   [`hackage-packages.nix`](hackage-packages.nix) will be regenerated.
--    This will mark all Haskell packages in `configuration-hackage2nix/broken.yaml` as `broken`.
-+- [`hackage-packages.nix`](hackage-packages.nix) will be regenerated.
-+  This will mark all Haskell packages in `configuration-hackage2nix/broken.yaml` as `broken`.
- 
---   The [`configuration-hackage2nix/transitive-broken.yaml`](configuration-hackage2nix/transitive-broken.yaml) file will be updated.
--    This is a list of Haskell packages that depend on a package in `configuration-hackage2nix/broken.yaml` or `configuration-hackage2nix/transitive-broken.yaml`
-+- The [`configuration-hackage2nix/transitive-broken.yaml`](configuration-hackage2nix/transitive-broken.yaml) file will be updated.
-+  This is a list of Haskell packages that depend on a package in `configuration-hackage2nix/broken.yaml` or `configuration-hackage2nix/transitive-broken.yaml`
- 
---   `hackage-packages.nix` will be regenerated again.
--    This will set `hydraPlatforms = none` for all the packages in `configuration-hackage2nix/transitive-broken.yaml`.
--    This makes sure that Hydra does not try to build any of these packages.
-+- `hackage-packages.nix` will be regenerated again.
-+  This will set `hydraPlatforms = none` for all the packages in `configuration-hackage2nix/transitive-broken.yaml`.
-+  This makes sure that Hydra does not try to build any of these packages.
- 
---   All updated files will be committed.
-+- All updated files will be committed.
- 
- ## Merge `haskell-updates` into `staging`
- 
-@@ -136,72 +136,72 @@ Now it is time to merge the `haskell-updates` PR you opened above.
- 
- Before doing this, make sure of the following:
- 
---   All Haskell packages that fail to build are correctly marked broken or transitively broken.
-+- All Haskell packages that fail to build are correctly marked broken or transitively broken.
- 
---   The `maintained` and `mergeable` jobs are passing on Hydra.
-+- The `maintained` and `mergeable` jobs are passing on Hydra.
- 
---   The maintainers for any maintained Haskell packages that are newly broken have been pinged on GitHub and given at least a week to fix their packages.
--    This is especially important for widely-used packages like `cachix`.
-+- The maintainers for any maintained Haskell packages that are newly broken have been pinged on GitHub and given at least a week to fix their packages.
-+  This is especially important for widely-used packages like `cachix`.
- 
---   Keep an eye on the next `staging-next` iteration (which is branched off from `staging`) to confirm that there are no show stopping issues stemming from interactions between changes on `staging` and `haskell-updates`.
--    Also be aware that build or eval regressions from a `haskell-updates` iteration may only become apparent on `staging-next`, especially when the `haskell-updates` jobset had e.g. Darwin builds disabled.
-+- Keep an eye on the next `staging-next` iteration (which is branched off from `staging`) to confirm that there are no show stopping issues stemming from interactions between changes on `staging` and `haskell-updates`.
-+  Also be aware that build or eval regressions from a `haskell-updates` iteration may only become apparent on `staging-next`, especially when the `haskell-updates` jobset had e.g. Darwin builds disabled.
- 
- ## Script for Merging `haskell-updates` and Opening a New PR
- 
- There is a script that automates merging the current `haskell-updates` PR and opening the next one.
- When you want to merge the currently open `haskell-updates` PR, you can run the script with the following steps:
- 
--1.  Make sure you have previously authenticated with the `gh` command.
--    The script uses the `gh` command to merge the current PR and open a new one.
--    You should only need to do this once.
-+1. Make sure you have previously authenticated with the `gh` command.
-+   The script uses the `gh` command to merge the current PR and open a new one.
-+   You should only need to do this once.
- 
--    This command can be used to authenticate:
-+   This command can be used to authenticate:
- 
--    ```bash
--    gh auth login
--    ```
-+   ```bash
-+   gh auth login
-+   ```
- 
--    This command can be used to confirm that you have already authenticated:
-+   This command can be used to confirm that you have already authenticated:
- 
--    ```bash
--    gh auth status
--    ```
-+   ```bash
-+   gh auth status
-+   ```
- 
--1.  Make sure you have correctly marked packages broken.
--    One of the previous sections explains how to do this.
-+1. Make sure you have correctly marked packages broken.
-+   One of the previous sections explains how to do this.
- 
--    In short:
-+   In short:
- 
--    ```bash
--    ./maintainers/scripts/haskell/hydra-report.hs get-report
--    ./maintainers/scripts/haskell/hydra-report.hs mark-broken-list
--    ./maintainers/scripts/haskell/mark-broken.sh --do-commit
--    ```
-+   ```bash
-+   ./maintainers/scripts/haskell/hydra-report.hs get-report
-+   ./maintainers/scripts/haskell/hydra-report.hs mark-broken-list
-+   ./maintainers/scripts/haskell/mark-broken.sh --do-commit
-+   ```
- 
--1.  Go to https://hydra.nixos.org/jobset/nixpkgs/haskell-updates and force an evaluation of the `haskell-updates` jobset.
--    See one of the following sections for how to do this.
--    Make sure there are no evaluation errors.
--    If there are remaining evaluation errors, fix them before continuing with this merge.
-+1. Go to https://hydra.nixos.org/jobset/nixpkgs/haskell-updates and force an evaluation of the `haskell-updates` jobset.
-+   See one of the following sections for how to do this.
-+   Make sure there are no evaluation errors.
-+   If there are remaining evaluation errors, fix them before continuing with this merge.
- 
--1.  Run the script to merge `haskell-updates`:
-+1. Run the script to merge `haskell-updates`:
- 
--    ```bash
--    ./maintainers/scripts/haskell/merge-and-open-pr.sh PR_NUM_OF_CURRENT_HASKELL_UPDATES_PR
--    ```
-+   ```bash
-+   ./maintainers/scripts/haskell/merge-and-open-pr.sh PR_NUM_OF_CURRENT_HASKELL_UPDATES_PR
-+   ```
- 
--    Find the PR number easily [here](https://github.com/nixos/nixpkgs/pulls?q=is%3Apr+is%3Aopen+head%3Ahaskell-updates)
-+   Find the PR number easily [here](https://github.com/nixos/nixpkgs/pulls?q=is%3Apr+is%3Aopen+head%3Ahaskell-updates)
- 
--    This does the following things:
-+   This does the following things:
- 
--    1.  Fetches `origin`, makes sure you currently have the `haskell-updates` branch checked out, and makes sure your currently checked-out `haskell-updates` branch is on the same commit as `origin/haskell-updates`.
-+   1. Fetches `origin`, makes sure you currently have the `haskell-updates` branch checked out, and makes sure your currently checked-out `haskell-updates` branch is on the same commit as `origin/haskell-updates`.
- 
--    1.  Merges the currently open `haskell-updates` PR.
-+   1. Merges the currently open `haskell-updates` PR.
- 
--    1.  Updates Stackage and Hackage snapshots.
--        Regenerates the Haskell package set.
-+   1. Updates Stackage and Hackage snapshots.
-+      Regenerates the Haskell package set.
- 
--    1.  Pushes the commits updating Stackage and Hackage and opens a new `haskell-updates` PR on Nixpkgs.
--        If you'd like to do this by hand, look in the script for the recommended PR title and body text.
-+   1. Pushes the commits updating Stackage and Hackage and opens a new `haskell-updates` PR on Nixpkgs.
-+      If you'd like to do this by hand, look in the script for the recommended PR title and body text.
- 
- ## Update Hackage Version Information
- 
-@@ -216,49 +216,49 @@ The best time to do this is after `staging-next` has been merged since this is t
- 
- Here are some additional tips that didn't fit in above.
- 
---   Hydra tries to evaluate the `haskell-updates` branch (in the [`nixpkgs:haskell-updates`](https://hydra.nixos.org/jobset/nixpkgs/haskell-updates) jobset) every 4 hours.
--    It is possible to force a new Hydra evaluation without waiting 4 hours by the following steps:
-+- Hydra tries to evaluate the `haskell-updates` branch (in the [`nixpkgs:haskell-updates`](https://hydra.nixos.org/jobset/nixpkgs/haskell-updates) jobset) every 4 hours.
-+  It is possible to force a new Hydra evaluation without waiting 4 hours by the following steps:
- 
--    1. Log into Hydra with your GitHub or Google account.
--    1. Go to the [nixpkgs:haskell-updates](https://hydra.nixos.org/jobset/nixpkgs/haskell-updates) jobset.
--    1. Click the `Actions` button.
--    1. Select `Evaluate this jobset`.
--    1. If you refresh the page, there should be a new `Evaluation running since:` line.
--    1. Evaluations take about 10 minutes to finish.
-+  1. Log into Hydra with your GitHub or Google account.
-+  1. Go to the [nixpkgs:haskell-updates](https://hydra.nixos.org/jobset/nixpkgs/haskell-updates) jobset.
-+  1. Click the `Actions` button.
-+  1. Select `Evaluate this jobset`.
-+  1. If you refresh the page, there should be a new `Evaluation running since:` line.
-+  1. Evaluations take about 10 minutes to finish.
- 
---   It is sometimes helpful to update the version of [`cabal2nix` / `hackage2nix`](https://github.com/NixOS/cabal2nix) that our maintainer scripts use.
--    This can be done with the [`maintainers/scripts/haskell/update-cabal2nix-unstable.sh`](../../../maintainers/scripts/haskell/update-cabal2nix-unstable.sh) script.
-+- It is sometimes helpful to update the version of [`cabal2nix` / `hackage2nix`](https://github.com/NixOS/cabal2nix) that our maintainer scripts use.
-+  This can be done with the [`maintainers/scripts/haskell/update-cabal2nix-unstable.sh`](../../../maintainers/scripts/haskell/update-cabal2nix-unstable.sh) script.
- 
--    You might want to do this if a user contributes a fix to `cabal2nix` that will immediately fix a Haskell package in Nixpkgs.
--    First, merge in the PR to `cabal2nix`, then run `update-cabal2nix-unstable.sh`.
--    Finally, run [`regenerate-hackage-packages.sh`](../../../maintainers/scripts/haskell/regenerate-hackage-packages.sh) to regenerate the Hackage package set with the updated version of `hackage2nix`.
-+  You might want to do this if a user contributes a fix to `cabal2nix` that will immediately fix a Haskell package in Nixpkgs.
-+  First, merge in the PR to `cabal2nix`, then run `update-cabal2nix-unstable.sh`.
-+  Finally, run [`regenerate-hackage-packages.sh`](../../../maintainers/scripts/haskell/regenerate-hackage-packages.sh) to regenerate the Hackage package set with the updated version of `hackage2nix`.
- 
---   Make sure never to update the Hackage package hashes in [`pkgs/data/misc/hackage/`](../../../pkgs/data/misc/hackage/), or the pinned Stackage Nightly versions on the release branches (like `release-21.05`).
-+- Make sure never to update the Hackage package hashes in [`pkgs/data/misc/hackage/`](../../../pkgs/data/misc/hackage/), or the pinned Stackage Nightly versions on the release branches (like `release-21.05`).
- 
--    This means that the [`update-hackage.sh`](../../../maintainers/scripts/haskell/update-hackage.sh) and [`update-stackage.sh`](../../../maintainers/scripts/haskell/update-stackage.sh) scripts should never be used on the release branches.
-+  This means that the [`update-hackage.sh`](../../../maintainers/scripts/haskell/update-hackage.sh) and [`update-stackage.sh`](../../../maintainers/scripts/haskell/update-stackage.sh) scripts should never be used on the release branches.
- 
--    However, changing other files in `./.` and regenerating the package set is encouraged.
--    This can be done with [`regenerate-hackage-packages.sh`](../../../maintainers/scripts/haskell/regenerate-hackage-packages.sh) as described above.
-+  However, changing other files in `./.` and regenerating the package set is encouraged.
-+  This can be done with [`regenerate-hackage-packages.sh`](../../../maintainers/scripts/haskell/regenerate-hackage-packages.sh) as described above.
- 
---   The Haskell team members generally hang out in the Matrix room [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org).
-+- The Haskell team members generally hang out in the Matrix room [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org).
- 
---   This is a checklist for things that need to happen when a new member is added to the Nixpkgs Haskell team.
-+- This is a checklist for things that need to happen when a new member is added to the Nixpkgs Haskell team.
- 
--    1.  Add the person to the [@NixOS/haskell](https://github.com/orgs/NixOS/teams/haskell) team.
--        You may need to ask someone in the NixOS organization to do this, like [@domenkozar](https://github.com/domenkozar).
--        This gives the new member access to the GitHub repos like [cabal2nix](https://github.com/NixOS/cabal2nix).
-+  1. Add the person to the [@NixOS/haskell](https://github.com/orgs/NixOS/teams/haskell) team.
-+     You may need to ask someone in the NixOS organization to do this, like [@domenkozar](https://github.com/domenkozar).
-+     This gives the new member access to the GitHub repos like [cabal2nix](https://github.com/NixOS/cabal2nix).
- 
--    1.  Add the person as a maintainer for the following packages on Hackage:
--        - https://hackage.haskell.org/package/cabal2nix
--        - https://hackage.haskell.org/package/distribution-nixpkgs
--        - https://hackage.haskell.org/package/hackage-db
--        - https://hackage.haskell.org/package/jailbreak-cabal
--        - https://hackage.haskell.org/package/language-nix
-+  1. Add the person as a maintainer for the following packages on Hackage:
-+     - https://hackage.haskell.org/package/cabal2nix
-+     - https://hackage.haskell.org/package/distribution-nixpkgs
-+     - https://hackage.haskell.org/package/hackage-db
-+     - https://hackage.haskell.org/package/jailbreak-cabal
-+     - https://hackage.haskell.org/package/language-nix
- 
--    1.  Add the person to the `haskell` team in [`maintainers/team-list.nix`](../../../maintainers/team-list.nix).
--        This team is responsible for some important packages in [release-haskell.nix](../../top-level/release-haskell.nix).
-+  1. Add the person to the `haskell` team in [`maintainers/team-list.nix`](../../../maintainers/team-list.nix).
-+     This team is responsible for some important packages in [release-haskell.nix](../../top-level/release-haskell.nix).
- 
--    1.  Update the [Nextcloud Calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) and work the new member into the `haskell-updates` rotation.
-+  1. Update the [Nextcloud Calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) and work the new member into the `haskell-updates` rotation.
- 
--    1.  Optionally, have the new member add themselves to the Haskell section in [`OWNERS`](../../../ci/OWNERS).
--        This will cause them to get pinged on most Haskell-related PRs.
-+  1. Optionally, have the new member add themselves to the Haskell section in [`OWNERS`](../../../ci/OWNERS).
-+     This will cause them to get pinged on most Haskell-related PRs.
+   grep -IR '\([^a-zA-Z]\|^\)gs\( \|$\|"\)' "$TEXMFDIST"/scripts
+   grep -IR 'rungs' "$TEXMFDIST"
+   ```
