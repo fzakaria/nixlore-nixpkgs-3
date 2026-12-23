@@ -1,24 +1,18 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Shr init
-Date: Wed, 23 Dec 2026 15:11:29 +0000
-Message-ID: <606407.r6481611185@nixpkgs.nixlore.dev>
-In-Reply-To: <606407@nixpkgs.nixlore.dev>
-References: <606407@nixpkgs.nixlore.dev>
+Subject: Re: Docs before 6.2.0 Improper Access Control via media-auth Attachment Authorization
+Date: Wed, 23 Dec 2026 15:13:45 +0000
+Message-ID: <606457.c7997772570@nixpkgs.nixlore.dev>
+In-Reply-To: <606457@nixpkgs.nixlore.dev>
+References: <606457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606407#pullrequestreview-6481611185
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606457#issuecomment-7997772570
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223151129.azqaqyw9GOsrhNGyhp5JANjvUaonuVGpTmZVBWJLTd8@z>
 
-Changes requested.
+Change landed in master already: https://github.com/NixOS/nixpkgs/pull/604833
 
-This project has one commit from two hours ago with a single 58 line source file. I don't think this is a good fit for nixpkgs yet. See also our [guidelines for adding new packages](https://github.com/NixOS/nixpkgs/blob/f10ab7652fa1e5ff7c4141062218d16a095e16e6/pkgs/README.md#quick-start-to-adding-a-package).
-
-I added some informational feedback anyway but fixing them won't change that. 
-
----
-
-The PR title doesn't follow our commit conventions. It should be "shr: init at 0.1.0"
+Awaiting my merge of 6.1.1 into 26.11 and then I'll backport it too.
+Need to check if v5 is also affected.
