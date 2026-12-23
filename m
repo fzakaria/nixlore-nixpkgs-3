@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyhik: 0.5.0 -> 0.5.1
-Date: Wed, 23 Dec 2026 21:18:06 +0000
-Message-ID: <602223.merged.1798060686@nixpkgs.nixlore.dev>
-In-Reply-To: <602223@nixpkgs.nixlore.dev>
-References: <602223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] intellij-idea: 2026.3.0.1 -> 2026.3.1
+Date: Wed, 23 Dec 2026 21:18:40 +0000
+Message-ID: <606639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602223
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606639
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5fedc4b66b6712a5899854cf83a3e4dde5b6202.
+Bot-based backport to `release-26.11`, triggered by a label in #598645.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606639
+base-commit: 43b2c1d8493a278026306c7bc687e3d3b2711fe1
