@@ -1,19 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.swh-core: 5.1.2 -> 5.2.0
-Date: Wed, 23 Dec 2026 08:28:32 +0000
-Message-ID: <606312.r6475763358@nixpkgs.nixlore.dev>
-In-Reply-To: <606312@nixpkgs.nixlore.dev>
-References: <606312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goawk: 1.33.0 -> 1.34.0
+Date: Wed, 23 Dec 2026 08:29:37 +0000
+Message-ID: <606193.c7985537672@nixpkgs.nixlore.dev>
+In-Reply-To: <606193@nixpkgs.nixlore.dev>
+References: <606193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606312#pullrequestreview-6475763358
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606193#issuecomment-7985537672
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Command: `nixpkgs-review pr 606193`
+Commit: `2715dc0f42c99f3085fd9c68ab5e4535942361a7`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- goawk
