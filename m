@@ -1,18 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] notion-app: (linux) init at 7.49.0
-Date: Wed, 23 Dec 2026 15:18:27 +0000
-Message-ID: <606056.c7997930928@nixpkgs.nixlore.dev>
-In-Reply-To: <606056@nixpkgs.nixlore.dev>
-References: <606056@nixpkgs.nixlore.dev>
+Subject: Re: Dawarich before 1.26.0 Insecure Deserialization via Oj Object Mode in Data Import
+Date: Wed, 23 Dec 2026 15:18:30 +0000
+Message-ID: <606489.c7997932713@nixpkgs.nixlore.dev>
+In-Reply-To: <606489@nixpkgs.nixlore.dev>
+References: <606489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606056#issuecomment-7997930928
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606489#issuecomment-7997932713
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223151827.SKKX7nps_JwnzChw5x5sGGuebiuFqD_jGp0HCbrfprk@z>
 
-@xiaoxiangmoe please review now, I think this pattern with `supportedFeatures = [ "commit" ]` works to keep the update script maintainable per architecture.
+I swear, nothing in the 1.26.0 release notes suggests there was a security fix.
 
-I tested the update script on linux like so `nix-shell maintainers/scripts/update.nix --argstr package notion-app --argstr skip-prompt true --arg commit true` and it produced identical output as https://github.com/NixOS/nixpkgs/pull/597215, with a new commit `notion-app: (darwin) 7.42.3 -> 7.48.0`.
+Thankfully this seems like an easy backport for 26.11. I probably don't care about 26.05 by now and I'll just mark it as vulnerable.
