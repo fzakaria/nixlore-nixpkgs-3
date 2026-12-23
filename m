@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] immudb: 1.12.3 -> 1.12.5
-Date: Wed, 23 Dec 2026 22:48:14 +0000
-Message-ID: <606682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] immudb: 1.12.3 -> 1.12.5
+Date: Wed, 23 Dec 2026 22:48:15 +0000
+Message-ID: <606682.patch.ccb7009ab5bf@nixpkgs.nixlore.dev>
+In-Reply-To: <606682@nixpkgs.nixlore.dev>
+References: <606682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606682/commits/ccb7009ab5bf1469bdbad54c14e436119b58ca96
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #606510.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3cb8dba17c6cdecc91da3054391b5c88208afbb7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606682
-base-commit: 9faf3c9f4cbfb9776d55d75efb9d813754755186
+ pkgs/by-name/im/immudb/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/im/immudb/package.nix b/pkgs/by-name/im/immudb/package.nix
+index 198a378d637f..4742111f4938 100644
+--- a/pkgs/by-name/im/immudb/package.nix
++++ b/pkgs/by-name/im/immudb/package.nix
+@@ -15,13 +15,13 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "immudb";
+-  version = "1.12.3";
++  version = "1.12.5";
+ 
+   src = fetchFromGitHub {
+     owner = "codenotary";
+     repo = "immudb";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Vq3bbTfJDrceLpzwAy1GaSwqT3gr1rkm5UYytsznzeo=";
++    hash = "sha256-POhyaELy1WVCATae7R9FgL8YmJK4bsBHinP83T3bdmE=";
+   };
+ 
+   postPatch = ''
