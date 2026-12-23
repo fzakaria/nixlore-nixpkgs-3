@@ -1,17 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "egecelikci" <egecelikci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_tinyconfig: fix kernel builder no modules build path
-Date: Wed, 23 Dec 2026 13:20:00 +0000
-Message-ID: <606403.r6480017797@nixpkgs.nixlore.dev>
-In-Reply-To: <606403@nixpkgs.nixlore.dev>
-References: <606403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidromePlugins.listenbrainz-sync: init at 1.0.1
+Date: Wed, 23 Dec 2026 13:20:48 +0000
+Message-ID: <603119.c7994141874@nixpkgs.nixlore.dev>
+In-Reply-To: <603119@nixpkgs.nixlore.dev>
+References: <603119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606403#pullrequestreview-6480017797
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603119#issuecomment-7994141874
+X-GitHub-Login: egecelikci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+thanks for this
 
-Are you sure this is the correct fix? The `config` thing from above is already adding `CONFIG_` to each thing.
+> Not listing as a reason we shouldn't accept this, just wondering if there's any reasonable place we should put this disclaimer from the repo as that's a pretty big disclaimer.
+
+This is just a disclaimer for the sake of transparency, given that I am not a Rust developer thus can not realistically take 100% responsibility for the code written. Apart from that, I try to do everything to the best of my ability.
