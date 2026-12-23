@@ -1,19 +1,52 @@
-From: "keegancsmith" <keegancsmith@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp-cli: 0.0.1796976049-g67bbf6 -> 0.0.1797912038-g99059a
-Date: Wed, 23 Dec 2026 10:24:41 +0000
-Message-ID: <605897.r6477379697@nixpkgs.nixlore.dev>
-In-Reply-To: <605897@nixpkgs.nixlore.dev>
-References: <605897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gjs: enable structuredAttrs, modernize, patch test shebangs
+Date: Wed, 23 Dec 2026 10:19:44 +0000
+Message-ID: <606341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605897#pullrequestreview-6477379697
-X-GitHub-Login: keegancsmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606341
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223101944.k4UH-b0VtmrdjZXWk2DeFnT4VrK34lRyUManwVObT_s@z>
 
-Approved.
+No change in CA hashes of the outputs (when cherry-picked onto master and with separateDebugInfo disabled since that breaks CA).
 
-@NixOS/nixpkgs-merge-bot merge
+## Things done
 
-Reviewed-by: keegancsmith <keegancsmith@users.noreply.github.com>
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606341
+base-commit: aab949efc042c38542b53e07f5d89c6bd66189bc
