@@ -1,27 +1,41 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: fetch src tarball instead of git in update script
-Date: Wed, 23 Dec 2026 21:39:28 +0000
-Message-ID: <606630.rc5038931147@nixpkgs.nixlore.dev>
-In-Reply-To: <606630.patch.990ad45b9c59@nixpkgs.nixlore.dev>
-References: <606630@nixpkgs.nixlore.dev> <606630.patch.990ad45b9c59@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tamarin-prover: build with default GHC
+Date: Wed, 23 Dec 2026 21:49:54 +0000
+Message-ID: <606662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606630#discussion_r5038931147
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606662
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223213928.oQ8gZWQB4uEv2Z7zkDiELZN_FI3n0_-uEBn0TS-S-NY@z>
+Message-ID: <20261223214954.0uFol0f-tFKuxWmVhrj-xFRIoarKXgQzYzn9OP21wDw@z>
 
-> diff --git a/pkgs/os-specific/linux/kernel/update-zen.py b/pkgs/os-specific/linux/kernel/update-zen.py
-> @@ -113,5 +102,8 @@ def read_file(relpath):
->              break
->      old_version, old_suffix = read_file('zen-kernels.nix')
->      if old_version != zen_version or old_suffix != zen_suffix:
-> -        zen_hash = nix_prefetch_git('https://github.com/zen-kernel/zen-kernel.git', zen_tag)
-> +        zen_hash = nix_prefetch_url(
-> +            f"https://github.com/zen-kernel/zen-kernel/archive/{zen_tag}.tar.gz",
+Getting things off of GHC 9.6...
 
-~~Might want to have this pick up GITHUB_TOKEN from env to avoid rate limits?~~
+## Things done
 
-Sorry, not actually needed here.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606662
+base-commit: eb529b0e593cc2b4a0de7989af3611e765d0ea7b
