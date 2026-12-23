@@ -1,49 +1,59 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rust_1_101: init at 1.101.0
-Date: Wed, 23 Dec 2026 22:49:46 +0000
-Message-ID: <606683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dev-static
+Date: Wed, 23 Dec 2026 22:49:47 +0000
+Message-ID: <606683.patch.3542a1ee85ba@nixpkgs.nixlore.dev>
+In-Reply-To: <606683@nixpkgs.nixlore.dev>
+References: <606683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606683/commits/3542a1ee85ba7ed81a9ae602c91ddd544a2a0caa
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606683
-base-commit: bb8eeedfa46bed92a58e5a909d8051ceca71bfb9
+ pkgs/development/compilers/rust/bootstrap.nix   | 2 +-
+ pkgs/development/compilers/rust/print-hashes.sh | 2 +-
+ pkgs/development/compilers/rust/rustc.nix       | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/rust/bootstrap.nix b/pkgs/development/compilers/rust/bootstrap.nix
+index e01dac1e9435..d0c3a50ddf31 100644
+--- a/pkgs/development/compilers/rust/bootstrap.nix
++++ b/pkgs/development/compilers/rust/bootstrap.nix
+@@ -10,7 +10,7 @@ let
+   platform = stdenv.hostPlatform.rust.rustcTarget;
+ 
+   src = fetchurl {
+-    url = "https://static.rust-lang.org/dist/rust-${version}-${platform}.tar.gz";
++    url = "https://dev-static.rust-lang.org/dist/rust-${version}-${platform}.tar.gz";
+     sha256 = hashes.${platform} or (throw "missing bootstrap url for platform ${platform}");
+   };
+ 
+diff --git a/pkgs/development/compilers/rust/print-hashes.sh b/pkgs/development/compilers/rust/print-hashes.sh
+index 44df681237c4..836fe9919e8a 100755
+--- a/pkgs/development/compilers/rust/print-hashes.sh
++++ b/pkgs/development/compilers/rust/print-hashes.sh
+@@ -26,7 +26,7 @@ PLATFORMS=(
+   loongarch64-unknown-linux-musl
+   x86_64-unknown-freebsd
+ )
+-BASEURL=https://static.rust-lang.org/dist
++BASEURL=https://dev-static.rust-lang.org/dist
+ VERSION=${1:-}
+ DATE=${2:-}
+ 
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index 3a4a444f760f..2cf1eb569018 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+   inherit version;
+ 
+   src = fetchurl {
+-    url = "https://static.rust-lang.org/dist/rustc-${version}-src.tar.gz";
++    url = "https://dev-static.rust-lang.org/dist/rustc-${version}-src.tar.gz";
+     inherit sha256;
+     # See https://nixos.org/manual/nixpkgs/stable/#using-git-bisect-on-the-rust-compiler
+     passthru.isReleaseTarball = true;
