@@ -1,18 +1,19 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dawarich before 1.26.0 Insecure Deserialization via Oj Object Mode in Data Import
-Date: Wed, 23 Dec 2026 15:18:30 +0000
-Message-ID: <606489.c7997932713@nixpkgs.nixlore.dev>
-In-Reply-To: <606489@nixpkgs.nixlore.dev>
-References: <606489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adwaita-fonts: install fonts directly without Meson or Ninja
+Date: Wed, 23 Dec 2026 16:09:08 +0000
+Message-ID: <606359.c7999622162@nixpkgs.nixlore.dev>
+In-Reply-To: <606359@nixpkgs.nixlore.dev>
+References: <606359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606489#issuecomment-7997932713
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606359#issuecomment-7999622162
+X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223151830.zyIkO6W-RRiM2xaIciytjDm-NwqKZ7IFjWTIrfFXKJU@z>
 
-I swear, nothing in the 1.26.0 release notes suggests there was a security fix.
+> Cool thanks. I'd actually found 20 packages like this. I'll follow up with it from my notes in a bit, I'm just getting my day started.
 
-Thankfully this seems like an easy backport for 26.11. ~~I probably don't care about 26.05 by now and I'll just mark it as vulnerable.~~ Patch also applies cleanly to the version in 26.05, so why not.
+Please see this comment: https://github.com/NixOS/nixpkgs/pull/606359#pullrequestreview-6479004228
+
+Maybe, instead of changing the nix here, it would be an opportunity to optimize each upstream project?
