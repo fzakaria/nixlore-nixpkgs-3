@@ -1,10 +1,12 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shadps4: 0.21.0 -> 0.22.0
-Date: Wed, 23 Dec 2026 23:26:30 +0000
-Message-ID: <606698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shadps4: 0.21.0 -> 0.22.0
+Date: Wed, 23 Dec 2026 23:26:31 +0000
+Message-ID: <606698.patch.8a197082b526@nixpkgs.nixlore.dev>
+In-Reply-To: <606698@nixpkgs.nixlore.dev>
+References: <606698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606698/commits/8a197082b526241b4b923834268be73eb491f146
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,40 @@ Content-Transfer-Encoding: 8bit
 https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.22.0
 Diff: https://github.com/shadps4-emu/shadPS4/compare/v.0.21.0...v.0.22.0
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ryan Omasta <git@ryand.ca>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606698
-base-commit: 00a15e74137c5deb68678a64a39e3762e7f52388
+ pkgs/by-name/sh/shadps4/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shadps4/package.nix b/pkgs/by-name/sh/shadps4/package.nix
+index fdbb10801607..744b73ef3a95 100644
+--- a/pkgs/by-name/sh/shadps4/package.nix
++++ b/pkgs/by-name/sh/shadps4/package.nix
+@@ -62,13 +62,13 @@
+ 
+ clangStdenv.mkDerivation (finalAttrs: {
+   pname = "shadps4";
+-  version = "0.21.0";
++  version = "0.22.0";
+ 
+   src = fetchFromGitHub {
+     owner = "shadps4-emu";
+     repo = "shadPS4";
+     tag = "v.${finalAttrs.version}";
+-    hash = "sha256-RY6MJdyY/fAESDp8HusNYLVgZrZNbt1j76I22CZIyoE=";
++    hash = "sha256-sK8VFFEEaT4nEA2RzSC10pIths3IOUL3UW16t1D3Syc=";
+ 
+     postCheckout = ''
+       git -C "$out" rev-parse --short=8 HEAD > $out/COMMIT
+@@ -110,6 +110,11 @@ clangStdenv.mkDerivation (finalAttrs: {
+ 
+     sed -i '3i #include <cstring>' src/video_core/amdgpu/regs.cpp
+     sed -i '/#pragma once/a #include <cstring>' src/video_core/amdgpu/resource.h
++
++    substituteInPlace src/core/libraries/np/np_handler/np_handler_profile.cpp \
++      --replace-fail \
++        "{{\"Authorization\", \"Bearer \" + token}}" \
++        "httplib::Headers{{\"Authorization\", \"Bearer \" + token}}"
+   ''
+   # The magic_enum range of Opcode stops at GroupAny, but Memtime comes after it.
+   # magic-enum >= 0.10.0 rejects named values outside the reflected range.
