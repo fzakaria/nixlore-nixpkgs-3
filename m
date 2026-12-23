@@ -1,53 +1,51 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boulder: enable structuredAttrs
-Date: Wed, 23 Dec 2026 18:00:54 +0000
-Message-ID: <606563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boulder: enable structuredAttrs
+Date: Wed, 23 Dec 2026 18:00:55 +0000
+Message-ID: <606563.patch.b7ee14fd06f8@nixpkgs.nixlore.dev>
+In-Reply-To: <606563@nixpkgs.nixlore.dev>
+References: <606563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606563/commits/b7ee14fd06f85e1f15a8549139d8895f658d0695
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See explanations in https://github.com/NixOS/nixpkgs/pull/606552 and https://github.com/NixOS/nixpkgs/pull/606561
-
-No change in CA hashes
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606563
-base-commit: b0447f79471269529c92a48bdf402ffc87ed515c
+ pkgs/by-name/bo/boulder/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bo/boulder/package.nix b/pkgs/by-name/bo/boulder/package.nix
+index 9f0550a1884c..c9d81e4e1b46 100644
+--- a/pkgs/by-name/bo/boulder/package.nix
++++ b/pkgs/by-name/bo/boulder/package.nix
+@@ -43,8 +43,8 @@ buildGoModule (finalAttrs: {
+   ];
+ 
+   preBuild = ''
+-    ldflags+=" -X \"github.com/letsencrypt/boulder/core.BuildID=${finalAttrs.version} +$(cat COMMIT)\""
+-    ldflags+=" -X \"github.com/letsencrypt/boulder/core.BuildTime=$(date -u -d @0)\""
++    ldflags+=("-X \"github.com/letsencrypt/boulder/core.BuildID=${finalAttrs.version} +$(cat COMMIT)\"")
++    ldflags+=("-X \"github.com/letsencrypt/boulder/core.BuildTime=$(date -u -d @0)\"")
+   '';
+ 
+   __darwinAllowLocalNetworking = true;
+@@ -329,7 +329,7 @@ buildGoModule (finalAttrs: {
+   ];
+ 
+   checkFlags = [
+-    "-skip ${lib.strings.concatStringsSep "|" finalAttrs.disabledTests}"
++    "-skip=${lib.strings.concatStringsSep "|" finalAttrs.disabledTests}"
+   ];
+ 
+   postInstall = ''
+@@ -346,6 +346,8 @@ buildGoModule (finalAttrs: {
+     updateScript = nix-update-script { };
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "https://github.com/letsencrypt/boulder";
+     description = "ACME-based certificate authority, written in Go";
