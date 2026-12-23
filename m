@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bsky-cli: 0.0.82 -> 0.0.83
-Date: Wed, 23 Dec 2026 09:15:28 +0000
-Message-ID: <606326.patch.144cd0b639ee@nixpkgs.nixlore.dev>
-In-Reply-To: <606326@nixpkgs.nixlore.dev>
-References: <606326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-core-utils: 7.9.0 -> 7.9.2
+Date: Wed, 23 Dec 2026 09:15:53 +0000
+Message-ID: <606289.c7986878204@nixpkgs.nixlore.dev>
+In-Reply-To: <606289@nixpkgs.nixlore.dev>
+References: <606289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606326/commits/144cd0b639ee6cd20a2bfa70c7750d5021843657
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606289#issuecomment-7986878204
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bs/bsky-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bs/bsky-cli/package.nix b/pkgs/by-name/bs/bsky-cli/package.nix
-index 6674d6f33675..58b11c289855 100644
---- a/pkgs/by-name/bs/bsky-cli/package.nix
-+++ b/pkgs/by-name/bs/bsky-cli/package.nix
-@@ -8,16 +8,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "bsky-cli";
--  version = "0.0.82";
-+  version = "0.0.83";
- 
-   src = fetchFromGitHub {
-     owner = "mattn";
-     repo = "bsky";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2Qtr9Q01ZbjfrZFw8315hDGiX2CmyQ0ru1MhqTvdjVw=";
-+    hash = "sha256-l+daIttarFjADdPLKEbo2G/7CSlzdNxaTXMvikAbXd8=";
-   };
- 
--  vendorHash = "sha256-pICYDE5rpGdyII53Ucxx2u51MG604/yjz9W9xsO3ZLs=";
-+  vendorHash = "sha256-DMnuS/kXa856K56LS1H90licFoy6pfiZJzEd7jhkoag=";
- 
-   buildInputs = [
-     libpcap
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606289`
+Commit: `1e379f8514f812a440d2db827654aae766bf842f`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- node-core-utils
