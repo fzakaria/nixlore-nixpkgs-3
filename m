@@ -1,19 +1,19 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/18]_docs:_normalise_=E2=80=94_remove_repeated_spa?= =?utf-8?q?ces?=
-Date: Wed, 23 Dec 2026 14:35:24 +0000
-Message-ID: <606437.r6481177607@nixpkgs.nixlore.dev>
-In-Reply-To: <606437@nixpkgs.nixlore.dev>
-References: <606437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] froide: init NixOS module and froide-animal app
+Date: Wed, 23 Dec 2026 14:35:40 +0000
+Message-ID: <606442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606437#pullrequestreview-6481177607
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606442
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+- python3Packages.django-amenities: init
+- froide-animal: init
+- nixos/froide: init module with extraApps support, NixOS test and release note
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606442
+base-commit: c5a499927551bd742736a89520796fd0e49fbc70
