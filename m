@@ -1,13 +1,13 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python3-gnutls: 3.1.10 -> 3.1.14
-Date: Wed, 23 Dec 2026 19:51:19 +0000
-Message-ID: <517842.closed.1798055479@nixpkgs.nixlore.dev>
-In-Reply-To: <517842@nixpkgs.nixlore.dev>
-References: <517842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] music-assistant: 2.10.6 -> 2.11.1
+Date: Wed, 23 Dec 2026 19:51:35 +0000
+Message-ID: <606534.closed.1798055495@nixpkgs.nixlore.dev>
+In-Reply-To: <606534@nixpkgs.nixlore.dev>
+References: <606534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517842
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
