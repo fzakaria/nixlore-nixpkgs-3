@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netmaker: 1.8.0 -> 1.8.5
-Date: Wed, 23 Dec 2026 20:00:37 +0000
-Message-ID: <606599.patch.7d227225fa3e@nixpkgs.nixlore.dev>
-In-Reply-To: <606599@nixpkgs.nixlore.dev>
-References: <606599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radiance: init at 2.13.0
+Date: Wed, 23 Dec 2026 20:00:44 +0000
+Message-ID: <606316.c8006876127@nixpkgs.nixlore.dev>
+In-Reply-To: <606316@nixpkgs.nixlore.dev>
+References: <606316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606599/commits/7d227225fa3e24ede6353bbe60134271c3aa613a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606316#issuecomment-8006876127
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/netmaker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/netmaker/default.nix b/pkgs/applications/networking/netmaker/default.nix
-index 72665cbb3c26..0b9c4865cf57 100644
---- a/pkgs/applications/networking/netmaker/default.nix
-+++ b/pkgs/applications/networking/netmaker/default.nix
-@@ -17,16 +17,16 @@
- 
- buildGoModule rec {
-   pname = "netmaker";
--  version = "1.8.0";
-+  version = "1.8.5";
- 
-   src = fetchFromGitHub {
-     owner = "gravitl";
-     repo = "netmaker";
-     rev = "v${version}";
--    hash = "sha256-V7FmflwUMSGS/QDkt68LopGzafFQlWwnvLyBj2qqDGM=";
-+    hash = "sha256-dyZldtxChdVx1zTRVmjzXF2NSDBqlJ1rD6A9eqevFEM=";
-   };
- 
--  vendorHash = "sha256-Srgbr83/i/7YG6KOgTP0pBeS8J98AmzSCiqtVXHwHg0=";
-+  vendorHash = "sha256-4Sf8lXvUSj1t4Y/eR3EAh6z8w+H4osD3AuTbiQGpnLw=";
- 
-   inherit subPackages;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606316`
+Commit: `d1fc79fb10d71a2e336797b35c5ffd342ae1c83c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- radiance
