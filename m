@@ -1,51 +1,76 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonarr: 5.0.0.2997 -> 5.0.0.3190
-Date: Wed, 23 Dec 2026 19:30:36 +0000
-Message-ID: <602958.c8005985224@nixpkgs.nixlore.dev>
-In-Reply-To: <602958@nixpkgs.nixlore.dev>
-References: <602958@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_00/11]_docs:_normalise_=E2=80=94_remove_superfluous_`she?= =?utf-8?q?llsession`?=
+Date: Wed, 23 Dec 2026 14:11:27 +0000
+Message-ID: <606423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602958#issuecomment-8005985224
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606423
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223141127.lS3KvLxs5PQb_YuslbXmm2IPvHL3E5FwG9hZc5zOf3U@z>
 
-## `nixpkgs-review` result
+MD014
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This is part of a "stack":
+- #603420
+- #606408
+- #606410
+- #606411
+- #606414
+- #606415
+- #606418
+- #606419
+- #606421
+- #606422
+- #606423
+- #606426
+- #606429
+- #606430
+- #606431
+- #606433
+- #606435
+- #606437
+- #606438
+- #606441
 
-Command: `nixpkgs-review pr 602958`
-Commit: `76852838556cec08a6b464b9be220565e217c298`
+For this PR, please just look at the latest commit. (I will rebase when earlier commits are merged.)
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- sonarr
-
----
-
-sonarr
-<pre>  Passed equal_operand [1 ms]
-  Passed equal_operand_false [&lt; 1 ms]
-  Passed greater_operand [&lt; 1 ms]
-  Passed Icomparer_greater_test(6,0,0) [&lt; 1 ms]
-  Passed Icomparer_greater_test(5,1,0) [&lt; 1 ms]
-  Passed Icomparer_greater_test(5,0,1) [&lt; 1 ms]
-  Passed Icomparer_lesser_test(4,5,5) [&lt; 1 ms]
-  Passed Icomparer_lesser_test(5,4,5) [&lt; 1 ms]
-  Passed Icomparer_lesser_test(5,5,4) [&lt; 1 ms]
-  Passed lesser_operand [&lt; 1 ms]
-  Passed not_equal_operand_false [&lt; 1 ms]
-  Passed not_equal_operand_true [&lt; 1 ms]
-
-Test Run Failed.
-Total tests: 5825
-     Passed: 5797
-     Failed: 1
-    Skipped: 27
- Total time: 4.8337 Minutes
-VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/606423
+base-commit: bb2b9a9f8cc8cb017b61df875766b2366721bebf
