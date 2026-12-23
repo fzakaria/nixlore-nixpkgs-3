@@ -1,19 +1,15 @@
 From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] goawk: 1.33.0 -> 1.34.0
-Date: Wed, 23 Dec 2026 08:30:33 +0000
-Message-ID: <606193.r6475790891@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 08:30:43 +0000
+Message-ID: <606193.c7985572099@nixpkgs.nixlore.dev>
 In-Reply-To: <606193@nixpkgs.nixlore.dev>
 References: <606193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606193#pullrequestreview-6475790891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606193#issuecomment-7985572099
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me. Thank you
-
-Reviewed-by: wahjava <wahjava@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
