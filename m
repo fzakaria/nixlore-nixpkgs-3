@@ -1,55 +1,93 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redland:update callers to librdf_redland
-Date: Wed, 23 Dec 2026 12:15:02 +0000
-Message-ID: <606384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redland: update all callers to librdf_redland
+Date: Wed, 23 Dec 2026 12:15:03 +0000
+Message-ID: <606384.patch.8720c4c90938@nixpkgs.nixlore.dev>
+In-Reply-To: <606384@nixpkgs.nixlore.dev>
+References: <606384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606384/commits/8720c4c90938b688ef513ef2fc67222482f26de8
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223121502.aufnijIqbXwOSOGqiQOsNPG1dZ8KNpgPEqVsIs3dhek@z>
-
-- Aligned the Redland/RDF legacy aliases in `pkgs/top-level/aliases.nix` (`raptor2 = librdf_raptor2`, `rasqal = librdf_rasqal`, `redland = librdf_redland`) to match the existing `pkgs/by-name/li/librdf_*` attributes instead of leaving `redland` as a one-off alias.
-- Removed the legacy `redland = librdf_redland;` entry from `pkgs/top-level/all-packages.nix`.
-- Updated references in `pkgs/by-name/re/redstore/package.nix`, `pkgs/by-name/so/sonic-visualiser/package.nix`, and `pkgs/development/r-modules/default.nix` to use `librdf_redland`.
-- Retained the `redland` override in `pkgs/development/haskell-modules/configuration-common.nix` to avoid an evaluation error after moving `redland` to `aliases.nix`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606384
-base-commit: 614be9fb89b9628c6b21e758368c4b2a6213451e
+ pkgs/by-name/re/redstore/package.nix         | 4 ++--
+ pkgs/by-name/so/sonic-visualiser/package.nix | 4 ++--
+ pkgs/development/r-modules/default.nix       | 4 ++--
+ pkgs/top-level/all-packages.nix              | 2 --
+ 4 files changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/re/redstore/package.nix b/pkgs/by-name/re/redstore/package.nix
+index 9c13bdb08988..d00662c708dc 100644
+--- a/pkgs/by-name/re/redstore/package.nix
++++ b/pkgs/by-name/re/redstore/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  redland,
++  librdf_redland,
+   pkg-config,
+   gmp,
+   zlib,
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+     gmp
+-    redland
++    librdf_redland
+     zlib
+     librdf_raptor2
+     librdf_rasqal
+diff --git a/pkgs/by-name/so/sonic-visualiser/package.nix b/pkgs/by-name/so/sonic-visualiser/package.nix
+index ec072d2e73ca..e9df2512b874 100644
+--- a/pkgs/by-name/so/sonic-visualiser/package.nix
++++ b/pkgs/by-name/so/sonic-visualiser/package.nix
+@@ -14,7 +14,7 @@
+   libsndfile,
+   pkg-config,
+   libpulseaudio,
+-  redland,
++  librdf_redland,
+   rubberband,
+   serd,
+   sord,
+@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+     opusfile
+     qt6.qtbase
+     qt6.qtsvg
+-    redland
++    librdf_redland
+     rubberband
+     serd
+     sord
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 7427eb8b527e..65f592449404 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -3226,8 +3226,8 @@ let
+ 
+     redland = old.redland.overrideAttrs (attrs: {
+       env = (attrs.env or { }) // {
+-        PKGCONFIG_CFLAGS = "-I${pkgs.redland}/include -I${pkgs.librdf_raptor2}/include/raptor2 -I${pkgs.librdf_rasqal}/include/rasqal";
+-        PKGCONFIG_LIBS = "-L${pkgs.redland}/lib -L${pkgs.librdf_raptor2}/lib -L${pkgs.librdf_rasqal}/lib -lrdf -lraptor2 -lrasqal";
++        PKGCONFIG_CFLAGS = "-I${pkgs.librdf_redland}/include -I${pkgs.librdf_raptor2}/include/raptor2 -I${pkgs.librdf_rasqal}/include/rasqal";
++        PKGCONFIG_LIBS = "-L${pkgs.librdf_redland}/lib -L${pkgs.librdf_raptor2}/lib -L${pkgs.librdf_rasqal}/lib -lrdf -lraptor2 -lrasqal";
+       };
+     });
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f7aed8e3c32c..c98646cf07e8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5926,8 +5926,6 @@ with pkgs;
+     haskellLib = haskell.lib.compose;
+   };
+ 
+-  redland = librdf_redland; # added 2018-04-25
+-
+   qadwaitadecorations-qt6 = callPackage ../by-name/qa/qadwaitadecorations/package.nix {
+     useQt6 = true;
+   };
