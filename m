@@ -1,24 +1,77 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] jackett: 0.25.143 -> 0.25.257
-Date: Wed, 23 Dec 2026 07:21:55 +0000
-Message-ID: <606303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jackett: 0.25.143 -> 0.25.257
+Date: Wed, 23 Dec 2026 07:21:56 +0000
+Message-ID: <606303.patch.80a828bb56f1@nixpkgs.nixlore.dev>
+In-Reply-To: <606303@nixpkgs.nixlore.dev>
+References: <606303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606303/commits/80a828bb56f1950eb9ea75a436b762508d20dc2a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #606296.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit aef4647e18cb2b96dfd5e8f7296aa32c3cbe691e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606303
-base-commit: c752c639bbbf191edb65f30cc05d91cc18002042
+ pkgs/by-name/ja/jackett/deps.json   | 13 +++++++++----
+ pkgs/by-name/ja/jackett/package.nix |  4 ++--
+ 2 files changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ja/jackett/deps.json b/pkgs/by-name/ja/jackett/deps.json
+index 9ee5aa31ac75..dbec87ec35c8 100644
+--- a/pkgs/by-name/ja/jackett/deps.json
++++ b/pkgs/by-name/ja/jackett/deps.json
+@@ -46,8 +46,8 @@
+   },
+   {
+     "pname": "FlareSolverrSharp",
+-    "version": "4.0.0",
+-    "hash": "sha256-R/9XS7xO9vpyCS0j/dAsZzv0POzVL33662xwD/jN2HE="
++    "version": "5.0.4",
++    "hash": "sha256-DmctkQciRdEJwn1WWYSM+MEh6DpR2Sa6MOuD9HQi/WY="
+   },
+   {
+     "pname": "FluentAssertions",
+@@ -489,6 +489,11 @@
+     "version": "4.6.3",
+     "hash": "sha256-JgeK63WMmumF6L+FH5cwJgYdpqXrSDcgTQwtIgTHKVU="
+   },
++  {
++    "pname": "System.Net.Http.Json",
++    "version": "10.0.16",
++    "hash": "sha256-ecmy3s9L5w6JrdmlUdz3cmBXn8DQSHIYRvllyv/Qnto="
++  },
+   {
+     "pname": "System.Numerics.Vectors",
+     "version": "4.4.0",
+@@ -601,7 +606,7 @@
+   },
+   {
+     "pname": "YamlDotNet",
+-    "version": "18.1.1",
+-    "hash": "sha256-3FK+akojVJd2BmFX3X7ZJqmFp5MlcUtt/QVHRSZcROo="
++    "version": "18.1.2",
++    "hash": "sha256-lurr95Z1uKE+bErdheH6HjJ62ulQrO7cwAj9RtcNM88="
+   }
+ ]
+diff --git a/pkgs/by-name/ja/jackett/package.nix b/pkgs/by-name/ja/jackett/package.nix
+index 19be2c5046a3..63cfcb2486e1 100644
+--- a/pkgs/by-name/ja/jackett/package.nix
++++ b/pkgs/by-name/ja/jackett/package.nix
+@@ -12,13 +12,13 @@
+ 
+ buildDotnetModule (finalAttrs: {
+   pname = "jackett";
+-  version = "0.25.143";
++  version = "0.25.257";
+ 
+   src = fetchFromGitHub {
+     owner = "jackett";
+     repo = "jackett";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-661A28XeiFI8/myyQ/rb5+CWI8m2moI9oBkj7naesCM=";
++    hash = "sha256-iILCPrLcIC7cmBpazxf1EaSc13UPN9i07J9MhCmeSSQ=";
+   };
+ 
+   projectFile = "src/Jackett.Server/Jackett.Server.csproj";
