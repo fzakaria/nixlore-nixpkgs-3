@@ -11,6 +11,9 @@ X-GitHub-Login: elmarx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223153055.WPZBJRDwpRavDlNfKFfKZoztoTMOMLKLIjRbOkmmCJA@z>
+
+Built this on Rasbperry PI CM5 and successfully updated the eeprom.
 
 ## `nixpkgs-review` result
 
