@@ -1,17 +1,17 @@
 From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_00/17]_docs:_normalise_=E2=80=94_fix_skipped_heading_lev?= =?utf-8?q?els?=
-Date: Wed, 23 Dec 2026 14:26:33 +0000
-Message-ID: <606435@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_00/18]_docs:_normalise_=E2=80=94_remove_repeated_spaces?=
+Date: Wed, 23 Dec 2026 14:28:47 +0000
+Message-ID: <606437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606437
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223142633.kOATKK6l4KgZKj-w75Ey6Y6l_uhW-FEn6H1zinIUVyA@z>
+Message-ID: <20261223142847.G8fKCZkYppsghkhp0B6L9dY6GTFgcaNLpHUAauFFpdI@z>
 
-MD001
+MD064
 
 This is part of a "stack":
 - #603420
@@ -72,5 +72,5 @@ For this PR, please just look at the latest commit. (I will rebase when earlier 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606435
-base-commit: 3bd49eace1fbd0a52b74c5641db0ef912cf3dc66
+GitHub: https://github.com/NixOS/nixpkgs/pull/606437
+base-commit: c5a499927551bd742736a89520796fd0e49fbc70
