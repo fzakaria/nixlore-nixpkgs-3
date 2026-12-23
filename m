@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtubeuploader: 1.25.5 -> 1.26.0
-Date: Wed, 23 Dec 2026 18:43:02 +0000
-Message-ID: <605850.merged.1798051382@nixpkgs.nixlore.dev>
-In-Reply-To: <605850@nixpkgs.nixlore.dev>
-References: <605850@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python314Packages.nox
+Date: Wed, 23 Dec 2026 18:45:27 +0000
+Message-ID: <606570.c8004559307@nixpkgs.nixlore.dev>
+In-Reply-To: <606570@nixpkgs.nixlore.dev>
+References: <606570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605850
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606570#issuecomment-8004559307
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51029c6dd963c3a824d770ccc799c4f6f894730b.
+Applying https://github.com/wntrblm/nox/commit/a83055e377388ea27cf18f571a6ebbeeaf46ffb3 does fix the issue for me
