@@ -1,26 +1,15 @@
-From: "Kruemmelspalter" <Kruemmelspalter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-tuwunel: update config names to align with tuwunel 2.* config
-Date: Wed, 23 Dec 2026 14:57:45 +0000
-Message-ID: <600487.c7997239258@nixpkgs.nixlore.dev>
-In-Reply-To: <600487@nixpkgs.nixlore.dev>
-References: <600487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] davmail: 7.1.0 -> 7.2.0
+Date: Wed, 23 Dec 2026 14:58:24 +0000
+Message-ID: <606460.merged.1798037904@nixpkgs.nixlore.dev>
+In-Reply-To: <606460@nixpkgs.nixlore.dev>
+References: <606460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600487#issuecomment-7997239258
-X-GitHub-Login: Kruemmelspalter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606460
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-      # To add a warning, you can pass the partially applied `warn` function.
-      # ```nix
-      # use = lib.warn "Obsolete option `${opt.old}' is used. Use `${opt.to}' instead.";
-      # ```
-```
-~ `doRename` documentation
-
-this only works though if there is no default, because otherwise the old options also get the default of the new options
-
-after trying some stuff out, I didn't find any way for it to still do what we want but still throw warnings for the old options
-I think the easiest way to go forward is to use my existing solution, because I haven't found a way to use `doRename` / `mkRenamedOptionModule` and still throw warnings exactly  for the ones that get defined
+Merged into release-26.11 as 582cae39da2182bbf0e723f1a9585d22a66f4fe7.
