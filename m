@@ -1,109 +1,51 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rscue: init at 0.18.0
-Date: Sun, 20 Dec 2026 17:10:12 +0000
-Message-ID: <605126.patch.61bc7b8e0119@nixpkgs.nixlore.dev>
-In-Reply-To: <605126@nixpkgs.nixlore.dev>
-References: <605126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tideways-cli: 1.4.0 -> 1.4.2
+Date: Wed, 23 Dec 2026 16:47:41 +0000
+Message-ID: <606542.patch.4de583269af5@nixpkgs.nixlore.dev>
+In-Reply-To: <606542@nixpkgs.nixlore.dev>
+References: <606542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605126/commits/61bc7b8e0119a3f1b5cac9e1b5cb1e5d62ea95d4
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606542/commits/4de583269af5b368772a80a4b23080e245c8eb76
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223164741.Y2JKTy9XDZLQBAcbz5lfyLmMimOPSqz4OBugEvY4-ls@z>
 
 ---
- pkgs/by-name/rs/rscue/package.nix | 84 +++++++++++++++++++++++++++++++
- 1 file changed, 84 insertions(+)
- create mode 100644 pkgs/by-name/rs/rscue/package.nix
+ pkgs/by-name/ti/tideways-cli/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/rs/rscue/package.nix b/pkgs/by-name/rs/rscue/package.nix
-new file mode 100644
-index 000000000000..572ca2cd13e9
---- /dev/null
-+++ b/pkgs/by-name/rs/rscue/package.nix
-@@ -0,0 +1,84 @@
-+{
-+  lib,
-+  rustPackages_1_100,
-+  fetchFromGitHub,
-+  pkg-config,
-+  aws-lc,
-+  gitMinimal,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "rscue";
-+  version = "0.18.0";
-+  __structuredAttrs = true;
-+  __darwinAllowLocalNetworking = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cuenv";
-+    repo = "cuenv";
-+    tag = "rscue/${finalAttrs.version}";
-+    hash = "sha256-Sukt6l76DK3nUGjeo15qCzWXA9slyt1jc95K2Yx8boI=";
-+  };
-+
-+  cargoHash = "sha256-Ey3SW096mK4O2qlogGYkyC+ko+0J/eRX84mzgZoxIoM=";
-+
-+  cargoBuildFlags = [
-+    "-p"
-+    "rscue-cli"
-+  ];
-+
-+  cargoTestFlags = [
-+    "--package=rscue-cli"
-+    "--package=rscue-core"
-+    "--package=rscue-evaluator"
-+    "--package=rscue-export"
-+    "--package=rscue-hir"
-+    "--package=rscue-loader"
-+    "--package=rscue-parser"
-+    "--package=rscue-stdlib"
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+  ];
-+
-+  nativeCheckInputs = [
-+    gitMinimal
-+  ];
-+
-+  # Isolates each test in its own process to avoid ETXTBSY races when parallel
-+  # tests write and execute temporary shell scripts.
-+  useNextest = true;
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = "version";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version-regex=rscue/(.*)" ];
-+  };
-+
-+  meta = {
-+    description = "Fast, standalone Rust implementation of the CUE configuration language evaluator, validator, exporter, and CLI";
-+    homepage = "https://github.com/cuenv/cuenv/tree/main/crates/rscue";
-+    changelog = "https://github.com/cuenv/cuenv/releases/tag/rscue/${finalAttrs.version}";
-+    license =
-+      with lib.licenses;
-+      OR [
-+        asl20
-+        mit
-+      ];
-+    maintainers = with lib.maintainers; [
-+      rawkode
-+    ];
-+    mainProgram = "rscue";
-+  };
-+})
+diff --git a/pkgs/by-name/ti/tideways-cli/package.nix b/pkgs/by-name/ti/tideways-cli/package.nix
+index 5d6a625cbc3f..248b2ca8efc5 100644
+--- a/pkgs/by-name/ti/tideways-cli/package.nix
++++ b/pkgs/by-name/ti/tideways-cli/package.nix
+@@ -12,7 +12,7 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "tideways-cli";
+-  version = "1.4.0";
++  version = "1.4.2";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -44,15 +44,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     sources = {
+       "x86_64-linux" = fetchurl {
+         url = "https://s3-eu-west-1.amazonaws.com/tideways/cli/${finalAttrs.version}/tideways-cli_linux_amd64-${finalAttrs.version}.tar.gz";
+-        hash = "sha256-w6mbpsnKOq2FXUzVpXBqQzq2LFNlHzsPFf6jWb/uKnY=";
++        hash = "sha256-mkX0ZrK9K/6EIJuVn0LuEzbnk3ngTTU2FJ2K04bq0nY=";
+       };
+       "aarch64-linux" = fetchurl {
+         url = "https://s3-eu-west-1.amazonaws.com/tideways/cli/${finalAttrs.version}/tideways-cli_linux_arm64-${finalAttrs.version}.tar.gz";
+-        hash = "sha256-ozUMdEF8j/4EI9x8ilJnmoavf78q6Lz1A5Y5ZUgFB2o=";
++        hash = "sha256-ASGFDAwSRJYTRD0UTkFYpdllm2BHt/0cjyXBKW8RuWk=";
+       };
+       "aarch64-darwin" = fetchurl {
+         url = "https://s3-eu-west-1.amazonaws.com/tideways/cli/${finalAttrs.version}/tideways-cli_macos_arm64-${finalAttrs.version}.tar.gz";
+-        hash = "sha256-YvMeja2tJl5NhOWv/wPXks4S1ViJ+JpH1lT3Ro6j3Wc=";
++        hash = "sha256-24JQZxhm/GVIiyyE/SuCFfngIcrHhHbjs/LVRBjQuXY=";
+       };
+     };
+ 
