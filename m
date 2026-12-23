@@ -1,17 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiohpprinter: 3.9.1 -> 3.11.1
-Date: Wed, 23 Dec 2026 18:51:20 +0000
-Message-ID: <606547.r6485170346@nixpkgs.nixlore.dev>
-In-Reply-To: <606547@nixpkgs.nixlore.dev>
-References: <606547@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: fixed-point args for derivation builders
+Date: Wed, 23 Dec 2026 18:51:42 +0000
+Message-ID: <489490.c8004772063@nixpkgs.nixlore.dev>
+In-Reply-To: <489490@nixpkgs.nixlore.dev>
+References: <489490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606547#pullrequestreview-6485170346
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489490#issuecomment-8004772063
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+There's a `lib.extendMkDerivation` structural change proposal on NixOS Discourse, which might be relevant for people subscribing to this issue.
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+https://discourse.nixos.org/t/thoughts-on-lib-extendmkderivation-and-overrideattrs/81915
