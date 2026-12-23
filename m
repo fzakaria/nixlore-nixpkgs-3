@@ -1,39 +1,16 @@
-From: "Defelo" <mail@defelo.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] age-plugin-tpm: add passthru.updateScript
-Date: Wed, 23 Dec 2026 01:32:48 +0000
-Message-ID: <606235.patch.88d4edd17eeb@nixpkgs.nixlore.dev>
-In-Reply-To: <606235@nixpkgs.nixlore.dev>
-References: <606235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] age-plugin-tpm: 1.0.1 -> 1.1.0
+Date: Wed, 23 Dec 2026 01:32:49 +0000
+Message-ID: <606233.c7975056842@nixpkgs.nixlore.dev>
+In-Reply-To: <606233@nixpkgs.nixlore.dev>
+References: <606233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606235/commits/88d4edd17eeb88cbbcf827a1ab0f81bdc80f7b69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606233#issuecomment-7975056842
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5840b44c7764124f2530e116c9db841a5b622b8f)
----
- pkgs/by-name/ag/age-plugin-tpm/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/ag/age-plugin-tpm/package.nix b/pkgs/by-name/ag/age-plugin-tpm/package.nix
-index c21d35d83c14..f354e695d26f 100644
---- a/pkgs/by-name/ag/age-plugin-tpm/package.nix
-+++ b/pkgs/by-name/ag/age-plugin-tpm/package.nix
-@@ -7,6 +7,7 @@
-   openssl,
-   age,
-   versionCheckHook,
-+  nix-update-script,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -44,6 +45,7 @@ buildGoModule (finalAttrs: {
-     encrypt = callPackage ./tests/encrypt.nix { };
-     decrypt = nixosTests.age-plugin-tpm-decrypt;
-   };
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = "TPM 2.0 plugin for age (This software is experimental, use it at your own risk)";
+Successfully created backport PR for `release-26.11`:
+- #606235
