@@ -1,46 +1,73 @@
 From: "Letgamer" <alexstephan005@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ustream-ssl-mbedtls: drop
-Date: Wed, 23 Dec 2026 20:02:41 +0000
-Message-ID: <606602.patch.963989961a18@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ustream-ssl: switch from ssl_implementation to openssl
+Date: Wed, 23 Dec 2026 20:02:42 +0000
+Message-ID: <606602.patch.743e172acdd2@nixpkgs.nixlore.dev>
 In-Reply-To: <606602@nixpkgs.nixlore.dev>
 References: <606602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606602/commits/963989961a18341a3c66c1f41f1214e124315b5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606602/commits/743e172acdd22ab34ca88b88b87dc0b64fc15b67
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+With mbedTLS removed, OpenSSL is the only remaining backend, so ssl_implementation is no longer needed.
 ---
- pkgs/top-level/aliases.nix      | 1 +
- pkgs/top-level/all-packages.nix | 4 ----
- 2 files changed, 1 insertion(+), 4 deletions(-)
+ pkgs/development/libraries/ustream-ssl/default.nix | 12 +++++-------
+ pkgs/top-level/all-packages.nix                    |  2 +-
+ 2 files changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4af2373735e0..fcd0f571451b 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2956,6 +2956,7 @@ mapAliases {
-   unrar_6 = throw "'unrar_6' has been renamed to/replaced by 'unrar'"; # Added 2026-03-11
-   unzoo = throw "'unzoo' has been removed since it is unmaintained upstream and doesn't compile with newer versions of GCC anymore"; # Removed 2025-05-24
-   uradvd = throw "'uradvd' has been removed at its maintainer's request due to packaging difficulties"; # Added 2026-12-09
-+  ustream-ssl-mbedtls = throw "'ustream-ssl-mbedtls' has been removed, use 'ustream-ssl' instead"; # Added 2026-12-23
-   ustream-ssl-wolfssl = throw "'ustream-ssl-wolfssl' has been removed, use 'ustream-ssl' or 'ustream-ssl-mbedtls'"; # Added 2026-03-29
-   usync = throw "'usync' has been removed as it is unused and unmaintained upstream"; # Added 2025-12-18
-   util-linuxCurses = throw "'util-linuxCurses' has been renamed to/replaced by 'util-linux'"; # Converted to throw 2025-10-27
+diff --git a/pkgs/development/libraries/ustream-ssl/default.nix b/pkgs/development/libraries/ustream-ssl/default.nix
+index e787cdf8adc5..e7c1c656c459 100644
+--- a/pkgs/development/libraries/ustream-ssl/default.nix
++++ b/pkgs/development/libraries/ustream-ssl/default.nix
+@@ -5,7 +5,7 @@
+   cmake,
+   pkg-config,
+   libubox-nossl,
+-  ssl_implementation,
++  openssl,
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -22,22 +22,20 @@ stdenv.mkDerivation {
+     sed -r \
+         -e "s|ubox_include_dir libubox/ustream.h|ubox_include_dir libubox/ustream.h HINTS ${libubox-nossl}/include|g" \
+         -e "s|ubox_library NAMES ubox|ubox_library NAMES ubox HINTS ${libubox-nossl}/lib|g" \
+-        -e "s|^  FIND_LIBRARY\((.+)\)|  FIND_LIBRARY\(\1 HINTS ${
+-          if ssl_implementation ? lib then ssl_implementation.lib else ssl_implementation.out
+-        }\)|g" \
++        -e "s|^  FIND_LIBRARY\((.+)\)|  FIND_LIBRARY\(\1 HINTS ${openssl}\)|g" \
+         -i CMakeLists.txt
+   '';
+ 
+-  cmakeFlags = [ "-D${lib.toUpper ssl_implementation.pname}=ON" ];
++  cmakeFlags = [ "-DOPENSSL=ON" ];
+ 
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+   ];
+-  buildInputs = [ ssl_implementation ];
++  buildInputs = [ openssl ];
+ 
+   passthru = {
+-    inherit ssl_implementation;
++    inherit openssl;
+   };
+ 
+   meta = {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5353a382ae6f..bd366aac2540 100644
+index bd366aac2540..a4506ace7bfc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4927,10 +4927,6 @@ with pkgs;
+@@ -4925,7 +4925,7 @@ with pkgs;
  
-   ustream-ssl = callPackage ../development/libraries/ustream-ssl { ssl_implementation = openssl; };
+   inherit (cosmopolitan) cosmocc;
  
--  ustream-ssl-mbedtls = callPackage ../development/libraries/ustream-ssl {
--    ssl_implementation = mbedtls;
--  };
--
+-  ustream-ssl = callPackage ../development/libraries/ustream-ssl { ssl_implementation = openssl; };
++  ustream-ssl = callPackage ../development/libraries/ustream-ssl { };
+ 
    # Make bdb5 the default as it is the last release under the custom
    # bsd-like license
-   db = db5;
