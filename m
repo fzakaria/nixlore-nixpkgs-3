@@ -1,76 +1,846 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "Paul Joubert" <paul@trespaul.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_00/15]_docs:_normalise_=E2=80=94_fix_skipped_numbers_in_?= =?utf-8?q?ordered_lists?=
-Date: Wed, 23 Dec 2026 14:23:35 +0000
-Message-ID: <606433@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] doc: use one sentence per line max
+Date: Wed, 23 Dec 2026 14:23:36 +0000
+Message-ID: <606433.patch.7940b173f493@nixpkgs.nixlore.dev>
+In-Reply-To: <606433@nixpkgs.nixlore.dev>
+References: <606433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606433/commits/7940b173f4930a8dab85b20f7e660f8cd8082a21
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223142335.g90sxOx3qkuuvO-LJyzt9KxfV6PtvILPwMUoo4GtwDM@z>
-
-MD029
-
-This is part of a "stack":
-- #603420
-- #606408
-- #606410
-- #606411
-- #606414
-- #606415
-- #606418
-- #606419
-- #606421
-- #606422
-- #606423
-- #606426
-- #606429
-- #606430
-- #606431
-- #606433
-- #606435
-- #606437
-- #606438
-- #606441
-
-For this PR, please just look at the latest commit. (I will rebase when earlier commits are merged.)
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261223142336.nBcxs_u6cB2j-Uc0ONxD6z38-3W185h3DSqeHLOLuDA@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606433
-base-commit: 44588bea0370820e373a44f3d898800bae7e430d
+ CONTRIBUTING.md                               |  10 +-
+ doc/README.md                                 |   6 +-
+ doc/build-helpers/fetchers.chapter.md         | 164 +--
+ .../fixed-point-arguments.chapter.md          |   4 +-
+ .../images/dockertools.section.md             |  24 +-
+ .../images/makediskimage.section.md           |   8 +-
+ doc/build-helpers/special/buildenv.section.md |   3 +-
+ .../special/checkpoint-build.section.md       |   6 +-
+ .../special/fhs-environments.section.md       |  32 +-
+ .../special/mkprotonbinderivation.section.md  |   3 +-
+ doc/build-helpers/special/mkshell.section.md  |  22 +-
+ doc/build-helpers/special/vm-tools.section.md |  22 +-
+ doc/build-helpers/testers.chapter.md          |  58 +-
+ .../trivial-build-helpers.chapter.md          |  40 +-
+ doc/channels.chapter.md                       |  26 +-
+ doc/functions/debug.section.md                |   8 +-
+ doc/functions/generators.section.md           |  12 +-
+ doc/functions/nix-gitignore.section.md        |   7 +-
+ doc/functions/prefer-remote-fetch.section.md  |   4 +-
+ doc/hooks/autoconf.section.md                 |   3 +-
+ doc/hooks/autopatchcil.section.md             |  14 +-
+ doc/hooks/autopatchelf.section.md             |  11 +-
+ doc/hooks/aws-c-common.section.md             |   3 +-
+ doc/hooks/bmake.section.md                    |   6 +-
+ doc/hooks/breakpoint.section.md               |   9 +-
+ doc/hooks/cernlib.section.md                  |   3 +-
+ .../check-phase-thread-limit-hook.section.md  |  16 +-
+ doc/hooks/cmake.section.md                    |  10 +-
+ doc/hooks/gdk-pixbuf.section.md               |   4 +-
+ doc/hooks/guileImportsCheckHook.section.md    |   7 +-
+ doc/hooks/haredo.section.md                   |   3 +-
+ doc/hooks/index.md                            |   1 -
+ doc/hooks/installAgentSkills.section.md       |   4 +-
+ doc/hooks/installFonts.section.md             |   7 +-
+ doc/hooks/installShellFiles.section.md        |  51 +-
+ doc/hooks/juce.section.md                     |   6 +-
+ doc/hooks/just.section.md                     |   6 +-
+ doc/hooks/libglycin.section.md                |  11 +-
+ doc/hooks/libiconv.section.md                 |   6 +-
+ doc/hooks/memcached-test-hook.section.md      |   7 +-
+ doc/hooks/meson.section.md                    |  41 +-
+ doc/hooks/mpi-check-hook.section.md           |   7 +-
+ doc/hooks/ninja.section.md                    |   4 +-
+ doc/hooks/nodejs-install-manuals.section.md   |   3 +-
+ doc/hooks/npm-build-hook.section.md           |   3 +-
+ doc/hooks/patch-rc-path-hooks.section.md      |   6 +-
+ doc/hooks/pkgConfigCheckHook.section.md       |   6 +-
+ doc/hooks/postgresql-test-hook.section.md     |  17 +-
+ doc/hooks/redis-test-hook.section.md          |   7 +-
+ doc/hooks/scons.section.md                    |   4 +-
+ doc/hooks/tauri.section.md                    |   7 +-
+ doc/hooks/udevCheckHook.section.md            |   3 +-
+ doc/hooks/unzip.section.md                    |   3 +-
+ doc/hooks/validatePkgConfig.section.md        |   3 +-
+ doc/hooks/versionCheckHook.section.md         |  27 +-
+ doc/hooks/waf.section.md                      |   6 +-
+ doc/hooks/xcbuild.section.md                  |   5 +-
+ doc/interoperability/openxr.md                |   3 +-
+ doc/languages-frameworks/agda.section.md      |  79 +-
+ doc/languages-frameworks/android.section.md   | 179 ++--
+ doc/languages-frameworks/beam.section.md      |  80 +-
+ doc/languages-frameworks/chicken.section.md   |  93 +-
+ doc/languages-frameworks/cosmic.section.md    |  54 +-
+ doc/languages-frameworks/crystal.section.md   |  13 +-
+ doc/languages-frameworks/cuda.section.md      | 185 ++--
+ doc/languages-frameworks/cuelang.section.md   |   3 +-
+ doc/languages-frameworks/dart.section.md      |  44 +-
+ doc/languages-frameworks/dhall.section.md     | 148 +--
+ doc/languages-frameworks/dlang.section.md     |  12 +-
+ doc/languages-frameworks/dotnet.section.md    | 125 ++-
+ .../emscripten.section.md                     |   3 +-
+ doc/languages-frameworks/factor.section.md    |   3 +-
+ doc/languages-frameworks/gnome.section.md     | 121 ++-
+ doc/languages-frameworks/go.section.md        |  84 +-
+ doc/languages-frameworks/gradle.section.md    | 117 +--
+ doc/languages-frameworks/hare.section.md      |  22 +-
+ doc/languages-frameworks/haskell.section.md   | 801 ++++++---------
+ doc/languages-frameworks/idris.section.md     |   3 +-
+ doc/languages-frameworks/idris2.section.md    |  28 +-
+ doc/languages-frameworks/index.md             |   5 +-
+ doc/languages-frameworks/ios.section.md       | 113 +-
+ doc/languages-frameworks/java.section.md      |  50 +-
+ .../javascript.section.md                     | 159 ++-
+ doc/languages-frameworks/julia.section.md     |  10 +-
+ doc/languages-frameworks/lean4.section.md     |  30 +-
+ doc/languages-frameworks/lisp.section.md      | 150 +--
+ doc/languages-frameworks/lua.section.md       |  88 +-
+ doc/languages-frameworks/maven.section.md     |  53 +-
+ doc/languages-frameworks/neovim.section.md    |  95 +-
+ doc/languages-frameworks/nim.section.md       |  13 +-
+ doc/languages-frameworks/ocaml.section.md     |  77 +-
+ doc/languages-frameworks/perl.section.md      |  53 +-
+ doc/languages-frameworks/php.section.md       | 173 ++--
+ .../pkg-config.section.md                     |   3 +-
+ doc/languages-frameworks/python.section.md    | 961 +++++++-----------
+ doc/languages-frameworks/qt.section.md        |   6 +-
+ doc/languages-frameworks/r.section.md         |  47 +-
+ doc/languages-frameworks/rocq.section.md      |  75 +-
+ doc/languages-frameworks/ruby.section.md      |  81 +-
+ doc/languages-frameworks/rust.section.md      | 484 ++++-----
+ doc/languages-frameworks/scheme.section.md    |  21 +-
+ doc/languages-frameworks/swift.section.md     |   3 +-
+ doc/languages-frameworks/tcl.section.md       |  15 +-
+ doc/languages-frameworks/texlive.section.md   |  32 +-
+ doc/languages-frameworks/typst.section.md     |  13 +-
+ doc/languages-frameworks/vim.section.md       |  41 +-
+ doc/module-system/module-system.chapter.md    |  33 +-
+ doc/packages/cataclysm-dda.section.md         |  27 +-
+ doc/packages/citrix.section.md                |  15 +-
+ doc/packages/darwin-builder.section.md        |  61 +-
+ doc/packages/dlib.section.md                  |   3 +-
+ doc/packages/eclipse.section.md               |  24 +-
+ doc/packages/emacs.section.md                 |  24 +-
+ doc/packages/etc-files.section.md             |   6 +-
+ doc/packages/firefox.section.md               |  17 +-
+ doc/packages/fish.section.md                  |  32 +-
+ doc/packages/fuse.section.md                  |  41 +-
+ doc/packages/geant4.section.md                |   6 +-
+ doc/packages/ibus.section.md                  |  14 +-
+ doc/packages/krita.section.md                 |   9 +-
+ doc/packages/linux.section.md                 |  22 +-
+ doc/packages/locales.section.md               |   6 +-
+ doc/packages/nginx.section.md                 |  13 +-
+ doc/packages/opengl.section.md                |   8 +-
+ doc/packages/packer.section.md                |  23 +-
+ doc/packages/python-tree-sitter.section.md    |   9 +-
+ doc/packages/shell-helpers.section.md         |   5 +-
+ doc/packages/steam.section.md                 |  16 +-
+ doc/packages/treefmt.section.md               |   3 +-
+ doc/packages/urxvt.section.md                 |  16 +-
+ doc/packages/uv.section.md                    |  16 +-
+ doc/packages/weechat.section.md               |  18 +-
+ doc/preface.chapter.md                        |   3 +-
+ doc/stdenv/cross-compilation.chapter.md       | 258 +++--
+ doc/stdenv/meta.chapter.md                    | 100 +-
+ doc/stdenv/multiple-output.chapter.md         |  81 +-
+ doc/stdenv/passthru.chapter.md                |   7 +-
+ doc/stdenv/platform-notes.chapter.md          |  33 +-
+ doc/stdenv/stdenv.chapter.md                  | 710 +++++++++----
+ doc/styleguide.md                             |  69 +-
+ doc/toolchains/llvm.chapter.md                |  24 +-
+ doc/using/configuration.chapter.md            |  60 +-
+ doc/using/overlays.chapter.md                 |  80 +-
+ doc/using/overrides.chapter.md                |  41 +-
+ doc/using/platform-support.chapter.md         |   3 +-
+ lib/deprecated/README.md                      |   1 -
+ maintainers/scripts/README.md                 |   3 +-
+ nixos/README-modular-services.md              |   7 +-
+ .../administration/boot-problems.section.md   |  14 +-
+ .../administration/cleaning-store.chapter.md  |  34 +-
+ .../container-networking.section.md           |  25 +-
+ .../administration/containers.chapter.md      |  24 +-
+ .../administration/control-groups.chapter.md  |  38 +-
+ .../declarative-containers.section.md         |  37 +-
+ .../imperative-containers.section.md          |  64 +-
+ .../manual/administration/logging.chapter.md  |  21 +-
+ .../maintenance-mode.section.md               |   6 +-
+ .../network-problems.section.md               |  16 +-
+ .../administration/nixos-state.section.md     |   9 +-
+ .../administration/rebooting.chapter.md       |  12 +-
+ .../manual/administration/rollback.section.md |  22 +-
+ .../administration/service-mgmt.chapter.md    | 102 +-
+ .../store-corruption.section.md               |  20 +-
+ .../administration/system-state.chapter.md    |   8 +-
+ .../administration/systemd-state.section.md   |  40 +-
+ .../administration/troubleshooting.chapter.md |   3 +-
+ .../administration/user-sessions.chapter.md   |  19 +-
+ .../administration/zfs-state.section.md       |  15 +-
+ .../configuration/abstractions.section.md     |  19 +-
+ .../ad-hoc-network-config.section.md          |  13 +-
+ .../configuration/ad-hoc-packages.section.md  |  33 +-
+ .../adding-custom-packages.section.md         |  41 +-
+ .../configuration/config-file.section.md      |  40 +-
+ .../configuration/config-syntax.chapter.md    |  13 +-
+ .../doc/manual/configuration/configuration.md |   3 +-
+ .../customizing-packages.section.md           |  58 +-
+ .../declarative-packages.section.md           |  26 +-
+ .../configuration/file-systems.chapter.md     |  34 +-
+ .../manual/configuration/firewall.section.md  |  14 +-
+ .../manual/configuration/gpu-accel.chapter.md | 148 +--
+ .../configuration/ipv4-config.section.md      |  21 +-
+ .../configuration/ipv6-config.section.md      |  22 +-
+ .../configuration/kubernetes.chapter.md       |  84 +-
+ .../configuration/linux-kernel.chapter.md     |  80 +-
+ .../luks-file-systems.section.md              |  33 +-
+ .../configuration/mattermost.chapter.md       |  47 +-
+ .../configuration/modularity.section.md       |  69 +-
+ .../configuration/network-manager.section.md  |  30 +-
+ .../configuration/networking.chapter.md       |   3 +-
+ .../manual/configuration/overlayfs.section.md |   6 +-
+ .../configuration/package-mgmt.chapter.md     |  12 +-
+ .../manual/configuration/profiles.chapter.md  |  16 +-
+ .../profiles/all-hardware.section.md          |  12 +-
+ .../configuration/profiles/base.section.md    |   7 +-
+ .../profiles/clone-config.section.md          |  11 +-
+ .../profiles/docker-container.section.md      |   7 +-
+ .../profiles/graphical.section.md             |  13 +-
+ .../profiles/installation-device.section.md   |  21 +-
+ .../configuration/profiles/minimal.section.md |   7 +-
+ .../profiles/perlless.section.md              |   5 +-
+ .../profiles/qemu-guest.section.md            |   6 +-
+ .../renaming-interfaces.section.md            |  37 +-
+ nixos/doc/manual/configuration/ssh.section.md |   8 +-
+ .../configuration/subversion.chapter.md       |  37 +-
+ .../manual/configuration/user-mgmt.chapter.md | 106 +-
+ .../manual/configuration/wayland.chapter.md   |  15 +-
+ .../manual/configuration/wireless.section.md  |  79 +-
+ .../manual/configuration/x-windows.chapter.md | 175 ++--
+ .../doc/manual/configuration/xfce.chapter.md  |  32 +-
+ .../development/activation-script.section.md  |  43 +-
+ .../manual/development/assertions.section.md  |   9 +-
+ .../development/building-parts.chapter.md     |  25 +-
+ .../developing-the-test-driver.chapter.md     |   9 +-
+ .../manual/development/etc-overlay.section.md |  24 +-
+ .../development/freeform-modules.section.md   |  33 +-
+ .../development/importing-modules.section.md  |   4 +-
+ ...linking-nixos-tests-to-packages.section.md |   6 +-
+ .../development/meta-attributes.section.md    |  51 +-
+ .../manual/development/modular-services.md    |  22 +-
+ .../manual/development/nixos-tests.chapter.md |   4 +-
+ .../non-switchable-systems.section.md         |  17 +-
+ .../option-declarations.section.md            | 109 +-
+ .../manual/development/option-def.section.md  |  52 +-
+ .../development/replace-modules.section.md    |  32 +-
+ ...nning-nixos-tests-interactively.section.md |  64 +-
+ .../running-nixos-tests.section.md            |  23 +-
+ .../development/settings-options.section.md   | 296 ++----
+ .../doc/manual/development/sources.chapter.md |  52 +-
+ .../development/state-revision.section.md     |  23 +-
+ .../testing-hardware-features.section.md      |  20 +-
+ .../development/testing-installer.chapter.md  |   3 +-
+ .../development/unit-handling.section.md      | 151 ++-
+ ...-happens-during-a-system-switch.chapter.md |  56 +-
+ .../writing-documentation.chapter.md          |  19 +-
+ .../development/writing-modules.chapter.md    |  95 +-
+ .../writing-nixos-tests.section.md            | 211 ++--
+ ...s-via-nixos-rebuild-build-image.chapter.md |   6 +-
+ ...lding-images-via-systemd-repart.chapter.md |  31 +-
+ .../installation/building-nixos.chapter.md    |  28 +-
+ .../installation/changing-config.chapter.md   |  72 +-
+ .../installing-behind-a-proxy.section.md      |  14 +-
+ .../installing-from-other-distro.section.md   |  60 +-
+ .../installation/installing-kexec.section.md  |  35 +-
+ .../installation/installing-pxe.section.md    |  23 +-
+ .../installation/installing-usb.section.md    |  40 +-
+ .../installing-virtualbox-guest.section.md    |  26 +-
+ .../manual/installation/installing.chapter.md | 371 +++----
+ .../manual/installation/obtaining.chapter.md  |  27 +-
+ .../manual/installation/upgrading.chapter.md  |  98 +-
+ nixos/maintainers/scripts/azure-new/README.md |   6 +-
+ nixos/maintainers/scripts/ec2/README.md       |   7 +-
+ nixos/modules/i18n/input-method/default.md    |  94 +-
+ .../modules/programs/digitalbitbox/default.md |  20 +-
+ nixos/modules/programs/plotinus.md            |   8 +-
+ nixos/modules/programs/zsh/oh-my-zsh.md       |  57 +-
+ nixos/modules/security/acme/default.md        | 139 +--
+ nixos/modules/security/tpm2.md                |  16 +-
+ nixos/modules/services/audio/navidrome.md     |  26 +-
+ nixos/modules/services/backup/borgbackup.md   |  50 +-
+ .../services/continuous-integration/garm.md   |  86 +-
+ .../services/databases/foundationdb.md        | 253 ++---
+ .../modules/services/databases/postgresql.md  | 117 +--
+ .../services/desktop-managers/gnome.md        |  25 +-
+ .../services/desktop-managers/pantheon.md     |  35 +-
+ nixos/modules/services/desktops/flatpak.md    |  10 +-
+ nixos/modules/services/development/athens.md  |   6 +-
+ .../modules/services/development/blackfire.md |   7 +-
+ .../modules/services/development/livebook.md  |  27 +-
+ nixos/modules/services/editors/emacs.md       | 173 +---
+ nixos/modules/services/hardware/display.md    |   9 +-
+ nixos/modules/services/hardware/trezord.md    |   6 +-
+ nixos/modules/services/mail/mailman.md        |  28 +-
+ nixos/modules/services/matrix/draupnir.md     |  33 +-
+ nixos/modules/services/matrix/maubot.md       |  49 +-
+ .../services/matrix/mautrix-discord.md        |   6 +-
+ .../modules/services/matrix/mautrix-signal.md |  29 +-
+ .../services/matrix/mautrix-whatsapp.md       |  29 +-
+ nixos/modules/services/matrix/mjolnir.md      |  54 +-
+ nixos/modules/services/matrix/synapse.md      |  97 +-
+ .../modules/services/misc/anki-sync-server.md |  33 +-
+ nixos/modules/services/misc/cliproxyapi.md    |  19 +-
+ nixos/modules/services/misc/dump1090-fa.md    |   9 +-
+ nixos/modules/services/misc/forgejo.md        |  40 +-
+ nixos/modules/services/misc/gitlab/default.md |  71 +-
+ nixos/modules/services/misc/jellystat.md      |   9 +-
+ nixos/modules/services/misc/kafka.md          |  16 +-
+ nixos/modules/services/misc/paisa.md          |  17 +-
+ nixos/modules/services/misc/pelican-panel.md  |  19 +-
+ nixos/modules/services/misc/pelican-wings.md  |  16 +-
+ .../modules/services/misc/tandoor-recipes.md  |  29 +-
+ .../services/misc/taskserver/default.md       |  87 +-
+ nixos/modules/services/misc/tdarr/tdarr.md    |  26 +-
+ nixos/modules/services/misc/weechat.md        |  19 +-
+ .../services/monitoring/certspotter.md        |  36 +-
+ nixos/modules/services/monitoring/glances.md  |   7 +-
+ nixos/modules/services/monitoring/goss.md     |   3 +-
+ .../services/monitoring/ocsinventory-agent.md |   7 +-
+ .../modules/services/monitoring/parsedmarc.md |  36 +-
+ .../monitoring/prometheus/exporters.md        |  49 +-
+ .../network-filesystems/litestream/default.md |   8 +-
+ .../services/network-filesystems/samba.md     |   3 +-
+ nixos/modules/services/networking/anubis.md   |  22 +-
+ nixos/modules/services/networking/atalkd.md   |   7 +-
+ .../modules/services/networking/crab-hole.md  |   6 +-
+ nixos/modules/services/networking/dnsmasq.md  |   7 +-
+ .../modules/services/networking/doh-server.md |   3 +-
+ nixos/modules/services/networking/dsnet.md    |  15 +-
+ .../services/networking/firefox-syncserver.md |  44 +-
+ nixos/modules/services/networking/lxmd.md     |  43 +-
+ .../modules/services/networking/meshtastic.md |  26 +-
+ .../modules/services/networking/mosquitto.md  |  57 +-
+ nixos/modules/services/networking/netbird.md  |  25 +-
+ .../networking/netbird/netbird-relay.md       |   6 +-
+ nixos/modules/services/networking/nordvpn.md  |  20 +-
+ nixos/modules/services/networking/onedrive.md |  35 +-
+ .../modules/services/networking/pihole-ftl.md |  37 +-
+ nixos/modules/services/networking/pleroma.md  |  23 +-
+ .../modules/services/networking/portmaster.md |  68 +-
+ nixos/modules/services/networking/prosody.md  |  38 +-
+ nixos/modules/services/networking/rnsd.md     |   9 +-
+ nixos/modules/services/networking/umurmur.md  |   3 +-
+ .../modules/services/networking/yggdrasil.md  |   3 +-
+ nixos/modules/services/networking/zapret2.md  | 126 +--
+ nixos/modules/services/search/meilisearch.md  |  15 +-
+ .../modules/services/security/crowdsec/doc.md |   3 +-
+ nixos/modules/services/security/falco.md      | 107 +-
+ .../system/kerberos/kerberos-server.md        |   3 +-
+ .../services/system/systemd-lock-handler.md   |   3 +-
+ nixos/modules/services/web-apps/akkoma.md     |  95 +-
+ .../services/web-apps/c2fmzq-server.md        |  11 +-
+ nixos/modules/services/web-apps/davis.md      |   5 +-
+ nixos/modules/services/web-apps/discourse.md  | 152 +--
+ nixos/modules/services/web-apps/ente.md       |  40 +-
+ nixos/modules/services/web-apps/glance.md     |   3 +-
+ nixos/modules/services/web-apps/gotosocial.md |  12 +-
+ nixos/modules/services/web-apps/grocy.md      |  16 +-
+ nixos/modules/services/web-apps/jitsi-meet.md |  11 +-
+ nixos/modules/services/web-apps/keycloak.md   |  96 +-
+ nixos/modules/services/web-apps/lemmy.md      |   3 +-
+ nixos/modules/services/web-apps/matomo.md     |  64 +-
+ nixos/modules/services/web-apps/nextcloud.md  | 226 ++--
+ nixos/modules/services/web-apps/opencloud.md  |  22 +-
+ nixos/modules/services/web-apps/pict-rs.md    |  34 +-
+ nixos/modules/services/web-apps/plausible.md  |   6 +-
+ nixos/modules/services/web-apps/szurubooru.md |   3 +-
+ nixos/modules/services/web-apps/wanderer.md   |   3 +-
+ nixos/modules/services/web-apps/youtrack.md   |   6 +-
+ nixos/modules/services/web-servers/garage.md  |  15 +-
+ nixos/modules/system/boot/clevis.md           |  12 +-
+ .../modules/system/boot/plymouth-tpm2-totp.md |  12 +-
+ nixos/modules/system/service/README.md        |  45 +-
+ nixos/modules/virtualisation/xen.md           |  56 +-
+ nixos/tests/common/acme/server/README.md      |  11 +-
+ nixos/tests/postgresql/wal2json/README.md     |   3 +-
+ .../editors/vscode/extensions/README.md       |   3 +-
+ .../cluster/k3s/docs/CLUSTER_UPKEEP.md        |  14 +-
+ .../cluster/k3s/docs/ONBOARDING_MAINTAINER.md |  32 +-
+ .../networking/cluster/k3s/docs/PKG_UPKEEP.md |  13 +-
+ .../networking/cluster/k3s/docs/USAGE.md      |  13 +-
+ .../networking/cluster/k3s/docs/VERSIONING.md |  30 +-
+ .../k3s/docs/examples/EXTERNAL_CONTAINERD.md  |  11 +-
+ .../cluster/k3s/docs/examples/INTEL.md        |  15 +-
+ .../cluster/k3s/docs/examples/STORAGE.md      |   3 +-
+ .../networking/cluster/rke2/README.md         |  84 +-
+ .../instant-messengers/linphone/README.md     |   3 +-
+ pkgs/build-support/dev-shell-tools/README.md  |   1 -
+ pkgs/build-support/go/README.md               |   3 +-
+ .../kernel/make-initrd-ng/README.md           |  93 +-
+ pkgs/build-support/testers/test/README.md     |   3 +-
+ pkgs/by-name/README.md                        |  22 +-
+ pkgs/by-name/az/azure-cli/README.md           |   8 +-
+ pkgs/by-name/cl/cloudquery/README.md          |  12 +-
+ pkgs/by-name/dw/dwarf-fortress/README.md      |   4 +-
+ pkgs/by-name/li/libretroPackages/README.md    |  10 +-
+ pkgs/by-name/na/navidrome/plugins/README.md   |  21 +-
+ pkgs/by-name/ni/nixos-init/README.md          |  64 +-
+ pkgs/by-name/ni/nixos-render-docs/README.md   |   3 +-
+ pkgs/by-name/sa/sage/README.md                |  38 +-
+ .../sw/switch-to-configuration-ng/README.md   |   3 +-
+ pkgs/by-name/tr/tracy/README.md               |  41 +-
+ pkgs/by-name/xl/xla/tests/README.md           | 109 +-
+ pkgs/desktops/gnome/extensions/README.md      |  19 +-
+ pkgs/development/compilers/elm/README.md      |  21 +-
+ .../compilers/elm/packages/README.md          |   4 +-
+ pkgs/development/compilers/julia/README.md    |  20 +-
+ pkgs/development/compilers/llvm/README.md     |  13 +-
+ pkgs/development/compilers/swift/README.md    |  21 +-
+ pkgs/development/cuda-modules/README.md       |  99 +-
+ .../_cuda/manifests/cublasdx/README.md        |   6 +-
+ .../_cuda/manifests/cudnn/README.md           |   3 +-
+ .../_cuda/manifests/cuquantum/README.md       |   3 +-
+ .../_cuda/manifests/nvidia-driver/README.md   |  11 +-
+ .../_cuda/manifests/tensorrt/README.md        |   8 +-
+ .../cuda-modules/packages/cuda_nvcc/README.md | 117 +--
+ pkgs/development/haskell-modules/HACKING.md   | 249 ++---
+ .../python/catch_conflicts/README.md          |   5 +-
+ .../development/julia-modules/tests/README.md |  13 +-
+ pkgs/development/libraries/qt-5/README.md     |  43 +-
+ pkgs/development/misc/resholve/README.md      | 132 +--
+ pkgs/development/rocm-modules/README.md       |  14 +-
+ .../development/tcl-modules/by-name/README.md |   3 +-
+ .../tools/build-managers/gradle/README.md     | 225 ++--
+ pkgs/os-specific/linux/systemd/README.md      |  39 +-
+ .../custom-components/README.md               |  41 +-
+ .../custom-lovelace-modules/README.md         |   5 +-
+ pkgs/servers/home-assistant/themes/README.md  |   5 +-
+ pkgs/servers/nextcloud/packages/README.md     |  15 +-
+ .../web-apps/discourse/how_to_update.md       |  35 +-
+ .../web-apps/wordpress/packages/README.md     |   8 +-
+ pkgs/stdenv/darwin/README.md                  |  30 +-
+ .../package-management/nix/modular/README.md  |   3 +-
+ .../typesetting/tex/texlive/UPGRADING.md      |  99 +-
+ 412 files changed, 7868 insertions(+), 9927 deletions(-)
+
+[nixlore: this patch is 2252237 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+diff --git a/doc/README.md b/doc/README.md
+diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+diff --git a/doc/build-helpers/fixed-point-arguments.chapter.md b/doc/build-helpers/fixed-point-arguments.chapter.md
+diff --git a/doc/build-helpers/images/dockertools.section.md b/doc/build-helpers/images/dockertools.section.md
+diff --git a/doc/build-helpers/images/makediskimage.section.md b/doc/build-helpers/images/makediskimage.section.md
+diff --git a/doc/build-helpers/special/buildenv.section.md b/doc/build-helpers/special/buildenv.section.md
+diff --git a/doc/build-helpers/special/checkpoint-build.section.md b/doc/build-helpers/special/checkpoint-build.section.md
+diff --git a/doc/build-helpers/special/fhs-environments.section.md b/doc/build-helpers/special/fhs-environments.section.md
+diff --git a/doc/build-helpers/special/mkprotonbinderivation.section.md b/doc/build-helpers/special/mkprotonbinderivation.section.md
+diff --git a/doc/build-helpers/special/mkshell.section.md b/doc/build-helpers/special/mkshell.section.md
+diff --git a/doc/build-helpers/special/vm-tools.section.md b/doc/build-helpers/special/vm-tools.section.md
+diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
+diff --git a/doc/channels.chapter.md b/doc/channels.chapter.md
+diff --git a/doc/functions/debug.section.md b/doc/functions/debug.section.md
+diff --git a/doc/functions/generators.section.md b/doc/functions/generators.section.md
+diff --git a/doc/functions/nix-gitignore.section.md b/doc/functions/nix-gitignore.section.md
+diff --git a/doc/functions/prefer-remote-fetch.section.md b/doc/functions/prefer-remote-fetch.section.md
+diff --git a/doc/hooks/autoconf.section.md b/doc/hooks/autoconf.section.md
+diff --git a/doc/hooks/autopatchcil.section.md b/doc/hooks/autopatchcil.section.md
+diff --git a/doc/hooks/autopatchelf.section.md b/doc/hooks/autopatchelf.section.md
+diff --git a/doc/hooks/aws-c-common.section.md b/doc/hooks/aws-c-common.section.md
+diff --git a/doc/hooks/bmake.section.md b/doc/hooks/bmake.section.md
+diff --git a/doc/hooks/breakpoint.section.md b/doc/hooks/breakpoint.section.md
+diff --git a/doc/hooks/cernlib.section.md b/doc/hooks/cernlib.section.md
+diff --git a/doc/hooks/check-phase-thread-limit-hook.section.md b/doc/hooks/check-phase-thread-limit-hook.section.md
+diff --git a/doc/hooks/cmake.section.md b/doc/hooks/cmake.section.md
+diff --git a/doc/hooks/gdk-pixbuf.section.md b/doc/hooks/gdk-pixbuf.section.md
+diff --git a/doc/hooks/guileImportsCheckHook.section.md b/doc/hooks/guileImportsCheckHook.section.md
+diff --git a/doc/hooks/haredo.section.md b/doc/hooks/haredo.section.md
+diff --git a/doc/hooks/index.md b/doc/hooks/index.md
+diff --git a/doc/hooks/installAgentSkills.section.md b/doc/hooks/installAgentSkills.section.md
+diff --git a/doc/hooks/installFonts.section.md b/doc/hooks/installFonts.section.md
+diff --git a/doc/hooks/installShellFiles.section.md b/doc/hooks/installShellFiles.section.md
+diff --git a/doc/hooks/juce.section.md b/doc/hooks/juce.section.md
+diff --git a/doc/hooks/just.section.md b/doc/hooks/just.section.md
+diff --git a/doc/hooks/libglycin.section.md b/doc/hooks/libglycin.section.md
+diff --git a/doc/hooks/libiconv.section.md b/doc/hooks/libiconv.section.md
+diff --git a/doc/hooks/memcached-test-hook.section.md b/doc/hooks/memcached-test-hook.section.md
+diff --git a/doc/hooks/meson.section.md b/doc/hooks/meson.section.md
+diff --git a/doc/hooks/mpi-check-hook.section.md b/doc/hooks/mpi-check-hook.section.md
+diff --git a/doc/hooks/ninja.section.md b/doc/hooks/ninja.section.md
+diff --git a/doc/hooks/nodejs-install-manuals.section.md b/doc/hooks/nodejs-install-manuals.section.md
+diff --git a/doc/hooks/npm-build-hook.section.md b/doc/hooks/npm-build-hook.section.md
+diff --git a/doc/hooks/patch-rc-path-hooks.section.md b/doc/hooks/patch-rc-path-hooks.section.md
+diff --git a/doc/hooks/pkgConfigCheckHook.section.md b/doc/hooks/pkgConfigCheckHook.section.md
+diff --git a/doc/hooks/postgresql-test-hook.section.md b/doc/hooks/postgresql-test-hook.section.md
+diff --git a/doc/hooks/redis-test-hook.section.md b/doc/hooks/redis-test-hook.section.md
+diff --git a/doc/hooks/scons.section.md b/doc/hooks/scons.section.md
+diff --git a/doc/hooks/tauri.section.md b/doc/hooks/tauri.section.md
+diff --git a/doc/hooks/udevCheckHook.section.md b/doc/hooks/udevCheckHook.section.md
+diff --git a/doc/hooks/unzip.section.md b/doc/hooks/unzip.section.md
+diff --git a/doc/hooks/validatePkgConfig.section.md b/doc/hooks/validatePkgConfig.section.md
+diff --git a/doc/hooks/versionCheckHook.section.md b/doc/hooks/versionCheckHook.section.md
+diff --git a/doc/hooks/waf.section.md b/doc/hooks/waf.section.md
+diff --git a/doc/hooks/xcbuild.section.md b/doc/hooks/xcbuild.section.md
+diff --git a/doc/interoperability/openxr.md b/doc/interoperability/openxr.md
+diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
+diff --git a/doc/languages-frameworks/android.section.md b/doc/languages-frameworks/android.section.md
+diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
+diff --git a/doc/languages-frameworks/chicken.section.md b/doc/languages-frameworks/chicken.section.md
+diff --git a/doc/languages-frameworks/cosmic.section.md b/doc/languages-frameworks/cosmic.section.md
+diff --git a/doc/languages-frameworks/crystal.section.md b/doc/languages-frameworks/crystal.section.md
+diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
+diff --git a/doc/languages-frameworks/cuelang.section.md b/doc/languages-frameworks/cuelang.section.md
+diff --git a/doc/languages-frameworks/dart.section.md b/doc/languages-frameworks/dart.section.md
+diff --git a/doc/languages-frameworks/dhall.section.md b/doc/languages-frameworks/dhall.section.md
+diff --git a/doc/languages-frameworks/dlang.section.md b/doc/languages-frameworks/dlang.section.md
+diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
+diff --git a/doc/languages-frameworks/emscripten.section.md b/doc/languages-frameworks/emscripten.section.md
+diff --git a/doc/languages-frameworks/factor.section.md b/doc/languages-frameworks/factor.section.md
+diff --git a/doc/languages-frameworks/gnome.section.md b/doc/languages-frameworks/gnome.section.md
+diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
+diff --git a/doc/languages-frameworks/gradle.section.md b/doc/languages-frameworks/gradle.section.md
+diff --git a/doc/languages-frameworks/hare.section.md b/doc/languages-frameworks/hare.section.md
+diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+diff --git a/doc/languages-frameworks/idris.section.md b/doc/languages-frameworks/idris.section.md
+diff --git a/doc/languages-frameworks/idris2.section.md b/doc/languages-frameworks/idris2.section.md
+diff --git a/doc/languages-frameworks/index.md b/doc/languages-frameworks/index.md
+diff --git a/doc/languages-frameworks/ios.section.md b/doc/languages-frameworks/ios.section.md
+diff --git a/doc/languages-frameworks/java.section.md b/doc/languages-frameworks/java.section.md
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+diff --git a/doc/languages-frameworks/julia.section.md b/doc/languages-frameworks/julia.section.md
+diff --git a/doc/languages-frameworks/lean4.section.md b/doc/languages-frameworks/lean4.section.md
+diff --git a/doc/languages-frameworks/lisp.section.md b/doc/languages-frameworks/lisp.section.md
+diff --git a/doc/languages-frameworks/lua.section.md b/doc/languages-frameworks/lua.section.md
+diff --git a/doc/languages-frameworks/maven.section.md b/doc/languages-frameworks/maven.section.md
+diff --git a/doc/languages-frameworks/neovim.section.md b/doc/languages-frameworks/neovim.section.md
+diff --git a/doc/languages-frameworks/nim.section.md b/doc/languages-frameworks/nim.section.md
+diff --git a/doc/languages-frameworks/ocaml.section.md b/doc/languages-frameworks/ocaml.section.md
+diff --git a/doc/languages-frameworks/perl.section.md b/doc/languages-frameworks/perl.section.md
+diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
+diff --git a/doc/languages-frameworks/pkg-config.section.md b/doc/languages-frameworks/pkg-config.section.md
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+diff --git a/doc/languages-frameworks/r.section.md b/doc/languages-frameworks/r.section.md
+diff --git a/doc/languages-frameworks/rocq.section.md b/doc/languages-frameworks/rocq.section.md
+diff --git a/doc/languages-frameworks/ruby.section.md b/doc/languages-frameworks/ruby.section.md
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+diff --git a/doc/languages-frameworks/scheme.section.md b/doc/languages-frameworks/scheme.section.md
+diff --git a/doc/languages-frameworks/swift.section.md b/doc/languages-frameworks/swift.section.md
+diff --git a/doc/languages-frameworks/tcl.section.md b/doc/languages-frameworks/tcl.section.md
+diff --git a/doc/languages-frameworks/texlive.section.md b/doc/languages-frameworks/texlive.section.md
+diff --git a/doc/languages-frameworks/typst.section.md b/doc/languages-frameworks/typst.section.md
+diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+diff --git a/doc/module-system/module-system.chapter.md b/doc/module-system/module-system.chapter.md
+diff --git a/doc/packages/cataclysm-dda.section.md b/doc/packages/cataclysm-dda.section.md
+diff --git a/doc/packages/citrix.section.md b/doc/packages/citrix.section.md
+diff --git a/doc/packages/darwin-builder.section.md b/doc/packages/darwin-builder.section.md
+diff --git a/doc/packages/dlib.section.md b/doc/packages/dlib.section.md
+diff --git a/doc/packages/eclipse.section.md b/doc/packages/eclipse.section.md
+diff --git a/doc/packages/emacs.section.md b/doc/packages/emacs.section.md
+diff --git a/doc/packages/etc-files.section.md b/doc/packages/etc-files.section.md
+diff --git a/doc/packages/firefox.section.md b/doc/packages/firefox.section.md
+diff --git a/doc/packages/fish.section.md b/doc/packages/fish.section.md
+diff --git a/doc/packages/fuse.section.md b/doc/packages/fuse.section.md
+diff --git a/doc/packages/geant4.section.md b/doc/packages/geant4.section.md
+diff --git a/doc/packages/ibus.section.md b/doc/packages/ibus.section.md
+diff --git a/doc/packages/krita.section.md b/doc/packages/krita.section.md
+diff --git a/doc/packages/linux.section.md b/doc/packages/linux.section.md
+diff --git a/doc/packages/locales.section.md b/doc/packages/locales.section.md
+diff --git a/doc/packages/nginx.section.md b/doc/packages/nginx.section.md
+diff --git a/doc/packages/opengl.section.md b/doc/packages/opengl.section.md
+diff --git a/doc/packages/packer.section.md b/doc/packages/packer.section.md
+diff --git a/doc/packages/python-tree-sitter.section.md b/doc/packages/python-tree-sitter.section.md
+diff --git a/doc/packages/shell-helpers.section.md b/doc/packages/shell-helpers.section.md
+diff --git a/doc/packages/steam.section.md b/doc/packages/steam.section.md
+diff --git a/doc/packages/treefmt.section.md b/doc/packages/treefmt.section.md
+diff --git a/doc/packages/urxvt.section.md b/doc/packages/urxvt.section.md
+diff --git a/doc/packages/uv.section.md b/doc/packages/uv.section.md
+diff --git a/doc/packages/weechat.section.md b/doc/packages/weechat.section.md
+diff --git a/doc/preface.chapter.md b/doc/preface.chapter.md
+diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
+diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+diff --git a/doc/stdenv/multiple-output.chapter.md b/doc/stdenv/multiple-output.chapter.md
+diff --git a/doc/stdenv/passthru.chapter.md b/doc/stdenv/passthru.chapter.md
+diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+diff --git a/doc/styleguide.md b/doc/styleguide.md
+diff --git a/doc/toolchains/llvm.chapter.md b/doc/toolchains/llvm.chapter.md
+diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
+diff --git a/doc/using/overlays.chapter.md b/doc/using/overlays.chapter.md
+diff --git a/doc/using/overrides.chapter.md b/doc/using/overrides.chapter.md
+diff --git a/doc/using/platform-support.chapter.md b/doc/using/platform-support.chapter.md
+diff --git a/lib/deprecated/README.md b/lib/deprecated/README.md
+diff --git a/maintainers/scripts/README.md b/maintainers/scripts/README.md
+diff --git a/nixos/README-modular-services.md b/nixos/README-modular-services.md
+diff --git a/nixos/doc/manual/administration/boot-problems.section.md b/nixos/doc/manual/administration/boot-problems.section.md
+diff --git a/nixos/doc/manual/administration/cleaning-store.chapter.md b/nixos/doc/manual/administration/cleaning-store.chapter.md
+diff --git a/nixos/doc/manual/administration/container-networking.section.md b/nixos/doc/manual/administration/container-networking.section.md
+diff --git a/nixos/doc/manual/administration/containers.chapter.md b/nixos/doc/manual/administration/containers.chapter.md
+diff --git a/nixos/doc/manual/administration/control-groups.chapter.md b/nixos/doc/manual/administration/control-groups.chapter.md
+diff --git a/nixos/doc/manual/administration/declarative-containers.section.md b/nixos/doc/manual/administration/declarative-containers.section.md
+diff --git a/nixos/doc/manual/administration/imperative-containers.section.md b/nixos/doc/manual/administration/imperative-containers.section.md
+diff --git a/nixos/doc/manual/administration/logging.chapter.md b/nixos/doc/manual/administration/logging.chapter.md
+diff --git a/nixos/doc/manual/administration/maintenance-mode.section.md b/nixos/doc/manual/administration/maintenance-mode.section.md
+diff --git a/nixos/doc/manual/administration/network-problems.section.md b/nixos/doc/manual/administration/network-problems.section.md
+diff --git a/nixos/doc/manual/administration/nixos-state.section.md b/nixos/doc/manual/administration/nixos-state.section.md
+diff --git a/nixos/doc/manual/administration/rebooting.chapter.md b/nixos/doc/manual/administration/rebooting.chapter.md
+diff --git a/nixos/doc/manual/administration/rollback.section.md b/nixos/doc/manual/administration/rollback.section.md
+diff --git a/nixos/doc/manual/administration/service-mgmt.chapter.md b/nixos/doc/manual/administration/service-mgmt.chapter.md
+diff --git a/nixos/doc/manual/administration/store-corruption.section.md b/nixos/doc/manual/administration/store-corruption.section.md
+diff --git a/nixos/doc/manual/administration/system-state.chapter.md b/nixos/doc/manual/administration/system-state.chapter.md
+diff --git a/nixos/doc/manual/administration/systemd-state.section.md b/nixos/doc/manual/administration/systemd-state.section.md
+diff --git a/nixos/doc/manual/administration/troubleshooting.chapter.md b/nixos/doc/manual/administration/troubleshooting.chapter.md
+diff --git a/nixos/doc/manual/administration/user-sessions.chapter.md b/nixos/doc/manual/administration/user-sessions.chapter.md
+diff --git a/nixos/doc/manual/administration/zfs-state.section.md b/nixos/doc/manual/administration/zfs-state.section.md
+diff --git a/nixos/doc/manual/configuration/abstractions.section.md b/nixos/doc/manual/configuration/abstractions.section.md
+diff --git a/nixos/doc/manual/configuration/ad-hoc-network-config.section.md b/nixos/doc/manual/configuration/ad-hoc-network-config.section.md
+diff --git a/nixos/doc/manual/configuration/ad-hoc-packages.section.md b/nixos/doc/manual/configuration/ad-hoc-packages.section.md
+diff --git a/nixos/doc/manual/configuration/adding-custom-packages.section.md b/nixos/doc/manual/configuration/adding-custom-packages.section.md
+diff --git a/nixos/doc/manual/configuration/config-file.section.md b/nixos/doc/manual/configuration/config-file.section.md
+diff --git a/nixos/doc/manual/configuration/config-syntax.chapter.md b/nixos/doc/manual/configuration/config-syntax.chapter.md
+diff --git a/nixos/doc/manual/configuration/configuration.md b/nixos/doc/manual/configuration/configuration.md
+diff --git a/nixos/doc/manual/configuration/customizing-packages.section.md b/nixos/doc/manual/configuration/customizing-packages.section.md
+diff --git a/nixos/doc/manual/configuration/declarative-packages.section.md b/nixos/doc/manual/configuration/declarative-packages.section.md
+diff --git a/nixos/doc/manual/configuration/file-systems.chapter.md b/nixos/doc/manual/configuration/file-systems.chapter.md
+diff --git a/nixos/doc/manual/configuration/firewall.section.md b/nixos/doc/manual/configuration/firewall.section.md
+diff --git a/nixos/doc/manual/configuration/gpu-accel.chapter.md b/nixos/doc/manual/configuration/gpu-accel.chapter.md
+diff --git a/nixos/doc/manual/configuration/ipv4-config.section.md b/nixos/doc/manual/configuration/ipv4-config.section.md
+diff --git a/nixos/doc/manual/configuration/ipv6-config.section.md b/nixos/doc/manual/configuration/ipv6-config.section.md
+diff --git a/nixos/doc/manual/configuration/kubernetes.chapter.md b/nixos/doc/manual/configuration/kubernetes.chapter.md
+diff --git a/nixos/doc/manual/configuration/linux-kernel.chapter.md b/nixos/doc/manual/configuration/linux-kernel.chapter.md
+diff --git a/nixos/doc/manual/configuration/luks-file-systems.section.md b/nixos/doc/manual/configuration/luks-file-systems.section.md
+diff --git a/nixos/doc/manual/configuration/mattermost.chapter.md b/nixos/doc/manual/configuration/mattermost.chapter.md
+diff --git a/nixos/doc/manual/configuration/modularity.section.md b/nixos/doc/manual/configuration/modularity.section.md
+diff --git a/nixos/doc/manual/configuration/network-manager.section.md b/nixos/doc/manual/configuration/network-manager.section.md
+diff --git a/nixos/doc/manual/configuration/networking.chapter.md b/nixos/doc/manual/configuration/networking.chapter.md
+diff --git a/nixos/doc/manual/configuration/overlayfs.section.md b/nixos/doc/manual/configuration/overlayfs.section.md
+diff --git a/nixos/doc/manual/configuration/package-mgmt.chapter.md b/nixos/doc/manual/configuration/package-mgmt.chapter.md
+diff --git a/nixos/doc/manual/configuration/profiles.chapter.md b/nixos/doc/manual/configuration/profiles.chapter.md
+diff --git a/nixos/doc/manual/configuration/profiles/all-hardware.section.md b/nixos/doc/manual/configuration/profiles/all-hardware.section.md
+diff --git a/nixos/doc/manual/configuration/profiles/base.section.md b/nixos/doc/manual/configuration/profiles/base.section.md
+diff --git a/nixos/doc/manual/configuration/profiles/clone-config.section.md b/nixos/doc/manual/configuration/profiles/clone-config.section.md
+diff --git a/nixos/doc/manual/configuration/profiles/docker-container.section.md b/nixos/doc/manual/configuration/profiles/docker-container.section.md
+diff --git a/nixos/doc/manual/configuration/profiles/graphical.section.md b/nixos/doc/manual/configuration/profiles/graphical.section.md
+diff --git a/nixos/doc/manual/configuration/profiles/installation-device.section.md b/nixos/doc/manual/configuration/profiles/installation-device.section.md
+diff --git a/nixos/doc/manual/configuration/profiles/minimal.section.md b/nixos/doc/manual/configuration/profiles/minimal.section.md
+diff --git a/nixos/doc/manual/configuration/profiles/perlless.section.md b/nixos/doc/manual/configuration/profiles/perlless.section.md
+diff --git a/nixos/doc/manual/configuration/profiles/qemu-guest.section.md b/nixos/doc/manual/configuration/profiles/qemu-guest.section.md
+diff --git a/nixos/doc/manual/configuration/renaming-interfaces.section.md b/nixos/doc/manual/configuration/renaming-interfaces.section.md
+diff --git a/nixos/doc/manual/configuration/ssh.section.md b/nixos/doc/manual/configuration/ssh.section.md
+diff --git a/nixos/doc/manual/configuration/subversion.chapter.md b/nixos/doc/manual/configuration/subversion.chapter.md
+diff --git a/nixos/doc/manual/configuration/user-mgmt.chapter.md b/nixos/doc/manual/configuration/user-mgmt.chapter.md
+diff --git a/nixos/doc/manual/configuration/wayland.chapter.md b/nixos/doc/manual/configuration/wayland.chapter.md
+diff --git a/nixos/doc/manual/configuration/wireless.section.md b/nixos/doc/manual/configuration/wireless.section.md
+diff --git a/nixos/doc/manual/configuration/x-windows.chapter.md b/nixos/doc/manual/configuration/x-windows.chapter.md
+diff --git a/nixos/doc/manual/configuration/xfce.chapter.md b/nixos/doc/manual/configuration/xfce.chapter.md
+diff --git a/nixos/doc/manual/development/activation-script.section.md b/nixos/doc/manual/development/activation-script.section.md
+diff --git a/nixos/doc/manual/development/assertions.section.md b/nixos/doc/manual/development/assertions.section.md
+diff --git a/nixos/doc/manual/development/building-parts.chapter.md b/nixos/doc/manual/development/building-parts.chapter.md
+diff --git a/nixos/doc/manual/development/developing-the-test-driver.chapter.md b/nixos/doc/manual/development/developing-the-test-driver.chapter.md
+diff --git a/nixos/doc/manual/development/etc-overlay.section.md b/nixos/doc/manual/development/etc-overlay.section.md
+diff --git a/nixos/doc/manual/development/freeform-modules.section.md b/nixos/doc/manual/development/freeform-modules.section.md
+diff --git a/nixos/doc/manual/development/importing-modules.section.md b/nixos/doc/manual/development/importing-modules.section.md
+diff --git a/nixos/doc/manual/development/linking-nixos-tests-to-packages.section.md b/nixos/doc/manual/development/linking-nixos-tests-to-packages.section.md
+diff --git a/nixos/doc/manual/development/meta-attributes.section.md b/nixos/doc/manual/development/meta-attributes.section.md
+diff --git a/nixos/doc/manual/development/modular-services.md b/nixos/doc/manual/development/modular-services.md
+diff --git a/nixos/doc/manual/development/nixos-tests.chapter.md b/nixos/doc/manual/development/nixos-tests.chapter.md
+diff --git a/nixos/doc/manual/development/non-switchable-systems.section.md b/nixos/doc/manual/development/non-switchable-systems.section.md
+diff --git a/nixos/doc/manual/development/option-declarations.section.md b/nixos/doc/manual/development/option-declarations.section.md
+diff --git a/nixos/doc/manual/development/option-def.section.md b/nixos/doc/manual/development/option-def.section.md
+diff --git a/nixos/doc/manual/development/replace-modules.section.md b/nixos/doc/manual/development/replace-modules.section.md
+diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+diff --git a/nixos/doc/manual/development/running-nixos-tests.section.md b/nixos/doc/manual/development/running-nixos-tests.section.md
+diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
+diff --git a/nixos/doc/manual/development/sources.chapter.md b/nixos/doc/manual/development/sources.chapter.md
+diff --git a/nixos/doc/manual/development/state-revision.section.md b/nixos/doc/manual/development/state-revision.section.md
+diff --git a/nixos/doc/manual/development/testing-hardware-features.section.md b/nixos/doc/manual/development/testing-hardware-features.section.md
+diff --git a/nixos/doc/manual/development/testing-installer.chapter.md b/nixos/doc/manual/development/testing-installer.chapter.md
+diff --git a/nixos/doc/manual/development/unit-handling.section.md b/nixos/doc/manual/development/unit-handling.section.md
+diff --git a/nixos/doc/manual/development/what-happens-during-a-system-switch.chapter.md b/nixos/doc/manual/development/what-happens-during-a-system-switch.chapter.md
+diff --git a/nixos/doc/manual/development/writing-documentation.chapter.md b/nixos/doc/manual/development/writing-documentation.chapter.md
+diff --git a/nixos/doc/manual/development/writing-modules.chapter.md b/nixos/doc/manual/development/writing-modules.chapter.md
+diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
+diff --git a/nixos/doc/manual/installation/building-images-via-nixos-rebuild-build-image.chapter.md b/nixos/doc/manual/installation/building-images-via-nixos-rebuild-build-image.chapter.md
+diff --git a/nixos/doc/manual/installation/building-images-via-systemd-repart.chapter.md b/nixos/doc/manual/installation/building-images-via-systemd-repart.chapter.md
+diff --git a/nixos/doc/manual/installation/building-nixos.chapter.md b/nixos/doc/manual/installation/building-nixos.chapter.md
+diff --git a/nixos/doc/manual/installation/changing-config.chapter.md b/nixos/doc/manual/installation/changing-config.chapter.md
+diff --git a/nixos/doc/manual/installation/installing-behind-a-proxy.section.md b/nixos/doc/manual/installation/installing-behind-a-proxy.section.md
+diff --git a/nixos/doc/manual/installation/installing-from-other-distro.section.md b/nixos/doc/manual/installation/installing-from-other-distro.section.md
+diff --git a/nixos/doc/manual/installation/installing-kexec.section.md b/nixos/doc/manual/installation/installing-kexec.section.md
+diff --git a/nixos/doc/manual/installation/installing-pxe.section.md b/nixos/doc/manual/installation/installing-pxe.section.md
+diff --git a/nixos/doc/manual/installation/installing-usb.section.md b/nixos/doc/manual/installation/installing-usb.section.md
+diff --git a/nixos/doc/manual/installation/installing-virtualbox-guest.section.md b/nixos/doc/manual/installation/installing-virtualbox-guest.section.md
+diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
+diff --git a/nixos/doc/manual/installation/obtaining.chapter.md b/nixos/doc/manual/installation/obtaining.chapter.md
+diff --git a/nixos/doc/manual/installation/upgrading.chapter.md b/nixos/doc/manual/installation/upgrading.chapter.md
+diff --git a/nixos/maintainers/scripts/azure-new/README.md b/nixos/maintainers/scripts/azure-new/README.md
+diff --git a/nixos/maintainers/scripts/ec2/README.md b/nixos/maintainers/scripts/ec2/README.md
+diff --git a/nixos/modules/i18n/input-method/default.md b/nixos/modules/i18n/input-method/default.md
+diff --git a/nixos/modules/programs/digitalbitbox/default.md b/nixos/modules/programs/digitalbitbox/default.md
+diff --git a/nixos/modules/programs/plotinus.md b/nixos/modules/programs/plotinus.md
+diff --git a/nixos/modules/programs/zsh/oh-my-zsh.md b/nixos/modules/programs/zsh/oh-my-zsh.md
+diff --git a/nixos/modules/security/acme/default.md b/nixos/modules/security/acme/default.md
+diff --git a/nixos/modules/security/tpm2.md b/nixos/modules/security/tpm2.md
+diff --git a/nixos/modules/services/audio/navidrome.md b/nixos/modules/services/audio/navidrome.md
+diff --git a/nixos/modules/services/backup/borgbackup.md b/nixos/modules/services/backup/borgbackup.md
+diff --git a/nixos/modules/services/continuous-integration/garm.md b/nixos/modules/services/continuous-integration/garm.md
+diff --git a/nixos/modules/services/databases/foundationdb.md b/nixos/modules/services/databases/foundationdb.md
+diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
+diff --git a/nixos/modules/services/desktop-managers/gnome.md b/nixos/modules/services/desktop-managers/gnome.md
+diff --git a/nixos/modules/services/desktop-managers/pantheon.md b/nixos/modules/services/desktop-managers/pantheon.md
+diff --git a/nixos/modules/services/desktops/flatpak.md b/nixos/modules/services/desktops/flatpak.md
+diff --git a/nixos/modules/services/development/athens.md b/nixos/modules/services/development/athens.md
+diff --git a/nixos/modules/services/development/blackfire.md b/nixos/modules/services/development/blackfire.md
+diff --git a/nixos/modules/services/development/livebook.md b/nixos/modules/services/development/livebook.md
+diff --git a/nixos/modules/services/editors/emacs.md b/nixos/modules/services/editors/emacs.md
+diff --git a/nixos/modules/services/hardware/display.md b/nixos/modules/services/hardware/display.md
+diff --git a/nixos/modules/services/hardware/trezord.md b/nixos/modules/services/hardware/trezord.md
+diff --git a/nixos/modules/services/mail/mailman.md b/nixos/modules/services/mail/mailman.md
+diff --git a/nixos/modules/services/matrix/draupnir.md b/nixos/modules/services/matrix/draupnir.md
+diff --git a/nixos/modules/services/matrix/maubot.md b/nixos/modules/services/matrix/maubot.md
+diff --git a/nixos/modules/services/matrix/mautrix-discord.md b/nixos/modules/services/matrix/mautrix-discord.md
+diff --git a/nixos/modules/services/matrix/mautrix-signal.md b/nixos/modules/services/matrix/mautrix-signal.md
+diff --git a/nixos/modules/services/matrix/mautrix-whatsapp.md b/nixos/modules/services/matrix/mautrix-whatsapp.md
+diff --git a/nixos/modules/services/matrix/mjolnir.md b/nixos/modules/services/matrix/mjolnir.md
+diff --git a/nixos/modules/services/matrix/synapse.md b/nixos/modules/services/matrix/synapse.md
+diff --git a/nixos/modules/services/misc/anki-sync-server.md b/nixos/modules/services/misc/anki-sync-server.md
+diff --git a/nixos/modules/services/misc/cliproxyapi.md b/nixos/modules/services/misc/cliproxyapi.md
+diff --git a/nixos/modules/services/misc/dump1090-fa.md b/nixos/modules/services/misc/dump1090-fa.md
+diff --git a/nixos/modules/services/misc/forgejo.md b/nixos/modules/services/misc/forgejo.md
+diff --git a/nixos/modules/services/misc/gitlab/default.md b/nixos/modules/services/misc/gitlab/default.md
+diff --git a/nixos/modules/services/misc/jellystat.md b/nixos/modules/services/misc/jellystat.md
+diff --git a/nixos/modules/services/misc/kafka.md b/nixos/modules/services/misc/kafka.md
+diff --git a/nixos/modules/services/misc/paisa.md b/nixos/modules/services/misc/paisa.md
+diff --git a/nixos/modules/services/misc/pelican-panel.md b/nixos/modules/services/misc/pelican-panel.md
+diff --git a/nixos/modules/services/misc/pelican-wings.md b/nixos/modules/services/misc/pelican-wings.md
+diff --git a/nixos/modules/services/misc/tandoor-recipes.md b/nixos/modules/services/misc/tandoor-recipes.md
+diff --git a/nixos/modules/services/misc/taskserver/default.md b/nixos/modules/services/misc/taskserver/default.md
+diff --git a/nixos/modules/services/misc/tdarr/tdarr.md b/nixos/modules/services/misc/tdarr/tdarr.md
+diff --git a/nixos/modules/services/misc/weechat.md b/nixos/modules/services/misc/weechat.md
+diff --git a/nixos/modules/services/monitoring/certspotter.md b/nixos/modules/services/monitoring/certspotter.md
+diff --git a/nixos/modules/services/monitoring/glances.md b/nixos/modules/services/monitoring/glances.md
+diff --git a/nixos/modules/services/monitoring/goss.md b/nixos/modules/services/monitoring/goss.md
+diff --git a/nixos/modules/services/monitoring/ocsinventory-agent.md b/nixos/modules/services/monitoring/ocsinventory-agent.md
+diff --git a/nixos/modules/services/monitoring/parsedmarc.md b/nixos/modules/services/monitoring/parsedmarc.md
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.md b/nixos/modules/services/monitoring/prometheus/exporters.md
+diff --git a/nixos/modules/services/network-filesystems/litestream/default.md b/nixos/modules/services/network-filesystems/litestream/default.md
+diff --git a/nixos/modules/services/network-filesystems/samba.md b/nixos/modules/services/network-filesystems/samba.md
+diff --git a/nixos/modules/services/networking/anubis.md b/nixos/modules/services/networking/anubis.md
+diff --git a/nixos/modules/services/networking/atalkd.md b/nixos/modules/services/networking/atalkd.md
+diff --git a/nixos/modules/services/networking/crab-hole.md b/nixos/modules/services/networking/crab-hole.md
+diff --git a/nixos/modules/services/networking/dnsmasq.md b/nixos/modules/services/networking/dnsmasq.md
+diff --git a/nixos/modules/services/networking/doh-server.md b/nixos/modules/services/networking/doh-server.md
+diff --git a/nixos/modules/services/networking/dsnet.md b/nixos/modules/services/networking/dsnet.md
+diff --git a/nixos/modules/services/networking/firefox-syncserver.md b/nixos/modules/services/networking/firefox-syncserver.md
+diff --git a/nixos/modules/services/networking/lxmd.md b/nixos/modules/services/networking/lxmd.md
+diff --git a/nixos/modules/services/networking/meshtastic.md b/nixos/modules/services/networking/meshtastic.md
+diff --git a/nixos/modules/services/networking/mosquitto.md b/nixos/modules/services/networking/mosquitto.md
+diff --git a/nixos/modules/services/networking/netbird.md b/nixos/modules/services/networking/netbird.md
+diff --git a/nixos/modules/services/networking/netbird/netbird-relay.md b/nixos/modules/services/networking/netbird/netbird-relay.md
+diff --git a/nixos/modules/services/networking/nordvpn.md b/nixos/modules/services/networking/nordvpn.md
+diff --git a/nixos/modules/services/networking/onedrive.md b/nixos/modules/services/networking/onedrive.md
+diff --git a/nixos/modules/services/networking/pihole-ftl.md b/nixos/modules/services/networking/pihole-ftl.md
+diff --git a/nixos/modules/services/networking/pleroma.md b/nixos/modules/services/networking/pleroma.md
+diff --git a/nixos/modules/services/networking/portmaster.md b/nixos/modules/services/networking/portmaster.md
+diff --git a/nixos/modules/services/networking/prosody.md b/nixos/modules/services/networking/prosody.md
+diff --git a/nixos/modules/services/networking/rnsd.md b/nixos/modules/services/networking/rnsd.md
+diff --git a/nixos/modules/services/networking/umurmur.md b/nixos/modules/services/networking/umurmur.md
+diff --git a/nixos/modules/services/networking/yggdrasil.md b/nixos/modules/services/networking/yggdrasil.md
+diff --git a/nixos/modules/services/networking/zapret2.md b/nixos/modules/services/networking/zapret2.md
+diff --git a/nixos/modules/services/search/meilisearch.md b/nixos/modules/services/search/meilisearch.md
+diff --git a/nixos/modules/services/security/crowdsec/doc.md b/nixos/modules/services/security/crowdsec/doc.md
+diff --git a/nixos/modules/services/security/falco.md b/nixos/modules/services/security/falco.md
+diff --git a/nixos/modules/services/system/kerberos/kerberos-server.md b/nixos/modules/services/system/kerberos/kerberos-server.md
+diff --git a/nixos/modules/services/system/systemd-lock-handler.md b/nixos/modules/services/system/systemd-lock-handler.md
+diff --git a/nixos/modules/services/web-apps/akkoma.md b/nixos/modules/services/web-apps/akkoma.md
+diff --git a/nixos/modules/services/web-apps/c2fmzq-server.md b/nixos/modules/services/web-apps/c2fmzq-server.md
+diff --git a/nixos/modules/services/web-apps/davis.md b/nixos/modules/services/web-apps/davis.md
+diff --git a/nixos/modules/services/web-apps/discourse.md b/nixos/modules/services/web-apps/discourse.md
+diff --git a/nixos/modules/services/web-apps/ente.md b/nixos/modules/services/web-apps/ente.md
+diff --git a/nixos/modules/services/web-apps/glance.md b/nixos/modules/services/web-apps/glance.md
+diff --git a/nixos/modules/services/web-apps/gotosocial.md b/nixos/modules/services/web-apps/gotosocial.md
+diff --git a/nixos/modules/services/web-apps/grocy.md b/nixos/modules/services/web-apps/grocy.md
+diff --git a/nixos/modules/services/web-apps/jitsi-meet.md b/nixos/modules/services/web-apps/jitsi-meet.md
+diff --git a/nixos/modules/services/web-apps/keycloak.md b/nixos/modules/services/web-apps/keycloak.md
+diff --git a/nixos/modules/services/web-apps/lemmy.md b/nixos/modules/services/web-apps/lemmy.md
+diff --git a/nixos/modules/services/web-apps/matomo.md b/nixos/modules/services/web-apps/matomo.md
+diff --git a/nixos/modules/services/web-apps/nextcloud.md b/nixos/modules/services/web-apps/nextcloud.md
+diff --git a/nixos/modules/services/web-apps/opencloud.md b/nixos/modules/services/web-apps/opencloud.md
+diff --git a/nixos/modules/services/web-apps/pict-rs.md b/nixos/modules/services/web-apps/pict-rs.md
+diff --git a/nixos/modules/services/web-apps/plausible.md b/nixos/modules/services/web-apps/plausible.md
+diff --git a/nixos/modules/services/web-apps/szurubooru.md b/nixos/modules/services/web-apps/szurubooru.md
+diff --git a/nixos/modules/services/web-apps/wanderer.md b/nixos/modules/services/web-apps/wanderer.md
+diff --git a/nixos/modules/services/web-apps/youtrack.md b/nixos/modules/services/web-apps/youtrack.md
+diff --git a/nixos/modules/services/web-servers/garage.md b/nixos/modules/services/web-servers/garage.md
+diff --git a/nixos/modules/system/boot/clevis.md b/nixos/modules/system/boot/clevis.md
+diff --git a/nixos/modules/system/boot/plymouth-tpm2-totp.md b/nixos/modules/system/boot/plymouth-tpm2-totp.md
+diff --git a/nixos/modules/system/service/README.md b/nixos/modules/system/service/README.md
+diff --git a/nixos/modules/virtualisation/xen.md b/nixos/modules/virtualisation/xen.md
+diff --git a/nixos/tests/common/acme/server/README.md b/nixos/tests/common/acme/server/README.md
+diff --git a/nixos/tests/postgresql/wal2json/README.md b/nixos/tests/postgresql/wal2json/README.md
+diff --git a/pkgs/applications/editors/vscode/extensions/README.md b/pkgs/applications/editors/vscode/extensions/README.md
+diff --git a/pkgs/applications/networking/cluster/k3s/docs/CLUSTER_UPKEEP.md b/pkgs/applications/networking/cluster/k3s/docs/CLUSTER_UPKEEP.md
+diff --git a/pkgs/applications/networking/cluster/k3s/docs/ONBOARDING_MAINTAINER.md b/pkgs/applications/networking/cluster/k3s/docs/ONBOARDING_MAINTAINER.md
+diff --git a/pkgs/applications/networking/cluster/k3s/docs/PKG_UPKEEP.md b/pkgs/applications/networking/cluster/k3s/docs/PKG_UPKEEP.md
+diff --git a/pkgs/applications/networking/cluster/k3s/docs/USAGE.md b/pkgs/applications/networking/cluster/k3s/docs/USAGE.md
+diff --git a/pkgs/applications/networking/cluster/k3s/docs/VERSIONING.md b/pkgs/applications/networking/cluster/k3s/docs/VERSIONING.md
+diff --git a/pkgs/applications/networking/cluster/k3s/docs/examples/EXTERNAL_CONTAINERD.md b/pkgs/applications/networking/cluster/k3s/docs/examples/EXTERNAL_CONTAINERD.md
+diff --git a/pkgs/applications/networking/cluster/k3s/docs/examples/INTEL.md b/pkgs/applications/networking/cluster/k3s/docs/examples/INTEL.md
+diff --git a/pkgs/applications/networking/cluster/k3s/docs/examples/STORAGE.md b/pkgs/applications/networking/cluster/k3s/docs/examples/STORAGE.md
+diff --git a/pkgs/applications/networking/cluster/rke2/README.md b/pkgs/applications/networking/cluster/rke2/README.md
+diff --git a/pkgs/applications/networking/instant-messengers/linphone/README.md b/pkgs/applications/networking/instant-messengers/linphone/README.md
+diff --git a/pkgs/build-support/dev-shell-tools/README.md b/pkgs/build-support/dev-shell-tools/README.md
+diff --git a/pkgs/build-support/go/README.md b/pkgs/build-support/go/README.md
+diff --git a/pkgs/build-support/kernel/make-initrd-ng/README.md b/pkgs/build-support/kernel/make-initrd-ng/README.md
+diff --git a/pkgs/build-support/testers/test/README.md b/pkgs/build-support/testers/test/README.md
+diff --git a/pkgs/by-name/README.md b/pkgs/by-name/README.md
+diff --git a/pkgs/by-name/az/azure-cli/README.md b/pkgs/by-name/az/azure-cli/README.md
+diff --git a/pkgs/by-name/cl/cloudquery/README.md b/pkgs/by-name/cl/cloudquery/README.md
+diff --git a/pkgs/by-name/dw/dwarf-fortress/README.md b/pkgs/by-name/dw/dwarf-fortress/README.md
+diff --git a/pkgs/by-name/li/libretroPackages/README.md b/pkgs/by-name/li/libretroPackages/README.md
+diff --git a/pkgs/by-name/na/navidrome/plugins/README.md b/pkgs/by-name/na/navidrome/plugins/README.md
+diff --git a/pkgs/by-name/ni/nixos-init/README.md b/pkgs/by-name/ni/nixos-init/README.md
+diff --git a/pkgs/by-name/ni/nixos-render-docs/README.md b/pkgs/by-name/ni/nixos-render-docs/README.md
+diff --git a/pkgs/by-name/sa/sage/README.md b/pkgs/by-name/sa/sage/README.md
+diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/README.md b/pkgs/by-name/sw/switch-to-configuration-ng/README.md
+diff --git a/pkgs/by-name/tr/tracy/README.md b/pkgs/by-name/tr/tracy/README.md
+diff --git a/pkgs/by-name/xl/xla/tests/README.md b/pkgs/by-name/xl/xla/tests/README.md
+diff --git a/pkgs/desktops/gnome/extensions/README.md b/pkgs/desktops/gnome/extensions/README.md
+diff --git a/pkgs/development/compilers/elm/README.md b/pkgs/development/compilers/elm/README.md
+diff --git a/pkgs/development/compilers/elm/packages/README.md b/pkgs/development/compilers/elm/packages/README.md
+diff --git a/pkgs/development/compilers/julia/README.md b/pkgs/development/compilers/julia/README.md
+diff --git a/pkgs/development/compilers/llvm/README.md b/pkgs/development/compilers/llvm/README.md
+diff --git a/pkgs/development/compilers/swift/README.md b/pkgs/development/compilers/swift/README.md
+diff --git a/pkgs/development/cuda-modules/README.md b/pkgs/development/cuda-modules/README.md
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cublasdx/README.md b/pkgs/development/cuda-modules/_cuda/manifests/cublasdx/README.md
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cudnn/README.md b/pkgs/development/cuda-modules/_cuda/manifests/cudnn/README.md
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cuquantum/README.md b/pkgs/development/cuda-modules/_cuda/manifests/cuquantum/README.md
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/nvidia-driver/README.md b/pkgs/development/cuda-modules/_cuda/manifests/nvidia-driver/README.md
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/README.md b/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/README.md
+diff --git a/pkgs/development/cuda-modules/packages/cuda_nvcc/README.md b/pkgs/development/cuda-modules/packages/cuda_nvcc/README.md
+diff --git a/pkgs/development/haskell-modules/HACKING.md b/pkgs/development/haskell-modules/HACKING.md
+diff --git a/pkgs/development/interpreters/python/catch_conflicts/README.md b/pkgs/development/interpreters/python/catch_conflicts/README.md
+diff --git a/pkgs/development/julia-modules/tests/README.md b/pkgs/development/julia-modules/tests/README.md
+diff --git a/pkgs/development/libraries/qt-5/README.md b/pkgs/development/libraries/qt-5/README.md
+diff --git a/pkgs/development/misc/resholve/README.md b/pkgs/development/misc/resholve/README.md
+diff --git a/pkgs/development/rocm-modules/README.md b/pkgs/development/rocm-modules/README.md
+diff --git a/pkgs/development/tcl-modules/by-name/README.md b/pkgs/development/tcl-modules/by-name/README.md
+diff --git a/pkgs/development/tools/build-managers/gradle/README.md b/pkgs/development/tools/build-managers/gradle/README.md
+diff --git a/pkgs/os-specific/linux/systemd/README.md b/pkgs/os-specific/linux/systemd/README.md
+diff --git a/pkgs/servers/home-assistant/custom-components/README.md b/pkgs/servers/home-assistant/custom-components/README.md
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/README.md b/pkgs/servers/home-assistant/custom-lovelace-modules/README.md
+diff --git a/pkgs/servers/home-assistant/themes/README.md b/pkgs/servers/home-assistant/themes/README.md
+diff --git a/pkgs/servers/nextcloud/packages/README.md b/pkgs/servers/nextcloud/packages/README.md
+diff --git a/pkgs/servers/web-apps/discourse/how_to_update.md b/pkgs/servers/web-apps/discourse/how_to_update.md
+diff --git a/pkgs/servers/web-apps/wordpress/packages/README.md b/pkgs/servers/web-apps/wordpress/packages/README.md
+diff --git a/pkgs/stdenv/darwin/README.md b/pkgs/stdenv/darwin/README.md
+diff --git a/pkgs/tools/package-management/nix/modular/README.md b/pkgs/tools/package-management/nix/modular/README.md
+diff --git a/pkgs/tools/typesetting/tex/texlive/UPGRADING.md b/pkgs/tools/typesetting/tex/texlive/UPGRADING.md
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/7940b173f4930a8dab85b20f7e660f8cd8082a21.patch
