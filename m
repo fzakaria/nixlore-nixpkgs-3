@@ -1,62 +1,52 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] xvfb: drop unused dependencies
-Date: Thu, 24 Dec 2026 18:40:29 +0000
-Message-ID: <606994.patch.879161281f05@nixpkgs.nixlore.dev>
-In-Reply-To: <606994@nixpkgs.nixlore.dev>
-References: <606994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redland: migrate alias to aliases.nix and update callers
+Date: Wed, 23 Dec 2026 12:15:02 +0000
+Message-ID: <606384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606994/commits/879161281f0512e4ec58809ed913f216b0038981
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606384
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223121502.WVNmTKZM9acj1Gbk1MWbslJTM5bkiC_hZmW7VgA9bl0@z>
+
+migrate `redland` alias to by-name.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/xv/xvfb/package.nix | 12 ------------
- 1 file changed, 12 deletions(-)
-
-diff --git a/pkgs/by-name/xv/xvfb/package.nix b/pkgs/by-name/xv/xvfb/package.nix
-index a9dd5c86925a..6d34a13356a0 100644
---- a/pkgs/by-name/xv/xvfb/package.nix
-+++ b/pkgs/by-name/xv/xvfb/package.nix
-@@ -13,7 +13,6 @@
-   libx11,
-   libxau,
-   libxcb,
--  libxcvt,
-   libxdmcp,
-   libxfixes,
-   libxfont_2,
-@@ -23,11 +22,6 @@
-   mesa,
-   openssl,
-   pixman,
--  libxcb-util,
--  libxcb-image,
--  libxcb-keysyms,
--  libxcb-render-util,
--  libxcb-wm,
-   xkbcomp,
-   xkeyboard-config,
-   xorgproto,
-@@ -53,7 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
-     libx11
-     libxau
-     libxcb
--    libxcvt
-     libxdmcp
-     libxfixes
-     libxfont_2
-@@ -62,11 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
-     mesa-gl-headers
-     openssl
-     pixman
--    libxcb-util
--    libxcb-image
--    libxcb-keysyms
--    libxcb-render-util
--    libxcb-wm
-     xorgproto
-     xtrans
-   ]
+GitHub: https://github.com/NixOS/nixpkgs/pull/606384
+base-commit: 614be9fb89b9628c6b21e758368c4b2a6213451e
