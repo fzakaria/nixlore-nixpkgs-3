@@ -1,50 +1,50 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.packages.xpad-noone: 0-unstable-2024-01-10 -> 0-unstable-2026-12-18
-Date: Fri, 25 Dec 2026 15:09:26 +0000
-Message-ID: <604102.c8069520413@nixpkgs.nixlore.dev>
-In-Reply-To: <604102@nixpkgs.nixlore.dev>
-References: <604102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencl-headers: use meta.{pkg,cmake}ConfigModules and add test
+Date: Wed, 23 Dec 2026 15:00:00 +0000
+Message-ID: <606507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604102#issuecomment-8069520413
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606507
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223150000.XmU9dc2cR2PUEBLPQwsdwxXUjSVnbC3KP3jg4qA_Mqc@z>
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 604102`
-Commit: [`869d7ebc429c3d1306f53c3e8c3e9d8b6384b6f4`](https://github.com/NixOS/nixpkgs/commit/869d7ebc429c3d1306f53c3e8c3e9d8b6384b6f4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/869d7ebc429c3d1306f53c3e8c3e9d8b6384b6f4..pull/604102/head))
-Merge: [`fcc1e61a531c83096eb0d43abeb59ce37489713c`](https://github.com/NixOS/nixpkgs/commit/fcc1e61a531c83096eb0d43abeb59ce37489713c)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/51804392264/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- linuxKernel.packages.linux_6_1.xpad-noone
-- linuxKernel.packages.linux_6_12.xpad-noone
-- linuxKernel.packages.linux_6_6.xpad-noone
-- linuxPackages.xpad-noone (linuxKernel.packages.linux_6_18.xpad-noone)
-- linuxKernel.packages.linux_7_3.xpad-noone
-- linuxPackages_xanmod.xpad-noone (linuxKernel.packages.linux_xanmod.xpad-noone)
-- linuxPackages_xanmod_latest.xpad-noone (linuxKernel.packages.linux_xanmod_latest.xpad-noone, linuxPackages_xanmod_stable.xpad-noone)
-- linuxPackages_zen.xpad-noone (linuxKernel.packages.linux_zen.xpad-noone)
-- linuxPackages_latest.xpad-noone
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- linuxKernel.packages.linux_6_1.xpad-noone
-- linuxKernel.packages.linux_6_6.xpad-noone
-- linuxPackages.xpad-noone (linuxKernel.packages.linux_6_18.xpad-noone)
-- linuxKernel.packages.linux_6_12.xpad-noone
-- linuxPackages_latest.xpad-noone
-- linuxKernel.packages.linux_7_3.xpad-noone
+GitHub: https://github.com/NixOS/nixpkgs/pull/606507
+base-commit: 86c16751ee4f36491cbcf09647ababad16bd4977
