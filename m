@@ -1,48 +1,51 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ms-teams-cli: init at 0.14.0
-Date: Wed, 23 Dec 2026 11:45:11 +0000
-Message-ID: <606352.c7991283661@nixpkgs.nixlore.dev>
-In-Reply-To: <606352@nixpkgs.nixlore.dev>
-References: <606352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] aws-sdk-cpp: enable strictDeps, structuredAttrs, improve and fix passthru tests, use --replace-fail
+Date: Wed, 23 Dec 2026 11:45:55 +0000
+Message-ID: <606376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606352#issuecomment-7991283661
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606376
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+No change in CA hashes of the outputs (when cherry-picked onto master).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+## Things done
 
-Command: `nixpkgs-review pr 606352`
-Commit: [`7360a9c0cafade8187ba9be57774aaac83a27122`](https://github.com/NixOS/nixpkgs/commit/7360a9c0cafade8187ba9be57774aaac83a27122) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7360a9c0cafade8187ba9be57774aaac83a27122..pull/606352/head))
-Merge: [`9f9e56b41b029368acb7072837061b29739635f3`](https://github.com/NixOS/nixpkgs/commit/9f9e56b41b029368acb7072837061b29739635f3)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/51321346699/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ms-teams-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ms-teams-cli
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- ms-teams-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/606376
+base-commit: aab949efc042c38542b53e07f5d89c6bd66189bc
