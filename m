@@ -1,15 +1,15 @@
-From: "samooyo" <samooyo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] foundry: 1.8.6 -> 1.10.0
-Date: Wed, 23 Dec 2026 20:55:33 +0000
-Message-ID: <590855.c8008517024@nixpkgs.nixlore.dev>
-In-Reply-To: <590855@nixpkgs.nixlore.dev>
-References: <590855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.labelbox: 7.18.0 -> 7.20.0
+Date: Wed, 23 Dec 2026 20:55:54 +0000
+Message-ID: <604058.merged.1798059354@nixpkgs.nixlore.dev>
+In-Reply-To: <604058@nixpkgs.nixlore.dev>
+References: <604058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590855#issuecomment-8008517024
-X-GitHub-Login: samooyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604058
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe @beeb can have a look?
+Merged into master as 6827fe14851bc1eabbc5ec998aa3b93a1c57fe0c.
