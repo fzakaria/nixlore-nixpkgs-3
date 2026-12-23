@@ -1,30 +1,16 @@
-From: "RTUnreal" <unreal@rtinf.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] empty-pdf: add license
-Date: Wed, 23 Dec 2026 03:40:28 +0000
-Message-ID: <606261.patch.e88cf6cca332@nixpkgs.nixlore.dev>
-In-Reply-To: <606261@nixpkgs.nixlore.dev>
-References: <606261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] empty-pdf: add license
+Date: Wed, 23 Dec 2026 03:40:29 +0000
+Message-ID: <606214.c7978192355@nixpkgs.nixlore.dev>
+In-Reply-To: <606214@nixpkgs.nixlore.dev>
+References: <606214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606261/commits/e88cf6cca332431430a241bc4cbc5d47a6bb5b57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606214#issuecomment-7978192355
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1ce93a59e33a3f3210054747e53c5bdc42631314)
----
- pkgs/by-name/em/empty-pdf/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/em/empty-pdf/package.nix b/pkgs/by-name/em/empty-pdf/package.nix
-index 55b13e079355..43fec12be3fa 100644
---- a/pkgs/by-name/em/empty-pdf/package.nix
-+++ b/pkgs/by-name/em/empty-pdf/package.nix
-@@ -37,5 +37,6 @@ stdenvNoCC.mkDerivation {
-       thefossguy
-     ];
-     platforms = imagemagick.meta.platforms;
-+    license = lib.licenses.mit;
-   };
- }
+Successfully created backport PR for `release-26.11`:
+- #606261
