@@ -1,48 +1,24 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rasterio: 0.23.0 -> 0.25.2
-Date: Wed, 23 Dec 2026 00:25:34 +0000
-Message-ID: <606217.c7973339025@nixpkgs.nixlore.dev>
-In-Reply-To: <606217@nixpkgs.nixlore.dev>
-References: <606217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] ukmm: fix build with zstd 1.6
+Date: Wed, 23 Dec 2026 00:26:21 +0000
+Message-ID: <606221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606217#issuecomment-7973339025
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606221
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #601529.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 606217`
-Commit: `95a4c7529d95ff1610005cabb5aa914266763f76`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 22 packages built:
-
-- python313Packages.async-geotiff
-- python313Packages.async-tiff
-- python313Packages.morecantile
-- python313Packages.odc-geo
-- python313Packages.odc-loader
-- python313Packages.odc-stac
-- python313Packages.osmnx
-- python313Packages.rasterio
-- python313Packages.rio-stac
-- python313Packages.rio-tiler
-- python313Packages.rioxarray
-- python314Packages.async-geotiff
-- python314Packages.async-tiff
-- python314Packages.morecantile
-- python314Packages.odc-geo
-- python314Packages.odc-loader
-- python314Packages.odc-stac
-- python314Packages.osmnx
-- python314Packages.rasterio
-- python314Packages.rio-stac
-- python314Packages.rio-tiler
-- python314Packages.rioxarray
+GitHub: https://github.com/NixOS/nixpkgs/pull/606221
+base-commit: 3085fb470598285fc7f2f7c65caa64e19a2975d1
