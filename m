@@ -1,42 +1,40 @@
 From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/47] rekor-{cli,server}: enable structuredAttrs
-Date: Wed, 23 Dec 2026 17:30:52 +0000
-Message-ID: <606552.patch.cb41a22bcf43@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/47] seaweedfs: enable structuredAttrs
+Date: Wed, 23 Dec 2026 17:30:53 +0000
+Message-ID: <606552.patch.b9df66f2d7e8@nixpkgs.nixlore.dev>
 In-Reply-To: <606552@nixpkgs.nixlore.dev>
 References: <606552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/cb41a22bcf43292423537623af96ca39662f4b7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/b9df66f2d7e8aa974882095a801f3e57244ec2ec
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/rekor/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/se/seaweedfs/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/rekor/default.nix b/pkgs/tools/security/rekor/default.nix
-index a667ee46e27b..0d1fd5e7aa66 100644
---- a/pkgs/tools/security/rekor/default.nix
-+++ b/pkgs/tools/security/rekor/default.nix
-@@ -49,8 +49,8 @@ let
+diff --git a/pkgs/by-name/se/seaweedfs/package.nix b/pkgs/by-name/se/seaweedfs/package.nix
+index d1937e294b00..a6fd75b1d257 100644
+--- a/pkgs/by-name/se/seaweedfs/package.nix
++++ b/pkgs/by-name/se/seaweedfs/package.nix
+@@ -55,7 +55,7 @@ buildGoModule (finalAttrs: {
+   };
  
-       # ldflags based on metadata from git and source
-       preBuild = ''
--        ldflags+=" -X sigs.k8s.io/release-utils/version.gitCommit=$(cat COMMIT)"
--        ldflags+=" -X sigs.k8s.io/release-utils/version.buildDate=$(cat SOURCE_DATE_EPOCH)"
-+        ldflags+=("-X sigs.k8s.io/release-utils/version.gitCommit=$(cat COMMIT)")
-+        ldflags+=("-X sigs.k8s.io/release-utils/version.buildDate=$(cat SOURCE_DATE_EPOCH)")
-       '';
+   preBuild = ''
+-    ldflags+=" -X \"github.com/seaweedfs/seaweedfs/weed/util/version.COMMIT=$(<COMMIT)\""
++    ldflags+=("-X \"github.com/seaweedfs/seaweedfs/weed/util/version.COMMIT=$(<COMMIT)\"")
+   '';
  
-       postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-@@ -60,6 +60,8 @@ let
-           --zsh <($out/bin/${pname} completion zsh)
-       '';
+   # Tests frequently break (mostly because of sandboxing) and keeping track of
+@@ -84,6 +84,8 @@ buildGoModule (finalAttrs: {
+     ${lib.getExe nix-update} --version=skip --no-src seaweedfs-vector
+   '';
  
-+      __structuredAttrs = true;
++  __structuredAttrs = true;
 +
-       meta = {
-         inherit description;
-         homepage = "https://github.com/sigstore/rekor";
+   meta = {
+     description = "Simple and highly scalable distributed file system";
+     longDescription = ''
