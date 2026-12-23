@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.smbprotocol: 1.17.0 -> 1.18.0
-Date: Wed, 23 Dec 2026 20:15:21 +0000
-Message-ID: <606275.merged.1798056921@nixpkgs.nixlore.dev>
-In-Reply-To: <606275@nixpkgs.nixlore.dev>
-References: <606275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] ffmpeg: mitigation for CVE-2026-125209
+Date: Wed, 23 Dec 2026 20:16:14 +0000
+Message-ID: <606607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606275
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606607
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17e7c9a379890d60f7e2018d7f2e69301d3e9ec9.
+Bot-based backport to `release-26.11`, triggered by a label in #592515.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606607
+base-commit: bfee148b0496fc7cabed231d445987e47ce189a8
