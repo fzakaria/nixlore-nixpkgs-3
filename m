@@ -1,28 +1,33 @@
 From: "Paul Joubert" <paul@trespaul.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] doc: fix multiple spaces after `#` in heading
-Date: Wed, 23 Dec 2026 14:23:49 +0000
-Message-ID: <606433.patch.3e5ca1acafab@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] doc: use double asterisk for strong emphasis
+Date: Wed, 23 Dec 2026 14:23:50 +0000
+Message-ID: <606433.patch.0c78ac5eb738@nixpkgs.nixlore.dev>
 In-Reply-To: <606433@nixpkgs.nixlore.dev>
 References: <606433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606433/commits/3e5ca1acafabbb8cc394de797cce653f511db642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606433/commits/0c78ac5eb7387d4a7803650cb318f97e264d421f
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/hooks/mpi-check-hook.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/databases/postgresql.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/doc/hooks/mpi-check-hook.section.md b/doc/hooks/mpi-check-hook.section.md
-index 284f6dbda52e..168bf4edc74f 100644
---- a/doc/hooks/mpi-check-hook.section.md
-+++ b/doc/hooks/mpi-check-hook.section.md
-@@ -1,4 +1,4 @@
--#  mpiCheckPhaseHook {#setup-hook-mpi-check}
-+# mpiCheckPhaseHook {#setup-hook-mpi-check}
+diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
+index d988347b2590..66ab33b8adac 100644
+--- a/nixos/modules/services/databases/postgresql.md
++++ b/nixos/modules/services/databases/postgresql.md
+@@ -516,8 +516,8 @@ See also {manpage}`systemd.unit(5)`.
  
- This hook can be used to setup a check phase that requires running a MPI application.
- It detects the present MPI implementation type and exports the necessary environment variables to use `mpirun` and `mpiexec` in a Nix sandbox.
+ It's also possible to wait for `postgresql.service` instead, however that has a slightly different meaning:
+ 
+-- `postgresql.service` is `active` if the database is __at least__ in read-only mode.
+-- `postgresql.target` is `active` if the database is either in __read-write__ mode or a standby server.
++- `postgresql.service` is `active` if the database is **at least** in read-only mode.
++- `postgresql.target` is `active` if the database is either in **read-write** mode or a standby server.
+ 
+ This is implemented by making `postgresql.target` wait for `postgresql-setup.service` which waits for the database to be fully up and applies the changes necessary for `ensureUsers`.
+ 
