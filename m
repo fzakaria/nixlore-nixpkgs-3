@@ -1,24 +1,20 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnidiff: init at 0.8.0
-Date: Wed, 04 Nov 2026 06:08:13 +0000
-Message-ID: <581923.rc4464227037@nixpkgs.nixlore.dev>
-In-Reply-To: <581923.patch.fd5f38a2a0b1@nixpkgs.nixlore.dev>
-References: <581923@nixpkgs.nixlore.dev> <581923.patch.fd5f38a2a0b1@nixpkgs.nixlore.dev>
+Subject: Re: Add missing licenses
+Date: Wed, 23 Dec 2026 18:03:58 +0000
+Message-ID: <43716.c8003275058@nixpkgs.nixlore.dev>
+In-Reply-To: <43716@nixpkgs.nixlore.dev>
+References: <43716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581923#discussion_r4464227037
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43716#issuecomment-8003275058
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261104060813.Qb0b8Uo31CO_Sct_RG6IDFvzQmTExrAsO6htq1AkOP4@z>
+Message-ID: <20261223180358.Wac5TVN-9SJ4c6T8TX1_oNO6kDqCaftyfiFqjkfeyKQ@z>
 
-> diff --git a/pkgs/by-name/om/omnidiff/package.nix b/pkgs/by-name/om/omnidiff/package.nix
+From what @wolfgangwalther said in https://github.com/NixOS/nixpkgs/pull/562151/changes#issuecomment-5630297593
 
-```suggestion
-    changelog = "https://github.com/ivankovic/omnidiff/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-```
-
-Else it would eval to smth like https://github.com/ivankovic/omnidiff/blob/refs/tags/v0.36.2/CHANGELOG.md which isn't a valid GitHub link.
-
-`rev` defaults too `"refs/tags/${tag}"`
+I feel we should:
+- Use nixpkgs' license only in packages that are joining others, but don't take stuff from outside nixpkgs.
+- Use `lib.licenses.AND` of all packages, (perhaps?) including nixpkgs' license, for mixes which include at least one patch only available in nixpkgs.
