@@ -1,42 +1,40 @@
 From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/47] corerad: enable structuredAttrs
-Date: Wed, 23 Dec 2026 17:30:30 +0000
-Message-ID: <606552.patch.d3470b700432@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/47] forgejo: enable structuredAttrs
+Date: Wed, 23 Dec 2026 17:30:31 +0000
+Message-ID: <606552.patch.bafb1ee83b88@nixpkgs.nixlore.dev>
 In-Reply-To: <606552@nixpkgs.nixlore.dev>
 References: <606552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/d3470b70043255460817f25fd3e55172c82540bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/bafb1ee83b8882fc950e143101ca026a163c1151
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/corerad/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/fo/forgejo/generic.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/corerad/package.nix b/pkgs/by-name/co/corerad/package.nix
-index 17a42e58deee..bbbdd93bdb54 100644
---- a/pkgs/by-name/co/corerad/package.nix
-+++ b/pkgs/by-name/co/corerad/package.nix
-@@ -23,8 +23,8 @@ buildGoModule (finalAttrs: {
-   # we fetch the expected tag's timestamp from a file in the root of the
-   # repository.
-   preBuild = ''
--    ldflags+=" -X github.com/mdlayher/corerad/internal/build.linkVersion=v${finalAttrs.version}"
--    ldflags+=" -X github.com/mdlayher/corerad/internal/build.linkTimestamp=$(<.gittagtime)"
-+    ldflags+=("-X github.com/mdlayher/corerad/internal/build.linkVersion=v${finalAttrs.version}")
-+    ldflags+=("-X github.com/mdlayher/corerad/internal/build.linkTimestamp=$(<.gittagtime)")
+diff --git a/pkgs/by-name/fo/forgejo/generic.nix b/pkgs/by-name/fo/forgejo/generic.nix
+index a18a36eb63b8..3392db295ef3 100644
+--- a/pkgs/by-name/fo/forgejo/generic.nix
++++ b/pkgs/by-name/fo/forgejo/generic.nix
+@@ -113,7 +113,7 @@ buildGoModule rec {
+   ];
+ 
+   preConfigure = ''
+-    export ldflags+=" -X main.ForgejoVersion=$(GITEA_VERSION=${version} make show-version-api)"
++    export ldflags+=("-X main.ForgejoVersion=$(GITEA_VERSION=${version} make show-version-api)")
    '';
  
-   passthru = {
-@@ -34,6 +34,8 @@ buildGoModule (finalAttrs: {
+   # expose and use the GO_TEST_PACKAGES var from the Makefile
+@@ -227,6 +227,8 @@ buildGoModule rec {
      };
    };
  
 +  __structuredAttrs = true;
 +
    meta = {
-     homepage = "https://github.com/mdlayher/corerad";
-     description = "Extensible and observable IPv6 NDP RA daemon";
+     description = "Self-hosted lightweight software forge";
+     homepage = "https://forgejo.org";
