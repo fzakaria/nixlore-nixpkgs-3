@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ratspeak: 1.1.1 -> 2.0.2
-Date: Wed, 23 Dec 2026 11:26:13 +0000
-Message-ID: <606033.rc5031782541@nixpkgs.nixlore.dev>
-In-Reply-To: <606033.patch.6f82dbb0db0e@nixpkgs.nixlore.dev>
-References: <606033@nixpkgs.nixlore.dev> <606033.patch.6f82dbb0db0e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 13.4.0 -> 13.4.1
+Date: Wed, 23 Dec 2026 11:26:20 +0000
+Message-ID: <606175.c7990741188@nixpkgs.nixlore.dev>
+In-Reply-To: <606175@nixpkgs.nixlore.dev>
+References: <606175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606033#discussion_r5031782541
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606175#issuecomment-7990741188
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/ratspeak-core/package.nix b/pkgs/by-name/ra/ratspeak-core/package.nix
-> @@ -32,44 +32,47 @@ let
-> [...]
-> +  # The protocol crates are path dependencies resolved from sibling checkouts.
-> +  # release/dependency-set.json at the release tag names the commit of each one.
-> +  siblings = [
-> +    (fetchFromGitHub {
-> +      name = "rsReticulum";
-> +      owner = "ratspeak";
-> +      repo = "rsReticulum";
-> +      rev = "bff4d6384df2842bc0fd08d6048be19c8b6fc4c4";
-
-Why using revisions instead of tags ?
+https://grafana.com/security/security-advisories/cve-2026-142621/
