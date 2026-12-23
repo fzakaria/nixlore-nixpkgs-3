@@ -1,63 +1,65 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] froide-govplan: fix build
-Date: Wed, 23 Dec 2026 14:35:46 +0000
-Message-ID: <606442.patch.565615153b37@nixpkgs.nixlore.dev>
-In-Reply-To: <606442@nixpkgs.nixlore.dev>
-References: <606442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] music-assistant: 2.10.6 -> 2.11.1
+Date: Wed, 23 Dec 2026 16:08:11 +0000
+Message-ID: <606534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606442/commits/565615153b3788792f964faaadaeb8eab0741620
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223160811.5r5bfJEOWo2TDvQdDabowlTf8n4mJq7N6Gp5PP-Dw-s@z>
+
+This was a real slog, some of this stuff could be broken out into separate PRs but since it was all relevant directly to music-assistant I kept it here. Happy to break out/change whatever LMK.
+
+- airplay-cli: 0.5.19 -> 0.5.29
+- python3Packages.pyamplipi: init at 0.4.12
+- python3Packages.aioaudiobookshelf: 0.1.25 -> 0.2.2
+- python3Packages.alexapy: 1.35.0 -> 1.40.1
+- python3Packages.pywiim: 3.0.2 -> 3.0.17
+- python3Packages.aiosendspin: 11.0.0 -> 14.0.0
+- toothspin: 0.7.1 -> 0.8.0
+- ledfx: remove aiosendspin as 14 is not compatible
+- python3Packages.radios_0: init at 0.3.2
+- python3Packages.aiolibdatachannel: init at 2026-12-20
+- music-assistant: update providers
+- music-assistant: 2.10.16 -> 2.11.1
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/fr/froide-govplan/package.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
-
-diff --git a/pkgs/by-name/fr/froide-govplan/package.nix b/pkgs/by-name/fr/froide-govplan/package.nix
-index d4cb32d884b1..625fec4e6b37 100644
---- a/pkgs/by-name/fr/froide-govplan/package.nix
-+++ b/pkgs/by-name/fr/froide-govplan/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   python3Packages,
-   fetchFromGitHub,
-+  fetchPnpmDeps,
-   makeBinaryWrapper,
-   froide,
-   gdal,
-@@ -13,6 +14,16 @@
- }:
- let
-   inherit (froide) python;
-+
-+  # Pinning older froide version which still compatible with standalone
-+  # setup of froide-govplan
-+  froideVersion = "0-unstable-2026-08-19";
-+  froideSrc = fetchFromGitHub {
-+    owner = "okfde";
-+    repo = "froide";
-+    rev = "a83f2c28e96f15c55f3009cdadbf2a8fcf17fda8";
-+    hash = "sha256-hC/CfKh8PTuDiB8PvjdpbOjEVLwVGyR4lxBBcm9vcRg=";
-+  };
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "froide-govplan";
-@@ -78,6 +89,15 @@ python.pkgs.buildPythonApplication rec {
-     # Patch froide to avoid loading account module
-     (toPythonModule (
-       froide.overridePythonAttrs (prev: {
-+        version = froideVersion;
-+        src = froideSrc;
-+        pnpmDeps = fetchPnpmDeps {
-+          inherit (prev) pname;
-+          version = froideVersion;
-+          src = froideSrc;
-+          fetcherVersion = 5;
-+          hash = "sha256-rxdv06ttnWZ0ve4EAXagd0uc4bni74Mud/tA9WkKzLM=";
-+        };
-         patches = prev.patches ++ [ ./froide_avoid_loading_account_module.patch ];
-         doCheck = false;
-       })
+GitHub: https://github.com/NixOS/nixpkgs/pull/606534
+base-commit: 19e944d9fc377a1ca9bbfd5942e5d27a73dd677c
