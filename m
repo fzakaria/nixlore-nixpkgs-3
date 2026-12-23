@@ -1,50 +1,62 @@
-From: "KonradFronsdal" <KonradFronsdal@users.noreply.github.com>
+From: "Konrad Fronsdal" <konrad@fronsdal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kanshi: add config option
-Date: Wed, 23 Dec 2026 13:54:30 +0000
-Message-ID: <606412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kanshi: add config option
+Date: Wed, 23 Dec 2026 13:54:31 +0000
+Message-ID: <606412.patch.489947cff4aa@nixpkgs.nixlore.dev>
+In-Reply-To: <606412@nixpkgs.nixlore.dev>
+References: <606412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606412/commits/489947cff4aa89c8aabf8b160d7fd1e635544138
 X-GitHub-Login: KonradFronsdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Added *config* option for the kanshi NixOS module.
-I've added a new *config* option for the kanshi NixOS module, which maps to a `--config` flag from kanshi (see [this](https://www.mankier.com/1/kanshi) manpage). I think this is helpful in scenarios where people have a config file which is not in the default `$XDG_CONFIG_HOME/kanshi/config`, or a want a global one for instance. In my case the latter. The code is my interpretation of other NixOS modules most notably Jellyfin and GMediaRender, tested applicably I believe through my VM. I'd be happy to explain further or amend something if necessary:)
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606412
-base-commit: 06942909ffb785d12594a68cc4f8529b9669b83d
+ nixos/modules/programs/wayland/kanshi.nix | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/programs/wayland/kanshi.nix b/nixos/modules/programs/wayland/kanshi.nix
+index 3ad20dfcb7f6..6769233cf353 100644
+--- a/nixos/modules/programs/wayland/kanshi.nix
++++ b/nixos/modules/programs/wayland/kanshi.nix
+@@ -1,7 +1,8 @@
+ {
+-  config,
+   pkgs,
+   lib,
++  config,
++  utils,
+   ...
+ }:
+ 
+@@ -11,7 +12,18 @@ in
+ {
+   options.services.kanshi = {
+     enable = lib.mkEnableOption "kanshi, a Wayland daemon that automatically configures outputs";
++
+     package = lib.mkPackageOption pkgs "kanshi" { };
++
++    config = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
++      description = ''
++        Specify a config file to use.
++      '';
++      default = null;
++      example = "/etc/xdg/kanshi/config";
++    };
++
+     systemd.target = lib.mkOption {
+       type = lib.types.str;
+       description = ''
+@@ -35,7 +47,9 @@ in
+ 
+       serviceConfig = {
+         Type = "simple";
+-        ExecStart = "${lib.getExe cfg.package}";
++        ExecStart =
++          "${lib.getExe cfg.package}"
++          + lib.optionalString (cfg.config != null) " --config=${utils.escapeSystemdExecArg cfg.config}";
+         Restart = "always";
+       };
+ 
