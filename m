@@ -1,27 +1,19 @@
-From: "payaops" <payaops@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dictator: init at 5055
-Date: Wed, 23 Dec 2026 20:39:55 +0000
-Message-ID: <605890.rc5038344379@nixpkgs.nixlore.dev>
-In-Reply-To: <605890.rc5029262579@nixpkgs.nixlore.dev>
-References: <605890@nixpkgs.nixlore.dev> <605890.rc5029262579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.grandstream-home-api: 0.1.9 -> 0.1.10
+Date: Wed, 23 Dec 2026 20:40:15 +0000
+Message-ID: <605301.r6486633034@nixpkgs.nixlore.dev>
+In-Reply-To: <605301@nixpkgs.nixlore.dev>
+References: <605301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605890#discussion_r5038344379
-X-GitHub-Login: payaops
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605301#pullrequestreview-6486633034
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/dictator/package.nix b/pkgs/by-name/di/dictator/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +  versionCheckHook,
-> +  writeShellScript,
-> +  re-plistbuddy,
-> +  writeShellApplication,
-> +  curl,
-> +  cacert,
-> +  common-updater-scripts,
-> +}:
+Approved.
 
-added comments
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
