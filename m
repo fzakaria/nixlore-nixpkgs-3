@@ -1,42 +1,24 @@
-From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adwaita-fonts: install fonts directly without Meson or Ninja
-Date: Wed, 23 Dec 2026 11:21:29 +0000
-Message-ID: <606359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obexd: drop
+Date: Wed, 23 Dec 2026 11:22:07 +0000
+Message-ID: <606360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606359
-X-GitHub-Login: RCoeurjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606360
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223112129.sefl4DtT3o7inT3Z5jYZ5nWYfd3A03uF-A_9QSnlyCM@z>
+Message-ID: <20261223112207.5-kxxPvUAZCz1jnnU2sUaR7i6kcjHQLZ4OWjASPlIvM@z>
 
-Inspired by blogpost of @fzakaria: https://fzakaria.com/2026/12/21/minifying-nix-builds-with-partial-evaluation
-Assisted-by: OpenAI Codex (GPT-6)
-
-Removed unnecessary `nativeBuildInputs`, and install directly.
-
-I compared previous result with the new, and they are identical. Note the `HEAD^` in old.
-
-```
-old=$(nix build --no-link --print-out-paths \
-  "git+file://$PWD?rev=$(git rev-parse HEAD^)&shallow=1#adwaita-fonts")
-
-new=$(nix build --no-link --print-out-paths \
-  "git+file://$PWD?rev=$(git rev-parse HEAD)&shallow=1#adwaita-fonts")
-
-nix hash path "$old"
-nix hash path "$new"
-
-diff -r "$old" "$new" 
-```
+Obexd has had its last release over 13 years ago. It's now part of BlueZ with version 5+ and no longer maintained as a separate component. Most distros have gotten read of it a long time ago (e.g. Debian over 12 years ago), so I don't really see a reason to keep it around. Additionally it's not compatible with libical 4 and with #606100 around the corner we won't to migrate most packages to libical 4 as soon as possible.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -66,5 +48,5 @@ diff -r "$old" "$new"
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606359
+GitHub: https://github.com/NixOS/nixpkgs/pull/606360
 base-commit: 312c8f75ae877a556ab5106edf0dbfe87f694515
