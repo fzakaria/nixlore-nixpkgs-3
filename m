@@ -1,15 +1,55 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] golem: add bachp as maintainer
-Date: Wed, 25 Nov 2026 20:42:12 +0000
-Message-ID: <593270.patch.86e62343e7bd@nixpkgs.nixlore.dev>
-In-Reply-To: <593270@nixpkgs.nixlore.dev>
-References: <593270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Dev/wucke13/fix kernel builder
+Date: Wed, 23 Dec 2026 13:05:37 +0000
+Message-ID: <606403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593270/commits/86e62343e7bd1066f71ba7aeeb1c60d3f0c08675
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606403
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 86e62343e7bd1066f71ba7aeeb1c60d3f0c08675 is not available, so this message has no patch.]
+While tinkering with the generally excellent Linux kernel build infrastructure in the nixpkgs, I discovered that the build breaks when compiling without modules. I then discovered that the `MODULES = lib.kernel.no;` in my `structuredExtraConfig` still leaves the `isModular == true` in  https://github.com/NixOS/nixpkgs/blob/cdcf0717b38f730cec705c3207fbb51a8d0da458/pkgs/os-specific/linux/kernel/build.nix#L153.
+
+So I fixed the one line, and tried compiling again, and et voila, it works.
+
+I'm however unsure whether there is more to be done, the `withRust` seems to follow the same pattern (no `CONFIG_` prefix), and I can not imagine that this went undiscovered for so long. So maybe there is an issue with how `config` is passed a long?
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606403
+base-commit: 29f7a4bfe2d5aa08a2279a91e78e2ae091e3f8ba
