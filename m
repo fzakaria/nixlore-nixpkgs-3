@@ -1,36 +1,27 @@
-From: "Defelo" <mail@defelo.de>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] radicle-node-unstable: 1.10.3 -> 1.11.0
-Date: Wed, 23 Dec 2026 19:02:28 +0000
-Message-ID: <606577.patch.2b578ff96a08@nixpkgs.nixlore.dev>
-In-Reply-To: <606577@nixpkgs.nixlore.dev>
-References: <606577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_zen: 7.3.10 -> 7.3.11
+Date: Wed, 23 Dec 2026 19:24:37 +0000
+Message-ID: <606585.c8005803895@nixpkgs.nixlore.dev>
+In-Reply-To: <606585@nixpkgs.nixlore.dev>
+References: <606585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606577/commits/2b578ff96a08dc8ddc934d2dad0e625ab3b60edf
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606585#issuecomment-8005803895
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://radicle.network/nodes/seed.radicle.dev/rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5/tree/CHANGELOG.md
----
- pkgs/by-name/ra/radicle-node-unstable/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/radicle-node-unstable/package.nix b/pkgs/by-name/ra/radicle-node-unstable/package.nix
-index 7af2d152a32c..e8aa3d9ad97e 100644
---- a/pkgs/by-name/ra/radicle-node-unstable/package.nix
-+++ b/pkgs/by-name/ra/radicle-node-unstable/package.nix
-@@ -1,9 +1,9 @@
- { radicle-node }:
- 
- radicle-node.override {
--  version = "1.10.3";
--  srcHash = "sha256-xbVu+s4TQMc6fA8iUNq01y5lDxfC76Pwe6Z2rqA6C5Q=";
--  cargoHash = "sha256-zQ6XnDJt3pek0WzC0J8PY111LGuzZeSCZ1QxwYAhPWw=";
-+  version = "1.11.0";
-+  srcHash = "sha256-HhhCCUqmgrqnEyHB9JNr4tJsMTaTTVIYuLWLrNl1n0Q=";
-+  cargoHash = "sha256-GepbFRGdaIR9YQjJzq0Toguds0VVu0MUTZ0H7V1oPak=";
-   updateScriptExtraArgs = [
-     "--version=unstable"
-     "--override-filename=pkgs/by-name/ra/radicle-node-unstable/package.nix"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606585 --package linux_zen`
+Commit: `45eda1497e375fc65960eb1da8a14db1ae01f8f5`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- linux_zen
