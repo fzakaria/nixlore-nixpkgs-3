@@ -1,19 +1,21 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "blurrq" <blurrq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add missing licenses
-Date: Wed, 23 Dec 2026 18:03:58 +0000
-Message-ID: <43716.c8003275058@nixpkgs.nixlore.dev>
-In-Reply-To: <43716@nixpkgs.nixlore.dev>
-References: <43716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qmplay2: 26.06.27 -> 26.08.02
+Date: Wed, 23 Dec 2026 18:05:00 +0000
+Message-ID: <548515.c8003307186@nixpkgs.nixlore.dev>
+In-Reply-To: <548515@nixpkgs.nixlore.dev>
+References: <548515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43716#issuecomment-8003275058
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515#issuecomment-8003307186
+X-GitHub-Login: blurrq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what @wolfgangwalther said in https://github.com/NixOS/nixpkgs/pull/562151/changes#issuecomment-5630297593
+follow-up; new version of qmplay2 https://github.com/zaps166/QMPlay2/compare/26.08.02...26.12.21
+in my flake i change vulkan-headers on nixpkgs one and everything works, this release also fix https://github.com/zaps166/QMPlay2/issues/1045 now all videos from youtube works with my wrapping (even without PoT provider)
 
-I feel we should:
-- Use nixpkgs' license only in packages that are joining others, but don't take stuff from outside nixpkgs.
-- Use `lib.licenses.AND` of all packages, (perhaps?) including nixpkgs' license, for mixes like `postgresql.withPackages` or `wordlists`
+[sources.txt](https://github.com/user-attachments/files/36774393/sources.txt)
+[package.txt](https://github.com/user-attachments/files/36774395/package.txt)
+
+P.S. this is *.nix files but github still not allow upload of *.nix files
