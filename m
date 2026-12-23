@@ -1,35 +1,14 @@
-From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adwaita-fonts: install fonts directly without Meson or Ninja
-Date: Wed, 23 Dec 2026 11:21:29 +0000
-Message-ID: <606359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] step-ca: use finalAttrs, use --replace-fail, set main.BuildTime to unknown
+Date: Wed, 23 Dec 2026 11:36:24 +0000
+Message-ID: <606371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606359
-X-GitHub-Login: RCoeurjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606371
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223112129.QcO1XmJulfxJZWcXz_dVu8Gk4iKCF7t5aKgL3Wx9Ah0@z>
-
-Inspired by blogpost of @fzakaria: https://fzakaria.com/2026/12/21/minifying-nix-builds-with-partial-evaluation
-Assisted-by: OpenAI Codex (GPT-6)
-
-Removed unnecessary `nativeBuildInputs`, and install directly.
-
-I compared previous result with the new, and they are identical. Note the `HEAD^` in old.
-
-```
-old=$(nix build --no-link --print-out-paths \
-  "git+file://$PWD?rev=$(git rev-parse HEAD^)&shallow=1#adwaita-fonts")
-
-new=$(nix build --no-link --print-out-paths \
-  "git+file://$PWD?rev=$(git rev-parse HEAD)&shallow=1#adwaita-fonts")
-
-nix hash path "$old"
-nix hash path "$new"
-
-diff -r "$old" "$new" 
-```
 
 ## Things done
 
@@ -40,8 +19,8 @@ diff -r "$old" "$new"
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -66,5 +45,5 @@ diff -r "$old" "$new"
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606359
+GitHub: https://github.com/NixOS/nixpkgs/pull/606371
 base-commit: 312c8f75ae877a556ab5106edf0dbfe87f694515
