@@ -1,46 +1,32 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] lact: 0.10.1 -> 0.10.2, modernize, cleanup
-Date: Wed, 23 Dec 2026 19:21:32 +0000
-Message-ID: <606584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_zen: 7.3.10 -> 7.3.11
+Date: Wed, 23 Dec 2026 19:21:53 +0000
+Message-ID: <606585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606584
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606585
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223192132.-IxIybipvuU34xyr_hLor5BU-4m1j2g9nl2FVazK0VE@z>
 
-Changelog: https://github.com/ilya-zlobintsev/LACT/releases/tag/v0.10.2
-Diff: https://github.com/ilya-zlobintsev/LACT/compare/v0.10.1...v0.10.2
+##  Changes
 
-- Bump to latest version
-- Add modern nixpkgs conventions
-- Remove the wrapper since `vulkan-tools` is already in postPatch
-- Remove unused inputs
-- Add upstream polkit policy
-- Fix 'VERGEN_IDEMPOTENT_OUTPUT' version message to read the actual commit hash and open instead of 404
-
-https://github.com/user-attachments/assets/e708d25b-e0f2-4649-83fb-46a3b39cdf66
-
-Everything I normally do with LACT works with these changes, but would appreciate others testing as well.
-
-### LLM Disclosure
-
-I used Claude Code to detect unnecessary inputs and research how to clean up the `RUSTFLAGS` & pre/postFixup.
+- Changelog: https://github.com/zen-kernel/zen-kernel/releases/tag/v7.3.11-zen1
+- Diff: https://github.com/zen-kernel/zen-kernel/compare/v7.3.10-zen1...v7.3.11-zen1
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -64,5 +50,5 @@ I used Claude Code to detect unnecessary inputs and research how to clean up the
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606584
+GitHub: https://github.com/NixOS/nixpkgs/pull/606585
 base-commit: d0df0a64241c8f0cc974ea48ba425b18593839aa
