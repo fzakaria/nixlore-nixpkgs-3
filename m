@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: FFmpeg through 9.1 Heap Buffer Overflow via afir Filter Partition Buffer Size Overflow
-Date: Wed, 23 Dec 2026 14:44:41 +0000
-Message-ID: <606463@nixpkgs.nixlore.dev>
+Subject: Addressable 2.0.0 before 2.10.0 Interpretation Conflict via normalized_host Decoding
+Date: Wed, 23 Dec 2026 14:44:43 +0000
+Message-ID: <606464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606464
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4113)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4114)
 
-## [CVE-2026-156405](https://tracker.security.nixos.org/suggestions/by-id/98010) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156405))
+## [CVE-2026-156550](https://tracker.security.nixos.org/suggestions/by-id/98034) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156550))
 
-**7.3 HIGH** | CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,101 +49,33 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**FFmpeg through 9.1 Heap Buffer Overflow via afir Filter Partition Buffer Size Overflow**
-FFmpeg through 9.1 contains a heap buffer overflow vulnerability in init_segment() in libavfilter/af_afir.c that allocates the partition buffers with the product of the block size and the number of partitions computed in a signed int. Attackers who supply a very long impulse response at a high sample rate to an afir filter configured with large partition sizes can make the product wrap so that an undersized buffer is allocated and later written past its end, corrupting heap memory and causing crashes or possibly code execution.
+**Addressable 2.0.0 before 2.10.0 Interpretation Conflict via normalized_host Decoding**
+Addressable 2.0.0 before 2.10.0 contains an interpretation conflict vulnerability in Addressable::URI#normalized_host that double pct-decodes hosts and retains decoded colons or brackets in registered names. Attackers can supply crafted hosts with encoded colons, double-encoded dots, or fullwidth colons to bypass host and port policy checks and redirect requests to blocked loopback services.
 
 ### References
 
-- https://github.com/FFmpeg/FFmpeg
-- https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26715
-- https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/af_afir.c#L255
-- https://github.com/FFmpeg/FFmpeg/commit/fbe56a14c9a03b6ed80a353ea335914ac66b135a
+- https://github.com/sporkmonger/addressable/blob/addressable-2.10.0/CHANGELOG.md (`release-notes`)
+- [GitHub Security Advisory (GHSA-w5p3-7836-69vh)](https://github.com/sporkmonger/addressable/security/advisories/GHSA-w5p3-7836-69vh) (`vendor-advisory`)
+- https://github.com/sporkmonger/addressable/commit/adbbaa397c75a005773b65460da63c72d90603c2 (`patch`)
+- https://github.com/sporkmonger/addressable/blob/addressable-2.9.2/lib/addressable/uri.rb#L1134-L1158 (`technical-description`)
+- [VulnCheck Advisory: Addressable 2.0.0 before 2.10.0 Interpretation Conflict via normalized_host Decoding](https://www.vulncheck.com/advisories/addressable-2.0.0-before-2.10.0-interpretation-conflict-via-normalized-host-decoding) (`third-party-advisory`)
 
 ## Affected packages
 
-- `ffmpeg` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ffmpeg+in%3Atitle))
-  - 9.0.2@master
-  - 8.1.3@release-26.05
-  - 9.0.2@release-26.11
-- `ffmpeg_4` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ffmpeg_4+in%3Atitle))
-  - 4.4.9@master
-  - 4.4.8@release-26.05
-  - 4.4.8@release-26.11
-- `ffmpeg_6` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ffmpeg_6+in%3Atitle))
-  - 6.1.7@master
-  - 6.1.6@release-26.05
-  - 6.1.6@release-26.11
-- `ffmpeg_7` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ffmpeg_7+in%3Atitle))
-  - 7.1.6@master
-  - 7.1.5@release-26.05
-  - 7.1.5@release-26.11
-- `ffmpeg_8` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ffmpeg_8+in%3Atitle))
-  - 8.1.3@master
-  - 8.1.3@release-26.05
-  - 8.1.3@release-26.11
-- `ffmpeg_9` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ffmpeg_9+in%3Atitle))
-  - 9.0.2@master
-  - 9.0.2@release-26.11
-- `ffmpeg-full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ffmpeg-full+in%3Atitle))
-  - 9.0.2@master
-  - 8.1.3@release-26.05
-  - 9.0.2@release-26.11
-- `ffmpeg_4-full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ffmpeg_4-full+in%3Atitle))
-  - 4.4.9@master
-  - 4.4.8@release-26.05
-  - 4.4.8@release-26.11
-- `ffmpeg_6-full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ffmpeg_6-full+in%3Atitle))
-  - 6.1.7@master
-  - 6.1.6@release-26.05
-  - 6.1.6@release-26.11
-- `ffmpeg_7-full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ffmpeg_7-full+in%3Atitle))
-  - 7.1.6@master
-  - 7.1.5@release-26.05
-  - 7.1.5@release-26.11
-- `ffmpeg_8-full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ffmpeg_8-full+in%3Atitle))
-  - 8.1.3@master
-  - 8.1.3@release-26.05
-  - 8.1.3@release-26.11
-- `ffmpeg_9-full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ffmpeg_9-full+in%3Atitle))
-  - 9.0.2@master
-  - 9.0.2@release-26.11
-- `ffmpeg-headless` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ffmpeg-headless+in%3Atitle))
-  - 9.0.2@master
-  - 8.1.3@release-26.05
-  - 9.0.2@release-26.11
-- `ffmpeg_4-headless` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ffmpeg_4-headless+in%3Atitle))
-  - 4.4.9@master
-  - 4.4.8@release-26.05
-  - 4.4.8@release-26.11
-- `ffmpeg_6-headless` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ffmpeg_6-headless+in%3Atitle))
-  - 6.1.7@master
-  - 6.1.6@release-26.05
-  - 6.1.6@release-26.11
-- `ffmpeg_7-headless` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ffmpeg_7-headless+in%3Atitle))
-  - 7.1.6@master
-  - 7.1.5@release-26.05
-  - 7.1.5@release-26.11
-- `ffmpeg_8-headless` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ffmpeg_8-headless+in%3Atitle))
-  - 8.1.3@master
-  - 8.1.3@release-26.05
-  - 8.1.3@release-26.11
-- `ffmpeg_9-headless` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ffmpeg_9-headless+in%3Atitle))
-  - 9.0.2@master
-  - 9.0.2@release-26.11
-- `pkgsRocm.ffmpeg-full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.ffmpeg-full+in%3Atitle))
-  - 9.0.2@master
-  - 8.1.3@release-26.05
-  - 9.0.2@release-26.11
-- `pkgsRocm.ffmpeg_8-full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.ffmpeg_8-full+in%3Atitle))
-  - 8.1.3@master
-  - 8.1.3@release-26.05
-  - 8.1.3@release-26.11
-- `pkgsRocm.ffmpeg_9-full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.ffmpeg_9-full+in%3Atitle))
-  - 9.0.2@master
-
-## Affected package maintainers
-
-@Atemu, @emilazy, @jopejoe1
+- `rubyPackages.addressable` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages.addressable+in%3Atitle))
+  - 2.8.7@master
+  - 2.8.7@release-26.05
+  - 2.8.7@release-26.11
+- `rubyPackages_3_3.addressable` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages_3_3.addressable+in%3Atitle))
+  - 2.8.7@release-26.05
+- `rubyPackages_3_4.addressable` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages_3_4.addressable+in%3Atitle))
+  - 2.8.7@master
+  - 2.8.7@release-26.05
+  - 2.8.7@release-26.11
+- `rubyPackages_4_0.addressable` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages_4_0.addressable+in%3Atitle))
+  - 2.8.7@master
+  - 2.8.7@release-26.05
+  - 2.8.7@release-26.11
 
 # Next steps
 
@@ -151,4 +83,4 @@ FFmpeg through 9.1 contains a heap buffer overflow vulnerability in init_segment
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/606463
+GitHub: https://github.com/NixOS/nixpkgs/issues/606464
