@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ragel*: enable strictDeps, structuredAttrs, fix manual builds, convert to sri hash
+Subject: Re: [PATCH 0/1] [Backport release-26.11] perfetto: fix cross-compilation conditional
 Date: Wed, 23 Dec 2026 11:56:10 +0000
-Message-ID: <597600.c7991600157@nixpkgs.nixlore.dev>
-In-Reply-To: <597600@nixpkgs.nixlore.dev>
-References: <597600@nixpkgs.nixlore.dev>
+Message-ID: <606375.merged.1798026970@nixpkgs.nixlore.dev>
+In-Reply-To: <606375@nixpkgs.nixlore.dev>
+References: <606375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597600#issuecomment-7991600157
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606375
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split commits for easier reviewing.
+Merged into release-26.11 as 886164fded6980ce655d6747823ff8dc71122ad8.
