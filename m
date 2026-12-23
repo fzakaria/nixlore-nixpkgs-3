@@ -1,64 +1,91 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] faugus-launcher: 2.6.6 -> 2.7.0; lazypeon: init at 0.1.1
-Date: Wed, 23 Dec 2026 00:19:43 +0000
-Message-ID: <606219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lazypeon: init at 0.1.1
+Date: Wed, 23 Dec 2026 00:19:44 +0000
+Message-ID: <606219.patch.c699a801cf83@nixpkgs.nixlore.dev>
+In-Reply-To: <606219@nixpkgs.nixlore.dev>
+References: <606219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606219/commits/c699a801cf83b5205df55cd0e0f6df8344d691fb
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223001943.oqjQyvrTdUnXvqxcMpp79-gqWJsj-9Qb684JU06LqJw@z>
 
-Changelog: https://github.com/Faugus/faugus-launcher/releases/tag/2.7.0
-Diff: https://github.com/Faugus/faugus-launcher/compare/2.6.6...2.7.0
-
-- Bump to latest
-- Init new package `lazypeon` for Battle.NET integration
-- Add Aurelia for Steam integration
-- Add qrcode for Steam auth
-
-Tested StarCraft Remastered, seems good. RIP my account probably.
-
-## LLM Disclosure
-
-I used Claude Code to help with building the gamelogin executable in `lazypeon`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606219
-base-commit: 64cea1727c8da0e65b034420d84bb83ea23da8bc
+ pkgs/by-name/la/lazypeon/package.nix | 65 ++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/la/lazypeon/package.nix
+
+diff --git a/pkgs/by-name/la/lazypeon/package.nix b/pkgs/by-name/la/lazypeon/package.nix
+new file mode 100644
+index 000000000000..91e78b9ac852
+--- /dev/null
++++ b/pkgs/by-name/la/lazypeon/package.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  fetchFromGitHub,
++  aws-lc,
++  nix-update-script,
++  pkg-config,
++  pkgsCross,
++  rustPlatform,
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "lazypeon";
++  version = "0.1.1";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Faugus";
++    repo = "lazypeon";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-gD89ehdS1Kij5o4cRSBKb4zC5lRNGKwkd53ztfhMtpI=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ aws-lc ];
++
++  cargoHash = "sha256-p15S9jaiXUjkD+6rjcdF5uc7tFh3d9As9bubQ773sfA=";
++
++  postInstall = ''
++    install -Dm644 ${lib.getExe finalAttrs.passthru.gamelogin} -t $out/libexec/openbnet
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  cargoTestFlags = [ "--workspace" ];
++
++  passthru = {
++    gamelogin = pkgsCross.mingw-ucrt-x86_64-llvm.rustPlatform.buildRustPackage {
++      inherit (finalAttrs) version src cargoDeps;
++      __structuredAttrs = true;
++      buildAndTestSubdir = "crates/openbnet-gamelogin";
++      # avoid needing libunwind.dll
++      env.CARGO_TARGET_X86_64_PC_WINDOWS_GNULLVM_RUSTFLAGS = "-C target-feature=+crt-static";
++      pname = "openbnet-gamelogin";
++      meta = finalAttrs.meta // {
++        description = "Windows helper that hands a Battle.net login to a game";
++        mainProgram = "openbnet-gamelogin.exe";
++        platforms = lib.platforms.windows;
++      };
++    };
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Command-line Battle.net client built on openbnet";
++    homepage = "https://github.com/Faugus/lazypeon";
++    changelog = "https://github.com/Faugus/lazypeon/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ keenanweaver ];
++    platforms = lib.platforms.linux;
++    mainProgram = "lazypeon";
++  };
++})
