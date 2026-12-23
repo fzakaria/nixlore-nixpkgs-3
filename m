@@ -1,30 +1,15 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "andrew-field" <andrew-field@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] lact: add keenanweaver to maintainers
-Date: Wed, 23 Dec 2026 19:21:38 +0000
-Message-ID: <606584.patch.4015fb096e1d@nixpkgs.nixlore.dev>
-In-Reply-To: <606584@nixpkgs.nixlore.dev>
-References: <606584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] revive: 1.17.1 -> 1.18.0
+Date: Wed, 23 Dec 2026 20:13:13 +0000
+Message-ID: <605919.c8007246576@nixpkgs.nixlore.dev>
+In-Reply-To: <605919@nixpkgs.nixlore.dev>
+References: <605919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606584/commits/4015fb096e1db12cc343c914a65d87519fa24e2c
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605919#issuecomment-8007246576
+X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lact/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/la/lact/package.nix b/pkgs/by-name/la/lact/package.nix
-index f45c9724ba73..8c204452fd42 100644
---- a/pkgs/by-name/la/lact/package.nix
-+++ b/pkgs/by-name/la/lact/package.nix
-@@ -121,6 +121,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       atemu
-       cything
-       johnrtitor
-+      keenanweaver
-     ];
-     platforms = lib.platforms.linux;
-     mainProgram = "lact";
+@NixOS/nixpkgs-merge-bot merge
