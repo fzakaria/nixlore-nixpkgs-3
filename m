@@ -1,39 +1,27 @@
-From: "emaiax" <emaiax@users.noreply.github.com>
+From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iterm2: 3.7.4 -> 3.7.10
-Date: Wed, 23 Dec 2026 00:15:21 +0000
-Message-ID: <606218.patch.65416110fb46@nixpkgs.nixlore.dev>
-In-Reply-To: <606218@nixpkgs.nixlore.dev>
-References: <606218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pumpkin: Fix misconfigured source version
+Date: Wed, 23 Dec 2026 00:16:51 +0000
+Message-ID: <604293.rc5025809233@nixpkgs.nixlore.dev>
+In-Reply-To: <604293.rc5014118142@nixpkgs.nixlore.dev>
+References: <604293@nixpkgs.nixlore.dev> <604293.rc5014118142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606218/commits/65416110fb464370e5a2059c9a35811ca4bc9cb6
-X-GitHub-Login: emaiax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#discussion_r5025809233
+X-GitHub-Login: DerGrumpf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://iterm2.com/downloads.html
----
- pkgs/by-name/it/iterm2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pu/pumpkin/package.nix b/pkgs/by-name/pu/pumpkin/package.nix
+> @@ -16,41 +33,39 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>  
+> -  doCheck = true;
+>    # ice_socket_uses_the_shared_udp_port binds a UDP socket on 127.0.0.1
+>    __darwinAllowLocalNetworking = true;
+>  
+>    env = {
+> -    # reduce peak RAM usage during the build
+>      CARGO_PROFILE_RELEASE_LTO = "thin";
 
-diff --git a/pkgs/by-name/it/iterm2/package.nix b/pkgs/by-name/it/iterm2/package.nix
-index 3bfb6c38b830..3412351b1ec7 100644
---- a/pkgs/by-name/it/iterm2/package.nix
-+++ b/pkgs/by-name/it/iterm2/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "iterm2";
--  version = "3.7.4";
-+  version = "3.7.10";
- 
-   src = fetchzip {
-     url = "https://iterm2.com/downloads/stable/iTerm2-${
-       lib.replaceStrings [ "." ] [ "_" ] version
-     }.zip";
--    hash = "sha256-H+6CTQZmQkuJRuk43DUlDxNox42j6Wj3YWOt28SAEyg=";
-+    hash = "sha256-+SqSB/5OESeHszUMfzW7YyzJ2fsbYgWfq0k6Mgas/PM=";
-   };
- 
-   dontFixup = true;
+No, we have nothing to do with the Pumpkin repo. Therefor its unnecessary to remove my comments.
