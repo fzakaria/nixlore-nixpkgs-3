@@ -1,50 +1,141 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] portfolio: clean up packaging
-Date: Wed, 23 Dec 2026 09:55:56 +0000
-Message-ID: <606336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] portfolio: clean up packaging
+Date: Wed, 23 Dec 2026 09:55:57 +0000
+Message-ID: <606336.patch.c6ecd169ee80@nixpkgs.nixlore.dev>
+In-Reply-To: <606336@nixpkgs.nixlore.dev>
+References: <606336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606336/commits/c6ecd169ee809908c411cf95551b5b042f63c022
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace the manual list of files to delete for other architectures with a find expression, update metadata and make things more architecture agnostic. Presumably it should not be that hard to also add support for aarch64-linux (probably just needs another hash for the other source and a small change to the update script), but I didn't try this yet, as I don't have such a machine around for testing.
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606336
-base-commit: 6ef5325804596da403e1a94f78803eec6d54c935
+ pkgs/by-name/po/portfolio/package.nix | 61 +++++++++------------------
+ 1 file changed, 19 insertions(+), 42 deletions(-)
+
+diff --git a/pkgs/by-name/po/portfolio/package.nix b/pkgs/by-name/po/portfolio/package.nix
+index c5dd63a9a2a1..23397540e5bd 100644
+--- a/pkgs/by-name/po/portfolio/package.nix
++++ b/pkgs/by-name/po/portfolio/package.nix
+@@ -10,7 +10,6 @@
+   lib,
+   libsecret,
+   makeDesktopItem,
+-  makeWrapper,
+   stdenvNoCC,
+   webkitgtk_4_1,
+   wrapGAppsHook3,
+@@ -38,32 +37,35 @@ let
+     ];
+   };
+ 
+-  runtimeDeps = [
++  runtimeLibs = [
+     glib
+-    glib-networking
+     gtk3
+     libsecret
+     webkitgtk_4_1
+   ];
++
++  arch = stdenvNoCC.hostPlatform.parsed.cpu.name;
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "PortfolioPerformance";
+   version = "0.91.0";
+ 
+   src = fetchurl {
+-    url = "https://github.com/buchen/portfolio/releases/download/${finalAttrs.version}/PortfolioPerformance-${finalAttrs.version}-linux.gtk.x86_64.tar.gz";
++    url = "https://github.com/buchen/portfolio/releases/download/${finalAttrs.version}/PortfolioPerformance-${finalAttrs.version}-linux.gtk.${arch}.tar.gz";
+     hash = "sha256-Oz12ufcMYpu0txKKW8VVJUeKSq1xu3hqiIdVLwNTe+M=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     autoPatchelfHook
+     copyDesktopItems
+     imagemagick
+-    makeWrapper
+     wrapGAppsHook3
+   ];
+ 
+-  buildInputs = runtimeDeps;
++  buildInputs = runtimeLibs ++ [ glib-networking ];
+ 
+   dontWrapGApps = true;
+ 
+@@ -76,37 +78,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     mkdir -p $out/portfolio
+     cp -av ./* $out/portfolio
+ 
+-    # Remove all jna plugins that does not match the system
+-    rm -fR $out/portfolio/plugins/com.sun.jna*/com/sun/jna/{\
+-    aix-ppc,\
+-    aix-ppc64,\
+-    darwin-aarch64,\
+-    darwin-x86-64,\
+-    dragonflybsd-x86-64,\
+-    freebsd-aarch64,\
+-    freebsd-x86,\
+-    freebsd-x86-64,\
+-    linux-aarch64,\
+-    linux-arm,\
+-    linux-armel,\
+-    linux-loongarch64,\
+-    linux-mips64el,\
+-    linux-ppc,\
+-    linux-ppc64le,\
+-    linux-riscv64,\
+-    linux-s390x,\
+-    linux-x86,\
+-    openbsd-x86,\
+-    openbsd-x86-64,\
+-    sunos-sparc,\
+-    sunos-sparcv9,\
+-    sunos-x86,\
+-    sunos-x86-64,\
+-    win32,\
+-    win32-aarch64,\
+-    win32-x86,\
+-    win32-x86-64\
+-    }
++    # Remove JNA's native libraries for other platforms
++    find $out/portfolio/plugins/com.sun.jna_*/com/sun/jna -mindepth 1 -maxdepth 1 \
++      -type d -name '*-*' ! -name linux-${lib.replaceString "_" "-" arch} -exec rm -r {} +
++    rm -r $out/portfolio/plugins/com.sun.jna_*/com/sun/jna/win32
+ 
+     # Eclipse source bundles are not needed at runtime.
+     rm -f $out/portfolio/plugins/*.source_*.jar
+@@ -119,12 +94,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   '';
+ 
+   postFixup = ''
+-    mkdir -p $out/bin
+     makeWrapper $out/portfolio/PortfolioPerformance $out/bin/portfolio \
+       "''${gappsWrapperArgs[@]}" \
+-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeDeps}" \
+-      --prefix PATH : ${lib.makeBinPath [ jre ]} \
+-      --set JAVA_HOME "${jre}"
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
++      --prefix PATH : ${lib.makeBinPath [ jre ]}
+   '';
+ 
+   desktopItems = [
+@@ -144,7 +117,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Simple tool to calculate the overall performance of an investment portfolio";
+     homepage = "https://www.portfolio-performance.info/";
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    changelog = "https://github.com/buchen/portfolio/releases/tag/${finalAttrs.version}";
++    sourceProvenance = with lib.sourceTypes; [
++      binaryBytecode
++      binaryNativeCode
++    ];
+     license = lib.licenses.epl10;
+     maintainers = with lib.maintainers; [
+       kilianar
