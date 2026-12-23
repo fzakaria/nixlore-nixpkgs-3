@@ -1,17 +1,17 @@
-From: "luuumine" <luuumine@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wealthfolio: add OIDC options
-Date: Wed, 23 Dec 2026 18:51:51 +0000
-Message-ID: <606571.c8004777386@nixpkgs.nixlore.dev>
-In-Reply-To: <606571@nixpkgs.nixlore.dev>
-References: <606571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] proton-ge-bin: GE-Proton11-17 -> GE-Proton11-19
+Date: Wed, 23 Dec 2026 18:52:38 +0000
+Message-ID: <606568.r6485190968@nixpkgs.nixlore.dev>
+In-Reply-To: <606568@nixpkgs.nixlore.dev>
+References: <606568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606571#issuecomment-8004777386
-X-GitHub-Login: luuumine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606568#pullrequestreview-6485190968
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The code looks fine to me. Have you been able to test it with working OIDC? I don't have any myself so I can't really test that part.
-Shouldn't we ensure `authRequired` -> `oidc.enable` too ?
-Were you able to run it and confirm you could connect through OIDC ?
+Approved.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
