@@ -1,51 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tideways-cli: 1.4.0 -> 1.4.2
-Date: Wed, 23 Dec 2026 16:47:41 +0000
-Message-ID: <606542.patch.4de583269af5@nixpkgs.nixlore.dev>
-In-Reply-To: <606542@nixpkgs.nixlore.dev>
-References: <606542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esp-generate: 2.0.0 -> 2.1.0
+Date: Wed, 23 Dec 2026 16:50:41 +0000
+Message-ID: <606047.c8000966704@nixpkgs.nixlore.dev>
+In-Reply-To: <606047@nixpkgs.nixlore.dev>
+References: <606047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606542/commits/4de583269af5b368772a80a4b23080e245c8eb76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606047#issuecomment-8000966704
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223164741.Y2JKTy9XDZLQBAcbz5lfyLmMimOPSqz4OBugEvY4-ls@z>
 
----
- pkgs/by-name/ti/tideways-cli/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@hatch01 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ti/tideways-cli/package.nix b/pkgs/by-name/ti/tideways-cli/package.nix
-index 5d6a625cbc3f..248b2ca8efc5 100644
---- a/pkgs/by-name/ti/tideways-cli/package.nix
-+++ b/pkgs/by-name/ti/tideways-cli/package.nix
-@@ -12,7 +12,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "tideways-cli";
--  version = "1.4.0";
-+  version = "1.4.2";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -44,15 +44,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     sources = {
-       "x86_64-linux" = fetchurl {
-         url = "https://s3-eu-west-1.amazonaws.com/tideways/cli/${finalAttrs.version}/tideways-cli_linux_amd64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-w6mbpsnKOq2FXUzVpXBqQzq2LFNlHzsPFf6jWb/uKnY=";
-+        hash = "sha256-mkX0ZrK9K/6EIJuVn0LuEzbnk3ngTTU2FJ2K04bq0nY=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://s3-eu-west-1.amazonaws.com/tideways/cli/${finalAttrs.version}/tideways-cli_linux_arm64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-ozUMdEF8j/4EI9x8ilJnmoavf78q6Lz1A5Y5ZUgFB2o=";
-+        hash = "sha256-ASGFDAwSRJYTRD0UTkFYpdllm2BHt/0cjyXBKW8RuWk=";
-       };
-       "aarch64-darwin" = fetchurl {
-         url = "https://s3-eu-west-1.amazonaws.com/tideways/cli/${finalAttrs.version}/tideways-cli_macos_arm64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-YvMeja2tJl5NhOWv/wPXks4S1ViJ+JpH1lT3Ro6j3Wc=";
-+        hash = "sha256-24JQZxhm/GVIiyyE/SuCFfngIcrHhHbjs/LVRBjQuXY=";
-       };
-     };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: hatch01 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: hatch01 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
