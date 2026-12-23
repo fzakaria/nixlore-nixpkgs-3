@@ -1,26 +1,26 @@
 From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/47] prometheus-chrony-exporter: enable structuredAttrs
-Date: Wed, 23 Dec 2026 17:30:50 +0000
-Message-ID: <606552.patch.4804eb91751e@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/47] prometheus-tibber-exporter: enable structuredAttrs
+Date: Wed, 23 Dec 2026 17:30:51 +0000
+Message-ID: <606552.patch.bfb42f81cb47@nixpkgs.nixlore.dev>
 In-Reply-To: <606552@nixpkgs.nixlore.dev>
 References: <606552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/4804eb91751e53807fe9beb2d811ac8c1de0a870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/bfb42f81cb47412974ab30d5470d00ee11366ce0
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/prometheus-chrony-exporter/package.nix | 4 +++-
+ pkgs/by-name/pr/prometheus-tibber-exporter/package.nix | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pr/prometheus-chrony-exporter/package.nix b/pkgs/by-name/pr/prometheus-chrony-exporter/package.nix
-index 05e537591afb..70ff4c213323 100644
---- a/pkgs/by-name/pr/prometheus-chrony-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-chrony-exporter/package.nix
-@@ -24,7 +24,7 @@ buildGoModule (finalAttrs: {
+diff --git a/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix b/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix
+index d19f68f02835..c09c6c77f2ef 100644
+--- a/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix
++++ b/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix
+@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
  
    # do not use real BuildDate, but fixed imaginary (commit date) for binary reproducibility
    preBuild = ''
@@ -29,12 +29,12 @@ index 05e537591afb..70ff4c213323 100644
    '';
  
    ldflags = [
-@@ -45,6 +45,8 @@ buildGoModule (finalAttrs: {
+@@ -53,6 +53,8 @@ buildGoModule (finalAttrs: {
    doInstallCheck = true;
-   versionCheckProgram = "${placeholder "out"}/bin/chrony_exporter";
+   versionCheckProgram = "${placeholder "out"}/bin/tibber-exporter";
  
 +  __structuredAttrs = true;
 +
    meta = {
-     changelog = "https://github.com/superq/chrony_exporter/releases/tag/v${finalAttrs.version}";
-     homepage = "https://github.com/SuperQ/chrony_exporter";
+     changelog = "https://github.com/terjesannum/tibber-exporter/releases/tag/tibber-exporter-${finalAttrs.version}";
+     homepage = "https://github.com/terjesannum/tibber-exporter";
