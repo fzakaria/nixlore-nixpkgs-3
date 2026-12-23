@@ -1,22 +1,39 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "kkettinger" <kkettinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qmplay2: 26.06.27 -> 26.12.21
-Date: Wed, 23 Dec 2026 20:50:13 +0000
-Message-ID: <548515.c8008355790@nixpkgs.nixlore.dev>
-In-Reply-To: <548515@nixpkgs.nixlore.dev>
-References: <548515@nixpkgs.nixlore.dev>
+Subject: Re: nixos/security.wrappers: `security-wrapper` on `armv7l-linux` links dynamically against nonexistent `/usr/lib/ld.so.1`, breaking `login`, `sshd`, `sudo`, `su`, `passwd`
+Date: Wed, 23 Dec 2026 20:42:47 +0000
+Message-ID: <606625.c8008132050@nixpkgs.nixlore.dev>
+In-Reply-To: <606625@nixpkgs.nixlore.dev>
+References: <606625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515#issuecomment-8008355790
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606625#issuecomment-8008132050
+X-GitHub-Login: kkettinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223205013.a2U2YcQx-Uup5SDCKdwOmbng0sR3QGmYQ3rfZqYVIRM@z>
+Message-ID: <20261223204247.phtAjJCXONinUJhOM3MKcX-4KOWMnJ01pCmbmTMw2Vc@z>
 
-> follow-up; new version of qmplay2 [zaps166/QMPlay2@26.08.02...26.12.21](https://github.com/zaps166/QMPlay2/compare/26.08.02...26.12.21) in my flake i change vulkan-headers on nixpkgs one and everything works, this release also fix [zaps166/QMPlay2#1045](https://github.com/zaps166/QMPlay2/issues/1045) now all videos from youtube works with my wrapping (even without PoT provider)
-> 
-> [sources.txt](https://github.com/user-attachments/files/36774393/sources.txt) [package.txt](https://github.com/user-attachments/files/36774647/package.txt)
-> 
-> P.S. this is *.nix files but github still not allow upload of *.nix files
-
-Thanks for the groundwork! I polished it up a bit on top of your draft — could you take a look and review it?
+Note: The issue was found by Gemini Neon and was reproducable on my Toradex Apalis iMX6 module / Ixora Board. This was a hacky workaround Neon found which fixes the issue on my board:
+```nix
+nixpkgs.overlays = [
+  (final: prev: {
+    pkgsStatic = prev.pkgsStatic.extend (
+      sFinal: sPrev: {
+        stdenv = sPrev.stdenv // {
+          mkDerivation =
+            args:
+            let
+              drv = sPrev.stdenv.mkDerivation args;
+            in
+            if lib.hasPrefix "security-wrapper-" (drv.name or "") then
+              drv.overrideAttrs (old: {
+                installPhase = builtins.replaceStrings [ ''"-static-pie"'' ] [ ''"-static"'' ] old.installPhase;
+              })
+            else
+              drv;
+        };
+      }
+    );
+  })
+];
+```
