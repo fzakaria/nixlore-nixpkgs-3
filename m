@@ -1,57 +1,75 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Dnf5: unauthorized offline transaction staging with signature checks disabled
-Date: Wed, 23 Dec 2026 14:46:20 +0000
-Message-ID: <606474@nixpkgs.nixlore.dev>
+Subject: bitmagnet 0.1.0 through 0.10.0 Cross-Site Request Forgery via /graphql and /import
+Date: Wed, 23 Dec 2026 14:46:38 +0000
+Message-ID: <606475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606475
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4123)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4124)
 
-## [CVE-2026-144981](https://tracker.security.nixos.org/suggestions/by-id/98295) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144981))
+## [CVE-2026-156780](https://tracker.security.nixos.org/suggestions/by-id/98354) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156780))
 
-**7.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
+**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Local (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Dnf5: unauthorized offline transaction staging with signature checks disabled**
-A flaw was found in dnf5. The dnf5daemon-server do_transaction D-Bus method skips authorization checks when the transaction is marked download-only, even when it stages an offline update, and the staged transaction is not bound to the user who prepared it. A local unprivileged user can exploit this to choose the packages that the next offline system update installs with root privileges at boot, without a password. When dnf5 executes the staged transaction, it installs the packages with OpenPGP signature checks disabled, so they are never signature-verified. This can lead to a full system compromise, for example by installing an older, vulnerable version of a package. Systems shipping the affected dnf5 packages, including default Fedora Workstation installations, are affected.
+**bitmagnet 0.1.0 through 0.10.0 Cross-Site Request Forgery via /graphql and /import**
+bitmagnet 0.1.0 through 0.10.0 contains a cross-site request forgery vulnerability caused by a permissive default CORS policy and missing CSRF or Origin checks. Attackers can lure users of localhost or LAN instances to malicious pages that read the torrent index, run destructive mutations like torrent.delete, or write records via /import.
 
 ### References
 
-- [RHBZ#2598306](https://bugzilla.redhat.com/show_bug.cgi?id=2598306) (`x_refsource_REDHAT`, `issue-tracking`)
-- https://access.redhat.com/security/cve/CVE-2026-144981 (`vdb-entry`, `x_refsource_REDHAT`)
-- https://github.com/rpm-software-management/dnf5/commit/ca3b3c52c41ae905ae52aa75a80bd4f11c5ac138
+- https://github.com/bitmagnet-io/bitmagnet/issues/538 (`issue-tracking`)
+- https://github.com/bitmagnet-io/bitmagnet/blob/v0.10.0/internal/gql/httpserver/httpserver.go#L52-L71 (`technical-description`)
+- https://github.com/bitmagnet-io/bitmagnet/blob/v0.10.0/internal/boilerplate/httpserver/config.go#L51-L58 (`technical-description`)
+- https://github.com/bitmagnet-io/bitmagnet/blob/v0.10.0/internal/importer/httpserver/httpserver.go#L53-L59 (`technical-description`)
+- [VulnCheck Advisory: bitmagnet 0.1.0 through 0.10.0 Cross-Site Request Forgery via /graphql and /import](https://www.vulncheck.com/advisories/bitmagnet-0.1.0-through-0.10.0-cross-site-request-forgery-via-graphql-and-import) (`third-party-advisory`)
 
 ## Affected packages
 
-- `dnf5` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+dnf5+in%3Atitle))
-  - 5.4.6.0@master
-  - 5.4.2.1@release-26.05
-  - 5.4.6.0@release-26.11
+- `bitmagnet` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+bitmagnet+in%3Atitle))
+  - 0.10.0@master
+  - 0.10.0@release-26.05
+  - 0.10.0@release-26.11
 
 ## Affected package maintainers
 
-@malt3, @katexochen
+@viraptor
 
 # Next steps
 
@@ -59,4 +77,4 @@ A flaw was found in dnf5. The dnf5daemon-server do_transaction D-Bus method skip
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/606474
+GitHub: https://github.com/NixOS/nixpkgs/issues/606475
