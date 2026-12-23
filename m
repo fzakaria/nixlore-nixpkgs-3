@@ -1,15 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eldios" <eldios@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp-cli: 0.0.1796976049-g67bbf6 -> 0.0.1797912038-g99059a
-Date: Wed, 23 Dec 2026 10:32:51 +0000
-Message-ID: <605897.merged.1798021971@nixpkgs.nixlore.dev>
-In-Reply-To: <605897@nixpkgs.nixlore.dev>
-References: <605897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ratspeak: 1.1.1 -> 2.0.2
+Date: Wed, 23 Dec 2026 10:32:56 +0000
+Message-ID: <606033.c7989172369@nixpkgs.nixlore.dev>
+In-Reply-To: <606033@nixpkgs.nixlore.dev>
+References: <606033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605897
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606033#issuecomment-7989172369
+X-GitHub-Login: eldios
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d2a42e2a7845b7e281bdd41e8db2cc5bf652d75.
+@drupol I can't push to your branch (no write access to your fork), so the two commits are here: https://github.com/eldios/nixpkgs/commits/fix/ratspeak-core-review
+
+- ratspeak-core: `withExperimentalVoice` now selects the host features, and the license covers the PolyForm Noncommercial bridge crates. Siblings are pinned by the commits from `release/dependency-set.json`.
+- ratspeak: reuses `ratspeak-core.host.srcs`, drops the voice flag that no longer did anything, runs the two `standalone_lock` tests with `python3`, and the update script now updates both packages from the pin file.
+
+Built on x86_64-linux with and without voice; `nixpkgs-vet` and the formatter pass. I kept your skip of `secrets_leave_no_copies_behind`: it does fail here, serde_json frees its scratch buffer without zeroizing. Worth reporting upstream.
