@@ -1,41 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alp: 1.2.0 -> 2.0.0
-Date: Wed, 23 Dec 2026 15:51:47 +0000
-Message-ID: <606528.patch.5f17abecf63d@nixpkgs.nixlore.dev>
-In-Reply-To: <606528@nixpkgs.nixlore.dev>
-References: <606528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u-config: 0.33.1 -> 0.35.0
+Date: Wed, 23 Dec 2026 15:52:01 +0000
+Message-ID: <570136.c7999060634@nixpkgs.nixlore.dev>
+In-Reply-To: <570136@nixpkgs.nixlore.dev>
+References: <570136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606528/commits/5f17abecf63dc8b48187c8438e86ec69395837ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570136#issuecomment-7999060634
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/al/alp/package.nix b/pkgs/by-name/al/alp/package.nix
-index 70820e6de4a7..d13b249ecfb4 100644
---- a/pkgs/by-name/al/alp/package.nix
-+++ b/pkgs/by-name/al/alp/package.nix
-@@ -8,15 +8,15 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "alp";
--  version = "1.2.0";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "gernotfeichter";
-     repo = "alp";
-     tag = finalAttrs.version;
--    hash = "sha256-ITrvSKjRCNwUuFYrK0+D4bmSqEG7/7NPMLMaitxZgKM=";
-+    hash = "sha256-FoGsa8z3XIbAME0AGCAYLTpSPMHYySdNJPcBaqgQ7CE=";
-   };
--  vendorHash = "sha256-JTm40N0x5ucLbmS6fEsrGUNJy5rqjPUSOU+CXzAcGEw=";
-+  vendorHash = "sha256-vhFXh0VaWwS/MQ40n+y6J6Iuljf+yTSP3w6l/tGHfKY=";
- 
-   sourceRoot = "${finalAttrs.src.name}/linux";
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570136`
+Commit: `45be6ce2ea26481f68a7ceeff09edc9ff2046020`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- u-config
