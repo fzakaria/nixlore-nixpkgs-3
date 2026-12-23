@@ -1,15 +1,15 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/healthchecks: wrap `healthchecks-manage` with systemd-run
-Date: Wed, 23 Dec 2026 01:47:21 +0000
-Message-ID: <606231.c7975419388@nixpkgs.nixlore.dev>
-In-Reply-To: <606231@nixpkgs.nixlore.dev>
-References: <606231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] audiobookshelf: 2.39.0 -> 3.0.0
+Date: Wed, 23 Dec 2026 01:50:10 +0000
+Message-ID: <605645.c7975487510@nixpkgs.nixlore.dev>
+In-Reply-To: <605645@nixpkgs.nixlore.dev>
+References: <605645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606231#issuecomment-7975419388
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605645#issuecomment-7975487510
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test builds on my local machine, but `nixpkgs-review pr 606231 --systems "x86_64-linux" --extra-nixpkgs-config '{ allowBroken = true; }' -p healthchecks --tests` does not want to try and build `healthchecks.tests.healthchecks` since it's "broken".
+Sorry that removing legacy auth token broke your workflow. We discussed in https://github.com/NixOS/nixpkgs/pull/605242#issuecomment-7918807395 that this was probably the right move given support upstream and such.
