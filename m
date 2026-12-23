@@ -1,17 +1,17 @@
 From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_00/16]_docs:_normalise_=E2=80=94_fix_skipped_numbers_in_?= =?utf-8?q?ordered_lists?=
-Date: Wed, 23 Dec 2026 14:23:35 +0000
-Message-ID: <606433@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_00/17]_docs:_normalise_=E2=80=94_fix_skipped_heading_lev?= =?utf-8?q?els?=
+Date: Wed, 23 Dec 2026 14:26:33 +0000
+Message-ID: <606435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606435
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223142335.wGXe-SJhvTKHA-jMVVImFW_AE_BT-loHr6QE6A2WrIo@z>
+Message-ID: <20261223142633.kOATKK6l4KgZKj-w75Ey6Y6l_uhW-FEn6H1zinIUVyA@z>
 
-MD029
+MD001
 
 This is part of a "stack":
 - #603420
@@ -72,5 +72,5 @@ For this PR, please just look at the latest commit. (I will rebase when earlier 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606433
-base-commit: 1823d82541906091edbf23de919a2c20f80db72a
+GitHub: https://github.com/NixOS/nixpkgs/pull/606435
+base-commit: 3bd49eace1fbd0a52b74c5641db0ef912cf3dc66
