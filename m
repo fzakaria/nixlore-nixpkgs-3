@@ -1,21 +1,60 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blood: init at 0.0.19
-Date: Thu, 24 Dec 2026 15:11:35 +0000
-Message-ID: <606197.c8037420833@nixpkgs.nixlore.dev>
-In-Reply-To: <606197@nixpkgs.nixlore.dev>
-References: <606197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nightjar: init at 8.1.2
+Date: Wed, 23 Dec 2026 22:25:27 +0000
+Message-ID: <606673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606197#issuecomment-8037420833
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606673
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223222527.CPUguWeG7REqf6UWnXTv2qv8-tImbOQgYT0YUtzfa2c@z>
 
-Just for completeness...
+Init [nightjar](https://github.com/RamazanKara/nightjar/)
 
-> We don't want to include projects that are too immature **or are going to be abandoned immediately.** In case of doubt, **check with upstream.**
+Note: I had to disable the `hardware.xpadneo` module for the virtual gamepad passthrough to work on my host. I'm drafting a fix for that.
 
-Upstream is an Anomaly, an established company behind Opencode that is [actively rewriting their stack](https://x.com/thdxr/status/2135473786283495887) to this language, so I think it's safe to assume it won't be abandoned anytime soon.
+@SuperSandro2000 Think you'd be interested in this package. Moonshine is getting 'official' support for this soon, but it works for me right now.
 
-The "or" in the guideline seems to imply that even an immature project can be accepted if it's clear that it's going to continue to be maintained
+### LLM Disclosure
+
+I used Claude Code to draft all three files.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606673
+base-commit: 61b659711e407807f5d5563563dacfb111236621
