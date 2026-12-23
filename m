@@ -1,40 +1,59 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tamarin-prover: build with default GHC
-Date: Wed, 23 Dec 2026 21:49:54 +0000
-Message-ID: <606662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.fclabels: fix build on GHC 9.8+
+Date: Wed, 23 Dec 2026 21:49:55 +0000
+Message-ID: <606662.patch.eac0748f7116@nixpkgs.nixlore.dev>
+In-Reply-To: <606662@nixpkgs.nixlore.dev>
+References: <606662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606662/commits/eac0748f7116088e7d734c095a83d4ef0249aff6
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting things off of GHC 9.6...
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606662
-base-commit: eb529b0e593cc2b4a0de7989af3611e765d0ea7b
+ .../haskell-modules/configuration-common.nix  | 29 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 681a8e1ab6f7..294030fcd933 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -912,15 +912,28 @@ with haskellLib;
+   # https://github.com/byteverse/disjoint-containers/pull/15
+   disjoint-containers = doJailbreak super.disjoint-containers;
+ 
+-  # Test suite doesn't compile with 9.6
+-  # https://github.com/sebastiaanvisser/fclabels/issues/45
+-  # Doesn't compile with 9.8 at all
+-  # https://github.com/sebastiaanvisser/fclabels/issues/46
++  # Fixes build for GHC > 9.6; on master but unreleased
+   fclabels =
+-    if lib.versionOlder self.ghc.version "9.8" then
+-      dontCheck super.fclabels
+-    else
+-      dontDistribute (markBroken super.fclabels);
++    appendPatches
++      [
++        (fetchpatch {
++          name = "ghc-9.2-support";
++          url = "https://github.com/sebastiaanvisser/fclabels/commit/734d7def94470a02ffa19bf9a256d023ae9631c2.patch";
++          hash = "sha256-YM7y9L6p628UPlaQmXUHult897eBnbfSrYKkY/Rp1MY=";
++        })
++        (fetchpatch {
++          name = "support-for-ghc9.6-and-9.8";
++          url = "https://github.com/sebastiaanvisser/fclabels/commit/80285e78f5305599dccad58baa7f74622f249753.patch";
++          excludes = [ ".gitignore" ];
++          hash = "sha256-m9flBtadcNzIpPy5d6pBFSAjtZjHXVeujrkHqH9waDs=/";
++        })
++      ]
++      (
++        overrideCabal {
++          editedCabalFile = null;
++          revision = null;
++        } super.fclabels
++      );
+ 
+   # Bounds on base are too strict. Upstream is no longer maintained:
+   # https://github.com/phadej/regex-applicative-text/issues/13 krank:ignore-line
