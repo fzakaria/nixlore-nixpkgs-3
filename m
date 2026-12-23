@@ -1,19 +1,19 @@
 From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_doc:_normalise_formatting_=E2=80=94_one_sentence_pe?= =?utf-8?q?r_line?=
-Date: Wed, 16 Dec 2026 21:41:18 +0000
-Message-ID: <603420@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_docs:_normalise_=E2=80=94_separate_lists_with_blank?= =?utf-8?q?_lines?=
+Date: Wed, 23 Dec 2026 13:47:11 +0000
+Message-ID: <606408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606408
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216214118.tj4Xdd33B-bf5fU_LB_5E1vVD-pkc5_cQ5RJBqnrpMM@z>
+Message-ID: <20261223134711.yh5oGCW33qyAMIxAIEBMDdaDKVFu1JRznrVplewm2fU@z>
 
-Normalise markdown formatting: only one sentence per line (max)
+MD032
 
-The other changes were moved into separate PRs. The "stack" is:
+This is part of a "stack":
 - #603420
 - #606408
 - #606410
@@ -35,9 +35,9 @@ The other changes were moved into separate PRs. The "stack" is:
 - #606438
 - #606441
 
-## Things done
+For this PR, please just look at the latest commit. (I will rebase when earlier commits are merged.)
 
----
+## Things done
 
 - [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [X] Follows the [automation/AI policy].
@@ -72,5 +72,5 @@ The other changes were moved into separate PRs. The "stack" is:
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603420
-base-commit: 8c8f075fd98f1176ed692b7d60eefc9e3b7af5d2
+GitHub: https://github.com/NixOS/nixpkgs/pull/606408
+base-commit: eaf4548aa0f3869c95b7cedcbf23ae8cb022af85
