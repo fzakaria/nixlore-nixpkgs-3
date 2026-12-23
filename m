@@ -1,12 +1,12 @@
 From: "Sanjeev Kumar" <sanjeevkumar_s@srmap.edu.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add knockknock10
-Date: Wed, 23 Dec 2026 05:09:56 +0000
-Message-ID: <606277.patch.6e9f3e36a307@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] kamel: set package maintainer
+Date: Wed, 23 Dec 2026 05:09:57 +0000
+Message-ID: <606277.patch.33e3f6a67005@nixpkgs.nixlore.dev>
 In-Reply-To: <606277@nixpkgs.nixlore.dev>
 References: <606277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606277/commits/6e9f3e36a307f10578969a630bd68c45c53cc64d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606277/commits/33e3f6a67005e7919d38a4b77c5271e2f8a2382d
 X-GitHub-Login: knockknock10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: ChatGPT (GPT-6.2)
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ka/kamel/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e834aa7d9f8e..abf37bcd4df5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16036,6 +16036,11 @@
-     githubId = 361496;
-     name = "Nikola Knežević";
+diff --git a/pkgs/by-name/ka/kamel/package.nix b/pkgs/by-name/ka/kamel/package.nix
+index bbc0bf55cb90..3ef8492d8699 100644
+--- a/pkgs/by-name/ka/kamel/package.nix
++++ b/pkgs/by-name/ka/kamel/package.nix
+@@ -39,6 +39,6 @@ buildGoModule (finalAttrs: {
+     changelog = "https://github.com/apache/camel-k/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.asl20;
+     mainProgram = "kamel";
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.knockknock10 ];
    };
-+  knockknock10 = {
-+    github = "knockknock10";
-+    githubId = 116096166;
-+    name = "Sanjeev Kumar";
-+  };
-   koalalorenzo = {
-     name = "Lorenzo Setale";
-     github = "koalalorenzo";
+ })
