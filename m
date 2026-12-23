@@ -1,76 +1,57 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Docs before 6.2.0 Improper Access Control via media-auth Attachment Authorization
-Date: Wed, 23 Dec 2026 14:44:21 +0000
-Message-ID: <606457@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Distribution_before_3.1.5_sends_headers_such_as_Authorization_t?= =?utf-8?q?o_cross-origin_=E2=80=A6?=
+Date: Wed, 23 Dec 2026 14:44:23 +0000
+Message-ID: <606458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606458
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4108)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4109)
 
-## [CVE-2026-156297](https://tracker.security.nixos.org/suggestions/by-id/97809) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156297))
+## [CVE-2026-156266](https://tracker.security.nixos.org/suggestions/by-id/97841) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156266))
 
-**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**6.8 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:N/A:N
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
+- Attack Complexity (AC): High (H)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- Scope (S): Changed (C)
+- Confidentiality (C): High (H)
+- Integrity (I): None (N)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
+- Modified Attack Complexity (MAC): High (H)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Changed (C)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
 
-**Docs before 6.2.0 Improper Access Control via media-auth Attachment Authorization**
-Docs (La Suite numerique) before 6.2.0 contains an improper access control vulnerability in the media_auth action of DocumentViewSet that fails to exclude soft-deleted documents when authorizing attachment access. Unauthenticated attackers holding attachment URLs of soft-deleted public documents, or former readers of deleted restricted documents, can keep downloading attachments from object storage after deletion.
+**Distribution before 3.1.5 sends headers such as Authorization to cross-origin …**
+Distribution before 3.1.5 sends headers such as Authorization to cross-origin redirect targets. This occurs in notifications/http.go.
 
 ### References
 
-- https://github.com/suitenumerique/docs/pull/3123 (`patch`, `issue-tracking`)
-- [docs v6.2.0 Release Notes](https://github.com/suitenumerique/docs/releases/tag/v6.2.0) (`release-notes`)
-- [GitHub Security Advisory (GHSA-j526-gmx6-hcrv)](https://github.com/suitenumerique/docs/security/advisories/GHSA-j526-gmx6-hcrv) (`vendor-advisory`)
-- https://github.com/suitenumerique/docs/commit/0664ab3e5683031457d9af6fcf10e81668c21a53 (`patch`)
-- https://github.com/suitenumerique/docs/blob/v6.1.0/src/backend/core/api/viewsets.py#L2199-L2259 (`technical-description`)
-- [VulnCheck Advisory: Docs before 6.2.0 Improper Access Control via media-auth Attachment Authorization](https://www.vulncheck.com/advisories/docs-before-6.2.0-improper-access-control-via-media-auth-attachment-authorization) (`third-party-advisory`)
+- https://fetch.spec.whatwg.org/#http-redirect-fetch
+- https://github.com/distribution/distribution/security/advisories/GHSA-6cx5-23wg-g9j9
+- https://github.com/distribution/distribution/commit/ce74aa910178cfd25cb2573392d4a8edc0f3f451
 
 ## Affected packages
 
-- `lasuite-docs` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+lasuite-docs+in%3Atitle))
-  - 6.1.1@master
-  - 5.4.1@release-26.05
-  - 6.1.0@release-26.11
+- `distribution` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+distribution+in%3Atitle))
+  - 3.1.4@master
+  - 3.1.1@release-26.05
+  - 3.1.2@release-26.11
 
 ## Affected package maintainers
 
-@Ma27, @soyouzpanda
+@katexochen
 
 # Next steps
 
@@ -78,4 +59,4 @@ Docs (La Suite numerique) before 6.2.0 contains an improper access control vulne
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/606457
+GitHub: https://github.com/NixOS/nixpkgs/issues/606458
