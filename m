@@ -1,40 +1,42 @@
 From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/47] symfony-cli: enable structuredAttrs
-Date: Wed, 23 Dec 2026 17:30:57 +0000
-Message-ID: <606552.patch.981e7d75496b@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/47] tcld: enable structuredAttrs
+Date: Wed, 23 Dec 2026 17:30:58 +0000
+Message-ID: <606552.patch.1cdffe0a841e@nixpkgs.nixlore.dev>
 In-Reply-To: <606552@nixpkgs.nixlore.dev>
 References: <606552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/981e7d75496b8642bc5220cfbf937b4ad08247ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/1cdffe0a841e6071fa5796c6408341482a8539ea
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sy/symfony-cli/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/tc/tcld/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sy/symfony-cli/package.nix b/pkgs/by-name/sy/symfony-cli/package.nix
-index d90287b781b6..7b59c9db853d 100644
---- a/pkgs/by-name/sy/symfony-cli/package.nix
-+++ b/pkgs/by-name/sy/symfony-cli/package.nix
-@@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
-   ];
+diff --git a/pkgs/by-name/tc/tcld/package.nix b/pkgs/by-name/tc/tcld/package.nix
+index 1835af38f7d4..89dbfed9c5f5 100644
+--- a/pkgs/by-name/tc/tcld/package.nix
++++ b/pkgs/by-name/tc/tcld/package.nix
+@@ -39,8 +39,8 @@ buildGoModule (finalAttrs: {
  
+   # ldflags based on metadata from git.
    preBuild = ''
--    ldflags+=" -X main.buildDate=$(cat SOURCE_DATE)"
-+    ldflags+=("-X main.buildDate=$(cat SOURCE_DATE)")
+-    ldflags+=" -X=github.com/temporalio/tcld/app.date=$(cat SOURCE_DATE_EPOCH)"
+-    ldflags+=" -X=github.com/temporalio/tcld/app.commit=$(cat COMMIT)"
++    ldflags+=("-X=github.com/temporalio/tcld/app.date=$(cat SOURCE_DATE_EPOCH)")
++    ldflags+=("-X=github.com/temporalio/tcld/app.commit=$(cat COMMIT)")
    '';
  
-   buildInputs = [ makeBinaryWrapper ];
-@@ -67,6 +67,8 @@ buildGoModule (finalAttrs: {
-     };
-   };
+   # FIXME: Remove after https://github.com/temporalio/tcld/pull/447 lands.
+@@ -64,6 +64,8 @@ buildGoModule (finalAttrs: {
+ 
+   passthru.updateScript = nix-update-script { };
  
 +  __structuredAttrs = true;
 +
    meta = {
-     changelog = "https://github.com/symfony-cli/symfony-cli/releases/tag/v${finalAttrs.version}";
-     description = "Symfony CLI";
+     description = "Temporal cloud cli";
+     homepage = "https://www.github.com/temporalio/tcld";
