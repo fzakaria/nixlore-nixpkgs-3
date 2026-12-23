@@ -1,189 +1,444 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] python3Packages.{langchain,langgraph,langsmith}: update and fixes
-Date: Wed, 23 Dec 2026 00:31:53 +0000
-Message-ID: <606194.c7973505495@nixpkgs.nixlore.dev>
-In-Reply-To: <606194@nixpkgs.nixlore.dev>
-References: <606194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-sbom: 0.6.0 -> 0.7.1
+Date: Wed, 23 Dec 2026 04:13:27 +0000
+Message-ID: <604927.c7978981232@nixpkgs.nixlore.dev>
+In-Reply-To: <604927@nixpkgs.nixlore.dev>
+References: <604927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194#issuecomment-7973505495
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604927#issuecomment-7978981232
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223003153.GGhKai9dgaztFquDn3l0lO_9UMAQNp6rwJZgZ2OPQpQ@z>
 
-## `nixpkgs-review` result
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 4d3c611b4a2dd59058e69ed4e8cc63c6183554bc → cdb37aca9e9ec196ddcb11aa6b83813f88cea87a
+```sh
+npb -s aarch64-linux --base 4d3c611b4a2dd59058e69ed4e8cc63c6183554bc --head 46c732d84ad7a5f06b032de322170ae761b0f37a --patch 46c732d84ad7a5f06b032de322170ae761b0f37a...cdb37aca9e9ec196ddcb11aa6b83813f88cea87a
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+### `aarch64-linux`
 
-Command: `nixpkgs-review pr 606194 --checkout commit`
-Commit: `89ea47fb6625dc43290917249c0dbef04e839087`
+❌ → ❌ · 11 packages (10 unique)
+- `python313Packages.compressed-tensors`
+- `python313Packages.nglview`
+- `python313Packages.orbax-export.tests.pytest`
+- `python313Packages.spacy-loggers.tests.pytest`
+- `python314Packages.compressed-tensors`
+- `python314Packages.nglview`
+- `python314Packages.orbax-export.tests.pytest`
+- `python314Packages.spacy-loggers.tests.pytest`
+- `sage.tests` = `sageWithDoc.tests`
+- `tts.tests.pytest`
 
----
-### `aarch64-darwin`
+🚫 → 🚫 · 9 packages
+- `python313Packages.kserve`
+- `python313Packages.torchrl`
+- `python313Packages.vllm`
+- `python314Packages.kserve`
+- `python314Packages.torchrl`
+- `python314Packages.vllm`
+- `sageWithDoc`
+- `sage`
+- `vllm`
 
-  ❌ 37 packages failed to build:
-
-- mlflow-server
-- python313Packages.databricks-sdk
-- python313Packages.langchain-aws
-- python313Packages.langchain-classic
-- python313Packages.langchain-community
-- python313Packages.langchain-deepseek
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-openai
-- python313Packages.langchain-sail
-- python313Packages.langchain-xai
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langgraph-store-mongodb
-- python313Packages.mlflow
-- python313Packages.mlflow-skinny
-- python313Packages.mlflow-tracing
-- python313Packages.sagemaker-mlflow
-- python313Packages.daft
-- python314Packages.databricks-sdk
-- python314Packages.langchain-aws
-- python314Packages.langchain-classic
-- python314Packages.langchain-community
-- python314Packages.langchain-deepseek
-- python314Packages.daft
-- python314Packages.langchain-mongodb
-- python314Packages.langchain-openai
-- python314Packages.langchain-sail
-- python314Packages.langchain-xai
-- python314Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-store-mongodb
-- python314Packages.mlflow
-- python314Packages.mlflow-skinny
-- python314Packages.mlflow-tracing
-- python313Packages.mmengine
-- python313Packages.mmcv
-- python314Packages.sagemaker-mlflow
-- python314Packages.mmengine
-- python314Packages.mmcv
-
-  ✅ 76 packages built:
-
-- aider-chat
-- aider-chat-with-bedrock
-- aider-chat-with-playwright
-- aider-chat-with-browser
-- aider-chat-with-help
-- aider-chat-full
-- humanbound
-- langgraph-cli
-- headroom
-- python313Packages.great-tables
-- python313Packages.langchain
-- python313Packages.langchain-anthropic
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-chroma
-- python313Packages.langchain-core
-- python313Packages.jupysql-plugin
-- python313Packages.langchain-google-genai
-- python313Packages.langchain-groq
-- python313Packages.jupysql
-- python313Packages.langchain-mistralai
-- python313Packages.langchain-ollama
-- python313Packages.langchain-perplexity
-- python313Packages.langchain-protocol
-- python313Packages.langchain-tests
-- python313Packages.langchain-text-splitters
-- python313Packages.langgraph
-- python313Packages.langgraph-checkpoint
-- python313Packages.langgraph-checkpoint-postgres
-- python313Packages.langgraph-checkpoint-sqlite
-- python313Packages.langgraph-cli
-- python313Packages.langgraph-prebuilt
-- python313Packages.langgraph-runtime-inmem
-- python313Packages.langgraph-sdk
-- python313Packages.langsmith
-- python313Packages.langchain-fireworks
-- python313Packages.langchain-huggingface
-- python313Packages.nemo-relay
-- python313Packages.ploomber-core
-- python313Packages.posthog
-- python313Packages.shiny
-- python313Packages.sphinx-llm
-- python314Packages.great-tables
-- python314Packages.jupysql
-- python314Packages.jupysql-plugin
-- python314Packages.langchain
-- python314Packages.langchain-anthropic
-- python314Packages.langchain-azure-dynamic-sessions
-- python314Packages.langchain-chroma
-- python314Packages.langchain-core
-- python314Packages.langchain-google-genai
-- python314Packages.langchain-groq
-- python314Packages.langchain-huggingface
-- python314Packages.langchain-mistralai
-- python314Packages.langchain-ollama
-- python314Packages.langchain-perplexity
-- python314Packages.langchain-protocol
-- python314Packages.langchain-tests
-- python314Packages.langchain-text-splitters
-- python314Packages.langgraph
-- python314Packages.langgraph-checkpoint
-- python314Packages.langgraph-checkpoint-postgres
-- python314Packages.langgraph-checkpoint-sqlite
-- python314Packages.langgraph-cli
-- python314Packages.langgraph-prebuilt
-- python314Packages.langgraph-runtime-inmem
-- python314Packages.langgraph-sdk
-- python314Packages.langsmith
-- python314Packages.langchain-fireworks
-- python314Packages.ploomber-core
-- python314Packages.posthog
-- python314Packages.nemo-relay
-- python314Packages.shiny
-- python314Packages.sphinx-llm
-- tftui
-- vectorcode
-- vimPlugins.vectorcode-nvim
-
----
-
-python313Packages.langchain-openai
-<pre>------------------------------------------------------------------------------------ benchmark: 3 tests -----------------------------------------------------------------------------------
-Name (time in ms)          Min                 Max                Mean            StdDev              Median                IQR            Outliers       OPS            Rounds  Iterations
--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_init_time          1.6439 (1.0)        3.6700 (1.0)        1.8906 (1.0)      0.1827 (1.0)        1.8143 (1.0)       0.2697 (1.0)         120;3  528.9397 (1.0)         442           1
-test_init_time          1.7059 (1.04)      81.5565 (22.22)      2.0622 (1.09)     3.4536 (18.90)      1.8366 (1.01)      0.2701 (1.00)          1;2  484.9182 (0.92)        533           1
-test_init_time        172.1733 (104.73)   191.3215 (52.13)    181.1977 (95.84)    8.5563 (46.82)    180.2071 (99.33)    15.8516 (58.77)         2;0    5.5188 (0.01)          6           1
--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-Legend:
-  Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
-  OPS: Operations Per Second, computed as 1 / Mean
-============================= slowest 5 durations ==============================
-1.45s call     tests/unit_tests/chat_models/test_azure_standard.py::TestOpenAIStandard::test_init_time
-1.10s call     tests/unit_tests/chat_models/test_base_standard.py::TestOpenAIStandard::test_init_time
-0.84s call     tests/unit_tests/chat_models/test_responses_standard.py::TestOpenAIResponses::test_init_time
-0.60s call     tests/unit_tests/chat_models/test_stream_chunk_timeout.py::test_stream_sync_not_wrapped_by_chunk_timeout
-0.46s call     tests/unit_tests/chat_models/test_azure.py::test_initialize_azure_openai_with_async_token_provider[AzureChatOpenAI]
-=========================== short test summary info ============================
-FAILED tests/unit_tests/chat_models/test_client_utils.py::test_new_model_per_event_loop_does_not_reuse_closed_loop_connection - PermissionError: [Errno 1] Operation not permitted
-= 1 failed, 1026 passed, 1 skipped, 27 deselected, 4 xfailed, 1 xpassed, 9 warnings in 11.72s =</pre>
-
-python314Packages.langchain-openai
-<pre>------------------------------------------------------------------------------------ benchmark: 3 tests ------------------------------------------------------------------------------------
-Name (time in ms)          Min                 Max                Mean             StdDev              Median                IQR            Outliers       OPS            Rounds  Iterations
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_init_time          1.5596 (1.0)        4.4158 (1.63)       1.9055 (1.0)       0.1855 (1.33)       1.8263 (1.0)       0.2552 (1.00)         72;3  524.7855 (1.0)         514           1
-test_init_time          1.7573 (1.13)       2.7063 (1.0)        1.9479 (1.02)      0.1394 (1.0)        1.8725 (1.03)      0.2547 (1.0)         135;1  513.3811 (0.98)        427           1
-test_init_time        167.1690 (107.19)   191.1959 (70.65)    177.9009 (93.36)    10.8722 (78.01)    176.5144 (96.65)    20.7051 (81.29)         1;0    5.6211 (0.01)          6           1
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-Legend:
-  Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
-  OPS: Operations Per Second, computed as 1 / Mean
-============================= slowest 5 durations ==============================
-1.41s call     tests/unit_tests/chat_models/test_azure_standard.py::TestOpenAIStandard::test_init_time
-0.98s call     tests/unit_tests/chat_models/test_responses_standard.py::TestOpenAIResponses::test_init_time
-0.84s call     tests/unit_tests/chat_models/test_base_standard.py::TestOpenAIStandard::test_init_time
-0.45s call     tests/unit_tests/chat_models/test_stream_chunk_timeout.py::test_stream_sync_not_wrapped_by_chunk_timeout
-0.25s call     tests/unit_tests/chat_models/test_stream_chunk_timeout.py::test_astream_stream_open_timeout_includes_sdk_backoff[None]
-=========================== short test summary info ============================
-FAILED tests/unit_tests/chat_models/test_client_utils.py::test_new_model_per_event_loop_does_not_reuse_closed_loop_connection - PermissionError: [Errno 1] Operation not permitted
-= 1 failed, 1026 passed, 1 skipped, 27 deselected, 4 xfailed, 1 xpassed, 9 warnings in 11.23s =</pre>
+✅ → ✅ · 395 packages (392 unique)
+- `aclpubcheck.tests.example-pdf`
+- `aclpubcheck`
+- `aider-chat-full`
+- `aider-chat-with-browser`
+- `alpaca`
+- `cai`
+- `cgt-calc`
+- `convertx`
+- `crewai`
+- `frigate.tests.frigate`
+- `frigate`
+- `ihaskell`
+- `jupyter-all`
+- `jupyter`
+- `kaggle`
+- `kirocrew`
+- `libretranslate`
+- `markitdown-mcp`
+- `minari`
+- `mlflow-server`
+- `nbqa`
+- `opsdroid`
+- `owocr`
+- `paperless-ngx.tests.paperless`
+- `paperless-ngx`
+- `python313Packages.ale-py`
+- `python313Packages.aligator`
+- `python313Packages.ansible-kernel`
+- `python313Packages.argos-translate-files`
+- `python313Packages.argostranslate`
+- `python313Packages.array-record`
+- `python313Packages.ax-platform`
+- `python313Packages.bambi`
+- `python313Packages.batchspawner`
+- `python313Packages.bayesian-optimization`
+- `python313Packages.botorch`
+- `python313Packages.bqplot`
+- `python313Packages.bqscales`
+- `python313Packages.brax`
+- `python313Packages.cleanlab`
+- `python313Packages.cltk`
+- `python313Packages.clu`
+- `python313Packages.coffea`
+- `python313Packages.cometx`
+- `python313Packages.crewai`
+- `python313Packages.crocoddyl`
+- `python313Packages.deepface`
+- `python313Packages.defeatbeta-api`
+- `python313Packages.distrax`
+- `python313Packages.dm-sonnet`
+- `python313Packages.dmt-core`
+- `python313Packages.dockerspawner`
+- `python313Packages.edward`
+- `python313Packages.etils`
+- `python313Packages.euporie`
+- `python313Packages.evosax`
+- `python313Packages.experiment-utilities`
+- `python313Packages.extra-streamlit-components`
+- `python313Packages.fastai`
+- `python313Packages.fastjet`
+- `python313Packages.fireworks-ai`
+- `python313Packages.flax`
+- `python313Packages.flowjax`
+- `python313Packages.folium`
+- `python313Packages.grain`
+- `python313Packages.guidance-stitch`
+- `python313Packages.guidance`
+- `python313Packages.gymnasium`
+- `python313Packages.ipycanvas`
+- `python313Packages.ipydatagrid`
+- `python313Packages.ipylab`
+- `python313Packages.ipympl`
+- `python313Packages.ipytablewidgets`
+- `python313Packages.jupysql-plugin`
+- `python313Packages.jupysql`
+- `python313Packages.jupyter-book`
+- `python313Packages.jupyter-collaboration` = `python313Packages.jupyter-server-ydoc.tests`
+- `python313Packages.jupyter-contrib-core`
+- `python313Packages.jupyter-lsp`
+- `python313Packages.jupyter-nbextensions-configurator`
+- `python313Packages.jupyter-server-fileid`
+- `python313Packages.jupyter-server-mathjax`
+- `python313Packages.jupyter-server-ydoc`
+- `python313Packages.jupyter-server`
+- `python313Packages.jupyter-sphinx`
+- `python313Packages.jupyter-themes`
+- `python313Packages.jupyter`
+- `python313Packages.jupyterhub-ldapauthenticator`
+- `python313Packages.jupyterhub-systemdspawner`
+- `python313Packages.jupyterhub-tmpauthenticator`
+- `python313Packages.jupyterhub`
+- `python313Packages.jupyterlab-execute-time`
+- `python313Packages.jupyterlab-git-core`
+- `python313Packages.jupyterlab-git`
+- `python313Packages.jupyterlab-lsp`
+- `python313Packages.jupyterlab-server`
+- `python313Packages.jupyterlab-vim`
+- `python313Packages.jupyterlab`
+- `python313Packages.jupyterlite-sphinx`
+- `python313Packages.jupytext`
+- `python313Packages.k-diffusion`
+- `python313Packages.kaggle`
+- `python313Packages.keras`
+- `python313Packages.kokoro`
+- `python313Packages.labelbox`
+- `python313Packages.langchain-fireworks`
+- `python313Packages.layoutparser`
+- `python313Packages.lerobot`
+- `python313Packages.libretranslate`
+- `python313Packages.livelossplot`
+- `python313Packages.memestra`
+- `python313Packages.mim-solvers`
+- `python313Packages.minari`
+- `python313Packages.mkdocs-jupyter`
+- `python313Packages.mlcroissant`
+- `python313Packages.mlflow`
+- `python313Packages.mmcv`
+- `python313Packages.mmengine`
+- `python313Packages.mpltoolbox`
+- `python313Packages.msticpy`
+- `python313Packages.mtcnn`
+- `python313Packages.mujoco-mjx`
+- `python313Packages.mujoco-warp`
+- `python313Packages.nbclassic`
+- `python313Packages.nbconflux`
+- `python313Packages.nbconvert`
+- `python313Packages.nbdime`
+- `python313Packages.nbexec`
+- `python313Packages.nbsmoke`
+- `python313Packages.nbsphinx`
+- `python313Packages.nikola`
+- `python313Packages.nix-kernel`
+- `python313Packages.notebook-shim`
+- `python313Packages.notebook`
+- `python313Packages.notedown`
+- `python313Packages.numpyro`
+- `python313Packages.nutpie`
+- `python313Packages.oauthenticator`
+- `python313Packages.optuna-dashboard`
+- `python313Packages.orbax-checkpoint`
+- `python313Packages.orbax-export`
+- `python313Packages.oryx`
+- `python313Packages.osmnx`
+- `python313Packages.otter-grader`
+- `python313Packages.pdfplumber`
+- `python313Packages.pettingzoo`
+- `python313Packages.pipdeptree`
+- `python313Packages.plopp`
+- `python313Packages.pweave`
+- `python313Packages.pydeck`
+- `python313Packages.pyls-memestra`
+- `python313Packages.pymoo`
+- `python313Packages.pysbd`
+- `python313Packages.pytest-notebook`
+- `python313Packages.python-sbom`
+- `python313Packages.pythreejs`
+- `python313Packages.qgrid`
+- `python313Packages.retina-face`
+- `python313Packages.rlax`
+- `python313Packages.sagemaker-mlflow`
+- `python313Packages.scikit-rf`
+- `python313Packages.scippneutron`
+- `python313Packages.shimmy`
+- `python313Packages.skops`
+- `python313Packages.skrl`
+- `python313Packages.spacy-curated-transformers`
+- `python313Packages.spacy-loggers`
+- `python313Packages.spacy-lookups-data`
+- `python313Packages.spacy-transformers`
+- `python313Packages.spacy`
+- `python313Packages.sphinx-gallery`
+- `python313Packages.spyder`
+- `python313Packages.st-pages`
+- `python313Packages.stable-baselines3`
+- `python313Packages.streamlit-avatar`
+- `python313Packages.streamlit-card`
+- `python313Packages.streamlit-echarts`
+- `python313Packages.streamlit-folium`
+- `python313Packages.streamlit-kpi-card`
+- `python313Packages.streamlit-notify`
+- `python313Packages.streamlit`
+- `python313Packages.syne-tune`
+- `python313Packages.tensorflow-datasets`
+- `python313Packages.tensorflow-probability`
+- `python313Packages.textacy`
+- `python313Packages.textnets`
+- `python313Packages.thinc`
+- `python313Packages.tianshou`
+- `python313Packages.torchtitan`
+- `python313Packages.translatehtml`
+- `python313Packages.turbohtml`
+- `python313Packages.unidic`
+- `python313Packages.unstructured-api-tools`
+- `python313Packages.unstructured`
+- `python313Packages.vector`
+- `python313Packages.vega`
+- `python313Packages.vegafusion`
+- `python313Packages.vmas`
+- `python313Packages.wandb`
+- `python313Packages.wasabi`
+- `python313Packages.waymax`
+- `python313Packages.weasel`
+- `python314Packages.ale-py`
+- `python314Packages.aligator`
+- `python314Packages.ansible-kernel`
+- `python314Packages.argos-translate-files`
+- `python314Packages.argostranslate`
+- `python314Packages.array-record`
+- `python314Packages.ax-platform`
+- `python314Packages.bambi`
+- `python314Packages.batchspawner`
+- `python314Packages.bayesian-optimization`
+- `python314Packages.botorch`
+- `python314Packages.bqplot`
+- `python314Packages.bqscales`
+- `python314Packages.brax`
+- `python314Packages.cleanlab`
+- `python314Packages.cltk`
+- `python314Packages.clu`
+- `python314Packages.coffea`
+- `python314Packages.cometx`
+- `python314Packages.crewai`
+- `python314Packages.crocoddyl`
+- `python314Packages.deepface`
+- `python314Packages.defeatbeta-api`
+- `python314Packages.distrax`
+- `python314Packages.dm-sonnet`
+- `python314Packages.dmt-core`
+- `python314Packages.dockerspawner`
+- `python314Packages.edward`
+- `python314Packages.etils`
+- `python314Packages.euporie`
+- `python314Packages.evosax`
+- `python314Packages.experiment-utilities`
+- `python314Packages.extra-streamlit-components`
+- `python314Packages.fastai`
+- `python314Packages.fastjet`
+- `python314Packages.fireworks-ai`
+- `python314Packages.flax`
+- `python314Packages.flowjax`
+- `python314Packages.folium`
+- `python314Packages.grain`
+- `python314Packages.guidance-stitch`
+- `python314Packages.guidance`
+- `python314Packages.gymnasium`
+- `python314Packages.ipycanvas`
+- `python314Packages.ipydatagrid`
+- `python314Packages.ipylab`
+- `python314Packages.ipympl`
+- `python314Packages.ipytablewidgets`
+- `python314Packages.jupysql-plugin`
+- `python314Packages.jupysql`
+- `python314Packages.jupyter-book`
+- `python314Packages.jupyter-collaboration` = `python314Packages.jupyter-server-ydoc.tests`
+- `python314Packages.jupyter-contrib-core`
+- `python314Packages.jupyter-lsp`
+- `python314Packages.jupyter-nbextensions-configurator`
+- `python314Packages.jupyter-server-fileid`
+- `python314Packages.jupyter-server-mathjax`
+- `python314Packages.jupyter-server-ydoc`
+- `python314Packages.jupyter-server`
+- `python314Packages.jupyter-sphinx`
+- `python314Packages.jupyter-themes`
+- `python314Packages.jupyter`
+- `python314Packages.jupyterhub-ldapauthenticator`
+- `python314Packages.jupyterhub-systemdspawner`
+- `python314Packages.jupyterhub-tmpauthenticator`
+- `python314Packages.jupyterhub`
+- `python314Packages.jupyterlab-execute-time`
+- `python314Packages.jupyterlab-git-core`
+- `python314Packages.jupyterlab-git`
+- `python314Packages.jupyterlab-lsp`
+- `python314Packages.jupyterlab-server`
+- `python314Packages.jupyterlab-vim`
+- `python314Packages.jupyterlab`
+- `python314Packages.jupyterlite-sphinx`
+- `python314Packages.jupytext`
+- `python314Packages.k-diffusion`
+- `python314Packages.kaggle`
+- `python314Packages.keras`
+- `python314Packages.kokoro`
+- `python314Packages.labelbox`
+- `python314Packages.langchain-fireworks`
+- `python314Packages.layoutparser`
+- `python314Packages.lerobot`
+- `python314Packages.libretranslate`
+- `python314Packages.livelossplot`
+- `python314Packages.memestra`
+- `python314Packages.mim-solvers`
+- `python314Packages.minari`
+- `python314Packages.mkdocs-jupyter`
+- `python314Packages.mlcroissant`
+- `python314Packages.mlflow`
+- `python314Packages.mmcv`
+- `python314Packages.mmengine`
+- `python314Packages.mpltoolbox`
+- `python314Packages.msticpy`
+- `python314Packages.mtcnn`
+- `python314Packages.mujoco-mjx`
+- `python314Packages.mujoco-warp`
+- `python314Packages.nbclassic`
+- `python314Packages.nbconflux`
+- `python314Packages.nbconvert`
+- `python314Packages.nbdime`
+- `python314Packages.nbexec`
+- `python314Packages.nbsmoke`
+- `python314Packages.nbsphinx`
+- `python314Packages.nikola`
+- `python314Packages.nix-kernel`
+- `python314Packages.notebook-shim`
+- `python314Packages.notebook`
+- `python314Packages.notedown`
+- `python314Packages.numpyro`
+- `python314Packages.nutpie`
+- `python314Packages.oauthenticator`
+- `python314Packages.optuna-dashboard`
+- `python314Packages.orbax-checkpoint`
+- `python314Packages.orbax-export`
+- `python314Packages.oryx`
+- `python314Packages.osmnx`
+- `python314Packages.otter-grader`
+- `python314Packages.pdfplumber`
+- `python314Packages.pettingzoo`
+- `python314Packages.pipdeptree`
+- `python314Packages.plopp`
+- `python314Packages.pweave`
+- `python314Packages.pydeck`
+- `python314Packages.pyls-memestra`
+- `python314Packages.pymoo`
+- `python314Packages.pysbd`
+- `python314Packages.pytest-notebook`
+- `python314Packages.python-sbom`
+- `python314Packages.pythreejs`
+- `python314Packages.qgrid`
+- `python314Packages.retina-face`
+- `python314Packages.rlax`
+- `python314Packages.sagemaker-mlflow`
+- `python314Packages.scikit-rf`
+- `python314Packages.scippneutron`
+- `python314Packages.shimmy`
+- `python314Packages.skops`
+- `python314Packages.skrl`
+- `python314Packages.spacy-curated-transformers`
+- `python314Packages.spacy-loggers`
+- `python314Packages.spacy-lookups-data`
+- `python314Packages.spacy-transformers`
+- `python314Packages.spacy`
+- `python314Packages.sphinx-gallery`
+- `python314Packages.spyder`
+- `python314Packages.st-pages`
+- `python314Packages.stable-baselines3`
+- `python314Packages.streamlit-avatar`
+- `python314Packages.streamlit-card`
+- `python314Packages.streamlit-echarts`
+- `python314Packages.streamlit-folium`
+- `python314Packages.streamlit-kpi-card`
+- `python314Packages.streamlit-notify`
+- `python314Packages.streamlit`
+- `python314Packages.syne-tune`
+- `python314Packages.tensorflow-datasets`
+- `python314Packages.tensorflow-probability`
+- `python314Packages.textacy`
+- `python314Packages.textnets`
+- `python314Packages.thinc`
+- `python314Packages.tianshou`
+- `python314Packages.torchtitan`
+- `python314Packages.translatehtml`
+- `python314Packages.turbohtml`
+- `python314Packages.unidic`
+- `python314Packages.unstructured-api-tools`
+- `python314Packages.unstructured`
+- `python314Packages.vector`
+- `python314Packages.vega`
+- `python314Packages.vegafusion`
+- `python314Packages.vmas`
+- `python314Packages.wandb`
+- `python314Packages.wasabi`
+- `python314Packages.waymax`
+- `python314Packages.weasel`
+- `quarto.tests.quarto-check`
+- `quarto`
+- `rstudio-server`
+- `rstudio.tests.rstudio-server` = `rstudio-server.tests.rstudio-server`
+- `rstudioServerWrapper`
+- `rstudioWrapper`
+- `rstudio`
+- `smbcrawler`
+- `sphinx-gallery`
+- `spyder`
+- `streamlit`
+- `tocpdf`
+- `tts`
