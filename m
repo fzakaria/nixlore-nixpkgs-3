@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sable-next-unwrapped: 26.12.2 -> 26.12.3
-Date: Wed, 23 Dec 2026 20:28:04 +0000
-Message-ID: <606587.merged.1798057684@nixpkgs.nixlore.dev>
-In-Reply-To: <606587@nixpkgs.nixlore.dev>
-References: <606587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] ffmpeg: mitigation for CVE-2026-125209
+Date: Wed, 23 Dec 2026 20:28:28 +0000
+Message-ID: <606607.merged.1798057708@nixpkgs.nixlore.dev>
+In-Reply-To: <606607@nixpkgs.nixlore.dev>
+References: <606607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606587
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606607
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 652b898ee6f3ba8b801181bee19ac369a5bd7799.
+Merged into release-26.11 as 834c3ac7ad612627e6e900c8de9d1d89bbc25bcb.
