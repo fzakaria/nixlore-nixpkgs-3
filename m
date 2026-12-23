@@ -1,15 +1,24 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_tinyconfig: fix kernel builder no modules build path
-Date: Wed, 23 Dec 2026 17:25:19 +0000
-Message-ID: <606403.c8002071549@nixpkgs.nixlore.dev>
-In-Reply-To: <606403@nixpkgs.nixlore.dev>
-References: <606403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clion,rider: 2026.2.* -> 2026.3.2
+Date: Wed, 23 Dec 2026 17:25:26 +0000
+Message-ID: <605129.c8002075454@nixpkgs.nixlore.dev>
+In-Reply-To: <605129@nixpkgs.nixlore.dev>
+References: <605129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606403#issuecomment-8002071549
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605129#issuecomment-8002075454
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@beviu ahhh, that makes sense. So my change is totally ill-informed. Thank you all for the prompt responses. I'll drop my "fix" but keep the tinyconfig package, as I think this is a neat way of detecting regression over the no-module kernel build.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-605129-to-release-26.05 origin/release-26.05
+cd .worktree/backport-605129-to-release-26.05
+git switch --create backport-605129-to-release-26.05
+git cherry-pick -x c2636c9ad29d4d8a61dff66f9a573fc1768e5b93 f264e1f9cb594b16d4c6a209c3e400891ad1dabf e127004c8072a531651023ca92f719e767de23e9
+```
