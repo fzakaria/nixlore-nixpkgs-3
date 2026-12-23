@@ -1,17 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dawarich before 1.26.0 Insecure Deserialization via Oj Object Mode in Data Import
-Date: Wed, 23 Dec 2026 15:18:30 +0000
-Message-ID: <606489.c7997932713@nixpkgs.nixlore.dev>
-In-Reply-To: <606489@nixpkgs.nixlore.dev>
-References: <606489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] lasuite-docs-{,-frontend,collaboration-server,yhub-server}: 6.1.0 -> 6.1.1
+Date: Wed, 23 Dec 2026 15:19:37 +0000
+Message-ID: <598408.merged.1798039177@nixpkgs.nixlore.dev>
+In-Reply-To: <598408@nixpkgs.nixlore.dev>
+References: <598408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606489#issuecomment-7997932713
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598408
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I swear, nothing in the 1.26.0 release notes suggests there was a security fix.
-
-Thankfully this seems like an easy backport for 26.11. I probably don't care about 26.05 by now and I'll just mark it as vulnerable.
+Merged into release-26.11 as dad6a5d763ba0827f103369ade8487489a5c6d5d.
