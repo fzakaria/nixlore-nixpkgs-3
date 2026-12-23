@@ -1,79 +1,482 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 159.0.4402.55 -> 159.0.4402.72
-Date: Wed, 23 Dec 2026 23:19:20 +0000
-Message-ID: <606693.patch.80350d47a40c@nixpkgs.nixlore.dev>
-In-Reply-To: <606693@nixpkgs.nixlore.dev>
-References: <606693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.testcontainers: 4.15.0 -> 4.16.0
+Date: Wed, 23 Dec 2026 23:21:06 +0000
+Message-ID: <606631.c8012766168@nixpkgs.nixlore.dev>
+In-Reply-To: <606631@nixpkgs.nixlore.dev>
+References: <606631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606693/commits/80350d47a40c1dbee2b39c470ed8246106f8f1da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606631#issuecomment-8012766168
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 10 +++++-----
- pkgs/by-name/ms/msedgedriver/package.nix   |  8 ++++----
- 2 files changed, 9 insertions(+), 9 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index d47e7adbd209..14d345c21515 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -186,11 +186,11 @@ let
- 
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta;
--    version = "159.0.4402.55";
-+    version = "159.0.4402.72";
- 
-     src = fetchurl {
-       url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-h5XOYLgSW12cjYqaLodVP5/ukj3oIx/y6sui9CPyFLs=";
-+      hash = "sha256-HLb/Q9a7nLOINTobyQWgTHWLyyKoKq5ufxzvXtjhWeo=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -296,12 +296,12 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta;
--    version = "159.0.4402.55";
--    uuid = "fbca0922-9e63-4dc1-8060-76d4e588a8ff";
-+    version = "159.0.4402.72";
-+    uuid = "4a9e0f88-49ce-4355-8c11-c6c0d56cc807";
- 
-     src = fetchurl {
-       url = "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/${finalAttrs.uuid}/MicrosoftEdge-${finalAttrs.version}.dmg";
--      hash = "sha256-1O8bO0K5/Col6YaLMoh7Ccf8PAnW8lt3HOfqEvNCtDo=";
-+      hash = "sha256-k9CuhYb0b1CkOUAwOk0/WjNagkjjVcTXcaMLFskvFJw=";
-     };
- 
-     dontPatch = true;
-diff --git a/pkgs/by-name/ms/msedgedriver/package.nix b/pkgs/by-name/ms/msedgedriver/package.nix
-index b37ef8e9dfaa..cd99c4ac6e48 100644
---- a/pkgs/by-name/ms/msedgedriver/package.nix
-+++ b/pkgs/by-name/ms/msedgedriver/package.nix
-@@ -12,7 +12,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "msedgedriver";
--  version = "159.0.4402.55";
-+  version = "159.0.4402.72";
- 
-   src =
-     let
-@@ -28,9 +28,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       url = "https://msedgedriver.microsoft.com/${finalAttrs.version}/edgedriver_${driverArch}.zip";
-       hash =
-         {
--          mac64_m1 = "sha256-iNeNxWsq5XuJzQJ5zQUcbMpH/d7KKTVXChanu5oSZEQ=";
--          mac64 = "sha256-B0ol3RCXpcidq7fbgiWQGW0SzI/0I+4J5zzL7Lo+DlM=";
--          linux64 = "sha256-8rd/cOBjDCJZEx7iLWMN3mWwhyfYCb8fF9gk80cpheA=";
-+          mac64_m1 = "sha256-VAlA/z95d5GoIfU5YBtmDLNmRn61/kQy9kJmBE4wiIg=";
-+          mac64 = "sha256-FK6XdLA7n5Zs8qbulMEUbvbv7ri4yHjVTuexKIveRkk=";
-+          linux64 = "sha256-NeikOPm9G35CkHDY3Y3J+tPNzvr6nJkOrPI96EHevrg=";
-         }
-         .${driverArch};
-       stripRoot = false;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606631`
+Commit: `885bec22a473bcddfe8267cf1fcdc3532b6b92df`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package marked as broken and skipped:
+
+- pinchflat
+
+  ❌ 2 packages failed to build:
+
+- crewai
+- music-assistant
+
+  ✅ 423 packages built:
+
+- agentic-radar
+- bandcampsync
+- agentsploit
+- bambuddy
+- beanprice
+- atopile
+- adscan
+- cai
+- auto-editor
+- ani-cli
+- aider-chat-with-bedrock
+- catt
+- cine
+- castero
+- cliamp
+- cartography
+- bilibili-tui
+- cplay-ng
+- curseradio
+- aider-chat-with-help
+- aider-chat-full
+- dispatcharr
+- bluebubbles
+- aider-chat
+- fava-investor
+- ff2mpv-go
+- clapper-enhancers
+- dmlive
+- delfin
+- garmindb
+- cgt-calc
+- aider-chat-with-playwright
+- garmin-grafana
+- aurral
+- gallery-dl
+- aider-chat-with-browser
+- gtk-pipe-viewer
+- flexget
+- gnome-frog
+- ff2mpv
+- gonic
+- celluloid
+- gpodder
+- driftmusic
+- glitchtip
+- docling-serve
+- gophertube
+- invidtui
+- hydrus
+- home-assistant-custom-components.garmin_connect
+- headlines
+- jellyfin-tui
+- hypnotix
+- jftui
+- clapper
+- kage
+- jellytui
+- kdePackages.audiotube
+- kdePackages.plasmatube
+- ha-mcp
+- headroom
+- kikoplay
+- haruna
+- irori-unwrapped
+- kodi-cli
+- klipperscreen
+- humanbound
+- komikku
+- lean-lsp-mcp
+- linux-wallpaperengine
+- home-assistant-custom-components.waste_collection_schedule
+- kodiPackages.sendtokodi
+- home-assistant-custom-components.ha_mcp_tools
+- langgraph-cli
+- losange
+- kdePackages.kalarm
+- litestar
+- jellyfin-mpv-shim
+- hindsight-api-slim
+- irori
+- kopuz
+- mcp-clickhouse
+- mcp-server-git
+- mcp-server-time
+- markitdown-mcp
+- lasuite-meet
+- liquidsoap
+- maigret
+- lollypop
+- minimax-coding-plan-mcp
+- mcp-reva
+- memento
+- media-downloader
+- monophony
+- mcp-nixos
+- minimax-mcp
+- minitube
+- home-assistant-custom-components.flightradar24
+- litellm
+- mcp-proxy
+- mpv-handler
+- mpv
+- mpvpaper
+- lasuite-drive
+- mcp-server-fetch
+- mpc-qt
+- moodle-dl
+- mealie
+- mkchromecast
+- mpvScripts.mpv-playlistmanager
+- mopidy-youtube (mopidyPackages.mopidy-youtube)
+- mistral-vibe
+- lasuite-docs
+- mlflow-server
+- mov-cli
+- netbox (netbox_4_7)
+- netboxPlugins.netbox-cable-labels
+- netboxPlugins.netbox-inventory
+- netboxPlugins.netbox-lifecycle
+- netboxPlugins.netbox-lists
+- netboxPlugins.netbox-bgp
+- netboxPlugins.netbox-notices
+- netboxPlugins.netbox-attachments
+- netboxPlugins.netbox-plugin-prometheus-sd
+- netboxPlugins.netbox-qrcode
+- netboxPlugins.netbox-peering-manager
+- netboxPlugins.netbox-rir-manager
+- netboxPlugins.netbox-routing
+- netboxPlugins.netbox-secrets
+- netboxPlugins.netbox-diode
+- netboxPlugins.netbox-sqids
+- netboxPlugins.netbox-topology-views
+- netboxPlugins.netbox-wdm
+- netboxPlugins.netbox-napalm-plugin
+- netboxPlugins.netbox-interface-synchronization
+- netboxPlugins.netbox-data-flows
+- netboxPlugins.netbox-reorder-rack
+- netboxPlugins.netbox-contract
+- netboxPlugins.netbox-custom-objects
+- parrot
+- netboxPlugins.netbox-facts
+- parabolic
+- netboxPlugins.netbox-security
+- nogon
+- netboxPlugins.netbox-documents
+- netboxPlugins.netbox-floorplan-plugin
+- pinchflat-ngx
+- netboxPlugins.netbox-config-backup
+- pipeline
+- photoqt
+- plex-mpv-shim
+- pqc-scanner
+- netboxPlugins.netbox-fms
+- owocr
+- pentestgpt
+- persepolis
+- pipe-viewer
+- pdf-mcp
+- previewqt
+- newelle
+- obliteratus
+- plamo-translate
+- oterm
+- play-with-mpv
+- python313Packages.apache-beam
+- powerview
+- python313Packages.claude-agent-sdk
+- open-webui
+- python313Packages.dashscope
+- python313Packages.bacpypes3
+- python313Packages.aiohomeconnect
+- python313Packages.dspy
+- python313Packages.clu
+- python313Packages.curl-cffi
+- python313Packages.flightradarapi
+- python313Packages.ha-garmin
+- python313Packages.docling-mcp
+- python313Packages.beets-ytimport
+- python313Packages.httpx-sse
+- python313Packages.ha-mcp
+- python313Packages.garminconnect
+- python313Packages.fava-investor
+- python313Packages.langchain
+- python313Packages.dm-sonnet
+- python313Packages.datastar-py
+- python313Packages.bgutil-ytdlp-pot-provider
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-classic
+- python313Packages.langchain-mistralai
+- python313Packages.cross-web
+- python313Packages.langchain-community
+- python313Packages.databricks-sdk
+- python313Packages.langchain-xai
+- python313Packages.langgraph
+- python313Packages.jupysql-plugin
+- python313Packages.langchain-mongodb
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-sdk
+- python313Packages.langgraph-store-mongodb
+- python313Packages.litestar
+- python313Packages.langchain-aws
+- python313Packages.a2a-sdk
+- python313Packages.langchain-deepseek
+- python313Packages.llm-mcp-client
+- python313Packages.mcp
+- python313Packages.mcp_1
+- python313Packages.langchain-openai
+- python313Packages.jupysql
+- python313Packages.docling-serve
+- python313Packages.httpx-curl-cffi
+- python313Packages.daft
+- python313Packages.llm-sandbox
+- python313Packages.mlflow-tracing
+- python313Packages.mlflow-skinny
+- python313Packages.mistralai
+- python313Packages.llm-mistral
+- python313Packages.mcpadapt
+- python313Packages.mlcroissant
+- python313Packages.mlflow
+- python313Packages.nemo-relay
+- python313Packages.langchain-sail
+- python313Packages.mmengine
+- python313Packages.pqc-audit
+- python313Packages.ploomber-core
+- python313Packages.pyicloud
+- python313Packages.python-mpv-jsonipc
+- python313Packages.pywaze
+- python313Packages.mpv
+- python313Packages.mmcv
+- python313Packages.posthog
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-cli
+- python313Packages.shopify-spy
+- python313Packages.soundcloud-v2
+- python313Packages.openai-agents
+- python313Packages.spotapi
+- python313Packages.sse-starlette
+- python313Packages.spotipyfree
+- python313Packages.starlette-admin
+- python313Packages.openinference-instrumentation-claude-agent-sdk
+- python313Packages.tensorflow-datasets
+- python313Packages.testcontainers
+- python313Packages.crewai
+- python313Packages.trino
+- python313Packages.reptor
+- python313Packages.mistralai-vibe-harness
+- python313Packages.outlines
+- python313Packages.pywiim
+- python313Packages.tubeup
+- python313Packages.yfinance
+- python313Packages.yt-dlp
+- python313Packages.strawberry-graphql
+- python314Packages.a2a-sdk
+- python313Packages.sagemaker-mlflow
+- python313Packages.reflex
+- python313Packages.qiskit-finance
+- python314Packages.bacpypes3
+- python314Packages.atopile
+- python314Packages.bgutil-ytdlp-pot-provider
+- python314Packages.claude-agent-sdk
+- python314Packages.aiohomeconnect
+- python313Packages.yt-dlp-light
+- python313Packages.yark
+- python314Packages.curl-cffi
+- python314Packages.cross-web
+- python314Packages.dashscope
+- python313Packages.llm-grok
+- python314Packages.datastar-py
+- python314Packages.django-health-check
+- python314Packages.apache-beam
+- python313Packages.weaviate-client
+- python313Packages.strawberry-graphql-django
+- python314Packages.databricks-sdk
+- python314Packages.fava-investor
+- python314Packages.flightradarapi
+- python314Packages.garminconnect
+- python314Packages.ha-garmin
+- python313Packages.withings-sync
+- python314Packages.httpx-curl-cffi
+- python314Packages.httpx-sse
+- python314Packages.ha-mcp
+- python314Packages.daft
+- python313Packages.pylitterbot
+- python314Packages.langchain
+- python314Packages.docling-mcp
+- python314Packages.dspy
+- python314Packages.langchain-classic
+- python314Packages.langchain-community
+- python314Packages.langchain-deepseek
+- python314Packages.langchain-mistralai
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-openai
+- python314Packages.langchain-sail
+- python314Packages.langchain-xai
+- python314Packages.langgraph
+- python314Packages.jupysql-plugin
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-prebuilt
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-sdk
+- python314Packages.langgraph-store-mongodb
+- python314Packages.litestar
+- python314Packages.crewai
+- python313Packages.vllm
+- python313Packages.torchrl
+- python314Packages.llm-sandbox
+- python314Packages.mcp
+- python314Packages.mcp_1
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-aws
+- python314Packages.mistralai
+- python314Packages.mistralai-vibe-harness
+- python314Packages.mlflow
+- python314Packages.mlflow-skinny
+- python314Packages.mlflow-tracing
+- python314Packages.mlcroissant
+- python314Packages.beets-ytimport
+- python314Packages.mpv
+- python313Packages.kserve
+- python314Packages.openai-agents
+- python314Packages.docling-serve
+- python314Packages.llm-mcp-client
+- python314Packages.jupysql
+- python314Packages.posthog
+- python314Packages.ploomber-core
+- python314Packages.outlines
+- python314Packages.kserve
+- python314Packages.python-mpv-jsonipc
+- python314Packages.pywaze
+- python314Packages.pywiim
+- python314Packages.mcpadapt
+- python314Packages.langgraph-cli
+- python314Packages.reptor
+- python314Packages.qiskit-finance
+- python314Packages.shopify-spy
+- python314Packages.soundcloud-v2
+- python314Packages.spotapi
+- python314Packages.spotipyfree
+- python314Packages.sse-starlette
+- python314Packages.pyicloud
+- python314Packages.pqc-audit
+- python314Packages.llm-grok
+- python314Packages.strawberry-graphql
+- python314Packages.testcontainers
+- python314Packages.strawberry-graphql-django
+- python314Packages.trino
+- python314Packages.tubeup
+- python314Packages.sagemaker-mlflow
+- python314Packages.llm-mistral
+- python314Packages.withings-sync
+- python314Packages.yark
+- python314Packages.yfinance
+- python314Packages.yt-dlp
+- python314Packages.yt-dlp-light
+- python314Packages.weaviate-client
+- pytr
+- python314Packages.dm-sonnet
+- python314Packages.tensorflow-datasets
+- radiance-vj
+- radioboat
+- python314Packages.vllm
+- qimgv
+- reptor
+- scdl
+- python314Packages.torchrl
+- python314Packages.nemo-relay
+- python314Packages.pylitterbot
+- radio-cli
+- shira
+- shopify-spy
+- python314Packages.mmengine
+- python314Packages.mmcv
+- spotdl
+- seagoat
+- qtgreet
+- svp
+- python314Packages.starlette-admin
+- tartube
+- szurubooru.server
+- somafm-cli
+- stremio-linux-shell
+- python314Packages.reflex
+- switchfin
+- searxng
+- python314Packages.openinference-instrumentation-claude-agent-sdk
+- sharedown
+- tests.home-assistant-components.media_extractor
+- python314Packages.clu
+- tftui
+- tinymediamanager
+- tuba
+- varia
+- rembg
+- tests.home-assistant-components.litterrobot
+- tplay
+- semgrep
+- route-detect
+- tests.home-assistant-components.waze_travel_time
+- wtwitch
+- yoinks
+- youtube-tui
+- yt-dlp
+- yt-dlp-light
+- video-downloader
+- ytdl-sub
+- vidcutter
+- ytfzf
+- ytmdl
+- ytui-music
+- vrcvideocacher
+- tests.home-assistant-components.mcp
+- yewtube
+- ytcc
+- vllm
+- tests.home-assistant-components.mcp_server
+- simple-live-app
+- tests.home-assistant-components.icloud
+- user-scanner
+- tests.home-assistant-components.home_connect
+- vimPlugins.vectorcode-nvim
+- ytdownloader
+- vectorcode
+
+---
+
+crewai
+<pre>lib/crewai/tests/test_project.py::test_agent_llm_given_as_a_mapping_in_yaml
+  /build/source/lib/crewai/tests/test_project.py:261: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
+    assert isinstance(researcher.function_calling_llm, BaseLLM)
+
+lib/crewai/tests/test_project.py::test_agent_llm_given_as_a_mapping_in_yaml
+  /build/source/lib/crewai/tests/test_project.py:262: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
+    assert researcher.function_calling_llm.temperature == 0.1
+
+../../../../nix/store/cm4248xb5la4y4vmz5bb808g3plgnjdv-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/cacheprovider.py:469
+  /nix/store/cm4248xb5la4y4vmz5bb808g3plgnjdv-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /build/source/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: &#x27;/build/source/pytest-cache-files-_v0qxa16&#x27;
+    config.cache.set(&quot;cache/nodeids&quot;, sorted(self.cached_nodeids))
+
+../../../../nix/store/cm4248xb5la4y4vmz5bb808g3plgnjdv-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/cacheprovider.py:423
+  /nix/store/cm4248xb5la4y4vmz5bb808g3plgnjdv-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /build/source/.pytest_cache/v/cache/lastfailed: [Errno 13] Permission denied: &#x27;/build/source/pytest-cache-files-8bxkj5id&#x27;
+    config.cache.set(&quot;cache/lastfailed&quot;, self.lastfailed)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_checkpoint.py::TestRestoreSafety::test_restore_reads_through_an_explicit_provider - assert 2 == 3
+=== 1 failed, 4909 passed, 66 skipped, 1 xfailed, 172075 warnings in 57.92s ====</pre>
