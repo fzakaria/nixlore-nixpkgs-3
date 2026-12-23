@@ -1,32 +1,27 @@
 From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fastrpc: init at 1.0.10
-Date: Wed, 23 Dec 2026 11:30:31 +0000
-Message-ID: <595228.rc5031828832@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 11:32:03 +0000
+Message-ID: <595228.rc5031845105@nixpkgs.nixlore.dev>
 In-Reply-To: <595228.patch.9464774f614a@nixpkgs.nixlore.dev>
 References: <595228@nixpkgs.nixlore.dev> <595228.patch.9464774f614a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595228#discussion_r5031828832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595228#discussion_r5031845105
 X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/fastrpc.md b/nixos/modules/services/hardware/fastrpc.md
-> @@ -0,0 +1,31 @@
-> +# Qualcomm FastRPC {#module-services-fastrpc}
-> +
-> +```nix
-> +{ pkgs, ... }:
-> +{
-> +  services.fastrpc = {
-> +    enable = true;
-> +    boardPackage = pkgs.callPackage ./board-dsp.nix { };
+> diff --git a/nixos/modules/services/hardware/fastrpc.nix b/nixos/modules/services/hardware/fastrpc.nix
+> @@ -0,0 +1,244 @@
+> [...]
+> +    extraDspPackages = lib.mkOption {
+> +      type = lib.types.addCheck (lib.types.attrsOf (lib.types.listOf lib.types.package)) (
+> +        packages: lib.all (domain: builtins.match "[a-z][a-z0-9]*" domain != null) (lib.attrNames packages)
+> +      );
+> +      default = { };
+> +      apply = lib.mapAttrs (_: lib.unique);
+> +      example = lib.literalExpression ''
+> +        { cdsp = [ (pkgs.callPackage ./video-dsp.nix { }) ]; }
 
-```nix
-pkgs.callPackage ./board-dsp.nix { };
-```
-
-This is non-intuitive documentation, we need to think about convenient way of passing DSP blobs, i'd suggest something like passing a list of blobs (but this can be also challenging because we still cannot merge retail firmware from windows partitionsexcept for nixos-hardware repo probably)
-
-At least this strange`./board-dsp.nix` should be replaced with something more explicit, maybe direct `pkgs.runCommand` which shows blob extraction from retail socPackage
+same here about socPackage, probably this will require posting a question on nixos discourse
