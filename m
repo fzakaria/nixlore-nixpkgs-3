@@ -1,15 +1,15 @@
-From: "yunhao94" <yunhao94@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lilypond{,-unstable}: fails to find essential fonts
-Date: Wed, 23 Dec 2026 02:37:55 +0000
-Message-ID: <475517.c7976668335@nixpkgs.nixlore.dev>
-In-Reply-To: <475517@nixpkgs.nixlore.dev>
-References: <475517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] empty-pdf: add license
+Date: Wed, 23 Dec 2026 02:41:19 +0000
+Message-ID: <606214.merged.1797993679@nixpkgs.nixlore.dev>
+In-Reply-To: <606214@nixpkgs.nixlore.dev>
+References: <606214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475517#issuecomment-7976668335
-X-GitHub-Login: yunhao94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606214
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed that the fix works, though it's currently limited to the `lilypond-with-fonts` package. Moving this fix into `lilypond` would also resolve `lilypond-with-fonts` automatically with no changes required there.
+Merged into master as 0798e66f7030cd3f9cb76ca5314db680bfa634bb.
