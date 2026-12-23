@@ -1,32 +1,55 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pesign: add kamadorueda to maintainers
-Date: Fri, 18 Dec 2026 03:58:46 +0000
-Message-ID: <604053.patch.b8f7542ca2a8@nixpkgs.nixlore.dev>
-In-Reply-To: <604053@nixpkgs.nixlore.dev>
-References: <604053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] docfd: 12.3.2 -> 13.3.0
+Date: Wed, 23 Dec 2026 19:13:49 +0000
+Message-ID: <606583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604053/commits/b8f7542ca2a8b4cd9bdb9a59a073f12cec4b21e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606583
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223191349.MBAWFNbz3aLYnLKlPxuec3KdAP_yuW_7rErUIJzQgtg@z>
+
+Changelog: https://github.com/darrenldl/docfd/blob/13.3.0/CHANGELOG.md
 
 Assisted-by: Claude Code
----
- pkgs/by-name/pe/pesign/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pe/pesign/package.nix b/pkgs/by-name/pe/pesign/package.nix
-index c89ff4043a78..721d82cdc5e8 100644
---- a/pkgs/by-name/pe/pesign/package.nix
-+++ b/pkgs/by-name/pe/pesign/package.nix
-@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Signing tools for PE-COFF binaries. Compliant with the PE and Authenticode specifications";
-     homepage = "https://github.com/rhboot/pesign";
-     license = lib.licenses.gpl2Only;
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.kamadorueda ];
-     # efivar is currently Linux-only.
-     platforms = lib.platforms.linux;
-   };
+## Things done
+
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606583
+base-commit: d0df0a64241c8f0cc974ea48ba425b18593839aa
