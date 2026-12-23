@@ -1,15 +1,17 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidromePlugins.oidc-plugin: init at 0.0.2
-Date: Wed, 23 Dec 2026 03:47:39 +0000
-Message-ID: <604810.c7978366332@nixpkgs.nixlore.dev>
-In-Reply-To: <604810@nixpkgs.nixlore.dev>
-References: <604810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] empty-pdf: add license
+Date: Wed, 23 Dec 2026 03:48:21 +0000
+Message-ID: <606261.r6472874763@nixpkgs.nixlore.dev>
+In-Reply-To: <606261@nixpkgs.nixlore.dev>
+References: <606261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604810#issuecomment-7978366332
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606261#pullrequestreview-6472874763
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oops, I thought the navidrome version bump had been merged. Really excited to use this
+Approved.
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
