@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.beetle-psx: 0-unstable-2026-12-11 -> 0-unstable-2026-12-23
-Date: Wed, 23 Dec 2026 21:46:06 +0000
-Message-ID: <606657.patch.56f5c6123538@nixpkgs.nixlore.dev>
-In-Reply-To: <606657@nixpkgs.nixlore.dev>
-References: <606657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.term-image: 0.7.2 -> 0.7.3
+Date: Wed, 23 Dec 2026 21:46:24 +0000
+Message-ID: <605109.c8010057281@nixpkgs.nixlore.dev>
+In-Reply-To: <605109@nixpkgs.nixlore.dev>
+References: <605109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606657/commits/56f5c61235384f133e24b8bd06983cbf8d5f2d2c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605109#issuecomment-8010057281
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/beetle-psx.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-psx.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-psx.nix
-index 9d9ffe0ad9b9..637e74d00ee2 100644
---- a/pkgs/by-name/li/libretroPackages/cores/beetle-psx.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/beetle-psx.nix
-@@ -8,13 +8,13 @@
- }:
- mkLibretroCore {
-   core = "mednafen-psx" + lib.optionalString withHw "-hw";
--  version = "0-unstable-2026-12-11";
-+  version = "0-unstable-2026-12-23";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "beetle-psx-libretro";
--    rev = "fc934583efbb799a79ff90c952e8d9740fc1f1ac";
--    hash = "sha256-6siXUZ6W0LfBJHomFj2pdvU6pMR/YhPmYDJ/SamyA4A=";
-+    rev = "66c6c1ad246ff449590515eca3c64343f7febd01";
-+    hash = "sha256-fkunCTe/U39VWElYSpCif22hK2Au688XqUgTUIf9pWw=";
-   };
- 
-   extraBuildInputs = lib.optionals withHw [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605109`
+Commit: `5114683afc86a1093a539689ccbd06dbf407fdf5`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.term-image
+- toot
+- python313Packages.term-image
+- upsies
