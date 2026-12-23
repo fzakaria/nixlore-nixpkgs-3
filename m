@@ -1,111 +1,46 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] erlang: 28.5.0.10 -> 28.5.0.11, 29.2 -> 29.2.1
-Date: Wed, 23 Dec 2026 06:22:06 +0000
-Message-ID: <606278.c7982098262@nixpkgs.nixlore.dev>
-In-Reply-To: <606278@nixpkgs.nixlore.dev>
-References: <606278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whistle: 2.10.14 -> 2.10.16, adopt
+Date: Wed, 23 Dec 2026 06:22:24 +0000
+Message-ID: <606290.c7982105946@nixpkgs.nixlore.dev>
+In-Reply-To: <606290@nixpkgs.nixlore.dev>
+References: <606290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606278#issuecomment-7982098262
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606290#issuecomment-7982105946
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-Command: `nixpkgs-review pr 606278`
-Commit: `509255057d851529a0cbedee56b99865d6e325a0`
+Command: `nixpkgs-review pr 606290`
+Commit: [`f3b78c1345ee2e66fcca57684c8c58dadb17cd08`](https://github.com/NixOS/nixpkgs/commit/f3b78c1345ee2e66fcca57684c8c58dadb17cd08) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f3b78c1345ee2e66fcca57684c8c58dadb17cd08..pull/606290/head))
+Merge: [`81e0130ce1a592fb38324a61892f43e3df88e981`](https://github.com/NixOS/nixpkgs/commit/81e0130ce1a592fb38324a61892f43e3df88e981)
+
+Triggered by @VZstless (233668878)
+Logs: https://github.com/VZstless/nixpkgs-review-gha/actions/runs/51263907733/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  ⏩ 1 package marked as broken and skipped:
+- whistle
 
-- pinchflat
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  ✅ 81 packages built:
+- whistle
 
-- akkoma
-- beam28Packages.elixir (beam28Packages.elixir_1_18)
-- rebar (beam28Packages.rebar)
-- elvis-erlang (beam28Packages.elvis-erlang)
-- beam28Packages.rebar3-nix
-- beam28Packages.rebar3-proper
-- beam29Packages.elixir (beam29Packages.elixir_1_18)
-- beam29Packages.elixir_1_20
-- beam29Packages.elixir-ls
-- beam29Packages.erlang
-- beam29Packages.erlfmt
-- beam29Packages.elvis-erlang
-- beam28Packages.elixir_1_19
-- beam29Packages.hex
-- beam28Packages.lfe
-- beam29Packages.lfe
-- beam29Packages.rebar
-- beam29Packages.rebar3
-- beam29Packages.pc
-- beam29Packages.rebar3-nix
-- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
-- beam29Packages.rebar3-proper
-- beamMinimal28Packages.elixir-ls
-- beamMinimal28Packages.elixir_1_19
-- beamMinimal28Packages.elixir_1_20
-- beamMinimal28Packages.erlang
-- beamMinimal28Packages.erlfmt
-- beam29Packages.ex_doc
-- beam29Packages.expert
-- beamMinimal28Packages.elvis-erlang
-- beamMinimal28Packages.expert
-- beamMinimal28Packages.lfe
-- beam29Packages.livebook
-- beamMinimal28Packages.hex
-- beamMinimal28Packages.rebar
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal28Packages.pc
-- beamMinimal28Packages.rebar3
-- beamMinimal29Packages.elixir (beamMinimal29Packages.elixir_1_18)
-- beamMinimal29Packages.elixir-ls
-- beamMinimal29Packages.elixir_1_20
-- beamMinimal28Packages.rebar3-proper
-- beamMinimal29Packages.erlang
-- beamMinimal28Packages.rebar3-nix
-- beamMinimal29Packages.erlfmt
-- beamMinimal29Packages.hex
-- beamMinimal29Packages.expert
-- beamMinimal29Packages.lfe
-- beamMinimal29Packages.livebook
-- beamMinimal29Packages.rebar
-- beamMinimal29Packages.elvis-erlang
-- beamMinimal29Packages.rebar3
-- beamMinimal29Packages.pc
-- cl
-- beamMinimal29Packages.rebar3-nix
-- couchdb3
-- beamMinimal29Packages.rebar3-proper
-- beamMinimal28Packages.ex_doc
-- elixir-ls (beam28Packages.elixir-ls)
-- erlfmt (beam28Packages.erlfmt)
-- mix2nix
-- mercury
-- beam28Packages.erlang
-- paseo-relay
-- beamMinimal29Packages.ex_doc
-- notmuch-bower
-- rebar3 (beam28Packages.rebar3)
-- protoc-gen-elixir
-- yaws
-- wings
-- gleam
-- ejabberd
-- tsung
-- beam28Packages.livebook
-- beam28Packages.pc
-- beam28Packages.hex
-- beam28Packages.elixir_1_20
-- beam28Packages.ex_doc
-- beam28Packages.expert
-- infer
-- pinchflat-ngx
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- whistle
