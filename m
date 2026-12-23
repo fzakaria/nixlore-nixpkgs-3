@@ -1,42 +1,134 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Wulfsta" <wulfstawulfsta@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sabnzbd: fix GHSA-xjqv-pjjv-q6xg
-Date: Wed, 23 Dec 2026 19:57:28 +0000
-Message-ID: <606592.c8006780626@nixpkgs.nixlore.dev>
-In-Reply-To: <606592@nixpkgs.nixlore.dev>
-References: <606592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radiance: init at 2.13.0
+Date: Wed, 23 Dec 2026 08:29:52 +0000
+Message-ID: <606316.patch.d1fc79fb10d7@nixpkgs.nixlore.dev>
+In-Reply-To: <606316@nixpkgs.nixlore.dev>
+References: <606316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606592#issuecomment-8006780626
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606316/commits/d1fc79fb10d71a2e336797b35c5ffd342ae1c83c
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 606592 --tests`
-Commit: `b561df24835c0cb1838e39746fb88f870c4426b1`
+Message-ID: <20261223082952.4FsINag0c8b8piPtGiZVfYn6kS9zx3QyYG0ViGxIJ18@z>
 
 ---
-### `x86_64-linux`
+ pkgs/by-name/ra/radiance/package.nix | 95 ++++++++++++++++++++++++++++
+ pkgs/top-level/aliases.nix           |  1 -
+ 2 files changed, 95 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/ra/radiance/package.nix
 
-  ✅ 1 test built:
-
-- sabnzbd.tests.smoke-test
-
-  ✅ 1 package built:
-
-- sabnzbd
-
----
-### `aarch64-linux`
-
-  ✅ 1 test built:
-
-- sabnzbd.tests.smoke-test
-
-  ✅ 1 package built:
-
-- sabnzbd
+diff --git a/pkgs/by-name/ra/radiance/package.nix b/pkgs/by-name/ra/radiance/package.nix
+new file mode 100644
+index 000000000000..110dd1098e97
+--- /dev/null
++++ b/pkgs/by-name/ra/radiance/package.nix
+@@ -0,0 +1,95 @@
++{
++  lib,
++  cmake,
++  ctestCheckHook,
++  fetchFromCodeberg,
++  ninja,
++  pkg-config,
++  stdenv,
++  nix-update-script,
++
++  rocmPackages,
++  rocmGpuTargets ? rocmPackages.clr.localGpuTargets or rocmPackages.clr.gpuTargets,
++
++  ffmpeg,
++  openssl,
++}:
++let
++  # Remove unsupported targets - maybe this should be an explicit list instead?
++  supportedRocmGpuTargets = lib.subtractLists [ "gfx900" "gfx1010" ] rocmGpuTargets;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "radiance";
++  version = "2.13.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromCodeberg {
++    owner = "StillDeadcode";
++    repo = "radiance";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-+DkdqbSM3W1IE6OpLheOSNMEgH/OHmC/tN8PuxfT7ZQ=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    ffmpeg
++    openssl
++    rocmPackages.clr
++  ];
++
++  # inkling2.cpp fails without this
++  hardeningDisable = [ "format" ];
++
++  env = {
++    ROCM_PATH = "${rocmPackages.clr}/bin";
++  };
++
++  cmakeFlags = [
++    (lib.cmakeFeature "RAD_GPU_TARGETS" (builtins.concatStringsSep ";" supportedRocmGpuTargets))
++    (lib.cmakeFeature "CMAKE_HIP_COMPILER" "${rocmPackages.clr.hipClangPath}/clang++")
++  ];
++
++  doCheck = true;
++  dontUseNinjaCheck = true;
++
++  nativeCheckInputs = [
++    ctestCheckHook
++  ];
++
++  # Extracted from the upstream build script
++  # https://codeberg.org/StillDeadcode/radiance/src/tag/v2.13.0/build.sh#L56
++  ctestFlags = [
++    "-L"
++    "^fast$"
++    "--no-tests=error"
++  ];
++
++  disabledTests = [
++    # Hardware dependent tests?
++    "sched_test"
++    "gbnf_test_shard2"
++    "runtime_test"
++    "avx_check"
++  ];
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Radiance is a modular inference engine for AMD accelerators and x86 cpus";
++    homepage = "https://codeberg.org/StillDeadcode/radiance";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ wulfsta ];
++    mainProgram = "radiance";
++    platforms = lib.platforms.linux;
++    broken = supportedRocmGpuTargets == [ ];
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 8a448c55f878..1022e6e73bf8 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2488,7 +2488,6 @@ mapAliases {
+   r128gain = throw "'r128gain' has been removed. Use 'rsgain' instead."; # Added 2026-09-04
+   ra-multiplex = lib.warnOnInstantiate "'ra-multiplex' has been renamed to/replaced by 'lspmux'" lspmux; # Added 2025-10-27
+   rabbit = throw "'rabbit' has been renamed to/replaced by 'rabbit-ng'"; # Added 2026-02-18
+-  radiance = throw "'radiance' has been removed as it was broken for a long time"; # Added 2026-01-02
+   radicale3 = throw "'radicale3' has been renamed to/replaced by 'radicale'"; # Converted to throw 2025-10-27
+   ragnarwm = throw "'ragnarwm' has been removed as it was broken"; # Added 2026-04-21
+   railway-travel = throw "'railway-travel' has been renamed to/replaced by 'diebahn'"; # Converted to throw 2025-10-27
