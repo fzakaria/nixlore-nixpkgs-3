@@ -1,33 +1,37 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/testing: add Rewind VM as a test driver
-Date: Wed, 23 Dec 2026 11:09:04 +0000
-Message-ID: <606353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adwaita-fonts: install fonts directly without Meson or Ninja
+Date: Wed, 23 Dec 2026 11:21:29 +0000
+Message-ID: <606359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606353
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606359
+X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223110904.CXBgemvkcHZ98qx-wiOp2Z8Y0VsIbOjBlBQ98WCEX9Y@z>
+Message-ID: <20261223112129.QcO1XmJulfxJZWcXz_dVu8Gk4iKCF7t5aKgL3Wx9Ah0@z>
 
-Add [Rewind VM](https://rewindvm.dev/) as a test driver, offering testing using a deterministic run-time.
-This makes test results themselves reproducible, i.e. factoring out indeterminism from the CPU (limited to 1 core).
+Inspired by blogpost of @fzakaria: https://fzakaria.com/2026/12/21/minifying-nix-builds-with-partial-evaluation
+Assisted-by: OpenAI Codex (GPT-6)
 
-This helps [catch](https://fzakaria.com/2026/10/03/rewind-vm-a-flaky-build-you-only-catch-once) flaky builds, [debug](https://fzakaria.com/2026/11/05/rewinding-by-fast-forwarding) them, get the [profiling data](https://fzakaria.com/2026/11/12/worshipping-at-the-altar-of-brendan-gregg) to optimize performance, and incidentally can save on test run-time by [skipping waits](https://fzakaria.com/2026/12/11/qemu-is-wasting-your-time).
+Removed unnecessary `nativeBuildInputs`, and install directly.
 
-[Usage example](https://github.com/KiaraGrouwstra/nixpkgs/blob/rewindvm-test-foundation/nixos/tests/nixos-test-driver/rewind-miniflux.nix):
+I compared previous result with the new, and they are identical. Note the `HEAD^` in old.
 
-```nix
-{
-  rewindvms.machine = {
-    services.openssh.enable = true;
-  };
-}
+```
+old=$(nix build --no-link --print-out-paths \
+  "git+file://$PWD?rev=$(git rev-parse HEAD^)&shallow=1#adwaita-fonts")
+
+new=$(nix build --no-link --print-out-paths \
+  "git+file://$PWD?rev=$(git rev-parse HEAD)&shallow=1#adwaita-fonts")
+
+nix hash path "$old"
+nix hash path "$new"
+
+diff -r "$old" "$new" 
 ```
 
 ## Things done
-
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -37,9 +41,9 @@ This helps [catch](https://fzakaria.com/2026/10/03/rewind-vm-a-flaky-build-you-o
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -62,5 +66,5 @@ This helps [catch](https://fzakaria.com/2026/10/03/rewind-vm-a-flaky-build-you-o
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606353
-base-commit: 39363adb26e7655565b36fa7bd1664caeaf87613
+GitHub: https://github.com/NixOS/nixpkgs/pull/606359
+base-commit: 312c8f75ae877a556ab5106edf0dbfe87f694515
