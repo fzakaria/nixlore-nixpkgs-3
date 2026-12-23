@@ -1,122 +1,49 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "m0nhawk" <m0nhawk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-socks: 3.1.1 -> 3.2.2
-Date: Wed, 23 Dec 2026 02:36:38 +0000
-Message-ID: <605806.c7976637182@nixpkgs.nixlore.dev>
-In-Reply-To: <605806@nixpkgs.nixlore.dev>
-References: <605806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codex: 0.179.0 -> 0.180.0
+Date: Wed, 23 Dec 2026 02:36:46 +0000
+Message-ID: <606248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605806#issuecomment-7976637182
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606248
+X-GitHub-Login: m0nhawk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 605806 --skip-package python314Packages.daft`
-Commit: `5ec7cfa9506403eac88e6879d229f8e1b78e63a8`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ⏩ 5 packages marked as broken and skipped:
-
-- electrum-grs
-- electrum-ltc
-- matrix-commander
-- pantalaimon
-- pantalaimon-headless
-
-  ✅ 88 packages built:
-
-- calendar-cli
-- blockstream-electrs
-- electrum
-- clockenstein
-- errands
-- gtg
-- headroom
-- heisenbridge
-- lacus
-- maigret
-- matrix-zulip-bridge
-- flexget
-- open-web-calendar
-- aider-chat-with-help
-- pandera
-- aider-chat-full
-- open-webui
-- plann
-- alpaca
-- phonemizer
-- python313Packages.aiobtclientapi
-- python313Packages.aiohttp-socks
-- python313Packages.asyncwhois
-- python313Packages.aiobtclientrpc
-- python313Packages.aiogram
-- python313Packages.caldav
-- python313Packages.electrum-aionostr
-- python313Packages.csvw
-- python313Packages.httpx-socks
-- music-assistant
-- python313Packages.frictionless
-- python313Packages.langchain-huggingface
-- paperless-ngx
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.manifest-ml
-- python313Packages.matrix-nio
-- python313Packages.misaki
-- python313Packages.niquests
-- python313Packages.kokoro
-- python313Packages.phonemizer
-- python313Packages.playwrightcapture
-- python313Packages.python-socks
-- python313Packages.segments
-- python313Packages.pandera
-- python313Packages.sentence-transformers
-- python313Packages.urllib3-future
-- python313Packages.zulip
-- python313Packages.svgdigitizer
-- python314Packages.aiobtclientapi
-- python314Packages.aiobtclientrpc
-- python314Packages.aiohttp-socks
-- python314Packages.aiogram
-- python314Packages.asyncwhois
-- python313Packages.daft
-- python314Packages.electrum-aionostr
-- python314Packages.frictionless
-- python314Packages.httpx-socks
-- python314Packages.csvw
-- python314Packages.caldav
-- python313Packages.lacuscore
-- python314Packages.llama-index-embeddings-huggingface
-- python314Packages.llm-sentence-transformers
-- python314Packages.manifest-ml
-- python314Packages.matrix-nio
-- python314Packages.misaki
-- python314Packages.niquests
-- python314Packages.lacuscore
-- python314Packages.phonemizer
-- python314Packages.playwrightcapture
-- python314Packages.python-socks
-- python314Packages.segments
-- python314Packages.kokoro
-- python314Packages.sentence-transformers
-- python314Packages.urllib3-future
-- python314Packages.zulip
-- smoked-salmon
-- python314Packages.svgdigitizer
-- python314Packages.pandera
-- theharvester
-- python314Packages.langchain-huggingface
-- upsies
-- python313Packages.llm-sentence-transformers
-- visidata
-- tests.home-assistant-components.matrix
-- tests.home-assistant-components.caldav
-- zulip-term
-- vectorcode
-- vimPlugins.vectorcode-nvim
+GitHub: https://github.com/NixOS/nixpkgs/pull/606248
+base-commit: 1b7a100df68506dd546797f063fb865702de5539
