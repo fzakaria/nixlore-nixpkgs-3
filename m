@@ -1,33 +1,76 @@
-From: "Paul Joubert" <paul@trespaul.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] doc: use double asterisk for strong emphasis
-Date: Wed, 23 Dec 2026 14:21:00 +0000
-Message-ID: <606431.patch.0868131d7912@nixpkgs.nixlore.dev>
-In-Reply-To: <606431@nixpkgs.nixlore.dev>
-References: <606431@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_00/16]_docs:_normalise_=E2=80=94_fix_skipped_numbers_in_?= =?utf-8?q?ordered_lists?=
+Date: Wed, 23 Dec 2026 14:23:35 +0000
+Message-ID: <606433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606431/commits/0868131d79129bc7c430d9ace0a8cb5ae7ef1294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606433
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223142335.qDGdS4hhcRxzPLEeqpB4h4h3uQQzBsJCk6CAunva3n8@z>
+
+MD029
+
+This is part of a "stack":
+- #603420
+- #606408
+- #606410
+- #606411
+- #606414
+- #606415
+- #606418
+- #606419
+- #606421
+- #606422
+- #606423
+- #606426
+- #606429
+- #606430
+- #606431
+- #606433
+- #606435
+- #606437
+- #606438
+- #606441
+
+For this PR, please just look at the latest commit. (I will rebase when earlier commits are merged.)
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- nixos/modules/services/databases/postgresql.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
-index d988347b2590..66ab33b8adac 100644
---- a/nixos/modules/services/databases/postgresql.md
-+++ b/nixos/modules/services/databases/postgresql.md
-@@ -516,8 +516,8 @@ See also {manpage}`systemd.unit(5)`.
- 
- It's also possible to wait for `postgresql.service` instead, however that has a slightly different meaning:
- 
--- `postgresql.service` is `active` if the database is __at least__ in read-only mode.
--- `postgresql.target` is `active` if the database is either in __read-write__ mode or a standby server.
-+- `postgresql.service` is `active` if the database is **at least** in read-only mode.
-+- `postgresql.target` is `active` if the database is either in **read-write** mode or a standby server.
- 
- This is implemented by making `postgresql.target` wait for `postgresql-setup.service` which waits for the database to be fully up and applies the changes necessary for `ensureUsers`.
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/606433
+base-commit: bb2b9a9f8cc8cb017b61df875766b2366721bebf
