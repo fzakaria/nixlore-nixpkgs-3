@@ -1,15 +1,35 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-sbom-backend: 0.1.1 -> 0.1.2
-Date: Wed, 23 Dec 2026 15:15:12 +0000
-Message-ID: <606268.merged.1798038912@nixpkgs.nixlore.dev>
-In-Reply-To: <606268@nixpkgs.nixlore.dev>
-References: <606268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymediainfo: 7.0.1 -> 8.0.0, python3Packages.knowit: 0.8.0 -> 0.8.2
+Date: Wed, 23 Dec 2026 15:15:30 +0000
+Message-ID: <604614.c7997831917@nixpkgs.nixlore.dev>
+In-Reply-To: <604614@nixpkgs.nixlore.dev>
+References: <604614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606268
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604614#issuecomment-7997831917
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cceb980fbbdd90ea132ef36bb73cd4b7257d1f3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `cec28e090727ccae3f36c39336f391e11534b1fe`
+
+---
+### `x86_64-linux`
+
+  ✅ 9 packages built:
+
+- python314Packages.pymediainfo
+- python313Packages.pymediainfo
+- python314Packages.knowit
+- python313Packages.knowit
+- rapid-photo-downloader
+- flexget
+- python314Packages.subliminal
+- mpvScripts.autosub
+- python313Packages.subliminal
