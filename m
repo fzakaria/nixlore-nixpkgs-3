@@ -1,63 +1,37 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] froide-govplan: fix build
-Date: Wed, 23 Dec 2026 14:35:46 +0000
-Message-ID: <606442.patch.4c6180c25bf6@nixpkgs.nixlore.dev>
-In-Reply-To: <606442@nixpkgs.nixlore.dev>
-References: <606442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.mypy-boto3-*: updates
+Date: Wed, 23 Dec 2026 21:07:08 +0000
+Message-ID: <606609.c8008863244@nixpkgs.nixlore.dev>
+In-Reply-To: <606609@nixpkgs.nixlore.dev>
+References: <606609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606442/commits/4c6180c25bf60597ba17b95d14917a6a9aed3eb5
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606609#issuecomment-8008863244
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/froide-govplan/package.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fr/froide-govplan/package.nix b/pkgs/by-name/fr/froide-govplan/package.nix
-index d4cb32d884b1..625fec4e6b37 100644
---- a/pkgs/by-name/fr/froide-govplan/package.nix
-+++ b/pkgs/by-name/fr/froide-govplan/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   python3Packages,
-   fetchFromGitHub,
-+  fetchPnpmDeps,
-   makeBinaryWrapper,
-   froide,
-   gdal,
-@@ -13,6 +14,16 @@
- }:
- let
-   inherit (froide) python;
-+
-+  # Pinning older froide version which still compatible with standalone
-+  # setup of froide-govplan
-+  froideVersion = "0-unstable-2026-08-19";
-+  froideSrc = fetchFromGitHub {
-+    owner = "okfde";
-+    repo = "froide";
-+    rev = "a83f2c28e96f15c55f3009cdadbf2a8fcf17fda8";
-+    hash = "sha256-hC/CfKh8PTuDiB8PvjdpbOjEVLwVGyR4lxBBcm9vcRg=";
-+  };
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "froide-govplan";
-@@ -78,6 +89,15 @@ python.pkgs.buildPythonApplication rec {
-     # Patch froide to avoid loading account module
-     (toPythonModule (
-       froide.overridePythonAttrs (prev: {
-+        version = froideVersion;
-+        src = froideSrc;
-+        pnpmDeps = fetchPnpmDeps {
-+          inherit (prev) pname;
-+          version = froideVersion;
-+          src = froideSrc;
-+          fetcherVersion = 5;
-+          hash = "sha256-rxdv06ttnWZ0ve4EAXagd0uc4bni74Mud/tA9WkKzLM=";
-+        };
-         patches = prev.patches ++ [ ./froide_avoid_loading_account_module.patch ];
-         doCheck = false;
-       })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606609`
+Commit: `b40abe5a9b54057db66a255f742e817d388bb294`
+
+---
+### `x86_64-linux`
+
+  ✅ 11 packages built:
+
+- python314Packages.boto3-stubs
+- python313Packages.boto3-stubs
+- python314Packages.mypy-boto3-kms
+- python313Packages.mypy-boto3-kms
+- python314Packages.mypy-boto3-connect
+- python314Packages.mypy-boto3-account
+- python313Packages.mypy-boto3-account
+- python313Packages.mypy-boto3-connect
+- aws-sam-cli
+- python313Packages.mypy-boto3-ec2
+- python314Packages.mypy-boto3-ec2
