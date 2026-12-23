@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "AnkurAlpha" <AnkurAlpha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] effectcraft: 0.26.0 -> 0.27.0
-Date: Wed, 23 Dec 2026 21:25:11 +0000
-Message-ID: <606321.merged.1798061111@nixpkgs.nixlore.dev>
-In-Reply-To: <606321@nixpkgs.nixlore.dev>
-References: <606321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.fimloom-nvim: init at 0.2.1-unstable-2026-12-22
+Date: Wed, 23 Dec 2026 21:25:16 +0000
+Message-ID: <606594.c8009411130@nixpkgs.nixlore.dev>
+In-Reply-To: <606594@nixpkgs.nixlore.dev>
+References: <606594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606321
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606594#issuecomment-8009411130
+X-GitHub-Login: AnkurAlpha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb74fcb2538030e0f5848b0d43d7b319bc614807.
+Squashed the formatting fix into the package commit. Thanks for reviewing!
