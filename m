@@ -1,30 +1,19 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxPackages.tbs: sign modules before compression
-Date: Fri, 11 Dec 2026 17:35:40 +0000
-Message-ID: <600927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gjs: enable structuredAttrs, modernize, patch test shebangs
+Date: Wed, 23 Dec 2026 10:19:44 +0000
+Message-ID: <606341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600927
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606341
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211173540.jXACqolWIw0nIY7788hAIMua4Ee0n_8Lb1IlNXP7yDk@z>
+Message-ID: <20261223101944.fGjr--SonSVvhf2HzczbqMI1W16qMET9jVao7vIPNXw@z>
 
-Fixes #600381.
+No change in CA hashes of the outputs (when cherry-picked onto master and with separateDebugInfo disabled since that breaks CA) for the first commit.
 
-`linuxPackages.tbs` uses `media_build` to install kernel modules directly,
-bypassing Kbuild's `modules_install` target and its module signing rule.
-
-As a result, the installed modules are unsigned, causing the kernel module
-aggregation step to fail due to missing module certificates.
-
-This change introduces `kernel.signAndCompressModules`, a reusable helper
-for out-of-tree kernel modules that handle installation themselves. It
-signs each module using `kmodigest` before compressing it with `xz`,
-following the same signing approach used by Kbuild in nixpkgs.
-
-The helper is opt-in and does not affect other kernel module packages.
+The second commit only changes the `$installedTests` output in the expected way (shebangs patched, path changes).
 
 ## Things done
 
@@ -61,5 +50,5 @@ The helper is opt-in and does not affect other kernel module packages.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600927
-base-commit: a72f6714e42caf3af0382bc36a030598e6b347c1
+GitHub: https://github.com/NixOS/nixpkgs/pull/606341
+base-commit: aab949efc042c38542b53e07f5d89c6bd66189bc
