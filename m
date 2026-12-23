@@ -1,27 +1,28 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surge-xt: 1.3.4 -> 1.4.0
-Date: Wed, 23 Dec 2026 18:19:27 +0000
-Message-ID: <605882.c8003755084@nixpkgs.nixlore.dev>
-In-Reply-To: <605882@nixpkgs.nixlore.dev>
-References: <605882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sql-formatter: 15.10.0 -> 15.10.1
+Date: Wed, 23 Dec 2026 18:19:43 +0000
+Message-ID: <603050.r6484691821@nixpkgs.nixlore.dev>
+In-Reply-To: <603050@nixpkgs.nixlore.dev>
+References: <603050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605882#issuecomment-8003755084
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603050#pullrequestreview-6484691821
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [x] Only `version` and the source hash changed (1 file); the `pnpmDeps` hash is still valid.
+- [x] Source hash matches a fresh fetch of tag v15.10.1.
+- [x] No `.gitattributes` in the tag.
+- [x] Built on x86_64-linux with `nix-build` (webpack warnings only).
+- [x] `sql-formatter --version` prints `15.10.1`.
+- [x] `nixpkgs-review` on x86_64-linux, rebased on master b0447f794 (one run with 2 other bot updates): 3 packages built.
 
-Command: `nixpkgs-review pr 605882`
-Commit: `a820ab9ab6a019339883067910c478be760acb04`
+This review was prepared with AI assistance; I checked the result.
 
----
-### `x86_64-linux`
+@NixOS/nixpkgs-merge-bot merge
 
-  ✅ 1 package built:
-
-- surge-xt
+Reviewed-by: kamadorueda <kamadorueda@users.noreply.github.com>
