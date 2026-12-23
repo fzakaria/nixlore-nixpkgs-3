@@ -1,42 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "payaops" <payaops@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastspec: 0.2.13 -> 0.2.17
-Date: Wed, 23 Dec 2026 20:35:44 +0000
-Message-ID: <606628.patch.108acfde5e2c@nixpkgs.nixlore.dev>
-In-Reply-To: <606628@nixpkgs.nixlore.dev>
-References: <606628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dictator: init at 5055
+Date: Wed, 23 Dec 2026 20:35:50 +0000
+Message-ID: <605890.rc5038302983@nixpkgs.nixlore.dev>
+In-Reply-To: <605890.rc5029337645@nixpkgs.nixlore.dev>
+References: <605890@nixpkgs.nixlore.dev> <605890.rc5029337645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606628/commits/108acfde5e2cf8b4003777ae07225cd48fc845d7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605890#discussion_r5038302983
+X-GitHub-Login: payaops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/AnswerDotAI/fastspec/compare/0.2.13...0.2.17
+> diff --git a/pkgs/by-name/di/dictator/package.nix b/pkgs/by-name/di/dictator/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +      update-source-version dictator "$version"
+> +    '';
+> +  });
+> +
+> +  meta = {
+> +    description = "AI agent for Telegram for macOS that runs in an isolated Linux VM";
+> +    homepage = "https://github.com/TelegramMessenger/Dictator";
+> +    changelog = "https://github.com/TelegramMessenger/Dictator/commits/main";
 
-Changelog: https://github.com/AnswerDotAI/fastspec/blob/refs/tags/0.2.17/CHANGELOG.md
----
- pkgs/development/python-modules/fastspec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/fastspec/default.nix b/pkgs/development/python-modules/fastspec/default.nix
-index b5c7a17372a0..1adb2391a825 100644
---- a/pkgs/development/python-modules/fastspec/default.nix
-+++ b/pkgs/development/python-modules/fastspec/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fastspec";
--  version = "0.2.13";
-+  version = "0.2.17";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "AnswerDotAI";
-     repo = "fastspec";
-     tag = finalAttrs.version;
--    hash = "sha256-xh6YjmtgNX7lXRF/MwvPWWINqSXN+40NGz4ru67BxG8=";
-+    hash = "sha256-zOOykCBVT04x8HnJe+OzjrOPzmTLpiRQ9kAOJd6YRFc=";
-   };
- 
-   build-system = [ setuptools ];
+removed the changelog. since commits aren't tied to a version there isn't any proper way to provide changelog. thank you for your patience and assistance
