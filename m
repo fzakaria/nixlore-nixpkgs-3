@@ -1,36 +1,56 @@
-From: "wucke13" <wucke13+github@gmail.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux: avoid failure with no modules
-Date: Wed, 23 Dec 2026 13:05:39 +0000
-Message-ID: <606403.patch.6a03a4617a4c@nixpkgs.nixlore.dev>
-In-Reply-To: <606403@nixpkgs.nixlore.dev>
-References: <606403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linux_tinyconfig: fix kernel builder no modules build path
+Date: Wed, 23 Dec 2026 13:05:37 +0000
+Message-ID: <606403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606403/commits/6a03a4617a4c6f33fd84924459140f6f81d0a964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606403
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223130537.t9TP0SujYMCAUvEC4P9Ia-H_2xQsnduglki0H_BGMtA@z>
 
-Despite disabling modules, `buildLinux` still runs module specific
-code in the install phase, causing builds of kernel which truly have
-no modules to fail. This commit fixes the issue.
+While tinkering with the generally excellent Linux kernel build infrastructure in the nixpkgs, I discovered that the build breaks when compiling without modules. I then discovered that the `MODULES = lib.kernel.no;` in my `structuredExtraConfig` still leaves the `isModular == true` in  https://github.com/NixOS/nixpkgs/blob/cdcf0717b38f730cec705c3207fbb51a8d0da458/pkgs/os-specific/linux/kernel/build.nix#L153.
 
-Signed-off-by: wucke13 <wucke13+github@gmail.com>
+So I fixed the one line, and tried compiling again, and et voila, it works.
+
+I'm however unsure whether there is more to be done, the `withRust` seems to follow the same pattern (no `CONFIG_` prefix), and I can not imagine that this went undiscovered for so long. So maybe there is an issue with how `config` is passed a long?
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/os-specific/linux/kernel/build.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
-index bb0604fe95cb..8360ae01c2b3 100644
---- a/pkgs/os-specific/linux/kernel/build.nix
-+++ b/pkgs/os-specific/linux/kernel/build.nix
-@@ -150,7 +150,7 @@ lib.makeOverridable (
-       }
-       // config_;
- 
--    isModular = config.isYes "MODULES";
-+    isModular = config.isYes "CONFIG_MODULES";
-     withRust = config.isYes "RUST";
- 
-     # Dependencies that are required to build kernel modules
+GitHub: https://github.com/NixOS/nixpkgs/pull/606403
+base-commit: 29f7a4bfe2d5aa08a2279a91e78e2ae091e3f8ba
