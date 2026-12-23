@@ -1,15 +1,22 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_doc:_normalise_formatting_=E2=80=94_one_sentenc?= =?utf-8?q?e_per_line?=
-Date: Wed, 23 Dec 2026 12:57:50 +0000
-Message-ID: <603420.c7993435386@nixpkgs.nixlore.dev>
-In-Reply-To: <603420@nixpkgs.nixlore.dev>
-References: <603420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fdupes: set MANPATH for "help" command
+Date: Wed, 23 Dec 2026 12:58:15 +0000
+Message-ID: <606182.r6479684241@nixpkgs.nixlore.dev>
+In-Reply-To: <606182@nixpkgs.nixlore.dev>
+References: <606182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603420#issuecomment-7993435386
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606182#pullrequestreview-6479684241
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, only one change at a time!
+Approved.
+
+LGTM
+
+I was able to reproduce the issue on master by running `fdupes --delete .`.
+I also confirmed that your patch fixes the issue.
+
+Reviewed-by: ameertaweel <ameertaweel@users.noreply.github.com>
