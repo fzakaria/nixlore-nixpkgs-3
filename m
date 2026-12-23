@@ -1,31 +1,24 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] notion-app: add phanirithvij as maintainer
-Date: Tue, 22 Dec 2026 18:41:50 +0000
-Message-ID: <606056.patch.da8b7338a324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] notion-app: (linux) init at 7.49.0
+Date: Wed, 23 Dec 2026 15:18:27 +0000
+Message-ID: <606056.c7997930928@nixpkgs.nixlore.dev>
 In-Reply-To: <606056@nixpkgs.nixlore.dev>
 References: <606056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606056/commits/da8b7338a324c14bb853ba5efe5e413971619a28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606056#issuecomment-7997930928
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223151827.D6xkLI-AMzQro_KOh6eevwEHCm9rtDh3abLCwVwtkTI@z>
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/no/notion-app/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+@xiaoxiangmoe please review now, I think this pattern with `supportedFeatures = [ "commit" ]` works to keep the update script maintainable per architecture.
 
-diff --git a/pkgs/by-name/no/notion-app/package.nix b/pkgs/by-name/no/notion-app/package.nix
-index cf4cb419ab5b..ed4d12ce693f 100644
---- a/pkgs/by-name/no/notion-app/package.nix
-+++ b/pkgs/by-name/no/notion-app/package.nix
-@@ -16,6 +16,7 @@ let
-     license = lib.licenses.unfree; # https://app.notion.com/terms
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     maintainers = with lib.maintainers; [
-+      phanirithvij # linux maintenance
-       pradyuman
-       xiaoxiangmoe
-     ];
+I tested the update script on linux like so:
+
+```
+nix-shell maintainers/scripts/update.nix --argstr package notion-app --argstr skip-prompt true --arg commit true
+```
+
+and it produced identical output as https://github.com/NixOS/nixpkgs/pull/597215, with a new commit `notion-app: (darwin) 7.42.3 -> 7.48.0`.
