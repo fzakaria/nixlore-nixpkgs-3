@@ -1,17 +1,19 @@
-From: "ekzyis" <ekzyis@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aflplusplus: remove IFD when withNyx is enabled, set sourceRoot in nix
-Date: Wed, 23 Dec 2026 09:49:46 +0000
-Message-ID: <605980.r6476652001@nixpkgs.nixlore.dev>
-In-Reply-To: <605980@nixpkgs.nixlore.dev>
-References: <605980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ijs: enable strictDeps, __structuredAttrs, modernize
+Date: Wed, 23 Dec 2026 09:50:28 +0000
+Message-ID: <595715.r6476874787@nixpkgs.nixlore.dev>
+In-Reply-To: <595715@nixpkgs.nixlore.dev>
+References: <595715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605980#pullrequestreview-6476652001
-X-GitHub-Login: ekzyis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595715#pullrequestreview-6476874787
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Instead of using the *_VERSION files (which are just revisions) for the version attribute, I just set the name attribute to the name of the main aflplusplus package and appended the sub-derivation's pname as the suffix.
+Approved.
 
-Makes sense to use the version attribute! I wonder if we should put the version at the end because Nix splits `name` into `pname` and `version` after the first digit. We can use `inherit (aflplusplus) version;` for this, see suggestions. WDYT?
+Looks like the changes in the output are only related to the changed version (both the version itself and the length of the resulting path).
+
+Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>
