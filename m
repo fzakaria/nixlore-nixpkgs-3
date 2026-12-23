@@ -1,53 +1,58 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] python3Packages.aiosendspin-mpris: 2.1.1 -> 3.0.0
-Date: Wed, 23 Dec 2026 16:08:20 +0000
-Message-ID: <606534.patch.3225d5cdde88@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] python3Packages.sendspin: patch to support aiosendspin 12+
+Date: Wed, 23 Dec 2026 16:08:21 +0000
+Message-ID: <606534.patch.71826bf547e3@nixpkgs.nixlore.dev>
 In-Reply-To: <606534@nixpkgs.nixlore.dev>
 References: <606534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534/commits/3225d5cdde88c53c526a0cdbdeff2ebcd07360fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534/commits/71826bf547e393af8efd9a56a9a8be177061f377
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiosendspin-mpris/default.nix         | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../python-modules/sendspin/default.nix       | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aiosendspin-mpris/default.nix b/pkgs/development/python-modules/aiosendspin-mpris/default.nix
-index e8cd12ebc0f2..2c07f21a5d3e 100644
---- a/pkgs/development/python-modules/aiosendspin-mpris/default.nix
-+++ b/pkgs/development/python-modules/aiosendspin-mpris/default.nix
-@@ -4,23 +4,28 @@
+diff --git a/pkgs/development/python-modules/sendspin/default.nix b/pkgs/development/python-modules/sendspin/default.nix
+index ba1030a90d4f..365056c5b90e 100644
+--- a/pkgs/development/python-modules/sendspin/default.nix
++++ b/pkgs/development/python-modules/sendspin/default.nix
+@@ -5,6 +5,7 @@
+   av,
    buildPythonPackage,
    fetchFromGitHub,
-   mpris-api,
-+  pyprojectVersionPatchHook,
-   setuptools,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aiosendspin-mpris";
--  version = "2.1.1";
-+  version = "3.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "abmantis";
-     repo = "aiosendspin-mpris";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hOF6rTm0pppk+J7tTVaLDK5C1ofGXz1YU6RVGm92geQ=";
-+    hash = "sha256-ESUlp7Ir8pYggVPCopqFuKzQUSrzp1lEe1pBzEDzKvM=";
++  fetchpatch,
+   numpy,
+   pulsectl-asyncio,
+   pychromecast,
+@@ -31,6 +32,27 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-cEISCLSmu5IgvlJ6Dsuc2rk04OL5+Ic0pErApnoT93c=";
    };
  
-   build-system = [ setuptools ];
++  patches = [
++    # Support for aiosendspin 12.0.0+
++    # Backport https://github.com/Sendspin/sendspin-python-cli/pull/342
++    (fetchpatch {
++      url = "https://github.com/Sendspin/sendspin-python-cli/commit/7abd629a35b5f147164e7585ed0f5846638cbce9.patch";
++      # limited set of files to apply cleanly
++      includes = [
++        "pyproject.toml"
++        "sendspin/serve/server.py"
++        "sendspin/tui/*.py"
++        "tests/serve/test_server.py"
++      ];
++      hash = "sha256-+vNAKjKYXfXvLwFB1rqsGEo0EmrZAqFwO48jPOgUJLQ=";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace tests/tui/test_metadata_clear.py \
++      --replace-fail SessionUpdateMetadata MetadataStatePayload
++  '';
++
+   pythonRelaxDeps = [ "aiosendspin" ];
  
-+  nativeBuildInputs = [ pyprojectVersionPatchHook ];
-+
-+  pythonRelaxDeps = [ "aiosendspin" ];
-+
-   dependencies = [
-     aiosendspin
-     mpris-api
+   nativeBuildInputs = [
