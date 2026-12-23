@@ -1,33 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.mypy-boto3-kms: 1.45.0 -> 1.45.7
-Date: Wed, 23 Dec 2026 20:17:26 +0000
-Message-ID: <606609.patch.2ad23cb71336@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.boto3-stubs: 1.45.6 -> 1.45.7
+Date: Wed, 23 Dec 2026 20:17:27 +0000
+Message-ID: <606609.patch.b40abe5a9b54@nixpkgs.nixlore.dev>
 In-Reply-To: <606609@nixpkgs.nixlore.dev>
 References: <606609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606609/commits/2ad23cb71336ae6c7568d67ea7d60375305add74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606609/commits/b40abe5a9b54057db66a255f742e817d388bb294
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 9111e1492cf1..ad16450276c1 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -758,8 +758,8 @@ in
-       "sha256-FJZGihHoPbjXFDfTvjNFqqJUA7i9TOUdbN9oc6Bx4FM=";
+diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
+index dae49373fb14..84d439d11be4 100644
+--- a/pkgs/development/python-modules/boto3-stubs/default.nix
++++ b/pkgs/development/python-modules/boto3-stubs/default.nix
+@@ -358,13 +358,13 @@
  
-   mypy-boto3-kms =
--    buildMypyBoto3Package "kms" "1.45.0"
--      "sha256-iFrBkzolJgTISg52vvzgItUAXESV1Zi75af6LiVLkDU=";
-+    buildMypyBoto3Package "kms" "1.45.7"
-+      "sha256-QpOhF2SEbLnJQg6hunVKyTHpoNAqLAb7B/rGaHpIJXU=";
+ buildPythonPackage (finalAttrs: {
+   pname = "boto3-stubs";
+-  version = "1.45.6";
++  version = "1.45.7";
+   pyproject = true;
  
-   mypy-boto3-lakeformation =
-     buildMypyBoto3Package "lakeformation" "1.45.0"
+   src = fetchPypi {
+     pname = "boto3_stubs";
+     inherit (finalAttrs) version;
+-    hash = "sha256-7h9jHQPT0Acq45XLQckTxdT1WnVKVELiKCjrXc+XXUA=";
++    hash = "sha256-9q+zcxFQpvkZbVA/sKjdAOrGwn3+741SJp5l7lNSY6A=";
+   };
+ 
+   build-system = [ setuptools ];
