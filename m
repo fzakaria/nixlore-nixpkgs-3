@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/avahi: add /run/avahi-daemon to ReadWritePaths=
+Subject: Re: [PATCH 0/1] navidrome-unwrapped: 0.65.0 -> 0.66.0
 Date: Wed, 23 Dec 2026 14:11:27 +0000
-Message-ID: <602614.merged.1798035087@nixpkgs.nixlore.dev>
-In-Reply-To: <602614@nixpkgs.nixlore.dev>
-References: <602614@nixpkgs.nixlore.dev>
+Message-ID: <606195.merged.1798035087@nixpkgs.nixlore.dev>
+In-Reply-To: <606195@nixpkgs.nixlore.dev>
+References: <606195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602614
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606195
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2102c4febba858840fe3ad1008b7a05034c05410.
+Merged into master as 54350d42456bd592e9921548c1b234f41e09d691.
