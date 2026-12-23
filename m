@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_claude-code_2.1.347_=E2=86=92_2.1.356?=
-Date: Wed, 23 Dec 2026 14:30:06 +0000
-Message-ID: <606260.c7996341808@nixpkgs.nixlore.dev>
-In-Reply-To: <606260@nixpkgs.nixlore.dev>
-References: <606260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2026-12-10 -> 0-unstable-2026-12-21
+Date: Wed, 23 Dec 2026 14:30:07 +0000
+Message-ID: <606049.r6481095485@nixpkgs.nixlore.dev>
+In-Reply-To: <606049@nixpkgs.nixlore.dev>
+References: <606049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606260#issuecomment-7996341808
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606049#pullrequestreview-6481095485
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We also already have 2.1.355 in master. This package is constantly moving, and we're frequently merging updates, so no need to open update requests.
+Approved.
+
+Reviewed-by: yvnth <yvnth@users.noreply.github.com>
