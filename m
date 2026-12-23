@@ -1,67 +1,58 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python3Packages.alexapy: 1.35.0 -> 1.40.1
-Date: Wed, 23 Dec 2026 16:08:15 +0000
-Message-ID: <606534.patch.52d19bbc9a85@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] python3Packages.pywiim: 3.0.2 -> 3.0.17
+Date: Wed, 23 Dec 2026 16:08:16 +0000
+Message-ID: <606534.patch.9ac2f3b7b05f@nixpkgs.nixlore.dev>
 In-Reply-To: <606534@nixpkgs.nixlore.dev>
 References: <606534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534/commits/52d19bbc9a85db0b0e6f77df90782803a30ba01a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534/commits/9ac2f3b7b05f9d18745a5bf2d68ec3544fffced6
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223160815.Ekh2r3Igr6moJxrHNJ4QXae8PL5cUGcH300x_BWSn20@z>
+Message-ID: <20261223160816.kuAt3SHJybDSdej1Uwn0BJI9EBGJdrlaIhYyOPAxcFk@z>
 
+Changelog: https://github.com/mjcumming/pywiim/blob/v3.0.17/CHANGELOG.md
 ---
- pkgs/development/python-modules/alexapy/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pywiim/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/alexapy/default.nix b/pkgs/development/python-modules/alexapy/default.nix
-index 807572269ca8..03875d5b6c79 100644
---- a/pkgs/development/python-modules/alexapy/default.nix
-+++ b/pkgs/development/python-modules/alexapy/default.nix
-@@ -9,6 +9,7 @@
-   certifi,
-   cryptography,
-   fetchFromGitLab,
-+  httpx,
-   poetry-core,
-   pyotp,
-   requests,
-@@ -18,18 +19,16 @@
+diff --git a/pkgs/development/python-modules/pywiim/default.nix b/pkgs/development/python-modules/pywiim/default.nix
+index e29946d39e2b..c2158f4399f8 100644
+--- a/pkgs/development/python-modules/pywiim/default.nix
++++ b/pkgs/development/python-modules/pywiim/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   pytestCheckHook,
+   setuptools,
++  gitMinimal,
  
+   # deps
+   aiohttp,
+@@ -23,14 +24,14 @@
+ }:
  buildPythonPackage (finalAttrs: {
-   pname = "alexapy";
--  version = "1.35.0";
-+  version = "1.40.1";
+   pname = "pywiim";
+-  version = "3.0.2";
++  version = "3.0.17";
    pyproject = true;
  
-   src = fetchFromGitLab {
-     owner = "keatontaylor";
-     repo = "alexapy";
+   src = fetchFromGitHub {
+     owner = "mjcumming";
+     repo = "pywiim";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-LIjO/79Tk3JhbDD/ZTfy8wCiEc1P9HuukgMjIBt7PVw=";
-+    hash = "sha256-jnqE41eL3SHOpSb6q97yGVkr8k+aEsr9lr0EfcOMffE=";
+-    hash = "sha256-3KnRiTDXWxIpVg+FQZOlH61pgmgkMe83GKTvtVuEFh8=";
++    hash = "sha256-7w7EJu+RFOTd25K6n5As9UMyJXXL3O9sLCRukRLt5mU=";
    };
  
--  pythonRelaxDeps = [ "aiofiles" ];
--
-   build-system = [ poetry-core ];
- 
-   dependencies = [
-@@ -40,11 +39,13 @@ buildPythonPackage (finalAttrs: {
-     beautifulsoup4
-     certifi
-     cryptography
-+    httpx
-     pyotp
-     requests
-     simplejson
-     yarl
--  ];
-+  ]
-+  ++ httpx.optional-dependencies.http2;
- 
-   pythonImportsCheck = [ "alexapy" ];
+   build-system = [
+@@ -60,6 +61,8 @@ buildPythonPackage (finalAttrs: {
+     pytest-cov-stub
+     pytest-xdist
+     pyyaml
++
++    gitMinimal
+   ]
+   ++ finalAttrs.passthru.optional-dependencies.mcp;
  
