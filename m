@@ -1,15 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Havunen" <Havunen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rasterio: 0.23.0 -> 0.25.2
-Date: Wed, 23 Dec 2026 15:27:47 +0000
-Message-ID: <606217.c7998252144@nixpkgs.nixlore.dev>
-In-Reply-To: <606217@nixpkgs.nixlore.dev>
-References: <606217@nixpkgs.nixlore.dev>
+Subject: Re: GitComet: kernel panic
+Date: Wed, 23 Dec 2026 15:27:53 +0000
+Message-ID: <606467.c7998255426@nixpkgs.nixlore.dev>
+In-Reply-To: <606467@nixpkgs.nixlore.dev>
+References: <606467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606217#issuecomment-7998252144
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606467#issuecomment-7998255426
+X-GitHub-Login: Havunen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sikmir do you have some logs about these failures?
+This report is actually from quite old version? Can you reproduce the issue on newer release? 0.4.0 was released today
