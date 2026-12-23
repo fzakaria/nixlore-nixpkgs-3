@@ -1,131 +1,27 @@
-From: "Paul Joubert" <paul@trespaul.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] doc: fix heading hierarchies
-Date: Wed, 23 Dec 2026 14:26:49 +0000
-Message-ID: <606435.patch.addae7753fc8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/16]_docs:_normalise_=E2=80=94_fix_skipped_heading?= =?utf-8?q?_levels?=
+Date: Wed, 23 Dec 2026 14:27:34 +0000
+Message-ID: <606435.r6481055191@nixpkgs.nixlore.dev>
 In-Reply-To: <606435@nixpkgs.nixlore.dev>
 References: <606435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606435/commits/addae7753fc821044532fab5046aeb2852ce4d68
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606435#pullrequestreview-6481055191
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223142734.u35sDXlfy34mtOpjmU8d28Adc3eSqABYCiMxWwgLyMU@z>
 
----
- doc/README.md | 26 +++++++++++++-------------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/doc/README.md b/doc/README.md
-index dd961ffa4d09..cc1cf4f81007 100644
---- a/doc/README.md
-+++ b/doc/README.md
-@@ -267,11 +267,11 @@ As per [RFC 0072](https://github.com/NixOS/rfcs/pull/72), documentation is writt
- Additional syntax extensions are available, all of which can be used in NixOS option documentation.
- The following extensions are currently used:
- 
--#### Tables
-+### Tables
- 
- Tables, using the [GitHub-flavored Markdown syntax](https://github.github.com/gfm/#tables-extension-).
- 
--#### Anchors
-+### Anchors
- 
- Explicitly defined **anchors** on headings, to allow linking to sections.
- These should be always used, to ensure the anchors can be linked even when the heading text changes, and to prevent conflicts between [automatically assigned identifiers](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/auto_identifiers.md).
-@@ -285,7 +285,7 @@ It uses the widely compatible [header attributes](https://github.com/jgm/commonm
- > [!Note]
- > NixOS option documentation does not support headings in general.
- 
--#### Inline Anchors
-+### Inline Anchors
- 
- Allow linking to an arbitrary place in the text (e.g. individual list items, sentences…).
- 
-@@ -295,19 +295,19 @@ They are defined using a hybrid of the link syntax with the attributes syntax kn
- - []{#ssec-gnome-hooks-glib} `glib` setup hook will populate `GSETTINGS_SCHEMAS_PATH` and then `wrapGApps*` hook will prepend it to `XDG_DATA_DIRS`.
- ```
- 
--#### Automatic links
-+### Automatic links
- 
- If you **omit a link text** for a link pointing to a section, the text will be substituted automatically.
- For example `[](#chap-contributing)`.
- 
- This syntax is taken from [MyST](https://myst-parser.readthedocs.io/en/latest/using/syntax.html#targets-and-cross-referencing).
- 
--#### HTML
-+### HTML
- 
- Inlining HTML is not allowed.
- Parts of the documentation get rendered to various non-HTML formats, such as man pages in the case of NixOS manual.
- 
--#### Roles
-+### Roles
- 
- If you want to link to a man page, you can use `` {manpage}`nix.conf(5)` ``.
- The references will turn into links when a mapping exists in [`doc/manpage-urls.json`](./manpage-urls.json).
-@@ -325,7 +325,7 @@ The values will be formatted as inline `<code>` elements.
- 
- These literal kinds are used mostly in NixOS option documentation.
- 
--#### Admonitions
-+### Admonitions
- 
- Set off from the text to bring attention to something.
- 
-@@ -358,7 +358,7 @@ Text for the example.
- :::
- ```
- 
--#### [Definition lists](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/definition_lists.md)
-+### [Definition lists](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/definition_lists.md)
- 
- For defining a group of terms:
- 
-@@ -370,7 +370,7 @@ Watermelon
- :   Green fruit with red flesh
- ```
- 
--#### Examples
-+### Examples
- 
- To define a referenceable figure use the following fencing:
- 
-@@ -405,7 +405,7 @@ To define a referenceable figure use the following fencing:
- Defining figures through the `figure` fencing class adds them to a `List of Figures` after the `Table of Contents`.
- Though this is not shown in the rendered documentation on nixos.org.
- 
--#### Footnotes
-+### Footnotes
- 
- To add a footnote explanation, use the following syntax:
- 
-@@ -415,7 +415,7 @@ Sometimes it's better to add context [^context] in a footnote.
- [^context]: This explanation will be rendered at the end of the chapter.
- ```
- 
--#### Inline comments
-+### Inline comments
- 
- Inline comments are supported with following syntax:
- 
-@@ -425,7 +425,7 @@ Inline comments are supported with following syntax:
- 
- The comments will not be rendered in the rendered HTML.
- 
--#### Link reference definitions
-+### Link reference definitions
- 
- Links can reference a label, for example, to make the link target reusable:
- 
-@@ -439,7 +439,7 @@ Reference links can also be used to [shorten URLs][url-id] and keep the markdown
- 
- This syntax is taken from [CommonMark](https://spec.commonmark.org/0.30/#link-reference-definitions).
- 
--#### Typographic replacements
-+### Typographic replacements
- 
- Typographic replacements are enabled.
- Check the [list of possible replacement patterns](https://github.com/executablebooks/markdown-it-py/blob/3613e8016ecafe21709471ee0032a90a4157c2d1/markdown_it/rules_core/replacements.py#L1-L15).
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
