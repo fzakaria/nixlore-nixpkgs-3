@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] age-plugin-tpm: 1.0.1 -> 1.1.0
-Date: Wed, 23 Dec 2026 01:32:47 +0000
-Message-ID: <606235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] age-plugin-tpm: add passthru.updateScript
+Date: Wed, 23 Dec 2026 01:32:48 +0000
+Message-ID: <606235.patch.88d4edd17eeb@nixpkgs.nixlore.dev>
+In-Reply-To: <606235@nixpkgs.nixlore.dev>
+References: <606235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606235/commits/88d4edd17eeb88cbbcf827a1ab0f81bdc80f7b69
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #606233.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5840b44c7764124f2530e116c9db841a5b622b8f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606235
-base-commit: 9b546d57aa6429e1e3135a9eefdda905ae5b55c0
+ pkgs/by-name/ag/age-plugin-tpm/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ag/age-plugin-tpm/package.nix b/pkgs/by-name/ag/age-plugin-tpm/package.nix
+index c21d35d83c14..f354e695d26f 100644
+--- a/pkgs/by-name/ag/age-plugin-tpm/package.nix
++++ b/pkgs/by-name/ag/age-plugin-tpm/package.nix
+@@ -7,6 +7,7 @@
+   openssl,
+   age,
+   versionCheckHook,
++  nix-update-script,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+@@ -44,6 +45,7 @@ buildGoModule (finalAttrs: {
+     encrypt = callPackage ./tests/encrypt.nix { };
+     decrypt = nixosTests.age-plugin-tpm-decrypt;
+   };
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "TPM 2.0 plugin for age (This software is experimental, use it at your own risk)";
