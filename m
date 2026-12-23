@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiobookshelf: 3.0.0 -> 3.0.1
-Date: Wed, 23 Dec 2026 03:55:40 +0000
-Message-ID: <606254.c7978556330@nixpkgs.nixlore.dev>
-In-Reply-To: <606254@nixpkgs.nixlore.dev>
-References: <606254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fail2ban: fix string jail filters being ignored
+Date: Wed, 23 Dec 2026 03:51:54 +0000
+Message-ID: <599622.c7978467027@nixpkgs.nixlore.dev>
+In-Reply-To: <599622@nixpkgs.nixlore.dev>
+References: <599622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606254#issuecomment-7978556330
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599622#issuecomment-7978467027
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223035154.LDbXcRlUdFUhSgcxPWA6L93YXxJrsjof7sk_FCutE_0@z>
 
-Successfully created backport PR for `release-26.11`:
-- #606265
+Sorry for not noticing your pr, in the meantime the issue was fixed by #605958, which also added a test.
