@@ -1,40 +1,32 @@
-From: "Gene Liverman" <gene@technicalissues.us>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] immich-kiosk: add nixosTests to passthru.tests
-Date: Wed, 23 Dec 2026 23:22:45 +0000
-Message-ID: <606694.patch.aa66b7d74fea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immich-kiosk: 0.44.2 -> 0.48.1
+Date: Wed, 23 Dec 2026 23:46:08 +0000
+Message-ID: <606694.c8013432699@nixpkgs.nixlore.dev>
 In-Reply-To: <606694@nixpkgs.nixlore.dev>
 References: <606694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606694/commits/aa66b7d74feadf17942738359f6fd0873b4c332c
-X-GitHub-Login: genebean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606694#issuecomment-8013432699
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223234608.3l0bVuTWH0FjeW3CD2rfe0H-aRGcKbS346kAHzmCYRY@z>
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606694 --additional-package nixosTests.immich-kiosk`
+Commit: `7df096c6f6e186e1985cffd21056784bd655b7ab`
+
 ---
- pkgs/by-name/im/immich-kiosk/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/im/immich-kiosk/package.nix b/pkgs/by-name/im/immich-kiosk/package.nix
-index b6f7199d616d..320c6ff8b777 100644
---- a/pkgs/by-name/im/immich-kiosk/package.nix
-+++ b/pkgs/by-name/im/immich-kiosk/package.nix
-@@ -6,6 +6,7 @@
-   fetchNpmDeps,
-   npmHooks,
-   go-task,
-+  nixosTests,
- }:
- 
- buildGo127Module rec {
-@@ -69,6 +70,8 @@ buildGo127Module rec {
-   # Tests require network access to an Immich server
-   doCheck = false;
- 
-+  passthru.tests = { inherit (nixosTests) immich-kiosk; };
-+
-   meta = {
-     description = "Lightweight slideshow for running on kiosk devices and browsers that uses Immich as a data source";
-     longDescription = ''
+  ✅ 1 test built:
+
+- nixosTests.immich-kiosk
+
+  ✅ 1 package built:
+
+- immich-kiosk
