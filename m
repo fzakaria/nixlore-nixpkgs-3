@@ -1,16 +1,16 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] notion-app: (linux) init at 7.49.0
-Date: Wed, 23 Dec 2026 07:59:31 +0000
-Message-ID: <606056.c7984681870@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 08:11:12 +0000
+Message-ID: <606056.c7985007536@nixpkgs.nixlore.dev>
 In-Reply-To: <606056@nixpkgs.nixlore.dev>
 References: <606056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606056#issuecomment-7984681870
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606056#issuecomment-7985007536
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223075931.FEzIi2-3KvQ_w6ZEpAxuG_tDvwH0u5Qren9jdgB_LY8@z>
+Message-ID: <20261223081112.QHbHl02zQkC8KRfPPBgkoc71Qoo1w9bKwxD6WpZlotY@z>
 
-Should I make this a part of notion-app? What do you think @xiaoxiangmoe and @pradyuman?
+@phanirithvij I think it would be great to make it part of the notion-app package. But if we merge them, will the logic in the current `updateScript` become overly complex?
