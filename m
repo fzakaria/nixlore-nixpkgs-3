@@ -1,51 +1,75 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obexd: drop
-Date: Wed, 23 Dec 2026 11:22:07 +0000
-Message-ID: <606360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obexd: drop
+Date: Wed, 23 Dec 2026 11:22:08 +0000
+Message-ID: <606360.patch.d47e7c1133dc@nixpkgs.nixlore.dev>
+In-Reply-To: <606360@nixpkgs.nixlore.dev>
+References: <606360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606360/commits/d47e7c1133dccb8a284e0dbe6e49c146a61f4b7a
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Obexd has had its last release over 13 years ago. It's not part of BlueZ with version 5+. Most distros have gotten read of it a long time ago (e.g. Debian over 12 years ago), so I don't really see a reason to keep it around. Additionally it's not compatible with libical 4 and with #606100 around the corner we won't to migrate most packages to libical 4 as soon as possible.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606360
-base-commit: 312c8f75ae877a556ab5106edf0dbfe87f694515
+ pkgs/by-name/ob/obexd/package.nix | 37 -------------------------------
+ pkgs/top-level/aliases.nix        |  1 +
+ 2 files changed, 1 insertion(+), 37 deletions(-)
+ delete mode 100644 pkgs/by-name/ob/obexd/package.nix
+
+diff --git a/pkgs/by-name/ob/obexd/package.nix b/pkgs/by-name/ob/obexd/package.nix
+deleted file mode 100644
+index 98b6cd9e8ace..000000000000
+--- a/pkgs/by-name/ob/obexd/package.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  pkg-config,
+-  glib,
+-  dbus,
+-  openobex,
+-  bluez,
+-  libical,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "obexd";
+-  version = "0.48";
+-
+-  src = fetchurl {
+-    url = "mirror://kernel/linux/bluetooth/obexd-${finalAttrs.version}.tar.bz2";
+-    sha256 = "1i20dnibvnq9lnkkhajr5xx3kxlwf9q5c4jm19kyb0q1klzgzlb8";
+-  };
+-
+-  buildInputs = [
+-    glib
+-    dbus
+-    openobex
+-    bluez
+-    libical
+-  ];
+-
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  meta = {
+-    homepage = "https://bluez.github.io/";
+-    platforms = lib.platforms.linux;
+-    license = lib.licenses.gpl3;
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 8a448c55f878..38d5e975eace 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2135,6 +2135,7 @@ mapAliases {
+   oam-tools = throw "'oam-tools' has been become part of amass"; # Added 2025-12-21
+   oathToolkit = throw "'oathToolkit' has been renamed to/replaced by 'oath-toolkit'"; # Converted to throw 2025-10-27
+   obb = throw "obb has been removed because it has been marked as broken since 2023."; # Added 2025-10-11
++  obexd = throw "'obexd' has been removed because it is unmaintained and now part of bluez"; # Added 2026-12-23
+   obexfs = throw "'obexfs'  has been removed as it was unmaintained upstream"; # Added 2026-05-31
+   obliv-c = throw "obliv-c has been removed from Nixpkgs, as it has been unmaintained upstream for 4 years and does not build with supported GCC versions"; # Added 2025-08-18
+   ocis = throw "'ocis' has been removed because the package was lagging three major versions behind upstream"; # added 2026-08-02
