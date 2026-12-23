@@ -1,17 +1,15 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "BerriJ" <BerriJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anomaly-hex: 3.4.0 -> 3.9.1
-Date: Wed, 23 Dec 2026 09:39:35 +0000
-Message-ID: <595970.rc5030552480@nixpkgs.nixlore.dev>
-In-Reply-To: <595970.rc5023481227@nixpkgs.nixlore.dev>
-References: <595970@nixpkgs.nixlore.dev> <595970.rc5023481227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xsdata-pydantic: 24.5 -> 26.12
+Date: Wed, 23 Dec 2026 09:40:31 +0000
+Message-ID: <604103.c7987603758@nixpkgs.nixlore.dev>
+In-Reply-To: <604103@nixpkgs.nixlore.dev>
+References: <604103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#discussion_r5030552480
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604103#issuecomment-7987603758
+X-GitHub-Login: BerriJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anomaly-hex/package.nix b/pkgs/by-name/an/anomaly-hex/package.nix
-
-Done, feel free to add to the merge queue at your convenience @SuperSandro2000
+Superseded by #606329
