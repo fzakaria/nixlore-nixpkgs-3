@@ -1,66 +1,39 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] python3Packages.alexapy: 1.35.0 -> 1.40.1
-Date: Wed, 23 Dec 2026 16:08:16 +0000
-Message-ID: <606534.patch.867f600b4837@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] python3Packages.music-assistant-models: 1.1.242 -> 1.1.264
+Date: Wed, 23 Dec 2026 16:08:17 +0000
+Message-ID: <606534.patch.6c5df818d413@nixpkgs.nixlore.dev>
 In-Reply-To: <606534@nixpkgs.nixlore.dev>
 References: <606534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534/commits/867f600b48373d6629e4a9b3d9de657d333ddd71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534/commits/6c5df818d41363ac1e1a7ec6859f1e240d0d3863
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/alexapy/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ .../python-modules/music-assistant-models/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/alexapy/default.nix b/pkgs/development/python-modules/alexapy/default.nix
-index 807572269ca8..03875d5b6c79 100644
---- a/pkgs/development/python-modules/alexapy/default.nix
-+++ b/pkgs/development/python-modules/alexapy/default.nix
-@@ -9,6 +9,7 @@
-   certifi,
-   cryptography,
-   fetchFromGitLab,
-+  httpx,
-   poetry-core,
-   pyotp,
-   requests,
-@@ -18,18 +19,16 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "alexapy";
--  version = "1.35.0";
-+  version = "1.40.1";
+diff --git a/pkgs/development/python-modules/music-assistant-models/default.nix b/pkgs/development/python-modules/music-assistant-models/default.nix
+index 6e9dbedb5ed0..8aebe64940d2 100644
+--- a/pkgs/development/python-modules/music-assistant-models/default.nix
++++ b/pkgs/development/python-modules/music-assistant-models/default.nix
+@@ -25,14 +25,14 @@ buildPythonPackage (finalAttrs: {
+   pname = "music-assistant-models";
+   # Must be compatible with music-assistant-client package
+   # nixpkgs-update: no auto update
+-  version = "1.1.242";
++  version = "1.1.264";
    pyproject = true;
  
-   src = fetchFromGitLab {
-     owner = "keatontaylor";
-     repo = "alexapy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LIjO/79Tk3JhbDD/ZTfy8wCiEc1P9HuukgMjIBt7PVw=";
-+    hash = "sha256-jnqE41eL3SHOpSb6q97yGVkr8k+aEsr9lr0EfcOMffE=";
+   src = fetchFromGitHub {
+     owner = "music-assistant";
+     repo = "models";
+     tag = finalAttrs.version;
+-    hash = "sha256-1oA/+cmMXksSMLd9vgbVmqeHZ1TXny0iY59FcLEEB/0=";
++    hash = "sha256-OGspbX9G2vHeJ7++XlTQRk3fIvl676ixlp55e07w+L8=";
    };
  
--  pythonRelaxDeps = [ "aiofiles" ];
--
-   build-system = [ poetry-core ];
- 
-   dependencies = [
-@@ -40,11 +39,13 @@ buildPythonPackage (finalAttrs: {
-     beautifulsoup4
-     certifi
-     cryptography
-+    httpx
-     pyotp
-     requests
-     simplejson
-     yarl
--  ];
-+  ]
-+  ++ httpx.optional-dependencies.http2;
- 
-   pythonImportsCheck = [ "alexapy" ];
- 
+   nativeBuildInputs = [ pyprojectVersionPatchHook ];
