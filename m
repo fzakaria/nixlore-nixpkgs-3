@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] erlang: 28.5.0.10 -> 28.5.0.11, 29.2 -> 29.2.1
-Date: Wed, 23 Dec 2026 05:10:28 +0000
-Message-ID: <606278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] beam28Packages.erlang: 28.5.0.10 -> 28.5.0.11
+Date: Wed, 23 Dec 2026 05:10:29 +0000
+Message-ID: <606278.patch.ea05a29887da@nixpkgs.nixlore.dev>
+In-Reply-To: <606278@nixpkgs.nixlore.dev>
+References: <606278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606278/commits/ea05a29887dad0efc1050906c772c44a547d5de7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #605618.
+Diff: https://github.com/erlang/otp/compare/OTP-28.5.0.10...OTP-28.5.0.11
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/erlang/otp/releases/tag/OTP-28.5.0.11
+(cherry picked from commit 9a8bc66324a872a52b37d008f365bdccf197a538)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606278
-base-commit: cd9ab9705f07dcece66a1dc31a829133919b32bd
+ pkgs/development/interpreters/erlang/28.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/erlang/28.nix b/pkgs/development/interpreters/erlang/28.nix
+index 9ed7b58cc78a..8ca3becac59c 100644
+--- a/pkgs/development/interpreters/erlang/28.nix
++++ b/pkgs/development/interpreters/erlang/28.nix
+@@ -1,6 +1,6 @@
+ genericBuilder:
+ 
+ genericBuilder {
+-  version = "28.5.0.10";
+-  hash = "sha256-tB5sO++NGkFfU3rJrPNThhmOcmtPjlVgbdVMk/ZKQWQ=";
++  version = "28.5.0.11";
++  hash = "sha256-EUxsTyZpYPQJURBxyRMQWXmmFRTJwFYKX7e7SSaQ+ho=";
+ }
