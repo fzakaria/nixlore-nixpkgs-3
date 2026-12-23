@@ -1,34 +1,94 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] lact: install polkit policy
-Date: Wed, 23 Dec 2026 19:21:35 +0000
-Message-ID: <606584.patch.c565419ffeb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] lact: link libdrm instead of patching rpaths
+Date: Wed, 23 Dec 2026 19:21:36 +0000
+Message-ID: <606584.patch.9ae6a4842fa5@nixpkgs.nixlore.dev>
 In-Reply-To: <606584@nixpkgs.nixlore.dev>
 References: <606584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606584/commits/c565419ffeb658887e37290b506b549ed824f4fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606584/commits/9ae6a4842fa5f85922f32b6829c8709d5ffcd5a0
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (Claude Opus 5.6)
 ---
- pkgs/by-name/la/lact/package.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/by-name/la/lact/package.nix | 36 ++------------------------------
+ 1 file changed, 2 insertions(+), 34 deletions(-)
 
 diff --git a/pkgs/by-name/la/lact/package.nix b/pkgs/by-name/la/lact/package.nix
-index 840fb9467c4e..caaa2d7fb9b4 100644
+index caaa2d7fb9b4..6d48ab6788a3 100644
 --- a/pkgs/by-name/la/lact/package.nix
 +++ b/pkgs/by-name/la/lact/package.nix
-@@ -116,10 +116,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   rustPlatform,
+-  stdenv,
+   fetchFromGitHub,
+   pkg-config,
+   wrapGAppsHook4,
+@@ -13,8 +12,6 @@
+   libadwaita,
+   libdisplay-info,
+   libdrm,
+-  ocl-icd,
+-  vulkan-loader,
+   vulkan-tools,
+   coreutils,
+   systemdMinimal,
+@@ -55,8 +52,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     libadwaita
+     libdisplay-info
+     libdrm
+-    ocl-icd
+-    vulkan-loader
+     vulkan-tools
+     hwdata
+     fuse3
+@@ -71,21 +66,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=tests::apply_settings"
+   ];
+ 
+-  # we do this here so that the binary is usable during integration tests
+-  env.RUSTFLAGS = lib.optionalString stdenv.targetPlatform.isElf (
+-    lib.concatStringsSep " " [
+-      "-C link-arg=-Wl,-rpath,${
+-        lib.makeLibraryPath [
+-          vulkan-loader
+-          libdrm
+-          ocl-icd
+-        ]
+-      }"
+-      "-C link-arg=-Wl,--add-needed,${vulkan-loader}/lib/libvulkan.so"
+-      "-C link-arg=-Wl,--add-needed,${libdrm}/lib/libdrm.so"
+-      "-C link-arg=-Wl,--add-needed,${ocl-icd}/lib/libOpenCL.so"
+-    ]
+-  );
++  # dlopen'd
++  env.RUSTFLAGS = "-C link-args=-Wl,--push-state,--no-as-needed,-ldrm,--pop-state";
+ 
+   postPatch = ''
+     substituteInPlace lact-daemon/src/server/handler.rs \
+@@ -126,20 +108,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     )
    '';
  
-   postInstall = ''
--    install -Dm444 res/lactd.service -t $out/lib/systemd/system
--    install -Dm444 res/io.github.ilya_zlobintsev.LACT.desktop -t $out/share/applications
--    install -Dm444 res/io.github.ilya_zlobintsev.LACT.svg -t $out/share/icons/hicolor/scalable/apps
--    install -Dm444 res/io.github.ilya_zlobintsev.LACT.metainfo.xml -t $out/share/metainfo
-+    make install-resources DESTDIR= PREFIX=$out
-   '';
- 
-   preFixup = ''
+-  postFixup = lib.optionalString stdenv.targetPlatform.isElf ''
+-    patchelf $out/bin/.lact-wrapped \
+-    --add-needed libvulkan.so \
+-    --add-needed libdrm.so \
+-    --add-needed libOpenCL.so \
+-    --add-rpath ${
+-      lib.makeLibraryPath [
+-        vulkan-loader
+-        libdrm
+-        ocl-icd
+-      ]
+-    }
+-  '';
+-
+   passthru.updateScript = nix-update-script { };
+   passthru.tests = {
+     inherit (nixosTests) lact;
