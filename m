@@ -1,31 +1,22 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perfetto: fix cross-compilation conditional
-Date: Wed, 23 Dec 2026 11:28:39 +0000
-Message-ID: <606367.patch.4feb2d8e513f@nixpkgs.nixlore.dev>
-In-Reply-To: <606367@nixpkgs.nixlore.dev>
-References: <606367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blood: init at 0.0.19
+Date: Wed, 23 Dec 2026 11:23:19 +0000
+Message-ID: <606197.c7990653649@nixpkgs.nixlore.dev>
+In-Reply-To: <606197@nixpkgs.nixlore.dev>
+References: <606197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606367/commits/4feb2d8e513f621c3862f6ca1eb4dc5542b9e8ae
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606197#issuecomment-7990653649
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223112319.WcXQ8cHMMvhK4DnTLdyPPOh8ZpVrynQ4_Rj3e5qHwxg@z>
 
----
- pkgs/by-name/pe/perfetto/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Blood is early pre-alpha and will change a lot, with no backward compatibility before 1.0. The ownership checker has [known gaps](https://github.com/anomalyco/blood/blob/dev/.github/SECURITY.md#what-blood-does-and-doesnt-protect). The cryptography and TLS are unaudited. Do not use them in production.
 
-diff --git a/pkgs/by-name/pe/perfetto/package.nix b/pkgs/by-name/pe/perfetto/package.nix
-index 4b9136c7da0a..2e303b154c6c 100644
---- a/pkgs/by-name/pe/perfetto/package.nix
-+++ b/pkgs/by-name/pe/perfetto/package.nix
-@@ -26,7 +26,7 @@
- 
- let
-   inherit (stdenv.hostPlatform) isStatic isDarwin extensions;
--  isCross = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+  isCross = stdenv.buildPlatform != stdenv.hostPlatform;
-   libName = "libperfetto${if isStatic then ".a" else extensions.sharedLibrary}";
- 
-   # Required for both the SDK and tools output:
+I think this was merged prematurely. Is there any package that depends on this? Otherwise I'd propose reverting the init before this hits any stable channels next year. https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package explicitly states:
+
+> We don't want to include projects that are too immature 
+
+and the upstream README confirms that this isn't ready for general use
