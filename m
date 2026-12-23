@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] free42: 3.5.5 -> 3.5.6
-Date: Wed, 23 Dec 2026 07:35:48 +0000
-Message-ID: <606307.patch.f30ef03e52a3@nixpkgs.nixlore.dev>
-In-Reply-To: <606307@nixpkgs.nixlore.dev>
-References: <606307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libplist: enable strictDeps, structuredAttrs, modernize
+Date: Wed, 23 Dec 2026 07:36:28 +0000
+Message-ID: <604997.merged.1798011388@nixpkgs.nixlore.dev>
+In-Reply-To: <604997@nixpkgs.nixlore.dev>
+References: <604997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606307/commits/f30ef03e52a3a1ee8a848701c5152b44e6f5ea63
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604997
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/free42/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fr/free42/package.nix b/pkgs/by-name/fr/free42/package.nix
-index 2595421b132b..32c1d39aa063 100644
---- a/pkgs/by-name/fr/free42/package.nix
-+++ b/pkgs/by-name/fr/free42/package.nix
-@@ -11,11 +11,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "free42";
--  version = "3.5.5";
-+  version = "3.5.6";
- 
-   src = fetchurl {
-     url = "https://thomasokken.com/free42/upstream/free42-nologo-${finalAttrs.version}.tgz";
--    hash = "sha256-C4xIDqw425lu239ZdQxyy1PgUr6S87XZpJtagzeVHcQ=";
-+    hash = "sha256-7f8gW8RvuHENetdKnM2g+UE3oxCbdk/YkicuMsawJzY=";
-   };
- 
-   nativeBuildInputs = [
+Merged into staging as aab949efc042c38542b53e07f5d89c6bd66189bc.
