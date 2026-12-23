@@ -1,63 +1,20 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] froide-govplan: fix build
-Date: Wed, 23 Dec 2026 14:35:46 +0000
-Message-ID: <606442.patch.78d77b19a959@nixpkgs.nixlore.dev>
-In-Reply-To: <606442@nixpkgs.nixlore.dev>
-References: <606442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sable-next-unwrapped, sable-next: init at 26.12.2
+Date: Wed, 23 Dec 2026 17:01:36 +0000
+Message-ID: <577286.c8001309628@nixpkgs.nixlore.dev>
+In-Reply-To: <577286@nixpkgs.nixlore.dev>
+References: <577286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606442/commits/78d77b19a9590c52e97d55eddef579e13fc6c80c
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577286#issuecomment-8001309628
+X-GitHub-Login: LashaKamadadze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223170136.AfGCNol3r0hfJoIjPAj_NevJBaT7sdi80cTqSCzs43Y@z>
 
----
- pkgs/by-name/fr/froide-govplan/package.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+https://github.com/user-attachments/assets/2b522969-8537-4d01-b1f7-5f3b0a0e1437
 
-diff --git a/pkgs/by-name/fr/froide-govplan/package.nix b/pkgs/by-name/fr/froide-govplan/package.nix
-index d4cb32d884b1..625fec4e6b37 100644
---- a/pkgs/by-name/fr/froide-govplan/package.nix
-+++ b/pkgs/by-name/fr/froide-govplan/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   python3Packages,
-   fetchFromGitHub,
-+  fetchPnpmDeps,
-   makeBinaryWrapper,
-   froide,
-   gdal,
-@@ -13,6 +14,16 @@
- }:
- let
-   inherit (froide) python;
-+
-+  # Pinning older froide version which still compatible with standalone
-+  # setup of froide-govplan
-+  froideVersion = "0-unstable-2026-08-19";
-+  froideSrc = fetchFromGitHub {
-+    owner = "okfde";
-+    repo = "froide";
-+    rev = "a83f2c28e96f15c55f3009cdadbf2a8fcf17fda8";
-+    hash = "sha256-hC/CfKh8PTuDiB8PvjdpbOjEVLwVGyR4lxBBcm9vcRg=";
-+  };
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "froide-govplan";
-@@ -78,6 +89,15 @@ python.pkgs.buildPythonApplication rec {
-     # Patch froide to avoid loading account module
-     (toPythonModule (
-       froide.overridePythonAttrs (prev: {
-+        version = froideVersion;
-+        src = froideSrc;
-+        pnpmDeps = fetchPnpmDeps {
-+          inherit (prev) pname;
-+          version = froideVersion;
-+          src = froideSrc;
-+          fetcherVersion = 5;
-+          hash = "sha256-rxdv06ttnWZ0ve4EAXagd0uc4bni74Mud/tA9WkKzLM=";
-+        };
-         patches = prev.patches ++ [ ./froide_avoid_loading_account_module.patch ];
-         doCheck = false;
-       })
+didn't expect getting a package merged to be this hard.
+
+I've been working on this for the past two months :DD
