@@ -1,30 +1,33 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins.mkTmuxPlugin: support finalAttrs
-Date: Mon, 31 Aug 2026 15:10:58 +0000
-Message-ID: <554924.rc3895715808@nixpkgs.nixlore.dev>
-In-Reply-To: <554924.patch.d7c601d34638@nixpkgs.nixlore.dev>
-References: <554924@nixpkgs.nixlore.dev> <554924.patch.d7c601d34638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] music-discord-rpc: add kamadorueda to maintainers
+Date: Wed, 23 Dec 2026 22:21:02 +0000
+Message-ID: <606671.patch.83bd1a754371@nixpkgs.nixlore.dev>
+In-Reply-To: <606671@nixpkgs.nixlore.dev>
+References: <606671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554924#discussion_r3895715808
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606671/commits/83bd1a754371a49a0732facf6dbd3a7c51c6a2a8
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260831151058.PH0TFmLTdEz_Wfkc9ifZLQbAWvt2L9vJMLiUUdAgPOA@z>
+Message-ID: <20261223222102.buIyKWARzVqceH6hrnuQvXlrGv9qsaYaKcWAQ5a8Uj8@z>
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -10,70 +10,61 @@
-> [...]
-> +        buildPhase ? ":",
-> +        addonInfo ? null,
-> +        preInstall ? "",
-> +        postInstall ? "",
-> +        path ? lib.getName pluginName,
-> +        ...
-> +      }:
-> +      {
+Assisted-by: Claude Code (claude-sonnet-5-6)
+---
+ pkgs/by-name/mu/music-discord-rpc/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Since none of the input attributes are ignored, all of the package metadata related input attributes should be referenced via `finalAttrs` so that there are overridable.
-
-Unless there are attributes that should not be overrideable.
+diff --git a/pkgs/by-name/mu/music-discord-rpc/package.nix b/pkgs/by-name/mu/music-discord-rpc/package.nix
+index b695baf82ba2..37c8dc0671c0 100644
+--- a/pkgs/by-name/mu/music-discord-rpc/package.nix
++++ b/pkgs/by-name/mu/music-discord-rpc/package.nix
+@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://github.com/patryk-ku/music-discord-rpc";
+     changelog = "https://github.com/patryk-ku/music-discord-rpc/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.kamadorueda ];
+     mainProgram = "music-discord-rpc";
+   };
+ })
