@@ -1,51 +1,67 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pocket-id: 3.2.0 -> 3.3.0
-Date: Wed, 23 Dec 2026 07:55:38 +0000
-Message-ID: <606309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pocket-id: 3.2.0 -> 3.3.0
+Date: Wed, 23 Dec 2026 07:55:39 +0000
+Message-ID: <606309.patch.532fd6939eaa@nixpkgs.nixlore.dev>
+In-Reply-To: <606309@nixpkgs.nixlore.dev>
+References: <606309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606309/commits/532fd6939eaa027de767d8228ca36957fa2b75ca
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There seems to be a new "openapi" binary but it doesn't seem to be relevant to running the service itself, so it's now omitted from the build.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [X] [Package tests] at `passthru.tests`.
-  - [X] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606309
-base-commit: 7f824783373f81f0a805ec66e3bab371a589f991
+ pkgs/by-name/po/pocket-id/package.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
+index 91585aa19083..1afbc751360b 100644
+--- a/pkgs/by-name/po/pocket-id/package.nix
++++ b/pkgs/by-name/po/pocket-id/package.nix
+@@ -14,18 +14,21 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "pocket-id";
+-  version = "3.2.0";
++  version = "3.3.0";
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pocket-id";
+     repo = "pocket-id";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-yOCAb7bWNqfNTLtPEGZEN5Ul50SPbgPkHmOVpKbImAQ=";
++    hash = "sha256-MnPGHA2r0hifMYyAj2LlxpD7sQFH0qXLlYfhSDROr+g=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/backend";
+ 
+-  vendorHash = "sha256-6YJ0K5KQ+k6WOs5eBBSFRiHdwtp1Z7aJmfA79vmWdxI=";
++  vendorHash = "sha256-MfydEzjaIE3rJqMdesSoHb8lxBrSeHndI+Jt+mf4+xg=";
++
++  subPackages = [ "cmd" ];
+ 
+   env.CGO_ENABLED = 0;
+   ldflags = [
+@@ -37,6 +40,10 @@ buildGoModule (finalAttrs: {
+     cp -r ${finalAttrs.frontend}/lib/pocket-id-frontend/dist frontend/dist
+   '';
+ 
++  preCheck = ''
++    unset subPackages
++  '';
++
+   checkFlags = [
+     "-tags=unit"
+   ];
+@@ -70,7 +77,7 @@ buildGoModule (finalAttrs: {
+       inherit (finalAttrs) pname version src;
+       pnpm = pnpm_12;
+       fetcherVersion = 5;
+-      hash = "sha256-T5qyPwyJAksGtwfD2s+WflDPcTHbKmERT02MG3MUuOU=";
++      hash = "sha256-zfqQ2ZG5qeV6i61FNauwB5k+4OdTkmxm13lPDv256k8=";
+     };
+ 
+     env.BUILD_OUTPUT_PATH = "dist";
