@@ -1,6 +1,6 @@
 From: "knockknock10" <knockknock10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kamel: init at 2.12.0
+Subject: [PATCH 0/4] kamel: init at 2.12.0
 Date: Wed, 23 Dec 2026 05:09:54 +0000
 Message-ID: <606277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -9,7 +9,7 @@ X-GitHub-Login: knockknock10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223050954.uPXKr4IP5UuySIZ0K6rLswwilfonJjXyvM4j4b8nwIg@z>
+Message-ID: <20261223050954.X_WlA9yS2Qa0FKUC8GUDZzcFtGxdYd8hIZjkyA51cBM@z>
 
 https://github.com/apache/camel-k/issues/6501
 https://camel.apache.org/camel-k/
