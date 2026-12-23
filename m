@@ -1,27 +1,23 @@
 From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] music-assistant: 2.10.6 -> 2.11.1
-Date: Wed, 23 Dec 2026 16:51:23 +0000
-Message-ID: <606534.rc5035722901@nixpkgs.nixlore.dev>
-In-Reply-To: <606534.patch.038c0fd429cf@nixpkgs.nixlore.dev>
-References: <606534@nixpkgs.nixlore.dev> <606534.patch.038c0fd429cf@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 16:52:36 +0000
+Message-ID: <606534.rc5035737793@nixpkgs.nixlore.dev>
+In-Reply-To: <606534.patch.a5f2b09ff29b@nixpkgs.nixlore.dev>
+References: <606534@nixpkgs.nixlore.dev> <606534.patch.a5f2b09ff29b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534#discussion_r5035722901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534#discussion_r5035737793
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
-> @@ -130,40 +104,62 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-> [...]
-> +    fi
-> +
-> +    # Remove the aiolibdatachannel substitution after 2.11.1 as this is no longer pinned to source.
->      substituteInPlace pyproject.toml \
->        --replace-fail "0.0.0" "${finalAttrs.version}" \
-> -      --replace-fail "==" ">="
-> +      --replace-fail "==" ">=" \
-> +      --replace-fail "aiolibdatachannel @ git+https://github.com/music-assistant/aiolibdatachannel@950e7f0fef33000e701bae48e4872913cebbcc9a" "aiolibdatachannel>=${pythonPackages.aiolibdatachannel.version}"
+> diff --git a/pkgs/by-name/to/toothspin/package.nix b/pkgs/by-name/to/toothspin/package.nix
+> @@ -6,20 +6,18 @@
+>  
+>  python3Packages.buildPythonApplication rec {
+>    pname = "toothspin";
+> -  version = "0.7.1";
+> +  version = "0.8.0";
 
-the new aiolibdatachannel package (replacing the custom fork) has the change that is required in the fork. music-assistant `dev` branch now uses the upstream as well, so this replace-fail will go away next release.
+related fallout from updating aiosendspin (tried not to break related packages)
