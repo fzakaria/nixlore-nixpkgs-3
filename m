@@ -1,57 +1,44 @@
-From: "Godalin" <Godalin@users.noreply.github.com>
+From: "Linyu Yang" <40310265+Godalin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmuxPlugins.tmux-which-key: fix XDG initialization on Darwin
-Date: Wed, 23 Dec 2026 13:59:15 +0000
-Message-ID: <606416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmuxPlugins.tmux-which-key: fix XDG initialization on Darwin
+Date: Wed, 23 Dec 2026 13:59:16 +0000
+Message-ID: <606416.patch.edca5ab0d22c@nixpkgs.nixlore.dev>
+In-Reply-To: <606416@nixpkgs.nixlore.dev>
+References: <606416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606416/commits/edca5ab0d22c063dd5a8d0a8dccd41ad90f1d54d
 X-GitHub-Login: Godalin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I encountered a compatibility issue with tmux-which-key on macOS and replaced the system `realpath` and `readlink` commands with those from GNU coreutils.
-```sh
-realpath --relative-to="$HOME" "$XDG_CONFIG_HOME"
-```
-Machine translation, diagnosis, patch and simulated testing by OpenAI Codex (GPT-6).
-
 Assisted-by: OpenAI Codex (GPT-6)
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606416
-base-commit: 6f1dea5d2ad59600e853d66d3d179d738bdeb3c7
+ pkgs/misc/tmux-plugins/tmux-which-key/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/tmux-plugins/tmux-which-key/default.nix b/pkgs/misc/tmux-plugins/tmux-which-key/default.nix
+index a86ffb6a0308..7ffb99be0bb9 100644
+--- a/pkgs/misc/tmux-plugins/tmux-which-key/default.nix
++++ b/pkgs/misc/tmux-plugins/tmux-which-key/default.nix
+@@ -3,6 +3,7 @@
+   fetchFromGitHub,
+   lib,
+   check-jsonschema,
++  coreutils,
+   python3,
+ }:
+ mkTmuxPlugin {
+@@ -15,8 +16,10 @@ mkTmuxPlugin {
+   ];
+ 
+   postPatch = ''
+-    substituteInPlace plugin.sh.tmux --replace-fail \
+-      python3 "${lib.getExe (python3.withPackages (ps: with ps; [ pyyaml ]))}"
++    substituteInPlace plugin.sh.tmux \
++      --replace-fail 'realpath ' '${lib.getExe' coreutils "realpath"} ' \
++      --replace-fail 'readlink ' '${lib.getExe' coreutils "readlink"} ' \
++      --replace-fail python3 "${lib.getExe (python3.withPackages (ps: with ps; [ pyyaml ]))}"
+   '';
+ 
+   preInstall = ''
