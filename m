@@ -1,76 +1,62 @@
-From: "qbisicwate" <qbisicwate@gmail.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/23] dolfinx: use C++ basix
-Date: Tue, 22 Dec 2026 14:24:34 +0000
-Message-ID: <605994.patch.f1f47a97d5c0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] petsc: 3.25.5 -> 3.26.2; bulk upgrade of petsc related packages
+Date: Wed, 23 Dec 2026 04:50:16 +0000
+Message-ID: <605994.c7979860341@nixpkgs.nixlore.dev>
 In-Reply-To: <605994@nixpkgs.nixlore.dev>
 References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/f1f47a97d5c0f45fed47cc68c8c5b3be9f99a328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994#issuecomment-7979860341
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223045016.IXRkD2N2Qzmarv6E4DZfkU8j7OXUKCGcsY3iK-_VxgM@z>
 
-Depend on the C++ basix package instead of python3Packages.fenics-basix,
-disable the Python hint used to locate Basix, and make the pkg-config
-test resolve Requires with --exists and --cflags --libs.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605994`
+Commit: `f42b1f99fa7d154de88a218d2b8378627c549c44`
+
 ---
- pkgs/by-name/do/dolfinx/package.nix | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/do/dolfinx/package.nix b/pkgs/by-name/do/dolfinx/package.nix
-index 46c6550228c2..b4459d7ed476 100644
---- a/pkgs/by-name/do/dolfinx/package.nix
-+++ b/pkgs/by-name/do/dolfinx/package.nix
-@@ -12,8 +12,9 @@
-   kahip,
-   adios2,
-   python3Packages,
-+  basix,
-   catch2_3,
--  testers,
-+  runCommand,
-   withParmetis ? false,
- }:
- let
-@@ -55,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-     dolfinxPackages.hdf5
-     dolfinxPackages.slepc
-     dolfinxPackages.adios2
--    python3Packages.fenics-basix
-+    basix
-     python3Packages.fenics-ffcx
-   ];
- 
-@@ -63,6 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cmakeFlags = [
-     (lib.cmakeFeature "DOLFINX_ENABLE_ADIOS2" "ON")
-+    # Find the installed C++ Basix instead of the Python module's directory.
-+    (lib.cmakeBool "DOLFINX_BASIX_PYTHON" false)
-     (lib.cmakeFeature "DOLFINX_ENABLE_HDF5" "ON")
-     (lib.cmakeFeature "DOLFINX_ENABLE_PETSC" "ON")
-     (lib.cmakeFeature "DOLFINX_ENABLE_PARMETIS" (if withParmetis then "ON" else "OFF"))
-@@ -77,9 +80,18 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   passthru.tests = {
--    pkg-config = testers.hasPkgConfigModules {
--      package = finalAttrs.finalPackage;
--    };
-+    # Unlike hasPkgConfigModules, also resolve Requires via --exists and --cflags --libs.
-+    pkg-config =
-+      runCommand "${finalAttrs.pname}-pkg-config-test"
-+        {
-+          nativeBuildInputs = [ pkg-config ];
-+          buildInputs = [ finalAttrs.finalPackage ];
-+        }
-+        ''
-+          pkg-config --exists dolfinx
-+          pkg-config --cflags --libs dolfinx
-+          touch $out
-+        '';
-     unittests = stdenv.mkDerivation {
-       pname = "${finalAttrs.pname}-unittests";
-       inherit (finalAttrs) version src;
+  ✅ 35 packages built:
+
+- dolfinx
+- kahip
+- petsc
+- precice
+- python313Packages.fenics-basix
+- python313Packages.fenics-dolfinx
+- python313Packages.fenics-ffcx
+- python313Packages.fenics-ufl
+- python313Packages.firedrake
+- python313Packages.firedrake-fiat
+- python313Packages.firedrake-rtree
+- python313Packages.firedrake-ufl
+- python313Packages.kahip
+- python313Packages.mpi-pytest
+- python313Packages.petsc4py
+- python313Packages.petsctools
+- python313Packages.pyadjoint-ad
+- python313Packages.pyprecice
+- python313Packages.slepc4py
+- python314Packages.fenics-basix
+- python314Packages.fenics-dolfinx
+- python314Packages.fenics-ffcx
+- python314Packages.fenics-ufl
+- python314Packages.firedrake
+- python314Packages.firedrake-fiat
+- python314Packages.firedrake-rtree
+- python314Packages.firedrake-ufl
+- python314Packages.kahip
+- python314Packages.mpi-pytest
+- python314Packages.petsc4py
+- python314Packages.petsctools
+- python314Packages.pyadjoint-ad
+- python314Packages.pyprecice
+- python314Packages.slepc4py
+- slepc
