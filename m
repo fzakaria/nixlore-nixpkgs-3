@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] autobrr: run web checks
-Date: Wed, 23 Dec 2026 12:31:53 +0000
-Message-ID: <606389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autobrr: run web checks
+Date: Wed, 23 Dec 2026 12:31:54 +0000
+Message-ID: <606389.patch.b85a3477e0ab@nixpkgs.nixlore.dev>
+In-Reply-To: <606389@nixpkgs.nixlore.dev>
+References: <606389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606389/commits/b85a3477e0ab4f8ed1014afd117a8589c092ca43
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #606071.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 39f9e4cf12b344476ef8267ba6685700f3354f2e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606389
-base-commit: 02e87852162da41f344889dd3f15c8bdc02bcc96
+ pkgs/by-name/au/autobrr/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/au/autobrr/package.nix b/pkgs/by-name/au/autobrr/package.nix
+index b418dd5609e9..4b333d9269f7 100644
+--- a/pkgs/by-name/au/autobrr/package.nix
++++ b/pkgs/by-name/au/autobrr/package.nix
+@@ -88,6 +88,13 @@ buildGoModule (finalAttrs: {
+         cp -r dist "$out"
+         runHook postInstall
+       '';
++
++      doCheck = true;
++      checkPhase = ''
++        runHook preCheck
++        pnpm test
++        runHook postCheck
++      '';
+     });
+   };
+ 
