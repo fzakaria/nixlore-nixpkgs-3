@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gagit: 4 -> 5
-Date: Wed, 23 Dec 2026 14:46:52 +0000
-Message-ID: <606032.merged.1798037212@nixpkgs.nixlore.dev>
-In-Reply-To: <606032@nixpkgs.nixlore.dev>
-References: <606032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] gixy: 0.1.21 -> 0.13.0; RFC: switch to maintained fork
+Date: Wed, 23 Dec 2026 14:46:53 +0000
+Message-ID: <471466.merged.1798037213@nixpkgs.nixlore.dev>
+In-Reply-To: <471466@nixpkgs.nixlore.dev>
+References: <471466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606032
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471466
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f2082ec139a2e9e4a2930a48b9518aa73ef7651.
+Merged into master as 8b923b8a147b4bfa491104dfceb5f37d33446905.
