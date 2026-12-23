@@ -1,45 +1,27 @@
-From: "SINGH-RAJVEER" <SINGH-RAJVEER@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixbox: init at 0.5.5
-Date: Wed, 23 Dec 2026 03:49:55 +0000
-Message-ID: <606263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kool: 3.9.0 -> 3.11.0
+Date: Wed, 23 Dec 2026 18:11:07 +0000
+Message-ID: <572214.r6484537735@nixpkgs.nixlore.dev>
+In-Reply-To: <572214@nixpkgs.nixlore.dev>
+References: <572214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606263
-X-GitHub-Login: SINGH-RAJVEER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572214#pullrequestreview-6484537735
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223034955.H7kiJ3qiG62L43xnibvoNushXP9nAjguEw2gXnIz3BE@z>
 
-[NixBox v0.5.5](https://github.com/SINGH-RAJVEER/nixbox/releases/tag/v0.5.5)
+Approved.
 
-[Previous review](https://github.com/NixOS/nixpkgs/pull/556671) · [NUR listing](https://nur.nix-community.org/repos/rajveer/)
+- [x] Only `version`, the source hash and `vendorHash` changed (1 file).
+- [x] Source hash matches a fresh fetch of tag 3.11.0; the new `vendorHash` builds.
+- [x] No `.gitattributes` in the tag.
+- [x] Built on x86_64-linux with `nix-build`; the package tests pass (19 packages).
+- [x] `kool --version` prints `kool version 3.11.0` (versionCheckHook passes).
 
-- `nur.repos.rajveer.nixbox` (GUI)
-- `nur.repos.rajveer.nixbox-tui` (TUI)
-- `nur.repos.rajveer.nixbox-cli` (CLI)
+This review was prepared with AI assistance; I checked the result.
 
-## Nixpkgs packages
+@NixOS/nixpkgs-merge-bot merge
 
-- `nixbox` → `nixbox-gui` (also added to the user's desktop)
-- `nixbox-tui` → `nixbox`
-- `nixbox-cli` → `nixbox-cli`, `nb`
-
-## Things done
-
-- [x] `nix-build -A nixbox-tui` (`x86_64-linux`, 59 tests passed)
-- [x] `nixbox --help` and `nixbox --version`
-- [x] End-to-end NixOS rebuild from the TUI
-- [x] Contributor self-review
-- [x] `nix-build -A nixbox` (`x86_64-linux`, 36 tests passed)
-- [x] `nix-build -A nixbox-cli` (`x86_64-linux`, 33 tests passed)
-- [x] `nixbox-gui --software-rendering` (Xvfb, NixBox window opened)
-- [x] `nixbox-cli` and `nb` help and version checks
-- [x] `nixpkgs-vet`
-- [ ] Contributor self-review of the GUI and CLI package recipes
-
-Automation disclosure: package recipe, build verification, and draft checklist prepared with Codex (gpt-6.3-Astra).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/606263
-base-commit: 43c2179c498c936670d476c0de23e63d54593fbf
+Reviewed-by: kamadorueda <kamadorueda@users.noreply.github.com>
