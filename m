@@ -1,22 +1,81 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] froide: init NixOS module and froide-animal app
-Date: Wed, 23 Dec 2026 14:35:40 +0000
-Message-ID: <606442@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] froide-animal: init at 0-unstable-2026-12-23
+Date: Wed, 23 Dec 2026 14:35:42 +0000
+Message-ID: <606442.patch.4fb809a6e5af@nixpkgs.nixlore.dev>
+In-Reply-To: <606442@nixpkgs.nixlore.dev>
+References: <606442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606442/commits/4fb809a6e5aff29ad3f4268da96cebc8eeadedcc
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223143540.3Sa-I_N7IjQXvjnFOJ-06AazYSJc_eNCHaE01qdw4U4@z>
 
-- froide: 0-unstable-2026-08-19 -> 0-unstable-2026-11-19
-- froide-govplan: fix build
-- python3Packages.django-amenities: init
-- froide-animal: init
-- nixos/froide: init module with extraApps support, locale compilation, NixOS test and release note
-
+Assisted-by: OpenCode (DeepSeek V4.1 Flash 1214)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606442
-base-commit: a48263920bd0e5a4d268fbee6c177f240e631321
+ pkgs/by-name/fr/froide-animal/package.nix | 55 +++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/fr/froide-animal/package.nix
+
+diff --git a/pkgs/by-name/fr/froide-animal/package.nix b/pkgs/by-name/fr/froide-animal/package.nix
+new file mode 100644
+index 000000000000..977e965e480d
+--- /dev/null
++++ b/pkgs/by-name/fr/froide-animal/package.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  fetchFromGitHub,
++  froide,
++  django-amenities ? froide.python.pkgs.django-amenities,
++}:
++
++let
++  python = froide.python;
++
++  dependencies = [
++    django-amenities
++  ]
++  ++ (with python.pkgs; [
++    geopy
++    python-dateutil
++    requests
++  ]);
++in
++python.pkgs.buildPythonApplication (finalAttrs: {
++  pname = "froide-animal";
++  version = "0-unstable-2026-12-23";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "onny";
++    repo = "froide-animal";
++    rev = "b85f65abda7c565a948e2d329601d066f254bdf5";
++    hash = "sha256-ZWN5+GD1o+RjeYYfxHRhVIgT4osM3OfT4qQCCoFMTBM=";
++  };
++
++  build-system = with python.pkgs; [ setuptools ];
++
++  inherit dependencies;
++
++  postInstall = ''
++    cp -r froide_animal/templates froide_animal/static $out/${python.sitePackages}/froide_animal/
++  '';
++
++  passthru = {
++    inherit python dependencies;
++    pythonPath = python.pkgs.makePythonPath dependencies;
++    froideApp = "froide_animal.apps.FroideAnimalConfig";
++    froideUrls = "froide_animal.urls";
++    froideInstalledApps = [ "django_amenities" ];
++    froideSettings = "froide_animal.amenities";
++  };
++
++  meta = {
++    description = "Froide app for requesting animal welfare inspection reports";
++    homepage = "https://github.com/onny/froide-animal";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.onny ];
++  };
++})
