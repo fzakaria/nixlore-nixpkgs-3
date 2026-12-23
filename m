@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tlvince" <tlvince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] node-core-utils: 7.9.0 -> 7.9.2
-Date: Wed, 23 Dec 2026 11:06:09 +0000
-Message-ID: <606349.merged.1798023969@nixpkgs.nixlore.dev>
-In-Reply-To: <606349@nixpkgs.nixlore.dev>
-References: <606349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soloist: 2.0.0 -> 2.1.1
+Date: Wed, 23 Dec 2026 11:07:28 +0000
+Message-ID: <606324.r6478062856@nixpkgs.nixlore.dev>
+In-Reply-To: <606324@nixpkgs.nixlore.dev>
+References: <606324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606349
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606324#pullrequestreview-6478062856
+X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 068bce4b8e9627e3323474f4e1c867b4c42bb90e.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: tlvince <tlvince@users.noreply.github.com>
