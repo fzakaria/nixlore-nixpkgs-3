@@ -1,39 +1,32 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tinytag: 2.3.3 -> 2.3.4
-Date: Wed, 23 Dec 2026 20:22:48 +0000
-Message-ID: <606619.patch.edfd779786ff@nixpkgs.nixlore.dev>
-In-Reply-To: <606619@nixpkgs.nixlore.dev>
-References: <606619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] agorakit: 1.11 -> 1.11.4
+Date: Wed, 23 Dec 2026 20:23:58 +0000
+Message-ID: <589465.c8007565076@nixpkgs.nixlore.dev>
+In-Reply-To: <589465@nixpkgs.nixlore.dev>
+References: <589465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606619/commits/edfd779786fffeb0bc34be7c38ebfcb40f02d9ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589465#issuecomment-8007565076
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tinytag/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/tinytag/default.nix b/pkgs/development/python-modules/tinytag/default.nix
-index e6833cc8ed05..008c18af8434 100644
---- a/pkgs/development/python-modules/tinytag/default.nix
-+++ b/pkgs/development/python-modules/tinytag/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tinytag";
--  version = "2.3.3";
-+  version = "2.3.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tinytag";
-     repo = "tinytag";
-     tag = finalAttrs.version;
--    hash = "sha256-XbPP3evbvhAgZ6rBxeCjYfHfFrpgIbILyfkp4t/gaFw=";
-+    hash = "sha256-Rxc1mZqwBTZLsUORz4FDcYHCm+Aw9DNajFCuNa5y/vA=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589465`
+Commit: `2b294a9b4c10ca76f6e85b4342bc319bb2dc8015`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- tests.nixos-functions.nixos-test
+- nixos-install-tools
+
+  ✅ 1 package built:
+
+- agorakit
