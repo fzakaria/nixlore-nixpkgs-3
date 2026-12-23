@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.11] ffmpeg_{4,6,7}: updates
-Date: Wed, 23 Dec 2026 20:42:20 +0000
-Message-ID: <606622.merged.1798058540@nixpkgs.nixlore.dev>
-In-Reply-To: <606622@nixpkgs.nixlore.dev>
-References: <606622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinentry_mac: add syhner to maintainers
+Date: Wed, 23 Dec 2026 20:42:22 +0000
+Message-ID: <606615.merged.1798058542@nixpkgs.nixlore.dev>
+In-Reply-To: <606615@nixpkgs.nixlore.dev>
+References: <606615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606622
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606615
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 43b2c1d8493a278026306c7bc687e3d3b2711fe1.
+Merged into master as 2f22678d9c04fdc911efa9edae94a5d8c8262de8.
