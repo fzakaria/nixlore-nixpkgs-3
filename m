@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docs before 6.2.0 Improper Access Control via media-auth Attachment Authorization
-Date: Wed, 23 Dec 2026 15:56:07 +0000
-Message-ID: <606457.closed.1798041367@nixpkgs.nixlore.dev>
-In-Reply-To: <606457@nixpkgs.nixlore.dev>
-References: <606457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.planta: 1.6.0 -> 1.6.1
+Date: Wed, 23 Dec 2026 15:56:30 +0000
+Message-ID: <606388.merged.1798041390@nixpkgs.nixlore.dev>
+In-Reply-To: <606388@nixpkgs.nixlore.dev>
+References: <606388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606457
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606388
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 34f2a77b0a62531b76bb04887081ccff4ccd748a.
