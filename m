@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] nodejs_27: nodejs-27.0.0-alpha.0.4.0 -> nodejs-27.0.0-alpha.0.5.0
-Date: Wed, 23 Dec 2026 16:13:17 +0000
-Message-ID: <606535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs_27: nodejs-27.0.0-alpha.0.4.0 -> nodejs-27.0.0-alpha.0.5.0
+Date: Wed, 23 Dec 2026 16:13:18 +0000
+Message-ID: <606535.patch.29413561c6ed@nixpkgs.nixlore.dev>
+In-Reply-To: <606535@nixpkgs.nixlore.dev>
+References: <606535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606535/commits/29413561c6ed826250eefa2fc2620b9dbe507808
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #606520.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ee62d345883dc7629c4712da2aff02684a9f63b1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606535
-base-commit: d65772d553e99bdde80dfeae3af38c0f6c9c7301
+ pkgs/development/web/nodejs/v27.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v27.nix b/pkgs/development/web/nodejs/v27.nix
+index 741367b112f0..968a9e0cb788 100644
+--- a/pkgs/development/web/nodejs/v27.nix
++++ b/pkgs/development/web/nodejs/v27.nix
+@@ -19,8 +19,8 @@ let
+       [ ];
+ in
+ buildNodejs {
+-  version = "27.0.0-alpha.0.4.0";
+-  sha256 = "50455618dc92a954844acc0a8f8a3424f44940caf6f32206fe84a5a4c16744d9";
++  version = "27.0.0-alpha.0.5.0";
++  sha256 = "be7a856767e2846b1ef1021ecf754d5cf39bbe550c6d03b2857f422b4aa69310";
+   patches =
+     (lib.optional (!(stdenv.hostPlatform.emulatorAvailable buildPackages)) (fetchpatch2 {
+       url = "https://raw.githubusercontent.com/buildroot/buildroot/2f0c31bffdb59fb224387e35134a6d5e09a81d57/package/nodejs/nodejs-src/0003-include-obj-name-in-shared-intermediate.patch";
