@@ -1,50 +1,20 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paseo: 0.22.3 -> 0.22.4
-Date: Wed, 23 Dec 2026 04:38:52 +0000
-Message-ID: <606271.patch.cf8e36e2b865@nixpkgs.nixlore.dev>
-In-Reply-To: <606271@nixpkgs.nixlore.dev>
-References: <606271@nixpkgs.nixlore.dev>
+Subject: Re: lilypond{,-unstable}: fails to find essential fonts
+Date: Wed, 23 Dec 2026 04:39:41 +0000
+Message-ID: <475517.c7979610671@nixpkgs.nixlore.dev>
+In-Reply-To: <475517@nixpkgs.nixlore.dev>
+References: <475517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606271/commits/cf8e36e2b865d6a5646d3bae073c6151e193effc
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475517#issuecomment-7979610671
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/getpaseo/paseo/compare/v0.22.3...v0.22.4
+There's already some code that doesn't do much here
 
-Changelog: https://github.com/getpaseo/paseo/blob/refs/tags/v0.22.4/CHANGELOG.md
----
- pkgs/by-name/pa/paseo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/NixOS/nixpkgs/blob/e3cfdb2f060ee80e3655376d40a90dd24ab4ae9a/pkgs/by-name/li/lilypond/package.nix#L152-L157
 
-diff --git a/pkgs/by-name/pa/paseo/package.nix b/pkgs/by-name/pa/paseo/package.nix
-index 10b5589183e3..4facbcf423ba 100644
---- a/pkgs/by-name/pa/paseo/package.nix
-+++ b/pkgs/by-name/pa/paseo/package.nix
-@@ -14,7 +14,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "paseo";
--  version = "0.22.3";
-+  version = "0.22.4";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -23,13 +23,13 @@ buildNpmPackage (finalAttrs: {
-     owner = "getpaseo";
-     repo = "paseo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TvCin9SL+74G81Q88CEG+V2Z34m5gJOEPeOGmxxwTYw=";
-+    hash = "sha256-VAvPVEfpJxt+1iOPOGrpZCbGtD+1HdnvSl5Li3sTR3c=";
-   };
- 
-   nodejs = nodejs_26;
- 
-   npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-HsGsCxu+7nKPh7oei4iWnD9SHC0jL3c4L58PzQ2/70w=";
-+  npmDepsHash = "sha256-aOguiIDlmPC1+qQ5M8bsI3ZKpRCo/G4eX9/FRwcQCBA=";
- 
-   npmRebuildFlags = [ "--ignore-scripts" ];
- 
+
+Anyway, I don't want to move the fix into lilypond itself since it's for modifying the wrapper and avoiding an entire rebuild just to adjust the font list
