@@ -1,48 +1,36 @@
-From: "rezadoz" <rezadoz@users.noreply.github.com>
+From: "Bryan Bakonyi" <rezadoz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uzura-font: init at 1.00
-Date: Wed, 23 Dec 2026 02:52:15 +0000
-Message-ID: <606250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add rezadoz
+Date: Wed, 23 Dec 2026 02:52:16 +0000
+Message-ID: <606250.patch.97f5fa06522e@nixpkgs.nixlore.dev>
+In-Reply-To: <606250@nixpkgs.nixlore.dev>
+References: <606250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606250/commits/97f5fa06522e43e773daacacd35d68c440acf750
 X-GitHub-Login: rezadoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uzura (うずらフォント) is a handwritten style font for Japanese and the Latin alphabet.
-
-* Homepage: https://azukifont.com/font/uzura.html
-* `unfree` due to terms banning redistribution and modification ttps://azukifont.com/kiyaku.html
-* `azuki` is another font by the author Azusa Hyuga that is already in nixpkgs
-* These fonts are popular for anime subtitling
-
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Font file is installed to `share/fonts/truetype` and detected by `fc-scan`.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606250
-base-commit: b229a5adb2ee91a649ef6e64f004ae5887d169f2
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e834aa7d9f8e..ab022ff30763 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25663,6 +25663,12 @@
+     githubId = 178049808;
+     matrix = "@reylak:unredacted.org";
+   };
++  rezadoz = {
++    name = "Bryan Bakonyi";
++    email = "rezadoz@gmail.com";
++    github = "rezadoz";
++    githubId = 184563800;
++  };
+   rgnns = {
+     email = "jglievano@gmail.com";
+     github = "rgnns";
