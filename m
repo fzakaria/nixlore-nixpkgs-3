@@ -1,27 +1,30 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wayscriber: 0.9.21 -> 0.9.33, add devmobasa and PerchunPak as maintainers
-Date: Wed, 23 Dec 2026 19:59:56 +0000
-Message-ID: <582779.c8006852674@nixpkgs.nixlore.dev>
-In-Reply-To: <582779@nixpkgs.nixlore.dev>
-References: <582779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] autobrr: run web checks
+Date: Wed, 23 Dec 2026 20:00:35 +0000
+Message-ID: <606389.c8006871684@nixpkgs.nixlore.dev>
+In-Reply-To: <606389@nixpkgs.nixlore.dev>
+References: <606389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582779#issuecomment-8006852674
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606389#issuecomment-8006871684
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@connor-grady wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: connor-grady is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: connor-grady is a maintainer of all touched packages on the release-26.11 branch.
 
-Command: `nixpkgs-review pr 582779`
-Commit: `0c62872bab42e44b47525aadfe634351a91c7021`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- wayscriber
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
