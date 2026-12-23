@@ -1,29 +1,81 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: wait for the TAP device of each VLAN
-Date: Wed, 23 Dec 2026 14:48:57 +0000
-Message-ID: <595205.rc5034167827@nixpkgs.nixlore.dev>
-In-Reply-To: <595205.patch.0ce09eb0bc05@nixpkgs.nixlore.dev>
-References: <595205@nixpkgs.nixlore.dev> <595205.patch.0ce09eb0bc05@nixpkgs.nixlore.dev>
+Subject: PDM 2.10.0 before 2.30.0 External Directory Deletion via Committed .venv Symlink
+Date: Wed, 23 Dec 2026 14:48:59 +0000
+Message-ID: <606493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595205#discussion_r5034167827
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606493
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/src/tests/test_vlan.py b/nixos/lib/test-driver/src/tests/test_vlan.py
-> @@ -0,0 +1,57 @@
-> [...]
-> +def write_script(script: Path, body: str) -> None:
-> +    script.write_text(f"#!/bin/sh\n{body}\n")
-> +    script.chmod(script.stat().st_mode | stat.S_IXUSR)
-> +
-> +
-> +def test_waits_for_tap(tmp_path: Path, fake_plug: tuple[Path, Path]) -> None:
-> +    script, marker = fake_plug
-> +    write_script(script, f"sleep 0.5; touch {marker}; exec sleep 60")
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4142)
 
-Not sure I understand the purpose of the `sleep 0.5` here.
+## [CVE-2026-158255](https://tracker.security.nixos.org/suggestions/by-id/99632) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158255))
 
-Also, while very unlikely, I think it's always kinda smelly if you have some timing dependency, even if it's a unit-test. Anything preventing us from having `exec sleep infinity` here? The process is stoped as part of cleaning up anyways.
+**6.9 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**PDM 2.10.0 before 2.30.0 External Directory Deletion via Committed .venv Symlink**
+PDM 2.10.0 before 2.30.0 contains an improper link resolution vulnerability in Backend._ensure_clean() that deletes contents of a .venv directory without checking whether it is a symlink. Attackers can publish a repository with a committed .venv symlink pointing outside the project, such as ~/.ssh, causing deletion of that directory's contents when users run pdm install, pdm info, or pdm list.
+
+### References
+
+- [pdm 2.30.0 Release Notes](https://github.com/pdm-project/pdm/releases/tag/2.30.0) (`release-notes`)
+- [GitHub Security Advisory (GHSA-m5f8-qvqh-fw7v)](https://github.com/pdm-project/pdm/security/advisories/GHSA-m5f8-qvqh-fw7v) (`vendor-advisory`)
+- [GitHub Security Advisory (GHSA-wr8c-64m7-3cxh)](https://github.com/pdm-project/pdm/security/advisories/GHSA-wr8c-64m7-3cxh) (`vendor-advisory`)
+- https://github.com/pdm-project/pdm/commit/9a0b4571c9de3ba25159bd5456f163b5f24396b8 (`patch`)
+- https://github.com/pdm-project/pdm/blob/2.29.8/src/pdm/cli/commands/venv/backends.py#L84-L104 (`technical-description`)
+- [VulnCheck Advisory: PDM 2.10.0 before 2.30.0 External Directory Deletion via Committed .venv Symlink](https://www.vulncheck.com/advisories/pdm-2.10.0-before-2.30.0-external-directory-deletion-via-committed-venv-symlink) (`third-party-advisory`)
+
+## Affected packages
+
+- `pdm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pdm+in%3Atitle))
+  - 2.29.8@master
+  - 2.27.0@release-26.05
+  - 2.27.0@release-26.11
+
+## Affected package maintainers
+
+@cpcloud, @MisileLab, @natsukium
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/606493
