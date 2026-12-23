@@ -1,18 +1,19 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Wed, 23 Dec 2026 18:58:26 +0000
-Message-ID: <605737.c8004996562@nixpkgs.nixlore.dev>
-In-Reply-To: <605737@nixpkgs.nixlore.dev>
-References: <605737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubo: start ipfs.service with multi-user.target
+Date: Wed, 23 Dec 2026 18:59:24 +0000
+Message-ID: <606088.r6485282400@nixpkgs.nixlore.dev>
+In-Reply-To: <606088@nixpkgs.nixlore.dev>
+References: <606088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#issuecomment-8004996562
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606088#pullrequestreview-6485282400
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223185826.oqL-q9U1M8w99oZHoqAUJtmk5o1ttjQxedXxm1AXJOU@z>
 
-knot-v1.21.0 with private repo support has been tagged: https://tangled.org/tangled.org/core/tags/knot-v1.21.0
+Approved.
 
-That also means knot tags are separate from other tangled tags now, I guess 😅
+LGTM.
+
+Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
