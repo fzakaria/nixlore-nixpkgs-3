@@ -1,17 +1,15 @@
-From: "stanpapa" <stanpapa@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libint: 2.11.2 -> 2.14.1
-Date: Wed, 23 Dec 2026 15:00:17 +0000
-Message-ID: <537092.c7997320953@nixpkgs.nixlore.dev>
-In-Reply-To: <537092@nixpkgs.nixlore.dev>
-References: <537092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurelia: 0.7.0 -> 0.7.1
+Date: Wed, 23 Dec 2026 15:01:32 +0000
+Message-ID: <605696.merged.1798038092@nixpkgs.nixlore.dev>
+In-Reply-To: <605696@nixpkgs.nixlore.dev>
+References: <605696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537092#issuecomment-7997320953
-X-GitHub-Login: stanpapa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605696
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to revive this PR, because libint 2.14.1 has been released. The PR has been changed accordingly.
-
-This should also alleviate @markuskowa concerns about the build timing out. The generator has been parallelised and is much faster now.
+Merged into master as f0719e3b1a39c1034911c4727e65bf9e45db1c56.
