@@ -1,32 +1,25 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calibre: add darwin support; calibre: add custom update script; calibre: add debtquity as maintainer
-Date: Wed, 09 Dec 2026 07:11:24 +0000
-Message-ID: <599133.c7543375950@nixpkgs.nixlore.dev>
-In-Reply-To: <599133@nixpkgs.nixlore.dev>
-References: <599133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] samba: 4.25.1 -> 4.25.4
+Date: Wed, 23 Dec 2026 22:37:57 +0000
+Message-ID: <606677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599133#issuecomment-7543375950
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606677
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209071124.4R9pM3zkruAo0nEBE1XLAIiO7HAUcV1grYJKB1UybsE@z>
+Message-ID: <20261223223757.Fvenrohpfo-1jUhB0lH7PpEA8R6ti2tfrgKTOG8k4_s@z>
 
-> The main concern I have right now is just that this confuses whether the calibre itself is built from source or from upstream builds. 
+Bot-based backport to `release-26.05`, triggered by a label in #605862.
 
-Defining `meta.sourceProvenance` should alleviate this concern. Something like:
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-```
-meta.sourceProvenance =  lib.optional stdenv.hostPlatform.isLinux [ lib.sourceTypes.fromSource ]
-++ lib.optional stdenv.hostPlatform.isDarwin [ lib.sourceTypes.binaryNativeCode ];
-```
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-> Would it be feasible to, instead of changing the derivation depending on the platform, you add a new calibre-bin package that exclusively pulls from upstream builds? This makes it easier to maintain, and clearer for users what they're getting. I'd happy to be added as a maintainer to such a new package.
-> 
-> Edit: Would also avoid the need for a new custom update script
-> Edit 2: For reference, ghostty does this too, they can't build it on macOS with Nix, so they just have a ghostty-bin package which they use for macOS support.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-It's a reasonable ask and does "feel" more maintainable. But have seen conflicting opinions on this pattern. At least one committer mentions having platform specific packages is "highly discouraged" [1].
-
-[1] https://github.com/NixOS/nixpkgs/pull/558123#pullrequestreview-5167764288
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606677
+base-commit: b7c77090e3d4cf883f369cfc0a41c25eafb144c9
