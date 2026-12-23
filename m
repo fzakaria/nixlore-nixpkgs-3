@@ -1,15 +1,110 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: patch ruby shebangs for executable scripts in gems
-Date: Thu, 24 Dec 2026 19:21:46 +0000
-Message-ID: <601321.merged.1798140106@nixpkgs.nixlore.dev>
-In-Reply-To: <601321@nixpkgs.nixlore.dev>
-References: <601321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redland: update all callers to librdf_redland
+Date: Wed, 23 Dec 2026 12:15:03 +0000
+Message-ID: <606384.patch.bc2b77b4492f@nixpkgs.nixlore.dev>
+In-Reply-To: <606384@nixpkgs.nixlore.dev>
+References: <606384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601321
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606384/commits/bc2b77b4492fb11e35aa1506f48a4174835dfa61
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7c5c55f53232a292ad0a363d4b5389c983d8aa6f.
+---
+ pkgs/by-name/re/redstore/package.nix                      | 4 ++--
+ pkgs/by-name/so/sonic-visualiser/package.nix              | 4 ++--
+ pkgs/development/haskell-modules/configuration-common.nix | 5 +++++
+ pkgs/development/r-modules/default.nix                    | 4 ++--
+ pkgs/top-level/all-packages.nix                           | 2 --
+ 5 files changed, 11 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/re/redstore/package.nix b/pkgs/by-name/re/redstore/package.nix
+index 9c13bdb08988..d00662c708dc 100644
+--- a/pkgs/by-name/re/redstore/package.nix
++++ b/pkgs/by-name/re/redstore/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  redland,
++  librdf_redland,
+   pkg-config,
+   gmp,
+   zlib,
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+     gmp
+-    redland
++    librdf_redland
+     zlib
+     librdf_raptor2
+     librdf_rasqal
+diff --git a/pkgs/by-name/so/sonic-visualiser/package.nix b/pkgs/by-name/so/sonic-visualiser/package.nix
+index ec072d2e73ca..e9df2512b874 100644
+--- a/pkgs/by-name/so/sonic-visualiser/package.nix
++++ b/pkgs/by-name/so/sonic-visualiser/package.nix
+@@ -14,7 +14,7 @@
+   libsndfile,
+   pkg-config,
+   libpulseaudio,
+-  redland,
++  librdf_redland,
+   rubberband,
+   serd,
+   sord,
+@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+     opusfile
+     qt6.qtbase
+     qt6.qtsvg
+-    redland
++    librdf_redland
+     rubberband
+     serd
+     sord
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 44edb246eeb5..c41fca1b99f4 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2513,6 +2513,11 @@ with haskellLib;
+     ];
+   }) super.reanimate;
+ 
++  # alias redland here after removing alias from all-packages.nix:
++  redland = super.redland.override {
++    redland = pkgs.librdf_redland;
++  };
++
+   # Too strict bound on network (<3.2)
+   hookup =
+     appendPatches
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 7427eb8b527e..65f592449404 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -3226,8 +3226,8 @@ let
+ 
+     redland = old.redland.overrideAttrs (attrs: {
+       env = (attrs.env or { }) // {
+-        PKGCONFIG_CFLAGS = "-I${pkgs.redland}/include -I${pkgs.librdf_raptor2}/include/raptor2 -I${pkgs.librdf_rasqal}/include/rasqal";
+-        PKGCONFIG_LIBS = "-L${pkgs.redland}/lib -L${pkgs.librdf_raptor2}/lib -L${pkgs.librdf_rasqal}/lib -lrdf -lraptor2 -lrasqal";
++        PKGCONFIG_CFLAGS = "-I${pkgs.librdf_redland}/include -I${pkgs.librdf_raptor2}/include/raptor2 -I${pkgs.librdf_rasqal}/include/rasqal";
++        PKGCONFIG_LIBS = "-L${pkgs.librdf_redland}/lib -L${pkgs.librdf_raptor2}/lib -L${pkgs.librdf_rasqal}/lib -lrdf -lraptor2 -lrasqal";
+       };
+     });
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f7aed8e3c32c..c98646cf07e8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5926,8 +5926,6 @@ with pkgs;
+     haskellLib = haskell.lib.compose;
+   };
+ 
+-  redland = librdf_redland; # added 2018-04-25
+-
+   qadwaitadecorations-qt6 = callPackage ../by-name/qa/qadwaitadecorations/package.nix {
+     useQt6 = true;
+   };
