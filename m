@@ -1,23 +1,15 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homebox: modify nuxt to enable reproducible builds
-Date: Wed, 23 Dec 2026 19:20:43 +0000
-Message-ID: <606089.rc5037498686@nixpkgs.nixlore.dev>
-In-Reply-To: <606089.rc5036834239@nixpkgs.nixlore.dev>
-References: <606089@nixpkgs.nixlore.dev> <606089.rc5036834239@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/20]_docs:_normalise_=E2=80=94_add_missing_Nix_cod?= =?utf-8?q?e_block_language_+_fixes?=
+Date: Wed, 23 Dec 2026 19:20:59 +0000
+Message-ID: <606441.c8005689474@nixpkgs.nixlore.dev>
+In-Reply-To: <606441@nixpkgs.nixlore.dev>
+References: <606441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606089#discussion_r5037498686
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606441#issuecomment-8005689474
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/homebox/package.nix b/pkgs/by-name/ho/homebox/package.nix
-> @@ -51,6 +51,15 @@ buildGoModule {
->    preBuild = ''
->      pushd ../frontend
->  
-> +    # Nuxt embeds a random build ID and wall-clock timestamps in its manifest and prerendered pages.
-> +    echo "buildId=$(basename "$src")" >> .nuxtrc
-
-I think you understood correctly. Maybe just base64 encode it beforehand?
+Squashing into #606422 and #606422 for CI reasons.
