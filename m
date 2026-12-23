@@ -1,40 +1,18 @@
-From: "rntpts" <git@rntpts.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/47] yamlfmt: enable structuredAttrs
-Date: Wed, 23 Dec 2026 17:31:02 +0000
-Message-ID: <606552.patch.b5e978efb180@nixpkgs.nixlore.dev>
-In-Reply-To: <606552@nixpkgs.nixlore.dev>
-References: <606552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_tinyconfig: init at 6.18.70
+Date: Wed, 23 Dec 2026 13:25:22 +0000
+Message-ID: <606403.r6480092049@nixpkgs.nixlore.dev>
+In-Reply-To: <606403@nixpkgs.nixlore.dev>
+References: <606403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/b5e978efb180326376a453b64343f0978ae46748
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606403#pullrequestreview-6480092049
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223132522.1Kjk6mo8Y3LKi_O0W0Tiu9PhdT6ejgq5GyMmwn9LrOc@z>
 
----
- pkgs/by-name/ya/yamlfmt/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ya/yamlfmt/package.nix b/pkgs/by-name/ya/yamlfmt/package.nix
-index d849079f0587..3c3ba4d9e682 100644
---- a/pkgs/by-name/ya/yamlfmt/package.nix
-+++ b/pkgs/by-name/ya/yamlfmt/package.nix
-@@ -30,7 +30,7 @@ buildGoModule (finalAttrs: {
-   ];
- 
-   preBuild = ''
--    ldflags+=" -X=main.commit=$(<.git_head)"
-+    ldflags+=("-X=main.commit=$(<.git_head)")
-   '';
- 
-   # Test failure in vendored yaml package, see:
-@@ -42,6 +42,8 @@ buildGoModule (finalAttrs: {
-   ];
-   doInstallCheck = true;
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Extensible command line tool or library to format yaml files";
-     homepage = "https://github.com/google/yamlfmt";
+The PR's base branch is set to `master`, but this PR causes 1909 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
