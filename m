@@ -1,18 +1,22 @@
-From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sable-next-unwrapped, sable-next: init at 26.12.2
-Date: Wed, 23 Dec 2026 17:01:36 +0000
-Message-ID: <577286.c8001309628@nixpkgs.nixlore.dev>
-In-Reply-To: <577286@nixpkgs.nixlore.dev>
-References: <577286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] froide: init NixOS module and froide-animal app
+Date: Wed, 23 Dec 2026 14:35:40 +0000
+Message-ID: <606442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577286#issuecomment-8001309628
-X-GitHub-Login: LashaKamadadze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606442
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223143540.3Sa-I_N7IjQXvjnFOJ-06AazYSJc_eNCHaE01qdw4U4@z>
 
-https://github.com/user-attachments/assets/2b522969-8537-4d01-b1f7-5f3b0a0e1437
-didn't expect getting a package merged to be this hard.
+- froide: 0-unstable-2026-08-19 -> 0-unstable-2026-11-19
+- froide-govplan: fix build
+- python3Packages.django-amenities: init
+- froide-animal: init
+- nixos/froide: init module with extraApps support, locale compilation, NixOS test and release note
 
-I've been working on this for the past two months :DD
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606442
+base-commit: a48263920bd0e5a4d268fbee6c177f240e631321
