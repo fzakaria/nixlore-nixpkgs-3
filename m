@@ -1,36 +1,27 @@
-From: "ameertaweel" <ameertaweel@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdupes: set MANPATH for "help" command
-Date: Wed, 23 Dec 2026 09:56:03 +0000
-Message-ID: <606182.r6476964244@nixpkgs.nixlore.dev>
-In-Reply-To: <606182@nixpkgs.nixlore.dev>
-References: <606182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] d2: fix /bin/sleep reference on `linux`
+Date: Wed, 23 Dec 2026 09:56:26 +0000
+Message-ID: <606335.c7988065901@nixpkgs.nixlore.dev>
+In-Reply-To: <606335@nixpkgs.nixlore.dev>
+References: <606335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606182#pullrequestreview-6476964244
-X-GitHub-Login: ameertaweel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606335#issuecomment-7988065901
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Thanks for your contribution.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I tried to reproduce the issue locally, but I couldn't.
+Command: `nixpkgs-review pr 606335`
+Commit: `9b53b378a866f74bc9d6c4cf4425df826c1d7239`
 
-I ran:
-```bash
-nix-build -A fdupes https://github.com/NixOS/nixpkgs/archive/63b5daad2e11573be2ca0ccd46ddd5f9d37833b7.tar.gz
-```
-`63b5daad2e11573be2ca0ccd46ddd5f9d37833b7` is the current tip of the `master` branch.
+---
+### `x86_64-linux`
 
-Then when I run:
-```bash
-./result/bin/fdupes --help
-```
-https://github.com/user-attachments/assets/948ae6af-f5cc-438f-ac8b-9939990cca42
+  ✅ 1 package built:
 
-I get the help text printed directly to the terminal.
-
-Can you please provide minimal reproduction instructions for the issue?
-Or maybe provide a minimal system config that I can test in a QEMU VM?
+- d2
