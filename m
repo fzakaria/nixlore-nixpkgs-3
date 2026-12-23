@@ -1,19 +1,35 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "henristr" <strickerhenri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_tinyconfig: fix kernel builder no modules build path
+Subject: [PATCH 1/2] maintainers: add henristr
 Date: Wed, 23 Dec 2026 13:25:22 +0000
-Message-ID: <606403.r6480092049@nixpkgs.nixlore.dev>
-In-Reply-To: <606403@nixpkgs.nixlore.dev>
-References: <606403@nixpkgs.nixlore.dev>
+Message-ID: <606407.patch.d5327bc3fe40@nixpkgs.nixlore.dev>
+In-Reply-To: <606407@nixpkgs.nixlore.dev>
+References: <606407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606403#pullrequestreview-6480092049
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606407/commits/d5327bc3fe40815cad853c0d63307f7cd73cd32d
+X-GitHub-Login: henristr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-The PR's base branch is set to `master`, but this PR causes 1909 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e834aa7d9f8e..bfc0e0988db0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11806,6 +11806,12 @@
+     githubId = 36509362;
+     name = "Henri Spriet";
+   };
++  henristr = {
++    email = "strickerhenri@gmail.com";
++    github = "henristr";
++    githubId = 211501291;
++    name = "henristr";
++  };
+   henryde = {
+     github = "henryde";
+     githubId = 38420038;
