@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uni-algo: 1.2.0 -> 1.7.0
+Subject: Re: [PATCH 0/1] [staging] coreutils: 9.12 -> 9.13
 Date: Wed, 23 Dec 2026 22:31:42 +0000
-Message-ID: <599687.merged.1798065102@nixpkgs.nixlore.dev>
-In-Reply-To: <599687@nixpkgs.nixlore.dev>
-References: <599687@nixpkgs.nixlore.dev>
+Message-ID: <606672.c8011389258@nixpkgs.nixlore.dev>
+In-Reply-To: <606672@nixpkgs.nixlore.dev>
+References: <606672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599687
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606672#issuecomment-8011389258
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92791de9754ea86aba19ebfc0d482cfe67600e5a.
+@pixelb The fact that /etc/services is now required for running the tests might be something worth mentioning for other packagers with sandboxed environments. If not then sorry to have bothered you with that ;)
