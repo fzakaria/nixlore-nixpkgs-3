@@ -1,19 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.reditorsupport.r: 3.2.0 -> 3.6.0
-Date: Wed, 23 Dec 2026 16:30:46 +0000
-Message-ID: <580244.r6483060002@nixpkgs.nixlore.dev>
-In-Reply-To: <580244@nixpkgs.nixlore.dev>
-References: <580244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] music-assistant: 2.10.6 -> 2.11.1
+Date: Wed, 23 Dec 2026 16:31:05 +0000
+Message-ID: <606534.c8000340071@nixpkgs.nixlore.dev>
+In-Reply-To: <606534@nixpkgs.nixlore.dev>
+References: <606534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580244#pullrequestreview-6483060002
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534#issuecomment-8000340071
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> The PR's base branch is set to master, but this PR causes 1556 rebuilds.
 
-Sure.
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+removed python-slugify bump as it doesn't appear to be a hard requirement for music-assistant
