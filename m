@@ -1,17 +1,27 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "anton-rudeshko" <anton-rudeshko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radiance: init at 2.13.0
-Date: Wed, 23 Dec 2026 08:29:51 +0000
-Message-ID: <606316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yandex-disk: 0.1.6.1080 -> 0.1.6.1082
+Date: Wed, 23 Dec 2026 19:59:52 +0000
+Message-ID: <606598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606316
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606598
+X-GitHub-Login: anton-rudeshko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223082951.9XKicB2bFkc01m1CT1AxYleBZj9QMGCofNehGBtptCQ@z>
+Message-ID: <20261223195952.McRC8tZgWJsNh8JKbbPO0fLeQ6fc437z5Vt7tTAtLNA@z>
 
-Initialize [radiance](https://codeberg.org/StillDeadcode/radiance) at v2.13.0. No `pdfium` yet, since the radiance build tries to source a header file from the same path the library is in.
+After recent events yandex-disk service silently stopped working with `certificate verify failed` error in logs.
+
+Version update fixes that, tested on local overlay (x86_64-linux).
+
+Checked package builts, `--version` & `--help` on both archs, without enabling sync.
+
+Unfortunately, no changelog is provided from the vendor.
+
+Wayback URLs were dropped, because no suitable versions were found.
+
+_Assisted-by: Codex (GPT-6)_
 
 ## Things done
 
@@ -19,19 +29,9 @@ Initialize [radiance](https://codeberg.org/StillDeadcode/radiance) at v2.13.0. N
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] i686-linux
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -48,5 +48,5 @@ Initialize [radiance](https://codeberg.org/StillDeadcode/radiance) at v2.13.0. N
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606316
+GitHub: https://github.com/NixOS/nixpkgs/pull/606598
 base-commit: c0d74c66ba0d9b6056f8c2f7e27ecead921c47e0
