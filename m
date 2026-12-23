@@ -1,15 +1,17 @@
 From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gyre-fonts: 2.501 -> 2.609
-Date: Wed, 23 Dec 2026 19:13:35 +0000
-Message-ID: <606582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] docfd: 12.3.2 -> 13.3.0
+Date: Wed, 23 Dec 2026 19:13:49 +0000
+Message-ID: <606583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606583
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223191335.4jp6uRok5cbKpntGxOKpN0kAm4VPaY2Pqhu5B3GqRJ0@z>
+Message-ID: <20261223191349.AKQ1mS0h4IPbxo7sWbeq-S1zKJxcquYNqTlL11Q30po@z>
+
+Changelog: https://github.com/darrenldl/docfd/blob/13.3.0/CHANGELOG.md
 
 Assisted-by: Claude Code (claude-sonnet-5-6)
 
@@ -23,7 +25,7 @@ Assisted-by: Claude Code (claude-sonnet-5-6)
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -49,5 +51,5 @@ Assisted-by: Claude Code (claude-sonnet-5-6)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606582
+GitHub: https://github.com/NixOS/nixpkgs/pull/606583
 base-commit: 5a58e4223f2b67e5e227577aa1f10e51b9e71104
