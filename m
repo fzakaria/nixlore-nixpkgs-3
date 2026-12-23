@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] nixos/avahi: add /run/avahi-daemon to ReadWritePaths=
-Date: Wed, 23 Dec 2026 14:11:52 +0000
-Message-ID: <606424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/avahi: add /run/avahi-daemon to ReadWritePaths=
+Date: Wed, 23 Dec 2026 14:11:53 +0000
+Message-ID: <606424.patch.c3e5658e5e19@nixpkgs.nixlore.dev>
+In-Reply-To: <606424@nixpkgs.nixlore.dev>
+References: <606424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606424/commits/c3e5658e5e198bc9b26c697308e0123501dba399
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #602614.
+systemd 263 fixes a bug in ProtectSystem=strict that kept /run writable.
+With that systemd bug fixed, the avahi-daemon service would only has
+read-only access to that directory.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4857abc1c9461b11364380c401c80459f9f2261b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606424
-base-commit: 47bb24ccfa3b7a0b902ca0eed1c82b6ca2c865a9
+ nixos/modules/services/networking/avahi-daemon.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
+index e2cf429c860b..a198b9e3fe6a 100644
+--- a/nixos/modules/services/networking/avahi-daemon.nix
++++ b/nixos/modules/services/networking/avahi-daemon.nix
+@@ -581,6 +581,7 @@ in
+           Type = "dbus";
+           ExecStart = "${cfg.package}/sbin/avahi-daemon --syslog -f ${avahiDaemonConf} ${lib.optionalString cfg.debug "--debug"}";
+           ConfigurationDirectory = "avahi/services";
++          ReadWritePaths = [ "/run/avahi-daemon" ];
+ 
+           # Hardening
+           CapabilityBoundingSet = [
