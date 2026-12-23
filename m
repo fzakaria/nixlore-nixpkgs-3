@@ -1,55 +1,51 @@
-From: "zz0-0" <zz0-0@users.noreply.github.com>
+From: "Yunrui Zhu" <122845086+zz0-0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deepseek-harness: 0.3.0-rc.4 -> 0.4.0-alpha.1
-Date: Wed, 23 Dec 2026 20:10:00 +0000
-Message-ID: <606605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deepseek-harness: 0.3.0-rc.4 -> 0.4.0-alpha.1
+Date: Wed, 23 Dec 2026 20:10:01 +0000
+Message-ID: <606605.patch.e2545737486f@nixpkgs.nixlore.dev>
+In-Reply-To: <606605@nixpkgs.nixlore.dev>
+References: <606605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606605/commits/e2545737486fa1c2cd3dd2c1033e5b04288a654f
 X-GitHub-Login: zz0-0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade deepseek-harness to 0.4.0-alpha.1.
-
 Changelog: https://github.com/deepseek-ai/deepseek-harness/compare/dsh-v0.3.0-rc.4...dsh-v0.4.0-alpha.1
-
-AI-assistance disclosure: this PR and its commit were prepared with DeepSeek Harness 0.4.0-alpha.1 (model: deepseek-flash); the submitter reviewed the change and the test results. The commit includes an `Assisted-by:` trailer.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: DeepSeek Harness 0.4.0-alpha.1 (deepseek-flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606605
-base-commit: 5045b071eec3b5d2ed528cce75c5c8ce1d833aec
+ pkgs/by-name/de/deepseek-harness/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/de/deepseek-harness/package.nix b/pkgs/by-name/de/deepseek-harness/package.nix
+index f4f2c12a39d1..65e3593e6a66 100644
+--- a/pkgs/by-name/de/deepseek-harness/package.nix
++++ b/pkgs/by-name/de/deepseek-harness/package.nix
+@@ -22,7 +22,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "deepseek-harness";
+-  version = "0.3.0-rc.4";
++  version = "0.4.0-alpha.1";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "deepseek-ai";
+     repo = "deepseek-harness";
+     tag = "dsh-v${finalAttrs.version}";
+-    hash = "sha256-3jbAPnPdRI7RNo4X8sfSAkcPoTODgWOyXV/hmO30bCE=";
++    hash = "sha256-leV/YSUoDpRkjWo26Qzrgwp1dEl1uUvaNdLqQ0Gs6ps=";
+ 
+     # Capture the commit hash at fetch time to avoid git build dependency
+     leaveDotGit = true;
+@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_11;
+     fetcherVersion = 4;
+-    hash = "sha256-oevol6kvPwPsUuzVAzCaDhCf92OFB+hgJVa/0a/0GBg=";
++    hash = "sha256-H/Zn7G5JftRR2nVNnaHdBH67NSPlE149IUaHpLkx754=";
+   };
+ 
+   nativeBuildInputs = [
