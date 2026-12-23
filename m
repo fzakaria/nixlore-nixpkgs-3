@@ -1,31 +1,64 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] liquidprompt: install prompt templates
-Date: Thu, 24 Dec 2026 16:06:23 +0000
-Message-ID: <606964.patch.a49ce8b116c7@nixpkgs.nixlore.dev>
-In-Reply-To: <606964@nixpkgs.nixlore.dev>
-References: <606964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nightjar: init at 8.1.2; nixos/nightjar: init module
+Date: Wed, 23 Dec 2026 22:25:27 +0000
+Message-ID: <606673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606964/commits/a49ce8b116c7ccabf68c8dfc9ee3d0d28bb5c682
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606673
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223222527.bOwC_Zx89tM3e6AcsHf-XHe8p1jbZNX573-g1mJeQU8@z>
+
+Init [nightjar](https://github.com/RamazanKara/nightjar/)
+
+Also adds a `programs.nightjar` module. It installs the udev rules and polkit policy, and `usbip.enable` adds the `usbip` tool for the running kernel, which Nightjar uses to forward webcams and audio devices.
+
+Test: `nix-build -A nixosTests.nightjar`
+
+Note: I had to disable the `hardware.xpadneo` module for the virtual gamepad passthrough to work on my host. I'm drafting a fix for that.
+
+@SuperSandro2000 Think you'd be interested in this package. Moonshine is getting 'official' support for this soon, but it works for me right now.
+
+### LLM Disclosure
+
+I used Claude Code to draft the package, the module and the NixOS test.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/li/liquidprompt/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/li/liquidprompt/package.nix b/pkgs/by-name/li/liquidprompt/package.nix
-index de0bc15e478c..9c09bd104d3a 100644
---- a/pkgs/by-name/li/liquidprompt/package.nix
-+++ b/pkgs/by-name/li/liquidprompt/package.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-     tools/config-from-doc.sh --verbose > $out/share/doc/liquidprompt/liquidpromptrc-dist
- 
-     mkdir -p $out/share/liquidprompt
--    cp -a themes $out/share/liquidprompt/
-+    cp -a themes templates $out/share/liquidprompt/
- 
-     mkdir -p $out/share/liquidprompt/contrib
-     cp -a contrib/presets $out/share/liquidprompt/contrib/
+GitHub: https://github.com/NixOS/nixpkgs/pull/606673
+base-commit: 61b659711e407807f5d5563563dacfb111236621
