@@ -1,27 +1,45 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "SINGH-RAJVEER" <SINGH-RAJVEER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] htp: init at 1.19
-Date: Tue, 29 Dec 2026 06:28:24 +0000
-Message-ID: <608082.rc5082665733@nixpkgs.nixlore.dev>
-In-Reply-To: <608082.patch.894254a64cef@nixpkgs.nixlore.dev>
-References: <608082@nixpkgs.nixlore.dev> <608082.patch.894254a64cef@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixbox: init at 0.5.5
+Date: Wed, 23 Dec 2026 03:49:55 +0000
+Message-ID: <606263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608082#discussion_r5082665733
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606263
+X-GitHub-Login: SINGH-RAJVEER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223034955.XICWwvOCb_SvLFoQiAzK5wTE8Wfys_eBtNury7Jf-U0@z>
 
-> diff --git a/pkgs/by-name/ht/htp/package.nix b/pkgs/by-name/ht/htp/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  runCommand,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "htp";
-> +  version = "1.19";
-> +
-> +  src = fetchurl {
+[NixBox v0.5.5](https://github.com/SINGH-RAJVEER/nixbox/releases/tag/v0.5.5)
 
-`fetchzip` might be better IMO in case SourceForge changes their compression settings. This happened once with Microsoft GitHub & everything broke.
+[Previous review](https://github.com/NixOS/nixpkgs/pull/556671) · [NUR listing](https://nur.nix-community.org/repos/rajveer/)
+
+- `nur.repos.rajveer.nixbox` (GUI)
+- `nur.repos.rajveer.nixbox-tui` (TUI)
+- `nur.repos.rajveer.nixbox-cli` (CLI)
+
+## Nixpkgs packages
+
+- `nixbox` → `nixbox-gui` (also added to the user's desktop)
+- `nixbox-tui` → `nixbox`
+- `nixbox-cli` → `nixbox-cli`, `nb`
+
+## Things done
+
+- [x] `nix-build -A nixbox-tui` (`x86_64-linux`, 59 tests passed)
+- [x] `nixbox --help` and `nixbox --version`
+- [x] End-to-end NixOS rebuild from the TUI
+- [x] Contributor self-review
+- [x] `nix-build -A nixbox` (`x86_64-linux`, 36 tests passed)
+- [x] `nix-build -A nixbox-cli` (`x86_64-linux`, 33 tests passed)
+- [x] `nixbox-gui --software-rendering` (Xvfb, NixBox window opened)
+- [x] `nixbox-cli` and `nb` help and version checks
+- [x] `nixpkgs-vet`
+- [x] Contributor self-review of the GUI and CLI package recipes
+
+Automation disclosure: package recipe, build verification, and draft checklist prepared with Codex (gpt-6.3-Astra).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606263
+base-commit: 43c2179c498c936670d476c0de23e63d54593fbf
