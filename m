@@ -1,15 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-musicfox: 5.3.2 -> 5.4.0
-Date: Wed, 23 Dec 2026 18:08:27 +0000
-Message-ID: <606331.merged.1798049307@nixpkgs.nixlore.dev>
-In-Reply-To: <606331@nixpkgs.nixlore.dev>
-References: <606331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ob-xf: 1.0.3 -> 1.1.0
+Date: Wed, 23 Dec 2026 18:09:08 +0000
+Message-ID: <605904.rc5036643522@nixpkgs.nixlore.dev>
+In-Reply-To: <605904.patch.3526111a74ec@nixpkgs.nixlore.dev>
+References: <605904@nixpkgs.nixlore.dev> <605904.patch.3526111a74ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606331
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605904#discussion_r5036643522
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e20bc8393afac7dc29cdc0d27b868ccad9ebe67a.
+> diff --git a/pkgs/by-name/ob/ob-xf/package.nix b/pkgs/by-name/ob/ob-xf/package.nix
+> @@ -19,26 +20,32 @@
+> [...]
+> +
+> +      cat > BUILD_VERSION <<EOF
+> +      SST_VERSION_INFO
+> +      dbce2e0e
+> +      v${finalAttrs.version}
+> +      main
+> +      EOF
+>    '';
+
+Why not just strip the date?
+```suggestion
+  postPatch = ''
+    # Upstream derives the fourth version component from the date, which is
+    # negative with SOURCE_DATE_EPOCH.
+    substituteInPlace CMakeLists.txt \
+      --replace-fail '.''${PART3}' ''
+
+    cat > BUILD_VERSION <<EOF
+    SST_VERSION_INFO
+    dbce2e0e
+    v${finalAttrs.version}
+    main
+    ${finalAttrs.version}
+    EOF
+  '';
+```
