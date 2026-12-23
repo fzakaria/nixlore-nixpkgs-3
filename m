@@ -1,28 +1,28 @@
 From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] radiance: init at 2.13.0
-Date: Wed, 23 Dec 2026 19:12:53 +0000
-Message-ID: <606316.rc5037413049@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 19:15:47 +0000
+Message-ID: <606316.rc5037444959@nixpkgs.nixlore.dev>
 In-Reply-To: <606316@nixpkgs.nixlore.dev>
 References: <606316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606316#discussion_r5037413049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606316#discussion_r5037444959
 X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223191253.VQvWE8sooZbl1HPC4B56-xqcliAIOC_hkO35zWPyfHs@z>
+Message-ID: <20261223191547.XoH6w0g26ZjeDUg0EzjfA5ZAs5BvxPlhthsbjQ713Ok@z>
 
 > diff --git a/pkgs/by-name/ra/radiance/package.nix b/pkgs/by-name/ra/radiance/package.nix
 > @@ -0,0 +1,95 @@
 > [...]
-> +  rocmPackages,
-> +  rocmGpuTargets ? rocmPackages.clr.localGpuTargets or rocmPackages.clr.gpuTargets,
+> +  ctestFlags = [
+> +    "-L"
+> +    "^fast$"
+> +    "--no-tests=error"
+> +  ];
 > +
-> +  ffmpeg,
-> +  openssl,
-> +}:
-> +let
-> +  # Remove unsupported targets - maybe this should be an explicit list instead?
+> +  disabledTests = [
+> +    # Hardware dependent tests?
 
-Calling this out because I don't know the right way to handle it.
+These failed on my ancient hardware, hopefully nothing fails on the runners. I haven't tried running these on a machine without a ROCM target available, as I have no idea if we sandbox that hardware or not.
