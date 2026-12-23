@@ -1,15 +1,19 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mixxx: crashes when opened
-Date: Wed, 23 Dec 2026 20:52:45 +0000
-Message-ID: <549635.c8008432504@nixpkgs.nixlore.dev>
-In-Reply-To: <549635@nixpkgs.nixlore.dev>
-References: <549635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-network-connectivity: 2.19.0 -> 2.20.0
+Date: Wed, 23 Dec 2026 20:53:11 +0000
+Message-ID: <603587.r6486808275@nixpkgs.nixlore.dev>
+In-Reply-To: <603587@nixpkgs.nixlore.dev>
+References: <603587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549635#issuecomment-8008432504
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603587#pullrequestreview-6486808275
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you check if 2.6.1 fixes the issue? (I was not able to reproduce this bug, even with 2.5.6)
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
