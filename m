@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: move to finalAttrs and simplify overrideAttrs
-Date: Wed, 23 Dec 2026 17:49:18 +0000
-Message-ID: <604233.c8002821846@nixpkgs.nixlore.dev>
-In-Reply-To: <604233@nixpkgs.nixlore.dev>
-References: <604233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql.withPackages: Fix meta
+Date: Wed, 23 Dec 2026 17:49:56 +0000
+Message-ID: <606511.c8002842155@nixpkgs.nixlore.dev>
+In-Reply-To: <606511@nixpkgs.nixlore.dev>
+References: <606511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604233#issuecomment-8002821846
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511#issuecomment-8002842155
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have deployed this locally, works fine. I'd push the button, but would you like to add your review first, @emilylange?
+I found some package to check against, and for example `(postgresql.withPackages (p: [ p.postgis ])).meta.license.licenses` properly shows all three licenses now.
