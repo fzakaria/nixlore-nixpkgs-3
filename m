@@ -1,17 +1,17 @@
-From: "siph" <siph@users.noreply.github.com>
+From: "aoqia194" <aoqia194@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxker: 0.13.4 -> 0.14.0
-Date: Wed, 23 Dec 2026 04:01:25 +0000
-Message-ID: <605710.r6472985459@nixpkgs.nixlore.dev>
-In-Reply-To: <605710@nixpkgs.nixlore.dev>
-References: <605710@nixpkgs.nixlore.dev>
+Subject: Re: vivaldi: gpu process crashing on startup with amdgpu
+Date: Wed, 23 Dec 2026 04:05:25 +0000
+Message-ID: <605771.c7978787695@nixpkgs.nixlore.dev>
+In-Reply-To: <605771@nixpkgs.nixlore.dev>
+References: <605771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605710#pullrequestreview-6472985459
-X-GitHub-Login: siph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/605771#issuecomment-7978787695
+X-GitHub-Login: aoqia194
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'll give the test version a try in a moment.
 
-Reviewed-by: siph <siph@users.noreply.github.com>
+My nixos configuration isn't public, however these are the only environment variables i have configured explicitly inside my nixos config are not anything to do with electron or ozone stuff at all.
