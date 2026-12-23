@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "eldios" <eldios@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ratspeak: 1.1.1 -> 2.0.2
-Date: Wed, 23 Dec 2026 11:42:43 +0000
-Message-ID: <606033.rc5031960911@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 11:43:42 +0000
+Message-ID: <606033.rc5031972230@nixpkgs.nixlore.dev>
 In-Reply-To: <606033.rc5031782541@nixpkgs.nixlore.dev>
 References: <606033@nixpkgs.nixlore.dev> <606033.rc5031782541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606033#discussion_r5031960911
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606033#discussion_r5031972230
+X-GitHub-Login: eldios
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223114243.ftDkZX5LOn3NF3majFhh5phuEix9gmXpWGZdV3npDk8@z>
+Message-ID: <20261223114342.R0OooYbvqy3mW6J3G28EHlYUExIKRjSgmw0-k0Zjx8g@z>
 
 > diff --git a/pkgs/by-name/ra/ratspeak-core/package.nix b/pkgs/by-name/ra/ratspeak-core/package.nix
 > @@ -32,44 +32,47 @@ let
@@ -25,6 +25,4 @@ Message-ID: <20261223114243.ftDkZX5LOn3NF3majFhh5phuEix9gmXpWGZdV3npDk8@z>
 > +      repo = "rsReticulum";
 > +      rev = "bff4d6384df2842bc0fd08d6048be19c8b6fc4c4";
 
-TBH, I think we should use tags. In any case, when a tag is erased and recreated, the commit ID will change and the hash will catch the issue.
-
-I understand the concerns here, but I don't think this is a valid reason to not use them.
+oke 🫡 mostly a personal preference, I'll change to tags at once 🚀
