@@ -1,70 +1,131 @@
 From: "Paul Joubert" <paul@trespaul.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/20] doc: don't skip numbers in numbered lists
-Date: Wed, 23 Dec 2026 14:35:13 +0000
-Message-ID: <606441.patch.9c0a72ac0cae@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/20] doc: fix heading hierarchies
+Date: Wed, 23 Dec 2026 14:35:14 +0000
+Message-ID: <606441.patch.c414c2ca8903@nixpkgs.nixlore.dev>
 In-Reply-To: <606441@nixpkgs.nixlore.dev>
 References: <606441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606441/commits/9c0a72ac0caee54d091eb06a44dc0604cae3a832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606441/commits/c414c2ca8903207b0b8ed7e559b4ef3801796194
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/youtrack.md | 12 ++++++------
- pkgs/README.md                              |  6 +++---
- 2 files changed, 9 insertions(+), 9 deletions(-)
+ doc/README.md | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/youtrack.md b/nixos/modules/services/web-apps/youtrack.md
-index 91ea0266b29e..8e041d6a1396 100644
---- a/nixos/modules/services/web-apps/youtrack.md
-+++ b/nixos/modules/services/web-apps/youtrack.md
-@@ -23,11 +23,11 @@ A one-time manual update is required:
+diff --git a/doc/README.md b/doc/README.md
+index dd961ffa4d09..cc1cf4f81007 100644
+--- a/doc/README.md
++++ b/doc/README.md
+@@ -267,11 +267,11 @@ As per [RFC 0072](https://github.com/NixOS/rfcs/pull/72), documentation is writt
+ Additional syntax extensions are available, all of which can be used in NixOS option documentation.
+ The following extensions are currently used:
  
- 1. Before you update take a backup of your YouTrack instance!
- 2. Migrate the options you set in `services.youtrack.extraParams` and `services.youtrack.jvmOpts` to `services.youtrack.generalParameters` and `services.youtrack.environmentalParameters` (see the examples and [the YouTrack docs](https://www.jetbrains.com/help/youtrack/server/2023.3/YouTrack-Java-Start-Parameters.html))
--2. To start the upgrade set `services.youtrack.package = pkgs.youtrack`
--3. YouTrack then starts in upgrade mode, meaning you need to obtain the wizard token as above
--4. Select you want to **Upgrade** YouTrack
--5. As source you select `/var/lib/youtrack/2022_3/teamsysdata/` (adopt if you have a different state path)
--6. Change the data directory location to `/var/lib/youtrack/data/`.
--  The other paths should already be right.
-+3. To start the upgrade set `services.youtrack.package = pkgs.youtrack`
-+4. YouTrack then starts in upgrade mode, meaning you need to obtain the wizard token as above
-+5. Select you want to **Upgrade** YouTrack
-+6. As source you select `/var/lib/youtrack/2022_3/teamsysdata/` (adopt if you have a different state path)
-+7. Change the data directory location to `/var/lib/youtrack/data/`.
-+   The other paths should already be right.
+-#### Tables
++### Tables
  
- If you migrate a larger YouTrack instance, it might be useful to set `-Dexodus.entityStore.refactoring.forceAll=true` in `services.youtrack.generalParameters` for the first startup of YouTrack 2023.x.
-diff --git a/pkgs/README.md b/pkgs/README.md
-index b27887468ee7..070d54b76392 100644
---- a/pkgs/README.md
-+++ b/pkgs/README.md
-@@ -155,7 +155,7 @@ To add a package to Nixpkgs:
+ Tables, using the [GitHub-flavored Markdown syntax](https://github.github.com/gfm/#tables-extension-).
  
-    - The exact syntax and semantics of the Nix expression language, including the built-in functions, can be found in the [Nix language reference](https://nixos.org/manual/nix/stable/language/).
+-#### Anchors
++### Anchors
  
--5. To test whether the package builds, run the following command from the root of the nixpkgs source tree:
-+4. To test whether the package builds, run the following command from the root of the nixpkgs source tree:
+ Explicitly defined **anchors** on headings, to allow linking to sections.
+ These should be always used, to ensure the anchors can be linked even when the heading text changes, and to prevent conflicts between [automatically assigned identifiers](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/auto_identifiers.md).
+@@ -285,7 +285,7 @@ It uses the widely compatible [header attributes](https://github.com/jgm/commonm
+ > [!Note]
+ > NixOS option documentation does not support headings in general.
  
-    ```bash
-    nix-build -A some-package
-@@ -165,13 +165,13 @@ To add a package to Nixpkgs:
-    You may want to add the flag `-K` to keep the temporary build directory in case something fails.
-    If the build succeeds, a symlink `./result` to the package in the Nix store is created.
+-#### Inline Anchors
++### Inline Anchors
  
--6. If you want to install the package into your profile (optional), do
-+5. If you want to install the package into your profile (optional), do
+ Allow linking to an arbitrary place in the text (e.g. individual list items, sentences…).
  
-    ```bash
-    nix-env -f . -iA libfoo
-    ```
+@@ -295,19 +295,19 @@ They are defined using a hybrid of the link syntax with the attributes syntax kn
+ - []{#ssec-gnome-hooks-glib} `glib` setup hook will populate `GSETTINGS_SCHEMAS_PATH` and then `wrapGApps*` hook will prepend it to `XDG_DATA_DIRS`.
+ ```
  
--7. Optionally commit the new package and open a pull request [to nixpkgs](https://github.com/NixOS/nixpkgs/pulls), or use [the Patches category](https://discourse.nixos.org/t/about-the-patches-category/477) on Discourse for sending a patch without a GitHub account.
-+6. Optionally commit the new package and open a pull request [to nixpkgs](https://github.com/NixOS/nixpkgs/pulls), or use [the Patches category](https://discourse.nixos.org/t/about-the-patches-category/477) on Discourse for sending a patch without a GitHub account.
+-#### Automatic links
++### Automatic links
  
- ## Commit conventions
+ If you **omit a link text** for a link pointing to a section, the text will be substituted automatically.
+ For example `[](#chap-contributing)`.
  
+ This syntax is taken from [MyST](https://myst-parser.readthedocs.io/en/latest/using/syntax.html#targets-and-cross-referencing).
+ 
+-#### HTML
++### HTML
+ 
+ Inlining HTML is not allowed.
+ Parts of the documentation get rendered to various non-HTML formats, such as man pages in the case of NixOS manual.
+ 
+-#### Roles
++### Roles
+ 
+ If you want to link to a man page, you can use `` {manpage}`nix.conf(5)` ``.
+ The references will turn into links when a mapping exists in [`doc/manpage-urls.json`](./manpage-urls.json).
+@@ -325,7 +325,7 @@ The values will be formatted as inline `<code>` elements.
+ 
+ These literal kinds are used mostly in NixOS option documentation.
+ 
+-#### Admonitions
++### Admonitions
+ 
+ Set off from the text to bring attention to something.
+ 
+@@ -358,7 +358,7 @@ Text for the example.
+ :::
+ ```
+ 
+-#### [Definition lists](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/definition_lists.md)
++### [Definition lists](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/definition_lists.md)
+ 
+ For defining a group of terms:
+ 
+@@ -370,7 +370,7 @@ Watermelon
+ :   Green fruit with red flesh
+ ```
+ 
+-#### Examples
++### Examples
+ 
+ To define a referenceable figure use the following fencing:
+ 
+@@ -405,7 +405,7 @@ To define a referenceable figure use the following fencing:
+ Defining figures through the `figure` fencing class adds them to a `List of Figures` after the `Table of Contents`.
+ Though this is not shown in the rendered documentation on nixos.org.
+ 
+-#### Footnotes
++### Footnotes
+ 
+ To add a footnote explanation, use the following syntax:
+ 
+@@ -415,7 +415,7 @@ Sometimes it's better to add context [^context] in a footnote.
+ [^context]: This explanation will be rendered at the end of the chapter.
+ ```
+ 
+-#### Inline comments
++### Inline comments
+ 
+ Inline comments are supported with following syntax:
+ 
+@@ -425,7 +425,7 @@ Inline comments are supported with following syntax:
+ 
+ The comments will not be rendered in the rendered HTML.
+ 
+-#### Link reference definitions
++### Link reference definitions
+ 
+ Links can reference a label, for example, to make the link target reusable:
+ 
+@@ -439,7 +439,7 @@ Reference links can also be used to [shorten URLs][url-id] and keep the markdown
+ 
+ This syntax is taken from [CommonMark](https://spec.commonmark.org/0.30/#link-reference-definitions).
+ 
+-#### Typographic replacements
++### Typographic replacements
+ 
+ Typographic replacements are enabled.
+ Check the [list of possible replacement patterns](https://github.com/executablebooks/markdown-it-py/blob/3613e8016ecafe21709471ee0032a90a4157c2d1/markdown_it/rules_core/replacements.py#L1-L15).
