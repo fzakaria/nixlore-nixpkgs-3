@@ -1,52 +1,133 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "Wulfsta" <wulfstawulfsta@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radiance: init at 2.13.0
-Date: Wed, 23 Dec 2026 08:29:51 +0000
-Message-ID: <606316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radiance: init at 2.13.0
+Date: Wed, 23 Dec 2026 08:29:52 +0000
+Message-ID: <606316.patch.4cbc25bf1796@nixpkgs.nixlore.dev>
+In-Reply-To: <606316@nixpkgs.nixlore.dev>
+References: <606316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606316/commits/4cbc25bf17969c87e7c7319bb53553640840c6ef
 X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223082951.shd18r7XkmKOl6dND5RcDsJ1UAJ0JZOmxHX6vMkZUmk@z>
-
-Initialize [radiance](https://codeberg.org/StillDeadcode/radiance) at v2.13.0. No `pdfium` yet, since the radiance build tries to source a header file from the same path the library is in.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606316
-base-commit: c0d74c66ba0d9b6056f8c2f7e27ecead921c47e0
+ pkgs/by-name/ra/radiance/package.nix | 95 ++++++++++++++++++++++++++++
+ pkgs/top-level/aliases.nix           |  1 -
+ 2 files changed, 95 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/ra/radiance/package.nix
+
+diff --git a/pkgs/by-name/ra/radiance/package.nix b/pkgs/by-name/ra/radiance/package.nix
+new file mode 100644
+index 000000000000..110dd1098e97
+--- /dev/null
++++ b/pkgs/by-name/ra/radiance/package.nix
+@@ -0,0 +1,95 @@
++{
++  lib,
++  cmake,
++  ctestCheckHook,
++  fetchFromCodeberg,
++  ninja,
++  pkg-config,
++  stdenv,
++  nix-update-script,
++
++  rocmPackages,
++  rocmGpuTargets ? rocmPackages.clr.localGpuTargets or rocmPackages.clr.gpuTargets,
++
++  ffmpeg,
++  openssl,
++}:
++let
++  # Remove unsupported targets - maybe this should be an explicit list instead?
++  supportedRocmGpuTargets = lib.subtractLists [ "gfx900" "gfx1010" ] rocmGpuTargets;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "radiance";
++  version = "2.13.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromCodeberg {
++    owner = "StillDeadcode";
++    repo = "radiance";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-+DkdqbSM3W1IE6OpLheOSNMEgH/OHmC/tN8PuxfT7ZQ=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    ffmpeg
++    openssl
++    rocmPackages.clr
++  ];
++
++  # inkling2.cpp fails without this
++  hardeningDisable = [ "format" ];
++
++  env = {
++    ROCM_PATH = "${rocmPackages.clr}/bin";
++  };
++
++  cmakeFlags = [
++    (lib.cmakeFeature "RAD_GPU_TARGETS" (builtins.concatStringsSep ";" supportedRocmGpuTargets))
++    (lib.cmakeFeature "CMAKE_HIP_COMPILER" "${rocmPackages.clr.hipClangPath}/clang++")
++  ];
++
++  doCheck = true;
++  dontUseNinjaCheck = true;
++
++  nativeCheckInputs = [
++    ctestCheckHook
++  ];
++
++  # Extracted from the upstream build script
++  # https://codeberg.org/StillDeadcode/radiance/src/tag/v2.13.0/build.sh#L56
++  ctestFlags = [
++    "-L"
++    "^fast$"
++    "--no-tests=error"
++  ];
++
++  disabledTests = [
++    # Hardware dependent tests?
++    "sched_test"
++    "gbnf_test_shard2"
++    "runtime_test"
++    "avx_check"
++  ];
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Radiance is a modular inference engine for AMD accelerators and x86 cpus";
++    homepage = "https://codeberg.org/StillDeadcode/radiance";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ wulfsta ];
++    mainProgram = "radiance";
++    platforms = lib.platforms.linux;
++    broken = supportedRocmGpuTargets == [ ];
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 8a448c55f878..1022e6e73bf8 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2488,7 +2488,6 @@ mapAliases {
+   r128gain = throw "'r128gain' has been removed. Use 'rsgain' instead."; # Added 2026-09-04
+   ra-multiplex = lib.warnOnInstantiate "'ra-multiplex' has been renamed to/replaced by 'lspmux'" lspmux; # Added 2025-10-27
+   rabbit = throw "'rabbit' has been renamed to/replaced by 'rabbit-ng'"; # Added 2026-02-18
+-  radiance = throw "'radiance' has been removed as it was broken for a long time"; # Added 2026-01-02
+   radicale3 = throw "'radicale3' has been renamed to/replaced by 'radicale'"; # Converted to throw 2025-10-27
+   ragnarwm = throw "'ragnarwm' has been removed as it was broken"; # Added 2026-04-21
+   railway-travel = throw "'railway-travel' has been renamed to/replaced by 'diebahn'"; # Converted to throw 2025-10-27
