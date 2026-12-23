@@ -9,7 +9,7 @@ X-GitHub-Login: SINGH-RAJVEER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223034955._3y4GfW2ijWgDhycsi_aarrz3KeumQlCZAZpi1sVlWQ@z>
+Message-ID: <20261223034955.6FqvD9fRnv9Abc5PBKceCfF1SMZywDyDaEYg-XacbAo@z>
 
 [NixBox v0.5.5](https://github.com/SINGH-RAJVEER/nixbox/releases/tag/v0.5.5)
 
@@ -26,7 +26,7 @@ Message-ID: <20261223034955._3y4GfW2ijWgDhycsi_aarrz3KeumQlCZAZpi1sVlWQ@z>
 - [x] End-to-end NixOS rebuild from the TUI
 - [x] Contributor self-review
 
-Automation disclosure: package recipe, build verification, and draft checklist prepared with Codex (gpt-6.2-sol).
+Automation disclosure: package recipe, build verification, and draft checklist prepared with Codex (gpt-6.3-Astra).
 
 ---
 GitHub: https://github.com/NixOS/nixpkgs/pull/606263
