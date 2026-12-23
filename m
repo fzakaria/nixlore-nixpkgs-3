@@ -1,17 +1,15 @@
 From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tnef: 1.4.18 -> 1.5.0
-Date: Wed, 23 Dec 2026 19:12:48 +0000
-Message-ID: <606581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gyre-fonts: 2.501 -> 2.609
+Date: Wed, 23 Dec 2026 19:13:35 +0000
+Message-ID: <606582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606582
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223191248.Q25aQpJ_pGWDWmZDF1x0gvFTJqJclNMw-9f7NpX8WrY@z>
-
-Changelog: https://github.com/verdammelt/tnef/blob/1.5.0/NEWS
+Message-ID: <20261223191335.QYbk0hbxCcyVbLRhWfsYPlkz9jfnFXOeji-s6Rqllew@z>
 
 Assisted-by: Claude Code
 
@@ -25,7 +23,7 @@ Assisted-by: Claude Code
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -51,5 +49,5 @@ Assisted-by: Claude Code
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606581
+GitHub: https://github.com/NixOS/nixpkgs/pull/606582
 base-commit: d0df0a64241c8f0cc974ea48ba425b18593839aa
