@@ -1,78 +1,28 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] faugus-launcher: 2.6.6 -> 2.7.0
-Date: Wed, 23 Dec 2026 00:19:45 +0000
-Message-ID: <606219.patch.cc227999674e@nixpkgs.nixlore.dev>
-In-Reply-To: <606219@nixpkgs.nixlore.dev>
-References: <606219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] faugus-launcher: 2.6.6 -> 2.7.0; lazypeon: init at 0.1.1
+Date: Wed, 23 Dec 2026 00:33:37 +0000
+Message-ID: <606219.rc5025949561@nixpkgs.nixlore.dev>
+In-Reply-To: <606219.patch.c699a801cf83@nixpkgs.nixlore.dev>
+References: <606219@nixpkgs.nixlore.dev> <606219.patch.c699a801cf83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606219/commits/cc227999674eba146601a0523da4e8ed7d684284
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606219#discussion_r5025949561
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223003337.P2hJsv13rI7j33da2ohzymxo3LgIkgklaStZdH7u5dk@z>
 
-Diff: https://github.com/Faugus/faugus-launcher/compare/2.6.6...2.7.0
+> diff --git a/pkgs/by-name/la/lazypeon/package.nix b/pkgs/by-name/la/lazypeon/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +      env.CARGO_TARGET_X86_64_PC_WINDOWS_GNULLVM_RUSTFLAGS = "-C target-feature=+crt-static";
+> +      pname = "openbnet-gamelogin";
+> +      meta = finalAttrs.meta // {
+> +        description = "Windows helper that hands a Battle.net login to a game";
+> +        mainProgram = "openbnet-gamelogin.exe";
+> +        platforms = lib.platforms.windows;
+> +      };
+> +    };
 
-Changelog: https://github.com/Faugus/faugus-launcher/releases/tag/2.7.0
----
- pkgs/by-name/fa/faugus-launcher/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fa/faugus-launcher/package.nix b/pkgs/by-name/fa/faugus-launcher/package.nix
-index 0c21326bb7d5..e5c27aed8801 100644
---- a/pkgs/by-name/fa/faugus-launcher/package.nix
-+++ b/pkgs/by-name/fa/faugus-launcher/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
-+  aurelia,
-   coreutils,
-   gamemode,
-   gawk,
-@@ -10,6 +11,7 @@
-   gogdl,
-   gst_all_1,
-   icoextract,
-+  lazypeon,
-   legendary-gl,
-   libadwaita,
-   libgudev,
-@@ -30,13 +32,13 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "faugus-launcher";
--  version = "2.6.6";
-+  version = "2.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "Faugus";
-     repo = "faugus-launcher";
-     tag = finalAttrs.version;
--    hash = "sha256-nOlDv4WB3d+ZQPojCzRbCOijxFWH8ZBi2C46HzMxLN8=";
-+    hash = "sha256-M0fmHeVCeQsIHjaaeH2PXPV7r2PR0cSljUxrxoH2/CQ=";
-   };
- 
-   postPatch = ''
-@@ -45,8 +47,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-     substituteInPlace faugus/path_manager.py \
-       --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'" \
-+      --replace-fail "PathManager.user_data('faugus-launcher/aurelia')" "'${lib.getExe aurelia}'" \
-       --replace-fail "PathManager.user_data('faugus-launcher/legendary')" "'${lib.getExe legendary-gl}'" \
--      --replace-fail "PathManager.user_data('faugus-launcher/gogdl')" "'${lib.getExe gogdl}'"
-+      --replace-fail "PathManager.user_data('faugus-launcher/gogdl')" "'${lib.getExe gogdl}'" \
-+      --replace-fail "PathManager.user_data('faugus-launcher/lazypeon')" "'${lib.getExe lazypeon}'" \
-+      --replace-fail "PathManager.user_data('faugus-launcher/openbnet-gamelogin.exe')" "'${lazypeon}/libexec/openbnet/openbnet-gamelogin.exe'"
-   ''
-   + lib.optionalString lsfgSupport ''
-     substituteInPlace faugus/path_manager.py \
-@@ -94,6 +99,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     pillow
-     psutil
-     pygobject3
-+    qrcode
-     requests
-     vdf
-   ];
+I recall that it's discouraged to put packages in `passthru` before.
