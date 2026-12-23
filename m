@@ -1,15 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kkettinger" <kkettinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.slack-sdk: 3.49.0 -> 3.51.0
-Date: Wed, 23 Dec 2026 21:03:18 +0000
-Message-ID: <603064.closed.1798059798@nixpkgs.nixlore.dev>
-In-Reply-To: <603064@nixpkgs.nixlore.dev>
-References: <603064@nixpkgs.nixlore.dev>
+Subject: Re: nixos/security.wrappers: broken on armv7l-linux (-static-pie produces dynamic binary)
+Date: Wed, 23 Dec 2026 20:42:47 +0000
+Message-ID: <606625.c8008132050@nixpkgs.nixlore.dev>
+In-Reply-To: <606625@nixpkgs.nixlore.dev>
+References: <606625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603064
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606625#issuecomment-8008132050
+X-GitHub-Login: kkettinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223204247.j357NhfAOSo45e-0lH5yHW6-3I3vYqp30ZcFYhW3MXU@z>
 
-Closed without merging.
+Note: The issue was found by Gemini Neon and was reproducable on my Toradex Apalis iMX6 module / Ixora Board. Here a workaround (also from Neon) which replaces `-static-pie` with `-static`:
+```nix
+nixpkgs.overlays = [
+  (final: prev: {
+    pkgsStatic = prev.pkgsStatic.extend (
+      sFinal: sPrev: {
+        stdenv = sPrev.stdenv // {
+          mkDerivation =
+            args:
+            let
+              drv = sPrev.stdenv.mkDerivation args;
+            in
+            if lib.hasPrefix "security-wrapper-" (drv.name or "") then
+              drv.overrideAttrs (old: {
+                installPhase = builtins.replaceStrings [ ''"-static-pie"'' ] [ ''"-static"'' ] old.installPhase;
+              })
+            else
+              drv;
+        };
+      }
+    );
+  })
+];
+```
