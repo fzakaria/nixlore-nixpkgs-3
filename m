@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] autobrr: run web checks
-Date: Wed, 23 Dec 2026 20:00:35 +0000
-Message-ID: <606389.c8006871684@nixpkgs.nixlore.dev>
-In-Reply-To: <606389@nixpkgs.nixlore.dev>
-References: <606389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] autobrr: 1.93.0 -> 1.94.0
+Date: Wed, 23 Dec 2026 20:00:36 +0000
+Message-ID: <606390.c8006872186@nixpkgs.nixlore.dev>
+In-Reply-To: <606390@nixpkgs.nixlore.dev>
+References: <606390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606389#issuecomment-8006871684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606390#issuecomment-8006872186
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
