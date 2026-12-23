@@ -1,24 +1,22 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {vtk,medfile}: fix for hdf5 2.x
-Date: Mon, 21 Dec 2026 19:08:15 +0000
-Message-ID: <605656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/release-combined: disable amazonImage
+Date: Wed, 23 Dec 2026 07:00:25 +0000
+Message-ID: <606298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605656
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606298
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221190815.nX4hIy9gKxna64OsqDoIjeK41dtYAV9n5huGDDSRZTk@z>
-
-this makes `freecad` work on staging-next
+Message-ID: <20261223070025.rdSitHYC7mDLSiLVvCp__j2Iei30n345iCXSKM3VNfQ@z>
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -48,5 +46,5 @@ this makes `freecad` work on staging-next
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605656
+GitHub: https://github.com/NixOS/nixpkgs/pull/606298
 base-commit: 6303457f2fb12eb269851596f8f82b0a5997de1d
