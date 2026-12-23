@@ -1,18 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] music-assistant: 2.10.6 -> 2.11.1
-Date: Wed, 23 Dec 2026 16:31:05 +0000
-Message-ID: <606534.c8000340071@nixpkgs.nixlore.dev>
-In-Reply-To: <606534@nixpkgs.nixlore.dev>
-References: <606534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-musicfox: 5.3.2 -> 5.4.0
+Date: Wed, 23 Dec 2026 18:08:27 +0000
+Message-ID: <606331.merged.1798049307@nixpkgs.nixlore.dev>
+In-Reply-To: <606331@nixpkgs.nixlore.dev>
+References: <606331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534#issuecomment-8000340071
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606331
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223163105.oV68AYeR24ZX2xwNgnUXdE9suFtmv3_PD3qSCJnwQVM@z>
 
-> The PR's base branch is set to master, but this PR causes 1556 rebuilds.
-
-removed python-slugify bump as it doesn't appear to be a hard requirement for music-assistant
+Merged into master as e20bc8393afac7dc29cdc0d27b868ccad9ebe67a.
