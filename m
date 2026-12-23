@@ -1,42 +1,44 @@
 From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/47] bark-server: enable structuredAttrs
-Date: Wed, 23 Dec 2026 17:30:25 +0000
-Message-ID: <606552.patch.fab7a1d3f284@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/47] betteralign: enable structuredAttrs
+Date: Wed, 23 Dec 2026 17:30:26 +0000
+Message-ID: <606552.patch.c3ddf426a1c7@nixpkgs.nixlore.dev>
 In-Reply-To: <606552@nixpkgs.nixlore.dev>
 References: <606552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/fab7a1d3f284f2a9b025411a82298dc8d95f56ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/c3ddf426a1c7e343bf6615e35c55871f44deeeb3
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/bark-server/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/be/betteralign/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ba/bark-server/package.nix b/pkgs/by-name/ba/bark-server/package.nix
-index afb06eeaecd6..fdfc09100f58 100644
---- a/pkgs/by-name/ba/bark-server/package.nix
-+++ b/pkgs/by-name/ba/bark-server/package.nix
-@@ -36,8 +36,8 @@ buildGoModule (finalAttrs: {
+diff --git a/pkgs/by-name/be/betteralign/package.nix b/pkgs/by-name/be/betteralign/package.nix
+index a6308de7a94c..01062e147ed3 100644
+--- a/pkgs/by-name/be/betteralign/package.nix
++++ b/pkgs/by-name/be/betteralign/package.nix
+@@ -38,9 +38,9 @@ buildGoModule (finalAttrs: {
    ];
  
    preBuild = ''
--    ldflags+=" -X \"main.buildDate=$(<SOURCE_DATE_EPOCH)\""
--    ldflags+=" -X main.commitID==$(<COMMIT)"
-+    ldflags+=("-X \"main.buildDate=$(<SOURCE_DATE_EPOCH)\"")
-+    ldflags+=("-X main.commitID==$(<COMMIT)")
+-    ldflags+=" -X main.Commit=$(cat COMMIT)"
+-    ldflags+=" -X main.Date=$(cat SOURCE_DATE)"
+-    ldflags+=" -X main.Timestamp=$(cat SOURCE_TIMESTAMP)"
++    ldflags+=("-X main.Commit=$(cat COMMIT)")
++    ldflags+=("-X main.Date=$(cat SOURCE_DATE)")
++    ldflags+=("-X main.Timestamp=$(cat SOURCE_TIMESTAMP)")
    '';
  
-   # All tests require network
-@@ -53,6 +53,8 @@ buildGoModule (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+@@ -49,6 +49,8 @@ buildGoModule (finalAttrs: {
  
    passthru.updateScript = nix-update-script { };
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "Backend of Bark, an iOS App which allows you to push customed notifications to your iPhone";
-     homepage = "https://github.com/Finb/bark-server";
+     description = "Make your Go programs use less memory (maybe)";
+     longDescription = ''
