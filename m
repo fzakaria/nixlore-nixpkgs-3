@@ -1,24 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-core-utils: 7.9.0 -> 7.9.2
-Date: Wed, 23 Dec 2026 09:32:42 +0000
-Message-ID: <606289.c7987373936@nixpkgs.nixlore.dev>
-In-Reply-To: <606289@nixpkgs.nixlore.dev>
-References: <606289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] node-core-utils: 7.9.0 -> 7.9.2
+Date: Wed, 23 Dec 2026 09:32:49 +0000
+Message-ID: <606328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606289#issuecomment-7987373936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606328
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-26.11`, triggered by a label in #606289.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-606289-to-release-26.05 origin/release-26.05
-cd .worktree/backport-606289-to-release-26.05
-git switch --create backport-606289-to-release-26.05
-git cherry-pick -x 1e379f8514f812a440d2db827654aae766bf842f
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606328
+base-commit: 94269cdb407ef4682fd9fe1b0f8d81399e9b942c
