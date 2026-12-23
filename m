@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] coreutils: 9.12 -> 9.13
-Date: Wed, 23 Dec 2026 22:31:42 +0000
-Message-ID: <606672.c8011389258@nixpkgs.nixlore.dev>
-In-Reply-To: <606672@nixpkgs.nixlore.dev>
-References: <606672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bgrep: init at 0.1.7
+Date: Wed, 23 Dec 2026 22:32:01 +0000
+Message-ID: <601663.c8011398230@nixpkgs.nixlore.dev>
+In-Reply-To: <601663@nixpkgs.nixlore.dev>
+References: <601663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606672#issuecomment-8011389258
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601663#issuecomment-8011398230
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pixelb The fact that /etc/services is now required for running the tests might be something worth mentioning for other packagers with sandboxed environments. If not then sorry to have bothered you with that ;)
+Why not compiling this from the source ? With a proper blood builder ? Eg:https://github.com/polyvariant/blood-nix/
