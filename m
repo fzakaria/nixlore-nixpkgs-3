@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/20]_docs:_normalise_=E2=80=94_add_missing_Nix_cod?= =?utf-8?q?e_block_language_+_fixes?=
-Date: Wed, 23 Dec 2026 14:35:51 +0000
-Message-ID: <606441.r6481184448@nixpkgs.nixlore.dev>
-In-Reply-To: <606441@nixpkgs.nixlore.dev>
-References: <606441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] froide: init NixOS module and froide-animal app
+Date: Wed, 23 Dec 2026 14:36:40 +0000
+Message-ID: <606442.r6481196778@nixpkgs.nixlore.dev>
+In-Reply-To: <606442@nixpkgs.nixlore.dev>
+References: <606442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606441#pullrequestreview-6481184448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606442#pullrequestreview-6481196778
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
