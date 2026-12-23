@@ -1,19 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] empty-pdf: add license
-Date: Wed, 23 Dec 2026 02:33:42 +0000
-Message-ID: <606214.r6472238181@nixpkgs.nixlore.dev>
-In-Reply-To: <606214@nixpkgs.nixlore.dev>
-References: <606214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [Backport release-26.11] electron_{43,44,45}: updates
+Date: Wed, 23 Dec 2026 02:35:25 +0000
+Message-ID: <605982.merged.1797993325@nixpkgs.nixlore.dev>
+In-Reply-To: <605982@nixpkgs.nixlore.dev>
+References: <605982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606214#pullrequestreview-6472238181
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605982
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Arguably the contents of the package (that is, the empty pdf) are not really copyrightable, but that doesn't stop us from putting a license on it so :shipit:
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+Merged into release-26.11 as a70507a5bf7d2cf17e49402ec3da4471a4d2867d.
