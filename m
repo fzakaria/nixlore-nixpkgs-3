@@ -1,27 +1,22 @@
 From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] music-assistant: 2.10.6 -> 2.11.1
-Date: Wed, 23 Dec 2026 17:29:18 +0000
-Message-ID: <606534.rc5036179081@nixpkgs.nixlore.dev>
-In-Reply-To: <606534.patch.038c0fd429cf@nixpkgs.nixlore.dev>
-References: <606534@nixpkgs.nixlore.dev> <606534.patch.038c0fd429cf@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 18:16:25 +0000
+Message-ID: <606534.rc5036738006@nixpkgs.nixlore.dev>
+In-Reply-To: <606534.patch.64b6496e0eca@nixpkgs.nixlore.dev>
+References: <606534@nixpkgs.nixlore.dev> <606534.patch.64b6496e0eca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534#discussion_r5036179081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534#discussion_r5036738006
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/music-assistant/frontend.nix b/pkgs/by-name/mu/music-assistant/frontend.nix
-> @@ -1,20 +1,19 @@
-> [...]
-> +  version = "2.17.405.post1";
->    pyproject = true;
+> diff --git a/pkgs/by-name/le/ledfx/package.nix b/pkgs/by-name/le/ledfx/package.nix
+> @@ -19,6 +19,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+>    pythonRelaxDeps = true;
 >  
-> -  src = fetchPypi {
-> -    pname = "music_assistant_frontend";
-> -    inherit version;
-> -    hash = "sha256-52iGo3vB23xz9oMSRgkAgPHIeiGzrWHYDbnTiyAYuzU=";
-> +  src = fetchurl {
+>    pythonRemoveDeps = [
+> +    # aiosendspin 14 is not compatible with the app
 
-`2.17.405.post1` isn't in pypi
+it also runs without aiosendspin (just without sendspin support)
