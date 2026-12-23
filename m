@@ -1,35 +1,19 @@
-From: =?utf-8?b?Q2hyaXN0aWFuIEvDtmdsZXIgKGNocmlzLWFnZW50KQ==?= <ck3d@gmx.de>
+From: "Kruemmelspalter" <Kruemmelspalter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.tbs: fix build on Linux 6.6
-Date: Fri, 11 Dec 2026 17:35:42 +0000
-Message-ID: <600927.patch.edcc15d614d2@nixpkgs.nixlore.dev>
-In-Reply-To: <600927@nixpkgs.nixlore.dev>
-References: <600927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-tuwunel: update config names to align with tuwunel 2.* config
+Date: Wed, 23 Dec 2026 14:18:56 +0000
+Message-ID: <600487.c7995978494@nixpkgs.nixlore.dev>
+In-Reply-To: <600487@nixpkgs.nixlore.dev>
+References: <600487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600927/commits/edcc15d614d2666f75c9027510aaa18053231520
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600487#issuecomment-7995978494
+X-GitHub-Login: Kruemmelspalter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223141856.R9OXGA5mFM36S0vMyvP-tATQzP_8RRoHZthkLY03_ew@z>
 
-Assisted-by: Claude Code (Claude Opus 5.6)
----
- pkgs/os-specific/linux/tbs/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+I have implemented the `doRename` solution and also rebased onto master. Everything works for me so far, tests are passing.
+@scvalex are you still getting the trace messages?
 
-diff --git a/pkgs/os-specific/linux/tbs/default.nix b/pkgs/os-specific/linux/tbs/default.nix
-index 28e729a6b539..07eea9547064 100644
---- a/pkgs/os-specific/linux/tbs/default.nix
-+++ b/pkgs/os-specific/linux/tbs/default.nix
-@@ -58,6 +58,11 @@ stdenv.mkDerivation {
-     sed -i v4l/Makefile \
-       -e 's,^OUTDIR ?= /lib/modules,OUTDIR ?= ${kernel.dev}/lib/modules,' \
-       -e 's,^SRCDIR ?= /lib/modules,SRCDIR ?= ${kernel.dev}/lib/modules,'
-+  ''
-+  + lib.optionalString (kernel.kernelAtLeast "6.6" && kernel.kernelOlder "6.7") ''
-+    # Linux 6.6 stable backported the single-argument pm_runtime_get_if_active.
-+    substituteInPlace backports/backports.txt \
-+      --replace-fail "add v6.8-ccs.patch" ""
-   '';
- 
-   buildFlags = [ "VER=${kernel.modDirVersion}" ];
+EDIT: now the custom warnings don't work anymore and just trigger all the time, I will try to use `warn = true;` in the doRename and look if those work the way we want them
