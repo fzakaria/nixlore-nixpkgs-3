@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitolite: 3.6.15 -> 3.6.16
-Date: Wed, 23 Dec 2026 00:58:37 +0000
-Message-ID: <606229.patch.bbc9e709567b@nixpkgs.nixlore.dev>
-In-Reply-To: <606229@nixpkgs.nixlore.dev>
-References: <606229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] faugus-launcher: 2.6.6 -> 2.7.0; lazypeon: init at 0.1.1
+Date: Wed, 23 Dec 2026 00:58:45 +0000
+Message-ID: <606219.rc5026149474@nixpkgs.nixlore.dev>
+In-Reply-To: <606219.patch.15623bca3ccb@nixpkgs.nixlore.dev>
+References: <606219@nixpkgs.nixlore.dev> <606219.patch.15623bca3ccb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606229/commits/bbc9e709567bff0671bba59c0f3903b6d0ab0c8b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606219#discussion_r5026149474
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitolite/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/la/lazypeon/package.nix b/pkgs/by-name/la/lazypeon/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  cargoTestFlags = [ "--workspace" ];
+> +
+> +  passthru = {
+> +    gamelogin = pkgsCross.mingw-ucrt-x86_64-llvm.rustPlatform.buildRustPackage {
+> +      inherit (finalAttrs) version src cargoDeps;
+> +      __structuredAttrs = true;
+> +      buildAndTestSubdir = "crates/openbnet-gamelogin";
+> +      env.CARGO_TARGET_X86_64_PC_WINDOWS_GNULLVM_RUSTFLAGS = "-C target-feature=+crt-static";
 
-diff --git a/pkgs/by-name/gi/gitolite/package.nix b/pkgs/by-name/gi/gitolite/package.nix
-index 7a1d7ad20d55..d43244ff987b 100644
---- a/pkgs/by-name/gi/gitolite/package.nix
-+++ b/pkgs/by-name/gi/gitolite/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gitolite";
--  version = "3.6.15";
-+  version = "3.6.16";
- 
-   src = fetchFromCodeberg {
-     owner = "sitaramc";
-     repo = "gitolite";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TgpSP7s1iFbI2F9bZ0fEwYvl+qXggC9NjDUXejV+uJ0=";
-+    hash = "sha256-opn0eEMTmmLkYBmvRZZZkkd+oq+/N1bGwVfJ314X/Hw=";
-   };
- 
-   buildInputs = [
+Not sure what this does?
