@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moonfin: init at 3.2.0
-Date: Wed, 23 Dec 2026 20:51:35 +0000
-Message-ID: <579675.c8008397449@nixpkgs.nixlore.dev>
-In-Reply-To: <579675@nixpkgs.nixlore.dev>
-References: <579675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.charon: 2026.12.06 -> 2026.12.23
+Date: Wed, 23 Dec 2026 20:51:39 +0000
+Message-ID: <601407.c8008399113@nixpkgs.nixlore.dev>
+In-Reply-To: <601407@nixpkgs.nixlore.dev>
+References: <601407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579675#issuecomment-8008397449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601407#issuecomment-8008399113
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 579675`
-Commit: `675f2d2b4304276b1a212c01a7d82c5d62671c8c`
+Command: `nixpkgs-review pr 601407`
+Commit: `eabc10fb622a73803e3cb3735ba614152726db00`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  ✅ 3 packages built:
 
-- moonfin
+- ocamlPackages.name_matcher_parser (ocamlPackages_latest.name_matcher_parser)
+- ocamlPackages.charon (ocamlPackages_latest.charon)
+- ocamlPackages.aeneas (ocamlPackages_latest.aeneas)
 
 ---
 ### `aarch64-linux`
 
-  ✅ 1 package built:
+  ✅ 3 packages built:
 
-- moonfin
+- ocamlPackages.name_matcher_parser (ocamlPackages_latest.name_matcher_parser)
+- ocamlPackages.charon (ocamlPackages_latest.charon)
+- ocamlPackages.aeneas (ocamlPackages_latest.aeneas)
+
+---
+### `aarch64-darwin`
+
+  ✅ 3 packages built:
+
+- ocamlPackages.name_matcher_parser (ocamlPackages_latest.name_matcher_parser)
+- ocamlPackages.charon (ocamlPackages_latest.charon)
+- ocamlPackages.aeneas (ocamlPackages_latest.aeneas)
