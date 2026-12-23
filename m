@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fasttransport: 0.0.7 -> 0.0.9
-Date: Wed, 23 Dec 2026 21:54:55 +0000
-Message-ID: <606626.merged.1798062895@nixpkgs.nixlore.dev>
-In-Reply-To: <606626@nixpkgs.nixlore.dev>
-References: <606626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pantheon.granite, pantheon.granite7, pantheon.wingpanel, pantheon.elementary-icon-theme, pantheon.elementary-settings-daemon: enable strictDeps and structuredAttrs
+Date: Wed, 23 Dec 2026 21:55:41 +0000
+Message-ID: <605479.merged.1798062941@nixpkgs.nixlore.dev>
+In-Reply-To: <605479@nixpkgs.nixlore.dev>
+References: <605479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606626
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605479
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8245464d9c2c990667ce6ecfdd5f0afa639bae3.
+Merged into master as ab8411076b9039af00435a2361404d3024897dc4.
