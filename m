@@ -1,76 +1,19 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_docs:_normalise_=E2=80=94_use_hyphens_for_unordered?= =?utf-8?q?_lists?=
-Date: Wed, 23 Dec 2026 13:50:34 +0000
-Message-ID: <606410@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/19]_docs:_normalise_=E2=80=94_fix_bare_URLs_with_?= =?utf-8?q?link_text_or_mark_up?=
+Date: Wed, 23 Dec 2026 14:37:45 +0000
+Message-ID: <606438.r6481212611@nixpkgs.nixlore.dev>
+In-Reply-To: <606438@nixpkgs.nixlore.dev>
+References: <606438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606410
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606438#pullrequestreview-6481212611
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223135034.xcqRvyQBFVhm9NjfCtUgYcmsT-C9MN-tFNnT9UIcujY@z>
 
-MD004
+Changes requested.
 
-This is part of a "stack":
-- #603420
-- #606408
-- #606410
-- #606411
-- #606414
-- #606415
-- #606418
-- #606419
-- #606421
-- #606422
-- #606423
-- #606426
-- #606429
-- #606430
-- #606431
-- #606433
-- #606435
-- #606437
-- #606438
-- #606441
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-For this PR, please just look at the latest commit. (I will rebase when earlier commits are merged.)
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/606410
-base-commit: 06942909ffb785d12594a68cc4f8529b9669b83d
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
