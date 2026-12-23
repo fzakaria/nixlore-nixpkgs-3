@@ -1,21 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datagrip: 2026.3.0.1 -> 2026.3.1
-Date: Wed, 23 Dec 2026 21:00:04 +0000
-Message-ID: <585980.c8008649687@nixpkgs.nixlore.dev>
-In-Reply-To: <585980@nixpkgs.nixlore.dev>
-References: <585980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-network-connectivity: 2.19.0 -> 2.20.0
+Date: Wed, 23 Dec 2026 21:00:11 +0000
+Message-ID: <603587.merged.1798059611@nixpkgs.nixlore.dev>
+In-Reply-To: <603587@nixpkgs.nixlore.dev>
+References: <603587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585980#issuecomment-8008649687
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603587
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2026.0.3.1 is affected by multiple security vulnerabilities:
-
-- https://nvd.nist.gov/vuln/detail/cve-2026-154229
-- https://nvd.nist.gov/vuln/detail/cve-2026-152687
-- https://nvd.nist.gov/vuln/detail/cve-2026-152702
-
-This update PR does not update to 2026.3.2 yet so it doesn't even get rid of any of them.
+Merged into master as a9b8a40598d7ba16426479a8940d04595f9ae5a2.
