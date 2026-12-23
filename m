@@ -1,26 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/wrappers: adopt, add more tests
-Date: Wed, 23 Dec 2026 13:11:55 +0000
-Message-ID: <605470.r6479810680@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 14:20:23 +0000
+Message-ID: <605470.c7996024052@nixpkgs.nixlore.dev>
 In-Reply-To: <605470@nixpkgs.nixlore.dev>
 References: <605470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470#pullrequestreview-6479810680
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470#issuecomment-7996024052
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223131155.8U40SY84fgQNHfT7dlzRCYLoZmbTdHWi2dhhMQZg33w@z>
+Message-ID: <20261223142023.bNM_d2e6Eq6l78G5G6BpBx02iyB3GtyR-Z6oGZ1xkTo@z>
 
-Approved.
-
-> TODO: should this be a channel blocker?
-
-Considering how wrappers are (unfortunately) security-critical due to what they do, I'd say yes.
-
-The comment below is more of an fyi, don't have strong feelings whether you want to address it for this PR.
-
-Do you want to await the other fix hitting the channels or should we merge this batch already?
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+I'll switch to `assertIn` and add the test to channel blockers and then we can merge i think.
