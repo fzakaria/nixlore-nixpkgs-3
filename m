@@ -1,37 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strace: 7.3 -> 7.4
-Date: Wed, 23 Dec 2026 13:01:30 +0000
-Message-ID: <606402.patch.38f7e84c689f@nixpkgs.nixlore.dev>
-In-Reply-To: <606402@nixpkgs.nixlore.dev>
-References: <606402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fdupes: set MANPATH for "help" command
+Date: Wed, 23 Dec 2026 13:03:45 +0000
+Message-ID: <606182.c7993612407@nixpkgs.nixlore.dev>
+In-Reply-To: <606182@nixpkgs.nixlore.dev>
+References: <606182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606402/commits/38f7e84c689f802f85afca437cc2cef37fc56db8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606182#issuecomment-7993612407
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a77971d9f202d59dcaa4b80e61f8a091a464f771)
----
- pkgs/by-name/st/strace/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ameertaweel wants to merge this PR.
 
-diff --git a/pkgs/by-name/st/strace/package.nix b/pkgs/by-name/st/strace/package.nix
-index f91eeead8f5a..02077b7c9d57 100644
---- a/pkgs/by-name/st/strace/package.nix
-+++ b/pkgs/by-name/st/strace/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "strace";
--  version = "7.3";
-+  version = "7.4";
- 
-   src = fetchurl {
-     url = "https://strace.io/files/${finalAttrs.version}/strace-${finalAttrs.version}.tar.xz";
--    hash = "sha256-UpY0xAkQiVqaHzxcHmXaLKntcvsVjfxLzInv3wXjm3I=";
-+    hash = "sha256-DyX3YQCd3x2jQlcO4w682kgwajCojDaJqpn37o9OwrQ=";
-   };
- 
-   separateDebugInfo = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ameertaweel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ameertaweel is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
