@@ -1,19 +1,31 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radiance: init at 2.13.0
-Date: Wed, 23 Dec 2026 08:29:51 +0000
-Message-ID: <606316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tnef: 1.4.18 -> 1.5.0
+Date: Wed, 23 Dec 2026 19:12:48 +0000
+Message-ID: <606581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606316
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606581
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223082951.c4we44BrZtuIxKJKncNudI_U4K6DjM3NnIrgl0q5q8s@z>
 
-Initialize [radiance](https://codeberg.org/StillDeadcode/radiance) at v2.12.1. No `pdfium` yet, since the radiance build trys to source a header file from the same path the library is in.
+Update tnef from 1.4.18 to 1.5.0.
+
+Changelog: https://github.com/verdammelt/tnef/blob/1.5.0/NEWS
+
+- security release per upstream NEWS: CVE-2026-137726, CVE-2026-137727, CVE-2026-137728 and two more memory-safety fixes
+- drop the gcc-15 patch (builds without it)
+- add meta.changelog; use tag and hash in fetchFromGitHub
+
+Tested: tnef --version prints tnef 1.5.0
+
+nixpkgs-review (x86_64-linux): 1 package(s) built: tnef
+
+This change was prepared with help from an AI assistant (Claude Code); I reviewed and tested it.
 
 ## Things done
+
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -22,8 +34,8 @@ Initialize [radiance](https://codeberg.org/StillDeadcode/radiance) at v2.12.1. N
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +60,5 @@ Initialize [radiance](https://codeberg.org/StillDeadcode/radiance) at v2.12.1. N
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606316
+GitHub: https://github.com/NixOS/nixpkgs/pull/606581
 base-commit: d0df0a64241c8f0cc974ea48ba425b18593839aa
