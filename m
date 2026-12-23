@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zwave-js-server-python: 0.75.0 -> 0.76.0
-Date: Wed, 23 Dec 2026 20:48:51 +0000
-Message-ID: <604006.r6486756634@nixpkgs.nixlore.dev>
-In-Reply-To: <604006@nixpkgs.nixlore.dev>
-References: <604006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbaoPlugins.secrets-oauthapp: 3.4.2 -> 3.4.3
+Date: Wed, 23 Dec 2026 20:48:54 +0000
+Message-ID: <606543.c8008316306@nixpkgs.nixlore.dev>
+In-Reply-To: <606543@nixpkgs.nixlore.dev>
+References: <606543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604006#pullrequestreview-6486756634
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606543#issuecomment-8008316306
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
