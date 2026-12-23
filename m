@@ -1,153 +1,70 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.python-sane: rename from sane
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.9d32eeb39a3e@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adwaita-fonts: install fonts directly without Meson or Ninja
+Date: Wed, 23 Dec 2026 11:21:29 +0000
+Message-ID: <606359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/9d32eeb39a3ef7752de2d9eeb8680fe1bbb0d632
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606359
+X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223112129.sefl4DtT3o7inT3Z5jYZ5nWYfd3A03uF-A_9QSnlyCM@z>
+
+Inspired by blogpost of @fzakaria: https://fzakaria.com/2026/12/21/minifying-nix-builds-with-partial-evaluation
+Assisted-by: OpenAI Codex (GPT-6)
+
+Removed unnecessary `nativeBuildInputs`, and install directly.
+
+I compared previous result with the new, and they are identical. Note the `HEAD^` in old.
+
+```
+old=$(nix build --no-link --print-out-paths \
+  "git+file://$PWD?rev=$(git rev-parse HEAD^)&shallow=1#adwaita-fonts")
+
+new=$(nix build --no-link --print-out-paths \
+  "git+file://$PWD?rev=$(git rev-parse HEAD)&shallow=1#adwaita-fonts")
+
+nix hash path "$old"
+nix hash path "$new"
+
+diff -r "$old" "$new" 
+```
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/oc/ocrfeeder/package.nix         |  2 +-
- pkgs/by-name/sc/scantpaper/package.nix        |  2 +-
- .../python-modules/python-sane/default.nix    | 27 +++++++++++++++++++
- .../python-modules/sane/default.nix           | 27 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  6 +++--
- 6 files changed, 34 insertions(+), 31 deletions(-)
- create mode 100644 pkgs/development/python-modules/python-sane/default.nix
- delete mode 100644 pkgs/development/python-modules/sane/default.nix
-
-diff --git a/pkgs/by-name/oc/ocrfeeder/package.nix b/pkgs/by-name/oc/ocrfeeder/package.nix
-index 939cec38d738..335397f76f1f 100644
---- a/pkgs/by-name/oc/ocrfeeder/package.nix
-+++ b/pkgs/by-name/oc/ocrfeeder/package.nix
-@@ -21,7 +21,7 @@ let
-   pythonEnv = python3.withPackages (
-     ps: with ps; [
-       pyenchant
--      sane
-+      python-sane
-       pillow
-       reportlab
-       odfpy
-diff --git a/pkgs/by-name/sc/scantpaper/package.nix b/pkgs/by-name/sc/scantpaper/package.nix
-index ac26f8a5c81a..6899552d7c6b 100644
---- a/pkgs/by-name/sc/scantpaper/package.nix
-+++ b/pkgs/by-name/sc/scantpaper/package.nix
-@@ -64,7 +64,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-       ocrmypdf
-       pycairo
-       pygobject3
--      sane
-+      python-sane
-       tesserocr
-       python-iso639
-     ])
-diff --git a/pkgs/development/python-modules/python-sane/default.nix b/pkgs/development/python-modules/python-sane/default.nix
-new file mode 100644
-index 000000000000..74d436b5ed55
---- /dev/null
-+++ b/pkgs/development/python-modules/python-sane/default.nix
-@@ -0,0 +1,27 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  sane-backends,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "python-sane";
-+  version = "2.9.1";
-+  format = "setuptools";
-+
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "python-sane";
-+    hash = "sha256-JAmOuDxujhsBEm5q16WwR5wHsBPF0iBQm1VYkv5JJd4=";
-+  };
-+
-+  buildInputs = [ sane-backends ];
-+
-+  meta = {
-+    homepage = "https://github.com/python-pillow/Sane";
-+    description = "Python interface to the SANE scanner and frame grabber";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ doronbehar ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/sane/default.nix b/pkgs/development/python-modules/sane/default.nix
-deleted file mode 100644
-index cfd987630707..000000000000
---- a/pkgs/development/python-modules/sane/default.nix
-+++ /dev/null
-@@ -1,27 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchPypi,
--  sane-backends,
--}:
--
--buildPythonPackage rec {
--  pname = "sane";
--  version = "2.9.1";
--  format = "setuptools";
--
--  src = fetchPypi {
--    inherit version;
--    pname = "python-sane";
--    hash = "sha256-JAmOuDxujhsBEm5q16WwR5wHsBPF0iBQm1VYkv5JJd4=";
--  };
--
--  buildInputs = [ sane-backends ];
--
--  meta = {
--    homepage = "https://github.com/python-pillow/Sane";
--    description = "Python interface to the SANE scanner and frame grabber";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ doronbehar ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 4b2cb7408953..53aefe3ff38d 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -766,6 +766,7 @@ mapAliases {
-   ruamel_yaml = throw "'ruamel_yaml' has been renamed to/replaced by 'ruamel-yaml'"; # Converted to throw 2025-10-29
-   ruamel_yaml_clib = throw "'ruamel_yaml_clib' has been renamed to/replaced by 'ruamel-yaml-clib'"; # Converted to throw 2025-10-29
-   ruffus = throw "'ruffus' has been removed as it was unmaintained and abandoned upstream"; # Added 2026-03-21
-+  sane = python-sane; # added 2026-12-16
-   sapi-python-client = throw "'sapi-python-client' has been renamed to/replaced by 'kbcstorage'"; # Converted to throw 2025-10-29
-   schemainspect = throw "schemainspect has been removed because it has transitively been marked broken since May 2024, and is unmaintained upstream."; # Added 2025-10-11
-   scikitimage = throw "'scikitimage' has been renamed to/replaced by 'scikit-image'"; # Converted to throw 2025-10-29
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4fdeec4ef295..26bf407a4711 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17623,6 +17623,10 @@ self: super: with self; {
- 
-   python-rtmidi = callPackage ../development/python-modules/python-rtmidi { };
- 
-+  python-sane = callPackage ../development/python-modules/python-sane {
-+    inherit (pkgs) sane-backends;
-+  };
-+
-   python-sat = callPackage ../development/python-modules/python-sat { };
- 
-   python-sbom = callPackage ../development/python-modules/python-sbom { inherit (pkgs) cmake; };
-@@ -19032,8 +19036,6 @@ self: super: with self; {
- 
-   samsungtvws = callPackage ../development/python-modules/samsungtvws { };
- 
--  sane = callPackage ../development/python-modules/sane { inherit (pkgs) sane-backends; };
--
-   saneyaml = callPackage ../development/python-modules/saneyaml { };
- 
-   sanic = callPackage ../development/python-modules/sanic {
+GitHub: https://github.com/NixOS/nixpkgs/pull/606359
+base-commit: 312c8f75ae877a556ab5106edf0dbfe87f694515
