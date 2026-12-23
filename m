@@ -1,34 +1,30 @@
 From: "syhner" <71605633+syhner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add syhner
-Date: Wed, 23 Dec 2026 20:19:29 +0000
-Message-ID: <606615.patch.4b3731d8e965@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pinentry_mac: add syhner to maintainers
+Date: Wed, 23 Dec 2026 20:19:30 +0000
+Message-ID: <606615.patch.a4c881498bc7@nixpkgs.nixlore.dev>
 In-Reply-To: <606615@nixpkgs.nixlore.dev>
 References: <606615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606615/commits/4b3731d8e965edf12245541c5b5f2d9d55a5fdcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606615/commits/a4c881498bc7b33f08e52ffd5fcae5cccd5ddd9d
 X-GitHub-Login: syhner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/security/pinentry/mac.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 752968209f35..81770ad5d962 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -29409,6 +29409,11 @@
-     githubId = 52673095;
-     name = "Syed Ahkam";
+diff --git a/pkgs/tools/security/pinentry/mac.nix b/pkgs/tools/security/pinentry/mac.nix
+index 6b354ef48d23..6bf25f70541f 100644
+--- a/pkgs/tools/security/pinentry/mac.nix
++++ b/pkgs/tools/security/pinentry/mac.nix
+@@ -101,6 +101,7 @@ stdenv.mkDerivation rec {
+     description = "Pinentry for GPG on Mac";
+     license = lib.licenses.gpl2Plus;
+     homepage = "https://github.com/GPGTools/pinentry";
++    maintainers = with lib.maintainers; [ syhner ];
+     platforms = lib.platforms.darwin;
+     mainProgram = "pinentry-mac";
    };
-+  syhner = {
-+    name = "syhner";
-+    github = "syhner";
-+    githubId = 71605633;
-+  };
-   sylonin = {
-     email = "syl@sperg.net";
-     github = "Sylonin";
