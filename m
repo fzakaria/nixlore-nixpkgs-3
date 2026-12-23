@@ -1,27 +1,27 @@
 From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pumpkin: Fix misconfigured source version
-Date: Wed, 23 Dec 2026 00:16:51 +0000
-Message-ID: <604293.rc5025809233@nixpkgs.nixlore.dev>
-In-Reply-To: <604293.rc5014118142@nixpkgs.nixlore.dev>
-References: <604293@nixpkgs.nixlore.dev> <604293.rc5014118142@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 00:17:01 +0000
+Message-ID: <604293.rc5025810510@nixpkgs.nixlore.dev>
+In-Reply-To: <604293.rc5014123413@nixpkgs.nixlore.dev>
+References: <604293@nixpkgs.nixlore.dev> <604293.rc5014123413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#discussion_r5025809233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#discussion_r5025810510
 X-GitHub-Login: DerGrumpf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/pu/pumpkin/package.nix b/pkgs/by-name/pu/pumpkin/package.nix
-> @@ -16,41 +33,39 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> @@ -1,12 +1,29 @@
 > [...]
->  
-> -  doCheck = true;
->    # ice_socket_uses_the_shared_udp_port binds a UDP socket on 127.0.0.1
->    __darwinAllowLocalNetworking = true;
->  
->    env = {
-> -    # reduce peak RAM usage during the build
->      CARGO_PROFILE_RELEASE_LTO = "thin";
+> +  aws-lc,
+>    pkg-config,
+>    zstd,
+>    nix-update-script,
+>    nixosTests,
+>  }:
+> +let
+> +  # As per the Pumpkin flake.nix:
 
-No, we have nothing to do with the Pumpkin repo. Therefor its unnecessary to remove my comments.
+Its your PR link the Source
