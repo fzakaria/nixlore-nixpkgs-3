@@ -1,35 +1,24 @@
-From: "aidandenlinger" <aidandenlinger@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cherrypy: skip flaky test `test_0_Session` on macOS
-Date: Wed, 23 Dec 2026 17:19:12 +0000
-Message-ID: <606135.r6483771674@nixpkgs.nixlore.dev>
-In-Reply-To: <606135@nixpkgs.nixlore.dev>
-References: <606135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.11] clion,rider: 2026.2.* -> 2026.3.2
+Date: Wed, 23 Dec 2026 17:20:40 +0000
+Message-ID: <606545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606135#pullrequestreview-6483771674
-X-GitHub-Login: aidandenlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606545
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.11`, triggered by a label in #605129.
 
-I can reproduce the test failure on `master` on my darwin machine, and confirm that this PR allows the cherrypy build to succeed. (Note that I didn't run a *full* nixpkgs-review, I only reviewed `python314Packages.cherrypy`, but dependencies shouldn't matter since this PR only changes tests.)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
----
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 606135 --package python314Packages.cherrypy`
-Commit: `9c81363aadd3d837b2d809be12319a820e09c64d`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- python314Packages.cherrypy
-
-Reviewed-by: aidandenlinger <aidandenlinger@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/606545
+base-commit: cd781a68150b8792746892da85e875f30fb4342b
