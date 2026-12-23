@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "aoqia194" <aoqia194@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-26.11] glibc: 2.44-94 -> 2.44-109
-Date: Wed, 23 Dec 2026 13:31:33 +0000
-Message-ID: <606400.merged.1798032693@nixpkgs.nixlore.dev>
-In-Reply-To: <606400@nixpkgs.nixlore.dev>
-References: <606400@nixpkgs.nixlore.dev>
+Subject: Re: vivaldi: gpu process crashing on startup with amdgpu
+Date: Wed, 23 Dec 2026 13:32:46 +0000
+Message-ID: <605771.c7994509917@nixpkgs.nixlore.dev>
+In-Reply-To: <605771@nixpkgs.nixlore.dev>
+References: <605771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606400
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/605771#issuecomment-7994509917
+X-GitHub-Login: aoqia194
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.11 as a4d631cc0d236bf0caf88159a65ccba35e08209b.
+I believe the current one I am using is from the unstable nixpkgs and it is `278hrii02mvpn9d5wsr2b2zcqhass8s0-vivaldi-8.3.4191.57`.
