@@ -1,30 +1,19 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "syhner" <syhner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Wed, 23 Dec 2026 21:00:27 +0000
-Message-ID: <605737.rc5038553718@nixpkgs.nixlore.dev>
-In-Reply-To: <605737.patch.7de3dce968c4@nixpkgs.nixlore.dev>
-References: <605737@nixpkgs.nixlore.dev> <605737.patch.7de3dce968c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-26.11] pinentry_mac: 1.1.1.1 -> 1.3.1.1
+Date: Wed, 23 Dec 2026 21:43:36 +0000
+Message-ID: <602743.r6487396800@nixpkgs.nixlore.dev>
+In-Reply-To: <602743@nixpkgs.nixlore.dev>
+References: <602743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5038553718
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602743#pullrequestreview-6487396800
+X-GitHub-Login: syhner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223210027.vxCJ6IAhw6QD3EYdEGA82YXLyPBNdcUTI8gVAfcNveg@z>
 
-> diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +  __darwinAllowLocalNetworking = true;
-> +
-> +  passthru = {
-> +    tests.nixos = nixosTests.tangled-knot;
-> +    updateScript = nix-update-script {
-> +      extraArgs = [
-> +        "--version-regex"
-> +        "v(\\d+\\.\\d+\\.\\d+)$"
+Approved.
 
-```suggestion
-        "^knot-v(\\d+\\.\\d+\\.\\d+)$"
-```
+built on aarch64-darwin against 26.11, tested and pin prompt works fine
+
+Reviewed-by: syhner <syhner@users.noreply.github.com>
