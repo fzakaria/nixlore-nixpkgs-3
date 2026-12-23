@@ -1,15 +1,15 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] haproxy: 3.5.1 -> 3.5.2
-Date: Wed, 23 Dec 2026 23:44:07 +0000
-Message-ID: <606695.c8013379925@nixpkgs.nixlore.dev>
-In-Reply-To: <606695@nixpkgs.nixlore.dev>
-References: <606695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sable-desktop: init at 26.12.3
+Date: Wed, 23 Dec 2026 23:44:40 +0000
+Message-ID: <573087.c8013394602@nixpkgs.nixlore.dev>
+In-Reply-To: <573087@nixpkgs.nixlore.dev>
+References: <573087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606695#issuecomment-8013379925
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-8013394602
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+just updated my patches and built `v26.12.3`, works fine on `aarch64-linux` although I have `doCheck = false;` as my computer can't handle the tests
