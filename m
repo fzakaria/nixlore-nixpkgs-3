@@ -1,27 +1,20 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] ukmm: fix build with zstd 1.6
-Date: Wed, 23 Dec 2026 00:34:28 +0000
-Message-ID: <606221.c7973575748@nixpkgs.nixlore.dev>
-In-Reply-To: <606221@nixpkgs.nixlore.dev>
-References: <606221@nixpkgs.nixlore.dev>
+Subject: Re: fetchPnpmDeps is broken and should be removed
+Date: Wed, 23 Dec 2026 00:35:44 +0000
+Message-ID: <605171.c7973608505@nixpkgs.nixlore.dev>
+In-Reply-To: <605171@nixpkgs.nixlore.dev>
+References: <605171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606221#issuecomment-7973575748
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/605171#issuecomment-7973608505
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> 5. Drop after 27.05 branch-off
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'd actually argue we might want to drop it before 27.05 if we get it merged in time. Almost every version bump breaks it, it's quite useless unless you're refreshing the hash every time pnpm updates.
+I don't think we want the maintenance burden of putting hacks together to fix upstream's slop for another 6 months if we can avoid it.
 
-Command: `nixpkgs-review pr 606221`
-Commit: `8d5dc7e020d3fb730b8db67eb90c490824e73652`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- ukmm
+To ease the transition, we can even backport the new fetcher to 26.11, it's not a breaking change and I remember that being done with one of the rust cargo fetchers a few years back.
