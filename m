@@ -1,44 +1,42 @@
 From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/47] alist: enable structuredAttrs
-Date: Wed, 23 Dec 2026 17:30:22 +0000
-Message-ID: <606552.patch.01171eb60f87@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/47] apko: enable structuredAttrs
+Date: Wed, 23 Dec 2026 17:30:23 +0000
+Message-ID: <606552.patch.c911d733dfff@nixpkgs.nixlore.dev>
 In-Reply-To: <606552@nixpkgs.nixlore.dev>
 References: <606552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/01171eb60f87db0e1ee39fb40bc081146796ab6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/c911d733dfffc1fc82272374cc2ac18386e0139c
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/alist/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/ap/apko/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/al/alist/package.nix b/pkgs/by-name/al/alist/package.nix
-index 30e73a55e7b9..ae33f5a143b0 100644
---- a/pkgs/by-name/al/alist/package.nix
-+++ b/pkgs/by-name/al/alist/package.nix
-@@ -58,9 +58,9 @@ buildGoModule (finalAttrs: {
-   '';
+diff --git a/pkgs/by-name/ap/apko/package.nix b/pkgs/by-name/ap/apko/package.nix
+index 19aceca0fe90..e2242150f495 100644
+--- a/pkgs/by-name/ap/apko/package.nix
++++ b/pkgs/by-name/ap/apko/package.nix
+@@ -47,8 +47,8 @@ buildGoModule (finalAttrs: {
  
+   # ldflags based on metadata from git and source
    preBuild = ''
--    ldflags+=" -X \"github.com/alist-org/alist/v3/internal/conf.GoVersion=$(go version | sed 's/go version //')\""
--    ldflags+=" -X \"github.com/alist-org/alist/v3/internal/conf.BuiltAt=$(cat SOURCE_DATE_EPOCH)\""
--    ldflags+=" -X github.com/alist-org/alist/v3/internal/conf.GitCommit=$(cat COMMIT)"
-+    ldflags+=("-X \"github.com/alist-org/alist/v3/internal/conf.GoVersion=$(go version | sed 's/go version //')\"")
-+    ldflags+=("-X \"github.com/alist-org/alist/v3/internal/conf.BuiltAt=$(cat SOURCE_DATE_EPOCH)\"")
-+    ldflags+=("-X github.com/alist-org/alist/v3/internal/conf.GitCommit=$(cat COMMIT)")
+-    ldflags+=" -X sigs.k8s.io/release-utils/version.gitCommit=$(cat COMMIT)"
+-    ldflags+=" -X sigs.k8s.io/release-utils/version.buildDate=$(cat SOURCE_DATE_EPOCH)"
++    ldflags+=("-X sigs.k8s.io/release-utils/version.gitCommit=$(cat COMMIT)")
++    ldflags+=("-X sigs.k8s.io/release-utils/version.buildDate=$(cat SOURCE_DATE_EPOCH)")
    '';
-   __darwinAllowLocalNetworking = true;
  
-@@ -102,6 +102,8 @@ buildGoModule (finalAttrs: {
-     };
-   };
+   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+@@ -115,6 +115,8 @@ buildGoModule (finalAttrs: {
+ 
+   passthru.updateScript = nix-update-script { };
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "File list/WebDAV program that supports multiple storages";
-     longDescription = ''
+     homepage = "https://apko.dev/";
+     changelog = "https://github.com/chainguard-dev/apko/releases/tag/v${finalAttrs.version}";
