@@ -1,39 +1,17 @@
-From: "Svenum" <s.ziegler@holypenguin.net>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strata-cli: 0.2.31 -> 0.2.40
-Date: Wed, 23 Dec 2026 12:16:20 +0000
-Message-ID: <606386.patch.802d570f2cfd@nixpkgs.nixlore.dev>
-In-Reply-To: <606386@nixpkgs.nixlore.dev>
-References: <606386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mautrix-signal: 26.11 -> 26.12, use goolm by default; libsignal-ffi: 0.106.1 -> 0.109.3
+Date: Wed, 23 Dec 2026 12:16:26 +0000
+Message-ID: <603319.r6479015718@nixpkgs.nixlore.dev>
+In-Reply-To: <603319@nixpkgs.nixlore.dev>
+References: <603319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606386/commits/802d570f2cfd3e04d8e6c76dff2884a192cbf78a
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603319#pullrequestreview-6479015718
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/strata-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/st/strata-cli/package.nix b/pkgs/by-name/st/strata-cli/package.nix
-index 1015d8cb1fb3..28622a4d6575 100644
---- a/pkgs/by-name/st/strata-cli/package.nix
-+++ b/pkgs/by-name/st/strata-cli/package.nix
-@@ -10,14 +10,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "strata-cli";
--  version = "0.2.31";
-+  version = "0.2.40";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "Niko1221";
-     repo = "Strata";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9XWH0Hj7WRucXzm3M3JuyCMvqMCgtbUNTCkvkLPzrWY=";
-+    hash = "sha256-8lhTrnf6jbnPrZYgoqADxSPjS8g3driffUm0sJe1dJg=";
-   };
- 
-   dependencies = with python3Packages; [
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
