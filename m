@@ -1,15 +1,17 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-mahjongg: 51.1 -> 51.2
-Date: Wed, 23 Dec 2026 14:19:41 +0000
-Message-ID: <603885.merged.1798035581@nixpkgs.nixlore.dev>
-In-Reply-To: <603885@nixpkgs.nixlore.dev>
-References: <603885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xroar: 1.13.0.dev -> 1.14.0.dev
+Date: Wed, 23 Dec 2026 14:19:45 +0000
+Message-ID: <604127.r6480937783@nixpkgs.nixlore.dev>
+In-Reply-To: <604127@nixpkgs.nixlore.dev>
+References: <604127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604127#pullrequestreview-6480937783
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1823d82541906091edbf23de919a2c20f80db72a.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
