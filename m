@@ -1,15 +1,27 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/stirling-pdf: let LibreOffice run under the service hardening
-Date: Wed, 23 Dec 2026 07:46:42 +0000
-Message-ID: <579508.c7984338385@nixpkgs.nixlore.dev>
-In-Reply-To: <579508@nixpkgs.nixlore.dev>
-References: <579508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dictator: init at 5055
+Date: Wed, 23 Dec 2026 07:37:02 +0000
+Message-ID: <605890.rc5029262579@nixpkgs.nixlore.dev>
+In-Reply-To: <605890.patch.0948d54b20a4@nixpkgs.nixlore.dev>
+References: <605890@nixpkgs.nixlore.dev> <605890.patch.0948d54b20a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579508#issuecomment-7984338385
-X-GitHub-Login: timhae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605890#discussion_r5029262579
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-someone with merge permissions needs to press the button, there is a disourse thread where you can ask for maintainer review and also a matrix channel
+> diff --git a/pkgs/by-name/di/dictator/package.nix b/pkgs/by-name/di/dictator/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +  versionCheckHook,
+> +  writeShellScript,
+> +  re-plistbuddy,
+> +  writeShellApplication,
+> +  curl,
+> +  cacert,
+> +  common-updater-scripts,
+> +}:
+
+You really need to add a few comments in between. Otherwise, no one will understand why the inputs are arranged this way.
