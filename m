@@ -1,63 +1,107 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "nikp123" <nikp123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audiobookshelf: 3.0.0 -> 3.0.1
-Date: Wed, 23 Dec 2026 03:16:56 +0000
-Message-ID: <606254.patch.d9cebdec6a04@nixpkgs.nixlore.dev>
-In-Reply-To: <606254@nixpkgs.nixlore.dev>
-References: <606254@nixpkgs.nixlore.dev>
+Subject: nixos/udisks2: mountOnMedia is a data nuking hazard
+Date: Wed, 23 Dec 2026 03:15:03 +0000
+Message-ID: <606253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606254/commits/d9cebdec6a04c179914838fe3b531ca484244ae3
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606253
+X-GitHub-Login: nikp123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223031503.qCJuAoPvL1lrHSKqoM01CjoYNK_dEz2st1pAOUjUxuo@z>
+
+### Nixpkgs version
+
+- Stable (26.11)
+
+### Describe the bug
+
+Hi, I have ran into something I'd consider an UX hazard.
+
+Background:
+- Long ago, while I was first setting up my first NixOS machine I have set up ``services.udisks2.mountOnMedia`` as it's the layout I generally prefer. I find the user-specific paths to be both ugly and confusing when trying to navigate and my computers are single-user-at-a-time anyway. I probably read that warning about ``/media`` being wiped but since my filesystems/subvolumes were only going to get mounted there I didn't have any worries about it.
+
+- Fast forward a few years and I'm trying out bcachefs by migrating away from my existing BTRFS setup and it specifically states that it does not support mounting the same filesystem multiple times nor is the subvolume mounting ability merged as of now (23/12/2026). My existing setup had something like a ``DATA`` volume that's not necessarily user-data, but miscellaneous stuff like programs and video games that might be used by other users, think of it as shared data volume between accounts. Since I did not want to break every single path in this migration, I've decided to keep the same layout in spite of me not being able to mount a subvolume there anymore.
+
+The disaster:
+- Alas, I *move* the data to that directory as if to emulate my old subvolume layout but its all on the same root filesystem.
+- I do a ``nixos-rebuild`` to consolidate the new layout and reboot.
+- Firstly, my OS broke, but that was due to dependencies. And in my investigation I find out that udisks2 is wiping ``/media`` on boot.
+
+Thankfully as I've said its literally just program data and video game files, nothing of true value has been lost (I think 😅 ).
+
+Anyway I completely understand the reasoning behind this mechanism and I personally should've been more careful about something like this, but something about having a NixOS option literally wipe a directory on boot didn't sit right with me.
+
+Suggested fix:
+My suggestion, in order to prevent this from happening to anybody else would be to mount a tmpfs on /media instead. That way if a bad program leaves junk files in /media, they'd get lost on reboot as well as they're wiped from RAM. BUT, it prevents disaster in scenarios like this because it won't delete existing data that has been placed there by accident (because I forgot about this mechanism of the /media folder).
+
+Anyway, I hope some of y'all had a laugh over this because of the obvious silliness. But in general, I'd prefer to not have this happen to someone else if it can be helped. Cheers.
+
+Responsible code:
+https://github.com/NixOS/nixpkgs/blob/1fbe61b5b2777efca71359c92e61e1a638760997/nixos/modules/services/hardware/udisks2.nix#L102
+
+### Steps to reproduce
+
+1. Build system with ``services.udisks2.mountOnMedia`` set to ``true``.
+2. Copy data offline to ``/media/${whatever}``.
+3. Boot into system.
+4. Data permanently wiped.
+
+### Expected behaviour
+
+Kind of the same but hopefully without data loss in offline data being moved there scenarios
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.3.6-zen1, NixOS, 26.11 (Zokor), 26.11.20261130.8ffbc60`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Determinate Nix 3.24.3) 2.35.6`
+ - nixpkgs: `/nix/store/460wz94qcqn38ba14jmkvsfc88lzg49v-source`
+
+### Notify maintainers
+
+@JohnAZoidberg 
+@jtojnar 
+@Hythera 
+@hesiod 
+
+Sorry if any of you don't maintain the "udisks2" module, I just had to work off of ``nix eval nixpkgs#udisks2.meta.maintainers`` since there was no maintainers in the module itself.
 
 ---
- pkgs/by-name/au/audiobookshelf/client.nix  | 4 ++--
- pkgs/by-name/au/audiobookshelf/package.nix | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/au/audiobookshelf/client.nix b/pkgs/by-name/au/audiobookshelf/client.nix
-index becd1bc16228..d136de4d6a4a 100644
---- a/pkgs/by-name/au/audiobookshelf/client.nix
-+++ b/pkgs/by-name/au/audiobookshelf/client.nix
-@@ -11,13 +11,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "audiobookshelf-client";
--  version = "1.0.1";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "audiobookshelf";
-     repo = "audiobookshelf-client-react";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AgS5IWV6s8KQGlZI/a+k9a+GHz8QaZ4YacbG/DaWBEs=";
-+    hash = "sha256-LZHoo6Q93e2K+6heXYyYbwPG3Iaii+z/kJaj1gjNFt0=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/au/audiobookshelf/package.nix b/pkgs/by-name/au/audiobookshelf/package.nix
-index 4bbc73e0dc9e..03731ef84b99 100644
---- a/pkgs/by-name/au/audiobookshelf/package.nix
-+++ b/pkgs/by-name/au/audiobookshelf/package.nix
-@@ -17,16 +17,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "audiobookshelf";
--  version = "3.0.0";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "advplyr";
-     repo = "audiobookshelf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bRQns+79WG+PelWxA3wsxaBkzHfUoLa04WtnzGFH3RI=";
-+    hash = "sha256-3xp0IRxbfTFfgxSN80zLD76Gu0MbNZ/moykCObF/MFc=";
-   };
- 
--  npmDepsHash = "sha256-QcZjB38/Ok4SnCn6zU0IPmdtfkNeJAt0sMFwX7p27rQ=";
-+  npmDepsHash = "sha256-ClxMU1tTC78GZbY/85oW4LkHDtkSD0i3r2jIlOhNolg=";
- 
-   nodejs = nodejs_24;
- 
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/606253
