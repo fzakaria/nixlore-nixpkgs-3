@@ -1,15 +1,27 @@
-From: "nix-julia" <nix-julia@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray-rules-dat: 202612112204 -> 202612222203
-Date: Wed, 23 Dec 2026 08:46:34 +0000
-Message-ID: <606213.c7986023830@nixpkgs.nixlore.dev>
-In-Reply-To: <606213@nixpkgs.nixlore.dev>
-References: <606213@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_almanah:_0.12.4_=E2=86=92_0.13.0?=
+Date: Wed, 23 Dec 2026 08:47:11 +0000
+Message-ID: <606285.c7986041954@nixpkgs.nixlore.dev>
+In-Reply-To: <606285@nixpkgs.nixlore.dev>
+References: <606285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606213#issuecomment-7986023830
-X-GitHub-Login: nix-julia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606285#issuecomment-7986041954
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606285`
+Commit: `56f3148000a0268515d936ead5bb9a26aabf9943`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- almanah
