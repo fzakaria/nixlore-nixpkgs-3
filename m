@@ -1,19 +1,15 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fastrpc: init at 1.0.10
-Date: Wed, 23 Dec 2026 11:43:56 +0000
-Message-ID: <595228.r6478361649@nixpkgs.nixlore.dev>
-In-Reply-To: <595228@nixpkgs.nixlore.dev>
-References: <595228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: remove system.requiredKernelConfig
+Date: Wed, 23 Dec 2026 11:44:43 +0000
+Message-ID: <605280.merged.1798026283@nixpkgs.nixlore.dev>
+In-Reply-To: <605280@nixpkgs.nixlore.dev>
+References: <605280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595228#pullrequestreview-6478361649
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605280
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Final note: could you please squash module-related commits to one commit, thus we have 3 commits - for package, for module, and for test
-
-And future fixups should be amended to these 3 commits
-
-Everything else LGTM, thank you for contribution, and Merry Christmas!
+Merged into master as 411487f091cfa626ccebc035d99cb86131a1a4f7.
