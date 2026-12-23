@@ -1,40 +1,42 @@
 From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/47] prometheus-tibber-exporter: enable structuredAttrs
-Date: Wed, 23 Dec 2026 17:30:51 +0000
-Message-ID: <606552.patch.bfb42f81cb47@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/47] rekor-{cli,server}: enable structuredAttrs
+Date: Wed, 23 Dec 2026 17:30:52 +0000
+Message-ID: <606552.patch.cb41a22bcf43@nixpkgs.nixlore.dev>
 In-Reply-To: <606552@nixpkgs.nixlore.dev>
 References: <606552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/bfb42f81cb47412974ab30d5470d00ee11366ce0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/cb41a22bcf43292423537623af96ca39662f4b7b
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/prometheus-tibber-exporter/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/tools/security/rekor/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix b/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix
-index d19f68f02835..c09c6c77f2ef 100644
---- a/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix
-@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
+diff --git a/pkgs/tools/security/rekor/default.nix b/pkgs/tools/security/rekor/default.nix
+index a667ee46e27b..0d1fd5e7aa66 100644
+--- a/pkgs/tools/security/rekor/default.nix
++++ b/pkgs/tools/security/rekor/default.nix
+@@ -49,8 +49,8 @@ let
  
-   # do not use real BuildDate, but fixed imaginary (commit date) for binary reproducibility
-   preBuild = ''
--    ldflags+=" -X github.com/prometheus/common/version.BuildDate=$(cat BUILD_COMMIT_DATE)"
-+    ldflags+=("-X github.com/prometheus/common/version.BuildDate=$(cat BUILD_COMMIT_DATE)")
-   '';
+       # ldflags based on metadata from git and source
+       preBuild = ''
+-        ldflags+=" -X sigs.k8s.io/release-utils/version.gitCommit=$(cat COMMIT)"
+-        ldflags+=" -X sigs.k8s.io/release-utils/version.buildDate=$(cat SOURCE_DATE_EPOCH)"
++        ldflags+=("-X sigs.k8s.io/release-utils/version.gitCommit=$(cat COMMIT)")
++        ldflags+=("-X sigs.k8s.io/release-utils/version.buildDate=$(cat SOURCE_DATE_EPOCH)")
+       '';
  
-   ldflags = [
-@@ -53,6 +53,8 @@ buildGoModule (finalAttrs: {
-   doInstallCheck = true;
-   versionCheckProgram = "${placeholder "out"}/bin/tibber-exporter";
+       postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+@@ -60,6 +60,8 @@ let
+           --zsh <($out/bin/${pname} completion zsh)
+       '';
  
-+  __structuredAttrs = true;
++      __structuredAttrs = true;
 +
-   meta = {
-     changelog = "https://github.com/terjesannum/tibber-exporter/releases/tag/tibber-exporter-${finalAttrs.version}";
-     homepage = "https://github.com/terjesannum/tibber-exporter";
+       meta = {
+         inherit description;
+         homepage = "https://github.com/sigstore/rekor";
