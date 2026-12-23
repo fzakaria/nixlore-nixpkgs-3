@@ -1,40 +1,54 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] router: fix evaluation on Darwin
-Date: Tue, 22 Dec 2026 10:59:45 +0000
-Message-ID: <605948.patch.0e16346b7f57@nixpkgs.nixlore.dev>
-In-Reply-To: <605948@nixpkgs.nixlore.dev>
-References: <605948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresql.withPackages: Fix meta
+Date: Wed, 23 Dec 2026 15:17:22 +0000
+Message-ID: <606511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605948/commits/0e16346b7f572494c4b47c7b651f7e6d70e1b7b0
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223151722.Y6bLmYhBpHDYE_qcbNfsmWrhiT-hA4tr2zowXVvq77Y@z>
+
+Done as part of https://github.com/NixOS/nixpkgs/issues/43716
+
+Should cause 0 rebuilds.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ro/router/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ro/router/package.nix b/pkgs/by-name/ro/router/package.nix
-index 131dbf0a47be..1311b71b2282 100644
---- a/pkgs/by-name/ro/router/package.nix
-+++ b/pkgs/by-name/ro/router/package.nix
-@@ -37,13 +37,16 @@ rustPlatform.buildRustPackage rec {
-   ];
- 
-   buildInputs = [
--    elfutils
-     zstd
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     rust-jemalloc-sys
-   ];
- 
-+  checkInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    elfutils
-+  ];
-+
-   nativeCheckInputs = [
-     cacert
-     libredirect.hook
+GitHub: https://github.com/NixOS/nixpkgs/pull/606511
+base-commit: 28bfa4f6f5cc650bb321fb154e51087968364a31
