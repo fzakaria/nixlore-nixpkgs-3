@@ -1,46 +1,47 @@
-From: "genebean" <genebean@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] immich-kiosk: 0.44.2 -> 0.48.1
-Date: Wed, 23 Dec 2026 23:22:43 +0000
-Message-ID: <606694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] easyrpg-player: 0.8.1.1 -> 0.8.2; liblcf: 0.8.1 -> 0.8.2
+Date: Wed, 23 Dec 2026 18:34:02 +0000
+Message-ID: <606572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606694
-X-GitHub-Login: genebean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606572
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223232243.boZQ-hJwYaiIWHIaZLQRrHgZtrwdZ9q5XiYk95BphQM@z>
+Message-ID: <20261223183402.wynz2PWd8PQd7XKAsjdPos-LUD617f13g7jny1mxPwc@z>
 
-Changelog: https://github.com/damongolding/immich-kiosk/compare/v0.44.2...v0.48.1
-Release notes: https://github.com/damongolding/immich-kiosk/releases/tag/v0.48.1
+Changelog: https://github.com/EasyRPG/Player/releases/tag/0.8.2
+Changelog: https://github.com/EasyRPG/liblcf/releases/tag/0.8.2
 
-From the upstream v0.48.1 release notes:
+Diff: https://github.com/EasyRPG/Player/compare/0.8.1.1...0.8.2
+Diff: https://github.com/EasyRPG/liblcf/compare/0.8.1...0.8.2
 
-> Fixed XSS via crafted Kiosk URLs
-
-Backport requested: `release-26.11` (precedent: https://github.com/NixOS/nixpkgs/pull/538345, 0.31.0 -> 0.39.3 backported to `release-26.05`)
+- Bump to latest
+- Uses CMake now
+- inherit easyrpg-player in the libretro core so there's no drift
+- Add default soundfont, fix WildMIDI config detection
+- Cleanup
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-
-Assisted-by: Claude Code (Claude Opus 5.5)
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -56,8 +57,6 @@ Assisted-by: Claude Code (Claude Opus 5.5)
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606694
-base-commit: 8be5d3913c5768d09e33f7fe7190385e42ea14c9
+GitHub: https://github.com/NixOS/nixpkgs/pull/606572
+base-commit: e65348fc760aa5b070e0ad0081c16b6b6a27d39d
