@@ -1,31 +1,15 @@
-From: "Sanjeev Kumar" <sanjeevkumar_s@srmap.edu.in>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kamel: set package maintainer
-Date: Wed, 23 Dec 2026 05:09:57 +0000
-Message-ID: <606277.patch.33e3f6a67005@nixpkgs.nixlore.dev>
-In-Reply-To: <606277@nixpkgs.nixlore.dev>
-References: <606277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erlang: 28.5.0.10 -> 28.5.0.11, 29.2 -> 29.2.1
+Date: Wed, 23 Dec 2026 05:10:06 +0000
+Message-ID: <605618.merged.1798002606@nixpkgs.nixlore.dev>
+In-Reply-To: <605618@nixpkgs.nixlore.dev>
+References: <605618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606277/commits/33e3f6a67005e7919d38a4b77c5271e2f8a2382d
-X-GitHub-Login: knockknock10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605618
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: ChatGPT (GPT-6.2)
----
- pkgs/by-name/ka/kamel/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ka/kamel/package.nix b/pkgs/by-name/ka/kamel/package.nix
-index bbc0bf55cb90..3ef8492d8699 100644
---- a/pkgs/by-name/ka/kamel/package.nix
-+++ b/pkgs/by-name/ka/kamel/package.nix
-@@ -39,6 +39,6 @@ buildGoModule (finalAttrs: {
-     changelog = "https://github.com/apache/camel-k/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.asl20;
-     mainProgram = "kamel";
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.knockknock10 ];
-   };
- })
+Merged into master as 8209184c00e115a211061e1dfcc986961d2012f2.
