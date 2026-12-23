@@ -1,51 +1,45 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] viu: 1.7.0 -> 1.8.0
-Date: Wed, 23 Dec 2026 20:18:21 +0000
-Message-ID: <606613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] viu: 1.7.0 -> 1.8.0
+Date: Wed, 23 Dec 2026 20:18:22 +0000
+Message-ID: <606613.patch.e0a08b9cd8c4@nixpkgs.nixlore.dev>
+In-Reply-To: <606613@nixpkgs.nixlore.dev>
+References: <606613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606613/commits/e0a08b9cd8c4f213d837f99e9344470adf2a2ec7
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-release: https://github.com/atanunq/viu/releases/tag/v1.8.0
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606613
-base-commit: 44588bea0370820e373a44f3d898800bae7e430d
+ pkgs/by-name/vi/viu/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/vi/viu/package.nix b/pkgs/by-name/vi/viu/package.nix
+index ae4bcbdeeda1..49f669fc7722 100644
+--- a/pkgs/by-name/vi/viu/package.nix
++++ b/pkgs/by-name/vi/viu/package.nix
+@@ -8,19 +8,19 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "viu";
+-  version = "1.7.0";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "atanunq";
+     repo = "viu";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-kHSDLCfkkp9qCTNdWbT33tlnQgyEb57ZRZcWCdYPq7c=";
++    hash = "sha256-PYVOOsoK1SVHK1Ek3FZwmcjvzWTxGijI/SkYd6rC6N4=";
+   };
+ 
+   # tests need an interactive terminal
+   doCheck = false;
+ 
+-  cargoHash = "sha256-AzvvTGJPVXcietfnnqVwblXfTO+8jDdiFPQs5cTITU4=";
++  cargoHash = "sha256-ATTJxoly4/dbJCexPRa5hfkZ9pqNMRQxa13oKNB0RWQ=";
+ 
+   buildFeatures = lib.optional withSixel "sixel";
+   buildInputs = lib.optional withSixel libsixel;
