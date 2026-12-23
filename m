@@ -1,27 +1,15 @@
-From: "eldios" <eldios@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ratspeak: 1.1.1 -> 2.0.2
-Date: Wed, 23 Dec 2026 11:43:42 +0000
-Message-ID: <606033.rc5031972230@nixpkgs.nixlore.dev>
-In-Reply-To: <606033.rc5031782541@nixpkgs.nixlore.dev>
-References: <606033@nixpkgs.nixlore.dev> <606033.rc5031782541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinx-mdinclude: fix inline html test
+Date: Wed, 23 Dec 2026 11:43:47 +0000
+Message-ID: <605916.merged.1798026227@nixpkgs.nixlore.dev>
+In-Reply-To: <605916@nixpkgs.nixlore.dev>
+References: <605916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606033#discussion_r5031972230
-X-GitHub-Login: eldios
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605916
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/ratspeak-core/package.nix b/pkgs/by-name/ra/ratspeak-core/package.nix
-> @@ -32,44 +32,47 @@ let
-> [...]
-> +  # The protocol crates are path dependencies resolved from sibling checkouts.
-> +  # release/dependency-set.json at the release tag names the commit of each one.
-> +  siblings = [
-> +    (fetchFromGitHub {
-> +      name = "rsReticulum";
-> +      owner = "ratspeak";
-> +      repo = "rsReticulum";
-> +      rev = "bff4d6384df2842bc0fd08d6048be19c8b6fc4c4";
-
-oke 🫡 mostly a personal preference, I'll change to tags at once 🚀
+Merged into master as d78d8ea7372d22112564895f2d80fad2f756cada.
