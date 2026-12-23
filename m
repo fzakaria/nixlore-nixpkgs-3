@@ -1,21 +1,29 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "yankedi" <yankedi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux_tinyconfig: fix kernel builder no modules build path
-Date: Wed, 23 Dec 2026 13:05:37 +0000
-Message-ID: <606403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] arachne: init at 0.4.0
+Date: Wed, 23 Dec 2026 13:07:13 +0000
+Message-ID: <606404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606403
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606404
+X-GitHub-Login: yankedi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223130537.t9TP0SujYMCAUvEC4P9Ia-H_2xQsnduglki0H_BGMtA@z>
 
-While tinkering with the generally excellent Linux kernel build infrastructure in the nixpkgs, I discovered that the build breaks when compiling without modules. I then discovered that the `MODULES = lib.kernel.no;` in my `structuredExtraConfig` still leaves the `isModular == true` in  https://github.com/NixOS/nixpkgs/blob/cdcf0717b38f730cec705c3207fbb51a8d0da458/pkgs/os-specific/linux/kernel/build.nix#L153.
+First submission
+Adapting [Arachne](https://github.com/AvroraCL/arachne) to Nixos
+Using AI-assisted adaptation (Antigravity Gemini 4 Neon)
+Tested and successfully compiled and started normally, functions correctly, and exported materials without errors
+Translated this PR using translation software
 
-So I fixed the one line, and tried compiling again, and et voila, it works.
-
-I'm however unsure whether there is more to be done, the `withRust` seems to follow the same pattern (no `CONFIG_` prefix), and I can not imagine that this went undiscovered for so long. So maybe there is an issue with how `config` is passed a long?
+Original text:
+```txt
+首次提交
+让Arachne适配nixos
+使用ai辅助适配（Antigravity Gemini 4 Neon）
+经测试能够成功编译并正常启动，功能正常且导出素材无报错
+使用翻译软件翻译此pr
+```
 
 ## Things done
 
@@ -27,10 +35,10 @@ I'm however unsure whether there is more to be done, the `withRust` seems to fol
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
@@ -52,5 +60,5 @@ I'm however unsure whether there is more to be done, the `withRust` seems to fol
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606403
+GitHub: https://github.com/NixOS/nixpkgs/pull/606404
 base-commit: 29f7a4bfe2d5aa08a2279a91e78e2ae091e3f8ba
