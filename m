@@ -1,24 +1,56 @@
-From: "max06" <max06@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vivaldi: gpu process crashing on startup with amdgpu
-Date: Wed, 23 Dec 2026 12:07:58 +0000
-Message-ID: <605771.c7991948160@nixpkgs.nixlore.dev>
-In-Reply-To: <605771@nixpkgs.nixlore.dev>
-References: <605771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.11] grafana: 13.3.3 -> 13.3.4
+Date: Wed, 23 Dec 2026 12:08:45 +0000
+Message-ID: <606382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/605771#issuecomment-7991948160
-X-GitHub-Login: max06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606382
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's great to hear! 
+ChangeLog: https://github.com/grafana/grafana/releases/tag/v13.3.4
 
-```
-0mkjnnvk6ca2l7ysi92b3b16s1agnf9q-vivaldi-8.3.4191.44
-7b2agjiw33hdv6j98977kj2pq7k7b9vm-vivaldi-8.3.4191.64
-dzhaxb1y9cjwd801gyab3n7b0svwjr48-vivaldi-8.3.4191.57
-q5xscb9m0svxk34ra41nfg8jd6dzhdz7-vivaldi-8.3.4191.47
-```
+Fix CVE-2026-110329, CVE-2026-111023, CVE-2026-119063,
+    CVE-2026-130388, CVE-2026-130389, CVE-2026-130404, CVE-2026-142621
 
-Those are my recently installed/used vivaldi versions, all confirmed working. Is your broken version one of these?
+Unstable bump: https://github.com/NixOS/nixpkgs/pull/606175#event-40421759827
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606382
+base-commit: 886164fded6980ce655d6747823ff8dc71122ad8
