@@ -1,74 +1,64 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] easyrpg-rtp: init at 0-unstable-2026-12-11
-Date: Wed, 23 Dec 2026 18:34:07 +0000
-Message-ID: <606572.patch.721aecd22482@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] easyrpg-player: fall back to easyrpg-rtp
+Date: Wed, 23 Dec 2026 18:34:08 +0000
+Message-ID: <606572.patch.626b3f14ca19@nixpkgs.nixlore.dev>
 In-Reply-To: <606572@nixpkgs.nixlore.dev>
 References: <606572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606572/commits/721aecd22482dcb2c63682e90ffdd15515ebad25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606572/commits/626b3f14ca19770be05125a2824dae86fbdcdd21
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ea/easyrpg-rtp/package.nix | 49 +++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/ea/easyrpg-rtp/package.nix
+ pkgs/by-name/ea/easyrpg-player/package.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/pkgs/by-name/ea/easyrpg-rtp/package.nix b/pkgs/by-name/ea/easyrpg-rtp/package.nix
-new file mode 100644
-index 000000000000..fd865c6c4ff1
---- /dev/null
-+++ b/pkgs/by-name/ea/easyrpg-rtp/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  stdenvNoCC,
-+}:
+diff --git a/pkgs/by-name/ea/easyrpg-player/package.nix b/pkgs/by-name/ea/easyrpg-player/package.nix
+index a712c7665f56..267ffd9f0efe 100644
+--- a/pkgs/by-name/ea/easyrpg-player/package.nix
++++ b/pkgs/by-name/ea/easyrpg-player/package.nix
+@@ -6,6 +6,7 @@
+   alsa-lib,
+   asciidoctor,
+   cmake,
++  easyrpg-rtp,
+   fluidsynth,
+   fmt,
+   freetype,
+@@ -52,6 +53,9 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "FluidR3_GM.sf2" "FluidR3_GM2-2.sf2"
+     substituteInPlace src/decoder_wildmidi.cpp \
+       --replace-fail "/etc/wildmidi/wildmidi.cfg" "${wildmidi}/etc/wildmidi/wildmidi.cfg"
++    substituteInPlace src/filefinder_rtp.cpp \
++      --replace-fail "// Add all found paths from the environment" \
++        'env_paths.push_back("${easyrpg-rtp}/share/rtp/" + version_str);'
+   '';
+ 
+   nativeBuildInputs = [
+@@ -106,6 +110,23 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "RPG Maker 2000/2003 and EasyRPG games interpreter";
++    longDescription = ''
++      EasyRPG Player runs games made with RPG Maker 2000 and 2003.
 +
-+stdenvNoCC.mkDerivation {
-+  pname = "easyrpg-rtp";
-+  version = "0-unstable-2026-12-11";
++      Many of these games need the RPG Maker Runtime Package (RTP). The free
++      replacement from `easyrpg-rtp` is used by default, but it does not cover
++      every file. The original RTP is unfree and has to be obtained separately.
++      To use it, place the folders that contain `CharSet`, `ChipSet`, etc. at:
 +
-+  __structuredAttrs = true;
-+  strictDeps = true;
++      - `~/.local/share/rtp/2000`
++      - `~/.local/share/rtp/2003`
 +
-+  src = fetchFromGitHub {
-+    owner = "EasyRPG";
-+    repo = "RTP";
-+    rev = "d6b275261ef14a3f93ba2923aaf808235ec77401";
-+    hash = "sha256-LodYu5qO39etFJ7WRvWlRgz/CdsY0jL2i29UidsR9ng=";
-+  };
++      Alternatively, set `RPG2K_RTP_PATH` and `RPG2K3_RTP_PATH` to their
++      locations, or pass `--rtp-path <path>`.
 +
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 -t $out/share/doc/easyrpg-rtp AUTHORS.md COPYING
-+    rm AUTHORS.md COPYING README.md
-+    mkdir -p $out/share/rtp
-+    cp -r . $out/share/rtp/2000
-+    ln -s 2000 $out/share/rtp/2003
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+
-+  meta = {
-+    description = "Free replacement for the RPG Maker 2000 and 2003 runtime packages";
-+    homepage = "https://easyrpg.org/rtp-replacement/";
-+    license =
-+      with lib.licenses;
-+      AND [
-+        cc-by-40
-+        cc0
-+        wtfpl
-+      ];
-+    maintainers = with lib.maintainers; [ keenanweaver ];
-+    platforms = lib.platforms.all;
-+  };
-+}
++      Files from the original RTP take precedence, and `easyrpg-rtp` fills in
++      any that are missing. Use `--no-rtp` to disable both.
++    '';
+     homepage = "https://easyrpg.org/";
+     changelog = "https://github.com/EasyRPG/Player/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl3Plus;
