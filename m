@@ -1,76 +1,123 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "jy549883" <jy549883@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Memory exhaustion in apko lock when fetching APK signing keys
-Date: Wed, 23 Dec 2026 14:45:29 +0000
-Message-ID: <606466@nixpkgs.nixlore.dev>
+Subject: GitComet: kernel panic
+Date: Wed, 23 Dec 2026 14:45:35 +0000
+Message-ID: <606467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606466
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606467
+X-GitHub-Login: jy549883
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4116)
+### Nixpkgs version
 
-## [CVE-2026-156602](https://tracker.security.nixos.org/suggestions/by-id/98104) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156602))
+- Unstable (27.05)
 
-**2.3 LOW** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+### Describe the bug
 
-**Memory exhaustion in apko lock when fetching APK signing keys**
-In Chainguard apko before 1.5.14, the apko lock command reads APK signing key responses into memory without a size limit. An attacker who controls the response from a key server specified in the user's configuration or selected through key discovery can send an oversized response, exhausting memory and causing the apko process to terminate.
+See GitComet  [issues #1024](https://github.com/Auto-Explore/GitComet/issues/1024).
 
-### References
+App crashes on opening with a kernel panic due to not being able to access the OpenGL drivers.
 
-- https://github.com/chainguard-dev/apko/security/advisories/GHSA-44gx-3pp5-gh2m
+# Fix
+I have installed this in my Nix Profile on my openSUSE Slowroll system. I was able to run it properly by running it with the following command:
+/nix/var/nix/profiles/shared/bin/nixGLIntel gitcomet
 
-## Affected packages
+The package needs to have a prerequisite of an OpenGL driver installed and the launcher needs to be modified to launch this app using the pre-installed OpenGL driver.
 
-- `apko` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+apko+in%3Atitle))
-  - 1.5.13@master
-  - 1.2.4@release-26.05
-  - 1.5.13@release-26.11
+A better fix would be to have the gitcomet command to actually be a script that runs the command via an OpenGL command instead of being ran directly.
 
-## Affected package maintainers
+This may be an artifact of Nix Profile installation only, I don't know.  I am not that experienced.  I have had the same issue on other Nix packages that require OpenGL.
 
-@06kellyjac, @developer-guy
+### Steps to reproduce
 
-# Next steps
+Installed using nix profile add nixpkgs#gitcomet on my openSUSE Slowroll system.
+Try to open using command line or launcher.
 
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+> gitcomet
+
+### Minimal reproducer
+```nix
+
+```
+### Expected behaviour
+
+It should run out of the box.
+
+I suspect the gitcomet command needs to actually be a script that runs the command via an OpenGL command instead of being ran directly.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+0: gitcomet::crashlog::install::{closure#0}
+   1: std::panicking::panic_with_hook
+   2: std::panicking::panic_handler::{closure#0}
+   3: std::sys::backtrace::__rust_end_short_backtrace::<std::panicking::panic_handler::{closure#0}, !>
+   4: __rustc::rust_begin_unwind
+   5: core::panicking::panic_fmt
+   6: gitcomet_ui_gpui::app::open_gitcomet_window::{closure#3}
+   7: gitcomet_ui_gpui::app::open_gitcomet_window
+   8: gitcomet_ui_gpui::app::run_windowed_app::{closure#0}
+   9: <<gpui::app::Application>::run<gitcomet_ui_gpui::app::run_windowed_app::{closure#0}>::{closure#0} as core::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}
+  10: <gpui_ce_linux::linux::platform::LinuxPlatform<gpui_ce_linux::linux::wayland::client::WaylandClient> as gpui::platform::Platform>::run
+  11: gitcomet_ui_gpui::app::run_windowed_app
+  12: gitcomet::main
+  13: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  14: main
+  15: __libc_start_call_main
+  16: __libc_start_main_alias_2
+  17: _start
+```
+### Additional context
+
+# Environment
+GitComet crate: gitcomet
+GitComet version: 0.2.3
+OS: linux
+Arch: x86_64
+Crash timestamp (unix ms): 1798035682561
+Thread: main
+Failure kind: panic
+Failure location: crates/gitcomet-ui-gpui/src/app.rs#L565
+Failure context: main GPUI window launch
+Last UI operation: <no UI operation recorded>
+Crash log path: /home/jy549883/.local/state/gitcomet/crashes/pending-startup-report.log
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.3.8-1-default, openSUSE Tumbleweed-Slowroll, noversion, nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.6`
+find: '/nix/var/nix/profiles/per-user': No such file or directory
+
+### Notify maintainers
+
+@rachalaraj
+@havunen
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/606466
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/606467
