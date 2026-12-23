@@ -1,34 +1,19 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gam: 7.43.04 -> 7.57.03
-Date: Wed, 23 Dec 2026 21:02:42 +0000
-Message-ID: <606632.c8008729003@nixpkgs.nixlore.dev>
-In-Reply-To: <606632@nixpkgs.nixlore.dev>
-References: <606632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slack-sdk: 3.49.0 -> 3.51.0
+Date: Wed, 23 Dec 2026 21:03:08 +0000
+Message-ID: <603064.r6486926578@nixpkgs.nixlore.dev>
+In-Reply-To: <603064@nixpkgs.nixlore.dev>
+References: <603064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606632#issuecomment-8008729003
-X-GitHub-Login: thanegill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603064#pullrequestreview-6486926578
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 606632`
-Commit: `1baceef14f21c262a182ea76edc7b21ef3a4ff89`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- gam
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- gam
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
