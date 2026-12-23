@@ -1,78 +1,156 @@
 From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/tests/step-ca: remove h2o test
-Date: Wed, 23 Dec 2026 11:39:46 +0000
-Message-ID: <606373.patch.c7507b471137@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/tests/step-ca: migrate to systemd-nspawn containers
+Date: Wed, 23 Dec 2026 11:39:47 +0000
+Message-ID: <606373.patch.a8bfa217871e@nixpkgs.nixlore.dev>
 In-Reply-To: <606373@nixpkgs.nixlore.dev>
 References: <606373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606373/commits/c7507b47113714e1e5bb7bcd8951039ab2431a53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606373/commits/a8bfa217871e1c9866e74ce8aadc09c5ee097b84
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This variant also just tests our ACME module, like the nginx test.
-H2O uses io_uring, which doesn't work in the nix sandbox when using nspawn containers.
-It would require an extra build of h2o without io_uring.
-I tried making this work in nspawn containers, but it was very racy so
-it's easier to just remove it.
 ---
- nixos/tests/step-ca/acme.nix | 38 ------------------------------------
- 1 file changed, 38 deletions(-)
+ nixos/tests/step-ca/acme.nix | 102 +++++++++++++++++------------------
+ 1 file changed, 50 insertions(+), 52 deletions(-)
 
 diff --git a/nixos/tests/step-ca/acme.nix b/nixos/tests/step-ca/acme.nix
-index f24f62aeb400..12727a304d9c 100644
+index 12727a304d9c..58425a5a99ea 100644
 --- a/nixos/tests/step-ca/acme.nix
 +++ b/nixos/tests/step-ca/acme.nix
-@@ -83,40 +83,6 @@ in
+@@ -4,9 +4,9 @@ let
+ in
+ {
+   name = "step-ca";
+-  nodes = {
++  containers = {
+     caserver =
+-      { config, pkgs, ... }:
++      { config, ... }:
+       {
+         environment.etc.password-file.source = snakeoilCerts.intermediate.password;
+         services.step-ca = {
+@@ -36,73 +36,71 @@ in
          };
        };
  
--    caclienth2o =
+-    caclient =
 -      { config, pkgs, ... }:
 -      {
--        security.acme = {
--          acceptTerms = true;
--          defaults = {
--            server = "https://caserver:8443/acme/acme/directory";
--            email = "root@example.org";
--          };
--        };
+-        security.acme.defaults.server = "https://caserver:8443/acme/acme/directory";
+-        security.acme.defaults.email = "root@example.org";
+-        security.acme.acceptTerms = true;
++    caclient = {
++      security.acme.defaults.server = "https://caserver:8443/acme/acme/directory";
++      security.acme.defaults.email = "root@example.org";
++      security.acme.acceptTerms = true;
+ 
 -        security.pki.certificateFiles = [ snakeoilCerts.root.cert ];
--
++      security.pki.certificateFiles = [ snakeoilCerts.root.cert ];
+ 
 -        networking.firewall.allowedTCPPorts = [
 -          80
 -          443
 -        ];
--
--        services.h2o = {
++      networking.firewall.allowedTCPPorts = [
++        80
++        443
++      ];
+ 
+-        services.nginx = {
 -          enable = true;
--          hosts."caclienth2o" = {
--            tls.policy = "force";
--            acme.enable = true;
--            settings = {
--              paths."/" = {
--                "file.file" = "${pkgs.writeTextFile {
--                  name = "h2o_welcome.txt";
--                  text = "Welcome to H2O!";
--                }}";
--              };
+-          virtualHosts = {
+-            "caclient" = {
+-              forceSSL = true;
+-              enableACME = true;
 -            };
--          };
++      services.nginx = {
++        enable = true;
++        virtualHosts = {
++          "caclient" = {
++            forceSSL = true;
++            enableACME = true;
+           };
+         };
+       };
++    };
+ 
+-    caclientcaddy =
+-      { config, pkgs, ... }:
+-      {
+-        security.pki.certificateFiles = [ snakeoilCerts.root.cert ];
++    caclientcaddy = {
++      security.pki.certificateFiles = [ snakeoilCerts.root.cert ];
+ 
+-        networking.firewall.allowedTCPPorts = [
+-          80
+-          443
+-        ];
++      networking.firewall.allowedTCPPorts = [
++        80
++        443
++      ];
+ 
+-        services.caddy = {
+-          enable = true;
+-          virtualHosts."caclientcaddy".extraConfig = ''
+-            respond "Welcome to Caddy!"
++      services.caddy = {
++        enable = true;
++        virtualHosts."caclientcaddy".extraConfig = ''
++          respond "Welcome to Caddy!"
+ 
+-            tls caddy@example.org {
+-              ca https://caserver:8443/acme/acme/directory
+-            }
+-          '';
 -        };
++          tls caddy@example.org {
++            ca https://caserver:8443/acme/acme/directory
++          }
++        '';
+       };
++    };
+ 
+-    catester =
+-      { config, pkgs, ... }:
+-      {
+-        security.pki.certificateFiles = [ snakeoilCerts.root.cert ];
 -      };
--
-     catester =
-       { config, pkgs, ... }:
-       {
-@@ -138,9 +104,5 @@ in
-       # It’s hard to know when Caddy has finished the ACME dance with
-       # step-ca, so we keep trying cURL until success.
-       catester.wait_until_succeeds("curl https://caclientcaddy/ | grep \"Welcome to Caddy!\"")
--
--      caclienth2o.wait_for_unit("acme-caclienth2o.service")
--      caclienth2o.wait_for_unit("h2o.service")
--      catester.wait_until_succeeds("curl https://caclienth2o/ | grep \"Welcome to H2O!\"")
++    catester = {
++      security.pki.certificateFiles = [ snakeoilCerts.root.cert ];
++    };
+   };
+ 
+   testScript = # python
+     ''
+-      catester.start()
+-      caserver.wait_for_unit("step-ca.service")
+-      caserver.wait_until_succeeds("journalctl -o cat -u step-ca.service | grep '${pkgs.step-ca.version}'")
++      with subtest("step-ca starts up successfully"):
++          caserver.wait_for_unit("step-ca.service")
++          caserver.wait_until_succeeds("journalctl -o cat -u step-ca.service | grep '${pkgs.step-ca.version}'")
++
++      start_all()
+ 
+-      caclient.wait_for_unit("acme-caclient.service")
+-      # The order is run asynchonously, keep trying.
+-      catester.wait_until_succeeds("curl https://caclient/ | grep \"Welcome to nginx!\"")
++      with subtest("caclient successfully acquires certificate via ACME"):
++          caclient.wait_for_unit("acme-caclient.service")
++          caclient.wait_for_unit("nginx.service")
++          catester.wait_until_succeeds("curl https://caclient/ | grep \"Welcome to nginx!\"")
+ 
+-      caclientcaddy.wait_for_unit("caddy.service")
+-      # It’s hard to know when Caddy has finished the ACME dance with
+-      # step-ca, so we keep trying cURL until success.
+-      catester.wait_until_succeeds("curl https://caclientcaddy/ | grep \"Welcome to Caddy!\"")
++      with subtest("caddy successfully acquires certificate via ACME"):
++          caclientcaddy.wait_for_unit("caddy.service")
++          # It’s hard to know when Caddy has finished the ACME dance with
++          # step-ca, so we keep trying cURL until success.
++          catester.wait_until_succeeds("curl https://caclientcaddy/ | grep \"Welcome to Caddy!\"")
      '';
  }
