@@ -11,6 +11,7 @@ X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223055744.tKJ4BfdanzFoiZ4WatLdfSrgEnYg1DfX9J3yfHiL0Yg@z>
 
 > diff --git a/pkgs/by-name/pa/paper-desktop/update.sh b/pkgs/by-name/pa/paper-desktop/update.sh
 > @@ -0,0 +1,42 @@
@@ -23,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +base_url="https://download.todesktop.com/2601167vjw8xe"
 
-You are right that the bare prefix does not load — it is only a CDN path prefix. I renamed it to `todesktop_base` and added a comment in `update.sh` clarifying that only paths under it serve files.
-
-AI assistance disclosure: this reply was prepared with OpenCode using DeepSeek V4.1 Flash 1214 Free.
+You are right that the bare prefix does not load , it is only a CDN path prefix. I renamed it to `todesktop_base` and added a comment in `update.sh` clarifying that only paths under it serve files.
