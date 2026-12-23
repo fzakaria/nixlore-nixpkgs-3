@@ -1,15 +1,15 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opnborg: 0.1.250 -> 0.1.256
-Date: Wed, 23 Dec 2026 17:11:16 +0000
-Message-ID: <606201.c8001619931@nixpkgs.nixlore.dev>
-In-Reply-To: <606201@nixpkgs.nixlore.dev>
-References: <606201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rscue: init at 0.18.0
+Date: Wed, 23 Dec 2026 17:12:02 +0000
+Message-ID: <605126.c8001644601@nixpkgs.nixlore.dev>
+In-Reply-To: <605126@nixpkgs.nixlore.dev>
+References: <605126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606201#issuecomment-8001619931
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605126#issuecomment-8001644601
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@rawkode Ready for the last round.
