@@ -1,39 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2026-12-19 -> 2026-12-23
-Date: Wed, 23 Dec 2026 20:32:52 +0000
-Message-ID: <606623.patch.1537bc7d3d2f@nixpkgs.nixlore.dev>
-In-Reply-To: <606623@nixpkgs.nixlore.dev>
-References: <606623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cyclopts: 5.7.6 -> 5.9.0
+Date: Wed, 23 Dec 2026 20:33:03 +0000
+Message-ID: <606624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606623/commits/1537bc7d3d2f3a3bb03f1117211e84c5ab7c9479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606624
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/2026-12-19...2026-12-23
----
- pkgs/by-name/ex/exploitdb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/BrianPugh/cyclopts/compare/v5.7.6...v5.9.0
 
-diff --git a/pkgs/by-name/ex/exploitdb/package.nix b/pkgs/by-name/ex/exploitdb/package.nix
-index dc9c66367232..acc02df67658 100644
---- a/pkgs/by-name/ex/exploitdb/package.nix
-+++ b/pkgs/by-name/ex/exploitdb/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "exploitdb";
--  version = "2026-12-19";
-+  version = "2026-12-23";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = "exploitdb";
-     tag = finalAttrs.version;
--    hash = "sha256-o/S2Wu+pC5J9k09JmALbiOY6fyvvNA/uCWx8FCCmdoY=";
-+    hash = "sha256-7QIUa7nVB5h2u6qK4Ig25eUjB5q6G+GjLnNfp94Oj0c=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Changelog: https://github.com/BrianPugh/cyclopts/releases/tag/v5.9.0
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606624
+base-commit: 652b898ee6f3ba8b801181bee19ac369a5bd7799
