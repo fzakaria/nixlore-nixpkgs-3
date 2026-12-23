@@ -1,19 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-markdown-math: 0.9 -> 0.10
-Date: Wed, 23 Dec 2026 21:00:13 +0000
-Message-ID: <604807.r6486891874@nixpkgs.nixlore.dev>
-In-Reply-To: <604807@nixpkgs.nixlore.dev>
-References: <604807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
+Date: Wed, 23 Dec 2026 21:00:27 +0000
+Message-ID: <605737.rc5038553718@nixpkgs.nixlore.dev>
+In-Reply-To: <605737.patch.727aa556d46a@nixpkgs.nixlore.dev>
+References: <605737@nixpkgs.nixlore.dev> <605737.patch.727aa556d46a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604807#pullrequestreview-6486891874
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5038553718
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +  __darwinAllowLocalNetworking = true;
+> +
+> +  passthru = {
+> +    tests.nixos = nixosTests.tangled-knot;
+> +    updateScript = nix-update-script {
+> +      extraArgs = [
+> +        "--version-regex"
+> +        "v(\\d+\\.\\d+\\.\\d+)$"
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+```suggestion
+        "^knot-v(\\d+\\.\\d+\\.\\d+)$"
+```
