@@ -1,47 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polkadot: 2611 -> 2612
-Date: Wed, 23 Dec 2026 18:01:54 +0000
-Message-ID: <606565.patch.db323acc0fe2@nixpkgs.nixlore.dev>
-In-Reply-To: <606565@nixpkgs.nixlore.dev>
-References: <606565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] do-agent: 3.18.18 -> 3.18.19
+Date: Wed, 23 Dec 2026 18:02:04 +0000
+Message-ID: <606187.c8003216454@nixpkgs.nixlore.dev>
+In-Reply-To: <606187@nixpkgs.nixlore.dev>
+References: <606187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606565/commits/db323acc0fe2740ffbe7c06fe6ef5c87be3951a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606187#issuecomment-8003216454
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/polkadot/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [x] Only `version` and the source hash changed (1 file).
+- [x] Source hash matches a fresh fetch of tag 3.18.19.
+- [x] No `.gitattributes` in the tag, so the archive hash is stable.
+- [x] Built on x86_64-linux with `nix-build`.
+- [x] `do-agent --version` prints `Version: 3.18.19` (versionCheckHook passes).
 
-diff --git a/pkgs/by-name/po/polkadot/package.nix b/pkgs/by-name/po/polkadot/package.nix
-index a1bdf12a9033..6bd5b11ece65 100644
---- a/pkgs/by-name/po/polkadot/package.nix
-+++ b/pkgs/by-name/po/polkadot/package.nix
-@@ -16,13 +16,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "polkadot";
--  version = "2611";
-+  version = "2612";
- 
-   src = fetchFromGitHub {
-     owner = "paritytech";
-     repo = "polkadot-sdk";
-     rev = "polkadot-stable${finalAttrs.version}";
--    hash = "sha256-CFumZMY9XJ3HD6tRb5jfCcvRmmP2Hm0BWPNgBo0I4uw=";
-+    hash = "sha256-+WrV1mPtSVFjkB5KY+3aQHOEVgWB5HlOylqvQqmJRy8=";
- 
-     # the build process of polkadot requires a .git folder in order to determine
-     # the git commit hash that is being built and add it to the version string.
-@@ -43,7 +43,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     rm .git_commit
-   '';
- 
--  cargoHash = "sha256-8tzcCbo0J8vE+5+ZJ/peuqiqXBK+puhVvncWksNg50M=";
-+  cargoHash = "sha256-9qk9Jy+MTQIXzposjT89kaDVW/dMiCkblGQ9O8klIaY=";
- 
-   buildType = "production";
-   buildAndTestSubdir = "polkadot";
+This review was prepared with AI assistance; I checked the result.
+
+@NixOS/nixpkgs-merge-bot merge
