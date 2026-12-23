@@ -1,17 +1,34 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openobserve{,-ee}: 1.2.0 -> 1.3.0
-Date: Wed, 23 Dec 2026 11:15:30 +0000
-Message-ID: <606356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adwaita-fonts: install fonts directly without Meson or Ninja
+Date: Wed, 23 Dec 2026 11:21:29 +0000
+Message-ID: <606359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606356
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606359
+X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223111530.KRMIoTaPb164fhhnXeMkmvP4XvOfXJ61TjebwwBepbY@z>
 
-https://github.com/openobserve/openobserve/releases/tag/v1.3.0
+Link: https://fzakaria.com/2026/12/21/minifying-nix-builds-with-partial-evaluation
+Assisted-by: OpenAI Codex (GPT-6)
+
+Removed unnecessary `nativeBuildInputs`, and install directly.
+
+I compared previous result with the new, and they are identical. Note the `HEAD^` in old.
+
+```
+old=$(nix build --no-link --print-out-paths \
+  "git+file://$PWD?rev=$(git rev-parse HEAD^)&shallow=1#adwaita-fonts")
+
+new=$(nix build --no-link --print-out-paths \
+  "git+file://$PWD?rev=$(git rev-parse HEAD)&shallow=1#adwaita-fonts")
+
+nix hash path "$old"
+nix hash path "$new"
+
+diff -r "$old" "$new" 
+```
 
 ## Things done
 
@@ -22,8 +39,8 @@ https://github.com/openobserve/openobserve/releases/tag/v1.3.0
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +65,5 @@ https://github.com/openobserve/openobserve/releases/tag/v1.3.0
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606356
-base-commit: 0d10570cb71a5014b4d9904f4c6c20c0546b6bad
+GitHub: https://github.com/NixOS/nixpkgs/pull/606359
+base-commit: 312c8f75ae877a556ab5106edf0dbfe87f694515
