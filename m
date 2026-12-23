@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.pytango: 10.3.2 -> 10.3.3
-Date: Wed, 23 Dec 2026 07:29:14 +0000
-Message-ID: <604529.merged.1798010954@nixpkgs.nixlore.dev>
-In-Reply-To: <604529@nixpkgs.nixlore.dev>
-References: <604529@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_opencode_2.5.1_=E2=86=92_2.6.7?=
+Date: Wed, 23 Dec 2026 07:30:02 +0000
+Message-ID: <606257.c7983893382@nixpkgs.nixlore.dev>
+In-Reply-To: <606257@nixpkgs.nixlore.dev>
+References: <606257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604529
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606257#issuecomment-7983893382
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 46e47a6f836f08efdcdf43976d6344797d294d8a.
+At least the update to 2.6.6 was merged already #603606
