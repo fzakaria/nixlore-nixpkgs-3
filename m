@@ -1,82 +1,63 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gjs: enable structuredAttrs, modernize
-Date: Wed, 23 Dec 2026 10:19:45 +0000
-Message-ID: <606341.patch.1f36d1956639@nixpkgs.nixlore.dev>
-In-Reply-To: <606341@nixpkgs.nixlore.dev>
-References: <606341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 2.6.6 -> 2.6.7
+Date: Wed, 23 Dec 2026 10:20:09 +0000
+Message-ID: <606322.c7988793770@nixpkgs.nixlore.dev>
+In-Reply-To: <606322@nixpkgs.nixlore.dev>
+References: <606322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606341/commits/1f36d1956639e3eb1ef37540fcd5da6b21a52c71
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606322#issuecomment-7988793770
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gj/gjs/package.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gj/gjs/package.nix b/pkgs/by-name/gj/gjs/package.nix
-index 66df42e871ca..c072bce278b0 100644
---- a/pkgs/by-name/gj/gjs/package.nix
-+++ b/pkgs/by-name/gj/gjs/package.nix
-@@ -24,6 +24,7 @@
-   which,
-   xvfb-run,
-   nixosTests,
-+  testers,
-   installTests ? true,
- }:
- 
-@@ -105,11 +106,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   mesonFlags = [
--    "-Dinstalled_test_prefix=${placeholder "installedTests"}"
-+    (lib.mesonOption "installed_test_prefix" "${placeholder "installedTests"}")
-     (lib.mesonBool "skip_gtk_tests" (!finalAttrs.finalPackage.doCheck))
--  ]
--  ++ lib.optionals (!stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isMusl) [
--    "-Dprofiler=disabled"
-+    (lib.mesonEnable "profiler" (stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isMusl))
-   ];
- 
-   doCheck = !stdenv.hostPlatform.isDarwin;
-@@ -118,11 +117,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     patchShebangs build/choose-tests-locale.sh
--    substituteInPlace installed-tests/debugger-test.sh --subst-var-by gjsConsole $out/bin/gjs-console
-+    substituteInPlace installed-tests/debugger-test.sh --replace-fail "@gjsConsole@" "$out/bin/gjs-console"
-   ''
-   + lib.optionalString stdenv.hostPlatform.isMusl ''
-     substituteInPlace installed-tests/js/meson.build \
--      --replace "'Encoding'," "#'Encoding',"
-+      --replace-fail "'Encoding'," "#'Encoding',"
-   '';
- 
-   preCheck = ''
-@@ -166,6 +165,7 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru = {
-     tests = {
-       installed-tests = nixosTests.installed-tests.gjs;
-+      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-     };
- 
-     updateScript = gnome.updateScript {
-@@ -174,6 +174,8 @@ stdenv.mkDerivation (finalAttrs: {
-     };
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "JavaScript bindings for GNOME";
-     homepage = "https://gitlab.gnome.org/GNOME/gjs/blob/master/doc/Home.md";
-@@ -181,5 +183,6 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "gjs";
-     teams = [ lib.teams.gnome ];
-     inherit (gobject-introspection.meta) platforms badPlatforms;
-+    pkgConfigModules = [ "gjs-1.0" ];
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606322`
+Commit: `eae24f4df14444fd1e704d53dcc59895124395c6`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+
+  ❌ 1 package failed to build:
+
+- opencode-desktop
+
+  ✅ 1 package built:
+
+- opencode
+
+---
+
+opencode-desktop
+<pre>error: failed to run custom build command for `terminal v0.0.1 (/build/source/packages/desktop/crates/terminal)`
+
+Caused by:
+  process didn&#x27;t exit successfully: `/build/source/packages/desktop/target/release/build/terminal-347455a0db296232/build-script-entry` (exit status: 1)
+  --- stdout
+  cargo:rustc-check-cfg=cfg(terminal_wasm_guest)
+  cargo:rerun-if-changed=build_support/entry.rs
+  cargo:rerun-if-changed=build.rs
+  cargo:rerun-if-changed=build_support.rs
+  cargo:rerun-if-changed=build_support/cache.rs
+  cargo:rerun-if-changed=build_support/command.rs
+  cargo:rerun-if-env-changed=GHOSTTY_VT_LIB
+  cargo:rerun-if-env-changed=GHOSTTY_VT_CACHE_DIR
+  cargo:rerun-if-env-changed=GHOSTTY_SOURCE_DIR
+  cargo:rerun-if-env-changed=GHOSTTY_ZIG_SYSTEM_DIR
+  cargo:rerun-if-env-changed=ZIG
+
+  --- stderr
+  terminal build: `zig build -Demit-lib-vt=true` timed out after 600.1s (limit 600s)
+warning: build failed, waiting for other jobs to finish...</pre>
