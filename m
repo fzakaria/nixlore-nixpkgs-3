@@ -1,53 +1,58 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kwi: 0.2.0 -> 0.3.0
-Date: Wed, 23 Dec 2026 10:40:03 +0000
-Message-ID: <606347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libghostty-vt: 1.0.2 -> 1.1.0
+Date: Wed, 23 Dec 2026 10:40:04 +0000
+Message-ID: <606347.patch.35b6abb0e50e@nixpkgs.nixlore.dev>
+In-Reply-To: <606347@nixpkgs.nixlore.dev>
+References: <606347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606347/commits/35b6abb0e50eab1461ebe673a4a2c72183217349
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223104003._NVIFzywCe4W2QEhPAtvMXWTKPD82VFPJCiOGfEbTWc@z>
-
-Also libghostty-vt: 1.0.2 -> 1.1.0
-- Supersedes #600805
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261223104004.sDrhY3WizXYfiKjrv1N6qtUxvi8Iqk20nXVfPkRHFEA@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606347
-base-commit: 0d2a42e2a7845b7e281bdd41e8db2cc5bf652d75
+ pkgs/by-name/li/libghostty-vt/deps.nix    | 6 +++---
+ pkgs/by-name/li/libghostty-vt/package.nix | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/li/libghostty-vt/deps.nix b/pkgs/by-name/li/libghostty-vt/deps.nix
+index 32ac4b23f259..981e5129940a 100644
+--- a/pkgs/by-name/li/libghostty-vt/deps.nix
++++ b/pkgs/by-name/li/libghostty-vt/deps.nix
+@@ -99,10 +99,10 @@ let
+       url = "https://deps.files.ghostty.org/N-V-__8AAEbOfQBnvcFcCX2W5z7tDaN8vaNZGamEQtNOe0UI.tar.gz";
+       hash = "sha256-/jVT7+874LCeSF/pdNVTFoSOfRisSqxCJnt5/SGCXPQ=";
+     };
+-    "N-V-__8AAOKfBgBcBqShv-jh_C8RXUqrDNKgVeJTe4ZiQROr" = fetchzip {
++    "N-V-__8AAFUCCQBGdtWZXuZGHrEG2msdvZpadw2u4ZHhcADE" = fetchzip {
+       name = "iterm2_themes";
+-      url = "https://deps.files.ghostty.org/ghostty-themes-release-20261116-150709-494b809.tgz";
+-      hash = "sha256-Uj0s3MOPzUtB6/PC5ptffRKojgatfYEn8owlw3jSyQM=";
++      url = "https://deps.files.ghostty.org/ghostty-themes-release-20261204-190047-9ad0646.tgz";
++      hash = "sha256-jAKCF60KOqVGl+p0bJMPVNTsPrV9B7JIVuwoCYRVt1M=";
+     };
+     "N-V-__8AAIC5lwAVPJJzxnCAahSvZTIlG-HhtOvnM1uh-66x" = fetchurl {
+       url = "https://deps.files.ghostty.org/JetBrainsMono-2.304.tar.gz";
+diff --git a/pkgs/by-name/li/libghostty-vt/package.nix b/pkgs/by-name/li/libghostty-vt/package.nix
+index 009f079e8507..b9e4544d4505 100644
+--- a/pkgs/by-name/li/libghostty-vt/package.nix
++++ b/pkgs/by-name/li/libghostty-vt/package.nix
+@@ -20,13 +20,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libghostty-vt";
+-  version = "1.0.2";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ghostty-org";
+     repo = "ghostty";
+     tag = "vt-${finalAttrs.version}";
+-    hash = "sha256-/l6pAeGSLe2+ttGl/GvJJzXdHP8rg6wPhuKeyQ42QAo=";
++    hash = "sha256-hRDIEARWdJJ46XNc8NIYT7jVFsB8dL/Vsye8zNywfoc=";
+   };
+ 
+   # ./deps.nix is "${finalAttrs.src}/deps/packages.nix"
