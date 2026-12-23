@@ -1,17 +1,19 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "sophronesis" <sophronesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 2.6.6 -> 2.6.7
-Date: Wed, 23 Dec 2026 09:10:23 +0000
-Message-ID: <606322.r6476322124@nixpkgs.nixlore.dev>
-In-Reply-To: <606322@nixpkgs.nixlore.dev>
-References: <606322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] orca-ide: init at 1.4.274
+Date: Wed, 23 Dec 2026 09:11:30 +0000
+Message-ID: <585502.r6476336484@nixpkgs.nixlore.dev>
+In-Reply-To: <585502@nixpkgs.nixlore.dev>
+References: <585502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606322#pullrequestreview-6476322124
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585502#pullrequestreview-6476336484
+X-GitHub-Login: sophronesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: graham33 <graham33@users.noreply.github.com>
+LGTM
+
+Reviewed-by: sophronesis <sophronesis@users.noreply.github.com>
