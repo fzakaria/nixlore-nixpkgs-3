@@ -1,18 +1,25 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ivpn*: 3.16.1 -> 3.17.1
-Date: Wed, 23 Dec 2026 05:41:43 +0000
-Message-ID: <606283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nightjar: init at 8.1.1
+Date: Wed, 23 Dec 2026 22:25:27 +0000
+Message-ID: <606673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606283
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606673
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223054143.amTeC7pw8n9yXQG5Qs178YfmIOVDayCAY0LlAV9l9eQ@z>
+Message-ID: <20261223222527.wUElgeAnEJ3YAuS37dhU3TXP80u8oh1JbFTEZFEC3rg@z>
 
-https://github.com/ivpn/desktop-app/releases/tag/v3.17.1
-https://github.com/ivpn/desktop-app/compare/v3.16.1...v3.17.1
+Init [nightjar](https://github.com/RamazanKara/nightjar/)
+
+Note: I had to disable the `hardware.xpadneo` module for the virtual gamepad passthrough to work on my host. I'm drafting a fix for that.
+
+@SuperSandro2000 Think you'd be interested in this package. Moonshine is getting 'official' support for this soon, but it works for me right now.
+
+### LLM Disclosure
+
+I used Claude Code to draft all three files.
 
 ## Things done
 
@@ -23,8 +30,16 @@ https://github.com/ivpn/desktop-app/compare/v3.16.1...v3.17.1
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -41,5 +56,5 @@ https://github.com/ivpn/desktop-app/compare/v3.16.1...v3.17.1
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606283
-base-commit: 958358e88db4a2bb86f4a9459acc1f4097193ada
+GitHub: https://github.com/NixOS/nixpkgs/pull/606673
+base-commit: 6e8c5499a708226e2ebd0a472a724484e3fae1e7
