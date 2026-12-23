@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whistle: 2.10.14 -> 2.10.16, adopt
-Date: Thu, 24 Dec 2026 21:57:08 +0000
-Message-ID: <606290.merged.1798149428@nixpkgs.nixlore.dev>
-In-Reply-To: <606290@nixpkgs.nixlore.dev>
-References: <606290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] froide: init NixOS module and froide-animal app
+Date: Wed, 23 Dec 2026 14:35:40 +0000
+Message-ID: <606442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606290
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606442
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223143540.TSgUvwrIQ3d2daXZHu44p_R1DzO4np32tt4EbV4DwnE@z>
 
-Merged into master as cf539abe63a04f2bb479e8cfb27a7f706a4f3b8e.
+- froide: 0-unstable-2026-08-19 -> 0-unstable-2026-11-19
+- froide-govplan: fix build
+- python3Packages.django-amenities: init
+- froide-animal: init
+- nixos/froide: init module with extraApps support, locale compilation, NixOS test and release note
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606442
+base-commit: fd2850fad6c60a2a9286ad9542ce31cb1c6b1c2c
