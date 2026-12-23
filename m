@@ -1,66 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ustream-ssl-mbedtls, libubox-mbedtls: drop
+Subject: [PATCH 0/1] python3Packages.tinytag: 2.3.3 -> 2.3.4
 Date: Wed, 23 Dec 2026 20:22:47 +0000
-Message-ID: <606602.c8007529766@nixpkgs.nixlore.dev>
-In-Reply-To: <606602@nixpkgs.nixlore.dev>
-References: <606602@nixpkgs.nixlore.dev>
+Message-ID: <606619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606602#issuecomment-8007529766
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606619
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+- https://github.com/tinytag/tinytag/releases/tag/2.3.4
 
-Command: `nixpkgs-review pr 606602`
-Commit: [`743e172acdd22ab34ca88b88b87dc0b64fc15b67`](https://github.com/NixOS/nixpkgs/commit/743e172acdd22ab34ca88b88b87dc0b64fc15b67) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/743e172acdd22ab34ca88b88b87dc0b64fc15b67..pull/606602/head))
-Merge: [`7cb09e6cff48edce01b6e264446d8a9a8048947e`](https://github.com/NixOS/nixpkgs/commit/7cb09e6cff48edce01b6e264446d8a9a8048947e)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @Letgamer (62446107)
-Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/51429319430/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
-
-- libubox-mbedtls
-- ustream-ssl-mbedtls
-:white_check_mark: 11 packages built:
-
-- libubox
-- odhcp6c
-- ubus
-- uci
-- odhcpd
-- uclient
-- uhttpd
-- uqmi
-- ustream-ssl
-- udebug
-- netifd
-
----
-### `aarch64-linux`
-:fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
-
-- libubox-mbedtls
-- ustream-ssl-mbedtls
-:x: 3 packages failed to build:
-
-- uclient
-- udebug
-- netifd
-:white_check_mark: 8 packages built:
-
-- libubox
-- odhcp6c
-- ubus
-- uci
-- uhttpd
-- uqmi
-- ustream-ssl
-- odhcpd
+GitHub: https://github.com/NixOS/nixpkgs/pull/606619
+base-commit: 5c0e8aeb1cc598652cfeb7485c497a43beb7a9ac
