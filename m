@@ -1,250 +1,59 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coreutils: 9.12 -> 9.13
-Date: Wed, 23 Dec 2026 22:24:57 +0000
-Message-ID: <606672.patch.031b99896009@nixpkgs.nixlore.dev>
-In-Reply-To: <606672@nixpkgs.nixlore.dev>
-References: <606672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nightjar: init at 8.1.1
+Date: Wed, 23 Dec 2026 22:25:27 +0000
+Message-ID: <606673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606672/commits/031b99896009c4af1e99fea819d2469e61571796
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606673
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is another test to disable which would require /etc/services.
-While I could use NIX_ETC_SERVICES, that would only work on glibc and
-would also not work on musl. Maybe this requirement can be dropped
-upstream in the future.
+Init [nightjar](https://github.com/RamazanKara/nightjar/)
 
-I also removed the patch Pádraig wrote since that seems to be applied to
-coreutils now.
+Note: I had to disable the `hardware.xpadneo` module for the virtual gamepad passthrough to work on my host. I'm drafting a fix for that.
 
-Announcement: https://lists.gnu.org/archive/html/coreutils-announce/2026-12/msg00000.html
+@SuperSandro2000 Think you'd be interested in this package. Moonshine is getting 'official' support for this soon, but it works for me right now.
+
+### LLM Disclosure
+
+I used Claude Code to draft all three files.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- ..._and_printenv_when_outputting_to_tty.patch | 171 ------------------
- pkgs/by-name/co/coreutils/package.nix         |  14 +-
- 2 files changed, 6 insertions(+), 179 deletions(-)
- delete mode 100644 pkgs/by-name/co/coreutils/only_quote_env_and_printenv_when_outputting_to_tty.patch
-
-diff --git a/pkgs/by-name/co/coreutils/only_quote_env_and_printenv_when_outputting_to_tty.patch b/pkgs/by-name/co/coreutils/only_quote_env_and_printenv_when_outputting_to_tty.patch
-deleted file mode 100644
-index 9f55ae30422b..000000000000
---- a/pkgs/by-name/co/coreutils/only_quote_env_and_printenv_when_outputting_to_tty.patch
-+++ /dev/null
-@@ -1,171 +0,0 @@
--From 782a1e5bc2090212273bb731dceee2cc2a071e54 Mon Sep 17 00:00:00 2001
--From: =?UTF-8?q?P=C3=A1draig=20Brady?= <P@draigBrady.com>
--Date: Tue, 15 Sep 2026 20:26:28 +0100
--Subject: [PATCH] env,printenv: only quote when outputting to terminals
--
--To support albeit non-robust but existing use cases like:
--
--  env | grep SPARK_JAVA_OPT_ | sort -t_ -k4 -n |
--   sed 's/[^=]*=\(.*\)/\1/g' > java_opts.txt
--  readarray -t SPARK_EXECUTOR_JAVA_OPTS < java_opts.txt
--  ...
--  CMD=("${JAVA_HOME}/bin/java" "${SPARK_EXECUTOR_JAVA_OPTS[@]}" ...)
--
--* src/env.c (main): Restrict quoting to terminals.
--* src/printenv.c (main): Likewise.
--* tests/env/env.sh: Adjust accordingly.
--* tests/misc/printenv.sh: Likewise.
--* doc/coreutils.texi: Likewise. (Omitted by mdaniels5757 to avoid needing makeinfo.)
--
--Link: https://github.com/coreutils/coreutils/issues/355
-----
-- doc/coreutils.texi     | 16 ++++++----------
-- src/env.c              |  2 +-
-- src/printenv.c         |  2 +-
-- tests/env/env.sh       | 31 +++++++------------------------
-- tests/misc/printenv.sh | 40 ++++------------------------------------
-- 5 files changed, 19 insertions(+), 72 deletions(-)
--
--diff --git a/src/env.c b/src/env.c
--index e646cba96d786a19153aa02c6abbc2c2c7c09fbf..8fff89e72f9ed7d1ab34d0f6dde41a7fd85c1de7 100644
----- a/src/env.c
--+++ b/src/env.c
--@@ -1113,7 +1113,7 @@ main (int argc, char **argv)
-- 
--   /* Get the value from QUOTING_STYLE before unsetting environment
--      variables.  */
---  if (!opt_nul_terminate_output)
--+  if (!opt_nul_terminate_output && isatty (STDOUT_FILENO))
--     {
--       int qs = getenv_quoting_style ();
--       if (qs < 0)
--diff --git a/src/printenv.c b/src/printenv.c
--index dba87f373fb576b04259f0be890540b2ea962247..00ca29f55baf7a7a88eb1e42ec7e1f99c09f0560 100644
----- a/src/printenv.c
--+++ b/src/printenv.c
--@@ -113,7 +113,7 @@ main (int argc, char **argv)
--   bool quote_output = false;
--   idx_t const n_args = argc - optind;
-- 
---  if (!opt_nul_terminate_output && (n_args <= 0 || isatty (STDOUT_FILENO)))
--+  if (!opt_nul_terminate_output && isatty (STDOUT_FILENO))
--     {
--       int qs = getenv_quoting_style ();
--       if (qs < 0)
--diff --git a/tests/env/env.sh b/tests/env/env.sh
--index be822e3460233de584f910fe51cee0a2c3290264..8853e016332615ce413fefc94f66e168396fbc4f 100755
----- a/tests/env/env.sh
--+++ b/tests/env/env.sh
--@@ -91,18 +91,14 @@ EOF
-- compare exp out || fail=1
-- 
-- # env shouldn't care what encoding name or value is
---cat <<\EOF >exp || framework_failure_
---NON_UTF8_TEST=''$'\240'
---EOF
--+printf 'NON_UTF8_TEST=\240\n' > exp || framework_failure_
-- env $(printf 'NON_UTF8_TEST=\240') env > all || fail=1
-- grep '^NON_UTF8_TEST' all | LC_ALL=C sort > out || framework_failure_
-- compare exp out || fail=1
-- 
---cat <<\EOF >exp || framework_failure_
---'NON_UTF8_TEST'$'\240'=1
---EOF
--+printf 'NON_UTF8_TEST\240=1\n' > exp || framework_failure_
-- env $(printf 'NON_UTF8_TEST\240=1') env > all || fail=1
---grep "^'NON_UTF8_TEST" all | LC_ALL=C sort > out || framework_failure_
--+grep "^NON_UTF8_TEST" all | LC_ALL=C sort > out || framework_failure_
-- compare exp out || fail=1
-- 
-- # PATH modifications affect exec.
--@@ -193,29 +189,16 @@ EOF
-- compare err_exp err || fail=1
-- done
-- 
---# QUOTING_STYLE affects redirected output.
---cat <<\EOF >exp-noargs-literal || framework_failure_
---a b=c d
---EOF
---cat <<\EOF >exp-noargs-shell || framework_failure_
---'a b'='c d'
---EOF
---tr "'" '"' <exp-noargs-shell >exp-noargs-c || framework_failure_
---for qs in literal shell c; do
--+# QUOTING_STYLE does not affect redirected output.
--+printf '%s\n' 'a b=c d' > exp || framework_failure_
--+for qs in literal shell-always invalid; do
--   env -i PATH="$PATH" QUOTING_STYLE=$qs 'a b'='c d' \
--     env >out-t 2>err || fail=1
--   grep -vE '^["'"'"']?'\
-- '(__CF_USER_TEXT_ENCODING|QUOTING_STYLE|(LD_ORIGIN_)?PATH)["'"'"']?=' \
--     out-t >out || framework_failure_
---  compare exp-noargs-$qs out || fail=1
--+  compare exp out || fail=1
--   compare /dev/null err || fail=1
-- done
-- 
---# Check the behavior with an invalid value for QUOTING_STYLE.
---printf 'env: ignoring invalid value of environment variable %s\n' \
---  "QUOTING_STYLE: 'invalid'" >exp || framework_failure_
---env QUOTING_STYLE=invalid env >out 2>err || fail=1
---grep '^QUOTING_STYLE=invalid$' out || fail=1
---compare exp err || fail=1
---
-- Exit $fail
--diff --git a/tests/misc/printenv.sh b/tests/misc/printenv.sh
--index b8c3696c40f64ebb244dc9ca9a874a0dbb0fc4c2..33ad6cc51fae7574d74a5f19554a1b21e79f4285 100755
----- a/tests/misc/printenv.sh
--+++ b/tests/misc/printenv.sh
--@@ -80,48 +80,16 @@ compare exp out || fail=1
-- returns_ 1 env a=b=c printenv a=b > out || fail=1
-- compare /dev/null out || fail=1
-- 
---# QUOTING_STYLE affects redirected output.
---cat <<\EOF >exp-noargs-literal || framework_failure_
---a b=c d
---EOF
---cat <<\EOF >exp-arg-literal || framework_failure_
---c d
---EOF
---cat <<\EOF >exp-args-literal || framework_failure_
---c d
---c d
---EOF
---cat <<\EOF >exp-noargs-shell || framework_failure_
---'a b'='c d'
---EOF
---cp exp-arg-literal exp-arg-shell &&
---cp exp-args-literal exp-args-shell || framework_failure_
---for t in noargs arg args; do
---  tr "'" '"' <exp-$t-shell >exp-$t-c || framework_failure_
---done
---for qs in literal shell c; do
--+# QUOTING_STYLE does not affect redirected output.
--+printf '%s\n' 'a b=c d' > exp || framework_failure_
--+for qs in literal shell-always invalid; do
--   env -i PATH="$PATH" QUOTING_STYLE=$qs 'a b'='c d' \
--     printenv >out-t 2>err || fail=1
--   grep -vE '^["'"'"']?'\
-- '(__CF_USER_TEXT_ENCODING|QUOTING_STYLE|(LD_ORIGIN_)?PATH)["'"'"']?=' \
--     out-t >out || framework_failure_
---  compare exp-noargs-$qs out || fail=1
---  compare /dev/null err || fail=1
---  env -i PATH="$PATH" QUOTING_STYLE=$qs 'a b'='c d' \
---    printenv 'a b' >out 2>err || fail=1
---  compare exp-arg-$qs out || fail=1
---  compare /dev/null err || fail=1
---  env -i PATH="$PATH" QUOTING_STYLE=$qs 'a b'='c d' \
---    printenv 'a b' 'a b' >out 2>err || fail=1
---  compare exp-args-$qs out || fail=1
--+  compare exp out || fail=1
--   compare /dev/null err || fail=1
-- done
-- 
---# Check the behavior with an invalid value for QUOTING_STYLE.
---printf 'printenv: ignoring invalid value of environment variable %s\n' \
---  "QUOTING_STYLE: 'invalid'" >exp || framework_failure_
---env QUOTING_STYLE=invalid printenv >out 2>err || fail=1
---grep '^QUOTING_STYLE=invalid$' out || fail=1
---compare exp err || fail=1
---
-- Exit $fail
-diff --git a/pkgs/by-name/co/coreutils/package.nix b/pkgs/by-name/co/coreutils/package.nix
-index d649877a197e..9932ce0ec6cd 100644
---- a/pkgs/by-name/co/coreutils/package.nix
-+++ b/pkgs/by-name/co/coreutils/package.nix
-@@ -42,7 +42,7 @@ let
-     optionals
-     optionalString
-     ;
--  isCross = (stdenv.hostPlatform != stdenv.buildPlatform);
-+  isCross = stdenv.hostPlatform != stdenv.buildPlatform;
-   # stdbuf relies on an LD_PRELOAD shared library, so it is not built in
-   # static builds; drop it from the binlore override there.
-   #
-@@ -51,18 +51,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "coreutils" + (optionalString (!minimal) "-full");
--  version = "9.12";
-+  version = "9.13";
- 
-   src = fetchurl {
-     url = "mirror://gnu/coreutils/coreutils-${finalAttrs.version}.tar.xz";
--    hash = "sha256-pIAZhVlzPps9qZnpBUOsb4iKLKpUTY1mTFofF+Uo4hA=";
-+    hash = "sha256-EO7NaeJIo8eMgQOsvtso6qQOjUEfDyvHebocAW2qePk=";
-   };
- 
--  patches = [
--    # https://github.com/NixOS/nixpkgs/pull/564032#issuecomment-5711340439
--    ./only_quote_env_and_printenv_when_outputting_to_tty.patch
--  ];
--
-   postPatch = ''
-     # The test tends to fail on btrfs, f2fs and maybe other unusual filesystems.
-     sed '2i echo Skipping dd sparse test && exit 77' -i ./tests/dd/sparse.sh
-@@ -102,6 +97,9 @@ stdenv.mkDerivation (finalAttrs: {
-       echo "int main() { return 77; }" > "$f"
-     done
- 
-+    # We don't have /etc/services in the sandbox
-+    echo "int main() { return 77; }" > gnulib-tests/test-servent.c
-+
-     # These tests sometimes fail on ZFS-backed NFS filesystems
-     sed '2i echo "Skipping test: fails on zfs " && exit 77' -i gnulib-tests/test-file-has-acl-1.sh
-     sed '2i echo "Skipping test: fails on zfs " && exit 77' -i gnulib-tests/test-set-mode-acl-1.sh
+GitHub: https://github.com/NixOS/nixpkgs/pull/606673
+base-commit: 17a1fd22cf26f4223f341190495a9e3a441c09c4
