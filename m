@@ -1,33 +1,15 @@
-From: "klea" <klea@iwnp.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql.withPackages: Fix meta
-Date: Wed, 23 Dec 2026 15:17:23 +0000
-Message-ID: <606511.patch.c4cc04345c3a@nixpkgs.nixlore.dev>
-In-Reply-To: <606511@nixpkgs.nixlore.dev>
-References: <606511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esp-generate: 2.0.0 -> 2.1.0
+Date: Wed, 23 Dec 2026 16:57:47 +0000
+Message-ID: <606047.merged.1798045067@nixpkgs.nixlore.dev>
+In-Reply-To: <606047@nixpkgs.nixlore.dev>
+References: <606047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511/commits/c4cc04345c3a04ac7cd2d65b400f9f9d9619b510
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606047
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done as part of https://github.com/NixOS/nixpkgs/issues/43716
----
- pkgs/servers/sql/postgresql/wrapper.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/servers/sql/postgresql/wrapper.nix b/pkgs/servers/sql/postgresql/wrapper.nix
-index dbdfb136a2b5..06a8d84fa8ea 100644
---- a/pkgs/servers/sql/postgresql/wrapper.nix
-+++ b/pkgs/servers/sql/postgresql/wrapper.nix
-@@ -74,4 +74,9 @@ buildEnv (finalAttrs: {
- 
-     withPackages = f': recurse (ps: installedExtensions ++ f' ps);
-   };
-+
-+  meta = postgresql.meta // {
-+    name = "${finalAttrs.pname}-${finalAttrs.version}";
-+    outputsToInstall = [ "out" ];
-+  };
- })
+Merged into master as a48263920bd0e5a4d268fbee6c177f240e631321.
