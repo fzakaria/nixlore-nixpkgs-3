@@ -1,31 +1,20 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fotema: 2.4.2 -> 2.5.2
-Date: Wed, 23 Dec 2026 15:48:39 +0000
-Message-ID: <600580.r6482419817@nixpkgs.nixlore.dev>
-In-Reply-To: <600580@nixpkgs.nixlore.dev>
-References: <600580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] froide: init NixOS module and froide-animal app
+Date: Wed, 23 Dec 2026 14:35:40 +0000
+Message-ID: <606442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600580#pullrequestreview-6482419817
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606442
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223143540.LD18lIxY117cdTlyZgTygoLOrGSUVE2ugsoH62btwNY@z>
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600580 --tests`
-Commit: `188d3530d16851420d23fa436b640c5e84ac5cc7`
+- python3Packages.django-amenities: init
+- froide-animal: init
+- nixos/froide: init module with extraApps support, NixOS test and release note
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- fotema
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/606442
+base-commit: a909e4752823ad1280b13ae2da422b58cb92878c
