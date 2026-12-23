@@ -9,7 +9,7 @@ X-GitHub-Login: nikp123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223031503.CsffvYyblqg7nct3S__uV53oJoZm00OlDTntmWKUu-s@z>
+Message-ID: <20261223031503.XzlOGYEuDZTPMgeHzLdUwSybpaNT7J3XQNkifhbGg94@z>
 
 ### Nixpkgs version
 
@@ -31,7 +31,7 @@ The disaster:
 
 Thankfully as I've said its literally just program data and video game files, nothing of true value has been lost (I think 😅 ).
 
-Anyway I completely understand the reasoning behind this mechanism and I personally should've been more careful about something like this, but something about having a NixOS option not named "delete data" literally wipe a directory on boot didn't sit right with me. It's true behaviour is masked until you decide to check the option on ``search.nixos.org`` or MyNixOS.
+Anyway I completely understand the reasoning behind this mechanism and I personally should've been more careful about something like this, but something about having a NixOS option not named "delete data" literally wipe a directory on boot didn't sit right with me. Its true behaviour is masked until you decide to check the option on ``search.nixos.org`` or MyNixOS.
 
 Suggested fix:
 My suggestion, in order to prevent this from happening to anybody else would be to mount a tmpfs on /media instead. That way if a bad program leaves junk files in /media, they'd get lost on reboot as well as they're wiped from RAM. BUT, it prevents disaster in scenarios like this because it won't delete existing data that has been placed there by accident (because I forgot about this mechanism of the /media folder).
