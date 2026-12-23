@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tevent: 0.17.2 -> 0.17.4
-Date: Wed, 23 Dec 2026 22:37:20 +0000
-Message-ID: <593431.closed.1798065440@nixpkgs.nixlore.dev>
-In-Reply-To: <593431@nixpkgs.nixlore.dev>
-References: <593431@nixpkgs.nixlore.dev>
+Subject: Re: samba: security issues < 4.25.4
+Date: Wed, 23 Dec 2026 22:37:21 +0000
+Message-ID: <606365.closed.1798065441@nixpkgs.nixlore.dev>
+In-Reply-To: <606365@nixpkgs.nixlore.dev>
+References: <606365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606365
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
