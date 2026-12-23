@@ -1,12 +1,12 @@
 From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] intellij-idea: 2026.3.0.1 -> 2026.3.1
-Date: Wed, 23 Dec 2026 21:24:49 +0000
-Message-ID: <606639.c8009397615@nixpkgs.nixlore.dev>
-In-Reply-To: <606639@nixpkgs.nixlore.dev>
-References: <606639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] pycharm: 2026.3.0.2 -> 2026.3.1
+Date: Wed, 23 Dec 2026 21:24:51 +0000
+Message-ID: <606642.c8009398582@nixpkgs.nixlore.dev>
+In-Reply-To: <606642@nixpkgs.nixlore.dev>
+References: <606642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606639#issuecomment-8009397615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606642#issuecomment-8009398582
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
