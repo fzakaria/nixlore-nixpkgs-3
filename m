@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] contact: 1.7.4 -> 1.7.5
-Date: Wed, 23 Dec 2026 07:25:49 +0000
-Message-ID: <605064.merged.1798010749@nixpkgs.nixlore.dev>
-In-Reply-To: <605064@nixpkgs.nixlore.dev>
-References: <605064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crc32c: enable strictDeps, enable structuredAttrs, modernize
+Date: Wed, 23 Dec 2026 07:26:31 +0000
+Message-ID: <603318.merged.1798010791@nixpkgs.nixlore.dev>
+In-Reply-To: <603318@nixpkgs.nixlore.dev>
+References: <603318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605064
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603318
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 123b1fe6c1a1f3a43c0410786b60b1df67778d83.
+Merged into staging as dfbdb85e0a93666a78c56b083fd20f8646026774.
