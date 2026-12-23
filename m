@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "eldios" <eldios@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ratspeak: 1.1.1 -> 2.0.2
-Date: Wed, 23 Dec 2026 11:26:13 +0000
-Message-ID: <606033.rc5031782541@nixpkgs.nixlore.dev>
-In-Reply-To: <606033.patch.616e7bd0470d@nixpkgs.nixlore.dev>
-References: <606033@nixpkgs.nixlore.dev> <606033.patch.616e7bd0470d@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 11:39:49 +0000
+Message-ID: <606033.rc5031928765@nixpkgs.nixlore.dev>
+In-Reply-To: <606033.rc5031782541@nixpkgs.nixlore.dev>
+References: <606033@nixpkgs.nixlore.dev> <606033.rc5031782541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606033#discussion_r5031782541
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606033#discussion_r5031928765
+X-GitHub-Login: eldios
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223112613.fTkAo3XLPdmYddihAtgDYeH0tnFqL_8eCfgGwxzK4aY@z>
+Message-ID: <20261223113949.vnmOoyXeY55NruwhwirJ6CjJxMN3YRBjdXL9qv8Nv48@z>
 
 > diff --git a/pkgs/by-name/ra/ratspeak-core/package.nix b/pkgs/by-name/ra/ratspeak-core/package.nix
 > @@ -32,44 +32,47 @@ let
@@ -25,4 +25,6 @@ Message-ID: <20261223112613.fTkAo3XLPdmYddihAtgDYeH0tnFqL_8eCfgGwxzK4aY@z>
 > +      repo = "rsReticulum";
 > +      rev = "bff4d6384df2842bc0fd08d6048be19c8b6fc4c4";
 
-Why using revisions instead of tags ?
+mostly cause tags can be freely moved and thus they're not really as "static" as they appear :)
+
+I could add a comment after the `;` saying `# tag v2.0.2` or use a tag instead of the rev if you prefer
