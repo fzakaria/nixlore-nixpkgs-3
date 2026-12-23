@@ -1,19 +1,15 @@
-From: "assembledev" <assembledev@users.noreply.github.com>
+From: "flaviut" <flaviut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obexd: drop
-Date: Wed, 23 Dec 2026 15:59:40 +0000
-Message-ID: <606360.r6482585488@nixpkgs.nixlore.dev>
-In-Reply-To: <606360@nixpkgs.nixlore.dev>
-References: <606360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clion,rider: 2026.2.* -> 2026.3.2
+Date: Wed, 23 Dec 2026 15:59:46 +0000
+Message-ID: <605129.c7999311498@nixpkgs.nixlore.dev>
+In-Reply-To: <605129@nixpkgs.nixlore.dev>
+References: <605129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606360#pullrequestreview-6482585488
-X-GitHub-Login: assembledev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605129#issuecomment-7999311498
+X-GitHub-Login: flaviut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: assembledev <assembledev@users.noreply.github.com>
+@adamcstephens would you please take a look at this? It resolves the insecure flag you previously merged in https://github.com/NixOS/nixpkgs/pull/590462
