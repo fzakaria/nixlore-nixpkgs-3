@@ -1,42 +1,40 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [master] haskellPackages: mark broken
-Date: Wed, 23 Dec 2026 20:02:25 +0000
-Message-ID: <606601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.hooks-exe: fix build
+Date: Wed, 23 Dec 2026 20:02:26 +0000
+Message-ID: <606601.patch.07e4f35bb920@nixpkgs.nixlore.dev>
+In-Reply-To: <606601@nixpkgs.nixlore.dev>
+References: <606601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606601/commits/07e4f35bb920ba9a93577d29319d9005d3973937
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same as #606578, except that I left out `http-barf` and `pinboard-notes-backup`, as they already build on `haskell-updates`.
-
-Merging this back into haskell-updates will give us a first idea of which packages the current cycle actually breaks.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Tightly coupled to cabal-install, so makes sense to use the same
+overlay. It requires Cabal 3.18, which is solved that way.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606601
-base-commit: c0d74c66ba0d9b6056f8c2f7e27ecead921c47e0
+ pkgs/development/haskell-modules/configuration-common.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 681a8e1ab6f7..2ce59ee87d34 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -152,6 +152,7 @@ with haskellLib;
+         cabal2nix-unstable = super.cabal2nix-unstable.overrideScope cabalInstallOverlay;
+         distribution-nixpkgs-unstable = super.distribution-nixpkgs-unstable.overrideScope cabalInstallOverlay;
+         hackage-db-unstable = super.hackage-db-unstable.overrideScope cabalInstallOverlay;
++        hooks-exe = super.hooks-exe.overrideScope cabalInstallOverlay;
+       }
+     )
+     cabal-install
+@@ -159,6 +160,7 @@ with haskellLib;
+     cabal2nix-unstable
+     distribution-nixpkgs-unstable
+     hackage-db-unstable
++    hooks-exe
+     ;
+ 
+   # 2026-09-01: tar < 0.7; also Cabal-syntax etc. for other GHC versions
