@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] gpaste: 45.5 -> 51.3
-Date: Wed, 23 Dec 2026 18:36:41 +0000
-Message-ID: <606573.c8004289044@nixpkgs.nixlore.dev>
-In-Reply-To: <606573@nixpkgs.nixlore.dev>
-References: <606573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: add `xdg_portal` output
+Date: Wed, 23 Dec 2026 18:38:34 +0000
+Message-ID: <589880.r6484975527@nixpkgs.nixlore.dev>
+In-Reply-To: <589880@nixpkgs.nixlore.dev>
+References: <589880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606573#issuecomment-8004289044
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589880#pullrequestreview-6484975527
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/gpaste-version-45-5-no-longer-supported-stable-26-11/81938/2
+Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
