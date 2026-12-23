@@ -1,19 +1,41 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarkus: 4.0.2 -> 4.0.2.1
-Date: Wed, 23 Dec 2026 12:45:21 +0000
-Message-ID: <606346.r6479449691@nixpkgs.nixlore.dev>
-In-Reply-To: <606346@nixpkgs.nixlore.dev>
-References: <606346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] d2: fix /bin/sleep reference on `linux`
+Date: Wed, 23 Dec 2026 12:45:27 +0000
+Message-ID: <606335.c7993067735@nixpkgs.nixlore.dev>
+In-Reply-To: <606335@nixpkgs.nixlore.dev>
+References: <606335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606346#pullrequestreview-6479449691
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606335#issuecomment-7993067735
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-@NixOS/nixpkgs-merge-bot merge
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Vinetos <Vinetos@users.noreply.github.com>
+Command: `nixpkgs-review pr 606335`
+Commit: `024fc969abeb652a87680dd880510fdf74e2cde6`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- d2
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- d2
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- d2
