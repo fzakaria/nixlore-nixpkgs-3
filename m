@@ -1,23 +1,15 @@
-From: "blurrq" <blurrq@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qmplay2: 26.06.27 -> 26.08.02
-Date: Wed, 23 Dec 2026 18:05:00 +0000
-Message-ID: <548515.c8003307186@nixpkgs.nixlore.dev>
-In-Reply-To: <548515@nixpkgs.nixlore.dev>
-References: <548515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidromePlugins.listenbrainz-sync: init at 1.0.1
+Date: Wed, 23 Dec 2026 18:12:48 +0000
+Message-ID: <603119.c8003548150@nixpkgs.nixlore.dev>
+In-Reply-To: <603119@nixpkgs.nixlore.dev>
+References: <603119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515#issuecomment-8003307186
-X-GitHub-Login: blurrq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603119#issuecomment-8003548150
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223180500.aZr0TRvoKb2KLehxPseMWqwUj--wb9MCMRiu-nOCOck@z>
 
-follow-up; new version of qmplay2 https://github.com/zaps166/QMPlay2/compare/26.08.02...26.12.21
-in my flake i change vulkan-headers on nixpkgs one and everything works, this release also fix https://github.com/zaps166/QMPlay2/issues/1045 now all videos from youtube works with my wrapping (even without PoT provider)
-
-[sources.txt](https://github.com/user-attachments/files/36774393/sources.txt)
-[package.txt](https://github.com/user-attachments/files/36774647/package.txt)
-
-
-P.S. this is *.nix files but github still not allow upload of *.nix files
+Yeah not trying disparage your plugin just trying to make sure we consider users so that they have all the information.
