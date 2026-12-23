@@ -1,68 +1,81 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] lact: 0.10.1 -> 0.10.2, modernize, cleanup
-Date: Wed, 23 Dec 2026 19:21:32 +0000
-Message-ID: <606584@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] lact: 0.10.1 -> 0.10.2
+Date: Wed, 23 Dec 2026 19:21:34 +0000
+Message-ID: <606584.patch.22910043e836@nixpkgs.nixlore.dev>
+In-Reply-To: <606584@nixpkgs.nixlore.dev>
+References: <606584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606584/commits/22910043e836496218287661c73c341e3b3fb6ed
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223192132.dLaBZCjq9y6MLLr5h4SyWlApVcK3R7DQxPHDA8m7ocA@z>
 
-Changelog: https://github.com/ilya-zlobintsev/LACT/releases/tag/v0.10.2
 Diff: https://github.com/ilya-zlobintsev/LACT/compare/v0.10.1...v0.10.2
 
-- Bump to latest version
-- Add modern nixpkgs conventions
-- Remove the wrapper since `vulkan-tools` is already in postPatch
-- Remove unused inputs
-- Add upstream polkit policy
-- Fix 'VERGEN_IDEMPOTENT_OUTPUT' version message to read the actual commit hash and open instead of 404
-
-https://github.com/user-attachments/assets/e708d25b-e0f2-4649-83fb-46a3b39cdf66
-
-Everything I normally do with LACT works with these changes, but would appreciate others testing as well.
-
-### LLM Disclosure
-
-I used Claude Code to detect unnecessary inputs and research how to clean up the `RUSTFLAGS` & pre/postFixup.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/ilya-zlobintsev/LACT/releases/tag/v0.10.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606584
-base-commit: a2bc81dfa2ad8a28beb277984ff7902f7d24755c
+ pkgs/by-name/la/lact/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/la/lact/package.nix b/pkgs/by-name/la/lact/package.nix
+index 361bfb9a5f2d..840fb9467c4e 100644
+--- a/pkgs/by-name/la/lact/package.nix
++++ b/pkgs/by-name/la/lact/package.nix
+@@ -5,12 +5,13 @@
+   fetchFromGitHub,
+   pkg-config,
+   wrapGAppsHook4,
++  adwaita-icon-theme,
+   bashNonInteractive,
+   clinfo,
+   gdk-pixbuf,
+   gtk4,
+   libadwaita,
+-  libdisplay-info_0_3,
++  libdisplay-info,
+   libdrm,
+   ocl-icd,
+   vulkan-loader,
+@@ -26,20 +27,20 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lact";
+-  version = "0.10.1";
++  version = "0.10.2";
+ 
+   src = fetchFromGitHub {
+     owner = "ilya-zlobintsev";
+     repo = "LACT";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7IPOGWOiiuzj03HikJggxHMzrJxWXK9ZtHT6pGbuGM0=";
++    hash = "sha256-mxW/20fgPf7mNevztbLpr/y6uvw34LKk3xEfVvSA+oo=";
+ 
+     postCheckout = ''
+       git -C "$out" rev-parse HEAD > "$out/COMMIT"
+     '';
+   };
+ 
+-  cargoHash = "sha256-KKMWUoJ3QJxwdRm65pj5VyhX9WLe5up1OxFYhmRsgZc=";
++  cargoHash = "sha256-vsHSqsqnWwPcRjg+RWfXGHP+DXve8xvKkA6CeHeGIww=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -52,7 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     gdk-pixbuf
+     gtk4
+     libadwaita
+-    libdisplay-info_0_3
++    libdisplay-info
+     libdrm
+     ocl-icd
+     vulkan-loader
+@@ -124,6 +125,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   preFixup = ''
+     gappsWrapperArgs+=(
+       --prefix PATH : "${lib.makeBinPath [ vulkan-tools ]}"
++      --prefix XDG_DATA_DIRS : "${adwaita-icon-theme}/share"
+     )
+   '';
+ 
