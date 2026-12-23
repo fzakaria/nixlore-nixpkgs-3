@@ -1,40 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] libslirp: 4.9.8 -> 4.9.9
-Date: Thu, 24 Dec 2026 09:42:33 +0000
-Message-ID: <606832.patch.5413b277f1fe@nixpkgs.nixlore.dev>
-In-Reply-To: <606832@nixpkgs.nixlore.dev>
-References: <606832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redland: migrate alias to aliases.nix and update callers
+Date: Wed, 23 Dec 2026 12:15:02 +0000
+Message-ID: <606384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/5413b277f1febe21eb4447f4ff8529e14920c933
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606384
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223121502.b4ILku-ghGfx6A7cCXHtVzArY1rak7jUdGzcIjZSH5s@z>
 
-(cherry picked from commit 86ccd296aec23fced450a56b9f077f448bb6d455)
+- Aligned the Redland/RDF legacy aliases in `pkgs/top-level/aliases.nix` (`raptor2 = librdf_raptor2`, `rasqal = librdf_rasqal`, `redland = librdf_redland`) to match the existing `pkgs/by-name/li/librdf_*` attributes instead of leaving `redland` as a one-off alias.
+- Removed the legacy `redland = librdf_redland;` entry from `pkgs/top-level/all-packages.nix`.
+- Updated references in `pkgs/by-name/re/redstore/package.nix`, `pkgs/by-name/so/sonic-visualiser/package.nix`, and `pkgs/development/r-modules/default.nix` to use `librdf_redland`.
+- Retained the `redland` override in `pkgs/development/haskell-modules/configuration-common.nix` to avoid an evaluation error after moving `redland` to `aliases.nix`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/li/libslirp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libslirp/package.nix b/pkgs/by-name/li/libslirp/package.nix
-index e5224e1a8d39..9076fc0bd068 100644
---- a/pkgs/by-name/li/libslirp/package.nix
-+++ b/pkgs/by-name/li/libslirp/package.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libslirp";
--  version = "4.9.8";
-+  version = "4.9.9";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "slirp";
-     repo = "libslirp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NfJyZlPSj0F8RxGNp/yDRXgAiHG1M7PYMKYQ7dmL18I=";
-+    hash = "sha256-Ti0uc9rtdnd6j1ae8AXEKNf0R1WcHWfcH3TFPou3Z9k=";
-   };
- 
-   __structuredAttrs = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/606384
+base-commit: 614be9fb89b9628c6b21e758368c4b2a6213451e
