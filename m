@@ -1,28 +1,22 @@
 From: "esteve" <esteve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Wed, 23 Dec 2026 19:40:48 +0000
-Message-ID: <605737.rc5037717069@nixpkgs.nixlore.dev>
-In-Reply-To: <605737.rc5018465206@nixpkgs.nixlore.dev>
-References: <605737@nixpkgs.nixlore.dev> <605737.rc5018465206@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 20:44:33 +0000
+Message-ID: <605737.c8008184955@nixpkgs.nixlore.dev>
+In-Reply-To: <605737@nixpkgs.nixlore.dev>
+References: <605737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5037717069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#issuecomment-8008184955
 X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223194048.Wkc3jNB6nwG9WFF9ghT8ZM1HZo7k8PMAm4f_jff6ua8@z>
+Message-ID: <20261223204433.EaZhH8U5_1JzJFSUQtvt5b438AAVwd4MLaV099gfegQ@z>
 
-> diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +
-> +  # Tests start servers on localhost
-> +  __darwinAllowLocalNetworking = true;
-> +
-> +  passthru = {
-> +    tests.nixos = nixosTests.tangled-knot;
-> +    updateScript = nix-update-script {
-> +      extraArgs = [ "--version-regex=v(\\d+\\.\\d+\\.\\d+)$" ];
+@niklaskorz I've split the NixOS modules into separate commits (jujutsu is so cool for this!) and squashing the fixes into the package commits, I'm running the tests locally before pushing.
 
-I agree with @niklaskorz  about the use of "request changes", but I like @keenanweaver 's formatting style. Thanks to both!
+> knot-v1.21.0 with private repo support has been tagged: https://tangled.org/tangled.org/core/tags/knot-v1.21.0
+> 
+> That also means knot tags are separate from other tangled tags now, I guess 😅
+
+Just when I had pushed all the changes :sweat_smile: I imagine that spindle will have a spindle-x.y.z tag, but it seems to me that bobbin is quite coupled to knot, so I guess it's worth packaging both from the same tag.
