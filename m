@@ -1,29 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ratspeak: 1.1.1 -> 2.0.2
-Date: Wed, 23 Dec 2026 11:42:43 +0000
-Message-ID: <606033.rc5031960911@nixpkgs.nixlore.dev>
-In-Reply-To: <606033.rc5031782541@nixpkgs.nixlore.dev>
-References: <606033@nixpkgs.nixlore.dev> <606033.rc5031782541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] perfetto: fix cross-compilation conditional
+Date: Wed, 23 Dec 2026 11:42:52 +0000
+Message-ID: <606375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606033#discussion_r5031960911
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606375
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/ratspeak-core/package.nix b/pkgs/by-name/ra/ratspeak-core/package.nix
-> @@ -32,44 +32,47 @@ let
-> [...]
-> +  # The protocol crates are path dependencies resolved from sibling checkouts.
-> +  # release/dependency-set.json at the release tag names the commit of each one.
-> +  siblings = [
-> +    (fetchFromGitHub {
-> +      name = "rsReticulum";
-> +      owner = "ratspeak";
-> +      repo = "rsReticulum";
-> +      rev = "bff4d6384df2842bc0fd08d6048be19c8b6fc4c4";
+Bot-based backport to `release-26.11`, triggered by a label in #606367.
 
-TBH, I think we should use tags. In any case, when a tag is erased and recreated, the commit ID will change and the hash will catch the issue.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I understand the concerns here, but I don't think this is a valid reason to not use them.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606375
+base-commit: e865f3582928338959d2339e3e9482445c0df3fa
