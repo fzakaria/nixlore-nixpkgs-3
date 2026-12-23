@@ -1,28 +1,24 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] faugus-launcher: 2.6.6 -> 2.7.0; lazypeon: init at 0.1.1
-Date: Wed, 23 Dec 2026 01:32:37 +0000
-Message-ID: <606219.c7975051316@nixpkgs.nixlore.dev>
-In-Reply-To: <606219@nixpkgs.nixlore.dev>
-References: <606219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] age-plugin-tpm: 1.0.1 -> 1.1.0
+Date: Wed, 23 Dec 2026 01:32:47 +0000
+Message-ID: <606235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606219#issuecomment-7975051316
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606235
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #606233.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 606219`
-Commit: `cc227999674eba146601a0523da4e8ed7d684284`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- lazypeon
-- faugus-launcher
+GitHub: https://github.com/NixOS/nixpkgs/pull/606235
+base-commit: 9b546d57aa6429e1e3135a9eefdda905ae5b55c0
