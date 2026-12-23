@@ -1,44 +1,80 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Net::SSLeay::Handle versions before 2.00 for Perl allow CRLF injection into the proxy CONNECT request via the host name in make_socket
-Date: Wed, 23 Dec 2026 14:43:56 +0000
-Message-ID: <606451@nixpkgs.nixlore.dev>
+Subject: Vyper through 0.5.0b2 Gas Griefing via Bounded ABI Decode Offset Check Order
+Date: Wed, 23 Dec 2026 14:44:01 +0000
+Message-ID: <606452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606452
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4103)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4104)
 
-## [CVE-2026-92292](https://tracker.security.nixos.org/suggestions/by-id/97639) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-92292))
+## [CVE-2026-156154](https://tracker.security.nixos.org/suggestions/by-id/97698) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156154))
 
-**Net::SSLeay::Handle versions before 2.00 for Perl allow CRLF injection into the proxy CONNECT request via the host name in make_socket**
-Net::SSLeay::Handle versions before 2.00 for Perl allow CRLF injection into the proxy CONNECT request via the host name in make_socket.
+**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-When a proxy is configured with $Net::SSLeay::proxyhost, make_socket interpolates the host name into the CONNECT request line without rejecting carriage return or line feed characters.
-
-An attacker who controls the host name can make the proxy connect to arbitrary hosts and ports and send arbitrary data to them.
+**Vyper through 0.5.0b2 Gas Griefing via Bounded ABI Decode Offset Check Order**
+Vyper through 0.5.0b2 contains a gas griefing vulnerability that allows malicious callees to bypass explicit gas caps because bounded ABI decoding loads dynamic offsets before bounds checks. Attackers can return a small payload with a huge offset word to trigger caller memory expansion, burning remaining gas and aborting outer transactions with OutOfGas.
 
 ### References
 
-- http://www.openwall.com/lists/oss-security/2026/12/19/2
-- https://metacpan.org/release/CHRISN/Net-SSLeay-2.00/changes (`release-notes`)
-- https://metacpan.org/release/CHRISN/Net-SSLeay-1.96/source/lib/Net/SSLeay/Handle.pm#L217-240
-- https://github.com/radiator-software/p5-net-ssleay/commit/5d8ff3ea379816e86f2cd8995cf6401473aed50f.patch (`patch`)
-- https://github.com/radiator-software/p5-net-ssleay/commit/5f0493a3cbb0f37af5a9a47403b18d061661d7c4.patch (`patch`)
+- [GitHub Security Advisory (GHSA-mjxq-g4r3-cvjf)](https://github.com/vyperlang/vyper/security/advisories/GHSA-mjxq-g4r3-cvjf) (`vendor-advisory`)
+- [VulnCheck Advisory: Vyper through 0.5.0b2 Gas Griefing via Bounded ABI Decode Offset Check Order](https://www.vulncheck.com/advisories/vyper-through-0.5-0b2-gas-griefing-via-bounded-abi-decode-offset-check-order) (`third-party-advisory`)
 
 ## Affected packages
 
-- `perlPackages.NetSSLeay` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.NetSSLeay+in%3Atitle))
-  - 1.92@master
-  - 1.92@release-26.05
-  - 1.92@release-26.11
-- `perl5Packages.NetSSLeay` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.NetSSLeay+in%3Atitle))
-  - 1.92@master
-  - 1.92@release-26.05
-  - 1.92@release-26.11
+- `vyper` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+vyper+in%3Atitle))
+  - 0.4.3@master
+  - 0.4.3@release-26.05
+  - 0.4.3@release-26.11
+- `python313Packages.vyper` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.vyper+in%3Atitle))
+  - 0.4.3@master
+  - 0.4.3@release-26.05
+  - 0.4.3@release-26.11
+- `python314Packages.vyper` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.vyper+in%3Atitle))
+  - 0.4.3@master
+  - 0.4.3@release-26.05
+  - 0.4.3@release-26.11
+
+## Affected package maintainers
+
+@siraben
 
 # Next steps
 
@@ -46,4 +82,4 @@ An attacker who controls the host name can make the proxy connect to arbitrary h
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/606451
+GitHub: https://github.com/NixOS/nixpkgs/issues/606452
