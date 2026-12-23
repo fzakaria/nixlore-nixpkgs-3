@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge remote-tracking branch 'origin/master' into staging-next
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.7f96cf6e4187@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] gpaste: 45.5 -> 51.3
+Date: Wed, 23 Dec 2026 18:36:41 +0000
+Message-ID: <606573.c8004289044@nixpkgs.nixlore.dev>
+In-Reply-To: <606573@nixpkgs.nixlore.dev>
+References: <606573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/7f96cf6e4187ea314ac08cb239dfa698c5347cc6
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606573#issuecomment-8004289044
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7f96cf6e4187ea314ac08cb239dfa698c5347cc6 is a merge and has no patch of its own.]
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/gpaste-version-45-5-no-longer-supported-stable-26-11/81938/2
