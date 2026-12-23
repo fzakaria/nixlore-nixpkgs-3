@@ -1,38 +1,38 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PDM 2.10.0 before 2.30.0 External Directory Deletion via Committed .venv Symlink
-Date: Wed, 23 Dec 2026 14:48:59 +0000
-Message-ID: <606493@nixpkgs.nixlore.dev>
+Subject: Hamlib before 4.7.0 Stack-based Buffer Overflow via rotctld rotctl_parse
+Date: Wed, 23 Dec 2026 14:49:10 +0000
+Message-ID: <606494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606494
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4142)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4143)
 
-## [CVE-2026-158255](https://tracker.security.nixos.org/suggestions/by-id/99632) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158255))
+## [CVE-2026-157252](https://tracker.security.nixos.org/suggestions/by-id/99639) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157252))
 
-**6.9 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N
+**9.3 CRITICAL** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
 - Vulnerable System Impact Integrity (VI): High (H)
 - Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
 - Modified Vulnerable System Impact Integrity (MVI): High (H)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
@@ -49,28 +49,27 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**PDM 2.10.0 before 2.30.0 External Directory Deletion via Committed .venv Symlink**
-PDM 2.10.0 before 2.30.0 contains an improper link resolution vulnerability in Backend._ensure_clean() that deletes contents of a .venv directory without checking whether it is a symlink. Attackers can publish a repository with a committed .venv symlink pointing outside the project, such as ~/.ssh, causing deletion of that directory's contents when users run pdm install, pdm info, or pdm list.
+**Hamlib before 4.7.0 Stack-based Buffer Overflow via rotctld rotctl_parse**
+Hamlib before 4.7.0 contains a stack-based buffer overflow vulnerability in rotctl_parse() that allows remote unauthenticated attackers to overwrite the rotctld stack via unbounded scanf reads. Attackers can send an overlong whitespace-free command argument to the rotctld TCP port, overflowing 128-byte buffers to crash the daemon or potentially execute code.
 
 ### References
 
-- [pdm 2.30.0 Release Notes](https://github.com/pdm-project/pdm/releases/tag/2.30.0) (`release-notes`)
-- [GitHub Security Advisory (GHSA-m5f8-qvqh-fw7v)](https://github.com/pdm-project/pdm/security/advisories/GHSA-m5f8-qvqh-fw7v) (`vendor-advisory`)
-- [GitHub Security Advisory (GHSA-wr8c-64m7-3cxh)](https://github.com/pdm-project/pdm/security/advisories/GHSA-wr8c-64m7-3cxh) (`vendor-advisory`)
-- https://github.com/pdm-project/pdm/commit/9a0b4571c9de3ba25159bd5456f163b5f24396b8 (`patch`)
-- https://github.com/pdm-project/pdm/blob/2.29.8/src/pdm/cli/commands/venv/backends.py#L84-L104 (`technical-description`)
-- [VulnCheck Advisory: PDM 2.10.0 before 2.30.0 External Directory Deletion via Committed .venv Symlink](https://www.vulncheck.com/advisories/pdm-2.10.0-before-2.30.0-external-directory-deletion-via-committed-venv-symlink) (`third-party-advisory`)
+- https://github.com/Hamlib/Hamlib/pull/1984 (`patch`, `issue-tracking`)
+- [Hamlib 4.7.0 Release Notes](https://github.com/Hamlib/Hamlib/releases/tag/4.7.0) (`release-notes`)
+- https://github.com/Hamlib/Hamlib/blob/4.6.5/tests/rotctl_parse.c#L782-L786 (`technical-description`)
+- https://github.com/Hamlib/Hamlib/commit/330b7912167497a92e5db0ca89080be30a5be7e3 (`patch`)
+- [VulnCheck Advisory: Hamlib before 4.7.0 Stack-based Buffer Overflow via rotctld rotctl_parse](https://www.vulncheck.com/advisories/hamlib-before-4.7.0-stack-based-buffer-overflow-via-rotctld-rotctl-parse) (`third-party-advisory`)
 
 ## Affected packages
 
-- `pdm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pdm+in%3Atitle))
-  - 2.29.8@master
-  - 2.27.0@release-26.05
-  - 2.27.0@release-26.11
-
-## Affected package maintainers
-
-@cpcloud, @MisileLab, @natsukium
+- `hamlib` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+hamlib+in%3Atitle))
+  - 3.3@master
+  - 3.3@release-26.05
+  - 3.3@release-26.11
+- `hamlib_3` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+hamlib_3+in%3Atitle))
+  - 3.3@master
+  - 3.3@release-26.05
+  - 3.3@release-26.11
 
 # Next steps
 
@@ -78,4 +77,4 @@ PDM 2.10.0 before 2.30.0 contains an improper link resolution vulnerability in B
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/606493
+GitHub: https://github.com/NixOS/nixpkgs/issues/606494
