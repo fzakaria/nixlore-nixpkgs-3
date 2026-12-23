@@ -1,17 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blood: init at 0.0.19
-Date: Wed, 23 Dec 2026 11:23:19 +0000
-Message-ID: <606197.c7990653649@nixpkgs.nixlore.dev>
-In-Reply-To: <606197@nixpkgs.nixlore.dev>
-References: <606197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fastrpc: init at 1.0.10
+Date: Wed, 23 Dec 2026 11:24:29 +0000
+Message-ID: <595228.c7990687186@nixpkgs.nixlore.dev>
+In-Reply-To: <595228@nixpkgs.nixlore.dev>
+References: <595228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606197#issuecomment-7990653649
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595228#issuecomment-7990687186
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Blood is early pre-alpha and will change a lot, with no backward compatibility before 1.0. The ownership checker has [known gaps](https://github.com/anomalyco/blood/blob/dev/.github/SECURITY.md#what-blood-does-and-doesnt-protect). The cryptography and TLS are unaudited. Do not use them in production.
-
-I think this was merged prematurely. Is there any package that depends on this? Otherwise I'd propose reverting the init before this hits any stable channels next year.
+@birkskyum hello, I'm back, will test your PR today
