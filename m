@@ -1,31 +1,17 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] samba: 4.25.1 -> 4.25.4
-Date: Tue, 22 Dec 2026 05:30:37 +0000
-Message-ID: <605862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radiance: init at 2.13.0
+Date: Wed, 23 Dec 2026 08:29:51 +0000
+Message-ID: <606316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605862
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606316
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222053037.gL_6GCa4ASIbqmBnBCBL_6U7_wO7NIn9LUV3GlNlj7o@z>
+Message-ID: <20261223082951.ymvfHTDEle2Vn8jClLqyDisWPHsczWH6rg1-wqJ2uvA@z>
 
-This addressing 23 CVEs, including three CVSS 9.8 vulnerabilities:
-   - CVE-2026-120972: SMB session reauthentication user impersonation from anonymous sessions
-   - CVE-2026-125632: Unauthenticated `svcctl` RPC heap disclosure
-   - CVE-2026-135113: Pre-auth heap overflow in AD DC LDAP server
-
-Changelogs:
-- https://www.samba.org/samba/history/samba-4.25.2.html
-- https://www.samba.org/samba/history/samba-4.25.3.html
-- https://www.samba.org/samba/history/samba-4.25.4.html
-
-Fixes CVE-2026-120377, CVE-2026-110538, CVE-2026-120378, CVE-2026-120972, CVE-2026-125627, CVE-2026-125628, CVE-2026-125635, CVE-2026-126983, CVE-2026-120375, CVE-2026-125632, CVE-2026-125636, CVE-2026-135112, CVE-2026-135113, CVE-2026-135115, CVE-2026-142144, CVE-2026-142145, CVE-2026-142146, CVE-2026-142147, CVE-2026-142149, CVE-2026-151236, CVE-2026-154252, CVE-2026-154253, CVE-2026-154254
-
-- Includes #593431 (required by Samba >= 4.25.2). closes https://github.com/NixOS/nixpkgs/pull/593431
-- 4.25.3 removes SMB 3.1.1 `AES-128-GMAC` signing (CVE-2026-126983).
-- 26.11 backport needs #605902.
+Initialize [radiance](https://codeberg.org/StillDeadcode/radiance) at v2.13.0. No `pdfium` yet, since the radiance build tries to source a header file from the same path the library is in.
 
 ## Things done
 
@@ -38,8 +24,8 @@ Fixes CVE-2026-120377, CVE-2026-110538, CVE-2026-120378, CVE-2026-120972, CVE-20
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -47,6 +33,20 @@ Fixes CVE-2026-120377, CVE-2026-110538, CVE-2026-120378, CVE-2026-120972, CVE-20
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605862
-base-commit: 273c9465faa2bade76d4fc75cd900dd5a93a6938
+GitHub: https://github.com/NixOS/nixpkgs/pull/606316
+base-commit: d0df0a64241c8f0cc974ea48ba425b18593839aa
