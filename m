@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "yunhao94" <yunhao94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] krb5: 1.22.3 -> 1.22.5
-Date: Wed, 23 Dec 2026 07:41:51 +0000
-Message-ID: <604407.merged.1798011711@nixpkgs.nixlore.dev>
-In-Reply-To: <604407@nixpkgs.nixlore.dev>
-References: <604407@nixpkgs.nixlore.dev>
+Subject: Re: lilypond{,-unstable}: fails to find essential fonts
+Date: Wed, 23 Dec 2026 07:44:04 +0000
+Message-ID: <475517.c7984267984@nixpkgs.nixlore.dev>
+In-Reply-To: <475517@nixpkgs.nixlore.dev>
+References: <475517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604407
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475517#issuecomment-7984267984
+X-GitHub-Login: yunhao94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.11 as 20e0c91c870d0c9cead6996feedd137859bb0f18.
+I still feel it might be better to apply your fix to the lilypond package itself, which also avoids unnecessary rebuilds. You wouldn't need to modify the wrapper anymore to adjust the font list; instead, you can add fonts directly to `fonts.packages` in nix-darwin or `home.packages` in home-manager, just like on Linux. This also keeps things consistent across Linux and macOS.
