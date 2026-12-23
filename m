@@ -1,34 +1,15 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/lact: add keenanweaver to maintainers
-Date: Wed, 23 Dec 2026 20:11:24 +0000
-Message-ID: <606606.patch.727d03f83256@nixpkgs.nixlore.dev>
-In-Reply-To: <606606@nixpkgs.nixlore.dev>
-References: <606606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adhammer: 1.6.1 -> 1.7.1
+Date: Wed, 23 Dec 2026 20:12:08 +0000
+Message-ID: <606337.merged.1798056728@nixpkgs.nixlore.dev>
+In-Reply-To: <606337@nixpkgs.nixlore.dev>
+References: <606337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606606/commits/727d03f83256738198d8593ac978fec1bd6a06f6
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606337
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/lact.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/hardware/lact.nix b/nixos/modules/services/hardware/lact.nix
-index 6c998ffe2790..4af513868b3b 100644
---- a/nixos/modules/services/hardware/lact.nix
-+++ b/nixos/modules/services/hardware/lact.nix
-@@ -21,7 +21,10 @@ let
-   '';
- in
- {
--  meta.maintainers = [ lib.maintainers.johnrtitor ];
-+  meta.maintainers = with lib.maintainers; [
-+    johnrtitor
-+    keenanweaver
-+  ];
- 
-   options.services.lact = {
-     enable = lib.mkEnableOption null // {
+Merged into master as 8b51408ff6cd5d69a554b950f52ae0b2408f2ce0.
