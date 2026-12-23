@@ -1,46 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsodium: 1.0.22-unstable-2026-12-12 -> 1.0.23-unstable-2026-12-22
-Date: Wed, 23 Dec 2026 19:22:33 +0000
-Message-ID: <606508.c8005739077@nixpkgs.nixlore.dev>
-In-Reply-To: <606508@nixpkgs.nixlore.dev>
-References: <606508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openobserve{,-ee}: 1.2.0 -> 1.3.0
+Date: Wed, 23 Dec 2026 19:22:47 +0000
+Message-ID: <606356.c8005746244@nixpkgs.nixlore.dev>
+In-Reply-To: <606356@nixpkgs.nixlore.dev>
+References: <606356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606508#issuecomment-8005739077
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606356#issuecomment-8005746244
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · a33491696bfdcf00d62a2dbff7fbfe5effb0166c → 3e517f4b924143f42e2d910403784c8b5fc9abd1
-```sh
-npb -p libsodium -p python3Packages.pynacl -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base a33491696bfdcf00d62a2dbff7fbfe5effb0166c --head 3e517f4b924143f42e2d910403784c8b5fc9abd1
+Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.11
+git worktree add -d .worktree/backport-606356-to-release-26.11 origin/release-26.11
+cd .worktree/backport-606356-to-release-26.11
+git switch --create backport-606356-to-release-26.11
+git cherry-pick -x ded1b037bb2ca8865230280a58a17bdee40df3d0
 ```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
-
-### `x86_64-linux`
-
-✅ → ✅ · 3 packages
-- `libsodium.tests.pkg-config`
-- `libsodium`
-- `python3Packages.pynacl`
-
-### `aarch64-linux`
-
-✅ → ✅ · 3 packages
-- `libsodium.tests.pkg-config`
-- `libsodium`
-- `python3Packages.pynacl`
-
-### `aarch64-darwin`
-
-✅ → ✅ · 3 packages
-- `libsodium.tests.pkg-config`
-- `libsodium`
-- `python3Packages.pynacl`
