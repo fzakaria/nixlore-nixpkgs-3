@@ -1,64 +1,80 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bluez: bluez: heap-based out-of-bounds write in avrcp browsing response generation
-Date: Wed, 23 Dec 2026 14:49:53 +0000
-Message-ID: <606504@nixpkgs.nixlore.dev>
+Subject: AFFiNE through 0.27.4 Authorization Bypass via Prefixed Document ID
+Date: Wed, 23 Dec 2026 14:49:58 +0000
+Message-ID: <606505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606505
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4153)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4154)
 
-## [CVE-2026-156494](https://tracker.security.nixos.org/suggestions/by-id/99862) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156494))
+## [CVE-2026-158224](https://tracker.security.nixos.org/suggestions/by-id/99908) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158224))
 
-**8.1 HIGH** | CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Adjacent (A)
+**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): High (H)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Adjacent (A)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Bluez: bluez: heap-based out-of-bounds write in avrcp browsing response generation**
-A flaw was found in bluez. An attacker within Bluetooth range can trigger a heap-based buffer overflow during Audio/Video Remote Control Profile (AVRCP) browsing response processing due to missing buffer size validation. Successful exploitation can crash the Bluetooth service, leading to a denial of service, or potentially allow arbitrary code execution.
+**AFFiNE through 0.27.4 Authorization Bypass via Prefixed Document ID**
+AFFiNE through 0.27.4 contains an authorization bypass vulnerability in the REST document and history endpoints that allows workspace members to read restricted documents by supplying prefixed document IDs. Attackers can request a guid prefixed with page: or space: so the Doc.Read check falls back to workspace defaults, exposing restricted document content and edit history.
 
 ### References
 
-- [RHBZ#2604055](https://bugzilla.redhat.com/show_bug.cgi?id=2604055) (`x_refsource_REDHAT`, `issue-tracking`)
-- https://access.redhat.com/security/cve/CVE-2026-156494 (`vdb-entry`, `x_refsource_REDHAT`)
+- https://github.com/toeverything/AFFiNE/pull/15571 (`patch`, `issue-tracking`)
+- [AFFiNE v0.27.5-beta.2 Release Notes](https://github.com/toeverything/AFFiNE/releases/tag/v0.27.5-beta.2) (`release-notes`)
+- https://github.com/toeverything/AFFiNE/commit/8c5937111b931ea5ea6eddb96968de9b549c50d0 (`patch`)
+- [VulnCheck Advisory: AFFiNE through 0.27.4 Authorization Bypass via Prefixed Document ID](https://www.vulncheck.com/advisories/affine-through-0.27.4-authorization-bypass-via-prefixed-document-id) (`third-party-advisory`)
+- https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/backend/server/src/core/workspaces/controller.ts#L184-L197 (`technical-description`)
+- https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/backend/server/src/core/workspaces/controller.ts#L345-L356 (`technical-description`)
 
 ## Affected packages
 
-- `bluez` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+bluez+in%3Atitle))
-  - 5.87@master
-  - 5.86@release-26.05
-  - 5.87@release-26.11
-- `bluez5` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+bluez5+in%3Atitle))
-  - 5.87@master
-  - 5.86@release-26.05
-  - 5.87@release-26.11
-- `bluez-experimental` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+bluez-experimental+in%3Atitle))
-  - 5.87@master
-  - 5.86@release-26.05
-  - 5.87@release-26.11
-- `bluez5-experimental` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+bluez5-experimental+in%3Atitle))
-  - 5.87@master
-  - 5.86@release-26.05
-  - 5.87@release-26.11
+- `affine` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+affine+in%3Atitle))
+  - 0.26.7@master
+  - 0.26.6@release-26.05
+  - 0.26.7@release-26.11
+- `affine-bin` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+affine-bin+in%3Atitle))
+  - 0.18.1@master
+  - 0.18.1@release-26.05
+  - 0.18.1@release-26.11
+
+## Affected package maintainers
+
+@ri-char, @xiaoxiangmoe
 
 # Next steps
 
@@ -66,4 +82,4 @@ A flaw was found in bluez. An attacker within Bluetooth range can trigger a heap
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/606504
+GitHub: https://github.com/NixOS/nixpkgs/issues/606505
