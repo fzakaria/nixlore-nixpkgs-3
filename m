@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.11] clion,rider: 2026.2.* -> 2026.3.2
-Date: Wed, 23 Dec 2026 17:20:40 +0000
-Message-ID: <606545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-metal: 0.83.0 -> 0.84.0
+Date: Wed, 23 Dec 2026 17:20:41 +0000
+Message-ID: <604398.c8001922218@nixpkgs.nixlore.dev>
+In-Reply-To: <604398@nixpkgs.nixlore.dev>
+References: <604398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606545
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604398#issuecomment-8001922218
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #605129.
+## `nixpkgs-review` result
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+Command: `nixpkgs-review pr 604398`
+Commit: `51289087957f4f3b619fdb2c7e3285ae61aa72f2`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606545
-base-commit: cd781a68150b8792746892da85e875f30fb4342b
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- tt-metal
+- python314Packages.ttnn
+- python313Packages.ttnn
