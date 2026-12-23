@@ -1,42 +1,40 @@
 From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/47] immich-go: enable structuredAttrs
-Date: Wed, 23 Dec 2026 17:30:36 +0000
-Message-ID: <606552.patch.019c91375c01@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/47] kdigger: enable structuredAttrs
+Date: Wed, 23 Dec 2026 17:30:37 +0000
+Message-ID: <606552.patch.26fb5a2b827d@nixpkgs.nixlore.dev>
 In-Reply-To: <606552@nixpkgs.nixlore.dev>
 References: <606552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/019c91375c01d6d073d1255676e4f38c0eb8eb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/26fb5a2b827d83c9e8b84f96acb13b0c37bf8829
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/im/immich-go/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/kd/kdigger/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/im/immich-go/package.nix b/pkgs/by-name/im/immich-go/package.nix
-index 9dc8babd6be0..61f0af59130b 100644
---- a/pkgs/by-name/im/immich-go/package.nix
-+++ b/pkgs/by-name/im/immich-go/package.nix
-@@ -44,8 +44,8 @@ buildGoModule (finalAttrs: {
+diff --git a/pkgs/by-name/kd/kdigger/package.nix b/pkgs/by-name/kd/kdigger/package.nix
+index 3d4473fde6db..1aebcc1a703e 100644
+--- a/pkgs/by-name/kd/kdigger/package.nix
++++ b/pkgs/by-name/kd/kdigger/package.nix
+@@ -39,7 +39,7 @@ buildGoModule (finalAttrs: {
    ];
  
    preBuild = ''
--    ldflags+=" -X github.com/simulot/immich-go/Commit=$(cat COMMIT)"
--    ldflags+=" -X github.com/simulot/immich-go/Date=$(cat SOURCE_DATE)"
-+    ldflags+=("-X github.com/simulot/immich-go/Commit=$(cat COMMIT)")
-+    ldflags+=("-X github.com/simulot/immich-go/Date=$(cat SOURCE_DATE)")
+-    ldflags+=" -X github.com/quarkslab/kdigger/commands.GITCOMMIT=$(cat COMMIT)"
++    ldflags+=("-X github.com/quarkslab/kdigger/commands.GITCOMMIT=$(cat COMMIT)")
    '';
  
-   __darwinAllowLocalNetworking = true;
-@@ -63,6 +63,8 @@ buildGoModule (finalAttrs: {
-     };
-   };
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+@@ -58,6 +58,8 @@ buildGoModule (finalAttrs: {
+     runHook postInstallCheck
+   '';
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "Immich client tool for bulk-uploads";
-     longDescription = ''
+     homepage = "https://github.com/quarkslab/kdigger";
+     changelog = "https://github.com/quarkslab/kdigger/releases/tag/v${finalAttrs.version}";
