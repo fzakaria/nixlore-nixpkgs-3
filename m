@@ -1,28 +1,29 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs_27: nodejs-27.0.0-alpha.0.4.0 -> nodejs-27.0.0-alpha.0.5.0
-Date: Wed, 23 Dec 2026 15:36:50 +0000
-Message-ID: <606520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.11] dawarich: add patch for CVE-2026-158232
+Date: Wed, 23 Dec 2026 16:05:24 +0000
+Message-ID: <606533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606520
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606533
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223153650.wWiMYQ3vjGj5XWmpXuaE_4jBXvNHaWdPqThxk6E98yo@z>
+
+#606489
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -46,5 +47,5 @@ Message-ID: <20261223153650.wWiMYQ3vjGj5XWmpXuaE_4jBXvNHaWdPqThxk6E98yo@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606520
-base-commit: eaa33ae88540b6a650d1092e5031c5b011af0222
+GitHub: https://github.com/NixOS/nixpkgs/pull/606533
+base-commit: d65772d553e99bdde80dfeae3af38c0f6c9c7301
