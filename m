@@ -1,35 +1,33 @@
-From: "beeb" <beeb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] foundry: 1.8.6 -> 1.10.0
-Date: Wed, 23 Dec 2026 21:45:02 +0000
-Message-ID: <590855.rc5038985229@nixpkgs.nixlore.dev>
-In-Reply-To: <590855.patch.e15e865820e9@nixpkgs.nixlore.dev>
-References: <590855@nixpkgs.nixlore.dev> <590855.patch.e15e865820e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastspec: 0.2.13 -> 0.2.17
+Date: Wed, 23 Dec 2026 21:47:19 +0000
+Message-ID: <606628.c8010085492@nixpkgs.nixlore.dev>
+In-Reply-To: <606628@nixpkgs.nixlore.dev>
+References: <606628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590855#discussion_r5038985229
-X-GitHub-Login: beeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606628#issuecomment-8010085492
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/foundry/package.nix b/pkgs/by-name/fo/foundry/package.nix
-> @@ -17,18 +17,43 @@
-> [...]
-> +        exit 1
-> +      fi
-> +
-> +      for crate in "$cargoDepsCopy"/source-git-*/tempo-chainspec-*; do
-> +        cp ${tempoIdentity "mainnet" "sha256-XZakmOuroaTfsx9N4yDDMjqktcqyCd7F9wW3HtxyWkU="} "$crate/mainnet-network-identity.json"
-> +        cp ${tempoIdentity "testnet" "sha256-wIVvzfPgpguSaTZjnLnFfGGaLrJQdlE+aNVn35x2KpU="} "$crate/testnet-network-identity.json"
-> +      done
-> +    '';
+## `nixpkgs-review` result
 
-There's an easier way. The files are already downloaded by the `vendorStaging` checkout, we can simply copy them from there.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-  # tempo-chainspec's build script searches its parent folders for these files, but vendoring drops them
-  postPatch = ''
-        cp ${finalAttrs.cargoDeps.vendorStaging}/git/*/{mainnet,testnet}-network-identity.json
-    "$cargoDepsCopy"/
-  '';
-```
+Command: `nixpkgs-review pr 606628`
+Commit: `108acfde5e2cf8b4003777ae07225cd48fc845d7`
+
+---
+### `x86_64-linux`
+
+  ✅ 7 packages built:
+
+- ghdorker
+- python314Packages.ghapi
+- python314Packages.fastspec
+- python314Packages.nbdev
+- python313Packages.fastspec
+- python313Packages.ghapi
+- python313Packages.nbdev
