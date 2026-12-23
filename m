@@ -1,30 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] free42: 3.5.5 -> 3.5.6
-Date: Wed, 23 Dec 2026 10:15:54 +0000
-Message-ID: <606323.c7988664838@nixpkgs.nixlore.dev>
-In-Reply-To: <606323@nixpkgs.nixlore.dev>
-References: <606323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: 2.90.1 -> 2.90.2
+Date: Wed, 23 Dec 2026 10:16:08 +0000
+Message-ID: <600553.r6477257498@nixpkgs.nixlore.dev>
+In-Reply-To: <600553@nixpkgs.nixlore.dev>
+References: <600553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606323#issuecomment-7988664838
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600553#pullrequestreview-6477257498
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@elfenermarcell wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: elfenermarcell is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: elfenermarcell is a maintainer of all touched packages on the release-26.11 branch.
+- Checked the NEWS file, just bug fixes, none looks problematic
+- Got glib to build locally (x86_64-linux) with most packages in my system closure
+- confirmed the patch we had is now included in the new release
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
+2.90.3 is now released, we may want to consider just updating to that straight away. The NEWS look unproblematic for us. They mention two CVE fixed, CVE-2026-86469, CVE-2026-140063, which we don't have on our tracker.
+
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
