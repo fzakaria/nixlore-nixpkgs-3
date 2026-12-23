@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/11]_docs:_normalise_=E2=80=94_remove_superfluous_?= =?utf-8?q?`shellsession`?=
-Date: Wed, 23 Dec 2026 14:12:24 +0000
-Message-ID: <606423.r6480823408@nixpkgs.nixlore.dev>
-In-Reply-To: <606423@nixpkgs.nixlore.dev>
-References: <606423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-mahjongg: 51.1 -> 51.2
+Date: Wed, 23 Dec 2026 14:12:30 +0000
+Message-ID: <603885.r6480824926@nixpkgs.nixlore.dev>
+In-Reply-To: <603885@nixpkgs.nixlore.dev>
+References: <603885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606423#pullrequestreview-6480823408
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603885#pullrequestreview-6480824926
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
