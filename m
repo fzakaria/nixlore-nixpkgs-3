@@ -1,15 +1,19 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crc32c: enable strictDeps, enable structuredAttrs, modernize
-Date: Wed, 23 Dec 2026 10:55:30 +0000
-Message-ID: <603318.c7989840502@nixpkgs.nixlore.dev>
-In-Reply-To: <603318@nixpkgs.nixlore.dev>
-References: <603318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] node-core-utils: 7.9.0 -> 7.9.2
+Date: Wed, 23 Dec 2026 10:55:31 +0000
+Message-ID: <606349.r6477858651@nixpkgs.nixlore.dev>
+In-Reply-To: <606349@nixpkgs.nixlore.dev>
+References: <606349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603318#issuecomment-7989840502
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606349#pullrequestreview-6477858651
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FliegendeWurst Thanks for all the recent merges, it helps a lot! I expect that my migration PRs for individual packages will slow down soon, I've almost cleared the path to some (arbitrary) important packages with many dependencies, e.g. `ffmpeg` and `imagemagick` so that will help with Hydra caching.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
