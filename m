@@ -1,62 +1,118 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] music-assistant: 2.10.6 -> 2.11.1
-Date: Wed, 23 Dec 2026 16:08:11 +0000
-Message-ID: <606534@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] python3Packages.radios_0: init at 0.3.2
+Date: Wed, 23 Dec 2026 16:08:17 +0000
+Message-ID: <606534.patch.f78a3a7f437f@nixpkgs.nixlore.dev>
+In-Reply-To: <606534@nixpkgs.nixlore.dev>
+References: <606534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534/commits/f78a3a7f437f9b4147a63fc77a32413b39c8872d
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223160811.LUGJKcBEC95MWn_Zk0pKH4FIVxFvpTkegNNVdzwhpf8@z>
+Message-ID: <20261223160817.xg6epTPL8ni6FDKaLivekZlyPMNPIJvZ4tjXnLuaxCI@z>
 
-This was a real slog, some of this stuff could be broken out into separate PRs but since it was all relevant directly to music-assistant I kept it here. Happy to break out/change whatever LMK.
-
-- airplay-cli: 0.5.19 -> 0.5.29
-- python3Packages.pyamplipi: init at 0.4.12
-- python3Packages.aioaudiobookshelf: 0.1.25 -> 0.2.2
-- python3Packages.alexapy: 1.35.0 -> 1.40.1
-- python3Packages.pywiim: 3.0.2 -> 3.0.17
-- python3Packages.radios_0: init at 0.3.2
-- python3Packages.aiolibdatachannel: init at 2026-12-20
-- music-assistant: update providers
-- music-assistant: 2.10.16 -> 2.11.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+music-assistant required package/version
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606534
-base-commit: 19e944d9fc377a1ca9bbfd5942e5d27a73dd677c
+ pkgs/development/python-modules/radios/0.nix | 77 ++++++++++++++++++++
+ pkgs/top-level/python-packages.nix           |  2 +
+ 2 files changed, 79 insertions(+)
+ create mode 100644 pkgs/development/python-modules/radios/0.nix
+
+diff --git a/pkgs/development/python-modules/radios/0.nix b/pkgs/development/python-modules/radios/0.nix
+new file mode 100644
+index 000000000000..a32a4c2f202b
+--- /dev/null
++++ b/pkgs/development/python-modules/radios/0.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++  aiodns,
++  aiohttp,
++  awesomeversion,
++  backoff,
++  cachetools,
++  mashumaro,
++  orjson,
++  pycountry,
++  yarl,
++  aioresponses,
++  aresponses,
++  pytest-asyncio,
++  pytest-cov-stub,
++  pytestCheckHook,
++  syrupy,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "radios";
++  version = "0.3.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "frenck";
++    repo = "python-radios";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-GXiLwwjZ/pN3HquzLLWq/2EfhmrJyCXq0sovIGRB3uQ=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
++  '';
++
++  pythonRelaxDeps = [ "pycountry" ];
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    aiodns
++    aiohttp
++    awesomeversion
++    backoff
++    cachetools
++    mashumaro
++    orjson
++    pycountry
++    yarl
++  ];
++
++  nativeCheckInputs = [
++    aioresponses
++    pycountry
++    pytest-asyncio
++    pytest-cov-stub
++    pytestCheckHook
++    syrupy
++    aresponses
++  ];
++
++  pythonImportsCheck = [ "radios" ];
++
++  __darwinAllowLocalNetworking = true;
++
++  meta = {
++    changelog = "https://github.com/frenck/python-radios/releases/tag/v${finalAttrs.version}";
++    description = "Asynchronous Python client for the Radio Browser API";
++    homepage = "https://github.com/frenck/python-radios";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d8ac889c1189..3415f2132354 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18270,6 +18270,8 @@ self: super: with self; {
+ 
+   radios = callPackage ../development/python-modules/radios { };
+ 
++  radios_0 = callPackage ../development/python-modules/radios/0.nix { };
++
+   radiotherm = callPackage ../development/python-modules/radiotherm { };
+ 
+   radish-bdd = callPackage ../development/python-modules/radish-bdd { };
