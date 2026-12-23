@@ -1,40 +1,42 @@
 From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/47] seaweedfs: enable structuredAttrs
-Date: Wed, 23 Dec 2026 17:30:53 +0000
-Message-ID: <606552.patch.b9df66f2d7e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/47] spiffe-vault: enable structuredAttrs
+Date: Wed, 23 Dec 2026 17:30:54 +0000
+Message-ID: <606552.patch.4c2c0f680b2e@nixpkgs.nixlore.dev>
 In-Reply-To: <606552@nixpkgs.nixlore.dev>
 References: <606552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/b9df66f2d7e8aa974882095a801f3e57244ec2ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/4c2c0f680b2ee544e6f60a3f4f8c0251cb0083f6
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/se/seaweedfs/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/sp/spiffe-vault/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/se/seaweedfs/package.nix b/pkgs/by-name/se/seaweedfs/package.nix
-index d1937e294b00..a6fd75b1d257 100644
---- a/pkgs/by-name/se/seaweedfs/package.nix
-+++ b/pkgs/by-name/se/seaweedfs/package.nix
-@@ -55,7 +55,7 @@ buildGoModule (finalAttrs: {
-   };
+diff --git a/pkgs/by-name/sp/spiffe-vault/package.nix b/pkgs/by-name/sp/spiffe-vault/package.nix
+index 23f29f3d16b8..6034b342ed79 100644
+--- a/pkgs/by-name/sp/spiffe-vault/package.nix
++++ b/pkgs/by-name/sp/spiffe-vault/package.nix
+@@ -37,8 +37,8 @@ buildGoModule (finalAttrs: {
+   ];
  
    preBuild = ''
--    ldflags+=" -X \"github.com/seaweedfs/seaweedfs/weed/util/version.COMMIT=$(<COMMIT)\""
-+    ldflags+=("-X \"github.com/seaweedfs/seaweedfs/weed/util/version.COMMIT=$(<COMMIT)\"")
+-    ldflags+=" -X github.com/philips-labs/spiffe-vault/cmd/spiffe-vault/cli.gitCommit=$(cat COMMIT)"
+-    ldflags+=" -X \"github.com/philips-labs/spiffe-vault/cmd/spiffe-vault/cli.buildDate=$(cat SOURCE_DATE_EPOCH)\""
++    ldflags+=("-X github.com/philips-labs/spiffe-vault/cmd/spiffe-vault/cli.gitCommit=$(cat COMMIT)")
++    ldflags+=("-X \"github.com/philips-labs/spiffe-vault/cmd/spiffe-vault/cli.buildDate=$(cat SOURCE_DATE_EPOCH)\"")
    '';
  
-   # Tests frequently break (mostly because of sandboxing) and keeping track of
-@@ -84,6 +84,8 @@ buildGoModule (finalAttrs: {
-     ${lib.getExe nix-update} --version=skip --no-src seaweedfs-vector
-   '';
+   preCheck = ''
+@@ -51,6 +51,8 @@ buildGoModule (finalAttrs: {
+   versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
+   versionCheckProgramArg = "version";
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "Simple and highly scalable distributed file system";
-     longDescription = ''
+     description = "Integrates Spiffe and Vault to have secretless authentication";
+     homepage = "https://github.com/philips-labs/spiffe-vault";
