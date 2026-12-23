@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.11] pango: 1.58.2 -> 1.58.3
-Date: Wed, 23 Dec 2026 07:40:15 +0000
-Message-ID: <604660.merged.1798011615@nixpkgs.nixlore.dev>
-In-Reply-To: <604660@nixpkgs.nixlore.dev>
-References: <604660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] helium-bin: init at 0.23.4.1
+Date: Wed, 23 Dec 2026 07:40:36 +0000
+Message-ID: <605069.c7984175684@nixpkgs.nixlore.dev>
+In-Reply-To: <605069@nixpkgs.nixlore.dev>
+References: <605069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604660
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605069#issuecomment-7984175684
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.11 as a29db053728d4df2491cdb3b8039433e37dd551c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8265
