@@ -1,24 +1,29 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: fetch src tarball instead of git in update script
-Date: Wed, 23 Dec 2026 21:39:28 +0000
-Message-ID: <606630.rc5038931147@nixpkgs.nixlore.dev>
-In-Reply-To: <606630.patch.990ad45b9c59@nixpkgs.nixlore.dev>
-References: <606630@nixpkgs.nixlore.dev> <606630.patch.990ad45b9c59@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dwdwfsapi: 1.2.0 -> 1.2.1
+Date: Wed, 23 Dec 2026 21:40:01 +0000
+Message-ID: <603379.c8009858142@nixpkgs.nixlore.dev>
+In-Reply-To: <603379@nixpkgs.nixlore.dev>
+References: <603379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606630#discussion_r5038931147
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603379#issuecomment-8009858142
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/update-zen.py b/pkgs/os-specific/linux/kernel/update-zen.py
-> @@ -113,5 +102,8 @@ def read_file(relpath):
->              break
->      old_version, old_suffix = read_file('zen-kernels.nix')
->      if old_version != zen_version or old_suffix != zen_suffix:
-> -        zen_hash = nix_prefetch_git('https://github.com/zen-kernel/zen-kernel.git', zen_tag)
-> +        zen_hash = nix_prefetch_url(
-> +            f"https://github.com/zen-kernel/zen-kernel/archive/{zen_tag}.tar.gz",
+## `nixpkgs-review` result
 
-Might want to have this pick up GITHUB_TOKEN from env to avoid rate limits?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603379`
+Commit: `985d4da3d6b1215ce81361b45e7d7b3d88a9005a`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python313Packages.dwdwfsapi
+- python314Packages.dwdwfsapi
+- tests.home-assistant-components.dwd_weather_warnings
