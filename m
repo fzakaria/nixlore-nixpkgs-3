@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "syhner" <syhner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iamdata: 0.1.202612191 -> 0.1.202612231
-Date: Wed, 23 Dec 2026 08:32:12 +0000
-Message-ID: <606317.patch.9cb0346d9a30@nixpkgs.nixlore.dev>
-In-Reply-To: <606317@nixpkgs.nixlore.dev>
-References: <606317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blood: add aarch64-darwin support
+Date: Wed, 23 Dec 2026 08:32:16 +0000
+Message-ID: <606308.c7985615709@nixpkgs.nixlore.dev>
+In-Reply-To: <606308@nixpkgs.nixlore.dev>
+References: <606308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606317/commits/9cb0346d9a30f5380c19e8db849f672e837b4509
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606308#issuecomment-7985615709
+X-GitHub-Login: syhner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Updated runtime Clang and bintools wrappers to default to `apple-sdk_15` since blood targets macOS 15 by default but nixpkgs defaults to 14.4, as in #606273.
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 2987779fdc87..0dabe3809e43 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202612191";
-+  version = "0.1.202612231";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "act-security-labs";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ptngVmRz5T2pQpIMBEiZY3z02kNbPzR1WhSJZavF0qc=";
-+    hash = "sha256-ki8NDN8WcY8eePf46q/M7ubQ1P4OfmMWqKS3pSZjcV0=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+This pr also uses a fallback to preserve downstream SDK and deployment target overrides (tested), patches hardcoded macOS toolchain paths, follows upstream's strip/sign steps, and checks the packaged stdlib
+
+Also tested macOS 15 C FFI with `os_unfair_lock_lock_with_flags`, `MACOSX_DEPLOYMENT_TARGET=14.0` and custom `BLOOD_CC`
