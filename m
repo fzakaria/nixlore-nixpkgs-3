@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyhik: 0.5.0 -> 0.5.1
-Date: Wed, 23 Dec 2026 21:04:51 +0000
-Message-ID: <602223.r6486948116@nixpkgs.nixlore.dev>
-In-Reply-To: <602223@nixpkgs.nixlore.dev>
-References: <602223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysma: 1.1.10 -> 1.1.16
+Date: Wed, 23 Dec 2026 21:05:03 +0000
+Message-ID: <603514.merged.1798059903@nixpkgs.nixlore.dev>
+In-Reply-To: <603514@nixpkgs.nixlore.dev>
+References: <603514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602223#pullrequestreview-6486948116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603514
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 9607ad5516b194879f188b608ea20b166c45ef22.
