@@ -1,54 +1,45 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/quake3-server: add default baseq3
-Date: Tue, 11 Aug 2026 11:33:16 +0000
-Message-ID: <551446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust-parallel: 1.24.0 -> 1.25.1
+Date: Wed, 23 Dec 2026 11:52:37 +0000
+Message-ID: <606377.patch.61b8ed3e38e0@nixpkgs.nixlore.dev>
+In-Reply-To: <606377@nixpkgs.nixlore.dev>
+References: <606377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551446
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606377/commits/61b8ed3e38e0a51ebd4a52de6434d981936715a4
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260811113316.ghrg0QdRGSSMPxAMVI1gSyc7iEK6nsdgNOdsCGW-WkU@z>
-
-set demo baseq3 files as default for quake3-server so you can run it without needing the full game.
-
-also includes ioquake3 patch from https://github.com/ioquake/ioq3/pull/898 for the read-only HOME crash.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261223115237.YW-W6QpoNs7VhjwXMmCqusde3rSsp9ek_qq3j2lJUQU@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551446
-base-commit: 24db2bfb3eb27a5aab58545f9286b7cb676927a5
+ pkgs/by-name/ru/rust-parallel/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rust-parallel/package.nix b/pkgs/by-name/ru/rust-parallel/package.nix
+index 51d3fdd22986..058f2b84fb6d 100644
+--- a/pkgs/by-name/ru/rust-parallel/package.nix
++++ b/pkgs/by-name/ru/rust-parallel/package.nix
+@@ -9,7 +9,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rust-parallel";
+-  version = "1.24.0";
++  version = "1.25.1";
+ 
+   __structuredAttrs = true;
+ 
+@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "aaronriekenberg";
+     repo = "rust-parallel";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-W0NW4+4mcDn8Z6fHjcaxmSM8kFLzGfyCLXhXYd5LRdE=";
++    hash = "sha256-2NfE7AF4RCQnyTPimus1r911lo7Jsetk/v4l3oD+rrg=";
+   };
+ 
+-  cargoHash = "sha256-DRGIzRectmZibUobnxP3yNq1fhldjXGHBfFkGzi5mwU=";
++  cargoHash = "sha256-28mcNBdGRzc+waNnSL350Nxska/rcEJyI13mkc/0hYY=";
+ 
+   checkInputs = [ bashNonInteractive ];
+ 
