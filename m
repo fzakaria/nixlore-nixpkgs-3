@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fabric-installer: 1.1.2 -> 2.0.1
-Date: Wed, 23 Dec 2026 00:57:16 +0000
-Message-ID: <606228.patch.2e05637085f2@nixpkgs.nixlore.dev>
-In-Reply-To: <606228@nixpkgs.nixlore.dev>
-References: <606228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydrascale: init at 1.8.2; nixos/hydrascale: init
+Date: Wed, 23 Dec 2026 00:57:27 +0000
+Message-ID: <569707.rc5026138813@nixpkgs.nixlore.dev>
+In-Reply-To: <569707.patch.7c77ee0f4586@nixpkgs.nixlore.dev>
+References: <569707@nixpkgs.nixlore.dev> <569707.patch.7c77ee0f4586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606228/commits/2e05637085f200bba1335b3a0ee550202155fe5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569707#discussion_r5026138813
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fabric-installer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/hydrascale.nix b/nixos/modules/services/networking/hydrascale.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +    boot.kernel.sysctl."net.ipv4.ip_forward" = lib.mkDefault 1;
+> +
+> +    # host side of the per-tailnet veth pairs (vh<hash>)
+> +    networking.networkmanager.unmanaged = lib.mkIf config.networking.networkmanager.enable [
+> +      "interface-name:vh*"
+> +    ];
+> +
+> +    systemd.services.hydrascale = {
 
-diff --git a/pkgs/by-name/fa/fabric-installer/package.nix b/pkgs/by-name/fa/fabric-installer/package.nix
-index 227522662611..2f785f993bad 100644
---- a/pkgs/by-name/fa/fabric-installer/package.nix
-+++ b/pkgs/by-name/fa/fabric-installer/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fabric-installer";
--  version = "1.1.2";
-+  version = "2.0.1";
- 
-   src = fetchurl {
-     url = "https://maven.fabricmc.net/net/fabricmc/fabric-installer/${finalAttrs.version}/fabric-installer-${finalAttrs.version}.jar";
--    hash = "sha256-YeA1v3v3AVPhJ0QM403kfJA28KLQxl0VKUVL01zu/k8=";
-+    hash = "sha256-FW9dr0jTpQFXx5JZy1IhzLd1oZznzPsuvExChOJxX3E=";
-   };
- 
-   dontUnpack = true;
+Can we use
+```suggestion
+    systemd.packages = [ pkgs.hydrascale ];
+```
+instead and run `hydrascale install` in the package's `postInstall`?
