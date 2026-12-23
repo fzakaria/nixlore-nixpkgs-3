@@ -1,18 +1,18 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libLAS 1.7.0 through 1.8.1 Stack Buffer Overflow via ImagineCitationTranslation
-Date: Wed, 23 Dec 2026 14:46:56 +0000
-Message-ID: <606477@nixpkgs.nixlore.dev>
+Subject: libLAS 1.7.0 through 1.8.1 Stack Buffer Overflow via GeoTIFF Citation in CheckUTM
+Date: Wed, 23 Dec 2026 14:47:02 +0000
+Message-ID: <606478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606478
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4126)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4127)
 
-## [CVE-2026-156931](https://tracker.security.nixos.org/suggestions/by-id/98207) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156931))
+## [CVE-2026-156929](https://tracker.security.nixos.org/suggestions/by-id/98361) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156929))
 
 **6.9 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
@@ -49,17 +49,17 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**libLAS 1.7.0 through 1.8.1 Stack Buffer Overflow via ImagineCitationTranslation**
-libLAS 1.7.0 through 1.8.1, when built with GDAL, contains a stack-based buffer overflow in ImagineCitationTranslation() in src/gt_citation.cpp due to unchecked strncat and strcat appends. Attackers can supply a crafted LAS file with an oversized IMAGINE GeoTIFF citation in the GeoAsciiParams record to overflow the 256-byte name array, crashing the process and corrupting stack memory.
+**libLAS 1.7.0 through 1.8.1 Stack Buffer Overflow via GeoTIFF Citation in CheckUTM**
+libLAS 1.7.0 through 1.8.1, when built with GDAL, contains a stack-based buffer overflow in CheckUTM() in src/gt_citation.cpp that copies unchecked citation text into fixed-size arrays. Attackers can supply a crafted LAS file whose GeoAsciiParams record overflows the datumName and utmName arrays, crashing the process and potentially corrupting stack memory.
 
 ### References
 
 - https://github.com/libLAS/libLAS/pull/234 (`patch`, `issue-tracking`)
 - https://github.com/libLAS/libLAS/issues/235 (`issue-tracking`)
-- https://github.com/libLAS/libLAS/blob/1.8.1/src/gt_citation.cpp#L100-L210 (`technical-description`)
+- https://github.com/libLAS/libLAS/blob/1.8.1/src/gt_citation.cpp#L698-L727 (`technical-description`)
 - https://github.com/libLAS/libLAS/commit/5bb946843f7b0d5c0ef519ef679ac6cd58a6ac96 (`patch`)
 - https://github.com/libLAS/libLAS/commit/e2b1da532f43d3733f4c8fcd944d577987306814 (`patch`)
-- [VulnCheck Advisory: libLAS 1.7.0 through 1.8.1 Stack Buffer Overflow via ImagineCitationTranslation](https://www.vulncheck.com/advisories/liblas-1.7.0-through-1.8.1-stack-buffer-overflow-via-imaginecitationtranslation) (`third-party-advisory`)
+- [VulnCheck Advisory: libLAS 1.7.0 through 1.8.1 Stack Buffer Overflow via GeoTIFF Citation in CheckUTM](https://www.vulncheck.com/advisories/liblas-1.7.0-through-1.8.1-stack-buffer-overflow-via-geotiff-citation-in-checkutm) (`third-party-advisory`)
 
 ## Affected packages
 
@@ -82,4 +82,4 @@ libLAS 1.7.0 through 1.8.1, when built with GDAL, contains a stack-based buffer 
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/606477
+GitHub: https://github.com/NixOS/nixpkgs/issues/606478
