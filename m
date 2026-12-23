@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "kkettinger" <kkettinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pinentry_mac: add syhner to maintainers
-Date: Wed, 23 Dec 2026 20:42:22 +0000
-Message-ID: <606615.merged.1798058542@nixpkgs.nixlore.dev>
-In-Reply-To: <606615@nixpkgs.nixlore.dev>
-References: <606615@nixpkgs.nixlore.dev>
+Subject: Re: nixos/security.wrappers: `security-wrapper` on `armv7l-linux` links dynamically against nonexistent `/usr/lib/ld.so.1`, breaking `login`, `sshd`, `sudo`, `su`, `passwd`
+Date: Wed, 23 Dec 2026 20:42:47 +0000
+Message-ID: <606625.c8008132050@nixpkgs.nixlore.dev>
+In-Reply-To: <606625@nixpkgs.nixlore.dev>
+References: <606625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606615
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606625#issuecomment-8008132050
+X-GitHub-Login: kkettinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f22678d9c04fdc911efa9edae94a5d8c8262de8.
+Note: The issue was found by Gemini Neon. I found it relevant, and decided to report the issue even if I don't understand it completely (yet). Hope that is okay!
