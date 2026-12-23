@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-lotus: 7.1.0 -> 7.1.1
-Date: Wed, 23 Dec 2026 13:54:38 +0000
-Message-ID: <606413.patch.e256218d3ba1@nixpkgs.nixlore.dev>
-In-Reply-To: <606413@nixpkgs.nixlore.dev>
-References: <606413@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_docs:_normalise_=E2=80=94_unnecessary_blank_lin?= =?utf-8?q?es?=
+Date: Wed, 23 Dec 2026 13:54:55 +0000
+Message-ID: <606411.r6480556219@nixpkgs.nixlore.dev>
+In-Reply-To: <606411@nixpkgs.nixlore.dev>
+References: <606411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606413/commits/e256218d3ba1376c430da11debf52677d65cb5fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606411#pullrequestreview-6480556219
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fc/fcitx5-lotus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/fc/fcitx5-lotus/package.nix b/pkgs/by-name/fc/fcitx5-lotus/package.nix
-index f8dfb673ff64..73e8a77a070b 100644
---- a/pkgs/by-name/fc/fcitx5-lotus/package.nix
-+++ b/pkgs/by-name/fc/fcitx5-lotus/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fcitx5-lotus";
--  version = "7.1.0";
-+  version = "7.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "LotusInputMethod";
-     repo = "fcitx5-lotus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-p0I+qFVUXJNCxbnO1hh/+4uj/eVES4pt90D3qL2V14Y=";
-+    hash = "sha256-ZcYekuV8+PjO7vKRSN0RSg3/zc4bFsC2x1+1rnqrc3k=";
-   };
- 
-   passthru = {
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
