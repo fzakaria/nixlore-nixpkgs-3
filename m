@@ -1,15 +1,20 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.reditorsupport.r: 3.2.0 -> 3.6.0
-Date: Wed, 23 Dec 2026 16:39:22 +0000
-Message-ID: <580244.merged.1798043962@nixpkgs.nixlore.dev>
-In-Reply-To: <580244@nixpkgs.nixlore.dev>
-References: <580244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] froide: init NixOS module and froide-animal app
+Date: Wed, 23 Dec 2026 14:35:40 +0000
+Message-ID: <606442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580244
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606442
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223143540.i51oxYPw-8mYLYRUzT-t18fDjKH-cGuUVBxocAfQfvg@z>
 
-Merged into master as 28bfa4f6f5cc650bb321fb154e51087968364a31.
+- python3Packages.django-amenities: init
+- froide-animal: init
+- nixos/froide: init module with extraApps support, NixOS test and release note
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606442
+base-commit: 225ec83388a1929fdfd9360f5b548a33a2d07127
