@@ -1,78 +1,21 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] faugus-launcher: 2.6.6 -> 2.7.0
-Date: Wed, 23 Dec 2026 00:19:45 +0000
-Message-ID: <606219.patch.fa436e3ad063@nixpkgs.nixlore.dev>
-In-Reply-To: <606219@nixpkgs.nixlore.dev>
-References: <606219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pnpm_11: 11.27.0 -> 11.29.1
+Date: Wed, 23 Dec 2026 00:19:51 +0000
+Message-ID: <604673.c7973179572@nixpkgs.nixlore.dev>
+In-Reply-To: <604673@nixpkgs.nixlore.dev>
+References: <604673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606219/commits/fa436e3ad06364809badf8c24eaba889c47a8770
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604673#issuecomment-7973179572
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Faugus/faugus-launcher/compare/2.6.6...2.7.0
+Code wise this looks... fine, as far as hacks over hacks go. At this point, as long as it works I'm fine with it. Can't wait to get rid of this and use #531657 instead...
 
-Changelog: https://github.com/Faugus/faugus-launcher/releases/tag/2.7.0
----
- pkgs/by-name/fa/faugus-launcher/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+> Anywho, we only got one new hash mismatch and just a few builds where the lockfile needs to be updated. That seems okay to me
 
-diff --git a/pkgs/by-name/fa/faugus-launcher/package.nix b/pkgs/by-name/fa/faugus-launcher/package.nix
-index 0c21326bb7d5..e5c27aed8801 100644
---- a/pkgs/by-name/fa/faugus-launcher/package.nix
-+++ b/pkgs/by-name/fa/faugus-launcher/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
-+  aurelia,
-   coreutils,
-   gamemode,
-   gawk,
-@@ -10,6 +11,7 @@
-   gogdl,
-   gst_all_1,
-   icoextract,
-+  lazypeon,
-   legendary-gl,
-   libadwaita,
-   libgudev,
-@@ -30,13 +32,13 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "faugus-launcher";
--  version = "2.6.6";
-+  version = "2.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "Faugus";
-     repo = "faugus-launcher";
-     tag = finalAttrs.version;
--    hash = "sha256-nOlDv4WB3d+ZQPojCzRbCOijxFWH8ZBi2C46HzMxLN8=";
-+    hash = "sha256-M0fmHeVCeQsIHjaaeH2PXPV7r2PR0cSljUxrxoH2/CQ=";
-   };
- 
-   postPatch = ''
-@@ -45,8 +47,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-     substituteInPlace faugus/path_manager.py \
-       --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'" \
-+      --replace-fail "PathManager.user_data('faugus-launcher/aurelia')" "'${lib.getExe aurelia}'" \
-       --replace-fail "PathManager.user_data('faugus-launcher/legendary')" "'${lib.getExe legendary-gl}'" \
--      --replace-fail "PathManager.user_data('faugus-launcher/gogdl')" "'${lib.getExe gogdl}'"
-+      --replace-fail "PathManager.user_data('faugus-launcher/gogdl')" "'${lib.getExe gogdl}'" \
-+      --replace-fail "PathManager.user_data('faugus-launcher/lazypeon')" "'${lib.getExe lazypeon}'" \
-+      --replace-fail "PathManager.user_data('faugus-launcher/openbnet-gamelogin.exe')" "'${lazypeon}/libexec/openbnet/openbnet-gamelogin.exe'"
-   ''
-   + lib.optionalString lsfgSupport ''
-     substituteInPlace faugus/path_manager.py \
-@@ -94,6 +99,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     pillow
-     psutil
-     pygobject3
-+    qrcode
-     requests
-     vdf
-   ];
+I'm not going to attempt to nixpkgs-review this, but that sounds great actually. I'd say we can merge.
+
+Regarding the backport, I'm not sure if we should? At least not as-is, since we might break out-of-tree hashes. I honestly don't know how much to care, given upstream's behaviour.
