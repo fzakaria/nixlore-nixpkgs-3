@@ -1,15 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "yaaaarn" <yaaaarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] ffmpeg: mitigation for CVE-2026-125209
-Date: Wed, 23 Dec 2026 20:28:28 +0000
-Message-ID: <606607.merged.1798057708@nixpkgs.nixlore.dev>
-In-Reply-To: <606607@nixpkgs.nixlore.dev>
-References: <606607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tangled-tg: init at 0.14.0
+Date: Wed, 23 Dec 2026 20:28:33 +0000
+Message-ID: <604735.c8007702389@nixpkgs.nixlore.dev>
+In-Reply-To: <604735@nixpkgs.nixlore.dev>
+References: <604735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606607
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604735#issuecomment-8007702389
+X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 834c3ac7ad612627e6e900c8de9d1d89bbc25bcb.
+> Just as a side note, upstream seems to provide a MCP [in their package](https://tangled.org/aly.gg/tg/blob/master/nix/tg.nix) which we might also want to ship.
+
+I got that sorted now!
