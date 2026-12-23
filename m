@@ -1,59 +1,59 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.fclabels: fix build on GHC 9.8+
-Date: Wed, 23 Dec 2026 21:49:55 +0000
-Message-ID: <606662.patch.eac0748f7116@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tamarin-prover: build with default GHC
+Date: Wed, 23 Dec 2026 21:49:56 +0000
+Message-ID: <606662.patch.be32464103ac@nixpkgs.nixlore.dev>
 In-Reply-To: <606662@nixpkgs.nixlore.dev>
 References: <606662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606662/commits/eac0748f7116088e7d734c095a83d4ef0249aff6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606662/commits/be32464103ac119ac136e93fab7b7ed14f363dc3
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix  | 29 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 8 deletions(-)
+ pkgs/by-name/ta/tamarin-prover/package.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 681a8e1ab6f7..294030fcd933 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -912,15 +912,28 @@ with haskellLib;
-   # https://github.com/byteverse/disjoint-containers/pull/15
-   disjoint-containers = doJailbreak super.disjoint-containers;
+diff --git a/pkgs/by-name/ta/tamarin-prover/package.nix b/pkgs/by-name/ta/tamarin-prover/package.nix
+index a1b46a8bd22a..0d33f7b9a43a 100644
+--- a/pkgs/by-name/ta/tamarin-prover/package.nix
++++ b/pkgs/by-name/ta/tamarin-prover/package.nix
+@@ -1,8 +1,9 @@
+ {
+-  haskell,
++  haskellPackages,
+   fetchFromGitHub,
+   lib,
+   stdenv,
++  fetchpatch,
+   # the following are non-haskell dependencies
+   makeWrapper,
+   which,
+@@ -13,10 +14,6 @@
+ }:
  
--  # Test suite doesn't compile with 9.6
--  # https://github.com/sebastiaanvisser/fclabels/issues/45
--  # Doesn't compile with 9.8 at all
+ let
+-  # 2025-03-07: dependency fclabels doesn't compile with GHC >= 9.8
 -  # https://github.com/sebastiaanvisser/fclabels/issues/46
-+  # Fixes build for GHC > 9.6; on master but unreleased
-   fclabels =
--    if lib.versionOlder self.ghc.version "9.8" then
--      dontCheck super.fclabels
--    else
--      dontDistribute (markBroken super.fclabels);
-+    appendPatches
-+      [
-+        (fetchpatch {
-+          name = "ghc-9.2-support";
-+          url = "https://github.com/sebastiaanvisser/fclabels/commit/734d7def94470a02ffa19bf9a256d023ae9631c2.patch";
-+          hash = "sha256-YM7y9L6p628UPlaQmXUHult897eBnbfSrYKkY/Rp1MY=";
-+        })
-+        (fetchpatch {
-+          name = "support-for-ghc9.6-and-9.8";
-+          url = "https://github.com/sebastiaanvisser/fclabels/commit/80285e78f5305599dccad58baa7f74622f249753.patch";
-+          excludes = [ ".gitignore" ];
-+          hash = "sha256-m9flBtadcNzIpPy5d6pBFSAjtZjHXVeujrkHqH9waDs=/";
-+        })
-+      ]
-+      (
-+        overrideCabal {
-+          editedCabalFile = null;
-+          revision = null;
-+        } super.fclabels
-+      );
+-  haskellPackages = haskell.packages.ghc96;
+-
+   inherit (haskellPackages) mkDerivation;
  
-   # Bounds on base are too strict. Upstream is no longer maintained:
-   # https://github.com/phadej/regex-applicative-text/issues/13 krank:ignore-line
+   version = "1.12.0";
+@@ -163,6 +160,14 @@ in
+ mkDerivation (
+   common "tamarin-prover" src
+   // {
++    patches = [
++      (fetchpatch {
++        name = "fix-build-with-ghc-9.8+";
++        url = "https://github.com/tamarin-prover/tamarin-prover/commit/601373756286a55a2b206b903d4f9829e4e254fd.patch";
++        hash = "sha256-sv7KZa9+s2ZlLcV3xl1E1ihJ/Ybj4crG9m7gfrpvW+Q=";
++      })
++    ];
++
+     isLibrary = false;
+     isExecutable = true;
+ 
