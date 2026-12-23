@@ -1,76 +1,30 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_docs:_normalise_=E2=80=94_use_hyphens_for_unordered?= =?utf-8?q?_lists?=
-Date: Wed, 23 Dec 2026 13:50:34 +0000
-Message-ID: <606410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport release-26.11] various: gnome-circle 2026-11-07 updates
+Date: Wed, 23 Dec 2026 13:53:37 +0000
+Message-ID: <606108.c7995164411@nixpkgs.nixlore.dev>
+In-Reply-To: <606108@nixpkgs.nixlore.dev>
+References: <606108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606410
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606108#issuecomment-7995164411
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223135034.FAV5S5UUNXrTDab-KRQwdfhDcL2UTiBzyZoaonWCWVY@z>
 
-MD004
+@Hythera wants to merge this PR.
 
-This is part of a "stack":
-- #603420
-- #606408
-- use hyphens for unordered lists **#HERE**
-- remove extra blank lines
-- use ASCII quotes
-- use asterisks for emphasis
-- separate code blocks by blank lines
-- fix blank lines after headings
-- remove punctuation after headings
-- add missing code block languages
-- don't use `shellsession` language where superfluous
-- fix spaces after list markers
-- use fenced code blocks
-- fix multiple spaces after `#` in heading
-- use double asterisk for strong emphasis
-- don't skip numbers in numbered lists
-- fix heading hierarchies
-- fix multiple consecutive spaces
-- fix bare URLs
-- correct and format nix code blocks
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.11 branch.
 
-For this PR, please just look at the latest commit. (I will rebase when earlier commits are merged.)
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/606410
-base-commit: 06942909ffb785d12594a68cc4f8529b9669b83d
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
