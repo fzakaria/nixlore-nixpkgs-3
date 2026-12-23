@@ -1,20 +1,28 @@
 From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] systemd: 262.2 -> 263
-Date: Fri, 11 Dec 2026 11:56:23 +0000
-Message-ID: <594575.rc4887318557@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 05:35:18 +0000
+Message-ID: <594575.rc5028209820@nixpkgs.nixlore.dev>
 In-Reply-To: <594575.patch.7862dfd2634a@nixpkgs.nixlore.dev>
 References: <594575@nixpkgs.nixlore.dev> <594575.patch.7862dfd2634a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594575#discussion_r4887318557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594575#discussion_r5028209820
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211115623.-Oc1MT6M3s9L1ZloboPlHK7JjTK9GyYkTLHwl2nmn1Q@z>
+Message-ID: <20261223053518.d6eCL3QiDu7yx3t2_3MB4cgE5KspuPl623w8KdmaDtM@z>
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7176,10 +7186,12 @@ with pkgs;
+> [...]
+>      withRemote = false;
+>      withResolved = false;
+> +    withRust = false;
+>      withShellCompletions = false;
+>      withSysinstall = false;
+>      withSysupdate = false;
+>      withSysusers = false;
+> +    withSleep = false;
 
-[`263-rc3`](https://github.com/systemd/systemd/releases/tag/v263-rc3) is out
-
-Also, you resolved my 263-rc2 comment but didn't update the version
+Might want to disable storage here too
