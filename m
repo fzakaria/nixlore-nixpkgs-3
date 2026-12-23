@@ -1,17 +1,75 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidromePlugins.oidc-plugin: init at 0.0.2
-Date: Wed, 23 Dec 2026 14:30:36 +0000
-Message-ID: <604810.r6481102845@nixpkgs.nixlore.dev>
-In-Reply-To: <604810@nixpkgs.nixlore.dev>
-References: <604810@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_00/19]_docs:_normalise_=E2=80=94_fix_bare_URLs_with_link?= =?utf-8?q?_text_or_mark_up?=
+Date: Wed, 23 Dec 2026 14:31:45 +0000
+Message-ID: <606438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604810#pullrequestreview-6481102845
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606438
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+MD034
 
-Reviewed-by: tebriel <tebriel@users.noreply.github.com>
+This is part of a "stack":
+- #603420
+- #606408
+- #606410
+- #606411
+- #606414
+- #606415
+- #606418
+- #606419
+- #606421
+- #606422
+- #606423
+- #606426
+- #606429
+- #606430
+- #606431
+- #606433
+- #606435
+- #606437
+- fix bare URLs **#HERE**
+- correct and format nix code blocks
+
+For this PR, please just look at the latest commit. (I will rebase when earlier commits are merged.)
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606438
+base-commit: c5a499927551bd742736a89520796fd0e49fbc70
