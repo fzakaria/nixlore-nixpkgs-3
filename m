@@ -1,17 +1,17 @@
 From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_docs:_normalise_=E2=80=94_separate_lists_with_blank?= =?utf-8?q?_lines?=
-Date: Wed, 23 Dec 2026 13:47:11 +0000
-Message-ID: <606408@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_docs:_normalise_=E2=80=94_use_hyphens_for_unordered?= =?utf-8?q?_lists?=
+Date: Wed, 23 Dec 2026 13:50:34 +0000
+Message-ID: <606410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606410
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223134711.yh5oGCW33qyAMIxAIEBMDdaDKVFu1JRznrVplewm2fU@z>
+Message-ID: <20261223135034.xcqRvyQBFVhm9NjfCtUgYcmsT-C9MN-tFNnT9UIcujY@z>
 
-MD032
+MD004
 
 This is part of a "stack":
 - #603420
@@ -72,5 +72,5 @@ For this PR, please just look at the latest commit. (I will rebase when earlier 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606408
-base-commit: eaf4548aa0f3869c95b7cedcbf23ae8cb022af85
+GitHub: https://github.com/NixOS/nixpkgs/pull/606410
+base-commit: 06942909ffb785d12594a68cc4f8529b9669b83d
