@@ -1,16 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.fimloom-nvim: init at 0.2.1-unstable-2026-12-22
-Date: Wed, 23 Dec 2026 20:18:51 +0000
-Message-ID: <606594.r6486320811@nixpkgs.nixlore.dev>
-In-Reply-To: <606594@nixpkgs.nixlore.dev>
-References: <606594@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/15]_docs:_normalise_=E2=80=94_use_asterisks_for_s?= =?utf-8?q?trong_emphasis?=
+Date: Wed, 23 Dec 2026 20:19:12 +0000
+Message-ID: <606431.c8007423298@nixpkgs.nixlore.dev>
+In-Reply-To: <606431@nixpkgs.nixlore.dev>
+References: <606431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606594#pullrequestreview-6486320811
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606431#issuecomment-8007423298
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
-Please squash the last commit into the previous one.
+Squashing into #606415.
