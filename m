@@ -1,65 +1,64 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "FabianRig" <FabianRig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rusty-teams: 0.11.0 -> 0.12.0
-Date: Wed, 23 Dec 2026 20:40:35 +0000
-Message-ID: <606629.patch.be9d4a6ca9ce@nixpkgs.nixlore.dev>
-In-Reply-To: <606629@nixpkgs.nixlore.dev>
-References: <606629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fsearch: 0.2.3 -> 0.3.3
+Date: Wed, 23 Dec 2026 21:25:40 +0000
+Message-ID: <606646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606629/commits/be9d4a6ca9ceb2001a71e2b542a7a3e1dabceda7
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606646
+X-GitHub-Login: FabianRig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223212540.m1kkfa5a8H-6_oNGQKM9DmlEiHgQTn9KuV--R8wK8fc@z>
 
-Diff: https://github.com/danieldaeschle/rusty-teams/compare/v0.11.0...v0.12.0
+Bump FSearch from 0.2.3 (2023) to the recent 0.3.3. Release notes: https://github.com/cboxdoerfer/fsearch/blob/0.3.3/NEWS
 
-Changelog: https://github.com/danieldaeschle/rusty-teams/releases/tag/v0.12.0
+The update bot fails because of a missing dependency. Therefore, this PR includes itstool (necessary for yelp help). See https://nixpkgs-update-logs.nixos.org/fsearch/2026-12-14.log.
+
+Enable upstream tests. Change rev to tag.
+
+There are two upstream issues which affect i686 and cross compilation / musl:
+- https://github.com/cboxdoerfer/fsearch/issues/757
+- https://github.com/cboxdoerfer/fsearch/issues/736
+
+Claude Code with Opus 5.5 assisted in the troubleshooting and searching for upstream issues. It made the necessary changes to package.nix. It built the package, ran nixpkgs-review. I reviewed the changes and checked the result.
+
+I tested FSearch with a local override. Text in commit and PR by me.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ru/rusty-teams/package.nix | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ru/rusty-teams/package.nix b/pkgs/by-name/ru/rusty-teams/package.nix
-index 9ff36b07df86..7a378e4df162 100644
---- a/pkgs/by-name/ru/rusty-teams/package.nix
-+++ b/pkgs/by-name/ru/rusty-teams/package.nix
-@@ -85,17 +85,17 @@ let
- in
- (rustPlatform.buildRustPackage.override { stdenv = clangStdenv; }) (finalAttrs: {
-   pname = "rusty-teams";
--  version = "0.11.0";
-+  version = "0.12.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "danieldaeschle";
-     repo = "rusty-teams";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qPbWotkGgjL4h8N4kTAPBevkiRyBVjge4ojhtI44TUM=";
-+    hash = "sha256-5ZrcP5D2m43l1a6BOHhPxPe7s6pH+K9mh110FVumIBk=";
-   };
- 
--  cargoHash = "sha256-wwk6GXOazncxwN1g/S52dC1mwvbRzjk/WpceofDrIK0=";
-+  cargoHash = "sha256-HW/B5npUP/Dll/MpDXNl5UseQ4K9rdtcxW6BHsfHWIE=";
- 
-   postPatch = ''
-     # Upstream hardcodes clang + mold in .cargo/config.toml, conflicting with nixpkgs' stdenv
-@@ -155,6 +155,18 @@ in
-     "--skip=views::call_view::tests::a_picture_of_any_shape_stays_inside_its_tile"
-     "--skip=views::composer::tests::keys::select_all_highlights_a_table_like_selected_text"
-     "--skip=views::image_viewer::tests::picture_menu::a_file_we_cannot_show_offers_the_browser_and_the_download"
-+    # Various failures, to be checked again at the next release
-+    "--skip=views::chat_list_menu_tests::a_file_picker_hidden_by_a_team_page_does_not_block_the_shortcuts"
-+    "--skip=views::chat_list_menu_tests::an_open_menu_keeps_the_shortcuts_from_the_list"
-+    "--skip=views::chat_list_menu_tests::new_message_and_new_section_sit_next_to_new_chat"
-+    "--skip=views::chat_list_menu_tests::the_apps_over_a_narrow_window_keep_the_shortcuts_from_the_list"
-+    "--skip=views::chat_list_menu_tests::the_chat_list_menu_holds_what_teams_has_there"
-+    "--skip=views::chat_list_menu_tests::the_chat_list_menu_marks_as_read_and_collapses"
-+    "--skip=views::chat_list_menu_tests::the_cloud_file_picker_keeps_the_shortcuts_from_the_list"
-+    "--skip=views::chat_list_menu_tests::the_shortcuts_act_on_the_channel_list"
-+    "--skip=views::chat_list_menu_tests::the_shortcuts_act_on_the_chat_list"
-+    "--skip=views::chat_list_menu_tests::the_shortcuts_cover_the_channels_of_a_combined_list"
-+    "--skip=views::message_context_menu_tests::right_click_copies_the_selected_message_text"
-   ];
- 
-   postInstall = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/606646
+base-commit: cb74fcb2538030e0f5848b0d43d7b319bc614807
