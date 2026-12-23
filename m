@@ -1,12 +1,12 @@
 From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpraWithNvenc: 7.0 -> 7.0.3
-Date: Wed, 23 Dec 2026 23:25:39 +0000
-Message-ID: <601148.c8012890445@nixpkgs.nixlore.dev>
-In-Reply-To: <601148@nixpkgs.nixlore.dev>
-References: <601148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grok-bot: init at 1.14.0
+Date: Wed, 23 Dec 2026 23:25:40 +0000
+Message-ID: <605322.c8012890864@nixpkgs.nixlore.dev>
+In-Reply-To: <605322@nixpkgs.nixlore.dev>
+References: <605322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601148#issuecomment-8012890445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605322#issuecomment-8012890864
 X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 601148`
-Commit: `33c65b788e39576063d379c4007ddfa569a74566`
+Command: `nixpkgs-review pr 605322`
+Commit: `7a137f48a54f7fa78dd1fc9b599da32d22be5b99`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 3 packages built:
+  ✅ 1 package built:
 
-- xpra
-- x11docker
-- xpraWithNvenc
+- grok-bot
