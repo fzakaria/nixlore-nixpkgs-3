@@ -1,10 +1,12 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] interactive-html-bom-inti-cmnb: 2.11.2-1 -> 2.13.0-1
-Date: Wed, 23 Dec 2026 11:10:07 +0000
-Message-ID: <606354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] interactive-html-bom-inti-cmnb: 2.11.2-1 -> 2.13.0-1
+Date: Wed, 23 Dec 2026 11:10:08 +0000
+Message-ID: <606354.patch.ce661034e393@nixpkgs.nixlore.dev>
+In-Reply-To: <606354@nixpkgs.nixlore.dev>
+References: <606354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606354/commits/ce661034e393f2bae13f3198a49c14220ffde11e
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,42 +15,29 @@ Content-Transfer-Encoding: 8bit
 https://github.com/INTI-CMNB/InteractiveHtmlBom/releases/tag/v2.13.0-1
 Diff: https://github.com/INTI-CMNB/InteractiveHtmlBom/compare/v2.11.2-1...v2.13.0-1
 
-Fixes KiBot build: https://hydra.nixos.org/build/358051530
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ryan Omasta <git@ryand.ca>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606354
-base-commit: 0d10570cb71a5014b4d9904f4c6c20c0546b6bad
+ pkgs/by-name/in/interactive-html-bom-inti-cmnb/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/in/interactive-html-bom-inti-cmnb/package.nix b/pkgs/by-name/in/interactive-html-bom-inti-cmnb/package.nix
+index 51f00892dd31..7dc11cf65222 100644
+--- a/pkgs/by-name/in/interactive-html-bom-inti-cmnb/package.nix
++++ b/pkgs/by-name/in/interactive-html-bom-inti-cmnb/package.nix
+@@ -8,14 +8,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "interactive-html-bom-inti-cmnb";
+-  version = "2.11.2-1";
++  version = "2.13.0-1";
+   pyproject = false;
+ 
+   src = fetchFromGitHub {
+     owner = "INTI-CMNB";
+     repo = "InteractiveHtmlBom";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tz63YBAihjbV+5sDgHS1AYR95pp2OGHcRNiUsFublLA=";
++    hash = "sha256-MUjmLdIFnklypIO75viH6Btb6o5x48VwLjCOFkGN0cA=";
+   };
+ 
+   build-system = with python3Packages; [ setuptools ];
