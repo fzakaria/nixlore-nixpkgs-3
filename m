@@ -1,22 +1,19 @@
-From: "max06" <max06@users.noreply.github.com>
+From: "jkachmar" <jkachmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vivaldi: gpu process crashing on startup with amdgpu
-Date: Wed, 23 Dec 2026 00:31:39 +0000
-Message-ID: <605771.c7973499260@nixpkgs.nixlore.dev>
-In-Reply-To: <605771@nixpkgs.nixlore.dev>
-References: <605771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otel-desktop-viewer: 0.9.0 -> 0.10.1
+Date: Wed, 23 Dec 2026 00:33:39 +0000
+Message-ID: <601091.r6471125729@nixpkgs.nixlore.dev>
+In-Reply-To: <601091@nixpkgs.nixlore.dev>
+References: <601091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/605771#issuecomment-7973499260
-X-GitHub-Login: max06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601091#pullrequestreview-6471125729
+X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223003139.SCmH8g3NYPj6V0a6WOY0Tbedvdzp-IKw8pk_b3AIHYI@z>
 
-Vivaldi shows `Vivaldi 8.3.4191.64 / Chrome 156.0.8078.161` for me, for that test version. I'd have to close all my apps to move back to the installed version... maybe tomorrow.  
+Approved.
 
-Would you mind testing the version built in https://github.com/NixOS/nixpkgs/pull/605935, as described in the "how to test this update" section? I started mine via KRunner. 
+@NixOS/nixpkgs-merge-bot merge
 
-Do you have your nixos config public? 
-
-Edit: Any chance you configured some global env vars, for ozone-enforcement in electron apps or similar?
+Reviewed-by: jkachmar <jkachmar@users.noreply.github.com>
