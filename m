@@ -1,51 +1,66 @@
 From: "Kasifrasi" <ardit.abrashi03@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] readest: select the app frontend and tolerate CEF plugin mismatches
-Date: Wed, 23 Dec 2026 21:32:06 +0000
-Message-ID: <606650.patch.26c8f178750d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] readest: sort package arguments and build inputs
+Date: Wed, 23 Dec 2026 21:32:07 +0000
+Message-ID: <606650.patch.9d5e892b5bff@nixpkgs.nixlore.dev>
 In-Reply-To: <606650@nixpkgs.nixlore.dev>
 References: <606650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606650/commits/26c8f178750d86c2ff88f7be115b4b6883864456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606650/commits/9d5e892b5bffc9002f400d137989acaa6425e01d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Point Tauri at the app instead of the nested Turso plugin. Keep the
-upstream pnpm lockfile unchanged. The HTTP and log plugins ship
-identical JavaScript across the differing versions, and the updater
-adds a Windows-only installation option.
-
-Assisted-by: Codex (GPT-6)
-(cherry picked from commit c295d10d5681346a5cc2cc47ff8122444dbe0db2)
+(cherry picked from commit ac39dd1aa604a43b0f29e540094b081bd7aa6963)
 ---
- pkgs/by-name/re/readest/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/re/readest/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
-index a785ecc5d5c8..85cfe8d3900f 100644
+index 85cfe8d3900f..190c1ea4fdad 100644
 --- a/pkgs/by-name/re/readest/package.nix
 +++ b/pkgs/by-name/re/readest/package.nix
-@@ -73,6 +73,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildFeatures = [ "cef" ];
-   buildNoDefaultFeatures = true;
+@@ -1,5 +1,4 @@
+ {
+-  lib,
+   alsa-lib,
+   autoPatchelfHook,
+   cargo-tauri,
+@@ -7,6 +6,7 @@
+   fetchFromGitHub,
+   fetchPnpmDeps,
+   gtk3,
++  lib,
+   libpulseaudio,
+   librsvg,
+   libx11,
+@@ -18,8 +18,8 @@
+   nodejs,
+   openssl,
+   pkg-config,
+-  pnpmConfigHook,
+   pnpm_11,
++  pnpmConfigHook,
+   rustPlatform,
+   wrapGAppsHook3,
+   xdg-utils,
+@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-+  # Upstream's CEF fork pins older Rust plugin versions.
-+  # The HTTP and log JS implementations are identical, and the
-+  # updater's additional install option only affects Windows.
-+  tauriBuildFlags = [ "--ignore-version-mismatches" ];
-+
-   # Skip WebKit/GStreamer setup; preserve the NVIDIA workaround in preFixup.
-   # https://github.com/NixOS/nixpkgs/blob/964f593dcb68c9be87ea8b1b2fd5c093c81a3e1c/pkgs/by-name/ca/cargo-tauri/hook.nix#L39-L48
-   dontTauriFixup = true;
-@@ -134,6 +139,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   env.CEF_PATH = finalAttrs.passthru.cefPath;
- 
-   preBuild = ''
-+    # The Tauri hook enters src-tauri, where discovery finds the Turso plugin.
-+    export TAURI_FRONTEND_PATH="$PWD"
-+
-     # Assert that `cef-dll-sys` and `cef-binary`'s major versions are the same
-     cefMajor=$(
-       grep -A1 '^name = "cef-dll-sys"$' "$cargoDepsLockfile" |
+   pnpmRoot = "../..";
+   pnpmDeps = fetchPnpmDeps {
+-    inherit (finalAttrs) pname version src;
++    inherit (finalAttrs) pname src version;
+     pnpm = pnpm_11;
+     fetcherVersion = 5;
+     hash = "sha256-IKEhkEWNI1jclessSFKxUNmDnGtiLRhntVX9tEzeC2Y=";
+@@ -114,8 +114,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     cargo-tauri.hook
+     nodejs
+     pkg-config
+-    pnpmConfigHook
+     pnpm_11
++    pnpmConfigHook
+     rustPlatform.bindgenHook
+     wrapGAppsHook3
+   ];
