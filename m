@@ -1,20 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2026-12-12
-Date: Mon, 21 Dec 2026 04:57:29 +0000
-Message-ID: <601400.c7902058796@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_displaycal:_3.9.19_=E2=86=92_3.10.0?=
+Date: Wed, 23 Dec 2026 22:10:54 +0000
+Message-ID: <605121.c8010784230@nixpkgs.nixlore.dev>
+In-Reply-To: <605121@nixpkgs.nixlore.dev>
+References: <605121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400#issuecomment-7902058796
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605121#issuecomment-8010784230
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221045729.FkWZ9rjRH-kggv1QtvZxu8Ui3g8NvFiRRxRRC5mZpGA@z>
+Message-ID: <20261223221054.7h1wPo9tnHL6kBIcsf6FgqQa38vf3A0mDoFXZWVW6QU@z>
 
-Another channel blocker:
-- [ ] `amazonImage` fails with a kernel crash
-  https://hydra.nixos.org/build/357915542/step/27/log/tail (I reproduce it locally)
-  Maintainers @nixos/amis probably
-  https://github.com/NixOS/nixpkgs/pull/606298
+https://github.com/user-attachments/assets/66daa0be-0c82-4dee-ad62-bf88896fcd34
