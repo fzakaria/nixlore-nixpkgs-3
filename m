@@ -1,78 +1,17 @@
-From: "Abhinav Gupta" <mail@abhinavg.net>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-spice: rename binary to match upstream
-Date: Sun, 20 Dec 2026 01:39:46 +0000
-Message-ID: <604896.patch.4c92ec554dde@nixpkgs.nixlore.dev>
-In-Reply-To: <604896@nixpkgs.nixlore.dev>
-References: <604896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] age-plugin-tpm: 1.0.1 -> 1.1.0
+Date: Wed, 23 Dec 2026 01:34:53 +0000
+Message-ID: <606235.r6471697852@nixpkgs.nixlore.dev>
+In-Reply-To: <606235@nixpkgs.nixlore.dev>
+References: <606235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604896/commits/4c92ec554dde19452caa9a275b9a3c6b5404b9a0
-X-GitHub-Login: abhinav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606235#pullrequestreview-6471697852
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The git-spice binary was renamed from 'gs' to 'git-spice' in v0.24,
-and the compatibility alias 'gs' was removed in v0.25.
+Approved.
 
-Ref:
-
-- [0.24 release notes](https://github.com/abhinav/git-spice/blob/main/CHANGELOG.md#v0240---2026-02-22)
-- [0.25 release notes](https://github.com/abhinav/git-spice/blob/main/CHANGELOG.md#v0250---2026-04-06)
-
-This updates the git-spice derivation to the correct name
-for the installed binary.
----
- doc/release-notes/rl-2705.section.md  |  4 ++++
- pkgs/by-name/gi/git-spice/package.nix | 17 +++++++++++------
- 2 files changed, 15 insertions(+), 6 deletions(-)
-
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index befc56ba0ca3..1b157dc229ed 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -90,6 +90,10 @@
- 
- - `mautrix-whatsapp` has been updated, which now builds with goolm by default, and the `withGoolm` argument was removed.
- 
-+- The main binary of `git-spice`has been renamed from `gs` to `git-spice`.
-+  This matches the name used by the upstream project.
-+  See [upstream release notes](https://abhinav.github.io/git-spice/changelog/#v0250-2026-04-06) for details.
-+
- - `gpaste` has been updated from 45.5 to [51.3](https://github.com/Keruspe/GPaste/blob/v51.3/NEWS).
-   It is now a GTK 4 and libadwaita application, which drops the GTK 3 `libgpaste-gtk3` library, and its D-Bus interface moved to `org.gnome.GPaste3`, so third-party clients need updating.
-   The GNOME Shell extension requires GNOME Shell 51.
-diff --git a/pkgs/by-name/gi/git-spice/package.nix b/pkgs/by-name/gi/git-spice/package.nix
-index 97efceff1df6..a3b152638ebb 100644
---- a/pkgs/by-name/gi/git-spice/package.nix
-+++ b/pkgs/by-name/gi/git-spice/package.nix
-@@ -36,11 +36,16 @@ buildGoModule (finalAttrs: {
- 
-   __darwinAllowLocalNetworking = true;
- 
--  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    installShellCompletion --cmd gs \
--      --bash <($out/bin/gs shell completion bash) \
--      --zsh <($out/bin/gs shell completion zsh) \
--      --fish <($out/bin/gs shell completion fish)
-+  postInstall = ''
-+    # Import path ends in "gs", so we get a "gs" binary,
-+    # but the binary is intended to be called "git-spice".
-+    mv "$out/bin/gs" "$out/bin/git-spice"
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd git-spice \
-+      --bash <($out/bin/git-spice shell completion bash) \
-+      --zsh <($out/bin/git-spice shell completion zsh) \
-+      --fish <($out/bin/git-spice shell completion fish)
-   '';
- 
-   passthru.updateScript = nix-update-script { };
-@@ -51,6 +56,6 @@ buildGoModule (finalAttrs: {
-     changelog = "https://github.com/abhinav/git-spice/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = lib.licenses.gpl3Only;
-     maintainers = [ lib.maintainers.vinnymeller ];
--    mainProgram = "gs";
-+    mainProgram = "git-spice";
-   };
- })
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>
