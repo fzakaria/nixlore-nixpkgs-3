@@ -1,15 +1,26 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] ffmpeg: mitigation for CVE-2026-125209
+Subject: Re: [PATCH 0/3] nixos/lact: fix declarative settings
 Date: Wed, 23 Dec 2026 20:12:14 +0000
-Message-ID: <606455.c8007216737@nixpkgs.nixlore.dev>
-In-Reply-To: <606455@nixpkgs.nixlore.dev>
-References: <606455@nixpkgs.nixlore.dev>
+Message-ID: <606606.r6486235484@nixpkgs.nixlore.dev>
+In-Reply-To: <606606@nixpkgs.nixlore.dev>
+References: <606606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606455#issuecomment-8007216737
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606606#pullrequestreview-6486235484
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is small enough in terms of rebuilds to go straight into release-26.11 I think instead of staging
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
