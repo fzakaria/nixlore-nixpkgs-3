@@ -1,19 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/19]_docs:_normalise_=E2=80=94_fix_bare_URLs_with_?= =?utf-8?q?link_text_or_mark_up?=
-Date: Wed, 23 Dec 2026 14:37:45 +0000
-Message-ID: <606438.r6481212611@nixpkgs.nixlore.dev>
-In-Reply-To: <606438@nixpkgs.nixlore.dev>
-References: <606438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidromePlugins.oidc-plugin: init at 0.0.2
+Date: Wed, 23 Dec 2026 14:37:50 +0000
+Message-ID: <604810.merged.1798036670@nixpkgs.nixlore.dev>
+In-Reply-To: <604810@nixpkgs.nixlore.dev>
+References: <604810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606438#pullrequestreview-6481212611
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604810
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Merged into master as 27deafdeb619a24521932d2440181aa445757dea.
