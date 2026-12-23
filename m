@@ -1,28 +1,28 @@
 From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] music-assistant: 2.10.6 -> 2.11.1
-Date: Wed, 23 Dec 2026 16:32:22 +0000
-Message-ID: <606534.rc5035487455@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 16:34:56 +0000
+Message-ID: <606534.rc5035518135@nixpkgs.nixlore.dev>
 In-Reply-To: <606534.patch.cf9779c3d08e@nixpkgs.nixlore.dev>
 References: <606534@nixpkgs.nixlore.dev> <606534.patch.cf9779c3d08e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534#discussion_r5035487455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534#discussion_r5035518135
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223163222.WpuWYkTvy5gQgUMnB-DLuMcq5QHUY0HFhODPHnBrvmY@z>
+Message-ID: <20261223163456.yMETwDsWjkm4vrU8jS_WeOwYr-DgmNdINTYBfzCr-5o@z>
 
-> diff --git a/pkgs/by-name/mu/music-assistant/dont-install-deps.patch b/pkgs/by-name/mu/music-assistant/dont-install-deps.patch
-> @@ -1,11 +1,21 @@
+> diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
+> @@ -130,40 +123,62 @@ pythonPackages.buildPythonApplication (finalAttrs: {
 > [...]
-> -index 2eea3bcff..055f8f2e8 100644
->  --- a/music_assistant/helpers/util.py
->  +++ b/music_assistant/helpers/util.py
-> -@@ -1413,35 +1413,11 @@ async def _get_provider_module() -> ProviderModuleType:
-> -         module = await import_module_in_thread(f".{domain}", "music_assistant.providers")
-> -         return cast("ProviderModuleType", module)
-> - 
-> +@@ -1543,9 +1543,6 @@
+>    ];
+>  
+> +  makeWrapperArgs = [
+> +    "--prefix"
+> +    "PATH"
+> +    ":"
+> +    (lib.makeBinPath [ ffmpeg-headless ])
+> +  ];
 
-This patch was LLM-Assisted
+adding ffmpeg to the PATH removes ~450 lines of patch which needs to be updated each time music-assistant changes code around those lines. I think this is the right move.
