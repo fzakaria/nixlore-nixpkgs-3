@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] samba: 4.25.1 -> 4.25.4
-Date: Wed, 23 Dec 2026 22:37:57 +0000
-Message-ID: <606677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tevent: 0.17.2 -> 0.17.4
+Date: Wed, 23 Dec 2026 22:37:58 +0000
+Message-ID: <606677.patch.75bdb098850b@nixpkgs.nixlore.dev>
+In-Reply-To: <606677@nixpkgs.nixlore.dev>
+References: <606677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606677/commits/75bdb098850ba33285ed0ae3576832bb44496831
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #605862.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b1b67ac5301839bcc56ea7873ba10ba179401d67)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606677
-base-commit: b7c77090e3d4cf883f369cfc0a41c25eafb144c9
+ pkgs/by-name/te/tevent/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/te/tevent/package.nix b/pkgs/by-name/te/tevent/package.nix
+index b0a064d39480..9a3dd5db9b14 100644
+--- a/pkgs/by-name/te/tevent/package.nix
++++ b/pkgs/by-name/te/tevent/package.nix
+@@ -18,11 +18,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tevent";
+-  version = "0.17.2";
++  version = "0.17.4";
+ 
+   src = fetchurl {
+     url = "mirror://samba/tevent/tevent-${finalAttrs.version}.tar.gz";
+-    sha256 = "sha256-5TsawojQF9Zt3gRxzUKagGFo7PBxedfwGVcten4F8NY=";
++    sha256 = "sha256-/+Xv8Ewm+6T3EJQmNaTlIPkADJbPGtDHyrFqUW2TyFI=";
+   };
+ 
+   nativeBuildInputs = [
