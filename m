@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencl-headers: add cmakeConfigModules and test
-Date: Wed, 23 Dec 2026 15:26:45 +0000
-Message-ID: <606507.c7998218017@nixpkgs.nixlore.dev>
-In-Reply-To: <606507@nixpkgs.nixlore.dev>
-References: <606507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vintagestory: 1.22.7 -> 1.22.8
+Date: Wed, 23 Dec 2026 15:27:04 +0000
+Message-ID: <605697.r6482088528@nixpkgs.nixlore.dev>
+In-Reply-To: <605697@nixpkgs.nixlore.dev>
+References: <605697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606507#issuecomment-7998218017
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605697#pullrequestreview-6482088528
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure why this triggers rebuilds at all? Broken packages are already broken on Hydra.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
