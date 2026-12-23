@@ -1,55 +1,44 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "klea" <klea@iwnp.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] postgresql.withPackages: Fix meta
-Date: Wed, 23 Dec 2026 15:17:22 +0000
-Message-ID: <606511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] postgresql.withPackages: Fix meta
+Date: Wed, 23 Dec 2026 15:17:23 +0000
+Message-ID: <606511.patch.1a86588a458b@nixpkgs.nixlore.dev>
+In-Reply-To: <606511@nixpkgs.nixlore.dev>
+References: <606511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511/commits/1a86588a458be81ec9800bdfc25e7bb2b77335c6
 X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223151722.qSw7AGOAIWsLNpqu1eWIapIrIBcvSqBh7BVU8r0ibMA@z>
+Message-ID: <20261223151723.ZCdQiN6ZiFwj_grutoOuTFGsJJyR7r8rMw_v5KUfPiA@z>
 
 Done as part of https://github.com/NixOS/nixpkgs/issues/43716
-
-Should cause 0 rebuilds.
-Closes https://github.com/NixOS/nixpkgs/pull/562151
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606511
-base-commit: 19e944d9fc377a1ca9bbfd5942e5d27a73dd677c
+ pkgs/servers/sql/postgresql/wrapper.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/servers/sql/postgresql/wrapper.nix b/pkgs/servers/sql/postgresql/wrapper.nix
+index dbdfb136a2b5..c2afbd75add6 100644
+--- a/pkgs/servers/sql/postgresql/wrapper.nix
++++ b/pkgs/servers/sql/postgresql/wrapper.nix
+@@ -74,4 +74,19 @@ buildEnv (finalAttrs: {
+ 
+     withPackages = f': recurse (ps: installedExtensions ++ f' ps);
+   };
++
++  meta = postgresql.meta // {
++    name = "${finalAttrs.pname}-${finalAttrs.version}";
++    description = "${postgresql.meta.description} (with the following external extensions: ${lib.join ", " (map (p: p.meta.name) installedExtensions)})";
++    outputsToInstall = [ "out" ];
++    license = lib.licenses.AND (
++      [
++        # Nixpkgs
++        lib.licenses.mit
++        # Postgres, since this requires Postgres + extensions.
++        postgresql.meta.license
++      ]
++      ++ map (p: p.meta.license) installedExtensions
++    );
++  };
+ })
