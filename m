@@ -1,70 +1,41 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trimesh: 5.2.2 -> 5.2.6
-Date: Thu, 24 Dec 2026 16:27:21 +0000
-Message-ID: <606963.c8039455433@nixpkgs.nixlore.dev>
-In-Reply-To: <606963@nixpkgs.nixlore.dev>
-References: <606963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tamarin-prover: build with default GHC
+Date: Wed, 23 Dec 2026 21:49:54 +0000
+Message-ID: <606662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606963#issuecomment-8039455433
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606662
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223214954.3Hd-p-DFILU84HF4u2hG1MIdbRIrn10m3hCryEhhgzk@z>
 
-## `nixpkgs-review` result
+Getting things off of GHC 9.6...
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 606963 --extra-nixpkgs-config '{  }'`
-Commit: `753d1ec23c7ee515d5e9491d31ec7388853bfa2a`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
 
----
-### `x86_64-linux`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  ❌ 4 packages failed to build:
-
-- python314Packages.emmiai-noether
-- rayforge
-- python314Packages.brax
-- python314Packages.evosax
-
-  ✅ 13 packages built:
-
-- python314Packages.manifold3d
-- bambuddy
-- python314Packages.fslpy
-- inkscape-extensions.inkstitch
-- python314Packages.trimesh
-- python314Packages.viser
-- python314Packages.yourdfpy
-- python314Packages.alphashape
-- python315Packages.trimesh
-- python315Packages.yourdfpy
-- python314Packages.mjviser
-- python314Packages.pyrender
-- python314Packages.mujoco-mjx
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-python314Packages.emmiai-noether
-<pre>
-tests/unit/noether/modeling/test_geometric_performance.py:104
-  /build/source/tests/unit/noether/modeling/test_geometric_performance.py:104: PytestUnknownMarkWarning: Unknown pytest.mark.benchmark - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
-    @pytest.mark.benchmark(group=&quot;knn&quot;)
-
-tests/unit/noether/modeling/modules/layers/test_rope_frequency.py::test_3d
-tests/unit/noether/modeling/modules/test_rope.py::test_rope_standalone[real]
-  /build/source/src/noether/modeling/modules/layers/rope_frequency.py:28: UserWarning: RopeFrequency implementation changed from real to complex because it is always faster, up to 70% for small models with low batch sizes. Consider setting implementation=&#x27;complex&#x27; for improved speed.
-    warnings.warn(
-
-tests/unit/noether/training/test_base_trainer.py::TestMaxUpdatesTrainingLoop::test_stops_at_exact_max_updates_mid_epoch
-tests/unit/noether/training/test_base_trainer.py::TestMaxUpdatesTrainingLoop::test_stops_at_exact_max_updates_epoch_aligned
-  /build/source/src/noether/training/trainers/base.py:517: UserWarning: Batch contains additional keys {&#x27;index&#x27;} or is missing keys: set()
-    warnings.warn(f&quot;Batch contains additional keys {additional_keys} or is missing keys: {missing_keys}&quot;)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/unit/noether/core/configs/test_hyperparameters.py::TestHyperparameters::test_save_resolved - yaml.constructor.ConstructorError: could not determine a constructor for th...
-FAILED tests/unit/noether/core/initializers/test_checkpoint.py::test_get_model_state_dict - TypeError: iteration over a 0-d tensor
-=== 2 failed, 1300 passed, 24 skipped, 181 deselected, 21 warnings in 16.55s ===</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/606662
+base-commit: eb529b0e593cc2b4a0de7989af3611e765d0ea7b
