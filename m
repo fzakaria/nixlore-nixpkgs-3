@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.sponsorblock-minimal: adopt
-Date: Wed, 23 Dec 2026 12:12:55 +0000
-Message-ID: <605552.merged.1798027975@nixpkgs.nixlore.dev>
-In-Reply-To: <605552@nixpkgs.nixlore.dev>
-References: <605552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 13.4.0 -> 13.4.1
+Date: Wed, 23 Dec 2026 12:13:35 +0000
+Message-ID: <606175.merged.1798028015@nixpkgs.nixlore.dev>
+In-Reply-To: <606175@nixpkgs.nixlore.dev>
+References: <606175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605552
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606175
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8a3113d6c32af50a018d721ecc1030f416a66af.
+Merged into master as cb6f7fb8ded149fb647d7cb75f139da5e8725f85.
