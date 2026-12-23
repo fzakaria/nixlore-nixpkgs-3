@@ -1,58 +1,65 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "thanegill" <thanegill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-graph: 0.9.1 -> 0.10.0
-Date: Wed, 30 Dec 2026 04:46:27 +0000
-Message-ID: <609280.patch.a7c4ba9674b6@nixpkgs.nixlore.dev>
-In-Reply-To: <609280@nixpkgs.nixlore.dev>
-References: <609280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] changedetection-io: 0.70.4 -> 0.71.5, pyppeteer-ng: rc13 -> 2.0.1
+Date: Wed, 23 Dec 2026 22:13:06 +0000
+Message-ID: <606669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609280/commits/a7c4ba9674b612a1e74882d2c0810d721e6fd5a8
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606669
+X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223221306.gtTBKxPuJ-o0KCztIBvwYqT4knnmVLaG6XtLmxsCG7c@z>
 
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
+Bump changedetection-io to 0.71.5 and pyppeteer-ng to 2.0.1.
+
+The changedetection-io 0.71 releases fix 34 [published advisories](https://github.com/dgtlmoon/changedetection.io/security/advisories?state=published) that affect 0.70.4.
+
+Changelogs:
+
+- [changedetection-io 0.71.1](https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.1): signs everyone out once, and queues notifications with retries
+- [changedetection-io 0.71.2](https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.2): turns `ftp://` off by default, and refuses proxies and browsers at private addresses when they are added in the settings
+- [changedetection-io 0.71.3](https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.3): replaces orjson with meteorjson
+- [changedetection-io 0.71.4](https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.4): more security fixes
+- [changedetection-io 0.71.5](https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.5): bug fixes
+- [pyppeteer-ng 2.0.1](https://github.com/dgtlmoon/pyppeteer-ng/blob/2.0.1/CHANGELOG.md)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+> AI use: Claude Code helped with this PR. That may include research, investigation, writing code and code comments, running tests, and drafting commit messages and this description. Each commit it helped with names the exact model version. A human reviewed all of the text and the full diff.
+
 ---
- pkgs/by-name/gi/git-graph/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/gi/git-graph/package.nix b/pkgs/by-name/gi/git-graph/package.nix
-index aebe81cb238e..b4e8e5051c20 100644
---- a/pkgs/by-name/gi/git-graph/package.nix
-+++ b/pkgs/by-name/gi/git-graph/package.nix
-@@ -4,14 +4,14 @@
-   fetchFromGitHub,
-   stdenv,
-   pkg-config,
--  libgit2,
-+  libgit2_2,
-   versionCheckHook,
-   writableTmpDirAsHomeHook,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "git-graph";
--  version = "0.9.1";
-+  version = "0.10.0";
- 
-   __structuredAttrs = true;
- 
-@@ -19,14 +19,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "git-bahn";
-     repo = "git-graph";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6p3hPOAqGDufDHG9oi2BdxtqB/g5ecl9gpZxAY6bTV8=";
-+    hash = "sha256-F94OC06u+ZAVEtTwsNU7H2qFfwPqD8IcvG4bXHFO61A=";
-   };
- 
--  cargoHash = "sha256-bR5urq8sLBqH6NekQmk3qCAGHl8IrSdv1NaFX1bkizk=";
-+  cargoHash = "sha256-qoXqV/Q/jPNo1q8u6flC9kuzOR9G+sqQ1BeKvFCx5/Y=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ libgit2 ];
-+  buildInputs = [ libgit2_2 ];
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+GitHub: https://github.com/NixOS/nixpkgs/pull/606669
+base-commit: b267090f526d41c89109712514ca1e8f953fb91a
