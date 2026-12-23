@@ -1,15 +1,18 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ja2-stracciatella
-Date: Wed, 23 Dec 2026 15:44:14 +0000
-Message-ID: <390445.closed.1798040654@nixpkgs.nixlore.dev>
-In-Reply-To: <390445@nixpkgs.nixlore.dev>
-References: <390445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencl-headers: add cmakeConfigModules and test
+Date: Wed, 23 Dec 2026 15:26:45 +0000
+Message-ID: <606507.c7998218017@nixpkgs.nixlore.dev>
+In-Reply-To: <606507@nixpkgs.nixlore.dev>
+References: <606507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390445
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606507#issuecomment-7998218017
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223152645.0ew-tzCl6lqtbb5wTIVhqB4v6BW2Sf_yHu1ysfIDkzQ@z>
 
-Closed.
+I'm not sure why this triggers rebuilds at all? Broken packages are already broken on Hydra.
+
+Edit: Ah, I see, the Haskell builder actually looks at `meta.pkgConfigModules`.
