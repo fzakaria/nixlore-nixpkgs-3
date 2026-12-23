@@ -1,37 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sakompella" <sakompella@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] getdata: 0.12.0 -> 0.12.1
-Date: Wed, 23 Dec 2026 05:02:51 +0000
-Message-ID: <606274.patch.f5681fa8229b@nixpkgs.nixlore.dev>
-In-Reply-To: <606274@nixpkgs.nixlore.dev>
-References: <606274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] blood: add `aarch64-darwin` support
+Date: Wed, 23 Dec 2026 05:02:35 +0000
+Message-ID: <606273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606274/commits/f5681fa8229b1bcd512615c75b0c09d4a2f805b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606273
+X-GitHub-Login: sakompella
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223050235.5ROhdx1_eKQvxv9ww851p9IJnqZhIb5t74kLapgZSYg@z>
+
+Added support for `aarch64-darwin`. Limited to MacOS 15 support up, same as upstream. Removed `strip` and `patchelf` for darwin to avoid resigning.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ge/getdata/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ge/getdata/package.nix b/pkgs/by-name/ge/getdata/package.nix
-index d7cdea60e21a..8e677840f2fe 100644
---- a/pkgs/by-name/ge/getdata/package.nix
-+++ b/pkgs/by-name/ge/getdata/package.nix
-@@ -7,12 +7,12 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "getdata";
--  version = "0.12.0";
-+  version = "0.12.1";
-   src = fetchFromGitHub {
-     owner = "ketiltrout";
-     repo = "getdata";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-WwWUfzeTZaW+PDLHIjZia0eXg9zrxqM5O0GYWNX6zMY=";
-+    sha256 = "sha256-q2IgpRaGcY7HbIsKQrH649BdcYZN3tsCjWhOXleBniA=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/606273
+base-commit: 1a814c58c667e87bea2fc8c92dfff7de0595f7ce
