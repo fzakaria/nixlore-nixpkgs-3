@@ -1,17 +1,27 @@
-From: "init0-lux" <init0-lux@users.noreply.github.com>
+From: "payaops" <payaops@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] notion-app: (linux) init at 7.49.0
-Date: Wed, 23 Dec 2026 20:39:49 +0000
-Message-ID: <606056.c8008044321@nixpkgs.nixlore.dev>
-In-Reply-To: <606056@nixpkgs.nixlore.dev>
-References: <606056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dictator: init at 5055
+Date: Wed, 23 Dec 2026 20:39:55 +0000
+Message-ID: <605890.rc5038344379@nixpkgs.nixlore.dev>
+In-Reply-To: <605890.rc5029262579@nixpkgs.nixlore.dev>
+References: <605890@nixpkgs.nixlore.dev> <605890.rc5029262579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606056#issuecomment-8008044321
-X-GitHub-Login: init0-lux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605890#discussion_r5038344379
+X-GitHub-Login: payaops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested the [latest commit](https://github.com/NixOS/nixpkgs/commit/da8b7338a324c14bb853ba5efe5e413971619a28) on NixOS 25.11, KDE Plasma 6.5.6, with X11. used Firefox 151.0.1 with a fresh profile and a temporary desktop handler registration. 
-Before I tested auth, I also tried a "notion://test" which worked as expected.
-Both the test link and authenticated login worked.
+> diff --git a/pkgs/by-name/di/dictator/package.nix b/pkgs/by-name/di/dictator/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +  versionCheckHook,
+> +  writeShellScript,
+> +  re-plistbuddy,
+> +  writeShellApplication,
+> +  curl,
+> +  cacert,
+> +  common-updater-scripts,
+> +}:
+
+added comments
