@@ -1,340 +1,840 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/testing: make the container code reusable
-Date: Wed, 23 Dec 2026 11:09:06 +0000
-Message-ID: <606353.patch.cc55c8ebb248@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/testing: add `rewindvms`
+Date: Wed, 23 Dec 2026 11:09:07 +0000
+Message-ID: <606353.patch.d619a6537733@nixpkgs.nixlore.dev>
 In-Reply-To: <606353@nixpkgs.nixlore.dev>
 References: <606353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606353/commits/cc55c8ebb248ec4399ff6aa527319cdde8b13710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606353/commits/d619a65377333413959485dcccf48073ce47033c
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refactor test driver code not specific to systemd-nspawn for reuse by other
-machines without their own kernel.
+Add test option `rewindvms` to make NixOS tests with a machine run in Rewind VM,
+which uses a deterministic run-time. Test attribute `<test>.<cpu-vendor>.<seed>`
+selects the CPU vendor and the seed, such as `rewind.amd.0`.
+Running these needs system features `kvm` and `rewind-<cpu-vendor>`.
+The test script, network and extra `containers` live inside the same VM.
+
+Limitations include:
+
+- A test with `rewindvms` (max 1) supports no `nodes`.
+- Kernel modules are not supported.
 
 Assisted-by: Claude:claude-opus-5-6
 ---
- .../src/test_driver/machine/__init__.py       | 170 ++++++++++--------
- nixos/lib/testing/nodes.nix                   |  78 ++++----
- 2 files changed, 133 insertions(+), 115 deletions(-)
+ .../writing-nixos-tests.section.md            |  33 ++++
+ nixos/doc/manual/redirects.json               |  27 ++++
+ .../manual/release-notes/rl-2705.section.md   |   2 +
+ .../lib/test-driver/src/test_driver/driver.py |  38 ++++-
+ .../src/test_driver/machine/__init__.py       | 103 ++++++++++++-
+ nixos/lib/test-script-prepend.py              |   7 +-
+ nixos/lib/testing/default.nix                 |   1 +
+ nixos/lib/testing/driver-configuration.nix    |   3 +
+ nixos/lib/testing/driver.nix                  |   5 +-
+ nixos/lib/testing/nodes.nix                   | 103 +++++++++++--
+ nixos/lib/testing/rewind.nix                  | 143 ++++++++++++++++++
+ nixos/lib/testing/run.nix                     |   6 +-
+ nixos/lib/testing/testScript.nix              |   2 +-
+ nixos/tests/all-tests.nix                     |   2 +
+ .../nixos-test-driver/rewind-containers.nix   |  20 +++
+ nixos/tests/nixos-test-driver/rewind.nix      |  17 +++
+ 16 files changed, 491 insertions(+), 21 deletions(-)
+ create mode 100644 nixos/lib/testing/rewind.nix
+ create mode 100644 nixos/tests/nixos-test-driver/rewind-containers.nix
+ create mode 100644 nixos/tests/nixos-test-driver/rewind.nix
 
+diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
+index cbe6454008cd..71664c587ec8 100644
+--- a/nixos/doc/manual/development/writing-nixos-tests.section.md
++++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
+@@ -196,6 +196,39 @@ Use the Nix option
+ and/or the module [`programs.nix-required-mounts`](#opt-programs.nix-required-mounts.enable) on the host
+ to add additional paths to the sandbox.
+ 
++#### Running tests in Rewind VM {#ssec-nixos-test-rewind}
++
++A machine in [`rewindvms`](#test-opt-rewindvms) runs in [Rewind VM](https://github.com/fzakaria/rewindvm), a deterministic VM.
++The VM boots the system of the machine, and the test script runs as root in that system.
++Each run of the test on the same [`rewind.vm`](#test-opt-rewind.vm) gives the same result, so a test that fails because of a race fails each time.
++Use a different seed or `rewind.vm.schedule` to try a different run.
++
++```nix
++{
++  rewindvms.machine = {
++    services.openssh.enable = true;
++  };
++}
++```
++
++To run the test, build its attribute `<vendor>.<seed>`, where `<vendor>` is the CPU vendor of the builder, `amd` or `intel`, and `<seed>` is a number from 0 to 16:
++
++```ShellSession
++$ nix-build -A nixosTests.nixos-test-driver.rewind.amd.0
++```
++
++The VM runs one system, so `rewindvms` can have just one machine, and the test has no `nodes`.
++The [`containers`](#test-opt-containers) of the test run in the VM.
++The machine runs Rewind VM's kernel, which does not support `boot.kernelPackages` or `boot.kernelModules`.
++The VM has one vCPU, and a thread gives it up only when the thread makes a system call that Rewind VM sees. Programs that spin while they await other threads hang the test.
++The VM has no network device: each interface of the machine is a veth, connected to the bridge of its VLAN, where the containers connect too. The machine and the containers reach each other at their addresses, as nodes do.
++
++Run results differ by CPU vendor, so the vendor is part of the test derivation. To set the vendor and seed in the test, use [`rewind.vm.cpuVendor`](#test-opt-rewind.vm.cpuVendor) and `rewind.vm.seed`.
++Rewind VM tests need system features `kvm` and `rewind-<vendor>`, where `<vendor>` is the CPU vendor.
++On a NixOS builder, add the feature for its CPU, for example with `nix.settings.extra-system-features = [ "rewind-intel" ];`.
++
++With [`rewind.vm.clock`](#test-opt-rewind.vm.clock) set to `"branches"`, Rewind VM reads the performance counters of the builder in `/sys`. The builder's [`sandbox-paths`](https://nix.dev/manual/nix/stable/command-ref/conf-file#conf-sandbox-paths) then need `/sys/bus/event_source` and the `/sys/devices/<pmu>` directories it links to. On NixOS, the `programs.rewind.enable` option of Rewind VM's own NixOS module adds these.
++
+ #### Configuring QEMU virtual machines {#ssec-nixos-test-qemu-vms}
+ 
+ Some options are specific to QEMU virtual machines:
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index 2cd852b0934a..19c427896d76 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -358,6 +358,9 @@
+   "ssec-nixos-test-qemu-vms": [
+     "index.html#ssec-nixos-test-qemu-vms"
+   ],
++  "ssec-nixos-test-rewind": [
++    "index.html#ssec-nixos-test-rewind"
++  ],
+   "ssec-nspawn-machine-objects": [
+     "index.html#ssec-nspawn-machine-objects"
+   ],
+@@ -2437,6 +2440,30 @@
+   "sec-test-options-reference": [
+     "index.html#sec-test-options-reference"
+   ],
++  "test-opt-rewindvms": [
++    "index.html#test-opt-rewindvms"
++  ],
++  "test-opt-rewind.vm": [
++    "index.html#test-opt-rewind.vm"
++  ],
++  "test-opt-rewind.vm.clock": [
++    "index.html#test-opt-rewind.vm.clock"
++  ],
++  "test-opt-rewind.vm.cores": [
++    "index.html#test-opt-rewind.vm.cores"
++  ],
++  "test-opt-rewind.vm.cpuVendor": [
++    "index.html#test-opt-rewind.vm.cpuVendor"
++  ],
++  "test-opt-rewind.vm.epoch": [
++    "index.html#test-opt-rewind.vm.epoch"
++  ],
++  "test-opt-rewind.vm.mem": [
++    "index.html#test-opt-rewind.vm.mem"
++  ],
++  "test-opt-rewind.package": [
++    "index.html#test-opt-rewind.package"
++  ],
+   "test-opt-sshBackdoor.enable": [
+     "index.html#test-opt-sshBackdoor.enable"
+   ],
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 1bb7f22e75ae..fed286bdafeb 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -102,6 +102,8 @@
+ 
+ - The `services.tayga` module was reworked to use an RFC 42 style [](#opt-services.tayga.settings) option that maps directly to {manpage}`tayga.conf(5)`. Several options moved into it, e.g. `services.tayga.ipv4.address` is now `services.tayga.settings.ipv4-addr`. The old option names still work but emit a warning.
+ 
++- NixOS tests can run one machine in [Rewind VM](https://github.com/fzakaria/rewindvm), a deterministic VM, with the test option `rewindvms`. Each run on the same machine gives the same result. See [](#ssec-nixos-test-rewind).
++
+ - `limine-install-ng`, a Rust rewrite of the Limine bootloader installer, is available for testing. It removes Python from the installer closure and can be enabled with {option}`boot.loader.limine.enableNg`. Unlike the Python installer, it fails the installation when `limine bios-install`, `limine enroll-config` or `sbctl` fail instead of ignoring the error. The Python installer is deprecated and is planned to be replaced by `limine-install-ng` in a future release, so please report any issues.
+ 
+ - `services.openssh` now generates an ECDSA NIST P-384 host key at {file}`/etc/ssh/ssh_host_ecdsa_nistp384_key` by default.
+diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
+index 47ed6c1c0715..f4a2a4f07033 100644
+--- a/nixos/lib/test-driver/src/test_driver/driver.py
++++ b/nixos/lib/test-driver/src/test_driver/driver.py
+@@ -25,6 +25,7 @@ from test_driver.errors import MachineError, RequestedAssertionFailed
+ from test_driver.logger import AbstractLogger
+ from test_driver.machine import (
+     BaseMachine,
++    BootedMachine,
+     MachineDeprecationWrapper,
+     NspawnMachine,
+     QemuMachine,
+@@ -44,6 +45,8 @@ class NodeConfiguration(BaseModel):
+ class DriverConfiguration(BaseModel):
+     vms: dict[str, NodeConfiguration]
+     containers: dict[str, NodeConfiguration]
++    # the system running rewindvm (at most one)
++    rewind: dict[str, NodeConfiguration] = {}
+     vlans: list[int]
+     global_timeout: dt.timedelta
+     enable_ssh_backdoor: bool
+@@ -170,6 +173,7 @@ class Driver:
+     vlans: list[VLan] = []
+     machines_qemu: list[QemuMachine] = []
+     machines_nspawn: list[NspawnMachine] = []
++    machines_rewind: list[BootedMachine] = []
+     polling_conditions: list[PollingCondition]
+     race_timer: threading.Timer
+     keep_machine_state: bool
+@@ -235,6 +239,18 @@ class Driver:
+             for name, vm_config in self.config.vms.items()
+         ]
+ 
++        self.machines_rewind = [
++            BootedMachine(
++                name=name,
++                start_script=rewind_config.start_script,
++                tmp_dir=tmp_dir,
++                logger=self.logger,
++                callbacks=[self.check_polling_conditions],
++                out_dir=self.out_dir,
++            )
++            for name, rewind_config in self.config.rewind.items()
++        ]
++
+         if self.config.containers and in_nix_sandbox():
+             self._init_nspawn_environment()
+ 
+@@ -303,8 +319,12 @@ class Driver:
+             )  # set up /etc/machine-id
+ 
+     @property
+-    def machines(self) -> list[QemuMachine | NspawnMachine]:
+-        machines = self.machines_qemu + self.machines_nspawn
++    def machines(self) -> list[BaseMachine]:
++        machines: list[BaseMachine] = [
++            *self.machines_qemu,
++            *self.machines_nspawn,
++            *self.machines_rewind,
++        ]
+         # Sort the machines by name for consistency with `nodesAndContainers` in <nixos/lib/testing/network.nix>.
+         machines.sort(key=lambda machine: machine.name)
+         return machines
+@@ -352,6 +372,7 @@ class Driver:
+             machines=self.machines,
+             machines_qemu=self.machines_qemu,
+             machines_nspawn=self.machines_nspawn,
++            machines_rewind=self.machines_rewind,
+             vlans=self.vlans,
+             driver=self,
+             log=self.logger,
+@@ -367,13 +388,14 @@ class Driver:
+             BaseMachine=BaseMachine,  # for typing
+             QemuMachine=QemuMachine,  # for typing
+             NspawnMachine=NspawnMachine,  # for typing
++            BootedMachine=BootedMachine,  # for typing
+             t=AssertionTester(),
+             debug=self.debug,
+             dump_machine_ssh=self.dump_machine_ssh,
+         )
+-        machine_symbols: dict[
+-            str, QemuMachine | NspawnMachine | MachineDeprecationWrapper
+-        ] = {pythonize_name(m.name): m for m in self.machines}
++        machine_symbols: dict[str, BaseMachine | MachineDeprecationWrapper] = {
++            pythonize_name(m.name): m for m in self.machines
++        }
+         # If there's exactly one machine, make it available under the name
+         # "machine", even if it's not called that.
+         if len(self.machines) == 1 and "machine" not in machine_symbols:
+@@ -480,8 +502,14 @@ class Driver:
+                 except Exception as e:
+                     errors.append((machine.name, e))
+ 
++            # set up the network before containers connect to it
++            for machine in self.machines_rewind:
++                start_machine(machine)
++
+             threads = []
+             for machine in self.machines:
++                if machine in self.machines_rewind:
++                    continue
+                 # Create a thread for each machine's start method
+                 t = threading.Thread(
+                     target=start_machine,
 diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-index bc06669f3d4d..8d6e3fbeb0dc 100644
+index 8d6e3fbeb0dc..b6637874e61c 100644
 --- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
 +++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-@@ -457,6 +457,16 @@ class BaseMachine(ABC):
-         """Shutdown the machine gracefully, waiting for it to exit."""
-         ...
- 
-+    @abstractmethod
-+    def release(self) -> None:
-+        """Stop the machine immediately, at the end of the test."""
-+        ...
-+
-+    @abstractmethod
-+    def ssh_backdoor_command(self) -> str:
-+        """Return the command that opens an SSH session to the machine."""
-+        ...
-+
-     @staticmethod
-     def _systemctl_command(q: str, user: str | None = None) -> str:
-         r"""Build a `systemctl` command, or a `systemctl --user` one for `user`.
-@@ -1740,75 +1750,11 @@ class QemuMachine(BaseMachine):
-         self.efi_vars.write(add)
+@@ -2233,8 +2233,109 @@ class NspawnMachine(SharedKernelMachine):
+             self._reset_notify_state()
  
  
--class NspawnMachine(BaseMachine):
-+class SharedKernelMachine(BaseMachine):
-     """
--    A handle to a systemd-nspawn container machine with this name, that also
--    knows how to manage the machine lifecycle with the help of a start script / command.
-+    A machine that runs on the kernel of the driver.
-     """
- 
--    start_command: str
--    tmp_dir: Path
--    process: subprocess.Popen | None
--    pid: int | None
--
--    machine_sock_path: Path
--    machine_sock: socket.socket | None
--    notify_thread: threading.Thread | None
--    vnc: NspawnVnc | None
--
--    @staticmethod
--    def _machine_name_from_start_command(start_command: str) -> str:
--        """Extract the machine name from a start script of a container.
--
--        >>> NspawnMachine._machine_name_from_start_command(
--        ...     "/nix/store/hash-container/bin/run-foo-nspawn"
--        ... )
--        'foo'
--        >>> NspawnMachine._machine_name_from_start_command("run-foo-bar-nspawn")
--        'foo-bar'
--        >>> NspawnMachine._machine_name_from_start_command("/some/script")
--        Traceback (most recent call last):
--        AssertionError: Could not extract node name from /some/script
--        """
--        match = re.search("run-(.+)-nspawn", os.path.basename(start_command))
--        assert match is not None, f"Could not extract node name from {start_command}"
--        return match.group(1)
--
--    def __init__(
--        self,
--        out_dir: Path,
--        name: str | None,
--        start_command: str,
--        tmp_dir: Path,
--        logger: AbstractLogger,
--        callbacks: list[Callable] | None = None,
--        keep_machine_state: bool = False,
--        vnc: NspawnVncConfiguration | None = None,
--    ):
--        # TODO: don't compute `name` from `start_command` path, instead thread it down explicitly.
--        # See analogous TODO in `QemuStartCommand::machine_name`.
--        super().__init__(
--            out_dir=out_dir,
--            name=name or self._machine_name_from_start_command(start_command),
--            logger=logger,
--            callbacks=callbacks,
--            tmp_dir=tmp_dir,
--            keep_machine_state=keep_machine_state,
--        )
--
--        self.start_command = start_command
--        self.vnc_configuration = vnc
--        self.vnc = None
--        self.process = None
--        self.notify_thread = None
--        # State maintained by the notify-socket drainer thread (see
--        # `_drain_notify_socket`). Guarded by `_notify_lock`.
--        self._notify_lock = threading.Condition()
--        self._notify_ready = False
--        self._notify_leader_pid: int | None = None
--
--        self.machine_sock_path = self.tmp_dir / f"{self.name}-nspawn.sock"
--
-     def wait_for_x(self, timeout: Duration = dt.timedelta(minutes=15)) -> None:
-         """
-         Wait until it is possible to connect to the X server.
-@@ -1829,16 +1775,16 @@ class NspawnMachine(BaseMachine):
-         Literal characters get typed to avoid key syntax, e.g. "+" as a chord
-         separator:
- 
--        >>> print(NspawnMachine._xdotool_command("a"))
-+        >>> print(SharedKernelMachine._xdotool_command("a"))
-         xdotool type --clearmodifiers --delay 0 -- a
--        >>> print(NspawnMachine._xdotool_command("+"))
-+        >>> print(SharedKernelMachine._xdotool_command("+"))
-         xdotool type --clearmodifiers --delay 0 -- +
- 
-         Everything else is a key chord:
- 
--        >>> print(NspawnMachine._xdotool_command("ctrl-alt-ret"))
-+        >>> print(SharedKernelMachine._xdotool_command("ctrl-alt-ret"))
-         xdotool key --clearmodifiers ctrl+alt+Return
--        >>> print(NspawnMachine._xdotool_command("\\n"))
-+        >>> print(SharedKernelMachine._xdotool_command("\\n"))
-         xdotool key --clearmodifiers Return
-         """
-         if len(key) == 1 and key.isprintable():
-@@ -1864,7 +1810,7 @@ class NspawnMachine(BaseMachine):
- 
-     @contextmanager
-     def _managed_screenshot(self) -> Generator[Path]:
--        # xwd writes inside the container and xwdtopnm reads on the host, so
-+        # xwd writes inside the machine and xwdtopnm reads on the host, so
-         # the intermediate files must live in their shared directory.
-         with tempfile.TemporaryDirectory(dir=self.shared_dir) as shared_td:
-             shared_path = Path(shared_td)
-@@ -1891,6 +1837,82 @@ class NspawnMachine(BaseMachine):
-                 )
-             yield ppm_path
- 
-+    def requires_sync(self) -> bool:
-+        # The machine uses the page cache of the host, thus the host sees its
-+        # writes without a sync. sync() is not namespaced: it waits for the
-+        # writeback of all disks of the host.
-+        return False
-+
-+
-+class NspawnMachine(SharedKernelMachine):
++class BootedMachine(SharedKernelMachine):
 +    """
-+    A handle to a systemd-nspawn container machine with this name, that also
-+    knows how to manage the machine lifecycle with the help of a start script / command.
++    A handle to the system that runs the driver: the driver and the system
++    share one kernel, and the init of the system is PID 1.
 +    """
-+
-+    start_command: str
-+    tmp_dir: Path
-+    process: subprocess.Popen | None
-+    pid: int | None
-+
-+    machine_sock_path: Path
-+    machine_sock: socket.socket | None
-+    notify_thread: threading.Thread | None
-+    vnc: NspawnVnc | None
-+
-+    @staticmethod
-+    def _machine_name_from_start_command(start_command: str) -> str:
-+        """Extract the machine name from a start script of a container.
-+
-+        >>> NspawnMachine._machine_name_from_start_command(
-+        ...     "/nix/store/hash-container/bin/run-foo-nspawn"
-+        ... )
-+        'foo'
-+        >>> NspawnMachine._machine_name_from_start_command("run-foo-bar-nspawn")
-+        'foo-bar'
-+        >>> NspawnMachine._machine_name_from_start_command("/some/script")
-+        Traceback (most recent call last):
-+        AssertionError: Could not extract node name from /some/script
-+        """
-+        match = re.search("run-(.+)-nspawn", os.path.basename(start_command))
-+        assert match is not None, f"Could not extract node name from {start_command}"
-+        return match.group(1)
 +
 +    def __init__(
 +        self,
 +        out_dir: Path,
-+        name: str | None,
-+        start_command: str,
++        name: str,
++        start_script: Path,
 +        tmp_dir: Path,
 +        logger: AbstractLogger,
 +        callbacks: list[Callable] | None = None,
-+        keep_machine_state: bool = False,
-+        vnc: NspawnVncConfiguration | None = None,
 +    ):
-+        # TODO: don't compute `name` from `start_command` path, instead thread it down explicitly.
-+        # See analogous TODO in `QemuStartCommand::machine_name`.
 +        super().__init__(
 +            out_dir=out_dir,
-+            name=name or self._machine_name_from_start_command(start_command),
++            name=name,
++            tmp_dir=tmp_dir,
 +            logger=logger,
 +            callbacks=callbacks,
-+            tmp_dir=tmp_dir,
-+            keep_machine_state=keep_machine_state,
++            keep_machine_state=False,
 +        )
++        self.system = start_script.parent
++        self.booted = False
 +
-+        self.start_command = start_command
-+        self.vnc_configuration = vnc
-+        self.vnc = None
-+        self.process = None
-+        self.notify_thread = None
-+        # State maintained by the notify-socket drainer thread (see
-+        # `_drain_notify_socket`). Guarded by `_notify_lock`.
-+        self._notify_lock = threading.Condition()
-+        self._notify_ready = False
-+        self._notify_leader_pid: int | None = None
++    @cached_property
++    def get_systemd_process(self) -> int:
++        """Block until systemd accepts commands, and return its PID."""
++        start_time = time.monotonic()
++        while not Path("/run/systemd/private").exists():
++            if time.monotonic() - start_time > 300:
++                raise MachineError(f"{self.name}: systemd did not start")
++            time.sleep(0.1)
++        return 1
 +
-+        self.machine_sock_path = self.tmp_dir / f"{self.name}-nspawn.sock"
++    def start(self) -> None:
++        if self.booted:
++            return
++        _ = self.get_systemd_process
++        booted = Path("/run/booted-system").resolve()
++        if booted != self.system.resolve():
++            raise MachineError(
++                f"{self.name}: the driver does not run in the system of this machine "
++                f"(booted: {booted}, expected: {self.system}). "
++                "Build the test derivation, which runs the driver in the VM."
++            )
++        # Wait for `basic.target`; QEMU only starts after it too.
++        cp = subprocess.run(
++            [str(self.system / "sw/bin/systemctl"), "start", "basic.target"],
++            capture_output=True,
++            text=True,
++            timeout=300,
++        )
++        if cp.returncode != 0:
++            self.log(f"basic.target did not start: {cp.stderr.strip()}")
++        shared = Path("/tmp/shared")
++        if not shared.exists():
++            shared.symlink_to(self.shared_dir)
++        self.booted = True
++        self.log("systemd is up")
 +
-     def ssh_backdoor_command(self) -> str:
-         # documented in systemd-ssh-generator(8) and https://systemd.io/CONTAINER_INTERFACE/
-         socket_path = f"/run/systemd/nspawn/{self.name}/unix-export/ssh"
-@@ -1924,12 +1946,6 @@ class NspawnMachine(BaseMachine):
-     def is_up(self) -> bool:
-         return self.process is not None
++    def is_up(self) -> bool:
++        return self.booted
++
++    def _execute(
++        self,
++        command: str,
++        check_return: bool = True,
++        check_output: bool = True,
++        timeout: dt.timedelta | None = dt.timedelta(minutes=15),
++    ) -> tuple[int, str]:
++        self.start()
++        command = (
++            "set -eo pipefail; "
++            "export USER=root HOME=/root DISPLAY=:0.0; "
++            f"source /etc/profile; set -u; {command}"
++        )
++        cp = subprocess.run(
++            ["/bin/sh", "-c", command],
++            env={},
++            timeout=timeout.total_seconds() if timeout is not None else None,
++            stdout=subprocess.PIPE,
++            text=True,
++        )
++        return (cp.returncode, cp.stdout)
++
++    def ssh_backdoor_command(self) -> str:
++        raise MachineError(f"{self.name}: a booted machine has no SSH backdoor")
++
++    def release(self) -> None:
++        pass
++
++    def shutdown(self) -> None:
++        # Shutting down the system also stops the driver.
++        self.log("a booted machine cannot shut down")
++
++    def wait_for_shutdown(self, timeout: dt.timedelta | None = None) -> None:
++        self.log("a booted machine cannot shut down")
++
++
+ class MachineDeprecationWrapper:
+-    def __init__(self, msg: str, machine: QemuMachine | NspawnMachine):
++    def __init__(self, msg: str, machine: BaseMachine):
+         self.msg = msg
+         self.machine = machine
  
--    def requires_sync(self) -> bool:
--        # The container uses the page cache of the host, thus the host sees its
--        # writes without a sync. sync() is not namespaced: it waits for the
--        # writeback of all disks of the host.
--        return False
--
-     @staticmethod
-     def _parse_sd_notify(data: bytes) -> tuple[bool, int | None]:
-         """Extract readiness and the leader PID from an `sd_notify` datagram.
+diff --git a/nixos/lib/test-script-prepend.py b/nixos/lib/test-script-prepend.py
+index cc72a008b826..7b1f1a559134 100644
+--- a/nixos/lib/test-script-prepend.py
++++ b/nixos/lib/test-script-prepend.py
+@@ -11,7 +11,7 @@ from test_driver.driver import Driver
+ from test_driver.logger import AbstractLogger, CompositeLogger
+ from typing_extensions import Protocol
+ 
+-from test_driver.machine import BaseMachine, NspawnMachine, QemuMachine
++from test_driver.machine import BaseMachine, BootedMachine, NspawnMachine, QemuMachine
+ from test_driver.vlan import VLan
+ 
+ 
+@@ -55,6 +55,7 @@ debug: DebugAbstract = DebugNop()
+ machines: List[BaseMachine] = []
+ machines_nspawn: List[NspawnMachine] = []
+ machines_qemu: List[QemuMachine] = []
++machines_rewind: List[BootedMachine] = []
+ t = AssertionTester()
+ vlans: List[VLan] = []
+ 
+@@ -78,6 +79,10 @@ def create_fake_nspawn_machine() -> NspawnMachine:
+     raise Exception("fake nspawn machine")
+ 
+ 
++def create_fake_booted_machine() -> BootedMachine:
++    raise Exception("fake booted machine")
++
++
+ def create_fake_vlan() -> VLan:
+     raise Exception("fake vlan")
+ 
+diff --git a/nixos/lib/testing/default.nix b/nixos/lib/testing/default.nix
+index 45e82693d265..bbab21586548 100644
+--- a/nixos/lib/testing/default.nix
++++ b/nixos/lib/testing/default.nix
+@@ -28,6 +28,7 @@ let
+     ./network.nix
+     ./nodes.nix
+     ./pkgs.nix
++    ./rewind.nix
+     ./run.nix
+     ./testScript.nix
+   ];
+diff --git a/nixos/lib/testing/driver-configuration.nix b/nixos/lib/testing/driver-configuration.nix
+index 2f30ec0e95db..dccf5634d823 100644
+--- a/nixos/lib/testing/driver-configuration.nix
++++ b/nixos/lib/testing/driver-configuration.nix
+@@ -56,6 +56,9 @@ in
+               );
+             };
+           };
++          rewind = nodeConfigurationAttrs { } // {
++            default = { };
++          };
+           vlans = lib.mkOption {
+             internal = true;
+             type = types.listOf types.ints.unsigned;
+diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
+index 2cdbb72bc5fe..666de2e125b7 100644
+--- a/nixos/lib/testing/driver.nix
++++ b/nixos/lib/testing/driver.nix
+@@ -50,10 +50,13 @@ let
+       containerMachineTypeHints = map (
+         name: "${pythonizeName name} = create_fake_nspawn_machine()"
+       ) containerMachineNames;
++      rewindMachineTypeHints = map (name: "${pythonizeName name} = create_fake_booted_machine()") (
++        lib.attrNames config.driverConfiguration.rewind
++      );
+       vlanTypeHints = map (i: "vlan${toString i} = create_fake_vlan()") config.driverConfiguration.vlans;
+     in
+     lib.strings.concatStringsSep "\n" (
+-      vlanTypeHints ++ vmMachineTypeHints ++ containerMachineTypeHints
++      vlanTypeHints ++ vmMachineTypeHints ++ containerMachineTypeHints ++ rewindMachineTypeHints
+     );
+ 
+   withChecks = lib.warnIf config.skipLint "Linting is disabled";
 diff --git a/nixos/lib/testing/nodes.nix b/nixos/lib/testing/nodes.nix
-index 6a90990b1829..ab2bb20bc335 100644
+index ab2bb20bc335..c8b499c650d6 100644
 --- a/nixos/lib/testing/nodes.nix
 +++ b/nixos/lib/testing/nodes.nix
-@@ -82,47 +82,49 @@ let
-       virtualisation.host.pkgs = hostPkgs;
-     }
-   ];
-+  # Settings for a NixOS system without its own kernel.
-+  containerTestModule = (
-+    { pkgs, ... }:
-+    {
-+      key = "container-test";
-+
-+      # PAM requires setuid and doesn't work in the build sandbox.
-+      # https://github.com/NixOS/nix/blob/959c244a1265f4048390f3ad21679219d7b27a99/src/libstore/unix/build/linux-derivation-builder.cc#L63
-+      services.openssh.settings.UsePAM = false;
-+
-+      # Networking for tests is statically configured by default.
-+      # dhcpcd times out after blocking for a long time, which slows down tests.
-+      # See https://github.com/NixOS/nixpkgs/pull/478109#discussion_r2867570799
-+      networking.useDHCP = lib.mkDefault false;
-+
-+      # Disable Info manual directory generation to prevent build failures.
-+      #
-+      # Context: 'install-info' (from texinfo) is triggered during system-path
-+      # generation to index manuals, but it requires 'gzip' in the $PATH to
-+      # decompress them.
-+      # When 'networking.useDHCP' is set to false, transitive dependencies
-+      # (like dhcpcd or other network tools) that normally pull 'gzip' into
-+      # the system environment are removed. This leaves 'install-info'
-+      # stranded without 'gzip', causing the 'system-path' derivation to fail.
-+      # Since nspawn containers are typically minimal, disabling 'info'
-+      # is a cleaner fix than explicitly adding 'gzip' to systemPackages.
-+      documentation.info.enable = lib.mkDefault false;
-+
-+      # Gross, insecure hack to make login work. See above.
-+      security.pam.services.login = {
-+        text = ''
-+          auth sufficient ${pkgs.linux-pam}/lib/security/pam_permit.so
-+          account sufficient ${pkgs.linux-pam}/lib/security/pam_permit.so
-+          password sufficient ${pkgs.linux-pam}/lib/security/pam_permit.so
-+          session sufficient ${pkgs.linux-pam}/lib/security/pam_permit.so
-+        '';
-+      };
-+    }
-+  );
-   baseNspawnOS = baseOS [
-     ../../modules/virtualisation/nspawn-container
+@@ -126,6 +126,79 @@ let
      config.containerDefaults
--    (
--      { pkgs, ... }:
--      {
--        key = "base-nspawn";
--
--        # PAM requires setuid and doesn't work in the build sandbox.
--        # https://github.com/NixOS/nix/blob/959c244a1265f4048390f3ad21679219d7b27a99/src/libstore/unix/build/linux-derivation-builder.cc#L63
--        services.openssh.settings.UsePAM = false;
--
--        # Networking for tests is statically configured by default.
--        # dhcpcd times out after blocking for a long time, which slows down tests.
--        # See https://github.com/NixOS/nixpkgs/pull/478109#discussion_r2867570799
--        networking.useDHCP = lib.mkDefault false;
--
--        # Disable Info manual directory generation to prevent build failures.
--        #
--        # Context: 'install-info' (from texinfo) is triggered during system-path
--        # generation to index manuals, but it requires 'gzip' in the $PATH to
--        # decompress them.
--        # When 'networking.useDHCP' is set to false, transitive dependencies
--        # (like dhcpcd or other network tools) that normally pull 'gzip' into
--        # the system environment are removed. This leaves 'install-info'
--        # stranded without 'gzip', causing the 'system-path' derivation to fail.
--        # Since nspawn containers are typically minimal, disabling 'info'
--        # is a cleaner fix than explicitly adding 'gzip' to systemPackages.
--        documentation.info.enable = lib.mkDefault false;
--
--        # Gross, insecure hack to make login work. See above.
--        security.pam.services.login = {
--          text = ''
--            auth sufficient ${pkgs.linux-pam}/lib/security/pam_permit.so
--            account sufficient ${pkgs.linux-pam}/lib/security/pam_permit.so
--            password sufficient ${pkgs.linux-pam}/lib/security/pam_permit.so
--            session sufficient ${pkgs.linux-pam}/lib/security/pam_permit.so
--          '';
--        };
--      }
--    )
-+    containerTestModule
+     containerTestModule
    ];
++  baseRewindOS = baseOS [
++    containerTestModule
++    {
++      key = "base-rewind";
++      # Run as the VM's PID 1, and reuse its kernel.
++      # Mounts of an nspawn container are those that Rewind's init makes.
++      boot.isNspawnContainer = true;
++      # `$out` is in the store
++      boot.nixStoreMountOpts = [
++        "nodev"
++        "nosuid"
++      ];
++      # `GOMAXPROCS` above one makes the run hang, as threads await one another.
++      systemd.globalEnvironment.GOMAXPROCS = lib.mkDefault "1";
++      environment.variables.GOMAXPROCS = lib.mkDefault "1";
++      # We have no `resolv.conf`, so override `container-config.nix`'s `true`.
++      networking.useHostResolvConf = lib.mkOverride 999 false;
++    }
++    (
++      { config, options, ... }:
++      {
++        # Rewind's kernel does not support loading kernel modules
++        warnings =
++          lib.optional (options.boot.kernelPackages.highestPrio < 1500)
++            "A machine in `rewindvms` runs the kernel of Rewind VM, thus `boot.kernelPackages` has no effect. A feature that needs this kernel works only if the kernel of Rewind VM has it."
++          ++
++            lib.optional (config.boot.kernelModules != [ ])
++              "A machine in `rewindvms` cannot load kernel modules, because the kernel of Rewind VM has none. The system starts without these modules: ${lib.concatStringsSep ", " config.boot.kernelModules}. A feature that needs one of them works only if the kernel of Rewind VM has it built in.";
++      }
++    )
++    (
++      { config, pkgs, ... }:
++      let
++        interfaces = lib.attrValues config.virtualisation.allInterfaces;
++        vlans = lib.unique (map (i: i.vlan) interfaces);
++      in
++      {
++        # The VM has no network device, and the bridges are inside the VM.
++        # Containers of the test connect to this same VLAN.
++        boot.kernel.sysctl = lib.genAttrs [
++          "net.bridge.bridge-nf-call-arptables"
++          "net.bridge.bridge-nf-call-iptables"
++          "net.bridge.bridge-nf-call-ip6tables"
++        ] (_: lib.mkDefault 0);
++        systemd.services.rewind-vlans = lib.mkIf (interfaces != [ ]) {
++          description = "Connect the interfaces of the test to their VLANs";
++          wantedBy = [ "sysinit.target" ];
++          before = [
++            "sysinit.target"
++            "network-pre.target"
++          ];
++          unitConfig.DefaultDependencies = false;
++          serviceConfig = {
++            Type = "oneshot";
++            RemainAfterExit = true;
++          };
++          path = [ pkgs.iproute2 ];
++          script = lib.concatLines (
++            map (vlan: ''
++              # A container that starts before this service creates the
++              # bridge with addresses. Remove them.
++              ip link add br${toString vlan} type bridge || ip addr flush dev br${toString vlan}
++              ip link set br${toString vlan} up
++            '') vlans
++            ++ lib.imap1 (n: i: ''
++              ip link add ${lib.escapeShellArg i.name} type veth peer name rewind-veth${toString n}
++              ip link set rewind-veth${toString n} master br${toString i.vlan} up
++            '') interfaces
++          );
++        };
++      }
++    )
++  ];
  
    # TODO (lib): Dedup with run.nix, add to lib/options.nix
+   mkOneUp = opt: f: lib.mkOverride (opt.highestPrio - 1) (f opt.value);
+@@ -177,6 +250,12 @@ in
+       internal = true;
+     };
+ 
++    rewindNode.type = mkOption {
++      type = types.raw;
++      default = baseRewindOS.type;
++      internal = true;
++    };
++
+     containers = mkOption {
+       type = types.lazyAttrsOf config.container.type;
+       default = { };
+@@ -196,24 +275,28 @@ in
+       readOnly = true;
+       internal = true;
+       description = ''
+-        Basically a merge of [{option}`nodes`](#test-opt-nodes) and [{option}`containers`](#test-opt-containers).
++        Basically a merge of [{option}`nodes`](#test-opt-nodes), [{option}`containers`](#test-opt-containers) and [{option}`rewindvms`](#test-opt-rewindvms).
+ 
+-        This ensures that there are no name collisions between nodes and containers.
++        This ensures that there are no name collisions between these machines.
+       '';
+       default =
+         let
+-          overlappingNames = lib.intersectLists (lib.attrNames config.nodes) (
+-            lib.attrNames config.containers
++          kinds = {
++            inherit (config) nodes containers rewindvms;
++          };
++          kindsOf = name: lib.attrNames (lib.filterAttrs (_: machines: machines ? ${name}) kinds);
++          overlaps = lib.filter (name: lib.length (kindsOf name) > 1) (
++            lib.concatMap lib.attrNames (lib.attrValues kinds)
+           );
+         in
+-        lib.throwIfNot (overlappingNames == [ ])
+-          "The following names are used in both `nodes` and `containers`: ${lib.concatStringsSep ", " overlappingNames}"
+-          (config.nodes // config.containers);
++        lib.throwIfNot (overlaps == [ ])
++          "The following names are used in more than one of `nodes`, `containers` and `rewindvms`: ${lib.concatStringsSep ", " (lib.unique overlaps)}"
++          (config.nodes // config.containers // config.rewindvms);
+     };
+ 
+     defaults = mkOption {
+       description = ''
+-        NixOS configuration that is applied to all [{option}`nodes`](#test-opt-nodes) and [{option}`containers`](#test-opt-containers).
++        NixOS configuration that is applied to all [{option}`nodes`](#test-opt-nodes), [{option}`containers`](#test-opt-containers) and [{option}`rewindvms`](#test-opt-rewindvms).
+       '';
+       type = types.deferredModule;
+       default = { };
+@@ -237,7 +320,7 @@ in
+ 
+     extraBaseModules = mkOption {
+       description = ''
+-        NixOS configuration that, like [{option}`defaults`](#test-opt-defaults), is applied to all [{option}`nodes`](#test-opt-nodes) and [{option}`containers`](#test-opt-containers) and can not be undone with [`specialisation.<name>.inheritParentConfig`](https://search.nixos.org/options?show=specialisation.%3Cname%3E.inheritParentConfig&from=0&size=50&sort=relevance&type=packages&query=specialisation).
++        NixOS configuration that, like [{option}`defaults`](#test-opt-defaults), is applied to all [{option}`nodes`](#test-opt-nodes), [{option}`containers`](#test-opt-containers) and [{option}`rewindvms`](#test-opt-rewindvms) and can not be undone with [`specialisation.<name>.inheritParentConfig`](https://search.nixos.org/options?show=specialisation.%3Cname%3E.inheritParentConfig&from=0&size=50&sort=relevance&type=packages&query=specialisation).
+       '';
+       type = types.deferredModule;
+       default = { };
+@@ -307,7 +390,7 @@ in
+             "Module argument `nodes.${name}.config` is deprecated. Use `nodes.${name}` instead."
+             config;
+       }
+-    ) config.nodes;
++    ) (config.nodes // config.rewindvms);
+ 
+     passthru.nodes = config.nodesCompat;
+     passthru.containers = config.containers;
+diff --git a/nixos/lib/testing/rewind.nix b/nixos/lib/testing/rewind.nix
+new file mode 100644
+index 000000000000..5a2d649db947
+--- /dev/null
++++ b/nixos/lib/testing/rewind.nix
+@@ -0,0 +1,143 @@
++# Run a NixOS test in Rewind VM, so runs give the same result each time.
++{
++  config,
++  hostPkgs,
++  lib,
++  ...
++}:
++let
++  inherit (lib) types mkOption;
++  cfg = config.rewind;
++  names = lib.attrNames config.rewindvms;
++  name = lib.head names;
++  node = config.rewindvms.${name};
++  init = "${node.system.build.toplevel}/init";
++  cpuVendors = [
++    "amd"
++    "intel"
++  ];
++in
++{
++  options.rewindvms = mkOption {
++    type = types.lazyAttrsOf config.rewindNode.type;
++    default = { };
++    visible = "shallow";
++    description = ''
++      The NixOS configuration of the machine that runs in Rewind VM, a deterministic VM.
++      It must have exactly one attribute, as the VM runs one system.
++      The test can then have no [{option}`nodes`](#test-opt-nodes).
++      [{option}`containers`](#test-opt-containers) of the test run in the VM.
++
++      The VM boots this system, and the test script runs as root in this system.
++      The system has no kernel of its own: it runs the kernel of Rewind VM, which has no loadable modules.
++      The builder must have the system features `kvm` and `rewind-<vendor>`, where `<vendor>` is [{option}`rewind.vm.cpuVendor`](#test-opt-rewind.vm.cpuVendor).
++    '';
++  };
++
++  options.rewind = {
++    package = lib.mkPackageOption hostPkgs "rewindvm" { };
++
++    vm = mkOption {
++      description = "The machine of the VM, as given to `rewindvm.lib.inRewind`.";
++      example = lib.literalExpression ''
++        {
++          seed = 1;
++          cpuVendor = "intel";
++        }
++      '';
++      default = { };
++      type = types.submodule {
++        freeformType = types.attrsOf types.raw;
++        options = {
++          epoch = mkOption {
++            type = types.int;
++            default = 1790985600;
++            description = "The wall clock of the VM at boot, in seconds since the Unix epoch.";
++          };
++          clock = mkOption {
++            type = types.enum [
++              "branches"
++              "exits"
++            ];
++            default = "exits";
++            description = ''
++              What moves the clock of the VM in addition to exits: the branch counter of the builder (`"branches"`), or nothing (`"exits"`).
++              `"exits"` needs no performance counter on the builder.
++              With `"exits"`, the clock stops while the VM runs without exits. A program that spins until a time passes then hangs the test.
++              `"branches"` needs the performance counters of the builder in the sandbox, see [Running tests in Rewind VM](#ssec-nixos-test-rewind).
++            '';
++          };
++          mem = mkOption {
++            type = types.ints.positive;
++            default = 3072;
++            description = "The VM's memory, in MiB. The build directory is in memory too.";
++          };
++          cores = mkOption {
++            type = types.ints.positive;
++            default = 1;
++            description = "The number of CPUs that the VM reports. The VM has one vCPU, so a higher value makes for threads awaiting one another.";
++          };
++          cpuVendor = mkOption {
++            type = types.nullOr (types.enum cpuVendors);
++            default = null;
++            description = ''
++              The CPU vendor of the builder. Run results differ by CPU vendor, so the vendor is part of the test derivation. The test builds only on a builder with system feature `rewind-<vendor>`.
++              The test attributes `amd.<seed>` and `intel.<seed>` set this option and `seed`.
++            '';
++          };
++        };
++      };
++    };
++  };
++
++  config = lib.mkIf (config.rewindvms != { }) {
++    assertions = [
++      {
++        assertion = lib.length names == 1;
++        message = "`rewindvms` must have exactly one machine, because Rewind VM runs one system. It has: ${lib.concatStringsSep ", " names}.";
++      }
++      {
++        assertion = config.nodes == { };
++        message = "A test with `rewindvms` cannot have `nodes`.";
++      }
++      {
++        assertion = cfg.vm.cpuVendor != null;
++        message = "`rewind.vm.cpuVendor` is not set. Build the attribute `amd.<seed>` or `intel.<seed>` of the test, for example `amd.0`.";
++      }
++    ];
++
++    # The driver runs in the VM, so systemd-nspawn needs no `uid-range`.
++    requiredFeatures.uid-range = lib.mkDefault false;
++
++    rawTestDerivation = lib.mkForce (
++      lib.overrideDerivation
++        (cfg.package.lib.inRewind cfg.vm (hostPkgs.stdenv.mkDerivation config.rawTestDerivationArg))
++        (_: {
++          rewindBoot = init;
++        })
++    );
++
++    # `<test>.<vendor>.<seed>`, with `seed` in 0-16
++    passthru = lib.genAttrs cpuVendors (
++      cpuVendor:
++      lib.genList (
++        seed:
++        config.passthru.extend {
++          modules = [
++            {
++              rewind.vm = {
++                cpuVendor = lib.mkForce cpuVendor;
++                seed = lib.mkForce seed;
++              };
++            }
++          ];
++        }
++      ) 17
++    );
++
++    driverConfiguration.rewind = lib.mapAttrs (n: _: {
++      name = n;
++      start_script = init;
++    }) config.rewindvms;
++  };
++}
+diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
+index 0e5a7a96c471..df490f44bf39 100644
+--- a/nixos/lib/testing/run.nix
++++ b/nixos/lib/testing/run.nix
+@@ -156,9 +156,11 @@ in
+       {
+         name =
+           let
+-            inherit (config.driverConfiguration) containers vms;
++            inherit (config.driverConfiguration) containers vms rewind;
+             kind = lib.concatStringsSep "-and-" (
+-              (lib.optional (containers != { }) "container") ++ (lib.optional (vms != { }) "vm")
++              (lib.optional (containers != { }) "container")
++              ++ (lib.optional (vms != { }) "vm")
++              ++ (lib.optional (rewind != { }) "rewind")
+             );
+           in
+           "${kind}-test-run-${config.name}";
+diff --git a/nixos/lib/testing/testScript.nix b/nixos/lib/testing/testScript.nix
+index 591330a40fd8..31a1f9174582 100644
+--- a/nixos/lib/testing/testScript.nix
++++ b/nixos/lib/testing/testScript.nix
+@@ -48,7 +48,7 @@ in
+     testScriptString = config.testScript {
+       nodes = lib.mapAttrs (
+         k: v:
+-        if v.virtualisation.useNixStoreImage then
++        if v.virtualisation.useNixStoreImage or false then
+           # prevent infinite recursion when testScript would
+           # reference v's toplevel
+           config.withoutTestScriptReferences.nodesCompat.${k}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7b784a585193..f777893cd5c8 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -198,6 +198,8 @@ in
+     ssh-backdoor = runTestOn [ "x86_64-linux" ] ./nixos-test-driver/ssh-backdoor.nix;
+     console-log = runTest ./nixos-test-driver/console-log.nix;
+     containers = runTest ./nixos-test-driver/containers.nix;
++    rewind = runTestOn [ "x86_64-linux" ] ./nixos-test-driver/rewind.nix;
++    rewind-containers = runTestOn [ "x86_64-linux" ] ./nixos-test-driver/rewind-containers.nix;
+     nspawn-interactive = runTest ./nixos-test-driver/nspawn-interactive.nix;
+     nspawn-daemon-reexec-dbus = runTest ./nspawn-daemon-reexec-dbus.nix;
+     nspawn-restart = runTest ./nixos-test-driver/nspawn-restart.nix;
+diff --git a/nixos/tests/nixos-test-driver/rewind-containers.nix b/nixos/tests/nixos-test-driver/rewind-containers.nix
+new file mode 100644
+index 000000000000..aba53ee075ff
+--- /dev/null
++++ b/nixos/tests/nixos-test-driver/rewind-containers.nix
+@@ -0,0 +1,20 @@
++# a rewindvm test with a container: containers run in the VM, and connect over VLAN 1
++{
++  name = "rewind-containers";
++  meta.maintainers = [ ];
++  # hydra lacks feature `rewind-<vendor>`
++  meta.hydraPlatforms = [ ];
++
++  rewindvms.machine = { };
++  containers.c = { };
++
++  testScript = ''
++    machine.wait_for_unit("multi-user.target")
++    c.start()
++    c.wait_for_unit("multi-user.target")
++    machine.wait_for_unit("network.target")
++    machine.succeed("ip -4 addr show eth1 | grep -q 192.168.1.2/24")
++    machine.succeed("ping -c1 -W5 c")
++    c.succeed("ping -c1 -W5 machine")
++  '';
++}
+diff --git a/nixos/tests/nixos-test-driver/rewind.nix b/nixos/tests/nixos-test-driver/rewind.nix
+new file mode 100644
+index 000000000000..52ed8077cf3a
+--- /dev/null
++++ b/nixos/tests/nixos-test-driver/rewind.nix
+@@ -0,0 +1,17 @@
++# A test in Rewind VM. The VM runs both the test script and the machine.
++{
++  name = "rewind";
++  meta.maintainers = [ ];
++  # hydra builders lack feature `rewind-<vendor>`
++  meta.hydraPlatforms = [ ];
++
++  rewindvms.machine = { };
++
++  testScript = ''
++    machine.wait_for_unit("multi-user.target")
++    # PID 1 is systemd
++    machine.succeed("test \"$(readlink /proc/1/exe)\" = \"$(readlink -f /run/current-system/systemd/lib/systemd/systemd)\"")
++    machine.fail("systemd-detect-virt --container")
++    assert machine.succeed("systemctl is-system-running").strip() == "running"
++  '';
++}
