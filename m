@@ -1,30 +1,30 @@
 From: "ekzyis" <ekzyis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aflplusplus: remove IFD when withNyx is enabled, set sourceRoot in nix
-Date: Wed, 23 Dec 2026 09:43:27 +0000
-Message-ID: <605980.rc5030595146@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 09:47:08 +0000
+Message-ID: <605980.rc5030640340@nixpkgs.nixlore.dev>
 In-Reply-To: <605980.patch.5330acd028b7@nixpkgs.nixlore.dev>
 References: <605980@nixpkgs.nixlore.dev> <605980.patch.5330acd028b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605980#discussion_r5030595146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605980#discussion_r5030640340
 X-GitHub-Login: ekzyis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223094327.aGJ7BggTkhHwj56DtmYLIpGBuN4IBYI4xipu9MLLZl4@z>
+Message-ID: <20261223094708.IUQuz1SsXXGqXptSl1-2l2aJltEUFjvYXzuKCBe13vs@z>
 
-> diff --git a/pkgs/tools/security/aflplusplus/nyx_mode/QEMU-Nyx/qemu-nyx.nix b/pkgs/tools/security/aflplusplus/nyx_mode/QEMU-Nyx/qemu-nyx.nix
-> @@ -14,14 +13,11 @@
->  # this derivation assumes x86_64-linux
->  assert stdenv.targetPlatform.system == "x86_64-linux";
->  
+> diff --git a/pkgs/tools/security/aflplusplus/nyx_mode/packer/packer.nix b/pkgs/tools/security/aflplusplus/nyx_mode/packer/packer.nix
+> @@ -23,14 +21,11 @@ let
+>      ps.jinja2
+>    ]);
+>  in
 > -stdenv.mkDerivation {
-> -  version = builtins.readFile (aflplusplus.src + "/nyx_mode/QEMU_NYX_VERSION");
-> -  pname = "QEMU-Nyx";
+> -  version = builtins.readFile (aflplusplus.src + "/nyx_mode/PACKER_VERSION");
+> -  pname = "nyx-packer";
 > +stdenv.mkDerivation (finalAttrs: {
-> +  name = "aflplusplus-${aflplusplus.version}-qemu-nyx";
+> +  name = "aflplusplus-${aflplusplus.version}-nyx-packer";
 
 ```suggestion
-  pname = "aflplusplus-qemu-nyx";
+  pname = "aflplusplus-nyx-packer";
   inherit (aflplusplus) version;
 ```
