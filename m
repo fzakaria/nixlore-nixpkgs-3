@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] perfetto: fix cross-compilation conditional
-Date: Wed, 23 Dec 2026 11:42:52 +0000
-Message-ID: <606375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perfetto: fix cross-compilation conditional
+Date: Wed, 23 Dec 2026 11:42:53 +0000
+Message-ID: <606375.patch.be7588a52af8@nixpkgs.nixlore.dev>
+In-Reply-To: <606375@nixpkgs.nixlore.dev>
+References: <606375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606375/commits/be7588a52af8386f2f4667a00b21547e67aee0ec
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #606367.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4feb2d8e513f621c3862f6ca1eb4dc5542b9e8ae)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606375
-base-commit: e865f3582928338959d2339e3e9482445c0df3fa
+ pkgs/by-name/pe/perfetto/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pe/perfetto/package.nix b/pkgs/by-name/pe/perfetto/package.nix
+index 4b9136c7da0a..2e303b154c6c 100644
+--- a/pkgs/by-name/pe/perfetto/package.nix
++++ b/pkgs/by-name/pe/perfetto/package.nix
+@@ -26,7 +26,7 @@
+ 
+ let
+   inherit (stdenv.hostPlatform) isStatic isDarwin extensions;
+-  isCross = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++  isCross = stdenv.buildPlatform != stdenv.hostPlatform;
+   libName = "libperfetto${if isStatic then ".a" else extensions.sharedLibrary}";
+ 
+   # Required for both the SDK and tools output:
