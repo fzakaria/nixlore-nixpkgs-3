@@ -1,12 +1,12 @@
 From: "Rajveer Singh" <therajveersingh@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixbox: init at 0.5.5
-Date: Wed, 23 Dec 2026 03:49:59 +0000
-Message-ID: <606263.patch.ce87c24cc6c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixbox-cli: init at 0.5.5
+Date: Wed, 23 Dec 2026 03:50:00 +0000
+Message-ID: <606263.patch.cb809167d444@nixpkgs.nixlore.dev>
 In-Reply-To: <606263@nixpkgs.nixlore.dev>
 References: <606263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606263/commits/ce87c24cc6c8e68f0b0cfb5e71b9dad47618a746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606263/commits/cb809167d4440ec07a0c36ebaf924ea5d641a0c8
 X-GitHub-Login: SINGH-RAJVEER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,52 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (gpt-6.2-sol)
 ---
- pkgs/by-name/ni/nixbox/package.nix | 109 +++++++++++++++++++++++++++++
- 1 file changed, 109 insertions(+)
- create mode 100644 pkgs/by-name/ni/nixbox/package.nix
+ pkgs/by-name/ni/nixbox-cli/package.nix | 77 ++++++++++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nixbox-cli/package.nix
 
-diff --git a/pkgs/by-name/ni/nixbox/package.nix b/pkgs/by-name/ni/nixbox/package.nix
+diff --git a/pkgs/by-name/ni/nixbox-cli/package.nix b/pkgs/by-name/ni/nixbox-cli/package.nix
 new file mode 100644
-index 000000000000..83f6939f10cf
+index 000000000000..280906a7da52
 --- /dev/null
-+++ b/pkgs/by-name/ni/nixbox/package.nix
-@@ -0,0 +1,109 @@
++++ b/pkgs/by-name/ni/nixbox-cli/package.nix
+@@ -0,0 +1,77 @@
 +{
 +  lib,
-+  stdenv,
 +  rustPlatform,
 +  fetchFromGitHub,
 +  makeWrapper,
 +  pkg-config,
-+  desktop-file-utils,
 +  aws-lc,
-+  fontconfig,
-+  freetype,
-+  libx11,
-+  libxcb,
-+  libxkbcommon,
-+  mesa,
-+  vulkan-loader,
-+  wayland,
 +  gh,
 +  git,
 +  jujutsu,
 +  nix,
 +}:
 +
-+let
-+  graphicsLibraries = [
-+    libx11
-+    libxcb
-+    libxkbcommon
-+    vulkan-loader
-+    wayland
-+  ];
-+in
 +rustPlatform.buildRustPackage (finalAttrs: {
 +  __structuredAttrs = true;
 +
-+  pname = "nixbox";
++  pname = "nixbox-cli";
 +  version = "0.5.5";
 +
 +  src = fetchFromGitHub {
@@ -69,67 +50,54 @@ index 000000000000..83f6939f10cf
 +    hash = "sha256-Qu49MUl0W0Xx5J0qndqo+cQQzlE99H7NsNyZRaMmVC0=";
 +  };
 +
++  cargoDepsName = "nixbox-${finalAttrs.version}";
 +  cargoHash = "sha256-0otLI6lWXZv0sP1LAWvP7h7vu8xBi0ADPBdQ2I6jJiM=";
 +
 +  cargoBuildFlags = [
 +    "-p"
-+    "nixbox"
++    "nixbox-cli"
 +  ];
-+  cargoTestFlags = finalAttrs.cargoBuildFlags;
-+  buildFeatures = [ "native" ];
-+  checkFeatures = finalAttrs.buildFeatures;
++  cargoTestFlags = finalAttrs.cargoBuildFlags ++ [
++    "-p"
++    "nixbox-cmd"
++  ];
 +
 +  strictDeps = true;
 +  nativeBuildInputs = [
-+    desktop-file-utils
 +    makeWrapper
 +    pkg-config
 +  ];
-+  buildInputs = [
-+    aws-lc
-+    fontconfig
-+    freetype
-+  ]
-+  ++ graphicsLibraries;
++  buildInputs = [ aws-lc ];
 +  nativeCheckInputs = [
 +    git
 +    jujutsu
 +  ];
 +
-+  env.NIXBOX_LAVAPIPE_ICD = "${mesa}/share/vulkan/icd.d/lvp_icd.${stdenv.hostPlatform.parsed.cpu.name}.json";
-+
-+  postInstall = ''
-+    test -r "$NIXBOX_LAVAPIPE_ICD"
-+    install -Dm644 assets/nixbox.svg "$out/share/icons/hicolor/scalable/apps/nixbox.svg"
-+    install -Dm644 assets/nixbox.desktop.in "$out/share/applications/nixbox.desktop"
-+    substituteInPlace "$out/share/applications/nixbox.desktop" \
-+      --replace-fail '@NIXBOX_EXEC@' "$out/bin/nixbox-gui"
-+    desktop-file-validate "$out/share/applications/nixbox.desktop"
-+  '';
-+
 +  postFixup = ''
-+    wrapProgram "$out/bin/nixbox-gui" \
-+      --suffix PATH : ${
-+        lib.makeBinPath [
-+          gh
-+          git
-+          jujutsu
-+          nix
-+        ]
-+      } \
-+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath graphicsLibraries}
++    for executable in nixbox-cli nb; do
++      wrapProgram "$out/bin/$executable" \
++        --suffix PATH : ${
++          lib.makeBinPath [
++            gh
++            git
++            jujutsu
++            nix
++          ]
++        }
++    done
 +  '';
 +
 +  meta = {
-+    description = "Desktop package manager for NixOS and Home Manager";
++    description = "Command-line package manager for NixOS and Home Manager";
 +    homepage = "https://github.com/SINGH-RAJVEER/nixbox";
 +    changelog = "https://github.com/SINGH-RAJVEER/nixbox/releases/tag/v${finalAttrs.version}";
 +    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ rajveer ];
-+    mainProgram = "nixbox-gui";
++    mainProgram = "nixbox-cli";
 +    platforms = [
 +      "x86_64-linux"
 +      "aarch64-linux"
++      "aarch64-darwin"
 +    ];
 +  };
 +})
