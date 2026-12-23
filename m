@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kage: 0.20.0 -> 0.20.2
-Date: Wed, 23 Dec 2026 05:32:17 +0000
-Message-ID: <606027.merged.1798003937@nixpkgs.nixlore.dev>
-In-Reply-To: <606027@nixpkgs.nixlore.dev>
-References: <606027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goawk: 1.33.0 -> 1.34.0
+Date: Wed, 23 Dec 2026 05:32:20 +0000
+Message-ID: <606193.c7980872651@nixpkgs.nixlore.dev>
+In-Reply-To: <606193@nixpkgs.nixlore.dev>
+References: <606193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606027
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606193#issuecomment-7980872651
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 958358e88db4a2bb86f4a9459acc1f4097193ada.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606193`
+Commit: `2715dc0f42c99f3085fd9c68ab5e4535942361a7`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- goawk
