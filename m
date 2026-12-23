@@ -1,50 +1,63 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audiobookshelf: 3.0.0 -> 3.0.1
-Date: Wed, 23 Dec 2026 03:16:55 +0000
-Message-ID: <606254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audiobookshelf: 3.0.0 -> 3.0.1
+Date: Wed, 23 Dec 2026 03:16:56 +0000
+Message-ID: <606254.patch.d9cebdec6a04@nixpkgs.nixlore.dev>
+In-Reply-To: <606254@nixpkgs.nixlore.dev>
+References: <606254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606254/commits/d9cebdec6a04c179914838fe3b531ca484244ae3
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606254
-base-commit: e69cd10943bbcb06fcbbbf5ac3b5510a23bc58c4
+ pkgs/by-name/au/audiobookshelf/client.nix  | 4 ++--
+ pkgs/by-name/au/audiobookshelf/package.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/au/audiobookshelf/client.nix b/pkgs/by-name/au/audiobookshelf/client.nix
+index becd1bc16228..d136de4d6a4a 100644
+--- a/pkgs/by-name/au/audiobookshelf/client.nix
++++ b/pkgs/by-name/au/audiobookshelf/client.nix
+@@ -11,13 +11,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "audiobookshelf-client";
+-  version = "1.0.1";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "audiobookshelf";
+     repo = "audiobookshelf-client-react";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-AgS5IWV6s8KQGlZI/a+k9a+GHz8QaZ4YacbG/DaWBEs=";
++    hash = "sha256-LZHoo6Q93e2K+6heXYyYbwPG3Iaii+z/kJaj1gjNFt0=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/au/audiobookshelf/package.nix b/pkgs/by-name/au/audiobookshelf/package.nix
+index 4bbc73e0dc9e..03731ef84b99 100644
+--- a/pkgs/by-name/au/audiobookshelf/package.nix
++++ b/pkgs/by-name/au/audiobookshelf/package.nix
+@@ -17,16 +17,16 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "audiobookshelf";
+-  version = "3.0.0";
++  version = "3.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "advplyr";
+     repo = "audiobookshelf";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-bRQns+79WG+PelWxA3wsxaBkzHfUoLa04WtnzGFH3RI=";
++    hash = "sha256-3xp0IRxbfTFfgxSN80zLD76Gu0MbNZ/moykCObF/MFc=";
+   };
+ 
+-  npmDepsHash = "sha256-QcZjB38/Ok4SnCn6zU0IPmdtfkNeJAt0sMFwX7p27rQ=";
++  npmDepsHash = "sha256-ClxMU1tTC78GZbY/85oW4LkHDtkSD0i3r2jIlOhNolg=";
+ 
+   nodejs = nodejs_24;
+ 
