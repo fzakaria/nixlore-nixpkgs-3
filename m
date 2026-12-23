@@ -1,15 +1,15 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.python-markdown-math: migrate to finalAttrs
-Date: Sat, 19 Dec 2026 21:30:16 +0000
-Message-ID: <604807.patch.d377162caea9@nixpkgs.nixlore.dev>
-In-Reply-To: <604807@nixpkgs.nixlore.dev>
-References: <604807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.11] ffmpeg_{4,6,7}: updates
+Date: Wed, 23 Dec 2026 20:42:20 +0000
+Message-ID: <606622.merged.1798058540@nixpkgs.nixlore.dev>
+In-Reply-To: <606622@nixpkgs.nixlore.dev>
+References: <606622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604807/commits/d377162caea9196863cf0421cf24d820c835b871
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606622
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d377162caea9196863cf0421cf24d820c835b871 is not available, so this message has no patch.]
+Merged into release-26.11 as 43b2c1d8493a278026306c7bc687e3d3b2711fe1.
