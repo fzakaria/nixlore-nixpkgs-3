@@ -1,43 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warp-terminal: 0.2026.12.09.08.19.stable_01 -> 0.2026.12.16.08.18.stable_00
-Date: Wed, 23 Dec 2026 19:32:11 +0000
-Message-ID: <606588.patch.54b81b388b52@nixpkgs.nixlore.dev>
-In-Reply-To: <606588@nixpkgs.nixlore.dev>
-References: <606588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pixiecore: enable structuredAttrs
+Date: Wed, 23 Dec 2026 19:32:29 +0000
+Message-ID: <606589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606588/commits/54b81b388b52245aa98b79f210ec88776c127cd1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606589
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/warp-terminal/versions.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Medium sized diffoscope diff. text section changes are limited to some hardcoded addresses with most other changes in .rodata so I assume some static data was reordered. However, this package is otherwise reproducible and I don't see a reason for the change in the code.
+I don't know how to test this.
 
-diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
-index 69818831c415..2aed3143e7a1 100644
---- a/pkgs/by-name/wa/warp-terminal/versions.json
-+++ b/pkgs/by-name/wa/warp-terminal/versions.json
-@@ -1,14 +1,14 @@
- {
-   "darwin": {
--    "hash": "sha256-cnpzKXMSHz0jwcdmtzQY5SkKwAZy65UgHPvwh3mdDJQ=",
--    "version": "0.2026.12.09.08.19.stable_01"
-+    "hash": "sha256-rR2LZbszZh9EI27RXw1G9sjgAjYCeeMqlzs3dQ4j8EA=",
-+    "version": "0.2026.12.16.08.18.stable_00"
-   },
-   "linux_x86_64": {
--    "hash": "sha256-EEfX6SzWHtmTy7VAilN3gyzk7utX9jOTp4JnKkg7lu0=",
--    "version": "0.2026.12.09.08.19.stable_01"
-+    "hash": "sha256-jH7zuRL1049ZCjBDGt3cypAg4tq8mykeGql9pG0Ad5A=",
-+    "version": "0.2026.12.16.08.18.stable_00"
-   },
-   "linux_aarch64": {
--    "hash": "sha256-xc8gtNYDrsrY2/S2Qgl1NOwpK3aQEFIWRnSxyUqzDGk=",
--    "version": "0.2026.12.09.08.19.stable_01"
-+    "hash": "sha256-9sCQGBRJ5UZv9sKk5pbuj6H2NvxpCb5akJF7KLD8Zmo=",
-+    "version": "0.2026.12.16.08.18.stable_00"
-   }
- }
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606589
+base-commit: bb2b9a9f8cc8cb017b61df875766b2366721bebf
