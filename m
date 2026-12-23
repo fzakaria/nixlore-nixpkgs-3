@@ -1,17 +1,32 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "SINGH-RAJVEER" <SINGH-RAJVEER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] empty-pdf: add license
-Date: Wed, 23 Dec 2026 03:48:21 +0000
-Message-ID: <606261.r6472874763@nixpkgs.nixlore.dev>
-In-Reply-To: <606261@nixpkgs.nixlore.dev>
-References: <606261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixbox-tui: init at 0.5.5
+Date: Wed, 23 Dec 2026 03:49:55 +0000
+Message-ID: <606263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606261#pullrequestreview-6472874763
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606263
+X-GitHub-Login: SINGH-RAJVEER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+[NixBox v0.5.5](https://github.com/SINGH-RAJVEER/nixbox/releases/tag/v0.5.5)
 
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+[Previous review](https://github.com/NixOS/nixpkgs/pull/556671) · [NUR listing](https://nur.nix-community.org/repos/rajveer/)
+
+- `nur.repos.rajveer.nixbox` (GUI)
+- `nur.repos.rajveer.nixbox-tui` (TUI)
+- `nur.repos.rajveer.nixbox-cli` (CLI)
+
+## Things done
+
+- [x] `nix-build -A nixbox-tui` (`x86_64-linux`, 59 tests passed)
+- [x] `nixbox --help` and `nixbox --version`
+- [ ] End-to-end NixOS rebuild from the TUI
+- [ ] Contributor self-review
+
+Automation disclosure: package recipe, build verification, and draft checklist prepared with Codex (gpt-6.2-sol).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606263
+base-commit: 43c2179c498c936670d476c0de23e63d54593fbf
