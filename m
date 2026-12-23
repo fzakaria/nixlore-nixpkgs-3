@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monocle: 1.6.3 -> 1.6.4
-Date: Wed, 23 Dec 2026 21:35:57 +0000
-Message-ID: <606652.patch.8ad24cb0a3ed@nixpkgs.nixlore.dev>
-In-Reply-To: <606652@nixpkgs.nixlore.dev>
-References: <606652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] font-smc-dyuthi: use installFonts
+Date: Wed, 23 Dec 2026 21:37:15 +0000
+Message-ID: <606653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606652/commits/8ad24cb0a3ed6cdfa3c1812b2d732c2ef404a28c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606653
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/monocle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/mo/monocle/package.nix b/pkgs/by-name/mo/monocle/package.nix
-index 560260a58f93..043637b84338 100644
---- a/pkgs/by-name/mo/monocle/package.nix
-+++ b/pkgs/by-name/mo/monocle/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "monocle";
--  version = "1.6.3";
-+  version = "1.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "bgpkit";
-     repo = "monocle";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wdm2nHT0fP3av0U3g4wEUccN/1AyCJavE56AZZcBa2I=";
-+    hash = "sha256-zmrBAVTDmPIlS5Acn1LmMq5rZVOVJyM7WAU0itAFaB4=";
-   };
- 
--  cargoHash = "sha256-6Va3wsWQ2QDxvWxb/XDNwQ+DscM2KWMsh8RL+Xluco0=";
-+  cargoHash = "sha256-IxRQ8QmTDIeWw4QuDav1InUyCGBWTQu4X9A6XgM32Jc=";
- 
-   env = {
-     AWS_LC_SYS_USE_SYSTEM = true;
+- https://github.com/NixOS/nixpkgs/issues/495640
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606653
+base-commit: eaf2e991ca35b8a65512c8e54cd2ce104f1a590d
