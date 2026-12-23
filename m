@@ -1,31 +1,68 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memorymapping: fix version
-Date: Wed, 23 Dec 2026 21:45:35 +0000
-Message-ID: <606656.patch.ccc415a49252@nixpkgs.nixlore.dev>
-In-Reply-To: <606656@nixpkgs.nixlore.dev>
-References: <606656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymediainfo: 7.0.1 -> 8.0.0, python3Packages.knowit: 0.8.0 -> 0.8.2
+Date: Wed, 23 Dec 2026 15:15:30 +0000
+Message-ID: <604614.c7997831917@nixpkgs.nixlore.dev>
+In-Reply-To: <604614@nixpkgs.nixlore.dev>
+References: <604614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606656/commits/ccc415a49252919446385bde5c0b51883a638677
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604614#issuecomment-7997831917
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223151530.Q80pCsqIZjH2Y84UMwKXJiN4G_y65QxG0Zf2e-0Vyi0@z>
 
----
- pkgs/development/libraries/memorymapping/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  ## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/memorymapping/default.nix b/pkgs/development/libraries/memorymapping/default.nix
-index 03b92919cdda..d8cbf1481b9d 100644
---- a/pkgs/development/libraries/memorymapping/default.nix
-+++ b/pkgs/development/libraries/memorymapping/default.nix
-@@ -6,7 +6,7 @@
- 
- stdenv.mkDerivation {
-   pname = "memorymapping";
--  version = "unstable-2014-02-20";
-+  version = "0-unstable-2014-02-20";
- 
-   src = fetchFromGitHub {
-     owner = "NimbusKit";
+  Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+  Command: `nixpkgs-review pr 604614`
+  Commit: [`8611f57b4bac12e5ab95abb0004ea8e7327b1e3a`](https://github.com/NixOS/nixpkgs/commit/8611f57b4bac12e5ab95abb0004ea8e7327b1e3a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8611f57b4bac12e5ab95abb0004ea8e7327b1e3a..pull/604614/head))
+  Merge: [`7252bc1631bba24fb49edf7bcd5a118d03259a28`](https://github.com/NixOS/nixpkgs/commit/7252bc1631bba24fb49edf7bcd5a118d03259a28)
+
+  Logs: https://github.com/PhiliPdB/nixpkgs-review-gha/actions/runs/51366613144/attempts/3
+
+  ---
+  ### `x86_64-linux`
+
+    :white_check_mark: 9 packages built:
+
+- python313Packages.knowit
+- python313Packages.pymediainfo
+- flexget
+- python314Packages.knowit
+- python314Packages.pymediainfo
+- python314Packages.subliminal
+- mpvScripts.autosub
+- python313Packages.subliminal
+- rapid-photo-downloader
+
+  ---
+  ### `aarch64-linux`
+
+    :white_check_mark: 9 packages built:
+
+- python313Packages.knowit
+- python313Packages.pymediainfo
+- python313Packages.subliminal
+- python314Packages.knowit
+- python314Packages.pymediainfo
+- python314Packages.subliminal
+- flexget
+- mpvScripts.autosub
+- rapid-photo-downloader
+
+  ---
+  ### `aarch64-darwin` (sandbox = relaxed)
+
+    :white_check_mark: 8 packages built:
+
+- flexget
+- mpvScripts.autosub
+- python313Packages.knowit
+- python313Packages.pymediainfo
+- python313Packages.subliminal
+- python314Packages.knowit
+- python314Packages.pymediainfo
+- python314Packages.subliminal
