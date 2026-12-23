@@ -1,19 +1,17 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "notaclementine" <notaclementine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-mockery: 3.9.1 -> 3.9.2
-Date: Wed, 23 Dec 2026 16:18:29 +0000
-Message-ID: <592347.r6482866044@nixpkgs.nixlore.dev>
-In-Reply-To: <592347@nixpkgs.nixlore.dev>
-References: <592347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyspotify: 0.6.1 -> 0.7.0
+Date: Wed, 23 Dec 2026 16:19:34 +0000
+Message-ID: <606401.r6482882211@nixpkgs.nixlore.dev>
+In-Reply-To: <606401@nixpkgs.nixlore.dev>
+References: <606401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592347#pullrequestreview-6482866044
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606401#pullrequestreview-6482882211
+X-GitHub-Login: notaclementine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: cideM <cideM@users.noreply.github.com>
+new spotify connect feature doesn't work since the librespot fork also needs update. I have done a new pr https://github.com/NixOS/nixpkgs/pull/606537
