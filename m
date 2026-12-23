@@ -1,19 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_docs:_normalise_=E2=80=94_unnecessary_blank_lin?= =?utf-8?q?es?=
-Date: Wed, 23 Dec 2026 13:59:56 +0000
-Message-ID: <606411.r6480630939@nixpkgs.nixlore.dev>
-In-Reply-To: <606411@nixpkgs.nixlore.dev>
-References: <606411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport release-26.11] various: gnome-circle 2026-11-07 updates
+Date: Wed, 23 Dec 2026 13:59:57 +0000
+Message-ID: <606108.merged.1798034397@nixpkgs.nixlore.dev>
+In-Reply-To: <606108@nixpkgs.nixlore.dev>
+References: <606108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606411#pullrequestreview-6480630939
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606108
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Merged into release-26.11 as 47bb24ccfa3b7a0b902ca0eed1c82b6ca2c865a9.
