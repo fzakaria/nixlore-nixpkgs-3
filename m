@@ -1,39 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imposm: 0.14.2 -> 0.15.0
-Date: Tue, 22 Dec 2026 16:50:48 +0000
-Message-ID: <606030.patch.c08f28e28295@nixpkgs.nixlore.dev>
-In-Reply-To: <606030@nixpkgs.nixlore.dev>
-References: <606030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/healthchecks: wrap `healthchecks-manage` with systemd-run
+Date: Wed, 23 Dec 2026 01:04:25 +0000
+Message-ID: <606231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606030/commits/c08f28e282957290c08827d51a219ccd7a5776f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606231
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222165048.-fBdLw7bCpx-kvzFFdWdd1Scr7oMqJolTx50xOb6eXc@z>
+
+* `nixosTests.healthchecks` tests are broken since 2026-12-13 on unstable [1]:
+
+  ```
+  machine #   File "/nix/store/c0s93g6q0nbmnbc9lkpihfrjjv5h6625-healthchecks-5.0.3/opt/healthchecks/manage.py", line 9, in <module>
+  machine #     from django.core.management import execute_from_command_line
+  machine # ModuleNotFoundError: No module named 'django'
+  ```
+  Root cause due to changes introduced by #599597 which strip `PYTHONPATH` [2] from security wrappers. Discussed with security team and ultimately landed on migrating impl to use `systemd-run` and get rid of suid usage here.
+* add `pkgs.healthchecks.meta.maintainers` to nixos test metadata
+
+[1] Related: https://hydra.nixos.org/job/nixos/unstable/nixos.tests.healthchecks.x86_64-linux
+[2] Related: https://github.com/NixOS/nixpkgs/pull/599597
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/im/imposm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/im/imposm/package.nix b/pkgs/by-name/im/imposm/package.nix
-index aa79d245d2cf..306649400263 100644
---- a/pkgs/by-name/im/imposm/package.nix
-+++ b/pkgs/by-name/im/imposm/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "imposm";
--  version = "0.14.2";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "omniscale";
-     repo = "imposm3";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Bl6LSF/aN/c0lH93fxm2HGvxs7Grv4qJc/iN04AlQP0=";
-+    hash = "sha256-xlVAo8z1vANxNNkQDiOVUaeG4JbGvPehv/jGtehjz2Q=";
-   };
- 
-   vendorHash = null;
+GitHub: https://github.com/NixOS/nixpkgs/pull/606231
+base-commit: fecad1098bcebbae80e4954b6fc1c8733a30027f
