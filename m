@@ -1,50 +1,81 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tcl-9_0,tk-9_0: 9.0.4 -> 9.0.5
-Date: Wed, 23 Dec 2026 14:43:33 +0000
-Message-ID: <606450@nixpkgs.nixlore.dev>
+Subject: Docs before 6.2.0 Improper Access Control via media-auth Attachment Authorization
+Date: Wed, 23 Dec 2026 14:44:21 +0000
+Message-ID: <606457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606450
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606457
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223144333.CTvBhiG5177WTOyrS_AsYjhYC-coB7S-mlYHlStKE4I@z>
 
-## Things done
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4108)
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+## [CVE-2026-156297](https://tracker.security.nixos.org/suggestions/by-id/97809) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156297))
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+**Docs before 6.2.0 Improper Access Control via media-auth Attachment Authorization**
+Docs (La Suite numerique) before 6.2.0 contains an improper access control vulnerability in the media_auth action of DocumentViewSet that fails to exclude soft-deleted documents when authorizing attachment access. Unauthenticated attackers holding attachment URLs of soft-deleted public documents, or former readers of deleted restricted documents, can keep downloading attachments from object storage after deletion.
+
+### References
+
+- https://github.com/suitenumerique/docs/pull/3123 (`patch`, `issue-tracking`)
+- [docs v6.2.0 Release Notes](https://github.com/suitenumerique/docs/releases/tag/v6.2.0) (`release-notes`)
+- [GitHub Security Advisory (GHSA-j526-gmx6-hcrv)](https://github.com/suitenumerique/docs/security/advisories/GHSA-j526-gmx6-hcrv) (`vendor-advisory`)
+- https://github.com/suitenumerique/docs/commit/0664ab3e5683031457d9af6fcf10e81668c21a53 (`patch`)
+- https://github.com/suitenumerique/docs/blob/v6.1.0/src/backend/core/api/viewsets.py#L2199-L2259 (`technical-description`)
+- [VulnCheck Advisory: Docs before 6.2.0 Improper Access Control via media-auth Attachment Authorization](https://www.vulncheck.com/advisories/docs-before-6.2.0-improper-access-control-via-media-auth-attachment-authorization) (`third-party-advisory`)
+
+## Affected packages
+
+- `lasuite-docs` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+lasuite-docs+in%3Atitle))
+  - 6.1.1@master
+  - 5.4.1@release-26.05
+  - 6.1.0@release-26.11
+
+## Affected package maintainers
+
+@Ma27, @soyouzpanda
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606450
-base-commit: 1e0672fcd8a03d324a816e0232adb75484ec1a35
+GitHub: https://github.com/NixOS/nixpkgs/issues/606457
