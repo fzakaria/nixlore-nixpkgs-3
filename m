@@ -1,93 +1,20 @@
-From: "Giovanni Bassi" <giggio@giggio.net>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyamdgpuinfo: init at 2.1.8
-Date: Wed, 23 Dec 2026 17:34:14 +0000
-Message-ID: <606555.patch.265dcf089828@nixpkgs.nixlore.dev>
-In-Reply-To: <606555@nixpkgs.nixlore.dev>
-References: <606555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql.withPackages: Fix meta
+Date: Wed, 23 Dec 2026 17:33:34 +0000
+Message-ID: <606511.c8002330537@nixpkgs.nixlore.dev>
+In-Reply-To: <606511@nixpkgs.nixlore.dev>
+References: <606511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606555/commits/265dcf0898287ee7b8820dc2e7f4eb5122465498
-X-GitHub-Login: giggio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511#issuecomment-8002330537
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223173334.lEq1Qp-tmcN-yCJEBlGGCQPPTBqC8l-_YyQej8sF6Rk@z>
 
----
- .../python-modules/pyamdgpuinfo/default.nix   | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyamdgpuinfo/default.nix
+> Please see the discussion in #562151 first.
 
-diff --git a/pkgs/development/python-modules/pyamdgpuinfo/default.nix b/pkgs/development/python-modules/pyamdgpuinfo/default.nix
-new file mode 100644
-index 000000000000..1af592bbd057
---- /dev/null
-+++ b/pkgs/development/python-modules/pyamdgpuinfo/default.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  cython,
-+  setuptools,
-+
-+  # buildInputs
-+  libdrm,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "pyamdgpuinfo";
-+  version = "2.1.8";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "mark9064";
-+    repo = "pyamdgpuinfo";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-K4PcIgYn9lC6iHNjL9AQ1dUQEBueWbAF98BPC/xiBgE=";
-+  };
-+
-+  # The Cython extension is compiled against libdrm's amdgpu headers, which upstream looks for at the
-+  # Debian/Arch location.
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail \
-+        'include_dirs=["/usr/include/libdrm"]' \
-+        'include_dirs=["${libdrm.dev}/include/libdrm"]'
-+  '';
-+
-+  build-system = [
-+    cython
-+    setuptools
-+  ];
-+
-+  buildInputs = [ libdrm ];
-+
-+  # Upstream ships no test suite, and reading GPU stats needs an AMD card anyway.
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "pyamdgpuinfo" ];
-+
-+  meta = {
-+    description = "AMD GPU stats";
-+    homepage = "https://github.com/mark9064/pyamdgpuinfo";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ giggio ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f4aac9b95c65..cb3b0032269c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14826,6 +14826,8 @@ self: super: with self; {
- 
-   pyalsaaudio = callPackage ../development/python-modules/pyalsaaudio { };
- 
-+  pyamdgpuinfo = callPackage ../development/python-modules/pyamdgpuinfo { };
-+
-   pyamg = callPackage ../development/python-modules/pyamg { };
- 
-   pyaml = callPackage ../development/python-modules/pyaml { };
+oh, I hadn't noticed that existed, sorry, I'll need to think how to tackle the issue for `postgresql_jit` (and all the other versions) specifically, since they also use this same `withPackages` function.
+
+(I explicitly only wanted to fix the `postgresql_jit` versions, and not the derivation sets of postgresql + extensions)
