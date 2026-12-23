@@ -1,10 +1,12 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openmw: 0.51.0 -> 0.52.0
-Date: Wed, 23 Dec 2026 16:34:24 +0000
-Message-ID: <606540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openmw: 0.51.0 -> 0.52.0
+Date: Wed, 23 Dec 2026 16:34:25 +0000
+Message-ID: <606540.patch.57742e16e4b6@nixpkgs.nixlore.dev>
+In-Reply-To: <606540@nixpkgs.nixlore.dev>
+References: <606540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606540/commits/57742e16e4b60eefcb2d9c0f4231c9292a7c74d0
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://gitlab.com/OpenMW/openmw/-/compare/openmw-0.51.0...0.52.0
 
 Changelog: https://gitlab.com/OpenMW/openmw/-/blob/openmw-0.52.0/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606540
-base-commit: 225ec83388a1929fdfd9360f5b548a33a2d07127
+ pkgs/by-name/op/openmw/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/op/openmw/package.nix b/pkgs/by-name/op/openmw/package.nix
+index 0924dc2c84d3..2ec15a37fdef 100644
+--- a/pkgs/by-name/op/openmw/package.nix
++++ b/pkgs/by-name/op/openmw/package.nix
+@@ -38,7 +38,7 @@ assert lib.assertOneOf "GLPreference" GLPreference [
+ ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "openmw";
+-  version = "0.51.0";
++  version = "0.52.0";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -85,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "OpenMW";
+     repo = "openmw";
+     tag = "openmw-${finalAttrs.version}";
+-    hash = "sha256-D+2nEQRkAjmDvRoas9bYPmdygQYT3MAv46n73OonE0o=";
++    hash = "sha256-W/2w8peCZMbo/aQpHR4y/zzgU1bzYBHyiJRyF/60nkI=";
+   };
+ 
+   postPatch = ''
