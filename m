@@ -1,27 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kodiPackages.sendtokodi: 0.9.924 -> 0.11.3
-Date: Wed, 23 Dec 2026 20:47:21 +0000
-Message-ID: <570970.c8008269562@nixpkgs.nixlore.dev>
-In-Reply-To: <570970@nixpkgs.nixlore.dev>
-References: <570970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.grandstream-home-api: 0.1.9 -> 0.1.10
+Date: Wed, 23 Dec 2026 20:47:43 +0000
+Message-ID: <605301.merged.1798058863@nixpkgs.nixlore.dev>
+In-Reply-To: <605301@nixpkgs.nixlore.dev>
+References: <605301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570970#issuecomment-8008269562
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605301
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 570970`
-Commit: `acffd993114825cbc6bf37821d384ba540b3a4a9`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- kodiPackages.sendtokodi
+Merged into master as 1b1c8d9013326c1bb2541dd1c5c3b6e0c53de1ca.
