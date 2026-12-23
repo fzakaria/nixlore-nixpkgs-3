@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sql-formatter: 15.10.0 -> 15.10.1
-Date: Wed, 23 Dec 2026 18:32:41 +0000
-Message-ID: <603050.c8004164215@nixpkgs.nixlore.dev>
-In-Reply-To: <603050@nixpkgs.nixlore.dev>
-References: <603050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtubeuploader: 1.25.5 -> 1.26.0
+Date: Wed, 23 Dec 2026 18:32:42 +0000
+Message-ID: <605850.c8004164700@nixpkgs.nixlore.dev>
+In-Reply-To: <605850@nixpkgs.nixlore.dev>
+References: <605850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603050#issuecomment-8004164215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605850#issuecomment-8004164700
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
