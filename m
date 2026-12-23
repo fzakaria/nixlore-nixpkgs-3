@@ -1,24 +1,64 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] audiobookshelf: 3.0.0 -> 3.0.1
-Date: Wed, 23 Dec 2026 03:55:38 +0000
-Message-ID: <606265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audiobookshelf: 3.0.0 -> 3.0.1
+Date: Wed, 23 Dec 2026 03:55:39 +0000
+Message-ID: <606265.patch.0cbd9522c62b@nixpkgs.nixlore.dev>
+In-Reply-To: <606265@nixpkgs.nixlore.dev>
+References: <606265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606265/commits/0cbd9522c62bd02c762ec494c1f662b0ddf40cbd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #606254.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d9cebdec6a04c179914838fe3b531ca484244ae3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606265
-base-commit: cd9ab9705f07dcece66a1dc31a829133919b32bd
+ pkgs/by-name/au/audiobookshelf/client.nix  | 4 ++--
+ pkgs/by-name/au/audiobookshelf/package.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/au/audiobookshelf/client.nix b/pkgs/by-name/au/audiobookshelf/client.nix
+index becd1bc16228..d136de4d6a4a 100644
+--- a/pkgs/by-name/au/audiobookshelf/client.nix
++++ b/pkgs/by-name/au/audiobookshelf/client.nix
+@@ -11,13 +11,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "audiobookshelf-client";
+-  version = "1.0.1";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "audiobookshelf";
+     repo = "audiobookshelf-client-react";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-AgS5IWV6s8KQGlZI/a+k9a+GHz8QaZ4YacbG/DaWBEs=";
++    hash = "sha256-LZHoo6Q93e2K+6heXYyYbwPG3Iaii+z/kJaj1gjNFt0=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/au/audiobookshelf/package.nix b/pkgs/by-name/au/audiobookshelf/package.nix
+index 4bbc73e0dc9e..03731ef84b99 100644
+--- a/pkgs/by-name/au/audiobookshelf/package.nix
++++ b/pkgs/by-name/au/audiobookshelf/package.nix
+@@ -17,16 +17,16 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "audiobookshelf";
+-  version = "3.0.0";
++  version = "3.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "advplyr";
+     repo = "audiobookshelf";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-bRQns+79WG+PelWxA3wsxaBkzHfUoLa04WtnzGFH3RI=";
++    hash = "sha256-3xp0IRxbfTFfgxSN80zLD76Gu0MbNZ/moykCObF/MFc=";
+   };
+ 
+-  npmDepsHash = "sha256-QcZjB38/Ok4SnCn6zU0IPmdtfkNeJAt0sMFwX7p27rQ=";
++  npmDepsHash = "sha256-ClxMU1tTC78GZbY/85oW4LkHDtkSD0i3r2jIlOhNolg=";
+ 
+   nodejs = nodejs_24;
+ 
