@@ -1,28 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "ekzyis" <ekzyis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 2.6.6 -> 2.6.7
-Date: Wed, 23 Dec 2026 09:49:16 +0000
-Message-ID: <606322.c7987858069@nixpkgs.nixlore.dev>
-In-Reply-To: <606322@nixpkgs.nixlore.dev>
-References: <606322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aflplusplus: remove IFD when withNyx is enabled, set sourceRoot in nix
+Date: Wed, 23 Dec 2026 09:49:46 +0000
+Message-ID: <605980.r6476652001@nixpkgs.nixlore.dev>
+In-Reply-To: <605980@nixpkgs.nixlore.dev>
+References: <605980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606322#issuecomment-7987858069
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605980#pullrequestreview-6476652001
+X-GitHub-Login: ekzyis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Instead of using the *_VERSION files (which are just revisions) for the version attribute, I just set the name attribute to the name of the main aflplusplus package and appended the sub-derivation's pname as the suffix.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 606322`
-Commit: `eae24f4df14444fd1e704d53dcc59895124395c6`
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- opencode
-- opencode-desktop
+Makes sense to use the version attribute! I wonder if we should put the version at the end because Nix splits `name` into `pname` and `version` after the first digit. We can use `inherit (aflplusplus) version;` for this, see suggestions. WDYT?
