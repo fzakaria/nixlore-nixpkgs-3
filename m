@@ -1,52 +1,83 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gjs: enable structuredAttrs, modernize, patch test shebangs
-Date: Wed, 23 Dec 2026 10:19:44 +0000
-Message-ID: <606341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gjs: enable structuredAttrs, modernize
+Date: Wed, 23 Dec 2026 10:19:45 +0000
+Message-ID: <606341.patch.1f36d1956639@nixpkgs.nixlore.dev>
+In-Reply-To: <606341@nixpkgs.nixlore.dev>
+References: <606341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606341/commits/1f36d1956639e3eb1ef37540fcd5da6b21a52c71
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223101944.k4UH-b0VtmrdjZXWk2DeFnT4VrK34lRyUManwVObT_s@z>
-
-No change in CA hashes of the outputs (when cherry-picked onto master and with separateDebugInfo disabled since that breaks CA).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261223101945.kQGeZwfGcfWtdebR0ZJ5imjHeYSbFX58H_Gxv2CnUko@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606341
-base-commit: aab949efc042c38542b53e07f5d89c6bd66189bc
+ pkgs/by-name/gj/gjs/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/gj/gjs/package.nix b/pkgs/by-name/gj/gjs/package.nix
+index 66df42e871ca..c072bce278b0 100644
+--- a/pkgs/by-name/gj/gjs/package.nix
++++ b/pkgs/by-name/gj/gjs/package.nix
+@@ -24,6 +24,7 @@
+   which,
+   xvfb-run,
+   nixosTests,
++  testers,
+   installTests ? true,
+ }:
+ 
+@@ -105,11 +106,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   mesonFlags = [
+-    "-Dinstalled_test_prefix=${placeholder "installedTests"}"
++    (lib.mesonOption "installed_test_prefix" "${placeholder "installedTests"}")
+     (lib.mesonBool "skip_gtk_tests" (!finalAttrs.finalPackage.doCheck))
+-  ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isMusl) [
+-    "-Dprofiler=disabled"
++    (lib.mesonEnable "profiler" (stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isMusl))
+   ];
+ 
+   doCheck = !stdenv.hostPlatform.isDarwin;
+@@ -118,11 +117,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = ''
+     patchShebangs build/choose-tests-locale.sh
+-    substituteInPlace installed-tests/debugger-test.sh --subst-var-by gjsConsole $out/bin/gjs-console
++    substituteInPlace installed-tests/debugger-test.sh --replace-fail "@gjsConsole@" "$out/bin/gjs-console"
+   ''
+   + lib.optionalString stdenv.hostPlatform.isMusl ''
+     substituteInPlace installed-tests/js/meson.build \
+-      --replace "'Encoding'," "#'Encoding',"
++      --replace-fail "'Encoding'," "#'Encoding',"
+   '';
+ 
+   preCheck = ''
+@@ -166,6 +165,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     tests = {
+       installed-tests = nixosTests.installed-tests.gjs;
++      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+     };
+ 
+     updateScript = gnome.updateScript {
+@@ -174,6 +174,8 @@ stdenv.mkDerivation (finalAttrs: {
+     };
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "JavaScript bindings for GNOME";
+     homepage = "https://gitlab.gnome.org/GNOME/gjs/blob/master/doc/Home.md";
+@@ -181,5 +183,6 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "gjs";
+     teams = [ lib.teams.gnome ];
+     inherit (gobject-introspection.meta) platforms badPlatforms;
++    pkgConfigModules = [ "gjs-1.0" ];
+   };
+ })
