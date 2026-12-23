@@ -1,28 +1,76 @@
-From: "Paul Joubert" <paul@trespaul.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] doc: fix multiple spaces after `#` in heading
-Date: Wed, 23 Dec 2026 14:18:34 +0000
-Message-ID: <606430.patch.68a45c8dafa6@nixpkgs.nixlore.dev>
-In-Reply-To: <606430@nixpkgs.nixlore.dev>
-References: <606430@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_00/15]_docs:_normalise_=E2=80=94_fix_skipped_numbers_in_?= =?utf-8?q?ordered_lists?=
+Date: Wed, 23 Dec 2026 14:23:35 +0000
+Message-ID: <606433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606430/commits/68a45c8dafa64c6b202bf2faaa5531e5ad3b9601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606433
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223142335.g90sxOx3qkuuvO-LJyzt9KxfV6PtvILPwMUoo4GtwDM@z>
+
+MD029
+
+This is part of a "stack":
+- #603420
+- #606408
+- #606410
+- #606411
+- #606414
+- #606415
+- #606418
+- #606419
+- #606421
+- #606422
+- #606423
+- #606426
+- #606429
+- #606430
+- #606431
+- #606433
+- #606435
+- #606437
+- #606438
+- #606441
+
+For this PR, please just look at the latest commit. (I will rebase when earlier commits are merged.)
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- doc/hooks/mpi-check-hook.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/doc/hooks/mpi-check-hook.section.md b/doc/hooks/mpi-check-hook.section.md
-index 284f6dbda52e..168bf4edc74f 100644
---- a/doc/hooks/mpi-check-hook.section.md
-+++ b/doc/hooks/mpi-check-hook.section.md
-@@ -1,4 +1,4 @@
--#  mpiCheckPhaseHook {#setup-hook-mpi-check}
-+# mpiCheckPhaseHook {#setup-hook-mpi-check}
- 
- This hook can be used to setup a check phase that requires running a MPI application.
- It detects the present MPI implementation type and exports the necessary environment variables to use `mpirun` and `mpiexec` in a Nix sandbox.
+GitHub: https://github.com/NixOS/nixpkgs/pull/606433
+base-commit: 44588bea0370820e373a44f3d898800bae7e430d
