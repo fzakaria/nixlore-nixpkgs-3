@@ -1,29 +1,15 @@
-From: "eldios" <eldios@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ratspeak: 1.1.1 -> 2.0.2
-Date: Wed, 23 Dec 2026 11:39:49 +0000
-Message-ID: <606033.rc5031928765@nixpkgs.nixlore.dev>
-In-Reply-To: <606033.rc5031782541@nixpkgs.nixlore.dev>
-References: <606033@nixpkgs.nixlore.dev> <606033.rc5031782541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-nixos-26.11] kernel updates for 2026-12-23
+Date: Wed, 23 Dec 2026 11:40:52 +0000
+Message-ID: <606366.merged.1798026052@nixpkgs.nixlore.dev>
+In-Reply-To: <606366@nixpkgs.nixlore.dev>
+References: <606366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606033#discussion_r5031928765
-X-GitHub-Login: eldios
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606366
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/ratspeak-core/package.nix b/pkgs/by-name/ra/ratspeak-core/package.nix
-> @@ -32,44 +32,47 @@ let
-> [...]
-> +  # The protocol crates are path dependencies resolved from sibling checkouts.
-> +  # release/dependency-set.json at the release tag names the commit of each one.
-> +  siblings = [
-> +    (fetchFromGitHub {
-> +      name = "rsReticulum";
-> +      owner = "ratspeak";
-> +      repo = "rsReticulum";
-> +      rev = "bff4d6384df2842bc0fd08d6048be19c8b6fc4c4";
-
-mostly cause tags can be freely moved and thus they're not really as "static" as they appear :)
-
-I could add a comment after the `;` saying `# tag v2.0.2` or use a tag instead of the rev if you prefer
+Merged into staging-nixos-26.11 as 3471c0960bae1547f0a51165969292aca61de42e.
