@@ -1,21 +1,15 @@
-From: "esteve" <esteve@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Wed, 23 Dec 2026 20:44:33 +0000
-Message-ID: <605737.c8008184955@nixpkgs.nixlore.dev>
-In-Reply-To: <605737@nixpkgs.nixlore.dev>
-References: <605737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioghost: 0.4.40 -> 0.4.42
+Date: Wed, 23 Dec 2026 20:45:18 +0000
+Message-ID: <605807.merged.1798058718@nixpkgs.nixlore.dev>
+In-Reply-To: <605807@nixpkgs.nixlore.dev>
+References: <605807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#issuecomment-8008184955
-X-GitHub-Login: esteve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605807
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@niklaskorz I've split the NixOS modules into separate commits (jujutsu is so cool for this!) and squashing the fixes into the package commits, I'm running the tests locally before pushing.
-
-> knot-v1.21.0 with private repo support has been tagged: https://tangled.org/tangled.org/core/tags/knot-v1.21.0
-> 
-> That also means knot tags are separate from other tangled tags now, I guess 😅
-
-Just when I had pushed all the changes :sweat_smile: I imagine that spindle will have a spindle-x.y.z tag, but it seems to me that bobbin is quite coupled to knot, so I guess it's worth packaging both from the same tag.
+Merged into master as 6021b2f8b2e7974e0e8e235d908d9458c7a86196.
