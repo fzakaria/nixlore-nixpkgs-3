@@ -1,19 +1,26 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/avahi: add /run/avahi-daemon to ReadWritePaths=
-Date: Wed, 23 Dec 2026 14:04:20 +0000
-Message-ID: <602614.r6480697733@nixpkgs.nixlore.dev>
-In-Reply-To: <602614@nixpkgs.nixlore.dev>
-References: <602614@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/8]_docs:_normalise_=E2=80=94_separate_headings_wit?= =?utf-8?q?h_blank_lines?=
+Date: Wed, 23 Dec 2026 14:04:40 +0000
+Message-ID: <606419.r6480702498@nixpkgs.nixlore.dev>
+In-Reply-To: <606419@nixpkgs.nixlore.dev>
+References: <606419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602614#pullrequestreview-6480697733
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606419#pullrequestreview-6480702498
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for contributing to the documentation.
 
-This also needs a backport since the fix was backported upstream.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
