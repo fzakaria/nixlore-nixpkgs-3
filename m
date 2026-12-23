@@ -1,24 +1,26 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: support NIX_SSL_CERT_FILE as an impureEnvVar
-Date: Wed, 23 Dec 2026 14:15:54 +0000
-Message-ID: <303307.rc5033756477@nixpkgs.nixlore.dev>
-In-Reply-To: <303307.patch.911aa1440f40@nixpkgs.nixlore.dev>
-References: <303307@nixpkgs.nixlore.dev> <303307.patch.911aa1440f40@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/13]_docs:_normalise_=E2=80=94_use_fenced_code_blo?= =?utf-8?q?cks?=
+Date: Wed, 23 Dec 2026 14:16:22 +0000
+Message-ID: <606429.r6480888124@nixpkgs.nixlore.dev>
+In-Reply-To: <606429@nixpkgs.nixlore.dev>
+References: <606429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303307#discussion_r5033756477
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606429#pullrequestreview-6480888124
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-> @@ -94,8 +94,6 @@ stdenvNoCC.mkDerivation {
->      export HOME=$PWD
->    '';
->  
-> -  GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+Thanks for contributing to the documentation.
 
-After this change, `GIT_SSL_CAINFO` no longer got exported when building `fetchgit`-constructed FODs. The line in `nix-prefetch-git` setting `GIT_SSL_CAINFO` hence lost its effect.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Is this intended?
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
