@@ -1,36 +1,30 @@
-From: "ameertaweel" <ameertaweel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papeer: 0.9.1 -> 0.9.2
-Date: Wed, 23 Dec 2026 10:59:46 +0000
-Message-ID: <605676.r6477932542@nixpkgs.nixlore.dev>
-In-Reply-To: <605676@nixpkgs.nixlore.dev>
-References: <605676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] node-core-utils: 7.9.0 -> 7.9.2
+Date: Wed, 23 Dec 2026 11:00:36 +0000
+Message-ID: <606349.c7989986182@nixpkgs.nixlore.dev>
+In-Reply-To: <606349@nixpkgs.nixlore.dev>
+References: <606349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605676#pullrequestreview-6477932542
-X-GitHub-Login: ameertaweel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606349#issuecomment-7989986182
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@aduh95 wants to merge this PR.
 
-LGTM
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: aduh95 is a maintainer of all touched packages on the release-26.05 branch.
 
-Checked the following:
-
-- Commit message follows the rules.
-- The upstream changes are checked (changelog or compare link).
-- License still matches the upstream license.
-- The package builds on `x86_64-linux`.
-  ```bash
-  nix-build -A papeer https://github.com/r-ryantm/nixpkgs/archive/e2d5b10e58ff829ef22e582c5f48b367f0d74261.tar.gz
-  ````
-- The binary runs.
-  ```bash
-  ./result/bin/papeer get 'https://lwn.net/Articles/1115788' --selector='.maincolumn'
-  ```
-https://github.com/user-attachments/assets/20ab3b95-6614-4277-aa7a-799c0c7236f8
-
-https://github.com/user-attachments/assets/634f8477-4834-4b7e-bc86-f6f0ed25caa6
-
-Reviewed-by: ameertaweel <ameertaweel@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
