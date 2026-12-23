@@ -1,17 +1,17 @@
 From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_00/15]_docs:_normalise_=E2=80=94_use_asterisks_for_stron?= =?utf-8?q?g_emphasis?=
-Date: Wed, 23 Dec 2026 14:20:45 +0000
-Message-ID: <606431@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_00/16]_docs:_normalise_=E2=80=94_fix_skipped_numbers_in_?= =?utf-8?q?ordered_lists?=
+Date: Wed, 23 Dec 2026 14:23:35 +0000
+Message-ID: <606433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606433
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223142045.6rYQjS_jKJ_hUmq54N0Q8ks6yx_o1GOWkbMSfLY17l8@z>
+Message-ID: <20261223142335.wGXe-SJhvTKHA-jMVVImFW_AE_BT-loHr6QE6A2WrIo@z>
 
-MD050
+MD029
 
 This is part of a "stack":
 - #603420
@@ -72,5 +72,5 @@ For this PR, please just look at the latest commit. (I will rebase when earlier 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606431
+GitHub: https://github.com/NixOS/nixpkgs/pull/606433
 base-commit: 1823d82541906091edbf23de919a2c20f80db72a
