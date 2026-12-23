@@ -1,86 +1,50 @@
-From: "Augustin Trancart" <augustin.trancart@gmail.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.rio-tiler: 9.4.7 -> 9.6.1
-Date: Sun, 18 Oct 2026 20:20:38 +0000
-Message-ID: <575738.patch.c96983cad99f@nixpkgs.nixlore.dev>
-In-Reply-To: <575738@nixpkgs.nixlore.dev>
-References: <575738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.rasterio: 0.23.0 -> 0.25.2
+Date: Wed, 23 Dec 2026 00:12:55 +0000
+Message-ID: <606217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575738/commits/c96983cad99f4452ddf25627e180385d5a69391e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606217
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223001255.MWf2N-BpChlZbvWeZ6nK3t2xg95MU0HuJT5Pi4tysOE@z>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../python-modules/rio-tiler/default.nix      | 21 ++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/rio-tiler/default.nix b/pkgs/development/python-modules/rio-tiler/default.nix
-index 3b80ed78f1ed..a55562059d46 100644
---- a/pkgs/development/python-modules/rio-tiler/default.nix
-+++ b/pkgs/development/python-modules/rio-tiler/default.nix
-@@ -12,6 +12,7 @@
-   h5netcdf,
-   hatchling,
-   httpx2,
-+  isochron,
-   morecantile,
-   numexpr,
-   numpy,
-@@ -22,19 +23,20 @@
-   rasterio,
-   rioxarray,
-   typing-extensions,
-+  xarray,
-   zarr,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "rio-tiler";
--  version = "9.4.7";
-+  version = "9.6.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cogeotiff";
-     repo = "rio-tiler";
-     tag = finalAttrs.version;
--    hash = "sha256-Me5RMVB5ZHokrT5tNROZmXhN16f30f+Y0vPvpj5H4zM=";
-+    hash = "sha256-zn2bzICIiUYIDWL55Kp9w+T7X6D8an5H4GjXE/oL9Q4=";
-   };
- 
-   build-system = [ hatchling ];
-@@ -55,11 +57,20 @@ buildPythonPackage (finalAttrs: {
- 
-   optional-dependencies = {
-     s3 = [ boto3 ];
--    xarray = [ rioxarray ];
-+    xarray = [
-+      xarray
-+      rioxarray
-+    ];
-     zarr = [
-+      isochron
-       obstore
-       zarr
-     ];
-+    geoarray = [
-+      isochron
-+      rioxarray
-+      xarray
-+    ];
-     geotiff = [
-       async-geotiff
-       obstore
-@@ -87,6 +98,10 @@ buildPythonPackage (finalAttrs: {
- 
-     # test is failing on aarch64
-     "test_geoxarray_reader"
-+
-+    # fixed in v10, not really possible to backport
-+    "test_geozarr_reader"
-+    "test_geozarr_reader_async"
-   ];
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/606217
+base-commit: b0b6a70fdb91ec0587b827d6b5a84d2a2946b2fc
