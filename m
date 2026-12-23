@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Merge release-26.11 into staging-nixos-26.11
-Date: Wed, 23 Dec 2026 11:31:32 +0000
-Message-ID: <606368.patch.8e056a113f5b@nixpkgs.nixlore.dev>
-In-Reply-To: <606368@nixpkgs.nixlore.dev>
-References: <606368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] linux/kernel: port make config driver to Python, multiple fixes
+Date: Wed, 23 Dec 2026 11:31:36 +0000
+Message-ID: <605757.c7990893046@nixpkgs.nixlore.dev>
+In-Reply-To: <605757@nixpkgs.nixlore.dev>
+References: <605757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606368/commits/8e056a113f5bf8f6cade2791f66ff9500ddceea4
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757#issuecomment-7990893046
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8e056a113f5bf8f6cade2791f66ff9500ddceea4 is a merge and has no patch of its own.]
+I concur with what @RaitoBezarius says. Also, maintaining downstream patches to shell out to python again is not exactly a better-to-maintain approach.
+
+Generally, for a change of this scope, the design and intended behavior need discussion upfront. That hasn't happened here, and the current PR contains too many behavioral changes and potential regressions to be reviewed and validated effectively as a single contribution.
