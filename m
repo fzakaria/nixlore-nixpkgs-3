@@ -1,45 +1,36 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sabnzbd: fix GHSA-xjqv-pjjv-q6xg
-Date: Wed, 23 Dec 2026 19:35:44 +0000
-Message-ID: <606592.patch.b561df24835c@nixpkgs.nixlore.dev>
-In-Reply-To: <606592@nixpkgs.nixlore.dev>
-References: <606592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lact: 0.10.1 -> 0.10.2, modernize, cleanup
+Date: Wed, 23 Dec 2026 19:36:01 +0000
+Message-ID: <606584.c8006145209@nixpkgs.nixlore.dev>
+In-Reply-To: <606584@nixpkgs.nixlore.dev>
+References: <606584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606592/commits/b561df24835c0cb1838e39746fb88f870c4426b1
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606584#issuecomment-8006145209
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sabnzbd/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sa/sabnzbd/package.nix b/pkgs/by-name/sa/sabnzbd/package.nix
-index f79ced345995..8ef5b86501da 100644
---- a/pkgs/by-name/sa/sabnzbd/package.nix
-+++ b/pkgs/by-name/sa/sabnzbd/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   coreutils,
-   fetchFromGitHub,
-+  fetchpatch,
-   fetchPypi,
-   python3,
-   unzip,
-@@ -72,6 +73,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-sxVKMXoNXziylItl9kJ5aTveZbe6LjFs/62Y4N1ZEtY=";
-   };
- 
-+  patches = [
-+    # https://github.com/sabnzbd/sabnzbd/security/advisories/GHSA-xjqv-pjjv-q6xg
-+    (fetchpatch {
-+      url = "https://github.com/sabnzbd/sabnzbd/commit/d3c7434aebb7585b5639d5573326b4da4e8bc93a.patch";
-+      hash = "sha256-DGIOVbvfSq6AlHnFcC9Jb4NA+nAQ/BuOLGPEtZCzPWI=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ pythonEnv ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 606584`
+Commit: [`e1ccf08784305fc42964d73a89de270ca0004644`](https://github.com/NixOS/nixpkgs/commit/e1ccf08784305fc42964d73a89de270ca0004644) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e1ccf08784305fc42964d73a89de270ca0004644..pull/606584/head))
+Merge: [`7dc3b33975ff52e676fb75db68e94e3594c3fdcd`](https://github.com/NixOS/nixpkgs/commit/7dc3b33975ff52e676fb75db68e94e3594c3fdcd)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/51417716110/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- lact
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- lact
