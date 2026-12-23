@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ekzyis" <ekzyis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sql-formatter: 15.10.0 -> 15.10.1
-Date: Wed, 23 Dec 2026 18:39:58 +0000
-Message-ID: <603050.merged.1798051198@nixpkgs.nixlore.dev>
-In-Reply-To: <603050@nixpkgs.nixlore.dev>
-References: <603050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aflplusplus: remove IFD when withNyx is enabled, set sourceRoot in nix
+Date: Wed, 23 Dec 2026 18:38:44 +0000
+Message-ID: <605980.rc5036999726@nixpkgs.nixlore.dev>
+In-Reply-To: <605980.patch.5330acd028b7@nixpkgs.nixlore.dev>
+References: <605980@nixpkgs.nixlore.dev> <605980.patch.5330acd028b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603050
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605980#discussion_r5036999726
+X-GitHub-Login: ekzyis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac5b850b45f117a0db9f02adbbc09ef9d38c32cb.
+> diff --git a/pkgs/tools/security/aflplusplus/nyx_mode/QEMU-Nyx/qemu-nyx.nix b/pkgs/tools/security/aflplusplus/nyx_mode/QEMU-Nyx/qemu-nyx.nix
+> @@ -14,14 +13,11 @@
+>  # this derivation assumes x86_64-linux
+>  assert stdenv.targetPlatform.system == "x86_64-linux";
+>  
+> -stdenv.mkDerivation {
+> -  version = builtins.readFile (aflplusplus.src + "/nyx_mode/QEMU_NYX_VERSION");
+> -  pname = "QEMU-Nyx";
+> +stdenv.mkDerivation (finalAttrs: {
+> +  name = "aflplusplus-qemu-nyx";
+
+```suggestion
+  pname = "aflplusplus-qemu-nyx";
+```
