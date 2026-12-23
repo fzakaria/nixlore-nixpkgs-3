@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] proton-ge-bin: GE-Proton11-17 -> GE-Proton11-19
-Date: Wed, 23 Dec 2026 18:14:22 +0000
-Message-ID: <606568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proton-ge-bin: GE-Proton11-17 -> GE-Proton11-19
+Date: Wed, 23 Dec 2026 18:14:23 +0000
+Message-ID: <606568.patch.2fe66d40563f@nixpkgs.nixlore.dev>
+In-Reply-To: <606568@nixpkgs.nixlore.dev>
+References: <606568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606568/commits/2fe66d40563f03963e794d0637c616c8d58663dc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #603098.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 841017cee49ad597438b7f8301400fbfafafb708)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606568
-base-commit: c202a6cf18121a9eee0100bc3960bf0cd3ea6f14
+ pkgs/by-name/pr/proton-ge-bin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
+index 844300b0b225..fdfee1c764a4 100644
+--- a/pkgs/by-name/pr/proton-ge-bin/package.nix
++++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
+@@ -15,21 +15,21 @@ mkProtonBinDerivation (finalAttrs: {
+   steamDisplayName = "GE-Proton";
+ 
+   pname = "proton-ge-bin";
+-  version = "GE-Proton11-17";
++  version = "GE-Proton11-19";
+ 
+   variants = {
+     "x86_64-linux" = {
+       toolName = "${finalAttrs.version}-x86_64";
+       src = fetchzip {
+         url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}-x86_64.tar.gz";
+-        hash = "sha256-dZQ1aV2tC5OD0Z/6HrctckTeWTXYP1h3fPy2Hhj1IzE=";
++        hash = "sha256-Q4C1QvTd1Smnn4cisDpKZkmldcCVGdcdCBLLwsbTXr0=";
+       };
+     };
+     "aarch64-linux" = {
+       toolName = "${finalAttrs.version}-aarch64";
+       src = fetchzip {
+         url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}-aarch64.tar.gz";
+-        hash = "sha256-mSGat9Mamh6yrWdBmZy3gdpi+aZNwHv8FgyFvJ9glX8=";
++        hash = "sha256-ouaWPnqo3nh3UQ06e6D3r8tMUFfWSuk4qrTekMjVDfk=";
+       };
+     };
+   };
