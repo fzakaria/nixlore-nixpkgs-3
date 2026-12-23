@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jim-ww" <jim-ww@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam/proton: missing icd files for nvidia
-Date: Wed, 23 Dec 2026 05:17:01 +0000
-Message-ID: <134556.c7980504959@nixpkgs.nixlore.dev>
-In-Reply-To: <134556@nixpkgs.nixlore.dev>
-References: <134556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kage: 0.20.0 -> 0.20.2
+Date: Wed, 23 Dec 2026 05:17:27 +0000
+Message-ID: <606027.c7980515663@nixpkgs.nixlore.dev>
+In-Reply-To: <606027@nixpkgs.nixlore.dev>
+References: <606027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134556#issuecomment-7980504959
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606027#issuecomment-7980515663
+X-GitHub-Login: jim-ww
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/lurtis-detects-vulkan-the-game-does-not/80518/3
+@NixOS/nixpkgs-merge-bot merge
