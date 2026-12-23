@@ -1,20 +1,15 @@
-From: "no-ej" <no-ej@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mousam: package broken
-Date: Wed, 23 Dec 2026 00:43:23 +0000
-Message-ID: <606118.c7973807215@nixpkgs.nixlore.dev>
-In-Reply-To: <606118@nixpkgs.nixlore.dev>
-References: <606118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-tqdm: 4.70.0.20261204 -> 4.70.0.20261217
+Date: Wed, 23 Dec 2026 00:44:17 +0000
+Message-ID: <606220.merged.1797986657@nixpkgs.nixlore.dev>
+In-Reply-To: <606220@nixpkgs.nixlore.dev>
+References: <606220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606118#issuecomment-7973807215
-X-GitHub-Login: no-ej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606220
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you Lucas. I went to Preferences -> Advanced and clicked Reset to Default. I then added a city and it works now. Except all the buttons except the Hamburger Menu (Compact Mode, Locations, Air Quality Components) still miss the icon, and all the other buttons (Tomorrow/Weekly, Hourly/Wind/Precipitation) don't work at all.
-
-`gsettings get io.github.amit9838.mousam added-cities` returns
-No such schema “io.github.amit9838.mousam”
-
-I think the misbehavior might be related to GNOME components as I also have the Collision app that has glitches and the Metadata Cleaner app also used to misbehave in the past. It seems to be related to GNOME components somehow.
+Merged into master as 61667b9fbd2cd0b4e9de03a92be057f9503a7d40.
