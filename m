@@ -1,131 +1,76 @@
-From: "Paul Joubert" <paul@trespaul.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] doc: fix heading hierarchies
-Date: Wed, 23 Dec 2026 14:26:50 +0000
-Message-ID: <606435.patch.0661da11f91d@nixpkgs.nixlore.dev>
-In-Reply-To: <606435@nixpkgs.nixlore.dev>
-References: <606435@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_00/18]_docs:_normalise_=E2=80=94_remove_repeated_spaces?=
+Date: Wed, 23 Dec 2026 14:28:47 +0000
+Message-ID: <606437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606435/commits/0661da11f91d1832e130dfc54a1437def3eaf803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606437
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223142847.yX1IRqzyytpnw4rc5Ru3KQH2tnbPN6MkGZWYBAxJCuE@z>
+
+MD064
+
+This is part of a "stack":
+- #603420
+- #606408
+- #606410
+- #606411
+- #606414
+- #606415
+- #606418
+- #606419
+- #606421
+- #606422
+- #606423
+- #606426
+- #606429
+- #606430
+- #606431
+- #606433
+- #606435
+- #606437
+- #606438
+- #606441
+
+For this PR, please just look at the latest commit. (I will rebase when earlier commits are merged.)
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- doc/README.md | 26 +++++++++++++-------------
- 1 file changed, 13 insertions(+), 13 deletions(-)
-
-diff --git a/doc/README.md b/doc/README.md
-index dd961ffa4d09..cc1cf4f81007 100644
---- a/doc/README.md
-+++ b/doc/README.md
-@@ -267,11 +267,11 @@ As per [RFC 0072](https://github.com/NixOS/rfcs/pull/72), documentation is writt
- Additional syntax extensions are available, all of which can be used in NixOS option documentation.
- The following extensions are currently used:
- 
--#### Tables
-+### Tables
- 
- Tables, using the [GitHub-flavored Markdown syntax](https://github.github.com/gfm/#tables-extension-).
- 
--#### Anchors
-+### Anchors
- 
- Explicitly defined **anchors** on headings, to allow linking to sections.
- These should be always used, to ensure the anchors can be linked even when the heading text changes, and to prevent conflicts between [automatically assigned identifiers](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/auto_identifiers.md).
-@@ -285,7 +285,7 @@ It uses the widely compatible [header attributes](https://github.com/jgm/commonm
- > [!Note]
- > NixOS option documentation does not support headings in general.
- 
--#### Inline Anchors
-+### Inline Anchors
- 
- Allow linking to an arbitrary place in the text (e.g. individual list items, sentences…).
- 
-@@ -295,19 +295,19 @@ They are defined using a hybrid of the link syntax with the attributes syntax kn
- - []{#ssec-gnome-hooks-glib} `glib` setup hook will populate `GSETTINGS_SCHEMAS_PATH` and then `wrapGApps*` hook will prepend it to `XDG_DATA_DIRS`.
- ```
- 
--#### Automatic links
-+### Automatic links
- 
- If you **omit a link text** for a link pointing to a section, the text will be substituted automatically.
- For example `[](#chap-contributing)`.
- 
- This syntax is taken from [MyST](https://myst-parser.readthedocs.io/en/latest/using/syntax.html#targets-and-cross-referencing).
- 
--#### HTML
-+### HTML
- 
- Inlining HTML is not allowed.
- Parts of the documentation get rendered to various non-HTML formats, such as man pages in the case of NixOS manual.
- 
--#### Roles
-+### Roles
- 
- If you want to link to a man page, you can use `` {manpage}`nix.conf(5)` ``.
- The references will turn into links when a mapping exists in [`doc/manpage-urls.json`](./manpage-urls.json).
-@@ -325,7 +325,7 @@ The values will be formatted as inline `<code>` elements.
- 
- These literal kinds are used mostly in NixOS option documentation.
- 
--#### Admonitions
-+### Admonitions
- 
- Set off from the text to bring attention to something.
- 
-@@ -358,7 +358,7 @@ Text for the example.
- :::
- ```
- 
--#### [Definition lists](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/definition_lists.md)
-+### [Definition lists](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/definition_lists.md)
- 
- For defining a group of terms:
- 
-@@ -370,7 +370,7 @@ Watermelon
- :   Green fruit with red flesh
- ```
- 
--#### Examples
-+### Examples
- 
- To define a referenceable figure use the following fencing:
- 
-@@ -405,7 +405,7 @@ To define a referenceable figure use the following fencing:
- Defining figures through the `figure` fencing class adds them to a `List of Figures` after the `Table of Contents`.
- Though this is not shown in the rendered documentation on nixos.org.
- 
--#### Footnotes
-+### Footnotes
- 
- To add a footnote explanation, use the following syntax:
- 
-@@ -415,7 +415,7 @@ Sometimes it's better to add context [^context] in a footnote.
- [^context]: This explanation will be rendered at the end of the chapter.
- ```
- 
--#### Inline comments
-+### Inline comments
- 
- Inline comments are supported with following syntax:
- 
-@@ -425,7 +425,7 @@ Inline comments are supported with following syntax:
- 
- The comments will not be rendered in the rendered HTML.
- 
--#### Link reference definitions
-+### Link reference definitions
- 
- Links can reference a label, for example, to make the link target reusable:
- 
-@@ -439,7 +439,7 @@ Reference links can also be used to [shorten URLs][url-id] and keep the markdown
- 
- This syntax is taken from [CommonMark](https://spec.commonmark.org/0.30/#link-reference-definitions).
- 
--#### Typographic replacements
-+### Typographic replacements
- 
- Typographic replacements are enabled.
- Check the [list of possible replacement patterns](https://github.com/executablebooks/markdown-it-py/blob/3613e8016ecafe21709471ee0032a90a4157c2d1/markdown_it/rules_core/replacements.py#L1-L15).
+GitHub: https://github.com/NixOS/nixpkgs/pull/606437
+base-commit: bb2b9a9f8cc8cb017b61df875766b2366721bebf
