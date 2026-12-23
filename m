@@ -1,31 +1,44 @@
 From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/47] telepresence2: fix appending to ldflags array
-Date: Wed, 23 Dec 2026 17:30:21 +0000
-Message-ID: <606552.patch.158244615eab@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/47] alist: enable structuredAttrs
+Date: Wed, 23 Dec 2026 17:30:22 +0000
+Message-ID: <606552.patch.01171eb60f87@nixpkgs.nixlore.dev>
 In-Reply-To: <606552@nixpkgs.nixlore.dev>
 References: <606552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/158244615eab5d1009d3e49ad858e64c42dcb605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552/commits/01171eb60f87db0e1ee39fb40bc081146796ab6f
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/telepresence2/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/al/alist/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/te/telepresence2/package.nix b/pkgs/by-name/te/telepresence2/package.nix
-index f325be81d938..40789605705c 100644
---- a/pkgs/by-name/te/telepresence2/package.nix
-+++ b/pkgs/by-name/te/telepresence2/package.nix
-@@ -70,7 +70,7 @@ buildGoModule rec {
- 
-   preConfigure = ''
-     HELM_VERSION=$(go mod edit -json | jq -r '.Require[] | select(.Path == "helm.sh/helm/v3") | .Version')
--    ldflags="$ldflags -X github.com/telepresenceio/telepresence/v2/pkg/version.HelmVersion=$HELM_VERSION"
-+    ldflags+=("-X github.com/telepresenceio/telepresence/v2/pkg/version.HelmVersion=$HELM_VERSION")
+diff --git a/pkgs/by-name/al/alist/package.nix b/pkgs/by-name/al/alist/package.nix
+index 30e73a55e7b9..ae33f5a143b0 100644
+--- a/pkgs/by-name/al/alist/package.nix
++++ b/pkgs/by-name/al/alist/package.nix
+@@ -58,9 +58,9 @@ buildGoModule (finalAttrs: {
    '';
  
-   # cgofuse hardcodes -I/usr/include/fuse3 for its #include <fuse.h>, and
+   preBuild = ''
+-    ldflags+=" -X \"github.com/alist-org/alist/v3/internal/conf.GoVersion=$(go version | sed 's/go version //')\""
+-    ldflags+=" -X \"github.com/alist-org/alist/v3/internal/conf.BuiltAt=$(cat SOURCE_DATE_EPOCH)\""
+-    ldflags+=" -X github.com/alist-org/alist/v3/internal/conf.GitCommit=$(cat COMMIT)"
++    ldflags+=("-X \"github.com/alist-org/alist/v3/internal/conf.GoVersion=$(go version | sed 's/go version //')\"")
++    ldflags+=("-X \"github.com/alist-org/alist/v3/internal/conf.BuiltAt=$(cat SOURCE_DATE_EPOCH)\"")
++    ldflags+=("-X github.com/alist-org/alist/v3/internal/conf.GitCommit=$(cat COMMIT)")
+   '';
+   __darwinAllowLocalNetworking = true;
+ 
+@@ -102,6 +102,8 @@ buildGoModule (finalAttrs: {
+     };
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "File list/WebDAV program that supports multiple storages";
+     longDescription = ''
