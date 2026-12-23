@@ -1,26 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/10]_docs:_normalise_=E2=80=94_add_missing_code_bl?= =?utf-8?q?ock_languages?=
-Date: Wed, 23 Dec 2026 14:09:31 +0000
-Message-ID: <606422.r6480778168@nixpkgs.nixlore.dev>
-In-Reply-To: <606422@nixpkgs.nixlore.dev>
-References: <606422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/avahi: add /run/avahi-daemon to ReadWritePaths=
+Date: Wed, 23 Dec 2026 14:10:30 +0000
+Message-ID: <602614.rc5033686544@nixpkgs.nixlore.dev>
+In-Reply-To: <602614.rc5016168213@nixpkgs.nixlore.dev>
+References: <602614@nixpkgs.nixlore.dev> <602614.rc5016168213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606422#pullrequestreview-6480778168
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602614#discussion_r5033686544
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
+> @@ -581,6 +581,7 @@ in
+>            Type = "dbus";
+>            ExecStart = "${cfg.package}/sbin/avahi-daemon --syslog -f ${avahiDaemonConf} ${lib.optionalString cfg.debug "--debug"}";
+>            ConfigurationDirectory = "avahi/services";
+> +          ReadWritePaths = [ "/run/avahi-daemon" ];
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Ah, it drops it's pid in there and the UDS comes in through socket activation.
