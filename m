@@ -1,15 +1,15 @@
-From: "Parry-97" <Parry-97@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: but
-Date: Wed, 23 Dec 2026 09:59:33 +0000
-Message-ID: <606013.c7988155132@nixpkgs.nixlore.dev>
-In-Reply-To: <606013@nixpkgs.nixlore.dev>
-References: <606013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] node-core-utils: 7.9.0 -> 7.9.2
+Date: Wed, 23 Dec 2026 10:00:11 +0000
+Message-ID: <606328.merged.1798020011@nixpkgs.nixlore.dev>
+In-Reply-To: <606328@nixpkgs.nixlore.dev>
+References: <606328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606013#issuecomment-7988155132
-X-GitHub-Login: Parry-97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606328
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @SputerSnoot , this is being fixed in #603275 , pending committer approval for merge
+Merged into release-26.11 as 042a5d88b56630d07508742a26f664fa44610abc.
