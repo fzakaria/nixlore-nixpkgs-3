@@ -1,37 +1,37 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libLAS 1.7.0 through 1.8.1 Stack Buffer Overflow via GeoTIFF Citation in CheckUTM
-Date: Wed, 23 Dec 2026 14:47:02 +0000
-Message-ID: <606478@nixpkgs.nixlore.dev>
+Subject: iwd 0.13 through 3.12 Heap Out-of-Bounds Write via EAP-TLS Fragment Length Underflow
+Date: Wed, 23 Dec 2026 14:47:04 +0000
+Message-ID: <606479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606479
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4127)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4128)
 
-## [CVE-2026-156929](https://tracker.security.nixos.org/suggestions/by-id/98361) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156929))
+## [CVE-2026-156847](https://tracker.security.nixos.org/suggestions/by-id/98363) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156847))
 
-**6.9 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N
+**7.1 HIGH** | CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Adjacent (A)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
+- User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): Low (L)
 - Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Adjacent (A)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
+- Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): Low (L)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
@@ -49,32 +49,27 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**libLAS 1.7.0 through 1.8.1 Stack Buffer Overflow via GeoTIFF Citation in CheckUTM**
-libLAS 1.7.0 through 1.8.1, when built with GDAL, contains a stack-based buffer overflow in CheckUTM() in src/gt_citation.cpp that copies unchecked citation text into fixed-size arrays. Attackers can supply a crafted LAS file whose GeoAsciiParams record overflows the datumName and utmName arrays, crashing the process and potentially corrupting stack memory.
+**iwd 0.13 through 3.12 Heap Out-of-Bounds Write via EAP-TLS Fragment Length Underflow**
+iwd 0.13 through 3.12 contains an integer underflow vulnerability in eap_tls_handle_fragmented_request() that allows rogue network operators to write outside a heap reassembly buffer. Attackers operating a rogue access point or authentication server can send an L-flagged fragment under four bytes before credential checks, corrupting root iwd daemon memory and crashing it.
 
 ### References
 
-- https://github.com/libLAS/libLAS/pull/234 (`patch`, `issue-tracking`)
-- https://github.com/libLAS/libLAS/issues/235 (`issue-tracking`)
-- https://github.com/libLAS/libLAS/blob/1.8.1/src/gt_citation.cpp#L698-L727 (`technical-description`)
-- https://github.com/libLAS/libLAS/commit/5bb946843f7b0d5c0ef519ef679ac6cd58a6ac96 (`patch`)
-- https://github.com/libLAS/libLAS/commit/e2b1da532f43d3733f4c8fcd944d577987306814 (`patch`)
-- [VulnCheck Advisory: libLAS 1.7.0 through 1.8.1 Stack Buffer Overflow via GeoTIFF Citation in CheckUTM](https://www.vulncheck.com/advisories/liblas-1.7.0-through-1.8.1-stack-buffer-overflow-via-geotiff-citation-in-checkutm) (`third-party-advisory`)
+- https://lore.kernel.org/iwd/179704780344.2433035.9175528578619111859@uc.surf/ (`mailing-list`)
+- https://git.kernel.org/pub/scm/network/wireless/iwd.git/tree/src/eap-tls-common.c?h=3.12#n474 (`technical-description`)
+- https://git.kernel.org/pub/scm/network/wireless/iwd.git/tree/src/eap-tls-common.c?h=3.12#n591 (`technical-description`)
+- https://patchwork.kernel.org/project/iwd/patch/179704780344.2433035.9175528578619111859@uc.surf/ (`mailing-list`, `technical-description`)
+- [VulnCheck Advisory: iwd 0.13 through 3.12 Heap Out-of-Bounds Write via EAP-TLS Fragment Length Underflow](https://www.vulncheck.com/advisories/iwd-0.13-through-3.12-heap-out-of-bounds-write-via-eap-tls-fragment-length-underflow) (`third-party-advisory`)
 
 ## Affected packages
 
-- `libLAS` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libLAS+in%3Atitle))
-  - 1.8.1-unstable-2025-11-08@master
-  - 1.8.1-unstable-2025-11-08@release-26.05
-  - 1.8.1-unstable-2025-11-08@release-26.11
-- `liblas` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+liblas+in%3Atitle))
-  - 1.8.1-unstable-2025-11-08@master
-  - 1.8.1-unstable-2025-11-08@release-26.05
-  - 1.8.1-unstable-2025-11-08@release-26.11
+- `iwd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+iwd+in%3Atitle))
+  - 3.12@master
+  - 3.12@release-26.05
+  - 3.12@release-26.11
 
 ## Affected package maintainers
 
-@imincik, @l0b0, @nh2, @nialov, @willcohen, @sikmir, @autra
+@fpletz
 
 # Next steps
 
@@ -82,4 +77,4 @@ libLAS 1.7.0 through 1.8.1, when built with GDAL, contains a stack-based buffer 
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/606478
+GitHub: https://github.com/NixOS/nixpkgs/issues/606479
