@@ -1,31 +1,16 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "henristr" <henristr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libical: 3.0.20 -> 4.0.9
-Date: Tue, 22 Dec 2026 20:06:13 +0000
-Message-ID: <606100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Shr init
+Date: Wed, 23 Dec 2026 13:25:21 +0000
+Message-ID: <606407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606100
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606407
+X-GitHub-Login: henristr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222200613.zPtYGc-qZUojnUrTpqNjuEmQKKiPwRuKfILpOdn_IDo@z>
 
-changelog: https://github.com/libical/libical/raw/v4.0.9/CHANGELOG.md
-diff: https://github.com/libical/libical/compare/v3.0.20...v4.0.9
-
-Reapplies #527664. Now that some time has passed most packages work with libical 4.0.0+. This release also includes [multiple](https://app.opencve.io/cve/CVE-2026-88383) [security](https://app.opencve.io/cve/CVE-2026-136199) [fixes](https://app.opencve.io/cve/CVE-2026-111269). This still breaks a few dependencies so I also added `libical_3`. Packages that don't work with the update won't be broken. Since some upstream packages have already communicated that the migration to libical 4.0.0+ will take some time, it's recommended that distributions should keep a version 3 around.
-
-## Incompatible packages
-- [ ] `almanah` https://github.com/NixOS/nixpkgs/pull/606285
-- [ ] `balsa` https://gitlab.gnome.org/GNOME/balsa/-/tree/libical-4
-- [ ] `cyrus-imapd` https://github.com/cyrusimap/cyrus-imapd/issues/6738 (won't make it into 3.12)
-- [ ] `gnome-calendar` https://gitlab.gnome.org/GNOME/gnome-calendar/-/merge_requests/763
-- [x] `gnome-panel` https://github.com/NixOS/nixpkgs/pull/606100/changes/40d8ab686cd6d88198e49399b432e4f1410dae59
-- [ ] `openpbs` https://github.com/openpbs/openpbs/issues/2719
-- [ ] `obexd` https://github.com/NixOS/nixpkgs/pull/606360
-- [ ] `osmo` https://sourceforge.net/p/osmo-pim/osmo/merge-requests/5/
-- [ ] `postgresqlPackages.pg-gvm` https://github.com/greenbone/pg-gvm/issues/136
+shr is a simple go cli tool, to share downloadable files over a http webserver. It shows a QR-Code in the terminal. (Claude Sonnet 5.6 was used to help at the package.nix) https://github.com/henristr/shr
 
 ## Things done
 
@@ -33,12 +18,12 @@ Reapplies #527664. Now that some time has passed most packages work with libical
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -62,5 +47,5 @@ Reapplies #527664. Now that some time has passed most packages work with libical
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606100
-base-commit: ca436280865b58ce1240638ca1c4caf80550dab2
+GitHub: https://github.com/NixOS/nixpkgs/pull/606407
+base-commit: eaf4548aa0f3869c95b7cedcbf23ae8cb022af85
