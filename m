@@ -1,1690 +1,2202 @@
 From: "Paul Joubert" <paul@trespaul.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] doc: use ASCII quotes
-Date: Wed, 23 Dec 2026 14:23:40 +0000
-Message-ID: <606433.patch.108889ac6ae2@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] doc: use asterisks for emphasis, double for strong emphasis
+Date: Wed, 23 Dec 2026 14:23:41 +0000
+Message-ID: <606433.patch.0b67c4a8fb81@nixpkgs.nixlore.dev>
 In-Reply-To: <606433@nixpkgs.nixlore.dev>
 References: <606433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606433/commits/108889ac6ae224d4b95018bafce0be23b7a9cf44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606433/commits/0b67c4a8fb8154b61feabf783249d1fbc56498b9
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223142340.VPv1oD_xBFAQ2QFUdxWuqb4UuFRtNR8DrdQDqFoB9_8@z>
 
 ---
- CONTRIBUTING.md                               |  16 +-
- ci/github-script/reminders/docs-styleguide.md |   4 +-
- doc/README.md                                 |   2 +-
- doc/hooks/autoconf.section.md                 |   2 +-
- doc/hooks/cmake.section.md                    |   2 +-
+ .github/STALE-BOT.md                          |   2 +-
+ CONTRIBUTING.md                               |  22 +-
+ doc/README.md                                 |   8 +-
+ doc/build-helpers/fetchers.chapter.md         | 130 +++++------
+ .../images/binarycache.section.md             |   4 +-
+ .../images/dockertools.section.md             | 208 +++++++++---------
+ .../images/makediskimage.section.md           |   2 +-
+ doc/build-helpers/images/ocitools.section.md  |  12 +-
+ .../images/portableservice.section.md         |  28 +--
+ doc/build-helpers/special/fakenss.section.md  |   8 +-
+ .../special/mkprotonbinderivation.section.md  |  10 +-
+ .../trivial-build-helpers.chapter.md          |  48 ++--
+ doc/hooks/versionCheckHook.section.md         |   4 +-
+ doc/languages-frameworks/agda.section.md      |   2 +-
+ doc/languages-frameworks/beam.section.md      |   2 +-
  doc/languages-frameworks/cuda.section.md      |   2 +-
- doc/languages-frameworks/gnome.section.md     |  14 +-
- doc/languages-frameworks/haskell.section.md   |  28 +--
- doc/languages-frameworks/perl.section.md      |   6 +-
- doc/languages-frameworks/php.section.md       |   2 +-
- doc/languages-frameworks/python.section.md    |   2 +-
- doc/languages-frameworks/swift.section.md     |   4 +-
- doc/languages-frameworks/vim.section.md       |   2 +-
- doc/packages/linux.section.md                 |   4 +-
+ doc/languages-frameworks/dart.section.md      |   2 +-
+ doc/languages-frameworks/factor.section.md    |  14 +-
+ doc/languages-frameworks/haskell.section.md   |   4 +-
+ doc/languages-frameworks/maven.section.md     |  16 +-
+ doc/languages-frameworks/octave.section.md    |   2 +-
+ doc/languages-frameworks/python.section.md    |   4 +-
+ doc/languages-frameworks/rust.section.md      |   2 +-
+ doc/packages/eclipse.section.md               |   2 +-
+ doc/packages/ibus.section.md                  |   2 +-
+ doc/packages/krita.section.md                 |   2 +-
  doc/stdenv/cross-compilation.chapter.md       |  10 +-
- doc/stdenv/meta.chapter.md                    |  14 +-
- doc/stdenv/multiple-output.chapter.md         |  12 +-
- doc/stdenv/platform-notes.chapter.md          |  60 +++----
- doc/stdenv/stdenv.chapter.md                  | 162 +++++++++---------
- doc/using/configuration.chapter.md            |   2 +-
- nixos/README.md                               |   4 +-
- .../administration/boot-problems.section.md   |   4 +-
- .../administration/systemd-state.section.md   |   2 +-
- .../configuration/abstractions.section.md     |   2 +-
- .../manual/installation/installing.chapter.md |   2 +-
- nixos/doc/manual/preface.md                   |   2 +-
- .../services/desktop-managers/gnome.md        |  16 +-
- .../services/desktop-managers/pantheon.md     |   2 +-
- .../services/networking/firefox-syncserver.md |   2 +-
- .../modules/services/networking/meshtastic.md |   2 +-
- nixos/modules/services/web-apps/akkoma.md     |   2 +-
- pkgs/README.md                                |  88 +++++-----
- .../textlint-rule-en-max-word-count/test.md   |   2 +-
- pkgs/development/compilers/swift/README.md    |   4 +-
- pkgs/misc/documentation-highlighter/README.md |   2 +-
- .../typesetting/tex/texlive/UPGRADING.md      |   2 +-
- 36 files changed, 244 insertions(+), 244 deletions(-)
+ doc/stdenv/multiple-output.chapter.md         |   2 +-
+ doc/stdenv/passthru.chapter.md                |   2 +-
+ doc/stdenv/stdenv.chapter.md                  |   8 +-
+ lib/fileset/README.md                         |   8 +-
+ modules/README.md                             |   2 +-
+ .../configuration/linux-kernel.chapter.md     |   2 +-
+ .../manual/development/option-def.section.md  |   2 +-
+ ...nning-nixos-tests-interactively.section.md |   2 +-
+ .../writing-nixos-tests.section.md            |   2 +-
+ .../modules/services/databases/postgresql.md  |   4 +-
+ nixos/modules/services/misc/kafka.md          |   2 +-
+ nixos/modules/system/service/README.md        |   2 +-
+ pkgs/README.md                                | 116 +++++-----
+ pkgs/build-support/testers/test/README.md     |   2 +-
+ pkgs/by-name/README.md                        |   2 +-
+ pkgs/by-name/ni/nixos-render-docs/README.md   |   4 +-
+ pkgs/development/compilers/llvm/README.md     |   6 +-
+ pkgs/development/cuda-modules/README.md       |   2 +-
+ pkgs/development/haskell-modules/HACKING.md   |   4 +-
+ pkgs/development/libraries/qt-5/README.md     |   2 +-
+ pkgs/development/misc/resholve/README.md      |   6 +-
+ 48 files changed, 367 insertions(+), 367 deletions(-)
 
+diff --git a/.github/STALE-BOT.md b/.github/STALE-BOT.md
+index dff787300d40..ca0205258795 100644
+--- a/.github/STALE-BOT.md
++++ b/.github/STALE-BOT.md
+@@ -3,7 +3,7 @@
+ - Thanks for your contribution!
+ - Our stale bot will never close an issue or PR.
+ - To remove the stale label, just leave a new comment.
+-- _How to find the right people to ping?_ &rarr; [`git blame`](https://git-scm.com/docs/git-blame) to the rescue! (or GitHub's history and blame buttons.)
++- *How to find the right people to ping?* &rarr; [`git blame`](https://git-scm.com/docs/git-blame) to the rescue! (or GitHub's history and blame buttons.)
+ - You can always ask for help on [our Discourse Forum](https://discourse.nixos.org/), [our Matrix room](https://matrix.to/#/#nix:nixos.org), or on the [#nixos IRC channel](https://web.libera.chat/#nixos).
+ 
+ ## Suggestions for PRs
 diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-index ee4e6ddb6675..63211d7380fd 100644
+index 63211d7380fd..0d6f217d8838 100644
 --- a/CONTRIBUTING.md
 +++ b/CONTRIBUTING.md
-@@ -169,13 +169,13 @@ Please enable sandboxing **before** building the package by adding the following
- #### Built on platform(s)
+@@ -233,7 +233,7 @@ Sometimes, changes must be rebased between branches.
+ One example is, if the number of rebuilds caused is too large for the original target branch.
  
- Many Nix packages are designed to run on multiple platforms.
--As such, it’s important to let the maintainer know which platforms you have tested on.
--It’s not always practical to test all platforms, and it’s not required for a pull request to be merged.
-+As such, it's important to let the maintainer know which platforms you have tested on.
-+It's not always practical to test all platforms, and it's not required for a pull request to be merged.
- Only check the platforms you tested the build on in this section.
+ In the following example, the current `feature` branch is based on `master`, and we rebase it to have the PR target `staging`.
+-We rebase on the _merge base_ between `master` and `staging` to avoid too many local rebuilds.
++We rebase on the *merge base* between `master` and `staging` to avoid too many local rebuilds.
  
- #### Tested via one or more NixOS test(s) if existing and applicable for the change (look inside nixos/tests)
+ ```console
+ # Rebase your commits onto the common merge base
+@@ -278,7 +278,7 @@ To manually create a backport, follow [the standard pull request process][pr-cre
  
--Packages with automated tests are likely merged quicker, because they don’t require as much manual testing.
-+Packages with automated tests are likely merged quicker, because they don't require as much manual testing.
- If there are existing tests for the package, they should be run.
- NixOS tests can only be run on linux.
- For more details on writing and running tests, see the [section in the NixOS manual](https://nixos.org/nixos/manual/index.html#sec-nixos-tests).
-@@ -936,7 +936,7 @@ Before submission, they must establish a reasonable level of understanding of th
- A contributor submitting a contribution intended for inclusion in Nixpkgs is also responsible for ensuring that it is [appropriately licensed](https://github.com/NixOS/nixpkgs/blob/master/COPYING) and credited, and not encumbered by any incompatible copyright.
+ > [!Warning]
+ > Do not use the `nixos-YY.MM` branch.
+-> It points to the latest _tested_ release channel commit.
++> It points to the latest *tested* release channel commit.
  
- When output from automated tooling is used in contributions, a contributor must establish confidence in that output.
--This can be achieved by establishing confidence in the correctness of the tooling’s logic, manual review of the included output, or using further automation to verify the output (e.g. programmatically checking whether a refactor avoids causing rebuilds).
-+This can be achieved by establishing confidence in the correctness of the tooling's logic, manual review of the included output, or using further automation to verify the output (e.g. programmatically checking whether a refactor avoids causing rebuilds).
- As the inner workings of LLM‐based AI tools cannot be sufficiently understood at present, only the latter two options are available when those are used; vibe coding without review is not permitted.
- When automation is used to verify output, the verification tooling itself must be disclosed and reviewed in line with this policy.
+ - Instead of manually making and committing the changes, use [`git cherry-pick -x`](https://git-scm.com/docs/git-cherry-pick) for each commit.
+   Use `git cherry-pick -x <commit>` when the reason is obvious, for example for minor version bumps and fixes.
+@@ -387,13 +387,13 @@ The staging workflow exists to batch Hydra builds of many packages together.
+ It is coordinated in the [Staging room](https://matrix.to/#/#staging:nixos.org) on Matrix.
  
-@@ -966,7 +966,7 @@ Pull request summaries and review comments must be disclosed separately to commi
+ It works by directing commits that cause [mass rebuilds][mass-rebuild] to a separate `staging` branch that isn't directly built by Hydra.
+-Regularly, the `staging` branch is _manually_ merged into a `staging-next` branch to be built by Hydra using the [`nixpkgs:staging-next` jobset](https://hydra.nixos.org/jobset/nixpkgs/staging-next).
++Regularly, the `staging` branch is *manually* merged into a `staging-next` branch to be built by Hydra using the [`nixpkgs:staging-next` jobset](https://hydra.nixos.org/jobset/nixpkgs/staging-next).
+ The `staging-next` branch should then only receive changes that fix Hydra builds; **for anything else, ask the [Staging room](https://matrix.to/#/#staging:nixos.org) first**.
+ Once it is verified that there are no major regressions, `staging-next` is merged into `master` using [a pull request](https://github.com/NixOS/nixpkgs/issues?q=label%3A%224.workflow%3A+staging%22).
+ This is done manually to ensure it's a good use of Hydra's computing resources.
+ Since `staging-next` is separate from `staging`, you may merge changes into `staging` at any time.
  
- The following situations are fully or partially exempt:
+-In order for the `staging` and `staging-next` branches to be up-to-date with the latest commits on `master`, there are regular _automated_ merges from `master` into `staging-next`, and from `staging-next` into `staging`.
++In order for the `staging` and `staging-next` branches to be up-to-date with the latest commits on `master`, there are regular *automated* merges from `master` into `staging-next`, and from `staging-next` into `staging`.
+ This is implemented using GitHub workflows [here](.github/workflows/periodic-merge-6h.yml) and [here](.github/workflows/periodic-merge-24h.yml).
  
--- Use of standard deterministic editor/IDE/formatter/text transformation tooling to produce changes that the author manually reviews and understands is exempt, including inline “auto‐completion” (even if LLM‐based) of short, rote snippets of text that do not contribute anything beyond boilerplate the author would have written anyway.
-+- Use of standard deterministic editor/IDE/formatter/text transformation tooling to produce changes that the author manually reviews and understands is exempt, including inline "auto‐completion" (even if LLM‐based) of short, rote snippets of text that do not contribute anything beyond boilerplate the author would have written anyway.
+ > [!Note]
+@@ -492,7 +492,7 @@ See [this section][staging] for how such changes propagate between the branches.
+ ### Changes acceptable for releases
+ [release-acceptable]: #changes-acceptable-for-releases
  
- - Use of standard community automation is exempt, such as `nix-update`, the official Nixpkgs CI bots, the @r-ryantm update bot, other maintainer‐approved bots that run update scripts, and the Nixpkgs security tracker bot.
+-Only changes to _supported_ releases may be accepted.
++Only changes to *supported* releases may be accepted.
+ The oldest supported release (`YYMM`) can be found using
+ ```
+ nix-instantiate --eval -A lib.trivial.oldestSupportedRelease
+@@ -694,7 +694,7 @@ If you have any problems with formatting, please ping the [formatting team](http
+   { tag = "${version}"; }
+   ```
  
-@@ -991,11 +991,11 @@ The following situations are fully or partially exempt:
+-- Building lists conditionally _should_ be done with `lib.optional(s)` instead of using `if cond then [ ... ] else null` or `if cond then [ ... ] else [ ]`.
++- Building lists conditionally *should* be done with `lib.optional(s)` instead of using `if cond then [ ... ] else null` or `if cond then [ ... ] else [ ]`.
  
- ## Enforcement
+   ```nix
+   { buildInputs = lib.optional stdenv.hostPlatform.isDarwin iconv; }
+@@ -707,9 +707,9 @@ If you have any problems with formatting, please ping the [formatting team](http
+   ```
  
--If you believe that someone is using automation without appropriate disclosure and review, you can politely ask them if that’s the case and point them to this policy as appropriate.
--Please assume good faith and remain civil; it’s not always possible to determine, and it is more likely that someone overlooked this policy than deliberately violated it.
-+If you believe that someone is using automation without appropriate disclosure and review, you can politely ask them if that's the case and point them to this policy as appropriate.
-+Please assume good faith and remain civil; it's not always possible to determine, and it is more likely that someone overlooked this policy than deliberately violated it.
+   As an exception, an explicit conditional expression with null can be used when fixing an important bug without triggering a mass rebuild.
+-  If this is done a follow up pull request _should_ be created to change the code to `lib.optional(s)`.
++  If this is done a follow up pull request *should* be created to change the code to `lib.optional(s)`.
  
- If a contribution is clearly in violation of the policy (e.g. the contributor admits it was not followed, or there are AI tool attributions that do not meet our required format), it can be closed or hidden, preferably after informing the contributor of the policy and giving them a chance to address the violations.
--Deliberate violations of this policy are considered to break the [Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) clause against “Wasting other people’s time with low quality contributions, including but not limited to LLM and bot spam”.
-+Deliberate violations of this policy are considered to break the [Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) clause against "Wasting other people's time with low quality contributions, including but not limited to LLM and bot spam".
- Repeated violations are grounds for further moderation action.
+-- Any style choices not covered here but that can be expressed as general rules should be left at the discretion of the authors of changes and _not_ commented in reviews.
++- Any style choices not covered here but that can be expressed as general rules should be left at the discretion of the authors of changes and *not* commented in reviews.
+   The purpose of this is:
+    - to avoid churn as contributors with different style preferences undo each other's changes,
+    - to ensure that style rules are written down and consistent (and can thus be followed when authoring changes, reducing review cycles),
+@@ -795,7 +795,7 @@ Ask them nicely whether they still intend to review your PR and find yourself an
  
- ## Credits
-diff --git a/ci/github-script/reminders/docs-styleguide.md b/ci/github-script/reminders/docs-styleguide.md
-index db30873ca5bf..67167b30e53a 100644
---- a/ci/github-script/reminders/docs-styleguide.md
-+++ b/ci/github-script/reminders/docs-styleguide.md
-@@ -2,8 +2,8 @@ Thanks for contributing to the documentation.
+ ### How can I get a committer to look at my PR?
  
- Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+-- Improve skimmability: use a simple descriptive PR title outlining _what_ is done and _why_.
++- Improve skimmability: use a simple descriptive PR title outlining *what* is done and *why*.
+   Details go in commit messages.
+ - Improve discoverability: apply all relevant labels, tick all relevant PR body checkboxes.
+ - Wait.
+@@ -846,7 +846,7 @@ There are some further pitfalls and realities to be aware of:
  
--- Show, don’t tell. Start with a minimal working example. Explain after the code.
--- Avoid meta-commentary. Don’t write "This section explains how to…".
-+- Show, don't tell. Start with a minimal working example. Explain after the code.
-+- Avoid meta-commentary. Don't write "This section explains how to…".
- - Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
- - Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
- - Be direct. Avoid "should", "might", "typically", and "usually".
+ Be prepared for it to take a while for the reviewer to get back to you after you respond.
+ This is simply the reality of projects at the scale of Nixpkgs.
+-As such, make sure to respond to _all_ feedback at once.
++As such, make sure to respond to *all* feedback at once.
+ It wastes everyone's time to wait for a couple of days just to have the reviewer need to remind you to address something they asked for.
+ 
+ ### A reviewer requested a bunch of insubstantial changes
+@@ -857,7 +857,7 @@ Therefore, you will likely be asked to do something different or adhere to a sta
+ 
+ Sometimes however, they also care a bit too much and may ask you to adhere to a personal preference of theirs.
+ It's not always easy to tell whether or not the requested changes must be addressed.
+-Sometimes, another reviewer may even have a _conflicting_ opinion on some points.
++Sometimes, another reviewer may even have a *conflicting* opinion on some points.
+ 
+ It is convention to mark review comments that are not required to merge as nitpicks, but this is not always followed.
+ As the author, you should still take a look at these, as they will often reveal best practices and unwritten rules.
 diff --git a/doc/README.md b/doc/README.md
-index 22de77c62a07..58aa9de4675b 100644
+index 58aa9de4675b..197b25a94652 100644
 --- a/doc/README.md
 +++ b/doc/README.md
-@@ -324,7 +324,7 @@ These literal kinds are used mostly in NixOS option documentation.
+@@ -249,11 +249,11 @@ Checklist:
+   Metavariables are placeholders where users may write arbitrary expressions.
+   This includes positional arguments.
+ - Attribute names are regular code spans: ``` `attr1` ```.
+-  These identifiers can _not_ be picked freely by users, so they are _not_ metavariables.
+-- _optional_ attributes have a _`Default:`_ if it's easily described as a value.
+-- _optional_ attributes have a _`Default behavior:`_ if it's not easily described using a value.
++  These identifiers can *not* be picked freely by users, so they are *not* metavariables.
++- *optional* attributes have a *`Default:`* if it's easily described as a value.
++- *optional* attributes have a *`Default behavior:`* if it's not easily described using a value.
+ - Nix types aren't in code spans, because they are not code
+-- Nix types are capitalized, to distinguish them from the camelCase Module System types, which _are_ code and behave like functions.
++- Nix types are capitalized, to distinguish them from the camelCase Module System types, which *are* code and behave like functions.
  
- Set off from the text to bring attention to something.
+ ## Syntax
  
--It uses pandoc’s [fenced `div`s syntax](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/fenced_divs.md):
-+It uses pandoc's [fenced `div`s syntax](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/fenced_divs.md):
+diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+index 297400b762b6..a3d07e732b7c 100644
+--- a/doc/build-helpers/fetchers.chapter.md
++++ b/doc/build-helpers/fetchers.chapter.md
+@@ -1,7 +1,7 @@
+ # Fetchers {#chap-pkgs-fetchers}
  
- ```markdown
- ::: {.warning}
-diff --git a/doc/hooks/autoconf.section.md b/doc/hooks/autoconf.section.md
-index 346daa752201..685f04d661d1 100644
---- a/doc/hooks/autoconf.section.md
-+++ b/doc/hooks/autoconf.section.md
-@@ -1,4 +1,4 @@
- # Autoconf {#setup-hook-autoconf}
+ Building software with Nix often requires downloading source code and other files from the internet.
+-To this end, we use functions that we call _fetchers_, which obtain remote sources via various protocols and services.
++To this end, we use functions that we call *fetchers*, which obtain remote sources via various protocols and services.
  
- The `autoreconfHook` derivation adds `autoreconfPhase`, which runs autoreconf, libtoolize and automake, essentially preparing the configure script in autotools-based builds.
--Most autotools-based packages come with the configure script pre-generated, but this hook is necessary for a few packages and when you need to patch the package’s configure scripts.
-+Most autotools-based packages come with the configure script pre-generated, but this hook is necessary for a few packages and when you need to patch the package's configure scripts.
-diff --git a/doc/hooks/cmake.section.md b/doc/hooks/cmake.section.md
-index 0866c84fb25c..c9eec6f7d324 100644
---- a/doc/hooks/cmake.section.md
-+++ b/doc/hooks/cmake.section.md
-@@ -10,7 +10,7 @@ Some additional flags are passed in to give similar behavior to configure-based
+ Nix provides built-in fetchers such as [`fetchTarball`](https://nixos.org/manual/nix/stable/language/builtins.html#builtins-fetchTarball).
+ Nixpkgs provides its own fetchers, which work differently:
+@@ -24,7 +24,7 @@ The following table summarises the differences:
+ | `pkgs.fetch*` | build time | derivation | `/nix/store`, substituters | output store object not available |
  
- By default, parallel building is enabled as CMake supports parallel building almost everywhere.
+ :::{.tip}
+-`pkgs.fetchFrom*` helpers retrieve _snapshots_ of version-controlled sources, as opposed to the entire version history, which is more efficient.
++`pkgs.fetchFrom*` helpers retrieve *snapshots* of version-controlled sources, as opposed to the entire version history, which is more efficient.
+ `pkgs.fetchgit` by default also has the same behaviour, but can be changed through specific attributes given to it.
+ :::
  
--You can disable this hook’s behavior by setting `configurePhase` to a custom value, or by setting `dontUseCmakeConfigure`.
-+You can disable this hook's behavior by setting `configurePhase` to a custom value, or by setting `dontUseCmakeConfigure`.
+@@ -189,7 +189,7 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
  
- ## Variables controlling CMake {#cmake-variables-controlling}
+ `fetchurl` requires an attribute set with the following attributes:
+ 
+-`url` (String; _optional_)
++`url` (String; *optional*)
+ : The URL to download from.
+ 
+   :::{.note}
+@@ -198,9 +198,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
+ 
+   All URLs of the format [specified here](https://curl.se/docs/url-syntax.html#rfc-3986-plus) are supported.
+ 
+-  _Default value:_ `""`.
++  *Default value:* `""`.
+ 
+-`urls` (List of String; _optional_)
++`urls` (List of String; *optional*)
+ : A list of URLs, specifying download locations for the same content.
+   Each URL will be tried in order until one of them succeeds with some content or all of them fail.
+   See [](#ex-fetchers-fetchurl-nixpkgs-version-multiple-urls) to understand how this attribute affects the behaviour of `fetchurl`.
+@@ -209,9 +209,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
+   Either `url` or `urls` must be specified, but not both.
+   :::
+ 
+-  _Default value:_ `[]`.
++  *Default value:* `[]`.
+ 
+-`hash` (String; _optional_)
++`hash` (String; *optional*)
+ : Hash of the derivation output of `fetchurl`, following the format for integrity metadata as defined by [SRI](https://www.w3.org/TR/SRI/).
+   For more information, see [](#chap-pkgs-fetchers-caveats).
+ 
+@@ -221,9 +221,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
+   If `hash` is not specified, you must specify `outputHash` and `outputHashAlgo`, or one of `sha512`, `sha256`, or `sha1`.
+   :::
+ 
+-  _Default value:_ `""`.
++  *Default value:* `""`.
+ 
+-`outputHash` (String; _optional_)
++`outputHash` (String; *optional*)
+ : Hash of the derivation output of `fetchurl` in the format expected by Nix.
+   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHash) for more information about its format.
+ 
+@@ -233,9 +233,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
+   If `outputHash` is specified, you must also specify `outputHashAlgo`.
+   :::
+ 
+-  _Default value:_ `""`.
++  *Default value:* `""`.
+ 
+-`outputHashAlgo` (String; _optional_)
++`outputHashAlgo` (String; *optional*)
+ : Algorithm used to generate the value specified in `outputHash`.
+   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHashAlgo) for more information about the values it supports.
+ 
+@@ -245,9 +245,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
+   The value specified in `outputHashAlgo` will be ignored if `outputHash` isn't also specified.
+   :::
+ 
+-  _Default value:_ `""`.
++  *Default value:* `""`.
+ 
+-`sha1` (String; _optional_)
++`sha1` (String; *optional*)
+ : SHA-1 hash of the derivation output of `fetchurl` in the format expected by Nix.
+   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHash) for more information about its format.
+ 
+@@ -255,9 +255,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
+   It is recommended that you use the `hash` attribute instead.
+   :::
+ 
+-  _Default value:_ `""`.
++  *Default value:* `""`.
+ 
+-`sha256` (String; _optional_)
++`sha256` (String; *optional*)
+ : SHA-256 hash of the derivation output of `fetchurl` in the format expected by Nix.
+   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHash) for more information about its format.
+ 
+@@ -265,9 +265,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
+   It is recommended that you use the `hash` attribute instead.
+   :::
+ 
+-  _Default value:_ `""`.
++  *Default value:* `""`.
+ 
+-`sha512` (String; _optional_)
++`sha512` (String; *optional*)
+ : SHA-512 hash of the derivation output of `fetchurl` in the format expected by Nix.
+   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHash) for more information about its format.
+ 
+@@ -275,15 +275,15 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
+   It is recommended that you use the `hash` attribute instead.
+   :::
+ 
+-  _Default value:_ `""`.
++  *Default value:* `""`.
+ 
+-`name` (String; _optional_)
++`name` (String; *optional*)
+ : The symbolic name of the downloaded file when saved in the Nix store.
+   See [the `fetchurl` overview](#sec-pkgs-fetchers-fetchurl) for details on how the name of the file is decided.
+ 
+-  _Default value:_ `""`.
++  *Default value:* `""`.
+ 
+-`pname` (String; _optional_)
++`pname` (String; *optional*)
+ : A base name, which will be combined with `version` to form the symbolic name of the downloaded file when saved in the Nix store.
+   See [the `fetchurl` overview](#sec-pkgs-fetchers-fetchurl) for details on how the name of the file is decided.
+ 
+@@ -291,44 +291,44 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
+   If `pname` is specified, you must also specify `version`, otherwise `fetchurl` will ignore the value of `pname`.
+   :::
+ 
+-  _Default value:_ `""`.
++  *Default value:* `""`.
+ 
+-`version` (String; _optional_)
++`version` (String; *optional*)
+ : A version, which will be combined with `pname` to form the symbolic name of the downloaded file when saved in the Nix store.
+   See [the `fetchurl` overview](#sec-pkgs-fetchers-fetchurl) for details on how the name of the file is decided.
+ 
+-  _Default value:_ `""`.
++  *Default value:* `""`.
+ 
+-`recursiveHash` (Boolean; _optional_) []{#sec-pkgs-fetchers-fetchurl-inputs-recursiveHash}
++`recursiveHash` (Boolean; *optional*) []{#sec-pkgs-fetchers-fetchurl-inputs-recursiveHash}
+ : If set to `true`, will signal to Nix that the hash given to `fetchurl` was calculated using the `"recursive"` mode.
+   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHashMode) for more information about the existing modes.
+ 
+   By default, `fetchurl` uses `"recursive"` mode when the `executable` attribute is set to `true`, so you don't need to specify `recursiveHash` in this case.
+ 
+-  _Default value:_ `false`.
++  *Default value:* `false`.
+ 
+-`executable` (Boolean; _optional_)
++`executable` (Boolean; *optional*)
+ : If `true`, sets the executable bit on the downloaded file.
+ 
+-  _Default value_: `false`.
++  *Default value*: `false`.
+ 
+-`downloadToTemp` (Boolean; _optional_) []{#sec-pkgs-fetchers-fetchurl-inputs-downloadToTemp}
++`downloadToTemp` (Boolean; *optional*) []{#sec-pkgs-fetchers-fetchurl-inputs-downloadToTemp}
+ : If `true`, saves the downloaded file to a temporary location instead of the expected Nix store location.
+   This is useful when used in conjunction with `postFetch` attribute, otherwise `fetchurl` will not produce any meaningful output.
+ 
+   The location of the downloaded file will be set in the `$downloadedFile` variable, which should be used by the script in the `postFetch` attribute.
+   See [](#ex-fetchers-fetchurl-nixpkgs-version-postfetch) to understand how to work with this attribute.
+ 
+-  _Default value:_ `false`.
++  *Default value:* `false`.
+ 
+-`postFetch` (String; _optional_)
++`postFetch` (String; *optional*)
+ : Script executed after the file has been downloaded successfully, and before `fetchurl` finishes running.
+   Useful for post-processing, to check or transform the file in some way.
+   See [](#ex-fetchers-fetchurl-nixpkgs-version-postfetch) to understand how to work with this attribute.
+ 
+-  _Default value:_ `""`.
++  *Default value:* `""`.
+ 
+-`netrcPhase` (String or Null; _optional_)
++`netrcPhase` (String or Null; *optional*)
+ : Script executed to create a {manpage}`netrc(5)` file to be used with {manpage}`curl(1)`.
+   The script should create the `netrc` file (note that it does not begin with a ".") in the directory it's currently running in (`$PWD`).
+ 
+@@ -344,62 +344,62 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
+   If you want to avoid this behaviour, see the documentation of `netrcImpureEnvVars` for an alternative way of dealing with these secrets.
+   :::
+ 
+-  _Default value_: `null`.
++  *Default value*: `null`.
+ 
+-`netrcImpureEnvVars` (List of String; _optional_)
++`netrcImpureEnvVars` (List of String; *optional*)
+ : If specified, `fetchurl` will add these environment variable names to the list of [impure environment variables](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-impureEnvVars), which will be passed from the environment of the calling user to the builder running the `fetchurl` code.
+ 
+   This is useful when used with `netrcPhase` to hide any secrets that are used in it, because the script in `netrcPhase` only needs to reference the environment variables with the secrets in them instead.
+-  However, note that these are called _impure_ variables for a reason:
++  However, note that these are called *impure* variables for a reason:
+   the environment that starts the build needs to have these variables declared for everything to work properly, which means that additional setup is required outside what Nix controls.
+ 
+-  _Default value:_ `[]`.
++  *Default value:* `[]`.
+ 
+-`curlOpts` (String; _optional_)
++`curlOpts` (String; *optional*)
+ : If specified, this value will be appended to the invocation of {manpage}`curl(1)` when downloading the URL(s) given to `fetchurl`.
+   Multiple arguments can be separated by spaces normally, but values with whitespaces will be interpreted as multiple arguments (instead of a single value), even if the value is escaped.
+   See `curlOptsList` for a way to pass values with whitespaces in them.
+ 
+-  _Default value:_ `""`.
++  *Default value:* `""`.
+ 
+-`curlOptsList` (List of String; _optional_)
++`curlOptsList` (List of String; *optional*)
+ : If specified, each element of this list will be passed as an argument to the invocation of {manpage}`curl(1)` when downloading the URL(s) given to `fetchurl`.
+   This allows passing values that contain spaces, with no escaping needed.
+ 
+-  _Default value:_ `[]`.
++  *Default value:* `[]`.
+ 
+-`showURLs` (Boolean; _optional_)
++`showURLs` (Boolean; *optional*)
+ : If set to `true`, this will stop `fetchurl` from downloading anything at all.
+   Instead, it will output a list of all the URLs it would've used to download the content (after resolving `mirror://` URLs, for example).
+   This is useful for debugging.
+ 
+-  _Default value:_ `false`.
++  *Default value:* `false`.
+ 
+-`meta` (Attribute Set; _optional_)
++`meta` (Attribute Set; *optional*)
+ : Specifies any [meta-attributes](#chap-meta) for the derivation returned by `fetchurl`.
+ 
+-  _Default value:_ `{}`.
++  *Default value:* `{}`.
+ 
+-`passthru` (Attribute Set; _optional_)
++`passthru` (Attribute Set; *optional*)
+ : Specifies any extra [`passthru`](#chap-passthru) attributes for the derivation returned by `fetchurl`.
+   Note that `fetchurl` defines [`passthru` attributes of its own](#ssec-pkgs-fetchers-fetchurl-passthru-outputs).
+   Attributes specified in `passthru` can override the default attributes returned by `fetchurl`.
+ 
+-  _Default value:_ `{}`.
++  *Default value:* `{}`.
+ 
+-`preferLocalBuild` (Boolean; _optional_)
++`preferLocalBuild` (Boolean; *optional*)
+ : This is the same attribute as [defined in the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-preferLocalBuild).
+   It is `true` by default because making a remote machine download the content just duplicates network traffic (since the local machine might download the results from the derivation anyway), but this could be useful in cases where network access is restricted on local machines.
+ 
+-  _Default value:_ `true`.
++  *Default value:* `true`.
+ 
+-`nativeBuildInputs` (List of Attribute Set; _optional_)
++`nativeBuildInputs` (List of Attribute Set; *optional*)
+ : Additional packages needed to download the content.
+   This is useful if you need extra packages for `postFetch` or `netrcPhase`, for example.
+   Has the same semantics as in [](#var-stdenv-nativeBuildInputs).
+   See [](#ex-fetchers-fetchurl-nixpkgs-version-postfetch) to understand how this can be used with `postFetch`.
+ 
+-  _Default value:_ `[]`.
++  *Default value:* `[]`.
+ 
+ ### Passthru outputs {#ssec-pkgs-fetchers-fetchurl-passthru-outputs}
+ 
+@@ -550,17 +550,17 @@ This can be extended by specifying additional attributes, see [](#ex-fetchers-fe
+ 
+ The attributes below are treated differently by `fetchzip` when compared to what `fetchurl` expects:
+ 
+-`name` (String; _optional_)
++`name` (String; *optional*)
+ : Works as defined in `fetchurl`, but has a different default value than `fetchurl`.
+ 
+-  _Default value:_ `"source"`.
++  *Default value:* `"source"`.
+ 
+-`nativeBuildInputs` (List of Attribute Set; _optional_)
++`nativeBuildInputs` (List of Attribute Set; *optional*)
+ : Works as defined in `fetchurl`, but it is also augmented by `fetchzip` to include packages to deal with additional archives (such as `.zip`).
+ 
+-  _Default value:_ `[]`.
++  *Default value:* `[]`.
+ 
+-`postFetch` (String; _optional_)
++`postFetch` (String; *optional*)
+ : Works as defined in `fetchurl`, but it is also augmented with the code needed to make `fetchzip` work.
+ 
+   :::{.caution}
+@@ -568,9 +568,9 @@ The attributes below are treated differently by `fetchzip` when compared to what
+   Consult the implementation of `fetchzip` for anything more involved.
+   :::
+ 
+-  _Default value:_ `""`.
++  *Default value:* `""`.
+ 
+-`stripRoot` (Boolean; _optional_)
++`stripRoot` (Boolean; *optional*)
+ : If `true`, the decompressed contents are moved one level up the directory tree.
+ 
+   This is useful for archives that decompress into a single directory which commonly includes some values that change with time, such as version numbers.
+@@ -580,9 +580,9 @@ The attributes below are treated differently by `fetchzip` when compared to what
+ 
+   This attribute is **not** passed through to `fetchurl`.
+ 
+-  _Default value:_ `true`.
++  *Default value:* `true`.
+ 
+-`extension` (String or Null; _optional_)
++`extension` (String or Null; *optional*)
+ : If set, the archive downloaded by `fetchzip` will be renamed to a filename with the extension specified in this attribute.
+ 
+   This is useful when making `fetchzip` support additional types of archives, because the implementation may use the extension of an archive to determine whether they can decompress it.
+@@ -590,17 +590,17 @@ The attributes below are treated differently by `fetchzip` when compared to what
+ 
+   This attribute is **not** passed through to `fetchurl`.
+ 
+-  _Default value:_ `null`.
++  *Default value:* `null`.
+ 
+-`recursiveHash` (Boolean; _optional_)
++`recursiveHash` (Boolean; *optional*)
+ : Works [as defined in `fetchurl`](#sec-pkgs-fetchers-fetchurl-inputs-recursiveHash), but its default value is different than for `fetchurl`.
+ 
+-  _Default value:_ `true`.
++  *Default value:* `true`.
+ 
+-`downloadToTemp` (Boolean; _optional_)
++`downloadToTemp` (Boolean; *optional*)
+ : Works [as defined in `fetchurl`](#sec-pkgs-fetchers-fetchurl-inputs-downloadToTemp), but its default value is different than for `fetchurl`.
+ 
+-  _Default value:_ `true`.
++  *Default value:* `true`.
+ 
+ `extraPostFetch` **DEPRECATED**
+ : This attribute is deprecated.
+diff --git a/doc/build-helpers/images/binarycache.section.md b/doc/build-helpers/images/binarycache.section.md
+index 348b8c49a2a2..f42bcb491ecf 100644
+--- a/doc/build-helpers/images/binarycache.section.md
++++ b/doc/build-helpers/images/binarycache.section.md
+@@ -13,11 +13,11 @@ The transitive closure of these derivations' outputs will be copied into the cac
+ 
+ ## Optional arguments {#sec-pkgs-binary-cache-arguments}
+ 
+-`compression` (`"none"` or `"xz"` or `"zstd"`; _optional_)
++`compression` (`"none"` or `"xz"` or `"zstd"`; *optional*)
+ 
+ : The compression algorithm to use.
+ 
+-  _Default value:_ `zstd`.
++  *Default value:* `zstd`.
+ 
+ ::: {.note}
+ This function is meant for advanced use cases.
+diff --git a/doc/build-helpers/images/dockertools.section.md b/doc/build-helpers/images/dockertools.section.md
+index 851a98fe8806..e470fab322e7 100644
+--- a/doc/build-helpers/images/dockertools.section.md
++++ b/doc/build-helpers/images/dockertools.section.md
+@@ -33,14 +33,14 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has
+ 
+ : The name of the generated image.
+ 
+-`tag` (String or Null; _optional_)
++`tag` (String or Null; *optional*)
+ 
+ : Tag of the generated image.
+   If `null`, the hash of the nix derivation will be used as the tag.
+ 
+-  _Default value:_ `null`.
++  *Default value:* `null`.
+ 
+-`fromImage` (Path or Null; _optional_)
++`fromImage` (Path or Null; *optional*)
+ 
+ : The repository tarball of an image to be used as the base for the generated image.
+   It must be a valid Docker image, such as one exported by `docker image save`, or another image built with the `dockerTools` utility functions.
+@@ -54,9 +54,9 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has
+   Only **Env** configuration is inherited from the base image.
+   :::
+ 
+-  _Default value:_ `null`.
++  *Default value:* `null`.
+ 
+-`fromImageName` (String or Null; _optional_)
++`fromImageName` (String or Null; *optional*)
+ 
+ : Used to specify the image within the repository tarball in case it contains multiple images.
+   A value of `null` means that `buildImage` will use the first image available in the repository.
+@@ -66,9 +66,9 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has
+   Using only `fromImageName` without `fromImageTag` will make `buildImage` use the first image available in the repository.
+   :::
+ 
+-  _Default value:_ `null`.
++  *Default value:* `null`.
+ 
+-`fromImageTag` (String or Null; _optional_)
++`fromImageTag` (String or Null; *optional*)
+ 
+ : Used to specify the image within the repository tarball in case it contains multiple images.
+   A value of `null` means that `buildImage` will use the first image available in the repository.
+@@ -78,25 +78,25 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has
+   Using only `fromImageTag` without `fromImageName` will make `buildImage` use the first image available in the repository.
+   :::
+ 
+-  _Default value:_ `null`.
++  *Default value:* `null`.
+ 
+-`copyToRoot` (Path, List of Paths, or Null; _optional_)
++`copyToRoot` (Path, List of Paths, or Null; *optional*)
+ 
+ : Files to add to the generated image.
+   Anything that coerces to a path (e.g. a derivation) can also be used.
+   This can be seen as an equivalent of `ADD contents/ /` in a `Dockerfile`.
+ 
+-  _Default value:_ `null`.
++  *Default value:* `null`.
+ 
+-`keepContentsDirlinks` (Boolean; _optional_)
++`keepContentsDirlinks` (Boolean; *optional*)
+ 
+ : When adding files to the generated image (as specified by `copyToRoot`), this attribute controls whether to preserve symlinks to directories.
+   If `false`, the symlinks will be transformed into directories.
+   This behaves the same as `rsync -k` when `keepContentsDirlinks` is `false`, and the same as `rsync -K` when `keepContentsDirlinks` is `true`.
+ 
+-  _Default value:_ `false`.
++  *Default value:* `false`.
+ 
+-`runAsRoot` (String or Null; _optional_)
++`runAsRoot` (String or Null; *optional*)
+ 
+ : A bash script that will run as root inside a VM that contains the existing layers of the base image and the new generated layer (including the files from `copyToRoot`).
+   The script will be run with a working directory of `/`.
+@@ -116,9 +116,9 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has
+   Copying their dependencies into the generated image is a step that happens after `runAsRoot` finishes running.
+   :::
+ 
+-  _Default value:_ `null`.
++  *Default value:* `null`.
+ 
+-`extraCommands` (String; _optional_)
++`extraCommands` (String; *optional*)
+ 
+ : A bash script that will run before the layer created by `buildImage` is finalised.
+   The script will be run on some (opaque) working directory which will become `/` once the layer is created.
+@@ -127,39 +127,39 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has
+ 
+   See [](#ex-dockerTools-buildImage-extraCommands) for how to work with this attribute, and subtle differences compared to `runAsRoot`.
+ 
+-  _Default value:_ `""`.
++  *Default value:* `""`.
+ 
+-`config` (Attribute Set or Null; _optional_)
++`config` (Attribute Set or Null; *optional*)
+ 
+ : Used to specify the configuration of the containers that will be started off the generated image.
+   Must be an attribute set, with each attribute as listed in the [Docker Image Specification v1.3.1](https://github.com/moby/docker-image-spec/blob/v1.3.1/spec.md#image-json-field-descriptions).
+ 
+-  _Default value:_ `null`.
++  *Default value:* `null`.
+ 
+-`architecture` (String; _optional_)
++`architecture` (String; *optional*)
+ 
+ : Used to specify the image architecture.
+   This is useful for multi-architecture builds that don't need cross compiling.
+   If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/v1.1.1/config.md#properties), which should still be compatible with Docker.
+   According to the linked specification, all possible values for `$GOARCH` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `386`, `amd64`, `arm`, or `arm64`.
+ 
+-  _Default value:_ the same value from `pkgs.go.GOARCH`.
++  *Default value:* the same value from `pkgs.go.GOARCH`.
+ 
+-`diskSize` (Number; _optional_)
++`diskSize` (Number; *optional*)
+ 
+ : Controls the disk size in MiB (1024x1024 bytes) of the VM used to run the script specified in `runAsRoot`.
+   This attribute is ignored if `runAsRoot` is `null`.
+ 
+-  _Default value:_ 1024.
++  *Default value:* 1024.
+ 
+-`buildVMMemorySize` (Number; _optional_)
++`buildVMMemorySize` (Number; *optional*)
+ 
+ : Controls the amount of memory in MiB (1024x1024 bytes) provisioned for the VM used to run the script specified in `runAsRoot`.
+   This attribute is ignored if `runAsRoot` is `null`.
+ 
+-  _Default value:_ 512.
++  *Default value:* 512.
+ 
+-`created` (String; _optional_)
++`created` (String; *optional*)
+ 
+ : Specifies the time of creation of the generated image.
+   This should be either a date and time formatted according to [ISO-8601](https://en.wikipedia.org/wiki/ISO_8601) or `"now"`, in which case `buildImage` will use the current date.
+@@ -170,28 +170,28 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has
+   Using `"now"` means that the generated image will not be reproducible anymore (because the date will always change whenever it's built).
+   :::
+ 
+-  _Default value:_ `"1970-01-01T00:00:01Z"`.
++  *Default value:* `"1970-01-01T00:00:01Z"`.
+ 
+-`uid` (Number; _optional_)
++`uid` (Number; *optional*)
+ 
+ : The uid of the user that will own the files packed in the new layer built by `buildImage`.
+ 
+-  _Default value:_ 0.
++  *Default value:* 0.
+ 
+-`gid` (Number; _optional_)
++`gid` (Number; *optional*)
+ 
+ : The gid of the group that will own the files packed in the new layer built by `buildImage`.
+ 
+-  _Default value:_ 0.
++  *Default value:* 0.
+ 
+-`compressor` (String; _optional_)
++`compressor` (String; *optional*)
+ 
+ : Selects the algorithm used to compress the image.
+ 
+-  _Default value:_ `"gz"`.\
+-  _Possible values:_ `"none"`, `"gz"`, `"zstd"`.
++  *Default value:* `"gz"`.\
++  *Possible values:* `"none"`, `"gz"`, `"zstd"`.
+ 
+-`includeNixDB` (Boolean; _optional_)
++`includeNixDB` (Boolean; *optional*)
+ 
+ : Populate the nix database in the image with the dependencies of `copyToRoot`.
+   The main purpose is to be able to use nix commands in the container.
+@@ -203,7 +203,7 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has
+   This also neglects to register the store paths that are pulled into the image as a dependency of one of the other values, but aren't a dependency of `copyToRoot`.
+   :::
+ 
+-  _Default value:_ `false`.
++  *Default value:* `false`.
+ 
+ `meta` (Attribute Set)
+ 
+@@ -490,14 +490,14 @@ This allows the function to produce reproducible images.
+ 
+ : The name of the generated image.
+ 
+-`tag` (String or Null; _optional_)
++`tag` (String or Null; *optional*)
+ 
+ : Tag of the generated image.
+   If `null`, the hash of the nix derivation will be used as the tag.
+ 
+-  _Default value:_ `null`.
++  *Default value:* `null`.
+ 
+-`fromImage`(Path or Null; _optional_)
++`fromImage`(Path or Null; *optional*)
+ 
+ : The repository tarball of an image to be used as the base for the generated image.
+   It must be a valid Docker image, such as one exported by `docker image save`, or another image built with the `dockerTools` utility functions.
+@@ -506,9 +506,9 @@ This allows the function to produce reproducible images.
+ 
+   If specified, the created layers will be appended to the layers defined in the base image.
+ 
+-  _Default value:_ `null`.
++  *Default value:* `null`.
+ 
+-`contents` (Path or List of Paths; _optional_) []{#dockerTools-buildLayeredImage-arg-contents}
++`contents` (Path or List of Paths; *optional*) []{#dockerTools-buildLayeredImage-arg-contents}
+ 
+ : Directories whose contents will be added to the generated image.
+   Things that coerce to paths (e.g. a derivation) can also be used.
+@@ -518,9 +518,9 @@ This allows the function to produce reproducible images.
+   They will be added as links to the actual files (e.g., links to the store paths).
+   The actual files will be added in previous layers.
+ 
+-  _Default value:_ `[]`
++  *Default value:* `[]`
+ 
+-`config` (Attribute Set or Null; _optional_) []{#dockerTools-buildLayeredImage-arg-config}
++`config` (Attribute Set or Null; *optional*) []{#dockerTools-buildLayeredImage-arg-config}
+ 
+ : Used to specify the configuration of the containers that will be started off the generated image.
+   Must be an attribute set, with each attribute as listed in the [Docker Image Specification v1.3.0](https://github.com/moby/moby/blob/46f7ab808b9504d735d600e259ca0723f76fb164/image/spec/spec.md#image-json-field-descriptions).
+@@ -528,18 +528,18 @@ This allows the function to produce reproducible images.
+   If any packages are used directly in `config`, they will be automatically included in the generated image.
+   See [](#ex-dockerTools-streamLayeredImage-configclosure) for an example.
+ 
+-  _Default value:_ `null`.
++  *Default value:* `null`.
+ 
+-`architecture` (String; _optional_)
++`architecture` (String; *optional*)
+ 
+ : Used to specify the image architecture.
+   This is useful for multi-architecture builds that don't need cross compiling.
+   If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/main/config.md#properties), which should still be compatible with Docker.
+   According to the linked specification, all possible values for `$GOARCH` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `386`, `amd64`, `arm`, or `arm64`.
+ 
+-  _Default value:_ the same value from `pkgs.go.GOARCH`.
++  *Default value:* the same value from `pkgs.go.GOARCH`.
+ 
+-`created` (String; _optional_)
++`created` (String; *optional*)
+ 
+ : Specifies the time of creation of the generated image.
+   This date will be used for the image metadata.
+@@ -549,9 +549,9 @@ This allows the function to produce reproducible images.
+   Using `"now"` means that the generated image will not be reproducible anymore (because the date will always change whenever it's built).
+   :::
+ 
+-  _Default value:_ `"1970-01-01T00:00:01Z"`.
++  *Default value:* `"1970-01-01T00:00:01Z"`.
+ 
+-`mtime` (String; _optional_)
++`mtime` (String; *optional*)
+ 
+ : Specifies the time used for the modification timestamp of files within the layers of the generated image.
+   This should be either a date and time formatted according to [ISO-8601](https://en.wikipedia.org/wiki/ISO_8601) or `"now"`, in which case the current date will be used.
+@@ -561,19 +561,19 @@ This allows the function to produce reproducible images.
+   Using `"now"` also means that the generated image will not be reproducible anymore (because the date will always change whenever it's built).
+   :::
+ 
+-  _Default value:_ `"1970-01-01T00:00:01Z"`.
++  *Default value:* `"1970-01-01T00:00:01Z"`.
+ 
+-`uid` (Number; _optional_) []{#dockerTools-buildLayeredImage-arg-uid}
+-`gid` (Number; _optional_) []{#dockerTools-buildLayeredImage-arg-gid}
+-`uname` (String; _optional_) []{#dockerTools-buildLayeredImage-arg-uname}
+-`gname` (String; _optional_) []{#dockerTools-buildLayeredImage-arg-gname}
++`uid` (Number; *optional*) []{#dockerTools-buildLayeredImage-arg-uid}
++`gid` (Number; *optional*) []{#dockerTools-buildLayeredImage-arg-gid}
++`uname` (String; *optional*) []{#dockerTools-buildLayeredImage-arg-uname}
++`gname` (String; *optional*) []{#dockerTools-buildLayeredImage-arg-gname}
+ 
+ : Credentials for Nix store ownership.
+   Can be overridden to, e.g., `1000` / `1000` / `"user"` / `"user"` to enable building a container where Nix can be used as an unprivileged user in single-user mode.
+ 
+-  _Default value:_ `0` / `0` / `"root"` / `"root"`
++  *Default value:* `0` / `0` / `"root"` / `"root"`
+ 
+-`maxLayers` (Number; _optional_) []{#dockerTools-buildLayeredImage-arg-maxLayers}
++`maxLayers` (Number; *optional*) []{#dockerTools-buildLayeredImage-arg-maxLayers}
+ 
+ : The maximum number of layers that will be used by the generated image.
+   If a `fromImage` was specified, the number of layers used by `fromImage` will be subtracted from `maxLayers` to ensure that the image generated will have at most `maxLayers`.
+@@ -583,16 +583,16 @@ This allows the function to produce reproducible images.
+   For Docker, see [this issue on GitHub](https://github.com/docker/docs/issues/8230).
+   :::
+ 
+-  _Default value:_ 100.
++  *Default value:* 100.
+ 
+-`extraCommands` (String; _optional_)
++`extraCommands` (String; *optional*)
+ 
+ : A bash script that will run in the context of the layer created with the contents specified by `contents`.
+   At the moment this script runs, only the contents directly specified by `contents` will be available as links.
+ 
+-  _Default value:_ `""`.
++  *Default value:* `""`.
+ 
+-`fakeRootCommands` (String; _optional_)
++`fakeRootCommands` (String; *optional*)
+ 
+ : A bash script that will run in the context of the layer created with the contents specified by `contents`.
+   During the process to generate that layer, the script in `extraCommands` will be run first, if specified.
+@@ -607,9 +607,9 @@ This allows the function to produce reproducible images.
+   Due to how fakeroot works, static binaries cannot perform privileged file operations in `fakeRootCommands`, unless `enableFakechroot` is set to `true`.
+   :::
+ 
+-  _Default value:_ `""`.
++  *Default value:* `""`.
+ 
+-`enableFakechroot` (Boolean; _optional_)
++`enableFakechroot` (Boolean; *optional*)
+ 
+ : By default, the script specified in `fakeRootCommands` only runs inside a fakeroot environment.
+   If `enableFakechroot` is `true`, a more complete chroot environment will be created using [`proot`](https://proot-me.github.io/) before running the script in `fakeRootCommands`.
+@@ -617,9 +617,9 @@ This allows the function to produce reproducible images.
+   This allows scripts that perform installation in `/` to work as expected.
+   This can be seen as an equivalent of `RUN ...` in a `Dockerfile`.
+ 
+-  _Default value:_ `false`
++  *Default value:* `false`
+ 
+-`includeStorePaths` (Boolean; _optional_)
++`includeStorePaths` (Boolean; *optional*)
+ 
+ : The files specified in `contents` are put into layers in the generated image.
+   If `includeStorePaths` is `false`, the actual files will not be included in the generated image, and only links to them will be added instead.
+@@ -628,9 +628,9 @@ This allows the function to produce reproducible images.
+ 
+   See [](#ex-dockerTools-streamLayeredImage-exploringlayers) to understand the impact of setting `includeStorePaths` to `false`.
+ 
+-  _Default value:_ `true`
++  *Default value:* `true`
+ 
+-`includeNixDB` (Boolean; _optional_)
++`includeNixDB` (Boolean; *optional*)
+ 
+ : Populate the nix database in the image with the dependencies of `copyToRoot`.
+   The main purpose is to be able to use nix commands in the container.
+@@ -642,18 +642,18 @@ This allows the function to produce reproducible images.
+   This also neglects to register the store paths that are pulled into the image as a dependency of one of the other values, but aren't a dependency of `copyToRoot`.
+   :::
+ 
+-  _Default value:_ `false`.
++  *Default value:* `false`.
+ 
+ `meta` (Attribute Set)
+ 
+ : The `meta` attribute of the resulting derivation, as in `stdenv.mkDerivation`.
+   Accepts `description`, `maintainers` and any other `meta` attributes.
+ 
+-`passthru` (Attribute Set; _optional_)
++`passthru` (Attribute Set; *optional*)
+ 
+ : Use this to pass any attributes as [`passthru`](#chap-passthru) for the resulting derivation.
+ 
+-  _Default value:_ `{}`
++  *Default value:* `{}`
+ 
+ ### Passthru outputs {#ssec-pkgs-dockerTools-streamLayeredImage-passthru-outputs}
+ 
+@@ -858,49 +858,49 @@ See [](#ex-dockerTools-pullImage-nixprefetchdocker) for a tool that can help gat
+   Internally, this is passed to the [`outputHash`](https://nixos.org/manual/nix/stable/language/advanced-attributes#adv-attr-outputHash) attribute of the resulting derivation.
+   This is needed to provide a guarantee to Nix that the contents of the image haven't changed, because Nix doesn't support the value in `imageDigest`.
+ 
+-`finalImageName` (String; _optional_)
++`finalImageName` (String; *optional*)
+ 
+ : Specifies the name that will be used for the image after it has been downloaded.
+   This only applies after the image is downloaded, and is not used to identify the image to be downloaded in the registry.
+   Use `imageName` for that instead.
+ 
+-  _Default value:_ the same value specified in `imageName`.
++  *Default value:* the same value specified in `imageName`.
+ 
+-`finalImageTag` (String; _optional_)
++`finalImageTag` (String; *optional*)
+ 
+ : Specifies the tag that will be used for the image after it has been downloaded.
+   This only applies after the image is downloaded, and is not used to identify the image to be downloaded in the registry.
+ 
+-  _Default value:_ `"latest"`.
++  *Default value:* `"latest"`.
+ 
+-`os` (String; _optional_)
++`os` (String; *optional*)
+ 
+ : Specifies the operating system of the image to pull.
+   If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/main/config.md#properties), which should still be compatible with Docker.
+   According to the linked specification, all possible values for `$GOOS` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `darwin` or `linux`.
+ 
+-  _Default value:_ `"linux"`.
++  *Default value:* `"linux"`.
+ 
+-`arch` (String; _optional_)
++`arch` (String; *optional*)
+ 
+ : Specifies the architecture of the image to pull.
+   If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/main/config.md#properties), which should still be compatible with Docker.
+   According to the linked specification, all possible values for `$GOARCH` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `386`, `amd64`, `arm`, or `arm64`.
+ 
+-  _Default value:_ the same value from `pkgs.go.GOARCH`.
++  *Default value:* the same value from `pkgs.go.GOARCH`.
+ 
+-`tlsVerify` (Boolean; _optional_)
++`tlsVerify` (Boolean; *optional*)
+ 
+ : Used to enable or disable HTTPS and TLS certificate verification when communicating with the chosen Docker registry.
+   Setting this to `false` will make `pullImage` connect to the registry through HTTP.
+ 
+-  _Default value:_ `true`.
++  *Default value:* `true`.
+ 
+-`name` (String; _optional_)
++`name` (String; *optional*)
+ 
+ : The name used for the output in the Nix store path.
+ 
+-  _Default value:_ a value derived from `finalImageName` and `finalImageTag`, with some symbols replaced.
++  *Default value:* a value derived from `finalImageName` and `finalImageTag`, with some symbols replaced.
+   It is recommended to treat the default as an opaque value.
+ 
+ ### Examples {#ssec-pkgs-dockerTools-pullImage-examples}
+@@ -1002,7 +1002,7 @@ Because of this, using this function requires the `kvm` device to be available,
+ 
+   See [](#ex-dockerTools-exportImage-naming) and [](#ex-dockerTools-exportImage-fromImagePath) to understand the connection between `fromImage`, `name`, and the name used for the output of `exportImage`.
+ 
+-`fromImageName` (String or Null; _optional_)
++`fromImageName` (String or Null; *optional*)
+ 
+ : Used to specify the image within the repository tarball in case it contains multiple images.
+   A value of `null` means that `exportImage` will use the first image available in the repository.
+@@ -1012,9 +1012,9 @@ Because of this, using this function requires the `kvm` device to be available,
+   Using only `fromImageName` without `fromImageTag` will make `exportImage` use the first image available in the repository.
+   :::
+ 
+-  _Default value:_ `null`.
++  *Default value:* `null`.
+ 
+-`fromImageTag` (String or Null; _optional_)
++`fromImageTag` (String or Null; *optional*)
+ 
+ : Used to specify the image within the repository tarball in case it contains multiple images.
+   A value of `null` means that `exportImage` will use the first image available in the repository.
+@@ -1024,19 +1024,19 @@ Because of this, using this function requires the `kvm` device to be available,
+   Using only `fromImageTag` without `fromImageName` will make `exportImage` use the first image available in the repository.
+   :::
+ 
+-  _Default value:_ `null`.
++  *Default value:* `null`.
+ 
+-`diskSize` (Number; _optional_)
++`diskSize` (Number; *optional*)
+ 
+ : Controls the disk size (in megabytes) of the VM used to unpack the image.
+ 
+-  _Default value:_ 1024.
++  *Default value:* 1024.
+ 
+-`name` (String; _optional_)
++`name` (String; *optional*)
+ 
+ : The name used for the output in the Nix store path.
+ 
+-  _Default value:_ the value of `fromImage.name`.
++  *Default value:* the value of `fromImage.name`.
+ 
+ ### Examples {#ssec-pkgs-dockerTools-exportImage-examples}
+ 
+@@ -1467,62 +1467,62 @@ The environment in the image doesn't match `nix-shell` or `nix-build` exactly, a
+   Similarly, you can extend the image initialization script by extending `shellHook`.
+   [](#ex-dockerTools-streamNixShellImage-addingShellHook) shows how to do that.
+ 
+-`name` (String; _optional_)
++`name` (String; *optional*)
+ 
+ : The name of the generated image.
+ 
+-  _Default value:_ the value of `drv.name + "-env"`.
++  *Default value:* the value of `drv.name + "-env"`.
+ 
+-`tag` (String or Null; _optional_)
++`tag` (String or Null; *optional*)
+ 
+ : Tag of the generated image.
+   If `null`, the hash of the nix derivation that builds the Docker image will be used as the tag.
+ 
+-  _Default value:_ `null`.
++  *Default value:* `null`.
+ 
+-`uid` (Number; _optional_)
++`uid` (Number; *optional*)
+ 
+ : The user ID to run the container as.
+   This can be seen as a `nixbld` build user.
+ 
+-  _Default value:_ 1000.
++  *Default value:* 1000.
+ 
+-`gid` (Number; _optional_)
++`gid` (Number; *optional*)
+ 
+ : The group ID to run the container as.
+   This can be seen as a `nixbld` build group.
+ 
+-  _Default value:_ 1000.
++  *Default value:* 1000.
+ 
+-`homeDirectory` (String; _optional_)
++`homeDirectory` (String; *optional*)
+ 
+ : The home directory of the user the container is running as.
+ 
+-  _Default value:_ `/build`.
++  *Default value:* `/build`.
+ 
+-`shell` (String; _optional_)
++`shell` (String; *optional*)
+ 
+ : The path to the `bash` binary to use as the shell.
+   This shell is started when running the image.
+   This can be seen as an equivalent of the `NIX_BUILD_SHELL` [environment variable](https://nixos.org/manual/nix/stable/command-ref/nix-shell.html#environment-variables) for {manpage}`nix-shell(1)`.
+ 
+-  _Default value:_ the `bash` binary from the `bash` package.
++  *Default value:* the `bash` binary from the `bash` package.
+ 
+-`command` (String or Null; _optional_)
++`command` (String or Null; *optional*)
+ 
+ : If specified, this command will be run in the environment of the derivation in an interactive shell.
+   A call to `exit` will be added after the command if it is specified, so the shell will exit after it's finished running.
+   This can be seen as an equivalent of the `--command` option in {manpage}`nix-shell(1)`.
+ 
+-  _Default value:_ `null`.
++  *Default value:* `null`.
+ 
+-`run` (String or Null; _optional_)
++`run` (String or Null; *optional*)
+ 
+ : Similar to the `command` attribute, but runs the command in a non-interactive shell instead.
+   A call to `exit` will be added after the command if it is specified, so the shell will exit after it's finished running.
+   This can be seen as an equivalent of the `--run` option in {manpage}`nix-shell(1)`.
+ 
+-  _Default value:_ `null`.
++  *Default value:* `null`.
+ 
+ ### Examples {#ssec-pkgs-dockerTools-streamNixShellImage-examples}
+ 
+diff --git a/doc/build-helpers/images/makediskimage.section.md b/doc/build-helpers/images/makediskimage.section.md
+index f87c8db3734a..44f022c2f992 100644
+--- a/doc/build-helpers/images/makediskimage.section.md
++++ b/doc/build-helpers/images/makediskimage.section.md
+@@ -1,6 +1,6 @@
+ # `<nixpkgs/nixos/lib/make-disk-image.nix>` {#sec-make-disk-image}
+ 
+-`<nixpkgs/nixos/lib/make-disk-image.nix>` is a function to create _disk images_ in multiple formats: raw, QCOW2 (QEMU), QCOW2-Compressed (compressed version), VDI (VirtualBox), VPC (VirtualPC).
++`<nixpkgs/nixos/lib/make-disk-image.nix>` is a function to create *disk images* in multiple formats: raw, QCOW2 (QEMU), QCOW2-Compressed (compressed version), VDI (VirtualBox), VPC (VirtualPC).
+ 
+ This function can create images in two ways:
+ 
+diff --git a/doc/build-helpers/images/ocitools.section.md b/doc/build-helpers/images/ocitools.section.md
+index 0ed33cad3ac9..eea09267b00a 100644
+--- a/doc/build-helpers/images/ocitools.section.md
++++ b/doc/build-helpers/images/ocitools.section.md
+@@ -32,7 +32,7 @@ Note that no user namespace is created, which means that you won't be able to ru
+ : Specifies a set of arguments to run inside the container.
+   Any packages referenced by `args` will be made available inside the container.
+ 
+-`mounts` (Attribute Set; _optional_)
++`mounts` (Attribute Set; *optional*)
+ 
+ : Would specify additional mounts that the runtime must make available to the container.
+ 
+@@ -44,13 +44,13 @@ Note that no user namespace is created, which means that you won't be able to ru
+   `buildContainer` includes a minimal set of necessary filesystems to be mounted into the container, and this set can't be changed with the `mounts` attribute.
+   :::
+ 
+-  _Default value:_ `{}`.
++  *Default value:* `{}`.
+ 
+-`readonly` (Boolean; _optional_)
++`readonly` (Boolean; *optional*)
+ 
+ : If `true`, sets the container's root filesystem as read-only.
+ 
+-  _Default value:_ `false`.
++  *Default value:* `false`.
+ 
+ `os` **DEPRECATED**
+ 
+@@ -58,7 +58,7 @@ Note that no user namespace is created, which means that you won't be able to ru
+   If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/main/config.md#properties).
+   According to the linked specification, all possible values for `$GOOS` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `darwin` or `linux`.
+ 
+-  _Default value:_ `"linux"`.
++  *Default value:* `"linux"`.
+ 
+ `arch` **DEPRECATED**
+ 
+@@ -66,7 +66,7 @@ Note that no user namespace is created, which means that you won't be able to ru
+   If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/main/config.md#properties).
+   According to the linked specification, all possible values for `$GOARCH` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `386`, `amd64`, `arm`, or `arm64`.
+ 
+-  _Default value:_ `x86_64`.
++  *Default value:* `x86_64`.
+ 
+ ### Examples {#ssec-pkgs-ociTools-buildContainer-examples}
+ 
+diff --git a/doc/build-helpers/images/portableservice.section.md b/doc/build-helpers/images/portableservice.section.md
+index 276950af4b82..439e53808f81 100644
+--- a/doc/build-helpers/images/portableservice.section.md
++++ b/doc/build-helpers/images/portableservice.section.md
+@@ -31,21 +31,21 @@ See [](#ex-portableService-hello) to understand how to use the output of `portab
+   Each derivation must produce a single file, and must have a name that starts with the value of `pname` and ends with the suffix of the unit type (e.g. ".service", ".socket", ".timer", and so on).
+   See [](#ex-portableService-hello) to better understand this naming constraint.
+ 
+-`description` (String or Null; _optional_)
++`description` (String or Null; *optional*)
+ 
+ : If specified, the value is added as `PORTABLE_PRETTY_NAME` to the `/etc/os-release` file in the generated image.
+   This could be used to provide more information to anyone inspecting the image.
+ 
+-  _Default value:_ `null`.
++  *Default value:* `null`.
+ 
+-`homepage` (String or Null; _optional_)
++`homepage` (String or Null; *optional*)
+ 
+ : If specified, the value is added as `HOME_URL` to the `/etc/os-release` file in the generated image.
+   This could be used to provide more information to anyone inspecting the image.
+ 
+-  _Default value:_ `null`.
++  *Default value:* `null`.
+ 
+-`symlinks` (List of Attribute Set; _optional_)
++`symlinks` (List of Attribute Set; *optional*)
+ 
+ : A list of attribute sets in the format `{object, symlink}`.
+   For each item in the list, `portableService` will create a symlink in the path specified by `symlink` (relative to the root of the image) that points to `object`.
+@@ -55,32 +55,32 @@ See [](#ex-portableService-hello) to understand how to use the output of `portab
+   This can be used to create symlinks for applications that assume some files to exist globally (`/etc/ssl` or `/bin/bash`, for example).
+   See [](#ex-portableService-symlinks) to understand how to do that.
+ 
+-  _Default value:_ `[]`.
++  *Default value:* `[]`.
+ 
+-`contents` (List of Attribute Set; _optional_)
++`contents` (List of Attribute Set; *optional*)
+ 
+ : A list of additional derivations to be included as-is in the image.
+   These derivations will be included directly in a `/nix/store` directory inside the image.
+ 
+-  _Default value:_ `[]`.
++  *Default value:* `[]`.
+ 
+-`squashfsTools` (Attribute Set; _optional_)
++`squashfsTools` (Attribute Set; *optional*)
+ 
+ : Allows you to override the package that provides {manpage}`mksquashfs(1)`, which is used internally by `portableService`.
+ 
+-  _Default value:_ `pkgs.squashfs-tools`.
++  *Default value:* `pkgs.squashfs-tools`.
+ 
+-`squash-compression` (String; _optional_)
++`squash-compression` (String; *optional*)
+ 
+ : Passed as the compression option to {manpage}`mksquashfs(1)`, which is used internally by `portableService`.
+ 
+-  _Default value:_ `"xz -Xdict-size 100%"`.
++  *Default value:* `"xz -Xdict-size 100%"`.
+ 
+-`squash-block-size` (String; _optional_)
++`squash-block-size` (String; *optional*)
+ 
+ : Passed as the block size option to {manpage}`mksquashfs(1)`, which is used internally by `portableService`.
+ 
+-  _Default value:_ `"1M"`.
++  *Default value:* `"1M"`.
+ 
+ ## Examples {#ssec-pkgs-portableService-examples}
+ 
+diff --git a/doc/build-helpers/special/fakenss.section.md b/doc/build-helpers/special/fakenss.section.md
+index 7b1b6f2576f2..ddd290855fa0 100644
+--- a/doc/build-helpers/special/fakenss.section.md
++++ b/doc/build-helpers/special/fakenss.section.md
+@@ -16,7 +16,7 @@ If you need that to be available, see [`dockerTools.binSh`](#sssec-pkgs-dockerTo
+ `fakeNss` is made available in Nixpkgs as a package rather than a function, but it has two attributes that can be overridden and might be useful in particular cases.
+ For more details on how overriding works, see [](#ex-fakeNss-overriding) and [](#sec-pkg-override).
+ 
+-`extraPasswdLines` (List of Strings; _optional_)
++`extraPasswdLines` (List of Strings; *optional*)
+ 
+ : A list of lines that will be added to `/etc/passwd`.
+   Useful if extra users need to exist in the output of `fakeNss`.
+@@ -25,9 +25,9 @@ For more details on how overriding works, see [](#ex-fakeNss-overriding) and [](
+ 
+   Lines specified here must follow the format in {manpage}`passwd(5)`.
+ 
+-  _Default value:_ `[]`.
++  *Default value:* `[]`.
+ 
+-`extraGroupLines` (List of Strings; _optional_)
++`extraGroupLines` (List of Strings; *optional*)
+ 
+ : A list of lines that will be added to `/etc/group`.
+   Useful if extra groups need to exist in the output of `fakeNss`.
+@@ -36,7 +36,7 @@ For more details on how overriding works, see [](#ex-fakeNss-overriding) and [](
+ 
+   Lines specified here must follow the format in {manpage}`group(5)`.
+ 
+-  _Default value:_ `[]`.
++  *Default value:* `[]`.
+ 
+ ## Examples {#sec-fakeNss-examples}
+ 
+diff --git a/doc/build-helpers/special/mkprotonbinderivation.section.md b/doc/build-helpers/special/mkprotonbinderivation.section.md
+index 881513652367..beeb42622d48 100644
+--- a/doc/build-helpers/special/mkprotonbinderivation.section.md
++++ b/doc/build-helpers/special/mkprotonbinderivation.section.md
+@@ -12,7 +12,7 @@ Without the patch, Wine skips `wine.inf` on upgrades, because every file in the
+ 
+ ## Inputs {#sec-pkgs-mkProtonBinDerivation-inputs}
+ 
+-`variants` (Attribute set; _required_)
++`variants` (Attribute set; *required*)
+ 
+ : The release for each supported system, as an attribute set mapping a system to `{ src; toolName; }`:
+ 
+@@ -24,21 +24,21 @@ Without the patch, Wine skips `wine.inf` on upgrades, because every file in the
+ 
+   `meta.platforms` defaults to the systems listed in `variants`.
+ 
+-`steamDisplayName` (String; _optional_)
++`steamDisplayName` (String; *optional*)
+ 
+ : The name shown in Steam.
+   Can be changed with `overrideAttrs`, which is useful to install several versions of a tool side by side.
+ 
+-  _Default value:_ `pname`.
++  *Default value:* `pname`.
+ 
+-`userSettings` (Attribute set of strings; _optional_)
++`userSettings` (Attribute set of strings; *optional*)
+ 
+ : Environment variables written to the tool's `user_settings.py`, which Proton applies to every game run with it.
+   Variables already set in the environment, for example in a game's launch options, take precedence.
+   Only has an effect on tools that ship a `proton` script.
+   Can be changed with `overrideAttrs`.
+ 
+-  _Default value:_ `{ }`, which writes no `user_settings.py`.
++  *Default value:* `{ }`, which writes no `user_settings.py`.
+ 
+ ## Update script {#sec-pkgs-mkProtonBinDerivation-update-script}
+ 
+diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
+index 8767029de238..895895a85033 100644
+--- a/doc/build-helpers/trivial-build-helpers.chapter.md
++++ b/doc/build-helpers/trivial-build-helpers.chapter.md
+@@ -239,7 +239,7 @@ The following fields are either required, are of a different type than in the sp
+ 
+ : The name of the desktop file in the Nix store.
+ 
+-`type` (String; _optional_)
++`type` (String; *optional*)
+ 
+ : Default value: `"Application"`
+ 
+@@ -247,12 +247,12 @@ The following fields are either required, are of a different type than in the sp
+ 
+ : Corresponds to the "Name" field of the specification.
+ 
+-`actions` (Attribute set; _optional_)
++`actions` (Attribute set; *optional*)
+ 
+ : An attribute set keyed by action ID.
+   Each action requires `name` and can also specify `exec` and `icon`.
+ 
+-`extraConfig` (Attribute set; _optional_)
++`extraConfig` (Attribute set; *optional*)
+ 
+ : Additional key/value pairs to be added verbatim to the desktop file.
+   Attributes need to be prefixed with 'X-'.
+@@ -341,13 +341,13 @@ Write a text file to the Nix store.
+ 
+ : The contents of the file.
+ 
+-`executable` (Bool, _optional_)
++`executable` (Bool, *optional*)
+ 
+ : Make this file have the executable bit set.
+ 
+   Default: `false`
+ 
+-`destination` (String, _optional_)
++`destination` (String, *optional*)
+ 
+ : A subpath under the derivation's output path into which to put the file.
+   Subdirectories are created automatically when the derivation is realised.
+@@ -356,19 +356,19 @@ Write a text file to the Nix store.
+ 
+   Default: `""`
+ 
+-`checkPhase` (String, _optional_)
++`checkPhase` (String, *optional*)
+ 
+ : Commands to run after generating the file.
+ 
+   Default: `""`
+ 
+-`meta` (Attribute set, _optional_)
++`meta` (Attribute set, *optional*)
+ 
+ : Additional metadata for the derivation.
+ 
+   Default: `{}`
+ 
+-`allowSubstitutes` (Bool, _optional_)
++`allowSubstitutes` (Bool, *optional*)
+ 
+ : Whether to allow substituting from a binary cache.
+   Passed through to [`allowSubstitutes`](https://nixos.org/manual/nix/stable/language/advanced-attributes#adv-attr-allowSubstitutes) of the underlying call to `derivation`.
+@@ -378,7 +378,7 @@ Write a text file to the Nix store.
+ 
+   Default: `false`
+ 
+-`preferLocalBuild` (Bool, _optional_)
++`preferLocalBuild` (Bool, *optional*)
+ 
+ : Whether to prefer building locally, even if faster [remote build machines](https://nixos.org/manual/nix/stable/command-ref/conf-file#conf-substituters) are available.
+ 
+@@ -388,7 +388,7 @@ Write a text file to the Nix store.
+ 
+   Default: `true`
+ 
+-`derivationArgs` (Attribute set, _optional_)
++`derivationArgs` (Attribute set, *optional*)
+ 
+ : Extra arguments to pass to the underlying call to `stdenv.mkDerivation`.
+ 
+@@ -763,7 +763,7 @@ concatTextFile
+ Writes an executable shell script to `/nix/store/<store path>/bin/<name>` and checks its syntax with [`shellcheck`](https://github.com/koalaman/shellcheck) and the `bash`'s `-n` option.
+ Some basic Bash options are set by default (`errexit`, `nounset`, and `pipefail`), but can be overridden with `bashOptions`.
+ 
+-Extra arguments may be passed to `stdenv.mkDerivation` by setting `derivationArgs`; note that variables set in this manner will be set when the shell script is _built,_ not when it's run.
++Extra arguments may be passed to `stdenv.mkDerivation` by setting `derivationArgs`; note that variables set in this manner will be set when the shell script is *built,* not when it's run.
+ Runtime environment variables can be set with the `runtimeEnv` argument.
+ 
+ `writeShellApplication` has the following arguments:
+@@ -776,25 +776,25 @@ Runtime environment variables can be set with the `runtimeEnv` argument.
+ 
+ : The shell script's text, not including a shebang.
+ 
+-`runtimeInputs` (List of derivations or strings, _optional_)
++`runtimeInputs` (List of derivations or strings, *optional*)
+ 
+ : Inputs to add to the shell script's `$PATH` at runtime.
+ 
+   Each elements can either be a normal derivation, or a string containing a path, in which case it will be suffixed with `/bin` to create a `PATH` expression (see [`lib.strings.makeBinPath`](#function-library-lib.strings.makeBinPath) for more information).
+ 
+-`runtimeEnv` (Attribute set, _optional_)
++`runtimeEnv` (Attribute set, *optional*)
+ 
+ : Extra environment variables to set at runtime.
+ 
+-`checkPhase` (String, _optional_)
++`checkPhase` (String, *optional*)
+ 
+ : The `checkPhase` to run.
+ 
+   The script path will be given as `$target` in the `checkPhase`
+ 
+-  _Default behavior:_ run [`shellcheck`](https://github.com/koalaman/shellcheck) (on supported platforms) and `bash -n` (check syntax but don't execute commands).
++  *Default behavior:* run [`shellcheck`](https://github.com/koalaman/shellcheck) (on supported platforms) and `bash -n` (check syntax but don't execute commands).
+ 
+-`excludeShellChecks` (List of strings, _optional_)
++`excludeShellChecks` (List of strings, *optional*)
+ 
+ : Checks to exclude when running `shellcheck`.
+ 
+@@ -802,33 +802,33 @@ Runtime environment variables can be set with the `runtimeEnv` argument.
+ 
+   See [the `shellcheck` wiki](https://www.shellcheck.net/wiki/) for a list of checks.
+ 
+-`extraShellCheckFlags` (List of strings, _optional_)
++`extraShellCheckFlags` (List of strings, *optional*)
+ 
+ : Extra command-line flags to pass to `shellcheck`.
+ 
+-`bashOptions` (List of strings, _optional_)
++`bashOptions` (List of strings, *optional*)
+ 
+ : Bash options to activate with `set -o` at the start of the script
+ 
+-  _Default:_ `[ "errexit" "nounset" "pipefail" ]`, which means:
++  *Default:* `[ "errexit" "nounset" "pipefail" ]`, which means:
+   1. A failing command inside of a command list or pipeline will make the script exit, except if used as a conditional (inside a `while`, `if`, `&&`, `||`, etc.);
+   2. Any attempt to expand an undefined variable will make the script exit.
+ 
+-`inheritPath` (Bool, _optional_)
++`inheritPath` (Bool, *optional*)
+ 
+ : Whether the script will inherit the PATH from its parent environment.
+ 
+-  _Default:_ `true`
++  *Default:* `true`
+ 
+-`meta` (Attribute set, _optional_)
++`meta` (Attribute set, *optional*)
+ 
+ : `stdenv.mkDerivation`'s [`meta`](#chap-meta) argument
+ 
+-`passthru` (Attribute set, _optional_)
++`passthru` (Attribute set, *optional*)
+ 
+ : `stdenv.mkDerivation`'s [`passthru`](#chap-passthru) argument
+ 
+-`derivationArgs` (Attribute set, _optional_)
++`derivationArgs` (Attribute set, *optional*)
+ 
+ : Extra arguments to pass to [`stdenv.mkDerivation`](#chap-stdenv)
+ 
+diff --git a/doc/hooks/versionCheckHook.section.md b/doc/hooks/versionCheckHook.section.md
+index e6db9f4b309f..84b5ee7e3325 100644
+--- a/doc/hooks/versionCheckHook.section.md
++++ b/doc/hooks/versionCheckHook.section.md
+@@ -2,7 +2,7 @@
+ 
+ This hook adds a `versionCheckPhase` to the [`preInstallCheckHooks`](#ssec-installCheck-phase) that runs the main program of the derivation with a `--help` or `--version` argument, and checks that the `${version}` string is found in that output.
+ If this check fails then the whole build will fail.
+-_(A softer option is [`testers.testVersion`](#tester-testVersion).)_
++*(A softer option is [`testers.testVersion`](#tester-testVersion).)*
+ 
+ You use it like this:
+ 
+@@ -47,5 +47,5 @@ The variables that this phase control are:
+ - `preVersionCheck`: A hook to run before the check is done.
+ - `postVersionCheck`: A hook to run after the check is done.
+ 
+-This check assumes the executable is _hermetic_.
++This check assumes the executable is *hermetic*.
+ If environment variables such as `PATH` or `HOME` are required for the program to function, then [`testers.testVersion`](#tester-testVersion) is currently the better alternative.
+diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
+index 65f3c1ebb1b4..6bf7c7b82581 100644
+--- a/doc/languages-frameworks/agda.section.md
++++ b/doc/languages-frameworks/agda.section.md
+@@ -252,7 +252,7 @@ In a pull request updating e.g. the standard library, you should write the follo
+ 
+ This will build all reverse dependencies of the standard library, for example `agdaPackages.agda-categories`.
+ 
+-In some cases it is useful to build _all_ Agda packages.
++In some cases it is useful to build *all* Agda packages.
+ This can be done with the following Github comment:
+ 
+ ```
+diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
+index b1e656b274e8..30062146ea0f 100644
+--- a/doc/languages-frameworks/beam.section.md
++++ b/doc/languages-frameworks/beam.section.md
+@@ -2,7 +2,7 @@
+ 
+ ## Introduction {#beam-introduction}
+ 
+-In this document and related Nix expressions, we use the term, _BEAM_, to describe the environment.
++In this document and related Nix expressions, we use the term, *BEAM*, to describe the environment.
+ BEAM is the name of the Erlang Virtual Machine and, as far as we're concerned, from a packaging perspective, all languages that run on the BEAM are interchangeable.
+ That which varies, like the build system, is transparent to users of any given BEAM package, so we make no distinction.
  
 diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
-index f71a09ac2092..61cf08024d8f 100644
+index 61cf08024d8f..d5912d365b9c 100644
 --- a/doc/languages-frameworks/cuda.section.md
 +++ b/doc/languages-frameworks/cuda.section.md
-@@ -373,7 +373,7 @@ Feedback is welcome in GitHub Issues tagging @NixOS/cuda-maintainers or on [Matr
- 
- The CUDA Toolkit is a suite of CUDA libraries and software meant to provide a development environment for CUDA-accelerated applications.
- Until the release of CUDA 11.4, NVIDIA had only made the CUDA Toolkit available as a multi-gigabyte runfile installer.
--From CUDA 11.4 and onwards, NVIDIA has also provided CUDA redistributables (“CUDA-redist”): individually packaged CUDA Toolkit components meant to facilitate redistribution and inclusion in downstream projects.
-+From CUDA 11.4 and onwards, NVIDIA has also provided CUDA redistributables ("CUDA-redist"): individually packaged CUDA Toolkit components meant to facilitate redistribution and inclusion in downstream projects.
- These packages are available in the [`cudaPackages`](https://search.nixos.org/packages?channel=unstable&type=packages&query=cudaPackages) package set.
- 
- While the monolithic CUDA Toolkit runfile installer is no longer provided, [`cudaPackages.cudatoolkit`](https://search.nixos.org/packages?channel=unstable&type=packages&query=cudaPackages.cudatoolkit) provides a `symlinkJoin`-ed approximation which common libraries.
-diff --git a/doc/languages-frameworks/gnome.section.md b/doc/languages-frameworks/gnome.section.md
-index 722d6b9cfed5..98e636d67cfc 100644
---- a/doc/languages-frameworks/gnome.section.md
-+++ b/doc/languages-frameworks/gnome.section.md
-@@ -4,7 +4,7 @@
- 
- Programs in the GNOME universe are written in various languages but they all use GObject-based libraries like GLib, GTK or GStreamer.
- These libraries are often modular, relying on looking into certain directories to find their modules.
--However, due to Nix’s specific file system organization, this will fail without our intervention.
-+However, due to Nix's specific file system organization, this will fail without our intervention.
- Fortunately, the libraries usually allow overriding the directories through environment variables, either natively or thanks to a patch in nixpkgs.
- [Wrapping](#fun-wrapProgram) the executables to ensure correct paths are available to the application constitutes a significant part of packaging a modern desktop application.
- In this section, we will describe various modules needed by such applications, environment variables needed to make the modules load, and finally a script that will do the work for us.
-@@ -26,7 +26,7 @@ This dependency is often not mentioned by upstream, you should grep for `org.gno
- 
- ### GIO modules {#ssec-gnome-gio-modules}
- 
--GLib’s [GIO](https://developer.gnome.org/gio/stable/ch01.html) library supports several [extension points](https://developer.gnome.org/gio/stable/extending-gio.html).
-+GLib's [GIO](https://developer.gnome.org/gio/stable/ch01.html) library supports several [extension points](https://developer.gnome.org/gio/stable/extending-gio.html).
- Notably, they allow:
- 
- - implementing settings backends (already [mentioned](#ssec-gnome-settings))
-@@ -38,7 +38,7 @@ The modules are typically installed to `lib/gio/modules/` directory of a package
- 
- In particular, we recommend:
- 
--- adding `dconf.lib` for any software on Linux that reads [GSettings](#ssec-gnome-settings) (even transitively through e.g. GTK’s file manager)
-+- adding `dconf.lib` for any software on Linux that reads [GSettings](#ssec-gnome-settings) (even transitively through e.g. GTK's file manager)
- - adding `glib-networking` for any software that accesses network using GIO or libsoup – glib-networking contains a module that implements TLS support and loads system-wide proxy settings
- 
- To allow software to use various virtual file systems, `gvfs` package can be also added.
-@@ -155,7 +155,7 @@ Same as the above but does not bring `gtk3` and `librsvg` into the closure.
- 
- The hooks do the following:
- 
--- `wrapGApps*` hook itself will add the package’s `share` directory to `XDG_DATA_DIRS`.
-+- `wrapGApps*` hook itself will add the package's `share` directory to `XDG_DATA_DIRS`.
- 
- - []{#ssec-gnome-hooks-glib} `glib` setup hook will populate `GSETTINGS_SCHEMAS_PATH` and then `wrapGApps*` hook will prepend it to `XDG_DATA_DIRS`.
- 
-@@ -165,12 +165,12 @@ But when there are more than two loader packages, this logic will break.
- One possible solution would be constructing a custom cache file for each package containing a program like `services/x11/gdk-pixbuf.nix` NixOS module does.
- `wrapGApps*` hook copies the `GDK_PIXBUF_MODULE_FILE` environment variable into the produced wrapper.
- 
--- []{#ssec-gnome-hooks-gtk-drop-icon-theme-cache} One of `gtk3`’s setup hooks will remove `icon-theme.cache` files from package’s icon theme directories to avoid conflicts.
-+- []{#ssec-gnome-hooks-gtk-drop-icon-theme-cache} One of `gtk3`'s setup hooks will remove `icon-theme.cache` files from package's icon theme directories to avoid conflicts.
-   Icon theme packages should prevent this with `dontDropIconThemeCache = true;`.
- 
- - []{#ssec-gnome-hooks-dconf} `dconf.lib` is a dependency of `wrapGApps*` hook, which then also adds it to the `GIO_EXTRA_MODULES` variable.
- 
--- []{#ssec-gnome-hooks-hicolor-icon-theme} `hicolor-icon-theme`’s setup hook will add icon themes to `XDG_ICON_DIRS`.
-+- []{#ssec-gnome-hooks-hicolor-icon-theme} `hicolor-icon-theme`'s setup hook will add icon themes to `XDG_ICON_DIRS`.
- 
- - []{#ssec-gnome-hooks-gobject-introspection} `gobject-introspection` setup hook populates `GI_TYPELIB_PATH` variable with `lib/girepository-1.0` directories of dependencies, which is then added to wrapper by `wrapGApps*` hook.
-   It also adds `share` directories of dependencies to `XDG_DATA_DIRS`, which is intended to promote GIR files but it also [pollutes the closures](https://github.com/NixOS/nixpkgs/issues/32790) of packages using `wrapGApps*` hook.
-@@ -197,7 +197,7 @@ You can also pass additional arguments to `makeWrapper` using `gappsWrapperArgs`
- ## Updating GNOME packages {#ssec-gnome-updating}
- 
- Most GNOME package offer [`updateScript`](#var-passthru-updateScript), it is therefore possible to update to latest source tarball by running `nix-shell maintainers/scripts/update.nix --argstr package nautilus` or even en masse with `nix-shell maintainers/scripts/update.nix --argstr path gnome`.
--Read the package’s `NEWS` file to see what changed.
-+Read the package's `NEWS` file to see what changed.
- 
- ## Frequently encountered issues {#ssec-gnome-common-issues}
- 
-diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
-index f1369d5e47f7..0714f15b5bfd 100644
---- a/doc/languages-frameworks/haskell.section.md
-+++ b/doc/languages-frameworks/haskell.section.md
-@@ -13,7 +13,7 @@ The compiler and most build tools are exposed at the top level:
- - `ghc` is the default version of GHC
- - Language specific tools: `cabal-install`, `stack`, `hpack`, …
- 
--Many “normal” user-facing packages written in Haskell, like `niv` or `cachix`, are also exposed at the top level, and there is nothing Haskell specific to installing and using them.
-+Many "normal" user-facing packages written in Haskell, like `niv` or `cachix`, are also exposed at the top level, and there is nothing Haskell specific to installing and using them.
- 
- All of these packages are originally defined in the `haskellPackages` package set.
- The same packages are re-exposed with a reduced dependency closure for convenience (see `justStaticExecutables` or `separateBinOutput` below).
-@@ -31,7 +31,7 @@ For packages that are part of [Stackage] (a curated set of known to be compatibl
- For all other packages we use the latest version from [Hackage](https://hackage.org) (the repository of basically all open source Haskell packages).
- See [below](#haskell-available-versions) for a few more details on this.
- 
--Roughly half of the 16K packages contained in `haskellPackages` don’t actually build and are [marked as broken semi-automatically](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml).
-+Roughly half of the 16K packages contained in `haskellPackages` don't actually build and are [marked as broken semi-automatically](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml).
- Most of those packages are deprecated or unmaintained, but sometimes packages that should build, do not build.
- Very often fixing them is not a lot of work.
- 
-@@ -53,7 +53,7 @@ Every package set also re-exposes the GHC used to build its packages as `haskell
- 
- ### Available package versions {#haskell-available-versions}
- 
--We aim for a “blessed” package set which only contains one version of each package, like [Stackage], which is a curated set of known to be compatible packages.
-+We aim for a "blessed" package set which only contains one version of each package, like [Stackage], which is a curated set of known to be compatible packages.
- We use the version information from Stackage snapshots and extend it with more packages.
- Normally in Nixpkgs the number of building Haskell packages is roughly two to three times the size of Stackage.
- For choosing the version to use for a certain package we use the following rules:
-@@ -83,7 +83,7 @@ It will look at all Haskell package versions known on Hackage and try to pick fo
- Those versions need to satisfy all the version constraints given in the `.cabal` file of your package and all its dependencies.
- 
- The [Haskell builder in nixpkgs](#haskell-mkderivation) does no such thing.
--It will take as input packages with names of the desired dependencies and just check whether they fulfill the version bounds and fail if they don’t (by default, see `jailbreak` to circumvent this).
-+It will take as input packages with names of the desired dependencies and just check whether they fulfill the version bounds and fail if they don't (by default, see `jailbreak` to circumvent this).
- 
- The `haskellPackages.callPackage` function does the package resolution.
- It will, e.g., use `haskellPackages.aeson`which has the default version as described above for a package input of name `aeson`.
-@@ -106,8 +106,8 @@ Thus, to get the best experience, make sure that your project can be compiled us
- A result of this setup is, that getting a valid build plan for a given package can sometimes be quite painful, and in fact this is where most of the maintenance work for `haskellPackages` is required.
- Besides that, it is not possible to get the dependencies of a legacy project from nixpkgs or to use a specific stack solver for compiling a project.
- 
--Even though we couldn’t use them directly in nixpkgs, it would be desirable to have tooling to generate working Nix package sets from build plans generated by `cabal-install` or a specific Stackage snapshot via import-from-derivation.
--Sadly we currently don’t have tooling for this.
-+Even though we couldn't use them directly in nixpkgs, it would be desirable to have tooling to generate working Nix package sets from build plans generated by `cabal-install` or a specific Stackage snapshot via import-from-derivation.
-+Sadly we currently don't have tooling for this.
- For this you might be interested in the alternative [haskell.nix] framework, which, be warned, is completely incompatible with packages from `haskellPackages`.
- 
- <!-- TODO(@maralorn) Link to package set generation docs in the contributors guide below. -->
-@@ -162,7 +162,7 @@ and `version` from Hackage.
- : Hash to use for the default case of `src`.
- 
- `sourceRoot`, `setSourceRoot`
--: Passed to `stdenv.mkDerivation`; see [“Variables controlling the unpack phase”](#variables-controlling-the-unpack-phase).
-+: Passed to `stdenv.mkDerivation`; see [Variables controlling the unpack phase](#variables-controlling-the-unpack-phase).
- 
- `revision`
- : Revision number of the updated cabal file to fetch from Hackage.
-@@ -203,7 +203,7 @@ These will also be set inside the [development environment defined by the `passt
- `doInstallIntermediates`
- : Whether to install intermediate build products (files written to `dist/build` by GHC during the build process).
-   With `enableSeparateIntermediatesOutput`, these files are instead installed to [a separate `intermediates` output.][multiple-outputs] The output can then be passed into a future build of the same package with the `previousIntermediates` argument to support incremental builds.
--  See [“Incremental builds”](#haskell-incremental-builds) for more information.
-+  See [Incremental builds](#haskell-incremental-builds) for more information.
-   Defaults to `false`.
- 
- `dontConvertCabalFileToUnix`
-@@ -311,7 +311,7 @@ These will also be set inside the [development environment defined by the `passt
- 
- `enableSeparateIntermediatesOutput`
- : When `doInstallIntermediates` is true, whether to install intermediate build products to a separate `intermediates` output.
--  See [“Incremental builds”](#haskell-incremental-builds) for more information.
-+  See [Incremental builds](#haskell-incremental-builds) for more information.
-   Defaults to `false`.
- 
- `allowInconsistentDependencies`
-@@ -326,7 +326,7 @@ These will also be set inside the [development environment defined by the `passt
- 
- `previousIntermediates`
- : If non-null, intermediate build artifacts are copied from this input to `dist/build` before performing compiling.
--  See [“Incremental builds”](#haskell-incremental-builds) for more information.
-+  See [Incremental builds](#haskell-incremental-builds) for more information.
-   Defaults to `null`.
- 
- `buildTarget`
-@@ -422,7 +422,7 @@ See the [Meta-attributes section](#chap-meta) for their documentation.
- The basic idea is to first perform a full build of the package in question, save its intermediate build products for later, and then copy those build products into the build directory of an incremental build performed later.
- Then, GHC will use those build artifacts to avoid recompiling unchanged modules.
- 
--For more detail on how to store and use incremental build products, see [Gabriella Gonzalez’ blog post “Nixpkgs support for incremental Haskell builds”.][incremental-builds] motivation behind this feature.
-+For more detail on how to store and use incremental build products, see [Gabriella Gonzalez's blog post "Nixpkgs support for incremental Haskell builds".][incremental-builds] motivation behind this feature.
- 
- An incremental build for [the `turtle` package][turtle] can be performed like so:
- 
-@@ -490,7 +490,7 @@ However, `cabal-install` will work as expected if in `PATH` (e.g. when installed
- A declarative and pure way of adding arbitrary development tools is provided via [`shellFor`](#haskell-shellFor).
- 
- When using `cabal-install` for dependency resolution you need to be a bit careful to achieve build purity.
--`cabal-install` will find and use all dependencies installed from the packages `env` via Nix, but it will also consult Hackage to potentially download and compile dependencies if it can’t find a valid build plan locally.
-+`cabal-install` will find and use all dependencies installed from the packages `env` via Nix, but it will also consult Hackage to potentially download and compile dependencies if it can't find a valid build plan locally.
- To prevent this you can either never run `cabal update`, remove the cabal database from your `~/.cabal` folder or run `cabal` with `--offline`.
- Note though, that for some usecases `cabal2nix` needs the local Hackage db.
- 
-@@ -648,7 +648,7 @@ haskellPackages.nix-tree.override { brick = haskellPackages.brick_0_67; }
- 
- <!-- TODO(@sternenseemann): This belongs in the next section
- One common problem you may run into with such an override is the build failing
--with “abort because of serious configure-time warning from Cabal”. When scrolling
-+with "abort because of serious configure-time warning from Cabal". When scrolling
- up, you'll usually notice that Cabal noticed that more than one versions of the same
- package was present in the dependency graph. This typically causes a later compilation
- failure (the error message `haskellPackages.mkDerivation` produces tries to save
-@@ -1080,7 +1080,7 @@ You may want to…
- 
- - …enable profiling globally so that you can build a project you are working on with profiling ability giving you insight in the time spent across your code and code you depend on using [GHC's profiling feature][profiling].
- 
--- …disable profiling (globally) to reduce the time spent building the profiling versions of libraries which a significant amount of build time is spent on (although they are not as expensive as the “normal” build of a Haskell library).
-+- …disable profiling (globally) to reduce the time spent building the profiling versions of libraries which a significant amount of build time is spent on (although they are not as expensive as the "normal" build of a Haskell library).
- 
- ::: {.note}
- The method described below affects the build of all libraries in the respective Haskell package set as well as GHC.
-diff --git a/doc/languages-frameworks/perl.section.md b/doc/languages-frameworks/perl.section.md
-index 63c4a014c5e8..b0d7d004442a 100644
---- a/doc/languages-frameworks/perl.section.md
-+++ b/doc/languages-frameworks/perl.section.md
-@@ -33,7 +33,7 @@ If you are always using the script in places where `nix-shell` is available, you
- ## Packaging Perl programs {#ssec-perl-packaging}
- 
- Nixpkgs provides a function `buildPerlPackage`, a generic package builder function for any Perl package that has a standard `Makefile.PL`.
--It’s implemented in [pkgs/development/perl-modules/generic](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/perl-modules/generic).
-+It's implemented in [pkgs/development/perl-modules/generic](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/perl-modules/generic).
- 
- Perl packages from CPAN are defined in [pkgs/top-level/perl-packages.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/perl-packages.nix) rather than `pkgs/all-packages.nix`.
- Most Perl packages are so straight-forward to build that they are defined here directly, rather than having a separate function for each package called from `perl-packages.nix`.
-@@ -53,7 +53,7 @@ Here is an example of the former:
- }
+@@ -117,7 +117,7 @@ To use one or more CUDA packages in an expression, give the expression a `cudaPa
+ <package-expression>
  ```
  
--Note the use of `mirror://cpan/`, and the `pname` and `version` in the URL definition to ensure that the `pname` attribute is consistent with the source that we’re actually downloading.
-+Note the use of `mirror://cpan/`, and the `pname` and `version` in the URL definition to ensure that the `pname` attribute is consistent with the source that we're actually downloading.
- Perl packages are made available in `all-packages.nix` through the variable `perlPackages`.
- For instance, if you have a package that needs `ClassC3`, you would typically write
- 
-@@ -115,7 +115,7 @@ buildPerlPackage rec {
- ```
- 
- Dependencies on other Perl packages can be specified in the `buildInputs` and `propagatedBuildInputs` attributes.
--If something is exclusively a build-time dependency, use `buildInputs`; if it’s (also) a runtime dependency, use `propagatedBuildInputs`.
-+If something is exclusively a build-time dependency, use `buildInputs`; if it's (also) a runtime dependency, use `propagatedBuildInputs`.
- For instance, this builds a Perl module that has runtime dependencies on a bunch of other modules:
- 
- ```nix
-diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
-index 04ede3082e78..0f4d02e26f1d 100644
---- a/doc/languages-frameworks/php.section.md
-+++ b/doc/languages-frameworks/php.section.md
-@@ -141,7 +141,7 @@ Example of building `composer` with additional extensions:
- ### Overriding PHP packages {#ssec-php-user-guide-overriding-packages}
- 
- `php-packages.nix` form a scope, allowing us to override the packages defined within.
--For example, to apply a patch to a `mysqlnd` extension, you can pass an overlay-style function to `php`’s `packageOverrides` argument:
-+For example, to apply a patch to a `mysqlnd` extension, you can pass an overlay-style function to `php`'s `packageOverrides` argument:
- 
- ```nix
- php.override {
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index ea548098b83d..d71bf5f33b92 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -1940,7 +1940,7 @@ final: prev: {
- }
- ```
- 
--### How to use Intel’s MKL with numpy and scipy? {#how-to-use-intels-mkl-with-numpy-and-scipy}
-+### How to use Intel's MKL with numpy and scipy? {#how-to-use-intels-mkl-with-numpy-and-scipy}
- 
- MKL can be configured using an overlay.
- See the section "[Using overlays to configure alternatives](#sec-overlays-alternatives-blas-lapack)".
-diff --git a/doc/languages-frameworks/swift.section.md b/doc/languages-frameworks/swift.section.md
-index 0190fc3b753c..3f7c0b01abc3 100644
---- a/doc/languages-frameworks/swift.section.md
-+++ b/doc/languages-frameworks/swift.section.md
-@@ -19,7 +19,7 @@ The `swift` package also provides the `swift` command, with some caveats:
- ## Module search paths {#ssec-swift-module-search-paths}
- 
- The Swift compiler executables are patched to find the C and C++ standard libraries associated with its target platform, but they are not wrapped.
--They will not find your application’s dependencies automatically in the Nix store.
-+They will not find your application's dependencies automatically in the Nix store.
- Your build system is expected to handle this for you.
- 
- SwiftPM provides a hook that scans the `buildInputs` of your package derivation for specific directories where the Swift modules are placed by convention.
-@@ -238,7 +238,7 @@ This essentially runs: `swift test -c release`
- 
- ### Installing packages {#ssec-swiftpm-install-phase}
- 
--SwiftPM provides a default install phase that installs any products specified in your package’s `Package.swift`.
-+SwiftPM provides a default install phase that installs any products specified in your package's `Package.swift`.
- If your package does not specify any products, which is not uncommon, you will have to manually install them to `out`.
- To disable the SwiftPM install phase, include the following in your derivation:
- 
-diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
-index 3ca732d90db8..14375d640c0a 100644
---- a/doc/languages-frameworks/vim.section.md
-+++ b/doc/languages-frameworks/vim.section.md
-@@ -83,7 +83,7 @@ The resulting package can be added to `packageOverrides` in `~/.nixpkgs/config.n
- 
- After that you can install your special grafted `myVim` or `myNeovim` packages.
- 
--### What if your favourite Vim plugin isn’t already packaged? {#what-if-your-favourite-vim-plugin-isnt-already-packaged}
-+### What if your favourite Vim plugin isn't already packaged? {#what-if-your-favourite-vim-plugin-isnt-already-packaged}
- 
- If one of your favourite plugins isn't packaged, you can package it yourself:
- 
-diff --git a/doc/packages/linux.section.md b/doc/packages/linux.section.md
-index d2a9b536d6d9..5850dca45c08 100644
---- a/doc/packages/linux.section.md
-+++ b/doc/packages/linux.section.md
-@@ -8,9 +8,9 @@ Most kernels packaged in Nixpkgs are built that way, and it will also generate k
- [`pkgs.linuxManualConfig`](https://github.com/NixOS/nixpkgs/blob/d77bda728d5041c1294a68fb25c79e2d161f62b9/pkgs/os-specific/linux/kernel/build.nix) requires a complete configuration to be passed.
- It has fewer additional features than `pkgs.buildLinux`, which provides common configuration values and exposes the `features` attribute, as explained below.
- 
--Both functions have an argument `kernelPatches` which should be a list of `{name, patch, extraConfig}` attribute sets, where `name` is the name of the patch (which is included in the kernel’s `meta.description` attribute), `patch` is the patch itself (possibly compressed), and `extraConfig` (optional) is a string specifying extra options to be concatenated to the kernel configuration file (`.config`).
-+Both functions have an argument `kernelPatches` which should be a list of `{name, patch, extraConfig}` attribute sets, where `name` is the name of the patch (which is included in the kernel's `meta.description` attribute), `patch` is the patch itself (possibly compressed), and `extraConfig` (optional) is a string specifying extra options to be concatenated to the kernel configuration file (`.config`).
- 
--The kernel derivation created with `pkgs.buildLinux` exports an attribute `features` specifying whether optional functionality is or isn’t enabled.
-+The kernel derivation created with `pkgs.buildLinux` exports an attribute `features` specifying whether optional functionality is or isn't enabled.
- This is used in NixOS to implement kernel-specific behaviour.
- 
- If you are using a kernel packaged in Nixpkgs, you can customize it by overriding its arguments.
-diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
-index f351d978aef8..8bac37cd9e2e 100644
---- a/doc/stdenv/cross-compilation.chapter.md
-+++ b/doc/stdenv/cross-compilation.chapter.md
-@@ -148,7 +148,7 @@ Only nine dependency types matter in practice:
- 
- #### Possible dependency types {#possible-dependency-types}
- 
--| Dependency type   | Dependency’s host platform | Dependency’s target platform |
-+| Dependency type   | Dependency's host platform | Dependency's target platform |
- |-------------------|----------------------------|------------------------------|
- | `build → *`       | `build`                    | (none)                       |
- | `build → build`   | `build`                    | `build`                      |
-@@ -270,7 +270,7 @@ For instance, the following invocation fetches the pre-built cross-compiled GCC
- $ nix-build '<nixpkgs>' -A pkgsCross.raspberryPi.hello
- ```
- 
--#### What if my package’s build system needs to build a C program to be run under the build environment? {#cross-qa-build-c-program-in-build-environment}
-+#### What if my package's build system needs to build a C program to be run under the build environment? {#cross-qa-build-c-program-in-build-environment}
- 
- Add the following to your `mkDerivation` invocation.
- 
-@@ -278,7 +278,7 @@ Add the following to your `mkDerivation` invocation.
- { depsBuildBuild = [ buildPackages.stdenv.cc ]; }
- ```
- 
--#### My package’s testsuite needs to run host platform code. {#cross-testsuite-runs-host-code}
-+#### My package's testsuite needs to run host platform code. {#cross-testsuite-runs-host-code}
- 
- Add the following to your `mkDerivation` invocation.
- 
-@@ -457,7 +457,7 @@ Conversely if one wishes to cross compile "faster", with a "Canadian Cross" boot
- 
- 
- ::: {.note}
--It is much better to refer to `buildPackages` than `targetPackages`, or more broadly package sets that do not mention “target”.
-+It is much better to refer to `buildPackages` than `targetPackages`, or more broadly package sets that do not mention "target".
- There are three reasons for this.
- 
- First, it is because bootstrapping stages do not have a unique `targetPackages`.
-@@ -478,5 +478,5 @@ Because of the other problems, and because of these innate disadvantages, compil
- 
- ::: {.note}
- If one explores Nixpkgs, they will see derivations with names like `gccCross`.
--Such `*Cross` derivations is a holdover from before we properly distinguished between the host and target platforms—the derivation with “Cross” in the name covered the `build = host != target` case, while the other covered the `host = target`, with build platform the same or not based on whether one was using its `.__spliced.buildHost` or `.__spliced.hostTarget`.
-+Such `*Cross` derivations is a holdover from before we properly distinguished between the host and target platforms—the derivation with "Cross" in the name covered the `build = host != target` case, while the other covered the `host = target`, with build platform the same or not based on whether one was using its `.__spliced.buildHost` or `.__spliced.hostTarget`.
- :::
-diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-index 291640fca50b..e7f13a28153a 100644
---- a/doc/stdenv/meta.chapter.md
-+++ b/doc/stdenv/meta.chapter.md
-@@ -20,7 +20,7 @@ For instance, the GNU Hello package has a `meta` declaration like this:
- ```
- 
- Meta-attributes are not passed to the builder of the package.
--Thus, a change to a meta-attribute doesn’t trigger a recompilation of the package.
-+Thus, a change to a meta-attribute doesn't trigger a recompilation of the package.
- 
- ## Standard meta-attributes {#sec-standard-meta-attributes}
- 
-@@ -61,7 +61,7 @@ Used to specify that a package is not going to receive updates that are not in t
- 
- ### `homepage` {#var-meta-homepage}
- 
--The package’s homepage.
-+The package's homepage.
- Example: `https://www.gnu.org/software/hello/manual/`
- 
- ### `donationPage` {#var-meta-donationPage}
-@@ -110,7 +110,7 @@ For details, see [Source provenance](#sec-meta-sourceProvenance).
- 
- A list of the maintainers of this Nix expression.
- Maintainers are defined in [`nixpkgs/maintainers/maintainer-list.nix`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix).
--There is no restriction to becoming a maintainer, just add yourself to that list in a separate commit titled “maintainers: add alice” in the same pull request, and reference maintainers with `maintainers = with lib.maintainers; [ alice bob ]`.
-+There is no restriction to becoming a maintainer, just add yourself to that list in a separate commit titled "maintainers: add alice" in the same pull request, and reference maintainers with `maintainers = with lib.maintainers; [ alice bob ]`.
- 
- ### `teams` {#var-meta-teams}
- 
-@@ -196,7 +196,7 @@ Note that this does not affect whether reverse dependencies of the package are b
- 
- ### `broken` {#var-meta-broken}
- 
--If set to `true`, the package is marked as "broken", meaning that it won’t show up in [search.nixos.org](https://search.nixos.org/packages), and cannot be built or installed unless [explicitly allowed](#sec-allow-broken).
-+If set to `true`, the package is marked as "broken", meaning that it won't show up in [search.nixos.org](https://search.nixos.org/packages), and cannot be built or installed unless [explicitly allowed](#sec-allow-broken).
- Such unconditionally-broken packages should be removed from Nixpkgs eventually unless they are fixed.
- 
- The value of this attribute can depend on a package's arguments, including `stdenv`.
-@@ -306,7 +306,7 @@ lib.licenses.PLUS lib.licenses.cddl
- 
- ### Generic Licenses {#sec-meta-license-generic}
- 
--Although it’s typically better to indicate the specific license, the following generic options are also available.
-+Although it's typically better to indicate the specific license, the following generic options are also available.
- 
- #### `lib.licenses.free`, `"free"` {#lib.licenses.free-free}
- 
-@@ -315,11 +315,11 @@ Catch-all for free software licenses not listed above.
- #### `lib.licenses.unfreeRedistributable`, `"unfree-redistributable"` {#lib.licenses.unfreeredistributable-unfree-redistributable}
- 
- Unfree package that can be redistributed in binary form.
--That is, it’s legal to redistribute the *output* of the derivation.
-+That is, it's legal to redistribute the *output* of the derivation.
- This means that the package can be included in the Nixpkgs channel.
- 
- Sometimes proprietary software can only be redistributed unmodified.
--Make sure the builder doesn’t actually modify the original binaries; otherwise we’re breaking the license.
-+Make sure the builder doesn't actually modify the original binaries; otherwise we're breaking the license.
- For instance, the NVIDIA X11 drivers can be redistributed unmodified, but our builder applies `patchelf` to make them work.
- Thus, its license is `"unfree"` and it cannot be included in the Nixpkgs channel.
- 
-diff --git a/doc/stdenv/multiple-output.chapter.md b/doc/stdenv/multiple-output.chapter.md
-index 5a5bb9cb785b..cfc19625452a 100644
---- a/doc/stdenv/multiple-output.chapter.md
-+++ b/doc/stdenv/multiple-output.chapter.md
-@@ -40,7 +40,7 @@ Here you find how to write a derivation that produces multiple outputs.
- 
- In nixpkgs there is a framework supporting multiple-output derivations.
- It tries to cover most cases by default behavior.
--You can find the source separated in `<nixpkgs/pkgs/build-support/setup-hooks/multiple-outputs.sh>`; it’s relatively well-readable.
-+You can find the source separated in `<nixpkgs/pkgs/build-support/setup-hooks/multiple-outputs.sh>`; it's relatively well-readable.
- The whole machinery is triggered by defining the `outputs` attribute to contain the list of desired output names (strings).
- 
- ```nix
-@@ -56,19 +56,19 @@ The whole machinery is triggered by defining the `outputs` attribute to contain
- 
- Often such a single line is enough.
- For each output an equally named environment variable is passed to the builder and contains the path in nix store for that output.
--Typically you also want to have the main `out` output, as it catches any files that didn’t get elsewhere.
-+Typically you also want to have the main `out` output, as it catches any files that didn't get elsewhere.
- 
- ::: {.note}
- There is a special handling of the `debug` output, described at [](#stdenv-separateDebugInfo).
- :::
- 
--### “Binaries first” {#multiple-output-file-binaries-first-convention}
-+### "Binaries first" {#multiple-output-file-binaries-first-convention}
- 
- A commonly adopted convention in `nixpkgs` is that executables provided by the package are contained within its first output.
- This convention allows the dependent packages to reference the executables provided by packages in a uniform manner.
- For instance, provided with the knowledge that the `perl` package contains a `perl` executable it can be referenced as `lib.getExe pkgs.perl` (which points to `${pkgs.perl}/bin/perl`) within a Nix derivation that needs to execute a Perl script.
- 
--The `glibc` package is a deliberate single exception to the “binaries first” convention.
-+The `glibc` package is a deliberate single exception to the "binaries first" convention.
- The `glibc` has `libs` as its first output allowing the libraries provided by `glibc` to be referenced directly (e.g. `${glibc}/lib/ld-linux-x86-64.so.2`).
- The executables provided by `glibc` can be accessed via `lib.getExe' stdenv.cc.libc "ldd"` (which points to `${lib.getBin stdenv.cc.libc}/bin/ldd`).
- 
-@@ -79,7 +79,7 @@ For instance, third-party executables packaged by Nix are typically patched and
- 
- The support code currently recognizes some particular kinds of outputs and either instructs the build system of the package to put files into their desired outputs or it moves the files during the fixup phase.
- Each group of file types has an `outputFoo` variable specifying the output name where they should go.
--If that variable isn’t defined by the derivation writer, it is guessed – a default output name is defined, falling back to other possibilities if the output isn’t defined.
-+If that variable isn't defined by the derivation writer, it is guessed – a default output name is defined, falling back to other possibilities if the output isn't defined.
- 
- #### `$outputDev` {#outputdev}
- 
-@@ -126,7 +126,7 @@ They go to `info` or `$outputBin` by default.
- 
- ### Common caveats {#sec-multiple-outputs-caveats}
- 
--- Some configure scripts don’t like some of the parameters passed by default by the framework, e.g. `--docdir=/foo/bar`.
-+- Some configure scripts don't like some of the parameters passed by default by the framework, e.g. `--docdir=/foo/bar`.
-   You can disable this by setting `setOutputFlags = false;`.
- 
- - The outputs of a single derivation can retain references to each other, but note that circular references are not allowed.
-diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
-index 55957d9bef68..23bc96ace1cb 100644
---- a/doc/stdenv/platform-notes.chapter.md
-+++ b/doc/stdenv/platform-notes.chapter.md
-@@ -6,9 +6,9 @@ The Darwin `stdenv` differs from most other ones in Nixpkgs in a few key ways.
- These differences reflect the default assumptions for building software on that platform.
- In many cases, you can ignore these differences because the software you are packaging is already written with them in mind.
- When you do that, write your derivation as normal.
--You don’t have to include any Darwin-specific special cases.
--The easiest way to know whether your derivation requires special handling for Darwin is to write it as if it doesn’t and see if it works.
--If it does, you’re done; skip the rest of this.
-+You don't have to include any Darwin-specific special cases.
-+The easiest way to know whether your derivation requires special handling for Darwin is to write it as if it doesn't and see if it works.
-+If it does, you're done; skip the rest of this.
- 
- - Darwin uses Clang by default instead of GCC.
-   Packages that refer to `$CC` or `cc` should just work in most cases.
-@@ -21,17 +21,17 @@ If it does, you’re done; skip the rest of this.
- - Darwin needs an SDK to build software.
-   The SDK provides a default set of frameworks and libraries to build software, most of which are specific to Darwin.
-   There are multiple versions of the SDK packages in Nixpkgs, but one is included by default in the `stdenv`.
--  Usually, you don’t have to change or pick a different SDK.
-+  Usually, you don't have to change or pick a different SDK.
-   When in doubt, use the default.
- - The SDK used by your build can be found using the `DEVELOPER_DIR` environment variable.
--  There are also versions of this variable available when cross-compiling depending on the SDK’s role.
--  The `SDKROOT` variable is also set with the path to the SDK’s libraries and frameworks.
-+  There are also versions of this variable available when cross-compiling depending on the SDK's role.
-+  The `SDKROOT` variable is also set with the path to the SDK's libraries and frameworks.
-   `SDKROOT` is always a sub-folder of `DEVELOPER_DIR`.
- - Darwin includes a platform-specific tool called `xcrun` to help builds locate binaries they need.
-   A version of `xcrun` is part of the `stdenv` on Darwin.
-   If your package invokes `xcrun` via an absolute path (such as `/usr/bin/xcrun`), you will need to patch the build scripts to use `xcrun` instead.
- 
--To reiterate: you usually don’t have to worry about this stuff.
-+To reiterate: you usually don't have to worry about this stuff.
- Start with writing your derivation as if everything is already set up for you (because in most cases it already is).
- If you run into issues or failures, continue reading below for how to deal with the most common issues you may encounter.
- 
-@@ -60,7 +60,7 @@ This is normally a bug in the package or a misconfigured deployment target.
-   Note that while the linked documentation is for Objective-C, it is applicable to C and C++ except that you use `__builtin_available` in place of `@available`.
- - If the package intends to require the newer platform (i.e., it does not support running on older versions with reduced functionality), use `darwinMinVersionHook` to set the deployment target to the required version.
-   See below for how to use a newer deployment target.
--- If the package actually handles this through some other mechanism (e.g., MoltenVK relies on the running platform’s MSL version), the error can be suppressed.
-+- If the package actually handles this through some other mechanism (e.g., MoltenVK relies on the running platform's MSL version), the error can be suppressed.
-   To suppress the error, add `-Wno-error=unguarded-availability` to `env.NIX_CFLAGS_COMPILE`.
- 
- #### Package requires a non-default SDK or fails to build due to missing frameworks or symbols {#sec-darwin-troubleshooting-using-sdks}
-@@ -70,18 +70,18 @@ This can happen when a package requires APIs that are not present in the default
- For example, Metal Performance Shaders were added in macOS 12.
- If the default SDK is 11.3, then a package that requires Metal Performance Shaders will fail to build due to missing frameworks and symbols.
- 
--To use a non-default SDK, add it to your derivation’s `buildInputs`.
-+To use a non-default SDK, add it to your derivation's `buildInputs`.
- It is not necessary to override the SDK in the `stdenv` nor is it necessary to override the SDK used by your dependencies.
- If your derivation needs a non-default SDK at build time (e.g., for a `depsBuildBuild` compiler), see the cross-compilation documentation for which input you should use.
- 
- When determining whether to use a non-default SDK, consider the following:
- 
- - Try building your derivation with the default SDK.
--  If it works, you’re done.
-+  If it works, you're done.
- - If the package specifies a specific version, use that.
-   See below for how to map Xcode version to SDK version.
--- If the package’s documentation indicates it supports optional features on newer SDKs, consider using the SDK that enables those features.
--  If you’re not sure, use the default SDK.
-+- If the package's documentation indicates it supports optional features on newer SDKs, consider using the SDK that enables those features.
-+  If you're not sure, use the default SDK.
- 
- Note: It is possible to have multiple, different SDK versions in your inputs.
- When that happens, the one with the highest version is always used.
-@@ -98,11 +98,11 @@ Free Pascal's macOS configuration fixes `-XR` to its `apple-sdk` input; environm
- Select another SDK with `-XR` or `fpc.override { apple-sdk = pkgs.apple-sdk_27; }`.
- When bypassing the packaged configuration (e.g., with `-n`), supply `-XR` explicitly.
- 
--#### What is a “deployment target” (or minimum version)? {#sec-darwin-troubleshooting-using-deployment-targets}
-+#### What is a "deployment target" (or minimum version)? {#sec-darwin-troubleshooting-using-deployment-targets}
- 
--The “deployment target” refers to the minimum version of macOS that is expected to run an application.
--In most cases, the default is fine, and you don’t have to do anything else.
--If you’re not sure, don’t do anything, and that will probably be fine.
-+The "deployment target" refers to the minimum version of macOS that is expected to run an application.
-+In most cases, the default is fine, and you don't have to do anything else.
-+If you're not sure, don't do anything, and that will probably be fine.
- 
- Some packages require setting a non-default deployment target (or minimum version) to gain access to certain APIs.
- You do that using the `darwinMinVersionHook`, which takes the deployment target version as a parameter.
-@@ -112,7 +112,7 @@ There are primarily two ways to determine the deployment target.
-   Use that.
- - The build will fail because an API requires a certain version.
-   Use that.
--- In all other cases, you probably don’t need to specify a minimum version.
-+- In all other cases, you probably don't need to specify a minimum version.
-   The default is usually good enough.
- 
- ```nix
-@@ -128,7 +128,7 @@ When that happens, the one with the  highest version is always used.
- #### Picking an SDK version {#sec-darwin-troubleshooting-picking-sdk-version}
- 
- The following is a list of Xcode versions, the SDK version in Nixpkgs, and the attribute to use to add it.
--Check your package’s documentation (platform support or installation instructions) to find which Xcode or SDK version to use.
-+Check your package's documentation (platform support or installation instructions) to find which Xcode or SDK version to use.
- Generally, only the last SDK release for a major version is packaged.
- 
- | Xcode version | SDK version | Nixpkgs attribute            |
-@@ -148,9 +148,9 @@ On macOS, the `darwinMinVersion` is 14.0, and the `darwinSdkVersion` is 14.4.
- 
- #### `xcrun` cannot find a binary {#sec-darwin-troubleshooting-xcrun}
- 
--`xcrun` searches `PATH` and the SDK’s toolchain for binaries to run.
-+`xcrun` searches `PATH` and the SDK's toolchain for binaries to run.
- If it cannot find a required binary, it will fail.
--When that happens, add the package for that binary to your derivation’s `nativeBuildInputs` (or `nativeCheckInputs` if the failure is happening when running tests).
-+When that happens, add the package for that binary to your derivation's `nativeBuildInputs` (or `nativeCheckInputs` if the failure is happening when running tests).
- 
- ```nix
- stdenv.mkDerivation {
-@@ -168,7 +168,7 @@ stdenv.mkDerivation {
- 
- The xcbuild package provides an `xcodebuild` command for packages that really depend on Xcode.
- This replacement is not 100% compatible and may run into some issues, but it is able to build many packages.
--To use `xcodebuild`, add `xcbuildHook` to your package’s `nativeBuildInputs`.
-+To use `xcodebuild`, add `xcbuildHook` to your package's `nativeBuildInputs`.
- It will provide a `buildPhase` for your derivation.
- You can use `xcbuildFlags` to specify flags to `xcodebuild` such as the required schema.
- If a schema has spaces in its name, you must set `__structuredAttrs` to `true`.
-@@ -223,7 +223,7 @@ If your derivation needs the `iconv` binary, add the `libiconv` package to your
- #### Library install name issues {#sec-darwin-troubleshooting-install-name}
- 
- Libraries on Darwin are usually linked with absolute paths.
--This is determined by something called an “install name”, which is resolved at link time.
-+This is determined by something called an "install name", which is resolved at link time.
- Sometimes packages will not set this correctly, causing binaries linking to it not to find their libraries at runtime.
- This can be fixed by adding extra linker flags or by using `install_name_tool` to set it in `fixupPhase`.
- 
-@@ -255,8 +255,8 @@ This can usually be solved by running the tests after the `installPhase` or by u
- 
- ##### Setting the install name using `fixDarwinDylibNames` hook {#sec-darwin-troubleshooting-install-name-fixDarwinDylibNames}
- 
--If your package has numerous dylibs needing fixed, while it is preferable to fix the issue in the package’s build, you can update them all by adding the `fixDarwinDylibNames` hook to your `nativeBuildInputs`.
--This hook will scan your package’s outputs for dylibs and correct their install names.
-+If your package has numerous dylibs needing fixed, while it is preferable to fix the issue in the package's build, you can update them all by adding the `fixDarwinDylibNames` hook to your `nativeBuildInputs`.
-+This hook will scan your package's outputs for dylibs and correct their install names.
- Note that if any binaries in your outputs linked those dylibs, you may need to use `install_name_tool` to replace references to them with the correct paths.
- 
- #### Propagating an SDK (advanced, compilers-only) {#sec-darwin-troubleshooting-propagating-sdks}
-@@ -265,20 +265,20 @@ The SDK is a package, and it can be propagated.
- `darwinMinVersionHook` with a version specified can also be propagated.
- However, most packages should *not* do this.
- The exception is compilers.
--When you propagate an SDK, it becomes part of your derivation’s public API, and changing the SDK or removing it can be a breaking change.
-+When you propagate an SDK, it becomes part of your derivation's public API, and changing the SDK or removing it can be a breaking change.
- That is why propagating it is only recommended for compilers.
- 
- When authoring a compiler derivation, propagate the SDK only for the ways you expect users to use your compiler.
- Depending on your expected use cases, you may have to do one or all of these.
- 
- - Put it in `depsTargetTargetPropagated` when your compiler is expected to be added to `nativeBuildInputs`.
--  That will ensure the SDK is effectively part of the target derivation’s `buildInputs`.
--- If your compiler uses a hook, put it in the hook’s `depsTargetTargetPropagated` instead.
-+  That will ensure the SDK is effectively part of the target derivation's `buildInputs`.
-+- If your compiler uses a hook, put it in the hook's `depsTargetTargetPropagated` instead.
-   The effect should be the same as the above.
--- If your package uses the builder pattern, update your builder to add the SDK to the derivation’s `buildInputs`.
-+- If your package uses the builder pattern, update your builder to add the SDK to the derivation's `buildInputs`.
- 
--If you’re not sure whether to propagate an SDK, don’t.
--If your package is a compiler or language, and you’re not sure, ask @NixOS/darwin-maintainers for help deciding.
-+If you're not sure whether to propagate an SDK, don't.
-+If your package is a compiler or language, and you're not sure, ask @NixOS/darwin-maintainers for help deciding.
- 
- ### Dealing with `darwin.apple_sdk.frameworks` {#sec-darwin-legacy-frameworks}
- 
-diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-index 556846ac0fa9..063786815923 100644
---- a/doc/stdenv/stdenv.chapter.md
-+++ b/doc/stdenv/stdenv.chapter.md
-@@ -2,8 +2,8 @@
- []{#part-stdenv} <!-- legacy anchor -->
- 
- The standard build environment in the Nix Packages collection provides an environment for building Unix packages that does a lot of common build tasks automatically.
--In fact, for Unix packages that use the standard `./configure; make; make install` build interface, you don’t need to write a build script at all; the standard environment does everything automatically.
--If `stdenv` doesn’t do what you need automatically, you can easily customise or override the various build phases.
-+In fact, for Unix packages that use the standard `./configure; make; make install` build interface, you don't need to write a build script at all; the standard environment does everything automatically.
-+If `stdenv` doesn't do what you need automatically, you can easily customise or override the various build phases.
- 
- ## Using `stdenv` {#sec-using-stdenv}
- 
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
- ```
- 
- Many packages have dependencies that are not provided in the standard environment.
--It’s usually sufficient to specify those dependencies in the `buildInputs` attribute:
-+It's usually sufficient to specify those dependencies in the `buildInputs` attribute:
- 
- ```nix
- stdenv.mkDerivation {
-@@ -57,7 +57,7 @@ This attribute ensures that the `bin` subdirectories of these packages appear in
- Often it is necessary to override or modify some aspect of the build.
- To make this easier, the standard environment breaks the package build into a number of *phases*, all of which can be overridden or modified individually: unpacking the sources, applying patches, configuring, building, and installing.
- (There are some others; see [](#sec-stdenv-phases).)
--For instance, a package that doesn’t supply a makefile but instead has to be compiled "manually" could be handled like this:
-+For instance, a package that doesn't supply a makefile but instead has to be compiled "manually" could be handled like this:
- 
- ```nix
- stdenv.mkDerivation {
-@@ -85,7 +85,7 @@ stdenv.mkDerivation {
- }
- ```
- 
--(Note the use of `''`-style string literals, which are very convenient for large multi-line script fragments because they don’t need escaping of `"` and `\`, and because indentation is intelligently removed.)
-+(Note the use of `''`-style string literals, which are very convenient for large multi-line script fragments because they don't need escaping of `"` and `\`, and because indentation is intelligently removed.)
- 
- There are many other attributes to customise the build.
- These are listed in [](#ssec-stdenv-attributes).
-@@ -102,7 +102,7 @@ stdenv.mkDerivation {
- ```
- 
- where `stdenv` sets up the environment automatically (e.g. by resetting `PATH` and populating it from build inputs).
--If you want, you can use `stdenv`’s generic builder:
-+If you want, you can use `stdenv`'s generic builder:
- 
- ```bash
- buildPhase() {
-@@ -297,19 +297,19 @@ For more complex cases, like libraries linked into an executable which is then e
- 
- ### Reference {#ssec-stdenv-dependencies-reference}
- 
--As described in the Nix manual, almost any `*.drv` store path in a derivation’s attribute set will induce a dependency on that derivation.
-+As described in the Nix manual, almost any `*.drv` store path in a derivation's attribute set will induce a dependency on that derivation.
- `mkDerivation`, however, takes a few attributes intended to include all the dependencies of a package.
- This is done both for structure and consistency, but also so that certain other setup can take place.
- For example, certain dependencies need their bin directories added to the `PATH`.
- That is built-in, but other setup is done via a pluggable mechanism that works in conjunction with these dependency attributes.
- See [](#ssec-setup-hooks) for details.
- 
--Dependencies can be broken down along these axes: their host and target platforms relative to the new derivation’s.
-+Dependencies can be broken down along these axes: their host and target platforms relative to the new derivation's.
- The platform distinctions are motivated by cross compilation; see [](#chap-cross) for exactly what each platform means.[^footnote-stdenv-ignored-build-platform]
- But even if one is not cross compiling, the platforms imply whether a dependency is needed at run-time or build-time.
- 
- The extension of `PATH` with dependencies, alluded to above, proceeds according to the relative platforms alone.
--The process is carried out only for dependencies whose host platform matches the new derivation’s build platform i.e. dependencies which run on the platform where the new derivation will be built.[^footnote-stdenv-native-dependencies-in-path]
-+The process is carried out only for dependencies whose host platform matches the new derivation's build platform i.e. dependencies which run on the platform where the new derivation will be built.[^footnote-stdenv-native-dependencies-in-path]
- For each dependency \<dep\> of those dependencies, `dep/bin`, if present, is added to the `PATH` environment variable.
- 
- ### Dependency propagation {#ssec-stdenv-dependencies-propagated}
-@@ -351,7 +351,7 @@ foo
- 
- Dependency propagation takes cross compilation into account, meaning that dependencies that cross platform boundaries are properly adjusted.
- 
--To determine the exact rules for dependency propagation, we start by assigning to each dependency a couple of ternary numbers (`-1` for `build`, `0` for `host`, and `1` for `target`) representing its [dependency type](#possible-dependency-types), which captures how its host and target platforms are each "offset" from the depending derivation’s host and target platforms.
-+To determine the exact rules for dependency propagation, we start by assigning to each dependency a couple of ternary numbers (`-1` for `build`, `0` for `host`, and `1` for `target`) representing its [dependency type](#possible-dependency-types), which captures how its host and target platforms are each "offset" from the depending derivation's host and target platforms.
- The following table summarize the different combinations that can be obtained:
- 
- | Dependency type   | attribute name      | offset   | typical purpose                               |
-@@ -363,12 +363,12 @@ The following table summarize the different combinations that can be obtained:
- | `host → target`   | `buildInputs`       | `0, 1`   | libraries                                     |
- | `target → target` | `depsTargetTarget`  | `1, 1`   | stdlibs to run on target                      |
- 
--Algorithmically, we traverse propagated inputs, accumulating every propagated dependency’s propagated dependencies and adjusting them to account for the “shift in perspective” described by the current dependency’s platform offsets.
-+Algorithmically, we traverse propagated inputs, accumulating every propagated dependency's propagated dependencies and adjusting them to account for the "shift in perspective" described by the current dependency's platform offsets.
- This results in a sort of transitive closure of the dependency relation, with the offsets being approximately summed when two dependency links are combined.
- We also prune transitive dependencies whose combined offsets go out-of-bounds, which can be viewed as a filter over that transitive closure removing dependencies that are blatantly absurd.
- 
- We can define the process precisely with [Natural Deduction](https://en.wikipedia.org/wiki/Natural_deduction) using the inference rules below.
--This probably seems a bit obtuse, but so is the bash code that actually implements it! [^footnote-stdenv-find-inputs-location] They’re confusing in very different ways so… hopefully if something doesn’t make sense in one presentation, it will in the other!
-+This probably seems a bit obtuse, but so is the bash code that actually implements it! [^footnote-stdenv-find-inputs-location] They're confusing in very different ways so… hopefully if something doesn't make sense in one presentation, it will in the other!
- 
- **Definitions:**
- 
-@@ -448,88 +448,88 @@ let f(h, h + 1, i) = i + (if i <= 0 then h else h)
- let f(h, h + 1, i) = i + h
- ```
- 
--This is where “sum-like” comes in from above: We can just sum all of the host offsets to get the host offset of the transitive dependency.
--The target offset is the transitive dependency is the host offset + 1, just as it was with the dependencies composed to make this transitive one; it can be ignored as it doesn’t add any new information.
-+This is where "sum-like" comes in from above: We can just sum all of the host offsets to get the host offset of the transitive dependency.
-+The target offset is the transitive dependency is the host offset + 1, just as it was with the dependencies composed to make this transitive one; it can be ignored as it doesn't add any new information.
- 
- Because of the bounds checks, the uncommon cases are `h = t` (`depsBuildBuild`, etc) and `h + 2 = t` (`depsBuildTarget`).
- 
--In the former case, the motivation for `mapOffset` is that since its host and target platforms are the same, no transitive dependency of it should be able to “discover” an offset greater than its reduced target offsets.
--`mapOffset` effectively “squashes” all its transitive dependencies’ offsets so that none will ever be greater than the target offset of the original `h = t` package.
-+In the former case, the motivation for `mapOffset` is that since its host and target platforms are the same, no transitive dependency of it should be able to "discover" an offset greater than its reduced target offsets.
-+`mapOffset` effectively "squashes" all its transitive dependencies' offsets so that none will ever be greater than the target offset of the original `h = t` package.
- 
- In the other case, `h + 1` (0) is skipped over between the host (-1) and target (1) offsets.
--Instead of squashing the offsets, we need to “rip” them apart so no transitive dependency’s offset is 0.
-+Instead of squashing the offsets, we need to "rip" them apart so no transitive dependency's offset is 0.
- 
--Overall, the unifying theme here is that propagation shouldn’t be introducing transitive dependencies involving platforms the depending package is unaware of.
--\[One can imagine the depending package asking for dependencies with the platforms it knows about; other platforms it doesn’t know how to ask for.
-+Overall, the unifying theme here is that propagation shouldn't be introducing transitive dependencies involving platforms the depending package is unaware of.
-+\[One can imagine the depending package asking for dependencies with the platforms it knows about; other platforms it doesn't know how to ask for.
- The platform description in that scenario is a kind of unforgeable capability.\]
- The offset bounds checking and definition of `mapOffset` together ensure that this is the case.
--Discovering a new offset is discovering a new platform, and since those platforms weren’t in the derivation “spec” of the needing package, they cannot be relevant.
-+Discovering a new offset is discovering a new platform, and since those platforms weren't in the derivation "spec" of the needing package, they cannot be relevant.
- From a capability perspective, we can imagine that the host and target platforms of a package are the capabilities a package requires, and the depending package must provide the capability to the dependency.
- 
- #### Variables specifying dependencies {#variables-specifying-dependencies}
- 
- ##### `depsBuildBuild` {#var-stdenv-depsBuildBuild}
- 
--A list of dependencies whose host and target platforms are the new derivation’s build platform.
-+A list of dependencies whose host and target platforms are the new derivation's build platform.
- These are programs and libraries used at build time that produce programs and libraries also used at build time.
--If the dependency doesn’t care about the target platform (i.e. isn’t a compiler or similar tool), put it in `nativeBuildInputs` instead.
-+If the dependency doesn't care about the target platform (i.e. isn't a compiler or similar tool), put it in `nativeBuildInputs` instead.
- The most common use of this `buildPackages.stdenv.cc` (the compiler for `buildPackages`, which means that it's from the package set `buildPackages.buildPackages = pkgsBuildBuild`), the default C compiler for this role.
- That example crops up more than one might think in old commonly used C libraries.
- 
- Since these packages are able to be run at build-time, they are always added to the `PATH`, as described above.
--But since these packages are only guaranteed to be able to run then, they shouldn’t persist as run-time dependencies.
--This isn’t currently enforced, but could be in the future.
-+But since these packages are only guaranteed to be able to run then, they shouldn't persist as run-time dependencies.
-+This isn't currently enforced, but could be in the future.
- 
- ##### `nativeBuildInputs` {#var-stdenv-nativeBuildInputs}
- 
--A list of dependencies whose host platform is the new derivation’s build platform, and target platform is the new derivation’s host platform.
-+A list of dependencies whose host platform is the new derivation's build platform, and target platform is the new derivation's host platform.
- These are programs and libraries used at build-time that, if they are a compiler or similar tool, produce code to run at run-time—i.e. tools used to build the new derivation.
--If the dependency doesn’t care about the target platform (i.e. isn’t a compiler or similar tool), put it here, rather than in `depsBuildBuild` or `depsBuildTarget`.
-+If the dependency doesn't care about the target platform (i.e. isn't a compiler or similar tool), put it here, rather than in `depsBuildBuild` or `depsBuildTarget`.
- This could be called `depsBuildHost`, but `nativeBuildInputs` is used for historical continuity.
- 
- Since these packages are able to be run at build-time, they are added to the `PATH`, as described above.
--But since these packages are only guaranteed to be able to run then, they shouldn’t persist as run-time dependencies.
--This isn’t currently enforced, but could be in the future.
-+But since these packages are only guaranteed to be able to run then, they shouldn't persist as run-time dependencies.
-+This isn't currently enforced, but could be in the future.
- 
- ##### `depsBuildTarget` {#var-stdenv-depsBuildTarget}
- 
--A list of dependencies whose host platform is the new derivation’s build platform, and target platform is the new derivation’s target platform.
-+A list of dependencies whose host platform is the new derivation's build platform, and target platform is the new derivation's target platform.
- These are programs used at build time that produce code to run with code produced by the depending package.
- Most commonly, these are tools used to build the runtime or standard library that the currently-being-built compiler will inject into any code it compiles.
--In many cases, the currently-being-built-compiler is itself employed for that task, but when that compiler won’t run (i.e. its build and host platform differ) this is not possible.
-+In many cases, the currently-being-built-compiler is itself employed for that task, but when that compiler won't run (i.e. its build and host platform differ) this is not possible.
- Other times, the compiler relies on some other tool, like binutils, that is always built separately so that the dependency is unconditional.
- 
--This is a somewhat confusing concept to wrap one’s head around, and for good reason.
-+This is a somewhat confusing concept to wrap one's head around, and for good reason.
- As the only dependency type where the platform offsets, `-1` and `1`, are not adjacent integers, it requires thinking of a bootstrapping stage *two* away from the current one.
- It and its use-case go hand in hand and are both considered poor form: try to not need this sort of dependency, and try to avoid building standard libraries and runtimes in the same derivation as the compiler produces code using them.
- Instead strive to build those like a normal library, using the newly-built compiler just as a normal library would.
- In short, do not use this attribute unless you are packaging a compiler and are sure it is needed.
- 
- Since these packages are able to run at build time, they are added to the `PATH`, as described above.
--But since these packages are only guaranteed to be able to run then, they shouldn’t persist as run-time dependencies.
--This isn’t currently enforced, but could be in the future.
-+But since these packages are only guaranteed to be able to run then, they shouldn't persist as run-time dependencies.
-+This isn't currently enforced, but could be in the future.
- 
- ##### `depsHostHost` {#var-stdenv-depsHostHost}
- 
--A list of dependencies whose host and target platforms match the new derivation’s host platform.
-+A list of dependencies whose host and target platforms match the new derivation's host platform.
- In practice, this would usually be tools used by compilers for macros or a metaprogramming system, or libraries used by the macros or metaprogramming code itself.
--It’s always preferable to use a `depsBuildBuild` dependency in the derivation being built over a `depsHostHost` on the tool doing the building for this purpose.
-+It's always preferable to use a `depsBuildBuild` dependency in the derivation being built over a `depsHostHost` on the tool doing the building for this purpose.
- 
- ##### `buildInputs` {#var-stdenv-buildInputs}
- 
--A list of dependencies whose host platform and target platform match the new derivation’s.
-+A list of dependencies whose host platform and target platform match the new derivation's.
- This would be called `depsHostTarget` but for historical continuity.
--If the dependency doesn’t care about the target platform (i.e. isn’t a compiler or similar tool), put it here, rather than in `depsBuildBuild`.
-+If the dependency doesn't care about the target platform (i.e. isn't a compiler or similar tool), put it here, rather than in `depsBuildBuild`.
- 
--These are often programs and libraries used by the new derivation at *run*-time, but that isn’t always the case.
-+These are often programs and libraries used by the new derivation at *run*-time, but that isn't always the case.
- For example, the machine code in a statically-linked library is only used at run-time, but the derivation containing the library is only needed at build-time.
- Even in the dynamic case, the library may also be needed at build-time to appease the linker.
- 
- ##### `depsTargetTarget` {#var-stdenv-depsTargetTarget}
- 
--A list of dependencies whose host platform matches the new derivation’s target platform.
-+A list of dependencies whose host platform matches the new derivation's target platform.
- These are packages that run on the target platform, e.g. the standard library or run-time deps of standard library that a compiler insists on knowing about.
--It’s poor form in almost all cases for a package to depend on another from a future stage \[future stage corresponding to positive offset\].
-+It's poor form in almost all cases for a package to depend on another from a future stage \[future stage corresponding to positive offset\].
- Do not use this attribute unless you are packaging a compiler and are sure it is needed.
- 
- ##### `depsBuildBuildPropagated` {#var-stdenv-depsBuildBuildPropagated}
-@@ -703,14 +703,14 @@ There are a number of variables that control what phases are executed and in wha
- 
- Specifies the phases.
- You can change the order in which phases are executed, or add new phases, by setting this variable.
--If it’s not set, the default value is used, which is `$prePhases unpackPhase patchPhase $preConfigurePhases configurePhase $preBuildPhases buildPhase checkPhase $preInstallPhases installPhase fixupPhase installCheckPhase $preDistPhases distPhase $postPhases`.
-+If it's not set, the default value is used, which is `$prePhases unpackPhase patchPhase $preConfigurePhases configurePhase $preBuildPhases buildPhase checkPhase $preInstallPhases installPhase fixupPhase installCheckPhase $preDistPhases distPhase $postPhases`.
- 
- The elements of `phases` must not contain spaces.
- If `phases` is specified as a Nix Language attribute, it should be specified as lists instead of strings.
- The same rules apply to the `*Phases` variables.
- 
- It is discouraged to set this variable, as it is easy to miss some important functionality hidden in some of the less obvious phases (like `fixupPhase` which patches the shebang of scripts).
--Usually, if you just want to add a few phases, it’s more convenient to set one of the `*Phases` variables below.
-+Usually, if you just want to add a few phases, it's more convenient to set one of the `*Phases` variables below.
- 
- ##### `prePhases` {#var-stdenv-prePhases}
- 
-@@ -1007,7 +1007,7 @@ Thus you should set
- 
- in the derivation to enable checks.
- The exception is cross compilation.
--Cross compiled builds never run tests, no matter how `doCheck` is set, as the newly-built program won’t run on the platform used to build it.
-+Cross compiled builds never run tests, no matter how `doCheck` is set, as the newly-built program won't run on the platform used to build it.
- 
- ##### `makeFlags` / `makeFlagsArray` / `makefile` {#makeflags-makeflagsarray-makefile}
- 
-@@ -1106,12 +1106,12 @@ By default, they are.
- 
- ##### `dontStripHost` {#var-stdenv-dontStripHost}
- 
--Like `dontStrip`, but only affects the `strip` command targeting the package’s host platform.
-+Like `dontStrip`, but only affects the `strip` command targeting the package's host platform.
- Useful when supporting cross compilation, but otherwise feel free to ignore.
- 
- ##### `dontStripTarget` {#var-stdenv-dontStripTarget}
- 
--Like `dontStrip`, but only affects the `strip` command targeting the packages’ target platform.
-+Like `dontStrip`, but only affects the `strip` command targeting the packages' target platform.
- Useful when supporting cross compilation, but otherwise feel free to ignore.
- 
- ##### `dontMoveSbin` {#var-stdenv-dontMoveSbin}
-@@ -1122,13 +1122,13 @@ By default, they are.
- ##### `stripAllList` {#var-stdenv-stripAllList}
- 
- List of directories to search for libraries and executables from which *all* symbols should be stripped.
--By default, it’s empty.
-+By default, it's empty.
- Stripping all symbols is risky, since it may remove not just debug symbols but also ELF information necessary for normal execution.
- 
- ##### `stripAllListTarget` {#var-stdenv-stripAllListTarget}
- 
--Like `stripAllList`, but only applies to packages’ target platform.
--By default, it’s empty.
-+Like `stripAllList`, but only applies to packages' target platform.
-+By default, it's empty.
- Useful when supporting cross compilation.
- 
- ##### `stripAllFlags` {#var-stdenv-stripAllFlags}
-@@ -1143,8 +1143,8 @@ It defaults to `lib lib32 lib64 libexec bin sbin`.
- 
- ##### `stripDebugListTarget` {#var-stdenv-stripDebugListTarget}
- 
--Like `stripDebugList`, but only applies to packages’ target platform.
--By default, it’s empty.
-+Like `stripDebugList`, but only applies to packages' target platform.
-+By default, it's empty.
- Useful when supporting cross compilation.
- 
- ##### `stripDebugFlags` {#var-stdenv-stripDebugFlags}
-@@ -1187,7 +1187,7 @@ See [](#patch-shebangs.sh) on how patching shebangs works.
- 
- ##### `dontPruneLibtoolFiles` {#var-stdenv-dontPruneLibtoolFiles}
- 
--If set, libtool `.la` files associated with shared libraries won’t have their `dependency_libs` field cleared.
-+If set, libtool `.la` files associated with shared libraries won't have their `dependency_libs` field cleared.
- 
- ##### `forceShare` {#var-stdenv-forceShare}
- 
-@@ -1212,7 +1212,7 @@ Hook executed at the end of the fixup phase.
- 
- If set to `true`, the standard environment will enable debug information in C/C++ builds.
- After installation, the debug information will be separated from the executables and stored in the output named `debug`.
--(This output is enabled automatically; you don’t need to set the `outputs` attribute explicitly.)
-+(This output is enabled automatically; you don't need to set the `outputs` attribute explicitly.)
- To be precise, the debug information is stored in `debug/lib/debug/.build-id/XX/YYYY…`, where \<XXYYYY…\> is the \<build ID\> of the binary — a SHA-1 hash of the contents of the binary.
- Debuggers like GDB use the build ID to look up the separated debug information.
- 
-@@ -1285,7 +1285,7 @@ Thus you should set
- 
- in the derivation to enable install checks.
- The exception is cross compilation.
--Cross compiled builds never run tests, no matter how `doInstallCheck` is set, as the newly-built program won’t run on the platform used to build it.
-+Cross compiled builds never run tests, no matter how `doInstallCheck` is set, as the newly-built program won't run on the platform used to build it.
- 
- ##### `installCheckTarget` {#var-stdenv-installCheckTarget}
- 
-@@ -1393,7 +1393,7 @@ If dependencies should be resolved at runtime, use `--suffix` to append fallback
- `makeBinaryWrapper` refuses a `--prefix` or `--suffix` value that would introduce an empty segment (an empty value, or a leading, trailing or doubled separator), because many `PATH`-like variables interpret an empty segment as the current directory.
- For variables where an empty segment is useful and safe, such as `LUA_PATH` where `;;` stands for the default search path, use `--prefix-unchecked` or `--suffix-unchecked` instead.
- 
--There’s many more kinds of arguments, they are documented in `nixpkgs/pkgs/build-support/setup-hooks/make-wrapper.sh` for the `makeWrapper` implementation and in `nixpkgs/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh` for the `makeBinaryWrapper` implementation.
-+There's many more kinds of arguments, they are documented in `nixpkgs/pkgs/build-support/setup-hooks/make-wrapper.sh` for the `makeWrapper` implementation and in `nixpkgs/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh` for the `makeBinaryWrapper` implementation.
- 
- `wrapProgram` is a convenience function you probably want to use most of the time, implemented by both `makeWrapper` and `makeBinaryWrapper`.
- 
-@@ -1560,21 +1560,21 @@ That allows the downstream dependency to merely specify its dependencies, and le
- No boilerplate mirroring the list of dependencies is needed.
- 
- The setup hook mechanism is a bit of a sledgehammer though: a powerful feature with a broad and indiscriminate area of effect.
--The combination of its power and implicit use may be expedient, but isn’t without costs.
--Nix itself is unchanged, but the spirit of added dependencies being effect-free is violated even if the latter isn’t.
--For example, if a derivation path is mentioned more than once, Nix itself doesn’t care and makes sure the dependency derivation is already built just the same—depending is just needing something to exist, and needing is idempotent.
-+The combination of its power and implicit use may be expedient, but isn't without costs.
-+Nix itself is unchanged, but the spirit of added dependencies being effect-free is violated even if the latter isn't.
-+For example, if a derivation path is mentioned more than once, Nix itself doesn't care and makes sure the dependency derivation is already built just the same—depending is just needing something to exist, and needing is idempotent.
- However, a dependency specified twice will have its setup hook run twice, and that could easily change the build environment (though a well-written setup hook will therefore strive to be idempotent so this is in fact not observable).
- More broadly, setup hooks are anti-modular in that multiple dependencies, whether the same or different, should not interfere and yet their setup hooks may well do so.
- 
- The most typical use of the setup hook is actually to add other hooks which are then run (i.e. after all the setup hooks) on each dependency.
--For example, the C compiler wrapper’s setup hook feeds itself flags for each dependency that contains relevant libraries and headers.
-+For example, the C compiler wrapper's setup hook feeds itself flags for each dependency that contains relevant libraries and headers.
- This is done by defining a bash function, and appending its name to one of `envBuildBuildHooks`, `envBuildHostHooks`, `envBuildTargetHooks`, `envHostHostHooks`, `envHostTargetHooks`, or `envTargetTargetHooks`.
--These 6 bash variables correspond to the 6 sorts of dependencies by platform (there’s 12 total but we ignore the propagated/non-propagated axis).
-+These 6 bash variables correspond to the 6 sorts of dependencies by platform (there's 12 total but we ignore the propagated/non-propagated axis).
- 
- Packages adding a hook should not hard code a specific hook, but rather choose a variable *relative* to how they are included.
--Returning to the C compiler wrapper example, if the wrapper itself is an `n` dependency, then it only wants to accumulate flags from `n + 1` dependencies, as only those ones match the compiler’s target platform.
--The `hostOffset` variable is defined with the current dependency’s host offset `targetOffset` with its target offset, before its setup hook is sourced.
--Additionally, since most environment hooks don’t care about the target platform, that means the setup hook can append to the right bash array by doing something like
-+Returning to the C compiler wrapper example, if the wrapper itself is an `n` dependency, then it only wants to accumulate flags from `n + 1` dependencies, as only those ones match the compiler's target platform.
-+The `hostOffset` variable is defined with the current dependency's host offset `targetOffset` with its target offset, before its setup hook is sourced.
-+Additionally, since most environment hooks don't care about the target platform, that means the setup hook can append to the right bash array by doing something like
- 
- ```bash
- addEnvHooks "$hostOffset" myBashFunction
-@@ -1582,9 +1582,9 @@ addEnvHooks "$hostOffset" myBashFunction
- 
- The *existence* of setups hooks has long been documented and packages inside Nixpkgs are free to use this mechanism.
- Other packages, however, should not rely on these mechanisms not changing between Nixpkgs versions.
--Because of the existing issues with this system, there’s little benefit from mandating it be stable for any period of time.
-+Because of the existing issues with this system, there's little benefit from mandating it be stable for any period of time.
- 
--First, let’s cover some setup hooks that are part of Nixpkgs default `stdenv`.
-+First, let's cover some setup hooks that are part of Nixpkgs default `stdenv`.
- This means that they are run for every package built using `stdenv.mkDerivation`, even with custom builders.
- Some of these are platform specific, so they may run on Linux but not Darwin or vice-versa.
- 
-@@ -1747,35 +1747,35 @@ By setting `HOME` to a writable directory, this setup hook prevents failures in
- 
- The Bintools Wrapper wraps the binary utilities for a bunch of miscellaneous purposes.
- These are GNU Binutils when targeting Linux, and a mix of cctools and GNU binutils for Darwin.
--\[The “Bintools” name is supposed to be a compromise between “Binutils” and “cctools” not denoting any specific implementation.\]
--Specifically, the underlying bintools package, and a C standard library (glibc or Darwin’s libSystem, just for the dynamic loader) are all fed in, and dependency finding, hardening (see below), and purity checks for each are handled by the Bintools Wrapper.
-+\[The "Bintools" name is supposed to be a compromise between "Binutils" and "cctools" not denoting any specific implementation.\]
-+Specifically, the underlying bintools package, and a C standard library (glibc or Darwin's libSystem, just for the dynamic loader) are all fed in, and dependency finding, hardening (see below), and purity checks for each are handled by the Bintools Wrapper.
- Packages typically depend on CC Wrapper, which in turn (at run time) depends on the Bintools Wrapper.
- 
- The Bintools Wrapper was only just recently split off from CC Wrapper, so the division of labor is still being worked out.
--For example, it shouldn’t care about the C standard library, but just take a derivation with the dynamic loader (which happens to be the glibc on linux).
-+For example, it shouldn't care about the C standard library, but just take a derivation with the dynamic loader (which happens to be the glibc on linux).
- Dependency finding however is a task both wrappers will continue to need to share, and probably the most important to understand.
- It is currently accomplished by collecting directories of host-platform dependencies (i.e. `buildInputs` and `nativeBuildInputs`) in environment variables.
--The Bintools Wrapper’s setup hook causes any `lib` and `lib64` subdirectories to be added to `NIX_LDFLAGS`.
-+The Bintools Wrapper's setup hook causes any `lib` and `lib64` subdirectories to be added to `NIX_LDFLAGS`.
- Since the CC Wrapper and the Bintools Wrapper use the same strategy, most of the Bintools Wrapper code is sparsely commented and refers to the CC Wrapper.
--But the CC Wrapper’s code, by contrast, has quite lengthy comments.
-+But the CC Wrapper's code, by contrast, has quite lengthy comments.
- The Bintools Wrapper merely cites those, rather than repeating them, to avoid falling out of sync.
- 
- A final task of the setup hook is defining a number of standard environment variables to tell build systems which executables fulfill which purpose.
--They are defined to just be the base name of the tools, under the assumption that the Bintools Wrapper’s binaries will be on the path.
--Firstly, this helps poorly-written packages, e.g. ones that look for just `gcc` when `CC` isn’t defined yet `clang` is to be used.
-+They are defined to just be the base name of the tools, under the assumption that the Bintools Wrapper's binaries will be on the path.
-+Firstly, this helps poorly-written packages, e.g. ones that look for just `gcc` when `CC` isn't defined yet `clang` is to be used.
- Secondly, this helps packages not get confused when cross-compiling, in which case multiple Bintools Wrappers may simultaneously be in use.[^footnote-stdenv-per-platform-wrapper]
- `BUILD_`- and `TARGET_`-prefixed versions of the normal environment variable are defined for additional Bintools Wrappers, properly disambiguating them.
- 
- A problem with this final task is that the Bintools Wrapper is honest and defines `LD` as `ld`.
- Most packages, however, firstly use the C compiler for linking, secondly use `LD` anyways, defining it as the C compiler, and thirdly, only so define `LD` when it is undefined as a fallback.
--This triple-threat means Bintools Wrapper will break those packages, as LD is already defined as the actual linker which the package won’t override yet doesn’t want to use.
-+This triple-threat means Bintools Wrapper will break those packages, as LD is already defined as the actual linker which the package won't override yet doesn't want to use.
- The workaround is to define, just for the problematic package, `LD` as the C compiler.
- A good way to do this would be `preConfigure = "LD=$CC"`.
- 
- ### CC Wrapper and hook {#cc-wrapper}
- 
- The CC Wrapper wraps a C toolchain for a bunch of miscellaneous purposes.
--Specifically, a C compiler (GCC or Clang), wrapped binary tools, and a C standard library (glibc or Darwin’s libSystem, just for the dynamic loader) are all fed in, and dependency finding, hardening (see below), and purity checks for each are handled by the CC Wrapper.
-+Specifically, a C compiler (GCC or Clang), wrapped binary tools, and a C standard library (glibc or Darwin's libSystem, just for the dynamic loader) are all fed in, and dependency finding, hardening (see below), and purity checks for each are handled by the CC Wrapper.
- Packages typically depend on the CC Wrapper, which in turn (at run-time) depends on the Bintools Wrapper.
- 
- Dependency finding is undoubtedly the main task of the CC Wrapper.
-@@ -1783,7 +1783,7 @@ This works just like the Bintools Wrapper, except that any `include` subdirector
- The setup hook itself contains elaborate comments describing the exact mechanism by which this is accomplished.
- 
- Similarly, the CC Wrapper follows the Bintools Wrapper in defining standard environment variables with the names of the tools it wraps, for the same reasons described above.
--Importantly, while it includes a `cc` symlink to the c compiler for portability, the `CC` will be defined using the compiler’s “real name” (i.e. `gcc` or `clang`).
-+Importantly, while it includes a `cc` symlink to the c compiler for portability, the `CC` will be defined using the compiler's "real name" (i.e. `gcc` or `clang`).
- This helps lousy build systems that inspect on the name of the compiler rather than run it.
- 
- Here are some more packages that provide a setup hook.
-@@ -1808,10 +1808,10 @@ As an example, these hooks can be used to extract `extraBefore`, `params` and `e
- 
- *Measures taken to prevent dependencies on packages outside the store, and what you can do to prevent them.*
- 
--GCC doesn’t search in locations such as `/usr/include`.
-+GCC doesn't search in locations such as `/usr/include`.
- In fact, attempts to add such directories through the `-I` flag are filtered out.
--Likewise, the linker (from GNU binutils) doesn’t search in standard locations such as `/usr/lib`.
--Programs built on Linux are linked against a GNU C Library that likewise doesn’t search in the default system locations.
-+Likewise, the linker (from GNU binutils) doesn't search in standard locations such as `/usr/lib`.
-+Programs built on Linux are linked against a GNU C Library that likewise doesn't search in the default system locations.
- 
- ## Hardening in Nixpkgs {#sec-hardening-in-nixpkgs}
- 
-@@ -1903,7 +1903,7 @@ This flag can sometimes conflict with a build-system's own attempts at enabling
- Adds the `-fPIC` compiler options.
- This options adds support for position independent code in shared libraries and thus making ASLR possible.
- 
--Most notably, the Linux kernel, kernel modules and other code not running in an operating system environment like boot loaders won’t build with PIC enabled.
-+Most notably, the Linux kernel, kernel modules and other code not running in an operating system environment like boot loaders won't build with PIC enabled.
- The compiler will is most cases complain that PIC is not supported for a specific build.
- 
- This needs to be turned off or fixed for assembler errors similar to:
-@@ -1937,7 +1937,7 @@ In almost all cases the `bindnow` flag must also be disabled and incompatible pr
- Adds the `-z now` linker option.
- During program load, all dynamic symbols are resolved, allowing for the complete GOT to be marked read-only (due to `relro`).
- This prevents GOT overwrite attacks.
--For very large applications, this can incur some performance loss during initial load while symbols are resolved, but this shouldn’t be an issue for daemons.
-+For very large applications, this can incur some performance loss during initial load while symbols are resolved, but this shouldn't be an issue for daemons.
- 
- This flag can break dynamic shared object loading.
- For instance, the module systems of Xorg and PHP are incompatible with this flag.
-@@ -2035,7 +2035,7 @@ These checks may have an impact on performance in some cases.
- 
- Adds the `-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_EXTENSIVE` compiler flag.
- This flag only has an effect on libc++ targets, and when defined, enables a set of assertions that prevent undefined behavior caused by violating preconditions of the standard library.
--libc++ provides several hardening modes, and this "extensive" mode adds checks for undefined behavior that incur relatively little overhead but aren’t security-critical.
-+libc++ provides several hardening modes, and this "extensive" mode adds checks for undefined behavior that incur relatively little overhead but aren't security-critical.
- The additional rigour impacts performance more than fast mode: benchmarking is recommended to determine if it is acceptable for a particular application.
- 
- Enabling this flag implies enablement of checks from `libcxxhardeningfast`.
-@@ -2055,7 +2055,7 @@ If enabling this flag, it is recommended to ensure the resultant packages are te
- 
- [^footnote-stdenv-ignored-build-platform]: The build platform is ignored because it is a mere implementation detail of the package satisfying the dependency: As a general programming principle, dependencies are always *specified* as interfaces, not concrete implementation.
- [^footnote-stdenv-native-dependencies-in-path]: Currently, this means for native builds all dependencies are put on the `PATH`. But in the future that may not be the case for sake of matching cross: the platforms would be assumed to be unique for native and cross builds alike, so only the `depsBuild*` and `nativeBuildInputs` would be added to the `PATH`.
--[^footnote-stdenv-propagated-dependencies]: Nix itself already takes a package’s transitive dependencies into account, but this propagation ensures nixpkgs-specific infrastructure like [setup hooks](#ssec-setup-hooks) also are run as if it were a propagated dependency.
-+[^footnote-stdenv-propagated-dependencies]: Nix itself already takes a package's transitive dependencies into account, but this propagation ensures nixpkgs-specific infrastructure like [setup hooks](#ssec-setup-hooks) also are run as if it were a propagated dependency.
- [^footnote-stdenv-find-inputs-location]: The `findInputs` function, currently residing in `pkgs/stdenv/generic/setup.sh`, implements the propagation logic.
- [^footnote-stdenv-sys-lib-search-path]: It clears the `sys_lib_*search_path` variables in the Libtool script to prevent Libtool from using libraries in `/usr/lib` and such.
- [^footnote-stdenv-build-time-guessing-impurity]: Eventually these will be passed building natively as well, to improve determinism: build-time guessing, as is done today, is a risk of impurity.
-diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
-index b6407da0b1ae..b0d435815985 100644
---- a/doc/using/configuration.chapter.md
-+++ b/doc/using/configuration.chapter.md
-@@ -98,7 +98,7 @@ That is left to the package maintainer.
- All users of Nixpkgs are free software users, and many users (and developers) of Nixpkgs want to limit and tightly control their exposure to unfree software.
- At the same time, many users need (or want) to run some specific pieces of proprietary software.
- Nixpkgs includes some expressions for unfree software packages.
--By default unfree software cannot be installed and doesn’t show up in searches.
-+By default unfree software cannot be installed and doesn't show up in searches.
- 
- There are several ways to tweak how Nix handles a package which has been marked as unfree.
- 
-diff --git a/nixos/README.md b/nixos/README.md
-index aa5b2ed9ab74..e342d8aacebb 100644
---- a/nixos/README.md
-+++ b/nixos/README.md
-@@ -5,7 +5,7 @@ More information can be found at https://nixos.org/nixos and in the manual in do
- 
- ## Testing changes
- 
--You can add new module to your NixOS configuration file (usually it’s `/etc/nixos/configuration.nix`).
-+You can add new module to your NixOS configuration file (usually it's `/etc/nixos/configuration.nix`).
- And do `sudo nixos-rebuild test -I nixpkgs=<path to your local nixpkgs folder> --fast`.
- 
- ## Commit conventions
-@@ -32,7 +32,7 @@ And do `sudo nixos-rebuild test -I nixpkgs=<path to your local nixpkgs folder> -
- ## Reviewing contributions
- 
- When changing the bootloader installation process, extra care must be taken.
--Grub installations cannot be rolled back, hence changes may break people’s installations forever.
-+Grub installations cannot be rolled back, hence changes may break people's installations forever.
- For any non-trivial change to the bootloader please file a PR asking for review, especially from \@edolstra.
- 
- ### Module updates
-diff --git a/nixos/doc/manual/administration/boot-problems.section.md b/nixos/doc/manual/administration/boot-problems.section.md
-index 48f7341bf39a..c809782772ec 100644
---- a/nixos/doc/manual/administration/boot-problems.section.md
-+++ b/nixos/doc/manual/administration/boot-problems.section.md
-@@ -1,7 +1,7 @@
- # Boot Problems {#sec-boot-problems}
- 
- If NixOS fails to boot, there are a number of kernel command line parameters that may help you to identify or fix the issue.
--You can add these parameters in the GRUB boot menu by pressing “e” to modify the selected boot entry and editing the line starting with `linux`.
-+You can add these parameters in the GRUB boot menu by pressing "e" to modify the selected boot entry and editing the line starting with `linux`.
- 
- {manpage}`kernel-command-line(7)` documents the kernel parameters accepted by systemd.
- Those include many that are helpful for debugging boot issues, such as `systemd.debug_shell` and `rescue`.
-@@ -13,5 +13,5 @@ Some also have `rd.`‐prefixed variants that apply to stage 1.
- This can be used for SSH access if there are issues using the terminal.
- 
- If no login prompts or X11 login screens appear (e.g. due to hanging dependencies), you can press Alt+ArrowUp.
--If you’re lucky, this will start `rescue.target` (described in {manpage}`systemd.special(7)`).
-+If you're lucky, this will start `rescue.target` (described in {manpage}`systemd.special(7)`).
- (Also note that since most units have a 90-second timeout before systemd gives up on them, the `agetty` login prompts should appear eventually unless something is very wrong.)
-diff --git a/nixos/doc/manual/administration/systemd-state.section.md b/nixos/doc/manual/administration/systemd-state.section.md
-index b0759b90ae1c..b29ecd75e474 100644
---- a/nixos/doc/manual/administration/systemd-state.section.md
-+++ b/nixos/doc/manual/administration/systemd-state.section.md
-@@ -19,7 +19,7 @@ Such a `machine-id(5)` can be set by writing it to `/etc/machine-id` or through
- 
- Moreover, `systemd` expects its state directory — `/var/lib/systemd` — to persist, for:
- 
--- {manpage}`systemd-random-seed(8)`, which loads a 256b “seed” into the kernel's RNG at boot time, and saves a fresh one during shutdown;
-+- {manpage}`systemd-random-seed(8)`, which loads a 256b "seed" into the kernel's RNG at boot time, and saves a fresh one during shutdown;
- - {manpage}`systemd.timer(5)` with `Persistent=yes`, which are then run after boot if the timer would have triggered during the time the system was shut down;
- - {manpage}`systemd-coredump(8)` to store core dumps there by default; (see {manpage}`coredump.conf(5)`)
- - {manpage}`systemd-timesyncd(8)`;
-diff --git a/nixos/doc/manual/configuration/abstractions.section.md b/nixos/doc/manual/configuration/abstractions.section.md
-index b9ad882661c7..2e40550768ac 100644
---- a/nixos/doc/manual/configuration/abstractions.section.md
-+++ b/nixos/doc/manual/configuration/abstractions.section.md
-@@ -1,6 +1,6 @@
- # Abstractions {#sec-module-abstractions}
- 
--If you find yourself repeating yourself over and over, it’s time to abstract.
-+If you find yourself repeating yourself over and over, it's time to abstract.
- Take, for instance, this Apache HTTP Server configuration:
- 
- ```nix
-diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
-index dc32569dff1c..0970b452d701 100644
---- a/nixos/doc/manual/installation/installing.chapter.md
-+++ b/nixos/doc/manual/installation/installing.chapter.md
-@@ -422,7 +422,7 @@ Use the following commands:
-     This allows you to easily roll back to a previous configuration if something goes wrong.
- 
-     Use your declared user account to log in.
--    If you didn’t declare one, you should still be able to log in using the `root` user.
-+    If you didn't declare one, you should still be able to log in using the `root` user.
- 
-     ::: {.note}
-     Some graphical display managers such as SDDM do not allow `root` login by default, so you might need to switch to TTY.
-diff --git a/nixos/doc/manual/preface.md b/nixos/doc/manual/preface.md
-index 80906b663e6e..d0120f9d72c2 100644
---- a/nixos/doc/manual/preface.md
-+++ b/nixos/doc/manual/preface.md
-@@ -4,7 +4,7 @@ This manual describes how to install, use and extend NixOS, a Linux distribution
- 
- Additional information regarding the Nix package manager and the Nixpkgs project can be found in respectively the [Nix manual](https://nixos.org/nix/manual) and the [Nixpkgs manual](https://nixos.org/nixpkgs/manual).
- 
--If you encounter problems, please report them on the [`Discourse`](https://discourse.nixos.org), the [Matrix room](https://matrix.to/#/%23nix:nixos.org), or on the [`#nixos` channel on Libera.Chat](irc://irc.libera.chat/#nixos). Alternatively, consider [contributing to this manual](#chap-contributing). Bugs should be reported in [NixOS’ GitHub issue tracker](https://github.com/NixOS/nixpkgs/issues).
-+If you encounter problems, please report them on the [`Discourse`](https://discourse.nixos.org), the [Matrix room](https://matrix.to/#/%23nix:nixos.org), or on the [`#nixos` channel on Libera.Chat](irc://irc.libera.chat/#nixos). Alternatively, consider [contributing to this manual](#chap-contributing). Bugs should be reported in [the NixOS GitHub issue tracker](https://github.com/NixOS/nixpkgs/issues).
- 
- ::: {.note}
- Commands prefixed with `#` have to be run as root.
-diff --git a/nixos/modules/services/desktop-managers/gnome.md b/nixos/modules/services/desktop-managers/gnome.md
-index 82a5b167c5a7..1db99c635fa6 100644
---- a/nixos/modules/services/desktop-managers/gnome.md
-+++ b/nixos/modules/services/desktop-managers/gnome.md
-@@ -24,7 +24,7 @@ The default applications used in NixOS are very minimal, inspired by the default
- 
- ### GNOME without the apps {#sec-gnome-without-the-apps}
- 
--If you’d like to only use the GNOME desktop and not the apps, you can disable them with:
-+If you'd like to only use the GNOME desktop and not the apps, you can disable them with:
- 
- ```nix
- { services.gnome.core-apps.enable = false; }
-@@ -32,7 +32,7 @@ If you’d like to only use the GNOME desktop and not the apps, you can disable
- 
- and none of them will be installed.
- 
--If you’d only like to omit a subset of the core utilities, you can use
-+If you'd only like to omit a subset of the core utilities, you can use
- [](#opt-environment.gnome.excludePackages).
- Note that this mechanism can only exclude core utilities, games and core developer tools.
- 
-@@ -95,10 +95,10 @@ The following example uses `xmonad` window manager:
- 
- ## Icons and GTK Themes {#sec-gnome-icons-and-gtk-themes}
- 
--Icon themes and GTK themes don’t require any special option to install in NixOS.
-+Icon themes and GTK themes don't require any special option to install in NixOS.
- 
- You can add them to [](#opt-environment.systemPackages) and switch to them with GNOME Tweaks.
--If you’d like to do this manually in dconf, change the values of the following keys:
-+If you'd like to do this manually in dconf, change the values of the following keys:
- 
- ```
- /org/gnome/desktop/interface/gtk-theme
-@@ -110,7 +110,7 @@ in `dconf-editor`
- ## Shell Extensions {#sec-gnome-shell-extensions}
- 
- Most Shell extensions are packaged under the `gnomeExtensions` attribute.
--Some packages that include Shell extensions, like `gpaste`, don’t have their extension decoupled under this attribute.
-+Some packages that include Shell extensions, like `gpaste`, don't have their extension decoupled under this attribute.
- 
- You can install them like any other package:
- 
-@@ -130,7 +130,7 @@ It is possible to use a [GSettings override](#sec-gnome-gsettings-overrides) for
- 
- ## GSettings Overrides {#sec-gnome-gsettings-overrides}
- 
--Majority of software building on the GNOME platform use GLib’s [GSettings](https://developer.gnome.org/gio/unstable/GSettings.html) system to manage runtime configuration.
-+Majority of software building on the GNOME platform use GLib's [GSettings](https://developer.gnome.org/gio/unstable/GSettings.html) system to manage runtime configuration.
- For our purposes, the system consists of XML schemas describing the individual configuration options, stored in the package, and a settings backend, where the values of the settings are stored.
- On NixOS, like on most Linux distributions, dconf database is used as the backend.
- 
-@@ -139,7 +139,7 @@ Using overrides will allow you to pre-seed user settings before you even start t
- 
- ::: {.warning}
- Overrides really only change the default values for GSettings keys so if you or an application changes the setting value, the value set by the override will be ignored.
--Until [NixOS’s dconf module implements changing values](https://github.com/NixOS/nixpkgs/issues/54150), you will either need to keep that in mind and clear the setting from the backend using `dconf reset` command when that happens, or use the [module from home-manager](https://nix-community.github.io/home-manager/options.html#opt-dconf.settings).
-+Until [NixOS's dconf module implements changing values](https://github.com/NixOS/nixpkgs/issues/54150), you will either need to keep that in mind and clear the setting from the backend using `dconf reset` command when that happens, or use the [module from home-manager](https://nix-community.github.io/home-manager/options.html#opt-dconf.settings).
- :::
- 
- You can override the default GSettings values using the
-@@ -179,6 +179,6 @@ You can use `dconf-editor` tool to explore which GSettings you can set.
- 
- Yes you can, and any other display-manager in NixOS.
- 
--However, it doesn’t work correctly for the Wayland session of GNOME Shell yet, and won’t be able to lock your screen.
-+However, it doesn't work correctly for the Wayland session of GNOME Shell yet, and won't be able to lock your screen.
- 
- See [this issue.](https://github.com/NixOS/nixpkgs/issues/56342)
-diff --git a/nixos/modules/services/desktop-managers/pantheon.md b/nixos/modules/services/desktop-managers/pantheon.md
-index 046805185c0a..7c0adedfe5b7 100644
---- a/nixos/modules/services/desktop-managers/pantheon.md
-+++ b/nixos/modules/services/desktop-managers/pantheon.md
-@@ -66,7 +66,7 @@ this could be most useful for testing a particular plug-in in isolation.
- 
- ## FAQ {#sec-pantheon-faq}
- 
--[I have switched from a different desktop and Pantheon’s theming looks messed up.]{#sec-pantheon-faq-messed-up-theme}
-+[I have switched from a different desktop and Pantheon's theming looks messed up.]{#sec-pantheon-faq-messed-up-theme}
-   : Open Switchboard and go to: Administration → About → Restore Default Settings → Restore Settings.
-     This will reset any dconf settings to their Pantheon defaults.
-     Note this could reset certain GNOME specific preferences if that desktop was used prior.
-diff --git a/nixos/modules/services/networking/firefox-syncserver.md b/nixos/modules/services/networking/firefox-syncserver.md
-index a5c8ab28a2f5..7ea7626a2bbc 100644
---- a/nixos/modules/services/networking/firefox-syncserver.md
-+++ b/nixos/modules/services/networking/firefox-syncserver.md
-@@ -79,7 +79,7 @@ To configure an Android version of Firefox to use your server:
- 
- - First ensure that you are disconnected from you Mozilla account.
- - Go to App Menu > Settings > About Firefox and click the logo 5 times.
--  You should see a “debug menu enabled” notification.
-+  You should see a "debug menu enabled" notification.
- - Back to the main menu, a new menu "sync debug" should have appeared.
- - In this menu, set "custom sync server" to `https://myhostname:5000/1.0/sync/1.5`.
- 
-diff --git a/nixos/modules/services/networking/meshtastic.md b/nixos/modules/services/networking/meshtastic.md
-index 41ed8c668f8f..ecc89ed400f7 100644
---- a/nixos/modules/services/networking/meshtastic.md
-+++ b/nixos/modules/services/networking/meshtastic.md
-@@ -46,4 +46,4 @@ All available configuration directives are documented in the
- [standard Meshtastic configuration file](https://github.com/meshtastic/firmware/blob/develop/bin/config-dist.yaml).
- 
- The service uses a dedicated user and group account (`meshtasticd`) by default.
--If you override the service user, ensure it is a member of the `spi` and `gpio` groups so it can access the required hardware devices, as mandated by Meshtastic’s default `udev` rules.
-+If you override the service user, ensure it is a member of the `spi` and `gpio` groups so it can access the required hardware devices, as mandated by Meshtastic's default `udev` rules.
-diff --git a/nixos/modules/services/web-apps/akkoma.md b/nixos/modules/services/web-apps/akkoma.md
-index 89c15a79e73c..ee554e5fbaa9 100644
---- a/nixos/modules/services/web-apps/akkoma.md
-+++ b/nixos/modules/services/web-apps/akkoma.md
-@@ -149,7 +149,7 @@ Akkoma can generate previews for media.
- Akkoma will be deployed with the `akkoma-fe` and `admin-fe` frontends by default.
- These can be modified by setting [{option}`services.akkoma.frontends`](options.html#opt-services.akkoma.frontends).
- 
--The following example overrides the primary frontend’s default configuration using a custom derivation.
-+The following example overrides the primary frontend's default configuration using a custom derivation.
+-In your package's derivation arguments, it is _strongly_ recommended that the following are set:
++In your package's derivation arguments, it is *strongly* recommended that the following are set:
  
  ```nix
  {
+diff --git a/doc/languages-frameworks/dart.section.md b/doc/languages-frameworks/dart.section.md
+index 4993337ad1c8..c07d64382d03 100644
+--- a/doc/languages-frameworks/dart.section.md
++++ b/doc/languages-frameworks/dart.section.md
+@@ -85,7 +85,7 @@ e.g., for `build_runner`:
+ packageRun build_runner build
+ ```
+ 
+-Do _not_ use `dart run <package_name>`, as this will attempt to download dependencies with Pub.
++Do *not* use `dart run <package_name>`, as this will attempt to download dependencies with Pub.
+ 
+ ### Usage with nix-shell {#ssec-dart-applications-nix-shell}
+ 
+diff --git a/doc/languages-frameworks/factor.section.md b/doc/languages-frameworks/factor.section.md
+index 638db4730303..26f243287f6b 100644
+--- a/doc/languages-frameworks/factor.section.md
++++ b/doc/languages-frameworks/factor.section.md
+@@ -191,41 +191,41 @@ Additional attributes that are understood by `buildFactorApplication`:
+ 
+ : A build description similar to `stdenv.mkDerivation` with the following attributes:
+ 
+-  `vocabName` (String; _optional_)
++  `vocabName` (String; *optional*)
+ 
+   : is the path to the vocabulary to be deployed relative to the source root.
+     So, directory `foo/` from the example above could be `extra/deep/down/foo`.
+     Use this to maintain Factor's vocabulary hierarchy and distribute the same source tree as a stand-alone application and as a library in the Factor development environment via the `extraVocabs` attribute.
+ 
+-  `binName` (String; _optional_)
++  `binName` (String; *optional*)
+ 
+   : is the name of the resulting binary in `/bin/`.
+     It defaults to the last directory component in `vocabName`.
+     It is also added as the `meta.mainProgram` attribute to facilitate `nix run`.
+ 
+-  `enableUI` (Boolean; _optional_)
++  `enableUI` (Boolean; *optional*)
+ 
+   : is `false` by default.
+     Set this to `true` when you ship a graphical application.
+ 
+-  `extraLibs` (List; _optional_)
++  `extraLibs` (List; *optional*)
+ 
+   : adds additional libraries as runtime dependencies.
+     Defaults to `[]` and is concatenated with `runtimeLibs` from the used factor-lang package.
+     Use `factor-minimal` to minimize the closure of runtime libraries.
+ 
+-  `extraPaths` (List; _optional_)
++  `extraPaths` (List; *optional*)
+ 
+   : adds additional binaries to the runtime PATH environment variable (without adding their libraries, as well).
+     Defaults to `[]` and is concatenated with `defaultBins` and `binPackages` from the used factor-lang package.
+     Use `factor-minimal` to minimize the closure of runtime libraries.
+ 
+-  `deployScriptText` (String; _optional_)
++  `deployScriptText` (String; *optional*)
+ 
+   : is the actual deploy Factor file that is executed to deploy the application.
+     You can change it if you need to perform additional computation during deployment.
+ 
+-  `factor-lang` (Package; _optional_)
++  `factor-lang` (Package; *optional*)
+ 
+   : overrides the Factor package to use to deploy this application, which also affects the default library bindings and programs in the runtime PATH.
+     It defaults to `factor-lang` when `enableUI` is turned on and `factor-no-gui` when it is turned off.
+diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+index 0714f15b5bfd..3eafcff92265 100644
+--- a/doc/languages-frameworks/haskell.section.md
++++ b/doc/languages-frameworks/haskell.section.md
+@@ -755,7 +755,7 @@ for this to work.
+   Note that the executables are only statically linked against their Haskell dependencies, but will still link dynamically against libc, GMP and other system library dependencies.
+ 
+   If a library or its dependencies use their Cabal-generated `Paths_*` module, this may not work as well if GHC's dead code elimination is unable to remove the references to the dependency's store path that module contains.
+-  As a consequence, an unused reference may be created from the static binary to such a _library_ store path.
++  As a consequence, an unused reference may be created from the static binary to such a *library* store path.
+   (See [nixpkgs#164630][164630] for more information.)
+ 
+   Importing the `Paths_*` module may cause builds to fail with this message:
+@@ -1089,7 +1089,7 @@ If your choices differ from Nixpkgs' default for your (host) platform, you will
+ If you are concerned about build times and thus want to disable profiling, it probably makes sense to use `haskell.lib.compose.disableLibraryProfiling` (see [](#haskell-trivial-helpers)) on the packages you are building locally while continuing to substitute their dependencies and GHC.
+ :::
+ 
+-Since we need to change the profiling settings for the desired Haskell package set _and_ GHC (as the core libraries like `base`, `filepath` etc. are bundled with GHC), it is recommended to use overlays for Nixpkgs to change them.
++Since we need to change the profiling settings for the desired Haskell package set *and* GHC (as the core libraries like `base`, `filepath` etc. are bundled with GHC), it is recommended to use overlays for Nixpkgs to change them.
+ Since the interrelated parts, i.e. the package set and GHC, are connected via the Nixpkgs fixpoint, we need to modify them both in a way that preserves their connection (or else we'd have to wire it up again manually).
+ This is achieved by changing GHC and the package set in separate overlays to prevent the package set from pulling in GHC from `prev`.
+ 
+diff --git a/doc/languages-frameworks/maven.section.md b/doc/languages-frameworks/maven.section.md
+index 225b28358455..4ac6c7a78310 100644
+--- a/doc/languages-frameworks/maven.section.md
++++ b/doc/languages-frameworks/maven.section.md
+@@ -318,7 +318,7 @@ with pkgs;
+ (buildMaven ./project-info.json).repo
+ ```
+ 
+-The benefit over the _double invocation_ as we will see below, is that the _/nix/store_ entry is a _linkFarm_ of every package, so that changes to your dependency set doesn't involve downloading everything from scratch.
++The benefit over the *double invocation* as we will see below, is that the */nix/store* entry is a *linkFarm* of every package, so that changes to your dependency set doesn't involve downloading everything from scratch.
+ 
+ ```bash
+ ❯ tree $(nix-build --no-out-link build-maven-repository.nix) | head
+@@ -339,7 +339,7 @@ The benefit over the _double invocation_ as we will see below, is that the _/nix
+ This pattern is the simplest but may cause unnecessary rebuilds due to the output hash changing.
+ :::
+ 
+-The double invocation is a _simple_ way to get around the problem that `nix-build` may be sandboxed and have no Internet connectivity.
++The double invocation is a *simple* way to get around the problem that `nix-build` may be sandboxed and have no Internet connectivity.
+ 
+ It treats the entire Maven repository as a single source to be downloaded, relying on Maven's dependency resolution to satisfy the output hash.
+ This is similar to fetchers like `fetchgit`, except it has to run a Maven build to determine what to download.
+@@ -412,7 +412,7 @@ Some additional files are deleted that would cause the output hash to change pot
+ │       │   ├── classworlds-1.1.jar
+ ```
+ 
+-If your package uses _SNAPSHOT_ dependencies or _version ranges_; there is a strong likelihood that over time, your output hash will change since the resolved dependencies may change.
++If your package uses *SNAPSHOT* dependencies or *version ranges*; there is a strong likelihood that over time, your output hash will change since the resolved dependencies may change.
+ Hence this method is less recommended than using `buildMaven`.
+ 
+ ### Building a JAR {#building-a-jar}
+@@ -456,7 +456,7 @@ stdenv.mkDerivation (finalAttrs: {
+ ```
+ 
+ ::: {.tip}
+-We place the library in `$out/share/java` since JDK package has a _stdenv setup hook_ that adds any JARs in the `share/java` directories of the build inputs to the CLASSPATH environment.
++We place the library in `$out/share/java` since JDK package has a *stdenv setup hook* that adds any JARs in the `share/java` directories of the build inputs to the CLASSPATH environment.
+ :::
+ 
+ ```bash
+@@ -477,16 +477,16 @@ You need to use it with `java -jar $out/share/java/output.jar` and make sure to
+ 
+ The following explains how to use `makeWrapper` to make the derivation produce an executable that will run the JAR file you created.
+ 
+-We will use the same repository we built above (either _double invocation_ or _buildMaven_) to setup a CLASSPATH for our JAR.
++We will use the same repository we built above (either *double invocation* or *buildMaven*) to setup a CLASSPATH for our JAR.
+ 
+ The following two methods are more suited to Nix then building an [UberJar](https://imagej.net/Uber-JAR) which may be the more traditional approach.
+ 
+ #### CLASSPATH {#classpath}
+ 
+-This method is ideal if you are providing a derivation for _nixpkgs_ and don't want to patch the project's `pom.xml`.
++This method is ideal if you are providing a derivation for *nixpkgs* and don't want to patch the project's `pom.xml`.
+ 
+ We will read the Maven repository and flatten it to a single list.
+-This list will then be concatenated with the _CLASSPATH_ separator to create the full classpath.
++This list will then be concatenated with the *CLASSPATH* separator to create the full classpath.
+ 
+ We make sure to provide this classpath to the `makeWrapper`.
+ 
+@@ -567,7 +567,7 @@ Augment the `pom.xml` to create a JAR with the following manifest:
+ ```
+ 
+ The above plugin instructs the JAR to look for the necessary dependencies in the `lib/` relative folder.
+-The layout of the folder is also in the _maven repository_ style.
++The layout of the folder is also in the *maven repository* style.
+ 
+ ```bash
+ ❯ unzip -q -c $(nix-build --no-out-link runnable-jar.nix)/share/java/maven-demo-1.0.jar META-INF/MANIFEST.MF
+diff --git a/doc/languages-frameworks/octave.section.md b/doc/languages-frameworks/octave.section.md
+index 9eb440752542..cee3a19d5ff3 100644
+--- a/doc/languages-frameworks/octave.section.md
++++ b/doc/languages-frameworks/octave.section.md
+@@ -90,7 +90,7 @@ If the package needs environment variables to be set to successfully run the tes
+ 
+ ### Installing Octave Packages {#sssec-installing-octave-packages}
+ 
+-By default, the `buildOctavePackage` function does _not_ install the requested package into Octave for use.
++By default, the `buildOctavePackage` function does *not* install the requested package into Octave for use.
+ The function will only build the requested package.
+ This is due to Octave maintaining a text-based database about which packages are installed where.
+ To this end, when all the requested packages have been built, the Octave package and all its add-on packages are put together into an environment, similar to Python.
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index d71bf5f33b92..279c90bbb191 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -478,7 +478,7 @@ This means that a shell hook setting up something like a `$REPO_ROOT` variable c
+ As an implementation detail, the [PEP-518](https://peps.python.org/pep-0518/) `build-system` specified won't be used, but instead the editable package will be built using [hatchling](https://pypi.org/project/hatchling/).
+ The `build-system`'s provided will instead become runtime dependencies of the editable package.
+ 
+-Note that overriding packages deeper in the dependency graph _can_ work, but it's not the primary use case and overriding existing packages can make others break in unexpected ways.
++Note that overriding packages deeper in the dependency graph *can* work, but it's not the primary use case and overriding existing packages can make others break in unexpected ways.
+ 
+ ```nix
+ {
+@@ -2057,7 +2057,7 @@ The following rules are desired to be respected:
+ - Make sure the tests are enabled using for example [`pytestCheckHook`](#using-pytestcheckhook) and, in the case of libraries, are passing for all interpreters.
+   If certain tests fail they can be disabled individually.
+   Try to avoid disabling the tests altogether.
+-  In any case, when you disable tests, leave a comment explaining not only _what_ the failure is but _why_ the test failure can be ignored for safe distribution with nixpkgs.
++  In any case, when you disable tests, leave a comment explaining not only *what* the failure is but *why* the test failure can be ignored for safe distribution with nixpkgs.
+ - `pythonImportsCheck` is set.
+   This is still a good smoke test even if `pytestCheckHook` is set.
+ - `meta.platforms` takes the default value in many cases.
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index 69a9cdc6a290..d691a2c4209d 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -859,7 +859,7 @@ Unfortunately `buildRustCrate` does not support common `nix-shell` operations di
+ Using the example `hello` project above, we want to do the following:
+ 
+ - Have access to `cargo` and `rustc`
+-- Have the `openssl` library available to a crate through it's _normal_ compilation mechanism (`pkg-config`).
++- Have the `openssl` library available to a crate through it's *normal* compilation mechanism (`pkg-config`).
+ 
+ A typical `shell.nix` might look like:
+ 
+diff --git a/doc/packages/eclipse.section.md b/doc/packages/eclipse.section.md
+index ce79f473e7e7..044357bc7690 100644
+--- a/doc/packages/eclipse.section.md
++++ b/doc/packages/eclipse.section.md
+@@ -14,7 +14,7 @@ Once an Eclipse variant is installed, it can be run using the `eclipse` command,
+ From within Eclipse, it is then possible to install plugins in the usual manner by either manually specifying an Eclipse update site or by installing the Marketplace Client plugin and using it to discover and install other plugins.
+ This installation method provides an Eclipse installation that closely resembles a manually installed Eclipse.
+ 
+-If you prefer to install plugins in a more declarative manner, then Nixpkgs also offers several Eclipse plugins that can be installed in an _Eclipse environment_.
++If you prefer to install plugins in a more declarative manner, then Nixpkgs also offers several Eclipse plugins that can be installed in an *Eclipse environment*.
+ This type of environment is created using the function `eclipseWithPlugins` found inside the `nixpkgs.eclipses` attribute set.
+ This function takes as an argument `{ eclipse, plugins ? [], jvmArgs ? [] }` where `eclipse` is one of the Eclipse packages described above, `plugins` is a list of plugin derivations, and `jvmArgs` is a list of arguments given to the JVM running Eclipse.
+ For example, say you wish to install the latest Eclipse Platform with the popular Eclipse Color Theme plugin and also allow Eclipse to use more RAM.
+diff --git a/doc/packages/ibus.section.md b/doc/packages/ibus.section.md
+index 4b884171ee3d..60ef02b51f01 100644
+--- a/doc/packages/ibus.section.md
++++ b/doc/packages/ibus.section.md
+@@ -37,7 +37,7 @@ ibus-engines.typing-booster.override {
+ }
+ ```
+ 
+-_Note: each language passed to `langs` must be an attribute name in `pkgs.hunspellDicts`._
++*Note: each language passed to `langs` must be an attribute name in `pkgs.hunspellDicts`.*
+ 
+ ## Built-in emoji picker {#sec-ibus-typing-booster-emoji-picker}
+ 
+diff --git a/doc/packages/krita.section.md b/doc/packages/krita.section.md
+index f9f49a4203d2..004a777fab0b 100644
+--- a/doc/packages/krita.section.md
++++ b/doc/packages/krita.section.md
+@@ -10,7 +10,7 @@ This generally involves extracting the extension to `~/.local/share/krita/pykrit
+ 
+ Binary plugins are Dynamically Linked Libraries to be loaded by Krita.
+ 
+-_Note: You most likely won't need to deal with binary plugins, all known plugins are bundled and enabled by default._
++*Note: You most likely won't need to deal with binary plugins, all known plugins are bundled and enabled by default.*
+ 
+ ### Installing binary plugins {#krita-install-binary-plugins}
+ 
+diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
+index 8bac37cd9e2e..46d342c402bd 100644
+--- a/doc/stdenv/cross-compilation.chapter.md
++++ b/doc/stdenv/cross-compilation.chapter.md
+@@ -18,9 +18,9 @@ Third, it will describe the internal infrastructure supporting cross-compilation
+ ### Platform parameters {#ssec-cross-platform-parameters}
+ 
+ Nixpkgs follows the [conventions of GNU autoconf](https://gcc.gnu.org/onlinedocs/gccint/Configure-Terms.html).
+-We distinguish between 3 types of platforms when building a derivation: _build_, _host_, and _target_.
+-In summary, _build_ is the platform on which a package is being built, _host_ is the platform on which it will run.
+-The third attribute, _target_, is relevant only for certain specific compilers and build tools.
++We distinguish between 3 types of platforms when building a derivation: *build*, *host*, and *target*.
++In summary, *build* is the platform on which a package is being built, *host* is the platform on which it will run.
++The third attribute, *target*, is relevant only for certain specific compilers and build tools.
+ 
+ In Nixpkgs, these three platforms are defined as attribute sets under the names `buildPlatform`, `hostPlatform`, and `targetPlatform`.
+ They are always defined as attributes in the standard environment.
+@@ -356,7 +356,7 @@ Issue [\#34274](https://github.com/NixOS/nixpkgs/issues/34274) tracks this incon
+ While one is free to pass both parameters in full, there's a lot of logic to fill in missing fields.
+ As discussed in the previous section, only one of `system`, `config`, and `parsed` is needed to infer the other two.
+ Additionally, `libc` will be inferred from `parse`.
+-Finally, `localSystem.system` is also _impurely_ inferred based on the platform evaluation occurs.
++Finally, `localSystem.system` is also *impurely* inferred based on the platform evaluation occurs.
+ This means it is often not necessary to pass `localSystem` at all, as in the command-line example in the previous paragraph.
+ 
+ ::: {.note}
+@@ -403,7 +403,7 @@ That is, use `buildPackages` where any of `pkgsBuild*` would do, and `targetPack
+ But before that, there was just `pkgs`, even though both `buildInputs` and `nativeBuildInputs` existed.
+ (Cross barely worked, and those were implemented with some hacks on `mkDerivation` to override dependencies.)
+ What this means is the vast majority of packages do not use any explicit package set to populate their dependencies, just using whatever `callPackage` gives them even if they do correctly sort their dependencies into the multiple lists described above.
+-And indeed, asking that users both sort their dependencies, _and_ take them from the right attribute set, is both too onerous and redundant, so the recommended approach (for now) is to continue just categorizing by list and not using an explicit package set.
++And indeed, asking that users both sort their dependencies, *and* take them from the right attribute set, is both too onerous and redundant, so the recommended approach (for now) is to continue just categorizing by list and not using an explicit package set.
+ 
+ To make this work, we "splice" together the six `pkgs<theirHost><theirTarget>` package sets and have `callPackage` actually take its arguments from that.
+ This is currently implemented in `pkgs/top-level/splice.nix`.
+diff --git a/doc/stdenv/multiple-output.chapter.md b/doc/stdenv/multiple-output.chapter.md
+index cfc19625452a..f800f5995457 100644
+--- a/doc/stdenv/multiple-output.chapter.md
++++ b/doc/stdenv/multiple-output.chapter.md
+@@ -104,7 +104,7 @@ It goes to `doc` or `out` by default.
+ 
+ #### `$outputDevdoc` {#outputdevdoc}
+ 
+-is for _developer_ documentation.
++is for *developer* documentation.
+ Currently we count gtk-doc and devhelp books, typically residing in `share/gtk-doc/` and `share/devhelp/`, in there.
+ It goes to `devdoc` or is removed (!) by default.
+ This is because e.g. gtk-doc tends to be rather large and completely unused by nixpkgs users.
+diff --git a/doc/stdenv/passthru.chapter.md b/doc/stdenv/passthru.chapter.md
+index f2ed0e3269c6..dd28fa8cbcec 100644
+--- a/doc/stdenv/passthru.chapter.md
++++ b/doc/stdenv/passthru.chapter.md
+@@ -90,7 +90,7 @@ It is also possible to use `passthru.tests` to test the version with [`testVersi
+ - Sometimes packages become silently broken - meaning they fail to launch but their build passes because they don't perform any tests in the `checkPhase`.
+   If you use this tool infrequently, such a silent breakage may rot in your system / profile configuration, and you will not notice the failure until you will want to use this package.
+   Testing such basic functionality ensures you have to deal with the failure when you update your system / profile.
+-- When you open a PR, [ofborg](https://github.com/NixOS/ofborg)'s CI _will_ run `passthru.tests` of [packages that are directly changed by your PR (according to your commits' messages)](https://github.com/NixOS/ofborg?tab=readme-ov-file#automatic-building), but if you'd want to use the [`@ofborg build`](https://github.com/NixOS/ofborg?tab=readme-ov-file#build) command for dependent packages, you won't have to specify in addition the `.tests` attribute of the packages you want to build, and nobody will be able to avoid these tests.
++- When you open a PR, [ofborg](https://github.com/NixOS/ofborg)'s CI *will* run `passthru.tests` of [packages that are directly changed by your PR (according to your commits' messages)](https://github.com/NixOS/ofborg?tab=readme-ov-file#automatic-building), but if you'd want to use the [`@ofborg build`](https://github.com/NixOS/ofborg?tab=readme-ov-file#build) command for dependent packages, you won't have to specify in addition the `.tests` attribute of the packages you want to build, and nobody will be able to avoid these tests.
+ 
+ <!-- NOTE(@fricklerhandwerk): one may argue whether that testing guide should rather be in the user's manual -->
+ For more on how to write and run package tests for Nixpkgs, see the [testing section in the package contributor guide](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests).
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index 063786815923..f41a56b92493 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -602,8 +602,8 @@ Unless set to `false`, some build systems with good support for parallel buildin
+ If enabled, a shell script and a JSON representation of the derivation attributes are created.
+ The environment variables {env}`NIX_ATTRS_SH_FILE` and {env}`NIX_ATTRS_JSON_FILE` point to the exact location of these files.
+ 
+-Attributes intended to be _exported_ as environment variables must be defined in the `env` attribute.
+-Attributes that are _local_ to the buildscript should be defined outside of `env`, to benefit from structured shell variables.
++Attributes intended to be *exported* as environment variables must be defined in the `env` attribute.
++Attributes that are *local* to the buildscript should be defined outside of `env`, to benefit from structured shell variables.
+ 
+ ::: {.important}
+ `__structuredAttrs` is a complete replacement for the way attributes are handled currently, and is the preferred default.
+@@ -1155,7 +1155,7 @@ Defaults to `-S -p` (i.e. `--strip-debug --preserve-dates`).
+ ##### `stripExclude` {#var-stdenv-stripExclude}
+ 
+ A list of filenames or path patterns to avoid stripping.
+-A file is excluded if its name _or_ path (from the derivation root) matches.
++A file is excluded if its name *or* path (from the derivation root) matches.
+ 
+ This example prevents all `*.rlib` files from being stripped:
+ 
+@@ -1397,7 +1397,7 @@ There's many more kinds of arguments, they are documented in `nixpkgs/pkgs/build
+ 
+ `wrapProgram` is a convenience function you probably want to use most of the time, implemented by both `makeWrapper` and `makeBinaryWrapper`.
+ 
+-Using the `makeBinaryWrapper` implementation is usually preferred, as it creates a tiny _compiled_ wrapper executable, that can be used as a shebang interpreter.
++Using the `makeBinaryWrapper` implementation is usually preferred, as it creates a tiny *compiled* wrapper executable, that can be used as a shebang interpreter.
+ This is needed mostly on Darwin, where shebangs cannot point to scripts, [due to a limitation with the `execve`-syscall](https://stackoverflow.com/questions/67100831/macos-shebang-with-absolute-path-not-working).
+ Compiled wrappers generated by `makeBinaryWrapper` can be inspected with `less <path-to-wrapper>` - by scrolling past the binary data you should be able to see the shell command that generated the executable and there see the environment variables that were injected into the wrapper.
+ 
+diff --git a/lib/fileset/README.md b/lib/fileset/README.md
+index 3f4de5c57306..21f1b3b449af 100644
+--- a/lib/fileset/README.md
++++ b/lib/fileset/README.md
+@@ -173,7 +173,7 @@ Meanwhile `intersection ./foo ./bar` returns the empty file set without a base p
+ Arguments:
+ 
+ - Alternative: Use the common prefix of all base paths as the resulting base path
+-  - (-) This is unnecessarily strict, because the purpose of the base path is to track the directory under which files _could_ be in the file set.
++  - (-) This is unnecessarily strict, because the purpose of the base path is to track the directory under which files *could* be in the file set.
+     It should be as long as possible.
+     All files contained in `intersection ./foo ./foo/bar` will be under `./foo/bar` (never just under `./foo`), and `intersection ./foo ./bar` will never contain any files (never under `./.`).
+     This would lead to `toSource` having to unexpectedly throw errors for cases such as `toSource { root = ./foo; fileset = intersect ./foo base; }`, where `base` may be `./bar` or `./.`.
+@@ -181,14 +181,14 @@ Arguments:
+ 
+ ### Empty directories
+ 
+-File sets can only represent a _set_ of local files.
++File sets can only represent a *set* of local files.
+ Directories on their own are not representable.
+ 
+ Arguments:
+ 
+ - (+) There does not seem to be a sensible set of combinators when directories can be represented on their own.
+   Here's some possibilities:
+-  - `./.` represents the files in `./.` _and_ the directory itself including its subdirectories, meaning that even if there's no files, the entire structure of `./.` is preserved
++  - `./.` represents the files in `./.` *and* the directory itself including its subdirectories, meaning that even if there's no files, the entire structure of `./.` is preserved
+ 
+     In that case, what should `fileFilter (file: false) ./.` return?
+     It could return the entire directory structure unchanged, but with all files removed, which would not be what one would expect.
+@@ -197,7 +197,7 @@ Arguments:
+     What should the behavior be if `./foo` itself is excluded but all of its contents are included?
+     It leads to having to define when directories are recursed into, but then we're effectively back at how the `builtins.path`-based filters work.
+ 
+-  - `./.` represents all files in `./.` _and_ the directory itself, but not its subdirectories, meaning that at least `./.` will be preserved even if it's empty.
++  - `./.` represents all files in `./.` *and* the directory itself, but not its subdirectories, meaning that at least `./.` will be preserved even if it's empty.
+ 
+     In that case, `intersection ./. ./foo` should only include files and no directories themselves, since `./.` includes only `./.` as a directory, and same for `./foo`, so there's no overlap in directories.
+     But intuitively this operation should result in the same as `./foo` – everything else is just confusing.
+diff --git a/modules/README.md b/modules/README.md
+index 282ab2a7c8a6..8c02cd9716e9 100644
+--- a/modules/README.md
++++ b/modules/README.md
+@@ -7,4 +7,4 @@ Exceptions:
+ - `_class = "nixos";` modules go in the `<nixpkgs>/nixos/modules` tree
+ - modules whose only purpose is to test code in this repository
+ 
+-The emphasis is on _importable_ modules, i.e. ones that aren't inherent to and built into the Module System application.
++The emphasis is on *importable* modules, i.e. ones that aren't inherent to and built into the Module System application.
+diff --git a/nixos/doc/manual/configuration/linux-kernel.chapter.md b/nixos/doc/manual/configuration/linux-kernel.chapter.md
+index 59ff6b35b21d..4dcaccd80487 100644
+--- a/nixos/doc/manual/configuration/linux-kernel.chapter.md
++++ b/nixos/doc/manual/configuration/linux-kernel.chapter.md
+@@ -16,7 +16,7 @@ Please note that the current convention in NixOS is to only keep actively mainta
+ This means that a non-longterm kernel will be removed after it's abandoned by the kernel developers, even on stable NixOS versions.
+ If you pin your kernel onto a non-longterm version, expect your evaluation to fail as soon as the version is out of maintenance.
+ 
+-A kernel will be removed from nixpkgs when the first batch of stable kernels _after_ the final release is published.
++A kernel will be removed from nixpkgs when the first batch of stable kernels *after* the final release is published.
+ E.g. when 6.15.11 is the final release of the 6.15 series and is released together with 6.16.3 and 6.12.43, it will be removed on the release of 6.16.4 and 6.12.44.
+ Custom kernel variants such as linux-hardened are also affected by this.
+ 
+diff --git a/nixos/doc/manual/development/option-def.section.md b/nixos/doc/manual/development/option-def.section.md
+index fe2e5960563d..020fdacefbad 100644
+--- a/nixos/doc/manual/development/option-def.section.md
++++ b/nixos/doc/manual/development/option-def.section.md
+@@ -141,7 +141,7 @@ The module system internally transforms module syntax into definitions.
+ This always happens internally.
+ :::
+ 
+-It is possible to create first class definitions which are not transformed _again_ into definitions by the module system.
++It is possible to create first class definitions which are not transformed *again* into definitions by the module system.
+ 
+ Usually the file location of a definition is implicit and equal to the file it came from.
+ However, when manipulating definitions, it may be useful for them to be completely self-contained (or "free-floating").
+diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+index b94fa9c040d0..b51d4c9272c1 100644
+--- a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
++++ b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+@@ -114,7 +114,7 @@ to port-forward a port in the VM (here `22`) to the host machine (here port `222
+ 
+ This naturally does not work when multiple machines are involved, since a single port on the host cannot forward to multiple VMs.
+ 
+-If the test defines multiple machines, you may opt to _temporarily_ set `virtualisation.forwardPorts` in the test definition for debugging.
++If the test defines multiple machines, you may opt to *temporarily* set `virtualisation.forwardPorts` in the test definition for debugging.
+ 
+ Such port forwardings connect via the VM's virtual network interface.
+ Thus they cannot connect to ports that are only bound to the VM's loopback interface (`127.0.0.1`), and the VM's NixOS firewall must be configured to allow these connections.
+diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
+index ec42468b6532..ce8104866544 100644
+--- a/nixos/doc/manual/development/writing-nixos-tests.section.md
++++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
+@@ -410,7 +410,7 @@ The NixOS test framework returns tests with multiple overriding methods.
+ `extend { modules = ` *modules* `; specialArgs = ` *specialArgs* `; }`
+ :   Adds new `nixosTest` modules and/or module arguments to the test, which are evaluated together with the existing modules and [built-in options](#sec-test-options-reference).
+ 
+-    If you're only looking to extend the _NixOS_ configurations of the test, and not something else about the test, you may use the `extendNixOS` convenience function instead.
++    If you're only looking to extend the *NixOS* configurations of the test, and not something else about the test, you may use the `extendNixOS` convenience function instead.
+ 
+     `modules`
+     :   A list of modules to add to the test.
+diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
+index 15ec9cd5e939..a56fcc8fe974 100644
+--- a/nixos/modules/services/databases/postgresql.md
++++ b/nixos/modules/services/databases/postgresql.md
+@@ -503,8 +503,8 @@ See also {manpage}`systemd.unit(5)`.
+ 
+ It's also possible to wait for `postgresql.service` instead, however that has a slightly different meaning:
+ 
+-- `postgresql.service` is `active` if the database is __at least__ in read-only mode.
+-- `postgresql.target` is `active` if the database is either in __read-write__ mode or a standby server.
++- `postgresql.service` is `active` if the database is **at least** in read-only mode.
++- `postgresql.target` is `active` if the database is either in **read-write** mode or a standby server.
+ 
+ This is implemented by making `postgresql.target` wait for `postgresql-setup.service` which waits for the database to be fully up and applies the changes necessary for `ensureUsers`.
+ 
+diff --git a/nixos/modules/services/misc/kafka.md b/nixos/modules/services/misc/kafka.md
+index 19f9cac52a67..b1e274e963f1 100644
+--- a/nixos/modules/services/misc/kafka.md
++++ b/nixos/modules/services/misc/kafka.md
+@@ -22,7 +22,7 @@ Migrating a cluster to the new `settings`-based changes requires adapting remove
+ 
+ This means that the upstream [Broker Configs documentation](https://kafka.apache.org/documentation/#brokerconfigs) should be followed closely.
+ 
+-Note that dotted options in the upstream docs do _not_ correspond to nested Nix attrsets, but instead as quoted top level `settings` attributes, as in `services.apache-kafka.settings."broker.id"`, *NOT* `services.apache-kafka.settings.broker.id`.
++Note that dotted options in the upstream docs do *not* correspond to nested Nix attrsets, but instead as quoted top level `settings` attributes, as in `services.apache-kafka.settings."broker.id"`, *NOT* `services.apache-kafka.settings.broker.id`.
+ 
+ Care should be taken, especially when migrating clusters from the old module, to ensure that the same intended configuration is reproduced faithfully via `settings`.
+ 
+diff --git a/nixos/modules/system/service/README.md b/nixos/modules/system/service/README.md
+index 943e1ea6b3df..4a78564e6755 100644
+--- a/nixos/modules/system/service/README.md
++++ b/nixos/modules/system/service/README.md
+@@ -33,7 +33,7 @@ See the [Modular Services chapter] in the manual [[source]](../../doc/manual/dev
+   Not great, but
+   - they have different meanings
+     1. These are system-provided modules, provided by the configuration manager
+-    2. `systemd/system` configures SystemD _system units_.
++    2. `systemd/system` configures SystemD *system units*.
+   - This reserves `modules/service` for actual service modules, at least until those are lifted out of NixOS, potentially
+ 
+ ## Configuration Data (`configData`) Design
 diff --git a/pkgs/README.md b/pkgs/README.md
-index 8358d70004c7..c04d46a1bbfa 100644
+index c04d46a1bbfa..6136a7b79370 100644
 --- a/pkgs/README.md
 +++ b/pkgs/README.md
-@@ -112,7 +112,7 @@ To add a package to Nixpkgs:
+@@ -103,7 +103,7 @@ To add a package to Nixpkgs:
+    For more detailed information, see [here](./by-name/README.md).
  
-    If the package is written in a language other than C, you should use [the corresponding language framework](https://nixos.org/manual/nixpkgs/stable/#chap-language-support).
+ 3. Create a `package.nix` file in the package directory, containing a Nix expression — a piece of code that describes how to build the package.
+-   In this case, it should be a _function_ that is called with the package dependencies as arguments, and returns a build of the package in the Nix store.
++   In this case, it should be a *function* that is called with the package dependencies as arguments, and returns a build of the package in the Nix store.
  
--   You can have a look at the existing Nix expressions under `pkgs/` to see how it’s done, some of which are also using the [category hierarchy](#category-hierarchy).
-+   You can have a look at the existing Nix expressions under `pkgs/` to see how it's done, some of which are also using the [category hierarchy](#category-hierarchy).
-    Here are some good ones:
+    ```ShellSession
+    $ emacs pkgs/by-name/so/some-package/package.nix
+@@ -213,7 +213,7 @@ More sophisticated prefixes are also possible:
+ When opening a PR with multiple commits, CI creates a single build job for all detected packages.
+ If `passthru.tests` attributes are available, these will be built as well.
  
-    - GNU Hello: [`pkgs/by-name/he/hello/package.nix`](./by-name/he/hello/package.nix).
-@@ -136,7 +136,7 @@ To add a package to Nixpkgs:
-      A reusable build function for Firefox, Thunderbird and Librewolf.
- 
-    - JDiskReport, a Java utility: [`pkgs/by-name/jd/jdiskreport/package.nix`](./by-name/jd/jdiskreport/package.nix).
--     Nixpkgs doesn’t have a decent `stdenv` for Java yet so this is pretty ad-hoc.
-+     Nixpkgs doesn't have a decent `stdenv` for Java yet so this is pretty ad-hoc.
- 
-    - XML::Simple, a Perl module: [`pkgs/top-level/perl-packages.nix`](top-level/perl-packages.nix) (search for the `XMLSimple` attribute).
-      Most Perl modules are so simple to build that they are defined directly in `perl-packages.nix`; no need to make a separate file for them.
-@@ -151,7 +151,7 @@ To add a package to Nixpkgs:
- 
-      - If this is your first time contributing (welcome!), [add yourself to the maintainers list](../maintainers/README.md#how-to-become-a-maintainer) in a separate commit.
- 
--   - All other [`meta`](https://nixos.org/manual/nixpkgs/stable/#chap-meta) attributes are optional, but it’s still a good idea to provide at least the `description`, `homepage` and [`license`](https://nixos.org/manual/nixpkgs/stable/#sec-meta-license).
-+   - All other [`meta`](https://nixos.org/manual/nixpkgs/stable/#chap-meta) attributes are optional, but it's still a good idea to provide at least the `description`, `homepage` and [`license`](https://nixos.org/manual/nixpkgs/stable/#sec-meta-license).
- 
-    - The exact syntax and semantics of the Nix expression language, including the built-in functions, can be found in the [Nix language reference](https://nixos.org/manual/nix/stable/language/).
- 
-@@ -233,36 +233,36 @@ The category hierarchy may still be used for packages that should be imported us
+-If the title of the _PR_ begins with `WIP:` or contains `[WIP]` anywhere, its packages are not built automatically.
++If the title of the *PR* begins with `WIP:` or contains `[WIP]` anywhere, its packages are not built automatically.
+ Other than that, PR titles have meaning only for humans.
+ It is recommended to keep the PR title in sync with the commit title, to make it easier to find.
+ For PRs with multiple commits, the PR title should be a general summary of these commits.
+@@ -232,37 +232,37 @@ The new `pkgs/by-name` directory ([docs](./by-name/README.md)) should be preferr
+ The category hierarchy may still be used for packages that should be imported using an alternate `callPackage`, such as `python3Packages.callPackage` or `libsForQt5.callPackage`.
  
  If that is the case for a new package, here are some rules for picking the right category.
- Many packages fall under several categories; what matters is the _primary_ purpose of a package.
--For example, the `libxml2` package builds both a library and some tools; but it’s a library foremost, so it goes under `pkgs/development/libraries`.
-+For example, the `libxml2` package builds both a library and some tools; but it's a library foremost, so it goes under `pkgs/development/libraries`.
+-Many packages fall under several categories; what matters is the _primary_ purpose of a package.
++Many packages fall under several categories; what matters is the *primary* purpose of a package.
+ For example, the `libxml2` package builds both a library and some tools; but it's a library foremost, so it goes under `pkgs/development/libraries`.
  
  <details>
  <summary>Categories</summary>
  
--**If it’s used to support _software development_:**
-+**If it's used to support _software development_:**
+-**If it's used to support _software development_:**
++**If it's used to support *software development*:**
  
--- **If it’s a _library_ used by other packages:**
-+- **If it's a _library_ used by other packages:**
+-- **If it's a _library_ used by other packages:**
++- **If it's a *library* used by other packages:**
  
    - `development/libraries` (e.g. `libxml2`)
  
--- **If it’s a _compiler_:**
-+- **If it's a _compiler_:**
+-- **If it's a _compiler_:**
++- **If it's a *compiler*:**
  
    - `development/compilers` (e.g. `gcc`)
  
--- **If it’s an _interpreter_:**
-+- **If it's an _interpreter_:**
+-- **If it's an _interpreter_:**
++- **If it's an *interpreter*:**
  
    - `development/interpreters` (e.g. `guile`)
  
--- **If it’s a (set of) development _tool(s)_:**
-+- **If it's a (set of) development _tool(s)_:**
+-- **If it's a (set of) development _tool(s)_:**
++- **If it's a (set of) development *tool(s)*:**
  
--  - **If it’s a _parser generator_ (including lexers):**
-+  - **If it's a _parser generator_ (including lexers):**
+-  - **If it's a _parser generator_ (including lexers):**
++  - **If it's a *parser generator* (including lexers):**
  
      - `development/tools/parsing` (e.g. `bison`, `flex`)
  
--  - **If it’s a _build manager_:**
-+  - **If it's a _build manager_:**
+-  - **If it's a _build manager_:**
++  - **If it's a *build manager*:**
  
      - `development/tools/build-managers` (e.g. `gnumake`)
  
--  - **If it’s a _language server_:**
-+  - **If it's a _language server_:**
+-  - **If it's a _language server_:**
++  - **If it's a *language server*:**
  
      - `development/tools/language-servers` (e.g. `ccls` or `nil`)
  
-@@ -274,31 +274,31 @@ For example, the `libxml2` package builds both a library and some tools; but it
+@@ -274,27 +274,27 @@ For example, the `libxml2` package builds both a library and some tools; but it'
  
    - `development/misc`
  
--**If it’s a (set of) _tool(s)_:**
-+**If it's a (set of) _tool(s)_:**
+-**If it's a (set of) _tool(s)_:**
++**If it's a (set of) *tool(s)*:**
  
  (A tool is a relatively small program, especially one intended to be used non-interactively.)
  
--- **If it’s for _networking_:**
-+- **If it's for _networking_:**
+-- **If it's for _networking_:**
++- **If it's for *networking*:**
  
    - `tools/networking` (e.g. `wget`)
  
--- **If it’s for _text processing_:**
-+- **If it's for _text processing_:**
+-- **If it's for _text processing_:**
++- **If it's for *text processing*:**
  
    - `tools/text` (e.g. `diffutils`)
  
--- **If it’s a _system utility_, i.e., something related or essential to the operation of a system:**
-+- **If it's a _system utility_, i.e., something related or essential to the operation of a system:**
+-- **If it's a _system utility_, i.e., something related or essential to the operation of a system:**
++- **If it's a *system utility*, i.e., something related or essential to the operation of a system:**
  
    - `tools/system` (e.g. `cron`)
  
--- **If it’s an _archiver_ (which may include a compression function):**
-+- **If it's an _archiver_ (which may include a compression function):**
+-- **If it's an _archiver_ (which may include a compression function):**
++- **If it's an *archiver* (which may include a compression function):**
  
    - `tools/archivers` (e.g. `zip`, `tar`)
  
--- **If it’s a _compression_ program:**
-+- **If it's a _compression_ program:**
+-- **If it's a _compression_ program:**
++- **If it's a *compression* program:**
  
    - `tools/compression` (e.g. `gzip`, `bzip2`)
  
--- **If it’s a _security_-related program:**
-+- **If it's a _security_-related program:**
- 
-   - `tools/security` (e.g. `nmap`, `gnupg`)
- 
-@@ -306,13 +306,13 @@ For example, the `libxml2` package builds both a library and some tools; but it
+@@ -306,11 +306,11 @@ For example, the `libxml2` package builds both a library and some tools; but it'
  
    - `tools/misc`
  
--**If it’s a _shell_:**
-+**If it's a _shell_:**
+-**If it's a _shell_:**
++**If it's a *shell*:**
  
  - `shells` (e.g. `bash`)
  
--**If it’s a _server_:**
-+**If it's a _server_:**
+-**If it's a _server_:**
++**If it's a *server*:**
  
--- **If it’s a web server:**
-+- **If it's a web server:**
+ - **If it's a web server:**
  
-   - `servers/http` (e.g. `apache-httpd`)
- 
-@@ -320,49 +320,49 @@ For example, the `libxml2` package builds both a library and some tools; but it
+@@ -320,49 +320,49 @@ For example, the `libxml2` package builds both a library and some tools; but it'
  
    - `servers/misc`
  
--**If it’s a _desktop environment_:**
-+**If it's a _desktop environment_:**
+-**If it's a _desktop environment_:**
++**If it's a *desktop environment*:**
  
  - `desktops` (e.g. `kde`, `gnome`, `enlightenment`)
  
--**If it’s a _window manager_:**
-+**If it's a _window manager_:**
+-**If it's a _window manager_:**
++**If it's a *window manager*:**
  
  - `applications/window-managers` (e.g. `awesome`, `stumpwm`)
  
--**If it’s an _application_:**
-+**If it's an _application_:**
+-**If it's an _application_:**
++**If it's an *application*:**
  
  A (typically large) program with a distinct user interface, primarily used interactively.
  
--- **If it’s a _version management system_:**
-+- **If it's a _version management system_:**
+-- **If it's a _version management system_:**
++- **If it's a *version management system*:**
  
    - `applications/version-management` (e.g. `subversion`)
  
--- **If it’s a _terminal emulator_:**
-+- **If it's a _terminal emulator_:**
+-- **If it's a _terminal emulator_:**
++- **If it's a *terminal emulator*:**
  
    - `applications/terminal-emulators` (e.g. `alacritty` or `rxvt`)
  
--- **If it’s a _file manager_:**
-+- **If it's a _file manager_:**
+-- **If it's a _file manager_:**
++- **If it's a *file manager*:**
  
    - `applications/file-managers` (e.g. `mc` or `ranger` or `pcmanfm`)
  
--- **If it’s for _video playback / editing_:**
-+- **If it's for _video playback / editing_:**
+-- **If it's for _video playback / editing_:**
++- **If it's for *video playback / editing*:**
  
    - `applications/video` (e.g. `vlc`)
  
--- **If it’s for _graphics viewing / editing_:**
-+- **If it's for _graphics viewing / editing_:**
+-- **If it's for _graphics viewing / editing_:**
++- **If it's for *graphics viewing / editing*:**
  
    - `applications/graphics` (e.g. `gimp`)
  
--- **If it’s for _networking_:**
-+- **If it's for _networking_:**
+-- **If it's for _networking_:**
++- **If it's for *networking*:**
  
--  - **If it’s a _mailreader_:**
-+  - **If it's a _mailreader_:**
+-  - **If it's a _mailreader_:**
++  - **If it's a *mailreader*:**
  
      - `applications/networking/mailreaders` (e.g. `thunderbird`)
  
--  - **If it’s a _newsreader_:**
-+  - **If it's a _newsreader_:**
+-  - **If it's a _newsreader_:**
++  - **If it's a *newsreader*:**
  
      - `applications/networking/newsreaders` (e.g. `pan`)
  
--  - **If it’s a _web browser_:**
-+  - **If it's a _web browser_:**
+-  - **If it's a _web browser_:**
++  - **If it's a *web browser*:**
  
      - `applications/networking/browsers` (e.g. `firefox`)
  
@@ -1692,105 +2204,262 @@ index 8358d70004c7..c04d46a1bbfa 100644
  
    - `applications/misc`
  
--**If it’s _data_ (i.e., does not have a straight-forward executable semantics):**
-+**If it's _data_ (i.e., does not have a straight-forward executable semantics):**
+-**If it's _data_ (i.e., does not have a straight-forward executable semantics):**
++**If it's *data* (i.e., does not have a straight-forward executable semantics):**
  
--- **If it’s a _font_:**
-+- **If it's a _font_:**
+-- **If it's a _font_:**
++- **If it's a *font*:**
  
    - `data/fonts`
  
--- **If it’s an _icon theme_:**
-+- **If it's an _icon theme_:**
+-- **If it's an _icon theme_:**
++- **If it's an *icon theme*:**
  
    - `data/icons`
  
--- **If it’s related to _SGML/XML processing_:**
-+- **If it's related to _SGML/XML processing_:**
+-- **If it's related to _SGML/XML processing_:**
++- **If it's related to *SGML/XML processing*:**
  
--  - **If it’s an _XML DTD_:**
-+  - **If it's an _XML DTD_:**
+-  - **If it's an _XML DTD_:**
++  - **If it's an *XML DTD*:**
  
      - `data/sgml+xml/schemas/xml-dtd` (e.g. `docbook`)
  
--  - **If it’s an _XSLT stylesheet_:**
-+  - **If it's an _XSLT stylesheet_:**
+-  - **If it's an _XSLT stylesheet_:**
++  - **If it's an *XSLT stylesheet*:**
  
      (Okay, these are executable...)
  
      - `data/sgml+xml/stylesheets/xslt` (e.g. `docbook-xsl`)
  
--- **If it’s a _theme_ for a _desktop environment_, a _window manager_ or a _display manager_:**
-+- **If it's a _theme_ for a _desktop environment_, a _window manager_ or a _display manager_:**
+-- **If it's a _theme_ for a _desktop environment_, a _window manager_ or a _display manager_:**
++- **If it's a *theme* for a *desktop environment*, a *window manager* or a *display manager*:**
  
    - `data/themes`
  
--**If it’s a _game_:**
-+**If it's a _game_:**
+-**If it's a _game_:**
++**If it's a *game*:**
  
  - `games`
  
-@@ -458,7 +458,7 @@ Follow these guidelines:
+@@ -412,8 +412,8 @@ A (typically large) program with a distinct user interface, primarily used inter
+ 
+ # Conventions
+ 
+-The key words _must_, _must not_, _required_, _shall_, _shall not_, _should_, _should not_, _recommended_, _may_, and _optional_ in this section are to be interpreted as described in [RFC 2119](https://tools.ietf.org/html/rfc2119).
+-Only _emphasized_ words are to be interpreted in this way.
++The key words *must*, *must not*, *required*, *shall*, *shall not*, *should*, *should not*, *recommended*, *may*, and *optional* in this section are to be interpreted as described in [RFC 2119](https://tools.ietf.org/html/rfc2119).
++Only *emphasized* words are to be interpreted in this way.
+ 
+ ## Package naming
+ 
+@@ -433,28 +433,28 @@ Follow these guidelines:
+ 
+ - For the `pname` attribute:
+ 
+-  - It _should_ be identical to the upstream package name.
++  - It *should* be identical to the upstream package name.
+ 
+-  - It _must not_ contain uppercase letters.
++  - It *must not* contain uppercase letters.
+ 
+     Example: Use `"mplayer"` instead of `"MPlayer"`
+ 
+ - For the package attribute name:
+ 
+-  - It _must_ be a valid identifier in Nix.
++  - It *must* be a valid identifier in Nix.
+ 
+-  - If the `pname` starts with a digit, the attribute name _should_ be prefixed with an underscore.
+-    Otherwise the attribute name _should not_ be prefixed with an underscore.
++  - If the `pname` starts with a digit, the attribute name *should* be prefixed with an underscore.
++    Otherwise the attribute name *should not* be prefixed with an underscore.
+ 
+     Example: The corresponding attribute name for `0ad` should be `_0ad`.
+ 
+-  - New attribute names _should_ be the same as the value in `pname`.
++  - New attribute names *should* be the same as the value in `pname`.
+ 
+-    Hyphenated names _should not_ be converted to [snake case](https://en.wikipedia.org/wiki/Snake_case) or [camel case](https://en.wikipedia.org/wiki/Camel_case).
++    Hyphenated names *should not* be converted to [snake case](https://en.wikipedia.org/wiki/Snake_case) or [camel case](https://en.wikipedia.org/wiki/Camel_case).
+     This was done historically, but is not necessary any more.
+     [The Nix language allows dashes in identifiers since 2012](https://github.com/NixOS/nix/commit/95c74eae269b2b9e4bc514581b5caa1d80b54acc).
+ 
+-  - If there are multiple versions of a package, this _should_ be reflected in the attribute names in `all-packages.nix`.
++  - If there are multiple versions of a package, this *should* be reflected in the attribute names in `all-packages.nix`.
  
      Example: `json-c_0_9` and `json-c_0_11`
  
--    If there is an obvious “default” version, make an extra attribute.
-+    If there is an obvious "default" version, make an extra attribute.
+@@ -469,13 +469,13 @@ Follow these guidelines:
  
-     Example: `json-c = json-c_0_9;`
+ These are the guidelines for the `version` attribute of a package:
  
-@@ -484,7 +484,7 @@ These are the guidelines for the `version` attribute of a package:
-   Example: Given a project that has no tags or released versions at all, or applies versionless tags like `latest` or `YYYY-MM-DD-Build`, a commit authored on March 15, 2022 would have `version = "0-unstable-2022-03-15"`.
+-- It _must_ start with a digit.
++- It *must* start with a digit.
+   This is required for backwards-compatibility with [how `nix-env` parses derivation names](https://nix.dev/manual/nix/latest/command-ref/nix-env#selectors).
  
- Because every version of a package in Nixpkgs creates a potential maintenance burden, old versions of a package should not be kept unless there is a good reason to do so.
--For instance, Nixpkgs contains several versions of GCC because other packages don’t build with the latest version of GCC.
-+For instance, Nixpkgs contains several versions of GCC because other packages don't build with the latest version of GCC.
- Other examples are having both the latest stable and latest pre-release version of a package, or to keep several major releases of an application that differ significantly in functionality.
+   Example: `"0.3.1rc2"` or `"0-unstable-1970-01-01"`
  
- If there is only one version of a package, its Nix expression should be named (e.g) `pkgs/by-name/xy/xyz/package.nix`.
-diff --git a/pkgs/by-name/te/textlint-rule-en-max-word-count/test.md b/pkgs/by-name/te/textlint-rule-en-max-word-count/test.md
-index 717096b6f333..3d60996ed3af 100644
---- a/pkgs/by-name/te/textlint-rule-en-max-word-count/test.md
-+++ b/pkgs/by-name/te/textlint-rule-en-max-word-count/test.md
-@@ -1 +1 @@
--Nix is a tool that takes a unique approach to package management and system configuration, learn how to make reproducible declarative and reliable systems, Nix builds packages in isolation from each other, this ensures that they are reproducible and don’t have undeclared dependencies, so if a package works on one machine, it will also work on another.
-+Nix is a tool that takes a unique approach to package management and system configuration, learn how to make reproducible declarative and reliable systems, Nix builds packages in isolation from each other, this ensures that they are reproducible and don't have undeclared dependencies, so if a package works on one machine, it will also work on another.
-diff --git a/pkgs/development/compilers/swift/README.md b/pkgs/development/compilers/swift/README.md
-index c21cf31acebb..d9f6dd99057b 100644
---- a/pkgs/development/compilers/swift/README.md
-+++ b/pkgs/development/compilers/swift/README.md
-@@ -13,6 +13,6 @@ We want to follow the latest version when possible.
+-- If a package is a commit from a repository without a version assigned, then the `version` attribute _should_ be the latest upstream version preceding that commit, followed by `-unstable-` and the date of the (fetched) commit.
+-  The date _must_ be in `"YYYY-MM-DD"` format.
++- If a package is a commit from a repository without a version assigned, then the `version` attribute *should* be the latest upstream version preceding that commit, followed by `-unstable-` and the date of the (fetched) commit.
++  The date *must* be in `"YYYY-MM-DD"` format.
  
- After the update script is run, your next task is updating the patches.
- Use `git am` to apply the patches to the tag to the new version and fix any conflicts that happen.
--If a package is used by the bootstrap compiler, and you need to update patches, use `patchesForVersion` if it’s not being used already to use different patches for each version.
-+If a package is used by the bootstrap compiler, and you need to update patches, use `patchesForVersion` if it's not being used already to use different patches for each version.
+   Example: Given a project had its latest releases `2.2` in November 2021 and `3.0` in January 2022, a commit authored on March 15, 2022 for an upcoming bugfix release `2.2.1` would have `version = "2.2-unstable-2022-03-15"`.
  
--Note: You’ll have to determine the versions of swift-docc-render and swift-tools-protocols manually.
-+Note: You'll have to determine the versions of swift-docc-render and swift-tools-protocols manually.
-diff --git a/pkgs/misc/documentation-highlighter/README.md b/pkgs/misc/documentation-highlighter/README.md
-index 15fe8ac9ea27..8e6b1ac37186 100644
---- a/pkgs/misc/documentation-highlighter/README.md
-+++ b/pkgs/misc/documentation-highlighter/README.md
-@@ -20,7 +20,7 @@ https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@latest/build/
+@@ -615,11 +615,11 @@ When using the `patches` parameter to `mkDerivation`, make sure the patch name c
+ > See [Versioning](#versioning) for details on package versioning.
  
- Highlight.js is a syntax highlighter written in JavaScript. It works in
- the browser as well as on the server. It works with pretty much any
--markup, doesn’t depend on any framework, and has automatic language
-+markup, doesn't depend on any framework, and has automatic language
- detection.
+ The following describes two ways to include the patch.
+-Regardless of how the patch is included, you _must_ ensure its purpose is clear and obvious.
++Regardless of how the patch is included, you *must* ensure its purpose is clear and obvious.
+ This enables other maintainers to more easily determine when old patches are no longer required.
+-Typically, you can improve clarity with carefully considered filenames, attribute names, and/or comments; these should explain the patch's _intention_.
+-Additionally, it may sometimes be helpful to clarify _how_ it resolves the issue.
+-For example: _"fix gcc14 build by adding missing include"_.
++Typically, you can improve clarity with carefully considered filenames, attribute names, and/or comments; these should explain the patch's *intention*.
++Additionally, it may sometimes be helpful to clarify *how* it resolves the issue.
++For example: *"fix gcc14 build by adding missing include"*.
  
- If you'd like to read the full README:<br>
-diff --git a/pkgs/tools/typesetting/tex/texlive/UPGRADING.md b/pkgs/tools/typesetting/tex/texlive/UPGRADING.md
-index 6dde4ba8ed23..9bd1bcea8960 100644
---- a/pkgs/tools/typesetting/tex/texlive/UPGRADING.md
-+++ b/pkgs/tools/typesetting/tex/texlive/UPGRADING.md
-@@ -72,7 +72,7 @@ Make sure to update this in `texlive.bin.context`, when updating TeX Live.
- The license of each package in texlive is automatically extracted from texlive's texlive.tlpdb into tlpdb.nix.
- The combined licenses of the schemes is stored separately in `default.nix` and must be kept in sync with the licenses of the actual contents of these schemes.
- Whether this is the case can be verified with the `pkgs.tests.texlive.licenses` test.
--In case of a mismatch, copy the “correct” license lists reported by the test into `default.nix`.
-+In case of a mismatch, copy the "correct" license lists reported by the test into `default.nix`.
+ ### Fetching patches
  
- ### Running the testsuite
+@@ -653,7 +653,7 @@ Patches referencing open pull requests will change when the PR is updated and co
  
+ ### Vendoring patches
+ 
+-In the following cases, a `.patch` file _should_ be added to Nixpkgs repository, instead of retrieved:
++In the following cases, a `.patch` file *should* be added to Nixpkgs repository, instead of retrieved:
+ 
+ - solves problems unique to packaging in Nixpkgs
+ - cannot be fetched easily
+@@ -762,7 +762,7 @@ The following types of tests exist:
+   They should be used to create simple integration tests for packages, but cannot test NixOS services, and some programs with graphical user interfaces may also be difficult to test with them.
+ - The **`checkPhase` of a package**, which should execute the unit tests that are included in the source code of a package.
+ 
+-Here in the nixpkgs manual we describe mostly _package tests_; for _module tests_ head over to the corresponding [section in the NixOS manual](https://nixos.org/manual/nixos/stable/#sec-nixos-tests).
++Here in the nixpkgs manual we describe mostly *package tests*; for *module tests* head over to the corresponding [section in the NixOS manual](https://nixos.org/manual/nixos/stable/#sec-nixos-tests).
+ 
+ ### Writing inline package tests
+ 
+diff --git a/pkgs/build-support/testers/test/README.md b/pkgs/build-support/testers/test/README.md
+index b420a9a65dc8..2ae1207984ad 100644
+--- a/pkgs/build-support/testers/test/README.md
++++ b/pkgs/build-support/testers/test/README.md
+@@ -1,4 +1,4 @@
+-# Tests _for the testers_
++# Tests *for the testers*
+ 
+     cd nixpkgs
+     nix-build -A tests.testers
+diff --git a/pkgs/by-name/README.md b/pkgs/by-name/README.md
+index 43505cae733a..34948a1ba708 100644
+--- a/pkgs/by-name/README.md
++++ b/pkgs/by-name/README.md
+@@ -84,7 +84,7 @@ That is a backwards-incompatible change because it changes the `.override` inter
+ Such packages may still be moved to `pkgs/by-name` however, in order to avoid the slightly superficial choice of directory / category in which the `default.nix` file was placed, but please keep the definition in `all-packages.nix` using `callPackage`.
+ See also [changing implicit attribute defaults](#changing-implicit-attribute-defaults).
+ 
+-Definitions like the following however, _can_ be transitioned:
++Definitions like the following however, *can* be transitioned:
+ 
+ ```nix
+ # all-packages.nix
+diff --git a/pkgs/by-name/ni/nixos-render-docs/README.md b/pkgs/by-name/ni/nixos-render-docs/README.md
+index 31a4adfcbd7f..b83f1648a648 100644
+--- a/pkgs/by-name/ni/nixos-render-docs/README.md
++++ b/pkgs/by-name/ni/nixos-render-docs/README.md
+@@ -65,8 +65,8 @@ Here's an overview of this mapping:
+ }
+ ```
+ 
+-- The keys of this mapping _must_ be an exhaustive list of all identifiers in the source files.
+-- The first element of the value of this mapping _must_ be the current output location (path and anchor) of the content signified by the identifier in the mapping key.
++- The keys of this mapping *must* be an exhaustive list of all identifiers in the source files.
++- The first element of the value of this mapping *must* be the current output location (path and anchor) of the content signified by the identifier in the mapping key.
+   - While the order of the remaining elements is unconstrained, please only prepend to this list when the content under the identifier moves in order to keep the diffs readable.
+ 
+ In case this identifier is renamed, the mapping would change into:
+diff --git a/pkgs/development/compilers/llvm/README.md b/pkgs/development/compilers/llvm/README.md
+index eb19ed49bb70..026f118edee8 100644
+--- a/pkgs/development/compilers/llvm/README.md
++++ b/pkgs/development/compilers/llvm/README.md
+@@ -79,13 +79,13 @@ To add an LLVM patch in the Nixpkgs tree,
+ 
+ 1. Put the patch in the corresponding directory (`<VERSION>/<PACKAGE>`).
+ 
+-   _Example_: If you want your patch to apply to clang version 12 (and, optionally, later versions), put it in `./12/clang`.
++   *Example*: If you want your patch to apply to clang version 12 (and, optionally, later versions), put it in `./12/clang`.
+ 2. Add the patch to the `patches` argument of the corresponding package in `./common`, guarded by a `lib.optionals` with the desired version constraints, passed through the `getVersionFile` function.
+ 
+-   _Example_: If you want the patch `./12/llvm/fix-llvm-issue-49955.patch` to apply to LLVM 12, add `lib.optional (lib.versions.major release_version == "12") (getVersionFile "llvm/fix-llvm-issue-49955.patch")` to `./common/llvm/default.nix`.
++   *Example*: If you want the patch `./12/llvm/fix-llvm-issue-49955.patch` to apply to LLVM 12, add `lib.optional (lib.versions.major release_version == "12") (getVersionFile "llvm/fix-llvm-issue-49955.patch")` to `./common/llvm/default.nix`.
+ 3. If you wish for this single patch to apply to multiple versions of the package, extend the conditions in the `lib.optional` guard and add the corresponding constraints to `./common/patches.nix`; note that `after` is inclusive and `before` is exclusive.
+ 
+-   _Example_:
++   *Example*:
+    If you want the patch `./12/clang/purity.patch` to apply to versions 12, 13 and 14, you have to
+    - Modify the guard in `./common/clang/default.nix` as follows: `lib.optional (lib.versionAtLeast release_version "12" && lib.versionOlder release_version "15")`
+    - Add `{ "clang/purity.patch" = [ { after = 12; before = 15; path = ../12; } ]; }` to `common/patches.nix`.
+diff --git a/pkgs/development/cuda-modules/README.md b/pkgs/development/cuda-modules/README.md
+index 1ab3aa1eea46..38e872e8253d 100644
+--- a/pkgs/development/cuda-modules/README.md
++++ b/pkgs/development/cuda-modules/README.md
+@@ -76,4 +76,4 @@ However, `cuda_compat` itself depends on `libnvrm_mem` and `libnvrm_gpu` which a
+ This doesn't please the Nix sandbox when building, which can't find those (a second minor issue is that `addOpenGLRunpathHook` prepends the `/run/opengl-driver` path, so that would still take precedence).
+ 
+ The current solution is to do something similar to `addOpenGLRunpathHook`: the `addCudaCompatRunpathHook` prepends the path to `cuda_compat`'s `libcuda.so` to the `DT_RUNPATH` of whichever package includes the hook as a dependency, and we include the hook by default for packages in `cudaPackages` (by adding it as an input in `genericManifestBuilder`).
+-We also make sure it's included after `addOpenGLRunpathHook`, so that it appears _before_ in the `DT_RUNPATH` and takes precedence.
++We also make sure it's included after `addOpenGLRunpathHook`, so that it appears *before* in the `DT_RUNPATH` and takes precedence.
+diff --git a/pkgs/development/haskell-modules/HACKING.md b/pkgs/development/haskell-modules/HACKING.md
+index 2b84b2338c07..4ed2b76a9143 100644
+--- a/pkgs/development/haskell-modules/HACKING.md
++++ b/pkgs/development/haskell-modules/HACKING.md
+@@ -21,8 +21,8 @@ It is described at the end of this document.
+ 
+ In this section we create the PR for merging `haskell-updates` into `staging`.
+ 
+-1.  Make sure the `haskell-updates` branch is up-to-date with a _merge base_ of `staging` and `master`.
+-    `haskell-updates` is not based _on_ `staging`, so that it can share binary cache with `master`.
++1.  Make sure the `haskell-updates` branch is up-to-date with a *merge base* of `staging` and `master`.
++    `haskell-updates` is not based *on* `staging`, so that it can share binary cache with `master`.
+ 
+ 1.  Update the Stackage Nightly resolver used by Nixpkgs and create a commit:
+ 
+diff --git a/pkgs/development/libraries/qt-5/README.md b/pkgs/development/libraries/qt-5/README.md
+index 78d5f20b101d..b7b3511ea8c4 100644
+--- a/pkgs/development/libraries/qt-5/README.md
++++ b/pkgs/development/libraries/qt-5/README.md
+@@ -18,7 +18,7 @@ Let `$major` be the new major version number, e.g. `5.10`.
+ 3. Run `./maintainers/scripts/fetch-kde-qt.sh pkgs/development/libraries/qt-5/$major` from the top of the Nixpkgs tree.
+ 4. Add a top-level attribute in `pkgs/top-level/all-packages.nix` for the new major version.
+ 5. Change the `qt5` top-level attribute to point to the new major version.
+-6. If the previous major version is _not_ a long-term support release, remove it from Nixpkgs.
++6. If the previous major version is *not* a long-term support release, remove it from Nixpkgs.
+ 
+ See below if it is necessary to update any patches.
+ 
+diff --git a/pkgs/development/misc/resholve/README.md b/pkgs/development/misc/resholve/README.md
+index 4e227a6c09fe..43cfea3ef297 100644
+--- a/pkgs/development/misc/resholve/README.md
++++ b/pkgs/development/misc/resholve/README.md
+@@ -29,9 +29,9 @@ Each "solution" (k=v pair) in this attrset describes one resholve invocation.
+ > - Packages with multiple scripts can still use one solution if the scripts don't require conflicting directives.
+ > - Packages with scripts that require conflicting directives can use multiple solutions to resolve the scripts separately, but produce a single package.
+ 
+-`resholve.writeScript` and `resholve.writeScriptBin` support a _single_ `solution` attrset.
++`resholve.writeScript` and `resholve.writeScriptBin` support a *single* `solution` attrset.
+ This is basically the same as any single solution in `resholve.mkDerivation`, except that it doesn't need a `scripts` attr (it is automatically added).
+-`resholve.phraseSolution` also only accepts a single solution, but it _does_ still require the `scripts` attr.
++`resholve.phraseSolution` also only accepts a single solution, but it *does* still require the `scripts` attr.
+ 
+ ## Basic `resholve.mkDerivation` Example
+ 
+@@ -264,7 +264,7 @@ Here are CLI examples from the manpage, and the Nix equivalents:
+ Initially, resolution of commands in the arguments to command-executing commands was limited to one level for a hard-coded list of builtins and external commands.
+ resholve can now resolve these recursively.
+ 
+-This feature combines information (_lore_) that the resholve Nix API obtains via binlore ([nixpkgs](../../tools/analysis/binlore), [repo](https://github.com/abathur/resholve)), with some rules (internal to resholve) for locating sub-executions in some of the more common commands.
++This feature combines information (*lore*) that the resholve Nix API obtains via binlore ([nixpkgs](../../tools/analysis/binlore), [repo](https://github.com/abathur/resholve)), with some rules (internal to resholve) for locating sub-executions in some of the more common commands.
+ 
+ - "execer" lore identifies whether an executable can, cannot, or might execute its arguments.
+   Every "can" or "might" verdict requires:
