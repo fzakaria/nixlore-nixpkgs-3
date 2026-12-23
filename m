@@ -1,70 +1,15 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nng: switch from mbedtls to openssl
-Date: Wed, 23 Dec 2026 20:22:24 +0000
-Message-ID: <606618.patch.9dcb3efb3882@nixpkgs.nixlore.dev>
-In-Reply-To: <606618@nixpkgs.nixlore.dev>
-References: <606618@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages.hpuefi-mod: `kernel/drivers/hpuefi/hpuefi.ko.cer: No such file or directory`
+Date: Wed, 23 Dec 2026 20:28:57 +0000
+Message-ID: <580559.closed.1798057737@nixpkgs.nixlore.dev>
+In-Reply-To: <580559@nixpkgs.nixlore.dev>
+References: <580559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606618/commits/9dcb3efb38827f80ae39cb32a6d3815f9e7d0ec8
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580559
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kicad/base.nix  |  3 ---
- pkgs/by-name/nn/nng/package.nix | 13 +++++--------
- 2 files changed, 5 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/by-name/ki/kicad/base.nix b/pkgs/by-name/ki/kicad/base.nix
-index d5d971dd3154..923de3c7c84a 100644
---- a/pkgs/by-name/ki/kicad/base.nix
-+++ b/pkgs/by-name/ki/kicad/base.nix
-@@ -142,9 +142,6 @@ stdenv.mkDerivation (finalAttrs: {
-     unixodbc
-     opencascade-occt
-     protobuf_29
--
--    # This would otherwise cause a linking requirement for mbedtls.
--    (nng.override { mbedtlsSupport = false; })
-   ]
-   ++ optionals (!stable && !testing) [
-     glslang
-diff --git a/pkgs/by-name/nn/nng/package.nix b/pkgs/by-name/nn/nng/package.nix
-index e0ed0dc62364..5dfdbb44b01a 100644
---- a/pkgs/by-name/nn/nng/package.nix
-+++ b/pkgs/by-name/nn/nng/package.nix
-@@ -4,8 +4,7 @@
-   fetchFromGitHub,
-   cmake,
-   ninja,
--  mbedtlsSupport ? true,
--  mbedtls,
-+  openssl,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -22,18 +21,16 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cmake
-     ninja
--  ]
--  ++ lib.optionals mbedtlsSupport [ mbedtls ];
-+    openssl
-+  ];
- 
--  buildInputs = lib.optionals mbedtlsSupport [ mbedtls ];
-+  buildInputs = [ openssl ];
- 
-   cmakeFlags = [
-     "-G Ninja"
-     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
--  ]
--  ++ lib.optionals mbedtlsSupport [
--    "-DMBEDTLS_ROOT_DIR=${mbedtls}"
-     "-DNNG_ENABLE_TLS=ON"
-+    "-DNNG_TLS_ENGINE=openssl"
-   ];
- 
-   meta = {
+Closed.
