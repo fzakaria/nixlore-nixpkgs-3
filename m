@@ -1,26 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/18]_docs:_normalise_=E2=80=94_remove_repeated_spa?= =?utf-8?q?ces?=
-Date: Wed, 23 Dec 2026 14:30:18 +0000
-Message-ID: <606437.r6481098195@nixpkgs.nixlore.dev>
-In-Reply-To: <606437@nixpkgs.nixlore.dev>
-References: <606437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidromePlugins.oidc-plugin: init at 0.0.2
+Date: Wed, 23 Dec 2026 14:30:28 +0000
+Message-ID: <604810.c7996353298@nixpkgs.nixlore.dev>
+In-Reply-To: <604810@nixpkgs.nixlore.dev>
+References: <604810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606437#pullrequestreview-6481098195
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604810#issuecomment-7996353298
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 604810 --additional-package pkgsCross.wasi32.navidromePlugins`
+Commit: `435e2b14446be3b8fc550bc1f5e4a4cf3e71cb84`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ✅ 7 packages built:
+
+- pkgsCross.wasi32.navidromePlugins.listenbrainz-daily-playlist
+- pkgsCross.wasi32.navidromePlugins.apple-music
+- pkgsCross.wasi32.navidromePlugins.audiomuseai
+- pkgsCross.wasi32.navidromePlugins.discord-rich-presence
+- pkgsCross.wasi32.navidromePlugins.oidc-plugin
+- pkgsCross.wasi32.navidromePlugins.lyrics-plugin
+- pkgsCross.wasi32.navidromePlugins.listenbrainz-sync
