@@ -1,17 +1,15 @@
-From: "wuyeyou" <wuyeyou@users.noreply.github.com>
+From: "Gordon01" <Gordon01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 1.15.1 -> 1.16.2
-Date: Thu, 24 Dec 2026 16:21:42 +0000
-Message-ID: <606325.c8039305292@nixpkgs.nixlore.dev>
-In-Reply-To: <606325@nixpkgs.nixlore.dev>
-References: <606325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doublecmd: 1.2.11 -> 1.2.12
+Date: Thu, 24 Dec 2026 16:23:51 +0000
+Message-ID: <581796.c8039362438@nixpkgs.nixlore.dev>
+In-Reply-To: <581796@nixpkgs.nixlore.dev>
+References: <581796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606325#issuecomment-8039305292
-X-GitHub-Login: wuyeyou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581796#issuecomment-8039362438
+X-GitHub-Login: Gordon01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> lgtm, basic functionality tested on x86_64-linux
-
-On a side note, I like your profile picture—it’s a cute furry. You’ve got great taste.
+@NixOS/nixpkgs-merge-bot merge
