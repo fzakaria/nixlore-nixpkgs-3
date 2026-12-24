@@ -1,25 +1,44 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redland: migrate alias to aliases.nix and update callers
-Date: Thu, 24 Dec 2026 16:44:28 +0000
-Message-ID: <606384.rc5048375151@nixpkgs.nixlore.dev>
-In-Reply-To: <606384@nixpkgs.nixlore.dev>
-References: <606384@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] qui: drop writableTmpDirAsHomeHook
+Date: Thu, 24 Dec 2026 09:40:54 +0000
+Message-ID: <606832.patch.898d39dbe6d6@nixpkgs.nixlore.dev>
+In-Reply-To: <606832@nixpkgs.nixlore.dev>
+References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606384#discussion_r5048375151
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/898d39dbe6d6a0e926bb3523a2a8311e201c0d34
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224164428.2uuKufXXprG_iGPyt08Nd0brrg-AXqnSC2uN_z-O4SA@z>
+Message-ID: <20261224094054.D823ZQVYhX0u0r8uGBGUdeX1gDqWJjiqi7aXFJMnG8M@z>
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -2511,6 +2511,7 @@ mapAliases {
->    recapp = throw "'recapp' is unmaintained and has been removed"; # Added 2026-05-25
->    recurseIntoAttrs = warnAlias "'recurseIntoAttrs' has been removed from pkgs, use `lib.recurseIntoAttrs` instead" lib.recurseIntoAttrs; # Added 2025-10-30
->    redict = throw "'redict' has been removed due to lack of nixpkgs maintenance and a slow upstream development pace. Consider using 'valkey'."; # Added 2025-10-16
-> +  redland = librdf_redland; # Added 2018-04-25
+Assisted-by: OpenCode (Claude Opus 5.5)
+(cherry picked from commit 88b0cd4084e37b81a59e6f9ba3b2e5536d20f148)
+---
+ pkgs/by-name/qu/qui/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-I don't think having this as an alias instead improves the situation about the naming here at all.
-
-It seems to me like the 3 related packages should instead be renamed - either consistently to their `libxxx` names or consistently to how upstream calls them: redland, ..., ....
+diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
+index a7c5ca11cde9..2ccafab6211f 100644
+--- a/pkgs/by-name/qu/qui/package.nix
++++ b/pkgs/by-name/qu/qui/package.nix
+@@ -10,7 +10,6 @@
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   versionCheckHook,
+-  writableTmpDirAsHomeHook,
+ }:
+ buildGo127Module (finalAttrs: {
+   pname = "qui";
+@@ -73,10 +72,6 @@ buildGo127Module (finalAttrs: {
+     "-X main.PolarOrgID="
+   ];
+ 
+-  nativeCheckInputs = [
+-    writableTmpDirAsHomeHook
+-  ];
+-
+   checkFlags =
+     let
+       # The capture tests find go-qbittorrent's fixtures with `go list -m`,
