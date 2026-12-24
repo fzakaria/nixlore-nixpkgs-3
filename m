@@ -1,45 +1,43 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] curlMinimal: 8.23.0 -> 8.24.0
-Date: Thu, 24 Dec 2026 09:42:19 +0000
-Message-ID: <606832.patch.a953813b7e82@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] valkey: 9.2.0 -> 9.2.2
+Date: Thu, 24 Dec 2026 09:42:20 +0000
+Message-ID: <606832.patch.112f17cb33a4@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/a953813b7e822e8a05f6465a24370c13418b35a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/112f17cb33a425bf71afcaa0468a88ee5b166c66
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094219.sIx-gUkjQ8AVyN9m2YyKUTsiSc-6hX8WbJdcy3nxSLE@z>
+Message-ID: <20261224094220.mlRsrcA8hdK3mDvLkYZPggZ-4lmsSQKUboGhkedm1i8@z>
 
-https://curl.se/ch/8.24.0.html
+changelog: https://github.com/valkey-io/valkey/releases/tag/9.2.2
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit 3e62b16d26712f510c577461d82b8c66560b47b9)
+diff: https://github.com/valkey-io/valkey/compare/9.2.0...9.2.2
+(cherry picked from commit 9256d82c7c78f215de8f4f20bbef5fdc1fbab3d6)
 ---
- pkgs/by-name/cu/curlMinimal/package.nix | 4 ++--
+ pkgs/by-name/va/valkey/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index f0218f5b2f3f..c1df737cb35b 100644
---- a/pkgs/by-name/cu/curlMinimal/package.nix
-+++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -88,7 +88,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "curl";
--  version = "8.23.0";
-+  version = "8.24.0";
+diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
+index af76100539cf..359b57b80d6a 100644
+--- a/pkgs/by-name/va/valkey/package.nix
++++ b/pkgs/by-name/va/valkey/package.nix
+@@ -24,13 +24,13 @@
  
-   src = fetchurl {
-     urls = [
-@@ -97,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
-         builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
-       }/curl-${finalAttrs.version}.tar.xz"
-     ];
--    hash = "sha256-ja3X0lNqMU+YKtBaZRtxP0Jr99Aswsds/7l5byIY5sU=";
-+    hash = "sha256-/CGGgXo5ZsyZVn2l1yhLzV7QU41lSmNPZm6+7uvksXQ=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "valkey";
+-  version = "9.2.0";
++  version = "9.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "valkey-io";
+     repo = "valkey";
+     rev = finalAttrs.version;
+-    hash = "sha256-w64NFcv8n2+gdAOZpc6uWzbd2uoGcevD4ooXS3gh9oY=";
++    hash = "sha256-hGtcm02Ir8xRULg/vBD0p4uqZT3qyOAfSiY8O57uF0I=";
    };
  
-   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
+   patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
