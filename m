@@ -1,31 +1,51 @@
-From: "marcodm" <marcodemayda@gmail.com>
+From: "alorans" <alorans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] better match meta.description guidelines
-Date: Thu, 24 Dec 2026 23:51:50 +0000
-Message-ID: <607086.patch.62d8e65e1cf4@nixpkgs.nixlore.dev>
-In-Reply-To: <607086@nixpkgs.nixlore.dev>
-References: <607086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bisq1: 1.10.10 -> 1.10.13
+Date: Thu, 24 Dec 2026 23:52:03 +0000
+Message-ID: <607087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607086/commits/62d8e65e1cf47a8f86d7a723c29ec4efd2ccdb23
-X-GitHub-Login: marcodemayda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607087
+X-GitHub-Login: alorans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/sumatrapdf/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bumped the version of Bisq2. This required some non-trivial changes to how Tor is built because it is now sandboxed, but it should work the same.
 
-diff --git a/pkgs/by-name/su/sumatrapdf/package.nix b/pkgs/by-name/su/sumatrapdf/package.nix
-index 0c30a7ce5980..41be423c1eee 100644
---- a/pkgs/by-name/su/sumatrapdf/package.nix
-+++ b/pkgs/by-name/su/sumatrapdf/package.nix
-@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   meta = {
--    description = "SumatraPDF is a multi-format (PDF, EPUB, MOBI, CBZ, CBR, FB2, CHM, XPS, DjVu) reader";
-+    description = "Fast, small and customizable multi-format (PDF, EPUB, DjVu, etc...) reader";
-     homepage = "https://www.sumatrapdfreader.org/";
-     license = with lib.licenses; [
-       gpl3Only
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607087
+base-commit: 8e55e449236f4c85006938cd643fb740e61fce4f
