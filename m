@@ -1,23 +1,18 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xorg-server: 21.1.25 -> 26.1.0
-Date: Thu, 24 Dec 2026 18:14:17 +0000
-Message-ID: <606988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-tado: 0.18.16 -> 0.18.18
+Date: Thu, 24 Dec 2026 20:02:04 +0000
+Message-ID: <607013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606988
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607013
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224181417.zabT9hwz2rvgJuOaDRO5yJiHR3nMafddqzC0H7DVhDk@z>
 
-This version comes with a major ABI bump and drops Secure RPC.
+Updated python-tado from 0.18.16 -> 0.18.18. Upstream [recommends this release](https://github.com/wmalgadey/PyTado#versions) because 0.19.x is frozen and incompatible with Home Assistant.
 
-The new video ABI is *not* compatible with NVIDIA 580.x drivers (620.x is ok). NVIDIA does not support anything below, so 535.x and lower will lose Xorg support.
-
-XQuartz 26.1 unexpectedly relies on xorgproto patches that merged *after* 26.1 was released, so we backport these patches separately.
-
-Breaks TigerVNC, we'll need: https://github.com/TigerVNC/tigervnc/pull/2155
+https://github.com/wmalgadey/PyTado/releases/tag/0.18.18
 
 ## Things done
 
@@ -26,15 +21,15 @@ Breaks TigerVNC, we'll need: https://github.com/TigerVNC/tigervnc/pull/2155
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
+  - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
@@ -54,5 +49,5 @@ Breaks TigerVNC, we'll need: https://github.com/TigerVNC/tigervnc/pull/2155
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606988
-base-commit: f2560a618324837d8cf64b445ecf1fdb58f5866b
+GitHub: https://github.com/NixOS/nixpkgs/pull/607013
+base-commit: cc496a2b7e0589790658d540601fc5c6c0341958
