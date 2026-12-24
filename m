@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtr: fix build on darwin
-Date: Thu, 24 Dec 2026 17:44:50 +0000
-Message-ID: <606908.closed.1798134290@nixpkgs.nixlore.dev>
-In-Reply-To: <606908@nixpkgs.nixlore.dev>
-References: <606908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2026-11-22 -> 0-unstable-2026-12-15
+Date: Thu, 24 Dec 2026 17:45:31 +0000
+Message-ID: <600623.merged.1798134331@nixpkgs.nixlore.dev>
+In-Reply-To: <600623@nixpkgs.nixlore.dev>
+References: <600623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606908
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600623
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 526ce6376de99b0eb32a714b554bcd76e4fa0cc0.
