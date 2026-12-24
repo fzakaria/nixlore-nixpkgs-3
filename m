@@ -1,55 +1,42 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] widelands-unwrapped: drop unused lua input
-Date: Thu, 24 Dec 2026 09:06:12 +0000
-Message-ID: <606823.patch.ade95c5d7e24@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] broot: 1.63.0 -> 1.64.0
+Date: Thu, 24 Dec 2026 09:06:13 +0000
+Message-ID: <606823.patch.cf47f778ea8a@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/ade95c5d7e247da89d1425ba03b3350d5432391e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/cf47f778ea8a09020bea908c7ff16393f0dbe06f
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Widelands builds its bundled Eris, a Lua 5.3 fork, from
-src/third_party/eris and never looks for a system Lua, so the
-lua5_2_compat input is never used.
-
-Part of https://github.com/NixOS/nixpkgs/issues/570322.
-
-Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/wi/widelands-unwrapped/package.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/by-name/br/broot/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/wi/widelands-unwrapped/package.nix b/pkgs/by-name/wi/widelands-unwrapped/package.nix
-index 8dc0e09f3ddf..bdecf3873e87 100644
---- a/pkgs/by-name/wi/widelands-unwrapped/package.nix
-+++ b/pkgs/by-name/wi/widelands-unwrapped/package.nix
-@@ -17,7 +17,6 @@
-   icu,
-   installShellFiles,
-   libpng,
--  lua5_2_compat,
-   python3,
-   zlib,
-   minizip,
-@@ -27,9 +26,6 @@
-   libxext,
-   libx11,
- }:
--let
--  lua = lua5_2_compat;
--in
+diff --git a/pkgs/by-name/br/broot/package.nix b/pkgs/by-name/br/broot/package.nix
+index 6ec6a212f203..b7db82353ffe 100644
+--- a/pkgs/by-name/br/broot/package.nix
++++ b/pkgs/by-name/br/broot/package.nix
+@@ -14,16 +14,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "widelands-unwrapped";
-@@ -74,7 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
-     glew
-     icu
-     libpng
--    lua
-     zlib
-     minizip
-     asio
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "broot";
+-  version = "1.63.0";
++  version = "1.64.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Canop";
+     repo = "broot";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2fwZV2dxcsSon8jBEKSTXbYlsio4Zz1/JahfYwK2CDE=";
++    hash = "sha256-sFSI9WfLUDIBQoqif68sGWZocpBiOnZy4D8qNmtkWGg=";
+   };
+ 
+-  cargoHash = "sha256-s9RsLVDBgnzlkUSKhCjXoqWBNuwzunh/hpHVtE1koG0=";
++  cargoHash = "sha256-Xfp70dxLtj+5d2pUh2UE6648Pqp3KxToZyVGwYXn3ms=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
