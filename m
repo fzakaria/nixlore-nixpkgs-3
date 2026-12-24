@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmatrix: 0.4.0 -> 0.5.0
-Date: Thu, 24 Dec 2026 06:47:50 +0000
-Message-ID: <606754.merged.1798094870@nixpkgs.nixlore.dev>
-In-Reply-To: <606754@nixpkgs.nixlore.dev>
-References: <606754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blood: init at 0.0.19
+Date: Thu, 24 Dec 2026 06:47:55 +0000
+Message-ID: <606197.c8023982887@nixpkgs.nixlore.dev>
+In-Reply-To: <606197@nixpkgs.nixlore.dev>
+References: <606197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606754
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606197#issuecomment-8023982887
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7c2c2615d501af435ff180b2ca3b5c3a396097a.
+Just because the repo and commits are new, doesn't mean this is "immature" - often with projects like these, work happens privately, then git history gets removed. I'm not sure what qualifies as "immature" according to the nixpkgs standards (that term is very vague). Already since blood's release 2 days ago there is pretty significant usage/ecosystem: https://github.com/rbobillot/awesome-blood
+
+I think it is worth a maintainer conversation around qualifying what "immature" actually means.
