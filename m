@@ -1,39 +1,34 @@
-From: "swsammy" <swsammy@users.noreply.github.com>
+From: "swsammy" <g.0gn15@passmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixVersions.git: version-gate libgit2_2 override
-Date: Thu, 24 Dec 2026 05:55:49 +0000
-Message-ID: <606791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixVersions.git: version-gate libgit2_2 override
+Date: Thu, 24 Dec 2026 05:55:50 +0000
+Message-ID: <606791.patch.3e867fc5a8de@nixpkgs.nixlore.dev>
+In-Reply-To: <606791@nixpkgs.nixlore.dev>
+References: <606791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606791/commits/3e867fc5a8deeed2c2c59ffb795b50a7b3bfac2f
 X-GitHub-Login: swsammy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #606560
-
-## Problem
-
-#605333 unconditionally overrode `libgit2 = pkgs.libgit2_2` on `nixVersions.nixComponents_git`. Packages like `devenv` that reuse `nixVersions.nixComponents_git` with an older source and version (`version = "2.35"`) inherited `libgit2` 2.0.0, causing `nix-fetchers` 2.35 to fail compiling `git-utils.cc` (`git_indexer_new` mismatch and removed `GIT_STATUS_*` / `git_status_foreach_ext` symbols). With the gate, `version = "2.35"` resolves to `pkgs.libgit2` (1.9.7), while `nixVersions.git` (`2.37pre20261220_2984107c`) keeps `pkgs.libgit2_2` (2.0.0).
-
-## Change
-
-Gate `nixComponents_git`'s `libgit2` override in `pkgs/tools/package-management/nix/default.nix` on `lib.versionAtLeast finalScope.version "2.37pre20261220"`, falling back to `pkgs.libgit2` for older versions (matching the existing `2.37pre20261220` gates in `pkgs/tools/package-management/nix/modular/src/`).
-
-## Scope
-
-- Affects only `nixVersions.nixComponents_git` overridden to `< 2.37pre20261220` (`devenv`).
-- No derivation changes for `nixVersions.{nix_2_34,nix_2_35,nix_2_36,git}`, `libgit2`, `libgit2_2`, `libgit2_2.tests.*`, or `pkgsCross.aarch64-multiplatform.nixVersions.git`.
-- Does not touch `devenv` or the unrelated `nixd` LLVM 23 build failure on `master`.
-
-## Verification
-
-Tested on `3e867fc5a8deeed2c2c59ffb795b50a7b3bfac2f`:
-
-- `nixfmt --check pkgs/tools/package-management/nix/default.nix` passed.
-- Confirmed identical `.drv` hashes for `nixVersions.{nix_2_34,nix_2_35,nix_2_36,git}`, `libgit2`, `libgit2_2`, `libgit2_2.tests.*`, and `pkgsCross.aarch64-multiplatform.nixVersions.git` on `x86_64-linux`, plus `nixVersions.git` invariance and `devenv`'s `nix-fetchers-2.35` -> `libgit2-1.9.7` resolution on `aarch64-linux` and `aarch64-darwin`.
-- On `x86_64-linux`, `devenv`'s `nix-fetchers-2.35` builds cleanly, `devenv.override { nixd = emptyDirectory; }` passed 281/281 `cargo-nextest` tests (1 skipped per `checkFlags`), and `devenv version` printed `devenv 2.4.0 (x86_64-linux)`.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606791
-base-commit: 0246c872ce390aecd29c5fde450eddec30de4368
+ pkgs/tools/package-management/nix/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index fa1b69d3ce43..318ae2469e88 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -248,8 +248,9 @@ lib.makeExtensible (
+           src = removeFunctionalTests commonDisabledTests src;
+         }).overrideScope
+           (
+-            _: _: {
+-              libgit2 = pkgs.libgit2_2;
++            finalScope: _: {
++              libgit2 =
++                if lib.versionAtLeast finalScope.version "2.37pre20261220" then pkgs.libgit2_2 else pkgs.libgit2;
+             }
+           );
+ 
