@@ -1,45 +1,56 @@
-From: "Otavio Salvador" <otavio@ossystems.tech>
+From: "pinarruiz" <pinarruiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rio: 0.6.0 -> 0.6.1
-Date: Wed, 30 Dec 2026 09:14:12 +0000
-Message-ID: <609349.patch.37bf85b8a89f@nixpkgs.nixlore.dev>
-In-Reply-To: <609349@nixpkgs.nixlore.dev>
-References: <609349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dbterm: init at 0.15.0
+Date: Thu, 24 Dec 2026 18:08:08 +0000
+Message-ID: <606985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609349/commits/37bf85b8a89fb49cfe45a151b3692816457d40ea
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606985
+X-GitHub-Login: pinarruiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224180808.iw-pM7RhJG-ttrxzYI22qEYduLFw2jGM8uHz5UC427Q@z>
 
-Changelog: https://github.com/raphamorim/rio/blob/v0.6.1/CHANGELOG.md
+Adds [dbterm](https://github.com/shreyam1008/dbterm) 0.15.0. From the README:
 
-Assisted-by: Claude Code (claude-opus-5-5)
+> A keyboard-first terminal database explorer and SQL client for PostgreSQL, MySQL/MariaDB, SQLite, Turso and Cloudflare D1.
+
+Also adds myself to the maintainer list.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ri/rio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ri/rio/package.nix b/pkgs/by-name/ri/rio/package.nix
-index 0814483d0d17..dd1faffbae06 100644
---- a/pkgs/by-name/ri/rio/package.nix
-+++ b/pkgs/by-name/ri/rio/package.nix
-@@ -53,16 +53,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rio";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "raphamorim";
-     repo = "rio";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-y6mnqus/bPNASg1fm+xqIOyevvWEMIz70pq5kt3jw/w=";
-+    hash = "sha256-UgqQnsljCcQliiuEwytplD5WYxL3aSv10S5fbuvUuFU=";
-   };
- 
--  cargoHash = "sha256-XDIWB8/B1+7cRJU1MCiNkDvsVSoFIkxo24umUwZapes=";
-+  cargoHash = "sha256-M7k2gmusLquWzCGqyBTGpiPnLrmbnDC+2fmSTLHgDp0=";
- 
-   nativeBuildInputs = [
-     rustPlatform.bindgenHook
+GitHub: https://github.com/NixOS/nixpkgs/pull/606985
+base-commit: 28546d7e39c883b9d969f41bc57020a470838a56
