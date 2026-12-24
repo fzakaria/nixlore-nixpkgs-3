@@ -1,84 +1,49 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/test/bulwark: test plugin signature validity
-Date: Fri, 16 Oct 2026 17:47:18 +0000
-Message-ID: <574920.patch.073a4e22e151@nixpkgs.nixlore.dev>
-In-Reply-To: <574920@nixpkgs.nixlore.dev>
-References: <574920@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] nixos/wrappers: adopt
+Date: Thu, 24 Dec 2026 09:07:24 +0000
+Message-ID: <606823.patch.5f1cf7c1bd8b@nixpkgs.nixlore.dev>
+In-Reply-To: <606823@nixpkgs.nixlore.dev>
+References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920/commits/073a4e22e151f3d2cc1f4787f1a0390842783b7f
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/5f1cf7c1bd8bd7ca57b5db435caaa59e833fb106
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Includes a ci/OWNERS entry as module maintainership
+does not create pings on changes to the C sources
+of wrappers. I hate wrappers, they need to be removed,
+but currently they are necessary and I probably
+have the most domain knowledge here.
 ---
- nixos/tests/bulwark.nix | 38 +++++++++++++++++++++++++++++++++++---
- 1 file changed, 35 insertions(+), 3 deletions(-)
+ ci/OWNERS                                   | 1 +
+ nixos/modules/security/wrappers/default.nix | 2 ++
+ 2 files changed, 3 insertions(+)
 
-diff --git a/nixos/tests/bulwark.nix b/nixos/tests/bulwark.nix
-index e78fa3203d04..513e31996fd4 100644
---- a/nixos/tests/bulwark.nix
-+++ b/nixos/tests/bulwark.nix
-@@ -1,4 +1,8 @@
- { pkgs, ... }:
-+let
-+  forwardedPort = 3000;
-+  internalPort = 3000;
-+in
- {
-   name = "bulwark";
-   meta = with pkgs.lib.maintainers; {
-@@ -8,21 +12,49 @@
-   };
+diff --git a/ci/OWNERS b/ci/OWNERS
+index b100ba85d843..bcb5dc54a892 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -119,6 +119,7 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @Artturin @Ericson2314 @lo
+ /nixos/modules/misc/ids.nix                           @R-VdP
+ /nixos/modules/system/activation/bootspec.nix         @grahamc @cole-h @raitobezarius
+ /nixos/modules/system/activation/bootspec.cue         @grahamc @cole-h @raitobezarius
++/nixos/modules/security/wrappers                      @GrimmTheShrimp
  
-   nodes.machine = {
-+    virtualisation.forwardPorts = [
-+      {
-+        host.port = forwardedPort;
-+        guest.port = internalPort;
-+      }
-+    ];
-+    networking.firewall.allowedTCPPorts = [ internalPort ];
+ # NixOS Render Docs
+ /pkgs/by-name/ni/nixos-render-docs @GetPsyched @hsjobeki
+diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
+index e5a83dccd2c3..897e70559bc0 100644
+--- a/nixos/modules/security/wrappers/default.nix
++++ b/nixos/modules/security/wrappers/default.nix
+@@ -181,6 +181,8 @@ in
+     (lib.mkRemovedOptionModule [ "security" "setuidPrograms" ] "Use security.wrappers instead")
+   ];
+ 
++  meta.maintainers = with lib.maintainers; [ grimmauld ];
 +
-     services.bulwark = {
-       enable = true;
-+      port = internalPort;
-       settings.allowCustomJmapEndpoint = true;
-+      # Password "admin"
-+      admin.passwordHashFile = pkgs.writeText "bulwark-admin" ''
-+        $scrypt$N=16384,r=8,p=1$p+G5gy2J4oeH/2r1ej7mjJzCDVMdBp9oTQ2Jq0wuJfY=$NYYjzIGt31IUUhqWTE44nHVwhE/ycpqagBK9TY1CA+3ga7V0TFujUE2AbgwoTlZBjSxlFKRVqMT7jzb8lCMU/Q==
-+      '';
-+      plugins = with pkgs.bulwark-plugins; [
-+        {
-+          package = ai-assistant;
-+        }
-+      ];
-     };
-   };
+   ###### interface
  
-+  extraPythonPackages = p: [
-+    p.requests
-+  ];
-+
-   testScript = ''
--    import json
-+    import json, requests
- 
-     machine.wait_for_unit("bulwark")
--    machine.wait_for_open_port(3000)
-+    machine.wait_for_open_port(${toString internalPort})
- 
--    status = machine.succeed("curl -f http://localhost:3000/api/health")
-+    status = machine.succeed("curl -f http://localhost:${toString internalPort}/api/health")
-     assert json.loads(status)["status"] == "healthy", "The fetched config does not match"
- 
-+    with subtest("Verify plugin signatures"):
-+      admin_session = requests.Session()
-+      admin_session.post("http://localhost:${toString forwardedPort}/api/admin/auth", json = {"password": "admin"})
-+      plugin_signing = admin_session.get("http://localhost:${toString forwardedPort}/api/admin/plugin-signing")
-+      assert plugin_signing.json()["refused"] == [], "Some plugins are not signed correctly"
-+
-     machine.wait_until_succeeds("journalctl -u bulwark | grep -q 'scheduler not started'")
-     machine.fail("journalctl -u bulwark | grep -q 'init skipped'")
-   '';
+   options = {
