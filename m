@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] prowlarr: 3.1.0.5799 -> 3.2.1.5871
-Date: Thu, 24 Dec 2026 14:44:37 +0000
-Message-ID: <606941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prowlarr: add connor-grady as maintainer
+Date: Thu, 24 Dec 2026 14:44:38 +0000
+Message-ID: <606941.patch.0aa2e6e07425@nixpkgs.nixlore.dev>
+In-Reply-To: <606941@nixpkgs.nixlore.dev>
+References: <606941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606941/commits/0aa2e6e074251db3ef75e10e585d1de87d3d196a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #605247.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d38520327b3ba5e9a9aa0ad44788476885685597)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606941
-base-commit: 50964f604c1b6701cdf42c1450f1dcd001c7009b
+ pkgs/by-name/pr/prowlarr/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/pr/prowlarr/package.nix b/pkgs/by-name/pr/prowlarr/package.nix
+index e75470db6ac6..d4ac2dde16d2 100644
+--- a/pkgs/by-name/pr/prowlarr/package.nix
++++ b/pkgs/by-name/pr/prowlarr/package.nix
+@@ -169,6 +169,7 @@ buildDotnetModule {
+     maintainers = with lib.maintainers; [
+       pizzapim
+       nyanloutre
++      connor-grady
+     ];
+     mainProgram = "Prowlarr";
+     # platforms inherited from dotnet-sdk.
