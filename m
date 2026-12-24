@@ -1,15 +1,53 @@
-From: "WillemToorenburgh" <WillemToorenburgh@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melonloader-installer: dotnet 9 -> 10
-Date: Thu, 24 Dec 2026 20:50:47 +0000
-Message-ID: <607034.c8046002040@nixpkgs.nixlore.dev>
-In-Reply-To: <607034@nixpkgs.nixlore.dev>
-References: <607034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] binary-object-scanner: 3.3.4 -> 3.10.1, modernize
+Date: Thu, 24 Dec 2026 20:51:49 +0000
+Message-ID: <607039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607034#issuecomment-8046002040
-X-GitHub-Login: WillemToorenburgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607039
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll have a look at this shortly! I only have access to an AArch64 laptop right now, but Dotnet might handle it for me. If it builds and runs, I'll approve the PR. I'll also brush up on if it's necessary to update the target framework, versus just running in a newer runtime
+ExtractionTool no longer exists in this package. It's at https://github.com/SabreTools/SabreTools.Serialization which needs to be packaged.
+
+Tracking: https://github.com/NixOS/nixpkgs/issues/593430
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607039
+base-commit: 880462ca396e64fa0c74c0e9db954a594889aa4d
