@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mochi: 26.12.1 -> 26.12.2
-Date: Thu, 24 Dec 2026 22:52:33 +0000
-Message-ID: <607045.c8048731063@nixpkgs.nixlore.dev>
-In-Reply-To: <607045@nixpkgs.nixlore.dev>
-References: <607045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.psalm: 7.32.0 -> 7.45.2
+Date: Thu, 24 Dec 2026 22:52:37 +0000
+Message-ID: <604967.c8048732747@nixpkgs.nixlore.dev>
+In-Reply-To: <604967@nixpkgs.nixlore.dev>
+References: <604967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607045#issuecomment-8048731063
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604967#issuecomment-8048732747
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@piotrkwiecinski wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: piotrkwiecinski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: piotrkwiecinski is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 604967`
+Commit: [`7fcfa45778ec44d59b97ac71515c8b158cdd8c90`](https://github.com/NixOS/nixpkgs/commit/7fcfa45778ec44d59b97ac71515c8b158cdd8c90) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7fcfa45778ec44d59b97ac71515c8b158cdd8c90..pull/604967/head))
+Merge: [`4c449f8303887741004b580a0fcbcbf24bbfd37a`](https://github.com/NixOS/nixpkgs/commit/4c449f8303887741004b580a0fcbcbf24bbfd37a)
+
+Triggered by @piotrkwiecinski (2151333)
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/51681309122/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
+
+- php84Packages.psalm
+- php83Packages.psalm
+- phpPackages.psalm (php85Packages.psalm)
+- php86Packages.psalm
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- php84Packages.psalm
+- phpPackages.psalm (php85Packages.psalm)
+- php83Packages.psalm
+- php86Packages.psalm
