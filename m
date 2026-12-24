@@ -1,74 +1,51 @@
-From: "Alejandro Pinar Ruiz" <alejandropinarruiz@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dbterm: init at 0.15.0
-Date: Thu, 24 Dec 2026 18:08:10 +0000
-Message-ID: <606985.patch.25d16cc1a8df@nixpkgs.nixlore.dev>
-In-Reply-To: <606985@nixpkgs.nixlore.dev>
-References: <606985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/etc-overlay: remove obsolete comment
+Date: Thu, 24 Dec 2026 18:13:53 +0000
+Message-ID: <606987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606985/commits/25d16cc1a8dfd9314d9be4d5134fd6cccdc54877
-X-GitHub-Login: pinarruiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606987
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dbterm/package.nix | 49 ++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/db/dbterm/package.nix
+systemd allows symlinks since systemd/systemd@aa776aefba ("machine-id-setup: follow symlink target on --commit").
 
-diff --git a/pkgs/by-name/db/dbterm/package.nix b/pkgs/by-name/db/dbterm/package.nix
-new file mode 100644
-index 000000000000..ad4c2155e9e6
---- /dev/null
-+++ b/pkgs/by-name/db/dbterm/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "dbterm";
-+  version = "0.15.0";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "shreyam1008";
-+    repo = "dbterm";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-odVyHMcRqJNinXQ0UQK/lFQD3lXNXOpx/DqAFfisLP4=";
-+  };
-+
-+  vendorHash = "sha256-w/MhLA/X04aCfSasi1xu43IKZ4JBUVoFXlkCUbV1YpY=";
-+
-+  subPackages = [ "cmd/dbterm" ];
-+
-+  env.CGO_ENABLED = 0;
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${finalAttrs.version}"
-+  ];
-+
-+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Keyboard-first terminal database explorer and SQL client";
-+    homepage = "https://github.com/shreyam1008/dbterm";
-+    changelog = "https://github.com/shreyam1008/dbterm/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ pinarruiz ];
-+    mainProgram = "dbterm";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606987
+base-commit: f2560a618324837d8cf64b445ecf1fdb58f5866b
