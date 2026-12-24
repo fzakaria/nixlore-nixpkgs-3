@@ -1,30 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] igname: init at 0.1.1
-Date: Thu, 24 Dec 2026 15:13:13 +0000
-Message-ID: <606949.c8037465032@nixpkgs.nixlore.dev>
-In-Reply-To: <606949@nixpkgs.nixlore.dev>
-References: <606949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papirus-icon-theme: don't propagate icon theme dev outputs
+Date: Thu, 24 Dec 2026 15:13:19 +0000
+Message-ID: <605144.c8037467990@nixpkgs.nixlore.dev>
+In-Reply-To: <605144@nixpkgs.nixlore.dev>
+References: <605144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606949#issuecomment-8037465032
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605144#issuecomment-8037467990
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aduh95 wants to merge this PR.
+Thanks for the clarification. I ran two experiments in a NixOS VM with `papirus-maia-icon-theme` installed.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :x: aduh95 is a maintainer of all touched packages on the release-26.05 branch.
+First, I confirmed that this PR preserves the parent theme symlinks in Papirus and reproduces the reported closure size of 626.3 MiB.
 
-:x: Pull Request could not be merged (#305350)
+Then I modified the Papirus Maia derivation to use:
+
+```nix
+buildInputs = [
+  papirus-icon-theme
+  hicolor-icon-theme
+];
+```
+
+All six expected parent theme symlinks were created correctly, including those pointing to Breeze and Breeze Dark. An explicit Breeze dependency was unnecessary because the setup hook could discover these themes through Papirus's existing symlinks.
+
+The Papirus Maia closure decreased from 996.7 MiB to 635.2 MiB. Its closure now consists of the Papirus closure plus the Papirus Maia package itself.
+
+These results support the proposed optimization.
+
+My remaining concern is that the change removes the transitive availability of the `hicolor-icon-theme` setup hook. Since the Nixpkgs manual currently recommends propagating parent icon themes, I think we should also clarify the documentation to explain when propagation is necessary and when ordinary build inputs are sufficient.
