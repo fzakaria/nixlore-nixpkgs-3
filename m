@@ -1,52 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gixy: 0.13.0 -> 0.13.1
-Date: Thu, 24 Dec 2026 14:20:23 +0000
-Message-ID: <606936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limusic: init at 1.5.0
+Date: Thu, 24 Dec 2026 14:59:44 +0000
+Message-ID: <602861.rc5047520425@nixpkgs.nixlore.dev>
+In-Reply-To: <602861.patch.c630118d9696@nixpkgs.nixlore.dev>
+References: <602861@nixpkgs.nixlore.dev> <602861.patch.c630118d9696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606936
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602861#discussion_r5047520425
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224142023.sULFitDd_ppv_-mwKtlfCFNlFYX7I8oNXqfwa5ePDas@z>
 
-Changes: https://github.com/MegaManSec/Gixy-Next/releases/tag/v0.13.1
+> diff --git a/pkgs/by-name/li/limusic/package.nix b/pkgs/by-name/li/limusic/package.nix
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/606936
-base-commit: 94eaacbe5838f5e68abc9a8525160dfd0f7b39be
+(blocking) Hmm.... no. You have to remove the `doCheck` line, because `doCheck = true; is the default` and then add a `disabledTests` parameter with all tests, which do not work. I have a real issue with accepting any untested or broken packages. I don't want to get into a long, drawn-out discussion about it either. I can tell you right now that you won't get away with just setting `doCheck = false`. However, I am open to being persuaded by other reviewers, provided they are also members of `nixpkgs`.
