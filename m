@@ -1,16 +1,28 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postgresql.withPackages: Fix meta
-Date: Thu, 24 Dec 2026 16:41:13 +0000
-Message-ID: <606511.r6498788624@nixpkgs.nixlore.dev>
-In-Reply-To: <606511@nixpkgs.nixlore.dev>
-References: <606511@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2026 16:42:08 +0000
+Message-ID: <606511.rc5048357337@nixpkgs.nixlore.dev>
+In-Reply-To: <606511.rc5048321520@nixpkgs.nixlore.dev>
+References: <606511@nixpkgs.nixlore.dev> <606511.rc5048321520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511#pullrequestreview-6498788624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511#discussion_r5048357337
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224164113.djlnKGe3WdYvgPYkZ_-4T2MaxqRHArykGv2U1qDqdjg@z>
+Message-ID: <20261224164208.MYoWWnPFjyw7jGnavxOJ5AguZjCsOaRYFtCJP7ZmLsk@z>
 
-I like the general approach, thank you.
+> diff --git a/pkgs/servers/sql/postgresql/wrapper.nix b/pkgs/servers/sql/postgresql/wrapper.nix
+> @@ -74,4 +74,19 @@ buildEnv (finalAttrs: {
+>  
+>      withPackages = f': recurse (ps: installedExtensions ++ f' ps);
+>    };
+> +
+> +  meta = postgresql.meta // {
+> +    name = "${finalAttrs.pname}-${finalAttrs.version}";
+> +    description = "${postgresql.meta.description} (with the following external extensions: ${lib.join ", " (map (p: p.meta.name) installedExtensions)})";
+> +    outputsToInstall = [ "out" ];
+
+```suggestion
+```
