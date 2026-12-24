@@ -1,15 +1,49 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_displaycal:_3.9.19_=E2=86=92_3.10.0?=
-Date: Thu, 24 Dec 2026 05:04:58 +0000
-Message-ID: <605121.c8021375023@nixpkgs.nixlore.dev>
-In-Reply-To: <605121@nixpkgs.nixlore.dev>
-References: <605121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] rumdl: 0.3.5 -> 0.3.10
+Date: Thu, 24 Dec 2026 05:06:04 +0000
+Message-ID: <606778.r6491265218@nixpkgs.nixlore.dev>
+In-Reply-To: <606778@nixpkgs.nixlore.dev>
+References: <606778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605121#issuecomment-8021375023
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606778#pullrequestreview-6491265218
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had received the ArgyllCMS error but not the screen saver error IIRC. Is this only on X11? I added `libxscrnsaver` to the wrapper to cover it.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606778`
+Commit: `f56e1820af014ac2afff46b95eebfd0e63e5462d`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- rumdl
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- rumdl
+
+---
+### `aarch64-darwin` (sandbox=true)
+
+  ✅ 1 package built:
+
+- rumdl
+
+---
+
+[Built in this run](https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/51513552416) (nixpkgs-review 4.0.0)
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
