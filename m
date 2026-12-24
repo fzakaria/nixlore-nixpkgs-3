@@ -1,40 +1,31 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-telegram: 0.19.0 -> 2.0.0
-Date: Wed, 30 Dec 2026 21:11:53 +0000
-Message-ID: <548030.c8234807061@nixpkgs.nixlore.dev>
-In-Reply-To: <548030@nixpkgs.nixlore.dev>
-References: <548030@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next-26.11 iteration 2 - 2026-12-24
+Date: Thu, 24 Dec 2026 09:40:53 +0000
+Message-ID: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548030#issuecomment-8234807061
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224094053.8weM8fgLCQgU3ZOriwZJHvBGN2YO0FA2-se7TpAk2bc@z>
 
-## :white_check_mark: `nixpkgs-review` result
+##### Helpful links
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next-26.11/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-26.11-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-26.11
+  https://hydra.nixos.org/jobset/nixos/staging-next-26.11-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-26.11: https://github.com/NixOS/nixpkgs/pull/592855
 
-Command: `nixpkgs-review pr 548030`
-Commit: [`5a9ca82456f3e09383744fdebeb2e7781ed47f75`](https://github.com/NixOS/nixpkgs/commit/5a9ca82456f3e09383744fdebeb2e7781ed47f75) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5a9ca82456f3e09383744fdebeb2e7781ed47f75..pull/548030/head))
-Merge: [`5a5ae9011a965b4fbc6a204185b395814d3af02d`](https://github.com/NixOS/nixpkgs/commit/5a5ae9011a965b4fbc6a204185b395814d3af02d)
-
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/52839897564/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- python315Packages.python-telegram
-- python314Packages.python-telegram
-- tg
+##### Important breakages
+_nothing so far :-)_
 
 ---
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- python315Packages.python-telegram
-- python314Packages.python-telegram
-- tg
+GitHub: https://github.com/NixOS/nixpkgs/pull/606832
+base-commit: 235f55a2b71123cf6f63672115f4dcd7f9e7283a
