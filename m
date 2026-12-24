@@ -1,30 +1,51 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.modules, lib.options, lib.types: eliminate O(n^2) option and type merges
-Date: Thu, 24 Dec 2026 20:39:04 +0000
-Message-ID: <606875.c8045706352@nixpkgs.nixlore.dev>
-In-Reply-To: <606875@nixpkgs.nixlore.dev>
-References: <606875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arcdps-log-manager: dotnet 8 -> 10
+Date: Thu, 24 Dec 2026 20:39:09 +0000
+Message-ID: <607036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606875#issuecomment-8045706352
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607036
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added follow-up hot-loop optimizations uncovered by [nixperf](https://github.com/ryantm/nixperf) (`PERF057`, `PERF068`):
+Tracking: https://github.com/NixOS/nixpkgs/issues/593430
 
-- `lib/options.nix` (`optionAttrSetToDocList'` & `showDefs`): inline `if ... then ... else { }` / `[ ]` instead of 5 `optionalAttrs`/`optionals`/`optional` calls per NixOS option.
-- `lib/types.nix` (`attrTag.substSubModules`): replace `opt // (optionalAttrs (tagsWithNewTypes ? ${tag}) { ... })` with `if tagsWithNewTypes ? ${tag} then opt // { ... } else opt` (also skips no-op `// {}`).
-- `lib/modules.nix` (`mkMergedOptionModule`): fuse `filter (x: x != "") (map (... optionalString ...) from)` into single-pass `concatMap` (also skips `getAttrFromPath f options` when unset).
-- `lib/modules/generic/meta-maintainers.nix`: inline `{ name = file; inherit value; }` instead of `lib.nameValuePair`.
+## Things done
 
-### Multi-Size Benchmarks (`nixperf profile`, baseline-subtracted)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-| Site | `n=50` Alloc | `n=500` Alloc | `n=2000` Alloc | Thunks Delta |
-| --- | ---: | ---: | ---: | ---: |
-| `lib/options.nix` (`optionAttrSetToDocList'`) | -35.9% | -30.1% | -30.1% | -63.8% to -99.9% |
-| `lib/types.nix` (`attrTag.substSubModules`) | -28.9% | -29.3% | -20.6% | -57.1% to -99.5% |
-| `meta-maintainers.nix` (`nameValuePair`) | -24.0% | -4.4% | -14.9% | -28.3% to -99.8% |
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Verified: `lib/tests/misc.nix` (`[]`) and `bash lib/tests/modules.sh` (415 Pass / 0 Fail).
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607036
+base-commit: 025a8f7940ed01c47307b753b14a0d0d148e4e8f
