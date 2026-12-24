@@ -1,51 +1,135 @@
-From: "alorans" <alorans@users.noreply.github.com>
+From: "Aled Lorans" <alorans@noreply.codeberg.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bisq1: 1.10.10 -> 1.10.13
-Date: Thu, 24 Dec 2026 23:52:03 +0000
-Message-ID: <607087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bisq1: 1.10.10 -> 1.10.13
+Date: Thu, 24 Dec 2026 23:52:04 +0000
+Message-ID: <607087.patch.172c7f110701@nixpkgs.nixlore.dev>
+In-Reply-To: <607087@nixpkgs.nixlore.dev>
+References: <607087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607087/commits/172c7f1107013a670f29bd7a654c168bf4868c81
 X-GitHub-Login: alorans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped the version of Bisq2. This required some non-trivial changes to how Tor is built because it is now sandboxed, but it should work the same.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607087
-base-commit: 8e55e449236f4c85006938cd643fb740e61fce4f
+ pkgs/by-name/bi/bisq1/package.nix | 48 +++++++++++++++++++++++++------
+ pkgs/by-name/bi/bisq1/sources.nix |  6 ++--
+ 2 files changed, 42 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bisq1/package.nix b/pkgs/by-name/bi/bisq1/package.nix
+index e5ca6ad35ec8..3b8b4d6e59b3 100644
+--- a/pkgs/by-name/bi/bisq1/package.nix
++++ b/pkgs/by-name/bi/bisq1/package.nix
+@@ -10,10 +10,13 @@
+   zulu21,
+   dpkg,
+   zip,
++  unzip,
+   xz,
+   gnupg,
+   coreutils,
+   tor,
++  pkgsStatic,
++  torsocks,
+ 
+   # Native libraries required by the JavaFX natives that Bisq extracts from its bundled
+   # javafx-graphics jar into ~/.openjfx/cache at runtime. Those .so files are
+@@ -78,6 +81,7 @@ let
+   bisq-launcher =
+     args:
+     writeShellScript "bisq-launcher" ''
++      rm -f "$HOME/.local/share/Bisq/btc_mainnet/tor/version"
+       exec "${lib.getExe jdk}" \
+         ${bisqJvmArgs} \
+         ${nixpkgsJvmArgs} \
+@@ -125,6 +129,22 @@ let
+     libxxf86vm
+     stdenv.cc.cc
+   ];
++
++  staticTor =
++    (pkgsStatic.tor.override {
++      # There is no version of systemd libraries for *-unknown-linux-musl (what pkgsStatic uses).
++      systemdLibs = null;
++      # Bisq doen't use torsocks but the Tor package needs it to complete the build.
++      inherit torsocks;
++    }).overrideAttrs
++      (old: {
++        # Set all these options to force a truly static Tor binary
++        env = removeAttrs (old.env or { }) [ "NIX_CFLAGS_LINK" ];
++        LDFLAGS = (old.LDFLAGS or "") + " -static";
++
++        # Don't run the Tor test suite.
++        doCheck = false;
++      });
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   inherit version;
+@@ -170,6 +190,7 @@ stdenv.mkDerivation (finalAttrs: {
+     imagemagick
+     makeBinaryWrapper
+     zip
++    unzip
+     xz
+     gnupg
+   ];
+@@ -207,16 +228,22 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   buildPhase = ''
++    # Replace the embedded Tor binary with the Tor binary from Nixpkgs.
+     runHook preBuild
+ 
+-    # Replace the Tor binary bundled in tor-binary-linux64-*.jar
+-    # (native/linux/x64/tor.tar.xz) with the Tor binary from Nixpkgs. The
+-    # bundled tor is a dynamically-linked ELF expecting the
+-    # /lib64/ld-linux-x86-64.so.2 interpreter, which does not exist on NixOS.
+-    makeWrapper ${lib.getExe' tor "tor"} ./tor
+-    mkdir -p native/linux/x64
+-    tar -cf - ./tor | xz > native/linux/x64/tor.tar.xz
+-    zip opt/bisq/lib/app/tor-binary-linux64-*.jar native/linux/x64/tor.tar.xz >/dev/null
++    # Match tor-[version].jar paths.
++    torJar=$(echo $PWD/opt/bisq/lib/app/tor-[0-9]*.jar)
++    unzip -p "$torJar" tor.zip > tor.zip
++
++    # Tor runs inside a sandbox so we have to copy it into the allowed paths,
++    # not makeWrapper which links to the nix store.
++    cp ${lib.getExe' staticTor "tor"} ./tor
++    # To make the build deterministic, use -X and set times to date epoch with zip.
++    touch -d "@$SOURCE_DATE_EPOCH" tor
++    zip -d tor.zip 'lib*.so*'
++    zip -X tor.zip tor
++    touch -d "@$SOURCE_DATE_EPOCH" tor.zip
++    zip -X "$torJar" tor.zip
+ 
+     runHook postBuild
+   '';
+@@ -255,7 +282,10 @@ stdenv.mkDerivation (finalAttrs: {
+       binaryNativeCode
+     ];
+     license = lib.licenses.agpl3Only;
+-    maintainers = with lib.maintainers; [ pmw ];
++    maintainers = with lib.maintainers; [
++      pmw
++      alorans
++    ];
+     platforms = [
+       "x86_64-linux"
+     ];
+diff --git a/pkgs/by-name/bi/bisq1/sources.nix b/pkgs/by-name/bi/bisq1/sources.nix
+index 78492946b7bd..d5f66a9198a2 100644
+--- a/pkgs/by-name/bi/bisq1/sources.nix
++++ b/pkgs/by-name/bi/bisq1/sources.nix
+@@ -1,8 +1,8 @@
+ # Generated by ./update.sh
+ {
+-  version = "1.10.10";
+-  deb-hash = "sha256-Glxi+VDxwJ3AM1Jel82ntWjq5hykbss6MYquRm5IAHA=";
+-  sig-hash = "sha256-u10BAnhLyAY+1B4CJGPJUF6oLIhuB632MHM3VrDNNX0=";
++  version = "1.10.13";
++  deb-hash = "sha256-sDIJFfGHmSEY44MtSwb/VfpsAr5uGAQdGF5VVmpepmc=";
++  sig-hash = "sha256-LCO4jChOS8NiwZs7m8k0ZZCQcqBLZoqaodpz+VekbpU=";
+   key-E222AA02-hash = "sha256-a+fUJT8nXqhOIULiXxdqVoTymE4qBIHiU7i0YJpI1RU=";
+   key-4A133008-hash = "sha256-UijG3DkJNNTakVJd2wl30mDepa27n6R/Xxfl4sjt0sk=";
+   key-387C8307-hash = "sha256-9tdyU9ezFRINlInvvAj6JrUQB8i4LIs9q7ZWQhDaenU=";
