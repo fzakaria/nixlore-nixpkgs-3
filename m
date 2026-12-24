@@ -1,15 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnetCorePackages.dotnet_{10..11}.vmr: use system libraries
-Date: Thu, 24 Dec 2026 18:33:55 +0000
-Message-ID: <603906.c8042723818@nixpkgs.nixlore.dev>
-In-Reply-To: <603906@nixpkgs.nixlore.dev>
-References: <603906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercurialFull: don't check Python metadata
+Date: Thu, 24 Dec 2026 18:34:42 +0000
+Message-ID: <606992.r6499876082@nixpkgs.nixlore.dev>
+In-Reply-To: <606992@nixpkgs.nixlore.dev>
+References: <606992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906#issuecomment-8042723818
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606992#pullrequestreview-6499876082
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin failures all look like the usual pre-existing or sandbox related failures.
+Changes requested.
+
+The PR's base branch is set to `master`, but this PR causes 9819 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
