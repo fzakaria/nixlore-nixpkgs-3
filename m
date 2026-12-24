@@ -1,15 +1,32 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.anthropic.claude-code: 2.1.357 -> 2.1.358
-Date: Thu, 24 Dec 2026 12:09:01 +0000
-Message-ID: <606884.patch.6f10d9023f52@nixpkgs.nixlore.dev>
-In-Reply-To: <606884@nixpkgs.nixlore.dev>
-References: <606884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stdenv/{cargo,ninja,cmake,make}: support jobservers
+Date: Thu, 24 Dec 2026 12:05:41 +0000
+Message-ID: <594615.rc5045983021@nixpkgs.nixlore.dev>
+In-Reply-To: <594615.patch.cb6a8a2f0fd8@nixpkgs.nixlore.dev>
+References: <594615@nixpkgs.nixlore.dev> <594615.patch.cb6a8a2f0fd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606884/commits/6f10d9023f5271f7272867e1c615620725746aa5
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594615#discussion_r5045983021
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6f10d9023f5271f7272867e1c615620725746aa5 is not available, so this message has no patch.]
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1518,11 +1523,14 @@ buildPhase() {
+> [...]
+> -            ${enableParallelBuilding:+-j${NIX_BUILD_CORES}}
+>              SHELL="$SHELL"
+>          )
+>          concatTo flagsArray makeFlags makeFlagsArray buildFlags buildFlagsArray
+>  
+> +        if [[ -n "${enableParallelBuilding-}" ]] && ! inJobserver; then
+> +            flagsArray+=("-j${NIX_BUILD_CORES}")
+> +        fi
+
+set j to 1 in case enableParallelBuilding not set, similar to ninja:
+```
+    elif [ -z "${enableParallelBuilding-1}" ]; then
+        flagsArray+=("-j1")
+    fi
+```
