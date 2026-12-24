@@ -1,16 +1,16 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 97/99] dhcpcd: enable upstream tests (#595911)
-Date: Thu, 24 Dec 2026 09:07:37 +0000
-Message-ID: <606823.patch.7bb1eab94d3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 98/99] Merge master into staging-nixos
+Date: Thu, 24 Dec 2026 09:07:38 +0000
+Message-ID: <606823.patch.7f6cf9c264f0@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/7bb1eab94d3c357d9d1df0c5e3f8b5af7e10dc50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/7f6cf9c264f0bd874cdd48494cba89debb7f0abc
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090737.X5TENM3_XYNbgUcvjlztzpf1xCAe6LFmPyqm9Q73gqc@z>
+Message-ID: <20261224090738.l5qrfsNE9we0zT8tCv9gSwcHUDBbDr9NQY-Z_oML1Ys@z>
 
-[nixlore: commit 7bb1eab94d3c357d9d1df0c5e3f8b5af7e10dc50 is a merge and has no patch of its own.]
+[nixlore: commit 7f6cf9c264f0bd874cdd48494cba89debb7f0abc is a merge and has no patch of its own.]
