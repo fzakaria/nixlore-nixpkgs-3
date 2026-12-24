@@ -1,53 +1,35 @@
-From: "AliBreaksStuff" <AliBreaksStuff@users.noreply.github.com>
+From: "Ali" <ali.does.stuff@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qbittorrent-cli: dotnet6 -> dotnet10
-Date: Thu, 24 Dec 2026 22:23:52 +0000
-Message-ID: <607067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainer: add AliBreaksStuff
+Date: Thu, 24 Dec 2026 22:23:53 +0000
+Message-ID: <607067.patch.08b5d6c7378e@nixpkgs.nixlore.dev>
+In-Reply-To: <607067@nixpkgs.nixlore.dev>
+References: <607067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607067/commits/08b5d6c7378ed5198d997f157167f616b274d867
 X-GitHub-Login: AliBreaksStuff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #593430
-
-Changing to the .Net10 caused a name conflict between the builtin lib and a dependency, solved by removing dependency on external lib as all the functionality the app uses is provided by said builtin library.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607067
-base-commit: 6de0e29ccafc5dd21378e211778c9c974a067057
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2b190122c8cc..32c17ec9de30 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1590,6 +1590,12 @@
+     githubId = 30437811;
+     name = "Alex Andrews";
+   };
++  AliBreaksStuff = {
++    email = "ali.does.stuff@proton.me";
++    github = "AliBreaksStuff";
++    githubId = 223138164;
++    name = "Ali Mohsin";
++  };
+   aliheidary1381 = {
+     email = "aliheidary1381@gmail.com";
+     github = "aliheidary1381";
