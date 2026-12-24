@@ -1,53 +1,58 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] [Backport staging-26.11] selinuxPackages: 3.11 -> 3.12.1
-Date: Thu, 24 Dec 2026 03:41:33 +0000
-Message-ID: <606769@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] selinux-refpolicy: 2.20250923 -> 2.20260922
+Date: Thu, 24 Dec 2026 03:41:34 +0000
+Message-ID: <606769.patch.a67c502c3766@nixpkgs.nixlore.dev>
+In-Reply-To: <606769@nixpkgs.nixlore.dev>
+References: <606769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606769/commits/a67c502c37662b5fa7b6d523bf448ec56e786140
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #606748. Had to also backport 808be94bc2fff25fcbd04644656e888de7c2fd8d which is when secilc got added.
-
-Backporting because of a lot of hardening: https://github.com/SELinuxProject/selinux/releases/tag/v3.12
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit 9cedd5507666babc93c6875d16b72c61375b53c6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606769
-base-commit: 5c3b513e0107899998264745ac2b5ad4ee43c1d2
+ pkgs/by-name/se/selinux-refpolicy/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/se/selinux-refpolicy/package.nix b/pkgs/by-name/se/selinux-refpolicy/package.nix
+index e57d9a84d808..c30795f5f28a 100644
+--- a/pkgs/by-name/se/selinux-refpolicy/package.nix
++++ b/pkgs/by-name/se/selinux-refpolicy/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  bash,
+   gnum4,
+   python3,
+   getopt,
+@@ -13,13 +14,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "selinux-refpolicy";
+-  version = "2.20250923";
++  version = "2.20260922";
+ 
+   src = fetchFromGitHub {
+     owner = "SELinuxProject";
+     repo = "refpolicy";
+     tag = "RELEASE_${lib.versions.major finalAttrs.version}_${lib.versions.minor finalAttrs.version}";
+-    hash = "sha256-A7bC/44Swt1pe9qAubrOIVEJpsXeCkJUaftLHqq3EmM=";
++    hash = "sha256-7CrUqQnaXEBlY092ftcbcN/KVhxN4wWKnM2HPyyPaoc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -28,6 +29,10 @@ stdenv.mkDerivation (finalAttrs: {
+     getopt
+   ];
+ 
++  postPatch = ''
++    substituteInPlace Makefile --replace-fail /bin/bash ${lib.getExe bash}
++  '';
++
+   configurePhase = ''
+     runHook preConfigure
+     make conf ''${makeFlags[@]}
