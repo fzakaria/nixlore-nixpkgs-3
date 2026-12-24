@@ -1,38 +1,66 @@
-From: "gothpony" <373143378+ihatemicroslop@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mango: 0.19.18 -> 0.19.21
-Date: Thu, 24 Dec 2026 17:00:12 +0000
-Message-ID: <606976.patch.3b937e41584d@nixpkgs.nixlore.dev>
-In-Reply-To: <606976@nixpkgs.nixlore.dev>
-References: <606976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] liquidprompt: 2.2.1 -> 2.3.0
+Date: Thu, 24 Dec 2026 16:06:21 +0000
+Message-ID: <606964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606976/commits/3b937e41584db9987ba2623ba85dbe2af93ca83b
-X-GitHub-Login: ihatemicroslop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606964
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224160621.y11pzmk7QynUspuUjY6sxIK3Rqo17qOm4D1AOdPwXDw@z>
+
+Update Liquid Prompt from 2.2.1 to 2.3.0.
+
+- [Release notes](https://github.com/liquidprompt/liquidprompt/releases/tag/v2.3.0)
+- [Upstream diff](https://github.com/liquidprompt/liquidprompt/compare/v2.2.1...v2.3.0)
+
+This release adds support for gitstatusd and shpool, improves path formatting, updates Nerd Fonts symbols, introduces help for public functions, and includes various bug fixes.
+
+The package builds cleanly. Core functionality was manually verified in both Bash and Zsh, including:
+
+- Prompt initialization.
+- Directory navigation and Git status display.
+- Public function help (`lp_help`).
+- Toggling the prompt on and off (`prompt_on` and `prompt_off`).
+- Installation of upstream prompt templates alongside the existing themes and presets.
+- Building and installing the three upstream manual pages: `liquidprompt(3)`, `liquidprompt(5)` and `liquidprompt(7)`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ma/mango/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ma/mango/package.nix b/pkgs/by-name/ma/mango/package.nix
-index 5e98dd96ce4b..e63e765b43d7 100644
---- a/pkgs/by-name/ma/mango/package.nix
-+++ b/pkgs/by-name/ma/mango/package.nix
-@@ -27,13 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
-   strictDeps = true;
-   pname = "mango";
--  version = "0.19.18";
-+  version = "0.19.21";
- 
-   src = fetchFromGitHub {
-     owner = "mangowm";
-     repo = "mango";
-     tag = finalAttrs.version;
--    hash = "sha256-BqTdhyN9axwqMTAuNz+Ko+9FgAqmgYsz3LVyeq9rMwE=";
-+    hash = "sha256-Xbeg/HmY3GVfCH63cfySX6qmfoXMCKESu2BpFIvPOvI=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/606964
+base-commit: f01bbf08959285e6fa0205e81292089af3cf9987
