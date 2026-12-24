@@ -1,15 +1,31 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.90.1 -> 2.90.3
-Date: Mon, 28 Dec 2026 00:18:07 +0000
-Message-ID: <600553.c8134130287@nixpkgs.nixlore.dev>
-In-Reply-To: <600553@nixpkgs.nixlore.dev>
-References: <600553@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next-26.11 iteration 2 - 2026-12-24
+Date: Thu, 24 Dec 2026 09:40:53 +0000
+Message-ID: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600553#issuecomment-8134130287
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224094053.yt0K43HR2nteybqh398Rr5ToeC3F1IS5Cx_xQZhDtI0@z>
 
-Thanks for all the reviews!
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next-26.11/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-26.11-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-26.11
+  https://hydra.nixos.org/jobset/nixos/staging-next-26.11-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-26.11: https://github.com/NixOS/nixpkgs/pull/592855
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606832
+base-commit: 306fbf009f9f9ccb1c5406fbff2598a4c412e3df
