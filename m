@@ -1,39 +1,39 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] vimPlugins.atlas-nvim: 0.9.2 -> 0.9.4
-Date: Thu, 24 Dec 2026 10:41:52 +0000
-Message-ID: <606850.patch.4d153712214e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] vimPlugins.blink-cmp-npm-nvim: 0.4.0 -> 0.4.1
+Date: Thu, 24 Dec 2026 10:41:53 +0000
+Message-ID: <606850.patch.1d25555350f1@nixpkgs.nixlore.dev>
 In-Reply-To: <606850@nixpkgs.nixlore.dev>
 References: <606850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606850/commits/4d153712214e131943d3df59e2539f630c3e30af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606850/commits/1d25555350f1c724d2527158477317d209246b8c
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/emrearmagan/atlas.nvim/releases/tag/0.9.4
+https://github.com/alexandre-abrioux/blink-cmp-npm.nvim/releases/tag/v0.4.1
 ---
  pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 75b9f387f56e..7a7629e236d6 100644
+index 7a7629e236d6..8fda0f6c08b1 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -1289,12 +1289,12 @@ final: prev: {
+@@ -1961,12 +1961,12 @@ final: prev: {
  
-   atlas-nvim = buildVimPlugin {
-     pname = "atlas.nvim";
--    version = "0.9.2";
-+    version = "0.9.4";
+   blink-cmp-npm-nvim = buildVimPlugin {
+     pname = "blink-cmp-npm.nvim";
+-    version = "0.4.0";
++    version = "0.4.1";
      src = fetchFromGitHub {
-       owner = "emrearmagan";
-       repo = "atlas.nvim";
--      tag = "0.9.2";
--      hash = "sha256-rcWtaMrn0auT+pSJIxhJYjrHWjOFzt+Ht/IZSVtqrfQ=";
-+      tag = "0.9.4";
-+      hash = "sha256-MvuWgbVPKGXeUrGOWEpiQVd294DsoAsvHiukFCmtqDU=";
+       owner = "alexandre-abrioux";
+       repo = "blink-cmp-npm.nvim";
+-      tag = "v0.4.0";
+-      hash = "sha256-zxE+99DEv32dUSGq+KiI4+gkVP2U07XoW8TOYLcoMc8=";
++      tag = "v0.4.1";
++      hash = "sha256-rW3B0jqbTQmTLmlXzpIlUGLf5D8lR6LdxUpUmx5GnsU=";
      };
-     meta.homepage = "https://github.com/emrearmagan/atlas.nvim/";
+     meta.homepage = "https://github.com/alexandre-abrioux/blink-cmp-npm.nvim/";
      meta.license = getLicenseFromSpdxId "MIT";
