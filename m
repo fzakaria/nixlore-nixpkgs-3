@@ -1,145 +1,90 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] binary-object-scanner: enable tests
-Date: Thu, 24 Dec 2026 20:51:52 +0000
-Message-ID: <607039.patch.4febad4b5be7@nixpkgs.nixlore.dev>
-In-Reply-To: <607039@nixpkgs.nixlore.dev>
-References: <607039@nixpkgs.nixlore.dev>
+Subject: Build failure: rogcat.src
+Date: Thu, 24 Dec 2026 20:52:00 +0000
+Message-ID: <607040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607039/commits/4febad4b5be70f345ab055ea0cfd74ee469af335
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607040
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../bi/binary-object-scanner/deps.json        | 65 +++++++++++++++++++
- .../bi/binary-object-scanner/package.nix      | 10 +++
- 2 files changed, 75 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/bi/binary-object-scanner/deps.json b/pkgs/by-name/bi/binary-object-scanner/deps.json
-index 3059a4b71f26..e343ebf781f6 100644
---- a/pkgs/by-name/bi/binary-object-scanner/deps.json
-+++ b/pkgs/by-name/bi/binary-object-scanner/deps.json
-@@ -9,6 +9,11 @@
-     "version": "2.7.0",
-     "hash": "sha256-8JH/zKtNA5k+Zgus4ndlmnne4JcvVNfx9L1G1oCWYkE="
-   },
-+  {
-+    "pname": "coverlet.collector",
-+    "version": "10.1.1",
-+    "hash": "sha256-F0O0zDHnAzm6egECpM/PG2MPuVIaVdpgOTUZVyRh1cI="
-+  },
-   {
-     "pname": "GrindCore",
-     "version": "0.10.0",
-@@ -19,6 +24,26 @@
-     "version": "0.50.8",
-     "hash": "sha256-oUxCpiOp3HP3opWOzcvZhuG9aBzsUal1yzA4XjaZAtU="
-   },
-+  {
-+    "pname": "Microsoft.CodeCoverage",
-+    "version": "18.13.0",
-+    "hash": "sha256-EhuOhvKsGuRUMmmy/BOQ7fApFrhCZP7XPxdoI5VJLA0="
-+  },
-+  {
-+    "pname": "Microsoft.NET.Test.Sdk",
-+    "version": "18.13.0",
-+    "hash": "sha256-fSDsPWbFCSgoDymlHlie4277iK0U5s6oIJMfNEUW17g="
-+  },
-+  {
-+    "pname": "Microsoft.TestPlatform.ObjectModel",
-+    "version": "18.13.0",
-+    "hash": "sha256-y8HU1978VOSSNpyrW5TFYrn+uQ+Ijk0UWZYEl6I7vBU="
-+  },
-+  {
-+    "pname": "Microsoft.TestPlatform.TestHost",
-+    "version": "18.13.0",
-+    "hash": "sha256-noEIjcxlGGAoHT8BPRm6P8s1Ek8TRfWxpfKnEpTUas4="
-+  },
-   {
-     "pname": "SabreTools.CommandLine",
-     "version": "1.7.0",
-@@ -63,5 +88,45 @@
-     "pname": "System.Text.Json",
-     "version": "11.0.1",
-     "hash": "sha256-PNinyFe8qRWNXDly6EN4hyhFeSbfXQcOxNS6p2ssQRY="
-+  },
-+  {
-+    "pname": "xunit",
-+    "version": "2.9.3",
-+    "hash": "sha256-BPrpSbjlIB7PoH+ocCusqMDrMZgRQZSzeTeJzHK/I9c="
-+  },
-+  {
-+    "pname": "xunit.abstractions",
-+    "version": "2.0.3",
-+    "hash": "sha256-0D1y/C34iARI96gb3bAOG8tcGPMjx+fMabTPpydGlAM="
-+  },
-+  {
-+    "pname": "xunit.analyzers",
-+    "version": "1.18.0",
-+    "hash": "sha256-DOgamLnfi9Ua5IDm3JVm9MaOFbSSbmq5l8j2NPO3qd0="
-+  },
-+  {
-+    "pname": "xunit.assert",
-+    "version": "2.9.3",
-+    "hash": "sha256-vHYOde8bd10pOmr7iTAYNtPlqHzsJl4x3t1DDuYdDCA="
-+  },
-+  {
-+    "pname": "xunit.core",
-+    "version": "2.9.3",
-+    "hash": "sha256-qkVQ8Jw/LZWmxirkPOwiry7bvZn3IuaRzu/sp2H8anw="
-+  },
-+  {
-+    "pname": "xunit.extensibility.core",
-+    "version": "2.9.3",
-+    "hash": "sha256-mcpVX+m0R7F0ev9CaBnbai9gtu4GVcqijEuRqe89D0g="
-+  },
-+  {
-+    "pname": "xunit.extensibility.execution",
-+    "version": "2.9.3",
-+    "hash": "sha256-2rxMs2Dt4cAcmOFMwP5Yd3RpP0BnmiL8cXlKysXY0jw="
-+  },
-+  {
-+    "pname": "xunit.runner.visualstudio",
-+    "version": "4.0.2",
-+    "hash": "sha256-/ip5F2+K6n8Jjav3Xvr2nZ/xns8XNnP+iJCN5yn3hGs="
-   }
- ]
-diff --git a/pkgs/by-name/bi/binary-object-scanner/package.nix b/pkgs/by-name/bi/binary-object-scanner/package.nix
-index eba682240a26..91d354eda4a8 100644
---- a/pkgs/by-name/bi/binary-object-scanner/package.nix
-+++ b/pkgs/by-name/bi/binary-object-scanner/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   fetchFromGitHub,
-   buildDotnetModule,
-   dotnetCorePackages,
-@@ -20,6 +21,9 @@ buildDotnetModule (finalAttrs: {
-     hash = "sha256-V9uFfRpjfeRX8tZ3aPuwp5/TY3mFMby7x4qkkWWWJVY=";
-   };
- 
-+  doCheck = true;
-+
-+  __darwinAllowLocalNetworking = true;
-   dotnet-runtime = dotnetCorePackages.runtime_10_0;
-   dotnet-sdk = dotnetCorePackages.sdk_10_0;
- 
-@@ -28,9 +32,15 @@ buildDotnetModule (finalAttrs: {
-     "-p:PublishSingleFile=false"
-   ];
- 
-+  dotnetTestFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    "--environment"
-+    "DOTNET_SYSTEM_NET_DISABLEIPV6=1"
-+  ];
-+
-   executables = [ "ProtectionScan" ];
-   nugetDeps = ./deps.json;
-   projectFile = "ProtectionScan/ProtectionScan.csproj";
-+  testProjectFile = "BinaryObjectScanner.Test/BinaryObjectScanner.Test.csproj";
- 
-   passthru.updateScript = nix-update-script { };
- 
+- Unstable (27.05)
+
+### Steps to reproduce
+
+Run `nix-build '<nixpkgs>' -A rogcat.src`
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/358355629/step/1
+
+### Relevant log output
+```console
+N/A
+```
+### Additional context
+
+This is the build log from ` nix-build '<nixpkgs>' -A rogcat.src`
+```
+this derivation will be built:
+  /nix/store/msxb4b125scgy9glwxghj58y07dzxhwb-source.drv
+resolved derivation: '/nix/store/msxb4b125scgy9glwxghj58y07dzxhwb-source.drv' -> '/nix/store/s5frq7l2mdmf4j2lig99rzqh4g302wms-source.drv'...
+building '/nix/store/s5frq7l2mdmf4j2lig99rzqh4g302wms-source.drv'...
+
+trying https://github.com/flxo/rogcat/archive/refs/tags/v0.5.1.tar.gz
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+
+  0      0   0      0   0      0      0      0                              0
+100 370.7k 100 370.7k   0      0 202.2k      0   00:01   00:01              0
+100 370.7k 100 370.7k   0      0 202.2k      0   00:01   00:01              0
+100 370.7k 100 370.7k   0      0 202.2k      0   00:01   00:01              0
+unpacking source archive /build/download.tar.gz
+error: hash mismatch in fixed-output derivation '/nix/store/s5frq7l2mdmf4j2lig99rzqh4g302wms-source.drv':
+         specified: sha256-bQEpwDDzo1rQ5g99sWT9lHkFBfsrmlkIMtKMeL9sm70=
+            got:    sha256-N5MbHPOGR/BJYUfPufk4y0MEb6asMD/MdlXU436rrxA=
+error: build of resolved derivation '/nix/store/s5frq7l2mdmf4j2lig99rzqh4g302wms-source.drv' failed
+```
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.4.0, NixOS, 27.05 (Axolotl), 27.05.20261216.23bf328`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.6`
+ - nixpkgs: `/nix/store/5q9z4gxizaxcifgzyvg7nzccqi2chxm5-source`
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/607040
