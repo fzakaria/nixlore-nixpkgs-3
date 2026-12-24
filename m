@@ -1,19 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redland: update callers to librdf_redland, add alias in haskell common configuration
-Date: Thu, 24 Dec 2026 20:09:38 +0000
-Message-ID: <606384.c8044994215@nixpkgs.nixlore.dev>
-In-Reply-To: <606384@nixpkgs.nixlore.dev>
-References: <606384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speedify: 17.3.0-12956 -> 17.4.0-12958
+Date: Thu, 24 Dec 2026 20:10:16 +0000
+Message-ID: <607000.r6500644295@nixpkgs.nixlore.dev>
+In-Reply-To: <607000@nixpkgs.nixlore.dev>
+References: <607000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606384#issuecomment-8044994215
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607000#pullrequestreview-6500644295
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is not an improvement and breaks the `redland` top-level attribute without a warning (adding warnings and deprecation phases is how this is handled usually).
+Approved.
 
-> PR Summary Generated with Gemini 4
-
-This violates our policy directly: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#use-of-llm-output-in-prose
+Reviewed-by: bhipple <bhipple@users.noreply.github.com>
