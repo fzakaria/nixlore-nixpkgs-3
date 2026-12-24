@@ -1,35 +1,35 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] docbook-xsl-nons: convert hashes to SRI and remove suffix indirection
-Date: Thu, 24 Dec 2026 15:35:55 +0000
-Message-ID: <606956.patch.038b8a47321d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] docbook-xsl-ns: convert hashes to SRI and remove suffix indirection
+Date: Thu, 24 Dec 2026 15:35:56 +0000
+Message-ID: <606956.patch.9a3642039e7c@nixpkgs.nixlore.dev>
 In-Reply-To: <606956@nixpkgs.nixlore.dev>
 References: <606956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606956/commits/038b8a47321d250eda1f02f2750bb3438a35cdf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606956/commits/9a3642039e7cc80a0d9795ad70fc9672b23c8a21
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - Convert legacy base32 `sha256` hashes to SRI `hash` format.
-- Inline the `docbook-xsl-nons` and `docbook-xsl` naming directly, removing leftover `suffix` / `legacySuffix` and `${finalAttrs.pname}` variable indirections.
+- Inline the `docbook-xsl-ns` naming directly, removing leftover `suffix` / `legacySuffix` and `${finalAttrs.pname}` variable indirections.
 ---
- pkgs/by-name/do/docbook-xsl-nons/package.nix | 14 +++++++-------
+ pkgs/by-name/do/docbook-xsl-ns/package.nix | 14 +++++++-------
  1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/do/docbook-xsl-nons/package.nix b/pkgs/by-name/do/docbook-xsl-nons/package.nix
-index 6945a996328f..43d01888f70f 100644
---- a/pkgs/by-name/do/docbook-xsl-nons/package.nix
-+++ b/pkgs/by-name/do/docbook-xsl-nons/package.nix
+diff --git a/pkgs/by-name/do/docbook-xsl-ns/package.nix b/pkgs/by-name/do/docbook-xsl-ns/package.nix
+index cbb8d23e18a8..d5beccea6ec0 100644
+--- a/pkgs/by-name/do/docbook-xsl-ns/package.nix
++++ b/pkgs/by-name/do/docbook-xsl-ns/package.nix
 @@ -20,8 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
    version = "1.79.2";
  
    src = fetchurl {
 -    url = "https://github.com/docbook/xslt10-stylesheets/releases/download/release/${finalAttrs.version}/docbook-xsl${suffix}-${finalAttrs.version}.tar.bz2";
--    sha256 = "00i1hdyxim8jymv2dz68ix3wbs5w6isxm8ijb03qk3vs1g59x2zf";
-+    url = "https://github.com/docbook/xslt10-stylesheets/releases/download/release/${finalAttrs.version}/docbook-xsl-nons-${finalAttrs.version}.tar.bz2";
-+    hash = "sha256-7oueygt6j4kHWDKi2nU0vOjFR4/I/CZ29RLV2H2DIQI=";
+-    sha256 = "0wd33z41kdsybyx3ay21w6bdlmgpd9kyn3mr5y520lsf8km28r9i";
++    url = "https://github.com/docbook/xslt10-stylesheets/releases/download/release/${finalAttrs.version}/docbook-xsl-${finalAttrs.version}.tar.bz2";
++    hash = "sha256-MWUk6kROUyCKL7kO62dq91XaluFBeDW6X163Gcgfo3E=";
    };
  
    patches = [
@@ -56,7 +56,7 @@ index 6945a996328f..43d01888f70f 100644
  
    installPhase = ''
 -    dst=$out/share/xml/${finalAttrs.pname}
-+    dst=$out/share/xml/docbook-xsl-nons
++    dst=$out/share/xml/docbook-xsl-ns
      mkdir -p $dst
      rm -rf RELEASE* README* INSTALL TODO NEWS* BUGS install.sh tools Makefile tests extensions webhelp
      mv * $dst/
@@ -65,13 +65,13 @@ index 6945a996328f..43d01888f70f 100644
  
      # More backwards compatibility
 -    ln -s $dst $out/share/xml/docbook-xsl${legacySuffix}
-+    ln -s $dst $out/share/xml/docbook-xsl
++    ln -s $dst $out/share/xml/docbook-xsl-ns
    '';
  
    passthru.dbtoepub = writeScriptBin "dbtoepub" ''
      #!${bash}/bin/bash
 -    exec -a dbtoepub ${ruby}/bin/ruby ${finalAttrs.finalPackage}/share/xml/${finalAttrs.pname}/epub/bin/dbtoepub "$@"
-+    exec -a dbtoepub ${ruby}/bin/ruby ${finalAttrs.finalPackage}/share/xml/docbook-xsl-nons/epub/bin/dbtoepub "$@"
++    exec -a dbtoepub ${ruby}/bin/ruby ${finalAttrs.finalPackage}/share/xml/docbook-xsl-ns/epub/bin/dbtoepub "$@"
    '';
  
    __structuredAttrs = true;
