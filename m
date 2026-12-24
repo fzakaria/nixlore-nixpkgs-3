@@ -1,65 +1,36 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] audiobookshelf: 3.0.0 -> 3.0.1
-Date: Thu, 24 Dec 2026 09:42:12 +0000
-Message-ID: <606832.patch.0cbd9522c62b@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] beam28Packages.erlang: 28.5.0.10 -> 28.5.0.11
+Date: Thu, 24 Dec 2026 09:42:13 +0000
+Message-ID: <606832.patch.ea05a29887da@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/0cbd9522c62bd02c762ec494c1f662b0ddf40cbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/ea05a29887dad0efc1050906c772c44a547d5de7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094212.8FPPEbNu5sCZlTVr8w1SnzRKWmBIyh7Ik3LaH_FG7ls@z>
+Message-ID: <20261224094213.80Q6yfqrZdd0cpmPbQ9kvpVuRAcTCS-lf8LhtJLfzVc@z>
 
-(cherry picked from commit d9cebdec6a04c179914838fe3b531ca484244ae3)
+Diff: https://github.com/erlang/otp/compare/OTP-28.5.0.10...OTP-28.5.0.11
+
+Changelog: https://github.com/erlang/otp/releases/tag/OTP-28.5.0.11
+(cherry picked from commit 9a8bc66324a872a52b37d008f365bdccf197a538)
 ---
- pkgs/by-name/au/audiobookshelf/client.nix  | 4 ++--
- pkgs/by-name/au/audiobookshelf/package.nix | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/interpreters/erlang/28.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/au/audiobookshelf/client.nix b/pkgs/by-name/au/audiobookshelf/client.nix
-index becd1bc16228..d136de4d6a4a 100644
---- a/pkgs/by-name/au/audiobookshelf/client.nix
-+++ b/pkgs/by-name/au/audiobookshelf/client.nix
-@@ -11,13 +11,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "audiobookshelf-client";
--  version = "1.0.1";
-+  version = "1.1.0";
+diff --git a/pkgs/development/interpreters/erlang/28.nix b/pkgs/development/interpreters/erlang/28.nix
+index 9ed7b58cc78a..8ca3becac59c 100644
+--- a/pkgs/development/interpreters/erlang/28.nix
++++ b/pkgs/development/interpreters/erlang/28.nix
+@@ -1,6 +1,6 @@
+ genericBuilder:
  
-   src = fetchFromGitHub {
-     owner = "audiobookshelf";
-     repo = "audiobookshelf-client-react";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AgS5IWV6s8KQGlZI/a+k9a+GHz8QaZ4YacbG/DaWBEs=";
-+    hash = "sha256-LZHoo6Q93e2K+6heXYyYbwPG3Iaii+z/kJaj1gjNFt0=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/au/audiobookshelf/package.nix b/pkgs/by-name/au/audiobookshelf/package.nix
-index 4bbc73e0dc9e..03731ef84b99 100644
---- a/pkgs/by-name/au/audiobookshelf/package.nix
-+++ b/pkgs/by-name/au/audiobookshelf/package.nix
-@@ -17,16 +17,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "audiobookshelf";
--  version = "3.0.0";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "advplyr";
-     repo = "audiobookshelf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bRQns+79WG+PelWxA3wsxaBkzHfUoLa04WtnzGFH3RI=";
-+    hash = "sha256-3xp0IRxbfTFfgxSN80zLD76Gu0MbNZ/moykCObF/MFc=";
-   };
- 
--  npmDepsHash = "sha256-QcZjB38/Ok4SnCn6zU0IPmdtfkNeJAt0sMFwX7p27rQ=";
-+  npmDepsHash = "sha256-ClxMU1tTC78GZbY/85oW4LkHDtkSD0i3r2jIlOhNolg=";
- 
-   nodejs = nodejs_24;
- 
+ genericBuilder {
+-  version = "28.5.0.10";
+-  hash = "sha256-tB5sO++NGkFfU3rJrPNThhmOcmtPjlVgbdVMk/ZKQWQ=";
++  version = "28.5.0.11";
++  hash = "sha256-EUxsTyZpYPQJURBxyRMQWXmmFRTJwFYKX7e7SSaQ+ho=";
+ }
