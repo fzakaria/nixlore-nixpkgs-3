@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mobly: 1.13.1 -> 1.14
-Date: Thu, 24 Dec 2026 03:54:25 +0000
-Message-ID: <606770.patch.6374ac82abfb@nixpkgs.nixlore.dev>
-In-Reply-To: <606770@nixpkgs.nixlore.dev>
-References: <606770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stardust-xr-server: remove upstreamed patch fix-seat-unwrap-panic.patch
+Date: Thu, 24 Dec 2026 03:55:18 +0000
+Message-ID: <606761.c8019720920@nixpkgs.nixlore.dev>
+In-Reply-To: <606761@nixpkgs.nixlore.dev>
+References: <606761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606770/commits/6374ac82abfb194cf8189cd732801a449f94a510
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606761#issuecomment-8019720920
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mobly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/mobly/default.nix b/pkgs/development/python-modules/mobly/default.nix
-index 73f3a83573c0..ef2b5637fc29 100644
---- a/pkgs/development/python-modules/mobly/default.nix
-+++ b/pkgs/development/python-modules/mobly/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "mobly";
--  version = "1.13.1";
-+  version = "1.14";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "mobly";
-     tag = version;
--    hash = "sha256-J0mP7l2JXZDSuQm5vsLB87zbFK7MmP5xc8T7qDS34M4=";
-+    hash = "sha256-INOJpXT2GJZLXs83V0Grq2StqI8ZOAiQwDRX6Wmc4bg=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606761`
+Commit: `a6d8a3310c2c0f4c78cc11f36278b76b1ce8ebc5`
