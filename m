@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] killport: 2.0.2 -> 2.0.3
-Date: Thu, 24 Dec 2026 07:07:24 +0000
-Message-ID: <606803.patch.ea15d79bfde3@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] rea: 7.1.0 -> 7.2.0 (#601512)
+Date: Thu, 24 Dec 2026 07:07:25 +0000
+Message-ID: <606803.patch.dab046109d52@nixpkgs.nixlore.dev>
 In-Reply-To: <606803@nixpkgs.nixlore.dev>
 References: <606803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606803/commits/ea15d79bfde34824b68b487c0ed5fc849e48e626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606803/commits/dab046109d526866cfecd73a2eeadc3bb7661a2e
 X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/killport/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ki/killport/package.nix b/pkgs/by-name/ki/killport/package.nix
-index 7416ea96d0f7..b8461a514f0b 100644
---- a/pkgs/by-name/ki/killport/package.nix
-+++ b/pkgs/by-name/ki/killport/package.nix
-@@ -7,14 +7,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "killport";
--  version = "2.0.2";
-+  version = "2.0.3";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-m2+rlVLmEODfGuY+pdhQRGLjDP3yBfu33VhYXMMSUEg=";
-+    hash = "sha256-KCFTs4MtGzF+uwtARusAXRv7bqC8XmumJMgz3MJJkFo=";
-   };
- 
--  cargoHash = "sha256-V3VWy+bAKeynod2u4eEJyywGAX4ASoNgRmiTe/ju1GU=";
-+  cargoHash = "sha256-5qkCFiN+S0Jk6i0f0tkfo2lhxfY7D2qYlsGdqCkuFqs=";
- 
-   nativeBuildInputs = [ rustPlatform.bindgenHook ];
- 
+[nixlore: commit dab046109d526866cfecd73a2eeadc3bb7661a2e is a merge and has no patch of its own.]
