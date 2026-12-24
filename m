@@ -1,43 +1,39 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] libselinux: 3.11 -> 3.12.1
-Date: Thu, 24 Dec 2026 02:22:45 +0000
-Message-ID: <606748.patch.fed7752f873c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] libsemanage: 3.11 -> 3.12.1
+Date: Thu, 24 Dec 2026 02:22:46 +0000
+Message-ID: <606748.patch.e64b8f1d032f@nixpkgs.nixlore.dev>
 In-Reply-To: <606748@nixpkgs.nixlore.dev>
 References: <606748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606748/commits/fed7752f873ca6cdf90e6394b519ef708557b64c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606748/commits/e64b8f1d032f0e4c140aa24d45c900a65088112a
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224022245.XoJEszraLAnTW8krSlSM7Q-W_v0-Rl1LdsJZeF41BXE@z>
+Message-ID: <20261224022246.j4knNHH-2R0Ov-PvFhSbby5x15EL-v8B3h_yb--fUnE@z>
 
 ---
- pkgs/by-name/li/libselinux/package.nix | 6 +++---
+ pkgs/by-name/li/libsemanage/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libselinux/package.nix b/pkgs/by-name/li/libselinux/package.nix
-index e628f0486a38..df6067e6e728 100644
---- a/pkgs/by-name/li/libselinux/package.nix
-+++ b/pkgs/by-name/li/libselinux/package.nix
-@@ -18,7 +18,7 @@ assert enablePython -> swig != null && python3 != null && !stdenv.hostPlatform.i
+diff --git a/pkgs/by-name/li/libsemanage/package.nix b/pkgs/by-name/li/libsemanage/package.nix
+index d37f651c1a29..c81a3cdcdb85 100644
+--- a/pkgs/by-name/li/libsemanage/package.nix
++++ b/pkgs/by-name/li/libsemanage/package.nix
+@@ -16,12 +16,12 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libselinux";
+   pname = "libsemanage";
 -  version = "3.11";
 +  version = "3.12.1";
    inherit (libsepol) se_url;
  
-   outputs = [
-@@ -30,8 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional enablePython "py";
- 
    src = fetchurl {
--    url = "${finalAttrs.se_url}/${finalAttrs.version}/libselinux-${finalAttrs.version}.tar.gz";
--    hash = "sha256-c9QZxuIOh0rapAGTcsvQl+7PTSduE/J+xeZ9NcC9IDw=";
-+    url = "${finalAttrs.se_url}/v${finalAttrs.version}/libselinux-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-pIagcee6yQNKDEBte1CUCy9/Uevqlah1++2KGKwcGtw=";
+-    url = "${finalAttrs.se_url}/${finalAttrs.version}/libsemanage-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-52FgKGu/sIIWAsbAwyIOvPNmrTJG07nQoPvvzTXoYEM=";
++    url = "${finalAttrs.se_url}/v${finalAttrs.version}/libsemanage-${finalAttrs.version}.tar.gz";
++    hash = "sha256-+k6lAfpWSQxncXmX3+Bq5RhKX5hBqFz0aw3qHRmtmok=";
    };
  
-   nativeBuildInputs = [
+   outputs = [
