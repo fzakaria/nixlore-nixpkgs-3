@@ -1,27 +1,58 @@
-From: "Stzx" <Stzx@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/ccache: love and attention
-Date: Fri, 25 Dec 2026 15:10:38 +0000
-Message-ID: <592824.rc5055713939@nixpkgs.nixlore.dev>
-In-Reply-To: <592824.patch.66d87942ef27@nixpkgs.nixlore.dev>
-References: <592824@nixpkgs.nixlore.dev> <592824.patch.66d87942ef27@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] docbook-xsl-{nons,ns}: migrate to by-name, convert hashes to SRI, inline suffixes
+Date: Thu, 24 Dec 2026 15:35:53 +0000
+Message-ID: <606956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592824#discussion_r5055713939
-X-GitHub-Login: Stzx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606956
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224153553.ulyNszapZiqmIJ45vb7J98iiUMnu9hN6MxdzVLJgWJw@z>
 
-> diff --git a/nixos/modules/programs/ccache.nix b/nixos/modules/programs/ccache.nix
-> @@ -7,6 +7,36 @@
-> [...]
-> +    if builtins.isBool value then
-> +      lib.boolToString value
-> +    else if builtins.isList value then
-> +      builtins.concatStringsSep " " (map toString value)
-> +    else
-> +      toString value;
-> +
-> +  sloppinessEnum = lib.types.enum [
+Migrate `docbook-xsl-nons` and `docbook-xsl-ns` to by-name.
 
-Is a special check really necessary? (I'm just worried about the maintenance burden.)
+- Split the shared `common` builder into standalone `stdenv.mkDerivation` definitions using `finalAttrs` and `strictDeps = true`.
+- Converted legacy base32 `sha256` hashes to SRI `hash` attributes and removed `suffix` / `legacySuffix` indirections across both `package.nix` files and `catalog-legacy-uris.patch`.
+- Inlined the `docbook-xsl-nons` and `docbook-xsl-ns` paths, symlinks, and `passthru.dbtoepub` scripts.
+- Note: compared to the previous `default.nix`, `preFixup` (`chmod a-x` on `dbtoepub` and `pdf2index`) and `passthru.pdf2index` are not present in the split derivations.
+- Merged @SFrijters commits 3f27df0c2dbc1e564a1bed0a06bd5aacc19c326d, b2f2d578cfc81106d5e44e223b47a8ed12225ed6 into the `docbook-xsl-nons` and `docbook-xsl-ns` package files.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606956
+base-commit: 25a2789b583b285ec8d466e7627b4f17bca2280c
