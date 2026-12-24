@@ -1,138 +1,119 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qcm: drop
-Date: Thu, 24 Dec 2026 11:56:18 +0000
-Message-ID: <606880.patch.8e1f4f2bb548@nixpkgs.nixlore.dev>
-In-Reply-To: <606880@nixpkgs.nixlore.dev>
-References: <606880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: refactor replace-workspace-values to reduce code duplication
+Date: Thu, 24 Dec 2026 11:59:09 +0000
+Message-ID: <596092.c8032129733@nixpkgs.nixlore.dev>
+In-Reply-To: <596092@nixpkgs.nixlore.dev>
+References: <596092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606880/commits/8e1f4f2bb54806aefae1a22316ea74fcd6b050ce
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596092#issuecomment-8032129733
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
----
- pkgs/by-name/qc/qcm/package.nix               | 58 -------------------
- pkgs/by-name/qc/qcm/remove_cubeb_vendor.patch | 33 -----------
- pkgs/top-level/aliases.nix                    |  1 +
- 3 files changed, 1 insertion(+), 91 deletions(-)
- delete mode 100644 pkgs/by-name/qc/qcm/package.nix
- delete mode 100644 pkgs/by-name/qc/qcm/remove_cubeb_vendor.patch
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qc/qcm/package.nix b/pkgs/by-name/qc/qcm/package.nix
-deleted file mode 100644
-index 018f14af9890..000000000000
---- a/pkgs/by-name/qc/qcm/package.nix
-+++ /dev/null
-@@ -1,58 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--  pkg-config,
--  qt6,
--  curl,
--  ffmpeg,
--  cubeb,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "qcm";
--  version = "1.1.2";
--
--  src = fetchFromGitHub {
--    owner = "hypengw";
--    repo = "Qcm";
--    tag = "v${finalAttrs.version}";
--    fetchSubmodules = true;
--    hash = "sha256-41GsG+NKCMw+LuRUf31ilRso/SkKYVV3IrMSviOZdWs=";
--  };
--
--  patches = [
--    ./remove_cubeb_vendor.patch
--  ];
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    qt6.wrapQtAppsHook
--  ];
--
--  buildInputs = [
--    qt6.qtbase
--    qt6.qtdeclarative
--    qt6.qtsvg
--    qt6.qtwayland
--    curl
--    ffmpeg
--    cubeb
--  ];
--
--  # Correct qml import path
--  postInstall = ''
--    mv $out/lib/qt6 $out/lib/qt-6
--  '';
--
--  meta = {
--    description = "Unofficial Qt client for netease cloud music";
--    homepage = "https://github.com/hypengw/Qcm";
--    license = lib.licenses.gpl2Plus;
--    mainProgram = "Qcm";
--    maintainers = with lib.maintainers; [ aleksana ];
--    platforms = lib.platforms.linux;
--  };
--})
-diff --git a/pkgs/by-name/qc/qcm/remove_cubeb_vendor.patch b/pkgs/by-name/qc/qcm/remove_cubeb_vendor.patch
-deleted file mode 100644
-index 298424856414..000000000000
---- a/pkgs/by-name/qc/qcm/remove_cubeb_vendor.patch
-+++ /dev/null
-@@ -1,33 +0,0 @@
--diff --git a/player/CMakeLists.txt b/player/CMakeLists.txt
--index c160e10..62c2611 100644
----- a/player/CMakeLists.txt
--+++ b/player/CMakeLists.txt
--@@ -25,4 +25,4 @@ target_include_directories(
-- target_link_libraries(
--   player
--   PUBLIC core error asio_helper PkgConfig::LIBAV
---  PRIVATE ctre cubeb::cubeb)
--+  PRIVATE ctre cubeb)
--diff --git a/third_party/CMakeLists.txt b/third_party/CMakeLists.txt
--index 45345d3..f797b48 100644
----- a/third_party/CMakeLists.txt
--+++ b/third_party/CMakeLists.txt
--@@ -41,10 +41,7 @@ option(USE_SANITIZERS "" OFF)
-- set(USE_WINMM
--     OFF
--     CACHE BOOL "")
---add_subdirectory(cubeb EXCLUDE_FROM_ALL)
---set_property(TARGET cubeb PROPERTY MSVC_RUNTIME_LIBRARY
---                                   "MultiThreaded$<$<CONFIG:Debug>:Debug>")
---add_library(cubeb::cubeb ALIAS cubeb)
--+find_package(cubeb REQUIRED)
-- 
-- option(KDSingleApplication_QT6 "" ON)
-- option(KDSingleApplication_STATIC "" ON)
--@@ -55,4 +52,4 @@ add_subdirectory(KDSingleApplication)
-- 
-- 
-- add_library(pegtl INTERFACE)
---target_include_directories(pegtl INTERFACE PEGTL/include)
--\ No newline at end of file
--+target_include_directories(pegtl INTERFACE PEGTL/include)
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 8a448c55f878..5181bc18036f 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2455,6 +2455,7 @@ mapAliases {
-   q2pro = throw "'q2pro' has been removed as upstream repository was deleted and no direct active forks were available."; # Added 2025-12-27
-   qbz = throw "'qbz' has been removed at the request of the upstream maintainer; the source is no longer available"; # Added 2026-09-18
-   qcachegrind = throw "'qcachegrind' has been removed, as it depends on KDE Gear 5, which has reached EOL"; # Added 2025-08-20
-+  qcm = throw "'qcm' has been removed due to being unmaintained in nixpkgs"; # Added 2026-12-25
-   qes = throw "'qes' has been removed, as it has been merged into shkd"; # Added 2025-12-21
-   qflipper = throw "'qflipper' has been renamed to/replaced by 'qFlipper'"; # Converted to throw 2025-10-27
-   qgo = throw "'qgo' has been removed because upstream no longer develops it"; # Added 2026-09-02
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 596092`
+Commit: `586c06f963a8e0028e3228734549b8a38ea3c785`
+
+---
+### `x86_64-linux`
+
+  ❌ 3 packages failed to build:
+
+- anytype-cli
+- python315Packages.python-flirt
+- sapling
+
+  ✅ 17 packages built:
+
+- krakatau2
+- cargo-minimal-versions
+- python314Packages.python-flirt
+- anytype-heart
+- tantivy-go
+- capa (python314Packages.flare-capa)
+- flare-floss
+- tests.importCargoLock.gitDependencyCargoConfig
+- tests.importCargoLock.gitDependencyRev
+- tests.importCargoLock.gitDependency
+- tests.importCargoLock.gitDependencyTag
+- tests.importCargoLock.gitDependencyBranch
+- tests.importCargoLock.gitDependencyWorkspaceInheritance
+- tests.importCargoLock.gitDependencyRevNonWorkspaceNestedCrate
+- techmino
+- netease-cloud-music-gtk
+- anytype
+
+---
+
+Error logs: `x86_64-linux`
+
+anytype-cli
+<pre>Building subPackage ./cmd/service/uninstall
+Building subPackage ./cmd/shell
+Building subPackage ./cmd/space
+Building subPackage ./cmd/space/join
+Building subPackage ./cmd/space/leave
+Building subPackage ./cmd/space/list
+Building subPackage ./cmd/update
+Building subPackage ./cmd/version
+Building subPackage ./core
+Building subPackage ./core/config
+Building subPackage ./core/grpcserver
+Building subPackage ./core/output
+Building subPackage ./core/serviceprogram
+Building subPackage ./core/updatecheck
+buildPhase completed in 1 minutes 23 seconds
+Running phase: checkPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
+/build/go-build3396241226/b001/create.test: error while loading shared libraries: libzstd.so.1: cannot open shared object file: No such file or directory
+FAIL	github.com/anyproto/anytype-cli/cmd/auth/apikey/create	0.000s
+FAIL</pre>
+
+python315Packages.python-flirt
+<pre>  cargo:rustc-check-cfg=cfg(Py_3_13)
+  cargo:rustc-check-cfg=cfg(Py_3_14)
+  cargo:rustc-check-cfg=cfg(Py_3_15)
+  cargo:rerun-if-env-changed=PYO3_CROSS
+  cargo:rerun-if-env-changed=PYO3_CROSS_LIB_DIR
+  cargo:rerun-if-env-changed=PYO3_CROSS_PYTHON_VERSION
+  cargo:rerun-if-env-changed=PYO3_CROSS_PYTHON_IMPLEMENTATION
+  cargo:rerun-if-env-changed=PYO3_PRINT_CONFIG
+  cargo:rerun-if-env-changed=PYO3_USE_ABI3_FORWARD_COMPATIBILITY
+
+  --- stderr
+  error: the configured Python version (3.15) is newer than PyO3&#x27;s maximum supported version (3.14)
+  = help: this package is being built with PyO3 version 0.27.2
+  = help: check https://crates.io/crates/pyo3 for the latest PyO3 version available
+  = help: updating this package to the latest version of PyO3 may provide compatibility with this Python version
+  = help: set PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1 to suppress this check and build anyway using the stable ABI
+warning: build failed, waiting for other jobs to finish...
+💥 maturin failed
+  Caused by: Failed to build a native library through cargo
+  Caused by: Cargo build finished with &quot;exit status: 101&quot;: `env -u CARGO PYO3_BUILD_EXTENSION_MODULE=&quot;1&quot; PYO3_ENVIRONMENT_SIGNATURE=&quot;cpython-3.15-64bit&quot; PYO3_PYTHON=&quot;/nix/store/zrkyi8sbqcj61bfqqfij3xab7gsg71zm-python3-3.15.3/bin/python3.15&quot; PYTHON_SYS_EXECUTABLE=&quot;/nix/store/zrkyi8sbqcj61bfqqfij3xab7gsg71zm-python3-3.15.3/bin/python3.15&quot; &quot;cargo&quot; &quot;rustc&quot; &quot;--jobs&quot; &quot;10&quot; &quot;--profile&quot; &quot;release&quot; &quot;--target&quot; &quot;x86_64-unknown-linux-gnu&quot; &quot;--message-format&quot; &quot;json-render-diagnostics&quot; &quot;--offline&quot; &quot;--manifest-path&quot; &quot;/build/source/pyflirt/Cargo.toml&quot; &quot;--lib&quot; &quot;--&quot; &quot;-C&quot; &quot;strip=symbols&quot;`</pre>
+
+sapling
+<pre>     |
+
+    Building [========&gt;                ] 313/784: url, sha2, regex-automata, …
+   Compiling num_cpus v1.17.0
+    Building [=========&gt;               ] 314/784: url, sha2, regex-automata, …
+For more information about this error, try `rustc --explain E0425`.
+    Building [=========&gt;               ] 314/784: url, sha2, regex-automata, …
+error: could not compile `zstd-safe` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+    Building [=========&gt;               ] 315/784: url, sha2, regex-automata, …
+    Building [=========&gt;               ] 316/784: url, sha2, regex-automata, …
+    Building [=========&gt;               ] 317/784: url, sha2, regex-automata, …
+    Building [=========&gt;               ] 318/784: sha2, regex-automata, libz-…
+    Building [=========&gt;               ] 319/784: regex-automata, libz-sys(bu…
+    Building [=========&gt;               ] 320/784: regex-automata, libz-sys(bu…
+    Building [=========&gt;               ] 321/784: libz-sys(build), libnghttp2…
+    Building [=========&gt;               ] 322/784: libnghttp2-sys(build), sapl…
+warning: `sapling-indexedlog` (lib) generated 14 warnings (run `cargo fix --lib -p sapling-indexedlog` to apply 14 suggestions)
+    Building [=========&gt;               ] 323/784: libnghttp2-sys(build)
+error: compilation of Rust target &#x27;hgmain&#x27; failed</pre>
