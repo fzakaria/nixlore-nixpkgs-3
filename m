@@ -1,17 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tamarin-prover: build with default GHC
-Date: Wed, 23 Dec 2026 21:49:54 +0000
-Message-ID: <606662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] liquidprompt: 2.2.1 -> 2.3.0
+Date: Thu, 24 Dec 2026 16:06:21 +0000
+Message-ID: <606964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606662
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606964
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223214954.3Hd-p-DFILU84HF4u2hG1MIdbRIrn10m3hCryEhhgzk@z>
+Message-ID: <20261224160621.gd26kyk34AQ0Ep5Wqok3y0Bvrf8-4rj0u0oucB8zru0@z>
 
-Getting things off of GHC 9.6...
+Update Liquid Prompt from 2.2.1 to 2.3.0.
+
+- [Release notes](https://github.com/liquidprompt/liquidprompt/releases/tag/v2.3.0)
+- [Upstream diff](https://github.com/liquidprompt/liquidprompt/compare/v2.2.1...v2.3.0)
+
+This release adds support for gitstatusd and shpool, improves path formatting, updates Nerd Fonts symbols, introduces help for public functions, and includes various bug fixes.
+
+The package builds cleanly. Core functionality was manually verified in both Bash and Zsh, including:
+
+- Prompt initialization.
+- Directory navigation and Git status display.
+- Public function help (`lp_help`).
+- Toggling the prompt on and off (`prompt_on` and `prompt_off`).
 
 ## Things done
 
@@ -19,8 +31,19 @@ Getting things off of GHC 9.6...
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -37,5 +60,5 @@ Getting things off of GHC 9.6...
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606662
-base-commit: eb529b0e593cc2b4a0de7989af3611e765d0ea7b
+GitHub: https://github.com/NixOS/nixpkgs/pull/606964
+base-commit: f01bbf08959285e6fa0205e81292089af3cf9987
