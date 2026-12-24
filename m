@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_035/100]_[Backport_staging-26.11]_mariadb:_fix_galera=5F?= =?utf-8?q?new=5Fcluster_on_NixOS_(#5=E2=80=A6?=
-Date: Thu, 24 Dec 2026 09:41:28 +0000
-Message-ID: <606832.patch.6710bb0ad1a3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_036/100]_[26.11]_haskellPackages.unordered-containers:_0?= =?utf-8?q?.2.21_->_0.2.21.1_(#59=E2=80=A6?=
+Date: Thu, 24 Dec 2026 09:41:29 +0000
+Message-ID: <606832.patch.792a82897db2@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/6710bb0ad1a3c85d5b4c5bc60e853a9384258ae1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/792a82897db2f83357a1c49c6ec5edb0b69a3dcb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094128.UVKqFwMQq3FV9GIlq9FroEGbNEdyKRTopnjb7fMTqqs@z>
+Message-ID: <20261224094129.6wJnDZsO1r3YJonn6sCBW7xj3KhfzCYVO0bd6jjOTZI@z>
 
-[nixlore: commit 6710bb0ad1a3c85d5b4c5bc60e853a9384258ae1 is a merge and has no patch of its own.]
+[nixlore: commit 792a82897db2f83357a1c49c6ec5edb0b69a3dcb is a merge and has no patch of its own.]
