@@ -1,96 +1,88 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] nixos/tests/wrappers: test secure_getenv
-Date: Thu, 24 Dec 2026 09:07:30 +0000
-Message-ID: <606823.patch.dd4909a13be0@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] nixos/tests/wrappers: check AT_SECURE auxval
+Date: Thu, 24 Dec 2026 09:07:31 +0000
+Message-ID: <606823.patch.0c2812189add@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/dd4909a13be01b3ae63684c30829bf35740178a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/0c2812189addea43b627301c972d4138f6acb4be
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/wrappers.nix | 44 ++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 42 insertions(+), 2 deletions(-)
+ nixos/tests/wrappers.nix | 41 +++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 40 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/tests/wrappers.nix b/nixos/tests/wrappers.nix
-index 87ec22d4a646..5bd064738a2b 100644
+index 5bd064738a2b..83c155fce1b0 100644
 --- a/nixos/tests/wrappers.nix
 +++ b/nixos/tests/wrappers.nix
-@@ -1,4 +1,4 @@
--{ pkgs, ... }:
-+{ pkgs, lib, ... }:
- let
-   userUid = 1000;
-   usersGid = 100;
-@@ -9,12 +9,25 @@ let
-       # See https://bugs.busybox.net/show_bug.cgi?id=15101
-       extraConfig = "CONFIG_FEATURE_SUID n";
-     };
-+
-+  secure_getenv =
+@@ -22,6 +22,18 @@ let
+           return 0;
+       }
+     '';
++  get_at_secure =
 +    pkgs:
-+    pkgs.writeCBin "secure_getenv-foo" ''
-+      #define _GNU_SOURCE
++    pkgs.writeCBin "get-at_secure" ''
 +      #include <stdio.h>
-+      #include <stdlib.h>
-+      int main(void) {
-+          char *x = secure_getenv("FOO");
-+          printf("FOO=%s", x);
++      #include <sys/auxv.h>
++      int main(void)
++      {
++          unsigned long secure = getauxval(AT_SECURE);
++          printf("AT_SECURE=%lu\n", secure);
 +          return 0;
 +      }
 +    '';
  in
  {
    name = "wrappers";
- 
-   nodes.machine =
--    { config, pkgs, ... }:
-+    { lib, pkgs, ... }:
-     {
-       ids.gids.users = usersGid;
- 
-@@ -59,6 +72,27 @@ in
-           program = "capsh_with_chown";
-           capabilities = "cap_chown+ep";
+@@ -93,6 +105,27 @@ in
+           setgid = true;
+           source = lib.getExe (secure_getenv pkgs);
          };
-+        cap-secure_getenv = {
++        cap-get-at_secure = {
 +          enable = true;
 +          owner = "root";
 +          group = "root";
 +          capabilities = "cap_chown+ep";
-+          source = lib.getExe (secure_getenv pkgs);
++          source = lib.getExe (get_at_secure pkgs);
 +        };
-+        suid-secure_getenv = {
++        suid-get-at_secure = {
 +          enable = true;
 +          owner = "root";
 +          group = "root";
 +          setuid = true;
-+          source = lib.getExe (secure_getenv pkgs);
++          source = lib.getExe (get_at_secure pkgs);
 +        };
-+        sgid-secure_getenv = {
++        sgid-get-at_secure = {
 +          enable = true;
 +          owner = "root";
 +          group = "root";
 +          setgid = true;
-+          source = lib.getExe (secure_getenv pkgs);
++          source = lib.getExe (get_at_secure pkgs);
 +        };
        };
      };
  
-@@ -135,6 +169,12 @@ in
+@@ -169,11 +202,17 @@ in
        t.assertNotIn("OUTPUT_CHARSET", env)
        t.assertIn("HARMLESS", env)
  
-+    with subtest("secure_getenv cleans env vars"):
-+      test_as_regular('FOO=bar ${lib.getExe (secure_getenv pkgs)}', 'FOO=bar')
-+      test_as_regular('FOO=bar /run/wrappers/bin/suid-secure_getenv', 'FOO=(null)')
-+      test_as_regular('FOO=bar /run/wrappers/bin/sgid-secure_getenv', 'FOO=(null)')
-+      test_as_regular('FOO=bar /run/wrappers/bin/cap-secure_getenv', 'FOO=bar') # UH OH; secure_getenv() does not return null on capability wrapper reexec
++    with subtest("AT_SECURE auxval"):
++      test_as_regular('${lib.getExe (get_at_secure pkgs)}', 'AT_SECURE=0')
++      test_as_regular('/run/wrappers/bin/suid-get-at_secure', 'AT_SECURE=1')
++      test_as_regular('/run/wrappers/bin/sgid-get-at_secure', 'AT_SECURE=1')
++      test_as_regular('/run/wrappers/bin/cap-get-at_secure', 'AT_SECURE=0') # UH OH; reexec drops AT_SECURE while also propagating capabilities, this is potentially unsafe
 +
+     with subtest("secure_getenv cleans env vars"):
+       test_as_regular('FOO=bar ${lib.getExe (secure_getenv pkgs)}', 'FOO=bar')
+       test_as_regular('FOO=bar /run/wrappers/bin/suid-secure_getenv', 'FOO=(null)')
+       test_as_regular('FOO=bar /run/wrappers/bin/sgid-secure_getenv', 'FOO=(null)')
+-      test_as_regular('FOO=bar /run/wrappers/bin/cap-secure_getenv', 'FOO=bar') # UH OH; secure_getenv() does not return null on capability wrapper reexec
++      test_as_regular('FOO=bar /run/wrappers/bin/cap-secure_getenv', 'FOO=bar') # UH OH; secure_getenv() does not return null on capability wrapper reexec, because secure_getenv() only checks AT_SECURE
+ 
      # Test that the only user of apparmor policy includes generated by
      # wrappers works. Ideally this'd be located in a test for the module that
-     # actually makes the apparmor policy for ping, but there's no convenient
