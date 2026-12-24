@@ -1,15 +1,17 @@
-From: "ulic-youthlic" <ulic-youthlic@users.noreply.github.com>
+From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-rime: 0-unstable-2026-12-13 -> 0-unstable-2026-12-22
-Date: Thu, 24 Dec 2026 14:10:43 +0000
-Message-ID: <606910.c8035674990@nixpkgs.nixlore.dev>
-In-Reply-To: <606910@nixpkgs.nixlore.dev>
-References: <606910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umple: 1.38.0 -> 1.38.1
+Date: Thu, 24 Dec 2026 14:11:39 +0000
+Message-ID: <606781.r6497277901@nixpkgs.nixlore.dev>
+In-Reply-To: <606781@nixpkgs.nixlore.dev>
+References: <606781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606910#issuecomment-8035674990
-X-GitHub-Login: ulic-youthlic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606781#pullrequestreview-6497277901
+X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: MysteryBlokHed <MysteryBlokHed@users.noreply.github.com>
