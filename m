@@ -1,48 +1,59 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.strings: avoid O(n^2) concat in normalizePath and intermediate attrset in escapeURL
-Date: Thu, 24 Dec 2026 11:51:50 +0000
-Message-ID: <606873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.strings: avoid O(n^2) concat in normalizePath and intermediate attrset in escapeURL
+Date: Thu, 24 Dec 2026 11:51:51 +0000
+Message-ID: <606873.patch.3f57a3d9dd75@nixpkgs.nixlore.dev>
+In-Reply-To: <606873@nixpkgs.nixlore.dev>
+References: <606873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606873/commits/3f57a3d9dd75e0eebfcd24cda11cef31a0ec4762
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `lib/strings.nix`:
-  - `normalizePath`: `addContextFrom s (concatStringsSep "/" (filter isString (split "/+" s)))`
-  - `escapeURL`: `map ... (attrValues toEscape)` instead of `mapAttrsToList (_: c: ...) toEscape`
-  - `toCamelCase`: `parts != [ ]` instead of `length parts > 0`
-
-### Benchmarks (3-run median, `--no-eval-cache`, Nix 2.35.6)
-
-| Benchmark | Eval CPU | Peak RSS | GC Allocated | Thunks |
-| --- | ---: | ---: | ---: | ---: |
-| `normalizePath` (1k paths) | 98.6 → 26.2 ms (-73.5%) | 65.0 → 40.5 MiB (-37.7%) | 24.2 → 1.6 MiB (-93.2%) | 59,626 → 3,624 (-93.9%) |
-
-### Tests
-- `lib/tests/misc.nix`: `[ ]`
-- `lib/tests/strings.sh`: `tests ok`
-- Verified string context preservation via `builtins.getContext`
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy] (draft created with Antigravity (Gemini) + `nixperf`; pending human review before marking ready).
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Antigravity (Gemini)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606873
-base-commit: 6ada463490b924b7d9dd622bb63aaa01699f2b4f
+ lib/strings.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/lib/strings.nix b/lib/strings.nix
+index b917772015f7..b04ec006f7e7 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -764,16 +764,13 @@ rec {
+     :::
+   */
+   normalizePath =
+-    let
+-      startsWithSlash = hasSuffix "/";
+-    in
+     s:
+     if isPath s then
+       throw ''
+         lib.strings.normalizePath: The argument (${toString s}) is a path value, but only strings are supported.
+             Path values are always normalised in Nix, so there's no need to call this function on them.''
+     else
+-      foldl' (x: y: if y == "/" && startsWithSlash x then x else x + y) "" (stringToCharacters s);
++      addContextFrom s (concatStringsSep "/" (filter isString (split "/+" s)));
+ 
+   /**
+     Depending on the boolean `cond`, return either the given string
+@@ -1218,7 +1215,7 @@ rec {
+       toEscape = removeAttrs asciiTable unreserved;
+     in
+     replaceStrings (attrNames toEscape) (
+-      mapAttrsToList (_: c: "%${fixedWidthString 2 "0" (toHexString c)}") toEscape
++      map (c: "%${fixedWidthString 2 "0" (toHexString c)}") (attrValues toEscape)
+     );
+ 
+   /**
+@@ -1697,7 +1694,7 @@ rec {
+           ) true) separators
+         );
+ 
+-        first = if length parts > 0 then toLower (head parts) else "";
++        first = if parts != [ ] then toLower (head parts) else "";
+         rest = if length parts > 1 then map toSentenceCase (tail parts) else [ ];
+       in
+       concatStrings ([ first ] ++ rest);
