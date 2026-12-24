@@ -1,19 +1,41 @@
-From: "assembledev" <assembledev@users.noreply.github.com>
+From: "palkx" <palkx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tformula: init at 0.3.1
-Date: Thu, 24 Dec 2026 16:52:43 +0000
-Message-ID: <601770.r6498947880@nixpkgs.nixlore.dev>
-In-Reply-To: <601770@nixpkgs.nixlore.dev>
-References: <601770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tabularis: 0.30.0 -> 0.38.0
+Date: Thu, 24 Dec 2026 16:54:41 +0000
+Message-ID: <606974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601770#pullrequestreview-6498947880
-X-GitHub-Login: assembledev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606974
+X-GitHub-Login: palkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got this error on x86_64-linux with the example from PR, can you reproduce this? Appears to happen intermittently.
-```sh
-$ tformula codex
-tformula: Data error
-```
+Upgrade tabularis package: 0.30->0.38
+
+[Changelog](https://github.com/TabularisDB/tabularis/blob/v0.38.0/CHANGELOG.md)
+
+## Things done
+
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux (release executable and Debian bundle)
+- [x] Nixpkgs release notes
+
+### Verification
+
+- `tabularis --version` → `tabularis 0.38.0`
+- PostgreSQL plugin installation, saved connection migration and restart, and PostgreSQL 18.7 connection smoke test
+- Linked-folder Git and MCP tunnel shutdown tests → 17 passed in a local sandbox
+- `nixfmt --check` and `git diff --check` → passed
+- Full sandboxed Rust suite → pending local rerun
+- Tests kept: none
+
+Reviewed with sol-loop: 2 rounds with GPT-6.2 Sol. Verdict: approved.
+
+Assisted-by: OpenAI Codex (gpt-6.2-sol), T3 Code
+
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606974
+base-commit: f9a4bc42de9c0203b7ef1feb2a11c2bd5a778d2f
