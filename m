@@ -1,48 +1,19 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/inventree: fix gixy lints
-Date: Thu, 24 Dec 2026 04:55:07 +0000
-Message-ID: <606776.patch.e356d4f06944@nixpkgs.nixlore.dev>
-In-Reply-To: <606776@nixpkgs.nixlore.dev>
-References: <606776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.4.2 -> 0.4.4
+Date: Thu, 24 Dec 2026 04:55:47 +0000
+Message-ID: <606729.c8021143044@nixpkgs.nixlore.dev>
+In-Reply-To: <606729@nixpkgs.nixlore.dev>
+References: <606729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606776/commits/e356d4f069440425dcfcdcf1698de411833a7052
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606729#issuecomment-8021143044
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the proxy_pass_normalized and add_header_redefinition lints.
----
- nixos/modules/services/misc/inventree.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+>Affected versions
 
-diff --git a/nixos/modules/services/misc/inventree.nix b/nixos/modules/services/misc/inventree.nix
-index 70d386e96063..42517bed14e1 100644
---- a/nixos/modules/services/misc/inventree.nix
-+++ b/nixos/modules/services/misc/inventree.nix
-@@ -272,7 +272,7 @@ in
-                 '';
-                 proxyPass = "http://unix:${unixPath}";
-               };
--              "/auth" = {
-+              "~ ^/auth/?$" = {
-                 # same reasoning as "/"; this subrequest also reaches Django
-                 recommendedProxySettings = true;
-                 extraConfig = ''
-@@ -290,6 +290,7 @@ in
- 
-                   # Caching settings
-                   expires 30d;
-+                  add_header_inherit merge;
-                   add_header Pragma public;
-                   add_header Cache-Control "public";
-                 '';
-@@ -298,6 +299,7 @@ in
-                 alias = "${cfg.settings.INVENTREE_MEDIA_ROOT}/";
-                 extraConfig = ''
-                   auth_request /auth;
-+                  add_header_inherit merge;
-                   add_header Content-disposition "attachment";
-                 '';
-               };
+>= 0.0.164, <= 0.4.3
+
+nixos-26.11 branch: https://github.com/NixOS/nixpkgs/blob/1fbe61b5b2777efca71359c92e61e1a638760997/pkgs/by-name/ru/rumdl/package.nix#L16
