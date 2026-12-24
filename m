@@ -1,49 +1,37 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/91] nixos/test-driver: only clean up vhost_vsock if it exists
-Date: Thu, 24 Dec 2026 09:06:09 +0000
-Message-ID: <606823.patch.58db54c5adb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/91] nixos/systemd/userdb: load users from systemd credentials
+Date: Thu, 24 Dec 2026 09:06:10 +0000
+Message-ID: <606823.patch.84f27a5077ac@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/58db54c5adb06aa8cc681cb69f81c8022e37e004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/84f27a5077ac6becc18dba54c02c8ba6945db063
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090609.XqKcYZaLJyXCj3x29-xouPFkVGEDzZjC6vOKUM-Sd2M@z>
+Message-ID: <20261224090610.JujoxXXds49rn10H3QBwpkBIlKAbjwFFa6jhdSt3XaM@z>
 
-Closes #594099
+Enables the systemd-userdb-load-credentials service, which sets up user
+accounts based on systemd system credentials.
 ---
- nixos/lib/test-driver/src/test_driver/driver.py      | 2 +-
- nixos/tests/nixos-test-driver/nspawn-interactive.nix | 4 ++++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ nixos/modules/system/boot/systemd/userdbd.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
-index 47ed6c1c0715..f6ae583c6c48 100644
---- a/nixos/lib/test-driver/src/test_driver/driver.py
-+++ b/nixos/lib/test-driver/src/test_driver/driver.py
-@@ -324,7 +324,7 @@ class Driver:
-                 except Exception as e:
-                     self.logger.error(f"Error during cleanup of vlan{vlan.nr}: {e}")
+diff --git a/nixos/modules/system/boot/systemd/userdbd.nix b/nixos/modules/system/boot/systemd/userdbd.nix
+index 8f88f0960433..42fa859a6c80 100644
+--- a/nixos/modules/system/boot/systemd/userdbd.nix
++++ b/nixos/modules/system/boot/systemd/userdbd.nix
+@@ -61,9 +61,11 @@ in
+     systemd.additionalUpstreamSystemUnits = [
+       "systemd-userdbd.socket"
+       "systemd-userdbd.service"
++      "systemd-userdb-load-credentials.service"
+     ];
  
--            if self.config.enable_ssh_backdoor:
-+            if self.config.enable_ssh_backdoor and self.config.vms:
-                 try:
-                     del self.vhost_vsock
-                 except Exception as e:
-diff --git a/nixos/tests/nixos-test-driver/nspawn-interactive.nix b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
-index f37faf5bb4b8..ef587dcfc2fa 100644
---- a/nixos/tests/nixos-test-driver/nspawn-interactive.nix
-+++ b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
-@@ -15,6 +15,10 @@ in
-   name = "nspawn-interactive";
-   meta.teams = [ lib.teams.test-driver ];
+     systemd.sockets.systemd-userdbd.wantedBy = [ "sockets.target" ];
++    systemd.services.systemd-userdb-load-credentials.wantedBy = [ "sysinit.target" ];
  
-+  # Make sure we don't regress on https://github.com/NixOS/nixpkgs/issues/594099,
-+  # test-failure with sshBackdoor.enable=true and only container tests.
-+  sshBackdoor.enable = true;
-+
-   containers.machine = {
-     imports = [ ../common/x11.nix ];
-     virtualisation.vlans = [ ];
+     # OpenSSH requires AuthorizedKeysCommand to be owned only by root.
+     # Referencing `userdbctl` directly from the Nix store won't work, as
