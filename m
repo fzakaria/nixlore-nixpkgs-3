@@ -1,28 +1,17 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Sha1rholder" <Sha1rholder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cleanuparr: init
-Date: Mon, 21 Dec 2026 15:11:24 +0000
-Message-ID: <593588.rc5003293725@nixpkgs.nixlore.dev>
-In-Reply-To: <593588.patch.ef9fde00773a@nixpkgs.nixlore.dev>
-References: <593588@nixpkgs.nixlore.dev> <593588.patch.ef9fde00773a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.build123d: init at 0.10.0
+Date: Thu, 24 Dec 2026 06:40:21 +0000
+Message-ID: <433247.c8023797631@nixpkgs.nixlore.dev>
+In-Reply-To: <433247@nixpkgs.nixlore.dev>
+References: <433247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593588#discussion_r5003293725
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247#issuecomment-8023797631
+X-GitHub-Login: Sha1rholder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221151124.btifn8C2ANa9aejGE5ApW3z0qp0M6FVkVACVu3aIFNo@z>
 
-> diff --git a/nixos/modules/services/misc/cleanuparr.nix b/nixos/modules/services/misc/cleanuparr.nix
-> @@ -0,0 +1,293 @@
-> [...]
-> +
-> +        NoNewPrivileges = true;
-> +        PrivateTmp = true;
-> +        ProtectSystem = "strict";
-> +        ProtectHome = true;
-> +        ReadWritePaths = [
-> +          cfg.settings.CLEANUPARR_CONFIG_PATH
-> +          cfg.settings.CLEANUPARR_LOGS_PATH
+Any updates?
 
-not really necessary in the default case but I guess it doesn't hurt either
+Btw x86_64-darwin could be removed.
