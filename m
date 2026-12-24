@@ -1,83 +1,42 @@
-From: "IanHollow" <72767437+IanHollow@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] rea: install shell completions
-Date: Thu, 24 Dec 2026 07:07:22 +0000
-Message-ID: <606803.patch.7c32f01ca1df@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] cyme: 3.0.2 -> 3.1.0
+Date: Thu, 24 Dec 2026 07:07:23 +0000
+Message-ID: <606803.patch.26470d2e0e0f@nixpkgs.nixlore.dev>
 In-Reply-To: <606803@nixpkgs.nixlore.dev>
 References: <606803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606803/commits/7c32f01ca1dfa3b328b8e2be8465649708bb21bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606803/commits/26470d2e0e0f225f1a3b605aa3dfea5f5a25799c
 X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (gpt-6.2-sol)
 ---
- pkgs/by-name/re/rea/package.nix    | 11 +++++++++--
- pkgs/by-name/re/rea/smoke-test.mjs | 10 +++++++++-
- 2 files changed, 18 insertions(+), 3 deletions(-)
+ pkgs/by-name/cy/cyme/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/re/rea/package.nix b/pkgs/by-name/re/rea/package.nix
-index bcacec7a21c6..c3a4bda9392f 100644
---- a/pkgs/by-name/re/rea/package.nix
-+++ b/pkgs/by-name/re/rea/package.nix
-@@ -5,6 +5,7 @@
-   callPackage,
-   fetchFromGitHub,
-   installAgentSkills,
-+  installShellFiles,
-   nix-update-script,
-   nodejs,
-   procps,
-@@ -71,7 +72,7 @@ buildNpmPackage (finalAttrs: {
-     node scripts/generate-skill-metadata.mjs --check
-   '';
+diff --git a/pkgs/by-name/cy/cyme/package.nix b/pkgs/by-name/cy/cyme/package.nix
+index 3d9e40439de1..6547666dae14 100644
+--- a/pkgs/by-name/cy/cyme/package.nix
++++ b/pkgs/by-name/cy/cyme/package.nix
+@@ -12,16 +12,16 @@
  
--  nativeBuildInputs = [ installAgentSkills ];
-+  nativeBuildInputs = [ installAgentSkills ] ++ lib.optional canExecute installShellFiles;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cyme";
+-  version = "3.0.2";
++  version = "3.1.0";
  
-   # Install only the generated release skill.
-   dontInstallAgentSkills = true;
-@@ -129,7 +130,13 @@ buildNpmPackage (finalAttrs: {
-       install -m755 ${helpers}/bin/rea-process-token-reader "$packageRoot/bridge/process/"
-       install -m755 ${helpers}/bin/rea-native-ui "$packageRoot/bridge/native/"
-     ''
--  );
-+  )
-+  + lib.optionalString canExecute ''
-+    "$out/bin/rea" completions bash > rea.bash
-+    "$out/bin/rea" completions fish > rea.fish
-+    "$out/bin/rea" completions zsh > rea.zsh
-+    installShellCompletion rea.{bash,fish,zsh}
-+  '';
+   src = fetchFromGitHub {
+     owner = "tuna-f1sh";
+     repo = "cyme";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-7+7OGG++UmUfSut/P5HWbim7dAw+dT9FxvNxkpBJciI=";
++    hash = "sha256-g/v9Bp/+nDAU0gYK1YCggpTjFdHPY+aYw8cMKu9lriA=";
+   };
  
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "--version";
-diff --git a/pkgs/by-name/re/rea/smoke-test.mjs b/pkgs/by-name/re/rea/smoke-test.mjs
-index 8653d11cdf9d..3c377f1be2d0 100644
---- a/pkgs/by-name/re/rea/smoke-test.mjs
-+++ b/pkgs/by-name/re/rea/smoke-test.mjs
-@@ -1,6 +1,6 @@
- import assert from "node:assert/strict";
- import { spawnSync } from "node:child_process";
--import { accessSync, constants, realpathSync, writeFileSync } from "node:fs";
-+import { accessSync, constants, realpathSync, statSync, writeFileSync } from "node:fs";
- import { createRequire } from "node:module";
- import { join } from "node:path";
+-  cargoHash = "sha256-nnZ0vquGARZ/JlUVBVPzPpwSBYdmZ2bjOMx6fQe1jis=";
++  cargoHash = "sha256-XY+94ue56zLExp1ApR+tviIgMSDti63sHZM3O/BW38o=";
  
-@@ -65,6 +65,14 @@ if (process.platform === "darwin") {
- for (const name of ["rea", "rea-agents"])
-   assert.equal(run(join(output, "bin", name), ["--version"]).trim(), version);
- 
-+for (const completion of [
-+  "share/bash-completion/completions/rea.bash",
-+  "share/fish/vendor_completions.d/rea.fish",
-+  "share/zsh/site-functions/_rea",
-+]) {
-+  assert.ok(statSync(join(output, completion)).size > 0, completion);
-+}
-+
- const { Client } = requireFromRea("@modelcontextprotocol/client");
- const { StdioClientTransport } = requireFromRea("@modelcontextprotocol/client/stdio");
- const client = new Client({ name: "nixpkgs-smoke", version: "1" });
+   nativeBuildInputs = [
+     pkg-config
