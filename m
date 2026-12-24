@@ -1,50 +1,45 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] gnome-decoder: 0.9.1 -> 0.10.0
-Date: Thu, 24 Dec 2026 09:41:26 +0000
-Message-ID: <606832.patch.cfd86ad7de88@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] gnome-secrets: 14.0 -> 14.2
+Date: Thu, 24 Dec 2026 09:41:27 +0000
+Message-ID: <606832.patch.468f8661de26@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/cfd86ad7de88d02318e7469f35a0229d68eea69d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/468f8661de26986fb2e9dde1c159e4d1b363f0ba
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094126.-CFZ3D3j4_yqRHlWbcQcPdvElq1o3MS4920aTbcgu2E@z>
+Message-ID: <20261224094127.H12cHL-oMlVQyGEe7kI_fVAmudAfrvFqs0_mtwbCW08@z>
 
-changelog: https://gitlab.gnome.org/World/decoder/-/releases/0.10.0
+changelog: https://gitlab.gnome.org/World/secrets/-/raw/14.2/CHANGELOG.md
 
-diff: https://gitlab.gnome.org/World/decoder/-/compare/0.9.1...0.10.0?from_project_id=13930
-(cherry picked from commit 1a95a88ea0135d19595da1ad8e26ac87ce0c2f2a)
+diff: https://gitlab.gnome.org/World/secrets/-/compare/14.0...14.2
+(cherry picked from commit 0e01d192bd12fc424e110f84506cf825f0ad0af4)
 ---
- pkgs/by-name/gn/gnome-decoder/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gn/gnome-secrets/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-decoder/package.nix b/pkgs/by-name/gn/gnome-decoder/package.nix
-index e231ff41a817..dde95c422c97 100644
---- a/pkgs/by-name/gn/gnome-decoder/package.nix
-+++ b/pkgs/by-name/gn/gnome-decoder/package.nix
-@@ -23,19 +23,19 @@
+diff --git a/pkgs/by-name/gn/gnome-secrets/package.nix b/pkgs/by-name/gn/gnome-secrets/package.nix
+index fa3fa36e88fb..5e4f596a45f9 100644
+--- a/pkgs/by-name/gn/gnome-secrets/package.nix
++++ b/pkgs/by-name/gn/gnome-secrets/package.nix
+@@ -23,7 +23,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-decoder";
--  version = "0.9.1";
-+  version = "0.10.0";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "gnome-secrets";
+-  version = "14.0";
++  version = "14.2";
+   pyproject = false;
  
    src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
+@@ -31,7 +31,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
      owner = "World";
-     repo = "decoder";
+     repo = "secrets";
      tag = finalAttrs.version;
--    hash = "sha256-ZYjln/s3WVSacugSK3aB6LeIpaqSy0T2cMqHoV4ge9A=";
-+    hash = "sha256-ciyTka7I4hmlMNwKmH7sKixCil/oPx3E6+ukxLl4gTw=";
+-    hash = "sha256-ug7PhXNIaNK0Nzs6VAcbAvJGuJojk+RUr5BjCMQZWnA=";
++    hash = "sha256-l0vmNniQVIXO2GDjbIyspQ1EWT0uD7eDoiNdDtvQrIc=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-0koEJg/VZtFNxfuUaYv6iooHRQ1qxTeJDcTbC4giZhI=";
-+    hash = "sha256-+MWXoqTRN2xkOJ9PZvBg+c59H89ug5xxH99MBfvADTc=";
-   };
- 
-   nativeBuildInputs = [
+   postPatch = ''
