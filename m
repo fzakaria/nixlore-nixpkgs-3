@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] numworks-udev-rules: unstable-2020-08-31 -> 0-unstable-2026-12-06
+Subject: Re: [PATCH 0/1] quantlib: 1.44 -> 1.44.1
 Date: Thu, 24 Dec 2026 22:21:59 +0000
-Message-ID: <599502.merged.1798150919@nixpkgs.nixlore.dev>
-In-Reply-To: <599502@nixpkgs.nixlore.dev>
-References: <599502@nixpkgs.nixlore.dev>
+Message-ID: <605840.merged.1798150919@nixpkgs.nixlore.dev>
+In-Reply-To: <605840@nixpkgs.nixlore.dev>
+References: <605840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599502
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605840
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32066926249c3e4f1e0ee76a61cdba04271e5873.
+Merged into master as 6de0e29ccafc5dd21378e211778c9c974a067057.
