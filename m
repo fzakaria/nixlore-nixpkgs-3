@@ -1,44 +1,44 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] curtail: 1.16.2 -> 1.17.0
-Date: Thu, 24 Dec 2026 09:41:22 +0000
-Message-ID: <606832.patch.a48bd2a63426@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] exercise-timer: 1.9.1 -> 1.11.0
+Date: Thu, 24 Dec 2026 09:41:23 +0000
+Message-ID: <606832.patch.9b97fd1d7225@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/a48bd2a634265d47efe416784717e40e60709c44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/9b97fd1d7225dba1bb0f41e1ce8519e8003d42c8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094122.4o_m_lAm6uPsy59-dQDE2E5GHu_BQRmkjBfMCnA6iEA@z>
+Message-ID: <20261224094123.ct3Hcvt8hE6LuzEHZm6JsDgh9lG_zD_Pp7x-a1WaFcg@z>
 
-changelog: https://github.com/Huluti/Curtail/releases/tag/1.17.0
+changelog: https://gitlab.gnome.org/World/exercise-timer/-/blob/v1.11.0/CHANGELOG.md
 
-diff: https://github.com/Huluti/Curtail/compare/1.16.2...1.17.0
-(cherry picked from commit 3f41b4fcdfdfcefe496ee1ff7ea27e9fe7e6ff0e)
+diff: https://gitlab.gnome.org/World/exercise-timer/-/compare/v1.9.1...v1.11.0
+(cherry picked from commit 98fbd8de360de538f658e7f8875796f5cfe9c235)
 ---
- pkgs/by-name/cu/curtail/package.nix | 4 ++--
+ pkgs/by-name/ex/exercise-timer/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cu/curtail/package.nix b/pkgs/by-name/cu/curtail/package.nix
-index 851567354f0b..14d502620d48 100644
---- a/pkgs/by-name/cu/curtail/package.nix
-+++ b/pkgs/by-name/cu/curtail/package.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/by-name/ex/exercise-timer/package.nix b/pkgs/by-name/ex/exercise-timer/package.nix
+index 08afdd270a82..6059d0d1caf7 100644
+--- a/pkgs/by-name/ex/exercise-timer/package.nix
++++ b/pkgs/by-name/ex/exercise-timer/package.nix
+@@ -20,14 +20,14 @@
  
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "curtail";
--  version = "1.16.2";
-+  version = "1.17.0";
-   pyproject = false;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "exercise-timer";
+-  version = "1.9.1";
++  version = "1.11.0";
  
-   src = fetchFromGitHub {
-     owner = "Huluti";
-     repo = "Curtail";
-     tag = finalAttrs.version;
--    hash = "sha256-Z4XY2/24FBdvPB3MeT7PPSXprf5HHlL1OdB6rknsL/w=";
-+    hash = "sha256-eDgrgytsUXUra9p+aHYXq7qE45UUYiGb+FnX1qKY1Vo=";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = "exercise-timer";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-81bGX5Oa5z5AbtYDzPcSyFsz0/zWcDw/Ky9n+EfnZNo=";
++    hash = "sha256-6Fu2vPyZH5jiU/L16ncxrSIlEDIHGlv9dluiZ4SGcg4=";
    };
  
    nativeBuildInputs = [
