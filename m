@@ -1,53 +1,61 @@
-From: "Sachin Sankar" <mail.sachinsankar@gmail.com>
+From: "nima" <113363856+nimakalantar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pineconemc: 11.1.1 --> 12.0.0
+Subject: [PATCH 1/1] home-assistant-custom-components.icloud3: init at 3.8.4
 Date: Thu, 24 Dec 2026 12:48:48 +0000
-Message-ID: <606893.patch.43d6eab6397c@nixpkgs.nixlore.dev>
-In-Reply-To: <606893@nixpkgs.nixlore.dev>
-References: <606893@nixpkgs.nixlore.dev>
+Message-ID: <606894.patch.e09b26c2b3be@nixpkgs.nixlore.dev>
+In-Reply-To: <606894@nixpkgs.nixlore.dev>
+References: <606894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606893/commits/43d6eab6397c41416e7546382ff6803579f09832
-X-GitHub-Login: sachin-sankar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606894/commits/e09b26c2b3be8b1259fe22c31412b539a2df19c1
+X-GitHub-Login: nimakalantar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: pi (deepseek-v4.1-flash)
 ---
- pkgs/by-name/pi/pineconemc-unwrapped/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ .../custom-components/icloud3/package.nix     | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/icloud3/package.nix
 
-diff --git a/pkgs/by-name/pi/pineconemc-unwrapped/package.nix b/pkgs/by-name/pi/pineconemc-unwrapped/package.nix
-index a6b8382a729b..c4c0f05305f4 100644
---- a/pkgs/by-name/pi/pineconemc-unwrapped/package.nix
-+++ b/pkgs/by-name/pi/pineconemc-unwrapped/package.nix
-@@ -21,7 +21,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pineconemc-unwrapped";
--  version = "11.1.1";
-+  version = "12.0.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     tag = finalAttrs.version;
-     # pulls libnbtplusplus (git submodule) at the exact commit the fork pins
-     fetchSubmodules = true;
--    hash = "sha256-0zxviSzoCZkrUu9OZTGQe/+pwyGaklHDZYYeyAquVGw=";
-+    hash = "sha256-31DBWVgBSN5MAiHeTgtSf+Cg5EFUCOHIgTEWbp8gBiU=";
-   };
- 
-   # Ensure that instance shortcuts point to our final wrapper, rather than this unwrapped version
-@@ -103,5 +103,12 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "elyprismlauncher";
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     maintainers = with lib.maintainers; [ sachin-sankar ];
-+    problems.removal = {
-+      message = "PineconeMC is discontinued upstream and 12.0.0 is its last release. Upstream recommends switching to Freesm Launcher, which supports Ely.by accounts and skins and migrates PineconeMC data automatically.";
-+      urls = [
-+        "https://github.com/ElyPrismLauncher/Launcher/releases/tag/12.0.0"
-+        "https://freesmlauncher.org"
-+      ];
-+    };
-   };
- })
+diff --git a/pkgs/servers/home-assistant/custom-components/icloud3/package.nix b/pkgs/servers/home-assistant/custom-components/icloud3/package.nix
+new file mode 100644
+index 000000000000..af6f654cc281
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-components/icloud3/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildHomeAssistantComponent,
++  curl-cffi,
++  fetchFromGitHub,
++  fido2,
++  srp,
++}:
++
++buildHomeAssistantComponent (finalAttrs: {
++  owner = "gcobb321";
++  domain = "icloud3";
++  version = "3.8.4";
++
++  src = fetchFromGitHub {
++    inherit (finalAttrs) owner;
++    repo = "icloud3";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-DF8Zhit9+p9Iu6lzwPvJbsXfbAsAUHhY5j2bM2yZeoc=";
++  };
++
++  dependencies = [
++    curl-cffi
++    fido2
++    srp
++  ];
++
++  meta = {
++    changelog = "https://github.com/gcobb321/icloud3/releases/tag/${finalAttrs.src.tag}";
++    description = "Advanced Apple device tracker for Home Assistant";
++    homepage = "https://github.com/gcobb321/icloud3";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ nimakalantar ];
++  };
++})
