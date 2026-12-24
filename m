@@ -1,15 +1,32 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "CharliePrm88" <CharliePrm88@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyme: 3.0.2 -> 3.1.0
-Date: Thu, 24 Dec 2026 06:15:48 +0000
-Message-ID: <605514.merged.1798092948@nixpkgs.nixlore.dev>
-In-Reply-To: <605514@nixpkgs.nixlore.dev>
-References: <605514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-rover: 2026.3.2 -> 2026.3.3
+Date: Thu, 24 Dec 2026 06:16:49 +0000
+Message-ID: <606762.c8023227819@nixpkgs.nixlore.dev>
+In-Reply-To: <606762@nixpkgs.nixlore.dev>
+References: <606762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605514
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606762#issuecomment-8023227819
+X-GitHub-Login: CharliePrm88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9b5e7971fc33dc2d674d54cb53636b1f38c333f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606762 --tests`
+Commit: `f13607503593c3a2399229430b8ee8b687ed3917`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- rust-rover.tests.plugins.stored-correctly
+- rust-rover.tests.plugins.empty
+
+  ✅ 1 package built:
+
+- rust-rover
