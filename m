@@ -1,24 +1,30 @@
-From: "cornservant" <cornservant@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tracy: 0.13.1 -> {0.14.1, 0.15.1}
-Date: Tue, 01 Dec 2026 17:36:57 +0000
-Message-ID: <590887.rc4758283909@nixpkgs.nixlore.dev>
-In-Reply-To: <590887.rc4757846256@nixpkgs.nixlore.dev>
-References: <590887@nixpkgs.nixlore.dev> <590887.rc4757846256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notion-app: add meta.mainDarwinApp
+Date: Thu, 24 Dec 2026 08:42:19 +0000
+Message-ID: <594477.c8026941702@nixpkgs.nixlore.dev>
+In-Reply-To: <594477@nixpkgs.nixlore.dev>
+References: <594477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590887#discussion_r4758283909
-X-GitHub-Login: cornservant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594477#issuecomment-8026941702
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201173657.PH45VY2f_GMBx5Sh4wBU-Fb7zxrgahWJiMezyzq3Kfk@z>
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1813,9 +1813,9 @@ with pkgs;
->    tsm-client-withGui = callPackage ../by-name/ts/tsm-client/package.nix { enableGui = true; };
->  
->    inherit (callPackages ../by-name/tr/tracy/package-versions.nix { })
-> -    tracy_0_11
-> -    tracy_0_12
+@xiaoxiangmoe wants to merge this PR.
 
-Right, I added them to the aliases now.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
