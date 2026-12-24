@@ -1,28 +1,15 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opendal: 0.47.12 -> 0.48.0
-Date: Thu, 24 Dec 2026 22:56:01 +0000
-Message-ID: <604929.c8048806244@nixpkgs.nixlore.dev>
-In-Reply-To: <604929@nixpkgs.nixlore.dev>
-References: <604929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-26.11] rhash: fix install name on Darwin
+Date: Thu, 24 Dec 2026 22:56:12 +0000
+Message-ID: <607048.closed.1798152972@nixpkgs.nixlore.dev>
+In-Reply-To: <607048@nixpkgs.nixlore.dev>
+References: <607048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604929#issuecomment-8048806244
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607048
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 604929`
-Commit: `2c217b305c6703fd751acf19c8290efc03b74174`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.opendal
-- python313Packages.opendal
+Closed without merging.
