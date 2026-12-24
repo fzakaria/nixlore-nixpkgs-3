@@ -1,105 +1,31 @@
 From: "marcodm" <marcodemayda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] addsumatrapdf: init at 26.12.22
-Date: Thu, 24 Dec 2026 23:51:49 +0000
-Message-ID: <607086.patch.a38ec9637b83@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] better match meta.description guidelines
+Date: Thu, 24 Dec 2026 23:51:50 +0000
+Message-ID: <607086.patch.62d8e65e1cf4@nixpkgs.nixlore.dev>
 In-Reply-To: <607086@nixpkgs.nixlore.dev>
 References: <607086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607086/commits/a38ec9637b8384ef2eab6cf85984bf19f81ec224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607086/commits/62d8e65e1cf47a8f86d7a723c29ec4efd2ccdb23
 X-GitHub-Login: marcodemayda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assited-by: Gemini
 ---
- pkgs/by-name/su/sumatrapdf/package.nix | 79 ++++++++++++++++++++++++++
- 1 file changed, 79 insertions(+)
- create mode 100644 pkgs/by-name/su/sumatrapdf/package.nix
+ pkgs/by-name/su/sumatrapdf/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/su/sumatrapdf/package.nix b/pkgs/by-name/su/sumatrapdf/package.nix
-new file mode 100644
-index 000000000000..0c30a7ce5980
---- /dev/null
+index 0c30a7ce5980..41be423c1eee 100644
+--- a/pkgs/by-name/su/sumatrapdf/package.nix
 +++ b/pkgs/by-name/su/sumatrapdf/package.nix
-@@ -0,0 +1,79 @@
-+# TODO some way to auto-update might be nice.
-+
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  autoPatchelfHook,
-+
-+  cairo,
-+  curl,
-+  fontconfig,
-+  gdk-pixbuf,
-+  glib,
-+  libX11,
-+  libXcursor,
-+  libXext,
-+  libXi,
-+  libXrandr,
-+  openssl,
-+  pango,
-+}:
-+
-+let
-+  pname = "sumatrapdf";
-+  version = "26.12.22";
-+  url = "https://www.sumatrapdfreader.org/dlng/linux/26.12.22/sumatrapdf-${version}-linux-x86_64.tar.xz";
-+  hash = "sha256-tpXL65FH0znonTl0QnFV2dLP6hZnfL8D+IecHKceSZY="; # lib.fakeHash;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  inherit pname version;
-+
-+  src = fetchurl {
-+    inherit url hash;
-+  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+  ];
-+
-+  buildInputs = [
-+    stdenv.cc.cc.lib
-+
-+    cairo
-+    curl
-+    fontconfig
-+    gdk-pixbuf
-+    glib
-+    libX11
-+    libXcursor
-+    libXext
-+    libXi
-+    libXrandr
-+    openssl
-+    pango
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    cp -r usr/. $out
-+    # find $out
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "SumatraPDF is a multi-format (PDF, EPUB, MOBI, CBZ, CBR, FB2, CHM, XPS, DjVu) reader";
-+    homepage = "https://www.sumatrapdfreader.org/";
-+    license = with lib.licenses; [
-+      gpl3Only
-+      bsd3
-+    ];
-+    sourceProvenancy = with lib.sourceTypes; [ binaryNativeCode ];
-+    maintainers = with lib.maintainers; [ marcodemayda ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "sumatrapdf";
-+  };
-+})
+@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   meta = {
+-    description = "SumatraPDF is a multi-format (PDF, EPUB, MOBI, CBZ, CBR, FB2, CHM, XPS, DjVu) reader";
++    description = "Fast, small and customizable multi-format (PDF, EPUB, DjVu, etc...) reader";
+     homepage = "https://www.sumatrapdfreader.org/";
+     license = with lib.licenses; [
+       gpl3Only
