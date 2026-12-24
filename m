@@ -1,33 +1,50 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librelane: 3.0.17 -> 3.1.1
-Date: Thu, 31 Dec 2026 11:41:40 +0000
-Message-ID: <609431.rc5108791822@nixpkgs.nixlore.dev>
-In-Reply-To: <609431.patch.4ffe27505b7f@nixpkgs.nixlore.dev>
-References: <609431@nixpkgs.nixlore.dev> <609431.patch.4ffe27505b7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/90] staging-nixos merge for ??
+Date: Thu, 24 Dec 2026 09:06:00 +0000
+Message-ID: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609431#discussion_r5108791822
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224090600.eOIz9Bp0lbTNuB8QclgC2Q42oh1NUU6R5rS1xooXy9g@z>
 
-> diff --git a/pkgs/development/python-modules/minitcl/default.nix b/pkgs/development/python-modules/minitcl/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-xWGzrN5k3pfUKC8nOaMCwWFU9Iu/bqSVemiB0b6RaLg=";
-> +  };
-> +
-> +  # use nixpkgs' Tcl instead of the tcl submodule
-> +  postPatch = ''
-> +    substituteInPlace setup.py \
-> +      --replace-fail '__file_dir__ / "tcl" / "generic" / "tcl.h"' 'Path("${lib.getDev tcl-9_1}/include/tcl.h")' \
+## Things done
 
-```suggestion
-      --replace-fail \
-        '__file_dir__ / "tcl" / "generic" / "tcl.h"' \
-        'Path("${lib.getDev tcl-9_1}/include/tcl.h")' \
-```
-nit (more readable).
-Same for the others
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606823
+base-commit: 8f8c863f709180757a5eb84a0eb7cbdcc75abe22
