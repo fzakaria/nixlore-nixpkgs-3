@@ -1,19 +1,20 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "ihatemicroslop" <ihatemicroslop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ente-cli: 0.3.0 -> 0.4.10
-Date: Thu, 24 Dec 2026 15:15:36 +0000
-Message-ID: <606950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openclaw: 2026.10.5 -> 2026.12.20
+Date: Thu, 24 Dec 2026 15:21:46 +0000
+Message-ID: <606951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606950
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606951
+X-GitHub-Login: ihatemicroslop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224151536.JWuNA4ybpmqPWHdPwboriSU2MpR1N_ZD0vKVUZfaRnE@z>
 
-Golang cli is no longer updated, rust cli is the new cli going forward.
+1. bumped version 2026.10.5 -> 2026.12.20
+2. the package now prefetches the two fs-safe tarballs with fetchurl and copies them into .artifacts/worker-native-assets/ before the build, since the sandbox has no internet.
+3. the new version creates 2 dangling pnpm symlinks, openclaw-inline-incident-example and @openclaw/solid-lint whose targets aren't copied into $out. installPhase removes them.
+4. I used Opencode / DeepSeek V4.1 flash 1214 from OpenRouter. It grabbed and verified the hashes and put them in package.nix, also it helped with the build failures
 
-Assisted-By: GitHub Copilot:gpt-astra-6.2
 
 ## Things done
 
@@ -50,5 +51,5 @@ Assisted-By: GitHub Copilot:gpt-astra-6.2
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606950
-base-commit: efc7525c2e1b5b7c9dcd60eb0db6b886e930295a
+GitHub: https://github.com/NixOS/nixpkgs/pull/606951
+base-commit: e8408b9606d7657e904f8fba4287b8d74eb97f66
