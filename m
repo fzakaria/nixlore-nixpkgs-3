@@ -1,17 +1,17 @@
-From: "assembledev" <assembledev@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-thumbnailer-apk: init at 2.0
-Date: Thu, 24 Dec 2026 10:27:25 +0000
-Message-ID: <603413.r6494781155@nixpkgs.nixlore.dev>
-In-Reply-To: <603413@nixpkgs.nixlore.dev>
-References: <603413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monocle: 1.6.3 -> 1.6.4
+Date: Thu, 24 Dec 2026 10:27:31 +0000
+Message-ID: <606652.r6494782188@nixpkgs.nixlore.dev>
+In-Reply-To: <606652@nixpkgs.nixlore.dev>
+References: <606652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603413#pullrequestreview-6494781155
-X-GitHub-Login: assembledev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606652#pullrequestreview-6494782188
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: assembledev <assembledev@users.noreply.github.com>
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
