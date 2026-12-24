@@ -1,15 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ekzyis" <ekzyis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlc: 1.31.1 -> 1.32.0
-Date: Thu, 24 Dec 2026 00:56:12 +0000
-Message-ID: <606580.merged.1798073772@nixpkgs.nixlore.dev>
-In-Reply-To: <606580@nixpkgs.nixlore.dev>
-References: <606580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aflplusplus: remove IFD when withNyx is enabled, set sourceRoot in nix
+Date: Thu, 24 Dec 2026 00:56:55 +0000
+Message-ID: <605980.rc5040525887@nixpkgs.nixlore.dev>
+In-Reply-To: <605980.rc5036999726@nixpkgs.nixlore.dev>
+References: <605980@nixpkgs.nixlore.dev> <605980.rc5036999726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606580
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605980#discussion_r5040525887
+X-GitHub-Login: ekzyis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94666ecd7617be76bb10040accf51a1bf7d14d6f.
+> diff --git a/pkgs/tools/security/aflplusplus/nyx_mode/QEMU-Nyx/qemu-nyx.nix b/pkgs/tools/security/aflplusplus/nyx_mode/QEMU-Nyx/qemu-nyx.nix
+> @@ -14,14 +13,11 @@
+>  # this derivation assumes x86_64-linux
+>  assert stdenv.targetPlatform.system == "x86_64-linux";
+>  
+> -stdenv.mkDerivation {
+> -  version = builtins.readFile (aflplusplus.src + "/nyx_mode/QEMU_NYX_VERSION");
+> -  pname = "QEMU-Nyx";
+> +stdenv.mkDerivation (finalAttrs: {
+> +  name = "aflplusplus-qemu-nyx";
+
+No worries! Claude caught it 😉
