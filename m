@@ -1,15 +1,15 @@
-From: "fakiolinho" <fakiolinho@users.noreply.github.com>
+From: "WillemToorenburgh" <WillemToorenburgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pq-doctor: init at 0.56.0
-Date: Thu, 24 Dec 2026 22:32:24 +0000
-Message-ID: <604279.c8048292702@nixpkgs.nixlore.dev>
-In-Reply-To: <604279@nixpkgs.nixlore.dev>
-References: <604279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melonloader-installer: dotnet 9 -> 10
+Date: Thu, 24 Dec 2026 22:32:25 +0000
+Message-ID: <607034.c8048292819@nixpkgs.nixlore.dev>
+In-Reply-To: <607034@nixpkgs.nixlore.dev>
+References: <607034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604279#issuecomment-8048292702
-X-GitHub-Login: fakiolinho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607034#issuecomment-8048292819
+X-GitHub-Login: WillemToorenburgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to **0.56.0** with fresh source and cargo hashes. Verified with a clean Nix build in a `nixos/nix` container: build, check/test phase and `versionCheckHook` all passed (output `pq-doctor-0.56.0`). Upstream release CI for v0.56.0 also passed on Linux, macOS and Windows.
+Sorry, I'm seeming to have network troubles with Github and/or my machine specifically. Everything is fast, except cloning Nixpkgs from Github specifically (HTTPS or SSH), which is going at ~200 Kib/s. Still going to have a look, but will be delayed while I suffer through the clone
