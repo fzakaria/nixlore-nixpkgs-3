@@ -1,56 +1,116 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xorgproto: backport applewmproto 1.5.0
-Date: Thu, 24 Dec 2026 18:14:18 +0000
-Message-ID: <606988.patch.16be200d69a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xorg-server: 21.1.25 -> 26.1.0
+Date: Thu, 24 Dec 2026 18:14:19 +0000
+Message-ID: <606988.patch.5f72738729fe@nixpkgs.nixlore.dev>
 In-Reply-To: <606988@nixpkgs.nixlore.dev>
 References: <606988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606988/commits/16be200d69a839a10fc02f666fe82a70a7f98860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606988/commits/5f72738729fe2dffdb32ed5a9f580218335c7e70
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-XQuartz 26.1 uses AppleWM requests added after xorgproto 2026.1.
----
- pkgs/by-name/xo/xorgproto/package.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+Adopt upstream layout for video driver ABI 28. The new version removed
+Secure RPC, the only user of libtirpc.
 
-diff --git a/pkgs/by-name/xo/xorgproto/package.nix b/pkgs/by-name/xo/xorgproto/package.nix
-index eb1c2da89412..8c29bd973c6a 100644
---- a/pkgs/by-name/xo/xorgproto/package.nix
-+++ b/pkgs/by-name/xo/xorgproto/package.nix
-@@ -22,6 +22,32 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     # small fix for mingw
-     ./meson.patch
-+
-+    # XQuartz 26.1 requires applewmproto 1.5.0, added after xorgproto 2026.1.
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/xorg/proto/xorgproto/-/commit/8612407f4c378256444bcf1b6cd944c6126156b9.patch";
-+      hash = "sha256-MMuyw1I2YtZoCYBOVpassLifjXyZKcfjGt6GGDFitD0=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/xorg/proto/xorgproto/-/commit/b70b03835702df6d634fd69d78346d27526f1dc1.patch";
-+      hash = "sha256-R353w/4mLlbXqawLXrp7uKIqT5aYRQrOTLl0L/Mg6O0=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/xorg/proto/xorgproto/-/commit/ebf3a4ec0d085ca868355452ee8ec67b8d3fd2bf.patch";
-+      hash = "sha256-NVcjMXVMmQpJASY9fF95EIvZojTehNUxCQQVifnwVpM=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/xorg/proto/xorgproto/-/commit/5a466b7a5570562552cd84c4368a09504a59e53c.patch";
-+      hash = "sha256-GWu6Df2niXaP4fD0lEOEzaYExJ3L6WQW06tLCCOjaoA=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/xorg/proto/xorgproto/-/commit/8cb1012599ccbd4eeb9586a32ed187895cad6a18.patch";
-+      hash = "sha256-6zg7Zpfb3UrADH7FFKii5wfodQpgLNOZgs+a3e5wLNk=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/xorg/proto/xorgproto/-/commit/cf372ed67f95eefd607c5648cbee8bd3f053246c.patch";
-+      hash = "sha256-9IZnGVbRu4AzL89kjnWMBQo06ONN62HA/AKGzQAzLDE=";
-+    })
+Assisted-by: Codex, GPT-6.3-Astra medium
+---
+ pkgs/by-name/xo/xorg-server/package.nix | 27 +++----------------------
+ pkgs/by-name/xv/xvfb/package.nix        |  1 -
+ 2 files changed, 3 insertions(+), 25 deletions(-)
+
+diff --git a/pkgs/by-name/xo/xorg-server/package.nix b/pkgs/by-name/xo/xorg-server/package.nix
+index 2716098d017c..2f45131f6d75 100644
+--- a/pkgs/by-name/xo/xorg-server/package.nix
++++ b/pkgs/by-name/xo/xorg-server/package.nix
+@@ -11,7 +11,6 @@
+   # deps
+   dbus,
+   dri-pkgconfig-stub,
+-  fetchpatch,
+   font-util,
+   libdrm,
+   libepoxy,
+@@ -19,7 +18,6 @@
+   libGL,
+   libGLU,
+   libpciaccess,
+-  libtirpc,
+   libunwind,
+   libx11,
+   libxau,
+@@ -60,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # `xvfb` inherits `version` and `src` from here, leading to many rebuilds. If
+   # necessary, these can be moved out of lockstep in order to merge updates
+   # quickly.
+-  version = "21.1.25";
++  version = "26.1.0";
+ 
+   outputs = [
+     "out"
+@@ -69,20 +67,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://xorg/individual/xserver/xorg-server-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-atTjx7WaMJsyyS5cFc4SZxEPnhPxrHjaYjYaYo2hoOs=";
++    hash = "sha256-xnM8zJW+9XYRLI3yOtdihDUuM5/vvfYHWDdlItuDXxw=";
+   };
+ 
+-  patches = [
+-    # Revert "damage: Unlink a damage from the list it was actually inserted on"
+-    # Upstream broke AMD drivers see issue below.
+-    # https://gitlab.freedesktop.org/xorg/xserver/-/issues/1930
+-    (fetchpatch {
+-      name = "revert-damage-unlink-abi-break.patch";
+-      url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/a10192e7c3237a707e9bb712a566e2f14415dddd.patch";
+-      hash = "sha256-vtloUZrdtQ9L56KhNy7m3praW9KmeMmwVGM+rX5EmUw=";
+-    })
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++  patches = lib.optionals stdenv.hostPlatform.isDarwin [
+     ./darwin/bundle_main.patch
+     ./darwin/find-cpp.patch
+     ./darwin/stub.patch
+@@ -124,9 +112,6 @@ stdenv.mkDerivation (finalAttrs: {
+     libdrm
+     libgbm
+   ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    libtirpc
+-  ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     darwin.bootstrap_cmds
+     mesa
+@@ -166,18 +151,12 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     "-Dglamor=false"
+-    "-Dsecure-rpc=false"
+     "-Dint10=false"
+     "-Dpciaccess=false"
+     "-Dapple-application-name=XQuartz"
+     "-Dapple-applications-dir=${placeholder "out"}/Applications"
+     "-Dbundle-id-prefix=org.nixos.xquartz"
+     "-Dsha1=CommonCrypto"
+-  ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
+-    # fixed upstream (unreleased)
+-    "-Dudev=false"
+-    "-Dudev_kms=false"
    ];
  
-   strictDeps = true;
+   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+diff --git a/pkgs/by-name/xv/xvfb/package.nix b/pkgs/by-name/xv/xvfb/package.nix
+index 934fade5a795..c4eec85c7b48 100644
+--- a/pkgs/by-name/xv/xvfb/package.nix
++++ b/pkgs/by-name/xv/xvfb/package.nix
+@@ -84,7 +84,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dxephyr=false"
+     "-Dxorg=false"
+     "-Dxnest=false"
+-    "-Dsecure-rpc=false"
+     "-Dudev=false"
+     "-Dudev_kms=false"
+ 
