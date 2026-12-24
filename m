@@ -1,49 +1,48 @@
-From: "Benno Bielmeier" <nix@bbenno.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/graylog: test graylog-7_2 with opensearch
-Date: Sat, 26 Dec 2026 09:08:55 +0000
-Message-ID: <607558.patch.a9dc51fc558a@nixpkgs.nixlore.dev>
-In-Reply-To: <607558@nixpkgs.nixlore.dev>
-References: <607558@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.django: 5.2.19 -> 5.2.20
+Date: Thu, 24 Dec 2026 09:40:54 +0000
+Message-ID: <606832.patch.038934f8b9b2@nixpkgs.nixlore.dev>
+In-Reply-To: <606832@nixpkgs.nixlore.dev>
+References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607558/commits/a9dc51fc558a4d0ddd54f65fd157f40b82518c87
-X-GitHub-Login: bbenno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/038934f8b9b235ff9e4d5c0c7f06a1afd1d93e48
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224094054.MCvL8Xm9KGn8BRh1CNVaQ0G8dQnfVk6DQh88jumuStk@z>
 
-Assisted-by: Claude Code (claude-sonnet-5-6)
+https://docs.djangoproject.com/en/5.2/releases/5.2.20/
+https://www.djangoproject.com/weblog/2026/dec/02/security-releases/
+
+Fixes:
+CVE-2026-115868, CVE-2026-125673, CVE-2026-119642, CVE-2026-127929,
+CVE-2026-132809, CVE-2026-132092
+
+(cherry picked from commit 1508f7feffc07b80ee503812dba92b6ea76e69dd)
 ---
- nixos/tests/graylog.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/django/5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/graylog.nix b/nixos/tests/graylog.nix
-index 32c419378713..e9232dbe0d52 100644
---- a/nixos/tests/graylog.nix
-+++ b/nixos/tests/graylog.nix
-@@ -1,7 +1,7 @@
- { pkgs, lib, ... }:
- {
-   name = "graylog";
--  meta.maintainers = [ ];
-+  meta.maintainers = with lib.maintainers; [ bbenno ];
+diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
+index a47d599782a4..e69945cd45af 100644
+--- a/pkgs/development/python-modules/django/5.nix
++++ b/pkgs/development/python-modules/django/5.nix
+@@ -41,14 +41,14 @@
  
-   nodes.machine =
-     { pkgs, ... }:
-@@ -10,14 +10,11 @@
-       virtualisation.diskSize = 1024 * 6;
+ buildPythonPackage (finalAttrs: {
+   pname = "django";
+-  version = "5.2.19";
++  version = "5.2.20";
+   pyproject = true;
  
-       services.mongodb.enable = true;
--      services.elasticsearch.enable = true;
--      services.elasticsearch.extraConf = ''
--        network.publish_host: 127.0.0.1
--        network.bind_host: 127.0.0.1
--      '';
-+      services.opensearch.enable = true;
+   src = fetchFromGitHub {
+     owner = "django";
+     repo = "django";
+     tag = finalAttrs.version;
+-    hash = "sha256-XnSmncUWLnWLGRCvWC1AsBfNJnxg2dLnv5asLGXV3c0=";
++    hash = "sha256-NRkroj/OrCG9e3hysvdLkw+CPyeF74/cWtxxgE7lbmY=";
+   };
  
-       services.graylog = {
-         enable = true;
-+        package = pkgs.graylog-7_2;
-         passwordSecret = "YGhZ59wXMrYOojx5xdgEpBpDw2N6FbhM4lTtaJ1KPxxmKrUvSlDbtWArwAWMQ5LKx1ojHEVrQrBMVRdXbRyZLqffoUzHfssc";
-         elasticsearchHosts = [ "http://localhost:9200" ];
- 
+   patches = [
