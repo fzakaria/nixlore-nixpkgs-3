@@ -1,82 +1,39 @@
-From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] secilc: init at 3.11
-Date: Thu, 24 Dec 2026 03:41:44 +0000
-Message-ID: <606769.patch.6d1692dc9a7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] secilc: 3.11 -> 3.12.1
+Date: Thu, 24 Dec 2026 03:41:45 +0000
+Message-ID: <606769.patch.a4eab49fc37f@nixpkgs.nixlore.dev>
 In-Reply-To: <606769@nixpkgs.nixlore.dev>
 References: <606769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606769/commits/6d1692dc9a7c17c966d8d4f076bebe29e9819526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606769/commits/a4eab49fc37f3002c982dca6bf8af7e7280fdc56
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package secilc, the SELinux CIL compiler.
-
-Assisted-by: Antigravity 1.5.3 (Gemini 4 Neon).
-(cherry picked from commit 808be94bc2fff25fcbd04644656e888de7c2fd8d)
+(cherry picked from commit 5a0944331d60148c318983b6ac57e655bbc2dec6)
 ---
- pkgs/by-name/se/secilc/package.nix | 53 ++++++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/se/secilc/package.nix
+ pkgs/by-name/se/secilc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/se/secilc/package.nix b/pkgs/by-name/se/secilc/package.nix
-new file mode 100644
-index 000000000000..1333d978fc07
---- /dev/null
+index 1333d978fc07..0cb07d0cc869 100644
+--- a/pkgs/by-name/se/secilc/package.nix
 +++ b/pkgs/by-name/se/secilc/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  libsepol,
-+  xmlto,
-+  docbook_xml_dtd_42,
-+  docbook_xsl,
-+  findXMLCatalogs,
-+  checkpolicy,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "secilc";
-+  version = "3.11";
-+  inherit (libsepol) se_url;
-+
-+  src = fetchurl {
-+    url = "${finalAttrs.se_url}/${finalAttrs.version}/secilc-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-H7feAF01rgrG/4+PyVXQihW1waZ+lhuX75h1dq8NsRo=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    xmlto
-+    docbook_xml_dtd_42
-+    docbook_xsl
-+    findXMLCatalogs
-+  ];
-+
-+  buildInputs = [ libsepol ];
-+
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  doCheck = true;
-+  checkTarget = "test";
-+  nativeCheckInputs = [ checkpolicy ];
-+
-+  meta = {
-+    description = "SELinux Common Intermediate Language (CIL) compiler";
-+    homepage = "https://github.com/SELinuxProject/selinux";
-+    changelog = "https://github.com/SELinuxProject/selinux/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.bsd2;
-+    inherit (libsepol.meta) maintainers platforms;
-+    mainProgram = "secilc";
-+  };
-+})
+@@ -12,12 +12,12 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "secilc";
+-  version = "3.11";
++  version = "3.12.1";
+   inherit (libsepol) se_url;
+ 
+   src = fetchurl {
+-    url = "${finalAttrs.se_url}/${finalAttrs.version}/secilc-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-H7feAF01rgrG/4+PyVXQihW1waZ+lhuX75h1dq8NsRo=";
++    url = "${finalAttrs.se_url}/v${finalAttrs.version}/secilc-${finalAttrs.version}.tar.gz";
++    hash = "sha256-qdLssOHGUaavGMPDVlmowDCnIn4QqM/o14rJljEYI9E=";
+   };
+ 
+   strictDeps = true;
