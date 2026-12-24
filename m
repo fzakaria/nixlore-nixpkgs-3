@@ -1,46 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] omp: 19.8.16 -> 19.9.2
-Date: Thu, 24 Dec 2026 09:06:47 +0000
-Message-ID: <606823.patch.fc02fb20cbb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python3Packages.ha-philipsjs: 3.3.4 -> 3.3.1
+Date: Thu, 24 Dec 2026 09:06:48 +0000
+Message-ID: <606823.patch.af0738b6d2b8@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/fc02fb20cbb2ca63291278c76c2f360b2af85500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/af0738b6d2b80c9fab38e9c358cd07786a358ad4
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/om/omp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/danielperna84/ha-philipsjs/compare/3.2.4...3.3.1
 
-diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
-index 9d0fa73a3f97..d980d23df8bd 100644
---- a/pkgs/by-name/om/omp/package.nix
-+++ b/pkgs/by-name/om/omp/package.nix
-@@ -33,7 +33,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "omp";
--  version = "19.8.16";
-+  version = "19.9.2";
+Changelog: https://github.com/danielperna84/ha-philipsjs/releases/tag/3.3.1
+---
+ pkgs/development/python-modules/ha-philipsjs/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ha-philipsjs/default.nix b/pkgs/development/python-modules/ha-philipsjs/default.nix
+index 99624cd564cb..791946497299 100644
+--- a/pkgs/development/python-modules/ha-philipsjs/default.nix
++++ b/pkgs/development/python-modules/ha-philipsjs/default.nix
+@@ -13,14 +13,14 @@
  
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -42,12 +42,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "can1357";
-     repo = "oh-my-pi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sQJl8IEZ7Bs/rUotMwd0juk+rBV9uFafU0F7BxH84Rg=";
-+    hash = "sha256-BRBVxNTbClks+Zh5Thhxm+RanTPb3lwHPrQ5pNojdzw=";
+ buildPythonPackage rec {
+   pname = "ha-philipsjs";
+-  version = "3.3.4"; # FIXME Can we check metadata again?
++  version = "3.3.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "danielperna84";
+     repo = "ha-philipsjs";
+     tag = version;
+-    hash = "sha256-Ui15KtTpyfVTHmiHNVx/99qiUtKLZeyOOtAuQvfnU8k=";
++    hash = "sha256-xEio6SBwwGokDYLJw38FnH2ImDYqjAiOXerPmv+Oq10=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-UsPFmdH7fcV8ic+jDt1r2Om6QUDq3skHAHCMQh7oEes=";
-+    hash = "sha256-iHKfEVuqh2+KHv+fux26nRdVG8SzCC54jRWAczqPkcY=";
+   build-system = [ setuptools ];
+@@ -39,9 +39,6 @@ buildPythonPackage rec {
  
-     # Older Cargo cannot read Tern's workspace manifest during vendoring.
-     # not conditional on rust version because affects hash
+   pythonImportsCheck = [ "haphilipsjs" ];
+ 
+-  # the tag 3.3.4 actually corresponds to version 3.2.4
+-  dontCheckPythonMetadata = true;
+-
+   meta = {
+     description = "Library to interact with Philips TVs with jointSPACE API";
+     homepage = "https://github.com/danielperna84/ha-philipsjs";
