@@ -1,42 +1,24 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-compass: 1.54.0 -> 1.55.0
-Date: Thu, 24 Dec 2026 05:52:25 +0000
-Message-ID: <606789.patch.a041c2567e8c@nixpkgs.nixlore.dev>
-In-Reply-To: <606789@nixpkgs.nixlore.dev>
-References: <606789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] rumdl: 0.4.2 -> 0.4.4
+Date: Thu, 24 Dec 2026 05:53:14 +0000
+Message-ID: <606790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606789/commits/a041c2567e8cbb501162bf93590da0a5e8f0f85b
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606790
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mongodb-compass/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #606729.
 
-diff --git a/pkgs/by-name/mo/mongodb-compass/package.nix b/pkgs/by-name/mo/mongodb-compass/package.nix
-index c143da7bfb27..a23df188e20d 100644
---- a/pkgs/by-name/mo/mongodb-compass/package.nix
-+++ b/pkgs/by-name/mo/mongodb-compass/package.nix
-@@ -52,7 +52,7 @@
- 
- let
-   pname = "mongodb-compass";
--  version = "1.54.0";
-+  version = "1.55.0";
- 
-   selectSystem =
-     attrs:
-@@ -66,8 +66,8 @@ let
-       }
-     }";
-     hash = selectSystem {
--      x86_64-linux = "sha256-o063vOyThWTKXTwYLjthhxnavovx8HeOYbt0BFwLWy4=";
--      aarch64-darwin = "sha256-IOlpjz55/PwXyg/3XxjoFqjmGWC2qklSBGPUd8dIcZ8=";
-+      x86_64-linux = "sha256-AdcYVJNaD3z2fLwqYzloh6HrN5851NXVyJL8pM9rdBI=";
-+      aarch64-darwin = "sha256-X/s6Wt2XFP2Mo46qdU9sEpAH2H/KbwCnW6QTfg4O6p8=";
-     };
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606790
+base-commit: ad135c11eae95cad9e5c1c57fd6917ae0b2d58f9
