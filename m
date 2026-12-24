@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] distrobox: 1.8.2.5 -> 1.8.2.6
-Date: Thu, 24 Dec 2026 09:40:54 +0000
-Message-ID: <606832.patch.2fcc11527a96@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] oelint-adv: 9.14.2 -> 9.16.0
+Date: Thu, 24 Dec 2026 09:40:55 +0000
+Message-ID: <606832.patch.41043c804877@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/2fcc11527a966a075f0bd1b2cadbb81a185b5383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/41043c80487773263944910b314218e485d4cb41
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094054.husG5oroFfi_asLzEsbyMmwMnzYOtT7BmDlrL8U_ZGM@z>
+Message-ID: <20261224094055.BoKGkeE-eHXx7WryG_w63VzSKdSLSu22AZ5Hn0YZq34@z>
 
-(cherry picked from commit 2ace0e1e07a7bc4ab68cb3efd5cd6d77bcbab6ea)
+Changelogs:
+- https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.14.3
+- https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.15.0
+- https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.15.1
+- https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.15.2
+- https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.16.0
+
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit 8757b822f9d3971dd2e5c45d1cce7d1c89d19619)
 ---
- pkgs/by-name/di/distrobox/package.nix | 4 ++--
+ pkgs/by-name/oe/oelint-adv/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/di/distrobox/package.nix b/pkgs/by-name/di/distrobox/package.nix
-index 557dd02b0bcf..194f064deb24 100644
---- a/pkgs/by-name/di/distrobox/package.nix
-+++ b/pkgs/by-name/di/distrobox/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/oe/oelint-adv/package.nix b/pkgs/by-name/oe/oelint-adv/package.nix
+index c44d42842ef7..310a55e4e910 100644
+--- a/pkgs/by-name/oe/oelint-adv/package.nix
++++ b/pkgs/by-name/oe/oelint-adv/package.nix
+@@ -7,14 +7,14 @@
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "distrobox";
--  version = "1.8.2.5";
-+  version = "1.8.2.6";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "oelint-adv";
+-  version = "9.14.2";
++  version = "9.16.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "89luca89";
-     repo = "distrobox";
+     owner = "priv-kweihmann";
+     repo = "oelint-adv";
      tag = finalAttrs.version;
--    hash = "sha256-sqMtB5THrspxkapB8eBfb9LNEnghE0UolivOvOEf7cs=";
-+    hash = "sha256-T5XRRjay9wlTj4S2fpl2H/A7YWQukDLtMalwpu9LFBE=";
+-    hash = "sha256-llheZpVu1vEkMWTAJgLfgdnkQzvuQ3LHrBRV7kRgcxE=";
++    hash = "sha256-xiw2fTmF+dGm4oSAYrc9tfx4ynff7W+b1KFYSIJsMHE=";
    };
  
-   dontConfigure = true;
+   postPatch = ''
