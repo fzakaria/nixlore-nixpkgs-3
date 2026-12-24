@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hacdias WebDAV 5.14.2 before 5.15.1 Authorization Bypass via Path Rule Shadowing
-Date: Thu, 24 Dec 2026 22:14:33 +0000
-Message-ID: <603742.closed.1798150473@nixpkgs.nixlore.dev>
-In-Reply-To: <603742@nixpkgs.nixlore.dev>
-References: <603742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s-tui: 1.5.0 -> 1.5.1
+Date: Thu, 24 Dec 2026 22:14:45 +0000
+Message-ID: <606509.merged.1798150485@nixpkgs.nixlore.dev>
+In-Reply-To: <606509@nixpkgs.nixlore.dev>
+References: <606509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603742
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606509
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Merged into master as 54f0526728602ee0bd110d7b76bee7df3871d50f.
