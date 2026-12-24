@@ -1,15 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliproxyapi: 8.1.35 -> 8.1.37
-Date: Thu, 24 Dec 2026 06:11:23 +0000
-Message-ID: <606556.c8023086155@nixpkgs.nixlore.dev>
-In-Reply-To: <606556@nixpkgs.nixlore.dev>
-References: <606556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] killport: 2.0.2 -> 2.0.3
+Date: Thu, 24 Dec 2026 06:11:30 +0000
+Message-ID: <606738.merged.1798092690@nixpkgs.nixlore.dev>
+In-Reply-To: <606738@nixpkgs.nixlore.dev>
+References: <606738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606556#issuecomment-8023086155
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606738
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 19d2ff38f08cfe57deaf84b0a71b89b7767b47ca.
