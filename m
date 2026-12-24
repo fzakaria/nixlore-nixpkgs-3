@@ -1,54 +1,40 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hdf5: 2.3.0 -> 2.3.1
-Date: Thu, 24 Dec 2026 12:52:44 +0000
-Message-ID: <606899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hdf5: 2.3.0 -> 2.3.1
+Date: Thu, 24 Dec 2026 12:52:45 +0000
+Message-ID: <606899.patch.3e000260613d@nixpkgs.nixlore.dev>
+In-Reply-To: <606899@nixpkgs.nixlore.dev>
+References: <606899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606899/commits/3e000260613dc27b3dee40031f8934adaee45826
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224125244.HISOv-3EySbQoFbx9-oDpV33VoO_NEvKuiDm8oZUeVs@z>
-
-Bugfix and security update before version 2.3.* hits master.
-Changelog: https://github.com/HDFGroup/hdf5/blob/2.3.1/release_docs/CHANGELOG.md
-
-## Things done
-Tested building major consumers such as, `python3Packages.xarray`, `python3Packages.h5py`, `cp2k`, `openmolcas`, `gdal`, `netcdf`, `qgis`
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606899
-base-commit: ce898b8d1fc2e880debd47c994450dae34a26230
+ pkgs/by-name/hd/hdf5/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/hd/hdf5/package.nix b/pkgs/by-name/hd/hdf5/package.nix
+index 1f42733f6a43..ee1228e8568a 100644
+--- a/pkgs/by-name/hd/hdf5/package.nix
++++ b/pkgs/by-name/hd/hdf5/package.nix
+@@ -54,7 +54,7 @@ let
+   enableStatic = stdenv.hostPlatform.isStatic;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "2.3.0";
++  version = "2.3.1";
+   pname =
+     "hdf5"
+     + lib.optionalString cppSupport "-cpp"
+@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "HDFGroup";
+     repo = "hdf5";
+     rev = finalAttrs.version;
+-    hash = "sha256-0G5TOs20FxaoTsbZ/KMLp/T/b4f771j3QQmysjHZjtI=";
++    hash = "sha256-BBJbjZvOEgmk/CGgtNIf9ADMPaoD/fWyuctlxDbL+kI=";
+   };
+ 
+   __structuredAttrs = true;
