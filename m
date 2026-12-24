@@ -1,42 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "assembledev" <assembledev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.awkward: 2.15.1 -> 2.16.0
-Date: Thu, 24 Dec 2026 16:18:15 +0000
-Message-ID: <606968.patch.4dfa2c113250@nixpkgs.nixlore.dev>
-In-Reply-To: <606968@nixpkgs.nixlore.dev>
-References: <606968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tformula: init at 0.3.1
+Date: Thu, 24 Dec 2026 16:27:16 +0000
+Message-ID: <601770.rc5048234499@nixpkgs.nixlore.dev>
+In-Reply-To: <601770.patch.652e3a0dd28f@nixpkgs.nixlore.dev>
+References: <601770@nixpkgs.nixlore.dev> <601770.patch.652e3a0dd28f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606968/commits/4dfa2c1132508403741f56a982f1efcd3eeeb0bd
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601770#discussion_r5048234499
+X-GitHub-Login: assembledev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scikit-hep/awkward/compare/v2.15.1...v2.16.0
+> diff --git a/pkgs/by-name/tf/tformula/package.nix b/pkgs/by-name/tf/tformula/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    owner = "mikewang817";
+> +    repo = "TFormula";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-LBIfARXLsL9HiulKVZmvsqOXE/0xAnbFuz8HxvCltMM=";
+> +  };
+> +
+> +  __structuredAttrs = true;
+> +  strickDeps = true;
 
-Changelog: https://github.com/scikit-hep/awkward/releases/tag/v2.16.0
----
- pkgs/development/python-modules/awkward/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
-index 13183c88f57e..3dc4aadeb7e4 100644
---- a/pkgs/development/python-modules/awkward/default.nix
-+++ b/pkgs/development/python-modules/awkward/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "awkward";
--  version = "2.15.1";
-+  version = "2.16.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "scikit-hep";
-     repo = "awkward";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xRk+OCkEZsYD/CPcY8JKoL3YsdCXbCXgcl7nmMG7a3w=";
-+    hash = "sha256-jL+n6FetGkyu0rg95CrYQ7UisObuz9J/claYxUp2CxM=";
-   };
- 
-   build-system = [
+Typo, also unnecessary because [buildNpmPackage already sets strictDeps = true](https://github.com/NixOS/nixpkgs/blob/652e3a0dd28fd07d52a2d7af6a330d2c93aaab31/pkgs/build-support/node/build-npm-package/default.nix#L109).
