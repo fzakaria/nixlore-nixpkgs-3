@@ -1,38 +1,175 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdigidoc: 4.9.1 -> 4.11.2
-Date: Thu, 24 Dec 2026 11:00:47 +0000
-Message-ID: <606852.c8030604491@nixpkgs.nixlore.dev>
-In-Reply-To: <606852@nixpkgs.nixlore.dev>
-References: <606852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msgpack-cxx: enable structuredAttrs, add cmakeConfigModules/hasCmakeConfigModules
+Date: Thu, 24 Dec 2026 11:01:18 +0000
+Message-ID: <597970.c8030619590@nixpkgs.nixlore.dev>
+In-Reply-To: <597970@nixpkgs.nixlore.dev>
+References: <597970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606852#issuecomment-8030604491
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597970#issuecomment-8030619590
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This unfortunately still fails with openssl verification errors during the signing process. For example, when using the ID Card:
+## `nixpkgs-review` result
 
-> ASiC_E.cpp:255 Failed to sign container.
-Connect.cpp:156 Failed to create ssl connection with host: 'eid-dd.ria.ee:443'
-SSL routines:0 error:0A000086:SSL routines::certificate verify failed
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I'm not quite sure what's up there. Archlinux AUR seems to package a custom git commit past the 4.11.2 tag, and a custom libdigidoc commit as well. The [AUR history](https://aur.archlinux.org/cgit/aur.git/log/PKGBUILD?h=qdigidoc4) also mentions openssl4 is being used, while we're still using openssl3 (with `openssl_4_0` already EOL and qdigicoc not building with `openssl_4_1`):
+Command: `nixpkgs-review pr 597970`
+Commit: `06fe6cf1a7bd154bd94f88c9935961f7b8060a55`
 
-```
-/build/source/client/libcdoc/cdoc/Certificate.cpp: In member function 'std::string libcdoc::Certificate::getName(int) const':
-/build/source/client/libcdoc/cdoc/Certificate.cpp:38:44: error: invalid conversion from 'const X509_NAME*' {aka 'const X509_name_st*'} to 'X509_NAME*' {aka 'X509_name_st*'} [-fpermissive]
-   38 |     X509_NAME *name = X509_get_subject_name(cert.get());
-      |                       ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
-      |                                            |
-      |                                            const X509_NAME* {aka const X509_name_st*}
-/build/source/client/libcdoc/cdoc/Certificate.cpp:44:45: error: invalid conversion from 'const X509_NAME_ENTRY*' {aka 'const X509_name_entry_st*'} to 'X509_NAME_ENTRY*' {aka 'X509_name_entry_st*'} [-fpermissive]
-   44 |     X509_NAME_ENTRY *e = X509_NAME_get_entry(name, pos);
-      |                          ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
-      |                                             |
-      |                                             const X509_NAME_ENTRY* {aka const X509_name_entry_st*}
-make[2]: *** [client/libcdoc/cdoc/CMakeFiles/cdoc.dir/build.make:205: client/libcdoc/cdoc/CMakeFiles/cdoc.dir/Certificate.cpp.o] Error 1
-```
+---
+### `x86_64-linux`
 
-@metsma, @00kv can you clarify which openssl version this should build with, and why arch uses a custom git commit?
+  ⏩ 1 package marked as broken and skipped:
+
+- nanomq
+
+  ❌ 34 packages failed to build:
+
+- ecapture
+- linuxKernel.packages.linux_6_1.ecapture
+- linuxKernel.packages.linux_6_12.ecapture
+- linuxPackages.ecapture (linuxKernel.packages.linux_6_18.ecapture)
+- linuxKernel.packages.linux_6_6.ecapture
+- linuxKernel.packages.linux_7_3.ecapture
+- linuxPackages_xanmod.ecapture (linuxKernel.packages.linux_xanmod.ecapture)
+- linuxPackages_xanmod_latest.ecapture (linuxKernel.packages.linux_xanmod_latest.ecapture, linuxPackages_xanmod_stable.ecapture)
+- koboldcpp-rocm
+- linuxPackages_zen.ecapture (linuxKernel.packages.linux_zen.ecapture)
+- linuxPackages_latest.ecapture
+- llama-cpp-rocm
+- ollama-rocm
+- magma (magma-hip)
+- python314Packages.amd-aiter
+- rocmPackages.hipblas
+- rocmPackages.hipblaslt
+- rocmPackages.hipsolver
+- rocmPackages.hipsparse
+- rocmPackages.hipsparselt
+- rocmPackages.migraphx
+- rocmPackages.miopen (rocmPackages.miopen-hip)
+- rocmPackages.mivisionx (rocmPackages.mivisionx-hip)
+- rocmPackages.rocalution
+- rocmPackages.rocblas
+- rocmPackages.rocsolver
+- rocmPackages.rocsparse
+- python313Packages.amd-aiter
+- stable-diffusion-cpp-rocm
+- opensplatWithRocm
+- zluda
+- voxtype-hip
+- python314Packages.torchWithRocm
+- python313Packages.torchWithRocm
+
+  ✅ 62 packages built:
+
+- automysqlbackup
+- foundationdb
+- avogadrolibs
+- avogadro2
+- amarok
+- jami
+- kdePackages.akonadi-mime
+- kdePackages.akonadiconsole
+- kdePackages.akregator
+- kdePackages.calendarsupport
+- kdePackages.eventviews
+- kdePackages.grantlee-editor
+- kdePackages.incidenceeditor
+- kdePackages.kaddressbook
+- kdePackages.akonadi
+- kdePackages.akonadi-contacts
+- kdePackages.kdepim-addons
+- kdePackages.kgpg
+- kdePackages.kleopatra
+- kdePackages.kmail
+- kdePackages.kdepim-runtime
+- kdePackages.kmail-account-wizard
+- kdePackages.korganizer
+- kdePackages.libgravatar
+- kdePackages.libksieve
+- kdePackages.mailcommon
+- kdePackages.mailimporter
+- kdePackages.mbox-importer
+- kdePackages.akonadi-import-wizard
+- kdePackages.messagelib
+- kdePackages.pim-data-exporter
+- kdePackages.pim-sieve-editor
+- kdePackages.merkuro
+- kdePackages.pimcommon
+- kdePackages.zanshin
+- kdePackages.kontact
+- kdePackages.akonadi-search
+- kdePackages.akonadi-calendar
+- kdePackages.akonadi-calendar-tools
+- kmymoney
+- mariadb (mariadb_114)
+- mariadb-embedded
+- mariadb_1011
+- mmtf-cpp
+- msgpack-cxx
+- mariadb_118
+- mvoice
+- ocamlPackages.mariadb (ocamlPackages_latest.mariadb)
+- ocsp-server
+- opendht
+- pam_mysql
+- pymol
+- python313Packages.foundationdb
+- ocamlPackages.caqti-driver-mariadb (ocamlPackages_latest.caqti-driver-mariadb)
+- python314Packages.foundationdb
+- novalist
+- sogo
+- sope
+- zoneminder
+- kdePackages.kalarm
+- toppra
+- snipe-it
+
+---
+
+ecapture
+<pre>/nix/store/s416crz0daqjbma8bmcb0rwadzvdq0vk-binutils-2.46/bin/ld.bfd: (.text+0x61f): undefined reference to `ibv_destroy_comp_channel&#x27;
+/nix/store/s416crz0daqjbma8bmcb0rwadzvdq0vk-binutils-2.46/bin/ld.bfd: (.text+0x62d): undefined reference to `ibv_dealloc_pd&#x27;
+/nix/store/s416crz0daqjbma8bmcb0rwadzvdq0vk-binutils-2.46/bin/ld.bfd: (.text+0x63b): undefined reference to `ibv_close_device&#x27;
+/nix/store/s416crz0daqjbma8bmcb0rwadzvdq0vk-binutils-2.46/bin/ld.bfd: (.text+0x856): undefined reference to `ibv_reg_mr&#x27;
+/nix/store/s416crz0daqjbma8bmcb0rwadzvdq0vk-binutils-2.46/bin/ld.bfd: (.text+0x904): undefined reference to `ibv_query_port&#x27;
+/nix/store/s416crz0daqjbma8bmcb0rwadzvdq0vk-binutils-2.46/bin/ld.bfd: /nix/store/fznzfhh5jpsblzixqxczxixcq902xi97-libpcap-1.10.7-lib/lib/libpcap.a(pcap-rdmasniff.o): in function `rdmasniff_cleanup&#x27;:
+(.text+0xa93): undefined reference to `ibv_dereg_mr&#x27;
+/nix/store/s416crz0daqjbma8bmcb0rwadzvdq0vk-binutils-2.46/bin/ld.bfd: (.text+0xaae): undefined reference to `ibv_destroy_qp&#x27;
+/nix/store/s416crz0daqjbma8bmcb0rwadzvdq0vk-binutils-2.46/bin/ld.bfd: (.text+0xab7): undefined reference to `ibv_destroy_cq&#x27;
+/nix/store/s416crz0daqjbma8bmcb0rwadzvdq0vk-binutils-2.46/bin/ld.bfd: (.text+0xac0): undefined reference to `ibv_dealloc_pd&#x27;
+/nix/store/s416crz0daqjbma8bmcb0rwadzvdq0vk-binutils-2.46/bin/ld.bfd: (.text+0xac9): undefined reference to `ibv_destroy_comp_channel&#x27;
+/nix/store/s416crz0daqjbma8bmcb0rwadzvdq0vk-binutils-2.46/bin/ld.bfd: (.text+0xad2): undefined reference to `ibv_close_device&#x27;
+/nix/store/s416crz0daqjbma8bmcb0rwadzvdq0vk-binutils-2.46/bin/ld.bfd: /nix/store/fznzfhh5jpsblzixqxczxixcq902xi97-libpcap-1.10.7-lib/lib/libpcap.a(pcap-rdmasniff.o): in function `rdmasniff_create&#x27;:
+(.text+0xb55): undefined reference to `ibv_get_device_list&#x27;
+/nix/store/s416crz0daqjbma8bmcb0rwadzvdq0vk-binutils-2.46/bin/ld.bfd: (.text+0xc73): undefined reference to `ibv_free_device_list&#x27;
+/nix/store/s416crz0daqjbma8bmcb0rwadzvdq0vk-binutils-2.46/bin/ld.bfd: (.text+0xcc1): undefined reference to `ibv_free_device_list&#x27;
+/nix/store/s416crz0daqjbma8bmcb0rwadzvdq0vk-binutils-2.46/bin/ld.bfd: /nix/store/fznzfhh5jpsblzixqxczxixcq902xi97-libpcap-1.10.7-lib/lib/libpcap.a(pcap-rdmasniff.o): in function `rdmasniff_findalldevs&#x27;:
+(.text+0xd0c): undefined reference to `ibv_get_device_list&#x27;
+/nix/store/s416crz0daqjbma8bmcb0rwadzvdq0vk-binutils-2.46/bin/ld.bfd: (.text+0xd63): undefined reference to `ibv_free_device_list&#x27;
+collect2: error: ld returned 1 exit status</pre>
+
+rocmPackages.hipblaslt
+<pre>Job completed: /build/client-gfx1201-854ab0.o
+Job completed: /build/client-gfx908-60106d.o
+Job completed: /build/client-gfx90a-dc11cd.o
+Job completed: /build/client-gfx942-826030.o
+Job completed: /build/client-gfx950-ff2df2.o
+Job completed: clients/CMakeFiles/hipblaslt-bench.dir/bench/src/client.cpp.o
+[238/249] Building CXX object tensilelite/CMakeFiles/tensilelite-host.dir/src/msgpack/MessagePack.cpp.o
+Job completed: /build/MessagePack-gfx1100-eb8da2.o
+Job completed: /build/MessagePack-gfx1101-e96040.o
+Job completed: /build/MessagePack-gfx1150-4a8daa.o
+Job completed: /build/MessagePack-gfx1151-366f31.o
+Job completed: /build/MessagePack-gfx1200-6fbc93.o
+Job completed: /build/MessagePack-gfx1201-b4464d.o
+Job completed: /build/MessagePack-gfx908-ff52d8.o
+Job completed: /build/MessagePack-gfx90a-ae63e5.o
+Job completed: /build/MessagePack-gfx942-24b95d.o
+Job completed: /build/MessagePack-gfx950-74128c.o
+Job completed: tensilelite/CMakeFiles/tensilelite-host.dir/src/msgpack/MessagePack.cpp.o
+[248/249] Linking CXX executable clients/hipblaslt-api-overhead
+ninja: build stopped: interrupted by user.</pre>
