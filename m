@@ -1,31 +1,40 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/21] python3Packages.nemo-relay: disable broken langchain test
-Date: Tue, 22 Dec 2026 23:11:38 +0000
-Message-ID: <606194.patch.c44921121985@nixpkgs.nixlore.dev>
-In-Reply-To: <606194@nixpkgs.nixlore.dev>
-References: <606194@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] distrobox: 1.8.2.5 -> 1.8.2.6
+Date: Thu, 24 Dec 2026 09:40:54 +0000
+Message-ID: <606832.patch.2fcc11527a96@nixpkgs.nixlore.dev>
+In-Reply-To: <606832@nixpkgs.nixlore.dev>
+References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/c449211219853de5586eadd3bc87a53913b77802
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/2fcc11527a966a075f0bd1b2cadbb81a185b5383
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224094054.husG5oroFfi_asLzEsbyMmwMnzYOtT7BmDlrL8U_ZGM@z>
 
+(cherry picked from commit 2ace0e1e07a7bc4ab68cb3efd5cd6d77bcbab6ea)
 ---
- pkgs/development/python-modules/nemo-relay/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/di/distrobox/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nemo-relay/default.nix b/pkgs/development/python-modules/nemo-relay/default.nix
-index 413567dba678..cfcc446f1222 100644
---- a/pkgs/development/python-modules/nemo-relay/default.nix
-+++ b/pkgs/development/python-modules/nemo-relay/default.nix
-@@ -138,6 +138,8 @@ buildPythonPackage (finalAttrs: {
-     # failed to build the OTLP exporter: tls.certificate/client_certificate/private_key: invalid TLS trust or client identity
-     "python/tests/test_observability_plugin.py"
-     "python/tests/test_types.py"
-+    # AssertionError: expected call not found
-+    "python/tests/integrations/langchain_tests/test_callbacks.py::TestScopeLifecycle::test_on_chain_end_prepares_command_outputs"
-   ];
+diff --git a/pkgs/by-name/di/distrobox/package.nix b/pkgs/by-name/di/distrobox/package.nix
+index 557dd02b0bcf..194f064deb24 100644
+--- a/pkgs/by-name/di/distrobox/package.nix
++++ b/pkgs/by-name/di/distrobox/package.nix
+@@ -11,13 +11,13 @@
  
-   pythonImportsCheck = [
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "distrobox";
+-  version = "1.8.2.5";
++  version = "1.8.2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "89luca89";
+     repo = "distrobox";
+     tag = finalAttrs.version;
+-    hash = "sha256-sqMtB5THrspxkapB8eBfb9LNEnghE0UolivOvOEf7cs=";
++    hash = "sha256-T5XRRjay9wlTj4S2fpl2H/A7YWQukDLtMalwpu9LFBE=";
+   };
+ 
+   dontConfigure = true;
