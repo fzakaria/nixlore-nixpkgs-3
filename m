@@ -1,43 +1,36 @@
-From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photon-geocoder: init at 1.1.0
-Date: Thu, 24 Dec 2026 15:48:47 +0000
-Message-ID: <520015.rc5047927267@nixpkgs.nixlore.dev>
-In-Reply-To: <520015.rc3246178389@nixpkgs.nixlore.dev>
-References: <520015@nixpkgs.nixlore.dev> <520015.rc3246178389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nightjar: init at 8.1.2
+Date: Thu, 24 Dec 2026 15:49:05 +0000
+Message-ID: <606673.c8038430341@nixpkgs.nixlore.dev>
+In-Reply-To: <606673@nixpkgs.nixlore.dev>
+References: <606673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520015#discussion_r5047927267
-X-GitHub-Login: AndrewKvalheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606673#issuecomment-8038430341
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/photon-geocoder/package.nix b/pkgs/by-name/ph/photon-geocoder/package.nix
-> @@ -0,0 +1,73 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  gradle,
-> +  makeWrapper,
-> +  jre,
-> +  javaOpts ? "-Xms16g -Xmx16g",
+## :white_check_mark: `nixpkgs-review` result
 
-There is some precedent for the environment variable:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-https://github.com/NixOS/nixpkgs/blob/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6/pkgs/by-name/ha/halo/package.nix#L53-L58
+Command: `nixpkgs-review pr 606673`
+Commit: [`7219d072d3fb4a621d9bb216522058e795790605`](https://github.com/NixOS/nixpkgs/commit/7219d072d3fb4a621d9bb216522058e795790605) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7219d072d3fb4a621d9bb216522058e795790605..pull/606673/head))
+Merge: [`a8a22e867701181bcb9a120d9d37e5398080e8a8`](https://github.com/NixOS/nixpkgs/commit/a8a22e867701181bcb9a120d9d37e5398080e8a8)
 
-I sort of like the idea of a hybrid, i.e.:
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/51612111590/attempts/1
 
-```
-makeWrapper ${lib.getExe jre} $out/bin/photon \
-  --set-default JAVA_OPTS ${lib.escapeShellArg javaOpts} \
-  --add-flags "\$JAVA_OPTS -jar $out/share/photon/${jarName}"
-```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-which structures the wrapper like:
+- nightjar
 
-```bash
-export JAVA_OPTS=${JAVA_OPTS-'-Xms16g -Xmx16g'}
-exec java $JAVA_OPTS -jar photon-1.3.0.jar "$@"
-```
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- nightjar
