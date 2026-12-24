@@ -1,27 +1,36 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mgba: 0.10.5 -> 0.11.0
-Date: Thu, 24 Dec 2026 06:46:12 +0000
-Message-ID: <606794.rc5043153924@nixpkgs.nixlore.dev>
-In-Reply-To: <606794.rc5043137691@nixpkgs.nixlore.dev>
-References: <606794@nixpkgs.nixlore.dev> <606794.rc5043137691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canaille: 0.4.5 -> 0.4.6
+Date: Thu, 24 Dec 2026 06:46:35 +0000
+Message-ID: <606040.c8023950884@nixpkgs.nixlore.dev>
+In-Reply-To: <606040@nixpkgs.nixlore.dev>
+References: <606040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606794#discussion_r5043153924
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606040#issuecomment-8023950884
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mg/mgba/package.nix b/pkgs/by-name/mg/mgba/package.nix
-> @@ -1,43 +1,36 @@
-> [...]
-> -  cmake,
-> +  stdenv,
->    fetchFromGitHub,
-> -  ffmpeg,
-> +  cmake,
->    discord-rpc,
-> -  libedit,
-> +  json_c,
+## :white_check_mark: `nixpkgs-review` result
 
-I don't think it's worth it, I can't think of a strong reason to want to disable it (unlike discord's rpc).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 606040`
+Commit: [`d3e6e4439d5c0e799f19bc95ba088fc41878eaa8`](https://github.com/NixOS/nixpkgs/commit/d3e6e4439d5c0e799f19bc95ba088fc41878eaa8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d3e6e4439d5c0e799f19bc95ba088fc41878eaa8..pull/606040/head))
+Merge: [`ef3b97c2b9ed61d92becc18cee66cd4d16656292`](https://github.com/NixOS/nixpkgs/commit/ef3b97c2b9ed61d92becc18cee66cd4d16656292)
+
+Triggered by @kamadorueda (47480384)
+Logs: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/51528312309/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- canaille
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- canaille
