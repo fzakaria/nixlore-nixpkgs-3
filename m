@@ -1,43 +1,57 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] libsepol: 3.11 -> 3.12.1
-Date: Thu, 24 Dec 2026 03:41:38 +0000
-Message-ID: <606769.patch.2088b8fb195e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] policycoreutils: 3.11 -> 3.12.1
+Date: Thu, 24 Dec 2026 03:41:39 +0000
+Message-ID: <606769.patch.bd237ecca2a1@nixpkgs.nixlore.dev>
 In-Reply-To: <606769@nixpkgs.nixlore.dev>
 References: <606769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606769/commits/2088b8fb195e3196b8deb14ff8cb3ebc9aa2a624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606769/commits/bd237ecca2a1f52bde180e276c19df4c8227cfdc
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0f2271fc925f8a4f924f8d9cabcce682212e5723)
+(cherry picked from commit cf5b0a1440aeb8c0c3a32cb663d88d89ffe53e6b)
 ---
- pkgs/by-name/li/libsepol/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/po/policycoreutils/package.nix | 19 ++++---------------
+ 1 file changed, 4 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/li/libsepol/package.nix b/pkgs/by-name/li/libsepol/package.nix
-index 42fb94303f6f..7f5a161d7b38 100644
---- a/pkgs/by-name/li/libsepol/package.nix
-+++ b/pkgs/by-name/li/libsepol/package.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/by-name/po/policycoreutils/package.nix b/pkgs/by-name/po/policycoreutils/package.nix
+index 092b0183bac7..ca20b45aa8b7 100644
+--- a/pkgs/by-name/po/policycoreutils/package.nix
++++ b/pkgs/by-name/po/policycoreutils/package.nix
+@@ -13,29 +13,18 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libsepol";
+   pname = "policycoreutils";
 -  version = "3.11";
 +  version = "3.12.1";
-   se_url = "https://github.com/SELinuxProject/selinux/releases/download";
- 
-   outputs = [
-@@ -18,8 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+   inherit (libsepol) se_url;
  
    src = fetchurl {
--    url = "${finalAttrs.se_url}/${finalAttrs.version}/libsepol-${finalAttrs.version}.tar.gz";
--    hash = "sha256-efPSyI9Et+tc9U2XkuAyMil+F/l6F5Fj8nUAmaAPFk0=";
-+    url = "${finalAttrs.se_url}/v${finalAttrs.version}/libsepol-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-y7v0hK5fH4x+zisES/ASLpUCaE60oGH1KoyitJ5ALmM=";
+-    url = "${finalAttrs.se_url}/${finalAttrs.version}/policycoreutils-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-BU5B7AOXMaXua3l6jguNbjRu4dCpusLyUttIwj+aixs=";
++    url = "${finalAttrs.se_url}/v${finalAttrs.version}/policycoreutils-${finalAttrs.version}.tar.gz";
++    hash = "sha256-MBa8YClfInYXqwLmMeFjYZ56Wyrzji+FOHhrxxHFmCA=";
    };
  
-   nativeBuildInputs = [ flex ];
+-  patches = [
+-    # https://nvd.nist.gov/vuln/detail/CVE-2026-19079
+-    (fetchpatch {
+-      name = "CVE-2026-19079.patch";
+-      url = "https://github.com/SELinuxProject/selinux/commit/a556538c2d5d2583273e025b45c02651fef47679.patch";
+-      stripLen = 1;
+-      hash = "sha256-na/4xfW1R5VwvwHTUHXSs23pOD8Z/ClbBET+oxJe+uA=";
+-    })
+-  ];
+-
+   postPatch = ''
+     # Fix install references
+     substituteInPlace po/Makefile \
+-       --replace /usr/bin/install install --replace /usr/share /share
+-    substituteInPlace newrole/Makefile --replace /usr/share /share
++       --replace-fail /usr/bin/install install
+   '';
+ 
+   nativeBuildInputs = [
