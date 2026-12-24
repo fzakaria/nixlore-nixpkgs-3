@@ -1,62 +1,89 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/91] nixos/nsswitch: remove incorrect documentation
-Date: Thu, 24 Dec 2026 09:06:02 +0000
-Message-ID: <606823.patch.78c00472f4fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/91] nixos/nsswitch: correct subid handling
+Date: Thu, 24 Dec 2026 09:06:03 +0000
+Message-ID: <606823.patch.f883e7a79c21@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/78c00472f4fce131a06aaf0c4a53d49c9c22fb36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/f883e7a79c21f3f4b067870a15e8dcd52f439f02
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090602.tBnEqjiCub5Zfxlw8iaqwgCrEPu-yI06iP8dyvT7scY@z>
+Message-ID: <20261224090603.4hBAK-T8HigumjhJQ_Z9btbnIYaXkTTdGILehyYlaw4@z>
 
-Some options incorrectly stated that they would only take effect if nscd
-was enabled, though the nscd protocol didn't even handle them.
+Subuids and subgids can be customized via the nsswitch.conf file, but do
+so with the "subid:" key. shadow-utils doesn't accept multiple entries,
+so instead of a list starting with "files", it is instead a string that
+defaults to "files".
 ---
- nixos/modules/config/nsswitch.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ nixos/modules/config/nsswitch.nix | 32 +++++++++----------------------
+ 1 file changed, 9 insertions(+), 23 deletions(-)
 
 diff --git a/nixos/modules/config/nsswitch.nix b/nixos/modules/config/nsswitch.nix
-index 797d2422e27c..9b4438c833fb 100644
+index 9b4438c833fb..41a2566a4a20 100644
 --- a/nixos/modules/config/nsswitch.nix
 +++ b/nixos/modules/config/nsswitch.nix
-@@ -56,8 +56,6 @@
-           List of shadow entries to configure in {file}`/etc/nsswitch.conf`.
- 
-           Note that "files" is always prepended.
--
--          This option only takes effect if nscd is enabled.
-         '';
+@@ -94,34 +94,23 @@
          default = [ ];
        };
-@@ -68,8 +66,6 @@
-           List of sudoers entries to configure in {file}`/etc/nsswitch.conf`.
  
-           Note that "files" is always prepended.
+-      subuid = lib.mkOption {
+-        type = lib.types.listOf lib.types.str;
++      subid = lib.mkOption {
++        type = lib.types.str;
+         description = ''
+-          List of subuid entries to configure in {file}`/etc/nsswitch.conf`.
+-
+-          Note that "files" is always prepended.
++          The subid entry to configure in {file}`/etc/nsswitch.conf`.
++          This option is understood by the `new{u,g}idmap` programs.
+ 
+-          This option only takes effect if nscd is enabled.
++          Unlike the other nsswitch options, this only accepts a single entry.
+         '';
+-        default = [ ];
+-      };
+-
+-      subgid = lib.mkOption {
+-        type = lib.types.listOf lib.types.str;
+-        description = ''
+-          List of subgid entries to configure in {file}`/etc/nsswitch.conf`.
+-
+-          Note that "files" is always prepended.
 -
 -          This option only takes effect if nscd is enabled.
-         '';
-         default = [ ];
+-        '';
+-        default = [ ];
++        default = "files";
        };
-@@ -133,7 +129,7 @@
-       {
-         assertion = config.system.nssModules.path != "" -> config.services.nscd.enable;
-         message = ''
--          Loading NSS modules from system.nssModules (${config.system.nssModules.path}),
-+          Loading most NSS modules from system.nssModules (${config.system.nssModules.path})
-           requires services.nscd.enable being set to true.
+     };
+   };
  
-           If disabling nscd is really necessary, it is possible to disable loading NSS modules
-@@ -142,8 +138,7 @@
-       }
-     ];
+   imports = [
+     (lib.mkRenamedOptionModule [ "system" "nssHosts" ] [ "system" "nssDatabases" "hosts" ])
++    (lib.mkRemovedOptionModule [ "system" "nssDatabases" "subuid" ] "use system.nssDatabases.subid")
++    (lib.mkRemovedOptionModule [ "system" "nssDatabases" "subgid" ] "use system.nssDatabases.subid")
+   ];
  
--    # Name Service Switch configuration file.  Required by the C
--    # library.
-+    # Name Service Switch configuration file. Required by the C library.
-     environment.etc."nsswitch.conf".text = ''
-       passwd:    ${lib.concatStringsSep " " config.system.nssDatabases.passwd}
-       group:     ${lib.concatStringsSep " " config.system.nssDatabases.group}
+   config = {
+@@ -153,8 +142,7 @@
+       protocols: files
+       rpc:       files
+ 
+-      subuid:    ${lib.concatStringsSep " " config.system.nssDatabases.subuid}
+-      subgid:    ${lib.concatStringsSep " " config.system.nssDatabases.subgid}
++      subid:     ${config.system.nssDatabases.subid}
+     '';
+ 
+     system.nssDatabases = {
+@@ -167,8 +155,6 @@
+         (lib.mkOrder 1499 [ "dns" ])
+       ];
+       services = lib.mkBefore [ "files" ];
+-      subuid = lib.mkBefore [ "files" ];
+-      subgid = lib.mkBefore [ "files" ];
+     };
+   };
+ }
