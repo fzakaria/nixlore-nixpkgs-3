@@ -1,30 +1,23 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl: add FIPS feature for 3.x openssl
-Date: Fri, 09 Oct 2026 23:11:10 +0000
-Message-ID: <571493.rc4235300034@nixpkgs.nixlore.dev>
-In-Reply-To: <571493.patch.a61bd99885ed@nixpkgs.nixlore.dev>
-References: <571493@nixpkgs.nixlore.dev> <571493.patch.a61bd99885ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercurialFull: don't check Python metadata
+Date: Thu, 24 Dec 2026 19:57:02 +0000
+Message-ID: <606992.rc5049775946@nixpkgs.nixlore.dev>
+In-Reply-To: <606992.patch.7308eecf6a26@nixpkgs.nixlore.dev>
+References: <606992@nixpkgs.nixlore.dev> <606992.patch.7308eecf6a26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4235300034
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606992#discussion_r5049775946
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261009231110.0gP8RmpkNS5TAS2VJiVPj0h7Whls9GeGw3XacGPeT9o@z>
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -375,6 +415,11 @@ let
-> [...]
-> +        ''
-> +        + lib.optionalString enableFIPS ''
-> +          OPENSSL_CONF=/dev/null $bin/bin/openssl fipsinstall \
-> +            -out $etc/etc/ssl/fipsmodule.cnf \
-> +            -module $out/lib/ossl-modules/fips.so
->          '';
+> diff --git a/pkgs/by-name/me/mercurial/package.nix b/pkgs/by-name/me/mercurial/package.nix
+> @@ -122,6 +122,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>          --zsh contrib/zsh_completion
+>      '';
 >  
->        passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+> +  # the pname suffix causes no package metadata to be found
+> +  dontCheckPythonMetadata = fullBuild;
 
-Could we add the openssl packages with FIPS to `passthru.tests`? I would like to be sure that they at least build successfully.
-
-(I'm unfamiliar with the tooling around FIPS. You could also incorporate it with the checks here or in future changes.)
+In this form it looks like it triggers `mercurial` rebuild as well. Worth passing just for `mercurialFull`?
