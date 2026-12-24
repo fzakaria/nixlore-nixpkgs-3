@@ -1,61 +1,38 @@
 From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mp4v2: 2.1.3 -> 2.1.4
-Date: Thu, 24 Dec 2026 06:08:02 +0000
-Message-ID: <606793.patch.6139fa9967ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mp4v2: fix license
+Date: Thu, 24 Dec 2026 06:08:03 +0000
+Message-ID: <606793.patch.780e6baed481@nixpkgs.nixlore.dev>
 In-Reply-To: <606793@nixpkgs.nixlore.dev>
 References: <606793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606793/commits/6139fa9967ec0c50d414266498fc83ebd1f7f599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606793/commits/780e6baed48182effbd96e8614d20e0cc5d6a386
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mp/mp4v2/package.nix | 18 ++----------------
- 1 file changed, 2 insertions(+), 16 deletions(-)
+ pkgs/by-name/mp/mp4v2/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/mp/mp4v2/package.nix b/pkgs/by-name/mp/mp4v2/package.nix
-index bff5ba71fe7a..3d23b1ce7eaf 100644
+index 3d23b1ce7eaf..4a1120a9130a 100644
 --- a/pkgs/by-name/mp/mp4v2/package.nix
 +++ b/pkgs/by-name/mp/mp4v2/package.nix
-@@ -2,7 +2,6 @@
-   autoreconfHook,
-   dejagnu,
-   fetchFromGitHub,
--  fetchpatch2,
-   help2man,
-   lib,
-   nix-update-script,
-@@ -17,28 +16,15 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mp4v2";
--  version = "2.1.3";
-+  version = "2.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "enzo1982";
-     repo = "mp4v2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PzpfhufpOcnJhqbDw/pJb26dBlXb/Ojvdx7LicLHtZk=";
-+    hash = "sha256-7MNKAsIc0ngCLkt7AZNIHQIL8PZFRpP/pSn62IsdCcQ=";
-   };
- 
--  patches = [
--    (fetchpatch2 {
--      name = "CVE-2023-33716+CVE-2023-33720.patch";
--      url = "https://github.com/enzo1982/mp4v2/commit/0f97a87685c8fcf9d7b9b21167265b21b1c34cc5.patch?full_index=1";
--      hash = "sha256-n2yt+zmHsWOSVPwrCJY67yKATISSPULKehzxo7FFwWY=";
--    })
--    (fetchpatch2 {
--      name = "CVE-2023-33717+CVE-2023-33718+CVE-2023-33719.patch";
--      url = "https://github.com/enzo1982/mp4v2/commit/c724815a541b763455ff38922af96f652627bce6.patch?full_index=1";
--      hash = "sha256-8l+TAHUWvWTa9fe0Vfy8g/7X4JTpdvT711UAfaOzIyY=";
--    })
--  ];
--
-   outputs = [
-     "out"
-     "dev"
+@@ -71,7 +71,14 @@ stdenv.mkDerivation (finalAttrs: {
+       practically any type of media.
+     '';
+     homepage = "https://mp4v2.org";
+-    license = lib.licenses.mpl11;
++    license =
++      with lib.licenses;
++      AND [
++        bsd2
++        bsd3
++        isc
++        mpl11
++      ];
+     maintainers = with lib.maintainers; [
+       Anton-Latukha
+       connor-grady
