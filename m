@@ -1,36 +1,28 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pkgs/by-name/do/docbook-xsl-{nons,ns}: migrate to pkgs/by-name
-Date: Thu, 24 Dec 2026 15:35:53 +0000
-Message-ID: <606956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [26.11] xreader: 4.6.11 -> 4.8.1
+Date: Thu, 24 Dec 2026 15:37:07 +0000
+Message-ID: <606957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606956
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606957
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224153553.F8H1k5CZb5cskEqexGkek1PEblr2D4Vas8nuoWUff0U@z>
 
-Migrates `docbook-xsl-nons` and `docbook-xsl-ns` from `pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix` and `pkgs/top-level/all-packages.nix` into `pkgs/by-name/do/docbook-xsl-nons/` and `pkgs/by-name/do/docbook-xsl-ns/`.
-
-- Split the shared `common` builder into standalone `stdenv.mkDerivation` definitions using `finalAttrs` and `strictDeps = true`.
-- Converted legacy base32 `sha256` hashes to SRI `hash` attributes and removed `suffix` / `legacySuffix` indirections across both `package.nix` files and `catalog-legacy-uris.patch`.
-- Inlined the `docbook-xsl-nons` and `docbook-xsl-ns` paths, symlinks, and `passthru.dbtoepub` scripts.
-- Note: compared to the previous `default.nix`, `preFixup` (`chmod a-x` on `dbtoepub` and `pdf2index`) and `passthru.pdf2index` are not present in the split derivations.
-
-Assisted-by: Gemini 4
+https://github.com/mate-desktop/atril/security/advisories/GHSA-hxpj-93mg-hr66
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -55,5 +47,5 @@ Assisted-by: Gemini 4
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606956
-base-commit: 39af9e8962eaae94f09eca9a13474acd690ee338
+GitHub: https://github.com/NixOS/nixpkgs/pull/606957
+base-commit: 6b2c683cf5044658738a84711497ed572fd77163
