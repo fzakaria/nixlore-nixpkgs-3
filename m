@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] canaille: 0.4.5 -> 0.4.6
-Date: Thu, 24 Dec 2026 12:19:34 +0000
-Message-ID: <606887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] canaille: 0.4.5 -> 0.4.6
+Date: Thu, 24 Dec 2026 12:19:35 +0000
+Message-ID: <606887.patch.7e67b08243b7@nixpkgs.nixlore.dev>
+In-Reply-To: <606887@nixpkgs.nixlore.dev>
+References: <606887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606887/commits/7e67b08243b79e8a90f094668bde2a6d8d2265fe
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #606040.
+Diff: https://gitlab.com/yaal/canaille/-/compare/0.4.5...0.4.6
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://gitlab.com/yaal/canaille/-/blob/0.4.6/CHANGES.rst
+(cherry picked from commit d3e6e4439d5c0e799f19bc95ba088fc41878eaa8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606887
-base-commit: 4ec6dfbe14ff9ac37729a2306fcf32e880f1a6cb
+ pkgs/by-name/ca/canaille/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ca/canaille/package.nix b/pkgs/by-name/ca/canaille/package.nix
+index 52cba5ce6013..486ffa840a80 100644
+--- a/pkgs/by-name/ca/canaille/package.nix
++++ b/pkgs/by-name/ca/canaille/package.nix
+@@ -16,12 +16,12 @@ let
+       wtforms = prev.wtforms_3_3;
+     };
+   };
+-  version = "0.4.5";
++  version = "0.4.6";
+   src = fetchFromGitLab {
+     owner = "yaal";
+     repo = "canaille";
+     tag = version;
+-    hash = "sha256-ovCd0hb7BFWfPsrU2MZAvfHxtDhNV7q6Tk4PvYhctok=";
++    hash = "sha256-bd7mjXCf2ZBRZFQD/Pts4VMX6zaiWLtilg3QHa6OPao=";
+   };
+   # Canaille uses it's own build hook to fetch NPM dependencies,
+   # so we just use that instead of fetchNpmDeps
