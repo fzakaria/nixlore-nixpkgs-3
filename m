@@ -1,17 +1,29 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xpraWithNvenc: 7.0 -> 7.0.3
-Date: Thu, 24 Dec 2026 01:33:38 +0000
-Message-ID: <601148.r6489508004@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2026 01:33:47 +0000
+Message-ID: <601148.c8016213970@nixpkgs.nixlore.dev>
 In-Reply-To: <601148@nixpkgs.nixlore.dev>
 References: <601148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601148#pullrequestreview-6489508004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601148#issuecomment-8016213970
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601148`
+Commit: `33c65b788e39576063d379c4007ddfa569a74566`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- xpra
+- x11docker
+- xpraWithNvenc
