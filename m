@@ -1,33 +1,58 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.discogs-client: fix pname and use finalAttrs
-Date: Fri, 25 Dec 2026 18:52:29 +0000
-Message-ID: <607330.c8073908319@nixpkgs.nixlore.dev>
-In-Reply-To: <607330@nixpkgs.nixlore.dev>
-References: <607330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] docbook-xsl-{nons,ns}: migrate to by-name, convert hashes to SRI, inline suffixes
+Date: Thu, 24 Dec 2026 15:35:53 +0000
+Message-ID: <606956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607330#issuecomment-8073908319
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606956
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224153553.tVhXzGC99Fd1B_kVMGtKgnTlnaVVPWJpLkgGkYmcTps@z>
 
-## `nixpkgs-review` result
+Migrate `docbook-xsl-nons` and `docbook-xsl-ns` to by-name.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Split the shared `common` builder into standalone `stdenv.mkDerivation` definitions using `finalAttrs` and `strictDeps = true`.
+- Converted legacy base32 `sha256` hashes to SRI `hash` attributes and removed `suffix` / `legacySuffix` indirections across both `package.nix` files and `catalog-legacy-uris.patch`.
+- Inlined the `docbook-xsl-nons` and `docbook-xsl-ns` paths, symlinks, and `passthru.dbtoepub` scripts.
+- ~Note: compared to the previous `default.nix`, `preFixup` (`chmod a-x` on `dbtoepub` and `pdf2index`) and `passthru.pdf2index` are not present in the split derivations.~
+- Merged @SFrijters commits 3f27df0c2dbc1e564a1bed0a06bd5aacc19c326d, b2f2d578cfc81106d5e44e223b47a8ed12225ed6 into the `docbook-xsl-nons` and `docbook-xsl-ns` package files.
 
-Command: `nixpkgs-review pr 607330`
-Commit: `8aee4fb6cca46a061ffb0e26bab4060ba4e686af`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 7 packages built:
-
-- beets (python314Packages.beets)
-- python314Packages.beetcamp
-- python314Packages.discogs-client
-- python315Packages.discogs-client
-- redlist
-- supergee
-- tests.home-assistant-components.discogs
+GitHub: https://github.com/NixOS/nixpkgs/pull/606956
+base-commit: 25a2789b583b285ec8d466e7627b4f17bca2280c
