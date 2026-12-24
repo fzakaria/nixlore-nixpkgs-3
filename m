@@ -1,20 +1,31 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musl: add patch for CVE-2026-107891 & OVE-20261229-0001
-Date: Thu, 31 Dec 2026 04:07:04 +0000
-Message-ID: <609704.r6570040283@nixpkgs.nixlore.dev>
-In-Reply-To: <609704@nixpkgs.nixlore.dev>
-References: <609704@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next-26.11 iteration 2 - 2026-12-24
+Date: Thu, 24 Dec 2026 09:40:53 +0000
+Message-ID: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704#pullrequestreview-6570040283
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231040704.lw81suQ8fbon0dXLi89qj3toCLoryzbc6_13zJfFbpo@z>
+Message-ID: <20261224094053.t5-nQ6gmleIGYiW7oLKOGpyef873uBANluuy_9pMrBI@z>
 
-Changes requested.
+##### Helpful links
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next-26.11/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-26.11-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-26.11
+  https://hydra.nixos.org/jobset/nixos/staging-next-26.11-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-26.11: https://github.com/NixOS/nixpkgs/pull/592855
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606832
+base-commit: 31786dce66644a72a8559fcc6e6e208fd34a9027
