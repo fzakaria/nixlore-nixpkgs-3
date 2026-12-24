@@ -1,51 +1,71 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ente-desktop: 1.7.27 -> 2.0.0
-Date: Thu, 24 Dec 2026 22:58:14 +0000
-Message-ID: <607076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rhash: fix install name on Darwin
+Date: Thu, 24 Dec 2026 22:58:15 +0000
+Message-ID: <607075.patch.f1dbfbf066f2@nixpkgs.nixlore.dev>
+In-Reply-To: <607075@nixpkgs.nixlore.dev>
+References: <607075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607076
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607075/commits/f1dbfbf066f2a30812a4362523dda8b0db365ac0
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-By: GitHub Copilot:gpt-astra-6.2
+Darwin was broken by https://github.com/NixOS/nixpkgs/pull/602530. RHash
+changed the way it sets the Darwin install name in https://github.com/rhash/RHash/pull/285,
+but it results in an invalid install name. Cherry pick
+https://github.com/rhash/RHash/pull/340 to fix.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit 034e0dcb779a52b58a16930d81181740bd339835)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607076
-base-commit: fd65183b2408790cbf8d43279b61b043258b4bdb
+ .../rh/rhash/fix-darwin-install-name.patch    | 22 +++++++++++++++++++
+ pkgs/by-name/rh/rhash/package.nix             |  6 +++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/rh/rhash/fix-darwin-install-name.patch
+
+diff --git a/pkgs/by-name/rh/rhash/fix-darwin-install-name.patch b/pkgs/by-name/rh/rhash/fix-darwin-install-name.patch
+new file mode 100644
+index 000000000000..1e8562fa2c68
+--- /dev/null
++++ b/pkgs/by-name/rh/rhash/fix-darwin-install-name.patch
+@@ -0,0 +1,22 @@
++From 690130ea063720512c720a9fc2c047111c3c5e60 Mon Sep 17 00:00:00 2001
++From: commitmaniac <201806046+commitmaniac@users.noreply.github.com>
++Date: Fri, 18 Dec 2026 18:10:00 -0500
++Subject: [PATCH] Correctly align install_name on macOS with Linux
++
++---
++ configure | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/configure b/configure
++index 93c180f2..626d9232 100755
++--- a/configure
+++++ b/configure
++@@ -858,7 +858,7 @@ if win32; then
++   LIBRHASH_EXPORTS_SKIP="__NO_SKIP__"
++ elif darwin; then
++   LIBRHASH_SH_CFLAGS="-fpic"
++-  LIBRHASH_SH_LDFLAGS='-dynamiclib -Wl,-install_name,$(LIBRHASH_SO_MAJ)/$@'
+++  LIBRHASH_SH_LDFLAGS="-dynamiclib -Wl,-install_name,${INSTALL_LIBDIR}/${LIBRHASH_SO_MAJ} -current_version ${RHASH_VERSION}"
++ else
++   LIBRHASH_SH_CFLAGS="-fPIC"
++   LIBRHASH_SH_LDFLAGS="-shared -Wl${SHARED_VSCRIPT},-soname,\$(LIBRHASH_SO_MAJ)"
+diff --git a/pkgs/by-name/rh/rhash/package.nix b/pkgs/by-name/rh/rhash/package.nix
+index 4b39a40113a3..bd2dea0d790c 100644
+--- a/pkgs/by-name/rh/rhash/package.nix
++++ b/pkgs/by-name/rh/rhash/package.nix
+@@ -18,6 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-zTU5cPl6VCRP2cb9ZPQLb/Nm6UwKEuwTsZSIbKHm5yY=";
+   };
+ 
++  patches = [
++    # Fix install name on Darwin.
++    # Can be dropped once https://github.com/rhash/RHash/pull/340 has been merged into a release.
++    ./fix-darwin-install-name.patch
++  ];
++
+   nativeBuildInputs = [ which ];
+   buildInputs = lib.optionals stdenv.hostPlatform.isFreeBSD [ gettext ];
+ 
