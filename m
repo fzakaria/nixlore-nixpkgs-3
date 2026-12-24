@@ -1,63 +1,15 @@
-From: "poz" <poz@poz.pet>
+From: "jy549883" <jy549883@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyst: init at 0.1.2
-Date: Thu, 24 Dec 2026 00:51:25 +0000
-Message-ID: <606721.patch.08f88b469237@nixpkgs.nixlore.dev>
-In-Reply-To: <606721@nixpkgs.nixlore.dev>
-References: <606721@nixpkgs.nixlore.dev>
+Subject: Re: GitComet: kernel panic
+Date: Thu, 24 Dec 2026 00:53:19 +0000
+Message-ID: <606467.c8015179851@nixpkgs.nixlore.dev>
+In-Reply-To: <606467@nixpkgs.nixlore.dev>
+References: <606467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606721/commits/08f88b46923749f75796cbcf51d0715fb85295c5
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606467#issuecomment-8015179851
+X-GitHub-Login: jy549883
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cyst/package.nix | 38 ++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/cy/cyst/package.nix
-
-diff --git a/pkgs/by-name/cy/cyst/package.nix b/pkgs/by-name/cy/cyst/package.nix
-new file mode 100644
-index 000000000000..fdca7bcf7842
---- /dev/null
-+++ b/pkgs/by-name/cy/cyst/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "cyst";
-+  version = "0.1.2";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "SquirrelJetpack";
-+    repo = "cyst";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-/DM3/JwUmoR/Kj/U8RA8Gk1c/uV+kwjkw8OlFVROzM8=";
-+  };
-+
-+  cargoHash = "sha256-kWD/P76uBsrjk1hMzbdaxnE7Hv8yWY3hVIBuBR7nOAg=";
-+
-+  checkFlags = [
-+    # tries to render the TUI and fails
-+    "--skip=tui_smoke_renders_units_footer_and_exits_cleanly"
-+  ];
-+
-+  meta = {
-+    homepage = "https://github.com/Squirreljetpack/cyst";
-+    description = "systemd TUI and CLI";
-+    license = lib.licenses.agpl3Only;
-+    platforms = [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-+    maintainers = with lib.maintainers; [ poz ];
-+    mainProgram = "cyst";
-+  };
-+})
+I have put in an issue with NixPkgs to get them to release 0.4.0.  Once the do I will upgrade, but it will take a couple of weeks.
