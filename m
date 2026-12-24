@@ -1,74 +1,56 @@
-From: "Alejandro Pinar Ruiz" <alejandropinarruiz@gmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dbterm: init at 0.15.0
-Date: Thu, 24 Dec 2026 18:08:10 +0000
-Message-ID: <606985.patch.7eee8f10a802@nixpkgs.nixlore.dev>
-In-Reply-To: <606985@nixpkgs.nixlore.dev>
-References: <606985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] xorg-server: 21.1.25 -> 26.1.0
+Date: Thu, 24 Dec 2026 18:14:17 +0000
+Message-ID: <606988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606985/commits/7eee8f10a802c20978f7192f202a46dd0027052b
-X-GitHub-Login: pinarruiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606988
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224181417.-MsuTg3IPSEb1bi4orJJgfOgtHT8AeH4CQl-s7xPnTE@z>
+
+This version comes with major ABI bumps and drops Secure RPC.
+
+The new video ABI is *not* compatible with NVIDIA 580.x drivers (620.x is ok). NVIDIA does not support anything below, so 535.x and lower will lose Xorg support.
+
+XQuartz 26.1 unexpectedly relies on xorgproto patches that merged *after* 26.1 was released, so we backport these patches separately.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/db/dbterm/package.nix | 49 ++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/db/dbterm/package.nix
-
-diff --git a/pkgs/by-name/db/dbterm/package.nix b/pkgs/by-name/db/dbterm/package.nix
-new file mode 100644
-index 000000000000..953a78f2e744
---- /dev/null
-+++ b/pkgs/by-name/db/dbterm/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "dbterm";
-+  version = "0.15.0";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "shreyam1008";
-+    repo = "dbterm";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-odVyHMcRqJNinXQ0UQK/lFQD3lXNXOpx/DqAFfisLP4=";
-+  };
-+
-+  vendorHash = "sha256-w/MhLA/X04aCfSasi1xu43IKZ4JBUVoFXlkCUbV1YpY=";
-+
-+  subPackages = [ "cmd/dbterm" ];
-+
-+  env.CGO_ENABLED = 0;
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${finalAttrs.version}"
-+  ];
-+
-+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Keyboard-first terminal database explorer and SQL client";
-+    homepage = "https://github.com/shreyam1008/dbterm";
-+    changelog = "https://github.com/shreyam1008/dbterm/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ pinarruiz ];
-+    mainProgram = "dbterm";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/606988
+base-commit: f2560a618324837d8cf64b445ecf1fdb58f5866b
