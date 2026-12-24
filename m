@@ -1,395 +1,269 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] vimPlugins: update on 2026-12-24
-Date: Thu, 24 Dec 2026 10:41:58 +0000
-Message-ID: <606850.patch.79384cebb5b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] vimPlugins.nvim-treesitter: update grammars
+Date: Thu, 24 Dec 2026 10:41:59 +0000
+Message-ID: <606850.patch.ab0e7784e6f0@nixpkgs.nixlore.dev>
 In-Reply-To: <606850@nixpkgs.nixlore.dev>
 References: <606850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606850/commits/79384cebb5b1b8bd73fafc4721ea4fc98613c661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606850/commits/ab0e7784e6f097b2730a628679756bac8d1f4a68
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vim/plugins/generated.nix         | 132 +++++++++---------
- .../editors/vim/plugins/overrides.nix         |   2 +
- 2 files changed, 68 insertions(+), 66 deletions(-)
+ .../vim/plugins/nvim-treesitter/generated.nix | 105 ++++++++++--------
+ 1 file changed, 56 insertions(+), 49 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index e6f0f6f2f1b4..5c2d09aa47d6 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -461,12 +461,12 @@ final: prev: {
- 
-   SchemaStore-nvim = buildVimPlugin {
-     pname = "SchemaStore.nvim";
--    version = "0-unstable-2026-12-18";
-+    version = "0-unstable-2026-12-23";
-     src = fetchFromGitHub {
-       owner = "b0o";
-       repo = "SchemaStore.nvim";
--      rev = "1d0f91de33e3c508cd872129332704a4201d262c";
--      hash = "sha256-hzy/23FE5vBEibJuqgEPRfxGsDXIyE+/1MM78/0zofA=";
-+      rev = "dc1d4442c946edaec7ddc2b17993360d4dd18f9f";
-+      hash = "sha256-xkcGIdlb9jLilE0fo5OJeuvlEl4itOaGN2nmd6ZqObY=";
+diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
+index 49534f074803..697ae29ec61f 100644
+--- a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
+@@ -356,14 +356,14 @@
      };
-     meta.homepage = "https://github.com/b0o/SchemaStore.nvim/";
-     meta.license = getLicenseFromSpdxId "Apache-2.0";
-@@ -883,12 +883,12 @@ final: prev: {
- 
-   ale = buildVimPlugin {
-     pname = "ale";
--    version = "4.0.0-unstable-2026-12-20";
-+    version = "4.0.0-unstable-2026-12-23";
-     src = fetchFromGitHub {
-       owner = "dense-analysis";
-       repo = "ale";
--      rev = "19c7c28dc8bad3e6077f78443081e708b1bb7910";
--      hash = "sha256-k7ArzwXysQs8TC52IID1k5IPErqs17Q4XNzV00j4X7o=";
-+      rev = "668b93087e03b6dcaacde41dc7dde48f3f66d4a7";
-+      hash = "sha256-fLJtvZIWnOeywTLYqM/gkWlIFNgBONUDgbiAZD+dfmU=";
+     comment = buildGrammar {
+       language = "comment";
+-      version = "0.0.0+rev=66272d2";
++      version = "0.0.0+rev=8694b20";
+       src = fetchFromGitHub {
+-        owner = "stsewd";
++        owner = "tree-sitter-grammars";
+         repo = "tree-sitter-comment";
+-        rev = "66272d2b6c73fb61157541b69dd0a7ce7b42a5ad";
+-        hash = "sha256-ky+P22s2/fuhriTF4GVQquWaiMs6ZktxDibzKs/I+ao=";
++        rev = "8694b207ae3beffbb56b41d476396112551505f4";
++        hash = "sha256-JAIaxxfJ9stqFztWZ6yBK6LMog/wH1NDUPOrl8cPXyI=";
+       };
+-      meta.homepage = "https://github.com/stsewd/tree-sitter-comment";
++      meta.homepage = "https://github.com/tree-sitter-grammars/tree-sitter-comment";
      };
-     meta.homepage = "https://github.com/dense-analysis/ale/";
-     meta.license = getLicenseFromSpdxId "BSD-2-Clause";
-@@ -2716,12 +2716,12 @@ final: prev: {
- 
-   cmake-tools-nvim = buildVimPlugin {
-     pname = "cmake-tools.nvim";
--    version = "0-unstable-2026-12-10";
-+    version = "0-unstable-2026-12-22";
-     src = fetchFromGitHub {
-       owner = "Civitasv";
-       repo = "cmake-tools.nvim";
--      rev = "9b6b06f80d22c16080cc2efd06c63e9fe852e609";
--      hash = "sha256-w6sV/hc6y22dJt204xQjsPb1NoHP1U/QBV1kD3/L8vk=";
-+      rev = "12fd1e16df3c62841367d2b7bf9601ab7e59d79d";
-+      hash = "sha256-Wk7xOXHuVUtGwJnYrcwPREoKkil+XMzsB+FCJnf7xCI=";
+     commonlisp = buildGrammar {
+       language = "commonlisp";
+@@ -667,12 +667,12 @@
      };
-     meta.homepage = "https://github.com/Civitasv/cmake-tools.nvim/";
-     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
-@@ -3555,12 +3555,12 @@ final: prev: {
- 
-   coc-nvim = buildVimPlugin {
-     pname = "coc.nvim";
--    version = "0.0.82-unstable-2026-12-17";
-+    version = "0.0.82-unstable-2026-12-23";
-     src = fetchFromGitHub {
-       owner = "neoclide";
-       repo = "coc.nvim";
--      rev = "6330c53bd77a855eecac720bee39093b71dafbe3";
--      hash = "sha256-4PTgJGFHhaZzTr7reaoK7Lj0rkrcPy9HRrw1Fq9NVdk=";
-+      rev = "2314ea9892c93a190c35b9aad0a0e069aac19076";
-+      hash = "sha256-Cir8RxAwULO1J2aBHMZ79FwffiN7YESx0EY4EmvwYiU=";
+     elixir = buildGrammar {
+       language = "elixir";
+-      version = "0.0.0+rev=2dbaf8f";
++      version = "0.0.0+rev=8361af6";
+       src = fetchFromGitHub {
+         owner = "elixir-lang";
+         repo = "tree-sitter-elixir";
+-        rev = "2dbaf8faffd060ae5adf5d7bddcdcd66597b7093";
+-        hash = "sha256-IXE6vqJA+1fz4JuasEefUDXlGzW9hOC5Rl6sq7k70uk=";
++        rev = "8361af680e6a25bd0cf2467f9134e452592fe841";
++        hash = "sha256-LDMQvjsbu5ZJ+j9amNtDVpaCe7sU7U/UaTgBzvQ0tes=";
+       };
+       meta.homepage = "https://github.com/elixir-lang/tree-sitter-elixir";
      };
-     meta.homepage = "https://github.com/neoclide/coc.nvim/";
-     meta.license = getLicenseFromSpdxId "MIT";
-@@ -5560,12 +5560,12 @@ final: prev: {
- 
-   easy-dotnet-nvim = buildVimPlugin {
-     pname = "easy-dotnet.nvim";
--    version = "0-unstable-2026-12-20";
-+    version = "0-unstable-2026-12-21";
-     src = fetchFromGitHub {
-       owner = "GustavEikaas";
-       repo = "easy-dotnet.nvim";
--      rev = "a62b29754817e0135a2765e9baf0ce5e55ab0b7e";
--      hash = "sha256-ZWC7G2jPJD0nKZMRMC0VH8fGWCojN2BJ3MNTlZWuW/o=";
-+      rev = "0551c04b4c587c8fef76a9198980f4824307b3c0";
-+      hash = "sha256-58rvF0QaEMmVT5kqPdyXBLd1Czji4FmJkc0xDqw+w5g=";
+@@ -1013,11 +1013,11 @@
      };
-     meta.homepage = "https://github.com/GustavEikaas/easy-dotnet.nvim/";
-     meta.license = getLicenseFromSpdxId "MIT";
-@@ -7677,12 +7677,12 @@ final: prev: {
- 
-   hlchunk-nvim = buildVimPlugin {
-     pname = "hlchunk.nvim";
--    version = "1.3.0-unstable-2026-12-21";
-+    version = "1.3.0-unstable-2026-12-24";
-     src = fetchFromGitHub {
-       owner = "shellRaining";
-       repo = "hlchunk.nvim";
--      rev = "c4af2ff965ea906d25cf8df64bb7882f3529c28f";
--      hash = "sha256-R1jY0bV2RtYUA3C0w5xRVIGroi0hdXTJ/uIgbBpFxXQ=";
-+      rev = "bca38dd7ff5e3ad06a8de7a3e72e0570fb23bca3";
-+      hash = "sha256-kNAdN7ry+8qW/9SpfrkrMLOUwRPsHjiQzAY37ll82DA=";
+     glimmer_typescript = buildGrammar {
+       language = "glimmer_typescript";
+-      version = "0.0.0+rev=d4485f6";
++      version = "0.0.0+rev=v0.3.1";
+       src = fetchFromGitHub {
+         owner = "ember-tooling";
+         repo = "tree-sitter-glimmer-typescript";
+-        rev = "d4485f6d69392428cd8bbb4cbc035ddea5520ad5";
++        tag = "v0.3.1";
+         hash = "sha256-/Iy+nWYtiSXhwZBL1RD1eqYFyTvA0M4MxC3DCzDZVsw=";
+       };
+       passthru.requires = [
+@@ -1152,15 +1152,14 @@
      };
-     meta.homepage = "https://github.com/shellRaining/hlchunk.nvim/";
-     meta.license = getLicenseFromSpdxId "MIT";
-@@ -8139,12 +8139,12 @@ final: prev: {
- 
-   intellij-lsp-nvim = buildVimPlugin {
-     pname = "intellij-lsp.nvim";
--    version = "0-unstable-2026-12-18";
-+    version = "0-unstable-2026-12-23";
-     src = fetchFromGitHub {
-       owner = "jetbrains";
-       repo = "intellij-lsp.nvim";
--      rev = "ceed046c2e058696d20c30744bb6325cb430db3f";
--      hash = "sha256-6/4lm7AgBdyh+6fjzJyEx8UtYoDvZgGofHvqOBnYQhs=";
-+      rev = "2d83e4f44aab892c7e60a1b81e93182e8bb26226";
-+      hash = "sha256-P6Qogx/kuCty4+OCSPNtsww6WAm07JPylhfD3FFyiQY=";
+     graphql = buildGrammar {
+       language = "graphql";
+-      version = "0.0.0+rev=5e66e96";
++      version = "0.0.0+rev=b1d368c";
+       src = fetchFromGitHub {
+-        owner = "bkegley";
++        owner = "joowani";
+         repo = "tree-sitter-graphql";
+-        rev = "5e66e961eee421786bdda8495ed1db045e06b5fe";
+-        hash = "sha256-NvE9Rpdp4sALqKSRWJpqxwl6obmqnIIdvrL1nK5peXc=";
++        rev = "b1d368c339806d971818a4ca2099763a6c561f56";
++        hash = "sha256-mKvA8SHjsvNwkb4GEgCSKCERy40HW728wwTwtxqboFw=";
+       };
+-      generate = true;
+-      meta.homepage = "https://github.com/bkegley/tree-sitter-graphql";
++      meta.homepage = "https://github.com/joowani/tree-sitter-graphql";
      };
-     meta.homepage = "https://github.com/jetbrains/intellij-lsp.nvim/";
-     meta.license = getLicenseFromSpdxId "Apache-2.0";
-@@ -9749,12 +9749,12 @@ final: prev: {
- 
-   markdown-nvim = buildVimPlugin {
-     pname = "markdown.nvim";
--    version = "0-unstable-2026-11-19";
-+    version = "0-unstable-2026-12-22";
-     src = fetchFromGitHub {
-       owner = "tadmccorkle";
-       repo = "markdown.nvim";
--      rev = "b2fd7066a1be273ac98ec8cbeef2898912118d06";
--      hash = "sha256-CWz8cs08AMYpXXck9TGrJ7PWp5/R3fUPy6U/is3nBLw=";
-+      rev = "6e9c8daee2741101648b9bc908883c1d9728ca6b";
-+      hash = "sha256-BzfqbgfgLGikgE8W7gva1+CwKi7ViJClHtpdmDJMr+w=";
+     gren = buildGrammar {
+       language = "gren";
+@@ -1589,13 +1588,14 @@
      };
-     meta.homepage = "https://github.com/tadmccorkle/markdown.nvim/";
-     meta.license = getLicenseFromSpdxId "MIT";
-@@ -11318,12 +11318,12 @@ final: prev: {
- 
-   neoconf-nvim = buildVimPlugin {
-     pname = "neoconf.nvim";
--    version = "1.4.0-unstable-2026-12-15";
-+    version = "1.4.0-unstable-2026-12-24";
-     src = fetchFromGitHub {
-       owner = "folke";
-       repo = "neoconf.nvim";
--      rev = "662140696eae75116683da40103a387178b3a7dc";
--      hash = "sha256-L3ycHBfJaV6uwK6tTDUKD06LyB9aYayopaNZEu4/W+s=";
-+      rev = "c08955f16a86e51deeb43093ef1994e598e6cd52";
-+      hash = "sha256-udqS5XQ2On8kqz4q2FPlEJGUq0Cy0U2HB0MbdsDXq+g=";
+     julia = buildGrammar {
+       language = "julia";
+-      version = "0.0.0+rev=9b92fdd";
++      version = "0.0.0+rev=31529b0";
+       src = fetchFromGitHub {
+         owner = "tree-sitter-grammars";
+         repo = "tree-sitter-julia";
+-        rev = "9b92fddcedb55003b32601238653b121bc46f544";
+-        hash = "sha256-VvZHh2JpQ7s9djH13IZFvLYzlsb0+fT8PNnmXGue0iA=";
++        rev = "31529b006385d81b3860c342cfee39764d7d0be1";
++        hash = "sha256-bJu9ibsGCb+ssfuFIVNfyw2tXikyXGOhuIv/R6bQqzM=";
+       };
++      generate = true;
+       meta.homepage = "https://github.com/tree-sitter-grammars/tree-sitter-julia";
      };
-     meta.homepage = "https://github.com/folke/neoconf.nvim/";
-     meta.license = getLicenseFromSpdxId "Apache-2.0";
-@@ -11402,12 +11402,12 @@ final: prev: {
- 
-   neogit = buildVimPlugin {
-     pname = "neogit";
--    version = "3.0.0-unstable-2026-12-14";
-+    version = "3.0.0-unstable-2026-12-23";
-     src = fetchFromGitHub {
-       owner = "NeogitOrg";
-       repo = "neogit";
--      rev = "d2e984a303db33cf8575201b6a96e29bf757bbcf";
--      hash = "sha256-z9dmwmuVDpskHAZ/sPlC/IxiWEbhWOYsUJZMzEfVbiE=";
-+      rev = "c8839987084ddcd971f6bee10aeb6de76888c338";
-+      hash = "sha256-9FQe972KvNCR/3K52AEHdgVSZVfiaFg0KRWWoG5Qb58=";
+     just = buildGrammar {
+@@ -1720,6 +1720,17 @@
+       generate = true;
+       meta.homepage = "https://github.com/latex-lsp/tree-sitter-latex";
      };
-     meta.homepage = "https://github.com/NeogitOrg/neogit/";
-     meta.license = getLicenseFromSpdxId "MIT";
-@@ -12579,12 +12579,12 @@ final: prev: {
- 
-   nvchad = buildVimPlugin {
-     pname = "nvchad";
--    version = "2.5-unstable-2026-10-24";
-+    version = "2.5-unstable-2026-12-24";
-     src = fetchFromGitHub {
-       owner = "nvchad";
-       repo = "nvchad";
--      rev = "87d6a41ec07ab995de912a892749b6b4805ad2b3";
--      hash = "sha256-QR4qmJLisyIr4I40vTXWfQQZhKrzwNxb0A+u2/GHDbk=";
-+      rev = "0805d9bd5aec61ce568dc39025464180bb71affe";
-+      hash = "sha256-Ja+6mzIFyjG31F9WHNaQ6dBWWm32AolcGQl4PcjVfUY=";
++    lean = buildGrammar {
++      language = "lean";
++      version = "0.0.0+rev=06f4927";
++      src = fetchFromGitHub {
++        owner = "tree-sitter-grammars";
++        repo = "tree-sitter-lean";
++        rev = "06f4927650edd3e0794fda28f659537fdfd3a2b5";
++        hash = "sha256-JjQ6UATMfDdiso0VNX+GoXTf4k8kxc011+oCHrbI+aY=";
++      };
++      meta.homepage = "https://github.com/tree-sitter-grammars/tree-sitter-lean";
++    };
+     ledger = buildGrammar {
+       language = "ledger";
+       version = "0.0.0+rev=d5f3973";
+@@ -1928,12 +1939,12 @@
      };
-     meta.homepage = "https://github.com/nvchad/nvchad/";
-     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
-@@ -12593,12 +12593,12 @@ final: prev: {
- 
-   nvchad-ui = buildVimPlugin {
-     pname = "nvchad-ui";
--    version = "0-unstable-2026-11-11";
-+    version = "0-unstable-2026-12-24";
-     src = fetchFromGitHub {
-       owner = "nvchad";
-       repo = "ui";
--      rev = "efb7edef6789548fd02ac88b8d47b3e344031c53";
--      hash = "sha256-n8Hi6KaeKIeq8lkGJwgT7fljkCnOmNYiAs2ZSD8sDZc=";
-+      rev = "0ac1eee382861a86fbdfc82c78f6ea70388d6fff";
-+      hash = "sha256-o7jULb21eDLOdY8U7nHMe9LNrLULUIqFTM33Xlt7hbU=";
+     mlir = buildGrammar {
+       language = "mlir";
+-      version = "0.0.0+rev=79ca0a3";
++      version = "0.0.0+rev=883387b";
+       src = fetchFromGitHub {
+         owner = "artagnon";
+         repo = "tree-sitter-mlir";
+-        rev = "79ca0a377ddcdd48d512612e87ea6e654a74bf0c";
+-        hash = "sha256-i5hDQgr/Uph+p2Uv1HBDWh17yGbakORmN1MoE9Dqkc4=";
++        rev = "883387b78a17aa5c259753a4bcf78ad26ebe1fae";
++        hash = "sha256-d5sJ3AEdzT9mVowxvs7QgPPG6rllasJyFqik0uUrAw4=";
+       };
+       generate = true;
+       meta.homepage = "https://github.com/artagnon/tree-sitter-mlir";
+@@ -2234,12 +2245,12 @@
      };
-     meta.homepage = "https://github.com/nvchad/ui/";
-     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
-@@ -14085,12 +14085,12 @@ final: prev: {
- 
-   nvim-treesitter = buildVimPlugin {
-     pname = "nvim-treesitter";
--    version = "0.10.0-unstable-2026-12-19";
-+    version = "0.10.0-unstable-2026-12-23";
-     src = fetchFromGitHub {
-       owner = "nvim-treesitter";
-       repo = "nvim-treesitter";
--      rev = "ac130d8d0b6bbcd7e1bb77c350790739557b224b";
--      hash = "sha256-cOdvVuyOYckiH2i5RSUoeqJ0bCTCsO/Wj6ErGy4JBsg=";
-+      rev = "0ea9b65612c28ea189430686c57c37df9b0b9551";
-+      hash = "sha256-6VYPisRbcpHC6VNGb9Ur0X4rrLOBKHbMlxJ9FO/s5K8=";
+     pod = buildGrammar {
+       language = "pod";
+-      version = "0.0.0+rev=ffbd7f3";
++      version = "0.0.0+rev=554dfca";
+       src = fetchFromGitHub {
+         owner = "tree-sitter-perl";
+         repo = "tree-sitter-pod";
+-        rev = "ffbd7f3b7b68edaaa0532898953c627355cb1a1a";
+-        hash = "sha256-5EHA3hPyrfana+g3kxqnKUwT2jUiVNb8fy07RWwp1/A=";
++        rev = "554dfcab10cc5864053e2fc1e7893d8e8d3dc9b3";
++        hash = "sha256-gd4ZmEzmFfCAohd9oPEfctnjUqCKY6Z/ujczDjlVBXA=";
+       };
+       generate = true;
+       meta.homepage = "https://github.com/tree-sitter-perl/tree-sitter-pod";
+@@ -2735,18 +2746,14 @@
      };
-     meta.homepage = "https://github.com/nvim-treesitter/nvim-treesitter/";
-     meta.license = getLicenseFromSpdxId "Apache-2.0";
-@@ -14099,12 +14099,12 @@ final: prev: {
- 
-   nvim-treesitter-context = buildVimPlugin {
-     pname = "nvim-treesitter-context";
--    version = "1.0.0-unstable-2026-12-16";
-+    version = "1.0.0-unstable-2026-12-22";
-     src = fetchFromGitHub {
-       owner = "nvim-treesitter";
-       repo = "nvim-treesitter-context";
--      rev = "020b45f4e7ae427bbd1f2379079c13b34319fd3b";
--      hash = "sha256-7+P9KK6NX8E1q7Mmn89no1nL2yW7a7BiR9bV+g/P2bk=";
-+      rev = "31ec3ecf0e9b3b62d6e725e4aeba5c4d19699800";
-+      hash = "sha256-lAAty1jRNBm85cVmwpGhlHi6OUh2DBmHQsYz+2zIcjU=";
+     scss = buildGrammar {
+       language = "scss";
+-      version = "0.0.0+rev=c478c68";
++      version = "0.0.0+rev=db0072f";
+       src = fetchFromGitHub {
+-        owner = "serenadeai";
++        owner = "simeonoff";
+         repo = "tree-sitter-scss";
+-        rev = "c478c6868648eff49eb04a4df90d703dc45b312a";
+-        hash = "sha256-BFtMT6eccBWUyq6b8UXRAbB1R1XD3CrrFf1DM3aUI5c=";
++        rev = "db0072fc9af1a2b488b646b4e6360e96541f495d";
++        hash = "sha256-098v3IX4z49xK7dmZ0i+xSZc6xhkhai3iOUE8Ujk0jc=";
+       };
+-      generate = true;
+-      passthru.requires = [
+-        "css"
+-      ];
+-      meta.homepage = "https://github.com/serenadeai/tree-sitter-scss";
++      meta.homepage = "https://github.com/simeonoff/tree-sitter-scss";
      };
-     meta.homepage = "https://github.com/nvim-treesitter/nvim-treesitter-context/";
-     meta.license = getLicenseFromSpdxId "MIT";
-@@ -14141,12 +14141,12 @@ final: prev: {
- 
-   nvim-treesitter-textobjects = buildVimPlugin {
-     pname = "nvim-treesitter-textobjects";
--    version = "0-unstable-2026-09-03";
-+    version = "0-unstable-2026-12-22";
-     src = fetchFromGitHub {
-       owner = "nvim-treesitter";
-       repo = "nvim-treesitter-textobjects";
--      rev = "5c7b0263797dfd1bd6202f2b219f3b53a80b2187";
--      hash = "sha256-5f2oiz/c/7/cIj+AUaFuB+sm7ZAfwoQeY4r3+XfUDrI=";
-+      rev = "34c0fd669f59b4e4f3d5d0e35989007cce9d7a4c";
-+      hash = "sha256-r/v391J0AJM+YC18pepI7bM2OBq3PaKSaMb8onXaR8o=";
+     sflog = buildGrammar {
+       language = "sflog";
+@@ -3065,12 +3072,12 @@
      };
-     meta.homepage = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects/";
-     meta.license = getLicenseFromSpdxId "Apache-2.0";
-@@ -14169,12 +14169,12 @@ final: prev: {
- 
-   nvim-ts-autotag = buildVimPlugin {
-     pname = "nvim-ts-autotag";
--    version = "0-unstable-2026-12-13";
-+    version = "0-unstable-2026-12-24";
-     src = fetchFromGitHub {
-       owner = "windwp";
-       repo = "nvim-ts-autotag";
--      rev = "dbecc3dacf47cfb6a68c444fc2243034986a61ee";
--      hash = "sha256-3u0NXsegCDprjSXQa8TKe68IEZ199prz6BMVp959rGY=";
-+      rev = "1d0a655cbb22cfd01d489bf95e990b40d075b477";
-+      hash = "sha256-WsvurrzI9z3/IgkcWLioJOiXvK15rjAc5PAlz//+VEg=";
+     systemverilog = buildGrammar {
+       language = "systemverilog";
+-      version = "0.0.0+rev=2cb57bd";
++      version = "0.0.0+rev=b9b112a";
+       src = fetchFromGitHub {
+         owner = "gmlarumbe";
+         repo = "tree-sitter-systemverilog";
+-        rev = "2cb57bd63138f79f9c96ba59f7ac168c44550500";
+-        hash = "sha256-ltZS+oQGloLFA8BplPmPbtAs6cWoqDNFuAp8pqcO/oU=";
++        rev = "b9b112a3035ad764ffae07b9b66fefd63e08fb3f";
++        hash = "sha256-mmlQFVSExtvMBAez/VpZHiyIlak8Cz2PEkmI4ya8+9w=";
+       };
+       meta.homepage = "https://github.com/gmlarumbe/tree-sitter-systemverilog";
      };
-     meta.homepage = "https://github.com/windwp/nvim-ts-autotag/";
-     meta.license = getLicenseFromSpdxId "MIT";
-@@ -14813,12 +14813,12 @@ final: prev: {
- 
-   outline-nvim = buildVimPlugin {
-     pname = "outline.nvim";
--    version = "1.2.0-unstable-2026-11-19";
-+    version = "1.2.0-unstable-2026-12-21";
-     src = fetchFromGitHub {
-       owner = "hedyhli";
-       repo = "outline.nvim";
--      rev = "6f95d46ff1d128fd4e6ec77f660caec6ad40a122";
--      hash = "sha256-o4dMbOiqdfcFcNdsWkAkHJTj5/dHh4wRX7FKALmJvQE=";
-+      rev = "3d99c3b371f2f833d9a46a312b78408e1edeb0c1";
-+      hash = "sha256-U0/uxh9dx6bsSRoMd3VcOM73WKjCWgiCqbwu++Ggnc0=";
+@@ -3132,12 +3139,12 @@
      };
-     meta.homepage = "https://github.com/hedyhli/outline.nvim/";
-     meta.license = getLicenseFromSpdxId "MIT";
-@@ -15823,12 +15823,12 @@ final: prev: {
- 
-   refactoring-nvim = buildVimPlugin {
-     pname = "refactoring.nvim";
--    version = "0-unstable-2026-11-28";
-+    version = "0-unstable-2026-12-21";
-     src = fetchFromGitHub {
-       owner = "theprimeagen";
-       repo = "refactoring.nvim";
--      rev = "179db16c5e8a7fff09065cf5780ba68798125fea";
--      hash = "sha256-+hf7+YADnIJa66mUvV8wszqcEvEGoLZKJlCbNzLpJY0=";
-+      rev = "6eb1eaf0401a3c51a906a78f546aac4a41378b4c";
-+      hash = "sha256-XvB/Kkxt7/kJEuZ6W93pwUHGnLpHuflQec3SX3AZDzI=";
+     templ = buildGrammar {
+       language = "templ";
+-      version = "0.0.0+rev=2121fb0";
++      version = "0.0.0+rev=14b3c84";
+       src = fetchFromGitHub {
+         owner = "vrischmann";
+         repo = "tree-sitter-templ";
+-        rev = "2121fb047a93c1778d5786a4bf4107780839e1c5";
+-        hash = "sha256-rwbAzH8BeDO46EJT0Dd54mNccHSJcEEf0gd+rvebc88=";
++        rev = "14b3c846ca3a48df7c6f56be9b72bba3f855e86f";
++        hash = "sha256-onTfjOB5ruC0Ur7H4WAf/bMrCkRZlqkds9FxWNkeENk=";
+       };
+       meta.homepage = "https://github.com/vrischmann/tree-sitter-templ";
      };
-     meta.homepage = "https://github.com/theprimeagen/refactoring.nvim/";
-     meta.license = getLicenseFromSpdxId "MIT";
-@@ -16425,12 +16425,12 @@ final: prev: {
- 
-   sidekick-nvim = buildVimPlugin {
-     pname = "sidekick.nvim";
--    version = "2.3.0-unstable-2026-12-13";
-+    version = "2.3.0-unstable-2026-12-21";
-     src = fetchFromGitHub {
-       owner = "folke";
-       repo = "sidekick.nvim";
--      rev = "e22f2d19e06440123ef03060952eae1b9a3e66d5";
--      hash = "sha256-D18hTpmidAqqXIHzenazajIUQbmlcX/FxwKW/gi+/r8=";
-+      rev = "1766d2d4e34613cfa32c805f4e3a0566e99de387";
-+      hash = "sha256-b0kHipeuuwiX7HwVG+FaRQJn1iLcTLvyOhGQ5oIRMGI=";
+@@ -3352,12 +3359,12 @@
      };
-     meta.homepage = "https://github.com/folke/sidekick.nvim/";
-     meta.license = getLicenseFromSpdxId "Apache-2.0";
-@@ -17956,12 +17956,12 @@ final: prev: {
- 
-   telescope_hoogle = buildVimPlugin {
-     pname = "telescope_hoogle";
--    version = "0-unstable-2026-09-01";
-+    version = "0-unstable-2026-12-21";
-     src = fetchFromGitHub {
-       owner = "luc-tielen";
-       repo = "telescope_hoogle";
--      rev = "5cef29de23066d75549c73c9936eb8afef6be1c7";
--      hash = "sha256-AkYLMawe9dfNyBkVAKPZ9tYj96aeBGiX2CvpP5MQv4o=";
-+      rev = "b34a3a366c478859054abe8820d2227c94034231";
-+      hash = "sha256-k6JkMPlSmaG0Q8y09M49wM+IpqKn7KHalGJ71aMHJSA=";
+     unison = buildGrammar {
+       language = "unison";
+-      version = "0.0.0+rev=bd38522";
++      version = "0.0.0+rev=b083754";
+       src = fetchFromGitHub {
+         owner = "kylegoetz";
+         repo = "tree-sitter-unison";
+-        rev = "bd385224a50baa039d0390fc749be0a0a3071b75";
+-        hash = "sha256-e4N12UsSnFvhYQjtltyfFpxERcI4dyQapggf4w7WTNM=";
++        rev = "b08375429ed3a226fd9ed2376c59960bfd3d70b5";
++        hash = "sha256-qIS81G9IP8bN2P7mIdhhCjGmlam0WGhm0DkVeXnc0nc=";
+       };
+       meta.homepage = "https://github.com/kylegoetz/tree-sitter-unison";
      };
-     meta.homepage = "https://github.com/luc-tielen/telescope_hoogle/";
-     meta.license = getLicenseFromSpdxId "MIT";
-@@ -19192,12 +19192,12 @@ final: prev: {
- 
-   vifm-vim = buildVimPlugin {
-     pname = "vifm.vim";
--    version = "0.14-unstable-2026-12-12";
-+    version = "0.14-unstable-2026-12-21";
-     src = fetchFromGitHub {
-       owner = "vifm";
-       repo = "vifm.vim";
--      rev = "c5be648e25aea46a3f8869840e6d2a83bcff3954";
--      hash = "sha256-AnBzNvaDVt9C5s4FHssSt9j8hCnr5xzCx1+hIqRjQH0=";
-+      rev = "8e47c05bf76c699a3fc22ae26963478ce9db94c1";
-+      hash = "sha256-Vo+AflsBhnN2jd338uf0f3RC+XFfIpfCNhS+9QkxHeg=";
+@@ -3442,12 +3449,12 @@
      };
-     meta.homepage = "https://github.com/vifm/vifm.vim/";
-     meta.license = unfree;
-@@ -26221,12 +26221,12 @@ final: prev: {
- 
-   y9nika-nvim = buildVimPlugin {
-     pname = "y9nika.nvim";
--    version = "0-unstable-2026-12-18";
-+    version = "0-unstable-2026-12-24";
-     src = fetchFromGitHub {
-       owner = "y9san9";
-       repo = "y9nika.nvim";
--      rev = "dfc2b23c91340193ba6d049e1352d77fc59e874d";
--      hash = "sha256-/HnauEk5S7peaHQyB9PUpujrhB5H+ZYGID58J6p1USA=";
-+      rev = "2aa0004fc7dad15c2e7535ffd5abbc616e5c79b6";
-+      hash = "sha256-So1t81ziUGprMM1tmdgQ9AB3L2Md/vQtFaW/NLCX0J8=";
+     vim = buildGrammar {
+       language = "vim";
+-      version = "0.0.0+rev=039c8d0";
++      version = "0.0.0+rev=70521bc";
+       src = fetchFromGitHub {
+         owner = "tree-sitter-grammars";
+         repo = "tree-sitter-vim";
+-        rev = "039c8d0aa1deae00ddeb0374dd70bcc0ec56938d";
+-        hash = "sha256-i+CfSWLRXhR2g98cGlfW4iRhNb3nt8O+WJ1Bjf2tnEM=";
++        rev = "70521bc96d5f09e7ac80effe0d563f45b68cdcfc";
++        hash = "sha256-E01x22Vkbn5jeo7+PohPD4JOOCGhZQYQOZqlQou7nns=";
+       };
+       meta.homepage = "https://github.com/tree-sitter-grammars/tree-sitter-vim";
      };
-     meta.homepage = "https://github.com/y9san9/y9nika.nvim/";
-     meta.license = getLicenseFromSpdxId "MIT";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 74a6627abb8a..d1e3aaac203b 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -3266,6 +3266,7 @@ assertNoAdditions {
-       "nvchad.configs.mason"
-       "nvchad.configs.nvimtree"
-       "nvchad.configs.telescope"
-+      "nvchad.configs.blink"
-     ];
-   };
- 
-@@ -3280,6 +3281,7 @@ assertNoAdditions {
-       "nvchad.cheatsheet.simple"
-       "nvchad.blink.config"
-       "nvchad.au"
-+      "nvchad.cmp.config"
-       # Circular dependency with base46
-       "nvchad.utils"
-       "nvchad.themes.api"
+@@ -4167,6 +4174,9 @@
+     latex = buildQueries {
+       language = "latex";
+     };
++    lean = buildQueries {
++      language = "lean";
++    };
+     ledger = buildQueries {
+       language = "ledger";
+     };
+@@ -4460,9 +4470,6 @@
+     };
+     scss = buildQueries {
+       language = "scss";
+-      requires = [
+-        "css"
+-      ];
+     };
+     sflog = buildQueries {
+       language = "sflog";
