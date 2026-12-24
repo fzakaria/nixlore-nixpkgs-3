@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] [Backport staging-26.11] lerc: 4.3.0 -> 4.3.1 (#601046)
-Date: Thu, 24 Dec 2026 09:42:11 +0000
-Message-ID: <606832.patch.34f2a95f4b02@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_079/100]_[Backport_staging-26.11]_python3Packages.multip?= =?utf-8?q?art:_2.0.1_->_2.0.2_(#=E2=80=A6?=
+Date: Thu, 24 Dec 2026 09:42:12 +0000
+Message-ID: <606832.patch.54b1287b9742@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/34f2a95f4b0212027e7ac0985b680711becdab9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/54b1287b97427c5d5951987dc3ea0648ef5a0796
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094211.K9pOwFU9zDJqPRUc1Xzen6FRc7yEbPJCLbTdXGO9sjg@z>
+Message-ID: <20261224094212.PHX_z4COHjDY6GCjG0Z4XYEOkBmA5C3VyVST3FRgJV4@z>
 
-[nixlore: commit 34f2a95f4b0212027e7ac0985b680711becdab9d is a merge and has no patch of its own.]
+[nixlore: commit 54b1287b97427c5d5951987dc3ea0648ef5a0796 is a merge and has no patch of its own.]
