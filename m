@@ -1,106 +1,57 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "MinzeKoi" <MinzeKoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-agentic-coder: init at 0.17.0
-Date: Sun, 06 Dec 2026 08:48:46 +0000
-Message-ID: <598254.patch.478d6a623b11@nixpkgs.nixlore.dev>
-In-Reply-To: <598254@nixpkgs.nixlore.dev>
-References: <598254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] arcmd: init at 0.9.5
+Date: Thu, 24 Dec 2026 05:04:40 +0000
+Message-ID: <606779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598254/commits/478d6a623b111537284b6e478e73ee05211dc207
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606779
+X-GitHub-Login: MinzeKoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224050440.vfsBF8XsBJTTRaktawysMrb9TO7I07AW_zKR-9KCRLA@z>
+
+- Package: `arcmd` (`0.9.5`)
+- Homepage: https://arcmd.wl.do
+- Source: https://github.com/Ciao1019/ArcMD/releases/tag/v0.9.5
+- Commits: `maintainers: add MinzeKoi`, `arcmd: init at 0.9.5`
+- Local checks: `nix-build -A arcmd` (`versionCheckHook`, `--version`, `--help`), `nix fmt -- --ci`, `./ci/nixpkgs-vet.sh master`
+- AI disclosure: `Assisted-by: Antigravity (Gemini)` (draft pending manual review, GUI testing, and exact model version confirmation before marking ready)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`. 
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../oh/oh-my-agentic-coder/package.nix        | 81 +++++++++++++++++++
- 1 file changed, 81 insertions(+)
- create mode 100644 pkgs/by-name/oh/oh-my-agentic-coder/package.nix
-
-diff --git a/pkgs/by-name/oh/oh-my-agentic-coder/package.nix b/pkgs/by-name/oh/oh-my-agentic-coder/package.nix
-new file mode 100644
-index 000000000000..cf63ec2dfddf
---- /dev/null
-+++ b/pkgs/by-name/oh/oh-my-agentic-coder/package.nix
-@@ -0,0 +1,81 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  bubblewrap,
-+  buildGoModule,
-+  kdePackages,
-+  libnotify,
-+  makeWrapper,
-+  nix-update-script,
-+  zenity,
-+
-+  # The sandbox disallows all UDP networking without an option to allow it.
-+  # Set this option to true to allow UDP unconditionally.
-+  allowUDP ? false,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "oh-my-agentic-coder";
-+  version = "0.17.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "TNG";
-+    repo = "oh-my-agentic-coder";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-zPFQPYTz/tNOwviuMxsLcMxpXzpNtzFcI9nBK0s2o5c=";
-+  };
-+
-+  vendorHash = "sha256-n9hakGXsebo0Wo4FZGsMMKVTuCFE3r8XbcMjKvqHkY0=";
-+
-+  # By default the sandbox allows /bin, /sbin, etc.
-+  # For Nix it makes sense to allow reading the store directory.
-+  # For NixOS allowing /run/current-system is also useful.
-+  postPatch = ''
-+    substituteInPlace internal/sandboxprofile/baseline.go \
-+      --replace-fail 'Read: []string{' 'Read: []string{ "${builtins.storeDir}", "/run/current-system", '
-+  ''
-+  + lib.optionalString allowUDP ''
-+    substituteInPlace internal/sandboxrun/stage2_linux.go \
-+      --replace-fail 'if err := applyDatagramSeccomp(); err != nil {' 'if err := 0; false {';
-+  '';
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-+  # checks require network and at least these binaries:
-+  # coreutils curl git jq python3
-+  doCheck = false;
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X"
-+    "main.Version=${finalAttrs.version}"
-+  ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/omac \
-+      --prefix PATH : "${
-+        lib.makeBinPath [
-+          bubblewrap
-+          kdePackages.kdialog
-+          libnotify
-+          zenity
-+        ]
-+      }"
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Harness-agnostic coding agent sandbox built on seatbelt/bubblewrap/landlock";
-+    homepage = "https://github.com/TNG/oh-my-agentic-coder";
-+    changelog = "https://github.com/TNG/oh-my-agentic-coder/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fliegendewurst ];
-+    mainProgram = "omac";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/606779
+base-commit: b403de131b5c9ee52e5c722be89b78cda866d7be
