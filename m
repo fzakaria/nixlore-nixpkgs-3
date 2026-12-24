@@ -1,31 +1,40 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next-26.11 iteration 2 - 2026-12-24
-Date: Thu, 24 Dec 2026 09:40:53 +0000
-Message-ID: <606832@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] llhttp: 9.4.4 -> 9.5.0
+Date: Thu, 24 Dec 2026 09:40:54 +0000
+Message-ID: <606832.patch.1c3a844cd741@nixpkgs.nixlore.dev>
+In-Reply-To: <606832@nixpkgs.nixlore.dev>
+References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/1c3a844cd741f43d1392b00ee80c974d58f37f48
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094053.yt0K43HR2nteybqh398Rr5ToeC3F1IS5Cx_xQZhDtI0@z>
+Message-ID: <20261224094054.cCLnEn-lQsqo546dciq8ttSun86DPJuAMJb5U6x1p2Q@z>
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next-26.11/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-26.11-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-26.11
-  https://hydra.nixos.org/jobset/nixos/staging-next-26.11-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-26.11: https://github.com/NixOS/nixpkgs/pull/592855
-
-##### Important breakages
-_nothing so far :-)_
-
+(cherry picked from commit 8e7b2a73b511ef94e0aec282728b58e8c28dbf24)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606832
-base-commit: 306fbf009f9f9ccb1c5406fbff2598a4c412e3df
+ pkgs/by-name/ll/llhttp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ll/llhttp/package.nix b/pkgs/by-name/ll/llhttp/package.nix
+index 7962cab0bbbe..71712e45a41d 100644
+--- a/pkgs/by-name/ll/llhttp/package.nix
++++ b/pkgs/by-name/ll/llhttp/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "llhttp";
+-  version = "9.4.4";
++  version = "9.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nodejs";
+     repo = "llhttp";
+     tag = "release/v${finalAttrs.version}";
+-    hash = "sha256-ZJVC37wbsZ7DbqtiaQqe1EVYTsR7tNxXUQT5L8rbACo=";
++    hash = "sha256-5wLmxEb7Ow+Se02Y3RHegQMhOSsMfpHGoH0XwqJaJRk=";
+   };
+ 
+   outputs = [
