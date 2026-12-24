@@ -1,71 +1,167 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rhash: fix install name on Darwin
+Subject: [PATCH 1/1] ente-desktop: 1.7.27 -> 2.0.0
 Date: Thu, 24 Dec 2026 22:58:15 +0000
-Message-ID: <607075.patch.f1dbfbf066f2@nixpkgs.nixlore.dev>
-In-Reply-To: <607075@nixpkgs.nixlore.dev>
-References: <607075@nixpkgs.nixlore.dev>
+Message-ID: <607076.patch.1f04b39ca12d@nixpkgs.nixlore.dev>
+In-Reply-To: <607076@nixpkgs.nixlore.dev>
+References: <607076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607075/commits/f1dbfbf066f2a30812a4362523dda8b0db365ac0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607076/commits/1f04b39ca12d671d0aee562872b67eea732d9075
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin was broken by https://github.com/NixOS/nixpkgs/pull/602530. RHash
-changed the way it sets the Darwin install name in https://github.com/rhash/RHash/pull/285,
-but it results in an invalid install name. Cherry pick
-https://github.com/rhash/RHash/pull/340 to fix.
-
-(cherry picked from commit 034e0dcb779a52b58a16930d81181740bd339835)
+Assisted-By: GitHub Copilot:gpt-astra-6.2
 ---
- .../rh/rhash/fix-darwin-install-name.patch    | 22 +++++++++++++++++++
- pkgs/by-name/rh/rhash/package.nix             |  6 +++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/rh/rhash/fix-darwin-install-name.patch
+ pkgs/by-name/en/ente-desktop/package.nix | 56 ++++++++++++++++++------
+ 1 file changed, 43 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/rh/rhash/fix-darwin-install-name.patch b/pkgs/by-name/rh/rhash/fix-darwin-install-name.patch
-new file mode 100644
-index 000000000000..1e8562fa2c68
---- /dev/null
-+++ b/pkgs/by-name/rh/rhash/fix-darwin-install-name.patch
-@@ -0,0 +1,22 @@
-+From 690130ea063720512c720a9fc2c047111c3c5e60 Mon Sep 17 00:00:00 2001
-+From: commitmaniac <201806046+commitmaniac@users.noreply.github.com>
-+Date: Fri, 18 Dec 2026 18:10:00 -0500
-+Subject: [PATCH] Correctly align install_name on macOS with Linux
-+
-+---
-+ configure | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/configure b/configure
-+index 93c180f2..626d9232 100755
-+--- a/configure
-++++ b/configure
-+@@ -858,7 +858,7 @@ if win32; then
-+   LIBRHASH_EXPORTS_SKIP="__NO_SKIP__"
-+ elif darwin; then
-+   LIBRHASH_SH_CFLAGS="-fpic"
-+-  LIBRHASH_SH_LDFLAGS='-dynamiclib -Wl,-install_name,$(LIBRHASH_SO_MAJ)/$@'
-++  LIBRHASH_SH_LDFLAGS="-dynamiclib -Wl,-install_name,${INSTALL_LIBDIR}/${LIBRHASH_SO_MAJ} -current_version ${RHASH_VERSION}"
-+ else
-+   LIBRHASH_SH_CFLAGS="-fPIC"
-+   LIBRHASH_SH_LDFLAGS="-shared -Wl${SHARED_VSCRIPT},-soname,\$(LIBRHASH_SO_MAJ)"
-diff --git a/pkgs/by-name/rh/rhash/package.nix b/pkgs/by-name/rh/rhash/package.nix
-index 4b39a40113a3..bd2dea0d790c 100644
---- a/pkgs/by-name/rh/rhash/package.nix
-+++ b/pkgs/by-name/rh/rhash/package.nix
-@@ -18,6 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-zTU5cPl6VCRP2cb9ZPQLb/Nm6UwKEuwTsZSIbKHm5yY=";
+diff --git a/pkgs/by-name/en/ente-desktop/package.nix b/pkgs/by-name/en/ente-desktop/package.nix
+index 020878e5b075..cd06982ed4c4 100644
+--- a/pkgs/by-name/en/ente-desktop/package.nix
++++ b/pkgs/by-name/en/ente-desktop/package.nix
+@@ -2,27 +2,32 @@
+   lib,
+   stdenv,
+ 
+-  autoPatchelfHook,
++  aws-lc,
+   buildNpmPackage,
++  cargo,
+   copyDesktopItems,
+   fetchFromGitHub,
+   fetchNpmDeps,
+   makeDesktopItem,
+   rustPlatform,
++  rustc,
++  pkg-config,
+ 
+   electron_43,
+   ente-web,
+   ffmpeg,
+   imagemagick,
+   makeWrapper,
++  onnxruntime,
+   vips,
+ 
+   wasm-bindgen-cli_0_2_125,
++  wasm-pack,
+ 
+   nix-update-script,
+ }:
+ let
+-  version = "1.7.27";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ente";
+@@ -35,7 +40,7 @@ let
+     ];
+ 
+     tag = "photos-desktop-v${version}";
+-    hash = "sha256-H6ac1xcoQsxftREukIHpcYc8lFxnvmyxS9xNcr8H3/U=";
++    hash = "sha256-Px7R+Eya97YbmPJPp5PMCqW+vrpjlcqIKTv5bzVkHyQ=";
    };
  
-+  patches = [
-+    # Fix install name on Darwin.
-+    # Can be dropped once https://github.com/rhash/RHash/pull/340 has been merged into a release.
-+    ./fix-darwin-install-name.patch
-+  ];
-+
-   nativeBuildInputs = [ which ];
-   buildInputs = lib.optionals stdenv.hostPlatform.isFreeBSD [ gettext ];
+   electron = electron_43;
+@@ -50,14 +55,14 @@ let
+     inherit src;
+     name = "ente-desktop-web-cargo-deps";
+     sourceRoot = "${src.name}/rust";
+-    hash = "sha256-RWemVZmH/NAQ+yDv2jwLhpHZpcp8BK3lZ4GjHMVLGLA=";
++    hash = "sha256-fc3R66M8XC6qsyASxtdlTGC4gsVBsIc4ddAUM4K1AJI=";
+   };
  
+   webNpmDeps = fetchNpmDeps {
+     inherit src;
+     name = "ente-desktop-web-npm-deps";
+     sourceRoot = "${src.name}/web";
+-    hash = "sha256-iSqxANhb/DC/57Ltw4F9YKjTlJaAeZG3K4NrUN/+omA=";
++    hash = "sha256-PpXjKfh8nARayd26RhNtAvjZ8x7pZ7cT+QfjPTlcXiU=";
+   };
+ 
+   webApp =
+@@ -72,6 +77,11 @@ let
+         inherit version src;
+         npmDeps = webNpmDeps;
+         cargoDeps = webCargoDeps;
++        postPatch = ''
++          chmod -R u+w ../rust
++          substituteInPlace packages/wasm/{prelogin,photos}/package.json \
++            --replace-fail "wasm-pack build" "${lib.getExe wasm-pack} build"
++        '';
+       };
+ in
+ buildNpmPackage (finalAttrs: {
+@@ -80,24 +90,30 @@ buildNpmPackage (finalAttrs: {
+ 
+   sourceRoot = "${finalAttrs.src.name}/desktop";
+ 
+-  npmDepsHash = "sha256-qhimZHLD6mTUomZylLCyWWwPPi/m0VgjkMXGu2Wdkis=";
++  npmDepsHash = "sha256-cMTBXQaTN0UzhRgpIxjQ/MfRB3Z9MSbtmoK50fSC7z0=";
++  cargoDeps = webCargoDeps;
++  cargoRoot = "../rust";
+ 
+   nativeBuildInputs = [
++    cargo
+     imagemagick
+     makeWrapper
++    pkg-config
++    rustPlatform.cargoSetupHook
++    rustc
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    autoPatchelfHook # for onnxruntime
+     copyDesktopItems
+   ];
+ 
+-  buildInputs = [
+-    (lib.getLib stdenv.cc.cc) # for onnxruntime
+-  ];
++  buildInputs = [ aws-lc ];
+ 
+-  # Path to vips (otherwise it looks within the electron derivation)
+   postPatch = ''
+-    substituteInPlace src/main/services/image.ts src/main.ts \
++    # Build the addon once, with the Nix toolchain, before compiling TypeScript.
++    substituteInPlace package.json \
++      --replace-fail 'npm run codegen:napi && tsc && electron-builder"' 'tsc && electron-builder"'
++    sed -i '/^beforeBuild:/d; /^beforePack:/d' electron-builder.yml
++    substituteInPlace src/main/services/{image,workers,ml-native}.ts src/main.ts \
+       --replace-fail "process.resourcesPath" "\"${resourcesDir}\""
+   '';
+ 
+@@ -110,9 +126,18 @@ buildNpmPackage (finalAttrs: {
+ 
+   npmBuildScript = "build-main";
+ 
++  preBuild = ''
++    npm exec -- napi build --manifest-path ../rust/bindings/napi/photos/Cargo.toml \
++      --target-dir "$TMPDIR/target" --release --platform --no-js \
++      --dts index.d.ts --output-dir rust-bindings
++    mkdir -p build/napi
++    cp rust-bindings/*.node build/napi/
++  '';
++
+   npmBuildFlags = [
+     "--"
+     "--dir"
++    "--${stdenv.hostPlatform.node.arch}"
+     "--c.electronDist=./electron_dist"
+     "--c.electronVersion=${electron.version}"
+   ]
+@@ -150,7 +175,12 @@ buildNpmPackage (finalAttrs: {
+     ''}
+ 
+     ln -s ${vips}/bin/vips ${resourcesDir}/vips
+-    ln -s ${ffmpeg}/bin/ffmpeg ${resourcesDir}/app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg
++    mkdir -p ${resourcesDir}/ffmpeg ${resourcesDir}/onnxruntime/${stdenv.hostPlatform.node.arch}
++    ln -s ${ffmpeg}/bin/ffmpeg ${resourcesDir}/ffmpeg/ffmpeg
++    ln -s ${lib.getLib onnxruntime}/lib/libonnxruntime${stdenv.hostPlatform.extensions.sharedLibrary} \
++      ${resourcesDir}/onnxruntime/${stdenv.hostPlatform.node.arch}/${
++        if stdenv.hostPlatform.isDarwin then "libonnxruntime.1.31.0.dylib" else "libonnxruntime.so.1.31.0"
++      }
+ 
+     runHook postInstall
+   '';
