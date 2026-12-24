@@ -1,30 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nimakalantar" <nimakalantar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-limit: 0.0.13 -> 0.0.14
-Date: Fri, 25 Dec 2026 09:54:04 +0000
-Message-ID: <607154.c8062810686@nixpkgs.nixlore.dev>
-In-Reply-To: <607154@nixpkgs.nixlore.dev>
-References: <607154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neutarr: init at 1.12.0
+Date: Thu, 24 Dec 2026 12:51:25 +0000
+Message-ID: <606896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607154#issuecomment-8062810686
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606896
+X-GitHub-Login: nimakalantar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224125125.gLuzIIobw-1mDKZ03PxFr9ykMfGBJO7c05CjXuF88TQ@z>
 
-@matthiasbeyer wants to merge this PR.
+Adds [NeutArr](https://github.com/I-am-PUID-0/NeutArr), an automated missing-media hunter and quality upgrader for *arr apps.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+The package builds from the upstream tag and runs the upstream unittest suite (291 tests, 9 skipped). A small patch teaches the timezone lookup about NixOS's `/etc/zoneinfo` location so `TZ` is honoured instead of forcing UTC.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+## Things done
+
+- [x] Built on `x86_64-linux`; 291 tests run and pass (9 skipped), install check passes.
+
+AI assistance: the derivation was drafted with `pi`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606896
+base-commit: fd174b72b83995b48278c012946dc9cf85ff2211
