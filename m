@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] which: 2.25 -> 2.26
-Date: Thu, 24 Dec 2026 13:59:29 +0000
-Message-ID: <606765.merged.1798120769@nixpkgs.nixlore.dev>
-In-Reply-To: <606765@nixpkgs.nixlore.dev>
-References: <606765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nbd: enable strictDeps, structuredAttrs
+Date: Thu, 24 Dec 2026 13:59:42 +0000
+Message-ID: <600106.c8035333717@nixpkgs.nixlore.dev>
+In-Reply-To: <600106@nixpkgs.nixlore.dev>
+References: <600106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606765
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600106#issuecomment-8035333717
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 39af9e8962eaae94f09eca9a13474acd690ee338.
+> Added it as a direct substitution because upstream has not yet accepted it, so I don't know if the patch url would be stable?
+
+It wouldn’t be stable, but either way it’s so such a small diff that direct substitution is better.
