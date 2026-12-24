@@ -1,32 +1,16 @@
-From: "lennart" <lennart@cope.cool>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/90] nixos/release-notes: add entry for new services.journald.namespaces
-Date: Thu, 24 Dec 2026 09:07:11 +0000
-Message-ID: <606823.patch.5363790bf471@nixpkgs.nixlore.dev>
+Subject: [PATCH 72/90] nixos/journald: add namespaces option (#570239)
+Date: Thu, 24 Dec 2026 09:07:12 +0000
+Message-ID: <606823.patch.60b5ecec9626@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/5363790bf4713189971ffd71f966e467365bdd2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/60b5ecec9626662109bca2f9920bd1bb25377158
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090711.snc5QV6xJGdyVbqE55MA42VUD2L9UGrXAoKElvVkE7s@z>
+Message-ID: <20261224090712.Jp3XW6HAhfeQTI1HC6wAxrhpzud_awdGyrPy0wgqJgQ@z>
 
----
- nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 44930832e93f..cdf43e53429e 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -140,6 +140,8 @@
- 
- - `services.openssh` now generates an ECDSA NIST P-384 host key at {file}`/etc/ssh/ssh_host_ecdsa_nistp384_key` by default.
- 
-+- [`services.journald.namespaces`](#opt-services.journald.namespaces) now allows declaring namespaces. Group services to a namespace by assigning them with `serviceConfig.LogNamespace`. This allows setting custom configuration options per namespace (e.g. for data retention).
-+
- - `services.hister` was renamed to `services.nogon`, existing data at `/var/lib/hister` should continue working till nixos 27.11.
- 
- - GARM can be configured declaratively with [services.garm.provision](#opt-services.garm.provision.enable), which applies its admin user, credentials, repositories, pools and scale sets with [garm-reconcile](https://github.com/katexochen/garm-reconcile).
+[nixlore: commit 60b5ecec9626662109bca2f9920bd1bb25377158 is a merge and has no patch of its own.]
