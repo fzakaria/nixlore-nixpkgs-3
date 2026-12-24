@@ -1,25 +1,27 @@
 From: "NikoPit" <NikoPit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] netease-cloud-music: init at 3.1.8.3330
-Date: Sat, 28 Nov 2026 02:06:31 +0000
-Message-ID: <594425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] autobright-ctl: init at 0-unstable-2026-12-24
+Date: Thu, 24 Dec 2026 14:44:09 +0000
+Message-ID: <606940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606940
 X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261128020631._0DxrbeHOAusI2m-AgkR_vhAcLizfY2-YA4N0GWHmqM@z>
+Message-ID: <20261224144409.YVzTuYzI-mlEk8rfP4A-bFXoDnmhduGhP9ikF6I0W4U@z>
 
-Added the offical NetEase Cloud Music for macOS client.
+https://github.com/NikoPit/autobright-ctl
 
-AI assistance: Codex (GPT-6.2-sol) contributed to this change.
+Assisted-by: Codex (GPT-6.3-astra)
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
@@ -48,5 +50,5 @@ AI assistance: Codex (GPT-6.2-sol) contributed to this change.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594425
-base-commit: d8b8a6de1fab544cd5e31a8b01558aff71cba89b
+GitHub: https://github.com/NixOS/nixpkgs/pull/606940
+base-commit: b68a34d8bbca77a4509ecd35a12fa2e8c5c49dac
