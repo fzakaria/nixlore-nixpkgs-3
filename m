@@ -1,52 +1,33 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.cuda-tile.gpuCheck: fix build
-Date: Thu, 24 Dec 2026 05:42:16 +0000
-Message-ID: <606786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.cuda-tile.gpuCheck: fix build
+Date: Thu, 24 Dec 2026 05:42:17 +0000
+Message-ID: <606786.patch.92117c5bb960@nixpkgs.nixlore.dev>
+In-Reply-To: <606786@nixpkgs.nixlore.dev>
+References: <606786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606786/commits/92117c5bb960c7aa16a7452f5665458daed64fc4
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224054216.1le4HxI39N8iSB3wzqfbMAIVkUmI1trhKmDfpckN8L0@z>
 
-## Things done
-
-CC @NixOS/cuda-maintainers
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606786
-base-commit: 537c71eefd8f5713e02cabcf06aaae093506e4ca
+ pkgs/development/python-modules/cuda-tile/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/cuda-tile/default.nix b/pkgs/development/python-modules/cuda-tile/default.nix
+index 5ec832843a2a..0913a3a60dfc 100644
+--- a/pkgs/development/python-modules/cuda-tile/default.nix
++++ b/pkgs/development/python-modules/cuda-tile/default.nix
+@@ -158,6 +158,9 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
+   disabledTestPaths = [
+     # Separate packages (task_scheduling, tile_preview, cuda-lang), not installed here; upstream's CI ignores them too
+     "experimental"
++
++    # tileiras SIGSEGVs compiling this argmin variant on sm89.
++    "test/test_reduction.py::test_reduce_argmaxmin[argmax-False-i16-16-shape1]"
+   ];
+ 
+   disabledTests = [
