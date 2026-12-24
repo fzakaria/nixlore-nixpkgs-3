@@ -1,16 +1,16 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_67/96]_nixos/{containers,dm-verity,systemd,networkd}:_ch?= =?utf-8?q?eck_/_assert_systemd=E2=80=A6?=
-Date: Thu, 24 Dec 2026 09:07:07 +0000
-Message-ID: <606823.patch.8921a5cda8ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 68/96] Merge master into staging-nixos
+Date: Thu, 24 Dec 2026 09:07:08 +0000
+Message-ID: <606823.patch.a993d998b1f2@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/8921a5cda8ca92ccde319deb22c5715d03c5c6d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/a993d998b1f22939aa134b19726178dfa943f165
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090707.IuPEIihVHeWrQEgkNoOh44Lf_Khkc9W1n-5sV3qjqfQ@z>
+Message-ID: <20261224090708.GjhIe_aRSRAeymME1jxZ4C8ql34H-v35st5H3UsLWXY@z>
 
-[nixlore: commit 8921a5cda8ca92ccde319deb22c5715d03c5c6d4 is a merge and has no patch of its own.]
+[nixlore: commit a993d998b1f22939aa134b19726178dfa943f165 is a merge and has no patch of its own.]
