@@ -1,52 +1,37 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3Packages.scikit-build-core: 1.0.2 -> 1.1.2
-Date: Thu, 24 Dec 2026 09:42:23 +0000
-Message-ID: <606832.patch.df26f7e2cede@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python3Packages.pyvex: unpin scikit-build-core
+Date: Thu, 24 Dec 2026 09:42:24 +0000
+Message-ID: <606832.patch.3c76ba4d5f86@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/df26f7e2cede3210965bdfebc370bf4ec580321a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/3c76ba4d5f866dfd13885414186147c2f93374d3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094223._CdJLHbkpE4s2zEwMx2zeaqHf2WXHZ1Qs2ni8JLKEps@z>
+Message-ID: <20261224094224.J9BIrlyxpLlhX9m1hs6ltAZiRlfHk9eDFYkxR997TtM@z>
 
-https://github.com/scikit-build/scikit-build-core/blob/v1.1.2/docs/about/changelog.md
-
-(cherry picked from commit 9eb3a73db01e7ce7a85b697c27357675b5f565fa)
+(cherry picked from commit cc4df418c4ba56790373227f7fd2c3c08883b6ce)
 ---
- .../python-modules/scikit-build-core/default.nix            | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyvex/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/scikit-build-core/default.nix b/pkgs/development/python-modules/scikit-build-core/default.nix
-index 0834e21b755f..5174cd1e9960 100644
---- a/pkgs/development/python-modules/scikit-build-core/default.nix
-+++ b/pkgs/development/python-modules/scikit-build-core/default.nix
-@@ -27,14 +27,14 @@
+diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
+index bcb92bdf1c57..cb18a98c3987 100644
+--- a/pkgs/development/python-modules/pyvex/default.nix
++++ b/pkgs/development/python-modules/pyvex/default.nix
+@@ -49,7 +49,11 @@ buildPythonPackage (finalAttrs: {
  
- buildPythonPackage (finalAttrs: {
-   pname = "scikit-build-core";
--  version = "1.0.2";
-+  version = "1.1.2";
-   pyproject = true;
+   dontUseCmakeConfigure = true;
  
-   src = fetchFromGitHub {
-     owner = "scikit-build";
-     repo = "scikit-build-core";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-skqX3+jS+lT0zfc5E4ssrZfoZkUrel9WD6a70OX1shg=";
-+    hash = "sha256-/t2NEmArJsPmlTnwzLzoFViBUkC9LNEVDbdBAEPcoHg=";
-   };
- 
-   build-system = [
-@@ -75,6 +75,8 @@ buildPythonPackage (finalAttrs: {
-   disabledTests = [
-     # wheel tags generated with wrong system name/version
-     "test_wheel_tag"
-+    # creates a cmake dir and is surprised it is recognized as a python module
-+    "test_cmake_namespace_dir_is_not_a_module"
-   ];
- 
-   disabledTestPaths = [
+-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'scikit-build-core ~= 1.0.2' scikit-build-core
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     substituteInPlace vex/Makefile-gcc \
+       --replace-fail '/usr/bin/ar' 'ar'
+   '';
