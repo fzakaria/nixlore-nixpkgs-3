@@ -1,63 +1,50 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ps3dec: init at 3.0.0
-Date: Thu, 24 Dec 2026 10:41:25 +0000
-Message-ID: <606849.patch.9feaa3a7cb76@nixpkgs.nixlore.dev>
-In-Reply-To: <606849@nixpkgs.nixlore.dev>
-References: <606849@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] vimPlugins: update on 2026-12-24
+Date: Thu, 24 Dec 2026 10:41:49 +0000
+Message-ID: <606850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606849/commits/9feaa3a7cb761a996313a8a236b15e18293a8782
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606850
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/ps/ps3dec/package.nix | 37 ++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/ps/ps3dec/package.nix
 
-diff --git a/pkgs/by-name/ps/ps3dec/package.nix b/pkgs/by-name/ps/ps3dec/package.nix
-new file mode 100644
-index 000000000000..7bc5a5849fe1
---- /dev/null
-+++ b/pkgs/by-name/ps/ps3dec/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "ps3dec";
-+  version = "3.0.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Redrrx";
-+    repo = "ps3dec";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-MiHLGkQRn/J8l2KTP/kRLREqOJhS+vUfZhWczMs6hmQ=";
-+  };
-+
-+  cargoHash = "sha256-vvN1qnnkC1Aen5kTU5+UW2p9vkmLg8ST9Gfe+v8rWWo=";
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Decrypter for PlayStation 3 disc images";
-+    homepage = "https://github.com/Redrrx/ps3dec";
-+    changelog = "https://github.com/Redrrx/ps3dec/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ iedame ];
-+    mainProgram = "ps3dec";
-+  };
-+})
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606850
+base-commit: 63eac685f2beb6e28e96bc91d3ae71005c374ffb
