@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "collinfunk" <collinfunk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] talloc: 2.5.0 -> 2.6.0
-Date: Wed, 23 Dec 2026 22:38:00 +0000
-Message-ID: <606677.patch.7c6488201756@nixpkgs.nixlore.dev>
-In-Reply-To: <606677@nixpkgs.nixlore.dev>
-References: <606677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] coreutils: 9.12 -> 9.13
+Date: Thu, 24 Dec 2026 00:05:41 +0000
+Message-ID: <606672.c8013940533@nixpkgs.nixlore.dev>
+In-Reply-To: <606672@nixpkgs.nixlore.dev>
+References: <606672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606677/commits/7c64882017567eba3f2fa117bdedff410c3edd47
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606672#issuecomment-8013940533
+X-GitHub-Login: collinfunk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 289c2056f6a143163a6df863877d2b790252853b)
----
- pkgs/by-name/ta/talloc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It is almost certainly because of this commit, which added some tests to catch issues with non-glibc implementations: https://github.com/coreutils/gnulib/commit/0963e8840eb02bb2e568ffb697498df461a4b7da
 
-diff --git a/pkgs/by-name/ta/talloc/package.nix b/pkgs/by-name/ta/talloc/package.nix
-index fe340fe53425..287ccc38ba63 100644
---- a/pkgs/by-name/ta/talloc/package.nix
-+++ b/pkgs/by-name/ta/talloc/package.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "talloc";
--  version = "2.5.0";
-+  version = "2.6.0";
- 
-   src = fetchurl {
-     url = "mirror://samba/talloc/talloc-${version}.tar.gz";
--    sha256 = "sha256-kSr6I3UQrlQqdzOZjrGKErzaNatnKcji3bQ+jQ66sAc=";
-+    sha256 = "sha256-JuTPqvN++SS0UwefzAjvXethLK9lebEf4p6+3W9g2T0=";
-   };
- 
-   nativeBuildInputs = [
+Skipping it, as done in your patch, seems pretty straightforward. I'd have to do some more testing to see if I could get it to work in the sandbox. Obviously, I would like to, in order to minimize the work required by distributions, but I am a bit concerned about making the test too easy to pass, i.e., generally `/etc/services` should exist and therefore these functions should work.
