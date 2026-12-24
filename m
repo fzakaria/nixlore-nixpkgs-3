@@ -1,53 +1,47 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] nixos/mattermost: only empty the temporary directory at boot
-Date: Thu, 24 Dec 2026 09:06:07 +0000
-Message-ID: <606823.patch.0fb511b34312@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python3Packages.aioelectricitymaps: 1.2.1 -> 1.2.2
+Date: Thu, 24 Dec 2026 09:06:08 +0000
+Message-ID: <606823.patch.5683c06eefc6@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/0fb511b343125eaad533ba7cfcc615ff870bcca7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/5683c06eefc64f05538fb2eab64faf0f61a7347f
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mattermost stores uploads and unpacks plugins in this directory. A
-switch that applies tmpfiles rules deleted these files while Mattermost
-was using them, which made uploads and plugin installations fail.
+Changelog: https://github.com/jpbede/aioelectricitymaps/releases/tag/v1.2.2
 ---
- nixos/modules/services/web-apps/mattermost.nix | 3 ++-
- nixos/tests/mattermost/default.nix             | 5 +++++
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ .../python-modules/aioelectricitymaps/default.nix        | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
-index 26b6ebc171a9..6bdb6ef944c5 100644
---- a/nixos/modules/services/web-apps/mattermost.nix
-+++ b/nixos/modules/services/web-apps/mattermost.nix
-@@ -726,8 +726,9 @@ in
-         "d ${cfg.configDir} 0750 ${cfg.user} ${cfg.group} - -"
-         "d ${mutableDataDir} 0750 ${cfg.user} ${cfg.group} - -"
+diff --git a/pkgs/development/python-modules/aioelectricitymaps/default.nix b/pkgs/development/python-modules/aioelectricitymaps/default.nix
+index 80b7a30b6100..fc71321eb917 100644
+--- a/pkgs/development/python-modules/aioelectricitymaps/default.nix
++++ b/pkgs/development/python-modules/aioelectricitymaps/default.nix
+@@ -16,20 +16,17 @@
  
-+        # Empty tempDir only at boot, since a running Mattermost may be using it.
-+        "R!- ${tempDir} - - - - -"
-         # Make sure tempDir exists and is not a symlink.
--        "R- ${tempDir} - - - - -"
-         "d= ${tempDir} 0750 ${cfg.user} ${cfg.group} - -"
+ buildPythonPackage rec {
+   pname = "aioelectricitymaps";
+-  version = "1.2.1";
++  version = "1.2.2";
+   pyproject = true;
  
-         # Ensure that pluginUnpackDir is a directory.
-diff --git a/nixos/tests/mattermost/default.nix b/nixos/tests/mattermost/default.nix
-index bada462d9125..584651e7bb9b 100644
---- a/nixos/tests/mattermost/default.nix
-+++ b/nixos/tests/mattermost/default.nix
-@@ -385,6 +385,11 @@ in
-         # Get the initial config
-         expect_config(mutable, esr, '.AboutLink == "https://nixos.org" and .HelpLink == "https://search.nixos.org"')
+   src = fetchFromGitHub {
+     owner = "jpbede";
+     repo = "aioelectricitymaps";
+     tag = "v${version}";
+-    hash = "sha256-9N99xmCFh9/4PGPeKhbk5zmkHKoRVJSKfSJHcFPcGn8=";
++    hash = "sha256-eydmLW0wxU8y5QRSztbbfmkazSyRYVDSbm4VEa19mdE=";
+   };
  
-+        # Reapplying tmpfiles rules should not delete files that Mattermost is using
-+        mutable.succeed("touch /var/lib/mattermost/data/tmp/in-use")
-+        mutable.succeed("systemctl restart systemd-tmpfiles-resetup.service")
-+        mutable.succeed("test -e /var/lib/mattermost/data/tmp/in-use")
-+
-         # Edit the config and make a post
-         set_config(
-           mutable,
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "uv_build>=0.13.12,<0.14" "uv_build"
+-  '';
++  pythonRelaxBuildSystem = true;
+ 
+   build-system = [ uv-build ];
+ 
