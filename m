@@ -1,15 +1,18 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mgba: 0.10.5 -> 0.11.0
-Date: Thu, 24 Dec 2026 11:29:06 +0000
-Message-ID: <606794.c8031369832@nixpkgs.nixlore.dev>
-In-Reply-To: <606794@nixpkgs.nixlore.dev>
-References: <606794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] substitute: enable strictDeps, structuredAttrs, clean up
+Date: Thu, 24 Dec 2026 11:16:52 +0000
+Message-ID: <593818.r6495374204@nixpkgs.nixlore.dev>
+In-Reply-To: <593818@nixpkgs.nixlore.dev>
+References: <593818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606794#issuecomment-8031369832
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593818#pullrequestreview-6495374204
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224111652.aTfhnNZLCJ1QgTNhQBQ_slXqSC1KVASffOYFdd0zkko@z>
 
-I have an nvidia gpu and the Qt version work!
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
