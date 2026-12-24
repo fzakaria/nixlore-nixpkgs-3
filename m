@@ -1,33 +1,25 @@
-From: "masrlinu" <masrlinu@users.noreply.github.com>
+From: "nimakalantar" <nimakalantar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: apx
-Date: Thu, 24 Dec 2026 12:58:22 +0000
-Message-ID: <606868.c8033671537@nixpkgs.nixlore.dev>
-In-Reply-To: <606868@nixpkgs.nixlore.dev>
-References: <606868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] super-productivity-web: init at 20.4.0
+Date: Thu, 24 Dec 2026 12:58:36 +0000
+Message-ID: <606904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606868#issuecomment-8033671537
-X-GitHub-Login: masrlinu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606904
+X-GitHub-Login: nimakalantar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting this!
+Adds `super-productivity-web`, the production web frontend for [Super Productivity](https://github.com/super-productivity/super-productivity), matching the existing `super-productivity` desktop package at 20.4.0.
 
-Looking at the diff, I suspect this might be caused by Go's non-deterministic map iteration order when generating Fish completions.
+The frontend is built from the same upstream tag. Its `packages/plugin-dev` workspace has a separate lockfile and install, so its dependencies are fetched in a separate fixed-output derivation and copied into the source tree before running `npm run buildFrontend:prodWeb`. The output is static files under `share/super-productivity-web`.
 
-One place worth investigating is go-cli-builder/v2, particularly the iteration over node.Flags and node.Children in writeFishCompletions().
+## Things done
 
-If that's indeed the cause, sorting the map keys before iterating over them should make the generated output deterministic.
+- [x] Built on `x86_64-linux`.
 
-A potential workaround in nixpkgs could also be:
+AI assistance: the derivation was drafted with `pi`.
 
-LC_ALL=C sort -o apx.fish apx.fish
-
-However, we should verify that sorting the generated completion commands doesn't introduce any unintended side effects. An upstream fix would probably be preferable.
-
-For transparency, I prepared this response with the help of GPT 6.3 Astra. I'm currently away from my computer and don't have time to work on a fix over Christmas, so I haven't been able to independently verify or test this hypothesis yet.
-
-Hopefully this provides a useful starting point for further investigation.
-
-Merry Christmas! 🎄
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606904
+base-commit: 3b2abcab9a7c7a8ab64a4a3299dceb51af1c09f5
