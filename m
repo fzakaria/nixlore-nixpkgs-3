@@ -1,34 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-icon-theme: don't propagate icon theme dev outputs
-Date: Thu, 24 Dec 2026 15:13:19 +0000
-Message-ID: <605144.c8037467990@nixpkgs.nixlore.dev>
-In-Reply-To: <605144@nixpkgs.nixlore.dev>
-References: <605144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neutarr: init at 1.12.0
+Date: Thu, 24 Dec 2026 15:13:20 +0000
+Message-ID: <606896.r6497939883@nixpkgs.nixlore.dev>
+In-Reply-To: <606896@nixpkgs.nixlore.dev>
+References: <606896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605144#issuecomment-8037467990
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606896#pullrequestreview-6497939883
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the clarification. I ran two experiments in a NixOS VM with `papirus-maia-icon-theme` installed.
+Changes requested.
 
-First, I confirmed that this PR preserves the parent theme symlinks in Papirus and reproduces the reported closure size of 626.3 MiB.
-
-Then I modified the Papirus Maia derivation to use:
-
-```nix
-buildInputs = [
-  papirus-icon-theme
-  hicolor-icon-theme
-];
-```
-
-All six expected parent theme symlinks were created correctly, including those pointing to Breeze and Breeze Dark. An explicit Breeze dependency was unnecessary because the setup hook could discover these themes through Papirus's existing symlinks.
-
-The Papirus Maia closure decreased from 996.7 MiB to 635.2 MiB. Its closure now consists of the Papirus closure plus the Papirus Maia package itself.
-
-These results support the proposed optimization.
-
-My remaining concern is that the change removes the transitive availability of the `hicolor-icon-theme` setup hook. Since the Nixpkgs manual currently recommends propagating parent icon themes, I think we should also clarify the documentation to explain when propagation is necessary and when ordinary build inputs are sufficient.
+To be honest: That's really bad llm code, you would expect 5 years ago. You give really good reasons to just close this pr and never talk about it. Please just tell your ai to do it again properly.
