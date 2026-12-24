@@ -1,26 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.graph-tool: 3.9 -> 4.6
-Date: Thu, 24 Dec 2026 14:44:49 +0000
-Message-ID: <599838.rc5047384018@nixpkgs.nixlore.dev>
-In-Reply-To: <599838.patch.b6c29eedfe36@nixpkgs.nixlore.dev>
-References: <599838@nixpkgs.nixlore.dev> <599838.patch.b6c29eedfe36@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sable-desktop: add aarch64-darwin support
+Date: Thu, 24 Dec 2026 14:45:41 +0000
+Message-ID: <606916.c8036710689@nixpkgs.nixlore.dev>
+In-Reply-To: <606916@nixpkgs.nixlore.dev>
+References: <606916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599838#discussion_r5047384018
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606916#issuecomment-8036710689
+X-GitHub-Login: LashaKamadadze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/graph-tool/default.nix b/pkgs/development/python-modules/graph-tool/default.nix
-> @@ -32,15 +36,20 @@ let
->      enablePython = true;
->      inherit python;
->    };
-> +  # use thread-safe variant of nauty
-> +  nauty' = nauty.overrideAttrs (prevAttrs: {
-> +    buildFlags = (prevAttrs.buildFlags or [ ]) ++ [ "TLSlibs" ];
-> +    installFlags = (prevAttrs.installFlags or [ ]) ++ [ "TLSinstall" ];
-> +  });
+@fugidev mind taking a look?
 
-We want to reduce the use of `overrideAttrs`, could you perhaps turn this into e.g. `nauty.override { enableTLS = true; }`?
+nix build github:LashaKamadadze/nixpkgs/sable-desktop-darwin-26.12.3#sable-desktop
+open result/Applications/Sable.app
+
+@matthiasbeyer @bartoostveen @ToasterUwU if you have a mac, or just want to look at the code, go ahead
