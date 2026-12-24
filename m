@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drupal: 12.0.0 -> 12.0.1
-Date: Thu, 24 Dec 2026 03:47:45 +0000
-Message-ID: <606746.merged.1798084065@nixpkgs.nixlore.dev>
-In-Reply-To: <606746@nixpkgs.nixlore.dev>
-References: <606746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] selinuxPackages: 3.11 -> 3.12.1
+Date: Thu, 24 Dec 2026 03:47:46 +0000
+Message-ID: <606748.c8019549396@nixpkgs.nixlore.dev>
+In-Reply-To: <606748@nixpkgs.nixlore.dev>
+References: <606748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606746
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606748#issuecomment-8019549396
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6952972bf0818439e7cecef213709f25230e7de8.
+Just missing the `secilc` package addition, manual backport works w/o warnings and built.
