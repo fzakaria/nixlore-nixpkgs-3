@@ -1,15 +1,20 @@
-From: "cakeforcat" <cakeforcat@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] solidcraft: 0.59.0 -> 0.68.0
-Date: Thu, 24 Dec 2026 20:11:29 +0000
-Message-ID: <604980.c8045037125@nixpkgs.nixlore.dev>
-In-Reply-To: <604980@nixpkgs.nixlore.dev>
-References: <604980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xorg-server: 21.1.25 -> 26.1.0
+Date: Thu, 24 Dec 2026 18:19:58 +0000
+Message-ID: <606988.r6499753153@nixpkgs.nixlore.dev>
+In-Reply-To: <606988@nixpkgs.nixlore.dev>
+References: <606988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604980#issuecomment-8045037125
-X-GitHub-Login: cakeforcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606988#pullrequestreview-6499753153
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224181958.5BsJyiKujgirp6NXhz9dMTqAL75sutFKPdKVlGRuWNc@z>
 
-@doronbehar I jumped the gun a little. Can you integrate the latest flake changes from upstream? Theres some mimetype stuff the build will still pass without, but would be good. (I dont remember if I added them yet or not). Theres also a temp cargo hash
+Changes requested.
+
+The PR's base branch is set to `master`, but this PR causes 20675 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
