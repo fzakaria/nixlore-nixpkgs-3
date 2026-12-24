@@ -1,47 +1,40 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] selinux-sandbox: 3.11 -> 3.12.1
-Date: Thu, 24 Dec 2026 02:22:50 +0000
-Message-ID: <606748.patch.39d7f1a3ce70@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] semodule-utils: 3.11 -> 3.12.1
+Date: Thu, 24 Dec 2026 02:22:51 +0000
+Message-ID: <606748.patch.b40f79b5fe28@nixpkgs.nixlore.dev>
 In-Reply-To: <606748@nixpkgs.nixlore.dev>
 References: <606748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606748/commits/39d7f1a3ce7035f31cc2ffda9dd214ccfba3ff9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606748/commits/b40f79b5fe28cedd8ec275fec6c8d1f49a8f82b8
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224022250.Whndt76HK2FtKKMDv_N0sS49zUIilYgUYKtG4YWsH6Y@z>
+Message-ID: <20261224022251.MeldJsNnFoAVdXoHm3uKZ--wW5FEVVb53LjVpg7u8AM@z>
 
 ---
- pkgs/by-name/se/selinux-sandbox/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/by-name/se/semodule-utils/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/se/selinux-sandbox/package.nix b/pkgs/by-name/se/selinux-sandbox/package.nix
-index 1fcd25e74235..8b9c7a92a982 100644
---- a/pkgs/by-name/se/selinux-sandbox/package.nix
-+++ b/pkgs/by-name/se/selinux-sandbox/package.nix
-@@ -21,12 +21,12 @@
+diff --git a/pkgs/by-name/se/semodule-utils/package.nix b/pkgs/by-name/se/semodule-utils/package.nix
+index ad0eb8f40db8..c91552001995 100644
+--- a/pkgs/by-name/se/semodule-utils/package.nix
++++ b/pkgs/by-name/se/semodule-utils/package.nix
+@@ -7,13 +7,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "selinux-sandbox";
+   pname = "semodule-utils";
 -  version = "3.11";
 +  version = "3.12.1";
-   inherit (policycoreutils) se_url;
+ 
+   inherit (libsepol) se_url;
  
    src = fetchurl {
--    url = "${finalAttrs.se_url}/${finalAttrs.version}/selinux-sandbox-${finalAttrs.version}.tar.gz";
--    hash = "sha256-MnxiXev62tCi1Ek6PP7ZhS9GA5AhQrLLWHV1Z/LeOt8=";
-+    url = "${finalAttrs.se_url}/v${finalAttrs.version}/selinux-sandbox-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-PBruJ2sfYe4Jj9KnzTrAHJKep82xoV/sIbFsee7SyVw=";
+-    url = "${finalAttrs.se_url}/${finalAttrs.version}/semodule-utils-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-DFdOFUE/9+1mDEXgEb7+JIu4nqonPbb1brKX1h3rLtY=";
++    url = "${finalAttrs.se_url}/v${finalAttrs.version}/semodule-utils-${finalAttrs.version}.tar.gz";
++    hash = "sha256-1wTSHzMINHt6gx76bL8+UP5XO8Ib82/7qd9ihqUWqAM=";
    };
  
-   nativeBuildInputs = [
-@@ -73,7 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail "#!/bin/sh" "#!${bash}/bin/sh" \
-       --replace-fail "dbus-" "${dbus}/bin/dbus-" \
-       --replace-fail "/usr/bin/xmodmap" "${xmodmap}/bin/xmodmap" \
--      --replace-fail "/usr/bin/shred" "${coreutils}/bin/shred" \
-       --replace-fail "/usr/bin/test" "${coreutils}/bin/test"
-     patchShebangs --host sandboxX.sh sandbox start sandbox.init
-   '';
+   buildInputs = [ libsepol ];
