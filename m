@@ -1,15 +1,55 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "thanegill" <thanegill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluez: bluez: heap-based out-of-bounds write in avrcp browsing response generation
-Date: Thu, 24 Dec 2026 00:13:16 +0000
-Message-ID: <606504.c8014145386@nixpkgs.nixlore.dev>
-In-Reply-To: <606504@nixpkgs.nixlore.dev>
-References: <606504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] esphome: 2026.12.1 -> 2026.12.2
+Date: Thu, 24 Dec 2026 00:13:21 +0000
+Message-ID: <606713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606504#issuecomment-8014145386
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606713
+X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#591835 bumps bluez to 5.88 which contains a whole bunch of out-of-bounds access fixes, including https://github.com/bluez/bluez/commit/b21c216d580cf303681bfe9eab60a5414d8b6cc0 which sounds a lot like this issue?
+changelog: https://github.com/esphome/esphome/releases/tag/2026.12.2
+
+Also adds `passthru.updateScript`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+> AI use: Claude Code (exact model version in each commit it helped with) helped with this PR. This may include writing code and code comments, investigating, research, and running tests. A human wrote the PR and reviewed the full diff.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606713
+base-commit: a2bc81dfa2ad8a28beb277984ff7902f7d24755c
