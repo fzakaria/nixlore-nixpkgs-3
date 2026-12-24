@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.earn-e-p1: 0.4.2 -> 0.6.0
-Date: Thu, 24 Dec 2026 04:21:47 +0000
-Message-ID: <606773.patch.ee23aaa45901@nixpkgs.nixlore.dev>
-In-Reply-To: <606773@nixpkgs.nixlore.dev>
-References: <606773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yggdrasil-ng: 0.3.2 -> 0.3.3
+Date: Thu, 24 Dec 2026 04:23:32 +0000
+Message-ID: <606767.merged.1798086212@nixpkgs.nixlore.dev>
+In-Reply-To: <606767@nixpkgs.nixlore.dev>
+References: <606767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606773/commits/ee23aaa45901bb0fc1e815d24172c83ddc432df8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606767
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/earn-e-p1/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/earn-e-p1/default.nix b/pkgs/development/python-modules/earn-e-p1/default.nix
-index fc77744e3752..8c960fca91db 100644
---- a/pkgs/development/python-modules/earn-e-p1/default.nix
-+++ b/pkgs/development/python-modules/earn-e-p1/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "earn-e-p1";
--  version = "0.4.2";
-+  version = "0.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Miggets7";
-     repo = "earn-e-p1";
-     tag = finalAttrs.version;
--    hash = "sha256-JDDM1pc9juCxb4sDZ+pksRvbozGuuQEB4t7YXioZDHI=";
-+    hash = "sha256-/jUU31zezQDRe+UV6y3M/ikU/1+3Stzrd18F9AVkwLk=";
-   };
- 
-   build-system = [ hatchling ];
+Merged into master as cbad8f115b9871f0bf1b5fa494726099056702eb.
