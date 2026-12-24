@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Merge master into staging-nixos
-Date: Thu, 24 Dec 2026 09:06:05 +0000
-Message-ID: <606823.patch.85b560ee2357@nixpkgs.nixlore.dev>
-In-Reply-To: <606823@nixpkgs.nixlore.dev>
-References: <606823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-whatsapp: 26.12 -> 0.2612.0
+Date: Thu, 24 Dec 2026 12:07:59 +0000
+Message-ID: <606824.rc5046002020@nixpkgs.nixlore.dev>
+In-Reply-To: <606824.patch.0b0e79002ce6@nixpkgs.nixlore.dev>
+References: <606824@nixpkgs.nixlore.dev> <606824.patch.0b0e79002ce6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/85b560ee23570c9e643a3699855c12d3808a4bdf
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606824#discussion_r5046002020
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 85b560ee23570c9e643a3699855c12d3808a4bdf is a merge and has no patch of its own.]
+> diff --git a/pkgs/by-name/ma/mautrix-whatsapp/package.nix b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
+
+`updateScript = nix-update-script { };`
+
+Do we need to remove this?
