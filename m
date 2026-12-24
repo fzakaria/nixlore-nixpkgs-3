@@ -1,16 +1,16 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/52] nixos/filesystems: remove boot.specialFileSystems (#595252)
-Date: Thu, 24 Dec 2026 09:06:23 +0000
-Message-ID: <606823.patch.4f28c9c1469d@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/52] Merge master into staging-nixos
+Date: Thu, 24 Dec 2026 09:06:24 +0000
+Message-ID: <606823.patch.edab817dd192@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/4f28c9c1469d7e6764b97b0b05b7ae039654b71f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/edab817dd192039e555fcff47fb34ed2cfece6d6
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090623.Aw3n4Opgy2z3RvW3gI6dsGwchy00U0TJnFnhpuDDygc@z>
+Message-ID: <20261224090624.zTgZlCN4c_9a7tpM93R2r5V3No4IMU_Elul9epV8aLA@z>
 
-[nixlore: commit 4f28c9c1469d7e6764b97b0b05b7ae039654b71f is a merge and has no patch of its own.]
+[nixlore: commit edab817dd192039e555fcff47fb34ed2cfece6d6 is a merge and has no patch of its own.]
