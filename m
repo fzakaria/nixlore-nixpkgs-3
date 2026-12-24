@@ -1,21 +1,18 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] qt6: fix cross for most modules
-Date: Mon, 21 Dec 2026 19:23:36 +0000
-Message-ID: <550761.c7923806522@nixpkgs.nixlore.dev>
-In-Reply-To: <550761@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.26.4, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
+Date: Thu, 24 Dec 2026 13:40:13 +0000
+Message-ID: <574920.c8034775821@nixpkgs.nixlore.dev>
+In-Reply-To: <574920@nixpkgs.nixlore.dev>
+References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#issuecomment-7923806522
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-8034775821
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221192336.Nt7G5YLlv8F_cJ5ewKrCQnQDuIdaTNjPSwvmqdCyk_s@z>
+Message-ID: <20261224134013.u-8Bjo53YgXyq2FtYE3r-1bVJsc8aCYtbKoeOnM7ZBo@z>
 
-I pushed some work I did with an AI. 13 commits are left from @SFrijters' work, and:
+The lists inside a statement (e.g. `permissions` or `apiPostPaths`) need to be sorted...
 
-- 1 large commit that sets build flags automatically via hooks ~~and a few changes to `qtModule`~~,
-- 2 smaller commits that fixes cross specific issues in `qttranslations` and `qtwebengine`.
-
-I haven't found yet the time to test it, but it is ready for review.
+UPDATE: Done now
