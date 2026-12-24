@@ -1,41 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] nerva: 1.94.31 -> 1.94.36
-Date: Thu, 24 Dec 2026 09:07:37 +0000
-Message-ID: <606823.patch.625de98d423c@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] prometheus-fritzbox-exporter: fix version
+Date: Thu, 24 Dec 2026 09:07:38 +0000
+Message-ID: <606823.patch.398d5d25e9ad@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/625de98d423c756673bae46c09c0641b021e74d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/398d5d25e9ad9d870c0135f6cd99affa0e3b5e4b
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/praetorian-inc/nerva/compare/v1.94.31...v1.94.36
-
-Changelog: https://github.com/praetorian-inc/nerva/blob/v1.94.36/CHANGELOG.md
 ---
- pkgs/by-name/ne/nerva/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pr/prometheus-fritzbox-exporter/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ne/nerva/package.nix b/pkgs/by-name/ne/nerva/package.nix
-index 58b773622c81..6049d00769e1 100644
---- a/pkgs/by-name/ne/nerva/package.nix
-+++ b/pkgs/by-name/ne/nerva/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/by-name/pr/prometheus-fritzbox-exporter/package.nix b/pkgs/by-name/pr/prometheus-fritzbox-exporter/package.nix
+index bd4f72c9e029..2e05d736c26f 100644
+--- a/pkgs/by-name/pr/prometheus-fritzbox-exporter/package.nix
++++ b/pkgs/by-name/pr/prometheus-fritzbox-exporter/package.nix
+@@ -7,7 +7,7 @@
  
- buildGo127Module (finalAttrs: {
-   pname = "nerva";
--  version = "1.94.31";
-+  version = "1.94.36";
+ buildGoModule {
+   pname = "fritzbox-exporter";
+-  version = "unstable-2021-04-13";
++  version = "1.0-unstable-2021-04-13";
  
    src = fetchFromGitHub {
-     owner = "praetorian-inc";
-     repo = "nerva";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Nsvo6pAlKPqpHG0qVDpwhtJHlOI3dHSjehS8S/6NNo0=";
-+    hash = "sha256-UvBzKmTxUc5uN+4pRoTNs72MyBG97MDrWyYAWUAtKgY=";
-   };
- 
-   vendorHash = "sha256-kViiNlP3IaHyTQ/WqlV+CfJ7fdyhl1YtPONZYFOVcMw=";
+     rev = "fd36539bd7db191b3734e17934b5f1e78e4e9829";
