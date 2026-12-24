@@ -1,51 +1,31 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] speedify: add meta.changelog
-Date: Thu, 24 Dec 2026 20:11:21 +0000
-Message-ID: <607015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] speedify: add meta.changelog
+Date: Thu, 24 Dec 2026 20:11:22 +0000
+Message-ID: <607015.patch.f3565a9bea99@nixpkgs.nixlore.dev>
+In-Reply-To: <607015@nixpkgs.nixlore.dev>
+References: <607015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607015/commits/f3565a9bea99ee7adacbdd3e5c31cafdb8064d18
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 So that r-ryantm bot PRs like #607000 will link it for faster review.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607015
-base-commit: cc496a2b7e0589790658d540601fc5c6c0341958
+ pkgs/by-name/sp/speedify/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/sp/speedify/package.nix b/pkgs/by-name/sp/speedify/package.nix
+index a0cde1a4d824..ce30bfec0268 100644
+--- a/pkgs/by-name/sp/speedify/package.nix
++++ b/pkgs/by-name/sp/speedify/package.nix
+@@ -49,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://speedify.com/";
++    changelog = "https://speedify.com/category/blog/release-notes/";
+     description = "Use multiple internet connections in parallel";
+     longDescription = ''
+       Combine multiple internet connections (Wi-Fi, 4G, 5G, Ethernet, Starlink, Satellite, and more)
