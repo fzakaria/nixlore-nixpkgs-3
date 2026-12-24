@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_096/100]_[Backport_staging-26.11]_azure-sdk-for-cpp.core?= =?utf-8?q?:_1.16.3_->_1.16.5_(#6=E2=80=A6?=
-Date: Thu, 24 Dec 2026 09:42:29 +0000
-Message-ID: <606832.patch.eb72bad729da@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] [Backport staging-26.11] llvmPackages_23: 23.1.6 -> 23.1.7 (#599777)
+Date: Thu, 24 Dec 2026 09:42:30 +0000
+Message-ID: <606832.patch.96d15782910d@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/eb72bad729dad62753840149cd7c811dc933063a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/96d15782910d4b26b875354f625aad4efee3383e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094229.CCF-3kRK0Dve4laazPo3e6fE5F4KMz27T0a45rF4-rk@z>
+Message-ID: <20261224094230.WM-e5dlSaUs9Jj9xDzX00wY6oZWqxMq0VrjfrnoSHqc@z>
 
-[nixlore: commit eb72bad729dad62753840149cd7c811dc933063a is a merge and has no patch of its own.]
+[nixlore: commit 96d15782910d4b26b875354f625aad4efee3383e is a merge and has no patch of its own.]
