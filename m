@@ -1,24 +1,50 @@
-From: "lucasbclarke" <lucasbclarke@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mousam: package broken
-Date: Sat, 26 Dec 2026 06:07:48 +0000
-Message-ID: <606118.c8086218874@nixpkgs.nixlore.dev>
-In-Reply-To: <606118@nixpkgs.nixlore.dev>
-References: <606118@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] staging-nixos merge for ??
+Date: Thu, 24 Dec 2026 09:06:00 +0000
+Message-ID: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606118#issuecomment-8086218874
-X-GitHub-Login: lucasbclarke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224090600.vC3iEaKc9JBv_LIKxmBC11HDoKNr3VIVGRHkJmzZ-_M@z>
 
-GSETTINGS_SCHEMA_DIR can be set in your configuration.nix file as follows:
+## Things done
 
-{ pkgs, ... }:
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-{
-  environment.sessionVariables.GSETTINGS_SCHEMA_DIR =
-    "${pkgs.mousam}/share/gsettings-schemas/mousam-${pkgs.mousam.version}/glib-2.0/schemas";
-}
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-however, this may interfere with other gsettings applications as this is a global variable that overrides the schema directory location, so I would only do this temporarily.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606823
+base-commit: dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0
