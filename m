@@ -1,28 +1,55 @@
-From: "J4MMlE" <J4MMlE@users.noreply.github.com>
+From: "pinarruiz" <pinarruiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] glab-tui: 0.9.1 -> 0.10.0
-Date: Fri, 18 Dec 2026 12:04:40 +0000
-Message-ID: <598174.rc4977130348@nixpkgs.nixlore.dev>
-In-Reply-To: <598174.rc4976797746@nixpkgs.nixlore.dev>
-References: <598174@nixpkgs.nixlore.dev> <598174.rc4976797746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dbterm: init at 0.15.0
+Date: Thu, 24 Dec 2026 18:08:08 +0000
+Message-ID: <606985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598174#discussion_r4977130348
-X-GitHub-Login: J4MMlE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606985
+X-GitHub-Login: pinarruiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218120440.fDB1zngrR4RiA700GW5YKKZKm-IOPq0GSZPvuIPzL4E@z>
 
-> diff --git a/pkgs/by-name/gl/glab-tui/package.nix b/pkgs/by-name/gl/glab-tui/package.nix
-> @@ -54,6 +59,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +    "--skip=backend::gh::tests::local_pr_diff_fetches_missing_commits_without_touching_the_clone"
-> +    "--skip=backend::logged_command::tests::rerun_of_a_failing_call_reports_its_stderr"
-> +    "--skip=backend::logged_command::tests::rerun_of_a_large_output_keeps_the_logged_prefix_and_marks_it_truncated"
-> +    "--skip=backend::logged_command::tests::rerun_replays_arguments_and_stdin_and_records_the_output"
-> +    "--skip=handlers::overlays::selector::tests::switching_repository_marks_cached_branches_and_environments_restored"
-> +    "--skip=handlers::overlays::selector::tests::switching_repository_onto_a_cached_branches_tab_shows_it_without_loading"
-> +    "--skip=utils::cache::tests::test_get_available_groups_derives_from_cache_repos"
->    ];
+Adds [dbterm](https://github.com/shreyam1008/dbterm) 0.15.0. From the README:
 
-Created upstream PR which is the right place to fix these instead of patching here. When it lands, the patching, skipping could be removed alltogether: https://github.com/rcieri/glab-tui/pull/952
+> A keyboard-first terminal database explorer and SQL client for PostgreSQL, MySQL/MariaDB, SQLite, Turso and Cloudflare D1.
+
+Also adds myself to the maintainer list.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606985
+base-commit: f2560a618324837d8cf64b445ecf1fdb58f5866b
