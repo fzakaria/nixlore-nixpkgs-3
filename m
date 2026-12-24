@@ -1,88 +1,51 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.systems, lib.platforms: avoid shallow recursiveUpdate and chained list concats
-Date: Thu, 24 Dec 2026 20:38:27 +0000
-Message-ID: <607033.patch.26e3cbbe1a01@nixpkgs.nixlore.dev>
-In-Reply-To: <607033@nixpkgs.nixlore.dev>
-References: <607033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] melonloader-installer: dotnet 9 -> 10
+Date: Thu, 24 Dec 2026 20:38:39 +0000
+Message-ID: <607034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607033/commits/26e3cbbe1a014017ae70fff5ad64571b55af053f
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607034
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/platforms/generate.nix | 31 ++++++++++++++++---------------
- lib/systems/examples.nix   |  2 +-
- 2 files changed, 17 insertions(+), 16 deletions(-)
+Tracking: https://github.com/NixOS/nixpkgs/issues/593430
 
-diff --git a/lib/platforms/generate.nix b/lib/platforms/generate.nix
-index b4a95441c39e..7d58eb78d184 100644
---- a/lib/platforms/generate.nix
-+++ b/lib/platforms/generate.nix
-@@ -178,35 +178,36 @@ in
-   darwin = filterDoubles predicates.isDarwin;
-   freebsd = filterDoubles predicates.isFreeBSD;
-   # Should be better, but MinGW is unclear.
--  gnu =
--    filterDoubles (matchAttrs {
-+  gnu = builtins.concatLists [
-+    (filterDoubles (matchAttrs {
-       kernel = parse.kernels.linux;
-       abi = parse.abis.gnu;
--    })
--    ++ filterDoubles (matchAttrs {
-+    }))
-+    (filterDoubles (matchAttrs {
-       kernel = parse.kernels.linux;
-       abi = parse.abis.gnueabi;
--    })
--    ++ filterDoubles (matchAttrs {
-+    }))
-+    (filterDoubles (matchAttrs {
-       kernel = parse.kernels.linux;
-       abi = parse.abis.gnueabihf;
--    })
--    ++ filterDoubles (matchAttrs {
-+    }))
-+    (filterDoubles (matchAttrs {
-       kernel = parse.kernels.linux;
-       abi = parse.abis.gnuabin32;
--    })
--    ++ filterDoubles (matchAttrs {
-+    }))
-+    (filterDoubles (matchAttrs {
-       kernel = parse.kernels.linux;
-       abi = parse.abis.gnuabi64;
--    })
--    ++ filterDoubles (matchAttrs {
-+    }))
-+    (filterDoubles (matchAttrs {
-       kernel = parse.kernels.linux;
-       abi = parse.abis.gnuabielfv1;
--    })
--    ++ filterDoubles (matchAttrs {
-+    }))
-+    (filterDoubles (matchAttrs {
-       kernel = parse.kernels.linux;
-       abi = parse.abis.gnuabielfv2;
--    });
-+    }))
-+  ];
-   illumos = filterDoubles predicates.isSunOS;
-   linux = filterDoubles predicates.isLinux;
-   netbsd = filterDoubles predicates.isNetBSD;
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 727007bc13c7..ee01b6651bd3 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -183,7 +183,7 @@ rec {
-   };
- 
-   # https://github.com/loongson/la-softdev-convention/blob/master/la-softdev-convention.adoc#10-operating-system-package-build-requirements
--  loongarch64-linux = lib.recursiveUpdate platforms.loongarch64-multiplatform {
-+  loongarch64-linux = platforms.loongarch64-multiplatform // {
-     config = "loongarch64-unknown-linux-gnu";
-   };
-   loongarch64-linux-embedded = lib.recursiveUpdate platforms.loongarch64-multiplatform {
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607034
+base-commit: 025a8f7940ed01c47307b753b14a0d0d148e4e8f
