@@ -1,61 +1,51 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nbd: enable strictDeps, structuredAttrs
-Date: Thu, 24 Dec 2026 14:18:53 +0000
-Message-ID: <600106.c8035927519@nixpkgs.nixlore.dev>
-In-Reply-To: <600106@nixpkgs.nixlore.dev>
-References: <600106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gixy: 0.13.0 -> 0.13.1
+Date: Thu, 24 Dec 2026 14:20:23 +0000
+Message-ID: <606936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600106#issuecomment-8035927519
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606936
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes: https://github.com/MegaManSec/Gixy-Next/releases/tag/v0.13.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 600106`
-Commit: `33534bd0876338d65e8ff770b7e36c3319b22d43`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 35 packages built:
-
-- collectd
-- kraft
-- appvm
-- libvirt
-- libvirt-dbus
-- libvirt-glib
-- libvmi
-- minikube
-- nbd
-- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
-- mgmt
-- libguestfs (python314Packages.guestfs)
-- perlPackages.SysVirt (perl5Packages.SysVirt)
-- podman-bootc
-- prometheus-libvirt-exporter
-- python314Packages.libvirt-python
-- xen (python314Packages.xen)
-- librenms
-- python315Packages.libvirt-python
-- python315Packages.xen
-- gnome-boxes
-- python315Packages.guestfs
-- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
-- rubyPackages_4_0.ruby-libvirt
-- field-monitor
-- virt-manager
-- qemu_xen
-- virt-viewer
-- ocamlPackages.oxenstored (ocamlPackages_latest.oxenstored)
-- virt-top
-- xen-guest-agent
-- virt-v2v
-- virtnbdbackup
-- vagrant
-- diffoscope
+GitHub: https://github.com/NixOS/nixpkgs/pull/606936
+base-commit: 94eaacbe5838f5e68abc9a8525160dfd0f7b39be
