@@ -1,58 +1,44 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] unbound: 1.26.2 -> 1.26.3
-Date: Thu, 24 Dec 2026 09:41:50 +0000
-Message-ID: <606832.patch.86f55ff2bd6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] cc-wrapper: fix conditional involving warning suppression
+Date: Thu, 24 Dec 2026 09:41:51 +0000
+Message-ID: <606832.patch.6ff4f8c1f698@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/86f55ff2bd6e2518ff5a0de08509eb3683e0148c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/6ff4f8c1f6981dc235f4c94e0f93ab4beb7d97bf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094150.d-_ek64XdDc-QnXy1u_A31sFVRclKiK3vU-TpyKRLV8@z>
+Message-ID: <20261224094151.yvn6-eiC4KeJzzNnimTmWOVIdbkn9iJTRFIKx4U3hs4@z>
 
-https://community.nlnetlabs.nl/t/unbound-1-26-3-released/3531
-https://nlnetlabs.nl/projects/unbound/security-advisories/
+Setting NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING is supposed to just avoid
+a warning, but because of how the conditional was written setting the
+environment variable caused the `elif` branch to run (which adds `target
+<default> <machineFlags>`). This fixes the conditional.
 
-Fixes the following CVEs:
+Follow-up to 2a23ed26a92c
 
-- CVE-2026-133557
-- CVE-2026-133569
-- CVE-2026-129515
-- CVE-2026-131913
-- CVE-2026-129554
-- CVE-2026-133572
-- CVE-2026-134904
-- CVE-2026-134909
-- CVE-2026-134918
-- CVE-2026-137154
-- CVE-2026-134912
-
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
-(cherry picked from commit de0d9a16668f904d6636e6078a5684dc0d261561)
+(cherry picked from commit ac1c24cfe5b7fe4b995015fb97dbe65b40f93f04)
 ---
- pkgs/by-name/un/unbound/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/un/unbound/package.nix b/pkgs/by-name/un/unbound/package.nix
-index 02dc97ff460e..e0b0d1cadfd5 100644
---- a/pkgs/by-name/un/unbound/package.nix
-+++ b/pkgs/by-name/un/unbound/package.nix
-@@ -65,13 +65,13 @@ assert lib.assertMsg (
- ) "unbound: withDoQ requires OpenSSL with QUIC support (OpenSSL >= 3.5)";
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unbound";
--  version = "1.26.2";
-+  version = "1.26.3";
+diff --git a/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh b/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
+index d5515604c0bc..28aa531f5061 100644
+--- a/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
++++ b/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
+@@ -26,8 +26,10 @@ while (("$n" < "$nParams")); do
+     esac
+ done
  
-   src = fetchFromGitHub {
-     owner = "NLnetLabs";
-     repo = "unbound";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-2CcDPUwzBRjRFzkXVinc7N956Cieb5QSS3BqDfFGgz0=";
-+    hash = "sha256-BX+5+lZGgFFhGVGW8hAvSjrpT2jc8yOwhlSSTfqjgB4=";
-   };
+-if $targetPassed && [[ "$targetValue" != "@defaultTarget@" ]] && (( "${NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING:-0}" < 1 )); then
+-    echo "Warning: supplying the --target $targetValue != @defaultTarget@ argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead." >&2
++if $targetPassed && [[ "$targetValue" != "@defaultTarget@" ]]; then
++    if (( "${NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING:-0}" < 1 )); then
++        echo "Warning: supplying the --target $targetValue != @defaultTarget@ argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead." >&2
++    fi
+ elif [[ $0 != *cpp ]]; then
+     extraBefore+=(-target @defaultTarget@ @machineFlags@)
  
-   # Fix build with SWIG 4.5
