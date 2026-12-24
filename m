@@ -1,43 +1,45 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] clairvoyant: 3.1.12 -> 3.1.14
-Date: Thu, 24 Dec 2026 09:41:22 +0000
-Message-ID: <606832.patch.9518bbc58e0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] constrict: 26.4 -> 26.10
+Date: Thu, 24 Dec 2026 09:41:23 +0000
+Message-ID: <606832.patch.bea8c9e7387d@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/9518bbc58e0b772fb6389d13abf9903882ee5a5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/bea8c9e7387de45c8bca76dfe110cc67fc9aeb9b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094122.vPwl3Gi0KK2XMgMSSTSPZJ-W106MHy9x0DV-jgVUae8@z>
+Message-ID: <20261224094123.sSZU0F9xFkNkb2PMisuoY-_OsgyIxOD_KkMHRkfmxGI@z>
 
-changelog: https://github.com/cassidyjames/clairvoyant/releases/tag/3.1.14
+changelog: https://gitlab.gnome.org/World/Constrict/-/releases/26.10
 
-diff: https://github.com/cassidyjames/clairvoyant/compare/3.1.12...3.1.14
-(cherry picked from commit 14b6c7cc9d6d826b273bc5af5c907b1c7467cafb)
+diff: https://gitlab.gnome.org/World/Constrict/-/compare/26.4...26.10
+(cherry picked from commit 0a40ca320c7dcdc3ec882a1e15d4abe6f5b589ad)
 ---
- pkgs/by-name/cl/clairvoyant/package.nix | 4 ++--
+ pkgs/by-name/co/constrict/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cl/clairvoyant/package.nix b/pkgs/by-name/cl/clairvoyant/package.nix
-index 4a1f59df74fb..ac5fb11a2c6c 100644
---- a/pkgs/by-name/cl/clairvoyant/package.nix
-+++ b/pkgs/by-name/cl/clairvoyant/package.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/by-name/co/constrict/package.nix b/pkgs/by-name/co/constrict/package.nix
+index 1fcd49ff7f20..996685d3bee3 100644
+--- a/pkgs/by-name/co/constrict/package.nix
++++ b/pkgs/by-name/co/constrict/package.nix
+@@ -21,7 +21,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clairvoyant";
--  version = "3.1.12";
-+  version = "3.1.14";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "constrict";
+-  version = "26.4";
++  version = "26.10";
+   pyproject = false; # Built with meson
  
-   src = fetchFromGitHub {
-     owner = "cassidyjames";
-     repo = "clairvoyant";
-     rev = finalAttrs.version;
--    hash = "sha256-3TdtSa8RQkeUvw+oesHruyy7S/WnsX7FXWnDLowbEkg=";
-+    hash = "sha256-yO1eYtORuYLdP/Z/wGx1Crt+TmtaIuC6Yy6xYY9tuzk=";
+   src = fetchFromGitLab {
+@@ -29,7 +29,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "World";
+     repo = "Constrict";
+     tag = finalAttrs.version;
+-    hash = "sha256-UYdWPjwemqhGGk+GfTzPc2IpVdCCNerbXnwx31rmZIg=";
++    hash = "sha256-O0Hi9z1+WJ2eIU76kvUnXNDpYgT0eiLccpNA7TCIVF0=";
    };
  
    nativeBuildInputs = [
