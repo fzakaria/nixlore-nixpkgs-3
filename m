@@ -1,36 +1,55 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/etc-overlay: remove obsolete comment
-Date: Thu, 24 Dec 2026 18:13:54 +0000
-Message-ID: <606987.patch.69297759f965@nixpkgs.nixlore.dev>
-In-Reply-To: <606987@nixpkgs.nixlore.dev>
-References: <606987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xorg-server: 21.1.25 -> 26.1.0
+Date: Thu, 24 Dec 2026 18:14:17 +0000
+Message-ID: <606988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606987/commits/69297759f965417d761216208730418054650736
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606988
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd allows symlinks since commit aa776aefba ("machine-id-setup:
-follow symlink target on --commit").
----
- nixos/modules/system/etc/etc-activation.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+This version comes with major ABI bumps and drops Secure RPC.
 
-diff --git a/nixos/modules/system/etc/etc-activation.nix b/nixos/modules/system/etc/etc-activation.nix
-index 0674cb2e9c0c..0f43a05c4e56 100644
---- a/nixos/modules/system/etc/etc-activation.nix
-+++ b/nixos/modules/system/etc/etc-activation.nix
-@@ -182,10 +182,7 @@
-       # on top, and ConditionFirstBoot will be false (the file will never
-       # change, so this makes sense). See machine-id(5) "First Boot
-       # Semantics". It also serves as a target to bind mount an actually
--      # persistent machine-id onto. A symlink doesn't work here since
--      # systemd-machine-id-commit checks /etc/machine-id itself for being a
--      # mountpoint without following symlinks, so it would never commit
--      # through a symlink.
-+      # persistent machine-id onto.
-       environment.etc.machine-id = lib.mkDefault {
-         text = "";
-         mode = "0444";
+The new video ABI is *not* compatible with NVIDIA 580.x drivers (620.x is ok). NVIDIA does not support anything below, so 535.x and lower will lose Xorg support.
+
+XQuartz 26.1 unexpectedly relies on xorgproto patches that merged *after* 26.1 was released, so we backport these patches separately.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606988
+base-commit: f2560a618324837d8cf64b445ecf1fdb58f5866b
