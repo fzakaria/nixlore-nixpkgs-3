@@ -1,24 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.skytemple-files: fix build
-Date: Sun, 27 Dec 2026 00:17:17 +0000
-Message-ID: <607796.rc5063629708@nixpkgs.nixlore.dev>
-In-Reply-To: <607796.rc5063424193@nixpkgs.nixlore.dev>
-References: <607796@nixpkgs.nixlore.dev> <607796.rc5063424193@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next-26.11 iteration 2 - 2026-12-24
+Date: Thu, 24 Dec 2026 09:40:53 +0000
+Message-ID: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607796#discussion_r5063629708
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224094053.h8GmzN3ZTkKPZx4a7So5-ihbQQ0wcr99OWPie33zm-A@z>
 
-> diff --git a/pkgs/development/python-modules/skytemple-files/default.nix b/pkgs/development/python-modules/skytemple-files/default.nix
-> @@ -46,6 +47,19 @@ buildPythonPackage (finalAttrs: {
->      hash = "sha256-s7r6wS7H19+is3CFr+dLaTiq0N/gaO/8IFknmr+OAJk=";
->    };
->  
-> +  patches = [
-> +    # Fix compatibility with Pillow 13, pending upstream inclusion:
-> +    # https://github.com/SkyTemple/skytemple-files/pull/593
+##### Helpful links
 
-Indeed. Done
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next-26.11/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-26.11-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-26.11
+  https://hydra.nixos.org/jobset/nixos/staging-next-26.11-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-26.11: https://github.com/NixOS/nixpkgs/pull/592855
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606832
+base-commit: 1517dc306e4c567322533db3d85dd5ee7e330da0
