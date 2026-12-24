@@ -1,15 +1,70 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_023/100]_[Backport_staging-26.11]_python3Packages.sqlpar?= =?utf-8?q?se:_0.6.0_->_0.6.1_(#5=E2=80=A6?=
-Date: Thu, 24 Dec 2026 09:41:16 +0000
-Message-ID: <606832.patch.257285457043@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.osxphotos: 0.76.1 -> 0.78.3
+Date: Thu, 24 Dec 2026 09:41:17 +0000
+Message-ID: <606832.patch.18ad42e763d4@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/257285457043e28d02ad8cabcad70517cb35658e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/18ad42e763d4c07811702eda7584bb5732d872d8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 257285457043e28d02ad8cabcad70517cb35658e is a merge and has no patch of its own.]
+(cherry picked from commit de5c205dc2a11b81d32c27bc43b0b7f794ec6e2b)
+---
+ .../development/python-modules/osxphotos/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/osxphotos/default.nix b/pkgs/development/python-modules/osxphotos/default.nix
+index 6f700a44e9f4..ec87c02b4d62 100644
+--- a/pkgs/development/python-modules/osxphotos/default.nix
++++ b/pkgs/development/python-modules/osxphotos/default.nix
+@@ -35,6 +35,7 @@
+   wurlitzer,
+   xdg-base-dirs,
+   # tests
++  python,
+   pytestCheckHook,
+   pytest-mock,
+   writableTmpDirAsHomeHook,
+@@ -42,14 +43,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "osxphotos";
+-  version = "0.76.1";
++  version = "0.78.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "RhetTbull";
+     repo = "osxphotos";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZpY9T4Y0ZQmBgbFM0S/AuVw9YOpuM6V6CUW5GUHTjXI=";
++    hash = "sha256-nqNM5Y1+PTFybs2aouLW8UnI9BWbbZU0kD2Whfel7ng=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -99,6 +100,8 @@ buildPythonPackage (finalAttrs: {
+ 
+   pythonImportsCheck = [ "osxphotos" ];
+ 
++  env.TZDIR = "${tzdata}/${python.sitePackages}/tzdata/zoneinfo";
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-mock
+@@ -106,11 +109,8 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   disabledTests = [
+-    "test_datetime_naive_to_local"
+-    "test_from_to_date_tz"
++    # require network access
+     "test_function_url"
+-    "test_get_local_tz"
+-    "test_query_from_to_date_alt_location"
+     "test_query_function_url"
+   ];
+ 
