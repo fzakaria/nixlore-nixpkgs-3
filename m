@@ -1,49 +1,40 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] lorem: 1.6 -> 1.7
-Date: Thu, 24 Dec 2026 09:41:29 +0000
-Message-ID: <606832.patch.d641ec117a47@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] keycloak: 26.8.3 -> 26.8.4
+Date: Thu, 24 Dec 2026 09:41:30 +0000
+Message-ID: <606832.patch.862a32d34b15@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/d641ec117a477bc0d37175304c0b85d434a799d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/862a32d34b15b8edcdf2e7a056be6ba90f4edb02
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094129.Z6aWHQJNRrlCtzci18olvIg3ulIP21YRISWxEnXHYrw@z>
+Message-ID: <20261224094130.EJM0j8n__FdIHisa-aiD_u3x4in07cTLywelbTfJO84@z>
 
-diff: https://gitlab.gnome.org/World/design/lorem/-/compare/1.6...1.7
-(cherry picked from commit 1585c707e774a1e56f7f037dabdcabb1d14c026f)
+https://github.com/keycloak/keycloak/releases/tag/26.8.4
+
+(cherry picked from commit 38c9c6257e576bb334d15bb7e708ad0921ef55c7)
 ---
- pkgs/by-name/lo/lorem/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ke/keycloak/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/lo/lorem/package.nix b/pkgs/by-name/lo/lorem/package.nix
-index 1cafda2338df..5eb8c9541250 100644
---- a/pkgs/by-name/lo/lorem/package.nix
-+++ b/pkgs/by-name/lo/lorem/package.nix
-@@ -18,7 +18,7 @@
- 
+diff --git a/pkgs/by-name/ke/keycloak/package.nix b/pkgs/by-name/ke/keycloak/package.nix
+index 30b23ce899d9..a0c835e8c71c 100644
+--- a/pkgs/by-name/ke/keycloak/package.nix
++++ b/pkgs/by-name/ke/keycloak/package.nix
+@@ -25,11 +25,11 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "lorem";
--  version = "1.6";
-+  version = "1.7";
+   pname = "keycloak";
+-  version = "26.8.3";
++  version = "26.8.4";
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-@@ -26,12 +26,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "design";
-     repo = "lorem";
-     rev = finalAttrs.version;
--    hash = "sha256-DY2UVB6N3vQehDm1s3KIjodUfyWu3QBo6NxWlPswDN4=";
-+    hash = "sha256-NHoK8XLnK6kZviDIJDe1lX+Pz5tu+u/hrGMx6uDmies=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-DE0jzI9Tmusm6VT19PsmJoTYHQ4fjrg3ik6tAWhMVSA=";
-+    hash = "sha256-WuH9Bh/F0puqFMQj1Dmkq4IEZ/XFIFOGWnHt0d0syCo=";
+   src = fetchzip {
+     url = "https://github.com/keycloak/keycloak/releases/download/${finalAttrs.version}/keycloak-${finalAttrs.version}.zip";
+-    hash = "sha256-v/3bse/bIo58lh3h78HAy04I9vMhn0fTlKY2LYyp0Fg=";
++    hash = "sha256-kcKacgtFVfr5QlBwLHmRg/bSU1+DHpWYxJXRRheB6Qg=";
    };
  
    nativeBuildInputs = [
