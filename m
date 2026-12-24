@@ -1,41 +1,50 @@
-From: "Jason Bowman" <jason@json64.dev>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/autorandr: fix merging of matrixOf types
-Date: Wed, 18 Nov 2026 01:40:39 +0000
-Message-ID: <589721.patch.9cdef2440aff@nixpkgs.nixlore.dev>
-In-Reply-To: <589721@nixpkgs.nixlore.dev>
-References: <589721@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/41] staging-nixos merge for ??
+Date: Thu, 24 Dec 2026 09:06:00 +0000
+Message-ID: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721/commits/9cdef2440afffc4ebb869c6a841551be5a45665d
-X-GitHub-Login: sini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224090600.0MxUsawxSBKy_l6t61SVX2JuElcu0NL1Xs08gUhDqyw@z>
 
-Assisted-by: Claude Code (claude-opus-5-5, claude-opus-5-6)
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/modules/services/misc/autorandr.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
-
-diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
-index fb23e2442b12..945af3304fe4 100644
---- a/nixos/modules/services/misc/autorandr.nix
-+++ b/nixos/modules/services/misc/autorandr.nix
-@@ -32,14 +32,9 @@ let
-         );
-       getSubModules = elemType.getSubModules;
-       substSubModules = mod: matrixOf n m (elemType.substSubModules mod);
--      functor = (
--        lib.types.elemTypeFunctor "attrsWith" {
--          inherit
--            elemType
--            name
--            ;
--        }
--      );
-+      functor = lib.types.elemTypeFunctor name (payload: matrixOf payload.n payload.m payload.elemType) {
-+        inherit n m elemType;
-+      };
-     };
- 
-   profileModule = lib.types.submodule {
+GitHub: https://github.com/NixOS/nixpkgs/pull/606823
+base-commit: ce507ccecfbf56db0e16bed704d2827409cce3a3
