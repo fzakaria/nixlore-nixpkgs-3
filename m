@@ -1,28 +1,18 @@
-From: "telometto" <telometto@users.noreply.github.com>
+From: "larnon" <larnon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rustdesk-flutter: enable DRM capture on Linux, libdrmtap: init at 0.6.1
-Date: Wed, 02 Dec 2026 21:45:35 +0000
-Message-ID: <561724.rc4776517348@nixpkgs.nixlore.dev>
-In-Reply-To: <561724.rc4768625228@nixpkgs.nixlore.dev>
-References: <561724@nixpkgs.nixlore.dev> <561724.rc4768625228@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2026 16:04:27 +0000
+Message-ID: <561724.c8038841492@nixpkgs.nixlore.dev>
+In-Reply-To: <561724@nixpkgs.nixlore.dev>
+References: <561724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561724#discussion_r4776517348
-X-GitHub-Login: telometto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561724#issuecomment-8038841492
+X-GitHub-Login: larnon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261202214535.YcKCORmj0lx2m36kUlRRcH_QqGDGfjvPU0-WP9aJ9Ig@z>
+Message-ID: <20261224160427.SGq40R-X9GPQCdnnN52RDpMFV_-Xc1QPV_TbgwRt0MI@z>
 
-> diff --git a/pkgs/by-name/li/libdrmtap/package.nix b/pkgs/by-name/li/libdrmtap/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  pname = "libdrmtap";
-> +  version = "0.5.8";
-> +
-> +  src = fetchFromGitHub {
-> +    name = "${finalAttrs.pname}-${finalAttrs.version}-source";
-> +    owner = "rustdesk-org";
-> +    repo = "libdrmtap";
-> +    # Keep in sync with LIBDRMTAP_SHA_PINNED in RustDesk's build.py.
+Thanks for working on this. Any update on it? I'd really like to see it land, because it's the only thing keeping my two machines on 26.05.
 
-Thank you for taking the time to review this. I have implemented the changes: rustdesk now exposes `libdrmtap` through `passthru` and `libdrmtap` inherits its version, revision, and hash.
+Also once it's merged, would a backport to release-26.11 be possible?
