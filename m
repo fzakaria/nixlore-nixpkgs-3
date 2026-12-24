@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llmfit: 1.1.26 -> 1.1.27
-Date: Thu, 24 Dec 2026 13:42:45 +0000
-Message-ID: <606714.c8034841921@nixpkgs.nixlore.dev>
-In-Reply-To: <606714@nixpkgs.nixlore.dev>
-References: <606714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-artifact: 0.24.0 -> 0.25.0
+Date: Thu, 24 Dec 2026 13:42:46 +0000
+Message-ID: <606841.c8034842380@nixpkgs.nixlore.dev>
+In-Reply-To: <606841@nixpkgs.nixlore.dev>
+References: <606841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606714#issuecomment-8034841921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606841#issuecomment-8034842380
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,8 +20,8 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is at least one of:
   - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
   - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+  - :white_check_mark: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
