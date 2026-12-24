@@ -1,29 +1,49 @@
-From: "yankedi" <yankedi@users.noreply.github.com>
+From: "payaops" <payaops@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arachne: init at 0.4.0
-Date: Thu, 24 Dec 2026 02:26:48 +0000
-Message-ID: <606404.c8017567365@nixpkgs.nixlore.dev>
-In-Reply-To: <606404@nixpkgs.nixlore.dev>
-References: <606404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] opennow: init at 1.0.8
+Date: Thu, 24 Dec 2026 02:27:00 +0000
+Message-ID: <606750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606404#issuecomment-8017567365
-X-GitHub-Login: yankedi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606750
+X-GitHub-Login: payaops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated branch (`4308209b0b9f`, amended over `f1810e8ff7d9`) with the following improvements and review-feedback documentation:
+OpenNOW is a community-built GeForce NOW client.
 
-- Extracted staging logic into `pkgs/by-name/ar/arachne/stage.mjs`: reuses upstream `bundleWorkbench`/`stagePackages` and `stage-release-demo` at a fixed epoch, writes deterministic `build-info.json` (`$out`-derived UUIDv5 `buildId`, `updateKey = null`), and rasterizes `menu-icons.json` with `librsvg` (`rsvg-convert`) instead of writing an empty `{}` or requiring `sharp`.
-- Fixed duplicate Linux native menu bar in Electron while keeping application menu accelerators and avoiding `Alt` pop-up conflicts (`autoHideMenuBar = false`).
-- Documented key packaging decisions inline per `pkgs/README.md`: why `stdenv.mkDerivation` + `cargoSetupHook` + `npmConfigHook` is used instead of `buildRustPackage`/`buildNpmPackage`, pinned Node 24 / Electron 45 / `wasm-bindgen-cli_0_2_130`, `freetype-sys` system linking, dual Cargo workspaces (`ocr-wasm`), dev-profile test rationale (Cargo #6313), skipped `checkPhase` suites, prebuilt WASM inventory, Wayland/IME flags, and `playwright-driver` wrapper requirements.
-- Local verification on `4308209b0b9f`:
-  - `git diff --check master..HEAD`: clean
-  - `nix-instantiate --parse` (`package.nix`, `maintainer-list.nix`): passed with zero warnings
-  - `treefmt --ci` (`ci/treefmt.nix`: `keep-sorted`, `editorconfig-checker`, `nixf-diagnose`, `nixfmt`): passed (`0 changed`)
-  - `eval` (`allowAliases = false`): `x86_64-linux` OK, `aarch64-linux` OK, `aarch64-darwin` cleanly marked unavailable
-  - `nix-build -A arachne` (`x86_64-linux`, `allowAliases = false`): passed (`/nix/store/4aansr6k95fcdqlrq3lx5qv4c181c4g2-arachne-0.4.0`)
-  - `./ci/nixpkgs-vet.sh master` (merged against `32d3ff2b806d`): `Validated successfully`
-  - `aarch64-linux` build previously verified in QEMU VM (checked in PR checklist)
+OpenNow uses its own bundle for FFmpeg but the package uses the nixpkgs one plus a fix from OpenNOW, so HEVC video doesn't get corrupted when decoded through Vulkan
 
-（已将最新重构与注释说明提交并强制推送更新 PR，并完成了上述本地 CI 检查；`aarch64-linux` 此前已通过 QEMU 虚拟机验证编译。）
+OpenNow self-update is disabled Nix installs the updates
+
+aarch64 is allowed but it hasn't been tested
+
+signed in played a game sound controller and stream worked
+
+Homepage: https://github.com/OpenCloudGaming/OpenNOW
+
+Assisted-by: Claude Code (claude-opus-5-6), for the package and testing
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606750
+base-commit: 32d3ff2b806dc1a3badd3e8439171ae51cad5ace
