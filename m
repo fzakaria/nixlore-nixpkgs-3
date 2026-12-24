@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sidplayfp: 3.2.3 -> 3.4.0
-Date: Mon, 14 Dec 2026 03:28:28 +0000
-Message-ID: <602170.patch.43a7f125787b@nixpkgs.nixlore.dev>
-In-Reply-To: <602170@nixpkgs.nixlore.dev>
-References: <602170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.awkward: 2.15.1 -> 2.16.0
+Date: Thu, 24 Dec 2026 16:18:13 +0000
+Message-ID: <606968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602170/commits/43a7f125787b4dc1b4c5e0b80bd74a40ea45ea46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606968
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224161813.-GOOVFPyWbbx-73uE1kVsx4OvX2Yf9Yzf_DXH39A2sE@z>
+
+
+Diff: https://github.com/scikit-hep/awkward/compare/v2.15.1...v2.16.0
+Changelog: https://github.com/scikit-hep/awkward/releases/tag/v2.16.0
+
+cc @veprbl
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/si/sidplayfp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/si/sidplayfp/package.nix b/pkgs/by-name/si/sidplayfp/package.nix
-index ffeb4ea8eb84..d586281d5eef 100644
---- a/pkgs/by-name/si/sidplayfp/package.nix
-+++ b/pkgs/by-name/si/sidplayfp/package.nix
-@@ -38,13 +38,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sidplayfp";
--  version = "3.2.3";
-+  version = "3.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "libsidplayfp";
-     repo = "sidplayfp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DYTg5Ycg/bVrpHDUwVIO4WKALXcuEcBSC6uBKI0r7H0=";
-+    hash = "sha256-w63mFrAWhw2OR/19tkYcslPcVyw2yYSolGhLmq1IGIc=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/606968
+base-commit: f9a4bc42de9c0203b7ef1feb2a11c2bd5a778d2f
