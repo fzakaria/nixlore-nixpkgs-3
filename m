@@ -1,157 +1,84 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sshx{,-server}: migrate to by-name
-Date: Tue, 26 May 2026 19:34:40 +0000
-Message-ID: <524558.patch.9ff3d7d3653d@nixpkgs.nixlore.dev>
-In-Reply-To: <524558@nixpkgs.nixlore.dev>
-References: <524558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] webdav: 5.18.0 -> 6.0.0, add nixos test
+Date: Thu, 24 Dec 2026 18:10:09 +0000
+Message-ID: <600119.c8042127700@nixpkgs.nixlore.dev>
+In-Reply-To: <600119@nixpkgs.nixlore.dev>
+References: <600119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524558/commits/9ff3d7d3653de422d25bcaca0287f1ee3a7a1eeb
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600119#issuecomment-8042127700
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ss/sshx-server/package.nix | 67 +++++++++++++++++++++++++
- pkgs/by-name/ss/sshx/package.nix        | 40 +++++++++++++++
- pkgs/top-level/all-packages.nix         |  5 --
- 3 files changed, 107 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/by-name/ss/sshx-server/package.nix
- create mode 100644 pkgs/by-name/ss/sshx/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ss/sshx-server/package.nix b/pkgs/by-name/ss/sshx-server/package.nix
-new file mode 100644
-index 000000000000..84c169810ac4
---- /dev/null
-+++ b/pkgs/by-name/ss/sshx-server/package.nix
-@@ -0,0 +1,67 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  protobuf,
-+  buildNpmPackage,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "sshx-server";
-+  version = "0.4.1";
-+
-+  cargoHash = "sha256-QftBUGDQvCSHoOBLnEzNOe1dMTpVTvMDXNp5qZr0C2M=";
-+
-+  src = fetchFromGitHub {
-+    owner = "ekzhang";
-+    repo = "sshx";
-+    tag = "v${version}";
-+    hash = "sha256-+IHV+dJb/j1/tmdqDXo6bqhvj3nBQ7i4AsUeHFA3+NU=";
-+  };
-+
-+  nativeBuildInputs = [ protobuf ];
-+
-+  cargoBuildFlags = [
-+    "--package"
-+    "sshx-server"
-+  ];
-+
-+  cargoTestFlags = cargoBuildFlags;
-+
-+  postPatch = ''
-+    substituteInPlace crates/sshx-server/src/web.rs \
-+      --replace-fail 'ServeDir::new("build")' 'ServeDir::new("${passthru.web.outPath}")' \
-+      --replace-fail 'ServeFile::new("build/spa.html")' 'ServeFile::new("${passthru.web.outPath}/spa.html")'
-+  '';
-+
-+  passthru.web = buildNpmPackage {
-+    pname = "sshx-web";
-+
-+    inherit
-+      version
-+      src
-+      ;
-+
-+    postPatch = ''
-+      substituteInPlace vite.config.ts \
-+        --replace-fail 'execSync("git rev-parse --short HEAD").toString().trim()' '"${src.rev}"'
-+    '';
-+
-+    npmDepsHash = "sha256-QdgNtQMjK229QzB5LbCry1hKVPon8IWUnj+v5L7ydfI=";
-+
-+    installPhase = ''
-+      cp -r build $out
-+    '';
-+  };
-+
-+  meta = {
-+    description = "Fast, collaborative live terminal sharing over the web";
-+    homepage = "https://github.com/ekzhang/sshx";
-+    changelog = "https://github.com/ekzhang/sshx/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      pinpox
-+    ];
-+    mainProgram = "sshx-server";
-+  };
-+}
-diff --git a/pkgs/by-name/ss/sshx/package.nix b/pkgs/by-name/ss/sshx/package.nix
-new file mode 100644
-index 000000000000..4d60c1a2065e
---- /dev/null
-+++ b/pkgs/by-name/ss/sshx/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  protobuf,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "sshx";
-+  version = "0.4.1";
-+
-+  cargoHash = "sha256-QftBUGDQvCSHoOBLnEzNOe1dMTpVTvMDXNp5qZr0C2M=";
-+
-+  src = fetchFromGitHub {
-+    owner = "ekzhang";
-+    repo = "sshx";
-+    tag = "v${version}";
-+    hash = "sha256-+IHV+dJb/j1/tmdqDXo6bqhvj3nBQ7i4AsUeHFA3+NU=";
-+  };
-+
-+  nativeBuildInputs = [ protobuf ];
-+
-+  cargoBuildFlags = [
-+    "--package"
-+    "sshx"
-+  ];
-+
-+  cargoTestFlags = cargoBuildFlags;
-+
-+  meta = {
-+    description = "Fast, collaborative live terminal sharing over the web";
-+    homepage = "https://github.com/ekzhang/sshx";
-+    changelog = "https://github.com/ekzhang/sshx/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      pinpox
-+    ];
-+    mainProgram = "sshx";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f7aed8e3c32c..bce5e26e15aa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2501,11 +2501,6 @@ with pkgs;
- 
-   splot = haskell.lib.compose.justStaticExecutables haskellPackages.splot;
- 
--  inherit (callPackages ../tools/misc/sshx { })
--    sshx
--    sshx-server
--    ;
--
-   strip-nondeterminism = perlPackages.strip-nondeterminism;
- 
-   staticjinja = with python3.pkgs; toPythonApplication staticjinja;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600119 --tests`
+Commit: `e7b8433804e06f548d48f9f85947dd6c70b51953`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages marked as broken and skipped:
+
+- nixos-install-tools.tests.nixos-tests.switchFromByAttrToFlake
+- nixos-install-tools.tests.nixos-tests.switchToByAttr
+
+  ⏩ 45 packages blacklisted:
+
+- nixos-install-tools
+- nixos-install-tools.tests.nixos-install-help
+- nixos-install-tools.tests.nixos-tests.bcachefsSimple
+- nixos-install-tools.tests.nixos-tests.bcachefsMulti
+- nixos-install-tools.tests.nixos-tests.bcachefsEncrypted
+- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedRcKernel
+- nixos-install-tools.tests.nixos-tests.btrfsSimple
+- nixos-install-tools.tests.nixos-tests.bcache
+- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedLatestKernel
+- nixos-install-tools.tests.nixos-tests.btrfsSubvolDefault
+- nixos-install-tools.tests.nixos-tests.btrfsSubvolEscape
+- nixos-install-tools.tests.nixos-tests.btrfsSubvols
+- nixos-install-tools.tests.nixos-tests.clevisBcachefs
+- nixos-install-tools.tests.nixos-tests.clevisLuks
+- nixos-install-tools.tests.nixos-tests.clevisBcachefsFallback
+- nixos-install-tools.tests.nixos-tests.clevisLuksAskpass
+- nixos-install-tools.tests.nixos-tests.clevisZfs
+- nixos-install-tools.tests.nixos-tests.clevisLuksAskpassFallback
+- nixos-install-tools.tests.nixos-tests.clevisLuksFallback
+- nixos-install-tools.tests.nixos-tests.clevisZfsFallback
+- nixos-install-tools.tests.nixos-tests.clevisZfsParentDataset
+- nixos-install-tools.tests.nixos-tests.fullDiskEncryption
+- nixos-install-tools.tests.nixos-tests.clevisZfsParentDatasetFallback
+- nixos-install-tools.tests.nixos-tests.encryptedFSWithKeyfile
+- nixos-install-tools.tests.nixos-tests.gptAutoRoot
+- nixos-install-tools.tests.nixos-tests.luksroot-format2
+- nixos-install-tools.tests.nixos-tests.grubCryptodiskLegacyBios
+- nixos-install-tools.tests.nixos-tests.luksroot
+- nixos-install-tools.tests.nixos-tests.luksroot-format1
+- nixos-install-tools.tests.nixos-tests.lvm
+- nixos-install-tools.tests.nixos-tests.separateBootFat
+- nixos-install-tools.tests.nixos-tests.separateBoot
+- nixos-install-tools.tests.nixos-tests.separateBootZfs
+- nixos-install-tools.tests.nixos-tests.simpleLabels
+- nixos-install-tools.tests.nixos-tests.simple
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrub
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrubSpecialisation
+- nixos-install-tools.tests.nixos-tests.simpleUefiSystemdBoot
+- nixos-install-tools.tests.nixos-tests.simpleProvided
+- nixos-install-tools.tests.nixos-tests.simpleSpecialised
+- nixos-install-tools.tests.nixos-tests.stratisRoot
+- tests.nixos-functions.nixos-test
+- nixos-install-tools.tests.nixos-tests.switchToFlake
+- nixos-install-tools.tests.nixos-tests.zfsroot
+- nixos-install-tools.tests.nixos-tests.swraid
+
+  ✅ 1 test built:
+
+- webdav.tests.nixos
+
+  ✅ 1 package built:
+
+- webdav
