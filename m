@@ -1,30 +1,16 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] nixos/release-combined: add nixosTests.wrappers
-Date: Thu, 24 Dec 2026 09:07:33 +0000
-Message-ID: <606823.patch.e19e04c492c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] Merge master into staging-nixos
+Date: Thu, 24 Dec 2026 09:07:34 +0000
+Message-ID: <606823.patch.9ea209d0d337@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/e19e04c492c1680243abaf794f114bf627b3a9a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/9ea209d0d3375614b7b440dda0d5ec7049ffa859
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224090734.xhEThg-r_84ffY26As02DJj64Fj5MnX754IWNEUoEJc@z>
 
----
- nixos/release-combined.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
-index 308a674c1072..f38a45ede65b 100644
---- a/nixos/release-combined.nix
-+++ b/nixos/release-combined.nix
-@@ -190,6 +190,7 @@ rec {
-         (onFullSupported "nixos.tests.switchTest-units")
-         (onFullSupported "nixos.tests.switchTest-user")
-         (onFullSupported "nixos.tests.udisks2")
-+        (onFullSupported "nixos.tests.wrappers")
-         (onFullSupported "nixos.tests.xfce")
-         (onFullSupported "nixpkgs.emacs")
-         (onFullSupported "nixpkgs.jdk")
+[nixlore: commit 9ea209d0d3375614b7b440dda0d5ec7049ffa859 is a merge and has no patch of its own.]
