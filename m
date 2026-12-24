@@ -1,51 +1,67 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] impacto: init at 1.0.0
-Date: Thu, 24 Dec 2026 09:17:01 +0000
-Message-ID: <606826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] concurrentqueue: init at 1.0.5
+Date: Thu, 24 Dec 2026 09:17:02 +0000
+Message-ID: <606826.patch.8ca0968e2389@nixpkgs.nixlore.dev>
+In-Reply-To: <606826@nixpkgs.nixlore.dev>
+References: <606826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606826/commits/8ca0968e2389683d343808bb0d27f8f532b1c368
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-inits [impacto](https://github.com/CommitteeOfZero/impacto), Reimplementation of the MAGES. visual novel engine
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606826
-base-commit: c6a48cedbf9e3717ab1d0d4a8341e8df7a766973
+ pkgs/by-name/co/concurrentqueue/package.nix | 41 +++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/co/concurrentqueue/package.nix
+
+diff --git a/pkgs/by-name/co/concurrentqueue/package.nix b/pkgs/by-name/co/concurrentqueue/package.nix
+new file mode 100644
+index 000000000000..8d3cee90402a
+--- /dev/null
++++ b/pkgs/by-name/co/concurrentqueue/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "concurrentqueue";
++  version = "1.0.5";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "cameron314";
++    repo = "concurrentqueue";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-8O+oSnMGA6LmwXPR54yAYKFqiv20lWBd7dXL7dA/+Gg=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  # The source already has a build/ directory with its own test makefile
++  cmakeBuildDir = "cmake-build";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Fast multi-producer, multi-consumer lock-free concurrent queue for C++11";
++    homepage = "https://github.com/cameron314/concurrentqueue";
++    changelog = "https://github.com/cameron314/concurrentqueue/releases/tag/${finalAttrs.src.tag}";
++    license = with lib.licenses; [
++      bsd2
++      boost
++    ];
++    maintainers = with lib.maintainers; [ iedame ];
++    platforms = lib.platforms.all;
++  };
++})
