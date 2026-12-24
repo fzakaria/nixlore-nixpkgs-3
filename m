@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cisco-packet-tracer_9: 9.0.1 -> 9.2.0
-Date: Thu, 24 Dec 2026 22:28:25 +0000
-Message-ID: <606515.merged.1798151305@nixpkgs.nixlore.dev>
-In-Reply-To: <606515@nixpkgs.nixlore.dev>
-References: <606515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] common-updater/update-source-version: split an error case
+Date: Thu, 24 Dec 2026 22:29:00 +0000
+Message-ID: <593910.merged.1798151340@nixpkgs.nixlore.dev>
+In-Reply-To: <593910@nixpkgs.nixlore.dev>
+References: <593910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606515
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593910
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4c992a14cc19ca661e23318d32c9b362d7e87fc.
+Merged into master as e9b1c447eb3531ef10cdc0c686b4e1b8ae999566.
