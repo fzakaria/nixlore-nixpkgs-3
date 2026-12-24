@@ -1,53 +1,31 @@
-From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
+From: "Cathal Mullan" <contact@cathal.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/93] nixos/i18n: set SYSTEMD_LOCALE_DIRECTORY to /run/current-system/sw/lib/locale
-Date: Thu, 24 Dec 2026 09:06:07 +0000
-Message-ID: <606823.patch.a374d3279e23@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/93] nixos/systemd-initrd: add initrd-usr-fs.target
+Date: Thu, 24 Dec 2026 09:06:08 +0000
+Message-ID: <606823.patch.d08eb4bb6a0e@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/a374d3279e23293297e347762269e5e58fd4cbd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/d08eb4bb6a0ea879f6100b960b5bcc58423a6a7b
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090607.wlHhy1z6JOpSrw6UnrFhWlgJtaTuGWuHwuxmOqGhVkc@z>
+Message-ID: <20261224090608.yyDEmq56qjbA93y5Ln1o_N4J0Elk2D0DQfqGN0UuNvM@z>
 
 ---
- nixos/modules/config/i18n.nix   | 2 ++
- nixos/tests/systemd-localed.nix | 3 +++
- 2 files changed, 5 insertions(+)
+ nixos/modules/system/boot/systemd/initrd.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
-index 5b9d862db823..fa1c7f647d21 100644
---- a/nixos/modules/config/i18n.nix
-+++ b/nixos/modules/config/i18n.nix
-@@ -199,6 +199,7 @@ in
- 
-     environment.sessionVariables = {
-       LOCALE_ARCHIVE = "/run/current-system/sw/lib/locale/locale-archive";
-+      SYSTEMD_LOCALE_DIRECTORY = "/run/current-system/sw/lib/locale";
-     }
-     # When imperative, leave LANG/LC_* to pam_systemd so /etc/set-environment
-     # does not override what localectl wrote to /etc/locale.conf.
-@@ -211,6 +212,7 @@ in
- 
-     systemd.globalEnvironment = lib.mkIf (cfg.glibcLocales != null && cfg.supportedLocales != [ ]) {
-       LOCALE_ARCHIVE = "${cfg.glibcLocales}/lib/locale/locale-archive";
-+      SYSTEMD_LOCALE_DIRECTORY = "${cfg.glibcLocales}/lib/locale";
-     };
- 
-     # ‘/etc/locale.conf’ is used by systemd.
-diff --git a/nixos/tests/systemd-localed.nix b/nixos/tests/systemd-localed.nix
-index 308d90122868..48ed518f36fe 100644
---- a/nixos/tests/systemd-localed.nix
-+++ b/nixos/tests/systemd-localed.nix
-@@ -19,5 +19,8 @@
- 
-     status, stdout = machine.execute("localectl")
-     t.assertIn("X11 Layout: jp", stdout)
-+
-+    status, stdout = machine.execute("localectl list-locales")
-+    t.assertIn("en_US.UTF-8", stdout)
-   '';
- }
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index b8ba4626a292..6922035d14c6 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -71,6 +71,7 @@ let
+     "initrd-root-fs.target"
+     "initrd-switch-root.service"
+     "initrd-switch-root.target"
++    "initrd-usr-fs.target"
+     "initrd.target"
+     "kexec.target"
+     "kmod-static-nodes.service"
