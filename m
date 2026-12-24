@@ -1,42 +1,43 @@
-From: "beviu" <contact@beviu.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] bcachefs-tools: use installFlags and installTarget for the module
-Date: Thu, 24 Dec 2026 09:41:08 +0000
-Message-ID: <606832.patch.670318745ec2@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] mesa: 26.3.2 -> 26.3.3
+Date: Thu, 24 Dec 2026 09:41:09 +0000
+Message-ID: <606832.patch.e31aa8b8c4bf@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/670318745ec2fe20d66fbe4888ecf5a590945e1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/e31aa8b8c4bfa8f531920173eba14c166f774200
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d52a3722bb2d628fb51e117f0f261743d243e930)
----
- pkgs/by-name/bc/bcachefs-tools/kernel-module.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Diff: https://gitlab.freedesktop.org/mesa/mesa/-/compare/mesa-26.3.2...26.3.3
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
-index a0fb0ea99ecf..a639f1b8dc9c 100644
---- a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
-@@ -30,12 +30,13 @@ stdenv.mkDerivation {
-     "KRUSTFLAGS+=--remap-path-prefix=${rustPlatform.rustLibSrc}/=/rust-lib-src/"
-   ];
+Changelog: https://docs.mesa3d.org/relnotes/26.3.3.html
+(cherry picked from commit 6be219643d0691adae8435e31f42c9576f8aed52)
+---
+ pkgs/development/libraries/mesa/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mesa/common.nix b/pkgs/development/libraries/mesa/common.nix
+index 44001eb13531..4ceab727e527 100644
+--- a/pkgs/development/libraries/mesa/common.nix
++++ b/pkgs/development/libraries/mesa/common.nix
+@@ -5,14 +5,14 @@
+ # nix build .#legacyPackages.aarch64-darwin.mesa
+ rec {
+   pname = "mesa";
+-  version = "26.3.2";
++  version = "26.3.3";
  
-+  installTargets = [ "modules_install" ];
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "mesa";
+     repo = "mesa";
+     rev = "mesa-${version}";
+-    hash = "sha256-wPsP2RYGE27TbdrGFUAe6C8FUXP3L3uw7Qp4BEOzpCI=";
++    hash = "sha256-RM7Va2Y6+VseO6kyV25clarqGbwvU4iqVPb7TQzLHzE=";
+   };
  
--  installPhase = ''
--    runHook preInstall
--    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$(pwd) modules_install "''${makeFlags[@]}" "''${installFlags[@]}"
--    runHook postInstall
--  '';
-+  installFlags = [
-+    "-C"
-+    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "M=$(PWD)"
-+  ];
- 
-   passthru = {
-     inherit (bcachefs-tools.passthru) tests;
+   meta = {
