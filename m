@@ -1,41 +1,16 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] canaille: 0.4.5 -> 0.4.6
-Date: Thu, 24 Dec 2026 12:19:35 +0000
-Message-ID: <606887.patch.7e67b08243b7@nixpkgs.nixlore.dev>
-In-Reply-To: <606887@nixpkgs.nixlore.dev>
-References: <606887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canaille: 0.4.5 -> 0.4.6
+Date: Thu, 24 Dec 2026 12:19:37 +0000
+Message-ID: <606040.c8032667217@nixpkgs.nixlore.dev>
+In-Reply-To: <606040@nixpkgs.nixlore.dev>
+References: <606040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606887/commits/7e67b08243b79e8a90f094668bde2a6d8d2265fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606040#issuecomment-8032667217
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/yaal/canaille/-/compare/0.4.5...0.4.6
-
-Changelog: https://gitlab.com/yaal/canaille/-/blob/0.4.6/CHANGES.rst
-(cherry picked from commit d3e6e4439d5c0e799f19bc95ba088fc41878eaa8)
----
- pkgs/by-name/ca/canaille/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ca/canaille/package.nix b/pkgs/by-name/ca/canaille/package.nix
-index 52cba5ce6013..486ffa840a80 100644
---- a/pkgs/by-name/ca/canaille/package.nix
-+++ b/pkgs/by-name/ca/canaille/package.nix
-@@ -16,12 +16,12 @@ let
-       wtforms = prev.wtforms_3_3;
-     };
-   };
--  version = "0.4.5";
-+  version = "0.4.6";
-   src = fetchFromGitLab {
-     owner = "yaal";
-     repo = "canaille";
-     tag = version;
--    hash = "sha256-ovCd0hb7BFWfPsrU2MZAvfHxtDhNV7q6Tk4PvYhctok=";
-+    hash = "sha256-bd7mjXCf2ZBRZFQD/Pts4VMX6zaiWLtilg3QHa6OPao=";
-   };
-   # Canaille uses it's own build hook to fetch NPM dependencies,
-   # so we just use that instead of fetchNpmDeps
+Successfully created backport PR for `release-26.11`:
+- #606887
