@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genext2fs: 1.5.0 -> 1.7.3
-Date: Thu, 24 Dec 2026 10:19:03 +0000
-Message-ID: <606825.merged.1798107543@nixpkgs.nixlore.dev>
-In-Reply-To: <606825@nixpkgs.nixlore.dev>
-References: <606825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pnpm_11: 11.27.0 -> 11.29.1
+Date: Thu, 24 Dec 2026 10:20:19 +0000
+Message-ID: <604673.r6494703446@nixpkgs.nixlore.dev>
+In-Reply-To: <604673@nixpkgs.nixlore.dev>
+References: <604673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606825
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604673#pullrequestreview-6494703446
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e068a07108ba85c70f0fcb7017acb33d65d2a412.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
