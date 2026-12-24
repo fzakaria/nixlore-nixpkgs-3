@@ -1,28 +1,19 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdatovka: enable strictDeps, structuredAttrs, use hash
-Date: Thu, 24 Dec 2026 14:05:27 +0000
-Message-ID: <606927.c8035514379@nixpkgs.nixlore.dev>
-In-Reply-To: <606927@nixpkgs.nixlore.dev>
-References: <606927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blood: init at 0.0.19
+Date: Thu, 24 Dec 2026 14:07:17 +0000
+Message-ID: <606197.c8035570614@nixpkgs.nixlore.dev>
+In-Reply-To: <606197@nixpkgs.nixlore.dev>
+References: <606197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606927#issuecomment-8035514379
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606197#issuecomment-8035570614
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Glad we are establishing the qualifications, or at least your version of them. so far we have:
+- 2 day old repo, irregardless of actual project history = immediate disqualification 
+- pre-alpha = some amount of influence over disqualification 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 606927`
-Commit: `745ca6d8f0a78b2abfadf76fb57bb22ad9cccd7b`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- libdatovka
-- datovka
+Unfortunately these don't establish what counts for qualification.
