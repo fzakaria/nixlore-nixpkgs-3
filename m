@@ -1,70 +1,35 @@
-From: "brenoslivio" <brenoslivio@users.noreply.github.com>
+From: "Breno Livio" <brenoslivio@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] webin-cli: init at 11.0.0
-Date: Thu, 24 Dec 2026 06:15:43 +0000
-Message-ID: <606796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add brenoslivio
+Date: Thu, 24 Dec 2026 06:15:44 +0000
+Message-ID: <606796.patch.92a74ba78170@nixpkgs.nixlore.dev>
+In-Reply-To: <606796@nixpkgs.nixlore.dev>
+References: <606796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606796/commits/92a74ba781700105d1dd3f74d1feb4bf7090a88a
 X-GitHub-Login: brenoslivio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [Webin-CLI](https://github.com/enasequence/webin-cli), the official command-line tool developed by EMBL-EBI for validating and submitting biological sequence data and associated metadata to the European Nucleotide Archive (ENA).
-
-The package uses the official JAR distributed through GitHub releases. The [upstream Gradle build](https://github.com/enasequence/webin-cli/blob/11.0.0/build.gradle#L13-L43) is configured to authenticate against EMBL-EBI's GitLab Maven registry using a private token (`gitlab_private_token`) and declares several dependencies using dynamic versions, complicating reproducible source builds.
-
-Similar JAR packaging approaches have been adopted in #435928 and #501143.
-
-The packaged executable was tested using 100 previously archived metagenome-assembled genomes (MAGs) from two public studies. All 100 assemblies were successfully validated, uploaded and accepted by the ENA test submission service.
-
-Basic functionality can be tested without ENA credentials:
-
-```bash
-nix-build -A webin-cli
-./result/bin/webin-cli -version
-./result/bin/webin-cli -help
-```
-
-The Logback initialisation warnings are also present when running the upstream JAR directly.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-  - [x] Installation-time version check using `versionCheckHook`.
-  - [x] Tested `nix-update-script` by updating from 10.0.0 to 11.0.0.
-  - [x] End-to-end testing using the ENA test submission service.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606796
-base-commit: 19d2ff38f08cfe57deaf84b0a71b89b7767b47ca
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bb52c04f94c1..93be07f280bd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4407,6 +4407,12 @@
+     github = "brendanreis";
+     githubId = 10686906;
+   };
++  brenoslivio = {
++    name = "Breno Livio Silva de Almeida";
++    email = "breno@breno.science";
++    github = "brenoslivio";
++    githubId = 26483295;
++  };
+   bretek = {
+     email = "josephmadden999@gmail.com";
+     github = "bretek";
