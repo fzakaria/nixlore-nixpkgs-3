@@ -1,35 +1,74 @@
 From: "Alejandro Pinar Ruiz" <alejandropinarruiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add pinarruiz
-Date: Thu, 24 Dec 2026 18:08:09 +0000
-Message-ID: <606985.patch.843b7950d99d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dbterm: init at 0.15.0
+Date: Thu, 24 Dec 2026 18:08:10 +0000
+Message-ID: <606985.patch.25d16cc1a8df@nixpkgs.nixlore.dev>
 In-Reply-To: <606985@nixpkgs.nixlore.dev>
 References: <606985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606985/commits/843b7950d99db27546cbf39eba4aef9e2d35dacc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606985/commits/25d16cc1a8dfd9314d9be4d5134fd6cccdc54877
 X-GitHub-Login: pinarruiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/db/dbterm/package.nix | 49 ++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/db/dbterm/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2b190122c8cc..38621a350e43 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -23965,6 +23965,12 @@
-     githubId = 6325757;
-     name = "pinage404";
-   };
-+  pinarruiz = {
-+    name = "Alejandro Pinar Ruiz";
-+    email = "contact@mailr.es";
-+    github = "pinarruiz";
-+    githubId = 37040888;
+diff --git a/pkgs/by-name/db/dbterm/package.nix b/pkgs/by-name/db/dbterm/package.nix
+new file mode 100644
+index 000000000000..ad4c2155e9e6
+--- /dev/null
++++ b/pkgs/by-name/db/dbterm/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "dbterm";
++  version = "0.15.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "shreyam1008";
++    repo = "dbterm";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-odVyHMcRqJNinXQ0UQK/lFQD3lXNXOpx/DqAFfisLP4=";
 +  };
-   pineapplehunter = {
-     email = "peshogo+nixpkgs@gmail.com";
-     github = "pineapplehunter";
++
++  vendorHash = "sha256-w/MhLA/X04aCfSasi1xu43IKZ4JBUVoFXlkCUbV1YpY=";
++
++  subPackages = [ "cmd/dbterm" ];
++
++  env.CGO_ENABLED = 0;
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${finalAttrs.version}"
++  ];
++
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  meta = {
++    description = "Keyboard-first terminal database explorer and SQL client";
++    homepage = "https://github.com/shreyam1008/dbterm";
++    changelog = "https://github.com/shreyam1008/dbterm/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ pinarruiz ];
++    mainProgram = "dbterm";
++    platforms = lib.platforms.unix;
++  };
++})
