@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/test-driver: only clean up vhost_vsock if it exists (#605072)
-Date: Thu, 24 Dec 2026 09:06:07 +0000
-Message-ID: <606823.patch.f43c82e900d6@nixpkgs.nixlore.dev>
-In-Reply-To: <606823@nixpkgs.nixlore.dev>
-References: <606823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdexExtractor: init at 0.6.0
+Date: Thu, 24 Dec 2026 14:41:36 +0000
+Message-ID: <138704.closed.1798123296@nixpkgs.nixlore.dev>
+In-Reply-To: <138704@nixpkgs.nixlore.dev>
+References: <138704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/f43c82e900d694e2cced8660cb017425adf3f62f
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138704
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f43c82e900d694e2cced8660cb017425adf3f62f is a merge and has no patch of its own.]
+Closed without merging.
