@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnidiff: init at 0.3.0
-Date: Thu, 24 Dec 2026 12:42:03 +0000
-Message-ID: <581923.rc5046305353@nixpkgs.nixlore.dev>
-In-Reply-To: <581923.patch.3ddc5400d467@nixpkgs.nixlore.dev>
-References: <581923@nixpkgs.nixlore.dev> <581923.patch.3ddc5400d467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cisco-packet-tracer_9: 9.0.1 -> 9.2.0
+Date: Thu, 24 Dec 2026 12:42:25 +0000
+Message-ID: <606515.r6496316898@nixpkgs.nixlore.dev>
+In-Reply-To: <606515@nixpkgs.nixlore.dev>
+References: <606515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581923#discussion_r5046305353
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606515#pullrequestreview-6496316898
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/om/omnidiff/package.nix b/pkgs/by-name/om/omnidiff/package.nix
+Thanks for your contribution!
 
-This needs to be conditional on `stdenv.buildPlatform.canExecute stdenv.hostPlatform`
+I tested the new version and it look good, I think we could keep the older version too, see below.
