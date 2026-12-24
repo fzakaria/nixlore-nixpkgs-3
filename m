@@ -1,51 +1,343 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] olympus-unwrapped: dotnet 8 -> 10
-Date: Thu, 24 Dec 2026 20:37:35 +0000
-Message-ID: <607029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] olympus-unwrapped: dotnet 8 -> 10
+Date: Thu, 24 Dec 2026 20:37:36 +0000
+Message-ID: <607029.patch.a40b9ce777c8@nixpkgs.nixlore.dev>
+In-Reply-To: <607029@nixpkgs.nixlore.dev>
+References: <607029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607029/commits/a40b9ce777c8f11726f258b035268305e1976367
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: https://github.com/NixOS/nixpkgs/issues/593430
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607029
-base-commit: 025a8f7940ed01c47307b753b14a0d0d148e4e8f
+ pkgs/by-name/ol/olympus-unwrapped/deps.json   | 275 ------------------
+ pkgs/by-name/ol/olympus-unwrapped/package.nix |   9 +-
+ 2 files changed, 7 insertions(+), 277 deletions(-)
+
+diff --git a/pkgs/by-name/ol/olympus-unwrapped/deps.json b/pkgs/by-name/ol/olympus-unwrapped/deps.json
+index e533ddd8abfc..695d443dbb61 100644
+--- a/pkgs/by-name/ol/olympus-unwrapped/deps.json
++++ b/pkgs/by-name/ol/olympus-unwrapped/deps.json
+@@ -1,14 +1,4 @@
+ [
+-  {
+-    "pname": "Microsoft.NETCore.Platforms",
+-    "version": "1.1.0",
+-    "hash": "sha256-FeM40ktcObQJk4nMYShB61H/E8B7tIKfl9ObJ0IOcCM="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.Targets",
+-    "version": "1.1.0",
+-    "hash": "sha256-0AqQ2gMS8iNlYkrD+BxtIg7cXMnr9xZHtKAuN4bjfaQ="
+-  },
+   {
+     "pname": "Mono.Cecil",
+     "version": "0.11.4",
+@@ -39,276 +29,11 @@
+     "version": "13.0.1",
+     "hash": "sha256-K2tSVW4n4beRPzPu3rlVaBEMdGvWSv/3Q1fxaDh4Mjo="
+   },
+-  {
+-    "pname": "runtime.any.System.Collections",
+-    "version": "4.3.0",
+-    "hash": "sha256-4PGZqyWhZ6/HCTF2KddDsbmTTjxs2oW79YfkberDZS8="
+-  },
+-  {
+-    "pname": "runtime.any.System.Globalization",
+-    "version": "4.3.0",
+-    "hash": "sha256-PaiITTFI2FfPylTEk7DwzfKeiA/g/aooSU1pDcdwWLU="
+-  },
+-  {
+-    "pname": "runtime.any.System.IO",
+-    "version": "4.3.0",
+-    "hash": "sha256-vej7ySRhyvM3pYh/ITMdC25ivSd0WLZAaIQbYj/6HVE="
+-  },
+-  {
+-    "pname": "runtime.any.System.Reflection",
+-    "version": "4.3.0",
+-    "hash": "sha256-ns6f++lSA+bi1xXgmW1JkWFb2NaMD+w+YNTfMvyAiQk="
+-  },
+-  {
+-    "pname": "runtime.any.System.Reflection.Extensions",
+-    "version": "4.3.0",
+-    "hash": "sha256-Y2AnhOcJwJVYv7Rp6Jz6ma0fpITFqJW+8rsw106K2X8="
+-  },
+-  {
+-    "pname": "runtime.any.System.Reflection.Primitives",
+-    "version": "4.3.0",
+-    "hash": "sha256-LkPXtiDQM3BcdYkAm5uSNOiz3uF4J45qpxn5aBiqNXQ="
+-  },
+-  {
+-    "pname": "runtime.any.System.Resources.ResourceManager",
+-    "version": "4.3.0",
+-    "hash": "sha256-9EvnmZslLgLLhJ00o5MWaPuJQlbUFcUF8itGQNVkcQ4="
+-  },
+-  {
+-    "pname": "runtime.any.System.Runtime",
+-    "version": "4.3.0",
+-    "hash": "sha256-qwhNXBaJ1DtDkuRacgHwnZmOZ1u9q7N8j0cWOLYOELM="
+-  },
+-  {
+-    "pname": "runtime.any.System.Runtime.Handles",
+-    "version": "4.3.0",
+-    "hash": "sha256-PQRACwnSUuxgVySO1840KvqCC9F8iI9iTzxNW0RcBS4="
+-  },
+-  {
+-    "pname": "runtime.any.System.Runtime.InteropServices",
+-    "version": "4.3.0",
+-    "hash": "sha256-Kaw5PnLYIiqWbsoF3VKJhy7pkpoGsUwn4ZDCKscbbzA="
+-  },
+-  {
+-    "pname": "runtime.any.System.Text.Encoding",
+-    "version": "4.3.0",
+-    "hash": "sha256-Q18B9q26MkWZx68exUfQT30+0PGmpFlDgaF0TnaIGCs="
+-  },
+-  {
+-    "pname": "runtime.any.System.Threading.Tasks",
+-    "version": "4.3.0",
+-    "hash": "sha256-agdOM0NXupfHbKAQzQT8XgbI9B8hVEh+a/2vqeHctg4="
+-  },
+-  {
+-    "pname": "runtime.debian.8-x64.runtime.native.System.Security.Cryptography.OpenSsl",
+-    "version": "4.3.0",
+-    "hash": "sha256-LXUPLX3DJxsU1Pd3UwjO1PO9NM2elNEDXeu2Mu/vNps="
+-  },
+-  {
+-    "pname": "runtime.fedora.23-x64.runtime.native.System.Security.Cryptography.OpenSsl",
+-    "version": "4.3.0",
+-    "hash": "sha256-qeSqaUI80+lqw5MK4vMpmO0CZaqrmYktwp6L+vQAb0I="
+-  },
+-  {
+-    "pname": "runtime.fedora.24-x64.runtime.native.System.Security.Cryptography.OpenSsl",
+-    "version": "4.3.0",
+-    "hash": "sha256-SrHqT9wrCBsxILWtaJgGKd6Odmxm8/Mh7Kh0CUkZVzA="
+-  },
+-  {
+-    "pname": "runtime.native.System",
+-    "version": "4.3.0",
+-    "hash": "sha256-ZBZaodnjvLXATWpXXakFgcy6P+gjhshFXmglrL5xD5Y="
+-  },
+-  {
+-    "pname": "runtime.native.System.Security.Cryptography.OpenSsl",
+-    "version": "4.3.0",
+-    "hash": "sha256-Jy01KhtcCl2wjMpZWH+X3fhHcVn+SyllWFY8zWlz/6I="
+-  },
+-  {
+-    "pname": "runtime.opensuse.13.2-x64.runtime.native.System.Security.Cryptography.OpenSsl",
+-    "version": "4.3.0",
+-    "hash": "sha256-wyv00gdlqf8ckxEdV7E+Ql9hJIoPcmYEuyeWb5Oz3mM="
+-  },
+-  {
+-    "pname": "runtime.opensuse.42.1-x64.runtime.native.System.Security.Cryptography.OpenSsl",
+-    "version": "4.3.0",
+-    "hash": "sha256-zi+b4sCFrA9QBiSGDD7xPV27r3iHGlV99gpyVUjRmc4="
+-  },
+-  {
+-    "pname": "runtime.osx.10.10-x64.runtime.native.System.Security.Cryptography.OpenSsl",
+-    "version": "4.3.0",
+-    "hash": "sha256-gybQU6mPgaWV3rBG2dbH6tT3tBq8mgze3PROdsuWnX0="
+-  },
+-  {
+-    "pname": "runtime.rhel.7-x64.runtime.native.System.Security.Cryptography.OpenSsl",
+-    "version": "4.3.0",
+-    "hash": "sha256-VsP72GVveWnGUvS/vjOQLv1U80H2K8nZ4fDAmI61Hm4="
+-  },
+-  {
+-    "pname": "runtime.ubuntu.14.04-x64.runtime.native.System.Security.Cryptography.OpenSsl",
+-    "version": "4.3.0",
+-    "hash": "sha256-4yKGa/IrNCKuQ3zaDzILdNPD32bNdy6xr5gdJigyF5g="
+-  },
+-  {
+-    "pname": "runtime.ubuntu.16.04-x64.runtime.native.System.Security.Cryptography.OpenSsl",
+-    "version": "4.3.0",
+-    "hash": "sha256-HmdJhhRsiVoOOCcUvAwdjpMRiyuSwdcgEv2j9hxi+Zc="
+-  },
+-  {
+-    "pname": "runtime.ubuntu.16.10-x64.runtime.native.System.Security.Cryptography.OpenSsl",
+-    "version": "4.3.0",
+-    "hash": "sha256-pVFUKuPPIx0edQKjzRon3zKq8zhzHEzko/lc01V/jdw="
+-  },
+-  {
+-    "pname": "runtime.unix.System.Diagnostics.Debug",
+-    "version": "4.3.0",
+-    "hash": "sha256-ReoazscfbGH+R6s6jkg5sIEHWNEvjEoHtIsMbpc7+tI="
+-  },
+-  {
+-    "pname": "runtime.unix.System.Private.Uri",
+-    "version": "4.3.0",
+-    "hash": "sha256-c5tXWhE/fYbJVl9rXs0uHh3pTsg44YD1dJvyOA0WoMs="
+-  },
+-  {
+-    "pname": "runtime.unix.System.Runtime.Extensions",
+-    "version": "4.3.0",
+-    "hash": "sha256-l8S9gt6dk3qYG6HYonHtdlYtBKyPb29uQ6NDjmrt3V4="
+-  },
+-  {
+-    "pname": "System.Collections",
+-    "version": "4.3.0",
+-    "hash": "sha256-afY7VUtD6w/5mYqrce8kQrvDIfS2GXDINDh73IjxJKc="
+-  },
+-  {
+-    "pname": "System.Collections.NonGeneric",
+-    "version": "4.3.0",
+-    "hash": "sha256-8/yZmD4jjvq7m68SPkJZLBQ79jOTOyT5lyzX4SCYAx8="
+-  },
+-  {
+-    "pname": "System.Collections.Specialized",
+-    "version": "4.3.0",
+-    "hash": "sha256-QNg0JJNx+zXMQ26MJRPzH7THdtqjrNtGLUgaR1SdvOk="
+-  },
+-  {
+-    "pname": "System.ComponentModel",
+-    "version": "4.3.0",
+-    "hash": "sha256-i00uujMO4JEDIEPKLmdLY3QJ6vdSpw6Gh9oOzkFYBiU="
+-  },
+-  {
+-    "pname": "System.ComponentModel.Primitives",
+-    "version": "4.3.0",
+-    "hash": "sha256-IOMJleuIBppmP4ECB3uftbdcgL7CCd56+oAD/Sqrbus="
+-  },
+-  {
+-    "pname": "System.ComponentModel.TypeConverter",
+-    "version": "4.3.0",
+-    "hash": "sha256-PSDiPYt8PgTdTUBz+GH6lHCaM1YgfObneHnZsc8Fz54="
+-  },
+-  {
+-    "pname": "System.Diagnostics.Debug",
+-    "version": "4.3.0",
+-    "hash": "sha256-fkA79SjPbSeiEcrbbUsb70u9B7wqbsdM9s1LnoKj0gM="
+-  },
+-  {
+-    "pname": "System.Globalization",
+-    "version": "4.3.0",
+-    "hash": "sha256-caL0pRmFSEsaoeZeWN5BTQtGrAtaQPwFi8YOZPZG5rI="
+-  },
+-  {
+-    "pname": "System.Globalization.Extensions",
+-    "version": "4.3.0",
+-    "hash": "sha256-mmJWA27T0GRVuFP9/sj+4TrR4GJWrzNIk2PDrbr7RQk="
+-  },
+-  {
+-    "pname": "System.IO",
+-    "version": "4.3.0",
+-    "hash": "sha256-ruynQHekFP5wPrDiVyhNiRIXeZ/I9NpjK5pU+HPDiRY="
+-  },
+-  {
+-    "pname": "System.IO.FileSystem.Primitives",
+-    "version": "4.3.0",
+-    "hash": "sha256-LMnfg8Vwavs9cMnq9nNH8IWtAtSfk0/Fy4s4Rt9r1kg="
+-  },
+-  {
+-    "pname": "System.Linq",
+-    "version": "4.3.0",
+-    "hash": "sha256-R5uiSL3l6a3XrXSSL6jz+q/PcyVQzEAByiuXZNSqD/A="
+-  },
+-  {
+-    "pname": "System.Private.Uri",
+-    "version": "4.3.0",
+-    "hash": "sha256-fVfgcoP4AVN1E5wHZbKBIOPYZ/xBeSIdsNF+bdukIRM="
+-  },
+-  {
+-    "pname": "System.Reflection",
+-    "version": "4.3.0",
+-    "hash": "sha256-NQSZRpZLvtPWDlvmMIdGxcVuyUnw92ZURo0hXsEshXY="
+-  },
+-  {
+-    "pname": "System.Reflection.Emit.ILGeneration",
+-    "version": "4.7.0",
+-    "hash": "sha256-GUnQeGo/DtvZVQpFnESGq7lJcjB30/KnDY7Kd2G/ElE="
+-  },
+-  {
+-    "pname": "System.Reflection.Emit.Lightweight",
+-    "version": "4.7.0",
+-    "hash": "sha256-V0Wz/UUoNIHdTGS9e1TR89u58zJjo/wPUWw6VaVyclU="
+-  },
+-  {
+-    "pname": "System.Reflection.Extensions",
+-    "version": "4.3.0",
+-    "hash": "sha256-mMOCYzUenjd4rWIfq7zIX9PFYk/daUyF0A8l1hbydAk="
+-  },
+-  {
+-    "pname": "System.Reflection.Primitives",
+-    "version": "4.3.0",
+-    "hash": "sha256-5ogwWB4vlQTl3jjk1xjniG2ozbFIjZTL9ug0usZQuBM="
+-  },
+   {
+     "pname": "System.Reflection.TypeExtensions",
+     "version": "4.7.0",
+     "hash": "sha256-GEtCGXwtOnkYejSV+Tfl+DqyGq5jTUaVyL9eMupMHBM="
+   },
+-  {
+-    "pname": "System.Resources.ResourceManager",
+-    "version": "4.3.0",
+-    "hash": "sha256-idiOD93xbbrbwwSnD4mORA9RYi/D/U48eRUsn/WnWGo="
+-  },
+-  {
+-    "pname": "System.Runtime",
+-    "version": "4.3.0",
+-    "hash": "sha256-51813WXpBIsuA6fUtE5XaRQjcWdQ2/lmEokJt97u0Rg="
+-  },
+-  {
+-    "pname": "System.Runtime.Extensions",
+-    "version": "4.3.0",
+-    "hash": "sha256-wLDHmozr84v1W2zYCWYxxj0FR0JDYHSVRaRuDm0bd/o="
+-  },
+-  {
+-    "pname": "System.Runtime.Handles",
+-    "version": "4.3.0",
+-    "hash": "sha256-KJ5aXoGpB56Y6+iepBkdpx/AfaJDAitx4vrkLqR7gms="
+-  },
+-  {
+-    "pname": "System.Runtime.InteropServices",
+-    "version": "4.3.0",
+-    "hash": "sha256-8sDH+WUJfCR+7e4nfpftj/+lstEiZixWUBueR2zmHgI="
+-  },
+-  {
+-    "pname": "System.Text.Encoding",
+-    "version": "4.3.0",
+-    "hash": "sha256-GctHVGLZAa/rqkBNhsBGnsiWdKyv6VDubYpGkuOkBLg="
+-  },
+-  {
+-    "pname": "System.Threading",
+-    "version": "4.3.0",
+-    "hash": "sha256-ZDQ3dR4pzVwmaqBg4hacZaVenQ/3yAF/uV7BXZXjiWc="
+-  },
+-  {
+-    "pname": "System.Threading.Tasks",
+-    "version": "4.3.0",
+-    "hash": "sha256-Z5rXfJ1EXp3G32IKZGiZ6koMjRu0n8C1NGrwpdIen4w="
+-  },
+   {
+     "pname": "YamlDotNet",
+     "version": "9.1.0",
+diff --git a/pkgs/by-name/ol/olympus-unwrapped/package.nix b/pkgs/by-name/ol/olympus-unwrapped/package.nix
+index 44c905678cfc..78d75d944be6 100644
+--- a/pkgs/by-name/ol/olympus-unwrapped/package.nix
++++ b/pkgs/by-name/ol/olympus-unwrapped/package.nix
+@@ -45,8 +45,13 @@ buildDotnetModule {
+     libarchive # To create the .love file (zip format).
+   ];
+ 
++  postPatch = ''
++    substituteInPlace sharp/Olympus.Sharp.csproj \
++      --replace-fail '<TargetFramework>net8.0</' '<TargetFramework>net10.0</'
++  '';
++
+   nugetDeps = ./deps.json;
+-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
++  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+   projectFile = "sharp/Olympus.Sharp.csproj";
+   executables = [ ];
+   installPath = "${placeholder "out"}/lib/olympus/sharp";
+@@ -75,7 +80,7 @@ buildDotnetModule {
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ curl ]}" \
+       --suffix PATH : "${lib.makeBinPath [ xdg-utils ]}" \
+       --add-flags ${phome}/olympus.love \
+-      --set DOTNET_ROOT ${dotnetCorePackages.runtime_8_0}/share/dotnet
++      --set DOTNET_ROOT ${dotnetCorePackages.runtime_10_0}/share/dotnet
+ 
+     bsdtar --format zip --strip-components 1 -cf ${phome}/olympus.love src
+   '';
