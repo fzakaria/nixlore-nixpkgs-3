@@ -1,16 +1,15 @@
-From: "indium114" <indium114@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sable-desktop: init at 26.12.3
-Date: Sat, 14 Nov 2026 21:08:09 +0000
-Message-ID: <573087.r5907159672@nixpkgs.nixlore.dev>
-In-Reply-To: <573087@nixpkgs.nixlore.dev>
-References: <573087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phoenixd: 0.9.3 -> 0.9.5
+Date: Thu, 24 Dec 2026 00:30:21 +0000
+Message-ID: <606712.merged.1798072221@nixpkgs.nixlore.dev>
+In-Reply-To: <606712@nixpkgs.nixlore.dev>
+References: <606712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#pullrequestreview-5907159672
-X-GitHub-Login: indium114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606712
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261114210809.eQX4qQgO_Wr6CWRc9AvbAvicnzCSPPb--UK0Ip80q-8@z>
 
-Bumped to 2.3.9; i'll leave it to build overnight and if you accept these changes i'll run nixpkgs-review on it
+Merged into master as b267090f526d41c89109712514ca1e8f953fb91a.
