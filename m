@@ -1,30 +1,53 @@
-From: "Morgan Jones" <me@numin.it>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] selinuxPackages: add secilc
-Date: Thu, 24 Dec 2026 02:22:54 +0000
-Message-ID: <606748.patch.f17900f8dba9@nixpkgs.nixlore.dev>
-In-Reply-To: <606748@nixpkgs.nixlore.dev>
-References: <606748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gomuks-{web,desktop}: make reproducible
+Date: Thu, 24 Dec 2026 02:23:37 +0000
+Message-ID: <606749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606748/commits/f17900f8dba9cafb6c25eb7b7b189ace71da972d
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606749
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/selinux/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Replaces timestamps in the built binaries with stdenv's $SOURCE_DATE_EPOCH, fixing reproducibility. Validated by a `--rebuild` of both derivations.
 
-diff --git a/pkgs/os-specific/linux/selinux/default.nix b/pkgs/os-specific/linux/selinux/default.nix
-index c11cd80b7734..baec0c75fd8e 100644
---- a/pkgs/os-specific/linux/selinux/default.nix
-+++ b/pkgs/os-specific/linux/selinux/default.nix
-@@ -5,6 +5,7 @@
-   libsepol,
-   policycoreutils,
-   restorecond,
-+  secilc,
-   selinux-python,
-   selinux-refpolicy,
-   selinux-sandbox,
+Fixes #605450
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606749
+base-commit: 32d3ff2b806dc1a3badd3e8439171ae51cad5ace
