@@ -1,51 +1,55 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pygame-ce: 2.5.8 -> 2.5.9
-Date: Thu, 24 Dec 2026 21:56:02 +0000
-Message-ID: <607056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pygame-ce: 2.5.8 -> 2.5.9
+Date: Thu, 24 Dec 2026 21:56:03 +0000
+Message-ID: <607056.patch.b4e5fa5871d0@nixpkgs.nixlore.dev>
+In-Reply-To: <607056@nixpkgs.nixlore.dev>
+References: <607056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607056/commits/b4e5fa5871d0a2aa8c34d8fdbc688ed9b09ad46c
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/pygame-community/pygame-ce/releases/tag/2.5.9
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607056
-base-commit: e1d908d5a2047e9d9efa0a9418e64a284a03b5ac
+ .../development/python-modules/pygame-ce/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pygame-ce/default.nix b/pkgs/development/python-modules/pygame-ce/default.nix
+index 7d31cbe4cc36..d80b282e7678 100644
+--- a/pkgs/development/python-modules/pygame-ce/default.nix
++++ b/pkgs/development/python-modules/pygame-ce/default.nix
+@@ -42,14 +42,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pygame-ce";
+-  version = "2.5.8";
++  version = "2.5.9";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pygame-community";
+     repo = "pygame-ce";
+     tag = finalAttrs.version;
+-    hash = "sha256-1aUrnTllhaMjsCd/vVQ6aPDgcUdjBTPTeLzfrI6YLCI=";
++    hash = "sha256-5tTDm2sbhqKwgSUnDaUEIlGfw8rCbm5mcsIa6486qUA=";
+     # Unicode files cause different checksums on HFS+ vs. other filesystems
+     postFetch = "rm -rf $out/docs/reST";
+   };
+@@ -77,10 +77,10 @@ buildPythonPackage (finalAttrs: {
+     # cython was pinned to fix windows build hangs (pygame-community/pygame-ce/pull/3015)
+     ''
+       substituteInPlace pyproject.toml \
+-        --replace-fail "meson-python<=0.20.0" "meson-python" \
+-        --replace-fail "meson<=1.11.2" "meson" \
+-        --replace-fail "ninja<=1.13.0" "ninja" \
+-        --replace-fail "cython<=3.2.9" "cython" \
++        --replace-fail "meson-python<=0.22.1" "meson-python" \
++        --replace-fail "meson<=1.12.1" "meson" \
++        --replace-fail "ninja<=1.13.2" "ninja" \
++        --replace-fail "cython<=3.3.0" "cython" \
+         --replace-fail "sphinx<=8.2.3" "sphinx" \
+         --replace-fail "astroid<4.0.0" "astroid" \
+         --replace-fail "sphinx-autoapi<=3.6.0" "sphinx-autoapi" \
