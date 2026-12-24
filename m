@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 159.0.4402.55 -> 159.0.4402.72
-Date: Thu, 24 Dec 2026 08:51:31 +0000
-Message-ID: <606819.c8027183558@nixpkgs.nixlore.dev>
-In-Reply-To: <606819@nixpkgs.nixlore.dev>
-References: <606819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] microsoft-edge: 159.0.4402.55 -> 159.0.4402.72
+Date: Thu, 24 Dec 2026 08:51:32 +0000
+Message-ID: <606820.c8027184003@nixpkgs.nixlore.dev>
+In-Reply-To: <606820@nixpkgs.nixlore.dev>
+References: <606820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606819#issuecomment-8027183558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606820#issuecomment-8027184003
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,6 +25,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: iedame is a maintainer of all touched packages on the release-26.05 branch.
+- :white_check_mark: iedame is a maintainer of all touched packages on the release-26.11 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
