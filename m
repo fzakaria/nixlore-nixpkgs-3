@@ -1,50 +1,134 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.attrsets: optimize recursiveUpdate, concatMapAttrs, mergeAttrsList
-Date: Thu, 24 Dec 2026 11:51:46 +0000
-Message-ID: <606871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.attrsets: optimize recursiveUpdate, concatMapAttrs, mergeAttrsList
+Date: Thu, 24 Dec 2026 11:51:47 +0000
+Message-ID: <606871.patch.6f191b40596b@nixpkgs.nixlore.dev>
+In-Reply-To: <606871@nixpkgs.nixlore.dev>
+References: <606871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606871/commits/6f191b40596bca74e3dcc948c1ed40c28b50d80f
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `lib/attrsets.nix`:
-  - `recursiveUpdate` / `recursiveUpdateUntil`: `intersectAttrs` + `mapAttrs` with `shared == { }` fast path
-  - `concatMapAttrs`: `mergeAttrsList (attrValues (mapAttrs f v))`
-  - `mergeAttrsList`: hoist `mid` and inline 2/3-element base cases
-
-### Benchmarks (3-run median, `--no-eval-cache`, Nix 2.35.6)
-
-| Benchmark | Eval CPU | Peak RSS | GC Allocated | Thunks |
-| --- | ---: | ---: | ---: | ---: |
-| `recursiveUpdate` (5k keys, 10% overlap) | 34.4 → 31.1 ms (-9.8%) | 47.7 → 46.3 MiB (-3.0%) | 5.6 → 4.5 MiB (-18.5%) | 71,124 → 58,090 (-18.3%) |
-| `recursiveUpdateUntil` (5k keys) | 39.8 → 30.9 ms (-22.3%) | 47.4 → 46.4 MiB (-2.1%) | 5.5 → 4.7 MiB (-14.5%) | 72,590 → 61,590 (-15.2%) |
-| `concatMapAttrs` (8k keys) | 41.1 → 35.6 ms (-13.5%) | 48.0 → 47.6 MiB (-0.8%) | 7.2 → 6.9 MiB (-4.4%) | 40,627 → 36,332 (-10.6%) |
-| `mergeAttrsList` (10k sets) | 42.3 → 42.6 ms (+0.9%) | 50.1 → 50.3 MiB (+0.5%) | 8.8 → 8.4 MiB (-5.3%) | 60,616 → 42,905 (-29.2%) |
-
-### Tests
-- `lib/tests/misc.nix`: `[ ]`
-- `lib/tests/modules.sh`: 415 Pass, 0 Fail
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy] (draft created with Antigravity (Gemini) + `nixperf`; pending human review before marking ready).
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Antigravity (Gemini)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606871
-base-commit: 6ada463490b924b7d9dd622bb63aaa01699f2b4f
+ lib/attrsets.nix | 75 +++++++++++++++++++++++++++++++-----------------
+ 1 file changed, 49 insertions(+), 26 deletions(-)
+
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 989e21157113..bae8ca0f0c55 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -371,11 +371,7 @@ rec {
+ 
+     :::
+   */
+-  concatMapAttrs =
+-    f: v:
+-    listToAttrs (
+-      concatLists (reverseList (mapAttrsToList (name: value: attrsToList (f name value)) v))
+-    );
++  concatMapAttrs = f: v: mergeAttrsList (attrValues (mapAttrs f v));
+ 
+   /**
+     Update or set specific paths of an attribute set.
+@@ -1609,15 +1605,25 @@ rec {
+       binaryMerge =
+         start: end:
+         # assert start < end; # Invariant
+-        if end - start == 1 then
++        let
++          len = end - start;
++        in
++        if len == 1 then
+           # Base case - there will be exactly 1 element due to the invariant, in
+           # which case we just return it directly
+           elemAt list start
++        else if len == 2 then
++          elemAt list start // elemAt list (start + 1)
++        else if len == 3 then
++          elemAt list start // elemAt list (start + 1) // elemAt list (start + 2)
+         else
+-          # If there's at least 2 elements, split the range in two, recurse on each part and merge the result
++          # If there's at least 4 elements, split the range in two, recurse on each part and merge the result
+           # Relies on floor for odd results
+-          # The invariant is satisfied because each half will have at least 1 element
+-          binaryMerge start ((start + end) / 2) // binaryMerge ((start + end) / 2) end;
++          # The invariant is satisfied because each half will have at least 2 elements
++          let
++            mid = (start + end) / 2;
++          in
++          binaryMerge start mid // binaryMerge mid end;
+     in
+     if list == [ ] then
+       # Calling binaryMerge as below would not satisfy its invariant
+@@ -1698,22 +1704,28 @@ rec {
+     :::
+   */
+   recursiveUpdateUntil =
+-    pred: lhs: rhs:
++    pred:
+     let
+       f =
+-        attrPath:
+-        zipAttrsWith (
+-          name: values:
+-          let
+-            here = attrPath ++ [ name ];
+-          in
+-          if length values == 1 || pred here (elemAt values 1) (head values) then
+-            head values
+-          else
+-            f here values
+-        );
++        attrPath: lhs: rhs:
++        let
++          shared = intersectAttrs lhs rhs;
++        in
++        if shared == { } then
++          lhs // rhs
++        else
++          lhs
++          // rhs
++          // mapAttrs (
++            name: rval:
++            let
++              here = attrPath ++ [ name ];
++              lval = lhs.${name};
++            in
++            if pred here lval rval then rval else f here lval rval
++          ) shared;
+     in
+-    f [ ] [ rhs lhs ];
++    f [ ];
+ 
+   /**
+     A recursive variant of the update operator `//`.  The recursion
+@@ -1759,10 +1771,21 @@ rec {
+   */
+   recursiveUpdate =
+     lhs: rhs:
+-    recursiveUpdateUntil (
+-      path: lhs: rhs:
+-      !(isAttrs lhs && isAttrs rhs)
+-    ) lhs rhs;
++    let
++      shared = intersectAttrs lhs rhs;
++    in
++    if shared == { } then
++      lhs // rhs
++    else
++      lhs
++      // rhs
++      // mapAttrs (
++        name: rval:
++        let
++          lval = lhs.${name};
++        in
++        if isAttrs lval && isAttrs rval then recursiveUpdate lval rval else rval
++      ) shared;
+ 
+   /**
+     Recurse into every attribute set of the first argument and check that:
