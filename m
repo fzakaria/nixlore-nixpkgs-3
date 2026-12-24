@@ -1,21 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-icon-theme: don't propagate icon theme dev outputs
-Date: Thu, 24 Dec 2026 15:14:52 +0000
-Message-ID: <605144.c8037510483@nixpkgs.nixlore.dev>
-In-Reply-To: <605144@nixpkgs.nixlore.dev>
-References: <605144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atmos: 1.235.1 -> 1.236.0
+Date: Thu, 24 Dec 2026 15:15:24 +0000
+Message-ID: <606655.c8037525404@nixpkgs.nixlore.dev>
+In-Reply-To: <606655@nixpkgs.nixlore.dev>
+References: <606655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605144#issuecomment-8037510483
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606655#issuecomment-8037525404
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree that separating the Breeze icon data from `libKF6BreezeIcons.so` would be worth investigating.
-
-My experiments confirm that `qtbase` remains in the runtime closures of both Papirus and Papirus Maia, even after removing the propagated development dependencies.
-
-A dedicated output containing only the Breeze icon theme files could substantially reduce the closure sizes of icon themes that inherit from Breeze.
-
-I think this would make a worthwhile follow-up PR.
+@NixOS/nixpkgs-merge-bot merge
