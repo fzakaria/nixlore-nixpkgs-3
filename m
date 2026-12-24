@@ -1,16 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rust: 1.100.0 -> 1.101.0
-Date: Thu, 24 Dec 2026 06:04:24 +0000
-Message-ID: <606683.reopened.1798092264@nixpkgs.nixlore.dev>
-In-Reply-To: <606683@nixpkgs.nixlore.dev>
-References: <606683@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2026 06:07:29 +0000
+Message-ID: <606683.rc5042857700@nixpkgs.nixlore.dev>
+In-Reply-To: <606683.patch.0a05d6cb3c22@nixpkgs.nixlore.dev>
+References: <606683@nixpkgs.nixlore.dev> <606683.patch.0a05d6cb3c22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606683
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606683#discussion_r5042857700
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224060424.CuIWni40d1PSmN0HAUAZer0BMmU5QIGDAgAJeQwI7OY@z>
+Message-ID: <20261224060729.o8x83W7qNqQy1yFsQz8hSXDpHbHMlvlF5KtbsqZNhAU@z>
 
-Reopened.
+> diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
+> @@ -70,7 +71,7 @@ rustPlatform.buildRustPackage.override
+>      };
+>  
+>      postInstall = ''
+> -      wrapProgram "$out/bin/cargo" --suffix PATH : "${rustc}/bin"
+> +      wrapProgram "$out/bin/cargo" --suffix PATH : ${lib.escapeShellArg (lib.makeBinPath [ rustc gitMinimal ])}
+
+Really not sure about this from a purity standpoint, at least for within package builds (for users, idc) -- I kind of doubt we'll need to be using this feature of Cargo within package builds, and *maybe* it's fine to just rely on the ambient stuff here?
