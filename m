@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/22] python3Packages.{langchain,langgraph,langsmith}: update and fixes
-Date: Thu, 24 Dec 2026 05:50:53 +0000
-Message-ID: <606194.closed.1798091453@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2026 05:50:55 +0000
+Message-ID: <606194.reopened.1798091455@nixpkgs.nixlore.dev>
 In-Reply-To: <606194@nixpkgs.nixlore.dev>
 References: <606194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
