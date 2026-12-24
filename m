@@ -1,15 +1,15 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] androidndkPkgs: fix linking and cross-compilation
-Date: Thu, 24 Dec 2026 01:38:37 +0000
-Message-ID: <605803.merged.1798076317@nixpkgs.nixlore.dev>
-In-Reply-To: <605803@nixpkgs.nixlore.dev>
-References: <605803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages: fix Android cross-compilation
+Date: Thu, 24 Dec 2026 01:39:12 +0000
+Message-ID: <605825.merged.1798076352@nixpkgs.nixlore.dev>
+In-Reply-To: <605825@nixpkgs.nixlore.dev>
+References: <605825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605825
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c013570878f852a1711ef95ad82127d199a56e73.
+Merged into master as 97e644a962f0df14615c7032308a105e2ba2f8de.
