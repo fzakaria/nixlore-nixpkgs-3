@@ -1,37 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/46] xwininfo: 1.1.6 -> 1.1.7
-Date: Thu, 24 Dec 2026 09:06:01 +0000
-Message-ID: <606823.patch.62481440836f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/46] nixos/i18n: set SYSTEMD_LOCALE_DIRECTORY to /run/current-system/sw/lib/locale
+Date: Thu, 24 Dec 2026 09:06:02 +0000
+Message-ID: <606823.patch.a374d3279e23@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/62481440836f3ba8883e3e449fee451ff452952d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/a374d3279e23293297e347762269e5e58fd4cbd2
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090601.iKcyVsaY38JtEWxRTAbNzaHUC7xeuPXHDSBHNwTh5Xg@z>
+Message-ID: <20261224090602.HQcLKwD-YfAbjcsAuhUCVcv9c-OiTnQoh92qtm6EcRQ@z>
 
 ---
- pkgs/by-name/xw/xwininfo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/config/i18n.nix   | 2 ++
+ nixos/tests/systemd-localed.nix | 3 +++
+ 2 files changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/xw/xwininfo/package.nix b/pkgs/by-name/xw/xwininfo/package.nix
-index f34aee5c7b17..c8be11437069 100644
---- a/pkgs/by-name/xw/xwininfo/package.nix
-+++ b/pkgs/by-name/xw/xwininfo/package.nix
-@@ -10,11 +10,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xwininfo";
--  version = "1.1.6";
-+  version = "1.1.7";
+diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
+index 5b9d862db823..fa1c7f647d21 100644
+--- a/nixos/modules/config/i18n.nix
++++ b/nixos/modules/config/i18n.nix
+@@ -199,6 +199,7 @@ in
  
-   src = fetchurl {
-     url = "mirror://xorg/individual/app/xwininfo-${finalAttrs.version}.tar.xz";
--    hash = "sha256-NRiJfBdEjfm6ma1tm7HKDxe8DtfA/WEoGzTO7SmpJT8=";
-+    hash = "sha256-vuFNWUzIbMWarhAVwbRSpxv2DDBBMeJxbKHPDfcztKw=";
-   };
+     environment.sessionVariables = {
+       LOCALE_ARCHIVE = "/run/current-system/sw/lib/locale/locale-archive";
++      SYSTEMD_LOCALE_DIRECTORY = "/run/current-system/sw/lib/locale";
+     }
+     # When imperative, leave LANG/LC_* to pam_systemd so /etc/set-environment
+     # does not override what localectl wrote to /etc/locale.conf.
+@@ -211,6 +212,7 @@ in
  
-   strictDeps = true;
+     systemd.globalEnvironment = lib.mkIf (cfg.glibcLocales != null && cfg.supportedLocales != [ ]) {
+       LOCALE_ARCHIVE = "${cfg.glibcLocales}/lib/locale/locale-archive";
++      SYSTEMD_LOCALE_DIRECTORY = "${cfg.glibcLocales}/lib/locale";
+     };
+ 
+     # ‘/etc/locale.conf’ is used by systemd.
+diff --git a/nixos/tests/systemd-localed.nix b/nixos/tests/systemd-localed.nix
+index 308d90122868..48ed518f36fe 100644
+--- a/nixos/tests/systemd-localed.nix
++++ b/nixos/tests/systemd-localed.nix
+@@ -19,5 +19,8 @@
+ 
+     status, stdout = machine.execute("localectl")
+     t.assertIn("X11 Layout: jp", stdout)
++
++    status, stdout = machine.execute("localectl list-locales")
++    t.assertIn("en_US.UTF-8", stdout)
+   '';
+ }
