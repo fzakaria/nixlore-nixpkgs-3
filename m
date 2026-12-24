@@ -1,32 +1,46 @@
-From: "K900" <me@0upti.me>
+From: "beviu" <contact@beviu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] perf: fix build after Linux 7.4 update
-Date: Thu, 24 Dec 2026 09:40:57 +0000
-Message-ID: <606832.patch.9b56218a131d@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] bcachefs-tools: substitute absolute path to libsystemd.so.0 in dlopen
+Date: Thu, 24 Dec 2026 09:40:58 +0000
+Message-ID: <606832.patch.eee31f995366@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/9b56218a131d133d74f675ad4fd0842fd7569b9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/eee31f9953663e5ac891316fea2705435fa12082
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5b75baa648752a56cf53ed497d57d1a12042aecd)
----
- pkgs/by-name/pe/perf/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+systemd is used here instead of systemdLibs because a later commit will
+also need to reference its systemd-ask-password executable.
 
-diff --git a/pkgs/by-name/pe/perf/package.nix b/pkgs/by-name/pe/perf/package.nix
-index 52ecffffed34..32fad177f600 100644
---- a/pkgs/by-name/pe/perf/package.nix
-+++ b/pkgs/by-name/pe/perf/package.nix
-@@ -73,7 +73,7 @@ stdenv.mkDerivation {
-       substituteInPlace $x --replace /usr/lib/debug /run/current-system/sw/lib/debug
-     done
+(cherry picked from commit 633fa888c48457ea6f6299d73f79a83440b116f0)
+---
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
+index 58debff2a0e1..2a6dbd64d46e 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/package.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
+@@ -21,6 +21,8 @@
+   rustc,
+   rustPlatform,
+   rust-bindgen,
++  systemd,
++  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
+   jq,
+   makeWrapper,
+   nix-update-script,
+@@ -61,6 +63,10 @@ stdenv.mkDerivation (finalAttrs: {
  
--    substituteInPlace scripts/python/flamegraph.py \
-+    substituteInPlace python/flamegraph.py \
-       --replace "/usr/share/d3-flame-graph/d3-flamegraph-base.html" \
-       "${d3-flame-graph-templates}/share/d3-flame-graph/d3-flamegraph-base.html"
+     substituteInPlace src/commands/mount.rs \
+       --replace-fail 'std::process::Command::new("modprobe")' 'std::process::Command::new("${lib.getExe' kmod "modprobe"}")'
++  ''
++  + lib.optionalString systemdSupport ''
++    substituteInPlace src/commands/fusemount.rs \
++      --replace-fail 'c"libsystemd.so.0"' 'c"${lib.getLib systemd}/lib/libsystemd.so.0"'
+   '';
  
+   nativeBuildInputs = [
