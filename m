@@ -1,33 +1,31 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] claude-code: 2.1.357 -> 2.1.358
-Date: Thu, 24 Dec 2026 12:08:59 +0000
-Message-ID: <606884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bloaty: pin to llvmPackages_22
+Date: Thu, 24 Dec 2026 12:29:29 +0000
+Message-ID: <606889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606884
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606889
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224120859.WF2ZXL0pHt8HyXsnp5gY9XOEMviBHimi6UzeQO_3Ibo@z>
 
-Prepared with the assistance of Claude Code (Claude Opus 5.6). Version and hash bumps were produced by the standard maintainers/scripts/update.nix script.
-
-Bump claude-code and vscode-extensions.anthropic.claude-code to 2.1.358.
-
-Changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
-
+Without the change the build fails on `master` as https://hydra.nixos.org/build/358188502:
+```
+Failed Tests (1):
+  bloaty :: macho/inlines.test
+```
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +50,5 @@ Changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606884
-base-commit: 9003ad5e0e83b4cee61870c2fad738d334cca012
+GitHub: https://github.com/NixOS/nixpkgs/pull/606889
+base-commit: fe9712426b1957409119792e9edf18ebb4ec044c
