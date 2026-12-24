@@ -1,36 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labwc-tweaks: 0.1.0 -> 0.3.0
-Date: Thu, 24 Dec 2026 06:45:17 +0000
-Message-ID: <605581.c8023918530@nixpkgs.nixlore.dev>
-In-Reply-To: <605581@nixpkgs.nixlore.dev>
-References: <605581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mgba: 0.10.5 -> 0.11.0
+Date: Thu, 24 Dec 2026 06:46:12 +0000
+Message-ID: <606794.rc5043153924@nixpkgs.nixlore.dev>
+In-Reply-To: <606794.rc5043137691@nixpkgs.nixlore.dev>
+References: <606794@nixpkgs.nixlore.dev> <606794.rc5043137691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605581#issuecomment-8023918530
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606794#discussion_r5043153924
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/mg/mgba/package.nix b/pkgs/by-name/mg/mgba/package.nix
+> @@ -1,43 +1,36 @@
+> [...]
+> -  cmake,
+> +  stdenv,
+>    fetchFromGitHub,
+> -  ffmpeg,
+> +  cmake,
+>    discord-rpc,
+> -  libedit,
+> +  json_c,
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
-
-Command: `nixpkgs-review pr 605581`
-Commit: [`b86b09542eb79ac6070fb4a414ae44cd21b87f05`](https://github.com/NixOS/nixpkgs/commit/b86b09542eb79ac6070fb4a414ae44cd21b87f05) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b86b09542eb79ac6070fb4a414ae44cd21b87f05..pull/605581/head))
-Merge: [`b1152541640d00779c358f5e0ea7aac99a29a093`](https://github.com/NixOS/nixpkgs/commit/b1152541640d00779c358f5e0ea7aac99a29a093)
-
-Triggered by @kamadorueda (47480384)
-Logs: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/51528306519/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- labwc-tweaks
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- labwc-tweaks
+I don't think it's worth it, I can't think of a strong reason to want to disable it (unlike discord's rpc).
