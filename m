@@ -1,52 +1,35 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Alejandro Pinar Ruiz" <alejandropinarruiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sshx{,-server}: migrate to by-name
-Date: Tue, 26 May 2026 19:34:39 +0000
-Message-ID: <524558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add pinarruiz
+Date: Thu, 24 Dec 2026 18:08:09 +0000
+Message-ID: <606985.patch.843b7950d99d@nixpkgs.nixlore.dev>
+In-Reply-To: <606985@nixpkgs.nixlore.dev>
+References: <606985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524558
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606985/commits/843b7950d99db27546cbf39eba4aef9e2d35dacc
+X-GitHub-Login: pinarruiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260526193439.Aah_vlEKWwgNP9yjna55P_Lwm6CLdwGkWVT0GpiyKSY@z>
-
-This PR splits sshx and sshx-server into separate by‑name packages, removing the old shared mkSshxPackage function. Each package now has its own file and build logic, with sshx-server retaining its buildNpmPackage frontend build. The old top‑level entries in all-packages.nix are removed since the by‑name layout handles them.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524558
-base-commit: f2560a618324837d8cf64b445ecf1fdb58f5866b
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2b190122c8cc..38621a350e43 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -23965,6 +23965,12 @@
+     githubId = 6325757;
+     name = "pinage404";
+   };
++  pinarruiz = {
++    name = "Alejandro Pinar Ruiz";
++    email = "contact@mailr.es";
++    github = "pinarruiz";
++    githubId = 37040888;
++  };
+   pineapplehunter = {
+     email = "peshogo+nixpkgs@gmail.com";
+     github = "pineapplehunter";
