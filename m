@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] [Backport staging-26.11] glib-networking: 2.90.0 -> 2.90.1 (#596109)
-Date: Thu, 24 Dec 2026 09:41:05 +0000
-Message-ID: <606832.patch.665fb06e0d5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] Merge staging-next-26.11 into staging-26.11
+Date: Thu, 24 Dec 2026 09:41:06 +0000
+Message-ID: <606832.patch.4a3bd9147744@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/665fb06e0d5cc4e2f5f98f95fd5e36e08c41cff3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/4a3bd9147744f06b538cf413bfa6330a229bc652
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 665fb06e0d5cc4e2f5f98f95fd5e36e08c41cff3 is a merge and has no patch of its own.]
+[nixlore: commit 4a3bd9147744f06b538cf413bfa6330a229bc652 is a merge and has no patch of its own.]
