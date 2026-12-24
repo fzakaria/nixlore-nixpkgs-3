@@ -1,30 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niri-sidebar: 0.4.0 -> 0.5.0
-Date: Thu, 24 Dec 2026 15:14:04 +0000
-Message-ID: <606867.c8037488393@nixpkgs.nixlore.dev>
-In-Reply-To: <606867@nixpkgs.nixlore.dev>
-References: <606867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papirus-icon-theme: don't propagate icon theme dev outputs
+Date: Thu, 24 Dec 2026 15:14:52 +0000
+Message-ID: <605144.c8037510483@nixpkgs.nixlore.dev>
+In-Reply-To: <605144@nixpkgs.nixlore.dev>
+References: <605144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606867#issuecomment-8037488393
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605144#issuecomment-8037510483
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fin444 wants to merge this PR.
+I agree that separating the Breeze icon data from `libKF6BreezeIcons.so` would be worth investigating.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: fin444 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: fin444 is a maintainer of all touched packages on the master branch.
+My experiments confirm that `qtbase` remains in the runtime closures of both Papirus and Papirus Maia, even after removing the propagated development dependencies.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+A dedicated output containing only the Breeze icon theme files could substantially reduce the closure sizes of icon themes that inherit from Breeze.
+
+I think this would make a worthwhile follow-up PR.
