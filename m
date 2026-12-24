@@ -1,10 +1,12 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vale: 3.30.0 -> 3.33.1
-Date: Thu, 24 Dec 2026 16:06:39 +0000
-Message-ID: <606965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vale: 3.30.0 -> 3.33.1
+Date: Thu, 24 Dec 2026 16:06:40 +0000
+Message-ID: <606965.patch.2708dbfecd23@nixpkgs.nixlore.dev>
+In-Reply-To: <606965@nixpkgs.nixlore.dev>
+References: <606965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606965/commits/2708dbfecd231da13ce143789845df44864a4755
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,36 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/vale-cli/vale/compare/v3.30.0...v3.33.1
 
 Changelog: https://github.com/vale-cli/vale/releases/tag/v3.33.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606965
-base-commit: f01bbf08959285e6fa0205e81292089af3cf9987
+ pkgs/by-name/va/vale/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/va/vale/package.nix b/pkgs/by-name/va/vale/package.nix
+index 8de2500804f1..f01e751d095d 100644
+--- a/pkgs/by-name/va/vale/package.nix
++++ b/pkgs/by-name/va/vale/package.nix
+@@ -10,7 +10,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "vale";
+-  version = "3.30.0";
++  version = "3.33.1";
+ 
+   subPackages = [ "cmd/vale" ];
+ 
+@@ -18,13 +18,13 @@ buildGoModule (finalAttrs: {
+     owner = "vale-cli";
+     repo = "vale";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-8thzD6i0ZN78ZxKOVildLmHIpGhG+Mt+a68BLYEvK9o=";
++    hash = "sha256-9gxtR9158d4qUP8LECJoWgvKKq0oCh34/eXLajmOUi0=";
+   };
+ 
+   # go mod vendor prunes go-tree-sitter/php/tree_sitter/ because it is
+   # headers-only. see https://github.com/golang/go/issues/26366
+   proxyVendor = true;
+-  vendorHash = "sha256-POGX/mjQX6V978w8ZY6l2GfEoJHGXwa/e0kCPtDQKXk=";
++  vendorHash = "sha256-bQPYbVwwP3YqPpqIRZemUu/0eIrRkoxLyFXMYf5kAHk=";
+ 
+   ldflags = [
+     "-s"
