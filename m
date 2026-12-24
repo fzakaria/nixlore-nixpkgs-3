@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.fbneo: 0-unstable-2026-12-11 -> 0-unstable-2026-12-21
-Date: Thu, 24 Dec 2026 23:02:12 +0000
-Message-ID: <606270.c8048940300@nixpkgs.nixlore.dev>
-In-Reply-To: <606270@nixpkgs.nixlore.dev>
-References: <606270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.starlette-admin: 1.0.4 -> 1.0.5
+Date: Thu, 24 Dec 2026 23:02:27 +0000
+Message-ID: <607072.merged.1798153347@nixpkgs.nixlore.dev>
+In-Reply-To: <607072@nixpkgs.nixlore.dev>
+References: <607072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606270#issuecomment-8048940300
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607072
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.11 as ea6e25be1612093594edc028bdc7dd7ac514954e.
