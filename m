@@ -1,19 +1,17 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/mautrix: unify bridge modules
-Date: Thu, 24 Dec 2026 21:11:52 +0000
-Message-ID: <581772.c8046485075@nixpkgs.nixlore.dev>
-In-Reply-To: <581772@nixpkgs.nixlore.dev>
-References: <581772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] renode-dts2repl: 0-unstable-2026-12-10 -> 0-unstable-2026-12-22
+Date: Thu, 24 Dec 2026 21:12:21 +0000
+Message-ID: <603594.r6501125474@nixpkgs.nixlore.dev>
+In-Reply-To: <603594@nixpkgs.nixlore.dev>
+References: <603594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#issuecomment-8046485075
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603594#pullrequestreview-6501125474
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Vskilet @cyclic-pentane @eyJhb @frederictobiasc @pacien @sumnerevans Friendly ping!
+Approved.
 
-Now that this PR is ready for review, it would be wonderful if you could take a look and make sure everything works as expected for the modules you maintain.
-
-Once that's done, I think we should be good to merge. Thanks!
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
