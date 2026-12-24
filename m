@@ -1,117 +1,45 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] xorg-server: 21.1.25 -> 26.1.0
-Date: Thu, 24 Dec 2026 18:14:19 +0000
-Message-ID: <606988.patch.5f72738729fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/doc: note Xorg 26.1 compatibility changes
+Date: Thu, 24 Dec 2026 18:14:20 +0000
+Message-ID: <606988.patch.fbcc5904ef50@nixpkgs.nixlore.dev>
 In-Reply-To: <606988@nixpkgs.nixlore.dev>
 References: <606988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606988/commits/5f72738729fe2dffdb32ed5a9f580218335c7e70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606988/commits/fbcc5904ef50c06acdcc18b35e878ed1d1d8f6cb
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224181419.SF8IXd_0Bg8Qv7Y6LzwVn-EZvp81ntxc68riuZFsWUw@z>
 
-Adopt upstream layout for video driver ABI 28. The new version removed
-Secure RPC, the only user of libtirpc.
-
-Assisted-by: Codex, GPT-6.3-Astra medium
 ---
- pkgs/by-name/xo/xorg-server/package.nix | 27 +++----------------------
- pkgs/by-name/xv/xvfb/package.nix        |  1 -
- 2 files changed, 3 insertions(+), 25 deletions(-)
+ nixos/doc/manual/release-notes/rl-2705.section.md | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/xo/xorg-server/package.nix b/pkgs/by-name/xo/xorg-server/package.nix
-index 2716098d017c..2f45131f6d75 100644
---- a/pkgs/by-name/xo/xorg-server/package.nix
-+++ b/pkgs/by-name/xo/xorg-server/package.nix
-@@ -11,7 +11,6 @@
-   # deps
-   dbus,
-   dri-pkgconfig-stub,
--  fetchpatch,
-   font-util,
-   libdrm,
-   libepoxy,
-@@ -19,7 +18,6 @@
-   libGL,
-   libGLU,
-   libpciaccess,
--  libtirpc,
-   libunwind,
-   libx11,
-   libxau,
-@@ -60,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # `xvfb` inherits `version` and `src` from here, leading to many rebuilds. If
-   # necessary, these can be moved out of lockstep in order to merge updates
-   # quickly.
--  version = "21.1.25";
-+  version = "26.1.0";
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 57183797a509..4fbf038badc9 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -4,7 +4,8 @@
  
-   outputs = [
-     "out"
-@@ -69,20 +67,10 @@ stdenv.mkDerivation (finalAttrs: {
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
-   src = fetchurl {
-     url = "mirror://xorg/individual/xserver/xorg-server-${finalAttrs.version}.tar.xz";
--    hash = "sha256-atTjx7WaMJsyyS5cFc4SZxEPnhPxrHjaYjYaYo2hoOs=";
-+    hash = "sha256-xnM8zJW+9XYRLI3yOtdihDUuM5/vvfYHWDdlItuDXxw=";
-   };
+-- Create the first release note entry in this section!
++- Xorg Server has been updated from 21.1 to 26.1, its first major release in five years.
++  If you use proprietary NVIDIA drivers with Xorg, review the [driver compatibility changes](#sec-release-27.05-incompatibilities) before upgrading.
  
--  patches = [
--    # Revert "damage: Unlink a damage from the list it was actually inserted on"
--    # Upstream broke AMD drivers see issue below.
--    # https://gitlab.freedesktop.org/xorg/xserver/-/issues/1930
--    (fetchpatch {
--      name = "revert-damage-unlink-abi-break.patch";
--      url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/a10192e7c3237a707e9bb712a566e2f14415dddd.patch";
--      hash = "sha256-vtloUZrdtQ9L56KhNy7m3praW9KmeMmwVGM+rX5EmUw=";
--    })
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+  patches = lib.optionals stdenv.hostPlatform.isDarwin [
-     ./darwin/bundle_main.patch
-     ./darwin/find-cpp.patch
-     ./darwin/stub.patch
-@@ -124,9 +112,6 @@ stdenv.mkDerivation (finalAttrs: {
-     libdrm
-     libgbm
-   ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
--    libtirpc
--  ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.bootstrap_cmds
-     mesa
-@@ -166,18 +151,12 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     "-Dglamor=false"
--    "-Dsecure-rpc=false"
-     "-Dint10=false"
-     "-Dpciaccess=false"
-     "-Dapple-application-name=XQuartz"
-     "-Dapple-applications-dir=${placeholder "out"}/Applications"
-     "-Dbundle-id-prefix=org.nixos.xquartz"
-     "-Dsha1=CommonCrypto"
--  ]
--  ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
--    # fixed upstream (unreleased)
--    "-Dudev=false"
--    "-Dudev_kms=false"
-   ];
+ ## New Modules {#sec-release-27.05-new-modules}
  
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-diff --git a/pkgs/by-name/xv/xvfb/package.nix b/pkgs/by-name/xv/xvfb/package.nix
-index 934fade5a795..c4eec85c7b48 100644
---- a/pkgs/by-name/xv/xvfb/package.nix
-+++ b/pkgs/by-name/xv/xvfb/package.nix
-@@ -84,7 +84,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "-Dxephyr=false"
-     "-Dxorg=false"
-     "-Dxnest=false"
--    "-Dsecure-rpc=false"
-     "-Dudev=false"
-     "-Dudev_kms=false"
+@@ -97,6 +98,12 @@
  
+ - `machine.shell_interact()` was removed from the NixOS test-driver. Use the [SSH backdoor instead](#sec-nixos-test-ssh-access).
+ 
++- Xorg Server 26.1 requires video driver ABI 28.
++  Xorg sessions may fail to start with proprietary NVIDIA drivers that lack ABI 28 support, including the 390, 470 and 535 series and 580 releases through 580.196.11.
++  If you set [](#opt-hardware.nvidia.branch) or [](#opt-hardware.nvidia.package), check that your driver supports both Xorg 26.1 and your GPU before upgrading.
++  If no compatible proprietary driver is available, consider switching to Nouveau.
++  Xorg also dropped support for Secure RPC (`SUN-DES-1`) authentication.
++
+ - `shellhub-agent` was updated to 0.32.0. The agent now refuses a plain `http://` value for [](#opt-services.shellhub-agent.server) on a host that is not loopback. To keep a plain HTTP server, set `systemd.services.shellhub-agent.environment.SHELLHUB_ALLOW_INSECURE_SERVER = "true"`. SFTP for accounts with a restricted shell (for example `nologin` or `git-shell`) now needs `SHELLHUB_SFTP_ALLOW_RESTRICTED_SHELLS = "true"` in the same place.
+ 
+ - The `services.ocis` module and the `ocis_5-bin` package have been removed because they are outdated and no longer maintained in Nixpkgs.
