@@ -1,53 +1,49 @@
-From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/70] nixos/i18n: set SYSTEMD_LOCALE_DIRECTORY to /run/current-system/sw/lib/locale
-Date: Thu, 24 Dec 2026 09:06:07 +0000
-Message-ID: <606823.patch.a374d3279e23@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/70] nixos/test-driver: only clean up vhost_vsock if it exists
+Date: Thu, 24 Dec 2026 09:06:08 +0000
+Message-ID: <606823.patch.58db54c5adb0@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/a374d3279e23293297e347762269e5e58fd4cbd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/58db54c5adb06aa8cc681cb69f81c8022e37e004
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090607.TZ6U50drx0actRyHz2SWIvPGk8B80wnkdBOvN2WZux4@z>
+Message-ID: <20261224090608.bIM09dgWv02sTfSPpai7Ui29A0GAKjd1kJNicjzhLh8@z>
 
+Closes #594099
 ---
- nixos/modules/config/i18n.nix   | 2 ++
- nixos/tests/systemd-localed.nix | 3 +++
- 2 files changed, 5 insertions(+)
+ nixos/lib/test-driver/src/test_driver/driver.py      | 2 +-
+ nixos/tests/nixos-test-driver/nspawn-interactive.nix | 4 ++++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
-index 5b9d862db823..fa1c7f647d21 100644
---- a/nixos/modules/config/i18n.nix
-+++ b/nixos/modules/config/i18n.nix
-@@ -199,6 +199,7 @@ in
+diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
+index 47ed6c1c0715..f6ae583c6c48 100644
+--- a/nixos/lib/test-driver/src/test_driver/driver.py
++++ b/nixos/lib/test-driver/src/test_driver/driver.py
+@@ -324,7 +324,7 @@ class Driver:
+                 except Exception as e:
+                     self.logger.error(f"Error during cleanup of vlan{vlan.nr}: {e}")
  
-     environment.sessionVariables = {
-       LOCALE_ARCHIVE = "/run/current-system/sw/lib/locale/locale-archive";
-+      SYSTEMD_LOCALE_DIRECTORY = "/run/current-system/sw/lib/locale";
-     }
-     # When imperative, leave LANG/LC_* to pam_systemd so /etc/set-environment
-     # does not override what localectl wrote to /etc/locale.conf.
-@@ -211,6 +212,7 @@ in
+-            if self.config.enable_ssh_backdoor:
++            if self.config.enable_ssh_backdoor and self.config.vms:
+                 try:
+                     del self.vhost_vsock
+                 except Exception as e:
+diff --git a/nixos/tests/nixos-test-driver/nspawn-interactive.nix b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
+index f37faf5bb4b8..ef587dcfc2fa 100644
+--- a/nixos/tests/nixos-test-driver/nspawn-interactive.nix
++++ b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
+@@ -15,6 +15,10 @@ in
+   name = "nspawn-interactive";
+   meta.teams = [ lib.teams.test-driver ];
  
-     systemd.globalEnvironment = lib.mkIf (cfg.glibcLocales != null && cfg.supportedLocales != [ ]) {
-       LOCALE_ARCHIVE = "${cfg.glibcLocales}/lib/locale/locale-archive";
-+      SYSTEMD_LOCALE_DIRECTORY = "${cfg.glibcLocales}/lib/locale";
-     };
- 
-     # ‘/etc/locale.conf’ is used by systemd.
-diff --git a/nixos/tests/systemd-localed.nix b/nixos/tests/systemd-localed.nix
-index 308d90122868..48ed518f36fe 100644
---- a/nixos/tests/systemd-localed.nix
-+++ b/nixos/tests/systemd-localed.nix
-@@ -19,5 +19,8 @@
- 
-     status, stdout = machine.execute("localectl")
-     t.assertIn("X11 Layout: jp", stdout)
++  # Make sure we don't regress on https://github.com/NixOS/nixpkgs/issues/594099,
++  # test-failure with sshBackdoor.enable=true and only container tests.
++  sshBackdoor.enable = true;
 +
-+    status, stdout = machine.execute("localectl list-locales")
-+    t.assertIn("en_US.UTF-8", stdout)
-   '';
- }
+   containers.machine = {
+     imports = [ ../common/x11.nix ];
+     virtualisation.vlans = [ ];
