@@ -1,85 +1,38 @@
-From: "Defelo" <mail@defelo.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicle-desktop: 0.20.0 -> 0.21.0
+Subject: [PATCH 1/1] croaring: 5.6.1 -> 5.7.1
 Date: Thu, 24 Dec 2026 18:22:44 +0000
-Message-ID: <606990.patch.e4eaaf356704@nixpkgs.nixlore.dev>
-In-Reply-To: <606990@nixpkgs.nixlore.dev>
-References: <606990@nixpkgs.nixlore.dev>
+Message-ID: <606991.patch.5dc6c8368421@nixpkgs.nixlore.dev>
+In-Reply-To: <606991@nixpkgs.nixlore.dev>
+References: <606991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606990/commits/e4eaaf3567049f48774ff7b394b08954bafdfaa4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606991/commits/5dc6c83684215985e90379f5e17214782a57f7d5
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://radicle.network/nodes/seed.radicle.dev/rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5/tree/desktop/CHANGELOG.md
-(cherry picked from commit 4cf950d72c9833edf3f8692653f0f0e09675cee7)
 ---
- pkgs/by-name/ra/radicle-desktop/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/by-name/cr/croaring/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ra/radicle-desktop/package.nix b/pkgs/by-name/ra/radicle-desktop/package.nix
-index c2206b036489..716834814101 100644
---- a/pkgs/by-name/ra/radicle-desktop/package.nix
-+++ b/pkgs/by-name/ra/radicle-desktop/package.nix
-@@ -9,9 +9,9 @@
-   fetchNpmDeps,
-   npmHooks,
-   lib,
--  libgit2,
-+  libgit2_2,
-   libsoup_3,
--  nodejs,
-+  nodejs_24,
-   openssh,
-   openssl,
-   pkg-config,
-@@ -28,7 +28,7 @@
+diff --git a/pkgs/by-name/cr/croaring/package.nix b/pkgs/by-name/cr/croaring/package.nix
+index 088b2c5ce5b0..2be8a89f7b49 100644
+--- a/pkgs/by-name/cr/croaring/package.nix
++++ b/pkgs/by-name/cr/croaring/package.nix
+@@ -8,13 +8,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "radicle-desktop";
--  version = "0.20.0";
-+  version = "0.21.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "croaring";
+-  version = "5.6.1";
++  version = "5.7.1";
  
-   __structuredAttrs = true;
- 
-@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       git -C $out rev-parse --short HEAD > $out/.git_head
-       rm -rf $out/.git
-     '';
--    hash = "sha256-Ir091WAyqsZdYMqx6aGsc4XP3nCoDmNkoQ1FVhnNNSA=";
-+    hash = "sha256-lBl8UiwNvspj/QiNU1DESPsFBrFAUUqtN26+6WBwF7E=";
+   src = fetchFromGitHub {
+     owner = "RoaringBitmap";
+     repo = "CRoaring";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-b1DxAM8X5mDhBvzuFII0Vs+MpIghKOF9INKrhM7xsWo=";
++    hash = "sha256-OMZvE6H5W5zhMw+sKyBx4oWEHxCocAonnBrya77h4Ss=";
    };
  
-   postPatch = ''
-@@ -65,10 +65,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-8dJYWm/UPp8YusejRzbrK4F8Fngt0J3ConNsy1Tlu5U=";
-+    hash = "sha256-XjLqOWF+ZCOG+s7VuPXZwHyy9RYhIYo2/K64rJ8gM3o=";
-   };
- 
--  cargoHash = "sha256-25XlymGBeOFzVMQi7yeVf/cf8ms06Rtn1Co49Ck7Sw0=";
-+  cargoHash = "sha256-8wCeeNnkOzlYzItHRUbrVce3Zf9GfNvqh9nGDnWZ/NU=";
- 
-   cargoRoot = "desktop";
-   buildAndTestSubdir = "desktop";
-@@ -90,7 +90,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeBuildInputs = [
-     cargo-tauri.hook
-     npmHooks.npmConfigHook
--    nodejs
-+    nodejs_24
-     pkg-config
-     wrapGAppsHook4
-   ];
-@@ -98,7 +98,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildInputs = [
-     glib
-     gtk3
--    libgit2
-+    libgit2_2
-     libsoup_3
-     openssl
-   ]
+   # roaring.pc.in cannot handle absolute CMAKE_INSTALL_*DIRs, nor
