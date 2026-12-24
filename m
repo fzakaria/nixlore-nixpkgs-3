@@ -1,31 +1,66 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next-26.11 iteration 2 - 2026-12-24
-Date: Thu, 24 Dec 2026 09:40:53 +0000
-Message-ID: <606832@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.asyncssh: use finalAttrs
+Date: Thu, 24 Dec 2026 09:40:54 +0000
+Message-ID: <606832.patch.339d750a4613@nixpkgs.nixlore.dev>
+In-Reply-To: <606832@nixpkgs.nixlore.dev>
+References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/339d750a4613c058c110e25a4e594c8ce9eb2501
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094053.1uhS0SHR92HSfk8cOZsoaEHF9qWWNlBZ2EkUKdz3N-w@z>
+Message-ID: <20261224094054.O8X3bH2L_N5f4Yi8I44A0r6caZo5W2gZ3cQFeDk92do@z>
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next-26.11/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-26.11-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-26.11
-  https://hydra.nixos.org/jobset/nixos/staging-next-26.11-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-26.11: https://github.com/NixOS/nixpkgs/pull/592855
-
-##### Important breakages
-_nothing so far :-)_
-
+(cherry picked from commit e282f2f2789b4e371c869def0a6446fbff8ad3f5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606832
-base-commit: 98f27b1973ce7c64b52ef5279b443ac8ce8a93b1
+ pkgs/development/python-modules/asyncssh/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/asyncssh/default.nix b/pkgs/development/python-modules/asyncssh/default.nix
+index d691bea83589..595ef16723a8 100644
+--- a/pkgs/development/python-modules/asyncssh/default.nix
++++ b/pkgs/development/python-modules/asyncssh/default.nix
+@@ -18,7 +18,7 @@
+   typing-extensions,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "asyncssh";
+   version = "2.24.2";
+   pyproject = true;
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "ronf";
+     repo = "asyncssh";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-wby8Jo9m5YyJIRlu4XJALMT1XlOSeXE6w14PqmQXS9o=";
+   };
+ 
+@@ -55,7 +55,7 @@ buildPythonPackage rec {
+     openssl
+     pytestCheckHook
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+   patches = [
+     # Reverts https://github.com/ronf/asyncssh/commit/4b3dec994b3aa821dba4db507030b569c3a32730
+@@ -81,7 +81,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Asynchronous SSHv2 Python client and server library";
+     homepage = "https://asyncssh.readthedocs.io/";
+-    changelog = "https://github.com/ronf/asyncssh/blob/v${version}/docs/changes.rst";
++    changelog = "https://github.com/ronf/asyncssh/blob/${finalAttrs.src.tag}/docs/changes.rst";
+     license =
+       with lib.licenses;
+       OR [
+@@ -90,4 +90,4 @@ buildPythonPackage rec {
+       ];
+     maintainers = [ ];
+   };
+-}
++})
