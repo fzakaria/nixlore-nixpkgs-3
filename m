@@ -1,17 +1,31 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nss: enable strictDeps, structuredAttrs, fix shebang, modernize
-Date: Wed, 30 Dec 2026 00:15:12 +0000
-Message-ID: <607792.c8204436528@nixpkgs.nixlore.dev>
-In-Reply-To: <607792@nixpkgs.nixlore.dev>
-References: <607792@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next-26.11 iteration 2 - 2026-12-24
+Date: Thu, 24 Dec 2026 09:40:53 +0000
+Message-ID: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607792#issuecomment-8204436528
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224094053.1uhS0SHR92HSfk8cOZsoaEHF9qWWNlBZ2EkUKdz3N-w@z>
 
-> This does not in fact include #601034, but only partially re-implements it.
+##### Helpful links
 
-Should now be fixed?
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next-26.11/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-26.11-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-26.11
+  https://hydra.nixos.org/jobset/nixos/staging-next-26.11-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-26.11: https://github.com/NixOS/nixpkgs/pull/592855
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606832
+base-commit: 98f27b1973ce7c64b52ef5279b443ac8ce8a93b1
