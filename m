@@ -1,17 +1,15 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-whatsapp: 26.12 -> 0.2612.0
-Date: Thu, 24 Dec 2026 23:46:12 +0000
-Message-ID: <606824.rc5051055210@nixpkgs.nixlore.dev>
-In-Reply-To: <606824.rc5046002020@nixpkgs.nixlore.dev>
-References: <606824@nixpkgs.nixlore.dev> <606824.rc5046002020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olympus-unwrapped: dotnet 8 -> 10
+Date: Thu, 24 Dec 2026 23:47:13 +0000
+Message-ID: <607029.merged.1798156033@nixpkgs.nixlore.dev>
+In-Reply-To: <607029@nixpkgs.nixlore.dev>
+References: <607029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606824#discussion_r5051055210
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607029
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mautrix-whatsapp/package.nix b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-
-Probably not remove, just have to figure out how to get it to parse the tags properly I suppose
+Merged into master as 8e55e449236f4c85006938cd643fb740e61fce4f.
