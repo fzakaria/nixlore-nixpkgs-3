@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sqlcipher3: 0.6.5 -> 0.7.0
-Date: Thu, 24 Dec 2026 13:25:56 +0000
-Message-ID: <606915.patch.a02cca42206f@nixpkgs.nixlore.dev>
-In-Reply-To: <606915@nixpkgs.nixlore.dev>
-References: <606915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] vimPlugins: update on 2026-12-24
+Date: Thu, 24 Dec 2026 13:28:11 +0000
+Message-ID: <606850.r6496792151@nixpkgs.nixlore.dev>
+In-Reply-To: <606850@nixpkgs.nixlore.dev>
+References: <606850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606915/commits/a02cca42206f100657c3e235e5e47a33eb5e4904
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606850#pullrequestreview-6496792151
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sqlcipher3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/sqlcipher3/default.nix b/pkgs/development/python-modules/sqlcipher3/default.nix
-index f0dd309bbe45..e40005143c78 100644
---- a/pkgs/development/python-modules/sqlcipher3/default.nix
-+++ b/pkgs/development/python-modules/sqlcipher3/default.nix
-@@ -8,7 +8,7 @@
- }:
- let
-   pname = "sqlcipher3";
--  version = "0.6.5";
-+  version = "0.7.0";
- in
- buildPythonPackage {
-   inherit pname version;
-@@ -16,7 +16,7 @@ buildPythonPackage {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Nop38byPaluIp7B3S89oHcgSdRGUhyejWSI2Ke/Z1jQ=";
-+    hash = "sha256-cV3KJRYjfNBRGwuh4U7CCRyzK/fwtZiLBBFbT5CNS2Y=";
-   };
- 
-   postPatch = ''
+LGTM
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
