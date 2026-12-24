@@ -1,15 +1,15 @@
-From: "chrisportela" <chrisportela@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openclaw: 2026.10.5 -> 2026.12.20
-Date: Thu, 24 Dec 2026 18:19:09 +0000
-Message-ID: <606951.c8042357403@nixpkgs.nixlore.dev>
-In-Reply-To: <606951@nixpkgs.nixlore.dev>
-References: <606951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.starlette-admin: 1.0.4 -> 1.0.5
+Date: Thu, 24 Dec 2026 18:19:28 +0000
+Message-ID: <603515.merged.1798136368@nixpkgs.nixlore.dev>
+In-Reply-To: <603515@nixpkgs.nixlore.dev>
+References: <603515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606951#issuecomment-8042357403
-X-GitHub-Login: chrisportela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603515
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're in the process of trying to merge #606548 first then we can rebase and merge this. They have similar fixes.
+Merged into master as aa95c4512191da26669a887878a3eccc9f09b281.
