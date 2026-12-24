@@ -1,45 +1,48 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] bazaar: 0.10.0 -> 0.10.1
-Date: Thu, 24 Dec 2026 09:41:17 +0000
-Message-ID: <606832.patch.ff08af104ef9@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] bustle: 0.13.0 -> 0.14.0
+Date: Thu, 24 Dec 2026 09:41:18 +0000
+Message-ID: <606832.patch.e4c881ca8edd@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/ff08af104ef9dcd688d33306c70b871614b3733a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/e4c881ca8eddbb959b1dbad4420cef26f536a27c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094117.6PyvBPC8qGqBRjPlDYvptVGuNkzS4q_7CQp1llN0z7s@z>
+Message-ID: <20261224094118.P_2WX8iUn8yvAeT9A9g7XVll2G1fOGLtiUIBmO1ZteA@z>
 
-changelog: https://gitlab.gnome.org/World/bazaar/-/releases/v0.10.1
-
-diff: https://gitlab.gnome.org/World/bazaar/-/compare/v0.10.0...v0.10.1
-(cherry picked from commit 1984129d2935fe77f4f34d1fa46ca61d2ae0a675)
+diff: https://gitlab.gnome.org/World/bustle/-/compare/0.13.0...0.14.0
+(cherry picked from commit 0af56a67d2ccd335868d4ac003a6450311ec9869)
 ---
- pkgs/by-name/ba/bazaar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/bu/bustle/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ba/bazaar/package.nix b/pkgs/by-name/ba/bazaar/package.nix
-index a9837f266f7f..ce5609443cac 100644
---- a/pkgs/by-name/ba/bazaar/package.nix
-+++ b/pkgs/by-name/ba/bazaar/package.nix
-@@ -37,7 +37,7 @@
+diff --git a/pkgs/by-name/bu/bustle/package.nix b/pkgs/by-name/bu/bustle/package.nix
+index ebdf1210d462..6d76109e2a92 100644
+--- a/pkgs/by-name/bu/bustle/package.nix
++++ b/pkgs/by-name/bu/bustle/package.nix
+@@ -19,19 +19,19 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "bazaar";
--  version = "0.10.0";
-+  version = "0.10.1";
+   pname = "bustle";
+-  version = "0.13.0";
++  version = "0.14.0";
  
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
      owner = "World";
-     repo = "bazaar";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ahcyVcI0h+ZCfSA/3HKuaC3iyeXcwW2O32oxsXF0Pg8=";
-+    hash = "sha256-Pt3fhGyvshGnPNLPYNk/btYTz6D4sftJpCJuwFcbkbs=";
+     repo = "bustle";
+     tag = finalAttrs.version;
+-    hash = "sha256-+Pl4ze1nrC27NIfJ4FNc3iqYWBtCBpHp2zZNAxAPbJk=";
++    hash = "sha256-wpJGmHIpu1hlUmyxHQEiIrsMvW6hs8ElgZXCu37INSs=";
    };
  
-   nativeBuildInputs = [
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-el1zVFE8hsmIisHO+btvnA0WVN9bN8iuVPaSF02ovCI=";
++    hash = "sha256-YtyvAFnJOYaIaWDiPdSXQzh0UQADSiq/8BlgfR51xD8=";
+   };
+ 
+   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
