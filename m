@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] cliproxyapi: 8.1.35 -> 8.1.37
-Date: Thu, 24 Dec 2026 06:31:24 +0000
-Message-ID: <606797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cliproxyapi: 8.1.35 -> 8.1.37
+Date: Thu, 24 Dec 2026 06:31:25 +0000
+Message-ID: <606797.patch.474420678d2b@nixpkgs.nixlore.dev>
+In-Reply-To: <606797@nixpkgs.nixlore.dev>
+References: <606797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606797/commits/474420678d2bc0022d82d999999600419826b701
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #606556.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2f91074fddf54cac54cfe620ee3a9b61189e4ab0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606797
-base-commit: bd96d8731ccbf5b4d2915dc2777d117052733ff4
+ pkgs/by-name/cl/cliproxyapi/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cl/cliproxyapi/package.nix b/pkgs/by-name/cl/cliproxyapi/package.nix
+index 95c2230a68f2..0758f45cc64f 100644
+--- a/pkgs/by-name/cl/cliproxyapi/package.nix
++++ b/pkgs/by-name/cl/cliproxyapi/package.nix
+@@ -11,13 +11,13 @@ buildGoModule (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   pname = "cliproxyapi";
+-  version = "8.1.35";
++  version = "8.1.37";
+ 
+   src = fetchFromGitHub {
+     owner = "router-for-me";
+     repo = "CLIProxyAPI";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-yAcyHeyDuM83NSsmlXqdjuTFWOUmJho4x2+qmPbluGE=";
++    hash = "sha256-n90NfraLyOCEDotLa46YsgDRjtdFd9+BRGrRn1OQk2g=";
+   };
+ 
+   vendorHash = "sha256-0Z+YLc70yYGHhsEqqLoHCsZe5n9lIFLiRQ+yzejqDfg=";
