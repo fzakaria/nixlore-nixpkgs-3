@@ -1,55 +1,119 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] polyversal-coz-linux-patcher: init at 2.3.3
-Date: Thu, 24 Dec 2026 16:42:46 +0000
-Message-ID: <606972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] polyversal-coz-linux-patcher: init at 2.3.3
+Date: Thu, 24 Dec 2026 16:42:47 +0000
+Message-ID: <606972.patch.36102634cd4f@nixpkgs.nixlore.dev>
+In-Reply-To: <606972@nixpkgs.nixlore.dev>
+References: <606972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606972/commits/36102634cd4fbd0bb8637fd109a12b5a642567aa
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #502022
-
-init [polyversal-coz-linux-patcher](https://github.com/CommitteeOfZero/polyversal-coz-linux-patcher), installer for Committee of Zero's Science Adventure Steam patches on Linux
-
-Tested on NixOS (x86_64-linux) with STEINS;GATE from Steam, patch 2.2.0, GE-Proton10-10 and protontricks 1.15.2. Installing the patch and uninstalling worked as expected.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606972
-base-commit: 8189ae05c8c4bc207c648ad58c2b3f2e561494fe
+ .../polyversal-coz-linux-patcher/package.nix  | 93 +++++++++++++++++++
+ 1 file changed, 93 insertions(+)
+ create mode 100644 pkgs/by-name/po/polyversal-coz-linux-patcher/package.nix
+
+diff --git a/pkgs/by-name/po/polyversal-coz-linux-patcher/package.nix b/pkgs/by-name/po/polyversal-coz-linux-patcher/package.nix
+new file mode 100644
+index 000000000000..d8fbf387faa1
+--- /dev/null
++++ b/pkgs/by-name/po/polyversal-coz-linux-patcher/package.nix
+@@ -0,0 +1,93 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  makeWrapper,
++  bash,
++  coreutils,
++  curl,
++  gawk,
++  gnugrep,
++  gnused,
++  gnutar,
++  gzip,
++  ncurses,
++  pciutils,
++  protontricks,
++  util-linux,
++  zenity,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "polyversal-coz-linux-patcher";
++  version = "2.3.3";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "CommitteeOfZero";
++    repo = "polyversal-coz-linux-patcher";
++    tag = finalAttrs.version;
++    hash = "sha256-9lYfnwQUDJarTI6NPZA7sI7IuM1dQQ0xSeNSqCkHj00=";
++  };
++
++  # Same changes as upstream's PKGBUILD: keep logs and downloads out of the
++  # script's own directory, and skip the update check, which is only done when
++  # the channel is "release"
++  postPatch = ''
++    substituteInPlace polyversal \
++      --replace-fail 'DATADIR=$(dirname "$0")' 'DATADIR=''${XDG_DATA_HOME:-$HOME/.local/share}/polyversal-patcher' \
++      --replace-fail 'readonly VERSION=dev' 'readonly VERSION=${finalAttrs.version}' \
++      --replace-fail 'readonly CHANNEL=git' 'readonly CHANNEL=nixpkgs'
++  '';
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildInputs = [ bash ];
++
++  installPhase = ''
++    runHook preInstall
++
++    # The script shows its own file name in messages, so don't use wrapProgram.
++    # Prefer the user's protontricks, since programs.steam.protontricks
++    # configures it to find the Proton builds in extraCompatPackages
++    install -Dm755 polyversal $out/libexec/polyversal
++    makeWrapper $out/libexec/polyversal $out/bin/polyversal \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          coreutils
++          curl
++          gawk
++          gnugrep
++          gnused
++          gnutar
++          gzip
++          ncurses
++          pciutils
++          util-linux
++          zenity
++        ]
++      } \
++      --suffix PATH : ${lib.makeBinPath [ protontricks ]}
++
++    runHook postInstall
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Installer for Committee of Zero's Science Adventure Steam patches on Linux";
++    homepage = "https://github.com/CommitteeOfZero/polyversal-coz-linux-patcher";
++    changelog = "https://github.com/CommitteeOfZero/polyversal-coz-linux-patcher/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ iedame ];
++    mainProgram = "polyversal";
++    platforms = lib.platforms.linux;
++  };
++})
