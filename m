@@ -1,19 +1,31 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.datamodel-code-generator: 0.71.0 -> 0.116.0
-Date: Mon, 28 Sep 2026 12:28:15 +0000
-Message-ID: <567856.r5338599121@nixpkgs.nixlore.dev>
-In-Reply-To: <567856@nixpkgs.nixlore.dev>
-References: <567856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gcr-ssh-agent: add assertion for yubikey-agent
+Date: Thu, 24 Dec 2026 12:36:53 +0000
+Message-ID: <605458.rc5046263050@nixpkgs.nixlore.dev>
+In-Reply-To: <605458.patch.c1f8485e42c2@nixpkgs.nixlore.dev>
+References: <605458@nixpkgs.nixlore.dev> <605458.patch.c1f8485e42c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567856#pullrequestreview-5338599121
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605458#discussion_r5046263050
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260928122815.JL8ksLqmQ3CtlRZNsJwn8wXK9VdAgWZNq4FUG-rSe00@z>
 
-The PR's base branch is set to `master`, and this PR causes 675 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+> diff --git a/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix b/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix
+> @@ -33,12 +35,20 @@ in
+> [...]
+> +        message = ''
+> +          `${sshOpts.startAgent}' (defined in ${lib.showFiles sshOpts.startAgent.files}) and `${opts.enable}' (defined in ${lib.showFiles opts.enable.files}) cannot both be enabled at the same time.
+> +          These options conflict because only one SSH agent can be installed at a time.'';
+> +      }
+> +      {
+> +        assertion = !yubikeyAgentCfg.enable;
+> +        message = ''
+> +          `yubikey-agent` (defined in ${lib.showFiles yubikeyAgentOpts.enable.files}) and `gcr-ssh-agent` (defined in ${lib.showFiles opts.enable.files}) cannot both be enabled at the same time.
+
+Full option paths (like the assertion above) might be easier to debug for users
+
+```suggestion
+          `${yubikeyAgentOpts.enable}' (defined in ${lib.showFiles yubikeyAgentOpts.enable.files}) and `${opts.enable}' (defined in ${lib.showFiles opts.enable.files}) cannot both be enabled at the same time.
+```
