@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Noi0103" <noi0103@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] assimp: 6.0.5 -> 6.0.6
-Date: Thu, 24 Dec 2026 09:42:21 +0000
-Message-ID: <606832.patch.6a665f066482@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] perlPackages.CGI: 4.59 -> 4.72
+Date: Thu, 24 Dec 2026 09:42:22 +0000
+Message-ID: <606832.patch.922c44099268@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/6a665f06648258e08956935af056645c01bcb2c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/922c440992681e19c43d0b49701a4662af2aebc0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094221.pC9yGBggn3XfFIjy_TSC_fg_KECaU3M7wZYJDkgbjfY@z>
+Message-ID: <20261224094222.qsZFONmIos59bqpf4lSkFjCwezySsskBm-Eb2nFTxDw@z>
 
-(cherry picked from commit 11d131d950f3239d3a271a22af40903bdfabcb9f)
+https://github.com/leejo/CGI.pm/releases/tag/v4.60
+https://github.com/leejo/CGI.pm/releases/tag/v4.61
+https://github.com/leejo/CGI.pm/releases/tag/v4.62
+https://github.com/leejo/CGI.pm/releases/tag/v4.63
+https://github.com/leejo/CGI.pm/releases/tag/v4.64
+https://github.com/leejo/CGI.pm/releases/tag/v4.65
+https://github.com/leejo/CGI.pm/releases/tag/v4.66
+https://github.com/leejo/CGI.pm/releases/tag/v4.67
+https://github.com/leejo/CGI.pm/releases/tag/v4.68
+https://github.com/leejo/CGI.pm/releases/tag/4.69
+https://github.com/leejo/CGI.pm/releases/tag/v4.70
+https://github.com/leejo/CGI.pm/releases/tag/v4.71
+https://github.com/leejo/CGI.pm/releases/tag/v4.72
+
+(cherry picked from commit 430774ddc6ddc26d4c81b379de6d9fed8b160b20)
 ---
- pkgs/by-name/as/assimp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/as/assimp/package.nix b/pkgs/by-name/as/assimp/package.nix
-index b703276b365d..cafb317c8aa6 100644
---- a/pkgs/by-name/as/assimp/package.nix
-+++ b/pkgs/by-name/as/assimp/package.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 291408ede977..9f4864cf6333 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -4563,10 +4563,10 @@ with self;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "assimp";
--  version = "6.0.5";
-+  version = "6.0.6";
-   outputs = [
-     "out"
-     "lib"
-@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "assimp";
-     repo = "assimp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QWBi1pl5C76UtPhB6SmFipm9oEdnfhELMT3MqfV6oxg=";
-+    hash = "sha256-p0f+deb5ba96k3iNlPE6M8i97xHIvEWeufWQ3qJ54pQ=";
-   };
- 
-   # assimp vendors many libraries that we have available in Nixpkgs, and offers no good way of pulling them from non-vendored sources.
+   CGI = buildPerlPackage {
+     pname = "CGI";
+-    version = "4.59";
++    version = "4.72";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/L/LE/LEEJO/CGI-4.59.tar.gz";
+-      hash = "sha256-be5LibiLEOd8lvPAjRm1hq74M7F6Ql1hiq19KMJi+Rw=";
++      url = "mirror://cpan/authors/id/L/LE/LEEJO/CGI-4.72.tar.gz";
++      hash = "sha256-urwcpy2xiAg6HDgS3r6IxEc7lDsffGYigc1XxYCovdk=";
+     };
+     buildInputs = [
+       TestDeep
