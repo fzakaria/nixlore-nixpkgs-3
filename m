@@ -1,52 +1,70 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cyst: init at 0.1.2
-Date: Thu, 24 Dec 2026 00:51:24 +0000
-Message-ID: <606721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cyst: init at 0.1.2
+Date: Thu, 24 Dec 2026 00:51:25 +0000
+Message-ID: <606721.patch.e8a487d5ba06@nixpkgs.nixlore.dev>
+In-Reply-To: <606721@nixpkgs.nixlore.dev>
+References: <606721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606721/commits/e8a487d5ba069b2b2c9396aca8a16a08141aec16
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224005124.e1y7qbdZyHmDG6H0HhX4h4fwE4u8qn2ibaxu1FkIZOg@z>
-
-https://github.com/Squirreljetpack/cyst
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606721
-base-commit: 11e73cce212264e2b7de52eb2469aa15f9ee102b
+ pkgs/by-name/cy/cyst/package.nix | 45 ++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/cy/cyst/package.nix
+
+diff --git a/pkgs/by-name/cy/cyst/package.nix b/pkgs/by-name/cy/cyst/package.nix
+new file mode 100644
+index 000000000000..c4b0456395dc
+--- /dev/null
++++ b/pkgs/by-name/cy/cyst/package.nix
+@@ -0,0 +1,45 @@
++{
++  fetchFromGitHub,
++  lib,
++  nix-update-script,
++  rustPlatform,
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "cyst";
++  version = "0.1.2";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "SquirrelJetpack";
++    repo = "cyst";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-/DM3/JwUmoR/Kj/U8RA8Gk1c/uV+kwjkw8OlFVROzM8=";
++  };
++
++  cargoHash = "sha256-kWD/P76uBsrjk1hMzbdaxnE7Hv8yWY3hVIBuBR7nOAg=";
++
++  checkFlags = [
++    # tries to render the TUI and fails
++    "--skip=tui_smoke_renders_units_footer_and_exits_cleanly"
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://github.com/Squirreljetpack/cyst";
++    description = "systemd TUI and CLI";
++    license = lib.licenses.agpl3Only;
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
++    maintainers = with lib.maintainers; [ poz ];
++    mainProgram = "cyst";
++  };
++})
