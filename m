@@ -1,32 +1,27 @@
 From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] stdenv/{cargo,ninja,cmake,make}: support jobservers
-Date: Thu, 24 Dec 2026 12:05:41 +0000
-Message-ID: <594615.rc5045983021@nixpkgs.nixlore.dev>
-In-Reply-To: <594615.patch.cb6a8a2f0fd8@nixpkgs.nixlore.dev>
-References: <594615@nixpkgs.nixlore.dev> <594615.patch.cb6a8a2f0fd8@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2026 12:08:38 +0000
+Message-ID: <594615.rc5046008513@nixpkgs.nixlore.dev>
+In-Reply-To: <594615.patch.b074dacae537@nixpkgs.nixlore.dev>
+References: <594615@nixpkgs.nixlore.dev> <594615.patch.b074dacae537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594615#discussion_r5045983021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594615#discussion_r5046008513
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -1518,11 +1523,14 @@ buildPhase() {
+> diff --git a/pkgs/by-name/me/meson/setup-hook.sh b/pkgs/by-name/me/meson/setup-hook.sh
+> @@ -75,7 +75,12 @@ mesonCheckPhase() {
 > [...]
-> -            ${enableParallelBuilding:+-j${NIX_BUILD_CORES}}
->              SHELL="$SHELL"
->          )
->          concatTo flagsArray makeFlags makeFlagsArray buildFlags buildFlagsArray
+>      fi
 >  
-> +        if [[ -n "${enableParallelBuilding-}" ]] && ! inJobserver; then
-> +            flagsArray+=("-j${NIX_BUILD_CORES}")
-> +        fi
+> -    TERM=dumb ninja -j"$buildCores" $ninjaFlags "${ninjaFlagsArray[@]}" meson-test-prereq
+> +    # -j will disable jobserver mode, so do not pass it if we are in a jobserver mode.
+> +    if inJobserver; then
+> +      TERM=dumb ninja $ninjaFlags "${ninjaFlagsArray[@]}" meson-test-prereq
+> +    else
+> +      TERM=dumb ninja -j"$buildCores" $ninjaFlags "${ninjaFlagsArray[@]}" meson-test-prereq
 
-set j to 1 in case enableParallelBuilding not set, similar to ninja:
-```
-    elif [ -z "${enableParallelBuilding-1}" ]; then
-        flagsArray+=("-j1")
-    fi
-```
+I miss the case enableParallelBuilding set to false?
