@@ -1,25 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.11] rhash: fix install name on Darwin
-Date: Thu, 24 Dec 2026 21:34:04 +0000
-Message-ID: <607048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Merge staging-next-26.11 into staging-26.11
+Date: Thu, 24 Dec 2026 21:34:05 +0000
+Message-ID: <607048.patch.294f12e8b10b@nixpkgs.nixlore.dev>
+In-Reply-To: <607048@nixpkgs.nixlore.dev>
+References: <607048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607048/commits/294f12e8b10bc35a13edb616a564180d7d560b02
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224213404.jA9lzaWUO4tVRTbQ5aZmWyU9VGdTT8QYWxZ7S5sfovI@z>
 
-Bot-based backport to `staging-26.11`, triggered by a label in #605614.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/607048
-base-commit: 9e174a4a2e30bb072dc5ee184507a20e706b6782
+[nixlore: commit 294f12e8b10bc35a13edb616a564180d7d560b02 is a merge and has no patch of its own.]
