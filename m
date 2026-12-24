@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] solidcraft: 0.59.0 -> 0.68.0
-Date: Thu, 24 Dec 2026 20:55:35 +0000
-Message-ID: <604980.c8046116559@nixpkgs.nixlore.dev>
-In-Reply-To: <604980@nixpkgs.nixlore.dev>
-References: <604980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melonloader-installer: dotnet 9 -> 10
+Date: Thu, 24 Dec 2026 20:55:46 +0000
+Message-ID: <607034.c8046121064@nixpkgs.nixlore.dev>
+In-Reply-To: <607034@nixpkgs.nixlore.dev>
+References: <607034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604980#issuecomment-8046116559
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607034#issuecomment-8046121064
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You were right. The build is still runnign...
+It could do for a pass of 'modernizations' as well (using `finalAttrs` for example), and a version update (new version last week), but just wanted to get this in.
