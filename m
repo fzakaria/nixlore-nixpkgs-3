@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdpgw: 3.0.0 -> 3.2.1
-Date: Thu, 24 Dec 2026 21:51:42 +0000
-Message-ID: <601847.c8047379373@nixpkgs.nixlore.dev>
-In-Reply-To: <601847@nixpkgs.nixlore.dev>
-References: <601847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-reader: 0-unstable-2026-11-24 -> 0-unstable-2026-12-22
+Date: Thu, 24 Dec 2026 21:51:44 +0000
+Message-ID: <606252.r6501396064@nixpkgs.nixlore.dev>
+In-Reply-To: <606252@nixpkgs.nixlore.dev>
+References: <606252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601847#issuecomment-8047379373
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606252#pullrequestreview-6501396064
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin support needs tweaking.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
