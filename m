@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] [Backport staging-26.11] xterm: 412 -> 413 (#598028)
-Date: Thu, 24 Dec 2026 09:41:19 +0000
-Message-ID: <606832.patch.c4a5bf9f3967@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] Merge release-26.11 into staging-next-26.11
+Date: Thu, 24 Dec 2026 09:41:20 +0000
+Message-ID: <606832.patch.ebd471e90c8b@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/c4a5bf9f396725ba364ea17e164a7e703f3d30cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/ebd471e90c8bcf83e831988ab9c824f0f670f4d4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c4a5bf9f396725ba364ea17e164a7e703f3d30cb is a merge and has no patch of its own.]
+[nixlore: commit ebd471e90c8bcf83e831988ab9c824f0f670f4d4 is a merge and has no patch of its own.]
