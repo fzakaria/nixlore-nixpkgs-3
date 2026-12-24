@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] Merge staging-next-26.11 into staging-26.11
-Date: Thu, 24 Dec 2026 09:41:23 +0000
-Message-ID: <606832.patch.d595cd6ddf97@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_031/100]_[Backport_staging-26.11]_python3Packages.django?= =?utf-8?q?:_5.2.19_->_5.2.20_(#5=E2=80=A6?=
+Date: Thu, 24 Dec 2026 09:41:24 +0000
+Message-ID: <606832.patch.15c96c8ac2ca@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/d595cd6ddf97522b4bfd83dd06326f3da9f0da6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/15c96c8ac2cad15403a65406a31691992e3b52b5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094123.lV5mxLQj-M8yXQqt6--Xq7u4RsoauHUB_yorSdJiBfU@z>
+Message-ID: <20261224094124.OUVT_WAQouYE-SAVL_RXaXyBaKgcezeMpV3shOc8Ufc@z>
 
-[nixlore: commit d595cd6ddf97522b4bfd83dd06326f3da9f0da6a is a merge and has no patch of its own.]
+[nixlore: commit 15c96c8ac2cad15403a65406a31691992e3b52b5 is a merge and has no patch of its own.]
