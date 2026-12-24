@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] pstree: 2.39 -> 2.40; lower priority below psmisc
-Date: Thu, 24 Dec 2026 01:53:10 +0000
-Message-ID: <606739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pstree: lower priority below psmisc
+Date: Thu, 24 Dec 2026 01:53:11 +0000
+Message-ID: <606739.patch.c089acd6d680@nixpkgs.nixlore.dev>
+In-Reply-To: <606739@nixpkgs.nixlore.dev>
+References: <606739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606739/commits/c089acd6d680b46e9b88db4d414c7b75eaf2b935
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596879.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c5f6ec441754c4308dde2c2d8525e8f8d6c09540)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606739
-base-commit: 0f69ff45c45a44130c8ea9399796ad28bc2d72e6
+ pkgs/by-name/ps/pstree/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ps/pstree/package.nix b/pkgs/by-name/ps/pstree/package.nix
+index de1f07c2ea9f..c95232211241 100644
+--- a/pkgs/by-name/ps/pstree/package.nix
++++ b/pkgs/by-name/ps/pstree/package.nix
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl2;
+     maintainers = [ lib.maintainers.booxter ];
+     platforms = lib.platforms.unix;
+-    priority = 5; # Lower than psmisc also providing pstree on Linux platforms
++    priority = 10; # Prefer psmisc, which also provides pstree on Linux.
+     mainProgram = "pstree";
+   };
+ }
