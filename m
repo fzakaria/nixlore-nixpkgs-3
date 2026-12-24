@@ -1,16 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] [Backport release-26.11] qui: 1.39.0 -> 1.40.0 (#606085)
-Date: Thu, 24 Dec 2026 09:41:13 +0000
-Message-ID: <606832.patch.81884dad389b@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] opentofu: 1.13.12 -> 1.13.13
+Date: Thu, 24 Dec 2026 09:41:14 +0000
+Message-ID: <606832.patch.a7cdb351adab@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/81884dad389b87a35f71705184c5852248e91be7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/a7cdb351adab6c0a29788919411e2314af68ca31
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094113.OALAg0hcCn5jPlpwmB9yradzE7zXTwNjC77kD5H_8aQ@z>
+Message-ID: <20261224094114.qy9Elooc4jB15BesfGq6qsL7uJKbLmGPge1M_bZd1cc@z>
 
-[nixlore: commit 81884dad389b87a35f71705184c5852248e91be7 is a merge and has no patch of its own.]
+Diff: https://github.com/opentofu/opentofu/compare/v1.13.12...v1.13.13
+
+Changelog: https://github.com/opentofu/opentofu/blob/v1.13.13/CHANGELOG.md
+(cherry picked from commit f16599bbfa4a65a3e82f572e3466e18633ba874a)
+---
+ pkgs/by-name/op/opentofu/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/op/opentofu/package.nix b/pkgs/by-name/op/opentofu/package.nix
+index 5119bafc0ad0..990b731ceedf 100644
+--- a/pkgs/by-name/op/opentofu/package.nix
++++ b/pkgs/by-name/op/opentofu/package.nix
+@@ -16,13 +16,13 @@
+ let
+   package = buildGoModule (finalAttrs: {
+     pname = "opentofu";
+-    version = "1.13.12";
++    version = "1.13.13";
+ 
+     src = fetchFromGitHub {
+       owner = "opentofu";
+       repo = "opentofu";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-NB1OTQ8zo8wYt71mllJ03Baq+T41Dq+fVlbgPblcBng=";
++      hash = "sha256-I+FujHhIL5Os749Ax0HaqoEM2XKdln0WkFHMW5G60IA=";
+     };
+ 
+     vendorHash = "sha256-N9ZaS/6VvIdPPm5U6K+sTqh3PpRvV8KmKJo7dxL56hI=";
