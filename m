@@ -1,84 +1,43 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] citations: 0.10.0 -> 0.11.0
-Date: Thu, 24 Dec 2026 09:41:19 +0000
-Message-ID: <606832.patch.6fbb36c43a71@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] clairvoyant: 3.1.12 -> 3.1.14
+Date: Thu, 24 Dec 2026 09:41:20 +0000
+Message-ID: <606832.patch.9518bbc58e0b@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/6fbb36c43a711be6c4ed18f3ebcad356037b54b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/9518bbc58e0b772fb6389d13abf9903882ee5a5e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094119.qeqIzmoGIHMQDEX77yMulf7cORqST3mGvmYpAEKiMGw@z>
+Message-ID: <20261224094120.8ZG9Jd897rUdbrxW_SLPAKR1tAjCjIJXqMpGsHh-EgA@z>
 
-changelog: https://gitlab.gnome.org/World/citations/-/releases/0.11.0
+changelog: https://github.com/cassidyjames/clairvoyant/releases/tag/3.1.14
 
-diff: https://gitlab.gnome.org/World/citations/-/compare/0.10.0...0.11.0
-(cherry picked from commit 2a74ee71773146dd6529c599816d09f9053a1eee)
+diff: https://github.com/cassidyjames/clairvoyant/compare/3.1.12...3.1.14
+(cherry picked from commit 14b6c7cc9d6d826b273bc5af5c907b1c7467cafb)
 ---
- pkgs/by-name/ci/citations/package.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ pkgs/by-name/cl/clairvoyant/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ci/citations/package.nix b/pkgs/by-name/ci/citations/package.nix
-index 3605020c82de..2d6f7d9ebbe2 100644
---- a/pkgs/by-name/ci/citations/package.nix
-+++ b/pkgs/by-name/ci/citations/package.nix
-@@ -1,4 +1,5 @@
- {
-+  aws-lc,
-   cargo,
-   desktop-file-utils,
-   fetchFromGitLab,
-@@ -15,7 +16,6 @@
-   rustPlatform,
-   rustc,
-   stdenv,
--  testers,
-   wrapGAppsHook4,
-   clippy,
-   nix-update-script,
-@@ -23,19 +23,19 @@
+diff --git a/pkgs/by-name/cl/clairvoyant/package.nix b/pkgs/by-name/cl/clairvoyant/package.nix
+index 4a1f59df74fb..ac5fb11a2c6c 100644
+--- a/pkgs/by-name/cl/clairvoyant/package.nix
++++ b/pkgs/by-name/cl/clairvoyant/package.nix
+@@ -15,13 +15,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "citations";
--  version = "0.10.0";
-+  version = "0.11.0";
+   pname = "clairvoyant";
+-  version = "3.1.12";
++  version = "3.1.14";
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "citations";
+   src = fetchFromGitHub {
+     owner = "cassidyjames";
+     repo = "clairvoyant";
      rev = finalAttrs.version;
--    hash = "sha256-CnCXyKXB/wH6lt35370dh+lFhqdJLCJRGBs2WH+FCP0=";
-+    hash = "sha256-euPwI7r2R+EeoVRHk7B29zJNAzcYUWHocQhzJHpVboI=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     src = finalAttrs.src;
--    hash = "sha256-xEJe752Qr1s2d/9nfTpwDP+zxZKwx0UuEUwIf4wzJW4=";
-+    hash = "sha256-0C/SzDyUBsh4zzO/IlTJ1TfRWAcV8/8R09jKm4/3+wI=";
+-    hash = "sha256-3TdtSa8RQkeUvw+oesHruyy7S/WnsX7FXWnDLowbEkg=";
++    hash = "sha256-yO1eYtORuYLdP/Z/wGx1Crt+TmtaIuC6Yy6xYY9tuzk=";
    };
  
    nativeBuildInputs = [
-@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    aws-lc
-     glib
-     gtk4
-     gtksourceview5
-@@ -77,11 +78,6 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   passthru = {
--    tests.version = testers.testVersion {
--      package = finalAttrs.finalPackage;
--      command = "citations --help";
--    };
--
-     updateScript = nix-update-script { };
-   };
- 
