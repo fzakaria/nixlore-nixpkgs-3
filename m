@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] rush-lyrics: 7.5.5 -> 7.5.6
-Date: Thu, 24 Dec 2026 10:43:14 +0000
-Message-ID: <606843.merged.1798108994@nixpkgs.nixlore.dev>
-In-Reply-To: <606843@nixpkgs.nixlore.dev>
-References: <606843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mango: 0.19.4 -> 0.19.18
+Date: Thu, 24 Dec 2026 10:46:28 +0000
+Message-ID: <605043.merged.1798109188@nixpkgs.nixlore.dev>
+In-Reply-To: <605043@nixpkgs.nixlore.dev>
+References: <605043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605043
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 4ec6dfbe14ff9ac37729a2306fcf32e880f1a6cb.
+Merged into master as 0da83ecc3e521b61b94978bc83a92d9c733e300b.
