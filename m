@@ -1,56 +1,45 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] headscale: 0.29.8 -> 0.29.9
-Date: Thu, 24 Dec 2026 09:41:16 +0000
-Message-ID: <606832.patch.e86eb5674d5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] bazaar: 0.10.0 -> 0.10.1
+Date: Thu, 24 Dec 2026 09:41:17 +0000
+Message-ID: <606832.patch.ff08af104ef9@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/e86eb5674d5ade8e8553c79f9165f2683ea08318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/ff08af104ef9dcd688d33306c70b871614b3733a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094116.NgXikAkc3lO9yqg5ngLNMiN-OJBZVE77UuI7gdTNt6Q@z>
+Message-ID: <20261224094117.6PyvBPC8qGqBRjPlDYvptVGuNkzS4q_7CQp1llN0z7s@z>
 
-Diff: https://github.com/juanfont/headscale/compare/v0.29.8...v0.29.9
+changelog: https://gitlab.gnome.org/World/bazaar/-/releases/v0.10.1
 
-Changelog: https://github.com/juanfont/headscale/releases/tag/v0.29.9
-(cherry picked from commit 50a48469cf229c77f4a091b2adfe3dbe4b7891dd)
+diff: https://gitlab.gnome.org/World/bazaar/-/compare/v0.10.0...v0.10.1
+(cherry picked from commit 1984129d2935fe77f4f34d1fa46ca61d2ae0a675)
 ---
- pkgs/by-name/he/headscale/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/ba/bazaar/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/he/headscale/package.nix b/pkgs/by-name/he/headscale/package.nix
-index 4d40d4d22f35..0894ddb31b20 100644
---- a/pkgs/by-name/he/headscale/package.nix
-+++ b/pkgs/by-name/he/headscale/package.nix
-@@ -12,22 +12,25 @@
- }:
- buildGo127Module (finalAttrs: {
-   pname = "headscale";
--  version = "0.29.8";
-+  version = "0.29.9";
+diff --git a/pkgs/by-name/ba/bazaar/package.nix b/pkgs/by-name/ba/bazaar/package.nix
+index a9837f266f7f..ce5609443cac 100644
+--- a/pkgs/by-name/ba/bazaar/package.nix
++++ b/pkgs/by-name/ba/bazaar/package.nix
+@@ -37,7 +37,7 @@
  
-   src = fetchFromGitHub {
-     owner = "juanfont";
-     repo = "headscale";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bazaar";
+-  version = "0.10.0";
++  version = "0.10.1";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "World";
+     repo = "bazaar";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-hb57o443dOI0PL0BiatIO0LjvjH5dOgjPXGNLCg8p0c=";
-+    hash = "sha256-wvGWYKJl2pEfDYxq5nyNbRUgGOGQyx2JAZ68XGcDOu8=";
+-    hash = "sha256-ahcyVcI0h+ZCfSA/3HKuaC3iyeXcwW2O32oxsXF0Pg8=";
++    hash = "sha256-Pt3fhGyvshGnPNLPYNk/btYTz6D4sftJpCJuwFcbkbs=";
    };
  
-   postPatch = ''
-+    substituteInPlace go.mod \
-+      --replace-fail "1.27.5" "1.27.4"
-+
-     substituteInPlace hscontrol/types/version.go \
-       --replace-fail 'Version:   "dev"' 'Version: "${finalAttrs.version}"' \
-       --replace-fail 'Commit:    "unknown"' 'Commit: "${finalAttrs.src.tag}"'
-   '';
- 
--  vendorHash = "sha256-ADl65VpgS3uKYX0dYkRPPKcOelD9sJdwlq+CA0eA7Nk=";
-+  vendorHash = "sha256-MNDouH+24jQnAyM9jpkGsCDFQS8FX84um+dEjeUgjx8=";
- 
-   subPackages = [ "cmd/headscale" ];
- 
+   nativeBuildInputs = [
