@@ -1,50 +1,62 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "CactiChameleon9" <CactiChameleon9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.dearpygui: init at 2.1.1
-Date: Tue, 15 Jul 2025 18:35:41 +0000
-Message-ID: <425530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfposter: 0.8.1 -> 0.9.1
+Date: Thu, 24 Dec 2026 09:36:00 +0000
+Message-ID: <504658.c8028375095@nixpkgs.nixlore.dev>
+In-Reply-To: <504658@nixpkgs.nixlore.dev>
+References: <504658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425530
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504658#issuecomment-8028375095
+X-GitHub-Login: CactiChameleon9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20250715183541.gVZtzPcIPErMLFg_0SntrLlNZiG1cZzYNt7jWKB-3EI@z>
+Message-ID: <20261224093600.IVezTBhFZTbJPF3F5zejUzGKwJ8vRCfLHpxxV5i-V_c@z>
 
-## Things done
-- added the `dearpygui` package through a `fetchFromPypi`
+Hey, I can make a new issue for this... but just wanted to first check if this was working at the time of packaging?
 
-Dearpygui is a library for creating cool GUI stuff. It uses an editor where you can link multiple nodes together. or you can use it as a library. https://github.com/hoffstadt/dearpygui
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425530
-base-commit: ed277a8527e41d3b27381e353b1e37b16a10b0a8
+~Seems like the current version of pypdf doesn't support the methods that pdfposter is trying to use:~
+```
+pypdf.errors.DeprecationError: Calling `PageObject.replace_contents()` for pages not assigned to a writer is deprecated and has been removed in pypdf 7.0.0. Attach the page to the writer first or use `PdfWriter(clone_from=...)` directly. The existing approach has proved being unreliable.
+```
+Edit, attaching full error. Might not be pdfposter related:
+```
+Traceback (most recent call last):
+  File "/nix/store/x7sn57i6g5f5j6pbs4wj24fkz5gyp8ai-pdfposter-0.9.1/bin/.pdfposter-wrapped", line 9, in <module>
+    sys.exit(run())
+             ~~~^^
+  File "/nix/store/x7sn57i6g5f5j6pbs4wj24fkz5gyp8ai-pdfposter-0.9.1/lib/python3.14/site-packages/pdfposter/cmd.py", line 206, in run
+    main(args, infilename=args.infilename, outfilename=args.outfilename)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/x7sn57i6g5f5j6pbs4wj24fkz5gyp8ai-pdfposter-0.9.1/lib/python3.14/site-packages/pdfposter/__init__.py", line 332, in main
+    posterize(outpdf, page, opts.media_size, opts.poster_size, opts.scale,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              opts.use_ArtBox)
+              ^^^^^^^^^^^^^^^^
+  File "/nix/store/x7sn57i6g5f5j6pbs4wj24fkz5gyp8ai-pdfposter-0.9.1/lib/python3.14/site-packages/pdfposter/__init__.py", line 264, in posterize
+    page.scale_by(scale)
+    ~~~~~~~~~~~~~^^^^^^^
+  File "/nix/store/6j1p09lif6pgpbll8a29g85hmcd5kd6x-python3.14-pypdf-7.3.1/lib/python3.14/site-packages/pypdf/_page.py", line 1797, in scale_by
+    self.scale(factor, factor)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/nix/store/6j1p09lif6pgpbll8a29g85hmcd5kd6x-python3.14-pypdf-7.3.1/lib/python3.14/site-packages/pypdf/_page.py", line 1749, in scale
+    self.add_transformation((sx, 0, 0, sy, 0, 0))
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/6j1p09lif6pgpbll8a29g85hmcd5kd6x-python3.14-pypdf-7.3.1/lib/python3.14/site-packages/pypdf/_page.py", line 1709, in add_transformation
+    self.replace_contents(content)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/nix/store/6j1p09lif6pgpbll8a29g85hmcd5kd6x-python3.14-pypdf-7.3.1/lib/python3.14/site-packages/pypdf/_page.py", line 1215, in replace_contents
+    deprecation(
+    ~~~~~~~~~~~^
+        "Calling `PageObject.replace_contents()` for pages not assigned to a writer is deprecated "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "and has been removed in pypdf 7.0.0. Attach the page to the writer first or use "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "`PdfWriter(clone_from=...)` directly. The existing approach has proved being unreliable."
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/nix/store/6j1p09lif6pgpbll8a29g85hmcd5kd6x-python3.14-pypdf-7.3.1/lib/python3.14/site-packages/pypdf/_utils.py", line 482, in deprecation
+    raise DeprecationError(msg)
+pypdf.errors.DeprecationError: Calling `PageObject.replace_contents()` for pages not assigned to a writer is deprecated and has been removed in pypdf 7.0.0. Attach the page to the writer first or use `PdfWriter(clone_from=...)` directly. The existing approach has proved being unreliable.
+```
