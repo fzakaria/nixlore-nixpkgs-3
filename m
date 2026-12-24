@@ -1,28 +1,17 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dictator: init at 5055
-Date: Thu, 24 Dec 2026 09:06:36 +0000
-Message-ID: <605890.rc5044350493@nixpkgs.nixlore.dev>
-In-Reply-To: <605890.patch.016dfe1c6618@nixpkgs.nixlore.dev>
-References: <605890@nixpkgs.nixlore.dev> <605890.patch.016dfe1c6618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kew: 4.4.5 -> 4.4.6
+Date: Thu, 24 Dec 2026 17:32:50 +0000
+Message-ID: <605955.r6499311325@nixpkgs.nixlore.dev>
+In-Reply-To: <605955@nixpkgs.nixlore.dev>
+References: <605955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605890#discussion_r5044350493
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605955#pullrequestreview-6499311325
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090636.M9Lmy3hw8uyKLxgXbOWXUnRHbqLWKRjJ0LXaWrW0Bng@z>
 
-> diff --git a/pkgs/by-name/di/dictator/package.nix b/pkgs/by-name/di/dictator/package.nix
-> @@ -0,0 +1,86 @@
-> +{
-> +  lib,
-> +  stdenvNoCC,
-> +  fetchurl,
-> +  undmg,
-> +
-> +  # Install check: compares the version with the app's Info.plist
+Approved.
 
-```suggestion
-  # Install check
-```
+Reviewed-by: kamadorueda <kamadorueda@users.noreply.github.com>
