@@ -1,38 +1,63 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.starlette: add missing opentelemetry-api to .full
-Date: Thu, 24 Dec 2026 00:52:53 +0000
-Message-ID: <606722.patch.47a3b87ba154@nixpkgs.nixlore.dev>
-In-Reply-To: <606722@nixpkgs.nixlore.dev>
-References: <606722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cyst: init at 0.1.2
+Date: Thu, 24 Dec 2026 00:51:25 +0000
+Message-ID: <606721.patch.08f88b469237@nixpkgs.nixlore.dev>
+In-Reply-To: <606721@nixpkgs.nixlore.dev>
+References: <606721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606722/commits/47a3b87ba15480d0c8223ea2cb8acb5f7900ea03
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606721/commits/08f88b46923749f75796cbcf51d0715fb85295c5
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/starlette/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/cy/cyst/package.nix | 38 ++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/cy/cyst/package.nix
 
-diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
-index 51a46e34061e..b6c67a74bef6 100644
---- a/pkgs/development/python-modules/starlette/default.nix
-+++ b/pkgs/development/python-modules/starlette/default.nix
-@@ -13,6 +13,7 @@
-   # optional dependencies
-   itsdangerous,
-   jinja2,
-+  opentelemetry-api,
-   python-multipart,
-   pyyaml,
-   httpx,
-@@ -50,6 +51,7 @@ buildPythonPackage rec {
-   optional-dependencies.full = [
-     itsdangerous
-     jinja2
-+    opentelemetry-api
-     python-multipart
-     pyyaml
-     httpx
+diff --git a/pkgs/by-name/cy/cyst/package.nix b/pkgs/by-name/cy/cyst/package.nix
+new file mode 100644
+index 000000000000..fdca7bcf7842
+--- /dev/null
++++ b/pkgs/by-name/cy/cyst/package.nix
+@@ -0,0 +1,38 @@
++{
++  fetchFromGitHub,
++  lib,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "cyst";
++  version = "0.1.2";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "SquirrelJetpack";
++    repo = "cyst";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-/DM3/JwUmoR/Kj/U8RA8Gk1c/uV+kwjkw8OlFVROzM8=";
++  };
++
++  cargoHash = "sha256-kWD/P76uBsrjk1hMzbdaxnE7Hv8yWY3hVIBuBR7nOAg=";
++
++  checkFlags = [
++    # tries to render the TUI and fails
++    "--skip=tui_smoke_renders_units_footer_and_exits_cleanly"
++  ];
++
++  meta = {
++    homepage = "https://github.com/Squirreljetpack/cyst";
++    description = "systemd TUI and CLI";
++    license = lib.licenses.agpl3Only;
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
++    maintainers = with lib.maintainers; [ poz ];
++    mainProgram = "cyst";
++  };
++})
