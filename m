@@ -1,30 +1,97 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pi-bolt: init at 1.7.3
-Date: Fri, 13 Nov 2026 00:32:59 +0000
-Message-ID: <586143.c6840126686@nixpkgs.nixlore.dev>
-In-Reply-To: <586143@nixpkgs.nixlore.dev>
-References: <586143@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.asyncssh: 2.24.1 -> 2.24.2
+Date: Thu, 24 Dec 2026 09:40:54 +0000
+Message-ID: <606832.patch.cd74af13b923@nixpkgs.nixlore.dev>
+In-Reply-To: <606832@nixpkgs.nixlore.dev>
+References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586143#issuecomment-6840126686
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/cd74af13b923f59226bc62f584c3b7d507e5013f
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261113003259.CVyNn6oGdc9iVF3MlztkQFz4wsRA3-MjI-JYm8JN96U@z>
+Message-ID: <20261224094054.IB5SAvM2i_22eXEv72DzAicGthOjuWk-ry-y1DgEiN0@z>
 
-> Is there a way I can mark this PR as in progress, is changing it to
-> draft an option?
+Diff: https://github.com/ronf/asyncssh/compare/v2.24.1...v2.24.2
 
-If it's still WIP you could mark it as draft, sure.
+Changelog: https://github.com/ronf/asyncssh/blob/v2.24.2/docs/changes.rst
+(cherry picked from commit 3fcfe5090127afb16890d33acdc6a9f7690cb5d7)
+---
+ .../python-modules/asyncssh/default.nix       | 29 +++++--------------
+ 1 file changed, 7 insertions(+), 22 deletions(-)
 
->  I would like to have a PR open to share my thinking and check things
->  like CI status, this is my first contribution so I've a lot to learn
->  and figure out!
-
-Yeah, totally understandable, of course. I was unnecessarily harsh
-before, I'm sorry about that. LLM-generated PR descriptions with
-sentences like I quoted above just don't come off as very genuine to me.
-
-Should've left it at the first sentence, though. My bad. It wasn't my
-intention to discourage you.
+diff --git a/pkgs/development/python-modules/asyncssh/default.nix b/pkgs/development/python-modules/asyncssh/default.nix
+index b2f52026e404..d691bea83589 100644
+--- a/pkgs/development/python-modules/asyncssh/default.nix
++++ b/pkgs/development/python-modules/asyncssh/default.nix
+@@ -3,13 +3,11 @@
+   bcrypt,
+   buildPythonPackage,
+   cryptography,
+-  fetchPypi,
++  fetchFromGitHub,
+   fido2,
+   gssapi,
+   ifaddr,
+-  libnacl,
+   libsodium,
+-  nettle,
+   openssh,
+   openssl,
+   pyopenssl,
+@@ -22,19 +20,20 @@
+ 
+ buildPythonPackage rec {
+   pname = "asyncssh";
+-  version = "2.24.1";
++  version = "2.24.2";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-78026bNfeYc1NbBkRKfJsKPGHZcIGyCMf90/2KQPHso=";
++  src = fetchFromGitHub {
++    owner = "ronf";
++    repo = "asyncssh";
++    tag = "v${version}";
++    hash = "sha256-wby8Jo9m5YyJIRlu4XJALMT1XlOSeXE6w14PqmQXS9o=";
+   };
+ 
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+     cryptography
+-    nettle
+     typing-extensions
+   ];
+ 
+@@ -45,7 +44,6 @@ buildPythonPackage rec {
+     fido2 = [ fido2 ];
+     ifaddr = [ ifaddr ];
+     gssapi = [ gssapi ];
+-    libnacl = [ libnacl ];
+     pkcs11 = [ python-pkcs11 ];
+     pyOpenSSL = [ pyopenssl ];
+   };
+@@ -69,20 +67,7 @@ buildPythonPackage rec {
+     ./fix-sftp-chmod-test-nixos.patch
+   ];
+ 
+-  disabledTestPaths = [
+-    # Disables windows specific test (specifically the GSSAPI wrapper for Windows)
+-    "tests/sspi_stub.py"
+-  ];
+-
+   disabledTests = [
+-    # No PIN set
+-    "TestSKAuthCTAP2"
+-    # Requires network access
+-    "test_connect_timeout_exceeded"
+-    # Fails in the sandbox
+-    "test_forward_remote"
+-    # Seems weirdly filesystem specific
+-    "test_put_name_too_long"
+     # SFTP copy ends up with an empty file on ZFS
+     "test_copy_max_requests"
+   ]
