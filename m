@@ -1,15 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mango: 0.19.4 -> 0.19.18
-Date: Thu, 24 Dec 2026 10:34:55 +0000
-Message-ID: <605043.c8029927905@nixpkgs.nixlore.dev>
-In-Reply-To: <605043@nixpkgs.nixlore.dev>
-References: <605043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monocle: 1.6.3 -> 1.6.4
+Date: Thu, 24 Dec 2026 10:35:00 +0000
+Message-ID: <606652.merged.1798108500@nixpkgs.nixlore.dev>
+In-Reply-To: <606652@nixpkgs.nixlore.dev>
+References: <606652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605043#issuecomment-8029927905
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606652
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 4ce0955a7b269c62435a556e3be25b5f13a851c6.
