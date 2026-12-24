@@ -1,52 +1,75 @@
-From: "Connor Grady" <connor.grady@gmail.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] autobrr: 1.93.0 -> 1.94.0
-Date: Thu, 24 Dec 2026 09:42:28 +0000
-Message-ID: <606832.patch.a7e918239b01@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] chatgpt: 26.1215.41732 -> 26.1218.51550
+Date: Thu, 24 Dec 2026 09:42:29 +0000
+Message-ID: <606832.patch.cf1c91df3967@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/a7e918239b01bc96e10edd278c7ca02969b9e3ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/cf1c91df3967407322aad401daa1cba9072d7015
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f57ef1b0edda25bdf490dfa3107e2108b883e975)
+(cherry picked from commit 5369b9f1ebd7ddd79a09b1ee35615c3a57b2fa9e)
 ---
- pkgs/by-name/au/autobrr/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ch/chatgpt/source.json | 30 ++++++++++++++---------------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/au/autobrr/package.nix b/pkgs/by-name/au/autobrr/package.nix
-index b418dd5609e9..eac061305fff 100644
---- a/pkgs/by-name/au/autobrr/package.nix
-+++ b/pkgs/by-name/au/autobrr/package.nix
-@@ -18,16 +18,16 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "autobrr";
--  version = "1.93.0";
-+  version = "1.94.0";
- 
-   src = fetchFromGitHub {
-     owner = "autobrr";
-     repo = "autobrr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0ZZvX4V8UVZVhyoMFTFHF6WBJ3qwpNswtSKeInBojhY=";
-+    hash = "sha256-OUoMdBavMZMFxb70llDF/7lV0kVeRrT6FgzX21Vpl+w=";
-   };
- 
--  vendorHash = "sha256-mLlO+6JQtiwBibqUxc9MsZ//LqQlRS2ICtPozr7JevY=";
-+  vendorHash = "sha256-3jN6i88qocG07Vh3kApmdxpy0lKtMEmdI2zxcHL4L5Q=";
- 
-   excludedPackages = [
-     "cmd/autobrr-desktop"
-@@ -80,7 +80,7 @@ buildGoModule (finalAttrs: {
-           ;
-         inherit pnpm;
-         fetcherVersion = 5;
--        hash = "sha256-0xD5qTGnGarCT4zWAvnAdmYGPCiuSjzwCflFFN7WDvc=";
-+        hash = "sha256-nWeIqNChWgNOcqQx6kKKxTzivhBQKY8ic9fhfrnScFg=";
-       };
- 
-       installPhase = ''
+diff --git a/pkgs/by-name/ch/chatgpt/source.json b/pkgs/by-name/ch/chatgpt/source.json
+index 2198d6dd675d..cd62e4dd420b 100644
+--- a/pkgs/by-name/ch/chatgpt/source.json
++++ b/pkgs/by-name/ch/chatgpt/source.json
+@@ -1,36 +1,36 @@
+ {
+   "aarch64-darwin": {
+-    "version": "26.1215.41732",
++    "version": "26.1218.51550",
+     "src": {
+-      "url": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1215.41732.zip",
+-      "hash": "sha256-oq/LKDzYQe1wl5Zkud59EU9i9w2SAHb3zUR/v8wStqg="
++      "url": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1218.51550.zip",
++      "hash": "sha256-yNrBLtT8K/uMuMTP/eYGkinxoecOw9b1UK/WIdwTKZs="
+     }
+   },
+   "aarch64-linux": {
+-    "version": "26.1215.41732",
++    "version": "26.1218.51550",
+     "src": {
+-      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1215.41732_arm64.deb",
+-      "hash": "sha256-q6bTpH6FBIQuGn/6QVZIvFEcUK6B7At4Tx++yNQqHJM="
++      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.51550_arm64.deb",
++      "hash": "sha256-te63elVq6DvFc+Ghx1bfHkoSbo0eNKuXd2iKXi7r7CY="
+     },
+     "primaryRuntime": {
+-      "version": "26.1218.11356",
++      "version": "26.1221.11919",
+       "src": {
+-        "url": "https://persistent.oaistatic.com/codex-primary-runtime/26.1218.11356/codex-primary-runtime-linux-arm64-26.1218.11356.tar.xz",
+-        "hash": "sha256-AmYlzZM/in48UQwaJoXHrOmdkkFUFMizbXvjyNT1TCM="
++        "url": "https://persistent.oaistatic.com/codex-primary-runtime/26.1221.11919/codex-primary-runtime-linux-arm64-26.1221.11919.tar.xz",
++        "hash": "sha256-DtIzTxAw7Cabcy4aEAL3Tzxd5CQbsMaMK/fTe6CWUvk="
+       }
+     }
+   },
+   "x86_64-linux": {
+-    "version": "26.1215.41732",
++    "version": "26.1218.51550",
+     "src": {
+-      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1215.41732_amd64.deb",
+-      "hash": "sha256-NfSQx8zEgijzQHjR8iYUnNdoswbCAV2OBTixEQEEG6E="
++      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.51550_amd64.deb",
++      "hash": "sha256-yyNjmfhOfHH1UHvzxfG+vtXh0j5pyUH/0zaJmgBEQgE="
+     },
+     "primaryRuntime": {
+-      "version": "26.1218.11356",
++      "version": "26.1221.11919",
+       "src": {
+-        "url": "https://persistent.oaistatic.com/codex-primary-runtime/26.1218.11356/codex-primary-runtime-linux-x64-26.1218.11356.tar.xz",
+-        "hash": "sha256-5Utg5FAYXKoP1S/QwXGmOD3fQfqfjy/FM33O2DNtnVE="
++        "url": "https://persistent.oaistatic.com/codex-primary-runtime/26.1221.11919/codex-primary-runtime-linux-x64-26.1221.11919.tar.xz",
++        "hash": "sha256-P8p214mAn7wbeQcVRMbvj8LLUZkVUV20roSj4BuyUak="
+       }
+     }
+   }
