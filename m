@@ -1,54 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] godevccu: 0.11.0 -> 0.15.0
-Date: Thu, 24 Dec 2026 23:04:03 +0000
-Message-ID: <607080.patch.29292049417c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.aiohomematic: 2026.11.11 -> 2026.12.12
+Date: Thu, 24 Dec 2026 23:04:04 +0000
+Message-ID: <607080.patch.6e510a938897@nixpkgs.nixlore.dev>
 In-Reply-To: <607080@nixpkgs.nixlore.dev>
 References: <607080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607080/commits/29292049417ce37e9c7265e33249df244c32d2c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607080/commits/6e510a938897d062df21ac94916ceacc91a9d7b7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/godevccu/compare/v0.11.0...v0.15.0
+Diff: https://github.com/SukramJ/aiohomematic/compare/2026.11.11...2026.12.12
 
-Changelog: https://github.com/SukramJ/godevccu/blob/v0.15.0/CHANGELOG.md
+Changelog: https://github.com/SukramJ/aiohomematic/blob/2026.12.12/changelog.md
 ---
- pkgs/by-name/go/godevccu/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/aiohomematic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/go/godevccu/package.nix b/pkgs/by-name/go/godevccu/package.nix
-index 9dbc18299ca1..ab869ca352e5 100644
---- a/pkgs/by-name/go/godevccu/package.nix
-+++ b/pkgs/by-name/go/godevccu/package.nix
-@@ -1,23 +1,23 @@
- {
--  buildGo127Module,
-+  buildGoModule,
-   fetchFromGitHub,
-   lib,
-   nix-update-script,
- }:
+diff --git a/pkgs/development/python-modules/aiohomematic/default.nix b/pkgs/development/python-modules/aiohomematic/default.nix
+index 9a1218f850e1..ee5ff1aa6a05 100644
+--- a/pkgs/development/python-modules/aiohomematic/default.nix
++++ b/pkgs/development/python-modules/aiohomematic/default.nix
+@@ -19,7 +19,7 @@
  
--buildGo127Module (finalAttrs: {
-+buildGoModule (finalAttrs: {
-   pname = "godevccu";
--  version = "0.11.0";
-+  version = "0.15.0";
-   __structuredAttrs = true;
+ buildPythonPackage (finalAttrs: {
+   pname = "aiohomematic";
+-  version = "2026.11.11";
++  version = "2026.12.12";
+   pyproject = true;
  
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.14";
+@@ -28,7 +28,7 @@ buildPythonPackage (finalAttrs: {
      owner = "SukramJ";
-     repo = "godevccu";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xVWKnE1YbF99/XgsCnqWK4HNfm6YJgc09M/kZLVxhqk=";
-+    hash = "sha256-TlQ35eH+7lYmurHv/p1XlRMNkpOaDaIXX6/4M2lMVO8=";
+     repo = "aiohomematic";
+     tag = finalAttrs.version;
+-    hash = "sha256-XkVb1CW+H0lmq06lUm19CjGZtIXOR3U5+QPbAYtoZlQ=";
++    hash = "sha256-JuVWTOCnbCxpeE84aIVGl0XUCBeA32WhfXpADzuyHKA=";
    };
  
--  vendorHash = null;
-+  vendorHash = "sha256-xX+cl3EwBvAsJuZLR1Pv+gH2AsoICkKvKM9tco/QamA=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+   postPatch = ''
