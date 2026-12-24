@@ -1,35 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] everdo: 1.11.9 -> 1.11.15
-Date: Thu, 24 Dec 2026 00:49:33 +0000
-Message-ID: <606720.patch.23446c8794da@nixpkgs.nixlore.dev>
-In-Reply-To: <606720@nixpkgs.nixlore.dev>
-References: <606720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlc: 1.31.1 -> 1.32.0
+Date: Thu, 24 Dec 2026 00:49:54 +0000
+Message-ID: <606580.c8015093697@nixpkgs.nixlore.dev>
+In-Reply-To: <606580@nixpkgs.nixlore.dev>
+References: <606580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606720/commits/23446c8794daadbbd7a06c190a19673e90928401
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606580#issuecomment-8015093697
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ev/everdo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@aaronjheng wants to merge this PR.
 
-diff --git a/pkgs/by-name/ev/everdo/package.nix b/pkgs/by-name/ev/everdo/package.nix
-index d3d645cf6388..504a1c1fc8da 100644
---- a/pkgs/by-name/ev/everdo/package.nix
-+++ b/pkgs/by-name/ev/everdo/package.nix
-@@ -5,10 +5,10 @@
- }:
- appimageTools.wrapType2 (finalAttrs: {
-   pname = "everdo";
--  version = "1.11.9";
-+  version = "1.11.15";
-   src = fetchurl {
-     url = "https://downloads.everdo.net/electron/Everdo-${finalAttrs.version}.AppImage";
--    hash = "sha256-67b0gSoVcCIfkFRUL3afgB6eYj5YEuvDTtQgTIwV9S0=";
-+    hash = "sha256-ZrIKvUBocpomB3HQOOQcEoIdT7GydxuX0D1rNQ1o0ps=";
-   };
- 
-   extraInstallCommands = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: aaronjheng is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
