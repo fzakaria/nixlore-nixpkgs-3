@@ -1,24 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] immich-kiosk: 0.44.2 -> 0.48.1
-Date: Thu, 24 Dec 2026 15:56:37 +0000
-Message-ID: <606694.c8038629357@nixpkgs.nixlore.dev>
-In-Reply-To: <606694@nixpkgs.nixlore.dev>
-References: <606694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] immich-kiosk: 0.44.2 -> 0.48.1
+Date: Thu, 24 Dec 2026 15:56:45 +0000
+Message-ID: <606961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606694#issuecomment-8038629357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606961
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-26.11`, triggered by a label in #606694.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-606694-to-release-26.05 origin/release-26.05
-cd .worktree/backport-606694-to-release-26.05
-git switch --create backport-606694-to-release-26.05
-git cherry-pick -x 7df096c6f6e186e1985cffd21056784bd655b7ab aa66b7d74feadf17942738359f6fd0873b4c332c
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606961
+base-commit: 8e6ef6e08b6606519b7d4f261ec00f0a44ba4cbd
