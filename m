@@ -9,7 +9,7 @@ X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090600.XKVXyjP8f6iPASttsbwayjWdODhxWyT466JJR2dSiA4@z>
+Message-ID: <20261224090600.WIcQA9lL_0G0FvfbpXuSDBmJqDpwlKdPAtc1EOwkV_4@z>
 
 ## Things done
 
@@ -47,4 +47,4 @@ Message-ID: <20261224090600.XKVXyjP8f6iPASttsbwayjWdODhxWyT466JJR2dSiA4@z>
 
 ---
 GitHub: https://github.com/NixOS/nixpkgs/pull/606823
-base-commit: 2538553d50f6d6889775b8101524a74026277ed9
+base-commit: f559f9b76938a052b0f2ae2ed3aa7ac00d8695a0
