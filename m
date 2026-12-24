@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] [Backport staging-26.11] fontforge: patch CVE-2026-135295 (#599577)
-Date: Thu, 24 Dec 2026 09:41:32 +0000
-Message-ID: <606832.patch.9836b1f0f5f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] Merge release-26.11 into staging-next-26.11
+Date: Thu, 24 Dec 2026 09:41:33 +0000
+Message-ID: <606832.patch.8bdbfafdb38f@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/9836b1f0f5f004c1071f186581fe00966c1c4810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/8bdbfafdb38f69317b713117dc555036b2336b78
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094132.ri4yawjX35wUs7k1n1OYFJgYoV4B4kldUj7-ONv9tMg@z>
+Message-ID: <20261224094133.AL2eniwBdM6PWsiEKPEB79WxGYDmpYslPm6Y81QpOmI@z>
 
-[nixlore: commit 9836b1f0f5f004c1071f186581fe00966c1c4810 is a merge and has no patch of its own.]
+[nixlore: commit 8bdbfafdb38f69317b713117dc555036b2336b78 is a merge and has no patch of its own.]
