@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vdrPlugins: update epgsearch, markad and fritzbox
-Date: Thu, 24 Dec 2026 11:37:04 +0000
-Message-ID: <606351.merged.1798112224@nixpkgs.nixlore.dev>
-In-Reply-To: <606351@nixpkgs.nixlore.dev>
-References: <606351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sable-desktop: init at 26.12.3
+Date: Thu, 24 Dec 2026 11:38:57 +0000
+Message-ID: <573087.c8031621465@nixpkgs.nixlore.dev>
+In-Reply-To: <573087@nixpkgs.nixlore.dev>
+References: <573087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606351
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-8031621465
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efc27eefef5ea4ebd55afeef11e1daef8880fca9.
+> some folks from the sable community asked me for a macOS build (aarch64-darwin). I don't have a mac, so is anyone here up for helping out? I'd do the packaging and debugging, I'd just need someone to build and test it on their machine.
+
+I can build and debug on my Mac, just might only get to it after 40c3 :)
