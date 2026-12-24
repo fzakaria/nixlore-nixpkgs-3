@@ -1,54 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reposilite: 3.6.9 -> 3.6.10
-Date: Thu, 31 Dec 2026 20:30:46 +0000
-Message-ID: <609942.patch.c20cb7163aba@nixpkgs.nixlore.dev>
-In-Reply-To: <609942@nixpkgs.nixlore.dev>
-References: <609942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] liquidprompt: 2.2.1 -> 2.3.1
+Date: Thu, 24 Dec 2026 16:06:21 +0000
+Message-ID: <606964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609942/commits/c20cb7163abaaa1a73fb66dfe999338bba351984
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606964
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224160621.CrUvYTuPZQeeMt1p7A-B3EE74_wPP84FYx6twGlbFVU@z>
 
-(cherry picked from commit c50ef4b0a4b65b16b4ca4e2d206e337162f8f975)
+Update Liquid Prompt from 2.2.1 to 2.3.1.
+
+- [Release notes v2.3.1](https://github.com/liquidprompt/liquidprompt/releases/tag/v2.3.1)
+- [Release notes v2.3.0](https://github.com/liquidprompt/liquidprompt/releases/tag/v2.3.0)
+- [Upstream diff](https://github.com/liquidprompt/liquidprompt/compare/v2.2.1...v2.3.1)
+
+This release adds support for gitstatusd and shpool, improves path formatting, updates Nerd Fonts symbols, introduces help for public functions, and includes various bug fixes.
+
+The package builds cleanly. Core functionality was manually verified in both Bash and Zsh, including:
+
+- Prompt initialization.
+- Directory navigation and Git status display.
+- Public function help (`lp_help`).
+- Toggling the prompt on and off (`prompt_on` and `prompt_off`).
+- Installation of upstream prompt templates alongside the existing themes and presets.
+- Building and installing the three upstream manual pages: `liquidprompt(3)`, `liquidprompt(5)` and `liquidprompt(7)`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/re/reposilite/package.nix  | 4 ++--
- pkgs/by-name/re/reposilite/plugins.json | 8 ++++----
- 2 files changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/re/reposilite/package.nix b/pkgs/by-name/re/reposilite/package.nix
-index 316e31f356a0..afd0aa236343 100644
---- a/pkgs/by-name/re/reposilite/package.nix
-+++ b/pkgs/by-name/re/reposilite/package.nix
-@@ -18,11 +18,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "Reposilite";
--  version = "3.6.9";
-+  version = "3.6.10";
- 
-   src = fetchurl {
-     url = "https://maven.reposilite.com/releases/com/reposilite/reposilite/${finalAttrs.version}/reposilite-${finalAttrs.version}-all.jar";
--    hash = "sha256-yIg1pp0ex+mbs0pIgVXiIx50Iae7DYB3duDxuCAwTL0=";
-+    hash = "sha256-nSCzHICTpZHtYAz6Jc2xUOF39KJnGm433M8CIGj36+o=";
-   };
- 
-   dontUnpack = true;
-diff --git a/pkgs/by-name/re/reposilite/plugins.json b/pkgs/by-name/re/reposilite/plugins.json
-index 5567f1423183..4ee55793d0b3 100644
---- a/pkgs/by-name/re/reposilite/plugins.json
-+++ b/pkgs/by-name/re/reposilite/plugins.json
-@@ -1,7 +1,7 @@
- {
--  "checksum": "sha256-HprBnE5TAD9twBMlzLL96XgjDN+DFHt2z5+KR91Y1MU=",
-+  "checksum": "sha256-pV2qtSNbbwLnI8LrhnPXqddAwAm9sHQ8j2G47DcNbI8=",
-   "groovy": "sha256-m2Yvdzv1a0MwN+vgFD8+Cdj/Lldq+zJC9l3bsYnXC/I=",
--  "migration": "sha256-WKL2tLNx86tXkjvoowzGrPnYrl7WlJtVeuyMwWq9gP0=",
--  "prometheus": "sha256-pzX8rTZ2vOg176wjecr3h7deB4lzSOT74syod4AxNF4=",
--  "swagger": "sha256-FBshJKrHiA2E2ePKDQv/zO7DXINWXT5frpc8CjShBE0="
-+  "migration": "sha256-shLgZwZz7Qc8HPChgQ1j21fyW/0H8pchWd6WUbgDlXU=",
-+  "prometheus": "sha256-M/byB7dcKteQAsZUzG4niNOaKnHtczIwFGLGRw4Yifc=",
-+  "swagger": "sha256-k+3Rm2Hn5XGrEJzq5ApuanaYdJVyCleTjKPSACYYd2I="
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/606964
+base-commit: d817aeaeeded5dc631346f346feb887e9391d79f
