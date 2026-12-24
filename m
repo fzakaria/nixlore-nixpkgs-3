@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] solidcraft: 0.59.0 -> 0.68.0
-Date: Thu, 24 Dec 2026 19:56:21 +0000
-Message-ID: <604980.c8044689705@nixpkgs.nixlore.dev>
-In-Reply-To: <604980@nixpkgs.nixlore.dev>
-References: <604980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl: add FIPS feature for 3.x openssl
+Date: Thu, 24 Dec 2026 19:56:26 +0000
+Message-ID: <571493.rc5049772403@nixpkgs.nixlore.dev>
+In-Reply-To: <571493.rc4235300034@nixpkgs.nixlore.dev>
+References: <571493@nixpkgs.nixlore.dev> <571493.rc4235300034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604980#issuecomment-8044689705
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r5049772403
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cakeforcat TBH I haven't tried to run it. Forgot to do it before pushing. It is building now...
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -375,6 +415,11 @@ let
+> [...]
+> +        ''
+> +        + lib.optionalString enableFIPS ''
+> +          OPENSSL_CONF=/dev/null $bin/bin/openssl fipsinstall \
+> +            -out $etc/etc/ssl/fipsmodule.cnf \
+> +            -module $out/lib/ossl-modules/fips.so
+>          '';
+>  
+>        passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+done, also updated fips to 3.5.9 which is certified in the meantime: https://openssl-corporation.org/blog/fips-provider-3-5-9-validated-post-quantum-included.html
