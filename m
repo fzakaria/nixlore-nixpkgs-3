@@ -1,31 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nightjar: init at 8.1.2
-Date: Thu, 24 Dec 2026 00:14:27 +0000
-Message-ID: <606673.c8014176723@nixpkgs.nixlore.dev>
-In-Reply-To: <606673@nixpkgs.nixlore.dev>
-References: <606673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neutarr: init at 1.12.0
+Date: Thu, 24 Dec 2026 15:10:03 +0000
+Message-ID: <606896.rc5047608408@nixpkgs.nixlore.dev>
+In-Reply-To: <606896.patch.c64fecf8518f@nixpkgs.nixlore.dev>
+References: <606896@nixpkgs.nixlore.dev> <606896.patch.c64fecf8518f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606673#issuecomment-8014176723
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606896#discussion_r5047608408
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224001427.SPtljZ9kb7TqTlmeGIiOOBq2YnvWAp-yWYzKpanUPKo@z>
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ne/neutarr/package.nix b/pkgs/by-name/ne/neutarr/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +  '';
+> +
+> +  doCheck = true;
+> +  checkPhase = ''
+> +    runHook preCheck
+> +    "${python.interpreter}" -m unittest discover -s tests
+> +    runHook postCheck
+> +  '';
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
-
-Command: `nixpkgs-review pr 606673`
-Commit: [`ca4a57d2f302f251effdf5309296d798fc730f39`](https://github.com/NixOS/nixpkgs/commit/ca4a57d2f302f251effdf5309296d798fc730f39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ca4a57d2f302f251effdf5309296d798fc730f39..pull/606673/head))
-Merge: [`574655b42a3bb79e0217908df63e71665d6afbc0`](https://github.com/NixOS/nixpkgs/commit/574655b42a3bb79e0217908df63e71665d6afbc0)
-
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/51465649882/attempts/1
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- nightjar
+If this package has python bindings, please build them in a separate python module
