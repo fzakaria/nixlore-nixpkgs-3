@@ -1,26 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] soundfont-fluid: change source; soundfont-fluid-musescore: init at 2.2
-Date: Thu, 24 Dec 2026 03:01:50 +0000
-Message-ID: <606757.r6490201927@nixpkgs.nixlore.dev>
-In-Reply-To: <606757@nixpkgs.nixlore.dev>
-References: <606757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] mattermostLatest: 12.1.0 -> 12.1.1
+Date: Thu, 24 Dec 2026 03:02:21 +0000
+Message-ID: <606735.r6490205856@nixpkgs.nixlore.dev>
+In-Reply-To: <606735@nixpkgs.nixlore.dev>
+References: <606735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606757#pullrequestreview-6490201927
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606735#pullrequestreview-6490205856
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+## `nixpkgs-review` result
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Command: `nixpkgs-review pr 606735`
+Commit: `79b9c9069a7182d567553f6c4ceb23bd49b1d9ac`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- mattermostLatest
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
