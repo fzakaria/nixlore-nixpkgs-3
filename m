@@ -1,32 +1,36 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] heaptrack: add maintainer evanwporter
-Date: Thu, 24 Dec 2026 03:11:27 +0000
-Message-ID: <606759.patch.481f197587d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heaptrack: 1.5.0-unstable-2025-07-21 -> 1.5.0-unstable-2026-12-19
+Date: Thu, 24 Dec 2026 04:08:52 +0000
+Message-ID: <606759.c8020032364@nixpkgs.nixlore.dev>
 In-Reply-To: <606759@nixpkgs.nixlore.dev>
 References: <606759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606759/commits/481f197587d89966574c9b70eaf8a0cef8c0a07e
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606759#issuecomment-8020032364
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224031127.MZX2e12WUyii9giVRv12KJ31Kl_9iE68cSGeZ5xEPfc@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 606759`
+Commit: [`481f197587d89966574c9b70eaf8a0cef8c0a07e`](https://github.com/NixOS/nixpkgs/commit/481f197587d89966574c9b70eaf8a0cef8c0a07e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/481f197587d89966574c9b70eaf8a0cef8c0a07e..pull/606759/head))
+Merge: [`d8cad6f9c233521bef351b20a6e5b68cb61df06f`](https://github.com/NixOS/nixpkgs/commit/d8cad6f9c233521bef351b20a6e5b68cb61df06f)
+
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/51505396397/attempts/1
 
 ---
- pkgs/by-name/he/heaptrack/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/he/heaptrack/package.nix b/pkgs/by-name/he/heaptrack/package.nix
-index 395ffb4fe2f7..6f7d844d4560 100644
---- a/pkgs/by-name/he/heaptrack/package.nix
-+++ b/pkgs/by-name/he/heaptrack/package.nix
-@@ -70,7 +70,7 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/KDE/heaptrack";
-     license = lib.licenses.lgpl21Plus;
-     mainProgram = "heaptrack_gui";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ evanwporter ];
-     platforms = lib.platforms.unix;
-   };
- }
+- heaptrack
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- heaptrack
