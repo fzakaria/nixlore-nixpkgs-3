@@ -1,15 +1,24 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cargo: append `gitMinimal` to PATH by default
-Date: Wed, 23 Dec 2026 22:49:49 +0000
-Message-ID: <606683.patch.b204ee68e4e5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rust: 1.100.0 -> 1.101.0
+Date: Thu, 24 Dec 2026 06:07:29 +0000
+Message-ID: <606683.rc5042857700@nixpkgs.nixlore.dev>
 In-Reply-To: <606683@nixpkgs.nixlore.dev>
 References: <606683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606683/commits/b204ee68e4e58878b326f15872dfdc7b21d6fb38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606683#discussion_r5042857700
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224060729.bMSxNB01oeA6oz2Sk8ZAPKaCvX_Kpk05Q9gLfoghO2A@z>
 
-[nixlore: commit b204ee68e4e58878b326f15872dfdc7b21d6fb38 is not available, so this message has no patch.]
+> diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
+> @@ -70,7 +71,7 @@ rustPlatform.buildRustPackage.override
+>      };
+>  
+>      postInstall = ''
+> -      wrapProgram "$out/bin/cargo" --suffix PATH : "${rustc}/bin"
+> +      wrapProgram "$out/bin/cargo" --suffix PATH : ${lib.escapeShellArg (lib.makeBinPath [ rustc gitMinimal ])}
+
+Really not sure about this from a purity standpoint, at least for within package builds (for users, idc) -- I kind of doubt we'll need to be using this feature of Cargo within package builds, and *maybe* it's fine to just rely on the ambient stuff here?
