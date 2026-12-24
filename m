@@ -1,26 +1,27 @@
 From: "soupdiver" <soupdiver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] id3: fix build on darwin
-Date: Thu, 24 Dec 2026 13:00:31 +0000
-Message-ID: <606906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpich: fix build on darwin
+Date: Thu, 24 Dec 2026 13:00:38 +0000
+Message-ID: <606907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606907
 X-GitHub-Login: soupdiver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224130031.r_qBiRYg2t4cA-5KTy9pg-yqqdFbjGmYdWOFQt05bug@z>
+Message-ID: <20261224130038.KYiZyxbxmg0HVYA6wdAiiyIRIuqfo2J-W7gmfO3UxiA@z>
 
 I was looking to spend the extra tokens from Anthropic on something useful. Fixing some packages seems like a good idea.
 The work was done by Opus 5.6.
 
-- `libiconv` is in `buildInputs` on darwin, but nothing links it.
-- Pass `LDFLAGS=-liconv` on darwin, as upstream's INSTALL file says. No change to the Linux derivations.
-- Tested on aarch64-darwin: tags with accented characters are written and read back correctly.
-- Hydra: https://hydra.nixos.org/build/357020732
+- `postFixup` looks for `libmpi.dylib*`, but on darwin the version comes before the extension (`libmpi.12.dylib`), so `remove-references-to` gets no files.
+- Match the darwin names, including the separate `libpmpi.12.dylib`, which otherwise causes a reference cycle between `out` and `bin`. No change to the Linux derivations.
+- Tested on aarch64-darwin: C and Fortran programs run with `mpiexec -n 4`.
+- `mpi4py.tests.mpich` still fails after its test suite passes, because of a separate bug (#596668).
+- Hydra: https://hydra.nixos.org/build/358048642
 
 ```
-Undefined symbols for architecture arm64: "_iconv", "_iconv_open", "_iconv_close"
+sed: no input files
 ```
 
 ## Things done
@@ -32,7 +33,7 @@ Undefined symbols for architecture arm64: "_iconv", "_iconv_open", "_iconv_close
   - [ ] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -58,5 +59,5 @@ Undefined symbols for architecture arm64: "_iconv", "_iconv_open", "_iconv_close
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606906
+GitHub: https://github.com/NixOS/nixpkgs/pull/606907
 base-commit: 3b2abcab9a7c7a8ab64a4a3299dceb51af1c09f5
