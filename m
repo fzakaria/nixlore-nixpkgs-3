@@ -1,17 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] source2viewer-cli: fix build with .NET 11.0.1, add darwin support
-Date: Thu, 24 Dec 2026 19:38:32 +0000
-Message-ID: <604962.r6500403745@nixpkgs.nixlore.dev>
-In-Reply-To: <604962@nixpkgs.nixlore.dev>
-References: <604962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glances: fix build
+Date: Thu, 24 Dec 2026 19:38:42 +0000
+Message-ID: <606844.c8044284623@nixpkgs.nixlore.dev>
+In-Reply-To: <606844@nixpkgs.nixlore.dev>
+References: <606844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604962#pullrequestreview-6500403745
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606844#issuecomment-8044284623
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for opening this PR! I think we should just update to 5.0.1 instead though, since it makes the changes in this PR unnecessary:
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+- #607005
