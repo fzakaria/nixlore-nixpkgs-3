@@ -1,31 +1,46 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] prometheus-fritzbox-exporter: fix version
-Date: Thu, 24 Dec 2026 09:07:38 +0000
-Message-ID: <606823.patch.398d5d25e9ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] box86: modernizing
+Date: Thu, 24 Dec 2026 09:07:39 +0000
+Message-ID: <606823.patch.69d1dac8c6f8@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/398d5d25e9ad9d870c0135f6cd99affa0e3b5e4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/69d1dac8c6f88a217be52fe410e9aec01a48bcd0
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/prometheus-fritzbox-exporter/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/bo/box86/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/prometheus-fritzbox-exporter/package.nix b/pkgs/by-name/pr/prometheus-fritzbox-exporter/package.nix
-index bd4f72c9e029..2e05d736c26f 100644
---- a/pkgs/by-name/pr/prometheus-fritzbox-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-fritzbox-exporter/package.nix
-@@ -7,7 +7,7 @@
- 
- buildGoModule {
-   pname = "fritzbox-exporter";
--  version = "unstable-2021-04-13";
-+  version = "1.0-unstable-2021-04-13";
- 
+diff --git a/pkgs/by-name/bo/box86/package.nix b/pkgs/by-name/bo/box86/package.nix
+index c01ceccb0c21..e4dde72285ba 100644
+--- a/pkgs/by-name/bo/box86/package.nix
++++ b/pkgs/by-name/bo/box86/package.nix
+@@ -22,10 +22,13 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
-     rev = "fd36539bd7db191b3734e17934b5f1e78e4e9829";
+     owner = "ptitSeb";
+     repo = "box86";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-/xeyb4NK5ZzPevlAjjSnc6JAmsmqnx3slaMfPLL9dYI=";
+   };
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     cmake
+     python3
+@@ -86,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     homepage = "https://box86.org/";
+     description = "Lets you run x86 Linux programs on non-x86 Linux systems";
+-    changelog = "https://github.com/ptitSeb/box86/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/ptitSeb/box86/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       gador
