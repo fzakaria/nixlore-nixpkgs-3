@@ -1,17 +1,21 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] account-utils: 1.4.0 -> 1.5.0
-Date: Thu, 24 Dec 2026 20:57:29 +0000
-Message-ID: <606960.c8046160386@nixpkgs.nixlore.dev>
-In-Reply-To: <606960@nixpkgs.nixlore.dev>
-References: <606960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] famistudio: dotnet 8 -> 10
+Date: Thu, 24 Dec 2026 20:59:40 +0000
+Message-ID: <607032.c8046207956@nixpkgs.nixlore.dev>
+In-Reply-To: <607032@nixpkgs.nixlore.dev>
+References: <607032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606960#issuecomment-8046160386
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607032#issuecomment-8046207956
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this be auto-updated with an `updateScript`?
+Currently not in a tech situation that lets me check this, will take a look after the holidays.
 
-Also, `meta.changelog` should probably point to the `NEWS` file (although for this release it's not very informative)
+---
+
+I opened an upstream issue for this: https://github.com/BleuBleu/FamiStudio/issues/466
+
+Please remember to not just keep the issue & fix in Nixpkgs, and inform the affected upstreams so they can fix things on their end too! We don't want to carry generic fixes forever. :)
