@@ -1,16 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-26.11] rhash: fix install name on Darwin
-Date: Thu, 24 Dec 2026 22:58:39 +0000
-Message-ID: <607048.c8048862529@nixpkgs.nixlore.dev>
-In-Reply-To: <607048@nixpkgs.nixlore.dev>
-References: <607048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2026-12-12 -> 0-unstable-2026-12-24
+Date: Thu, 24 Dec 2026 22:58:54 +0000
+Message-ID: <606886.r6501827063@nixpkgs.nixlore.dev>
+In-Reply-To: <606886@nixpkgs.nixlore.dev>
+References: <606886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607048#issuecomment-8048862529
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606886#pullrequestreview-6501827063
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224225839.eEW-sKtdJMOyg3iu5VnRKODpNAM_si9n62WrSMyIyBw@z>
 
-i keep forgetting why i don't bother retargeting these… ci tries to be too damn smart. https://github.com/NixOS/nixpkgs/pull/607075
+Approved.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
