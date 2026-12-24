@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] [Backport staging-26.11] xz: 5.8.4 -> 5.8.5 (#601917)
-Date: Thu, 24 Dec 2026 09:42:19 +0000
-Message-ID: <606832.patch.6e6c35cbe404@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] [Backport staging-26.11] dbus: 1.16.4 -> 1.16.6 (#600427)
+Date: Thu, 24 Dec 2026 09:42:20 +0000
+Message-ID: <606832.patch.581f66c1220d@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/6e6c35cbe40403f961de50994c5a7acfdb1060a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/581f66c1220de5cddad7dfa92e27dd111e59fd13
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094219.2XVklvm1lWYsgtTjqL5A7rmLKD2A-9YSmeIjOtGhORU@z>
+Message-ID: <20261224094220.Svrzbd8fLhnV0bionTRNxrk-uOVlaNLK0qaGY_xcf4g@z>
 
-[nixlore: commit 6e6c35cbe40403f961de50994c5a7acfdb1060a1 is a merge and has no patch of its own.]
+[nixlore: commit 581f66c1220de5cddad7dfa92e27dd111e59fd13 is a merge and has no patch of its own.]
