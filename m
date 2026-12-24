@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocket-casts: 0.14.0 -> 0.15.0
-Date: Thu, 24 Dec 2026 20:14:10 +0000
-Message-ID: <607016.patch.d73f9bd65542@nixpkgs.nixlore.dev>
-In-Reply-To: <607016@nixpkgs.nixlore.dev>
-References: <607016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] supervisord: 0.7.6 -> 0.7.7
+Date: Thu, 24 Dec 2026 18:10:27 +0000
+Message-ID: <606986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607016/commits/d73f9bd65542cef11826f7ae9c89689db6d50772
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606986
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224181027.KsZNLt3oBAVG-BFMdETkZECcmvlm6_FXbZoErPH8mhk@z>
+
+Changelog: https://github.com/ochinchina/supervisord/releases/tag/v0.7.7
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/po/pocket-casts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/po/pocket-casts/package.nix b/pkgs/by-name/po/pocket-casts/package.nix
-index fc669a8c8ef2..c83b44f3a09d 100644
---- a/pkgs/by-name/po/pocket-casts/package.nix
-+++ b/pkgs/by-name/po/pocket-casts/package.nix
-@@ -12,16 +12,16 @@ let
- in
- buildNpmPackage rec {
-   pname = "pocket-casts";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "felicianotech";
-     repo = "pocket-casts-desktop-app";
-     rev = "v${version}";
--    hash = "sha256-UjSwIRN8dM/KYAm0jBXnDCX6Qb4I+vbPA5AA8JO3ODo=";
-+    hash = "sha256-y3cPpJoJh2KkJK3AHz5Lv8vkOgYZhmizUc9gwtdZEgA=";
-   };
- 
--  npmDepsHash = "sha256-uEKU/7BXl54XxLheCewFsSWsatd7bJriD+1+4EKQAlc=";
-+  npmDepsHash = "sha256-CNfBTJcROQ3k5QD7631Ox95VdBKNhKj1HApSoQtSMKM=";
- 
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/606986
+base-commit: f2560a618324837d8cf64b445ecf1fdb58f5866b
