@@ -1,52 +1,50 @@
-From: "Flero" <flero@flero.dev>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdrangel: fix build failure with cuda
-Date: Tue, 01 Dec 2026 06:08:42 +0000
-Message-ID: <595959.patch.3f4c447d8046@nixpkgs.nixlore.dev>
-In-Reply-To: <595959@nixpkgs.nixlore.dev>
-References: <595959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notion-desktop: (linux) init at 7.49.0
+Date: Thu, 24 Dec 2026 10:55:44 +0000
+Message-ID: <606855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595959/commits/3f4c447d8046d8f6d1abf274220a62cb7d3daf82
-X-GitHub-Login: flerouwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606855
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224105544.HvJnaIEAVNgiQauTyaXZY-ISiQBVt2RdmDUSIgkvdG0@z>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/sd/sdrangel/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sd/sdrangel/package.nix b/pkgs/by-name/sd/sdrangel/package.nix
-index 066f3af990a1..f8b6bd3e932d 100644
---- a/pkgs/by-name/sd/sdrangel/package.nix
-+++ b/pkgs/by-name/sd/sdrangel/package.nix
-@@ -8,6 +8,9 @@
-   cm256cc,
-   cmake,
-   codec2,
-+  config,
-+  cudaSupport ? config.cudaSupport,
-+  cudaPackages,
-   dsdcc,
-   faad2,
-   fetchFromGitHub,
-@@ -72,7 +75,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-     pkg-config
-     qt6.wrapQtAppsHook
--  ];
-+  ]
-+  ++ lib.optionals cudaSupport [ cudaPackages.cuda_nvcc ];
- 
-   buildInputs = [
-     airspy
-@@ -124,7 +128,8 @@ stdenv.mkDerivation (finalAttrs: {
-     qt6Packages.qtwayland
-     qt6Packages.qtwebengine
-   ]
--  ++ lib.optionals withSDRplay [ sdrplay ];
-+  ++ lib.optionals withSDRplay [ sdrplay ]
-+  ++ lib.optionals cudaSupport [ cudaPackages.cuda_cudart ];
- 
-   cmakeFlags = [
-     (lib.cmakeFeature "APT_DIR" aptdec.outPath)
+GitHub: https://github.com/NixOS/nixpkgs/pull/606855
+base-commit: de89754303fda6afb90678e9bd93cb9053b118e1
