@@ -1,23 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurialFull: don't check Python metadata
-Date: Thu, 24 Dec 2026 19:57:02 +0000
-Message-ID: <606992.rc5049775946@nixpkgs.nixlore.dev>
-In-Reply-To: <606992.patch.7308eecf6a26@nixpkgs.nixlore.dev>
-References: <606992@nixpkgs.nixlore.dev> <606992.patch.7308eecf6a26@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tgrep: 1.3.2 -> 1.3.3
+Date: Thu, 24 Dec 2026 19:57:18 +0000
+Message-ID: <606701.c8044711319@nixpkgs.nixlore.dev>
+In-Reply-To: <606701@nixpkgs.nixlore.dev>
+References: <606701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606992#discussion_r5049775946
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606701#issuecomment-8044711319
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mercurial/package.nix b/pkgs/by-name/me/mercurial/package.nix
-> @@ -122,6 +122,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
->          --zsh contrib/zsh_completion
->      '';
->  
-> +  # the pname suffix causes no package metadata to be found
-> +  dontCheckPythonMetadata = fullBuild;
-
-In this form it looks like it triggers `mercurial` rebuild as well. Worth passing just for `mercurialFull`?
+Please run `nixpkgs-review-gha` so we can merge this if it builds correctly.
