@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] [Backport release-26.11] element-call: 0.29.0 -> 0.30.2 (#606128)
-Date: Thu, 24 Dec 2026 09:41:50 +0000
-Message-ID: <606832.patch.542795dd970d@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] [Backport release-26.11] headscale: 0.29.8 -> 0.29.9 (#606103)
+Date: Thu, 24 Dec 2026 09:41:51 +0000
+Message-ID: <606832.patch.890212a872ea@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/542795dd970d6913a5f1ca64b72af729740cb59a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/890212a872ea71db2144ebe935af51330afb7379
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 542795dd970d6913a5f1ca64b72af729740cb59a is a merge and has no patch of its own.]
+[nixlore: commit 890212a872ea71db2144ebe935af51330afb7379 is a merge and has no patch of its own.]
