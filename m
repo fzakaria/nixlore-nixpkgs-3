@@ -1,31 +1,34 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] selinuxPackages: add secilc
-Date: Thu, 24 Dec 2026 03:41:46 +0000
-Message-ID: <606769.patch.4dca3f8144d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] openbox: support cross in postBuild
+Date: Thu, 24 Dec 2026 03:41:47 +0000
+Message-ID: <606769.patch.09723b0c9766@nixpkgs.nixlore.dev>
 In-Reply-To: <606769@nixpkgs.nixlore.dev>
 References: <606769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606769/commits/4dca3f8144d4005f063542c379d39989d57c1cfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606769/commits/09723b0c9766b3819344fd34236cf5f4ca786bd0
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f17900f8dba9cafb6c25eb7b7b189ace71da972d)
----
- pkgs/os-specific/linux/selinux/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Needed for `selinux-sandbox` to cross build.
 
-diff --git a/pkgs/os-specific/linux/selinux/default.nix b/pkgs/os-specific/linux/selinux/default.nix
-index c11cd80b7734..baec0c75fd8e 100644
---- a/pkgs/os-specific/linux/selinux/default.nix
-+++ b/pkgs/os-specific/linux/selinux/default.nix
-@@ -5,6 +5,7 @@
-   libsepol,
-   policycoreutils,
-   restorecond,
-+  secilc,
-   selinux-python,
-   selinux-refpolicy,
-   selinux-sandbox,
+(cherry picked from commit d69343328bd89c6c7d5daa870063106f4a777d1b)
+---
+ pkgs/by-name/op/openbox/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/op/openbox/package.nix b/pkgs/by-name/op/openbox/package.nix
+index b97a3d11a314..516df0a0cc4a 100644
+--- a/pkgs/by-name/op/openbox/package.nix
++++ b/pkgs/by-name/op/openbox/package.nix
+@@ -83,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
+ 
+-  postBuild = "gcc -O2 -o setlayout $(pkg-config --cflags --libs x11) $setlayoutSrc";
++  postBuild = "$CC -O2 -o setlayout $($PKG_CONFIG --cflags --libs x11) $setlayoutSrc";
+ 
+   # Openbox needs XDG_DATA_DIRS set or it can't find its default theme
+   postInstall = ''
