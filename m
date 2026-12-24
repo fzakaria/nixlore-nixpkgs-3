@@ -1,36 +1,38 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/92] nixos/dbus: use libxml2.bin for config check
-Date: Thu, 24 Dec 2026 09:06:49 +0000
-Message-ID: <606823.patch.52ad4c1222c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/92] nixos/containers: assert systemd build options
+Date: Thu, 24 Dec 2026 09:06:50 +0000
+Message-ID: <606823.patch.3faabb0c9fbb@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/52ad4c1222c462a4357b53d3510eac8db9dd37e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/3faabb0c9fbb1fe95b739e0aa421102ef165b61e
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090649.Uk9hl6V2dcCCo3WW6m84rgkK9DgJulawlegWSPCU2ew@z>
+Message-ID: <20261224090650.VQaGugHTu-hg1LJXz6bDS54eYv8iOSxkUEAa7GE0IBM@z>
 
-follow up from 925ad3e059abe828174f0bd12c0c90580dc18904
-
-match the nixosTests.installer deps,
-the tests don't have network access so packages need to be included in the vm
+NixOS containers use systemd-nspawn and machinectl, so assert that the
+system's systemd package was built with those features.
 ---
- nixos/modules/services/system/dbus.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/virtualisation/nixos-containers.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
-index d46f08a2f94f..234c750c1a13 100644
---- a/nixos/modules/services/system/dbus.nix
-+++ b/nixos/modules/services/system/dbus.nix
-@@ -164,7 +164,7 @@ in
-           {
-             inherit (cfg) packages;
-             inherit configDir;
--            nativeBuildInputs = [ pkgs.libxml2 ];
-+            nativeBuildInputs = [ pkgs.libxml2.bin ];
-           }
-           ''
-             shopt -s nullglob
+diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+index 38ad97bba12e..ac3d6c0e669e 100644
+--- a/nixos/modules/virtualisation/nixos-containers.nix
++++ b/nixos/modules/virtualisation/nixos-containers.nix
+@@ -1074,6 +1074,12 @@ in
+         };
+       in
+       {
++        assertions = [
++          {
++            assertion = config.systemd.package.withNspawn && config.systemd.package.withMachined;
++            message = "boot.enableContainers requires systemd.package to be built with withNspawn and withMachined.";
++          }
++        ];
+         warnings = (
+           optional
+             (config.virtualisation.containers.enable && versionOlder config.system.stateVersion "22.05")
