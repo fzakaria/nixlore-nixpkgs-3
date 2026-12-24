@@ -1,16 +1,40 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] [Backport staging-26.11] libgit2: disable failing Darwin test (#596862)
-Date: Thu, 24 Dec 2026 09:40:57 +0000
-Message-ID: <606832.patch.2999c208cb8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] llhttp: 9.4.4 -> 9.5.0
+Date: Thu, 24 Dec 2026 09:40:58 +0000
+Message-ID: <606832.patch.1c3a844cd741@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/2999c208cb8a0d951b79488f8b08bbc4c3a725a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/1c3a844cd741f43d1392b00ee80c974d58f37f48
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094057.0F-LVSX-QD8IJqq8SFW1G8kj--B4VLUGFL-oflGdzaE@z>
+Message-ID: <20261224094058.4Hwxg8EPjFzdyUiyvfQL7GRbEeihBbnDcTP49ZUp0r0@z>
 
-[nixlore: commit 2999c208cb8a0d951b79488f8b08bbc4c3a725a7 is a merge and has no patch of its own.]
+(cherry picked from commit 8e7b2a73b511ef94e0aec282728b58e8c28dbf24)
+---
+ pkgs/by-name/ll/llhttp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ll/llhttp/package.nix b/pkgs/by-name/ll/llhttp/package.nix
+index 7962cab0bbbe..71712e45a41d 100644
+--- a/pkgs/by-name/ll/llhttp/package.nix
++++ b/pkgs/by-name/ll/llhttp/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "llhttp";
+-  version = "9.4.4";
++  version = "9.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nodejs";
+     repo = "llhttp";
+     tag = "release/v${finalAttrs.version}";
+-    hash = "sha256-ZJVC37wbsZ7DbqtiaQqe1EVYTsR7tNxXUQT5L8rbACo=";
++    hash = "sha256-5wLmxEb7Ow+Se02Y3RHegQMhOSsMfpHGoH0XwqJaJRk=";
+   };
+ 
+   outputs = [
