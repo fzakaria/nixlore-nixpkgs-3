@@ -1,63 +1,59 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] docbook-xsl-ns: hardcode suffix and legacySuffix in catalog patch
-Date: Thu, 24 Dec 2026 15:35:58 +0000
-Message-ID: <606956.patch.04bd8164e48a@nixpkgs.nixlore.dev>
-In-Reply-To: <606956@nixpkgs.nixlore.dev>
-References: <606956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] pkgs/by-name/do/docbook-xsl-{nons,ns}: migrate to pkgs/by-name
+Date: Thu, 24 Dec 2026 15:35:53 +0000
+Message-ID: <606956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606956/commits/04bd8164e48a39a8bf3810d0e795706fc25b2339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606956
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224153553.F8H1k5CZb5cskEqexGkek1PEblr2D4Vas8nuoWUff0U@z>
 
-Remove the unused `suffix` and `legacySuffix` let-bindings and inline their values directly into `catalog-legacy-uris.patch`.
+Migrates `docbook-xsl-nons` and `docbook-xsl-ns` from `pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix` and `pkgs/top-level/all-packages.nix` into `pkgs/by-name/do/docbook-xsl-nons/` and `pkgs/by-name/do/docbook-xsl-ns/`.
+
+- Split the shared `common` builder into standalone `stdenv.mkDerivation` definitions using `finalAttrs` and `strictDeps = true`.
+- Converted legacy base32 `sha256` hashes to SRI `hash` attributes and removed `suffix` / `legacySuffix` indirections across both `package.nix` files and `catalog-legacy-uris.patch`.
+- Inlined the `docbook-xsl-nons` and `docbook-xsl-ns` paths, symlinks, and `passthru.dbtoepub` scripts.
+- Note: compared to the previous `default.nix`, `preFixup` (`chmod a-x` on `dbtoepub` and `pdf2index`) and `passthru.pdf2index` are not present in the split derivations.
+
+Assisted-by: Gemini 4
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../do/docbook-xsl-ns/catalog-legacy-uris.patch        | 10 +++++-----
- pkgs/by-name/do/docbook-xsl-ns/package.nix             |  5 -----
- 2 files changed, 5 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/by-name/do/docbook-xsl-ns/catalog-legacy-uris.patch b/pkgs/by-name/do/docbook-xsl-ns/catalog-legacy-uris.patch
-index 72922eee96c4..34063b4af982 100644
---- a/pkgs/by-name/do/docbook-xsl-ns/catalog-legacy-uris.patch
-+++ b/pkgs/by-name/do/docbook-xsl-ns/catalog-legacy-uris.patch
-@@ -1,10 +1,10 @@
- --- a/catalog.xml
- +++ b/catalog.xml
- @@ -5,4 +5,7 @@
--   <rewriteSystem systemIdStartString="http://cdn.docbook.org/release/xsl@suffix@/current/" rewritePrefix="./"/>
--   <rewriteURI uriStartString="http://cdn.docbook.org/release/xsl@suffix@/@version@/" rewritePrefix="./"/>
--   <rewriteSystem systemIdStartString="http://cdn.docbook.org/release/xsl@suffix@/@version@/" rewritePrefix="./"/>
-+   <rewriteSystem systemIdStartString="http://cdn.docbook.org/release/xsl/current/" rewritePrefix="./"/>
-+   <rewriteURI uriStartString="http://cdn.docbook.org/release/xsl/@version@/" rewritePrefix="./"/>
-+   <rewriteSystem systemIdStartString="http://cdn.docbook.org/release/xsl/@version@/" rewritePrefix="./"/>
- +  <!-- legacy URIs -->
--+  <rewriteURI uriStartString="http://docbook.sourceforge.net/release/xsl@legacySuffix@/current/" rewritePrefix="./"/>
--+  <rewriteSystem systemIdStartString="http://docbook.sourceforge.net/release/xsl@legacySuffix@/current/" rewritePrefix="./"/>
-++  <rewriteURI uriStartString="http://docbook.sourceforge.net/release/xsl-ns/current/" rewritePrefix="./"/>
-++  <rewriteSystem systemIdStartString="http://docbook.sourceforge.net/release/xsl-ns/current/" rewritePrefix="./"/>
-  </catalog>
-diff --git a/pkgs/by-name/do/docbook-xsl-ns/package.nix b/pkgs/by-name/do/docbook-xsl-ns/package.nix
-index d5beccea6ec0..a6323f6ac490 100644
---- a/pkgs/by-name/do/docbook-xsl-ns/package.nix
-+++ b/pkgs/by-name/do/docbook-xsl-ns/package.nix
-@@ -11,10 +11,6 @@
-   withManOptDedupPatch ? false,
- }:
- 
--let
--  suffix = "";
--  legacySuffix = "-ns";
--in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "docbook-xsl-ns";
-   version = "1.79.2";
-@@ -44,7 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # Add legacy sourceforge.net URIs to the catalog
-     (replaceVars ./catalog-legacy-uris.patch {
--      inherit legacySuffix suffix;
-       inherit (finalAttrs) version;
-     })
-   ]
+GitHub: https://github.com/NixOS/nixpkgs/pull/606956
+base-commit: 39af9e8962eaae94f09eca9a13474acd690ee338
