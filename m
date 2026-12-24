@@ -1,15 +1,15 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mate-panel: 1.28.7 -> 1.28.8
-Date: Thu, 24 Dec 2026 06:55:39 +0000
-Message-ID: <606800.patch.961ea9983af6@nixpkgs.nixlore.dev>
-In-Reply-To: <606800@nixpkgs.nixlore.dev>
-References: <606800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] openexr: 3.5.4 -> 3.5.5
+Date: Thu, 24 Dec 2026 06:57:07 +0000
+Message-ID: <605662.merged.1798095427@nixpkgs.nixlore.dev>
+In-Reply-To: <605662@nixpkgs.nixlore.dev>
+References: <605662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606800/commits/961ea9983af664fb972a0055ec64ef1f9bab1569
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605662
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 961ea9983af664fb972a0055ec64ef1f9bab1569 is not available, so this message has no patch.]
+Merged into staging-26.11 as 3e5d8acde54e9a54a148f529be5b46a0fb235c34.
