@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dartsim: 6.20.4 -> 6.20.6
-Date: Thu, 24 Dec 2026 14:14:00 +0000
-Message-ID: <606780.c8035775793@nixpkgs.nixlore.dev>
-In-Reply-To: <606780@nixpkgs.nixlore.dev>
-References: <606780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umple: 1.38.0 -> 1.38.1
+Date: Thu, 24 Dec 2026 14:14:01 +0000
+Message-ID: <606781.c8035776305@nixpkgs.nixlore.dev>
+In-Reply-To: <606781@nixpkgs.nixlore.dev>
+References: <606781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606780#issuecomment-8035775793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606781#issuecomment-8035776305
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nim65s wants to merge this PR.
+@MysteryBlokHed wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: nim65s is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: nim65s is a maintainer of all touched packages on the master branch.
+- :white_check_mark: MysteryBlokHed is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: MysteryBlokHed is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
