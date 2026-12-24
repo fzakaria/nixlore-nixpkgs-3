@@ -1,29 +1,29 @@
-From: "n0rc" <n0rc@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] necesse-server: 1.4.0-27112537 -> 1.4.1-27470417
-Date: Sat, 26 Dec 2026 14:42:50 +0000
-Message-ID: <607659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vrcadvert: drop
+Date: Thu, 24 Dec 2026 20:23:17 +0000
+Message-ID: <607023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607659
-X-GitHub-Login: n0rc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607023
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226144250.tfL4XPol5Wf1RoZ2GNgrvqr90ItOUvHjLmQYMRF3Opg@z>
+Message-ID: <20261224202317.0mwyGOl7g97Q-8eBCRAUIGBnrt8IHULFVp9r7wgh_GY@z>
 
-This PR updates necesse-server to the latest version.
-The automatic update script doesn't seem to have been run for a while.
+Tracking: https://github.com/NixOS/nixpkgs/issues/593430
+Release notes: https://github.com/galister/oscavmgr/releases/tag/v26.8.0
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -49,5 +49,5 @@ The automatic update script doesn't seem to have been run for a while.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607659
+GitHub: https://github.com/NixOS/nixpkgs/pull/607023
 base-commit: 743573ec5ce53769232928e472cedb8c3910a6d5
