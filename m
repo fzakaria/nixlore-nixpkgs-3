@@ -1,28 +1,30 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mgba: 0.10.5 -> 0.11.0
-Date: Thu, 24 Dec 2026 06:30:59 +0000
-Message-ID: <606794.rc5043040669@nixpkgs.nixlore.dev>
-In-Reply-To: <606794.patch.c0f0d3ef6faf@nixpkgs.nixlore.dev>
-References: <606794@nixpkgs.nixlore.dev> <606794.patch.c0f0d3ef6faf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmatrix: 0.4.0 -> 0.5.0
+Date: Thu, 24 Dec 2026 06:41:02 +0000
+Message-ID: <606754.c8023814092@nixpkgs.nixlore.dev>
+In-Reply-To: <606754@nixpkgs.nixlore.dev>
+References: <606754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606794#discussion_r5043040669
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606754#issuecomment-8023814092
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224063059.ZF0Jja9EgoKuM1hWmekkpz1MMG3qYSCWT69IIlsG1_A@z>
 
-> diff --git a/pkgs/by-name/mg/mgba/package.nix b/pkgs/by-name/mg/mgba/package.nix
-> @@ -1,82 +1,79 @@
-> [...]
->    lua5_2_compat,
->    minizip,
->    pkg-config,
-> -  stdenv,
-> +  qt6,
-> +  sdl3,
->    wrapGAppsHook3,
->    enableDiscordRpc ? false,
+@yaaaarn wants to merge this PR.
 
-Could you add `json_c` to `buildInputs`? CMake reports `Requested module json-c missing for feature USE_JSON_C. Feature disabled.`, which turns off the new scripting storage API. It builds fine with it added.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: yaaaarn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: yaaaarn is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
