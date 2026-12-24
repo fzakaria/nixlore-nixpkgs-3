@@ -1,16 +1,16 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_62/90]_nixos-init:_clear_stale_/.bin.tmp_when_migrating_?= =?utf-8?q?/bin,_see_#603960_(#=E2=80=A6?=
-Date: Thu, 24 Dec 2026 09:07:02 +0000
-Message-ID: <606823.patch.c60f577fa004@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/90] nixos/systemd: add systemd-validatefs@.service (#605932)
+Date: Thu, 24 Dec 2026 09:07:03 +0000
+Message-ID: <606823.patch.04b666e5c1d8@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/c60f577fa0040158c3a57e2ed79ef81d3548dbf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/04b666e5c1d8b9245a2cfa1bc30c36830d5f4b5d
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090702.QbnIN8feqo7LlwOdqg2jcvctzBLGgBJzW7MyiBbON7s@z>
+Message-ID: <20261224090703.T5mc5s1Kq196boWt12XcAnx4IFfB2SXY13YzWb818KA@z>
 
-[nixlore: commit c60f577fa0040158c3a57e2ed79ef81d3548dbf5 is a merge and has no patch of its own.]
+[nixlore: commit 04b666e5c1d8b9245a2cfa1bc30c36830d5f4b5d is a merge and has no patch of its own.]
