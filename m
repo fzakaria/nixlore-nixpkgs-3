@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rhash: fix install name on Darwin
-Date: Thu, 24 Dec 2026 21:34:06 +0000
-Message-ID: <605614.c8046982719@nixpkgs.nixlore.dev>
-In-Reply-To: <605614@nixpkgs.nixlore.dev>
-References: <605614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiohttp-client-cache: 0.15.0 -> 0.15.2
+Date: Thu, 24 Dec 2026 21:36:28 +0000
+Message-ID: <606196.merged.1798148188@nixpkgs.nixlore.dev>
+In-Reply-To: <606196@nixpkgs.nixlore.dev>
+References: <606196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605614#issuecomment-8046982719
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606196
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.11`:
-- #607048
+Merged into master as 525c3871a7d63093e08ec3870f6331f373c2b7f7.
