@@ -1,63 +1,40 @@
-From: "kruziikrel13" <dev@michaelpetersen.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grayjay: 21 -> 29
-Date: Thu, 03 Dec 2026 06:17:57 +0000
-Message-ID: <596925.patch.45bf3ee8a4de@nixpkgs.nixlore.dev>
-In-Reply-To: <596925@nixpkgs.nixlore.dev>
-References: <596925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.jello: 2.0.0 -> 2.1.0
+Date: Thu, 24 Dec 2026 04:25:32 +0000
+Message-ID: <606774.patch.1ebab2a879f9@nixpkgs.nixlore.dev>
+In-Reply-To: <606774@nixpkgs.nixlore.dev>
+References: <606774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596925/commits/45bf3ee8a4de8502d6a3315f77b3c29fabaa97b2
-X-GitHub-Login: Kruziikrel13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606774/commits/1ebab2a879f9638f3d9397b16334f2473e310282
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224042532.t8ogEb45MSfSIV9LoyC7gl6fI_9vWH-c5lKM_iHrPZQ@z>
 
 ---
- pkgs/by-name/gr/grayjay/deps.json   | 4 ++--
- pkgs/by-name/gr/grayjay/package.nix | 8 ++++----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/jello/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gr/grayjay/deps.json b/pkgs/by-name/gr/grayjay/deps.json
-index 3c835bc2e51a..1785393218ce 100644
---- a/pkgs/by-name/gr/grayjay/deps.json
-+++ b/pkgs/by-name/gr/grayjay/deps.json
-@@ -236,8 +236,8 @@
-   },
-   {
-     "pname": "runtime.linux-arm64.Microsoft.DotNet.ILCompiler",
--    "version": "8.0.33",
--    "hash": "sha256-Nqn16qXGa1LABaBTvTJKRQpedPPlFt4QFdakMVSQE90="
-+    "version": "8.0.34",
-+    "hash": "sha256-Uj69+1Jyp1460myFEVCR5OoBi1IIyzunV1L3ngsmBFY="
-   },
-   {
-     "pname": "runtime.native.System",
-diff --git a/pkgs/by-name/gr/grayjay/package.nix b/pkgs/by-name/gr/grayjay/package.nix
-index 49f9a224bc1f..485f58741b0b 100644
---- a/pkgs/by-name/gr/grayjay/package.nix
-+++ b/pkgs/by-name/gr/grayjay/package.nix
-@@ -48,20 +48,20 @@
-   unzip,
- }:
- let
--  version = "21";
--  justcefVersion = "22";
-+  version = "29";
-+  justcefVersion = "25";
-   src = fetchFromGitLab {
-     domain = "gitlab.futo.org";
-     owner = "videostreaming";
-     repo = "Grayjay.Desktop";
-     tag = version;
--    hash = "sha256-R1OzQdoA2w9sl/PDXeahy8HsuzO60fIU4Pq3pqIGmXU=";
-+    hash = "sha256-Lr/GF2rwUXsltRRMibiJpbNb8jwJCmFnZ2TMDQT5fl0=";
-     fetchSubmodules = true;
-     fetchLFS = true;
+diff --git a/pkgs/development/python-modules/jello/default.nix b/pkgs/development/python-modules/jello/default.nix
+index 94be2fe90c27..ba5e06467204 100644
+--- a/pkgs/development/python-modules/jello/default.nix
++++ b/pkgs/development/python-modules/jello/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "jello";
+-  version = "2.0.0";
++  version = "2.1.0";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "kellyjonbrazil";
+     repo = "jello";
+     tag = "v${version}";
+-    hash = "sha256-ew2+wAM5e0bvaxK5YbfrOAdXuYHRDDwx+mRufkQhpFw=";
++    hash = "sha256-8W6oixI3IEx86Iw/HtRoDzDRokCn9vrcsoUIgqLo/xc=";
    };
-   justcefNative = fetchurl {
-     url = "https://static.grayjay.app/justcef/${justcefVersion}/JustCefNative-linux-x64.zip";
--    hash = "sha256-Ehv4JoF/KOn5TM9p8ZrWdre+wblDIoEp0/PXFl56q5s=";
-+    hash = "sha256-6TH5qd5t8o0Vyh+FFvicyfPu4svsw1TzElKKSjDMUks=";
-   };
-   getLibrary =
-     pkg: libnm:
+ 
+   nativeBuildInputs = [ installShellFiles ];
