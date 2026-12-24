@@ -1,69 +1,42 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] liquidprompt: install manual pages
-Date: Thu, 24 Dec 2026 16:06:24 +0000
-Message-ID: <606964.patch.dd19c3906c13@nixpkgs.nixlore.dev>
-In-Reply-To: <606964@nixpkgs.nixlore.dev>
-References: <606964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] txr: 302 -> 304
+Date: Thu, 24 Dec 2026 18:29:06 +0000
+Message-ID: <598962.c8042605327@nixpkgs.nixlore.dev>
+In-Reply-To: <598962@nixpkgs.nixlore.dev>
+References: <598962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606964/commits/dd19c3906c1390d1731fda5c19338c9948caa0c8
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598962#issuecomment-8042605327
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: ChatGPT (GPT-6.2)
----
- pkgs/by-name/li/liquidprompt/package.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/liquidprompt/package.nix b/pkgs/by-name/li/liquidprompt/package.nix
-index 9c09bd104d3a..740e4096e3e3 100644
---- a/pkgs/by-name/li/liquidprompt/package.nix
-+++ b/pkgs/by-name/li/liquidprompt/package.nix
-@@ -3,6 +3,8 @@
-   stdenv,
-   fetchFromGitHub,
-   gitUpdater,
-+  installShellFiles,
-+  python3,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -18,10 +20,27 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
-+  nativeBuildInputs = [
-+    installShellFiles
-+    (python3.withPackages (ps: [
-+      ps.sphinx
-+      ps.sphinx-rtd-theme
-+      ps.sphinxcontrib-spelling
-+    ]))
-+  ];
-+
-   postPatch = ''
-     patchShebangs tools/*.sh
-   '';
- 
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    make -C docs man
-+
-+    runHook postBuild
-+  '';
-+
-   installPhase = ''
-     runHook preInstall
- 
-@@ -42,6 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir -p $out/share/liquidprompt/contrib
-     cp -a contrib/presets $out/share/liquidprompt/contrib/
- 
-+    installManPage docs/_build/man/liquidprompt.{3,5,7}
-+
-     runHook postInstall
-   '';
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 598962`
+Commit: [`e244df0d3a425033817b5f5e8d8639f9674b0243`](https://github.com/NixOS/nixpkgs/commit/e244df0d3a425033817b5f5e8d8639f9674b0243) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e244df0d3a425033817b5f5e8d8639f9674b0243..pull/598962/head))
+Merge: [`20597d917f497bfcba04da5c25d20869f48f8c93`](https://github.com/NixOS/nixpkgs/commit/20597d917f497bfcba04da5c25d20869f48f8c93)
+
+Triggered by @kamadorueda (47480384)
+Logs: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/51642186492/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- txr
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- txr
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- txr
