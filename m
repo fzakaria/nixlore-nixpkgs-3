@@ -1,61 +1,36 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/91] nixos/nsswitch: add gshadow configuration
-Date: Thu, 24 Dec 2026 09:06:04 +0000
-Message-ID: <606823.patch.08de01069eec@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/91] nixos/systemd: configure the gshadow database
+Date: Thu, 24 Dec 2026 09:06:05 +0000
+Message-ID: <606823.patch.73ed7fe2a42c@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/08de01069eec44da9c672ea16011e02f9e7a9ed4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/73ed7fe2a42c75b53349024564de3685562f725e
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090604.qumHLCQ3rdOJyjXWv1HZzNXWuMMhd19f5r7Ld_bx0SQ@z>
+Message-ID: <20261224090605.grjQTd029g7LfiLc4Xe-qqVFcF9gPCS-DoGah1AhLS4@z>
 
+When nss_systemd is enabled, list it as handling group shadow entries.
 ---
- nixos/modules/config/nsswitch.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ nixos/modules/system/boot/systemd.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/modules/config/nsswitch.nix b/nixos/modules/config/nsswitch.nix
-index 41a2566a4a20..ff2c5deabc82 100644
---- a/nixos/modules/config/nsswitch.nix
-+++ b/nixos/modules/config/nsswitch.nix
-@@ -60,6 +60,16 @@
-         default = [ ];
-       };
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index c52779595d7b..fa5bfcbb6fb9 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -633,6 +633,11 @@ in
+           (mkAfter [ "systemd" ])
+         ]
+       );
++      gshadow = (
++        mkMerge [
++          (mkAfter [ "systemd" ])
++        ]
++      );
+     };
  
-+      gshadow = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-+        description = ''
-+          List of group shadow entries to configure in {file}`/etc/nsswitch.conf`.
-+
-+          Note that "files" is always prepended.
-+        '';
-+        default = [ ];
-+      };
-+
-       sudoers = lib.mkOption {
-         type = lib.types.listOf lib.types.str;
-         description = ''
-@@ -132,16 +142,17 @@
-       passwd:    ${lib.concatStringsSep " " config.system.nssDatabases.passwd}
-       group:     ${lib.concatStringsSep " " config.system.nssDatabases.group}
-       shadow:    ${lib.concatStringsSep " " config.system.nssDatabases.shadow}
--      sudoers:   ${lib.concatStringsSep " " config.system.nssDatabases.sudoers}
-+      gshadow:   ${lib.concatStringsSep " " config.system.nssDatabases.gshadow}
- 
-       hosts:     ${lib.concatStringsSep " " config.system.nssDatabases.hosts}
-       networks:  files
- 
--      ethers:    files
--      services:  ${lib.concatStringsSep " " config.system.nssDatabases.services}
-       protocols: files
-+      services:  ${lib.concatStringsSep " " config.system.nssDatabases.services}
-+      ethers:    files
-       rpc:       files
- 
-+      sudoers:   ${lib.concatStringsSep " " config.system.nssDatabases.sudoers}
-       subid:     ${config.system.nssDatabases.subid}
-     '';
- 
+     environment.systemPackages = [ cfg.package ];
