@@ -1,41 +1,28 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.meta-types: inline conditionals instead of lib.optionals inside concatMap
-Date: Thu, 24 Dec 2026 20:38:50 +0000
-Message-ID: <607035.patch.a708b78bd65f@nixpkgs.nixlore.dev>
-In-Reply-To: <607035@nixpkgs.nixlore.dev>
-References: <607035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.lists: optimize compareLists and allUnique
+Date: Thu, 24 Dec 2026 20:39:04 +0000
+Message-ID: <606872.c8045705943@nixpkgs.nixlore.dev>
+In-Reply-To: <606872@nixpkgs.nixlore.dev>
+References: <606872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607035/commits/a708b78bd65f4c3b0817d9ef3f01339028bf7a16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606872#issuecomment-8045705943
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/meta-types.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Added an $O(n \log n)$ `allUnique` fast path for string lists (found by [nixperf](https://github.com/ryantm/nixperf) `PERF071`), using `builtins.groupBy builtins.unsafeDiscardStringContext` so strings with store-path context are handled safely without throwing.
 
-diff --git a/lib/meta-types.nix b/lib/meta-types.nix
-index a907d1676061..4dc7f48f0747 100644
---- a/lib/meta-types.nix
-+++ b/lib/meta-types.nix
-@@ -102,7 +102,8 @@ lib.fix (self: {
-           self.errors self.attrs ctx attrs
-         else
-           concatMap (
--            name: lib.optionals (!verify attrs.${name}) (self.errors t "${ctx}.${name}" attrs.${name})
-+            name:
-+            if !verify attrs.${name} then self.errors t "${ctx}.${name}" attrs.${name} else [ ]
-           ) (attrNames attrs);
-     };
- 
-@@ -224,7 +225,7 @@ lib.fix (self: {
-           concatMap (
-             k:
-             if fieldVerifiers ? ${k} then
--              lib.optionals (!fieldVerifiers.${k} v.${k}) (self.errors fields.${k} "${ctx}.${k}" v.${k})
-+              if !fieldVerifiers.${k} v.${k} then self.errors fields.${k} "${ctx}.${k}" v.${k} else [ ]
-             else
-               [
-                 "${ctx}: key '${k}' is unrecognized; expected one of: \n  [${
+### `allUnique` Multi-Size Benchmark (`nixperf profile`, baseline-subtracted)
+
+| List Type & Size | GC Alloc Before | GC Alloc After | Delta | Thunks Delta |
+| --- | ---: | ---: | ---: | ---: |
+| Strings (`n=5`) | 2,112 B | 1 B | -100.0% | -97.4% |
+| Strings (`n=50`) | 14,160 B | 1 B | -100.0% | -97.4% |
+| Strings (`n=200`) | 243,616 B | 71,328 B | -70.7% | -97.4% |
+| Strings (`n=500`) | 1,165,600 B | 112,800 B | -90.3% | -97.4% |
+| Ints (`n=5..500`, fallback) | unchanged | unchanged | 0.0% | +1 thunk |
+| Mixed (`n=5..500`, worst-case fallback) | unchanged | unchanged | 0.0% | +1 thunk |
+
+Verified with `nix-instantiate --eval --strict --json lib/tests/misc.nix` (including new string/empty-string/empty-list `allUnique` tests).
