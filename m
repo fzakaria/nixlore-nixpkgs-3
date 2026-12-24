@@ -1,16 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] python3Packages.{langchain,langgraph,langsmith}: update and fixes
-Date: Wed, 23 Dec 2026 20:01:07 +0000
-Message-ID: <606194.c8006887303@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2026 05:50:53 +0000
+Message-ID: <606194.closed.1798091453@nixpkgs.nixlore.dev>
 In-Reply-To: <606194@nixpkgs.nixlore.dev>
 References: <606194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194#issuecomment-8006887303
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223200107.Ofi5jEt-SeIMRarqmYJcZIqLLKWt_x2EoQWiEH6LgNM@z>
+Message-ID: <20261224055053.t-BGInQWS52o2GxCNkR2SA8Qen_on1MLqZhHILcP7iU@z>
 
-Merge conflict
+Closed without merging.
