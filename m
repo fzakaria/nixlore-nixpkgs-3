@@ -1,63 +1,31 @@
 From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] heaptrack: 1.5.0-unstable-2025-07-21 -> 1.5.0-unstable-2026-12-19
-Date: Thu, 24 Dec 2026 03:11:26 +0000
-Message-ID: <606759.patch.282cd5edb848@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] heaptrack: add maintainer evanwporter
+Date: Thu, 24 Dec 2026 03:11:27 +0000
+Message-ID: <606759.patch.4d5395e3579d@nixpkgs.nixlore.dev>
 In-Reply-To: <606759@nixpkgs.nixlore.dev>
 References: <606759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606759/commits/282cd5edb848d3d73d574d931de4857db902937c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606759/commits/4d5395e3579dddc55b637d61716fb3ea7a48deaf
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/he/heaptrack/cmake-minimum-required.patch | 10 ----------
- pkgs/by-name/he/heaptrack/package.nix                  |  7 +++----
- 2 files changed, 3 insertions(+), 14 deletions(-)
- delete mode 100644 pkgs/by-name/he/heaptrack/cmake-minimum-required.patch
+ pkgs/by-name/he/heaptrack/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/he/heaptrack/cmake-minimum-required.patch b/pkgs/by-name/he/heaptrack/cmake-minimum-required.patch
-deleted file mode 100644
-index 5e055fa6ba53..000000000000
---- a/pkgs/by-name/he/heaptrack/cmake-minimum-required.patch
-+++ /dev/null
-@@ -1,10 +0,0 @@
--diff --git a/3rdparty/robin-map/CMakeLists.txt b/3rdparty/robin-map/CMakeLists.txt
--index fab865a..6cbd8c9 100644
----- a/3rdparty/robin-map/CMakeLists.txt
--+++ b/3rdparty/robin-map/CMakeLists.txt
--@@ -1,4 +1,4 @@
---cmake_minimum_required(VERSION 3.5)
--+cmake_minimum_required(VERSION 3.10)
--
-- project(tsl-robin-map VERSION 1.3.0 LANGUAGES CXX)
--
 diff --git a/pkgs/by-name/he/heaptrack/package.nix b/pkgs/by-name/he/heaptrack/package.nix
-index 93a8f5b2dc90..befcf4cb7987 100644
+index befcf4cb7987..60e813e8fa00 100644
 --- a/pkgs/by-name/he/heaptrack/package.nix
 +++ b/pkgs/by-name/he/heaptrack/package.nix
-@@ -16,19 +16,18 @@
- 
- stdenv.mkDerivation {
-   pname = "heaptrack";
--  version = "1.5.0-unstable-2025-07-21";
-+  version = "1.5.0-unstable-2026-12-19";
- 
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     owner = "sdk";
-     repo = "heaptrack";
--    rev = "9db5d53df554959478575e080648f6854d362faf";
--    hash = "sha256-8NLpp/+PK3wIB5Sx0Z1185DCDQ18zsGj9Wp5YNKgX8E=";
-+    rev = "a872f4c42f5491bdb80f1dce6b32d82f61825e6f";
-+    hash = "sha256-+IrADFC9915d4T5jfChENDnII+5ziiFVVjPvrxM7u38=";
+@@ -75,7 +75,7 @@ stdenv.mkDerivation {
+     homepage = "https://github.com/KDE/heaptrack";
+     license = lib.licenses.lgpl21Plus;
+     mainProgram = "heaptrack_gui";
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ evanwporter ];
+     platforms = lib.platforms.unix;
    };
- 
-   patches = [
-     ./boost-189.patch
--    ./cmake-minimum-required.patch
-   ];
- 
-   nativeBuildInputs = [
+ }
