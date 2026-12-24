@@ -1,64 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ovoenergy: 3.0.2 -> 3.0.3
-Date: Thu, 24 Dec 2026 20:34:49 +0000
-Message-ID: <607026.patch.e619d0ce8417@nixpkgs.nixlore.dev>
-In-Reply-To: <607026@nixpkgs.nixlore.dev>
-References: <607026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lib.lists: optimize compareLists and allUnique
+Date: Thu, 24 Dec 2026 11:51:48 +0000
+Message-ID: <606872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607026/commits/e619d0ce8417eab5e8f8d0ed5308258b5dd41bc3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606872
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224115148.XHiqd73Ath-mubiMcc2jwMnAWstL2HBWJJ0AC98v6mA@z>
 
-Changelog: https://github.com/timmo001/ovoenergy/releases/tag/3.0.3
+- `lib/lists.nix`:
+  - `compareLists`: check empty + index 0 + length-1 fast path, then indexed `elemAt` recursion instead of `tail` copying
+  - `mutuallyExclusive`: `a == [ ]` instead of `length a == 0`
+
+### Multi-size benchmarks (3-run median, `--no-eval-cache`, Nix 2.35.6)
+
+| Case | Size | Eval CPU | GC Allocated | Thunks |
+| --- | --- | ---: | ---: | ---: |
+| `compareLists` (equal) | n=1 | 31.5 → 30.3 ms (-3.8%) | 2.72 → 2.63 MiB (-3.3%) | 48,634 → 48,634 (0.0%) |
+| `compareLists` (equal) | n=5 | 42.5 → 35.8 ms (-15.9%) | 4.63 → 3.63 MiB (-21.6%) | 104,634 → 92,634 (-11.5%) |
+| `compareLists` (equal) | n=20 | 55.1 → 46.6 ms (-15.5%) | 9.97 → 4.17 MiB (-58.1%) | 152,134 → 125,134 (-17.7%) |
+| `compareLists` (equal) | n=100 | 49.6 → 39.2 ms (-20.9%) | 24.05 → 3.26 MiB (-86.5%) | 125,884 → 101,384 (-19.5%) |
+| `compareLists` (equal) | n=1000 | 41.6 → 19.8 ms (-52.3%) | 64.39 → 1.20 MiB (-98.1%) | 40,642 → 32,658 (-19.6%) |
+| `compareLists` (differ at index 0) | n=2..500 | parity | 0.0% delta | 0.0% delta |
+
+### Tests
+- `lib/tests/misc.nix`: `[ ]`
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy] (draft created with Antigravity (Gemini) + `nixperf`; pending human review before marking ready).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/ovoenergy/default.nix           | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ovoenergy/default.nix b/pkgs/development/python-modules/ovoenergy/default.nix
-index 2303a97ebd9a..b74a493665c9 100644
---- a/pkgs/development/python-modules/ovoenergy/default.nix
-+++ b/pkgs/development/python-modules/ovoenergy/default.nix
-@@ -10,16 +10,16 @@
-   typer,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "ovoenergy";
--  version = "3.0.2";
-+  version = "3.0.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "timmo001";
-     repo = "ovoenergy";
--    tag = version;
--    hash = "sha256-oWJxpiC83C/ghs/Ik8+DrPWtP/j5jWEZ3+9Nqg4ARKU=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-xtqIrhJJ1Zuhva/AQ7B05rtYGqx+ohAXVONolWqwNzY=";
-   };
- 
-   postPatch = ''
-@@ -27,6 +27,8 @@ buildPythonPackage rec {
-       --replace-fail .dev0 ""
-   '';
- 
-+  pythonRelaxDeps = [ "typer" ];
-+
-   build-system = [
-     incremental
-     setuptools
-@@ -49,8 +51,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python client for getting data from OVO's API";
-     homepage = "https://github.com/timmo001/ovoenergy";
--    changelog = "https://github.com/timmo001/ovoenergy/releases/tag/${src.tag}";
-+    changelog = "https://github.com/timmo001/ovoenergy/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/606872
+base-commit: b7b8db55ba69cb53af9ae3a2941a0201251e723c
