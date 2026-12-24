@@ -1,89 +1,61 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/93] nixos/nsswitch: correct subid handling
-Date: Thu, 24 Dec 2026 09:06:03 +0000
-Message-ID: <606823.patch.f883e7a79c21@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/93] nixos/nsswitch: add gshadow configuration
+Date: Thu, 24 Dec 2026 09:06:04 +0000
+Message-ID: <606823.patch.08de01069eec@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/f883e7a79c21f3f4b067870a15e8dcd52f439f02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/08de01069eec44da9c672ea16011e02f9e7a9ed4
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090603.Z4GQx8U5CIaAsi5n0g1wYgvgztqIuNQhm4XO2Z3x_Kw@z>
+Message-ID: <20261224090604.sRqIHgs7pV9bVkuyXS0n-3u9bVJOWkS_jrppI_XWHGg@z>
 
-Subuids and subgids can be customized via the nsswitch.conf file, but do
-so with the "subid:" key. shadow-utils doesn't accept multiple entries,
-so instead of a list starting with "files", it is instead a string that
-defaults to "files".
 ---
- nixos/modules/config/nsswitch.nix | 32 +++++++++----------------------
- 1 file changed, 9 insertions(+), 23 deletions(-)
+ nixos/modules/config/nsswitch.nix | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/config/nsswitch.nix b/nixos/modules/config/nsswitch.nix
-index 9b4438c833fb..41a2566a4a20 100644
+index 41a2566a4a20..ff2c5deabc82 100644
 --- a/nixos/modules/config/nsswitch.nix
 +++ b/nixos/modules/config/nsswitch.nix
-@@ -94,34 +94,23 @@
+@@ -60,6 +60,16 @@
          default = [ ];
        };
  
--      subuid = lib.mkOption {
--        type = lib.types.listOf lib.types.str;
-+      subid = lib.mkOption {
-+        type = lib.types.str;
++      gshadow = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
++        description = ''
++          List of group shadow entries to configure in {file}`/etc/nsswitch.conf`.
++
++          Note that "files" is always prepended.
++        '';
++        default = [ ];
++      };
++
+       sudoers = lib.mkOption {
+         type = lib.types.listOf lib.types.str;
          description = ''
--          List of subuid entries to configure in {file}`/etc/nsswitch.conf`.
--
--          Note that "files" is always prepended.
-+          The subid entry to configure in {file}`/etc/nsswitch.conf`.
-+          This option is understood by the `new{u,g}idmap` programs.
+@@ -132,16 +142,17 @@
+       passwd:    ${lib.concatStringsSep " " config.system.nssDatabases.passwd}
+       group:     ${lib.concatStringsSep " " config.system.nssDatabases.group}
+       shadow:    ${lib.concatStringsSep " " config.system.nssDatabases.shadow}
+-      sudoers:   ${lib.concatStringsSep " " config.system.nssDatabases.sudoers}
++      gshadow:   ${lib.concatStringsSep " " config.system.nssDatabases.gshadow}
  
--          This option only takes effect if nscd is enabled.
-+          Unlike the other nsswitch options, this only accepts a single entry.
-         '';
--        default = [ ];
--      };
--
--      subgid = lib.mkOption {
--        type = lib.types.listOf lib.types.str;
--        description = ''
--          List of subgid entries to configure in {file}`/etc/nsswitch.conf`.
--
--          Note that "files" is always prepended.
--
--          This option only takes effect if nscd is enabled.
--        '';
--        default = [ ];
-+        default = "files";
-       };
-     };
-   };
+       hosts:     ${lib.concatStringsSep " " config.system.nssDatabases.hosts}
+       networks:  files
  
-   imports = [
-     (lib.mkRenamedOptionModule [ "system" "nssHosts" ] [ "system" "nssDatabases" "hosts" ])
-+    (lib.mkRemovedOptionModule [ "system" "nssDatabases" "subuid" ] "use system.nssDatabases.subid")
-+    (lib.mkRemovedOptionModule [ "system" "nssDatabases" "subgid" ] "use system.nssDatabases.subid")
-   ];
- 
-   config = {
-@@ -153,8 +142,7 @@
+-      ethers:    files
+-      services:  ${lib.concatStringsSep " " config.system.nssDatabases.services}
        protocols: files
++      services:  ${lib.concatStringsSep " " config.system.nssDatabases.services}
++      ethers:    files
        rpc:       files
  
--      subuid:    ${lib.concatStringsSep " " config.system.nssDatabases.subuid}
--      subgid:    ${lib.concatStringsSep " " config.system.nssDatabases.subgid}
-+      subid:     ${config.system.nssDatabases.subid}
++      sudoers:   ${lib.concatStringsSep " " config.system.nssDatabases.sudoers}
+       subid:     ${config.system.nssDatabases.subid}
      '';
  
-     system.nssDatabases = {
-@@ -167,8 +155,6 @@
-         (lib.mkOrder 1499 [ "dns" ])
-       ];
-       services = lib.mkBefore [ "files" ];
--      subuid = lib.mkBefore [ "files" ];
--      subgid = lib.mkBefore [ "files" ];
-     };
-   };
- }
