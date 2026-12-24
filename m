@@ -1,48 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] ghostfolio: 3.104.0 -> 3.108.0
-Date: Thu, 24 Dec 2026 09:42:02 +0000
-Message-ID: <606832.patch.c7e644b26984@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] age-plugin-tpm: add passthru.updateScript
+Date: Thu, 24 Dec 2026 09:42:03 +0000
+Message-ID: <606832.patch.88d4edd17eeb@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/c7e644b26984c27b0c4c30c20f11e9078165ea11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/88d4edd17eeb88cbbcf827a1ab0f81bdc80f7b69
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bada0546bcaf3fcec269392940f67781eba1bc65)
+(cherry picked from commit 5840b44c7764124f2530e116c9db841a5b622b8f)
 ---
- pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ag/age-plugin-tpm/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
-index 3183387979c1..f28d20c7182a 100644
---- a/pkgs/by-name/gh/ghostfolio/package.nix
-+++ b/pkgs/by-name/gh/ghostfolio/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/by-name/ag/age-plugin-tpm/package.nix b/pkgs/by-name/ag/age-plugin-tpm/package.nix
+index c21d35d83c14..f354e695d26f 100644
+--- a/pkgs/by-name/ag/age-plugin-tpm/package.nix
++++ b/pkgs/by-name/ag/age-plugin-tpm/package.nix
+@@ -7,6 +7,7 @@
+   openssl,
+   age,
+   versionCheckHook,
++  nix-update-script,
+ }:
  
- buildNpmPackage (finalAttrs: {
-   pname = "ghostfolio";
--  version = "3.104.0";
-+  version = "3.108.0";
- 
-   src = fetchFromGitHub {
-     owner = "ghostfolio";
-     repo = "ghostfolio";
-     tag = finalAttrs.version;
--    hash = "sha256-te2CMp8ttvE4FKxYiQQcVkpFNzxhIE9I8rC8GTEIUBM=";
-+    hash = "sha256-0T15YZUIYXB2NJxpfebsg+b4/9bQySkywGjMdOatNXo=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -29,7 +29,7 @@ buildNpmPackage (finalAttrs: {
-     '';
+ buildGoModule (finalAttrs: {
+@@ -44,6 +45,7 @@ buildGoModule (finalAttrs: {
+     encrypt = callPackage ./tests/encrypt.nix { };
+     decrypt = nixosTests.age-plugin-tpm-decrypt;
    };
++  passthru.updateScript = nix-update-script { };
  
--  npmDepsHash = "sha256-KWbXkYJXYoTRkqRmVnWRssWJv1iD33ShrdMf86mgg7A=";
-+  npmDepsHash = "sha256-NF0obnFgNvV0pVujHLKtdK/ZwaaoW6Fm27TVX61vhPc=";
- 
-   postPatch = ''
-     substituteInPlace replace.build.mjs \
+   meta = {
+     description = "TPM 2.0 plugin for age (This software is experimental, use it at your own risk)";
