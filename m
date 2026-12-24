@@ -1,27 +1,17 @@
-From: "ImUrX" <ImUrX@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umoupen: 0.9.66 -> 0.9.66+716
-Date: Thu, 24 Dec 2026 03:06:35 +0000
-Message-ID: <606315.c8018549920@nixpkgs.nixlore.dev>
-In-Reply-To: <606315@nixpkgs.nixlore.dev>
-References: <606315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] selinuxPackages: 3.11 -> 3.12.1
+Date: Thu, 24 Dec 2026 03:07:16 +0000
+Message-ID: <606748.c8018567414@nixpkgs.nixlore.dev>
+In-Reply-To: <606748@nixpkgs.nixlore.dev>
+References: <606748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606315#issuecomment-8018549920
-X-GitHub-Login: ImUrX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606748#issuecomment-8018567414
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Got builds going on, expecting it to finish soon.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 606315`
-Commit: `f9f6ea4360fd3f9f48409457ee023ea3445b6da3`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- umoupen
+https://github.com/user-attachments/assets/e5521068-b0e4-43dd-897f-d000d927f728
