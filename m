@@ -1,49 +1,16 @@
-From: "Otavio Salvador" <otavio@ossystems.tech>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] oelint-adv: 9.14.2 -> 9.16.0
-Date: Thu, 24 Dec 2026 09:41:09 +0000
-Message-ID: <606832.patch.41043c804877@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_017/100]_[Backport_release-26.11]_python3Packages.oelint?= =?utf-8?q?-parser:_8.13.2_->_8.1=E2=80=A6?=
+Date: Thu, 24 Dec 2026 09:41:10 +0000
+Message-ID: <606832.patch.a52d51ed1e8e@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/41043c80487773263944910b314218e485d4cb41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/a52d51ed1e8e5de21e19aa12dd0da337f1d4b364
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094109.yDrtBCRK7uYmhUrk99omC0j9ajVbR4UyaduZS4qtGa0@z>
+Message-ID: <20261224094110.GbHCvjKgfGEDyHD6-BGnL1g8d4E7Up8jjNG08VXZ4Po@z>
 
-Changelogs:
-- https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.14.3
-- https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.15.0
-- https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.15.1
-- https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.15.2
-- https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.16.0
-
-Assisted-by: Claude Code (claude-opus-5-5)
-(cherry picked from commit 8757b822f9d3971dd2e5c45d1cce7d1c89d19619)
----
- pkgs/by-name/oe/oelint-adv/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/oe/oelint-adv/package.nix b/pkgs/by-name/oe/oelint-adv/package.nix
-index c44d42842ef7..310a55e4e910 100644
---- a/pkgs/by-name/oe/oelint-adv/package.nix
-+++ b/pkgs/by-name/oe/oelint-adv/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "oelint-adv";
--  version = "9.14.2";
-+  version = "9.16.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "priv-kweihmann";
-     repo = "oelint-adv";
-     tag = finalAttrs.version;
--    hash = "sha256-llheZpVu1vEkMWTAJgLfgdnkQzvuQ3LHrBRV7kRgcxE=";
-+    hash = "sha256-xiw2fTmF+dGm4oSAYrc9tfx4ynff7W+b1KFYSIJsMHE=";
-   };
- 
-   postPatch = ''
+[nixlore: commit a52d51ed1e8e5de21e19aa12dd0da337f1d4b364 is a merge and has no patch of its own.]
