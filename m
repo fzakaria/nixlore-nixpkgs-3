@@ -1,108 +1,62 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.stringsWithDeps: avoid O(n^2) list concat and tail recursion in textClosureList
-Date: Thu, 24 Dec 2026 11:51:54 +0000
-Message-ID: <606874.patch.f8ead43406a0@nixpkgs.nixlore.dev>
-In-Reply-To: <606874@nixpkgs.nixlore.dev>
-References: <606874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.modules, lib.options, lib.types: eliminate O(n^2) option and type merges
+Date: Thu, 24 Dec 2026 11:51:57 +0000
+Message-ID: <606875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606874/commits/f8ead43406a0ad8e58ca45b5781855c059f5df68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606875
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224115157._-sW_-MSQv3APTQ-Bw5E0zGnFXQXblgYMhfChwHSr-o@z>
 
-Assisted-by: Antigravity (Gemini)
+- `lib/types.nix`:
+  - `types.attrs.merge`: `foldl'` for `< 128` defs, `mergeAttrsList (getValues defs)` for `>= 128` defs
+  - `types.attrListWith` (`winningOverridePrio`): `builtins.groupBy` + `mapAttrs` on filtered overrides
+  - `types.boolByOr.merge`: `any (def: def.value) defs`
+- `lib/options.nix`:
+  - `mergeDefaultOption`: `mergeAttrsList` for `>= 128` attrsets, `builtins.any (x: x) list` for bools
+- `lib/modules.nix`:
+  - `mkMergedOptionModule`: recursive `zipAttrsWith` instead of `foldl' recursiveUpdate`
+  - `pushDownProperties`: inline `{ _type = "if" / "override"; ... }` construction
+
+### Multi-size benchmarks (3-run median, `--no-eval-cache`, Nix 2.35.6)
+
+| Case | Size | Eval CPU | GC Allocated | Thunks |
+| --- | --- | ---: | ---: | ---: |
+| `types.attrs.merge` | n=1, 2, 5, 20, 100 | parity | 0.0% to +3.0% | 0% (n=1), +1 check/call |
+| `types.attrs.merge` | n=1000 | 46.0 → 24.4 ms (-47.0%) | 9.36 → 2.57 MiB (-72.5%) | — |
+| `mergeDefaultOption` (attrs) | n=1..100 | parity | 0.0% to +2.9% | 0% (n=1), +1 check/call |
+| `mergeDefaultOption` (attrs) | n=1000 | 46.5 → 23.8 ms (-48.9%) | 8.52 → 2.19 MiB (-74.3%) | — |
+| `types.boolByOr` (early true) | n=1..500 | -2.6% to -74.3% | -32.8% to -98.0% | -31.1% to -48.4% |
+| `types.boolByOr` (all false) | n=1..500 | -7.2% to -29.8% | -32.8% to -63.9% | -14.8% to -48.4% |
+| `types.attrListWith` (0 overrides) | n=2..500 | -11.1% to -28.8% (n>=10) | -3.0% to -4.0% | -3.0% to -4.0% |
+| `types.attrListWith` (overrides) | n=2..500 | -0.8% to -17.0% | -0.6% to -27.6% | -1.5% to -1.8% |
+| `mkMergedOptionModule` | n=1..400 | -2.5% to -25.4% | -1.5% to -76.7% | -1.2% to -40.0% |
+| `pushDownProperties` | n=1, 10, 100 | -0.1%, -20.2%, -26.8% | 0.0% | 0.0% |
+
+### Tests
+- `lib/tests/misc.nix`: `[ ]`
+- `lib/tests/modules.sh`: 415 Pass, 0 Fail
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy] (draft created with Antigravity (Gemini) + `nixperf`; pending human review before marking ready).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- lib/strings-with-deps.nix | 63 ++++++++++++++++++++-------------------
- 1 file changed, 32 insertions(+), 31 deletions(-)
-
-diff --git a/lib/strings-with-deps.nix b/lib/strings-with-deps.nix
-index e23003e3e5f9..153e305685a3 100644
---- a/lib/strings-with-deps.nix
-+++ b/lib/strings-with-deps.nix
-@@ -43,11 +43,10 @@
- 
- let
-   inherit (lib)
-+    concatLists
-     concatMapStringsSep
--    head
-+    foldl'
-     isAttrs
--    listToAttrs
--    tail
-     ;
- in
- rec {
-@@ -129,40 +128,42 @@ rec {
-   textClosureList =
-     predefined: arg:
-     let
--      f =
--        done: todo:
--        if todo == [ ] then
--          {
--            result = [ ];
--            inherit done;
--          }
--        else
-+      step =
-+        acc: entry:
-+        if isAttrs entry then
-           let
--            entry = head todo;
-+            afterDeps = if entry.deps == [ ] then acc else foldl' step acc entry.deps;
-           in
--          if isAttrs entry then
--            let
--              x = f done entry.deps;
--              y = f x.done (tail todo);
--            in
-+          if afterDeps.n == 32 then
-             {
--              result = x.result ++ [ entry.text ] ++ y.result;
--              done = y.done;
-+              inherit (afterDeps) done;
-+              chunks = afterDeps.chunks ++ [ afterDeps.buf ];
-+              buf = [ entry.text ];
-+              n = 1;
-             }
--          else if done ? ${entry} then
--            f done (tail todo)
-           else
--            f (
--              done
--              // listToAttrs [
--                {
--                  name = entry;
--                  value = 1;
--                }
--              ]
--            ) ([ predefined.${entry} ] ++ tail todo);
-+            {
-+              inherit (afterDeps) done chunks;
-+              buf = afterDeps.buf ++ [ entry.text ];
-+              n = afterDeps.n + 1;
-+            }
-+        else if acc.done ? ${entry} then
-+          acc
-+        else
-+          step {
-+            done = acc.done // {
-+              ${entry} = 1;
-+            };
-+            inherit (acc) chunks buf n;
-+          } predefined.${entry};
-+      final = foldl' step {
-+        done = { };
-+        chunks = [ ];
-+        buf = [ ];
-+        n = 0;
-+      } arg;
-     in
--    (f { } arg).result;
-+    if final.chunks == [ ] then final.buf else concatLists (final.chunks ++ [ final.buf ]);
- 
-   textClosureMap =
-     f: predefined: names:
+GitHub: https://github.com/NixOS/nixpkgs/pull/606875
+base-commit: b7b8db55ba69cb53af9ae3a2941a0201251e723c
