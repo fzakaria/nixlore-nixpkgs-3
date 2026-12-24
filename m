@@ -1,22 +1,38 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] source2viewer-cli: fix build with .NET 11.0.1, add darwin support
-Date: Thu, 24 Dec 2026 19:37:41 +0000
-Message-ID: <604962.rc5049651555@nixpkgs.nixlore.dev>
-In-Reply-To: <604962.patch.d7b22eaed76a@nixpkgs.nixlore.dev>
-References: <604962@nixpkgs.nixlore.dev> <604962.patch.d7b22eaed76a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] buildMozillaMach: fix firefox-esr-153 build on darwin
+Date: Thu, 24 Dec 2026 19:37:49 +0000
+Message-ID: <606707.c8044264111@nixpkgs.nixlore.dev>
+In-Reply-To: <606707@nixpkgs.nixlore.dev>
+References: <606707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604962#discussion_r5049651555
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606707#issuecomment-8044264111
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/source2viewer-cli/package.nix b/pkgs/by-name/so/source2viewer-cli/package.nix
-> @@ -3,7 +3,6 @@
->    buildDotnetModule,
->    dotnetCorePackages,
->    fetchFromGitHub,
-> -  nix-update-script,
+## `nixpkgs-review` result
 
-nit: Could you move this cleanup into a separate commit? It's unrelated to Darwin support
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606707`
+Commit: `d252a80c87ca16415d7cb5e3edef5b03785fc674`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- firefox-esr-unwrapped (firefox-esr-153-unwrapped)
+- eyewitness
+- thunderbird-esr-unwrapped (thunderbirdPackages.thunderbird-153, thunderbird-153-unwrapped)
+
+---
+### `aarch64-darwin`
+
+  ✅ 3 packages built:
+
+- thunderbird-153-unwrapped (thunderbirdPackages.thunderbird-153, thunderbird-esr-unwrapped, thunderbirdPackages.thunderbird-esr)
+- firefox-esr-unwrapped (firefox-esr-153-unwrapped)
+- eyewitness
