@@ -1,31 +1,49 @@
-From: "Cathal Mullan" <contact@cathal.dev>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/92] nixos/systemd-initrd: add initrd-usr-fs.target
-Date: Thu, 24 Dec 2026 09:06:08 +0000
-Message-ID: <606823.patch.d08eb4bb6a0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/92] nixos/test-driver: only clean up vhost_vsock if it exists
+Date: Thu, 24 Dec 2026 09:06:09 +0000
+Message-ID: <606823.patch.58db54c5adb0@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/d08eb4bb6a0ea879f6100b960b5bcc58423a6a7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/58db54c5adb06aa8cc681cb69f81c8022e37e004
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090608.kOT8pcgcLJi1nhKDue4csF_tjpD3HvvsthOt5-Ci3lo@z>
+Message-ID: <20261224090609.OuuFBEhYTdvIuI6oZuB69wZIEKFT9gMZOD2_wKmnYyE@z>
 
+Closes #594099
 ---
- nixos/modules/system/boot/systemd/initrd.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/lib/test-driver/src/test_driver/driver.py      | 2 +-
+ nixos/tests/nixos-test-driver/nspawn-interactive.nix | 4 ++++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index b8ba4626a292..6922035d14c6 100644
---- a/nixos/modules/system/boot/systemd/initrd.nix
-+++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -71,6 +71,7 @@ let
-     "initrd-root-fs.target"
-     "initrd-switch-root.service"
-     "initrd-switch-root.target"
-+    "initrd-usr-fs.target"
-     "initrd.target"
-     "kexec.target"
-     "kmod-static-nodes.service"
+diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
+index 47ed6c1c0715..f6ae583c6c48 100644
+--- a/nixos/lib/test-driver/src/test_driver/driver.py
++++ b/nixos/lib/test-driver/src/test_driver/driver.py
+@@ -324,7 +324,7 @@ class Driver:
+                 except Exception as e:
+                     self.logger.error(f"Error during cleanup of vlan{vlan.nr}: {e}")
+ 
+-            if self.config.enable_ssh_backdoor:
++            if self.config.enable_ssh_backdoor and self.config.vms:
+                 try:
+                     del self.vhost_vsock
+                 except Exception as e:
+diff --git a/nixos/tests/nixos-test-driver/nspawn-interactive.nix b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
+index f37faf5bb4b8..ef587dcfc2fa 100644
+--- a/nixos/tests/nixos-test-driver/nspawn-interactive.nix
++++ b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
+@@ -15,6 +15,10 @@ in
+   name = "nspawn-interactive";
+   meta.teams = [ lib.teams.test-driver ];
+ 
++  # Make sure we don't regress on https://github.com/NixOS/nixpkgs/issues/594099,
++  # test-failure with sshBackdoor.enable=true and only container tests.
++  sshBackdoor.enable = true;
++
+   containers.machine = {
+     imports = [ ../common/x11.nix ];
+     virtualisation.vlans = [ ];
