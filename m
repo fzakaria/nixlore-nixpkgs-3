@@ -1,18 +1,60 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnidiff: init at 0.8.0
-Date: Thu, 24 Dec 2026 12:42:03 +0000
-Message-ID: <581923.rc5046305353@nixpkgs.nixlore.dev>
-In-Reply-To: <581923.patch.f005e0e7dd3a@nixpkgs.nixlore.dev>
-References: <581923@nixpkgs.nixlore.dev> <581923.patch.f005e0e7dd3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] octoprint.plugins.*: do not check Python metadata
+Date: Thu, 24 Dec 2026 16:26:16 +0000
+Message-ID: <606970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581923#discussion_r5046305353
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606970
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224124203.mW72T-R3bxLcCrKpLZUZwPl5ED9Brh7IWq50QbConYc@z>
 
-> diff --git a/pkgs/by-name/om/omnidiff/package.nix b/pkgs/by-name/om/omnidiff/package.nix
+It uses a custom buildPlugin function and prepends octoprint-plugin-". This cannot match the Python
+metadata for obvious reasons
 
-This needs to be conditional on `stdenv.buildPlatform.canExecute stdenv.hostPlatform`
+Fixes the following kind of error:
+```
+Executing pythonMetadataCheckPhase
+No package metadata was found for octoprint-plugin-printtimegenius
+This usually means that the derivation's pname does not correspond to the project name, as found on PyPI, in pyproject.toml, or in setup.{py,cfg}.
+Use the normalized name for the derivation's pname and its attribute name in python3Packages.
+See https://packaging.python.org/en/latest/specifications/name-normalization/.
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606970
+base-commit: f4582cb0186584ad9fd9d85045a3eed49a6e8366
