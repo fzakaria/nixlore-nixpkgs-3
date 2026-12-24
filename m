@@ -1,66 +1,15 @@
-From: "Katja Ramona Sophie Kwast (zaphyra)" <git@zaphyra.eu>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] sneakernet
-Date: Thu, 24 Dec 2026 10:37:36 +0000
-Message-ID: <606847.patch.6ea63869dd78@nixpkgs.nixlore.dev>
-In-Reply-To: <606847@nixpkgs.nixlore.dev>
-References: <606847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ms-teams-cli: init at 0.14.0
+Date: Thu, 24 Dec 2026 10:38:31 +0000
+Message-ID: <606352.merged.1798108711@nixpkgs.nixlore.dev>
+In-Reply-To: <606352@nixpkgs.nixlore.dev>
+References: <606352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606847/commits/6ea63869dd781da800bb69faaa38778fcc01afb4
-X-GitHub-Login: katjakwast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606352
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/sneakernet/package.nix | 41 ++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/sn/sneakernet/package.nix
-
-diff --git a/pkgs/by-name/sn/sneakernet/package.nix b/pkgs/by-name/sn/sneakernet/package.nix
-new file mode 100644
-index 000000000000..1f97b8cae1ad
---- /dev/null
-+++ b/pkgs/by-name/sn/sneakernet/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  fetchFromSourcehut,
-+  stdenv,
-+  hareHook,
-+  hareThirdParty,
-+  scdoc,
-+  ...
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "sneakernet";
-+  version = "0.0.0";
-+
-+  nativeBuildInputs = [
-+    hareHook
-+    scdoc
-+  ];
-+
-+  buildInputs = with hareThirdParty; [
-+    hare-ev
-+    hare-message
-+  ];
-+
-+  src = fetchFromSourcehut {
-+    owner = "~sircmpwn";
-+    repo = finalAttrs.pname;
-+    hash = "sha256-P6h5V3LCm706je5le9Lz81QAETIm9Fnz2NpixatXoLU=";
-+    rev = finalAttrs.version;
-+  };
-+
-+  installFlags = [ "PREFIX=${placeholder "out"}" ];
-+
-+  meta = {
-+    description = "A decentralized message publication and distribution system that uses your feet";
-+    maintainers = with lib.maintainers; [ zaphyra ];
-+    mainProgram = "sneakerd";
-+    inherit (hareHook.meta) platforms badPlatforms;
-+  };
-+
-+})
+Merged into master as 1cb42b6010714fee8a8713c53347479a6a027900.
