@@ -1,35 +1,15 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] nixos/phosh: replace GNOME portal with wlroots portal
-Date: Mon, 14 Dec 2026 21:29:08 +0000
-Message-ID: <602501.patch.370bdd6adbc6@nixpkgs.nixlore.dev>
-In-Reply-To: <602501@nixpkgs.nixlore.dev>
-References: <602501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llmfit: 1.1.26 -> 1.1.27
+Date: Thu, 24 Dec 2026 13:49:44 +0000
+Message-ID: <606714.merged.1798120184@nixpkgs.nixlore.dev>
+In-Reply-To: <606714@nixpkgs.nixlore.dev>
+References: <606714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/370bdd6adbc67fe17470f9314d8a89fd6b47e99f
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606714
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to ${pkgs.phosh}/share/xdg-desktop-portal/phosh-portals.conf,
-Phosh prefers the wlroots portal instead of the GNOME portal.
-
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
----
- nixos/modules/services/desktop-managers/phosh.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/desktop-managers/phosh.nix b/nixos/modules/services/desktop-managers/phosh.nix
-index 84776d0792f5..5246a8014ab6 100644
---- a/nixos/modules/services/desktop-managers/phosh.nix
-+++ b/nixos/modules/services/desktop-managers/phosh.nix
-@@ -225,7 +225,7 @@ in
-       enable = true;
-       extraPortals = [
-         pkgs.xdg-desktop-portal-phosh
--        pkgs.xdg-desktop-portal-gnome
-+        pkgs.xdg-desktop-portal-wlr
-         pkgs.xdg-desktop-portal-gtk
-       ];
-       configPackages = lib.mkDefault [ pkgs.phosh ];
+Merged into master as f40996a90eb371511bac50360eab88e297070682.
