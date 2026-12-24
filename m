@@ -1,28 +1,27 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] renode-dts2repl: 0-unstable-2026-12-10 -> 0-unstable-2026-12-22
-Date: Thu, 17 Dec 2026 09:10:18 +0000
-Message-ID: <603594.c7800997892@nixpkgs.nixlore.dev>
-In-Reply-To: <603594@nixpkgs.nixlore.dev>
-References: <603594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dictator: init at 5055
+Date: Thu, 24 Dec 2026 09:05:11 +0000
+Message-ID: <605890.rc5044335806@nixpkgs.nixlore.dev>
+In-Reply-To: <605890.rc5029337645@nixpkgs.nixlore.dev>
+References: <605890@nixpkgs.nixlore.dev> <605890.rc5029337645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603594#issuecomment-7800997892
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605890#discussion_r5044335806
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217091018.f5WiaPPq0q7oHegosYpIb8HDLiwQEglmWwJU8Z6xchs@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/di/dictator/package.nix b/pkgs/by-name/di/dictator/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +      update-source-version dictator "$version"
+> +    '';
+> +  });
+> +
+> +  meta = {
+> +    description = "AI agent for Telegram for macOS that runs in an isolated Linux VM";
+> +    homepage = "https://github.com/TelegramMessenger/Dictator";
+> +    changelog = "https://github.com/TelegramMessenger/Dictator/commits/main";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 603594`
-Commit: `461a5aeaeb02d75bb7814476498132892c00ea9c`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- renode-dts2repl
+The package needs a changelog. (sigh) You can't just remove things that don't work on the first try. There are some guidelines here to follow. I'm not trying to bully you. I'm just bound by these guidelines, as are you.
