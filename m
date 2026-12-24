@@ -1,15 +1,26 @@
-From: "WillemToorenburgh" <WillemToorenburgh@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melonloader-installer: dotnet 9 -> 10
-Date: Thu, 24 Dec 2026 22:32:25 +0000
-Message-ID: <607034.c8048292819@nixpkgs.nixlore.dev>
-In-Reply-To: <607034@nixpkgs.nixlore.dev>
-References: <607034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fastbencode: enable tests
+Date: Thu, 24 Dec 2026 22:32:59 +0000
+Message-ID: <606102.rc5050683746@nixpkgs.nixlore.dev>
+In-Reply-To: <606102.rc5050292307@nixpkgs.nixlore.dev>
+References: <606102@nixpkgs.nixlore.dev> <606102.rc5050292307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607034#issuecomment-8048292819
-X-GitHub-Login: WillemToorenburgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606102#discussion_r5050683746
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I'm seeming to have network troubles with Github and/or my machine specifically. Everything is fast, except cloning Nixpkgs from Github specifically (HTTPS or SSH), which is going at ~200 Kib/s. Still going to have a look, but will be delayed while I suffer through the clone
+> diff --git a/pkgs/development/python-modules/fastbencode/default.nix b/pkgs/development/python-modules/fastbencode/default.nix
+> @@ -40,17 +40,18 @@ buildPythonPackage rec {
+>  
+>    pythonImportsCheck = [ "fastbencode" ];
+>  
+> -  checkPhase = ''
+> -    runHook preCheck
+> -    ${python.interpreter} -m unittest tests.test_suite
+> -    runHook postCheck
+> +  nativeCheckInputs = [ unittestCheckHook ];
+
+This is using unittest, which should be treated differently to pytest! We had a discussion about this with @ShamrockLee some time ago. See also this: https://github.com/NixOS/nixpkgs/issues/550532#issuecomment-5318288467
