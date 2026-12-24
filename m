@@ -1,17 +1,22 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "assembledev" <assembledev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libksba: 1.8.1 -> 1.9.2
-Date: Thu, 24 Dec 2026 17:07:56 +0000
-Message-ID: <589717.r6499084364@nixpkgs.nixlore.dev>
-In-Reply-To: <589717@nixpkgs.nixlore.dev>
-References: <589717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] programs.opencode: init
+Date: Thu, 24 Dec 2026 17:08:19 +0000
+Message-ID: <602935.rc5048555596@nixpkgs.nixlore.dev>
+In-Reply-To: <602935.patch.3e3bdcedc216@nixpkgs.nixlore.dev>
+References: <602935@nixpkgs.nixlore.dev> <602935.patch.3e3bdcedc216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589717#pullrequestreview-6499084364
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602935#discussion_r5048555596
+X-GitHub-Login: assembledev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -1413,6 +1413,7 @@ in
+>      _module.args.opencloudPackage = pkgs.opencloud-production;
+>      _module.args.name = "opencloud-production";
+>    };
+> +  opencode = runTest ./opencode.nix;
 
-Reviewed-by: peti <peti@users.noreply.github.com>
+[Guidelines](https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#new-modules) require new module tests to be added to `passthru.tests`.
