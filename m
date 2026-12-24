@@ -1,16 +1,16 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "WillemToorenburgh" <WillemToorenburgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] melonloader-installer: dotnet 9 -> 10
-Date: Thu, 24 Dec 2026 20:55:46 +0000
-Message-ID: <607034.c8046121064@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2026 22:32:25 +0000
+Message-ID: <607034.c8048292819@nixpkgs.nixlore.dev>
 In-Reply-To: <607034@nixpkgs.nixlore.dev>
 References: <607034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607034#issuecomment-8046121064
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607034#issuecomment-8048292819
+X-GitHub-Login: WillemToorenburgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224205546.oNo8ToEtjt4pSKIVAs-SjLqq1zMDVbEh4fV6t8L_NRc@z>
+Message-ID: <20261224223225.PTIFX8UKrw1Un_9Mn9ASmXaSOFFmEM_1Sqw5ubzFswY@z>
 
-It could do for a pass of 'modernizations' as well (using `finalAttrs` for example), and a version update (new version last week), but just wanted to get this in.
+Sorry, I'm seeming to have network troubles with Github and/or my machine specifically. Everything is fast, except cloning Nixpkgs from Github specifically (HTTPS or SSH), which is going at ~200 Kib/s. Still going to have a look, but will be delayed while I suffer through the clone
