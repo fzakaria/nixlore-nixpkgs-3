@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] [Backport release-26.11] opentofu: 1.13.12 -> 1.13.13 (#606095)
-Date: Thu, 24 Dec 2026 09:41:30 +0000
-Message-ID: <606832.patch.41ff2606ee1d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_038/100]_[Backport_release-26.11]_treewide:_sync_gnome_c?= =?utf-8?q?ircle_team_packages_wi=E2=80=A6?=
+Date: Thu, 24 Dec 2026 09:41:31 +0000
+Message-ID: <606832.patch.acabb1ecd895@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/41ff2606ee1d6d1419c0a02400563ad008a26449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/acabb1ecd89508e525fc43166374195ff3cee995
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094130.RuRWImYRXx_4Rc4fGcnIW7z9ZQDKZU0xshIiVfTwmIA@z>
+Message-ID: <20261224094131.BkFswRQh0wwH4lOs-eZRePZw5OecSKmPbdY4_n0zIBQ@z>
 
-[nixlore: commit 41ff2606ee1d6d1419c0a02400563ad008a26449 is a merge and has no patch of its own.]
+[nixlore: commit acabb1ecd89508e525fc43166374195ff3cee995 is a merge and has no patch of its own.]
