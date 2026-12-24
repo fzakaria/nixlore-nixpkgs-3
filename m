@@ -1,46 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gopher64: 1.2.2 -> 1.2.6
-Date: Thu, 24 Dec 2026 15:24:26 +0000
-Message-ID: <606946.c8037770712@nixpkgs.nixlore.dev>
-In-Reply-To: <606946@nixpkgs.nixlore.dev>
-References: <606946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atmos: 1.235.1 -> 1.236.0
+Date: Thu, 24 Dec 2026 15:24:33 +0000
+Message-ID: <606655.c8037773610@nixpkgs.nixlore.dev>
+In-Reply-To: <606655@nixpkgs.nixlore.dev>
+References: <606655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606946#issuecomment-8037770712
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606655#issuecomment-8037773610
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@nevivurn wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nevivurn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: nevivurn is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 606946`
-Commit: [`8b68ba05c272d0063d975daf9a574239de09f73e`](https://github.com/NixOS/nixpkgs/commit/8b68ba05c272d0063d975daf9a574239de09f73e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8b68ba05c272d0063d975daf9a574239de09f73e..pull/606946/head))
-Merge: [`3fc0c3df2ff567188ffe819d33a72b00907d39f0`](https://github.com/NixOS/nixpkgs/commit/3fc0c3df2ff567188ffe819d33a72b00907d39f0)
-
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/51609984216/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- gopher64
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- gopher64
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- gopher64
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
