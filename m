@@ -1,15 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages: llvmPackages_21 -> llvmPackages_23
-Date: Thu, 24 Dec 2026 09:25:08 +0000
-Message-ID: <562683.c8028085753@nixpkgs.nixlore.dev>
-In-Reply-To: <562683@nixpkgs.nixlore.dev>
-References: <562683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dictator: init at 5055
+Date: Thu, 24 Dec 2026 09:25:15 +0000
+Message-ID: <605890.r6494081859@nixpkgs.nixlore.dev>
+In-Reply-To: <605890@nixpkgs.nixlore.dev>
+References: <605890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562683#issuecomment-8028085753
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605890#pullrequestreview-6494081859
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like at least `nixd` and `bloaty` are failing to build in `master` now.
+Approved.
+
+Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
