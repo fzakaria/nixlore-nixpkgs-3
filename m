@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tgrep: 1.3.2 -> 1.3.3
-Date: Thu, 24 Dec 2026 19:57:18 +0000
-Message-ID: <606701.c8044711319@nixpkgs.nixlore.dev>
-In-Reply-To: <606701@nixpkgs.nixlore.dev>
-References: <606701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: fix merge order of env attributes
+Date: Thu, 24 Dec 2026 19:59:03 +0000
+Message-ID: <492019.closed.1798142343@nixpkgs.nixlore.dev>
+In-Reply-To: <492019@nixpkgs.nixlore.dev>
+References: <492019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606701#issuecomment-8044711319
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492019
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please run `nixpkgs-review-gha` so we can merge this if it builds correctly.
+Closed without merging.
