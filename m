@@ -1,16 +1,16 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_unsure:_0.5.0-unstable-2026-11-12_=E2=86=92_0.6?= =?utf-8?q?.0?=
-Date: Tue, 29 Dec 2026 00:34:01 +0000
-Message-ID: <605756.c8169285781@nixpkgs.nixlore.dev>
-In-Reply-To: <605756@nixpkgs.nixlore.dev>
-References: <605756@nixpkgs.nixlore.dev>
+Subject: Re: Bluez: bluez: heap-based out-of-bounds write in avrcp browsing response generation
+Date: Thu, 24 Dec 2026 00:13:16 +0000
+Message-ID: <606504.c8014145386@nixpkgs.nixlore.dev>
+In-Reply-To: <606504@nixpkgs.nixlore.dev>
+References: <606504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605756#issuecomment-8169285781
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606504#issuecomment-8014145386
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229003401.xtS5YQnY9-Tm_YT33E_I0PhJD5ju41eVV_hQhWxGNag@z>
+Message-ID: <20261224001316.coJ_BpRiSiUGIo_Fw_iK-y0Rej7DIK9wKuaDAcxYj70@z>
 
-Please update PR title.
+#591835 bumps bluez to 5.88 which contains a whole bunch of out-of-bounds access fixes ~~including https://github.com/bluez/bluez/commit/b21c216d580cf303681bfe9eab60a5414d8b6cc0 which sounds a lot like this issue?~~ (nvm that one addresses [CVE-2026-85218](https://access.redhat.com/security/cve/cve-2026-85218))
