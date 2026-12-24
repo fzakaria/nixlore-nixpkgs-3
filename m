@@ -1,32 +1,27 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "ImUrX" <ImUrX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calibre-bin: init at 9.21.0; calibre: update meta attrs
-Date: Wed, 09 Dec 2026 07:11:24 +0000
-Message-ID: <599133.c7543375950@nixpkgs.nixlore.dev>
-In-Reply-To: <599133@nixpkgs.nixlore.dev>
-References: <599133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] suwayomi-server: refactor + 2.1.1867 -> 2.4.2373; suwayomi-webui: init at 20260929.01
+Date: Thu, 24 Dec 2026 00:12:05 +0000
+Message-ID: <560397.rc5040205969@nixpkgs.nixlore.dev>
+In-Reply-To: <560397.patch.649b7f1b814e@nixpkgs.nixlore.dev>
+References: <560397@nixpkgs.nixlore.dev> <560397.patch.649b7f1b814e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599133#issuecomment-7543375950
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560397#discussion_r5040205969
+X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209071124.7il68LhGy83IIRanIrHUU1RApH4yl7mYNH2dDQl3V1U@z>
 
-> The main concern I have right now is just that this confuses whether the calibre itself is built from source or from upstream builds. 
+> diff --git a/nixos/modules/services/web-apps/suwayomi-server.nix b/nixos/modules/services/web-apps/suwayomi-server.nix
+> @@ -11,17 +11,65 @@ let
+> [...]
+> +        settings:
+> +        lib.recursiveUpdate settings {
+> +          server.basicAuthEnabled = null;
+> +          server.basicAuthUsername = null;
+> +          server.basicAuthPasswordFile = null;
+> +          server.authPasswordFile = null;
+> +          server.authPassword =
+> +            if (settings.server.authMode == "basic_auth" || settings.server.authMode == "simple_login") then
 
-Defining `meta.sourceProvenance` should alleviate this concern. Something like:
-
-```
-meta.sourceProvenance =  lib.optional stdenv.hostPlatform.isLinux [ lib.sourceTypes.fromSource ]
-++ lib.optional stdenv.hostPlatform.isDarwin [ lib.sourceTypes.binaryNativeCode ];
-```
-
-> Would it be feasible to, instead of changing the derivation depending on the platform, you add a new calibre-bin package that exclusively pulls from upstream builds? This makes it easier to maintain, and clearer for users what they're getting. I'd happy to be added as a maintainer to such a new package.
-> 
-> Edit: Would also avoid the need for a new custom update script
-> Edit 2: For reference, ghostty does this too, they can't build it on macOS with Nix, so they just have a ghostty-bin package which they use for macOS support.
-
-It's a reasonable ask and does "feel" more maintainable. But have seen conflicting opinions on this pattern. At least one committer mentions having platform specific packages is "highly discouraged" [1].
-
-[1] https://github.com/NixOS/nixpkgs/pull/558123#pullrequestreview-5167764288
+what about `ui_login`?
