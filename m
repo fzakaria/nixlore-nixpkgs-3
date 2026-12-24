@@ -1,41 +1,53 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xreader: 4.8.0 -> 4.8.1
-Date: Thu, 24 Dec 2026 15:37:10 +0000
-Message-ID: <606957.patch.1fe17a61b6f4@nixpkgs.nixlore.dev>
-In-Reply-To: <606957@nixpkgs.nixlore.dev>
-References: <606957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pocket-id: 3.3.0 -> 3.4.0
+Date: Thu, 24 Dec 2026 15:34:43 +0000
+Message-ID: <606955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606957/commits/1fe17a61b6f44b86d7c9ae7a119453813b604a4f
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606955
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224153443.u8C6baBh4CDR6yQ99N1xR8uyIhYoIa98Ko6zJtRlxoY@z>
 
-https://github.com/linuxmint/xreader/compare/4.8.0...4.8.1
+* diff: https://github.com/pocket-id/pocket-id/compare/v3.3.0...v3.4.0
+* changelog: https://github.com/pocket-id/pocket-id/releases/tag/v3.4.0
 
-(cherry picked from commit 68fe300b6bcdcd4665cc86d7b2d2ba628ecac6c5)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/xr/xreader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/xr/xreader/package.nix b/pkgs/by-name/xr/xreader/package.nix
-index e9b3e352717c..942ddd594f2f 100644
---- a/pkgs/by-name/xr/xreader/package.nix
-+++ b/pkgs/by-name/xr/xreader/package.nix
-@@ -34,13 +34,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xreader";
--  version = "4.8.0";
-+  version = "4.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = "xreader";
-     rev = finalAttrs.version;
--    hash = "sha256-YJKls/6aiNR/uAG4RtDLI7N9b6nap+8a+f6zXuGZ1FE=";
-+    hash = "sha256-BxPWo1JmRZDD1qjnFIdyx6u8NY7WGCcXRMfaNwk5uGk=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/606955
+base-commit: 6865b894ebcd0f3b6cf8fb33c87d0adfcf227c37
