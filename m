@@ -1,16 +1,16 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 72/84] nixos/journald: add namespaces option (#570239)
-Date: Thu, 24 Dec 2026 09:07:12 +0000
-Message-ID: <606823.patch.60b5ecec9626@nixpkgs.nixlore.dev>
+Subject: [PATCH 73/84] Merge master into staging-nixos
+Date: Thu, 24 Dec 2026 09:07:13 +0000
+Message-ID: <606823.patch.bdc606ba51a7@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/60b5ecec9626662109bca2f9920bd1bb25377158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/bdc606ba51a7d02f77bdd05d5aed3144769d6521
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090712.6To1JAP65H1qSr_ccY1WKMVdahsDBW_LiJ_UED_2pLM@z>
+Message-ID: <20261224090713.WV-MddAnOPI6p1q0zfCM0hlsda9GjnG6NCXIOp-WWtk@z>
 
-[nixlore: commit 60b5ecec9626662109bca2f9920bd1bb25377158 is a merge and has no patch of its own.]
+[nixlore: commit bdc606ba51a7d02f77bdd05d5aed3144769d6521 is a merge and has no patch of its own.]
