@@ -1,41 +1,38 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Katja Ramona Sophie Kwast (zaphyra)" <git@zaphyra.eu>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mgba: 0.10.5 -> 0.11.0
+Subject: [PATCH 3/5] hare-ev: 0.26.0.0 -> 0.26.3.0
 Date: Thu, 24 Dec 2026 10:37:34 +0000
-Message-ID: <606794.c8029996548@nixpkgs.nixlore.dev>
-In-Reply-To: <606794@nixpkgs.nixlore.dev>
-References: <606794@nixpkgs.nixlore.dev>
+Message-ID: <606847.patch.0d2f5b2a2c29@nixpkgs.nixlore.dev>
+In-Reply-To: <606847@nixpkgs.nixlore.dev>
+References: <606847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606794#issuecomment-8029996548
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606847/commits/0d2f5b2a2c294489a1805bd3b2a7d51c306050fb
+X-GitHub-Login: katjakwast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
-
-Command: `nixpkgs-review pr 606794`
-Commit: [`c0f0d3ef6faf15ea6ffa9ac4544f386d91f8bbd3`](https://github.com/NixOS/nixpkgs/commit/c0f0d3ef6faf15ea6ffa9ac4544f386d91f8bbd3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c0f0d3ef6faf15ea6ffa9ac4544f386d91f8bbd3..pull/606794/head))
-Merge: [`01ca50913af9c80ae3b04c41f6e7132f8dfb0102`](https://github.com/NixOS/nixpkgs/commit/01ca50913af9c80ae3b04c41f6e7132f8dfb0102)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/51565228825/attempts/1
-
 ---
-### `x86_64-linux`
+ pkgs/development/hare-third-party/hare-ev/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- mgba
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mgba
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+diff --git a/pkgs/development/hare-third-party/hare-ev/default.nix b/pkgs/development/hare-third-party/hare-ev/default.nix
+index 64c149826efd..9e5bb5987184 100644
+--- a/pkgs/development/hare-third-party/hare-ev/default.nix
++++ b/pkgs/development/hare-third-party/hare-ev/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hare-ev";
+-  version = "0.26.0.0";
++  version = "0.26.3.0";
+ 
+   src = fetchFromSourcehut {
+     owner = "~sircmpwn";
+     repo = "hare-ev";
+     tag = finalAttrs.version;
+-    hash = "sha256-Chetww+F46ZJ+cgVuoFXRVYOT9g13iBK5EembWXQhuc=";
++    hash = "sha256-WJ3d9qasdoV4/Oo5S4UNielE5xu7dW8PRNeqbPE8mLw=";
+   };
+ 
+   nativeCheckInputs = [ hareHook ];
