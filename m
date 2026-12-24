@@ -1,27 +1,15 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl: add FIPS feature for 3.x openssl
-Date: Thu, 24 Dec 2026 22:48:27 +0000
-Message-ID: <571493.rc5050761005@nixpkgs.nixlore.dev>
-In-Reply-To: <571493.rc4235300034@nixpkgs.nixlore.dev>
-References: <571493@nixpkgs.nixlore.dev> <571493.rc4235300034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mochi: 26.12.1 -> 26.12.2
+Date: Thu, 24 Dec 2026 22:48:52 +0000
+Message-ID: <607045.c8048652322@nixpkgs.nixlore.dev>
+In-Reply-To: <607045@nixpkgs.nixlore.dev>
+References: <607045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r5050761005
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607045#issuecomment-8048652322
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -375,6 +415,11 @@ let
-> [...]
-> +        ''
-> +        + lib.optionalString enableFIPS ''
-> +          OPENSSL_CONF=/dev/null $bin/bin/openssl fipsinstall \
-> +            -out $etc/etc/ssl/fipsmodule.cnf \
-> +            -module $out/lib/ossl-modules/fips.so
->          '';
->  
->        passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-
-https://github.com/openssl/openssl/commit/93a175f15adfad7f469f98cd2455cd65551e4eb6 states 4,x compatibility as well, included
+@NixOS/nixpkgs-merge-bot merge
