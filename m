@@ -1,40 +1,18 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "seemuth" <seemuth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-cli: 0.3.0 -> 0.4.10
-Date: Thu, 24 Dec 2026 15:39:44 +0000
-Message-ID: <606950.c8038184312@nixpkgs.nixlore.dev>
-In-Reply-To: <606950@nixpkgs.nixlore.dev>
-References: <606950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: 10.0.8 -> 10.0.9
+Date: Thu, 24 Dec 2026 15:40:01 +0000
+Message-ID: <601643.c8038191621@nixpkgs.nixlore.dev>
+In-Reply-To: <601643@nixpkgs.nixlore.dev>
+References: <601643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606950#issuecomment-8038184312
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601643#issuecomment-8038191621
+X-GitHub-Login: seemuth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 606950`
-Commit: `9de8c0af5a3bd42289489a0c7adf3e1564d63aeb`
-
----
-### `x86_64-linux`
-
-  ⏩ 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  ✅ 2 packages built:
-
-- ente-cli
-- nixpkgs-manual
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- ente-cli
-- nixpkgs-manual
+Could this please be backported to release-26.11?
+KiCad 10.0.9 fixes a significant performance regression affecting Wayland and XWayland users, where hidden editor windows cause the entire application to intermittently freeze.
+I have reproduced this on NixOS 26.11 with KiCad 10.0.8, wxWidgets 3.3.4, and Sway.
+Upstream issue: https://gitlab.com/kicad/code/kicad/-/issues/25969
