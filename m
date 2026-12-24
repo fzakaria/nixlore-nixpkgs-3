@@ -1,44 +1,24 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] nixos/xdg: set XDG_DATA_DIRS for xdg-desktop-portal user service
-Date: Mon, 14 Dec 2026 21:29:08 +0000
-Message-ID: <602501.patch.a72473daa239@nixpkgs.nixlore.dev>
-In-Reply-To: <602501@nixpkgs.nixlore.dev>
-References: <602501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.11] vdrPlugins: update epgsearch, markad and fritzbox
+Date: Thu, 24 Dec 2026 12:12:05 +0000
+Message-ID: <606885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/a72473daa239f675fc42ed57d96cc001fc02d848
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606885
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required for xdg-desktop-portal-phosh, as it defaults to the
-GNOME portal otherwise.
+Bot-based backport to `release-26.11`, triggered by a label in #606351.
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- nixos/modules/config/xdg/portal.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/config/xdg/portal.nix b/nixos/modules/config/xdg/portal.nix
-index fba32aba67dd..37fcdda08b8e 100644
---- a/nixos/modules/config/xdg/portal.nix
-+++ b/nixos/modules/config/xdg/portal.nix
-@@ -143,7 +143,16 @@ in
-       ];
- 
-       services.dbus.packages = packages;
--      systemd.packages = packages;
-+      systemd = {
-+        packages = packages;
-+        user.services = {
-+          xdg-desktop-portal = {
-+            environment = {
-+              XDG_DATA_DIRS = "${config.system.path}/share";
-+            };
-+          };
-+        };
-+      };
- 
-       environment = {
-         systemPackages = packages ++ cfg.configPackages;
+GitHub: https://github.com/NixOS/nixpkgs/pull/606885
+base-commit: 4ec6dfbe14ff9ac37729a2306fcf32e880f1a6cb
