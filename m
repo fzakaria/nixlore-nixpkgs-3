@@ -1,37 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/93] xwininfo: 1.1.6 -> 1.1.7
-Date: Thu, 24 Dec 2026 09:06:01 +0000
-Message-ID: <606823.patch.62481440836f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/93] nixos/nsswitch: remove incorrect documentation
+Date: Thu, 24 Dec 2026 09:06:02 +0000
+Message-ID: <606823.patch.78c00472f4fc@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/62481440836f3ba8883e3e449fee451ff452952d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/78c00472f4fce131a06aaf0c4a53d49c9c22fb36
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090601.LwAWRQep4hYFRMGUBAcPk3SRO4B_w2g4XuJR35KRNHU@z>
+Message-ID: <20261224090602.VEa-FARz28wErQBv5A5tM_r-iubvKlDljUt3gtZXj6U@z>
 
+Some options incorrectly stated that they would only take effect if nscd
+was enabled, though the nscd protocol didn't even handle them.
 ---
- pkgs/by-name/xw/xwininfo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/config/nsswitch.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/xw/xwininfo/package.nix b/pkgs/by-name/xw/xwininfo/package.nix
-index f34aee5c7b17..c8be11437069 100644
---- a/pkgs/by-name/xw/xwininfo/package.nix
-+++ b/pkgs/by-name/xw/xwininfo/package.nix
-@@ -10,11 +10,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xwininfo";
--  version = "1.1.6";
-+  version = "1.1.7";
+diff --git a/nixos/modules/config/nsswitch.nix b/nixos/modules/config/nsswitch.nix
+index 797d2422e27c..9b4438c833fb 100644
+--- a/nixos/modules/config/nsswitch.nix
++++ b/nixos/modules/config/nsswitch.nix
+@@ -56,8 +56,6 @@
+           List of shadow entries to configure in {file}`/etc/nsswitch.conf`.
  
-   src = fetchurl {
-     url = "mirror://xorg/individual/app/xwininfo-${finalAttrs.version}.tar.xz";
--    hash = "sha256-NRiJfBdEjfm6ma1tm7HKDxe8DtfA/WEoGzTO7SmpJT8=";
-+    hash = "sha256-vuFNWUzIbMWarhAVwbRSpxv2DDBBMeJxbKHPDfcztKw=";
-   };
+           Note that "files" is always prepended.
+-
+-          This option only takes effect if nscd is enabled.
+         '';
+         default = [ ];
+       };
+@@ -68,8 +66,6 @@
+           List of sudoers entries to configure in {file}`/etc/nsswitch.conf`.
  
-   strictDeps = true;
+           Note that "files" is always prepended.
+-
+-          This option only takes effect if nscd is enabled.
+         '';
+         default = [ ];
+       };
+@@ -133,7 +129,7 @@
+       {
+         assertion = config.system.nssModules.path != "" -> config.services.nscd.enable;
+         message = ''
+-          Loading NSS modules from system.nssModules (${config.system.nssModules.path}),
++          Loading most NSS modules from system.nssModules (${config.system.nssModules.path})
+           requires services.nscd.enable being set to true.
+ 
+           If disabling nscd is really necessary, it is possible to disable loading NSS modules
+@@ -142,8 +138,7 @@
+       }
+     ];
+ 
+-    # Name Service Switch configuration file.  Required by the C
+-    # library.
++    # Name Service Switch configuration file. Required by the C library.
+     environment.etc."nsswitch.conf".text = ''
+       passwd:    ${lib.concatStringsSep " " config.system.nssDatabases.passwd}
+       group:     ${lib.concatStringsSep " " config.system.nssDatabases.group}
