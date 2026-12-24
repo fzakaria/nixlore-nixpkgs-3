@@ -1,59 +1,50 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.blackjax: fix build with jax>=0.12.1
-Date: Wed, 18 Nov 2026 14:23:49 +0000
-Message-ID: <589937.patch.196336a9c951@nixpkgs.nixlore.dev>
-In-Reply-To: <589937@nixpkgs.nixlore.dev>
-References: <589937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notion-desktop: (linux) init at 7.49.0
+Date: Thu, 24 Dec 2026 10:55:44 +0000
+Message-ID: <606855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589937/commits/196336a9c951663e7e57c0e73967a6da07a8e187
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606855
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224105544.CZ9jvZOrhztd8V1-e51yGiXHzF2fAy9cQQDOC07X1l4@z>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../python-modules/blackjax/default.nix          | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
-
-diff --git a/pkgs/development/python-modules/blackjax/default.nix b/pkgs/development/python-modules/blackjax/default.nix
-index 3cc6e2e83982..b2de3a474bde 100644
---- a/pkgs/development/python-modules/blackjax/default.nix
-+++ b/pkgs/development/python-modules/blackjax/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
- 
-   # build-system
-   setuptools,
-@@ -38,6 +39,17 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-IyWZbmYIPqvvex1gHkYsFb4gtNLCERXv+UkbvKfGwec=";
-   };
- 
-+  patches = [
-+    # Fix SMC tests with jax>=0.12.1 (jnp.nan_to_num fix, jax-ml/jax#42406)
-+    # https://github.com/blackjax-devs/blackjax/pull/1074
-+    (fetchpatch {
-+      name = "fix-test_compute_log_persistent_weights.patch";
-+      url = "https://github.com/blackjax-devs/blackjax/commit/0d71e43e846d1acc2d1b4512c3f808f65866bdea.patch";
-+      includes = [ "tests/smc/test_persistent_sampling.py" ];
-+      hash = "sha256-QSP8bM14wRRnd4ngxBKzzSo3sy4L10ibUX11rEA+d3M=";
-+    })
-+  ];
-+
-   build-system = [
-     setuptools
-     setuptools-scm
-@@ -105,6 +117,10 @@ buildPythonPackage (finalAttrs: {
-     "test_restart_after_reset_matches_fresh_accumulation"
-     "test_skips_first_offset_steps"
-     "test_split_pop_k1_degenerate"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # AssertionError: Not equal to tolerance rtol=1e-06, atol=1e-06 (since jax 0.12.1)
-+    "test_length_floor_accumulator_and_power_iteration_recover_planted_eigenvalue"
-   ];
- 
-   pythonImportsCheck = [ "blackjax" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/606855
+base-commit: 2bb6da1dfadbc4cf8dc81bee5cc53de1241640b8
