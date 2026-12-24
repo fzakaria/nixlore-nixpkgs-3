@@ -1,67 +1,37 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redland: update callers to librdf_redland, add alias in haskell common configuration
-Date: Wed, 23 Dec 2026 12:15:02 +0000
-Message-ID: <606384@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Packages to be orphaned (please consider adopting)
+Date: Thu, 24 Dec 2026 19:18:25 +0000
+Message-ID: <576945.c8043796280@nixpkgs.nixlore.dev>
+In-Reply-To: <576945@nixpkgs.nixlore.dev>
+References: <576945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606384
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576945#issuecomment-8043796280
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223121502.ds1nD1sxg7P8IZoNhEzox5KVSqCbgo-EoPX9WZLjFO4@z>
 
-### Description
+The following packages will be orphaned by #605725. Please consider adopting them!
 
-Removes the legacy `redland = librdf_redland;` alias from `pkgs/top-level/all-packages.nix` without adding any new aliases to `pkgs/top-level/aliases.nix`, and updates the remaining internal references to use `librdf_redland` directly alongside `librdf_raptor2` and `librdf_rasqal`.
+- [ ] `dnsdist`
+- [ ] `dnsviz`
+- [ ] `mailhog`
+- [ ] `matrix-synapse-plugins.matrix-synapse-mjolnir-antispam`
+- [ ] `mjolnir`
+- [ ] `mycli`
+- [ ] `oh-my-git`
+- [ ] `protoc-gen-go`
+- [ ] `protoc-gen-twirp_php`
+- [ ] `python3Packages.jellyfin-apiclient-python`
+- [ ] `python3Packages.proxy-tools`
+- [ ] `python3Packages.pystray`
+- [ ] `python3Packages.pywebview`
+- [ ] `python3Packages.tlv8`
 
-### Summary of Changes
-- **`pkgs/top-level/all-packages.nix`**: Removed `redland = librdf_redland; # added 2018-04-25`.
-- **`pkgs/by-name/re/redstore/package.nix`**: Replaced `redland` with `librdf_redland`.
-- **`pkgs/by-name/so/sonic-visualiser/package.nix`**: Replaced `redland` with `librdf_redland`.
-- **`pkgs/development/r-modules/default.nix`**: Updated `PKGCONFIG_CFLAGS` and `PKGCONFIG_LIBS` to reference `pkgs.librdf_redland`.
-- **`pkgs/development/haskell-modules/configuration-common.nix`**: Added an override (`redland = super.redland.override { redland = pkgs.librdf_redland; };`) to avoid an evaluation error after removing the `redland` alias from `all-packages.nix`.
+NixOS modules:
 
-Any broader renaming of the `librdf_{raptor2,rasqal,redland}` family can be handled separately in a dedicated PR.
+- [ ] `services.mjolnir`
+- [ ] `services.pantalaimon-headless`
 
-PR Summary Generated with Gemini 4
-
-Assisted-by: Gemini 4
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/606384
-base-commit: 614be9fb89b9628c6b21e758368c4b2a6213451e
+`protoc-gen-twirp` is also being orphaned, but has been marked broken for over a year and is a [candidate for removal](https://github.com/NixOS/nixpkgs/pull/607001).
