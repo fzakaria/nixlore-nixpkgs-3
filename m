@@ -1,55 +1,86 @@
 From: "ihatemicroslop" <ihatemicroslop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openclaw: 2026.10.5 -> 2026.12.20
-Date: Thu, 24 Dec 2026 15:21:46 +0000
-Message-ID: <606951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openclaw: 2026.10.5 -> 2026.12.20
+Date: Thu, 24 Dec 2026 15:21:47 +0000
+Message-ID: <606951.patch.2cb84567ed82@nixpkgs.nixlore.dev>
+In-Reply-To: <606951@nixpkgs.nixlore.dev>
+References: <606951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606951/commits/2cb84567ed82354198fc5e59a2b68142545c9a99
 X-GitHub-Login: ihatemicroslop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. bumped version 2026.10.5 -> 2026.12.20
-2. the package now prefetches the two fs-safe tarballs with fetchurl and copies them into .artifacts/worker-native-assets/ before the build, since the sandbox has no internet.
-3. the new version creates 2 dangling pnpm symlinks, openclaw-inline-incident-example and @openclaw/solid-lint whose targets aren't copied into $out. installPhase removes them.
-4. I used Opencode / DeepSeek V4.1 flash 1214 from OpenRouter. It grabbed and verified the hashes and put them in package.nix, also it helped with the build failures
-
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: OpenCode / DeepSeek V4.1 Flash 1214 OpenRouter
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606951
-base-commit: e8408b9606d7657e904f8fba4287b8d74eb97f66
+ pkgs/by-name/op/openclaw/package.nix | 23 +++++++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/op/openclaw/package.nix b/pkgs/by-name/op/openclaw/package.nix
+index 874d79d79cb0..2978360d124a 100644
+--- a/pkgs/by-name/op/openclaw/package.nix
++++ b/pkgs/by-name/op/openclaw/package.nix
+@@ -4,6 +4,7 @@
+   buildPackages,
+   fetchFromGitHub,
+   fetchPnpmDeps,
++  fetchurl,
+   pnpmConfigHook,
+   pnpm_11,
+   nodejs-slim_24,
+@@ -11,10 +12,18 @@
+   versionCheckHook,
+   rolldown,
+   installShellFiles,
+-  version ? "2026.10.5",
++  version ? "2026.12.20",
+ }:
+ let
+   pnpm = pnpm_11.override { nodejs-slim = nodejs-slim_24; };
++  fsSafeDarwinArm64 = fetchurl {
++    url = "https://registry.npmjs.org/@openclaw/fs-safe-darwin-arm64/-/fs-safe-darwin-arm64-0.29.1.tgz";
++    hash = "sha512-edPKuNmB2NUZLNrjo9gSkTaRV7YRoITuFxyBjIyNxrdFG+RIcMmYL5gbMgzxo9pm+glQqjy2adNh8UATtXdlIg==";
++  };
++  fsSafeDarwinX64 = fetchurl {
++    url = "https://registry.npmjs.org/@openclaw/fs-safe-darwin-x64/-/fs-safe-darwin-x64-0.29.1.tgz";
++    hash = "sha512-etFIpuq+QkshgbqNxUEztyZQfH8y36BAXVuFY+eEvMerpiEguBaTGpHZudryiOIwPluQMgFYfcC2xYs44z4dIQ==";
++  };
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "openclaw";
+@@ -24,10 +33,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     owner = "openclaw";
+     repo = "openclaw";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+Bqk2u4hDiyqK1upJ96tc6Zu5dDNjIl/yhKtMB1XUZw=";
++    hash = "sha256-qg0ZG2qR34VmzB4v58ph6Yy+U6IgenVVGOPe+oADQkQ=";
+   };
+ 
+-  pnpmDepsHash = "sha256-wOuGt0xrVC5MUJ2xn4erfkkl20TsMqIsjuLAMOSMAes=";
++  pnpmDepsHash = "sha256-Z3Dm1vRD0eFv77gWMinjLZALk9G8KLqj7ECGwYh1+HA=";
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+@@ -68,6 +77,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     chmod -R u+w node_modules/rolldown node_modules/@rolldown/pluginutils \
+       node_modules/.pnpm/node_modules/rolldown node_modules/.pnpm/node_modules/@rolldown/pluginutils
+ 
++    mkdir -p .artifacts/worker-native-assets
++    cp ${fsSafeDarwinArm64} .artifacts/worker-native-assets/darwin-arm64-0.29.1-d61b47d6a50bc3a2a66618fc2482a7e99894c73257cdd7f61f99481c2ab3a2ce.tgz
++    cp ${fsSafeDarwinX64} .artifacts/worker-native-assets/darwin-x64-0.29.1-7e0b993efa9d036de05315b72f75542494d004845bc6688e521a0d1719d61e60.tgz
++
+     pnpm build
+     pnpm ui:build
+ 
+@@ -89,7 +102,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     rm -f $libdir/node_modules/.pnpm/node_modules/clawdbot \
+       $libdir/node_modules/.pnpm/node_modules/moltbot \
+       $libdir/node_modules/.pnpm/node_modules/openclaw-control-ui \
+-      $libdir/node_modules/.pnpm/node_modules/@openclaw/example-ai-chat
++      $libdir/node_modules/.pnpm/node_modules/@openclaw/example-ai-chat \
++      $libdir/node_modules/.pnpm/node_modules/openclaw-inline-incident-example \
++      $libdir/node_modules/.pnpm/node_modules/@openclaw/solid-lint
+ 
+     # Remove broken symlinks created by pnpm workspace linking in extensions
+     find $libdir/extensions $libdir/packages -xtype l -delete
