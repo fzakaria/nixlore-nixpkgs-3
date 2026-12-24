@@ -1,45 +1,117 @@
 From: "Yifei Sun" <ysun@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mtr: fix build on darwin
-Date: Thu, 24 Dec 2026 15:48:05 +0000
-Message-ID: <606959.patch.ac86060347cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mtr: modernize
+Date: Thu, 24 Dec 2026 15:48:06 +0000
+Message-ID: <606959.patch.e94021462d20@nixpkgs.nixlore.dev>
 In-Reply-To: <606959@nixpkgs.nixlore.dev>
 References: <606959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606959/commits/ac86060347cca77652a8d6dd19930426de9629d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606959/commits/e94021462d20cb84489d5819b33077b99d2443ce
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mt/mtr/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/mt/mtr/package.nix | 40 ++++++++++++++++++++++-----------
+ 1 file changed, 27 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/by-name/mt/mtr/package.nix b/pkgs/by-name/mt/mtr/package.nix
-index 6e09ea2082a0..454c72ec9276 100644
+index 454c72ec9276..7db06af9724d 100644
 --- a/pkgs/by-name/mt/mtr/package.nix
 +++ b/pkgs/by-name/mt/mtr/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
+@@ -1,26 +1,30 @@
+ {
+-  stdenv,
    lib,
++  stdenv,
    fetchFromGitHub,
-+  fetchpatch2,
+   fetchpatch2,
    autoreconfHook,
-   pkg-config,
+-  pkg-config,
++  gtk3,
++  jansson,
    libcap,
-@@ -22,6 +23,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-WTrghvHOaysXzJxqllhq/G9+rIsVIXznwtP0UodXQiw=";
+   ncurses,
+-  jansson,
++  pkg-config,
++  versionCheckHook,
+   withGtk ? false,
+-  gtk3,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "mtr${lib.optionalString withGtk "-gui"}";
+   version = "0.97";
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   src = fetchFromGitHub {
+     owner = "traviscross";
+     repo = "mtr";
+-    rev = "v${version}";
+-    sha256 = "sha256-WTrghvHOaysXzJxqllhq/G9+rIsVIXznwtP0UodXQiw=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-WTrghvHOaysXzJxqllhq/G9+rIsVIXznwtP0UodXQiw=";
    };
  
-+  patches = [
-+    # https://github.com/traviscross/mtr/pull/669
-+    (fetchpatch2 {
-+      url = "https://github.com/traviscross/mtr/commit/81fded1cf449af7f53ea537904dc13c520df8bd4.patch";
-+      hash = "sha256-1GlmoB8wLAZ2Awl1RQXQVoRMdv3nfyO3C85uXhT/jLQ=";
-+    })
-+  ];
-+
+   patches = [
+@@ -33,16 +37,18 @@ stdenv.mkDerivation rec {
+ 
    # we need this before autoreconfHook does its thing
    postPatch = ''
-     echo ${version} > .tarball-version
+-    echo ${version} > .tarball-version
++    echo ${finalAttrs.version} > .tarball-version
+   '';
+ 
+   # and this after autoreconfHook has generated Makefile.in
+   preConfigure = ''
+     substituteInPlace Makefile.in \
+-      --replace ' install-exec-hook' ""
++      --replace-fail ' install-exec-hook' ""
+   '';
+ 
+-  configureFlags = lib.optional (!withGtk) "--without-gtk";
++  configureFlags = [
++    (lib.withFeature withGtk "gtk")
++  ];
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+@@ -53,8 +59,12 @@ stdenv.mkDerivation rec {
+     ncurses
+     jansson
+   ]
+-  ++ lib.optional withGtk gtk3
+-  ++ lib.optional stdenv.hostPlatform.isLinux libcap;
++  ++ lib.optionals withGtk [
++    gtk3
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    libcap
++  ];
+ 
+   enableParallelBuilding = true;
+ 
+@@ -63,9 +73,13 @@ stdenv.mkDerivation rec {
+     "man"
+   ];
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
+   meta = {
+     description = "Network diagnostics tool";
+     homepage = "https://www.bitwizard.nl/mtr/";
++    changelog = "https://github.com/traviscross/mtr/blob/${finalAttrs.src.tag}/NEWS";
+     license = lib.licenses.gpl2Only;
+     maintainers = with lib.maintainers; [
+       koral
+@@ -76,4 +90,4 @@ stdenv.mkDerivation rec {
+     mainProgram = "mtr";
+     platforms = lib.platforms.unix;
+   };
+-}
++})
