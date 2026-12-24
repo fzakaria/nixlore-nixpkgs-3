@@ -1,70 +1,66 @@
 From: "Katja Ramona Sophie Kwast (zaphyra)" <git@zaphyra.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] hare-message: init
-Date: Thu, 24 Dec 2026 10:37:35 +0000
-Message-ID: <606847.patch.31ed9c3985a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] sneakernet
+Date: Thu, 24 Dec 2026 10:37:36 +0000
+Message-ID: <606847.patch.6ea63869dd78@nixpkgs.nixlore.dev>
 In-Reply-To: <606847@nixpkgs.nixlore.dev>
 References: <606847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606847/commits/31ed9c3985a67366df52e4757ba45ab612d63b68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606847/commits/6ea63869dd781da800bb69faaa38778fcc01afb4
 X-GitHub-Login: katjakwast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../hare-third-party/hare-message/default.nix | 32 +++++++++++++++++++
- pkgs/top-level/hare-third-party.nix           |  1 +
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/hare-third-party/hare-message/default.nix
+ pkgs/by-name/sn/sneakernet/package.nix | 41 ++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/sn/sneakernet/package.nix
 
-diff --git a/pkgs/development/hare-third-party/hare-message/default.nix b/pkgs/development/hare-third-party/hare-message/default.nix
+diff --git a/pkgs/by-name/sn/sneakernet/package.nix b/pkgs/by-name/sn/sneakernet/package.nix
 new file mode 100644
-index 000000000000..b3916eca444d
+index 000000000000..1f97b8cae1ad
 --- /dev/null
-+++ b/pkgs/development/hare-third-party/hare-message/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/by-name/sn/sneakernet/package.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
++  fetchFromSourcehut,
 +  stdenv,
 +  hareHook,
-+  fetchFromSourcehut,
++  hareThirdParty,
++  scdoc,
++  ...
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "hare-message";
-+  version = "0.26.3.0";
++  pname = "sneakernet";
++  version = "0.0.0";
++
++  nativeBuildInputs = [
++    hareHook
++    scdoc
++  ];
++
++  buildInputs = with hareThirdParty; [
++    hare-ev
++    hare-message
++  ];
 +
 +  src = fetchFromSourcehut {
 +    owner = "~sircmpwn";
 +    repo = finalAttrs.pname;
-+    tag = finalAttrs.version;
-+    hash = "sha256-ec5UM/klBmn4b/Kq9g0/bzyxiYEDucI3jSNS/e63WZ4=";
++    hash = "sha256-P6h5V3LCm706je5le9Lz81QAETIm9Fnz2NpixatXoLU=";
++    rev = finalAttrs.version;
 +  };
 +
-+  nativeBuildInputs = [ hareHook ];
-+
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+
-+  doCheck = true;
++  installFlags = [ "PREFIX=${placeholder "out"}" ];
 +
 +  meta = {
-+    homepage = "https://git.sr.ht/~sircmpwn/hare-message/";
-+    description = "Internet message format implementation for Hare";
-+    license = lib.licenses.mpl20;
++    description = "A decentralized message publication and distribution system that uses your feet";
 +    maintainers = with lib.maintainers; [ zaphyra ];
++    mainProgram = "sneakerd";
 +    inherit (hareHook.meta) platforms badPlatforms;
 +  };
++
 +})
-diff --git a/pkgs/top-level/hare-third-party.nix b/pkgs/top-level/hare-third-party.nix
-index 6dc7bc50bc69..a115efea5b7e 100644
---- a/pkgs/top-level/hare-third-party.nix
-+++ b/pkgs/top-level/hare-third-party.nix
-@@ -10,6 +10,7 @@ lib.makeScope newScope (
-     hare-ev = callPackage ../development/hare-third-party/hare-ev { };
-     hare-http = callPackage ../development/hare-third-party/hare-http { };
-     hare-json = callPackage ../development/hare-third-party/hare-json { };
-+    hare-message = callPackage ../development/hare-third-party/hare-message { };
-     hare-ssh = callPackage ../development/hare-third-party/hare-ssh { };
-     hare-toml = callPackage ../development/hare-third-party/hare-toml { };
-     hare-png = callPackage ../development/hare-third-party/hare-png { };
