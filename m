@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] rust-rover: 2026.3.2 -> 2026.3.3
-Date: Thu, 24 Dec 2026 09:39:04 +0000
-Message-ID: <606830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-rover: 2026.3.2 -> 2026.3.3
+Date: Thu, 24 Dec 2026 09:39:05 +0000
+Message-ID: <606762.c8028455726@nixpkgs.nixlore.dev>
+In-Reply-To: <606762@nixpkgs.nixlore.dev>
+References: <606762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606762#issuecomment-8028455726
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #606762.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/606830
-base-commit: 9ff2bd4e870888219fd7674b48c520a2dc95644d
+Successfully created backport PR for `release-26.11`:
+- #606830
