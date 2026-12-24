@@ -1,51 +1,24 @@
-From: "rntpts" <git@rntpts.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lightning-terminal: enable structuredAttrs
-Date: Thu, 29 Oct 2026 11:37:07 +0000
-Message-ID: <580477.patch.97b9e8746814@nixpkgs.nixlore.dev>
-In-Reply-To: <580477@nixpkgs.nixlore.dev>
-References: <580477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] canaille: 0.4.5 -> 0.4.6
+Date: Thu, 24 Dec 2026 12:19:34 +0000
+Message-ID: <606887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580477/commits/97b9e8746814b5322adda4f88b09c789c0cdc468
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606887
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lightning-terminal/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #606040.
 
-diff --git a/pkgs/by-name/li/lightning-terminal/package.nix b/pkgs/by-name/li/lightning-terminal/package.nix
-index d0b311e955f0..6e58f68c6a71 100644
---- a/pkgs/by-name/li/lightning-terminal/package.nix
-+++ b/pkgs/by-name/li/lightning-terminal/package.nix
-@@ -66,14 +66,14 @@ buildGoModule rec {
- 
-   # ldflags based on metadata from git and source
-   preBuild = ''
--    ldflags+=" -X github.com/lightninglabs/loop.Commit=$(cat LOOP_COMMIT)"
--    ldflags+=" -X github.com/lightninglabs/pool.Commit=$(cat POOL_COMMIT)"
--    ldflags+=" -X github.com/lightninglabs/taproot-assets.Commit=$(cat TAP_COMMIT)"
-+    ldflags+=("-X github.com/lightninglabs/loop.Commit=$(cat LOOP_COMMIT)")
-+    ldflags+=("-X github.com/lightninglabs/pool.Commit=$(cat POOL_COMMIT)")
-+    ldflags+=("-X github.com/lightninglabs/taproot-assets.Commit=$(cat TAP_COMMIT)")
-     # Note that this is build.Commit, not Commit,
-     # this may be why Makefile uses COMMIT and not LND_COMMIT here,
-     # so let's do the same.
--    ldflags+=" -X github.com/lightningnetwork/lnd/build.Commit=${src.tag}"
--    ldflags+=" -X github.com/lightningnetwork/lnd/build.CommitHash=$(cat COMMIT)"
-+    ldflags+=("-X github.com/lightningnetwork/lnd/build.Commit=${src.tag}")
-+    ldflags+=("-X github.com/lightningnetwork/lnd/build.CommitHash=$(cat COMMIT)")
-   '';
- 
-   subPackages = [
-@@ -193,6 +193,8 @@ buildGoModule rec {
-     '';
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "All-in-one Lightning node management tool that includes LND, Loop, Pool, Faraday, and Tapd";
-     homepage = "https://github.com/lightninglabs/lightning-terminal";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606887
+base-commit: 4ec6dfbe14ff9ac37729a2306fcf32e880f1a6cb
