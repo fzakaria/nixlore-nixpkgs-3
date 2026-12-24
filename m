@@ -1,39 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nimakalantar" <nimakalantar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-can: 4.6.1 -> 4.7.0
-Date: Fri, 25 Dec 2026 09:54:58 +0000
-Message-ID: <607162.c8062828837@nixpkgs.nixlore.dev>
-In-Reply-To: <607162@nixpkgs.nixlore.dev>
-References: <607162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] super-productivity-web: init at 20.4.0
+Date: Thu, 24 Dec 2026 12:58:36 +0000
+Message-ID: <606904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607162#issuecomment-8062828837
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606904
+X-GitHub-Login: nimakalantar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224125836.ON_MDTsQfL9JITuuR-ZMBC17jU-nLyIQ_-UZjzuXVdg@z>
 
-## `nixpkgs-review` result
+Adds `super-productivity-web`, the production web frontend for [Super Productivity](https://github.com/super-productivity/super-productivity), matching the existing `super-productivity` desktop package at 20.4.0.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The frontend is built from the same upstream tag. Its `packages/plugin-dev` workspace has a separate lockfile and install, so its dependencies are fetched in a separate fixed-output derivation and copied into the source tree before running `npm run buildFrontend:prodWeb`. The output is static files under `share/super-productivity-web`.
 
-Command: `nixpkgs-review pr 607162`
-Commit: `5aa2bf00ccf969b318f1f34e561a6fdd9200bd52`
+## Things done
+
+- [x] Built on `x86_64-linux`.
+
+AI assistance: the derivation was drafted with `pi`.
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- expliot
-
-  ✅ 9 packages built:
-
-- python314Packages.python-can
-- python314Packages.canopen
-- python314Packages.pycyphal
-- klipper
-- yakut
-- python315Packages.python-can
-- python315Packages.canopen
-- python314Packages.cantools
-- python315Packages.pycyphal
+GitHub: https://github.com/NixOS/nixpkgs/pull/606904
+base-commit: fd174b72b83995b48278c012946dc9cf85ff2211
