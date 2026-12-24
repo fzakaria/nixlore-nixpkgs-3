@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] maintainers/teams: add xr team
-Date: Thu, 24 Dec 2026 16:13:08 +0000
-Message-ID: <606966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers/teams: add xr team
+Date: Thu, 24 Dec 2026 16:13:09 +0000
+Message-ID: <606966.patch.b3dffac6c4f7@nixpkgs.nixlore.dev>
+In-Reply-To: <606966@nixpkgs.nixlore.dev>
+References: <606966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606966/commits/b3dffac6c4f73bdcc72feff0adf8f08ebf615da2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #602120.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit afca5d3bc64cd00e951a7e32e689260740a68174)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606966
-base-commit: 8e6ef6e08b6606519b7d4f261ec00f0a44ba4cbd
+ maintainers/team-list.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index e6873a62ad89..4fee57268472 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -812,6 +812,10 @@ with lib.maintainers;
+     enableFeatureFreezePing = true;
+   };
+ 
++  xr = {
++    github = "xr";
++  };
++
+   zig = {
+     members = [
+       RossComputerGuy
