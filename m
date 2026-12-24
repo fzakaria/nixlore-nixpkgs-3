@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_085/100]_[Backport_staging-26.11]_python3Packages.mako:_?= =?utf-8?q?1.4.1_->_1.4.3_(#56907=E2=80=A6?=
-Date: Thu, 24 Dec 2026 09:42:18 +0000
-Message-ID: <606832.patch.f9cd2e3e1760@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_086/100]_[Backport_staging-26.11]_[staging]_mbedtls:_3.6?= =?utf-8?q?.7_->_3.6.8,_mbedtls=5F4=E2=80=A6?=
+Date: Thu, 24 Dec 2026 09:42:19 +0000
+Message-ID: <606832.patch.818a108fa455@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/f9cd2e3e176075ef3e395e05340b8be2053b7d98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/818a108fa455d2f3722765bdfb589df3ff4276fe
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094218.g3DlqoyZAImjRvuG2CdVdZ8Uv1KOP6EKtLyQSXlA100@z>
+Message-ID: <20261224094219.oh6bW2R7kQQ5siQ49B7mUoo03soIDtN6KqOzyd6wwPY@z>
 
-[nixlore: commit f9cd2e3e176075ef3e395e05340b8be2053b7d98 is a merge and has no patch of its own.]
+[nixlore: commit 818a108fa455d2f3722765bdfb589df3ff4276fe is a merge and has no patch of its own.]
