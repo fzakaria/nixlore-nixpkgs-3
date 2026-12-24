@@ -1,38 +1,47 @@
 From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] qui: replace subPackages with excludedPackages
-Date: Thu, 24 Dec 2026 09:41:52 +0000
-Message-ID: <606832.patch.aa259a0a823d@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] qui: stop skipping TestRollback
+Date: Thu, 24 Dec 2026 09:41:53 +0000
+Message-ID: <606832.patch.056f89ce3bc0@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/aa259a0a823dec70852a10e966ebe45140238761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/056f89ce3bc06bc095bb5b3f2f94d8f9f6bdae7f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (Claude Opus 5.5)
-(cherry picked from commit 51d196e5218249cdb26bbe7dd5aad2fc535b593d)
+(cherry picked from commit dc3f0066dc9eacae52d4bfa7f7b8487a7ed2cc13)
 ---
- pkgs/by-name/qu/qui/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/qu/qui/package.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
-index e10c759a0426..1aba04d8217c 100644
+index 1aba04d8217c..f3df0eb1dbbb 100644
 --- a/pkgs/by-name/qu/qui/package.nix
 +++ b/pkgs/by-name/qu/qui/package.nix
-@@ -61,7 +61,12 @@ buildGo127Module (finalAttrs: {
-     cp -r ${finalAttrs.qui-web}/* web/dist
+@@ -87,11 +87,17 @@ buildGo127Module (finalAttrs: {
+     export TMPDIR="$(realpath /tmp)"
    '';
  
--  subPackages = [ "cmd/qui" ];
-+  excludedPackages = [
-+    "internal/automationsgen"
-+    "internal/testutil/fakebrrbin/serve"
-+    "internal/testutil/postgres"
-+    "scripts"
-+  ];
+-  checkFlags = [
+-    # TestRollback fails in the sandbox. The capture tests need go-qbittorrent
+-    # fixtures from the module cache, which go mod vendor does not include.
+-    "-skip=TestRollback|^(TestStatusRuleMatchesQBittorrent|TestCategoryAndTagRulesMatchQBittorrent|TestCapabilityTableMatchesCaptures)$"
+-  ];
++  checkFlags =
++    let
++      # The capture tests find go-qbittorrent's fixtures with `go list -m`,
++      # which reports no module directory in vendor mode.
++      skippedTests = [
++        "TestCapabilityTableMatchesCaptures"
++        "TestCategoryAndTagRulesMatchQBittorrent"
++        "TestStatusRuleMatchesQBittorrent"
++      ];
++    in
++    [ "-skip=^${lib.join "$|^" skippedTests}$" ];
  
-   ldflags = [
-     "-X github.com/autobrr/qui/internal/buildinfo.Version=${finalAttrs.version}"
+   nativeInstallCheckInputs = [
+     versionCheckHook
