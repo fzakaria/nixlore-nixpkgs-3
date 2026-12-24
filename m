@@ -1,52 +1,32 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ecapture: fix build, enable structuredAttrs, use finalAttrs
-Date: Thu, 24 Dec 2026 10:58:23 +0000
-Message-ID: <606856@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ecapture: use structuredAttrs
+Date: Thu, 24 Dec 2026 10:58:26 +0000
+Message-ID: <606856.patch.79030efc4ad3@nixpkgs.nixlore.dev>
+In-Reply-To: <606856@nixpkgs.nixlore.dev>
+References: <606856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606856/commits/79030efc4ad38d4f80d203a80cf6551e43e7de41
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224105823.JUohJIxqWrjhN2grJHCxVBHUU-GCmH2wGzHvQBstghc@z>
-
-Presumably caused by https://github.com/NixOS/nixpkgs/pull/524657
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261224105826.AE8UNY4zFjgzEAoNGI3Bu5vmcrF8A9zqA9NbTgEZKEg@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606856
-base-commit: fa018aba818b6cea21ee672720cce1fcb5156456
+ pkgs/by-name/ec/ecapture/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ec/ecapture/package.nix b/pkgs/by-name/ec/ecapture/package.nix
+index 0712bcd13031..4d4dae881d95 100644
+--- a/pkgs/by-name/ec/ecapture/package.nix
++++ b/pkgs/by-name/ec/ecapture/package.nix
+@@ -135,6 +135,8 @@ buildGoModule (finalAttrs: {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Capture SSL/TLS text content without CA certificate Using eBPF";
+     changelog = "https://github.com/gojue/ecapture/releases/tag/v${finalAttrs.version}";
