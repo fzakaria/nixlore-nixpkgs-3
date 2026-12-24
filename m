@@ -1,41 +1,26 @@
-From: "swsammy" <swsammy@users.noreply.github.com>
+From: "MinzeKoi" <MinzeKoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixVersions.git: version-gate libgit2_2 override
-Date: Thu, 24 Dec 2026 05:55:49 +0000
-Message-ID: <606791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] arcmd: init at 0.9.5
+Date: Thu, 24 Dec 2026 05:04:40 +0000
+Message-ID: <606779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606791
-X-GitHub-Login: swsammy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606779
+X-GitHub-Login: MinzeKoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224055549.18wxwdBuWzQ06l_xeWvfpDrCqk8JMhHySsU7YgBB9yE@z>
+Message-ID: <20261224050440.nqEFZSyKKoKX34QbKT56Ocs6eG4Gf4SulBlmN93QZXU@z>
 
-Resolves #606560
+- Package: `arcmd` (`0.9.5`)
+- Homepage: https://arcmd.wl.do
+- Source: https://github.com/Ciao1019/ArcMD/releases/tag/v0.9.5
+- Commits: `maintainers: add MinzeKoi`, `arcmd: init at 0.9.5`
+- Local checks: `nix-build -A arcmd` (`versionCheckHook`, `--version`, `--help`), `nix fmt -- --ci`, `./ci/nixpkgs-vet.sh master`
+- AI disclosure: `Assisted-by: Antigravity(Gemini Neon + Gemini Helium)` 
 
-## Problem
-
-#605333 unconditionally overrode `libgit2 = pkgs.libgit2_2` on `nixVersions.nixComponents_git`. Packages like `devenv` that reuse `nixVersions.nixComponents_git` with an older source and version (`version = "2.35"`) inherited `libgit2` 2.0.0, causing `nix-fetchers` 2.35 to fail compiling `git-utils.cc` (`git_indexer_new` mismatch and removed `GIT_STATUS_*` / `git_status_foreach_ext` symbols). With the gate, `version = "2.35"` resolves to `pkgs.libgit2` (1.9.7), while `nixVersions.git` (`2.37pre20261220_2984107c`) keeps `pkgs.libgit2_2` (2.0.0).
-
-## Change
-
-Gate `nixComponents_git`'s `libgit2` override in `pkgs/tools/package-management/nix/default.nix` on `lib.versionAtLeast finalScope.version "2.37pre20261220"`, falling back to `pkgs.libgit2` for older versions (matching the existing `2.37pre20261220` gates in `pkgs/tools/package-management/nix/modular/src/`).
-
-## Scope
-
-- Affects only `nixVersions.nixComponents_git` overridden to `< 2.37pre20261220` (`devenv`).
-- No derivation changes for `nixVersions.{nix_2_34,nix_2_35,nix_2_36,git}`, `libgit2`, `libgit2_2`, `libgit2_2.tests.*`, or `pkgsCross.aarch64-multiplatform.nixVersions.git`.
-- Does not touch `devenv` or the unrelated `nixd` LLVM 23 build failure on `master`.
-
-## Verification
-
-Tested on tree `6483b1c8061c2f0fe3ac060e028c78d2097d2df1` (`f3123ddf2baf4ec99ef57404c75be1a0472aa5e4`, commit-message-only amend over `3e867fc5a8de`):
-
-- `nixfmt --check pkgs/tools/package-management/nix/default.nix` passed on `f3123ddf2baf`.
-- Confirmed identical `.drv` hashes for `nixVersions.{nix_2_34,nix_2_35,nix_2_36,git}`, `libgit2`, `libgit2_2`, `libgit2_2.tests.*`, and `pkgsCross.aarch64-multiplatform.nixVersions.git` on `x86_64-linux`, plus `nixVersions.git` invariance and `devenv`'s `nix-fetchers-2.35` -> `libgit2-1.9.7` resolution on `aarch64-linux` and `aarch64-darwin`.
-- On `x86_64-linux`, `devenv`'s `nix-fetchers-2.35` builds cleanly, `devenv.override { nixd = emptyDirectory; }` passed 281/281 `cargo-nextest` tests (1 skipped per `checkFlags`), and `devenv version` printed `devenv 2.4.0 (x86_64-linux)`.
-
-Assisted-by: Antigravity (Gemini 4 Neon)
+### Notes for reviewers
+- **`libexec/arcmd` wrapper**: Keeps the executable basename as `arcmd` instead of `.arcmd-wrapped`, because `mygo` passes `filepath.Base(os.Executable())` to `g_set_prgname` (Wayland `app_id`).
+- **`fontconfig-system-fonts.patch`**: Upstream scans hardcoded FHS paths like `/usr/share/fonts` for PDF export, which do not exist on NixOS. The patch queries `fc-list` (with `:lang=zh` fallback for CJK fonts not in upstream's filename allowlist) and avoids picking `Thin`/`ExtraLight` weights. Reported upstream in https://github.com/Ciao1019/ArcMD/issues/508.
 
 ## Things done
 
@@ -46,7 +31,7 @@ Assisted-by: Antigravity (Gemini 4 Neon)
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`. 
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -72,5 +57,5 @@ Assisted-by: Antigravity (Gemini 4 Neon)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606791
-base-commit: 2ea320707c4a14a7b49c01a6a77c77ff9f2af1a9
+GitHub: https://github.com/NixOS/nixpkgs/pull/606779
+base-commit: 4b3aff9ab82f52acf7ab6a8646eca7f891175050
