@@ -1,19 +1,22 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arcanist: 0-unstable-2026-07-19 -> 2026.27, add fgaz to maintainers
-Date: Tue, 22 Dec 2026 09:16:58 +0000
-Message-ID: <605591.rc5014598262@nixpkgs.nixlore.dev>
-In-Reply-To: <605591.patch.84d205e3dd21@nixpkgs.nixlore.dev>
-References: <605591@nixpkgs.nixlore.dev> <605591.patch.84d205e3dd21@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scroll: init at 1.12.22
+Date: Thu, 24 Dec 2026 13:36:29 +0000
+Message-ID: <544657.rc5046756114@nixpkgs.nixlore.dev>
+In-Reply-To: <544657.patch.8a72ef258f6b@nixpkgs.nixlore.dev>
+References: <544657@nixpkgs.nixlore.dev> <544657.patch.8a72ef258f6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605591#discussion_r5014598262
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657#discussion_r5046756114
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222091658.NXJJYwFQrpDNCeXhwZENKS0gCTKqATq_F6JBSCru7f8@z>
+Message-ID: <20261224133629.A5U2O53X5W8kpb6IqYgnsEKI2lJ9MGRGpJKVIM7G6ko@z>
 
-> diff --git a/pkgs/by-name/ar/arcanist/package.nix b/pkgs/by-name/ar/arcanist/package.nix
+> diff --git a/pkgs/by-name/sc/scroll-unwrapped/package.nix b/pkgs/by-name/sc/scroll-unwrapped/package.nix
 
-this postPatch can go, the package currently fails on aarch64 due to this.
-see https://hydra.nixos.org/build/357752927 and https://hydra.nixos.org/build/357797007
+Hello, I am interested in seeing this in nixpkgs, and I can help with the review
+
+So far, looking at your flake, I do not see any issues. Also, the json_c memory leak [seems to be patched in nixpkgs](https://github.com/NixOS/nixpkgs/blob/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6/pkgs/by-name/js/json_c/package.nix#L21-L27)
+
+Could you please update this PR?
