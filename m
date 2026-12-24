@@ -1,46 +1,55 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/91] nixos/systemd: load udev rules from systemd credentials
-Date: Thu, 24 Dec 2026 09:06:11 +0000
-Message-ID: <606823.patch.fbed04c34877@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/91] nixos/systemd: add systemd-validatefs@.service
+Date: Thu, 24 Dec 2026 09:06:12 +0000
+Message-ID: <606823.patch.c57047e5096f@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/fbed04c34877b66414b53647b5d9716e06132819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/c57047e5096f627a54f31f5a956b4b1cde947467
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090611.GekXxbahHAL0q8XUGxybdc25aUCR4h4yulHKrDeVyOU@z>
+Message-ID: <20261224090612.IPTN0DBbCaeY4TH2ICLSFTcS7rIHqlflz24T_0ZY3lg@z>
 
-Enables systemd-udev-load-credentials.service, which creates udev rules
-based on systemd credentials.
+systemd-gpt-auto-generator and systemd-fstab-generator use the
+validatefs service template to validate that a filesystem is mounted in
+the correct way, according to the filesystem's xattrs.
 ---
- nixos/modules/services/hardware/udev.nix | 1 +
- nixos/modules/system/boot/systemd.nix    | 1 +
- 2 files changed, 2 insertions(+)
+ nixos/modules/system/boot/systemd.nix        | 1 +
+ nixos/modules/system/boot/systemd/initrd.nix | 2 ++
+ 2 files changed, 3 insertions(+)
 
-diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-index f9d145507f53..9ddba95b41e0 100644
---- a/nixos/modules/services/hardware/udev.nix
-+++ b/nixos/modules/services/hardware/udev.nix
-@@ -452,6 +452,7 @@ in
-       "systemd-udevd-kernel.socket"
-       "systemd-udevd-varlink.socket"
-       "systemd-udevd.service"
-+      "systemd-udev-load-credentials.service"
-       "systemd-udev-trigger.service"
-     ];
-     boot.initrd.systemd.storePaths = [
 diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 8aa463fd50d0..57629a2a92e1 100644
+index 8aa463fd50d0..1423a3722a28 100644
 --- a/nixos/modules/system/boot/systemd.nix
 +++ b/nixos/modules/system/boot/systemd.nix
-@@ -67,6 +67,7 @@ let
-     "systemd-udevd-kernel.socket"
-     "systemd-udevd-varlink.socket"
-     "systemd-udevd.service"
-+    "systemd-udev-load-credentials.service"
-   ]
-   ++ (optional (!config.boot.isContainer) "systemd-udev-trigger.service")
-   ++ [
+@@ -92,6 +92,7 @@ let
+     "systemd-loop@.service"
+     "systemd-remount-fs.service"
+     "systemd-pstore.service"
++    "systemd-validatefs@.service"
+     "local-fs.target"
+     "local-fs-pre.target"
+     "remote-fs.target"
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index a89f30e65500..5fd9a6378adb 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -109,6 +109,7 @@ let
+     "systemd-poweroff.service"
+     "systemd-reboot.service"
+     "systemd-sysctl.service"
++    "systemd-validatefs@.service"
+     "timers.target"
+     "umount.target"
+     "systemd-bsod.service"
+@@ -618,6 +619,7 @@ in
+         "${cfg.package}/lib/systemd/systemd-shutdown"
+         "${cfg.package}/lib/systemd/systemd-sulogin-shell"
+         "${cfg.package}/lib/systemd/systemd-sysctl"
++        "${cfg.package}/lib/systemd/systemd-validatefs"
+         "${cfg.package}/lib/systemd/systemd-bsod"
+         "${cfg.package}/lib/systemd/systemd-sysroot-fstab-check"
+         "${cfg.package}/lib/systemd/systemd-factory-reset"
