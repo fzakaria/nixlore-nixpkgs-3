@@ -1,52 +1,24 @@
-From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] voxtype: Enable SIMD in the bundled whisper.cpp & add sh to wrapper path
-Date: Thu, 24 Dec 2026 17:03:14 +0000
-Message-ID: <606978.patch.ec3132212165@nixpkgs.nixlore.dev>
-In-Reply-To: <606978@nixpkgs.nixlore.dev>
-References: <606978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia-sq: disable tests (always fail on rust-1.100)
+Date: Thu, 24 Dec 2026 17:03:19 +0000
+Message-ID: <606973.rc5048518317@nixpkgs.nixlore.dev>
+In-Reply-To: <606973.rc5048487668@nixpkgs.nixlore.dev>
+References: <606973@nixpkgs.nixlore.dev> <606973.rc5048487668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606978/commits/ec3132212165066d1880a5dabaf24e795c052501
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606973#discussion_r5048518317
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vo/voxtype/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
+> @@ -55,9 +55,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    # key store daemon binds a loopback socket
+>    __darwinAllowLocalNetworking = true;
+>  
+> -  doCheck = true;
+> +  # Had to disable checks and installchecks on rust 1.100 untils fixed upstream:
+> +  #   https://gitlab.com/sequoia-pgp/sequoia-sq/-/work_items/677
 
-diff --git a/pkgs/by-name/vo/voxtype/package.nix b/pkgs/by-name/vo/voxtype/package.nix
-index 1a0a0edc8c75..24b427af9c92 100644
---- a/pkgs/by-name/vo/voxtype/package.nix
-+++ b/pkgs/by-name/vo/voxtype/package.nix
-@@ -20,6 +20,7 @@
-   openssl,
-   pciutils,
-   pulseaudio,
-+  runtimeShellPackage,
-   sqlite,
-   wl-clipboard,
-   wtype,
-@@ -140,6 +141,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64
-     ) "-C target-cpu=x86-64-v3";
-   }
-+  // lib.optionalAttrs (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64) {
-+    GGML_AVX = "ON";
-+    GGML_AVX2 = "ON";
-+    GGML_BMI2 = "ON";
-+    GGML_F16C = "ON";
-+    GGML_FMA = "ON";
-+  }
-   // lib.optionalAttrs hipSupport {
-     HIP_PATH = "${rocmPackages.clr}";
-     AMDGPU_TARGETS = rocmGpuTargets;
-@@ -171,6 +179,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-           [
-             libnotify
-             pulseaudio # pactl for media ducking
-+            runtimeShellPackage # sh for the post-process and pre/post-output commands
-             which
-           ]
-           ++ lib.optionals vulkanSupport [
+It looks like even upstream the pipeline fails the same way: https://gitlab.com/sequoia-pgp/sequoia-sq/-/pipelines/3190607015 . Do I read it oncorrectly?
