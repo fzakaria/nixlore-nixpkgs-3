@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whistle: 2.10.14 -> 2.10.16, adopt
-Date: Thu, 24 Dec 2026 21:50:31 +0000
-Message-ID: <606290.r6501388227@nixpkgs.nixlore.dev>
-In-Reply-To: <606290@nixpkgs.nixlore.dev>
-References: <606290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-pyasn1: 0.6.0.20261113 -> 0.6.0.20261220
+Date: Thu, 24 Dec 2026 21:51:06 +0000
+Message-ID: <606272.r6501391851@nixpkgs.nixlore.dev>
+In-Reply-To: <606272@nixpkgs.nixlore.dev>
+References: <606272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606290#pullrequestreview-6501388227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606272#pullrequestreview-6501391851
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
