@@ -1,18 +1,39 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "bfortz" <bfortz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nbd: enable strictDeps, structuredAttrs
-Date: Thu, 24 Dec 2026 13:59:42 +0000
-Message-ID: <600106.c8035333717@nixpkgs.nixlore.dev>
-In-Reply-To: <600106@nixpkgs.nixlore.dev>
-References: <600106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitwig-studio-beta: 6.2-beta1 -> 6.2-beta3
+Date: Thu, 24 Dec 2026 14:01:11 +0000
+Message-ID: <606930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600106#issuecomment-8035333717
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606930
+X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224135942.UNIezwTjt-zDEHqiK8lJeWHc0ROer8c88IoB7GUdB34@z>
 
-> Added it as a direct substitution because upstream has not yet accepted it, so I don't know if the patch url would be stable?
+Version bump.
 
-It wouldn’t be stable, but either way it’s such a small diff that direct substitution is better.
+## Things done
+
+Removed the LOCALE trick as it was fixed upstream.
+
+- [X ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606930
+base-commit: aaec01b8bb50a7f8f5f05cc8ba595483bff58711
