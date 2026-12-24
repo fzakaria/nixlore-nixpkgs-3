@@ -1,18 +1,18 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnidiff: init at 0.3.0
-Date: Thu, 24 Dec 2026 12:42:03 +0000
-Message-ID: <581923.rc5046305353@nixpkgs.nixlore.dev>
-In-Reply-To: <581923.patch.653d0357c444@nixpkgs.nixlore.dev>
-References: <581923@nixpkgs.nixlore.dev> <581923.patch.653d0357c444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nbd: enable strictDeps, structuredAttrs
+Date: Thu, 24 Dec 2026 13:59:42 +0000
+Message-ID: <600106.c8035333717@nixpkgs.nixlore.dev>
+In-Reply-To: <600106@nixpkgs.nixlore.dev>
+References: <600106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581923#discussion_r5046305353
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600106#issuecomment-8035333717
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224124203.n3krvUh9oQ97WIInsGf5Tr79E18PCPmWHG23j0GxNRA@z>
+Message-ID: <20261224135942.UNIezwTjt-zDEHqiK8lJeWHc0ROer8c88IoB7GUdB34@z>
 
-> diff --git a/pkgs/by-name/om/omnidiff/package.nix b/pkgs/by-name/om/omnidiff/package.nix
+> Added it as a direct substitution because upstream has not yet accepted it, so I don't know if the patch url would be stable?
 
-This needs to be conditional on `stdenv.buildPlatform.canExecute stdenv.hostPlatform`
+It wouldn’t be stable, but either way it’s such a small diff that direct substitution is better.
