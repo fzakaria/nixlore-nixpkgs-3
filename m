@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] canaille: 0.4.5 -> 0.4.6
-Date: Thu, 24 Dec 2026 11:24:29 +0000
-Message-ID: <606040.c8031253543@nixpkgs.nixlore.dev>
-In-Reply-To: <606040@nixpkgs.nixlore.dev>
-References: <606040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sable-desktop: init at 26.12.3
+Date: Thu, 24 Dec 2026 11:24:39 +0000
+Message-ID: <573087.c8031257842@nixpkgs.nixlore.dev>
+In-Reply-To: <573087@nixpkgs.nixlore.dev>
+References: <573087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606040#issuecomment-8031253543
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-8031257842
+X-GitHub-Login: LashaKamadadze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+thanks everyone for the reviews and testing, means a lot!
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-606040-to-release-26.05 origin/release-26.05
-cd .worktree/backport-606040-to-release-26.05
-git switch --create backport-606040-to-release-26.05
-git cherry-pick -x d3e6e4439d5c0e799f19bc95ba088fc41878eaa8
-```
+some folks from the sable community asked me for a macOS build (aarch64-darwin). I don't have a mac, so is anyone here up for helping out? I'd do the packaging and debugging, I'd just need someone to build and test it on their machine.
