@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.starlette-admin: 1.0.4 -> 1.0.5
-Date: Thu, 24 Dec 2026 23:02:27 +0000
-Message-ID: <607072.merged.1798153347@nixpkgs.nixlore.dev>
-In-Reply-To: <607072@nixpkgs.nixlore.dev>
-References: <607072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: 6.18 -> 7.3
+Date: Thu, 24 Dec 2026 23:03:04 +0000
+Message-ID: <604885.c8048959255@nixpkgs.nixlore.dev>
+In-Reply-To: <604885@nixpkgs.nixlore.dev>
+References: <604885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607072
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604885#issuecomment-8048959255
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as ea6e25be1612093594edc028bdc7dd7ac514954e.
+The json is generated from https://www.kernel.org/ which still shows 7.3 as stable.
