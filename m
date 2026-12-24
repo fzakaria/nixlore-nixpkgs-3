@@ -1,52 +1,16 @@
-From: "Cryolitia PukNgae" <Cryolitia@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/23] nixos/fstrim: disable by default in containers
-Date: Thu, 24 Dec 2026 09:06:21 +0000
-Message-ID: <606823.patch.394f9ff1bf98@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/23] nixos/fstrim: disable by default in containers (#556531)
+Date: Thu, 24 Dec 2026 09:06:22 +0000
+Message-ID: <606823.patch.d72c313d7b79@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/394f9ff1bf98514142774d678467b691f487ca44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/d72c313d7b79efee64d30c1544013ec0577b393b
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090621.oF2ZhaOMuwwb7e_NMvsnIW8TX2OGbouPrbqtxtcWRrc@z>
+Message-ID: <20261224090622.HnlpG6QRD-n0KPznOD4GXMcoT7KBMh1Vw7Y2NdYop8s@z>
 
-Containers do not manage the underlying block devices, so discarding unused blocks is the responsibility of the host. Running fstrim inside a container is therefore ineffective and may fail when discard operations are unavailable.
-
-Keep fstrim enabled by default on physical hosts and virtual machines, while allowing container users to enable it explicitly when needed.
-
-Signed-off-by: Cryolitia PukNgae <Cryolitia@gmail.com>
----
- nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
- nixos/modules/services/misc/fstrim.nix            | 3 ++-
- 2 files changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 356f75459de8..29e99afae922 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -50,6 +50,8 @@
-   - Rebuild existing containers with `--ssh` to authorize the new key, and update scripts that read the key from the old path `/tmp/extra-container-ssh`.
-   - Before rebuilding a container that set `extra.enableSSH = true` and was built without `--ssh`, check it for unknown keys as described in the [changelog](https://github.com/extra-container/extra-container/blob/v1.1.0/CHANGELOG.md).
- 
-+- [`services.fstrim.enable`](#opt-services.fstrim.enable) now defaults to `false` when [`boot.isContainer`](#opt-boot.isContainer) is `true`. Containers that rely on periodic TRIM, for example with passed-through SSDs, must explicitly set `services.fstrim.enable = true;`.
-+
- - `services.wiki-js.package` has been added and must be explicity set if `system.stateVersion` is older than 27.05, otherwise it defaults to `wiki-js_3`
- 
- - `bootvine` was updated to 0.5.0. It now draws with the colours of the terminal it runs on: the keys under `colors` in [](#opt-services.bootvine.settings) take terminal palette indices such as `11`, and `console-palette` was removed. Set the colours themselves with [](#opt-console.colors) or [](#opt-services.kmscon.config). The settings are now written to {file}`/etc/bootvine.toml`, and the units come from the package. `nix run nixpkgs#bootvine -- defaults --format nix` prints every key with its default.
-diff --git a/nixos/modules/services/misc/fstrim.nix b/nixos/modules/services/misc/fstrim.nix
-index 6e115d99dcd9..cf7cbd3e2764 100644
---- a/nixos/modules/services/misc/fstrim.nix
-+++ b/nixos/modules/services/misc/fstrim.nix
-@@ -17,7 +17,8 @@ in
-       enable = (
-         lib.mkEnableOption "periodic SSD TRIM of mounted partitions in background"
-         // {
--          default = true;
-+          default = !config.boot.isContainer;
-+          defaultText = lib.literalExpression "!config.boot.isContainer";
-         }
-       );
- 
+[nixlore: commit d72c313d7b79efee64d30c1544013ec0577b393b is a merge and has no patch of its own.]
