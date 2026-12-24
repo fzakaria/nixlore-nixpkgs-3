@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etc-overlay: remove obsolete comment
-Date: Thu, 24 Dec 2026 18:38:11 +0000
-Message-ID: <606987.merged.1798137491@nixpkgs.nixlore.dev>
-In-Reply-To: <606987@nixpkgs.nixlore.dev>
-References: <606987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.licenses,google-play,mcp-gateway: update licenses to PolyForm NC
+Date: Thu, 24 Dec 2026 18:38:14 +0000
+Message-ID: <606981.r6499905010@nixpkgs.nixlore.dev>
+In-Reply-To: <606981@nixpkgs.nixlore.dev>
+References: <606981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606987
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606981#pullrequestreview-6499905010
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87d421ea84abbfd9639b89ee39c7403c5dab91dc.
+Approved.
+
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
