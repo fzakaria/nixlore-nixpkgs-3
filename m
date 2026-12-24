@@ -1,46 +1,30 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] font-smc-keraleeyam: use installFonts
-Date: Thu, 24 Dec 2026 13:42:42 +0000
-Message-ID: <606920.patch.8182fbcb7961@nixpkgs.nixlore.dev>
-In-Reply-To: <606920@nixpkgs.nixlore.dev>
-References: <606920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llmfit: 1.1.26 -> 1.1.27
+Date: Thu, 24 Dec 2026 13:42:45 +0000
+Message-ID: <606714.c8034841921@nixpkgs.nixlore.dev>
+In-Reply-To: <606714@nixpkgs.nixlore.dev>
+References: <606714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606920/commits/8182fbcb79617c525d71e61fd631392a56c24309
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606714#issuecomment-8034841921
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/font-smc-keraleeyam/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/fo/font-smc-keraleeyam/package.nix b/pkgs/by-name/fo/font-smc-keraleeyam/package.nix
-index ddf9bc7f0a03..b3a9495e9072 100644
---- a/pkgs/by-name/fo/font-smc-keraleeyam/package.nix
-+++ b/pkgs/by-name/fo/font-smc-keraleeyam/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchzip,
-+  installFonts,
- }:
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-@@ -19,14 +20,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   dontBuild = true;
- 
--  installPhase = ''
--    runHook preInstall
--
--    find . -name "*.otf" -exec install -Dm644 {} -t "$out/share/fonts/opentype" \;
--    find . -name "*.ttf" -exec install -Dm644 {} -t "$out/share/fonts/truetype" \;
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     description = "Traditional-style Malayalam typeface designed by K H Hussain. This is the last version maintained by SMC";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
