@@ -1,62 +1,56 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] liquidprompt: install manual pages
-Date: Thu, 24 Dec 2026 16:06:24 +0000
-Message-ID: <606964.patch.e1e2042671d1@nixpkgs.nixlore.dev>
-In-Reply-To: <606964@nixpkgs.nixlore.dev>
-References: <606964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.awkward: 2.15.1 -> 2.16.0
+Date: Thu, 24 Dec 2026 16:18:13 +0000
+Message-ID: <606968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606964/commits/e1e2042671d128bd95b6c67c50fd42b1935f7dc2
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606968
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224161813.--TnnoTLGeNY0MeifgnObKOXhE-fL08TLXBtE5rTCO0@z>
 
-Assisted-by: ChatGPT (GPT-6.2)
+
+Diff: https://github.com/scikit-hep/awkward/compare/v2.15.1...v2.16.0
+Changelog: https://github.com/scikit-hep/awkward/releases/tag/v2.16.0
+
+cc @veprbl
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/li/liquidprompt/package.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
-
-diff --git a/pkgs/by-name/li/liquidprompt/package.nix b/pkgs/by-name/li/liquidprompt/package.nix
-index 9c09bd104d3a..e0374d2abc32 100644
---- a/pkgs/by-name/li/liquidprompt/package.nix
-+++ b/pkgs/by-name/li/liquidprompt/package.nix
-@@ -3,6 +3,8 @@
-   stdenv,
-   fetchFromGitHub,
-   gitUpdater,
-+  installShellFiles,
-+  python3,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -18,10 +20,29 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
-+  nativeBuildInputs = [
-+    installShellFiles
-+    (python3.withPackages (ps: [
-+      ps.sphinx
-+      ps.sphinx-rtd-theme
-+      ps.sphinxcontrib-spelling
-+    ]))
-+  ];
-+
-   postPatch = ''
-     patchShebangs tools/*.sh
-   '';
- 
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    make -C docs man
-+
-+    installManPage docs/_build/man/liquidprompt.{3,5,7}
-+
-+    runHook postBuild
-+  '';
-+
-   installPhase = ''
-     runHook preInstall
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/606968
+base-commit: f9a4bc42de9c0203b7ef1feb2a11c2bd5a778d2f
