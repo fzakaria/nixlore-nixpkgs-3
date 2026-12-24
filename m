@@ -1,53 +1,52 @@
 From: "6543" <6543@obermui.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] nixosTests.mariadb-galera: test galera_new_cluster
-Date: Thu, 24 Dec 2026 09:40:54 +0000
-Message-ID: <606832.patch.3eefe6aedefb@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] mariadb: fix galera_new_cluster on NixOS
+Date: Thu, 24 Dec 2026 09:40:55 +0000
+Message-ID: <606832.patch.dc1b8d6cea86@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/3eefe6aedefb3043cd4cf96d61c29ef5c9e863e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/dc1b8d6cea862cccf81f172728c4ef39700c10ea
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094054.s-qQFPSN810CwPmpXatcSinNwCGYQxqngvRl8xknqNE@z>
+Message-ID: <20261224094055.06C40GUgeLPw6F5uI0mZOHhsqgtzDm56wg884m2aOZc@z>
 
-I just noticed galera_new_cluster fails on my cluster, and we just pass the nixostest because the cluster address is empty for one node :/ in a testcase
+NixOS passes the Galera bootstrap flag through the systemd manager
+environment. The upstream helper instead writes a file that the service
+does not read, in a runtime directory absent while mysql is stopped.
 
-(cherry picked from commit f5449a9423103b38fb712e5a1e9bcd80528a1866)
+Keep the upstream help text and replace the bootstrap sequence with
+set-environment and a restart of mysql.service. Clear the flag on exit
+or interruption without masking startup failures. This avoids adding
+EnvironmentFile integration to the NixOS module.
+
+Assisted-by: OpenAI Codex (GPT-6)
+(cherry picked from commit 9a5c2b065c9cd8db06ea83806ca0898407cf81fb)
 ---
- nixos/tests/mysql/mariadb-galera.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/mariadb/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/mysql/mariadb-galera.nix b/nixos/tests/mysql/mariadb-galera.nix
-index b659f4647472..3f58ae8b4c44 100644
---- a/nixos/tests/mysql/mariadb-galera.nix
-+++ b/nixos/tests/mysql/mariadb-galera.nix
-@@ -91,8 +91,8 @@ let
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 97f342a1b2e3..126a521dee83 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -310,8 +310,15 @@ let
+         propagatedBuildInputs = lib.optional withNuma numactl;
  
-                   clusterAddress =
-                     "gcomm://"
--                    + lib.optionalString (id == 2 || id == 3) "galera_01,galera_02,galera_03"
--                    + lib.optionalString (id == 5 || id == 6) "galera_04,galera_05,galera_06";
-+                    + lib.optionalString (id == 1 || id == 2 || id == 3) "galera_01,galera_02,galera_03"
-+                    + lib.optionalString (id == 4 || id == 5 || id == 6) "galera_04,galera_05,galera_06";
-                 };
+         postPatch = ''
+-          substituteInPlace scripts/galera_new_cluster.sh \
+-            --replace ":-mariadb" ":-mysql"
++          # Pass the bootstrap flag through systemd's manager environment.
++          sed -i '/^# INSTALL_RUNDIR/,$d; /^echo _WSREP_NEW_CLUSTER/,$d' scripts/galera_new_cluster.sh
++          cat >> scripts/galera_new_cluster.sh <<'EOF'
++          trap 'systemctl unset-environment _WSREP_NEW_CLUSTER' EXIT
++          trap 'exit 1' HUP INT TERM
++
++          systemctl set-environment _WSREP_NEW_CLUSTER=--wsrep-new-cluster &&
++              systemctl restart "''${1:-mysql.service}"
++          EOF
+         '';
  
-                 settings = {
-@@ -138,6 +138,7 @@ let
- 
-       testScript = ''
-         galera_01.start()
-+        galera_01.succeed("galera_new_cluster")
-         galera_01.wait_for_unit("mysql")
-         galera_01.wait_for_open_port(3306)
-         galera_01.succeed(
-@@ -193,6 +194,7 @@ let
-         galera_03.crash()
- 
-         galera_04.start()
-+        galera_04.succeed("galera_new_cluster")
-         galera_04.wait_for_unit("mysql")
-         galera_04.wait_for_open_port(3306)
-         galera_04.succeed(
+         cmakeFlags =
