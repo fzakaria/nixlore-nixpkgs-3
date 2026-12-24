@@ -1,18 +1,18 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pms: fix version
-Date: Thu, 24 Dec 2026 22:36:11 +0000
-Message-ID: <607070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pngloss: fix version
+Date: Thu, 24 Dec 2026 22:38:24 +0000
+Message-ID: <607071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607071
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224223611.zowC-9QVSsDe4goztgMRdhOtSkoSewKgcDJUS2-tNb4@z>
 
 ## Things done
 
+- see https://github.com/foobaz/pngloss/releases/tag/v1.0, https://github.com/foobaz/pngloss/commit/559f09437e1c797a1eaf08dfdcddd9b082f0e09c
 - https://github.com/NixOS/nixpkgs/issues/541820
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
@@ -48,5 +48,5 @@ Message-ID: <20261224223611.zowC-9QVSsDe4goztgMRdhOtSkoSewKgcDJUS2-tNb4@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607070
-base-commit: 81ed849ca6c41ddfd30463f965367036fb8d1efc
+GitHub: https://github.com/NixOS/nixpkgs/pull/607071
+base-commit: ed05224ece07201e675ae03af785290b2969bcea
