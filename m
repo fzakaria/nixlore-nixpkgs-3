@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresql.withPackages: Fix meta
-Date: Thu, 24 Dec 2026 16:41:13 +0000
-Message-ID: <606511.r6498788624@nixpkgs.nixlore.dev>
-In-Reply-To: <606511@nixpkgs.nixlore.dev>
-References: <606511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg_25_experimental: 2.5.24 -> 2.5.25
+Date: Thu, 24 Dec 2026 16:42:03 +0000
+Message-ID: <605952.r6498852237@nixpkgs.nixlore.dev>
+In-Reply-To: <605952@nixpkgs.nixlore.dev>
+References: <605952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511#pullrequestreview-6498788624
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605952#pullrequestreview-6498852237
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the general approach, thank you.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
