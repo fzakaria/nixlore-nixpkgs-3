@@ -1,43 +1,59 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] valkey: 9.2.0 -> 9.2.2
-Date: Thu, 24 Dec 2026 09:42:20 +0000
-Message-ID: <606832.patch.112f17cb33a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] json-glib: fix CVE-2026-120194
+Date: Thu, 24 Dec 2026 09:42:21 +0000
+Message-ID: <606832.patch.675070352893@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/112f17cb33a425bf71afcaa0468a88ee5b166c66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/6750703528935e762a6b4859e420dbaed1fd4d87
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094220.mlRsrcA8hdK3mDvLkYZPggZ-4lmsSQKUboGhkedm1i8@z>
+Message-ID: <20261224094221.PUbf-G5hK99Kxj5NBXQ95g9O_3en9XSZyf2i7Df9pUM@z>
 
-changelog: https://github.com/valkey-io/valkey/releases/tag/9.2.2
+CVE-2026-120194
+https://github.com/NixOS/nixpkgs/issues/581718
+https://gitlab.gnome.org/GNOME/json-glib/-/issues/96
 
-diff: https://github.com/valkey-io/valkey/compare/9.2.0...9.2.2
-(cherry picked from commit 9256d82c7c78f215de8f4f20bbef5fdc1fbab3d6)
+(cherry picked from commit d7dd6632bb139c5af24a728b255e93253f629fad)
 ---
- pkgs/by-name/va/valkey/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/js/json-glib/package.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
-index af76100539cf..359b57b80d6a 100644
---- a/pkgs/by-name/va/valkey/package.nix
-+++ b/pkgs/by-name/va/valkey/package.nix
-@@ -24,13 +24,13 @@
+diff --git a/pkgs/by-name/js/json-glib/package.nix b/pkgs/by-name/js/json-glib/package.nix
+index 1439ceb1e8fc..8c839d6d8442 100644
+--- a/pkgs/by-name/js/json-glib/package.nix
++++ b/pkgs/by-name/js/json-glib/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   docutils,
+   glib,
+   meson,
+@@ -40,6 +41,22 @@ stdenv.mkDerivation rec {
+   patches = [
+     # Add option for changing installation path of installed tests.
+     ./meson-add-installed-tests-prefix-option.patch
++
++    # Required for the CVE-2026-120194 patch to apply
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/json-glib/-/merge_requests/105.patch";
++      hash = "sha256-YvVgLSCS+TxQECSt0HgF3oiDdcjAfIGcIJxIr1Sw7rI=";
++    })
++    # Required for the CVE-2026-120194 patch to apply
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/json-glib/-/commit/9ca49338a42b0ffa63bfa96cebc3756d9bab3b7d.patch";
++      hash = "sha256-xyDqvJZGMSi8CroDc1Wwk+2u4l84VVmFCUmUOmDFseM=";
++    })
++    (fetchpatch {
++      name = "CVE-2026-120194.patch";
++      url = "https://gitlab.gnome.org/GNOME/json-glib/-/merge_requests/109.diff";
++      hash = "sha256-BHVuGEqakzFDivwZ/+afKgX2tvBoox6RQ2whv06eyXw=";
++    })
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "valkey";
--  version = "9.2.0";
-+  version = "9.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "valkey-io";
-     repo = "valkey";
-     rev = finalAttrs.version;
--    hash = "sha256-w64NFcv8n2+gdAOZpc6uWzbd2uoGcevD4ooXS3gh9oY=";
-+    hash = "sha256-hGtcm02Ir8xRULg/vBD0p4uqZT3qyOAfSiY8O57uF0I=";
-   };
- 
-   patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
+   strictDeps = true;
