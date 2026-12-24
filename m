@@ -1,36 +1,52 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrcadvert: dotnet 8 -> 10
-Date: Thu, 24 Dec 2026 22:41:37 +0000
-Message-ID: <607023.c8048494515@nixpkgs.nixlore.dev>
-In-Reply-To: <607023@nixpkgs.nixlore.dev>
-References: <607023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] potreeconverter: fix version
+Date: Thu, 24 Dec 2026 22:41:47 +0000
+Message-ID: <607073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607023#issuecomment-8048494515
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607073
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+- see: https://github.com/potree/PotreeConverter/commit/af4666fa1090983d8ce7c11dcf49ba19eda90995, https://github.com/potree/PotreeConverter/releases/tag/2.1.1
+- https://github.com/NixOS/nixpkgs/issues/541820
 
-Command: `nixpkgs-review pr 607023`
-Commit: [`5cc24d40fb158a3a04621cf87672a523b884445d`](https://github.com/NixOS/nixpkgs/commit/5cc24d40fb158a3a04621cf87672a523b884445d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5cc24d40fb158a3a04621cf87672a523b884445d..pull/607023/head))
-Merge: [`8d048cea09ec1066e3089bba609be498c15be1dc`](https://github.com/NixOS/nixpkgs/commit/8d048cea09ec1066e3089bba609be498c15be1dc)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/51660939115/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- vrcadvert
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- vrcadvert
+GitHub: https://github.com/NixOS/nixpkgs/pull/607073
+base-commit: ae121ec32e70d7724d736423f0f88807e2553a92
