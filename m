@@ -1,31 +1,52 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "6543" <6543@obermui.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next-26.11 iteration 2 - 2026-12-24
-Date: Thu, 24 Dec 2026 09:40:53 +0000
-Message-ID: <606832@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] mariadb: fix galera_new_cluster on NixOS
+Date: Thu, 24 Dec 2026 09:40:54 +0000
+Message-ID: <606832.patch.dc1b8d6cea86@nixpkgs.nixlore.dev>
+In-Reply-To: <606832@nixpkgs.nixlore.dev>
+References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/dc1b8d6cea862cccf81f172728c4ef39700c10ea
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094053.7tS5V6Ah1r9Wvvcy2eXemal2yCDufl9uiNdFk5qZzl4@z>
+Message-ID: <20261224094054.gTyHTdWUTh_8l8LGH-8cBiay2JOu9XA5KZYdtYWrZQU@z>
 
-##### Helpful links
+NixOS passes the Galera bootstrap flag through the systemd manager
+environment. The upstream helper instead writes a file that the service
+does not read, in a runtime directory absent while mysql is stopped.
 
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next-26.11/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-26.11-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-26.11
-  https://hydra.nixos.org/jobset/nixos/staging-next-26.11-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-26.11: https://github.com/NixOS/nixpkgs/pull/592855
+Keep the upstream help text and replace the bootstrap sequence with
+set-environment and a restart of mysql.service. Clear the flag on exit
+or interruption without masking startup failures. This avoids adding
+EnvironmentFile integration to the NixOS module.
 
-##### Important breakages
-_nothing so far :-)_
-
+Assisted-by: OpenAI Codex (GPT-6)
+(cherry picked from commit 9a5c2b065c9cd8db06ea83806ca0898407cf81fb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606832
-base-commit: e494b38b3d07568d77e2d2e5d79a8ddbd04d00b0
+ pkgs/servers/sql/mariadb/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 97f342a1b2e3..126a521dee83 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -310,8 +310,15 @@ let
+         propagatedBuildInputs = lib.optional withNuma numactl;
+ 
+         postPatch = ''
+-          substituteInPlace scripts/galera_new_cluster.sh \
+-            --replace ":-mariadb" ":-mysql"
++          # Pass the bootstrap flag through systemd's manager environment.
++          sed -i '/^# INSTALL_RUNDIR/,$d; /^echo _WSREP_NEW_CLUSTER/,$d' scripts/galera_new_cluster.sh
++          cat >> scripts/galera_new_cluster.sh <<'EOF'
++          trap 'systemctl unset-environment _WSREP_NEW_CLUSTER' EXIT
++          trap 'exit 1' HUP INT TERM
++
++          systemctl set-environment _WSREP_NEW_CLUSTER=--wsrep-new-cluster &&
++              systemctl restart "''${1:-mysql.service}"
++          EOF
+         '';
+ 
+         cmakeFlags =
