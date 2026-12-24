@@ -1,23 +1,46 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] rust-rover: 2026.3.2 -> 2026.3.3
-Date: Thu, 24 Dec 2026 10:48:38 +0000
-Message-ID: <606830.c8030281692@nixpkgs.nixlore.dev>
-In-Reply-To: <606830@nixpkgs.nixlore.dev>
-References: <606830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ps3dec: init at 3.0.0
+Date: Thu, 24 Dec 2026 10:50:00 +0000
+Message-ID: <606849.c8030319013@nixpkgs.nixlore.dev>
+In-Reply-To: <606849@nixpkgs.nixlore.dev>
+References: <606849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606830#issuecomment-8030281692
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606849#issuecomment-8030319013
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @CharliePrm88,
+## :white_check_mark: `nixpkgs-review` result
 
-Thanks! 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-You can find general info about the backporting process in the section about acceptable backports thats linked in the PR description. 
+Command: `nixpkgs-review pr 606849`
+Commit: [`9feaa3a7cb761a996313a8a236b15e18293a8782`](https://github.com/NixOS/nixpkgs/commit/9feaa3a7cb761a996313a8a236b15e18293a8782) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9feaa3a7cb761a996313a8a236b15e18293a8782..pull/606849/head))
+Merge: [`09125833ea94a271cbce1d8f3c15ae9c3290d476`](https://github.com/NixOS/nixpkgs/commit/09125833ea94a271cbce1d8f3c15ae9c3290d476)
 
-Specifically for the IDEs I try to stick to a system where the current NixOS release stays on the same minor version (so 2026.3 in this case). We should only break this pattern if for some reason there's a security update that JetBrains doesn't backport or if we run into other practical issues backporting security releases to older release lines.
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/51567898831/attempts/1
 
-Happy holidays to you as well!
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- ps3dec
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ps3dec
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- ps3dec
