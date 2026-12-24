@@ -1,30 +1,58 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl: add FIPS feature for 3.x openssl
-Date: Fri, 09 Oct 2026 23:11:10 +0000
-Message-ID: <571493.rc4235300034@nixpkgs.nixlore.dev>
-In-Reply-To: <571493.patch.ea45bc5a9a9c@nixpkgs.nixlore.dev>
-References: <571493@nixpkgs.nixlore.dev> <571493.patch.ea45bc5a9a9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] xorg-server: 21.1.25 -> 26.1.0
+Date: Thu, 24 Dec 2026 18:14:17 +0000
+Message-ID: <606988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4235300034
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606988
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261009231110.kMQGDT8ffBBgFQ2iZM9FHnsLzuT6LbKV13fN4DF7Jqc@z>
+Message-ID: <20261224181417.PVTSpVDTA4X5RMBxoClS3oFRVxtTTQDX5qSBC9nA_eE@z>
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -375,6 +415,11 @@ let
-> [...]
-> +        ''
-> +        + lib.optionalString enableFIPS ''
-> +          OPENSSL_CONF=/dev/null $bin/bin/openssl fipsinstall \
-> +            -out $etc/etc/ssl/fipsmodule.cnf \
-> +            -module $out/lib/ossl-modules/fips.so
->          '';
->  
->        passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+This version comes with a major ABI bump and drops Secure RPC.
 
-Could we add the openssl packages with FIPS to `passthru.tests`? I would like to be sure that they at least build successfully.
+The new video ABI is *not* compatible with NVIDIA 580.x drivers (620.x is ok). NVIDIA does not support anything below, so 535.x and lower will lose Xorg support.
 
-(I'm unfamiliar with the tooling around FIPS. You could also incorporate it with the checks here or in future changes.)
+XQuartz 26.1 unexpectedly relies on xorgproto patches that merged *after* 26.1 was released, so we backport these patches separately.
+
+Breaks TigerVNC, we'll need: https://github.com/TigerVNC/tigervnc/pull/2155
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606988
+base-commit: cc496a2b7e0589790658d540601fc5c6c0341958
