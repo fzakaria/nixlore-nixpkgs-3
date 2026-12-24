@@ -1,16 +1,32 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "generalized abstract nonsense" <funsafemath@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/92] nano: fix cross compilation (#607261)
-Date: Thu, 24 Dec 2026 09:06:42 +0000
-Message-ID: <606823.patch.644c9fba79eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/92] nixos/wrappers: fix link in comment
+Date: Thu, 24 Dec 2026 09:06:43 +0000
+Message-ID: <606823.patch.c1bbf58d7a7d@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/644c9fba79ebb1e0decbe24cc9852ed94032f3e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/c1bbf58d7a7d75fe8afe5e4e486ae2158fee58d1
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090642.Ec-JURq0wERQv3Vt4fgrTXjshStV0cg0dZLLYnf6Kfw@z>
+Message-ID: <20261224090643.QakJ0FnmSlH7QixsKauSbnx0_m849KA9ROBlLV6k4EM@z>
 
-[nixlore: commit 644c9fba79ebb1e0decbe24cc9852ed94032f3e7 is a merge and has no patch of its own.]
+---
+ nixos/modules/security/wrappers/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
+index 7d1c24674d09..44bfcb03c4c2 100644
+--- a/nixos/modules/security/wrappers/default.nix
++++ b/nixos/modules/security/wrappers/default.nix
+@@ -348,7 +348,7 @@ in
+ 
+         if [ -L ${wrapperDir} ]; then
+           # Atomically replace the symlink
+-          # See https://axialcorps.com/2013/07/03/atomically-replacing-files-and-directories/
++          # See https://axialcorps.wordpress.com/2013/07/03/atomically-replacing-files-and-directories/
+           old=$(readlink -f ${wrapperDir})
+           if [ -e "${wrapperDir}-tmp" ]; then
+             rm --force --recursive "${wrapperDir}-tmp"
