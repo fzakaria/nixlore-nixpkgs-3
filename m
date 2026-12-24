@@ -1,41 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_displaycal:_3.9.19_=E2=86=92_3.10.0?=
-Date: Thu, 24 Dec 2026 11:41:50 +0000
-Message-ID: <605121.c8031694058@nixpkgs.nixlore.dev>
-In-Reply-To: <605121@nixpkgs.nixlore.dev>
-References: <605121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-whatsapp: 26.12 -> 0.2612.0
+Date: Thu, 24 Dec 2026 11:41:53 +0000
+Message-ID: <606824.r6495660506@nixpkgs.nixlore.dev>
+In-Reply-To: <606824@nixpkgs.nixlore.dev>
+References: <606824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605121#issuecomment-8031694058
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606824#pullrequestreview-6495660506
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+No.
 
-Command: `nixpkgs-review pr 605121`
-Commit: [`7338049afca6d4b76c7bfd931a64e67db4cdbff3`](https://github.com/NixOS/nixpkgs/commit/7338049afca6d4b76c7bfd931a64e67db4cdbff3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7338049afca6d4b76c7bfd931a64e67db4cdbff3..pull/605121/head))
-Merge: [`b6ac10e004218466cd080232a86edd2c044b07ce`](https://github.com/NixOS/nixpkgs/commit/b6ac10e004218466cd080232a86edd2c044b07ce)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/51565216408/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- displaycal
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- displaycal
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+cc @thetayloredman is it possible that the update script is misbehaving?
