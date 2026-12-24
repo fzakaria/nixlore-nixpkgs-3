@@ -1,40 +1,40 @@
 From: "kafu-densha" <git@kafu.observer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] cups: add update script
-Date: Thu, 24 Dec 2026 09:42:03 +0000
-Message-ID: <606832.patch.151193d5df08@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] cups: 2.4.20 -> 2.4.21
+Date: Thu, 24 Dec 2026 09:42:04 +0000
+Message-ID: <606832.patch.9f5c1d2dd0e0@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/151193d5df080c63192c12c20fd36fbc89da9668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/9f5c1d2dd0e0871ea1b80e924f6f7fcfa6cc31ee
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1b7c8fa0cb775233ad0316f3e50320fd34df898e)
+Diff: https://github.com/OpenPrinting/cups/compare/v2.4.20...v2.4.21
+
+Changelog: https://github.com/OpenPrinting/cups/blob/v2.4.21/CHANGES.md
+(cherry picked from commit a7e8b8436d939f458c5995a24cfce35d1275b178)
 ---
- pkgs/by-name/cu/cups/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/cu/cups/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
-index d74ce4d0eeb7..5edd554325a1 100644
+index 5edd554325a1..c846cdecc259 100644
 --- a/pkgs/by-name/cu/cups/package.nix
 +++ b/pkgs/by-name/cu/cups/package.nix
-@@ -22,6 +22,7 @@
-   libpaper ? null,
-   coreutils,
-   nixosTests,
-+  nix-update-script,
- }:
+@@ -27,11 +27,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -185,6 +186,8 @@ stdenv.mkDerivation (finalAttrs: {
-     };
+   pname = "cups";
+-  version = "2.4.20";
++  version = "2.4.21";
+ 
+   src = fetchurl {
+     url = "https://github.com/OpenPrinting/cups/releases/download/v${finalAttrs.version}/cups-${finalAttrs.version}-source.tar.gz";
+-    hash = "sha256-q02c1/PlgGAJHSsklyIj1kAWdfEcSbZav09u8x3qIv8=";
++    hash = "sha256-fsSM8qgYJmox+MOMtMmGxon3d2YF3oOzUqVecoG+pw8=";
    };
  
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     homepage = "https://openprinting.github.io/cups/";
-     description = "Standards-based printing system for UNIX";
+   __structuredAttrs = true;
