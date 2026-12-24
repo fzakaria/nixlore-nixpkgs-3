@@ -1,53 +1,86 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] binary-object-scanner: 3.3.4 -> 3.10.1, modernize
-Date: Thu, 24 Dec 2026 20:51:49 +0000
-Message-ID: <607039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] binary-object-scanner: rename pname, modernize
+Date: Thu, 24 Dec 2026 20:51:50 +0000
+Message-ID: <607039.patch.5f892945b65b@nixpkgs.nixlore.dev>
+In-Reply-To: <607039@nixpkgs.nixlore.dev>
+References: <607039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607039/commits/5f892945b65b3452f1ecabded45cd7de2415b6de
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ExtractionTool no longer exists in this package. It's at https://github.com/SabreTools/SabreTools.Serialization which needs to be packaged.
-
-Tracking: https://github.com/NixOS/nixpkgs/issues/593430
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607039
-base-commit: 880462ca396e64fa0c74c0e9db954a594889aa4d
+ .../bi/binary-object-scanner/package.nix      | 34 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/bi/binary-object-scanner/package.nix b/pkgs/by-name/bi/binary-object-scanner/package.nix
+index e110461a69f7..b5077ecf6fc5 100644
+--- a/pkgs/by-name/bi/binary-object-scanner/package.nix
++++ b/pkgs/by-name/bi/binary-object-scanner/package.nix
+@@ -1,41 +1,51 @@
+ {
+   lib,
++  fetchFromGitHub,
+   buildDotnetModule,
+   dotnetCorePackages,
+-  fetchFromGitHub,
++  nix-update-script,
+ }:
+ 
+-buildDotnetModule rec {
+-  pname = "BinaryObjectScanner";
++buildDotnetModule (finalAttrs: {
++  pname = "binary-object-scanner";
+   version = "3.3.4";
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   src = fetchFromGitHub {
+     owner = "SabreTools";
+     repo = "BinaryObjectScanner";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-FiSBJO4ic/KjokUEP0uB1WNfFRcOWH/x0y9yJMKnl4Q=";
+   };
+ 
+-  dotnet-sdk = dotnetCorePackages.sdk_9_0;
+   dotnet-runtime = dotnetCorePackages.runtime_9_0;
++  dotnet-sdk = dotnetCorePackages.sdk_9_0;
++
+   dotnetFlags = [ "-p:TargetFramework=net9.0" ];
++
++  executables = [
++    "ProtectionScan"
++    "ExtractionTool"
++  ];
++
+   nugetDeps = ./deps.json;
+ 
+   projectFile = [
+     "ProtectionScan/ProtectionScan.csproj"
+     "ExtractionTool/ExtractionTool.csproj"
+   ];
+-  executables = [
+-    "ProtectionScan"
+-    "ExtractionTool"
+-  ];
++
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
++    description = "Copy protection, packer, and archive scanner";
+     homepage = "https://github.com/SabreTools/BinaryObjectScanner";
+-    description = "C# protection, packer, and archive scanning library. Provides ProtectionScan and ExtractionTool";
++    changelog = "https://github.com/SabreTools/BinaryObjectScanner/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ hughobrien ];
+-    platforms = lib.platforms.unix ++ lib.platforms.windows;
++    platforms = lib.platforms.unix;
+     mainProgram = "ProtectionScan";
+   };
+-}
++})
