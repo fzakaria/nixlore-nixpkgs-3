@@ -1,51 +1,48 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/inventree: fix gixy lints
-Date: Thu, 24 Dec 2026 04:55:06 +0000
-Message-ID: <606776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/inventree: fix gixy lints
+Date: Thu, 24 Dec 2026 04:55:07 +0000
+Message-ID: <606776.patch.e356d4f06944@nixpkgs.nixlore.dev>
+In-Reply-To: <606776@nixpkgs.nixlore.dev>
+References: <606776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606776/commits/e356d4f069440425dcfcdcf1698de411833a7052
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the proxy_pass_normalized and add_header_redefinition lints introduced in https://github.com/NixOS/nixpkgs/pull/471466
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Fixes the proxy_pass_normalized and add_header_redefinition lints.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606776
-base-commit: f280a64d12524845eee82bb6468e0b0bf466e26c
+ nixos/modules/services/misc/inventree.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/inventree.nix b/nixos/modules/services/misc/inventree.nix
+index 70d386e96063..42517bed14e1 100644
+--- a/nixos/modules/services/misc/inventree.nix
++++ b/nixos/modules/services/misc/inventree.nix
+@@ -272,7 +272,7 @@ in
+                 '';
+                 proxyPass = "http://unix:${unixPath}";
+               };
+-              "/auth" = {
++              "~ ^/auth/?$" = {
+                 # same reasoning as "/"; this subrequest also reaches Django
+                 recommendedProxySettings = true;
+                 extraConfig = ''
+@@ -290,6 +290,7 @@ in
+ 
+                   # Caching settings
+                   expires 30d;
++                  add_header_inherit merge;
+                   add_header Pragma public;
+                   add_header Cache-Control "public";
+                 '';
+@@ -298,6 +299,7 @@ in
+                 alias = "${cfg.settings.INVENTREE_MEDIA_ROOT}/";
+                 extraConfig = ''
+                   auth_request /auth;
++                  add_header_inherit merge;
+                   add_header Content-disposition "attachment";
+                 '';
+               };
