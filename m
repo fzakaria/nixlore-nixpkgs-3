@@ -1,41 +1,46 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] xterm: 413 -> 414
-Date: Thu, 24 Dec 2026 09:42:17 +0000
-Message-ID: <606832.patch.0ea00b6eaccb@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] libraw: add patch for CVE-2026-135167
+Date: Thu, 24 Dec 2026 09:42:18 +0000
+Message-ID: <606832.patch.71f4f873e3c6@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/0ea00b6eaccbd6e626da0c93fee061fb6c4fa096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/71f4f873e3c65a064c1f50e39392101fac49c605
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://invisible-island.net/xterm/xterm.log.html#xterm_414
-(cherry picked from commit 97bde840c47d3bcb249caff68113f158d3ebf5d2)
+(cherry picked from commit 585dfeded17d0b615cd6a51205f2bcfb46d1d219)
 ---
- pkgs/by-name/xt/xterm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libraw/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/xt/xterm/package.nix b/pkgs/by-name/xt/xterm/package.nix
-index a2e80184a79c..41d3ca054c50 100644
---- a/pkgs/by-name/xt/xterm/package.nix
-+++ b/pkgs/by-name/xt/xterm/package.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/by-name/li/libraw/package.nix b/pkgs/by-name/li/libraw/package.nix
+index f9253189c323..25fddf0342de 100644
+--- a/pkgs/by-name/li/libraw/package.nix
++++ b/pkgs/by-name/li/libraw/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   testers,
+   fetchFromGitHub,
++  fetchpatch2,
+   autoreconfHook,
+   lcms2,
+   pkg-config,
+@@ -42,6 +43,14 @@ stdenv.mkDerivation (finalAttrs: {
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xterm";
--  version = "413";
-+  version = "414";
+   enableParallelBuilding = true;
  
-   src = fetchurl {
-     urls = [
-       "https://invisible-island.net/archives/xterm/xterm-${finalAttrs.version}.tgz"
-       "https://invisible-mirror.net/archives/xterm/xterm-${finalAttrs.version}.tgz"
-     ];
--    hash = "sha256-x/a23Zrqto6M8j8VKxCjnTZinI6BtQFwOYAkJkTeCG4=";
-+    hash = "sha256-HFGzH6BeB8xNnxjXKxzrXLe+u2V1EY+Z5v4lOUZ60rQ=";
-   };
- 
-   patches = [ ./sixel-256.support.patch ];
++  patches = [
++    (fetchpatch2 {
++      name = "CVE-2026-135167";
++      url = "https://github.com/LibRaw/LibRaw/commit/d270dbf557ff1f68757e1b93a84b91c3c1a13ce7.patch?full_index=1";
++      hash = "sha256-1bkUNgeZzDVMHEzX/R5Cg4EDpG2+5MkZpZLFUh9VO5A=";
++    })
++  ];
++
+   postPatch = lib.optionalString stdenv.hostPlatform.isFreeBSD ''
+     substituteInPlace libraw*.pc.in --replace-fail -lstdc++ ""
+   '';
