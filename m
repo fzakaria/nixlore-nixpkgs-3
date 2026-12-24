@@ -1,17 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyme: 3.0.2 -> 3.1.0
-Date: Thu, 24 Dec 2026 06:09:04 +0000
-Message-ID: <605514.r6491983389@nixpkgs.nixlore.dev>
-In-Reply-To: <605514@nixpkgs.nixlore.dev>
-References: <605514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] rea: 7.1.0 -> 7.2.0
+Date: Thu, 24 Dec 2026 06:10:00 +0000
+Message-ID: <601512.merged.1798092600@nixpkgs.nixlore.dev>
+In-Reply-To: <601512@nixpkgs.nixlore.dev>
+References: <601512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605514#pullrequestreview-6491983389
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601512
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Merged into master as dab046109d526866cfecd73a2eeadc3bb7661a2e.
