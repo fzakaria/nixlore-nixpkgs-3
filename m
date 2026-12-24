@@ -1,36 +1,65 @@
 From: "elysia" <3302843873@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add NikoPit
-Date: Thu, 24 Dec 2026 14:44:10 +0000
-Message-ID: <606940.patch.ce25c7dbdb74@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] autobright-ctl: init at 0-unstable-2026-12-24
+Date: Thu, 24 Dec 2026 14:44:11 +0000
+Message-ID: <606940.patch.f9316ec14657@nixpkgs.nixlore.dev>
 In-Reply-To: <606940@nixpkgs.nixlore.dev>
 References: <606940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606940/commits/ce25c7dbdb74b96feaf3bc7769c586b0d494c813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606940/commits/f9316ec146572ce9af0008e7bb548504a1947c1e
 X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224144410.BHG0JhZntRn1n-tvE2DO0dOyhvZhg60SZN4xCi6Jkko@z>
+Message-ID: <20261224144411.EZEi8VcQaiKvnvrvNN3O8LXyR-dqOc5XnIz68lYRTN0@z>
 
 Assisted-by: Codex (GPT-6.3-astra)
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/au/autobright-ctl/package.nix | 38 ++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/au/autobright-ctl/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2b190122c8cc..d3f2461b6efc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -21863,6 +21863,11 @@
-     githubId = 70602908;
-     github = "nikolaizombie1";
-   };
-+  NikoPit = {
-+    name = "elysia";
-+    github = "NikoPit";
-+    githubId = 138299204;
+diff --git a/pkgs/by-name/au/autobright-ctl/package.nix b/pkgs/by-name/au/autobright-ctl/package.nix
+new file mode 100644
+index 000000000000..c0b9bffce3aa
+--- /dev/null
++++ b/pkgs/by-name/au/autobright-ctl/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++}:
++
++stdenv.mkDerivation {
++  pname = "autobright-ctl";
++  version = "0-unstable-2026-12-24";
++
++  src = fetchFromGitHub {
++    owner = "NikoPit";
++    repo = "autobright-ctl";
++    rev = "ecc7853a125b08033642cbbbfd4d45c8146f4cf2";
++    hash = "sha256-7gnHwiSD9NQhOU624L5qzL2ko20QOtPHrnCWpIQ7zEo=";
 +  };
-   nikp123 = {
-     name = "nikp123";
-     email = "nikp123@e.email";
++
++  buildPhase = ''
++    runHook preBuild
++    $CC -fobjc-arc -o autobright-ctl autobright-ctl.m -framework Foundation
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 autobright-ctl "$out/bin/autobright-ctl"
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "CLI tool to toggle macOS auto-brightness";
++    homepage = "https://github.com/NikoPit/autobright-ctl";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.NikoPit ];
++    platforms = lib.platforms.darwin;
++    mainProgram = "autobright-ctl";
++  };
++}
