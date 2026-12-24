@@ -1,33 +1,30 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] polyversal-coz-linux-patcher: init at 2.3.3
-Date: Thu, 24 Dec 2026 16:42:46 +0000
-Message-ID: <606972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] miniflux: 2.3.6 -> 2.3.7
+Date: Thu, 24 Dec 2026 16:58:48 +0000
+Message-ID: <606975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606972
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606975
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224164246.xHQNxOw0Y_Z31cvZ6ArwHTG-6GWKo8otjr-sURgNN8M@z>
 
-closes #502022
+Diff: https://github.com/miniflux/v2/compare/2.3.6...2.3.7
 
-init [polyversal-coz-linux-patcher](https://github.com/CommitteeOfZero/polyversal-coz-linux-patcher), installer for Committee of Zero's Science Adventure Steam patches on Linux
-
-Tested on NixOS (x86_64-linux) with STEINS;GATE from Steam, patch 2.2.0, GE-Proton10-10 and protontricks 1.15.2. Installing the patch and uninstalling worked as expected.
+Changelog: https://miniflux.app/releases/2.3.7.html
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +49,5 @@ Tested on NixOS (x86_64-linux) with STEINS;GATE from Steam, patch 2.2.0, GE-Prot
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606972
-base-commit: 8189ae05c8c4bc207c648ad58c2b3f2e561494fe
+GitHub: https://github.com/NixOS/nixpkgs/pull/606975
+base-commit: f9a4bc42de9c0203b7ef1feb2a11c2bd5a778d2f
