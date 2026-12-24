@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proxyman: 26.4.0 -> 26.6.0
-Date: Thu, 24 Dec 2026 20:57:10 +0000
-Message-ID: <607042.patch.58ab62f49877@nixpkgs.nixlore.dev>
-In-Reply-To: <607042@nixpkgs.nixlore.dev>
-References: <607042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] account-utils: 1.4.0 -> 1.5.0
+Date: Thu, 24 Dec 2026 20:57:29 +0000
+Message-ID: <606960.c8046160386@nixpkgs.nixlore.dev>
+In-Reply-To: <606960@nixpkgs.nixlore.dev>
+References: <606960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607042/commits/58ab62f49877b7dcf3f0046713316931c459ed9a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606960#issuecomment-8046160386
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proxyman/linux.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Can this be auto-updated with an `updateScript`?
 
-diff --git a/pkgs/by-name/pr/proxyman/linux.nix b/pkgs/by-name/pr/proxyman/linux.nix
-index 634d6afb8bdc..0c594773df4a 100644
---- a/pkgs/by-name/pr/proxyman/linux.nix
-+++ b/pkgs/by-name/pr/proxyman/linux.nix
-@@ -7,11 +7,11 @@
-   meta,
- }:
- let
--  version = "26.4.0";
-+  version = "26.6.0";
- 
-   src = fetchurl {
-     url = "https://github.com/ProxymanApp/proxyman-windows-linux/releases/download/${version}/Proxyman-${version}.AppImage";
--    hash = "sha256-aX59/dasMe06gfAK7fCvx78mUCfDjoGcINJ97+QYyhQ=";
-+    hash = "sha256-MP3Ny0+MF3jFY6MgwMPM9Hm/BA7RqD+6jsAp3Yxkm/c=";
-   };
- 
-   appimageContents = appimageTools.extract {
+Also, `meta.changelog` should probably point to the `NEWS` file (although for this release it's not very informative)
