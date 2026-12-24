@@ -1,63 +1,37 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsoap: 2.8.148 -> 2.8.149
-Date: Thu, 24 Dec 2026 06:54:00 +0000
-Message-ID: <606266.c8024129372@nixpkgs.nixlore.dev>
-In-Reply-To: <606266@nixpkgs.nixlore.dev>
-References: <606266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mgba: 0.10.5 -> 0.11.0
+Date: Thu, 24 Dec 2026 06:54:03 +0000
+Message-ID: <606794.c8024130548@nixpkgs.nixlore.dev>
+In-Reply-To: <606794@nixpkgs.nixlore.dev>
+References: <606794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606266#issuecomment-8024129372
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606794#issuecomment-8024130548
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-Command: `nixpkgs-review pr 606266`
-Commit: `0078f5c45fa7e2b5b65aca68751df0861fbae959`
+Command: `nixpkgs-review pr 606794`
+Commit: [`c0f0d3ef6faf15ea6ffa9ac4544f386d91f8bbd3`](https://github.com/NixOS/nixpkgs/commit/c0f0d3ef6faf15ea6ffa9ac4544f386d91f8bbd3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c0f0d3ef6faf15ea6ffa9ac4544f386d91f8bbd3..pull/606794/head))
+Merge: [`01ca50913af9c80ae3b04c41f6e7132f8dfb0102`](https://github.com/NixOS/nixpkgs/commit/01ca50913af9c80ae3b04c41f6e7132f8dfb0102)
+
+Logs: https://github.com/Mistyttm/nixpkgs-review-gha/actions/runs/51529775050/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+  :white_check_mark: 1 package built:
 
-- htcondor
+- mgba
 
-  :white_check_mark: 33 packages built:
+---
+### `aarch64-linux`
 
-- apfelgrid
-- applgrid
-- davix-copy
-- gfal2
-- gfal2-util (python314Packages.gfal2-util)
-- gsoap
-- hepmc3 (python313Packages.hepmc3, python314Packages.hepmc3)
-- herwig
-- ns-3
-- python313Packages.fsspec-xrootd
-- python313Packages.gfal2-python
-- python313Packages.gfal2-util
-- python313Packages.hepdata-converter
-- python313Packages.rivet
-- python313Packages.root
-- python313Packages.rucio
-- python313Packages.snakemake-storage-plugin-xrootd
-- python313Packages.xrootd
-- python314Packages.fsspec-xrootd
-- python314Packages.gfal2-python
-- python314Packages.hepdata-converter
-- rivet (python314Packages.rivet)
-- python314Packages.root
-- python314Packages.rucio
-- python314Packages.snakemake-storage-plugin-xrootd
-- python314Packages.xrootd
-- root
-- rucio
-- thepeg
-- voms
-- xfitter
-- xrootd
-- yoda-with-root
+  :white_check_mark: 1 package built:
+
+- mgba
