@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "WillemToorenburgh" <WillemToorenburgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.niapy: 2.7.1 -> 2.8.0
-Date: Thu, 24 Dec 2026 20:48:41 +0000
-Message-ID: <606747.merged.1798145321@nixpkgs.nixlore.dev>
-In-Reply-To: <606747@nixpkgs.nixlore.dev>
-References: <606747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melonloader-installer: dotnet 9 -> 10
+Date: Thu, 24 Dec 2026 20:50:47 +0000
+Message-ID: <607034.c8046002040@nixpkgs.nixlore.dev>
+In-Reply-To: <607034@nixpkgs.nixlore.dev>
+References: <607034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606747
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607034#issuecomment-8046002040
+X-GitHub-Login: WillemToorenburgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 880462ca396e64fa0c74c0e9db954a594889aa4d.
+I'll have a look at this shortly! I only have access to an AArch64 laptop right now, but Dotnet might handle it for me. If it builds and runs, I'll approve the PR. I'll also brush up on if it's necessary to update the target framework, versus just running in a newer runtime
