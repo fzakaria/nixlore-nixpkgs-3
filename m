@@ -1,17 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] selinuxPackages: 3.11 -> 3.12.1
-Date: Thu, 24 Dec 2026 03:07:16 +0000
-Message-ID: <606748.c8018567414@nixpkgs.nixlore.dev>
-In-Reply-To: <606748@nixpkgs.nixlore.dev>
-References: <606748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copybara: 20261207 -> 20261221
+Date: Thu, 24 Dec 2026 03:07:38 +0000
+Message-ID: <605917.merged.1798081658@nixpkgs.nixlore.dev>
+In-Reply-To: <605917@nixpkgs.nixlore.dev>
+References: <605917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606748#issuecomment-8018567414
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605917
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got builds going on, expecting it to finish soon.
-
-https://github.com/user-attachments/assets/e5521068-b0e4-43dd-897f-d000d927f728
+Merged into master as 8840c05b332d54c07edcf7f78ad20945c62d9ae0.
