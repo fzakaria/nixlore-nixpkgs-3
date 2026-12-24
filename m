@@ -1,28 +1,16 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postgresql.withPackages: Fix meta
-Date: Thu, 24 Dec 2026 16:42:08 +0000
-Message-ID: <606511.rc5048357337@nixpkgs.nixlore.dev>
-In-Reply-To: <606511.rc5048321520@nixpkgs.nixlore.dev>
-References: <606511@nixpkgs.nixlore.dev> <606511.rc5048321520@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2026 16:42:53 +0000
+Message-ID: <606511.c8039879392@nixpkgs.nixlore.dev>
+In-Reply-To: <606511@nixpkgs.nixlore.dev>
+References: <606511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511#discussion_r5048357337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511#issuecomment-8039879392
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224164208.MYoWWnPFjyw7jGnavxOJ5AguZjCsOaRYFtCJP7ZmLsk@z>
+Message-ID: <20261224164253.sxaNlGghFHzH16dvJP320f5m80LU3KYOYPnEgJ6MIlA@z>
 
-> diff --git a/pkgs/servers/sql/postgresql/wrapper.nix b/pkgs/servers/sql/postgresql/wrapper.nix
-> @@ -74,4 +74,19 @@ buildEnv (finalAttrs: {
->  
->      withPackages = f': recurse (ps: installedExtensions ++ f' ps);
->    };
-> +
-> +  meta = postgresql.meta // {
-> +    name = "${finalAttrs.pname}-${finalAttrs.version}";
-> +    description = "${postgresql.meta.description} (with the following external extensions: ${lib.join ", " (map (p: p.meta.name) installedExtensions)})";
-> +    outputsToInstall = [ "out" ];
-
-```suggestion
-```
+Also run `treefmt` when you're done, see CI.
