@@ -1,55 +1,35 @@
-From: "caoculus" <caoculus@users.noreply.github.com>
+From: "Jonathan Cao" <caojiasen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ultradefrag: init at 5.0.0
-Date: Thu, 24 Dec 2026 00:37:21 +0000
-Message-ID: <606718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add caoculus
+Date: Thu, 24 Dec 2026 00:37:22 +0000
+Message-ID: <606718.patch.60dacf862b77@nixpkgs.nixlore.dev>
+In-Reply-To: <606718@nixpkgs.nixlore.dev>
+References: <606718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606718/commits/60dacf862b7759d97b9f0a0e2bb72a07359087fb
 X-GitHub-Login: caoculus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `ultradefrag` v5.0.0, a command-line tool for defragmenting NTFS file systems on Linux.
-
-The source is fetched from an Internet Archive snapshot, since the [original upstream](http://jp-andre.pagesperso-orange.fr/advanced-ntfs-3g.html) no longer exists. The exact link I used is from [this suggestion](https://web.archive.org/web/20250818194631/https://aur.archlinux.org/packages/udefrag#comment-895958) in an AUR packaging of the same program.
-
-Patches for fixing the build were adapted from [this commit](https://github.com/749/UltraDefrag4Linux/commit/ab22c78a3a20561590b567d2d41e7e88ebf97a53) of [this fork](https://github.com/749/UltraDefrag4Linux.git). I opted for using patching the original source instead of using the fork since the changes are more minimal.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606718
-base-commit: b267090f526d41c89109712514ca1e8f953fb91a
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8124f3ee0358..4cc9904779bf 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4938,6 +4938,12 @@
+     githubId = 5555066;
+     name = "Andrew Cann";
+   };
++  caoculus = {
++    name = "Jonathan Cao";
++    email = "caojiasen@gmail.com";
++    github = "caoculus";
++    githubId = 46770720;
++  };
+   cap = {
+     name = "cap";
+     email = "nixos_xasenw9@digitalpostkasten.de";
