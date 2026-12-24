@@ -1,37 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] xwininfo: 1.1.6 -> 1.1.7
-Date: Thu, 24 Dec 2026 09:06:01 +0000
-Message-ID: <606823.patch.62481440836f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] nixos/test-driver: only clean up vhost_vsock if it exists
+Date: Thu, 24 Dec 2026 09:06:02 +0000
+Message-ID: <606823.patch.58db54c5adb0@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/62481440836f3ba8883e3e449fee451ff452952d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/58db54c5adb06aa8cc681cb69f81c8022e37e004
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090601.JHLzcrcFwQEV5gJi_wBEC3RIf0AvZ_zx0d-fXA9Zsfo@z>
+Message-ID: <20261224090602._i2LgVgrt8xU4rb7YKsBLhpCC4L41wMsZ8K3Q7ukMNc@z>
 
+Closes #594099
 ---
- pkgs/by-name/xw/xwininfo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/lib/test-driver/src/test_driver/driver.py      | 2 +-
+ nixos/tests/nixos-test-driver/nspawn-interactive.nix | 4 ++++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/xw/xwininfo/package.nix b/pkgs/by-name/xw/xwininfo/package.nix
-index f34aee5c7b17..c8be11437069 100644
---- a/pkgs/by-name/xw/xwininfo/package.nix
-+++ b/pkgs/by-name/xw/xwininfo/package.nix
-@@ -10,11 +10,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xwininfo";
--  version = "1.1.6";
-+  version = "1.1.7";
+diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
+index 47ed6c1c0715..f6ae583c6c48 100644
+--- a/nixos/lib/test-driver/src/test_driver/driver.py
++++ b/nixos/lib/test-driver/src/test_driver/driver.py
+@@ -324,7 +324,7 @@ class Driver:
+                 except Exception as e:
+                     self.logger.error(f"Error during cleanup of vlan{vlan.nr}: {e}")
  
-   src = fetchurl {
-     url = "mirror://xorg/individual/app/xwininfo-${finalAttrs.version}.tar.xz";
--    hash = "sha256-NRiJfBdEjfm6ma1tm7HKDxe8DtfA/WEoGzTO7SmpJT8=";
-+    hash = "sha256-vuFNWUzIbMWarhAVwbRSpxv2DDBBMeJxbKHPDfcztKw=";
-   };
+-            if self.config.enable_ssh_backdoor:
++            if self.config.enable_ssh_backdoor and self.config.vms:
+                 try:
+                     del self.vhost_vsock
+                 except Exception as e:
+diff --git a/nixos/tests/nixos-test-driver/nspawn-interactive.nix b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
+index f37faf5bb4b8..ef587dcfc2fa 100644
+--- a/nixos/tests/nixos-test-driver/nspawn-interactive.nix
++++ b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
+@@ -15,6 +15,10 @@ in
+   name = "nspawn-interactive";
+   meta.teams = [ lib.teams.test-driver ];
  
-   strictDeps = true;
++  # Make sure we don't regress on https://github.com/NixOS/nixpkgs/issues/594099,
++  # test-failure with sshBackdoor.enable=true and only container tests.
++  sshBackdoor.enable = true;
++
+   containers.machine = {
+     imports = [ ../common/x11.nix ];
+     virtualisation.vlans = [ ];
