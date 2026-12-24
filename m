@@ -1,19 +1,15 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mgba: 0.10.5 -> 0.11.0
-Date: Thu, 24 Dec 2026 06:31:34 +0000
-Message-ID: <606794.r6492166742@nixpkgs.nixlore.dev>
-In-Reply-To: <606794@nixpkgs.nixlore.dev>
-References: <606794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-rover: 2026.3.2 -> 2026.3.3
+Date: Thu, 24 Dec 2026 06:32:10 +0000
+Message-ID: <606762.merged.1798093930@nixpkgs.nixlore.dev>
+In-Reply-To: <606762@nixpkgs.nixlore.dev>
+References: <606762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606794#pullrequestreview-6492166742
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606762
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Tested on x86_64-linux with an RTX 3090 (driver 620.85.02, Plasma Wayland). `mgba` and `mgba-qt` both launch and load a ROM, and I don't get the VDPAU warning on either Wayland or XWayland.
-The warning comes from QtMultimedia's FFmpeg backend probing for hardware acceleration, not from `mGBA`. `libvdpau` falls back to nvidia when it can't detect a driver through DRI2, so it can show up on machines without an NVIDIA GPU. I don't think it needs a fix here.
-Overall, just these two changes and we're good.
+Merged into master as b403de131b5c9ee52e5c722be89b78cda866d7be.
