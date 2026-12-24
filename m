@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] gittuf: 0.18.0 -> 0.19.0
-Date: Thu, 24 Dec 2026 08:21:56 +0000
-Message-ID: <606668.c8026401129@nixpkgs.nixlore.dev>
-In-Reply-To: <606668@nixpkgs.nixlore.dev>
-References: <606668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] cliproxyapi: 8.1.35 -> 8.1.37
+Date: Thu, 24 Dec 2026 08:21:57 +0000
+Message-ID: <606797.c8026401582@nixpkgs.nixlore.dev>
+In-Reply-To: <606797@nixpkgs.nixlore.dev>
+References: <606797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606668#issuecomment-8026401129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606797#issuecomment-8026401582
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
