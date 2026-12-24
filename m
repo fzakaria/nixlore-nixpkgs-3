@@ -1,27 +1,26 @@
 From: "soupdiver" <soupdiver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpich: fix build on darwin
-Date: Thu, 24 Dec 2026 13:00:38 +0000
-Message-ID: <606907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mtr: fix build on darwin
+Date: Thu, 24 Dec 2026 13:00:44 +0000
+Message-ID: <606908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606908
 X-GitHub-Login: soupdiver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224130038.KYiZyxbxmg0HVYA6wdAiiyIRIuqfo2J-W7gmfO3UxiA@z>
+Message-ID: <20261224130044.9rhs__5Bv3d6NUzsR6LtI2CPISVu5Y3PfvzVbrvxNbI@z>
 
 I was looking to spend the extra tokens from Anthropic on something useful. Fixing some packages seems like a good idea.
 The work was done by Opus 5.6.
 
-- `postFixup` looks for `libmpi.dylib*`, but on darwin the version comes before the extension (`libmpi.12.dylib`), so `remove-references-to` gets no files.
-- Match the darwin names, including the separate `libpmpi.12.dylib`, which otherwise causes a reference cycle between `out` and `bin`. No change to the Linux derivations.
-- Tested on aarch64-darwin: C and Fortran programs run with `mpiexec -n 4`.
-- `mpi4py.tests.mpich` still fails after its test suite passes, because of a separate bug (#596668).
-- Hydra: https://hydra.nixos.org/build/358048642
+- mtr 0.97 calls `addwstr()`, which the curses header only declares with `_XOPEN_SOURCE_EXTENDED`. glibc builds get that through `_GNU_SOURCE`, darwin does not.
+- Apply the upstream fix, which landed after the 0.97 release: https://github.com/traviscross/mtr/commit/81fded1cf449af7f53ea537904dc13c520df8bd4
+- Tested on aarch64-darwin and x86_64-linux: `mtr --report` to a public address works.
+- Hydra: https://hydra.nixos.org/build/358048647
 
 ```
-sed: no input files
+ui/curses.c:763:5: error: use of undeclared identifier 'addwstr'
 ```
 
 ## Things done
@@ -29,11 +28,11 @@ sed: no input files
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -59,5 +58,5 @@ sed: no input files
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606907
+GitHub: https://github.com/NixOS/nixpkgs/pull/606908
 base-commit: 3b2abcab9a7c7a8ab64a4a3299dceb51af1c09f5
