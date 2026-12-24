@@ -1,30 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yankedi" <yankedi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.svg-source: init at 1.1.0
-Date: Thu, 24 Dec 2026 02:32:08 +0000
-Message-ID: <606061.c8017698776@nixpkgs.nixlore.dev>
-In-Reply-To: <606061@nixpkgs.nixlore.dev>
-References: <606061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arachne: init at 0.4.0
+Date: Thu, 24 Dec 2026 02:32:13 +0000
+Message-ID: <606404.c8017700590@nixpkgs.nixlore.dev>
+In-Reply-To: <606404@nixpkgs.nixlore.dev>
+References: <606404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606061#issuecomment-8017698776
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606404#issuecomment-8017700590
+X-GitHub-Login: yankedi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mistyttm wants to merge this PR.
+Updated the PR to address packaging and review feedback:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Mistyttm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Mistyttm is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+- Fix duplicate native menu bar on Linux in Electron without interfering with `Alt` shortcuts.
+- Generate `menu-icons.json` using `librsvg` (`rsvg-convert`) instead of writing an empty `{}`.
+- Reuse upstream `build-tools` in `buildPhase` and move the staging/icon-generation script into `stage.mjs`.
+- Link system `lcms2`, add `xdg-utils` to the bundled Node wrapper, and simplify OIDN / Electron 45 wrapper setup.
+- Expand `checkPhase` (full `arachne_paint` lib tests, `arachne-cli` tests, offline JS unit tests) and `installCheckPhase` checks.
+- Document packaging choices, pinned versions, and skipped tests inline per `pkgs/README.md`, and add `meta.sourceProvenance` / `meta.broken`.
+- Verified `aarch64-linux` build in a QEMU VM in addition to `x86_64-linux`.
