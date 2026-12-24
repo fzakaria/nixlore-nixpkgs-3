@@ -1,17 +1,17 @@
 From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssl: add FIPS feature for openssl
-Date: Thu, 24 Dec 2026 19:56:26 +0000
-Message-ID: <571493.rc5049772403@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2026 22:48:27 +0000
+Message-ID: <571493.rc5050761005@nixpkgs.nixlore.dev>
 In-Reply-To: <571493.rc4235300034@nixpkgs.nixlore.dev>
 References: <571493@nixpkgs.nixlore.dev> <571493.rc4235300034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r5049772403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r5050761005
 X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224195626.4osZHE68ygV96aaItteipwsi37RAo2APeFutjzaHj3I@z>
+Message-ID: <20261224224827.VIqfcFui3kYwVU27xw-2tbxsRjkcIwYWToZUW0fmah8@z>
 
 > diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
 > @@ -375,6 +415,11 @@ let
@@ -25,4 +25,4 @@ Message-ID: <20261224195626.4osZHE68ygV96aaItteipwsi37RAo2APeFutjzaHj3I@z>
 >  
 >        passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 
-done, also updated fips to 3.5.9 which is certified in the meantime: https://openssl-corporation.org/blog/fips-provider-3-5-9-validated-post-quantum-included.html
+https://github.com/openssl/openssl/commit/93a175f15adfad7f469f98cd2455cd65551e4eb6 states 4,x compatibility as well, included
