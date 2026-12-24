@@ -1,66 +1,30 @@
-From: "Katja Ramona Sophie Kwast (zaphyra)" <git@zaphyra.eu>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] sneakernet: init
-Date: Thu, 24 Dec 2026 10:37:36 +0000
-Message-ID: <606847.patch.18290aaf47db@nixpkgs.nixlore.dev>
-In-Reply-To: <606847@nixpkgs.nixlore.dev>
-References: <606847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arachne: init at 0.4.0
+Date: Thu, 24 Dec 2026 11:04:05 +0000
+Message-ID: <606404.c8030706887@nixpkgs.nixlore.dev>
+In-Reply-To: <606404@nixpkgs.nixlore.dev>
+References: <606404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606847/commits/18290aaf47dbba32a4eaa3ac5f16c9110882bb82
-X-GitHub-Login: katjakwast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606404#issuecomment-8030706887
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/sneakernet/package.nix | 41 ++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/sn/sneakernet/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sn/sneakernet/package.nix b/pkgs/by-name/sn/sneakernet/package.nix
-new file mode 100644
-index 000000000000..1f97b8cae1ad
---- /dev/null
-+++ b/pkgs/by-name/sn/sneakernet/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  fetchFromSourcehut,
-+  stdenv,
-+  hareHook,
-+  hareThirdParty,
-+  scdoc,
-+  ...
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "sneakernet";
-+  version = "0.0.0";
-+
-+  nativeBuildInputs = [
-+    hareHook
-+    scdoc
-+  ];
-+
-+  buildInputs = with hareThirdParty; [
-+    hare-ev
-+    hare-message
-+  ];
-+
-+  src = fetchFromSourcehut {
-+    owner = "~sircmpwn";
-+    repo = finalAttrs.pname;
-+    hash = "sha256-P6h5V3LCm706je5le9Lz81QAETIm9Fnz2NpixatXoLU=";
-+    rev = finalAttrs.version;
-+  };
-+
-+  installFlags = [ "PREFIX=${placeholder "out"}" ];
-+
-+  meta = {
-+    description = "A decentralized message publication and distribution system that uses your feet";
-+    maintainers = with lib.maintainers; [ zaphyra ];
-+    mainProgram = "sneakerd";
-+    inherit (hareHook.meta) platforms badPlatforms;
-+  };
-+
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 606404`
+Commit: [`4308209b0b9f3dd91ab87109c436d33fb91ac0dc`](https://github.com/NixOS/nixpkgs/commit/4308209b0b9f3dd91ab87109c436d33fb91ac0dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4308209b0b9f3dd91ab87109c436d33fb91ac0dc..pull/606404/head))
+Merge: [`3a25a6448ccf7de0e38bfed0ee0ad4a2ac1795e4`](https://github.com/NixOS/nixpkgs/commit/3a25a6448ccf7de0e38bfed0ee0ad4a2ac1795e4)
+
+Triggered by @yankedi (85004029)
+Logs: https://github.com/yankedi/nixpkgs-review-gha/actions/runs/51569465632/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- arachne
