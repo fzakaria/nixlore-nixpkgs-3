@@ -1,15 +1,24 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/teams: add xr team
-Date: Thu, 24 Dec 2026 16:12:39 +0000
-Message-ID: <602120.merged.1798128759@nixpkgs.nixlore.dev>
-In-Reply-To: <602120@nixpkgs.nixlore.dev>
-References: <602120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] maintainers/teams: add xr team
+Date: Thu, 24 Dec 2026 16:13:08 +0000
+Message-ID: <606966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602120
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606966
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8891a3cefea97bfb226534cdcdefc598a7a0a97.
+Bot-based backport to `release-26.11`, triggered by a label in #602120.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606966
+base-commit: 8e6ef6e08b6606519b7d4f261ec00f0a44ba4cbd
