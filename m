@@ -1,45 +1,20 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/doc: note Xorg 26.1 compatibility changes
-Date: Thu, 24 Dec 2026 18:14:20 +0000
-Message-ID: <606988.patch.fbcc5904ef50@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xorg-server: 21.1.25 -> 26.1.0
+Date: Thu, 24 Dec 2026 18:19:58 +0000
+Message-ID: <606988.r6499753153@nixpkgs.nixlore.dev>
 In-Reply-To: <606988@nixpkgs.nixlore.dev>
 References: <606988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606988/commits/fbcc5904ef50c06acdcc18b35e878ed1d1d8f6cb
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606988#pullrequestreview-6499753153
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224181958.FeqpbFGFWbuZi_kZS7Faybga_fhoGsIa3SSkhZKdVik@z>
 
----
- nixos/doc/manual/release-notes/rl-2705.section.md | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 57183797a509..4fbf038badc9 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -4,7 +4,8 @@
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
--- Create the first release note entry in this section!
-+- Xorg Server has been updated from 21.1 to 26.1, its first major release in five years.
-+  If you use proprietary NVIDIA drivers with Xorg, review the [driver compatibility changes](#sec-release-27.05-incompatibilities) before upgrading.
- 
- ## New Modules {#sec-release-27.05-new-modules}
- 
-@@ -97,6 +98,12 @@
- 
- - `machine.shell_interact()` was removed from the NixOS test-driver. Use the [SSH backdoor instead](#sec-nixos-test-ssh-access).
- 
-+- Xorg Server 26.1 requires video driver ABI 28.
-+  Xorg sessions may fail to start with proprietary NVIDIA drivers that lack ABI 28 support, including the 390, 470 and 535 series and 580 releases through 580.196.11.
-+  If you set [](#opt-hardware.nvidia.branch) or [](#opt-hardware.nvidia.package), check that your driver supports both Xorg 26.1 and your GPU before upgrading.
-+  If no compatible proprietary driver is available, consider switching to Nouveau.
-+  Xorg also dropped support for Secure RPC (`SUN-DES-1`) authentication.
-+
- - `shellhub-agent` was updated to 0.32.0. The agent now refuses a plain `http://` value for [](#opt-services.shellhub-agent.server) on a host that is not loopback. To keep a plain HTTP server, set `systemd.services.shellhub-agent.environment.SHELLHUB_ALLOW_INSECURE_SERVER = "true"`. SFTP for accounts with a restricted shell (for example `nologin` or `git-shell`) now needs `SHELLHUB_SFTP_ALLOW_RESTRICTED_SHELLS = "true"` in the same place.
- 
- - The `services.ocis` module and the `ocis_5-bin` package have been removed because they are outdated and no longer maintained in Nixpkgs.
+The PR's base branch is set to `master`, but this PR causes 20516 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
