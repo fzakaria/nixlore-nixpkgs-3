@@ -1,65 +1,37 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.asyncssh: use finalAttrs
-Date: Thu, 24 Dec 2026 09:41:08 +0000
-Message-ID: <606832.patch.339d750a4613@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] mercurial: 7.2.2 -> 7.2.4
+Date: Thu, 24 Dec 2026 09:41:09 +0000
+Message-ID: <606832.patch.e2d33bacc1d5@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/339d750a4613c058c110e25a4e594c8ce9eb2501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/e2d33bacc1d5ae4bfc7c292fb74926c540c652cf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e282f2f2789b4e371c869def0a6446fbff8ad3f5)
+(cherry picked from commit 1d6d659406482b79b52627c1339c22cae4480210)
 ---
- pkgs/development/python-modules/asyncssh/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/me/mercurial/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asyncssh/default.nix b/pkgs/development/python-modules/asyncssh/default.nix
-index d691bea83589..595ef16723a8 100644
---- a/pkgs/development/python-modules/asyncssh/default.nix
-+++ b/pkgs/development/python-modules/asyncssh/default.nix
-@@ -18,7 +18,7 @@
-   typing-extensions,
- }:
+diff --git a/pkgs/by-name/me/mercurial/package.nix b/pkgs/by-name/me/mercurial/package.nix
+index 9f95b0a2bc52..9b57fc411e86 100644
+--- a/pkgs/by-name/me/mercurial/package.nix
++++ b/pkgs/by-name/me/mercurial/package.nix
+@@ -43,11 +43,11 @@ let
+ in
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "mercurial${lib.optionalString fullBuild "-full"}";
+-  version = "7.2.2";
++  version = "7.2.4";
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "asyncssh";
-   version = "2.24.2";
-   pyproject = true;
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "ronf";
-     repo = "asyncssh";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-wby8Jo9m5YyJIRlu4XJALMT1XlOSeXE6w14PqmQXS9o=";
+   src = fetchurl {
+     url = "https://mercurial-scm.org/release/mercurial-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-8uyOfu7wUAWRcG03RVXwzrEYgiBo51+jsyvgfdIYT2w=";
++    hash = "sha256-hYOeDznmy4k6iJMqo272YXWfPFxd5FUa0mvZ31PLcaI=";
    };
  
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
-     openssl
-     pytestCheckHook
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   patches = [
-     # Reverts https://github.com/ronf/asyncssh/commit/4b3dec994b3aa821dba4db507030b569c3a32730
-@@ -81,7 +81,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Asynchronous SSHv2 Python client and server library";
-     homepage = "https://asyncssh.readthedocs.io/";
--    changelog = "https://github.com/ronf/asyncssh/blob/v${version}/docs/changes.rst";
-+    changelog = "https://github.com/ronf/asyncssh/blob/${finalAttrs.src.tag}/docs/changes.rst";
-     license =
-       with lib.licenses;
-       OR [
-@@ -90,4 +90,4 @@ buildPythonPackage rec {
-       ];
-     maintainers = [ ];
-   };
--}
-+})
+   pyproject = false;
