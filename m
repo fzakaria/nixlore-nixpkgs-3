@@ -9,14 +9,14 @@ X-GitHub-Login: MinzeKoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224050440.vfsBF8XsBJTTRaktawysMrb9TO7I07AW_zKR-9KCRLA@z>
+Message-ID: <20261224050440.KhgY9iUBdSnnKxWrMKon4SjdeI1QXB2E_P1a2S4685k@z>
 
 - Package: `arcmd` (`0.9.5`)
 - Homepage: https://arcmd.wl.do
 - Source: https://github.com/Ciao1019/ArcMD/releases/tag/v0.9.5
 - Commits: `maintainers: add MinzeKoi`, `arcmd: init at 0.9.5`
 - Local checks: `nix-build -A arcmd` (`versionCheckHook`, `--version`, `--help`), `nix fmt -- --ci`, `./ci/nixpkgs-vet.sh master`
-- AI disclosure: `Assisted-by: Antigravity (Gemini)` (draft pending manual review, GUI testing, and exact model version confirmation before marking ready)
+- AI disclosure: `Assisted-by: Gemini Neon + Gemini Helium` 
 
 ## Things done
 
