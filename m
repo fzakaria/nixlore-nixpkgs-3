@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_083/100]_[Backport_staging-26.11]_python3Packages.orjson?= =?utf-8?q?:_turn_into_wrapper_ar=E2=80=A6?=
-Date: Thu, 24 Dec 2026 09:42:16 +0000
-Message-ID: <606832.patch.5ac721e69599@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] [Backport staging-26.11] aws-lc: 5.15.0 -> 5.16.0 (#600213)
+Date: Thu, 24 Dec 2026 09:42:17 +0000
+Message-ID: <606832.patch.8a2e17071f71@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/5ac721e69599234f46dc7a9e89de6c60b1554e3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/8a2e17071f714dfcf12f9d1b9103688437a0aa01
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094216.kpYe6aMsWF--s0Y6PbBRIN6lOqXvc9QD3tJQwtx2xOQ@z>
+Message-ID: <20261224094217.zFPR0572L-gJDTWs4n4og4HzdtJc53feBQxPUAqTiiQ@z>
 
-[nixlore: commit 5ac721e69599234f46dc7a9e89de6c60b1554e3c is a merge and has no patch of its own.]
+[nixlore: commit 8a2e17071f714dfcf12f9d1b9103688437a0aa01 is a merge and has no patch of its own.]
