@@ -1,97 +1,30 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.peewee_3: 3.19.0 -> 4.5.4
-Date: Tue, 20 Oct 2026 01:47:05 +0000
-Message-ID: <575238.c6281405140@nixpkgs.nixlore.dev>
-In-Reply-To: <575238@nixpkgs.nixlore.dev>
-References: <575238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] rush-lyrics: 7.5.5 -> 7.5.6
+Date: Thu, 24 Dec 2026 10:36:29 +0000
+Message-ID: <606843.c8029968848@nixpkgs.nixlore.dev>
+In-Reply-To: <606843@nixpkgs.nixlore.dev>
+References: <606843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575238#issuecomment-6281405140
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606843#issuecomment-8029968848
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261020014705.IYXqm7MYlJrdFg4EDLoFFBAKfA7t44zCO5XBHdm-YTc@z>
 
-## :x: `nixpkgs-review` result
+@Irgendeinwer wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`549b733`](https://github.com/Defelo/nixpkgs-review-gha/commit/549b73320b214df7a1899e17a73e651bd3f003ef))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Irgendeinwer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Irgendeinwer is a maintainer of all touched packages on the release-26.11 branch.
 
-Command: `nixpkgs-review pr 575238`
-Commit: [`a4162282ca27a4d34e69b8d9f737566e5800f9a4`](https://github.com/NixOS/nixpkgs/commit/a4162282ca27a4d34e69b8d9f737566e5800f9a4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a4162282ca27a4d34e69b8d9f737566e5800f9a4..pull/575238/head))
-Merge: [`3bc0d9c951a943001468e16d85e6d08b2c674e52`](https://github.com/NixOS/nixpkgs/commit/3bc0d9c951a943001468e16d85e6d08b2c674e52)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39347606866/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/xznsdl6c0f0vqi7j6ki43nv7q2py02xy-python3.14-peewee-4.5.3-dist \
-  /nix/store/70i8hwmf9lqc54ail512cvayi9ygcm5k-python3.13-peewee-4.5.3-dist \
-  /nix/store/1bgx8551ccabnvjvxlqni59f4sm5awnr-python3.14-peewee-4.5.3 \
-  /nix/store/2l22s3mq6ic6avr93jpxw6blxds0wigq-python3.13-peewee-4.5.3
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/pwqm939rmbz5x7xmh81x72hbiwpiy6vf-python3.13-peewee-4.5.3-dist \
-  /nix/store/7aqlqc6xxbmhhb24k0hl5ajr8zbiwjw4-python3.14-peewee-4.5.3-dist \
-  /nix/store/j5zkv8v0hnmxjr8q2ip5dri4fx1sm082-python3.14-peewee-4.5.3 \
-  /nix/store/lzsilmxbn5jbr403sc3vi8rvib5ksc4c-python3.13-peewee-4.5.3
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/pwdhpmysilisjg2dragx7qa23hr2ww59-python3.14-peewee-4.5.3-dist \
-  /nix/store/4lgjw18ikcvi53pdhbbwb8jixksnnb5r-python3.13-peewee-4.5.3-dist \
-  /nix/store/mqn0gjm279xmmsc1mqahp4ljgpvcmfsg-python3.13-peewee-4.5.3 \
-  /nix/store/vf2wdw15278acnbd49pn6i1nywiihcqn-python3.14-peewee-4.5.3
-```
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- frigate
-
-  :white_check_mark: 2 packages built:
-
-- python314Packages.peewee_3
-- python313Packages.peewee_3
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- frigate
-
-  :white_check_mark: 2 packages built:
-
-- python314Packages.peewee_3
-- python313Packages.peewee_3
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.peewee_3
-- python314Packages.peewee_3
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
