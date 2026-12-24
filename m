@@ -1,49 +1,16 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] nixos/wrappers: adopt
-Date: Thu, 24 Dec 2026 09:07:24 +0000
-Message-ID: <606823.patch.5f1cf7c1bd8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] Merge master into staging-nixos
+Date: Thu, 24 Dec 2026 09:07:25 +0000
+Message-ID: <606823.patch.6a11d0bb46ea@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/5f1cf7c1bd8bd7ca57b5db435caaa59e833fb106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/6a11d0bb46ea07afb6bbf5a9a8897eb00f1645bb
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224090725.YnRqnDWfcyQmfCzS_DsMknPRVHBM4WgrBWWBtErfZE4@z>
 
-Includes a ci/OWNERS entry as module maintainership
-does not create pings on changes to the C sources
-of wrappers. I hate wrappers, they need to be removed,
-but currently they are necessary and I probably
-have the most domain knowledge here.
----
- ci/OWNERS                                   | 1 +
- nixos/modules/security/wrappers/default.nix | 2 ++
- 2 files changed, 3 insertions(+)
-
-diff --git a/ci/OWNERS b/ci/OWNERS
-index b100ba85d843..bcb5dc54a892 100644
---- a/ci/OWNERS
-+++ b/ci/OWNERS
-@@ -119,6 +119,7 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @Artturin @Ericson2314 @lo
- /nixos/modules/misc/ids.nix                           @R-VdP
- /nixos/modules/system/activation/bootspec.nix         @grahamc @cole-h @raitobezarius
- /nixos/modules/system/activation/bootspec.cue         @grahamc @cole-h @raitobezarius
-+/nixos/modules/security/wrappers                      @GrimmTheShrimp
- 
- # NixOS Render Docs
- /pkgs/by-name/ni/nixos-render-docs @GetPsyched @hsjobeki
-diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
-index e5a83dccd2c3..897e70559bc0 100644
---- a/nixos/modules/security/wrappers/default.nix
-+++ b/nixos/modules/security/wrappers/default.nix
-@@ -181,6 +181,8 @@ in
-     (lib.mkRemovedOptionModule [ "security" "setuidPrograms" ] "Use security.wrappers instead")
-   ];
- 
-+  meta.maintainers = with lib.maintainers; [ grimmauld ];
-+
-   ###### interface
- 
-   options = {
+[nixlore: commit 6a11d0bb46ea07afb6bbf5a9a8897eb00f1645bb is a merge and has no patch of its own.]
