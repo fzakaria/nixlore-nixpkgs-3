@@ -1,53 +1,41 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gomuks-{web,desktop}: make reproducible
-Date: Thu, 24 Dec 2026 02:23:37 +0000
-Message-ID: <606749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gomuks-web: make reproducible
+Date: Thu, 24 Dec 2026 02:23:38 +0000
+Message-ID: <606749.patch.ff3b91fe035f@nixpkgs.nixlore.dev>
+In-Reply-To: <606749@nixpkgs.nixlore.dev>
+References: <606749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606749/commits/ff3b91fe035fe1851412c19cfea9b3579f1acde7
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaces timestamps in the built binaries with stdenv's $SOURCE_DATE_EPOCH, fixing reproducibility. Validated by a `--rebuild` of both derivations.
-
-Fixes #605450
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606749
-base-commit: 32d3ff2b806dc1a3badd3e8439171ae51cad5ace
+ pkgs/by-name/go/gomuks-web/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/go/gomuks-web/package.nix b/pkgs/by-name/go/gomuks-web/package.nix
+index b51d703b115c..000908beb8f3 100644
+--- a/pkgs/by-name/go/gomuks-web/package.nix
++++ b/pkgs/by-name/go/gomuks-web/package.nix
+@@ -45,7 +45,8 @@ buildGoModule (finalAttrs: {
+   postPatch = ''
+     substituteInPlace ./web/build-wasm.sh \
+       --replace-fail 'go.mau.fi/gomuks/version.Tag=$(git describe --exact-match --tags 2>/dev/null)' "go.mau.fi/gomuks/version.Tag=${finalAttrs.src.tag}" \
+-      --replace-fail 'go.mau.fi/gomuks/version.Commit=$(git rev-parse HEAD)' "go.mau.fi/gomuks/version.Commit=unknown"
++      --replace-fail 'go.mau.fi/gomuks/version.Commit=$(git rev-parse HEAD)' "go.mau.fi/gomuks/version.Commit=unknown" \
++      --replace-fail 'go.mau.fi/gomuks/version.BuildTime=`date -Iseconds`' 'go.mau.fi/gomuks/version.BuildTime=$(date -u -d @$SOURCE_DATE_EPOCH -Iseconds)'
+   '';
+ 
+   doCheck = false;
+@@ -58,7 +59,7 @@ buildGoModule (finalAttrs: {
+   ldflags = [
+     "-X 'go.mau.fi/gomuks/version.Tag=${finalAttrs.src.tag}'"
+     "-X 'go.mau.fi/gomuks/version.Commit=unknown'"
+-    "-X \"go.mau.fi/gomuks/version.BuildTime=$(date -Iseconds)\""
++    "-X 'go.mau.fi/gomuks/version.BuildTime=$(date -u -d @$SOURCE_DATE_EPOCH -Iseconds)'"
+     "-X \"maunium.net/go/mautrix.GoModVersion=$(cat go.mod | grep 'maunium.net/go/mautrix ' | head -n1 | awk '{ print $2 })\""
+   ];
+ 
