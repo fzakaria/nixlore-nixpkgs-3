@@ -1,16 +1,16 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/33] fix broken links in comments (#607745)
-Date: Thu, 24 Dec 2026 09:06:30 +0000
-Message-ID: <606823.patch.a05272cd8455@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/33] nixos/dbus: add check for invalid configuration (#546421)
+Date: Thu, 24 Dec 2026 09:06:31 +0000
+Message-ID: <606823.patch.925ad3e059ab@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/a05272cd8455610759bca6b58dd27c8f1e211b45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/925ad3e059abe828174f0bd12c0c90580dc18904
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090630.8tllGQMaaaY2rhNI8nKf_4pVesWC0RKUl_RGFBDczQw@z>
+Message-ID: <20261224090631.3KOUsZt6la-S20vGP_7Xt8r1-FwBosIyM894WlubzaM@z>
 
-[nixlore: commit a05272cd8455610759bca6b58dd27c8f1e211b45 is a merge and has no patch of its own.]
+[nixlore: commit 925ad3e059abe828174f0bd12c0c90580dc18904 is a merge and has no patch of its own.]
