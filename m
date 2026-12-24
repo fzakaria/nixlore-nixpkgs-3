@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qertain: init at 0.2.0
-Date: Thu, 24 Dec 2026 22:04:22 +0000
-Message-ID: <607063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qertain: init at 0.2.0
+Date: Thu, 24 Dec 2026 22:04:23 +0000
+Message-ID: <607063.patch.456659530a4a@nixpkgs.nixlore.dev>
+In-Reply-To: <607063@nixpkgs.nixlore.dev>
+References: <607063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607063/commits/456659530a4ad6f2114c3d7133e3fa3c71a97616
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,43 +15,69 @@ Content-Transfer-Encoding: 8bit
 Tool to check whether a TLS endpoint uses post-quantum key exchange
 
 https://github.com/kbpranay/qertain
-
-Related https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607063
-base-commit: 4c3324b2a6328fdfaad0f0ddf3d01ede00e7041d
+ pkgs/by-name/qe/qertain/package.nix | 55 +++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/qe/qertain/package.nix
+
+diff --git a/pkgs/by-name/qe/qertain/package.nix b/pkgs/by-name/qe/qertain/package.nix
+new file mode 100644
+index 000000000000..ed53c52d1edd
+--- /dev/null
++++ b/pkgs/by-name/qe/qertain/package.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  fetchFromGitHub,
++  nix-update-script,
++  python3Packages,
++  versionCheckHook,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "qertain";
++  version = "0.2.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "kbpranay";
++    repo = "qertain";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-omBwwxaasAZt9hv/h9e3asYMoKq8e5E+F6sFcgXM+2I=";
++  };
++
++  build-system = with python3Packages; [ setuptools ];
++
++  optional-dependencies = with python3Packages; {
++    mcp = [ mcp ];
++  };
++
++  nativeCheckInputs =
++    with python3Packages;
++    [
++      pytestCheckHook
++    ]
++    ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  pythonImportsCheck = [ "qertain" ];
++
++  doInstallCheck = true;
++
++  disabledTests = [
++    # Test requires network access
++    "test_mcp_tools_are_registered"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Tool to check whether a TLS endpoint uses post-quantum key exchange";
++    homepage = "https://github.com/kbpranay/qertain";
++    changelog = "https://github.com/kbpranay/qertain/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "qertain";
++  };
++})
