@@ -1,51 +1,31 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.odhcpd: pin br0's MAC address
-Date: Thu, 24 Dec 2026 04:01:46 +0000
-Message-ID: <606771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.odhcpd: pin br0's MAC address
+Date: Thu, 24 Dec 2026 04:01:47 +0000
+Message-ID: <606771.patch.a1a630b3d48e@nixpkgs.nixlore.dev>
+In-Reply-To: <606771@nixpkgs.nixlore.dev>
+References: <606771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606771/commits/a1a630b3d48e721b14e9b2c58e161cf3758bcf1f
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The interfaces test recreates br0 and expects lanclient to keep the old prefix as deprecated. Unfortunately, udev sometimes assigns its persistent MAC to only one of the two bridges causing br0's link local adddress to change. This PR fixes that.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606771
-base-commit: 807d633e18a5d09e6334b672ea944f79c53b8e01
+ nixos/tests/odhcpd/interfaces.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/odhcpd/interfaces.nix b/nixos/tests/odhcpd/interfaces.nix
+index a66b540e2e00..ebde3ee3d7af 100644
+--- a/nixos/tests/odhcpd/interfaces.nix
++++ b/nixos/tests/odhcpd/interfaces.nix
+@@ -133,7 +133,7 @@ in
+ 
+     def make_br0(prefix):
+         router.succeed(
+-            "ip link add br0 type bridge",
++            "ip link add br0 address 02:00:00:00:00:01 type bridge",
+             "ip link set eth1 master br0",
+             "ip link set br0 up",
+             f"ip -6 addr add {prefix}1/64 dev br0 valid_lft 86400 preferred_lft 86400",
