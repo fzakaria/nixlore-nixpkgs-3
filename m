@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quantlib: 1.44 -> 1.44.1
-Date: Thu, 24 Dec 2026 22:21:59 +0000
-Message-ID: <605840.merged.1798150919@nixpkgs.nixlore.dev>
-In-Reply-To: <605840@nixpkgs.nixlore.dev>
-References: <605840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame: 0-unstable-2026-12-11 -> 0-unstable-2026-12-18
+Date: Thu, 24 Dec 2026 22:22:22 +0000
+Message-ID: <606269.r6501605144@nixpkgs.nixlore.dev>
+In-Reply-To: <606269@nixpkgs.nixlore.dev>
+References: <606269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605840
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606269#pullrequestreview-6501605144
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6de0e29ccafc5dd21378e211778c9c974a067057.
+Approved.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
