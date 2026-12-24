@@ -1,46 +1,32 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "kafu-densha" <git@kafu.observer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] dbus: 1.16.4 -> 1.16.6
-Date: Thu, 24 Dec 2026 09:41:59 +0000
-Message-ID: <606832.patch.1ae67f3ab26a@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] cups: add meta.changelog
+Date: Thu, 24 Dec 2026 09:42:00 +0000
+Message-ID: <606832.patch.6c664be99eef@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/1ae67f3ab26adfa7ff65173a3d2d9cfa804332f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/6c664be99eef9d031326690002be58003532f3e8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094159.g4YJzBs22e9UI43gCQX9dApZ8e-IPb-nDLIeOAXQAag@z>
+Message-ID: <20261224094200.26AWpA9QLX9e877VLayX-KK04IzCB5K_ke9PtyE4qTs@z>
 
-changelog: https://gitlab.freedesktop.org/dbus/dbus/-/blob/dbus-1.16.6/NEWS
-diff: https://gitlab.freedesktop.org/dbus/dbus/-/compare/dbus-1.16.4...dbus-1.16.6
-
-Fixes: CVE-2026-143951, CVE-2026-143952
-(cherry picked from commit 5d7958becbe4a76b442709146576f8284fee72bb)
+(cherry picked from commit 65ec1abce5c2d14db8e011200b5f5f27417299c2)
 ---
- pkgs/by-name/db/dbus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/cu/cups/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/db/dbus/package.nix b/pkgs/by-name/db/dbus/package.nix
-index 3365f016ed9e..e9dc8a852b2a 100644
---- a/pkgs/by-name/db/dbus/package.nix
-+++ b/pkgs/by-name/db/dbus/package.nix
-@@ -25,7 +25,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dbus";
--  version = "1.16.4";
-+  version = "1.16.6";
- 
-   outputs = [
-     "out"
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://dbus.freedesktop.org/releases/dbus/dbus-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-0IsFUmwst5ZqX7eSENYRKxrKPRNfMVwbMC4UtLApfaw=";
-+    sha256 = "sha256-siiGVI7CGiqDR7R/MvC5fskRxMrIbEIdwemsUu1NNUo=";
-   };
- 
-   patches = [
+diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
+index 2a39faf06a7e..d74ce4d0eeb7 100644
+--- a/pkgs/by-name/cu/cups/package.nix
++++ b/pkgs/by-name/cu/cups/package.nix
+@@ -188,6 +188,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     homepage = "https://openprinting.github.io/cups/";
+     description = "Standards-based printing system for UNIX";
++    changelog = "https://github.com/OpenPrinting/cups/blob/v${finalAttrs.version}/CHANGES.md";
+     license = lib.licenses.asl20;
+     maintainers = [ ];
+     platforms = lib.platforms.unix;
