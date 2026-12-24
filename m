@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] mango: 0.19.4 -> 0.19.18
-Date: Thu, 24 Dec 2026 10:46:51 +0000
-Message-ID: <606851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mango: 0.19.4 -> 0.19.18
+Date: Thu, 24 Dec 2026 10:46:52 +0000
+Message-ID: <606851.patch.b110004a5de3@nixpkgs.nixlore.dev>
+In-Reply-To: <606851@nixpkgs.nixlore.dev>
+References: <606851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606851/commits/b110004a5de30c3a087a0cd9b83684d15f7de033
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #605043.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 21a51793caf073036b097100811be4e7d71d4664)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606851
-base-commit: 4ec6dfbe14ff9ac37729a2306fcf32e880f1a6cb
+ pkgs/by-name/ma/mango/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mango/package.nix b/pkgs/by-name/ma/mango/package.nix
+index d1f94cdff45f..5e98dd96ce4b 100644
+--- a/pkgs/by-name/ma/mango/package.nix
++++ b/pkgs/by-name/ma/mango/package.nix
+@@ -27,13 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
+   strictDeps = true;
+   pname = "mango";
+-  version = "0.19.4";
++  version = "0.19.18";
+ 
+   src = fetchFromGitHub {
+     owner = "mangowm";
+     repo = "mango";
+     tag = finalAttrs.version;
+-    hash = "sha256-+5rVqbpXDXBmw7pcgm1+VW01U2RgDcEeewjHPBoO0qQ=";
++    hash = "sha256-BqTdhyN9axwqMTAuNz+Ko+9FgAqmgYsz3LVyeq9rMwE=";
+   };
+ 
+   nativeBuildInputs = [
