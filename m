@@ -1,36 +1,51 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] heaptrack: 1.5.0-unstable-2025-07-21 -> 1.5.0-unstable-2026-12-19
-Date: Thu, 24 Dec 2026 03:56:42 +0000
-Message-ID: <606759.c8019752595@nixpkgs.nixlore.dev>
-In-Reply-To: <606759@nixpkgs.nixlore.dev>
-References: <606759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] soundfont-fluid: change source; soundfont-fluid-musescore: init at 2.2
+Date: Thu, 24 Dec 2026 03:58:39 +0000
+Message-ID: <606757.c8019796232@nixpkgs.nixlore.dev>
+In-Reply-To: <606757@nixpkgs.nixlore.dev>
+References: <606757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606759#issuecomment-8019752595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606757#issuecomment-8019796232
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-Command: `nixpkgs-review pr 606759`
-Commit: [`f36871a635527ca7fd1f396c6cf29edbad277e60`](https://github.com/NixOS/nixpkgs/commit/f36871a635527ca7fd1f396c6cf29edbad277e60) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f36871a635527ca7fd1f396c6cf29edbad277e60..pull/606759/head))
-Merge: [`7fe1adec65dbd055da48a4008269e094a39d94a6`](https://github.com/NixOS/nixpkgs/commit/7fe1adec65dbd055da48a4008269e094a39d94a6)
+Command: `nixpkgs-review pr 606757`
+Commit: [`eea82421e6cf25f209bb4c9da29fc3018230a662`](https://github.com/NixOS/nixpkgs/commit/eea82421e6cf25f209bb4c9da29fc3018230a662) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eea82421e6cf25f209bb4c9da29fc3018230a662..pull/606757/head))
+Merge: [`c7281d89d72477ff6cf2870eef7bc8b340825814`](https://github.com/NixOS/nixpkgs/commit/c7281d89d72477ff6cf2870eef7bc8b340825814)
 
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/51503825971/attempts/1
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/51498522757/attempts/1
 
 ---
 ### `x86_64-linux`
-:x: 1 package failed to build:
+:fast_forward: 2 packages blacklisted:
 
-- heaptrack
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 18 packages built:
 
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- heaptrack
+- exult
+- gzdoom
+- easyabc
+- ecwolf
+- lenmus
+- nixpkgs-manual
+- openttd
+- openttd-jgrpp
+- pianobooster
+- raze
+- soundfont-fluid
+- soundfont-fluid-musescore
+- ss14-launcher
+- taradino
+- lutris
+- lutris-free
+- zmusic
+- zandronum
