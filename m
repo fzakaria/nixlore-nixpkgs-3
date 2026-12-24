@@ -1,36 +1,16 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] libgit2: disable failing Darwin test
-Date: Thu, 24 Dec 2026 09:40:55 +0000
-Message-ID: <606832.patch.205116d8db31@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] Merge staging-next-26.11 into staging-26.11
+Date: Thu, 24 Dec 2026 09:40:56 +0000
+Message-ID: <606832.patch.7603523b058d@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/205116d8db31cb127b82d8fba4c70f69d622d8c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/7603523b058d5845f2feae8e3edaa58b64a765c8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094055.5z4lG-ScTzJ4-OuUuYZojxMg722k4kgHidzFdtVJHBQ@z>
+Message-ID: <20261224094056.B4dL-iAFQBdWBiDthSK7TejyZqJ9SMzSEARG46vp9vU@z>
 
-(cherry picked from commit 951d897e47460789b629053b88b2aa5e5c427c0b)
----
- pkgs/by-name/li/libgit2/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/li/libgit2/package.nix b/pkgs/by-name/li/libgit2/package.nix
-index 45f9c529e4bf..f05e36ed3068 100644
---- a/pkgs/by-name/li/libgit2/package.nix
-+++ b/pkgs/by-name/li/libgit2/package.nix
-@@ -88,6 +88,11 @@ stdenv.mkDerivation (finalAttrs: {
-     testArgs+=(-xrepo::init::extended_1)
-     testArgs+=(-xrepo::template::extended_with_template_and_shared_mode)
- 
-+    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      # macOS 27 returns EINVAL where earlier versions returned ENOTEMPTY.
-+      testArgs+=(-xcheckout::icase::overwrites_links_for_folders_when_forced)
-+    ''}
-+
-     (
-       set -x
-       ./libgit2_tests ''${testArgs[@]}
+[nixlore: commit 7603523b058d5845f2feae8e3edaa58b64a765c8 is a merge and has no patch of its own.]
