@@ -1,40 +1,32 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] liquidprompt: 2.2.1 -> 2.3.0
-Date: Thu, 24 Dec 2026 16:06:22 +0000
-Message-ID: <606964.patch.31c62254f8dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] liquidprompt: install prompt templates
+Date: Thu, 24 Dec 2026 16:06:23 +0000
+Message-ID: <606964.patch.a49ce8b116c7@nixpkgs.nixlore.dev>
 In-Reply-To: <606964@nixpkgs.nixlore.dev>
 References: <606964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606964/commits/31c62254f8dc36cd872887b500b86ecf1bf4049f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606964/commits/a49ce8b116c7ccabf68c8dfc9ee3d0d28bb5c682
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224160622.XAYIwoEIVU_0vgAtuut7sl4gFk1QZDzvbUHxgVHCYIM@z>
+Message-ID: <20261224160623.CCdazrJav_Vtui-eXdykp6ETQxP3oly5sHR0FbDAog8@z>
 
-Diff: https://github.com/liquidprompt/liquidprompt/compare/v2.2.1...v2.3.0
 ---
- pkgs/by-name/li/liquidprompt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/liquidprompt/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/li/liquidprompt/package.nix b/pkgs/by-name/li/liquidprompt/package.nix
-index 7137d3fa7faa..de0bc15e478c 100644
+index de0bc15e478c..9c09bd104d3a 100644
 --- a/pkgs/by-name/li/liquidprompt/package.nix
 +++ b/pkgs/by-name/li/liquidprompt/package.nix
-@@ -7,13 +7,13 @@
+@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+     tools/config-from-doc.sh --verbose > $out/share/doc/liquidprompt/liquidpromptrc-dist
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "liquidprompt";
--  version = "2.2.1";
-+  version = "2.3.0";
+     mkdir -p $out/share/liquidprompt
+-    cp -a themes $out/share/liquidprompt/
++    cp -a themes templates $out/share/liquidprompt/
  
-   src = fetchFromGitHub {
-     owner = "liquidprompt";
-     repo = "liquidprompt";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ZVzFGe3ItWsN23iyGpxZEN2KtviYKI8x/sDa2MRio/Y=";
-+    hash = "sha256-vLGbaYp1AFmM2wlVfeYDzZ4DU37ejNroJkam4mzULpU=";
-   };
- 
-   strictDeps = true;
+     mkdir -p $out/share/liquidprompt/contrib
+     cp -a contrib/presets $out/share/liquidprompt/contrib/
