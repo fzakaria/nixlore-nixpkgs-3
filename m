@@ -1,18 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] candle: 1.1.8 -> 11.11
-Date: Tue, 22 Dec 2026 14:39:22 +0000
-Message-ID: <474093.c7955067408@nixpkgs.nixlore.dev>
-In-Reply-To: <474093@nixpkgs.nixlore.dev>
-References: <474093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/home-assistant: allow specifying multiple entrypoints in custom-lovelace-modules; home-assistant-custom-lovelace-modules.flightradar24: set all 3 entrypoints
+Date: Thu, 24 Dec 2026 10:07:21 +0000
+Message-ID: <604952.rc5044905809@nixpkgs.nixlore.dev>
+In-Reply-To: <604952.rc4995369310@nixpkgs.nixlore.dev>
+References: <604952@nixpkgs.nixlore.dev> <604952.rc4995369310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474093#issuecomment-7955067408
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604952#discussion_r5044905809
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222143922.yVzVAIi3PlYw6HUJdWnx0JPFTOl3-sC0nH3aPy15bHs@z>
 
-Thanks for the ping, I will do some testing on darwin.
+> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/README.md b/pkgs/servers/home-assistant/custom-lovelace-modules/README.md
+> @@ -2,12 +2,23 @@
+> [...]
+> +```nix
+> +{
+> +  passthru.entrypoints = [
+> +    "demo-card.js"
+> +    "demo-editor-card.js"
+> +  ];
+> +}
+> +```
 
-Edit: on darwin it fails to launch with any plugins, but it seems to be upstream or our tooling issue. Disabling plugins works.
+That's why I proposed `lib.toList`.
