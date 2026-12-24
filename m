@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opa-envoy-plugin: 1.23.0-envoy-1 -> 1.23.3-envoy
-Date: Thu, 24 Dec 2026 10:41:03 +0000
-Message-ID: <606848.patch.0d8d1b6b30c9@nixpkgs.nixlore.dev>
-In-Reply-To: <606848@nixpkgs.nixlore.dev>
-References: <606848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ps3dec: init at 3.0.0
+Date: Thu, 24 Dec 2026 10:41:24 +0000
+Message-ID: <606849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606848/commits/0d8d1b6b30c9582b98275a44d11cc08b6d6e9204
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606849
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opa-envoy-plugin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+init [ps3dec](https://github.com/Redrrx/ps3dec), Decrypter for PlayStation 3 disc images
 
-diff --git a/pkgs/by-name/op/opa-envoy-plugin/package.nix b/pkgs/by-name/op/opa-envoy-plugin/package.nix
-index a4479ef76615..bff928385a68 100644
---- a/pkgs/by-name/op/opa-envoy-plugin/package.nix
-+++ b/pkgs/by-name/op/opa-envoy-plugin/package.nix
-@@ -14,16 +14,16 @@ assert
- 
- buildGoModule (finalAttrs: {
-   pname = "opa-envoy-plugin";
--  version = "1.23.0-envoy-1";
-+  version = "1.23.3-envoy";
- 
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "opa-envoy-plugin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UYMCt94cmLjIbElzUdh8jz0Ule29cv3D8CVmyCxfdak=";
-+    hash = "sha256-Xi4n1qdQ1HcmA9TODjyLbXF8Nm5S7pGTu0pqvRUpSEU=";
-   };
- 
--  vendorHash = "sha256-ZX5Ur7af7jTU1X3KzDqt4JlpPesF6eF/XsPOzcLRIYM=";
-+  vendorHash = "sha256-QKWMWgZWdIoqLDigBtznWoJ7BZ9R6MUquN0bM2fLDWA=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606849
+base-commit: 63eac685f2beb6e28e96bc91d3ae71005c374ffb
