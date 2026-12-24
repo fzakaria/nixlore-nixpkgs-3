@@ -1,17 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.trimesh: 5.2.2 -> 5.2.6
-Date: Thu, 24 Dec 2026 16:05:52 +0000
-Message-ID: <606963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liquidprompt: 2.2.1 -> 2.3.0
+Date: Thu, 24 Dec 2026 16:06:21 +0000
+Message-ID: <606964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606963
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606964
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224160552.yeExHDfKA1b9prLvP3cvpnB3AkJNuLj8nD_LIqKZpsg@z>
+Message-ID: <20261224160621.SSnbuQp1yfoUpFS9_14INSDEpqYhrrGL41JRW9Ezey0@z>
 
-Changelog: https://github.com/mikedh/trimesh/releases/tag/5.2.6
+Diff: https://github.com/liquidprompt/liquidprompt/compare/v2.2.1...v2.3.0
 
 ## Things done
 
@@ -48,5 +48,5 @@ Changelog: https://github.com/mikedh/trimesh/releases/tag/5.2.6
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606963
+GitHub: https://github.com/NixOS/nixpkgs/pull/606964
 base-commit: f01bbf08959285e6fa0205e81292089af3cf9987
