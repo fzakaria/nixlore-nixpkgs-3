@@ -1,36 +1,36 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] mbedtls: 3.6.7 -> 3.6.8
-Date: Thu, 24 Dec 2026 09:42:17 +0000
-Message-ID: <606832.patch.7aa0b56bfa7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] mbedtls_4: 4.2.0 -> 4.3.0
+Date: Thu, 24 Dec 2026 09:42:18 +0000
+Message-ID: <606832.patch.e8d4354b514c@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/7aa0b56bfa7db8c80f45a65e9a634873c6f320b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/e8d4354b514c12e54b888ee4e522dad57b039b67
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094217.5DcPCTAvgYIz8vyTZB9SBU9oXmDaN-opUkqYRIj5w2k@z>
+Message-ID: <20261224094218.nXTOS6q0z-2Lvn68Js1C71Yod3RSuyHU3ztjV4EStcM@z>
 
 Assisted-by: Claude Code (claude-opus-5-5)
-(cherry picked from commit 1a8daebc03d559e22ca03f114015e2038dc8ea19)
+(cherry picked from commit 23807e2c4b7d77c40b3889bf4d11fd1bfc36f3a3)
 ---
- pkgs/by-name/mb/mbedtls/package.nix | 4 ++--
+ pkgs/by-name/mb/mbedtls/4.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mb/mbedtls/package.nix b/pkgs/by-name/mb/mbedtls/package.nix
-index bbf792d60a32..c32717a71cea 100644
---- a/pkgs/by-name/mb/mbedtls/package.nix
-+++ b/pkgs/by-name/mb/mbedtls/package.nix
-@@ -6,8 +6,8 @@
+diff --git a/pkgs/by-name/mb/mbedtls/4.nix b/pkgs/by-name/mb/mbedtls/4.nix
+index 82e5db2fd732..1b335c0cda36 100644
+--- a/pkgs/by-name/mb/mbedtls/4.nix
++++ b/pkgs/by-name/mb/mbedtls/4.nix
+@@ -5,8 +5,8 @@
  }:
  
  callPackage ./generic.nix {
--  version = "3.6.7";
--  hash = "sha256-t1ZPeFA3ftKaEIaXQ7RXZEsiOAYK4KSSm55SFr9g17A=";
-+  version = "3.6.8";
-+  hash = "sha256-hbwD8EaAwsV8AyhmCKqR5IyPNt9daqAl+f0thD+63nY=";
+-  version = "4.2.0";
+-  hash = "sha256-Xz5W5zYPNlASPyc1/Sz2O1LONdxpUkg1hgzKdax/3ag=";
++  version = "4.3.0";
++  hash = "sha256-RcBjRPtRdEXh4kBzA5NMqyZ/tepvTVs2ODK85PRxSMA=";
  
    patches = [
      # Fixes the build with GCC 14 on aarch64.
