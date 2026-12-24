@@ -1,17 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg_25_experimental: 2.5.24 -> 2.5.25
-Date: Thu, 24 Dec 2026 16:42:03 +0000
-Message-ID: <605952.r6498852237@nixpkgs.nixlore.dev>
-In-Reply-To: <605952@nixpkgs.nixlore.dev>
-References: <605952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresql.withPackages: Fix meta
+Date: Thu, 24 Dec 2026 16:42:08 +0000
+Message-ID: <606511.rc5048357337@nixpkgs.nixlore.dev>
+In-Reply-To: <606511.rc5048321520@nixpkgs.nixlore.dev>
+References: <606511@nixpkgs.nixlore.dev> <606511.rc5048321520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605952#pullrequestreview-6498852237
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511#discussion_r5048357337
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/sql/postgresql/wrapper.nix b/pkgs/servers/sql/postgresql/wrapper.nix
+> @@ -74,4 +74,19 @@ buildEnv (finalAttrs: {
+>  
+>      withPackages = f': recurse (ps: installedExtensions ++ f' ps);
+>    };
+> +
+> +  meta = postgresql.meta // {
+> +    name = "${finalAttrs.pname}-${finalAttrs.version}";
+> +    description = "${postgresql.meta.description} (with the following external extensions: ${lib.join ", " (map (p: p.meta.name) installedExtensions)})";
+> +    outputsToInstall = [ "out" ];
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+```suggestion
+```
