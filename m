@@ -1,48 +1,84 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] bustle: 0.13.0 -> 0.14.0
-Date: Thu, 24 Dec 2026 09:41:04 +0000
-Message-ID: <606832.patch.e4c881ca8edd@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] citations: 0.10.0 -> 0.11.0
+Date: Thu, 24 Dec 2026 09:41:05 +0000
+Message-ID: <606832.patch.6fbb36c43a71@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/e4c881ca8eddbb959b1dbad4420cef26f536a27c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/6fbb36c43a711be6c4ed18f3ebcad356037b54b5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094104.FjfM7DkgONLIZ37UX3Ojl51mS-cNAr1T_jtWKsKN7vs@z>
+Message-ID: <20261224094105.LNr7GWTXYEsZBaoHr37eNKdJvI85dq9Oqqiq_KFLjZw@z>
 
-diff: https://gitlab.gnome.org/World/bustle/-/compare/0.13.0...0.14.0
-(cherry picked from commit 0af56a67d2ccd335868d4ac003a6450311ec9869)
+changelog: https://gitlab.gnome.org/World/citations/-/releases/0.11.0
+
+diff: https://gitlab.gnome.org/World/citations/-/compare/0.10.0...0.11.0
+(cherry picked from commit 2a74ee71773146dd6529c599816d09f9053a1eee)
 ---
- pkgs/by-name/bu/bustle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ci/citations/package.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/bu/bustle/package.nix b/pkgs/by-name/bu/bustle/package.nix
-index ebdf1210d462..6d76109e2a92 100644
---- a/pkgs/by-name/bu/bustle/package.nix
-+++ b/pkgs/by-name/bu/bustle/package.nix
-@@ -19,19 +19,19 @@
+diff --git a/pkgs/by-name/ci/citations/package.nix b/pkgs/by-name/ci/citations/package.nix
+index 3605020c82de..2d6f7d9ebbe2 100644
+--- a/pkgs/by-name/ci/citations/package.nix
++++ b/pkgs/by-name/ci/citations/package.nix
+@@ -1,4 +1,5 @@
+ {
++  aws-lc,
+   cargo,
+   desktop-file-utils,
+   fetchFromGitLab,
+@@ -15,7 +16,6 @@
+   rustPlatform,
+   rustc,
+   stdenv,
+-  testers,
+   wrapGAppsHook4,
+   clippy,
+   nix-update-script,
+@@ -23,19 +23,19 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "bustle";
--  version = "0.13.0";
-+  version = "0.14.0";
+   pname = "citations";
+-  version = "0.10.0";
++  version = "0.11.0";
  
    src = fetchFromGitLab {
      domain = "gitlab.gnome.org";
      owner = "World";
-     repo = "bustle";
-     tag = finalAttrs.version;
--    hash = "sha256-+Pl4ze1nrC27NIfJ4FNc3iqYWBtCBpHp2zZNAxAPbJk=";
-+    hash = "sha256-wpJGmHIpu1hlUmyxHQEiIrsMvW6hs8ElgZXCu37INSs=";
+     repo = "citations";
+     rev = finalAttrs.version;
+-    hash = "sha256-CnCXyKXB/wH6lt35370dh+lFhqdJLCJRGBs2WH+FCP0=";
++    hash = "sha256-euPwI7r2R+EeoVRHk7B29zJNAzcYUWHocQhzJHpVboI=";
    };
  
    cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-el1zVFE8hsmIisHO+btvnA0WVN9bN8iuVPaSF02ovCI=";
-+    hash = "sha256-YtyvAFnJOYaIaWDiPdSXQzh0UQADSiq/8BlgfR51xD8=";
+     src = finalAttrs.src;
+-    hash = "sha256-xEJe752Qr1s2d/9nfTpwDP+zxZKwx0UuEUwIf4wzJW4=";
++    hash = "sha256-0C/SzDyUBsh4zzO/IlTJ1TfRWAcV8/8R09jKm4/3+wI=";
    };
  
-   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+   nativeBuildInputs = [
+@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    aws-lc
+     glib
+     gtk4
+     gtksourceview5
+@@ -77,11 +78,6 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   passthru = {
+-    tests.version = testers.testVersion {
+-      package = finalAttrs.finalPackage;
+-      command = "citations --help";
+-    };
+-
+     updateScript = nix-update-script { };
+   };
+ 
