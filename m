@@ -1,27 +1,22 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stardust-xr-server: remove upstreamed patch fix-seat-unwrap-panic.patch
-Date: Thu, 24 Dec 2026 03:20:30 +0000
-Message-ID: <606761.c8018894866@nixpkgs.nixlore.dev>
-In-Reply-To: <606761@nixpkgs.nixlore.dev>
-References: <606761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh: ensure sshd works with alternative allocators
+Date: Thu, 24 Dec 2026 03:21:27 +0000
+Message-ID: <590565.c8018918647@nixpkgs.nixlore.dev>
+In-Reply-To: <590565@nixpkgs.nixlore.dev>
+References: <590565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606761#issuecomment-8018894866
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590565#issuecomment-8018918647
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Cherry-picked this and #598073 on top of each other, LGTM.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 606761`
-Commit: `a6d8a3310c2c0f4c78cc11f36278b76b1ce8ebc5`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- stardust-xr-server
+/nix/store/q69dfvr7fkk6c87hf4bwmy1y1c09d1im-vm-test-run-borgbackup
+/nix/store/0dxwjsczrhdxb25k4bmx3lpa75wp2w60-vm-test-run-systemd-initrd-network-ssh
+/nix/store/il493km10qgn896y04kx58idshhywm3n-vm-test-run-openssh
+/nix/store/xl3xfhz9x36n7j5jmnb62rg8dmwpdmd3-vm-test-run-openssh-jemalloc
+/nix/store/vcgl8hkwvp6q528xwz08djkms15vxndh-vm-test-run-openssh-mimalloc
+/nix/store/yaf1rs88xvb80ikqbkcrx2aiqglqjr7y-openssh-test-10.6p2
