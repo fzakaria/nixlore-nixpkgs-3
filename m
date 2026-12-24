@@ -1,39 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.clevercloud_clevercloud: 3.1.0 -> 3.2.0
-Date: Thu, 24 Dec 2026 13:19:06 +0000
-Message-ID: <606913.patch.501a541fc4b8@nixpkgs.nixlore.dev>
-In-Reply-To: <606913@nixpkgs.nixlore.dev>
-References: <606913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hdf5: 2.3.0 -> 2.3.1
+Date: Thu, 24 Dec 2026 12:52:44 +0000
+Message-ID: <606899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606913/commits/501a541fc4b8f35e781f13ae182f2d5a389c30b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606899
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224125244.5hGUifgxGMXD04Pe7gTnlBRiKd55zQAo89idjmhpYdQ@z>
+
+Bugfix and security update. Fixes several CVEs.
+Changelog: https://github.com/HDFGroup/hdf5/blob/2.3.1/release_docs/CHANGELOG.md
+
+## Things done
+Tested building major consumers such as, `python3Packages.xarray`, `python3Packages.h5py`, `cp2k`, `openmolcas`, `gdal`, `netcdf`, `qgis`
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index ca341c3951ba..fbb27cbc74f6 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -218,13 +218,13 @@
-     "vendorHash": "sha256-jK7JuARpoxq7hvq5+vTtUwcYot0YqlOZdtDwq4IqKvk="
-   },
-   "clevercloud_clevercloud": {
--    "hash": "sha256-UJtYSZ0WH0J4e0K0KBawaiMlaFSJrIhRh9OmPlYF0fE=",
-+    "hash": "sha256-Orv9qBNFnb6cP4KnibjL++p9+9EN3YT2XSs8D/+6xbA=",
-     "homepage": "https://registry.terraform.io/providers/clevercloud/clevercloud",
-     "owner": "CleverCloud",
-     "repo": "terraform-provider-clevercloud",
--    "rev": "v3.1.0",
-+    "rev": "v3.2.0",
-     "spdx": "Apache-2.0",
--    "vendorHash": "sha256-SoJxFqkj+Uf/XXXOVul7yi9/BEaUqppHU9+yt123RxU="
-+    "vendorHash": "sha256-5yuYDSWNmdXr2cSPEQXEUdGJcqqdUOubN9y9eS77m2g="
-   },
-   "cloudamqp_cloudamqp": {
-     "hash": "sha256-OpOaF1pKzEgHdPrVBeTBpPB93rdJBChwNMi94BckZ+A=",
+GitHub: https://github.com/NixOS/nixpkgs/pull/606899
+base-commit: ce898b8d1fc2e880debd47c994450dae34a26230
