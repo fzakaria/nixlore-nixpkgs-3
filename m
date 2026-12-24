@@ -1,15 +1,15 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xivlauncher: dotnet 9 -> 10
-Date: Thu, 24 Dec 2026 22:04:08 +0000
-Message-ID: <607027.c8047657607@nixpkgs.nixlore.dev>
-In-Reply-To: <607027@nixpkgs.nixlore.dev>
-References: <607027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.simp-sexp: 0.3.2 -> 0.3.3
+Date: Thu, 24 Dec 2026 22:04:13 +0000
+Message-ID: <606355.merged.1798149853@nixpkgs.nixlore.dev>
+In-Reply-To: <606355@nixpkgs.nixlore.dev>
+References: <606355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607027#issuecomment-8047657607
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606355
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this looks approximately plausible to me, though I will not be able to test it until at least next week
+Merged into master as 4c3324b2a6328fdfaad0f0ddf3d01ede00e7041d.
