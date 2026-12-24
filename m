@@ -1,15 +1,31 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wkg: enable structuredAttrs
-Date: Mon, 28 Dec 2026 23:03:45 +0000
-Message-ID: <583323.merged.1798499025@nixpkgs.nixlore.dev>
-In-Reply-To: <583323@nixpkgs.nixlore.dev>
-References: <583323@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next-26.11 iteration 2 - 2026-12-24
+Date: Thu, 24 Dec 2026 09:40:53 +0000
+Message-ID: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583323
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224094053.2rVT2dwX2VaC1cUxMRY8P0kkOyW-I55QWgiiCBCaNBc@z>
 
-Merged into master as 24ee4b3609dfc13ebb3634e0242188b458596322.
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next-26.11/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-26.11-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-26.11
+  https://hydra.nixos.org/jobset/nixos/staging-next-26.11-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-26.11: https://github.com/NixOS/nixpkgs/pull/592855
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606832
+base-commit: 679e2175351fa462384e3f6428e2aba633ae4d41
