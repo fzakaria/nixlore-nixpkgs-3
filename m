@@ -1,46 +1,38 @@
-From: "Noi0103" <noi0103@proton.me>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] perlPackages.CGI: 4.72 -> 5.02
-Date: Thu, 24 Dec 2026 09:42:25 +0000
-Message-ID: <606832.patch.a9ef3e24aa45@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] ghc: 9.12.5-rc5 -> 9.12.5
+Date: Thu, 24 Dec 2026 09:42:26 +0000
+Message-ID: <606832.patch.0c962cdc026f@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/a9ef3e24aa4533626622f18fcd241b8614d6ae43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/0c962cdc026f7b2183884196fa51953a1b6accb7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094225.b0a9C7zmYMaMqVLfmAcN3zcFAlJ7Ltsvq7p1UQX_74c@z>
+Message-ID: <20261224094226.fWXH6NYxDoZEqsTW55HdccLjoD4C2Wt2n4Qcc8fHUCg@z>
 
-https://github.com/leejo/CGI.pm/releases/tag/v5.01 points to
-https://github.com/leejo/CGI.pm/pull/279
+Announcement:
+https://www.haskell.org/ghc/blog/20261213-ghc-9.12.5-released.html
 
-> Most changes only affect malicious or malformed requests. Review the
-following before upgrading; full details are in the Changes file. [...]
+Release Notes:
+https://downloads.haskell.org/ghc/9.12.5/docs/users_guide/9.12.5-notes.html
 
-https://github.com/leejo/CGI.pm/releases/tag/v5.02
-
-(cherry picked from commit 530e332d412805e6dfc09e2c21a46dc060961561)
+(cherry picked from commit d3fc38fc42c2070076b73f17123a0fd900484634)
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/ghc/9.12.5.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 9f4864cf6333..a09273370d45 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -4563,10 +4563,10 @@ with self;
- 
-   CGI = buildPerlPackage {
-     pname = "CGI";
--    version = "4.72";
-+    version = "5.02";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/L/LE/LEEJO/CGI-4.72.tar.gz";
--      hash = "sha256-urwcpy2xiAg6HDgS3r6IxEc7lDsffGYigc1XxYCovdk=";
-+      url = "mirror://cpan/authors/id/L/LE/LEEJO/CGI-5.02.tar.gz";
-+      hash = "sha256-R2N60EE8Un4A4SSdFNugwjQHOtS+8JdG+v1z3YXe1mU=";
-     };
-     buildInputs = [
-       TestDeep
+diff --git a/pkgs/development/compilers/ghc/9.12.5.nix b/pkgs/development/compilers/ghc/9.12.5.nix
+index cd20b2e4b539..8cb49e0286a9 100644
+--- a/pkgs/development/compilers/ghc/9.12.5.nix
++++ b/pkgs/development/compilers/ghc/9.12.5.nix
+@@ -1,5 +1,4 @@
+ import ./common-hadrian.nix {
+-  version = "9.12.4.20261118";
+-  url = "https://downloads.haskell.org/ghc/9.12.5-rc5/ghc-9.12.4.20261118-src.tar.xz";
+-  sha256 = "571e87e2b367aeb9becc89a9b71054efae1698c12fc04119597c8431f10510b3";
++  version = "9.12.5";
++  sha256 = "22862dae9706c1383a4a91a5c1e2e2b00deadea61faaeb84cd199b43177ecc5b";
+ }
