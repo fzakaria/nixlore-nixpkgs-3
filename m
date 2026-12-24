@@ -1,16 +1,16 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/69] Merge master into staging-nixos
-Date: Thu, 24 Dec 2026 09:06:24 +0000
-Message-ID: <606823.patch.de851c59c5c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/69] Merge master into staging-nixos
+Date: Thu, 24 Dec 2026 09:06:25 +0000
+Message-ID: <606823.patch.8ba72414aa22@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/de851c59c5c6c902e5478b9085ff1cf3ab9c14b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/8ba72414aa22639c13c3ef2819de7035d4c43f51
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090624.GT-uX0dxsDIB-UeTctTYedV6FDMC-fCC2D8W0PF6uJs@z>
+Message-ID: <20261224090625.v4Pl5K0kxlG139QklzK49UDpWFjHzZowt6eg5VRXj0E@z>
 
-[nixlore: commit de851c59c5c6c902e5478b9085ff1cf3ab9c14b1 is a merge and has no patch of its own.]
+[nixlore: commit 8ba72414aa22639c13c3ef2819de7035d4c43f51 is a merge and has no patch of its own.]
