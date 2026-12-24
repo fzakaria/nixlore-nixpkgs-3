@@ -1,34 +1,18 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] postgresql.withPackages: Fix meta
-Date: Thu, 24 Dec 2026 16:40:31 +0000
-Message-ID: <606511.rc5048344325@nixpkgs.nixlore.dev>
-In-Reply-To: <606511.patch.ba367903843b@nixpkgs.nixlore.dev>
-References: <606511@nixpkgs.nixlore.dev> <606511.patch.ba367903843b@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2026 17:11:42 +0000
+Message-ID: <606511.c8040629837@nixpkgs.nixlore.dev>
+In-Reply-To: <606511@nixpkgs.nixlore.dev>
+References: <606511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511#discussion_r5048344325
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511#issuecomment-8040629837
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224164031.3h2ggYQ3GOvMFSErhD5PbAEH_UNJDA4TB4JMciCXitU@z>
+Message-ID: <20261224171142.be0rHb4nxl24B2AeLcUOQ7pizbDKyPOQyx8q5M1na5I@z>
 
-> diff --git a/pkgs/servers/sql/postgresql/wrapper.nix b/pkgs/servers/sql/postgresql/wrapper.nix
-> @@ -74,4 +74,19 @@ buildEnv (finalAttrs: {
-> [...]
-> +  meta = postgresql.meta // {
-> +    name = "${finalAttrs.pname}-${finalAttrs.version}";
-> +    description = "${postgresql.meta.description} (with the following external extensions: ${lib.join ", " (map (p: p.meta.name) installedExtensions)})";
-> +    outputsToInstall = [ "out" ];
-> +    license = lib.licenses.AND (
-> +      [
-> +        # Nixpkgs
-> +        lib.licenses.mit
+> Also run `treefmt` when you're done, see CI.
 
-Note my comment in https://github.com/NixOS/nixpkgs/pull/562151#issuecomment-5630297593 listed two possible ways to approach the question of "what is the license of a buildEnv result". I don't believe the answer with Nixpkgs' license is a good one, though.
-
-*A lot* of packages have files in them, that are only available in Nixpkgs and not the upstream source. These would, technically, all also have the MIT license for Nixpkgs applied. I don't think we should start this pattern here.
-
-
-```suggestion
-```
+Done, and thanks for the review comments.
