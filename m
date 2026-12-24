@@ -1,71 +1,70 @@
 From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.lists: avoid O(n^2) tail recursion in compareLists
-Date: Thu, 24 Dec 2026 11:51:49 +0000
-Message-ID: <606872.patch.5d218ffaf3d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib.lists.allUnique: add O(n log n) groupBy fast path for string lists
+Date: Thu, 24 Dec 2026 11:51:50 +0000
+Message-ID: <606872.patch.590bb97ba741@nixpkgs.nixlore.dev>
 In-Reply-To: <606872@nixpkgs.nixlore.dev>
 References: <606872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606872/commits/5d218ffaf3d03a1fbf6f658bf19e920ef21f74b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606872/commits/590bb97ba7414f55e7e5fec70226b5dd18bb57a7
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224115149.Kwmuw0tmYtrCDJguKm4jCq_pPnnIz9HZgzEWQS231pE@z>
 
-Assisted-by: Antigravity (Gemini)
 ---
- lib/lists.nix | 33 +++++++++++++++++++++++++++++++--
- 1 file changed, 31 insertions(+), 2 deletions(-)
+ lib/lists.nix      |  8 +++++++-
+ lib/tests/misc.nix | 21 +++++++++++++++++++++
+ 2 files changed, 28 insertions(+), 1 deletion(-)
 
 diff --git a/lib/lists.nix b/lib/lists.nix
-index 8d9ec38b9a28..6a7b37bf2144 100644
+index 6a7b37bf2144..1ba527e8340d 100644
 --- a/lib/lists.nix
 +++ b/lib/lists.nix
-@@ -1450,7 +1450,36 @@ rec {
-       let
-         rel = cmp (head a) (head b);
-       in
--      if rel == 0 then compareLists cmp (tail a) (tail b) else rel;
-+      if rel != 0 then
-+        rel
-+      else
-+        let
-+          lenA = length a;
-+          lenB = length b;
-+        in
-+        if lenA == 1 then
-+          if lenB == 1 then 0 else -1
-+        else if lenB == 1 then
-+          1
-+        else
-+          let
-+            minLen = if lenA < lenB then lenA else lenB;
-+            go =
-+              i:
-+              if i == minLen then
-+                if lenA < lenB then
-+                  -1
-+                else if lenA > lenB then
-+                  1
-+                else
-+                  0
-+              else
-+                let
-+                  r = cmp (elemAt a i) (elemAt b i);
-+                in
-+                if r == 0 then go (i + 1) else r;
-+          in
-+          go 1;
+@@ -2074,7 +2074,13 @@ rec {
  
-   /**
-     Sort list using "Natural sorting".
-@@ -2135,7 +2164,7 @@ rec {
-     mutuallyExclusive :: [a] -> [a] -> Bool
-     ```
+     :::
    */
--  mutuallyExclusive = a: b: length a == 0 || !(any (x: elem x a) b);
-+  mutuallyExclusive = a: b: a == [ ] || !(any (x: elem x a) b);
+-  allUnique = list: (length (unique list) == length list);
++  allUnique =
++    list:
++    if builtins.all builtins.isString list then
++      length (builtins.attrNames (builtins.groupBy builtins.unsafeDiscardStringContext list))
++      == length list
++    else
++      length (unique list) == length list;
  
    /**
-     Concatenate all attributes of an attribute set.
+     Intersects list `list1` and another list (`list2`).
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index e44bf7cee071..b7cfec2453c8 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -2249,6 +2249,27 @@ runTests {
+     ];
+     expected = false;
+   };
++  testAllUnique_strings_true = {
++    expr = allUnique [
++      ""
++      "a"
++      "b"
++      "c"
++    ];
++    expected = true;
++  };
++  testAllUnique_strings_false = {
++    expr = allUnique [
++      ""
++      "a"
++      ""
++    ];
++    expected = false;
++  };
++  testAllUnique_empty = {
++    expr = allUnique [ ];
++    expected = true;
++  };
+ 
+   testUniqueStrings_empty = {
+     expr = uniqueStrings [ ];
