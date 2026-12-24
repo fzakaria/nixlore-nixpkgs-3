@@ -1,32 +1,31 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "Cathal Mullan" <contact@cathal.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/97] dhcpcd: enable upstream tests
-Date: Thu, 24 Dec 2026 09:06:08 +0000
-Message-ID: <606823.patch.2ed765524d2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/97] nixos/systemd-initrd: add initrd-usr-fs.target
+Date: Thu, 24 Dec 2026 09:06:09 +0000
+Message-ID: <606823.patch.d08eb4bb6a0e@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/2ed765524d2b36c61348765ef40033503ef516bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/d08eb4bb6a0ea879f6100b960b5bcc58423a6a7b
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090608.CzZuyW42BNsb_bNv8RVgs2k3D3UiPX5aQWkGDV4tdpo@z>
+Message-ID: <20261224090609.Mm3nGo__-792dfunpLnNeGabAZuV-mUuTmKGBQ87n4I@z>
 
 ---
- pkgs/by-name/dh/dhcpcd/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/system/boot/systemd/initrd.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/dh/dhcpcd/package.nix b/pkgs/by-name/dh/dhcpcd/package.nix
-index ea794291a901..4c8ab580fc7e 100644
---- a/pkgs/by-name/dh/dhcpcd/package.nix
-+++ b/pkgs/by-name/dh/dhcpcd/package.nix
-@@ -52,6 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   makeFlags = [ "PREFIX=${placeholder "out"}" ];
- 
-+  doCheck = true;
-+
-   # Hack to make installation succeed.  dhcpcd will still use /var/lib
-   # at runtime.
-   installFlags = [
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index b8ba4626a292..6922035d14c6 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -71,6 +71,7 @@ let
+     "initrd-root-fs.target"
+     "initrd-switch-root.service"
+     "initrd-switch-root.target"
++    "initrd-usr-fs.target"
+     "initrd.target"
+     "kexec.target"
+     "kmod-static-nodes.service"
