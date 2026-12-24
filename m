@@ -1,43 +1,22 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] which: 2.25 -> 2.26
-Date: Thu, 24 Dec 2026 13:51:40 +0000
-Message-ID: <606765.c8035086827@nixpkgs.nixlore.dev>
-In-Reply-To: <606765@nixpkgs.nixlore.dev>
-References: <606765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release-combined: disable amazonImage
+Date: Thu, 24 Dec 2026 12:52:55 +0000
+Message-ID: <606298.c8033532546@nixpkgs.nixlore.dev>
+In-Reply-To: <606298@nixpkgs.nixlore.dev>
+References: <606298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606765#issuecomment-8035086827
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606298#issuecomment-8033532546
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224125255.Gey6X_lQvGv9G7VnCI6TxePluF0_w9ZFqSMqIsyiqoU@z>
 
-## `nixpkgs-review` result
+> Probably shitload of other channel blocking stuff broken.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Maybe other stuff is broken but only this is a channel blocker.
 
-Command: `nixpkgs-review pr 606765 --checkout commit --tests --package pkgsMusl.which --package which`
-Commit: `14b5df8b513a7fa60c6e05c8cf27c608b0362f88`
+staging-next/tested: https://hydra.nixos.org/build/358167784#tabs-summary
 
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- which
-- pkgsMusl.which
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- pkgsMusl.which
-- which
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- which
+unstable/tested: https://hydra.nixos.org/build/358687620#tabs-summary
