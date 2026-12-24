@@ -1,44 +1,75 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Polyfloyd" <floyd@polyfloyd.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] lerc: 4.3.0 -> 4.3.1
-Date: Thu, 24 Dec 2026 09:42:11 +0000
-Message-ID: <606832.patch.adff18ec88b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python3Packages.mako: 1.4.1 -> 1.4.3 (#569074)
+Date: Thu, 24 Dec 2026 09:42:12 +0000
+Message-ID: <606832.patch.e40453cc229a@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/adff18ec88b7478b1712e0b032eb4c8ad5b30608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/e40453cc229a2e04a6225b117bb6b692eb88e854
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/esri/lerc/compare/v4.3.0...v4.3.1
-
-Changelog: https://github.com/Esri/lerc/blob/v4.3.1/CHANGELOG.md
-(cherry picked from commit cb2ffb56494d0d510deb29977bb27ffe459db394)
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit b84044a76de646eb7ac496b2cd907ed4aff4cdbe)
 ---
- pkgs/by-name/le/lerc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/mako/default.nix           | 22 +++----------------
+ 1 file changed, 3 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/le/lerc/package.nix b/pkgs/by-name/le/lerc/package.nix
-index 2faf809da3f8..3bbde25ad57a 100644
---- a/pkgs/by-name/le/lerc/package.nix
-+++ b/pkgs/by-name/le/lerc/package.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/mako/default.nix b/pkgs/development/python-modules/mako/default.nix
+index 2aaa2aa96fee..e7da494b4c44 100644
+--- a/pkgs/development/python-modules/mako/default.nix
++++ b/pkgs/development/python-modules/mako/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch2,
+   isPyPy,
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lerc";
--  version = "4.3.0";
-+  version = "4.3.1";
+   # build-system
+@@ -23,25 +22,16 @@
  
-   outputs = [
-     "out"
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "esri";
-     repo = "lerc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ClrsgFGJCYDQD3Aorjqa+THiN+UPzrR+SomOqButX8Q=";
-+    hash = "sha256-GX6pgwlUaahm2WbTftb2KWr9EexXtsOcFYcPw23C3io=";
+ buildPythonPackage (finalAttrs: {
+   pname = "mako";
+-  version = "1.4.1";
++  version = "1.4.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "sqlalchemy";
+     repo = "mako";
+     tag = "rel_${lib.replaceString "." "_" finalAttrs.version}";
+-    hash = "sha256-vVjCn1UaxflEiWp1GRra1aU7GUVGDvIgRXt5E4+lESU=";
++    hash = "sha256-Up7i/jR4r0k2MQiAeoX5FWJpqfHv2PC4cgn+7KisJnI=";
    };
  
-   # Required to get the freebsd-ports patch to apply.
+-  patches = [
+-    # https://github.com/sqlalchemy/mako/issues/440
+-    (fetchpatch2 {
+-      name = "pygments-2.21.0-compat.patch";
+-      url = "https://github.com/sqlalchemy/mako/commit/411b4ac6cf054e61a8fb44c236990fda1e41ade4.patch?full_index=1";
+-      hash = "sha256-dQk3Qmi42rwX6ZTYXycict21ZcRJC4dPQaSTg8Vjzug=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail 'tag-build = "dev"' ""
+@@ -64,13 +54,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+-  disabledTests = [
+-    # AssertionError
+-    "test_py_utf8_html_error_template"
+-    "test_utf8_format_exceptions_pygments"
+-    "test_custom_tback"
+-  ]
+-  ++ lib.optionals isPyPy [
++  disabledTests = lib.optionals isPyPy [
+     # https://github.com/sqlalchemy/mako/issues/315
+     "test_alternating_file_names"
+     # https://github.com/sqlalchemy/mako/issues/238
