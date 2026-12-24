@@ -1,28 +1,31 @@
-From: "dfjay" <dfjay@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svelte-language-server: 0.18.8 -> 0.19.3
-Date: Mon, 14 Dec 2026 21:17:33 +0000
-Message-ID: <601814.c7714193732@nixpkgs.nixlore.dev>
-In-Reply-To: <601814@nixpkgs.nixlore.dev>
-References: <601814@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next-26.11 iteration 2 - 2026-12-24
+Date: Thu, 24 Dec 2026 09:40:53 +0000
+Message-ID: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601814#issuecomment-7714193732
-X-GitHub-Login: dfjay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214211733.j2PhNS-49Wb86GMaIeFO8cdDZuu1SJ-Y5kkqIZ2hv6I@z>
+Message-ID: <20261224094053._XPvuJqqJVbiMBh5dlEQXygsHofODlppE4o4ga__cgo@z>
 
-## `nixpkgs-review` result
+##### Helpful links
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next-26.11/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small-26.11/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-26.11
+  https://hydra.nixos.org/jobset/nixos/staging-next-26.11-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-26.11: https://github.com/NixOS/nixpkgs/pull/592855
 
-Command: `nixpkgs-review pr 601814`
-Commit: `805b83940a6ac80e8e439be435fedcc1d3289243`
+##### Important breakages
+_nothing so far :-)_
 
 ---
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- svelte-language-server
+GitHub: https://github.com/NixOS/nixpkgs/pull/606832
+base-commit: b018727c729d7d5f53f38490c231da4d68d962a4
