@@ -1,42 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python3Packages.whoisdomain: 2.20261218.2 -> 2.20261222.1
-Date: Thu, 24 Dec 2026 09:06:09 +0000
-Message-ID: <606823.patch.516f62dfa243@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python3Packages.prefect: 3.9.9 -> 3.10.0
+Date: Thu, 24 Dec 2026 09:06:10 +0000
+Message-ID: <606823.patch.7308113d7b40@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/516f62dfa243364bde6a5837eb43d7154512d155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/7308113d7b40c69ab3598a85649ff6279d68495a
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mboot-github/WhoisDomain/compare/2.20261218.2...2.20261222.1
-
-Changelog: https://github.com/mboot-github/WhoisDomain/releases/tag/2.20261222.1
 ---
- pkgs/development/python-modules/whoisdomain/default.nix | 4 ++--
+ pkgs/development/python-modules/prefect/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/whoisdomain/default.nix b/pkgs/development/python-modules/whoisdomain/default.nix
-index a2e76b7ee7ee..bc89f401ced1 100644
---- a/pkgs/development/python-modules/whoisdomain/default.nix
-+++ b/pkgs/development/python-modules/whoisdomain/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/prefect/default.nix b/pkgs/development/python-modules/prefect/default.nix
+index a93780903e6e..8e2c2e3bc862 100644
+--- a/pkgs/development/python-modules/prefect/default.nix
++++ b/pkgs/development/python-modules/prefect/default.nix
+@@ -91,14 +91,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "whoisdomain";
--  version = "2.20261218.2";
-+  version = "2.20261222.1";
+   pname = "prefect";
+-  version = "3.9.9";
++  version = "3.10.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "mboot-github";
-     repo = "WhoisDomain";
+     owner = "PrefectHQ";
+     repo = "prefect";
      tag = finalAttrs.version;
--    hash = "sha256-7ZjkmAhqp84RSCeqXI1xby8IybYLQbTqAJQg8fgCx34=";
-+    hash = "sha256-kOLZkaIb8X93NT5mohRJbvXILIczCt3iinZsFpvHnAg=";
+-    hash = "sha256-xEhFVQn3jyRC6vYQTrqOgIdt1KeFNjFgKNINW1NYg20=";
++    hash = "sha256-a1njuTyDo/IvSQdPecgBKS0H4vYLzKDnagoah5Hlk54=";
    };
  
-   build-system = [ hatchling ];
+   postPatch = ''
