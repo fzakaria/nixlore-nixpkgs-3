@@ -1,49 +1,16 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] nixos/test-driver: only clean up vhost_vsock if it exists
-Date: Thu, 24 Dec 2026 09:06:02 +0000
-Message-ID: <606823.patch.58db54c5adb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] Merge master into staging-nixos
+Date: Thu, 24 Dec 2026 09:06:03 +0000
+Message-ID: <606823.patch.57d2cb85cac4@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/58db54c5adb06aa8cc681cb69f81c8022e37e004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/57d2cb85cac4a740be69ef2a4792f71c990e454c
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090602.1KtTsZ9SQS82wdCtzItB6CPoAUp6kmRetTt_Td4E1E8@z>
+Message-ID: <20261224090603._TbpuyGNU5plciNH1anAxGpN6vnNIZM014Ld5Bv08EI@z>
 
-Closes #594099
----
- nixos/lib/test-driver/src/test_driver/driver.py      | 2 +-
- nixos/tests/nixos-test-driver/nspawn-interactive.nix | 4 ++++
- 2 files changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
-index 47ed6c1c0715..f6ae583c6c48 100644
---- a/nixos/lib/test-driver/src/test_driver/driver.py
-+++ b/nixos/lib/test-driver/src/test_driver/driver.py
-@@ -324,7 +324,7 @@ class Driver:
-                 except Exception as e:
-                     self.logger.error(f"Error during cleanup of vlan{vlan.nr}: {e}")
- 
--            if self.config.enable_ssh_backdoor:
-+            if self.config.enable_ssh_backdoor and self.config.vms:
-                 try:
-                     del self.vhost_vsock
-                 except Exception as e:
-diff --git a/nixos/tests/nixos-test-driver/nspawn-interactive.nix b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
-index f37faf5bb4b8..ef587dcfc2fa 100644
---- a/nixos/tests/nixos-test-driver/nspawn-interactive.nix
-+++ b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
-@@ -15,6 +15,10 @@ in
-   name = "nspawn-interactive";
-   meta.teams = [ lib.teams.test-driver ];
- 
-+  # Make sure we don't regress on https://github.com/NixOS/nixpkgs/issues/594099,
-+  # test-failure with sshBackdoor.enable=true and only container tests.
-+  sshBackdoor.enable = true;
-+
-   containers.machine = {
-     imports = [ ../common/x11.nix ];
-     virtualisation.vlans = [ ];
+[nixlore: commit 57d2cb85cac4a740be69ef2a4792f71c990e454c is a merge and has no patch of its own.]
