@@ -1,28 +1,30 @@
-From: "iniw" <iniw@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] helium-bin: init at 0.23.4.1
-Date: Thu, 24 Dec 2026 04:12:36 +0000
-Message-ID: <605069.rc5041849356@nixpkgs.nixlore.dev>
-In-Reply-To: <605069.patch.a7239774287f@nixpkgs.nixlore.dev>
-References: <605069@nixpkgs.nixlore.dev> <605069.patch.a7239774287f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yggdrasil-ng: 0.3.2 -> 0.3.3
+Date: Thu, 24 Dec 2026 04:16:48 +0000
+Message-ID: <606767.c8020220403@nixpkgs.nixlore.dev>
+In-Reply-To: <606767@nixpkgs.nixlore.dev>
+References: <606767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605069#discussion_r5041849356
-X-GitHub-Login: iniw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606767#issuecomment-8020220403
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224041236.BzhaSZIj-e2FvSwusmneg9urEdmiDhY3Dij20CXTw30@z>
 
-> diff --git a/pkgs/by-name/he/helium-bin/package.nix b/pkgs/by-name/he/helium-bin/package.nix
-> @@ -0,0 +1,129 @@
-> [...]
-> +  preFixup = ''
-> +    gappsWrapperArgs+=(
-> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libglvnd ]}"
-> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-> +    )
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script { };
+@r4v3n6101 wants to merge this PR.
 
-Plain `nix-update-script { }` only updates the `src` hash for the current system (`x86_64-linux`), leaving `aarch64-linux` with a stale hash on updates. A small update script that prefetches all platforms in `meta.platforms` (e.g. looping with `update-source-version --system=$system` like `bruno-bin`) avoids breaking `aarch64-linux` on automated bumps.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: r4v3n6101 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: r4v3n6101 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
