@@ -1,15 +1,15 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeql: 2.27.4 -> 2.27.6
-Date: Thu, 24 Dec 2026 20:16:23 +0000
-Message-ID: <597442.c8045153120@nixpkgs.nixlore.dev>
-In-Reply-To: <597442@nixpkgs.nixlore.dev>
-References: <597442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speedify: 17.3.0-12956 -> 17.4.0-12958
+Date: Thu, 24 Dec 2026 20:16:48 +0000
+Message-ID: <607000.merged.1798143408@nixpkgs.nixlore.dev>
+In-Reply-To: <607000@nixpkgs.nixlore.dev>
+References: <607000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597442#issuecomment-8045153120
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607000
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed in favor of: https://github.com/NixOS/nixpkgs/pull/607017
+Merged into master as 025a8f7940ed01c47307b753b14a0d0d148e4e8f.
