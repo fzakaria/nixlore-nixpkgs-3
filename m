@@ -1,35 +1,83 @@
 From: "Breno Livio" <brenoslivio@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add brenoslivio
-Date: Thu, 24 Dec 2026 06:15:44 +0000
-Message-ID: <606796.patch.92a74ba78170@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] webin-cli: init at 11.0.0
+Date: Thu, 24 Dec 2026 06:15:45 +0000
+Message-ID: <606796.patch.2d04f8cc4179@nixpkgs.nixlore.dev>
 In-Reply-To: <606796@nixpkgs.nixlore.dev>
 References: <606796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606796/commits/92a74ba781700105d1dd3f74d1feb4bf7090a88a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606796/commits/2d04f8cc4179db980efda00b37eba3f299698bbe
 X-GitHub-Login: brenoslivio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/we/webin-cli/package.nix | 58 +++++++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+ create mode 100644 pkgs/by-name/we/webin-cli/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index bb52c04f94c1..93be07f280bd 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4407,6 +4407,12 @@
-     github = "brendanreis";
-     githubId = 10686906;
-   };
-+  brenoslivio = {
-+    name = "Breno Livio Silva de Almeida";
-+    email = "breno@breno.science";
-+    github = "brenoslivio";
-+    githubId = 26483295;
+diff --git a/pkgs/by-name/we/webin-cli/package.nix b/pkgs/by-name/we/webin-cli/package.nix
+new file mode 100644
+index 000000000000..e0096e4f4dc5
+--- /dev/null
++++ b/pkgs/by-name/we/webin-cli/package.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  jre_headless,
++  makeWrapper,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "webin-cli";
++  version = "11.0.0";
++
++  # Pin the release JAR because upstream's Gradle build uses dynamic dependency
++  # versions and expects a GitLab token for EBI's Maven registry.
++  src = fetchurl {
++    url = "https://github.com/enasequence/webin-cli/releases/download/${finalAttrs.version}/webin-cli-${finalAttrs.version}.jar";
++    hash = "sha256-IgLNds2imcBe6DGBHCEMV08v5/U7KKKCT/LDUyrqSLg=";
 +  };
-   bretek = {
-     email = "josephmadden999@gmail.com";
-     github = "bretek";
++
++  # Keep the JAR intact so Spring Boot can load its bundled dependencies.
++  dontUnpack = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  # Webin-CLI requires Java 17 or newer. Wrap the headless runtime so the
++  # launcher works independently of the Java version on the user's PATH.
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 "$src" "$out/share/java/webin-cli.jar"
++
++    makeWrapper ${lib.getExe jre_headless} "$out/bin/webin-cli" \
++      --add-flags "-jar $out/share/java/webin-cli.jar"
++
++    runHook postInstall
++  '';
++
++  # Check the installed launcher offline without needing ENA credentials.
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "-version";
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Command-line tool for validating and submitting data to the European Nucleotide Archive";
++    homepage = "https://github.com/enasequence/webin-cli";
++    changelog = "https://github.com/enasequence/webin-cli/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
++    maintainers = [ lib.maintainers.brenoslivio ];
++    mainProgram = "webin-cli";
++    platforms = jre_headless.meta.platforms;
++  };
++})
