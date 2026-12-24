@@ -1,28 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libical: 3.0.20 -> 4.0.9
-Date: Thu, 24 Dec 2026 16:47:05 +0000
-Message-ID: <606100.rc5048395345@nixpkgs.nixlore.dev>
-In-Reply-To: <606100.patch.1c76ce8f0e5a@nixpkgs.nixlore.dev>
-References: <606100@nixpkgs.nixlore.dev> <606100.patch.1c76ce8f0e5a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg_25_experimental: 2.5.24 -> 2.5.25
+Date: Thu, 24 Dec 2026 16:48:09 +0000
+Message-ID: <605952.merged.1798130889@nixpkgs.nixlore.dev>
+In-Reply-To: <605952@nixpkgs.nixlore.dev>
+References: <605952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606100#discussion_r5048395345
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605952
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pg-gvm.nix b/pkgs/servers/sql/postgresql/ext/pg-gvm.nix
-> @@ -5,7 +5,7 @@
->    gvm-libs,
->    icu,
->    lib,
-> -  libical,
-> +  libical_3,
-
-```suggestion
-  # https://github.com/greenbone/pg-gvm/issues/136
-  libical_3,
-```
-
-Improves visibility a bit later.
+Merged into master as f9a4bc42de9c0203b7ef1feb2a11c2bd5a778d2f.
