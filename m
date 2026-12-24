@@ -1,15 +1,17 @@
-From: "gs-101" <gs-101@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnidiff: init at 0.3.0
-Date: Thu, 24 Dec 2026 14:08:38 +0000
-Message-ID: <581923.c8035611537@nixpkgs.nixlore.dev>
-In-Reply-To: <581923@nixpkgs.nixlore.dev>
-References: <581923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pnpm_11: 11.27.0 -> 11.29.1
+Date: Thu, 24 Dec 2026 14:09:55 +0000
+Message-ID: <604673.r6497259415@nixpkgs.nixlore.dev>
+In-Reply-To: <604673@nixpkgs.nixlore.dev>
+References: <604673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581923#issuecomment-8035611537
-X-GitHub-Login: gs-101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604673#pullrequestreview-6497259415
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's been a while since I've touched this PR, I think I'll update it to the current version (0.8.0).
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
