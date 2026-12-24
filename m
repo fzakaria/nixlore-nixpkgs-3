@@ -1,26 +1,15 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.git: version-gate libgit2_2 override
-Date: Thu, 24 Dec 2026 09:59:39 +0000
-Message-ID: <606791.rc5044835145@nixpkgs.nixlore.dev>
-In-Reply-To: <606791.patch.f3123ddf2baf@nixpkgs.nixlore.dev>
-References: <606791@nixpkgs.nixlore.dev> <606791.patch.f3123ddf2baf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] rust-rover: 2026.3.2 -> 2026.3.3
+Date: Thu, 24 Dec 2026 10:01:12 +0000
+Message-ID: <606830.merged.1798106472@nixpkgs.nixlore.dev>
+In-Reply-To: <606830@nixpkgs.nixlore.dev>
+References: <606830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606791#discussion_r5044835145
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606830
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -248,8 +248,9 @@ lib.makeExtensible (
->            src = removeFunctionalTests commonDisabledTests src;
->          }).overrideScope
->            (
-> -            _: _: {
-> -              libgit2 = pkgs.libgit2_2;
-> +            finalScope: _: {
-> +              libgit2 =
-> +                if lib.versionAtLeast finalScope.version "2.37pre20261220" then pkgs.libgit2_2 else pkgs.libgit2;
-
-If anything, I think the hack should be on devenv side because it's the thing that's piggybacking on nixVersions.git expressions even though there really isn't a good reason for that.
+Merged into release-26.11 as 21fb91a88d828f2be522ff9d300f519f0806765e.
