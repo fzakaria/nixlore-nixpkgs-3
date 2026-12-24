@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_002/100]_[backport_staging-26.11]_mercurial:_7.2.2_->_7.?= =?utf-8?q?2.6_(security_update)_=E2=80=A6?=
-Date: Thu, 24 Dec 2026 09:40:55 +0000
-Message-ID: <606832.patch.ad3e220930d6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_003/100]_[Backport_staging-26.11]_libffiReal:_fix_loonga?= =?utf-8?q?rch64-linux_build_(#59=E2=80=A6?=
+Date: Thu, 24 Dec 2026 09:40:56 +0000
+Message-ID: <606832.patch.1cc5cf3ed409@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/ad3e220930d67cfe2e87d835423c6218adb16578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/1cc5cf3ed409b50e714e5746c0529b6d00fa9da0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094055.h5LWXUzq-4KK1DxJxt61Kh9jZEP6N9iM7FTdZo2_R9U@z>
+Message-ID: <20261224094056.QlpNWE4AL1xRqvQHsfQil7N--iymZjwbuBIMNj_Qmvg@z>
 
-[nixlore: commit ad3e220930d67cfe2e87d835423c6218adb16578 is a merge and has no patch of its own.]
+[nixlore: commit 1cc5cf3ed409b50e714e5746c0529b6d00fa9da0 is a merge and has no patch of its own.]
