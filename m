@@ -1,27 +1,17 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dictator: init at 5055
-Date: Thu, 24 Dec 2026 09:06:36 +0000
-Message-ID: <605890.rc5044350493@nixpkgs.nixlore.dev>
-In-Reply-To: <605890.patch.ccfa83d54c09@nixpkgs.nixlore.dev>
-References: <605890@nixpkgs.nixlore.dev> <605890.patch.ccfa83d54c09@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2026 09:24:49 +0000
+Message-ID: <605890.r6493870977@nixpkgs.nixlore.dev>
+In-Reply-To: <605890@nixpkgs.nixlore.dev>
+References: <605890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605890#discussion_r5044350493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605890#pullrequestreview-6493870977
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/dictator/package.nix b/pkgs/by-name/di/dictator/package.nix
-> @@ -0,0 +1,86 @@
-> +{
-> +  lib,
-> +  stdenvNoCC,
-> +  fetchurl,
-> +  undmg,
-> +
-> +  # Install check: compares the version with the app's Info.plist
+Changes requested.
 
-```suggestion
-  # Install check
-```
+two nitpicks
