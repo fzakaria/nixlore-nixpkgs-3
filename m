@@ -1,16 +1,16 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/43] nixos/dbus: read dbus files only from the system profile (#573943)
-Date: Thu, 24 Dec 2026 09:06:41 +0000
-Message-ID: <606823.patch.bcc98961d3d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/43] Merge master into staging-nixos
+Date: Thu, 24 Dec 2026 09:06:42 +0000
+Message-ID: <606823.patch.e564731b66f6@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/bcc98961d3d7cdc03805dd3ccb9e7f72a8f8dcac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/e564731b66f6d3fee889bcad1f0845bc169a81fd
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224090641.xrkWb10IZI9rHjNUzCx7KksgCd5A3UkOoW37m3UwNEc@z>
+Message-ID: <20261224090642.6ph1-aG3hcH_mvgck0HajyvXux-KyivqDMtB2Qs9J6M@z>
 
-[nixlore: commit bcc98961d3d7cdc03805dd3ccb9e7f72a8f8dcac is a merge and has no patch of its own.]
+[nixlore: commit e564731b66f6d3fee889bcad1f0845bc169a81fd is a merge and has no patch of its own.]
