@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-alloydb-auth-proxy: 1.18.0 -> 1.19.0
-Date: Thu, 24 Dec 2026 22:14:21 +0000
-Message-ID: <606569.merged.1798150461@nixpkgs.nixlore.dev>
-In-Reply-To: <606569@nixpkgs.nixlore.dev>
-References: <606569@nixpkgs.nixlore.dev>
+Subject: Re: Hacdias WebDAV 5.14.2 before 5.15.1 Authorization Bypass via Path Rule Shadowing
+Date: Thu, 24 Dec 2026 22:14:25 +0000
+Message-ID: <603742.c8047891432@nixpkgs.nixlore.dev>
+In-Reply-To: <603742@nixpkgs.nixlore.dev>
+References: <603742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606569
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603742#issuecomment-8047891432
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcde99b2fb0caa0d75b0b25e61b727d8b0b15d0c.
+only applies to release-26.05 which is discontiued in 5 days
