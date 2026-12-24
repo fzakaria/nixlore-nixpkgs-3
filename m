@@ -1,42 +1,52 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] build-support/substitute: remove unused substitute-all.sh script
-Date: Thu, 26 Nov 2026 20:21:34 +0000
-Message-ID: <593818.patch.a7fc8174261e@nixpkgs.nixlore.dev>
-In-Reply-To: <593818@nixpkgs.nixlore.dev>
-References: <593818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radicle-artifact: 0.24.0 -> 0.25.0
+Date: Thu, 24 Dec 2026 10:26:19 +0000
+Message-ID: <606841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593818/commits/a7fc8174261eb6d243fe652e5ba017a863ef5527
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606841
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224102619.IndEIMNY6cWbX9cfUhe4iZ7zyhGYJpuYvfx-2DECHQs@z>
+
+Changelog: https://radicle.network/nodes/radicle.norman.life/rad:z4VYyJ9KuwMNkXGQnmKuGPGKw3inv/tree/CHANGELOG.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/build-support/substitute/substitute-all.sh | 17 -----------------
- 1 file changed, 17 deletions(-)
- delete mode 100644 pkgs/build-support/substitute/substitute-all.sh
-
-diff --git a/pkgs/build-support/substitute/substitute-all.sh b/pkgs/build-support/substitute/substitute-all.sh
-deleted file mode 100644
-index cffba925ce82..000000000000
---- a/pkgs/build-support/substitute/substitute-all.sh
-+++ /dev/null
-@@ -1,17 +0,0 @@
--eval "$preInstall"
--
--args=
--
--target=$out
--if test -n "$dir"; then
--    target=$out/$dir/$name
--    mkdir -p $out/$dir
--fi
--
--substituteAll $src $target
--
--if test -n "$isExecutable"; then
--    chmod +x $target
--fi
--
--eval "$postInstall"
+GitHub: https://github.com/NixOS/nixpkgs/pull/606841
+base-commit: e26c7b709ee74852ec0108e6186da3b9d95d1fe5
