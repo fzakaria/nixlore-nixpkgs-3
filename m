@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] cyme: 3.0.2 -> 3.1.0
-Date: Thu, 24 Dec 2026 07:07:23 +0000
-Message-ID: <606803.patch.26470d2e0e0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] killport: 2.0.2 -> 2.0.3
+Date: Thu, 24 Dec 2026 07:07:24 +0000
+Message-ID: <606803.patch.ea15d79bfde3@nixpkgs.nixlore.dev>
 In-Reply-To: <606803@nixpkgs.nixlore.dev>
 References: <606803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606803/commits/26470d2e0e0f225f1a3b605aa3dfea5f5a25799c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606803/commits/ea15d79bfde34824b68b487c0ed5fc849e48e626
 X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cy/cyme/package.nix | 6 +++---
+ pkgs/by-name/ki/killport/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/cy/cyme/package.nix b/pkgs/by-name/cy/cyme/package.nix
-index 3d9e40439de1..6547666dae14 100644
---- a/pkgs/by-name/cy/cyme/package.nix
-+++ b/pkgs/by-name/cy/cyme/package.nix
-@@ -12,16 +12,16 @@
+diff --git a/pkgs/by-name/ki/killport/package.nix b/pkgs/by-name/ki/killport/package.nix
+index 7416ea96d0f7..b8461a514f0b 100644
+--- a/pkgs/by-name/ki/killport/package.nix
++++ b/pkgs/by-name/ki/killport/package.nix
+@@ -7,14 +7,14 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cyme";
--  version = "3.0.2";
-+  version = "3.1.0";
+   pname = "killport";
+-  version = "2.0.2";
++  version = "2.0.3";
  
-   src = fetchFromGitHub {
-     owner = "tuna-f1sh";
-     repo = "cyme";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-7+7OGG++UmUfSut/P5HWbim7dAw+dT9FxvNxkpBJciI=";
-+    hash = "sha256-g/v9Bp/+nDAU0gYK1YCggpTjFdHPY+aYw8cMKu9lriA=";
+   src = fetchCrate {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-m2+rlVLmEODfGuY+pdhQRGLjDP3yBfu33VhYXMMSUEg=";
++    hash = "sha256-KCFTs4MtGzF+uwtARusAXRv7bqC8XmumJMgz3MJJkFo=";
    };
  
--  cargoHash = "sha256-nnZ0vquGARZ/JlUVBVPzPpwSBYdmZ2bjOMx6fQe1jis=";
-+  cargoHash = "sha256-XY+94ue56zLExp1ApR+tviIgMSDti63sHZM3O/BW38o=";
+-  cargoHash = "sha256-V3VWy+bAKeynod2u4eEJyywGAX4ASoNgRmiTe/ju1GU=";
++  cargoHash = "sha256-5qkCFiN+S0Jk6i0f0tkfo2lhxfY7D2qYlsGdqCkuFqs=";
  
-   nativeBuildInputs = [
-     pkg-config
+   nativeBuildInputs = [ rustPlatform.bindgenHook ];
+ 
