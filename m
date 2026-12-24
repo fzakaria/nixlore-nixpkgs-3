@@ -1,44 +1,52 @@
-From: "steinerl" <steinerl@users.noreply.github.com>
+From: "Lukas Steiner" <707897+steinerl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/jellyfin: fix missing EncoderPreset in encoding.xml
-Date: Thu, 24 Dec 2026 20:56:12 +0000
-Message-ID: <607041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/jellyfin: fix missing EncoderPreset in encoding.xml
+Date: Thu, 24 Dec 2026 20:56:13 +0000
+Message-ID: <607041.patch.df86ae7db216@nixpkgs.nixlore.dev>
+In-Reply-To: <607041@nixpkgs.nixlore.dev>
+References: <607041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607041/commits/df86ae7db2163073ec01bad7bc58986cdff3cdd1
 X-GitHub-Login: steinerl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `services.jellyfin.transcoding.encodingPreset` option is silently ignored because it is not written to the generated `encoding.xml`.
-
-This PR adds the missing XML element and extends the existing NixOS test to verify the configured preset via the Jellyfin API.
-
-The corresponding property in Jellyfin is called [`EncoderPreset`](https://github.com/jellyfin/jellyfin/blob/v12.4/MediaBrowser.Model/Configuration/EncodingOptions.cs#L218-L221) and defaults to [`auto`](https://github.com/jellyfin/jellyfin/blob/v12.4/MediaBrowser.Model/Configuration/EncodingOptions.cs#L46). The available presets are defined in the [`EncoderPreset` enum](https://github.com/jellyfin/jellyfin/blob/v12.4/MediaBrowser.Model/Entities/EncoderPreset.cs).
-
 Assisted-by: OpenAI Codex (GPT-6.3-Astra)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607041
-base-commit: 880462ca396e64fa0c74c0e9db954a594889aa4d
+ nixos/modules/services/misc/jellyfin.nix | 1 +
+ nixos/tests/jellyfin.nix                 | 2 ++
+ 2 files changed, 3 insertions(+)
+
+diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+index 7859144c81ae..9dc1067b8198 100644
+--- a/nixos/modules/services/misc/jellyfin.nix
++++ b/nixos/modules/services/misc/jellyfin.nix
+@@ -57,6 +57,7 @@ let
+       <EnableSubtitleExtraction>${boolToString cfg.transcoding.enableSubtitleExtraction}</EnableSubtitleExtraction>
+       <H264Crf>${toString cfg.transcoding.h264Crf}</H264Crf>
+       <H265Crf>${toString cfg.transcoding.h265Crf}</H265Crf>
++      <EncoderPreset>${cfg.transcoding.encodingPreset}</EncoderPreset>
+       <EnableHardwareEncoding>${boolToString cfg.transcoding.enableHardwareEncoding}</EnableHardwareEncoding>
+       <AllowHevcEncoding>${boolToString cfg.transcoding.hardwareEncodingCodecs.hevc}</AllowHevcEncoding>
+       <AllowAv1Encoding>${boolToString cfg.transcoding.hardwareEncodingCodecs.av1}</AllowAv1Encoding>
+diff --git a/nixos/tests/jellyfin.nix b/nixos/tests/jellyfin.nix
+index 3c89460ff18c..56d9816118b0 100644
+--- a/nixos/tests/jellyfin.nix
++++ b/nixos/tests/jellyfin.nix
+@@ -28,6 +28,7 @@
+           deleteSegments = true;
+           h264Crf = 23;
+           h265Crf = 26;
++          encodingPreset = "veryfast";
+           throttleTranscoding = false;
+           enableIntelLowPowerEncoding = true;
+           hardwareDecodingCodecs = {
+@@ -176,6 +177,7 @@
+           # Transcoding settings verification
+           assert config.get("H264Crf") == 23, f"H264 CRF: expected 23, got '{config.get('H264Crf')}'"
+           assert config.get("H265Crf") == 26, f"H265 CRF: expected 26, got '{config.get('H265Crf')}'"
++          assert config.get("EncoderPreset") == "veryfast", f"Encoder preset: expected 'veryfast', got '{config.get('EncoderPreset')}'"
+           assert config.get("EnableTonemapping") == False, f"Tone mapping: expected False, got '{config.get('EnableTonemapping')}'"
+           assert config.get("EnableThrottling") == False, f"Throttling: expected False, got '{config.get('EnableThrottling')}'"
+           assert config.get("EnableSubtitleExtraction") == False, f"Subtitle extraction: expected False, got '{config.get('EnableSubtitleExtraction')}'"
