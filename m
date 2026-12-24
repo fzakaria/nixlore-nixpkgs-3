@@ -1,18 +1,20 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/mautrix: unify bridge modules
-Date: Tue, 15 Dec 2026 07:10:23 +0000
-Message-ID: <581772.r6346177077@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2026 21:11:52 +0000
+Message-ID: <581772.c8046485075@nixpkgs.nixlore.dev>
 In-Reply-To: <581772@nixpkgs.nixlore.dev>
 References: <581772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#pullrequestreview-6346177077
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#issuecomment-8046485075
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215071023.ddAz4qsd5uq79DlEYvXeQg-_Q_psoxkL3Yz5G9kU8gw@z>
+Message-ID: <20261224211152.tTTOXMqdeyDPVZN324VcHyYT5Pobe7mSpusyIqy860Y@z>
 
-Approved.
+@Vskilet @cyclic-pentane @eyJhb @frederictobiasc @pacien @sumnerevans Friendly ping!
 
-Reviewed-by: Mistyttm <Mistyttm@users.noreply.github.com>
+Now that this PR is ready for review, it would be wonderful if you could take a look and make sure everything works as expected for the modules you maintain.
+
+Once that's done, I think we should be good to merge. Thanks!
