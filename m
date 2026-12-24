@@ -1,15 +1,14 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vrcadvert: dotnet 8 -> 10
-Date: Thu, 24 Dec 2026 20:23:17 +0000
-Message-ID: <607023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liborbispkg-pkgtool: dotnet 8 -> 10
+Date: Thu, 24 Dec 2026 20:23:52 +0000
+Message-ID: <607024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607024
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224202317.ggCJBODyyQSGB2GC4PgxWWpX5CbG0MZ53UXo5B0DINc@z>
 
 Tracking: https://github.com/NixOS/nixpkgs/issues/593430
 
@@ -48,5 +47,5 @@ Tracking: https://github.com/NixOS/nixpkgs/issues/593430
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607023
+GitHub: https://github.com/NixOS/nixpkgs/pull/607024
 base-commit: 025a8f7940ed01c47307b753b14a0d0d148e4e8f
