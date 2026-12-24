@@ -1,15 +1,27 @@
-From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pineconemc: 11.1.1 --> 12.0.0
-Date: Thu, 24 Dec 2026 13:02:48 +0000
-Message-ID: <606893.closed.1798117368@nixpkgs.nixlore.dev>
-In-Reply-To: <606893@nixpkgs.nixlore.dev>
-References: <606893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zammad: fix unpatched bash shebangs
+Date: Thu, 24 Dec 2026 13:05:40 +0000
+Message-ID: <601312.c8033862906@nixpkgs.nixlore.dev>
+In-Reply-To: <601312@nixpkgs.nixlore.dev>
+References: <601312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606893
-X-GitHub-Login: sachin-sankar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601312#issuecomment-8033862906
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601312`
+Commit: `d101d2593d4115e3232beec2f4626ce6a7ba0d6c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- zammad
