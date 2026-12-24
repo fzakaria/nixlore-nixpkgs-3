@@ -1,28 +1,26 @@
 From: "soupdiver" <soupdiver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mtr: fix build on darwin
-Date: Thu, 24 Dec 2026 13:00:44 +0000
-Message-ID: <606908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cbmbasic: fix build on darwin
+Date: Thu, 24 Dec 2026 13:00:51 +0000
+Message-ID: <606909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606909
 X-GitHub-Login: soupdiver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224130044.9rhs__5Bv3d6NUzsR6LtI2CPISVu5Y3PfvzVbrvxNbI@z>
+Message-ID: <20261224130051.v9O6oFTtqqfZgpYp39U03RIgW0bUbUv8UXUe-bnUIpI@z>
 
 I was looking to spend the extra tokens from Anthropic on something useful. Fixing some packages seems like a good idea.
 The work was done by Opus 5.6.
 
-- mtr 0.97 calls `addwstr()`, which the curses header only declares with `_XOPEN_SOURCE_EXTENDED`. glibc builds get that through `_GNU_SOURCE`, darwin does not.
-- Apply the upstream fix, which landed after the 0.97 release: https://github.com/traviscross/mtr/commit/81fded1cf449af7f53ea537904dc13c520df8bd4
-- Tested on aarch64-darwin and x86_64-linux: `mtr --report` to a public address works.
-- Hydra: https://hydra.nixos.org/build/358048647
-
+- The package removes the source's own `bool` typedef because GCC 15 defaults to C23. Clang defaults to C17, where `bool` needs a header.
+- Replace the typedef with `#include <stdbool.h>`, which works with both.
+- Tested on aarch64-darwin and x86_64-linux: the package test passes.
+- Hydra: https://hydra.nixos.org/build/356969855
 ```
-ui/curses.c:763:5: error: use of undeclared identifier 'addwstr'
+cbmbasic.c:250:3: error: use of undeclared identifier 'bool'
 ```
-
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
@@ -34,7 +32,7 @@ ui/curses.c:763:5: error: use of undeclared identifier 'addwstr'
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -58,5 +56,5 @@ ui/curses.c:763:5: error: use of undeclared identifier 'addwstr'
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606908
+GitHub: https://github.com/NixOS/nixpkgs/pull/606909
 base-commit: 3b2abcab9a7c7a8ab64a4a3299dceb51af1c09f5
