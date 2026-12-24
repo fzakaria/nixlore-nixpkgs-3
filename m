@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-script-exporter: 3.3.1 -> 3.3.2
-Date: Thu, 24 Dec 2026 02:38:39 +0000
-Message-ID: <606751.patch.e6374d517ec2@nixpkgs.nixlore.dev>
-In-Reply-To: <606751@nixpkgs.nixlore.dev>
-References: <606751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.xpadneo: install udev rules
+Date: Thu, 24 Dec 2026 02:38:59 +0000
+Message-ID: <606692.c8017869396@nixpkgs.nixlore.dev>
+In-Reply-To: <606692@nixpkgs.nixlore.dev>
+References: <606692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606751/commits/e6374d517ec258598a6dd21a8178339fc2e0ba21
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606692#issuecomment-8017869396
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-script-exporter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/prometheus-script-exporter/package.nix b/pkgs/by-name/pr/prometheus-script-exporter/package.nix
-index c04106538579..2ba916d6fb32 100644
---- a/pkgs/by-name/pr/prometheus-script-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-script-exporter/package.nix
-@@ -11,13 +11,13 @@ buildGoModule rec {
-   '';
- 
-   pname = "script_exporter";
--  version = "3.3.1";
-+  version = "3.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "ricoberger";
-     repo = "script_exporter";
-     rev = "v${version}";
--    hash = "sha256-tVjwOuaRv3zk7r9UFKdKmcnfaq7YtRVt4pSZt2NAhvI=";
-+    hash = "sha256-wMEYDDCDTv7jQfEtShf+11vpeX14LE9GmuBjLbr8Tec=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606692`
+Commit: `49b56f9a4040fea3c03b4168ddd5b2f4ae115a06`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 9 packages built:
+
+- linuxKernel.packages.linux_6_1.xpadneo
+- linuxPackages_zen.xpadneo (linuxKernel.packages.linux_zen.xpadneo)
+- linuxPackages.xpadneo (linuxKernel.packages.linux_6_18.xpadneo)
+- linuxPackages_latest.xpadneo (linuxKernel.packages.linux_7_4.xpadneo)
+- linuxPackages_xanmod.xpadneo (linuxKernel.packages.linux_xanmod.xpadneo)
+- linuxPackages_xanmod_latest.xpadneo (linuxPackages_xanmod_stable.xpadneo, linuxKernel.packages.linux_xanmod_latest.xpadneo, linuxKernel.packages.linux_xanmod_stable.xpadneo)
+- linuxKernel.packages.linux_7_3.xpadneo
+- linuxKernel.packages.linux_6_6.xpadneo
+- linuxKernel.packages.linux_6_12.xpadneo
