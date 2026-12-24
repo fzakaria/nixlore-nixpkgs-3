@@ -1,18 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurialFull: don't check Python metadata
-Date: Thu, 24 Dec 2026 18:34:42 +0000
-Message-ID: <606992.r6499876082@nixpkgs.nixlore.dev>
-In-Reply-To: <606992@nixpkgs.nixlore.dev>
-References: <606992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202612191 -> 0.1.202612231
+Date: Thu, 24 Dec 2026 20:46:54 +0000
+Message-ID: <606317.merged.1798145214@nixpkgs.nixlore.dev>
+In-Reply-To: <606317@nixpkgs.nixlore.dev>
+References: <606317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606992#pullrequestreview-6499876082
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606317
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224183442.nzW6KqkMdF6YpP9PecnvVs5VMhhH8Rp1Ht3qK4nU9KM@z>
 
-The PR's base branch is set to `master`, but this PR causes 9819 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as aefc0e1d538ff6b7b8a7163b6195a492ca59f713.
