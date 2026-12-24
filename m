@@ -1,51 +1,48 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python3Packages.fasttransform: 0.0.6 -> 0.0.8
-Date: Thu, 24 Dec 2026 09:06:16 +0000
-Message-ID: <606823.patch.a466c1014c3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python3Packages.fastai: fix plum-dispatch compat
+Date: Thu, 24 Dec 2026 09:06:17 +0000
+Message-ID: <606823.patch.279c5850a662@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/a466c1014c3ffd37c80c7b8e17d4d876141d9724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/279c5850a66224c292188d98a80afd7edcc222d8
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/AnswerDotAI/fasttransform/compare/0.0.6...0.0.8
-
-Changelog: https://github.com/AnswerDotAI/fasttransform/releases/tag/0.0.8
 ---
- pkgs/development/python-modules/fasttransform/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/python-modules/fastai/default.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/development/python-modules/fasttransform/default.nix b/pkgs/development/python-modules/fasttransform/default.nix
-index abbd84dc2531..0e4dcad722df 100644
---- a/pkgs/development/python-modules/fasttransform/default.nix
-+++ b/pkgs/development/python-modules/fasttransform/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fasttransform";
--  version = "0.0.6";
-+  version = "0.0.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "AnswerDotAI";
-     repo = "fasttransform";
-     tag = finalAttrs.version;
--    hash = "sha256-08DgFIBFRAwXSFiWeXmlDG8KeQ7xTqx9X++U8rlOvGs=";
-+    hash = "sha256-NjZSCahuJAAqbYombKivar9HXlVIehlCGkohFpVd0jo=";
+diff --git a/pkgs/development/python-modules/fastai/default.nix b/pkgs/development/python-modules/fastai/default.nix
+index 7309fb241438..e0758d77a923 100644
+--- a/pkgs/development/python-modules/fastai/default.nix
++++ b/pkgs/development/python-modules/fastai/default.nix
+@@ -38,10 +38,25 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-VTyBBU3yCW08VxJbKASo0vwTudj/g81FwiOVqplaqqw=";
    };
  
-   build-system = [ setuptools ];
-@@ -40,7 +40,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     description = "Main building block of data pipelines in fastai";
-     homepage = "https://github.com/AnswerDotAI/fasttransform";
--    changelog = "https://github.com/AnswerDotAI/fasttransform/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/AnswerDotAI/fasttransform/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-   };
++  # Plum 2.11 removed this private resolver:
++  # https://github.com/beartype/plum/pull/303
++  postPatch = ''
++    substituteInPlace fastai/data/core.py \
++      --replace-fail \
++        'show_batch._resolve_method_with_cache((x_typ, y_typ, samples_typ))[0]' \
++        'show_batch.invoke(x_typ, y_typ, samples_typ)'
++  '';
++
+   build-system = [
+     setuptools
+   ];
+ 
++  pythonRelaxDeps = [
++    # The upper bound was added for a compiled-wheel regression fixed in 2.10.1:
++    # https://github.com/fastai/fastai/pull/4166
++    # https://github.com/beartype/plum/pull/319
++    "plum-dispatch"
++  ];
+   dependencies = [
+     cloudpickle
+     fastcore
