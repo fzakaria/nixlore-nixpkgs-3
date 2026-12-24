@@ -1,27 +1,40 @@
-From: "iniw" <iniw@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] helium-bin: init at 0.23.4.1
-Date: Thu, 24 Dec 2026 04:12:36 +0000
-Message-ID: <605069.rc5041849356@nixpkgs.nixlore.dev>
-In-Reply-To: <605069.patch.a7239774287f@nixpkgs.nixlore.dev>
-References: <605069@nixpkgs.nixlore.dev> <605069.patch.a7239774287f@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aioairzone: 1.2.1 -> 1.2.2
+Date: Thu, 24 Dec 2026 04:09:51 +0000
+Message-ID: <606772.patch.2793994da5f1@nixpkgs.nixlore.dev>
+In-Reply-To: <606772@nixpkgs.nixlore.dev>
+References: <606772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605069#discussion_r5041849356
-X-GitHub-Login: iniw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606772/commits/2793994da5f1a4653b90918f0d5d218847869615
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224040951.gbP_Zc2KUyDCKnlOXY0QOBDToXI0X35BXCxcDkr7U-4@z>
 
-> diff --git a/pkgs/by-name/he/helium-bin/package.nix b/pkgs/by-name/he/helium-bin/package.nix
-> @@ -0,0 +1,129 @@
-> [...]
-> +  preFixup = ''
-> +    gappsWrapperArgs+=(
-> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libglvnd ]}"
-> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-> +    )
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script { };
+---
+ pkgs/development/python-modules/aioairzone/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Plain `nix-update-script { }` only updates the `src` hash for the current system (`x86_64-linux`), leaving `aarch64-linux` with a stale hash on updates. A small update script that prefetches all platforms in `meta.platforms` (e.g. looping with `update-source-version --system=$system` like [`bruno-bin`](https://github.com/NixOS/nixpkgs/blob/1e69be93f90631933f1b6cb823bc985c152d2575/pkgs/by-name/br/bruno-bin/package.nix#L44-L55)) avoids breaking `aarch64-linux` on automated bumps.
+diff --git a/pkgs/development/python-modules/aioairzone/default.nix b/pkgs/development/python-modules/aioairzone/default.nix
+index f31066baa4de..d7ec95043f83 100644
+--- a/pkgs/development/python-modules/aioairzone/default.nix
++++ b/pkgs/development/python-modules/aioairzone/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "aioairzone";
+-  version = "1.2.1";
++  version = "1.2.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Noltari";
+     repo = "aioairzone";
+     tag = finalAttrs.version;
+-    hash = "sha256-hGpfILQewBZgnYJbQn0rSnxHn4lMFEV6ipCh3QojhTo=";
++    hash = "sha256-EBYULmSpYR9/xOtR70urI1NtadTH8a5jHB2nFktAEnw=";
+   };
+ 
+   build-system = [ setuptools ];
