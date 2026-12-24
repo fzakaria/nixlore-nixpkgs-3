@@ -1,22 +1,21 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/stalwart: update module for 0.16/1.0+
-Date: Thu, 24 Dec 2026 15:11:34 +0000
-Message-ID: <552103.c8037420175@nixpkgs.nixlore.dev>
-In-Reply-To: <552103@nixpkgs.nixlore.dev>
-References: <552103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blood: init at 0.0.19
+Date: Thu, 24 Dec 2026 15:11:35 +0000
+Message-ID: <606197.c8037420833@nixpkgs.nixlore.dev>
+In-Reply-To: <606197@nixpkgs.nixlore.dev>
+References: <606197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#issuecomment-8037420175
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606197#issuecomment-8037420833
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One more catch for the provisionoing script:
-> 
-> I've had it poll for the stalwart server to be alive, but it got itself ratelimited and thus banned and then continued polling and then just never recovered.
+Just for completeness...
 
-For this, it might make sense to hard-apply a rate-limiting configuration that ensures, `127.0.0.1`/`::1` is never rate-limited…
-- can this have negative consequences (e.g. accidentally not having a rate-limit when the requests arrive from a reverse-proxy which doesn't set the remote IP but instead uses a loopback address)?
-- this would require some additional logic in the Lua script building the NDJSON plan to ensure, nothing in the `provision` config conflicts with this
-- is this something, that should potentially be solved upstream? I believe this would be the most reasonable solution.
+> We don't want to include projects that are too immature **or are going to be abandoned immediately.** In case of doubt, **check with upstream.**
+
+Upstream is an Anomaly, an established company behind Opencode that is [actively rewriting their stack](https://x.com/thdxr/status/2135473786283495887) to this language, so I think it's safe to assume it won't be abandoned anytime soon.
+
+The "or" in the guideline seems to imply that even an immature project can be accepted if it's clear that it's going to continue to be maintained
