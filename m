@@ -1,31 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: enable structuredAttrs
-Date: Thu, 24 Dec 2026 12:41:49 +0000
-Message-ID: <592610.c8033246255@nixpkgs.nixlore.dev>
-In-Reply-To: <592610@nixpkgs.nixlore.dev>
-References: <592610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] omnidiff: init at 0.3.0
+Date: Thu, 24 Dec 2026 12:42:03 +0000
+Message-ID: <581923.rc5046305353@nixpkgs.nixlore.dev>
+In-Reply-To: <581923.patch.3ddc5400d467@nixpkgs.nixlore.dev>
+References: <581923@nixpkgs.nixlore.dev> <581923.patch.3ddc5400d467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592610#issuecomment-8033246255
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581923#discussion_r5046305353
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/om/omnidiff/package.nix b/pkgs/by-name/om/omnidiff/package.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 592610 --package busybox.tests --package busybox`
-Commit: `d17e5b6c0a40731a93b8c1e86dc8070ebc379af8`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- busybox.tests.withCheck
-
-  ✅ 1 package built:
-
-- busybox
+This needs to be conditional on `stdenv.buildPlatform.canExecute stdenv.hostPlatform`
