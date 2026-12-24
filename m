@@ -1,59 +1,33 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Tristan Ross" <rosscomputerguy@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python314: 3.14.10 -> 3.14.11
-Date: Thu, 24 Dec 2026 09:41:46 +0000
-Message-ID: <606832.patch.f202ae98020f@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] llvmPackages_23: 23.1.6 -> 23.1.7
+Date: Thu, 24 Dec 2026 09:41:47 +0000
+Message-ID: <606832.patch.671faaecf0eb@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/f202ae98020fceab8fdb361024d2bda7c8051d44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/671faaecf0ebb88e31886f2a25e728b02f083da5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094146.BuFV7Sj_l4-pt4UJy32pxqUbpvjGqCCu0z-m8t2Qick@z>
+Message-ID: <20261224094147.hBbs5PazjzTX82JrKEtRkOxdi-y8s4l9epJ9CLDE1aE@z>
 
-https://docs.python.org/release/3.14.11/whatsnew/changelog.html
-
-Fixes:
-CVE-2026-107784, CVE-2026-113351, CVE-2026-115506, CVE-2026-115559,
-CVE-2026-115791, CVE-2026-116566, CVE-2026-117610, CVE-2026-118370,
-CVE-2026-119170, CVE-2026-124249, CVE-2026-124317, CVE-2026-124851,
-CVE-2026-128241, CVE-2026-134703, CVE-2026-16052
-
-(cherry picked from commit d6382c476c3dc20ef0578f2da164202c507b263a)
+(cherry picked from commit 69a87e1cc029236e4e8bf174db1e6bd67c78dd92)
 ---
- pkgs/development/interpreters/python/cpython/default.nix | 2 +-
- pkgs/development/interpreters/python/default.nix         | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/llvm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index c710d1edea1b..b7c8d719b209 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -396,7 +396,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # errors.
-     ./virtualenv-permissions.patch
-   ]
--  ++ optionals (pythonAtLeast "3.13" && pythonOlder "3.15") [
-+  ++ optionals (pythonAtLeast "3.13" && pythonOlder "3.14") [
-     ./3.13/virtualenv-permissions.patch
-   ]
-   ++ optionals (mimetypesSupport && pythonAtLeast "3.16") [
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 34899c3ad595..6653938d2bee 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -20,10 +20,10 @@
-         sourceVersion = {
-           major = "3";
-           minor = "14";
--          patch = "10";
-+          patch = "11";
-           suffix = "";
-         };
--        hash = "sha256-3kFKVxGavvUnhNiZPjQdU67WNfwrBcJgfZ+YosW3IDI=";
-+        hash = "sha256-cAtlRMOdq1jc3i2TWOd6NAiZWqG/n6brURBUMv5OYzU=";
-       };
-     };
- 
+diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
+index 78a4a8899602..91fedf50ce29 100644
+--- a/pkgs/development/compilers/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/default.nix
+@@ -27,7 +27,7 @@ let
+     "20.1.8".officialRelease.sha256 = "sha256-ysyB/EYxi2qE9fD5x/F2zI4vjn8UDoo1Z9ukiIrjFGw=";
+     "21.1.8".officialRelease.sha256 = "sha256-pgd8g9Yfvp7abjCCKSmIn1smAROjqtfZaJkaUkBSKW0=";
+     "22.1.8".officialRelease.sha256 = "sha256-SF7wFuh4kXZTytpdgX7vUZItKtRobnVICm+ixze4iG0=";
+-    "23.1.6".officialRelease.sha256 = "sha256-zhZdCo2xbt9G9wKTsLsjDZcdA+zn+fi9ygd0hkNe3Rc=";
++    "23.1.7".officialRelease.sha256 = "sha256-ludWHa9zIF44LOKUfviLpsiYQ19V+EUH9Q2qDhD4KXk=";
+     "24.0.0-git".gitRelease = {
+       rev = "90d1fabfcc3f99cb5438c260bafdfd5d4214c493";
+       rev-version = "24.0.0-unstable-2026-11-22";
