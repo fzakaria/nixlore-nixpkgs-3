@@ -1,43 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sequoia-sq: disable tests (always fail on rust-1.100)
-Date: Thu, 24 Dec 2026 16:43:05 +0000
-Message-ID: <606973.patch.45e0e8516d1a@nixpkgs.nixlore.dev>
-In-Reply-To: <606973@nixpkgs.nixlore.dev>
-References: <606973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5: 2.3.0 -> 2.3.1
+Date: Thu, 24 Dec 2026 16:43:48 +0000
+Message-ID: <606899.c8039903481@nixpkgs.nixlore.dev>
+In-Reply-To: <606899@nixpkgs.nixlore.dev>
+References: <606899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606973/commits/45e0e8516d1a8bbd427af9488966457fa2064d5a
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606899#issuecomment-8039903481
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the tests fail as https://hydra.nixos.org/build/358362723:
+> Oh wait, maybe these are too much rebuilds for `master`?
 
-```
-thread 'cli::pki::vouch::replay::sq_pki_vouch_replay' (8995) panicked at /build/sequoia-sq-1.5.1-vendor/source-registry-0/assert_cmd-2.2.2/src/cargo.rs:232:5:
-`CARGO_BIN_EXE_sq` is unset
-help: if this is running within a unit test, move it to an integration test to gain access to `CARGO_BIN_EXE_sq`
-```
----
- pkgs/by-name/se/sequoia-sq/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
-index 8d908e5291bf..bebb69f5c6fd 100644
---- a/pkgs/by-name/se/sequoia-sq/package.nix
-+++ b/pkgs/by-name/se/sequoia-sq/package.nix
-@@ -55,9 +55,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # key store daemon binds a loopback socket
-   __darwinAllowLocalNetworking = true;
- 
--  doCheck = true;
-+  # Had to disable checks and installchecks on rust 1.100 untils fixed upstream:
-+  #   https://gitlab.com/sequoia-pgp/sequoia-sq/-/work_items/677
-+  doCheck = false;
-   nativeInstallCheckInputs = [ versionCheckHook ];
--  doInstallCheck = true;
-+  doInstallCheck = false;
-   versionCheckProgramArg = "version";
- 
-   postInstall = ''
+It is a compromise. I based it against master, since it fixes a bunch of CVEs.
