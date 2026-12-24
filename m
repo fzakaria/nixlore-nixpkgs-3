@@ -1,15 +1,15 @@
 From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.nox: fix build
-Date: Thu, 24 Dec 2026 22:02:52 +0000
-Message-ID: <606980.merged.1798149772@nixpkgs.nixlore.dev>
-In-Reply-To: <606980@nixpkgs.nixlore.dev>
-References: <606980@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python314Packages.nox
+Date: Thu, 24 Dec 2026 22:02:54 +0000
+Message-ID: <606570.closed.1798149774@nixpkgs.nixlore.dev>
+In-Reply-To: <606570@nixpkgs.nixlore.dev>
+References: <606570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606570
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0343971fa85a81cd77531e71427ae85fe35f8e19.
+Closed.
