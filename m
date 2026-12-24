@@ -1,49 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mochi: 26.12.1 -> 26.12.2
-Date: Thu, 24 Dec 2026 22:59:46 +0000
-Message-ID: <607078.patch.3f533d488501@nixpkgs.nixlore.dev>
-In-Reply-To: <607078@nixpkgs.nixlore.dev>
-References: <607078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nuvio-desktop: init at 0.1.45-beta
+Date: Thu, 24 Dec 2026 22:58:35 +0000
+Message-ID: <607077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607078/commits/3f533d4885015688494b19af2aa12c74fdddc288
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607077
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224225835.vW0kZjFCEtcqvdItgFUcXGeEJswRVK8-iOx4qvtzk6I@z>
 
-(cherry picked from commit 2fd2964e229bbce20b7f23a2e5152a86ae5b4281)
+[Nuvio](https://nuvio.tv); a multiplayer media player. Similar to [Stremio](https://stremio.com)
+
+Packaging the AppImage is required over the source build since upstream bundles in some API keys to connect to its backend services (e.g. user management).
+
+From source builds would be beneficial for self hosting. Though, that can be added later.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/mo/mochi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/mo/mochi/package.nix b/pkgs/by-name/mo/mochi/package.nix
-index d8c23f564107..761b267cbdeb 100644
---- a/pkgs/by-name/mo/mochi/package.nix
-+++ b/pkgs/by-name/mo/mochi/package.nix
-@@ -12,14 +12,14 @@
- 
- let
-   pname = "mochi";
--  version = "26.12.1";
-+  version = "26.12.2";
- 
-   linux = appimageTools.wrapType2 (finalAttrs: {
-     inherit pname version meta;
- 
-     src = fetchurl {
-       url = "https://download.mochi.cards/releases/Mochi-${version}.AppImage";
--      hash = "sha256-H4lcpLVq1uDBozTQXqLGbf/BZKpRjlKOXR+hmeHk6pM=";
-+      hash = "sha256-BLXwOCru29LPAaOgXAtPTwEMp6vSweqCsjCDDZ6T/hY=";
-     };
- 
-     extraPkgs = pkgs: [ libxshmfence ];
-@@ -40,7 +40,7 @@ let
- 
-     src = fetchurl {
-       url = "https://download.mochi.cards/releases/Mochi-${version}-arm64.dmg";
--      hash = "sha256-r7gpqGl11ZBfNWV6PQDrAz5GwyqKgX8ckcUVTM2L6mo=";
-+      hash = "sha256-5fr9INppGzNfJ1NklcnRUo6SG00GYBzvuNfJXqCS2TM=";
-     };
- 
-     sourceRoot = ".";
+GitHub: https://github.com/NixOS/nixpkgs/pull/607077
+base-commit: e5c222d0eed4cfecd95169392cd168e5fbc0fbbf
