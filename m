@@ -1,38 +1,44 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.customisation: use findFirst in callPackageWith error path
-Date: Thu, 24 Dec 2026 11:52:05 +0000
-Message-ID: <606878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.customisation: use findFirst in callPackageWith error path
+Date: Thu, 24 Dec 2026 11:52:06 +0000
+Message-ID: <606878.patch.a6143bd91784@nixpkgs.nixlore.dev>
+In-Reply-To: <606878@nixpkgs.nixlore.dev>
+References: <606878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606878/commits/a6143bd91784820fbb437f579ecab4d471bc0d41
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `lib/customisation.nix`:
-  - `callPackageWith`: use `findFirst` instead of `head (filter ...)`
-
-### Tests
-- `lib/tests/misc.nix`: `[ ]`
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy] (draft created with Antigravity (Gemini) + `nixperf`; pending human review before marking ready).
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Antigravity (Gemini)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606878
-base-commit: 6ada463490b924b7d9dd622bb63aaa01699f2b4f
+ lib/customisation.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index c0f41db0ecba..767b542d550b 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -15,6 +15,7 @@ let
+     elemAt
+     extends
+     filter
++    findFirst
+     flatten
+     functionArgs
+     head
+@@ -274,10 +275,10 @@ rec {
+         autoArgs: fn: args: fargs: unpassedArgs:
+         let
+           # The first missing arg
+-          arg = head (
++          arg = findFirst (name: !fargs.${name}) (throw "callPackageWith: internal error: no missing arg") (
+             # Filter out the default args. We did a similar computation in the
+             # happy path, but we're okay recomputing it in an error case
+-            filter (name: !fargs.${name}) (attrNames unpassedArgs)
++            attrNames unpassedArgs
+           );
+           # Get a list of suggested argument names for a given missing one
+           getSuggestions =
