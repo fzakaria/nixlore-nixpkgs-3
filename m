@@ -1,31 +1,30 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] nixos/tests/wrappers: adopt
-Date: Thu, 24 Dec 2026 09:07:32 +0000
-Message-ID: <606823.patch.47144db14e4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] nixos/release-combined: add nixosTests.wrappers
+Date: Thu, 24 Dec 2026 09:07:33 +0000
+Message-ID: <606823.patch.e19e04c492c1@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/47144db14e4bd2c2f1dca6ca4cf49e7fa25d8f7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/e19e04c492c1680243abaf794f114bf627b3a9a6
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/wrappers.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/release-combined.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/tests/wrappers.nix b/nixos/tests/wrappers.nix
-index 83c155fce1b0..5bff5f79ec37 100644
---- a/nixos/tests/wrappers.nix
-+++ b/nixos/tests/wrappers.nix
-@@ -38,6 +38,8 @@ in
- {
-   name = "wrappers";
- 
-+  meta.maintainers = with lib.maintainers; [ grimmauld ];
-+
-   nodes.machine =
-     { lib, pkgs, ... }:
-     {
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index 308a674c1072..f38a45ede65b 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -190,6 +190,7 @@ rec {
+         (onFullSupported "nixos.tests.switchTest-units")
+         (onFullSupported "nixos.tests.switchTest-user")
+         (onFullSupported "nixos.tests.udisks2")
++        (onFullSupported "nixos.tests.wrappers")
+         (onFullSupported "nixos.tests.xfce")
+         (onFullSupported "nixpkgs.emacs")
+         (onFullSupported "nixpkgs.jdk")
