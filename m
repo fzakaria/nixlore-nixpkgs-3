@@ -1,107 +1,35 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] petsc: 3.25.5 -> 3.26.2; bulk upgrade of petsc related packages
-Date: Wed, 23 Dec 2026 12:45:47 +0000
-Message-ID: <605994.c7993077904@nixpkgs.nixlore.dev>
-In-Reply-To: <605994@nixpkgs.nixlore.dev>
-References: <605994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papirus-icon-theme: don't propagate breeze-icons dev output
+Date: Thu, 24 Dec 2026 15:13:19 +0000
+Message-ID: <605144.c8037467990@nixpkgs.nixlore.dev>
+In-Reply-To: <605144@nixpkgs.nixlore.dev>
+References: <605144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994#issuecomment-7993077904
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605144#issuecomment-8037467990
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223124547.p5uhjLArrLpzvoEuag6hbKLJoF6RufxfjIMOZKUXHg8@z>
+Message-ID: <20261224151319.KHaG2W57vLRj6Dmqc7-s5Hu43Uk2OX86-sXK1oAseXY@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Thanks for the clarification. I ran two experiments in a NixOS VM with `papirus-maia-icon-theme` installed.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+First, I confirmed that this PR preserves the parent theme symlinks in Papirus and reproduces the reported closure size of 626.3 MiB.
 
-Command: `nixpkgs-review pr 605994`
-Commit: [`f42b1f99fa7d154de88a218d2b8378627c549c44`](https://github.com/NixOS/nixpkgs/commit/f42b1f99fa7d154de88a218d2b8378627c549c44) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f42b1f99fa7d154de88a218d2b8378627c549c44..pull/605994/head))
-Merge: [`0c432bc79cef5bbf3945be6b63cafdb91de81ac2`](https://github.com/NixOS/nixpkgs/commit/0c432bc79cef5bbf3945be6b63cafdb91de81ac2)
+Then I modified the Papirus Maia derivation to use:
 
-Triggered by @qbisi (84267544)
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/51320898117/attempts/1
+```nix
+buildInputs = [
+  papirus-icon-theme
+  hicolor-icon-theme
+];
+```
 
----
-### `x86_64-linux`
-:white_check_mark: 36 packages built:
+All six expected parent theme symlinks were created correctly, including those pointing to Breeze and Breeze Dark. An explicit Breeze dependency was unnecessary because the setup hook could discover these themes through Papirus's existing symlinks.
 
-- kahip
-- petsc
-- precice
-- getdp
-- dolfinx
-- python313Packages.fenics-basix
-- python313Packages.fenics-ufl
-- python313Packages.fenics-ffcx
-- python313Packages.firedrake-fiat
-- python313Packages.firedrake-rtree
-- python313Packages.firedrake-ufl
-- python313Packages.kahip
-- python313Packages.mpi-pytest
-- python313Packages.fenics-dolfinx
-- python313Packages.petsctools
-- python313Packages.pyadjoint-ad
-- python313Packages.petsc4py
-- python313Packages.slepc4py
-- python314Packages.fenics-basix
-- python314Packages.fenics-dolfinx
-- python314Packages.fenics-ffcx
-- python314Packages.fenics-ufl
-- python313Packages.pyprecice
-- python314Packages.firedrake-fiat
-- python314Packages.firedrake-rtree
-- python314Packages.firedrake-ufl
-- python314Packages.kahip
-- python314Packages.mpi-pytest
-- python314Packages.petsc4py
-- python314Packages.petsctools
-- python314Packages.pyadjoint-ad
-- python313Packages.firedrake
-- python314Packages.slepc4py
-- slepc
-- python314Packages.pyprecice
-- python314Packages.firedrake
+The Papirus Maia closure decreased from 996.7 MiB to 635.2 MiB. Its closure now consists of the Papirus closure plus the Papirus Maia package itself.
 
----
-### `aarch64-linux`
-:white_check_mark: 36 packages built:
+These results support the proposed optimization.
 
-- kahip
-- petsc
-- getdp
-- precice
-- python313Packages.fenics-basix
-- python313Packages.fenics-ffcx
-- python313Packages.fenics-ufl
-- dolfinx
-- python313Packages.fenics-dolfinx
-- python313Packages.firedrake-rtree
-- python313Packages.firedrake-ufl
-- python313Packages.kahip
-- python313Packages.mpi-pytest
-- python313Packages.petsc4py
-- python313Packages.petsctools
-- python313Packages.pyadjoint-ad
-- python313Packages.firedrake-fiat
-- python313Packages.slepc4py
-- python314Packages.fenics-basix
-- python313Packages.pyprecice
-- python314Packages.fenics-dolfinx
-- python314Packages.fenics-ufl
-- python314Packages.fenics-ffcx
-- python314Packages.firedrake-fiat
-- python314Packages.firedrake-rtree
-- python314Packages.firedrake-ufl
-- python314Packages.kahip
-- python314Packages.mpi-pytest
-- python314Packages.petsc4py
-- python314Packages.petsctools
-- python313Packages.firedrake
-- python314Packages.pyadjoint-ad
-- python314Packages.firedrake
-- python314Packages.slepc4py
-- slepc
-- python314Packages.pyprecice
+My remaining concern is that the change removes the transitive availability of the `hicolor-icon-theme` setup hook. Since the Nixpkgs manual currently recommends propagating parent icon themes, I think we should also clarify the documentation to explain when propagation is necessary and when ordinary build inputs are sufficient.
