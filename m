@@ -1,17 +1,33 @@
-From: "nix-julia" <nix-julia@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xray: 26.11.9 -> 26.12.22
-Date: Thu, 24 Dec 2026 13:11:34 +0000
-Message-ID: <606845.c8034022510@nixpkgs.nixlore.dev>
-In-Reply-To: <606845@nixpkgs.nixlore.dev>
-References: <606845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] gnome: 51.1 -> 51.2
+Date: Thu, 24 Dec 2026 13:12:33 +0000
+Message-ID: <600515.r6496634336@nixpkgs.nixlore.dev>
+In-Reply-To: <600515@nixpkgs.nixlore.dev>
+References: <600515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606845#issuecomment-8034022510
-X-GitHub-Login: nix-julia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515#pullrequestreview-6496634336
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A test defined in passthru.tests did not pass.
+Approved.
 
-I tested the package locally and its functionality worked as expected.
+For all:
+
+- Built on x86-64-linux
+- NEWS looks unproblematic
+- Diff LGTM
+
+For epiphany,gnome-boxes,gnome-control-center,gnome-maps,gnome-music,gnome-software,nautilus,loupe:
+
+- Verified basic functionality
+
+For gnome-shell,mutter:
+
+- Ran the desktop for a day, saw no issues
+
+Verified that the nautilus patches are no longer needed.
+
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
