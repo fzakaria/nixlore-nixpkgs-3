@@ -1,20 +1,24 @@
-From: "CactiChameleon9" <CactiChameleon9@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfposter: 0.8.1 -> 0.9.1
-Date: Thu, 24 Dec 2026 09:36:00 +0000
-Message-ID: <504658.c8028375095@nixpkgs.nixlore.dev>
-In-Reply-To: <504658@nixpkgs.nixlore.dev>
-References: <504658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] rust-rover: 2026.3.2 -> 2026.3.3
+Date: Thu, 24 Dec 2026 09:39:04 +0000
+Message-ID: <606830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504658#issuecomment-8028375095
-X-GitHub-Login: CactiChameleon9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606830
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, I can make a new issue for this... but just wanted to first check if this was working at the time of packaging?
+Bot-based backport to `release-26.11`, triggered by a label in #606762.
 
-Seems like the current version of pypdf doesn't support the methods that pdfposter is trying to use:
-```
-pypdf.errors.DeprecationError: Calling `PageObject.replace_contents()` for pages not assigned to a writer is deprecated and has been removed in pypdf 7.0.0. Attach the page to the writer first or use `PdfWriter(clone_from=...)` directly. The existing approach has proved being unreliable.
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606830
+base-commit: 9ff2bd4e870888219fd7674b48c520a2dc95644d
