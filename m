@@ -1,56 +1,93 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <gliczy.h@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mgba: 0.10.5 -> 0.11.0
-Date: Thu, 24 Dec 2026 06:08:40 +0000
-Message-ID: <606794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mgba: 0.10.5 -> 0.11.0
+Date: Thu, 24 Dec 2026 06:08:41 +0000
+Message-ID: <606794.patch.f1b3ed4d0b29@nixpkgs.nixlore.dev>
+In-Reply-To: <606794@nixpkgs.nixlore.dev>
+References: <606794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606794/commits/f1b3ed4d0b29d981fff43e8f03ad515405cb9d81
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mgba-emu/mgba/blob/0.11.0/CHANGES
-Diff: https://github.com/mgba-emu/mgba/compare/0.10.5...0.11.0
-
-Tested both the sdl and qt6 backends.
-
-When using the qt6 backend, I get this warning on launch `Failed to open VDPAU backend libvdpau_nvidia.so: cannot open shared object file: No such file or directory`, but I couldn't figure out how to fix this and I do not have an NVIDIA gpu.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606794
-base-commit: 0246c872ce390aecd29c5fde450eddec30de4368
+ pkgs/by-name/mg/mgba/package.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/mg/mgba/package.nix b/pkgs/by-name/mg/mgba/package.nix
+index 6834c5243eee..d324ebfb9cce 100644
+--- a/pkgs/by-name/mg/mgba/package.nix
++++ b/pkgs/by-name/mg/mgba/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  SDL2,
++  sdl3,
+   cmake,
+   fetchFromGitHub,
+   ffmpeg,
+@@ -8,10 +8,10 @@
+   libedit,
+   elfutils,
+   libepoxy,
+-  libsForQt5,
+   libzip,
+   lua5_2_compat,
+   minizip,
++  qt6,
+   pkg-config,
+   stdenv,
+   wrapGAppsHook3,
+@@ -20,7 +20,7 @@
+ 
+ let
+   lua = lua5_2_compat;
+-  inherit (libsForQt5)
++  inherit (qt6)
+     qtbase
+     qtmultimedia
+     qttools
+@@ -30,13 +30,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mgba";
+-  version = "0.10.5";
++  version = "0.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mgba-emu";
+     repo = "mgba";
+     tag = finalAttrs.version;
+-    hash = "sha256-Za2o06odeisnrE3i7w54OeaPXHscZAaD1+EXii7bnuk=";
++    hash = "sha256-j7FPxWDSGkXc20i8Qq4z0F12gVOLp+nmBSh4Rp9iA+o=";
+   };
+ 
+   outputs = [
+@@ -48,7 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   nativeBuildInputs = [
+-    SDL2
+     cmake
+     pkg-config
+     wrapGAppsHook3
+@@ -56,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    SDL2
++    sdl3
+     ffmpeg
+     libedit
+     elfutils
+@@ -72,8 +71,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ qtwayland ];
+ 
+   cmakeFlags = [
+-    # TODO: drop in the next version bump
+-    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10")
+     (lib.cmakeBool "USE_DISCORD_RPC" enableDiscordRpc)
+   ];
+ 
