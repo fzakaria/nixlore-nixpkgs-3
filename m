@@ -1,44 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drupal: 12.0.0 -> 12.0.1
-Date: Thu, 24 Dec 2026 02:12:31 +0000
-Message-ID: <606746.patch.58b052f0f3c8@nixpkgs.nixlore.dev>
-In-Reply-To: <606746@nixpkgs.nixlore.dev>
-References: <606746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fabric-installer: 1.1.2 -> 2.0.1
+Date: Thu, 24 Dec 2026 02:12:48 +0000
+Message-ID: <606228.r6489816788@nixpkgs.nixlore.dev>
+In-Reply-To: <606228@nixpkgs.nixlore.dev>
+References: <606228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606746/commits/58b052f0f3c8c49eb18515c9b60baffe056780ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606228#pullrequestreview-6489816788
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/drupal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/dr/drupal/package.nix b/pkgs/by-name/dr/drupal/package.nix
-index e7d9a7c52dbf..2959a13d3948 100644
---- a/pkgs/by-name/dr/drupal/package.nix
-+++ b/pkgs/by-name/dr/drupal/package.nix
-@@ -8,18 +8,18 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "drupal";
--  version = "12.0.0";
-+  version = "12.0.1";
- 
-   src = fetchFromGitLab {
-     domain = "git.drupalcode.org";
-     owner = "project";
-     repo = "drupal";
-     tag = finalAttrs.version;
--    hash = "sha256-xvX+ynU8WKQFO64pMDzZd42ojWDuydHBh+NAMczS6xQ=";
-+    hash = "sha256-oHJ9/1/lnLZKjINNF0RjkksKof0KsdDPGZG5aXHDrSs=";
-   };
- 
-   composerNoPlugins = false;
--  vendorHash = "sha256-X6hsT6K2+eg2ePy+PXnv6F5zEzJZUnRDSk2NOUk2tSY=";
-+  vendorHash = "sha256-O23BAXiX5koiXWfNZJ9GRLOmu0FXMlqHIsnafSuisuY=";
- 
-   passthru = {
-     tests = {
+Launches for me
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
