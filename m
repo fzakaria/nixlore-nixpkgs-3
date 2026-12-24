@@ -1,23 +1,54 @@
-From: "LRFLEW" <LRFLEW@users.noreply.github.com>
+From: "ryota2357" <ryota2357@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [26.11] framework-settings: 1.0.0 -> 1.2.0
-Date: Tue, 29 Dec 2026 12:26:59 +0000
-Message-ID: <608854.r6544774964@nixpkgs.nixlore.dev>
-In-Reply-To: <608854@nixpkgs.nixlore.dev>
-References: <608854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-apple-macros: 1.4.1 -> 1.5.0
+Date: Thu, 24 Dec 2026 06:03:41 +0000
+Message-ID: <606792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608854#pullrequestreview-6544774964
-X-GitHub-Login: LRFLEW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606792
+X-GitHub-Login: ryota2357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224060341.iOYJrENlfxzR-TzP2HFMexhcVA0_xTETDemUh3TmDxM@z>
 
-Approved.
+Change log: https://github.com/xtool-org/OpenAppleMacros/releases/tag/v1.5.0
 
-Backporting the maintainers change makes complete sense, and I 100% support it.
+The automated update succeeded but did not update to the latest version: https://nixpkgs-update-logs.nixos.org/open-apple-macros/2026-12-21.log, so I also added `passthru.updateScript`.
 
-Backporting the updates is one of those things that, as I understand the policy, needs to be considered carefully. However, since this package is not a dependency of any other project (even outside of nixpkgs, as far as I'm aware), this should be a relatively safe change. Since it does address significant bugs, it makes sense to me to backport it.
+## Things done
 
-:+1: LGTM
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Reviewed-by: LRFLEW <LRFLEW@users.noreply.github.com>
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606792
+base-commit: 60fbfe8d735ce4341bab3bc69fe17eabdec19892
