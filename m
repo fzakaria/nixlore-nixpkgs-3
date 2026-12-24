@@ -1,33 +1,56 @@
-From: "Benjamin" <notmeguy404@waifu.club>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] simplescreenrecorder: add not3meguy to maintainers
-Date: Thu, 24 Dec 2026 16:27:18 +0000
-Message-ID: <606971.patch.575b2d4f841c@nixpkgs.nixlore.dev>
-In-Reply-To: <606971@nixpkgs.nixlore.dev>
-References: <606971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.awkward: 2.15.1 -> 2.16.0
+Date: Thu, 24 Dec 2026 16:18:13 +0000
+Message-ID: <606968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606971/commits/575b2d4f841c787e3ed0bfde4ff2e65bd5b75710
-X-GitHub-Login: not3meguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606968
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224161813.IxYKQfAeYqiui2YHnMqCjoDVi1EYDjMcwa-_sZV7Gp0@z>
+
+
+Diff: https://github.com/scikit-hep/awkward/compare/v2.15.1...v2.16.0
+Changelog: https://github.com/scikit-hep/awkward/releases/tag/v2.16.0
+
+cc @veprbl
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/si/simplescreenrecorder/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/si/simplescreenrecorder/package.nix b/pkgs/by-name/si/simplescreenrecorder/package.nix
-index c8e48e0a61d4..4df2742a828e 100644
---- a/pkgs/by-name/si/simplescreenrecorder/package.nix
-+++ b/pkgs/by-name/si/simplescreenrecorder/package.nix
-@@ -78,7 +78,9 @@ stdenv.mkDerivation {
-     homepage = "https://maartenbaert.be/simplescreenrecorder";
-     license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.linux;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      not3meguy
-+    ];
-   };
- }
- <<<<<<< Updated upstream
+GitHub: https://github.com/NixOS/nixpkgs/pull/606968
+base-commit: f4582cb0186584ad9fd9d85045a3eed49a6e8366
