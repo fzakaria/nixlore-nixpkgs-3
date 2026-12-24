@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-psx: 0-unstable-2026-12-11 -> 0-unstable-2026-12-23
-Date: Thu, 24 Dec 2026 23:07:05 +0000
-Message-ID: <606657.merged.1798153625@nixpkgs.nixlore.dev>
-In-Reply-To: <606657@nixpkgs.nixlore.dev>
-References: <606657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opendal: 0.47.12 -> 0.48.0
+Date: Thu, 24 Dec 2026 23:07:20 +0000
+Message-ID: <604929.c8049053068@nixpkgs.nixlore.dev>
+In-Reply-To: <604929@nixpkgs.nixlore.dev>
+References: <604929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606657
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604929#issuecomment-8049053068
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f84d455a022a47fb04ee19ce217b4a298153399.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604929`
+Commit: `2c217b305c6703fd751acf19c8290efc03b74174`
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python314Packages.opendal
+- python313Packages.opendal
