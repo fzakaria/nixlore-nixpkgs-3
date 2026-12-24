@@ -1,63 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] getmail6: 6.21.04 -> 6.22.00
-Date: Thu, 24 Dec 2026 09:07:18 +0000
-Message-ID: <606823.patch.42ed3ffa0773@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] vm-curator: 1.5.0 -> 1.5.2
+Date: Thu, 24 Dec 2026 09:07:19 +0000
+Message-ID: <606823.patch.d8fe9d0da663@nixpkgs.nixlore.dev>
 In-Reply-To: <606823@nixpkgs.nixlore.dev>
 References: <606823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/42ed3ffa077312d57ce63e71f3e7708c3b1045a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/d8fe9d0da663738e5e1767e3989d0b245428bf67
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/getmail6/getmail6/compare/v6.21.04...v6.22.00
-
-Changelog: https://github.com/getmail6/getmail6/blob/v6.22.00/docs/CHANGELOG
-
-Co-authored-by: faukah <fau@faukah.com>
 ---
- pkgs/by-name/ge/getmail6/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/vm/vm-curator/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ge/getmail6/package.nix b/pkgs/by-name/ge/getmail6/package.nix
-index 52b152f732f8..97faa7d5865d 100644
---- a/pkgs/by-name/ge/getmail6/package.nix
-+++ b/pkgs/by-name/ge/getmail6/package.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/by-name/vm/vm-curator/package.nix b/pkgs/by-name/vm/vm-curator/package.nix
+index 6f879e5d9347..60ad0da864ae 100644
+--- a/pkgs/by-name/vm/vm-curator/package.nix
++++ b/pkgs/by-name/vm/vm-curator/package.nix
+@@ -10,17 +10,17 @@
  
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "getmail6";
--  version = "6.21.04";
-+  version = "6.22.00";
-   pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "vm-curator";
+-  version = "1.5.0";
++  version = "1.5.2";
+   __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "getmail6";
-     repo = "getmail6";
+     owner = "mroboff";
+     repo = "vm-curator";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-UQEbY/lWrf5miHyW3enkBqk39TePzZIClg+NY8ulzAs=";
-+    hash = "sha256-G2wRyjFEpFhT1OxE76ln5LObnDDNv/Dh35aRYbd+yCQ=";
+-    hash = "sha256-Yy2G8QKeqSy9BPuCK2mN9DvJhWXP2goEit+/d3ilMKM=";
++    hash = "sha256-URiDP+2o9U4E0O8DGrWSkgifxd9rq4mImjMyaNyLfqw=";
    };
  
-   build-system = with python3.pkgs; [
-@@ -35,7 +35,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     sed -e 's,/usr/bin/getmail,$(dirname $0)/getmail,' -i getmails
+-  cargoHash = "sha256-hTytwrh3QmDa/nZDMIggWElymJvYt75S893/buXlkfU=";
++  cargoHash = "sha256-6O7FPvxZg3CLtF4P8+cIZqBmBL+AGrnVvUKCX/cJGO8=";
  
-     substituteInPlace test/test_mock_servers.py \
--      --replace-fail '/bin/true' '${lib.getExe' coreutils "true"}'
-+      --replace-fail ' /usr/bin/true' ' ${lib.getExe' coreutils "true"}'
-+    substituteInPlace test/test_{mark_read,mock_servers,scram}.py \
-+      --replace-fail ' /bin/true' ' ${lib.getExe' coreutils "true"}'
-   '';
- 
-   nativeCheckInputs = with python3.pkgs; [
-@@ -46,7 +48,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     # incompatible with sandbox
-     "test_full_imap"
-     "test_idle_expunge_abort_imap"
--    "test_imap_ssl_parameters"
-   ];
- 
-   meta = {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ udev ];
