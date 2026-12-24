@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.11]_pdfpc:_4.7.0_=E2=86=92_4.8?= =?utf-8?q?.0?=
-Date: Thu, 24 Dec 2026 21:44:21 +0000
-Message-ID: <607052@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_pdfpc:_4.7.0_=E2=86=92_4.8.0?=
+Date: Thu, 24 Dec 2026 21:44:22 +0000
+Message-ID: <607052.patch.7f7221cb356d@nixpkgs.nixlore.dev>
+In-Reply-To: <607052@nixpkgs.nixlore.dev>
+References: <607052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607052/commits/7f7221cb356d39c22464e937b00d48cb3f2c6708
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #606129.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9b965117e861849bc4818cb38439412470f7ec8d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607052
-base-commit: 7e76834b82d09195dc9af60257f13dd8c2e38492
+ pkgs/by-name/pd/pdfpc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pd/pdfpc/package.nix b/pkgs/by-name/pd/pdfpc/package.nix
+index 2ed860b14977..a34bf2bba860 100644
+--- a/pkgs/by-name/pd/pdfpc/package.nix
++++ b/pkgs/by-name/pd/pdfpc/package.nix
+@@ -32,13 +32,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pdfpc";
+-  version = "4.7.0";
++  version = "4.8.0";
+ 
+   src = fetchFromGitHub {
+     repo = "pdfpc";
+     owner = "pdfpc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fPhCrn1ELC03/II+e021BUNJr1OKCBIcFCM7z+2Oo+s=";
++    hash = "sha256-j++QbBDzS/wkRCrw7vgbfzGHbD+TTL2cnW5mWlnyr4s=";
+   };
+ 
+   nativeBuildInputs = [
