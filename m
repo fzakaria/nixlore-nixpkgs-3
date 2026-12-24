@@ -1,22 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wahuffman" <wahuffman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redland: migrate alias to aliases.nix and update callers
-Date: Thu, 24 Dec 2026 18:45:28 +0000
-Message-ID: <606384.rc5049290581@nixpkgs.nixlore.dev>
-In-Reply-To: <606384.rc5048375151@nixpkgs.nixlore.dev>
-References: <606384@nixpkgs.nixlore.dev> <606384.rc5048375151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] scantpaper: 3.0.11 -> 4.0.5
+Date: Thu, 24 Dec 2026 18:45:53 +0000
+Message-ID: <588469.c8043013003@nixpkgs.nixlore.dev>
+In-Reply-To: <588469@nixpkgs.nixlore.dev>
+References: <588469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606384#discussion_r5049290581
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588469#issuecomment-8043013003
+X-GitHub-Login: wahuffman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -2511,6 +2511,7 @@ mapAliases {
->    recapp = throw "'recapp' is unmaintained and has been removed"; # Added 2026-05-25
->    recurseIntoAttrs = warnAlias "'recurseIntoAttrs' has been removed from pkgs, use `lib.recurseIntoAttrs` instead" lib.recurseIntoAttrs; # Added 2025-10-30
->    redict = throw "'redict' has been removed due to lack of nixpkgs maintenance and a slow upstream development pace. Consider using 'valkey'."; # Added 2025-10-16
-> +  redland = librdf_redland; # Added 2018-04-25
-
-I certainly did not mean to introduce even more aliases.
+The author has made a flake described on this issue: https://github.com/carygravel/scantpaper/issues/136#issuecomment-8030904726
