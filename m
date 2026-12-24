@@ -1,53 +1,65 @@
-From: "ryota2357" <ryota2357@users.noreply.github.com>
+From: "ryota2357" <noreply@ryota2357.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open-apple-macros: 1.4.1 -> 1.5.0
-Date: Thu, 24 Dec 2026 06:03:41 +0000
-Message-ID: <606792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-apple-macros: 1.4.1 -> 1.5.0
+Date: Thu, 24 Dec 2026 06:03:42 +0000
+Message-ID: <606792.patch.727e778437d3@nixpkgs.nixlore.dev>
+In-Reply-To: <606792@nixpkgs.nixlore.dev>
+References: <606792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606792/commits/727e778437d30ab9b3283ccfb86a479ffad436f5
 X-GitHub-Login: ryota2357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change log: https://github.com/xtool-org/OpenAppleMacros/releases/tag/v1.5.0
-
-The automated update succeeded but did not update to the latest version: https://nixpkgs-update-logs.nixos.org/open-apple-macros/2026-12-21.log, so I also added `passthru.updateScript`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606792
-base-commit: 0246c872ce390aecd29c5fde450eddec30de4368
+ pkgs/by-name/op/open-apple-macros/package.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/op/open-apple-macros/package.nix b/pkgs/by-name/op/open-apple-macros/package.nix
+index 6b815a919106..ebc2da67d900 100644
+--- a/pkgs/by-name/op/open-apple-macros/package.nix
++++ b/pkgs/by-name/op/open-apple-macros/package.nix
+@@ -3,6 +3,7 @@
+   fetchFromGitHub,
+   fetchSwiftPMDeps,
+   jq,
++  nix-update-script,
+   stdenv,
+   swift,
+   swiftpm,
+@@ -10,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "open-apple-macros";
+-  version = "1.4.1";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "xtool-org";
+     repo = "OpenAppleMacros";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-dfBuRYhfGhQw49OTSC5r3fGM+kdp37+fVfH1kkaDzfg=";
++    hash = "sha256-DJ3Eqcc8nLYww+m5teAgaEWYZWRsI3GYI5dnSf7XRqE=";
+   };
+ 
+   strictDeps = true;
+@@ -51,6 +52,17 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   __structuredAttrs = true;
+ 
++  passthru = {
++    # nix-update does not detect SwiftPM dependencies automatically
++    swiftpmVendor = finalAttrs.swiftpmDeps.vendorStaging;
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--custom-dep"
++        "swiftpmVendor"
++      ];
++    };
++  };
++
+   meta = {
+     homepage = "https://github.com/xtool-org/OpenAppleMacros";
+     changelog = "https://github.com/xtool-org/OpenAppleMacros/releases/tag/${finalAttrs.src.tag}";
