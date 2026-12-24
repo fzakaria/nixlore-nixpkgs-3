@@ -1,75 +1,113 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] fetchPnpmDeps: pass fetcherVersion as env var
-Date: Thu, 24 Dec 2026 15:58:59 +0000
-Message-ID: <606962.patch.33bbba848f60@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] pnpm-fixup-state-db: format using biome
+Date: Thu, 24 Dec 2026 15:59:00 +0000
+Message-ID: <606962.patch.1da155f161b1@nixpkgs.nixlore.dev>
 In-Reply-To: <606962@nixpkgs.nixlore.dev>
 References: <606962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606962/commits/33bbba848f609adc1a237e24e4fc3a75fd6773a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606962/commits/1da155f161b1809dada2b8079c2e72e2e62b3bf1
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224155859.cypnFY5xNwg6JanTBIYcwVkPZ4qUVUHsHI2S-0dolvw@z>
-
-This value can now be consumed by tools such as pnpm-fixup-state-db to
-apply workarounds/fixups depending on the version
+Message-ID: <20261224155900.buMKaOoj_R2va_dXuZmGe3Eo7eZw_Wtnj4JvP0MHJ0o@z>
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit d445ceb9c375f8cfa4b5060d475a70cb04d99c66)
+(cherry picked from commit 0bf1438061e134f6d8574b8fbe6c52660eb9615b)
 ---
- pkgs/build-support/node/fetch-pnpm-deps/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../pn/pnpm-fixup-state-db/src/index.ts       | 54 +++++++++----------
+ 1 file changed, 27 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
-index 7f8b7859ba29..40537a0f90f5 100644
---- a/pkgs/build-support/node/fetch-pnpm-deps/default.nix
-+++ b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
-@@ -94,6 +94,11 @@ in
-           impureEnvVars =
-             lib.fetchers.proxyImpureEnvVars ++ [ "NIX_NPM_REGISTRY" ] ++ args.impureEnvVars or [ ];
+diff --git a/pkgs/by-name/pn/pnpm-fixup-state-db/src/index.ts b/pkgs/by-name/pn/pnpm-fixup-state-db/src/index.ts
+index 648af50f3545..e989c72f88ca 100644
+--- a/pkgs/by-name/pn/pnpm-fixup-state-db/src/index.ts
++++ b/pkgs/by-name/pn/pnpm-fixup-state-db/src/index.ts
+@@ -1,20 +1,20 @@
+ #!/usr/bin/env node
+-import { packForStorage, StoreIndex } from '@pnpm/store.index';
++import { packForStorage, StoreIndex } from '@pnpm/store.index'
  
-+          env = {
-+            NIXPKGS_PNPM_FETCHER_VERSION = fetcherVersion;
-+          }
-+          // args.env or { };
-+
-           installPhase = ''
-             runHook preInstall
+ interface FileMetadata {
+-    checkedAt: number;
++  checkedAt: number
+ }
  
-@@ -115,6 +120,7 @@ in
+ interface Metadata {
+-    files: Map<string, FileMetadata>;
++  files: Map<string, FileMetadata>
+ }
  
-             pushd "$HOME"
-             pnpmVersion=$(pnpm --version)
-+            export NIXPKGS_PNPM_VERSION="$pnpmVersion"
+ function validateMetadata(data: unknown): data is Metadata {
+-    return (data as Metadata).files instanceof Map;
++  return (data as Metadata).files instanceof Map
+ }
  
-             if versionAtLeast "$pnpmVersion" "11"; then
-               # pnpm 11 uses a different mechanism to manage package manager versions
-@@ -139,7 +145,7 @@ in
-             # Run any additional pnpm configuration commands that users provide.
-             ${prePnpmInstall}
+ // from https://github.com/pnpm/pnpm/blob/52ee08aad4fcc0dfb92bc35cc5aaf3d07f8f3246/worker/src/start.ts#L235
+-function packToShared (data: unknown): Uint8Array {
++function packToShared(data: unknown): Uint8Array {
+   const packed = packForStorage(data)
+   const shared = new SharedArrayBuffer(packed.byteLength)
+   const view = new Uint8Array(shared)
+@@ -23,39 +23,39 @@ function packToShared (data: unknown): Uint8Array {
+ }
  
--            if [[ ${toString fetcherVersion} -ge 5 ]]; then
-+            if [[ "$NIXPKGS_PNPM_FETCHER_VERSION" -ge 5 ]]; then
-               # The virtual store is a derived installation artifact. Keep it
-               # outside the content-addressable store archived by this fetcher.
-               virtualStorePath=$(mktemp -d)
-@@ -174,7 +180,7 @@ in
-                 "''${installFlagsArray[@]}"
+ const main = () => {
+-  const storePath = process.argv[2];
+-  const index = new StoreIndex(storePath);
++  const storePath = process.argv[2]
++  const index = new StoreIndex(storePath)
  
-             # Record the fetcherVersion in the output for introspection.
--            echo ${toString fetcherVersion} > $out/.fetcher-version
-+            echo "$NIXPKGS_PNPM_FETCHER_VERSION" > $out/.fetcher-version
+-  const newEntries = [] as Parameters<StoreIndex["setRawMany"]>[0]
++  const newEntries = [] as Parameters<StoreIndex['setRawMany']>[0]
  
-             runHook postInstall
-           '';
-@@ -193,7 +199,7 @@ in
-               # Dump the SQLite database to a SQL text file for reproducibility.
-               # SQLite's binary format is non-deterministic (version-valid-for number, etc),
-               # so we store the logical contents as SQL statements and reconstruct during build.
--              if [[ ${toString fetcherVersion} -ge 4 ]]; then
-+              if [[ "$NIXPKGS_PNPM_FETCHER_VERSION" -ge 4 ]]; then
-                 sqlite3 "$storePath/v11/index.db" .dump > "$storePath/v11/index.db.sql"
-                 rm "$storePath/v11/index.db"
-                 ${lib.optionalString (lib.versionAtLeast sqlite.version "3.53.0") ''
+   for (const [key, data] of index.entries()) {
+-    console.debug(`Mapping ${key}...`);
++    console.debug(`Mapping ${key}...`)
+     if (!validateMetadata(data)) {
+-        console.debug(`Data of ${key}:`, data);
+-        throw new Error(`Failed to read data for ${key}`);
++      console.debug(`Data of ${key}:`, data)
++      throw new Error(`Failed to read data for ${key}`)
+     }
+-    const newFiles = new Map<string, FileMetadata>();
++    const newFiles = new Map<string, FileMetadata>()
+     for (const [path, metadata] of data.files.entries()) {
+-        newFiles.set(path, {
+-            ...metadata,
+-            checkedAt: 0,
+-        });
++      newFiles.set(path, {
++        ...metadata,
++        checkedAt: 0,
++      })
+     }
+     newEntries.push({
+-        key,
+-        buffer: packToShared({
+-            ...data,
+-            files: newFiles,
+-        } as Metadata)
+-    });
++      key,
++      buffer: packToShared({
++        ...data,
++        files: newFiles,
++      } as Metadata),
++    })
+   }
+ 
+   // As pnpm is highly parallelized, the order of the data in the database is random. Therefore, we need to sort our changed data and replace all data in the database
+-  const sortedEntries = newEntries.sort((a, b) => a.key > b.key ? 1 : -1);
++  const sortedEntries = newEntries.sort((a, b) => (a.key > b.key ? 1 : -1))
+ 
+   // Delete all entries and add them in a deterministic order
+-  index.deleteMany(sortedEntries.map(m => m.key));
+-  index.setRawMany(sortedEntries);
+-};
++  index.deleteMany(sortedEntries.map((m) => m.key))
++  index.setRawMany(sortedEntries)
++}
+ 
+-main();
++main()
