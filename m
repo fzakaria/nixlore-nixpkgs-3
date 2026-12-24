@@ -1,17 +1,47 @@
-From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
+From: "syhner" <syhner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umple: 1.38.0 -> 1.38.1
-Date: Thu, 24 Dec 2026 14:11:39 +0000
-Message-ID: <606781.r6497277901@nixpkgs.nixlore.dev>
-In-Reply-To: <606781@nixpkgs.nixlore.dev>
-References: <606781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pinentry_mac: migrate to by-name, use finalAttrs, add version test
+Date: Thu, 24 Dec 2026 14:11:43 +0000
+Message-ID: <606934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606781#pullrequestreview-6497277901
-X-GitHub-Login: MysteryBlokHed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606934
+X-GitHub-Login: syhner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+migrate `pinentry_mac` to `pkgs/by-name/`
+update to `finalAttrs` and SRI `hash`
+add `passthru.tests.version`
+(no rebuild)
 
-Reviewed-by: MysteryBlokHed <MysteryBlokHed@users.noreply.github.com>
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606934
+base-commit: 63d91ae8ef4fa9296da4ade9790ba23badbb9929
