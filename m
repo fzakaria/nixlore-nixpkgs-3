@@ -1,119 +1,15 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polyversal-coz-linux-patcher: init at 2.3.3
-Date: Thu, 24 Dec 2026 16:42:47 +0000
-Message-ID: <606972.patch.36102634cd4f@nixpkgs.nixlore.dev>
-In-Reply-To: <606972@nixpkgs.nixlore.dev>
-References: <606972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresql.withPackages: Fix meta
+Date: Thu, 24 Dec 2026 16:42:53 +0000
+Message-ID: <606511.c8039879392@nixpkgs.nixlore.dev>
+In-Reply-To: <606511@nixpkgs.nixlore.dev>
+References: <606511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606972/commits/36102634cd4fbd0bb8637fd109a12b5a642567aa
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511#issuecomment-8039879392
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- .../polyversal-coz-linux-patcher/package.nix  | 93 +++++++++++++++++++
- 1 file changed, 93 insertions(+)
- create mode 100644 pkgs/by-name/po/polyversal-coz-linux-patcher/package.nix
-
-diff --git a/pkgs/by-name/po/polyversal-coz-linux-patcher/package.nix b/pkgs/by-name/po/polyversal-coz-linux-patcher/package.nix
-new file mode 100644
-index 000000000000..d8fbf387faa1
---- /dev/null
-+++ b/pkgs/by-name/po/polyversal-coz-linux-patcher/package.nix
-@@ -0,0 +1,93 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  bash,
-+  coreutils,
-+  curl,
-+  gawk,
-+  gnugrep,
-+  gnused,
-+  gnutar,
-+  gzip,
-+  ncurses,
-+  pciutils,
-+  protontricks,
-+  util-linux,
-+  zenity,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "polyversal-coz-linux-patcher";
-+  version = "2.3.3";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "CommitteeOfZero";
-+    repo = "polyversal-coz-linux-patcher";
-+    tag = finalAttrs.version;
-+    hash = "sha256-9lYfnwQUDJarTI6NPZA7sI7IuM1dQQ0xSeNSqCkHj00=";
-+  };
-+
-+  # Same changes as upstream's PKGBUILD: keep logs and downloads out of the
-+  # script's own directory, and skip the update check, which is only done when
-+  # the channel is "release"
-+  postPatch = ''
-+    substituteInPlace polyversal \
-+      --replace-fail 'DATADIR=$(dirname "$0")' 'DATADIR=''${XDG_DATA_HOME:-$HOME/.local/share}/polyversal-patcher' \
-+      --replace-fail 'readonly VERSION=dev' 'readonly VERSION=${finalAttrs.version}' \
-+      --replace-fail 'readonly CHANNEL=git' 'readonly CHANNEL=nixpkgs'
-+  '';
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  buildInputs = [ bash ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    # The script shows its own file name in messages, so don't use wrapProgram.
-+    # Prefer the user's protontricks, since programs.steam.protontricks
-+    # configures it to find the Proton builds in extraCompatPackages
-+    install -Dm755 polyversal $out/libexec/polyversal
-+    makeWrapper $out/libexec/polyversal $out/bin/polyversal \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          coreutils
-+          curl
-+          gawk
-+          gnugrep
-+          gnused
-+          gnutar
-+          gzip
-+          ncurses
-+          pciutils
-+          util-linux
-+          zenity
-+        ]
-+      } \
-+      --suffix PATH : ${lib.makeBinPath [ protontricks ]}
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Installer for Committee of Zero's Science Adventure Steam patches on Linux";
-+    homepage = "https://github.com/CommitteeOfZero/polyversal-coz-linux-patcher";
-+    changelog = "https://github.com/CommitteeOfZero/polyversal-coz-linux-patcher/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ iedame ];
-+    mainProgram = "polyversal";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Also run `treefmt` when you're done, see CI.
