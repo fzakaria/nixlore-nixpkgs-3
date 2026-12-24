@@ -1,44 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "shinbunbun" <shinbunbun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rmatrix: 0.4.0 -> 0.5.0
-Date: Thu, 24 Dec 2026 02:45:45 +0000
-Message-ID: <606754.patch.82b24a71d3d7@nixpkgs.nixlore.dev>
-In-Reply-To: <606754@nixpkgs.nixlore.dev>
-References: <606754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copybara: 20261207 -> 20261221
+Date: Thu, 24 Dec 2026 02:54:22 +0000
+Message-ID: <605917.r6490141440@nixpkgs.nixlore.dev>
+In-Reply-To: <605917@nixpkgs.nixlore.dev>
+References: <605917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606754/commits/82b24a71d3d7678dcec9e7d9d42551316688a58b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605917#pullrequestreview-6490141440
+X-GitHub-Login: shinbunbun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rm/rmatrix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/rm/rmatrix/package.nix b/pkgs/by-name/rm/rmatrix/package.nix
-index 0ba18cf03457..e3d83bd400aa 100644
---- a/pkgs/by-name/rm/rmatrix/package.nix
-+++ b/pkgs/by-name/rm/rmatrix/package.nix
-@@ -6,7 +6,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rmatrix";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   __structuredAttrs = true;
- 
-@@ -14,10 +14,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "Tripstack-Corp";
-     repo = "rmatrix";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-l1sL2uiLsXj9FXNIXJFUMd9WKHrTNBJvOsuaZSRL84A=";
-+    hash = "sha256-DcnCCBiOAxhqvcaa/oG8+nDECT9Z8lJ79QAYA3nXcbk=";
-   };
- 
--  cargoHash = "sha256-IuV1/DdowSGoxzXUHyR3DLwmvRdGidrZPfTketjxLz8=";
-+  cargoHash = "sha256-JtFNmvqgKyyQY1UfgBB0r36kVuOROr9Gmmdk0pxgyFA=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+Reviewed-by: shinbunbun <shinbunbun@users.noreply.github.com>
