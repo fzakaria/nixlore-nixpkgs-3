@@ -1,52 +1,41 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [26.11] xreader: 4.6.11 -> 4.8.1
-Date: Thu, 24 Dec 2026 15:37:07 +0000
-Message-ID: <606957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 3.3.0 -> 3.4.0
+Date: Thu, 24 Dec 2026 15:44:13 +0000
+Message-ID: <606955.c8038301184@nixpkgs.nixlore.dev>
+In-Reply-To: <606955@nixpkgs.nixlore.dev>
+References: <606955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606957
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606955#issuecomment-8038301184
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224153707.6AiT3GRuHKJLOgezB0Ukv4Qdaufb8dJSKuMh5UfbOOY@z>
 
-https://github.com/mate-desktop/atril/security/advisories/GHSA-hxpj-93mg-hr66
+## `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 606955`
+Commit: `00c8d016883fd17cefcff87cc098d1a521c93f4f`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606957
-base-commit: 6b2c683cf5044658738a84711497ed572fd77163
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- pocket-id
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- pocket-id
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- pocket-id
