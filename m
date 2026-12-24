@@ -11,6 +11,7 @@ X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224122322.LX5rIvF7kogI9AgPDw-QnE0k6tLuwarnfdtO-slQJgY@z>
 
 ## `nixpkgs-review` result
 
@@ -52,3 +53,8 @@ Commit: `a7fc8174261eb6d243fe652e5ba017a863ef5527`
 - tests.testers.nixosTest-example
 - tests.testers.lycheeLinkCheck.network
 - tests.trivial-builders.references
+```
+error: Cannot build '/nix/store/zy5b2v4hykywx2l0pir364rdf9c5alqj-container-test-run-simple-container.drv'.
+       Reason: missing system features
+       Required features: {nixos-test, uid-range}
+```
