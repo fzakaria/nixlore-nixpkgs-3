@@ -1,17 +1,36 @@
-From: "Sha1rholder" <Sha1rholder@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.build123d: init at 0.10.0
-Date: Thu, 24 Dec 2026 06:40:21 +0000
-Message-ID: <433247.c8023797631@nixpkgs.nixlore.dev>
-In-Reply-To: <433247@nixpkgs.nixlore.dev>
-References: <433247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpunit: 13.5.1 -> 13.5.4
+Date: Thu, 24 Dec 2026 06:40:24 +0000
+Message-ID: <605484.c8023799019@nixpkgs.nixlore.dev>
+In-Reply-To: <605484@nixpkgs.nixlore.dev>
+References: <605484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247#issuecomment-8023797631
-X-GitHub-Login: Sha1rholder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605484#issuecomment-8023799019
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates?
+## :white_check_mark: `nixpkgs-review` result
 
-Btw x86_64-darwin could be removed.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 605484`
+Commit: [`2842136dd5c70e82bbc8257aa26f5f77ccaf95be`](https://github.com/NixOS/nixpkgs/commit/2842136dd5c70e82bbc8257aa26f5f77ccaf95be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2842136dd5c70e82bbc8257aa26f5f77ccaf95be..pull/605484/head))
+Merge: [`ba88b7c306a4c77cfbe75e2460d4c33695dc7d80`](https://github.com/NixOS/nixpkgs/commit/ba88b7c306a4c77cfbe75e2460d4c33695dc7d80)
+
+Triggered by @kamadorueda (47480384)
+Logs: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/51528303294/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- phpunit
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- phpunit
