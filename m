@@ -1,44 +1,33 @@
 From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] qui: drop writableTmpDirAsHomeHook
-Date: Thu, 24 Dec 2026 09:40:54 +0000
-Message-ID: <606832.patch.898d39dbe6d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] qui: drop the main.PolarOrgID ldflag
+Date: Thu, 24 Dec 2026 09:40:55 +0000
+Message-ID: <606832.patch.52f1f567fbe3@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/898d39dbe6d6a0e926bb3523a2a8311e201c0d34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/52f1f567fbe33f3c7b80099af687b25a2eb32676
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094054.D823ZQVYhX0u0r8uGBGUdeX1gDqWJjiqi7aXFJMnG8M@z>
+Message-ID: <20261224094055.RiHVA_V2OLcPL2O-3nBEtN1-EVZl_l8WKKscSdBRkhM@z>
 
 Assisted-by: OpenCode (Claude Opus 5.5)
-(cherry picked from commit 88b0cd4084e37b81a59e6f9ba3b2e5536d20f148)
+(cherry picked from commit 1db3166974947b359afc441df162e6df9df0f336)
 ---
- pkgs/by-name/qu/qui/package.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/by-name/qu/qui/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
-index a7c5ca11cde9..2ccafab6211f 100644
+index 2ccafab6211f..18851f59421b 100644
 --- a/pkgs/by-name/qu/qui/package.nix
 +++ b/pkgs/by-name/qu/qui/package.nix
-@@ -10,7 +10,6 @@
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   versionCheckHook,
--  writableTmpDirAsHomeHook,
- }:
- buildGo127Module (finalAttrs: {
-   pname = "qui";
-@@ -73,10 +72,6 @@ buildGo127Module (finalAttrs: {
-     "-X main.PolarOrgID="
+@@ -69,7 +69,6 @@ buildGo127Module (finalAttrs: {
+ 
+   ldflags = [
+     "-X github.com/autobrr/qui/internal/buildinfo.Version=${finalAttrs.version}"
+-    "-X main.PolarOrgID="
    ];
  
--  nativeCheckInputs = [
--    writableTmpDirAsHomeHook
--  ];
--
    checkFlags =
-     let
-       # The capture tests find go-qbittorrent's fixtures with `go list -m`,
