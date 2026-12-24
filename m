@@ -1,31 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next-26.11 iteration 2 - 2026-12-24
-Date: Thu, 24 Dec 2026 09:40:53 +0000
-Message-ID: <606832@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] libgit2: disable failing Darwin test
+Date: Thu, 24 Dec 2026 09:40:54 +0000
+Message-ID: <606832.patch.205116d8db31@nixpkgs.nixlore.dev>
+In-Reply-To: <606832@nixpkgs.nixlore.dev>
+References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/205116d8db31cb127b82d8fba4c70f69d622d8c1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094053.h8GmzN3ZTkKPZx4a7So5-ihbQQ0wcr99OWPie33zm-A@z>
+Message-ID: <20261224094054.85kt2QP-73SQFXS7vvgxFMvzxJrpKFFQP_4jdcSUYxo@z>
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next-26.11/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-26.11-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-26.11
-  https://hydra.nixos.org/jobset/nixos/staging-next-26.11-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-26.11: https://github.com/NixOS/nixpkgs/pull/592855
-
-##### Important breakages
-_nothing so far :-)_
-
+(cherry picked from commit 951d897e47460789b629053b88b2aa5e5c427c0b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606832
-base-commit: 1517dc306e4c567322533db3d85dd5ee7e330da0
+ pkgs/by-name/li/libgit2/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/li/libgit2/package.nix b/pkgs/by-name/li/libgit2/package.nix
+index 45f9c529e4bf..f05e36ed3068 100644
+--- a/pkgs/by-name/li/libgit2/package.nix
++++ b/pkgs/by-name/li/libgit2/package.nix
+@@ -88,6 +88,11 @@ stdenv.mkDerivation (finalAttrs: {
+     testArgs+=(-xrepo::init::extended_1)
+     testArgs+=(-xrepo::template::extended_with_template_and_shared_mode)
+ 
++    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
++      # macOS 27 returns EINVAL where earlier versions returned ENOTEMPTY.
++      testArgs+=(-xcheckout::icase::overwrites_links_for_folders_when_forced)
++    ''}
++
+     (
+       set -x
+       ./libgit2_tests ''${testArgs[@]}
