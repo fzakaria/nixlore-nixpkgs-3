@@ -1,46 +1,47 @@
 From: "beviu" <contact@beviu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] bcachefs-tools: substitute absolute path to libsystemd.so.0 in dlopen
-Date: Thu, 24 Dec 2026 09:40:58 +0000
-Message-ID: <606832.patch.eee31f995366@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] bcachefs-tools: reenable doCheck
+Date: Thu, 24 Dec 2026 09:40:59 +0000
+Message-ID: <606832.patch.5e70570155b6@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/eee31f9953663e5ac891316fea2705435fa12082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/5e70570155b6d20091823c08411357faf8e30890
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd is used here instead of systemdLibs because a later commit will
-also need to reference its systemd-ask-password executable.
+It was disabled by 90f01b1c5522347f32ad950fb198dbd9a62e1da0
+("bcachefs-tools: disable tests") but since somewhere between versions
+1.9 and 1.11, the UAPI testing code was removed from the repository so
+tests can now be run even if the host kernel doesn't have a bcachefs
+module.
 
-(cherry picked from commit 633fa888c48457ea6f6299d73f79a83440b116f0)
+The file and variable in the code that is removed by this commit no
+longer exist.
+
+(cherry picked from commit 449321d7f3f9d10c9c57c962374d416708f769e0)
 ---
- pkgs/by-name/bc/bcachefs-tools/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
 diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 58debff2a0e1..2a6dbd64d46e 100644
+index 2a6dbd64d46e..91d8b0956d73 100644
 --- a/pkgs/by-name/bc/bcachefs-tools/package.nix
 +++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -21,6 +21,8 @@
-   rustc,
-   rustPlatform,
-   rust-bindgen,
-+  systemd,
-+  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
-   jq,
-   makeWrapper,
-   nix-update-script,
-@@ -61,6 +63,10 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -121,14 +121,6 @@ stdenv.mkDerivation (finalAttrs: {
+     PKG_CONFIG_SYSTEMD_SYSTEMDSYSTEMGENERATORDIR = "${placeholder "out"}/lib/systemd/system-generators";
+   };
  
-     substituteInPlace src/commands/mount.rs \
-       --replace-fail 'std::process::Command::new("modprobe")' 'std::process::Command::new("${lib.getExe' kmod "modprobe"}")'
-+  ''
-+  + lib.optionalString systemdSupport ''
-+    substituteInPlace src/commands/fusemount.rs \
-+      --replace-fail 'c"libsystemd.so.0"' 'c"${lib.getLib systemd}/lib/libsystemd.so.0"'
-   '';
- 
-   nativeBuildInputs = [
+-  # FIXME: Try enabling this once the default linux kernel is at least 6.7
+-  doCheck = false; # needs bcachefs module loaded on builder
+-
+-  preCheck = lib.optionalString (!fuseSupport) ''
+-    rm tests/test_fuse.py
+-  '';
+-  checkFlags = [ "BCACHEFS_TEST_USE_VALGRIND=no" ];
+-
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [
+     udevCheckHook
