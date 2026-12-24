@@ -1,43 +1,61 @@
-From: "felix" <in@0x23.me>
+From: "soupdiver" <soupdiver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpich: fix build on darwin
-Date: Thu, 24 Dec 2026 13:00:39 +0000
-Message-ID: <606907.patch.35d5de4acd46@nixpkgs.nixlore.dev>
-In-Reply-To: <606907@nixpkgs.nixlore.dev>
-References: <606907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mtr: fix build on darwin
+Date: Thu, 24 Dec 2026 13:00:44 +0000
+Message-ID: <606908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606907/commits/35d5de4acd467ec25ea98f02738dc98948a6ac00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606908
 X-GitHub-Login: soupdiver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.6)
----
- pkgs/development/libraries/mpich/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+I was looking to spend the extra tokens from Anthropic on something useful. Fixing some packages seems like a good idea.
+The work was done by Opus 5.6.
 
-diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
-index 57d6d83ecb1f..c25044d11b93 100644
---- a/pkgs/development/libraries/mpich/default.nix
-+++ b/pkgs/development/libraries/mpich/default.nix
-@@ -40,6 +40,10 @@ let
-   ];
- 
-   libExt = stdenv.hostPlatform.extensions.sharedLibrary;
-+
-+  # Libraries that embed the configure line. Linux only has libmpi.so.12;
-+  # Darwin has libmpi.12.dylib and a separate libpmpi.12.dylib.
-+  libmpiPattern = if stdenv.hostPlatform.isDarwin then "lib*mpi.*${libExt}" else "libmpi${libExt}*";
- in
- 
- assert (ch4backend.pname == "ucx" || ch4backend.pname == "libfabric");
-@@ -144,7 +148,7 @@ stdenv.mkDerivation rec {
-       -t "''${!outputDev}" \
-       -t "''${!outputDoc}" \
-       -t "''${!outputMan}" \
--      $(find "$out"/lib -type f -name 'libmpi${libExt}*')
-+      $(find "$out"/lib -type f -name '${libmpiPattern}')
-     remove-references-to \
-       -t "''${!outputDev}" \
-       -t "''${!outputDoc}" \
+- mtr 0.97 calls `addwstr()`, which the curses header only declares with `_XOPEN_SOURCE_EXTENDED`. glibc builds get that through `_GNU_SOURCE`, darwin does not.
+- Apply the upstream fix, which landed after the 0.97 release: https://github.com/traviscross/mtr/commit/81fded1cf449af7f53ea537904dc13c520df8bd4
+- Tested on aarch64-darwin and x86_64-linux: `mtr --report` to a public address works.
+- Hydra: https://hydra.nixos.org/build/358048647
+
+```
+ui/curses.c:763:5: error: use of undeclared identifier 'addwstr'
+```
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606908
+base-commit: 3b2abcab9a7c7a8ab64a4a3299dceb51af1c09f5
