@@ -1,35 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] home-assistant-custom-components.homematicip_local: 2.13.0 -> 2.14.0
-Date: Thu, 24 Dec 2026 23:18:04 +0000
-Message-ID: <607080.c8049290497@nixpkgs.nixlore.dev>
-In-Reply-To: <607080@nixpkgs.nixlore.dev>
-References: <607080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] osu-lazer{,bin}: 2026.1215.0 -> 2026.1223.1
+Date: Thu, 24 Dec 2026 23:18:29 +0000
+Message-ID: <607068.r6501953185@nixpkgs.nixlore.dev>
+In-Reply-To: <607068@nixpkgs.nixlore.dev>
+References: <607068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607080#issuecomment-8049290497
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607068#pullrequestreview-6501953185
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607080`
-Commit: `f0f7df3ccc8d0a6eea62418d93182a3d9cc7af71`
-
----
-### `x86_64-linux`
-
-  ✅ 9 packages built:
-
-- python314Packages.aiohomematic-test-support
-- godevccu
-- python314Packages.openccu-data
-- python315Packages.aiohomematic-test-support
-- python315Packages.openccu-data
-- python314Packages.aiohomematic
-- python314Packages.openccu-loom-client
-- python314Packages.aiohomematic-config
-- home-assistant-custom-components.homematicip_local
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
