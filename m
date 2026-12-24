@@ -1,58 +1,49 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maintainers: drop jojosch
-Date: Mon, 21 Dec 2026 21:37:06 +0000
-Message-ID: <605725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glances: fix build
+Date: Thu, 24 Dec 2026 19:11:04 +0000
+Message-ID: <606844.c8043619063@nixpkgs.nixlore.dev>
+In-Reply-To: <606844@nixpkgs.nixlore.dev>
+References: <606844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605725
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606844#issuecomment-8043619063
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221213706.rjaBaMpaVB2s6nRSQ8z1gLN_6YBsjbdVIFT9oxUkhqQ@z>
 
-No public nixpkgs contributions since May 2023. (Last I could find: #230474)
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · f4582cb0186584ad9fd9d85045a3eed49a6e8366 → 3f17abbd571647d6c02f111d9af90b01d6bf0f37
+```sh
+npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base f4582cb0186584ad9fd9d85045a3eed49a6e8366 --head fa018aba818b6cea21ee672720cce1fcb5156456 --patch fa018aba818b6cea21ee672720cce1fcb5156456...3f17abbd571647d6c02f111d9af90b01d6bf0f37
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-@jojosch please comment if you object for some reason
+### `x86_64-linux`
 
-https://github.com/NixOS/nixpkgs/issues/576595
+🚫 → ✅ · 1 package
+- `glances.tests.service`
 
-UPD: the maintainer [agreed](https://github.com/NixOS/nixpkgs/pull/605725#issuecomment-8034201346) with the change.
+❌ → ✅ · 1 package
+- `glances`
 
-## Things done
+### `aarch64-linux`
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+🚫 → ✅ · 1 package
+- `glances.tests.service`
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+❌ → ✅ · 1 package
+- `glances`
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+### `aarch64-darwin`
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/605725
-base-commit: 614be9fb89b9628c6b21e758368c4b2a6213451e
+🚫 → 🚫 · 1 package
+- `glances.tests.service`
+
+❌ → ✅ · 1 package
+- `glances`
