@@ -1,38 +1,42 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] ghc: 9.12.5-rc5 -> 9.12.5
-Date: Thu, 24 Dec 2026 09:42:24 +0000
-Message-ID: <606832.patch.0c962cdc026f@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] merve: 1.2.2 -> 1.2.3
+Date: Thu, 24 Dec 2026 09:42:25 +0000
+Message-ID: <606832.patch.bb42d8f9f8dc@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/0c962cdc026f7b2183884196fa51953a1b6accb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/bb42d8f9f8dc3cd475e940f0e8b678540527a255
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094224.YIu8dm5CIjn2bmQL6uLD4Hsw-N9-XhG1HkHpL2Za7r0@z>
+Message-ID: <20261224094225.PG7htWLrdeGj0x038fLa1rCK8Ftx4GV_ct6qmS8Id2w@z>
 
-Announcement:
-https://www.haskell.org/ghc/blog/20261213-ghc-9.12.5-released.html
-
-Release Notes:
-https://downloads.haskell.org/ghc/9.12.5/docs/users_guide/9.12.5-notes.html
-
-(cherry picked from commit d3fc38fc42c2070076b73f17123a0fd900484634)
+(cherry picked from commit f3a311fceeed377f7314362b105106ad5178e8b4)
 ---
- pkgs/development/compilers/ghc/9.12.5.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/me/merve/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/9.12.5.nix b/pkgs/development/compilers/ghc/9.12.5.nix
-index cd20b2e4b539..8cb49e0286a9 100644
---- a/pkgs/development/compilers/ghc/9.12.5.nix
-+++ b/pkgs/development/compilers/ghc/9.12.5.nix
-@@ -1,5 +1,4 @@
- import ./common-hadrian.nix {
--  version = "9.12.4.20261118";
--  url = "https://downloads.haskell.org/ghc/9.12.5-rc5/ghc-9.12.4.20261118-src.tar.xz";
--  sha256 = "571e87e2b367aeb9becc89a9b71054efae1698c12fc04119597c8431f10510b3";
-+  version = "9.12.5";
-+  sha256 = "22862dae9706c1383a4a91a5c1e2e2b00deadea61faaeb84cd199b43177ecc5b";
- }
+diff --git a/pkgs/by-name/me/merve/package.nix b/pkgs/by-name/me/merve/package.nix
+index 08a38426257f..18dfe6b7c244 100644
+--- a/pkgs/by-name/me/merve/package.nix
++++ b/pkgs/by-name/me/merve/package.nix
+@@ -13,7 +13,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "merve";
+-  version = "1.2.2";
++  version = "1.2.3";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "nodejs";
+     repo = "merve";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CrdQNAAUbV9k15IFEQjYiMpwbj3iE7imjnN6HloTk40=";
++    hash = "sha256-M8GDrUp4kPepX9VR8VdMmJusKKQl7sGx2L64IFtv5nM=";
+   };
+ 
+   doCheck = true;
