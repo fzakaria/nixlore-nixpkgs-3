@@ -1,26 +1,22 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/34] ocamlPackages.*: prepare to enable structuredAttrs for builders
-Date: Sat, 19 Dec 2026 22:52:13 +0000
-Message-ID: <604836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] impacto: init at 1.0.0
+Date: Thu, 24 Dec 2026 09:17:01 +0000
+Message-ID: <606826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606826
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219225213.Yf2gKhCC_T_h2ZOPd45FTRzL7wDhr8sGw2NYFu9ttTQ@z>
+Message-ID: <20261224091701.GmD_5xy1i8b_7_14h7iUoffusakPtCEoXnRNgJvp3gQ@z>
 
-Fixes packages that will break with `strictDeps`/`structuredAttrs` (only `mkDerivation` needs `strictDeps`, the ocaml builders already have it).
-Also manually migrates packages to `__strucuturedAttrs` that don't have identical CA hashes.
+inits [impacto](https://github.com/CommitteeOfZero/impacto), Reimplementation of the MAGES. visual novel engine
 
-Ideally, after this, the ocaml builders should be able to enable `structuredAttrs` without any changes to CA hashes.
+tested with both fully supported games, using the english patches:
 
-Work in progress, needs a dozen or so more fixups.
-
-Preparation for https://github.com/NixOS/nixpkgs/pull/605566
-
-This wants https://github.com/NixOS/nixpkgs/pull/605990 to be merged first.
+- CHAOS;HEAD Love Chu☆Chu! (PS3)
+- CHAOS;CHILD Love Chu☆Chu!! (PS4)
 
 ## Things done
 
@@ -28,11 +24,11 @@ This wants https://github.com/NixOS/nixpkgs/pull/605990 to be merged first.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -57,5 +53,5 @@ This wants https://github.com/NixOS/nixpkgs/pull/605990 to be merged first.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604836
-base-commit: 17eb70f668b92cf394023eb882ebae8b2ca81041
+GitHub: https://github.com/NixOS/nixpkgs/pull/606826
+base-commit: c6a48cedbf9e3717ab1d0d4a8341e8df7a766973
