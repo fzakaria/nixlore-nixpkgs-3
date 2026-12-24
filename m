@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scipopt-soplex: 8.1.0 -> 8.1.1
-Date: Thu, 24 Dec 2026 19:35:20 +0000
-Message-ID: <607004.patch.1d29937cc31e@nixpkgs.nixlore.dev>
-In-Reply-To: <607004@nixpkgs.nixlore.dev>
-References: <607004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prevail: 0.2.6 -> 0.3.0
+Date: Thu, 24 Dec 2026 19:31:09 +0000
+Message-ID: <607003.patch.4a5410fa5ff5@nixpkgs.nixlore.dev>
+In-Reply-To: <607003@nixpkgs.nixlore.dev>
+References: <607003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607004/commits/1d29937cc31e81befcde799a850f687ffc10c8f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607003/commits/4a5410fa5ff5e0ba7c55a899cf26ec3c62dd61e7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261224193109.0eDvijtFsAKcC0YcqvfPNySJzz0uktL23mhWWaQ1wmM@z>
 
 ---
- pkgs/by-name/sc/scipopt-soplex/package.nix | 4 ++--
+ pkgs/by-name/pr/prevail/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sc/scipopt-soplex/package.nix b/pkgs/by-name/sc/scipopt-soplex/package.nix
-index 3acf4eb21cea..3a7c02b5fe6d 100644
---- a/pkgs/by-name/sc/scipopt-soplex/package.nix
-+++ b/pkgs/by-name/sc/scipopt-soplex/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/pr/prevail/package.nix b/pkgs/by-name/pr/prevail/package.nix
+index 90008db78ad1..c8b9d1889378 100644
+--- a/pkgs/by-name/pr/prevail/package.nix
++++ b/pkgs/by-name/pr/prevail/package.nix
+@@ -13,14 +13,14 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "scipopt-soplex";
--  version = "8.1.0";
-+  version = "8.1.1";
+   pname = "prevail";
+-  version = "0.2.6";
++  version = "0.3.0";
  
    src = fetchFromGitHub {
-     owner = "scipopt";
-     repo = "soplex";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Fc/BxyCBUP+a3X/Q0MYg2mvXTzwhn6uoJONg+FvDiXc=";
-+    hash = "sha256-851hrFbJWAJ409KwFDyOwjxHXEgLhohG3i6/D+8GTHk=";
+     owner = "vbpf";
+     repo = "prevail";
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-c4km7WO9K0Hb0mTOkilXLwpFC8pJ8MEIqqlpBLJoC10=";
++    hash = "sha256-ggmQ+P7Fo/lCf8oHb0WQQK8HKeNJUS9Udhf5ea1h6Dg=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   patches = [
