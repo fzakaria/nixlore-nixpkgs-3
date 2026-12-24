@@ -1,47 +1,36 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] libraw: add patch for CVE-2026-135167
-Date: Thu, 24 Dec 2026 09:42:16 +0000
-Message-ID: <606832.patch.71f4f873e3c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] mbedtls: 3.6.7 -> 3.6.8
+Date: Thu, 24 Dec 2026 09:42:17 +0000
+Message-ID: <606832.patch.7aa0b56bfa7d@nixpkgs.nixlore.dev>
 In-Reply-To: <606832@nixpkgs.nixlore.dev>
 References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/71f4f873e3c65a064c1f50e39392101fac49c605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/7aa0b56bfa7db8c80f45a65e9a634873c6f320b7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224094216.GpxshmwrJ0NErbnhRkH-G_wjEkmpPKUUbm2RIylRsGQ@z>
+Message-ID: <20261224094217.5DcPCTAvgYIz8vyTZB9SBU9oXmDaN-opUkqYRIj5w2k@z>
 
-(cherry picked from commit 585dfeded17d0b615cd6a51205f2bcfb46d1d219)
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit 1a8daebc03d559e22ca03f114015e2038dc8ea19)
 ---
- pkgs/by-name/li/libraw/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/mb/mbedtls/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libraw/package.nix b/pkgs/by-name/li/libraw/package.nix
-index f9253189c323..25fddf0342de 100644
---- a/pkgs/by-name/li/libraw/package.nix
-+++ b/pkgs/by-name/li/libraw/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   testers,
-   fetchFromGitHub,
-+  fetchpatch2,
-   autoreconfHook,
-   lcms2,
-   pkg-config,
-@@ -42,6 +43,14 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/mb/mbedtls/package.nix b/pkgs/by-name/mb/mbedtls/package.nix
+index bbf792d60a32..c32717a71cea 100644
+--- a/pkgs/by-name/mb/mbedtls/package.nix
++++ b/pkgs/by-name/mb/mbedtls/package.nix
+@@ -6,8 +6,8 @@
+ }:
  
-   enableParallelBuilding = true;
+ callPackage ./generic.nix {
+-  version = "3.6.7";
+-  hash = "sha256-t1ZPeFA3ftKaEIaXQ7RXZEsiOAYK4KSSm55SFr9g17A=";
++  version = "3.6.8";
++  hash = "sha256-hbwD8EaAwsV8AyhmCKqR5IyPNt9daqAl+f0thD+63nY=";
  
-+  patches = [
-+    (fetchpatch2 {
-+      name = "CVE-2026-135167";
-+      url = "https://github.com/LibRaw/LibRaw/commit/d270dbf557ff1f68757e1b93a84b91c3c1a13ce7.patch?full_index=1";
-+      hash = "sha256-1bkUNgeZzDVMHEzX/R5Cg4EDpG2+5MkZpZLFUh9VO5A=";
-+    })
-+  ];
-+
-   postPatch = lib.optionalString stdenv.hostPlatform.isFreeBSD ''
-     substituteInPlace libraw*.pc.in --replace-fail -lstdc++ ""
-   '';
+   patches = [
+     # Fixes the build with GCC 14 on aarch64.
