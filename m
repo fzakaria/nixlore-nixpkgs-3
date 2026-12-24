@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.aiohttp-client-cache: 0.15.0 -> 0.15.2
-Date: Thu, 24 Dec 2026 21:36:55 +0000
-Message-ID: <607049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiohttp-client-cache: 0.15.0 -> 0.15.2
+Date: Thu, 24 Dec 2026 21:36:56 +0000
+Message-ID: <607049.patch.a741605cfea0@nixpkgs.nixlore.dev>
+In-Reply-To: <607049@nixpkgs.nixlore.dev>
+References: <607049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607049/commits/a741605cfea0798ee43e4ef6c7c1070cd2c2b8ed
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #606196.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit da64de74578bbbe4e596e7384ad5b462eb9c045f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607049
-base-commit: 7e76834b82d09195dc9af60257f13dd8c2e38492
+ .../python-modules/aiohttp-client-cache/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiohttp-client-cache/default.nix b/pkgs/development/python-modules/aiohttp-client-cache/default.nix
+index 18b2d92744f5..337175bc3a10 100644
+--- a/pkgs/development/python-modules/aiohttp-client-cache/default.nix
++++ b/pkgs/development/python-modules/aiohttp-client-cache/default.nix
+@@ -21,13 +21,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiohttp-client-cache";
+-  version = "0.15.0";
++  version = "0.15.2";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "aiohttp_client_cache";
+     inherit version;
+-    hash = "sha256-Jk+n1pvNsuT+mZTn9Bq17sfLuipfXiYNRE0AL5Ym43Q=";
++    hash = "sha256-pPqO4DmYnmYIQMrKHKINxdqiqf7h+Jp0TQetK0x6muM=";
+   };
+ 
+   build-system = [ hatchling ];
