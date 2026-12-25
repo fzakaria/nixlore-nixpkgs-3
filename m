@@ -1,41 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bad3r" <Bad3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sillytavern: 1.19.1 -> 1.20.2
-Date: Sat, 02 Jan 2027 14:40:18 +0000
-Message-ID: <610644.patch.bfe7badb2900@nixpkgs.nixlore.dev>
-In-Reply-To: <610644@nixpkgs.nixlore.dev>
-References: <610644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] openshell: 0.0.116 -> 0.1.14; openshell-{gateway,sandbox,driver-podman}: init at 0.1.14
+Date: Fri, 25 Dec 2026 13:39:41 +0000
+Message-ID: <607220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610644/commits/bfe7badb29006d193a776eb4d82d2aeaa2b1e550
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607220
+X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225133941.9ZcefTAKR1M2jOI94wn6QBZG3uGDp3ydBjY2CBPtqAQ@z>
+
+Supersedes #569334
+
+- Upstream release notes: https://github.com/ai-openshell/openshell/releases/tag/v0.1.14
+- Upstream diff: https://github.com/ai-openshell/openshell/compare/v0.0.116...v0.1.14
+- Homepage: https://docs.nvidia.com/openshell/latest/
+- Z3 5.5.0 regression: https://github.com/Z3Prover/z3/issues/12280
+
+Also adds the Podman compute driver support moved to `ai-openshell/desktop` in 0.1.14:
+
+- `openshell-sandbox`: static runtime mounted into workload containers by OpenShell compute drivers.
+- `openshell-driver-podman`: built from the `ai-openshell/desktop` commit whose `Cargo.lock` pins OpenShell v0.1.14 (no release tags in that repository).
+- `openshell-gateway`: symlinks `openshell-driver-podman` into `libexec/openshell/` and runs `config preflight` with Podman selected in `postInstallCheck`.
+
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage]. 
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/si/sillytavern/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/si/sillytavern/package.nix b/pkgs/by-name/si/sillytavern/package.nix
-index 4fbd855a13a5..d6f421be8985 100644
---- a/pkgs/by-name/si/sillytavern/package.nix
-+++ b/pkgs/by-name/si/sillytavern/package.nix
-@@ -5,15 +5,15 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "sillytavern";
--  version = "1.19.1";
-+  version = "1.20.2";
- 
-   src = fetchFromGitHub {
-     owner = "SillyTavern";
-     repo = "SillyTavern";
-     tag = finalAttrs.version;
--    hash = "sha256-igzzV64pqD7d5nyFMuAbagTTuKY8m/BC3FKKjpi90IU=";
-+    hash = "sha256-OGFKjT7v+7y2nmbqMtdfNsGiD5pzT4bJbQtPETEduOw=";
-   };
--  npmDepsHash = "sha256-DL+4AP7EVHdeKzuuxiTJQJJleXihkiow98OojTf1Uqs=";
-+  npmDepsHash = "sha256-o9EdmwTYdGPbVYq55UwJxL0HwsZKr05mC1QCERvmNFo=";
- 
-   dontNpmBuild = true;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/607220
+base-commit: aa502d59af7c0f81efeb92f3b9899e3696d1b9d7
