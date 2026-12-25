@@ -1,15 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradient: fix build by removing git-url-parse
-Date: Fri, 25 Dec 2026 13:58:31 +0000
-Message-ID: <607198.merged.1798207111@nixpkgs.nixlore.dev>
-In-Reply-To: <607198@nixpkgs.nixlore.dev>
-References: <607198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] mochi: 26.12.1 -> 26.12.2
+Date: Fri, 25 Dec 2026 13:59:24 +0000
+Message-ID: <607078.c8068112066@nixpkgs.nixlore.dev>
+In-Reply-To: <607078@nixpkgs.nixlore.dev>
+References: <607078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607198
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607078#issuecomment-8068112066
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d4b65c1c2debf13d1ce95eb60347739a8037b2d.
+@NixOS/nixpkgs-merge-bot merge
