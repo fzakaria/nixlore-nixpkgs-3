@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] imagemagick: 7.1.2-38 -> 7.1.2-39
-Date: Fri, 25 Dec 2026 21:11:43 +0000
-Message-ID: <607398.closed.1798233103@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 21:11:45 +0000
+Message-ID: <607398.reopened.1798233105@nixpkgs.nixlore.dev>
 In-Reply-To: <607398@nixpkgs.nixlore.dev>
 References: <607398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
