@@ -1,40 +1,51 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] obs-studio: skip plugins that fail to evaluate in tests.wrapped
-Date: Fri, 25 Dec 2026 11:31:06 +0000
-Message-ID: <607192.patch.8cefa6afe9f2@nixpkgs.nixlore.dev>
-In-Reply-To: <607192@nixpkgs.nixlore.dev>
-References: <607192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio: Add support for VST plugins
+Date: Fri, 25 Dec 2026 11:31:51 +0000
+Message-ID: <607193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607192/commits/8cefa6afe9f2c4517422e3f4496ee891acf05b8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607193
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/ob/obs-studio/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Opening the PR for @keenanweaver after he used claude to find a bunch of missing flags and some extra clean up
 
-diff --git a/pkgs/by-name/ob/obs-studio/package.nix b/pkgs/by-name/ob/obs-studio/package.nix
-index 905fc2e49f0a..81e4d08c09a3 100644
---- a/pkgs/by-name/ob/obs-studio/package.nix
-+++ b/pkgs/by-name/ob/obs-studio/package.nix
-@@ -355,9 +355,13 @@ stdenv.mkDerivation (finalAttrs: {
-       # Every plugin for this platform
-       wrapped = finalAttrs.finalPackage.withPlugins (
-         plugins:
--        lib.filter (plugin: lib.isDerivation plugin && lib.meta.availableOn stdenv.hostPlatform plugin) (
--          lib.attrValues plugins
--        )
-+        lib.filter (
-+          plugin:
-+          lib.isDerivation plugin
-+          && lib.meta.availableOn stdenv.hostPlatform plugin
-+          # skips plugins with unfree dependencies, e.g. distroav
-+          && (builtins.tryEval plugin.outPath).success
-+        ) (lib.attrValues plugins)
-       );
-     };
-   };
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607193
+base-commit: f07c65899d5464a2fd22d9086711141eb79d58bf
