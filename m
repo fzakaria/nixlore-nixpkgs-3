@@ -1,47 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bad3r" <Bad3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixt: 2.9.4 -> 2.9.5
-Date: Sun, 06 Dec 2026 04:39:52 +0000
-Message-ID: <598201.patch.c57229b2402e@nixpkgs.nixlore.dev>
-In-Reply-To: <598201@nixpkgs.nixlore.dev>
-References: <598201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openshell: 0.0.116 -> 0.1.14; openshell-gateway: init at 0.1.14
+Date: Fri, 25 Dec 2026 13:39:41 +0000
+Message-ID: <607220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598201/commits/c57229b2402e97687e2b6ef428191b5e83095806
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607220
+X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- pkgs/development/tools/language-servers/nixd/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Supersedes #569334
 
-diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
-index 96264a2c41d5..1d9f0f5af3bc 100644
---- a/pkgs/development/tools/language-servers/nixd/default.nix
-+++ b/pkgs/development/tools/language-servers/nixd/default.nix
-@@ -25,13 +25,13 @@
- let
-   nixComponents = nixVersions.latest.libs;
-   common = rec {
--    version = "2.9.4";
-+    version = "2.9.5";
- 
-     src = fetchFromGitHub {
-       owner = "nix-community";
-       repo = "nixd";
-       tag = version;
--      hash = "sha256-iBoajmSfgWQ7dJGrL8I2qgK+TsS1lDTnGSTo/qwsfbc=";
-+      hash = "sha256-7cq55AkDEtPomxevjrhgkjz0itKnwwcjeUAz0gI+yEY=";
-     };
- 
-     nativeBuildInputs = [
-@@ -81,6 +81,7 @@ in
- 
-       buildInputs = [
-         nixComponents.nix-expr
-+        nixComponents.nix-flake
-         gtest
-         boost
-         nlohmann_json
+- Upstream release notes: https://github.com/ai-openshell/openshell/releases/tag/v0.1.14
+- Upstream diff: https://github.com/ai-openshell/openshell/compare/v0.0.116...v0.1.14
+- Homepage: https://docs.nvidia.com/openshell/latest/
+- Z3 5.5.0 regression: https://github.com/Z3Prover/z3/issues/12280
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607220
+base-commit: 8d8a7d3b8f6298758e3b752511ebc62f16a9f433
