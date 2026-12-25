@@ -1,38 +1,34 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.paypalhttp: fix build
-Date: Fri, 25 Dec 2026 17:05:57 +0000
-Message-ID: <607304.patch.54d5ebe48073@nixpkgs.nixlore.dev>
-In-Reply-To: <607304@nixpkgs.nixlore.dev>
-References: <607304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadow: 4.20.5 -> 4.21.1
+Date: Fri, 25 Dec 2026 17:06:11 +0000
+Message-ID: <607125.c8071852719@nixpkgs.nixlore.dev>
+In-Reply-To: <607125@nixpkgs.nixlore.dev>
+References: <607125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607304/commits/54d5ebe48073332cfdf67a0ecca977b15a5584fc
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607125#issuecomment-8071852719
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/paypalhttp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 2c9e580ebd1a95beff231a09d789d4db531f66a7 → 5662ee2ee7111395d63b5ee6ce98e20407a4e206
+```sh
+npb -p shadow -s x86_64-linux --base 2c9e580ebd1a95beff231a09d789d4db531f66a7 --head 5662ee2ee7111395d63b5ee6ce98e20407a4e206
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-diff --git a/pkgs/development/python-modules/paypalhttp/default.nix b/pkgs/development/python-modules/paypalhttp/default.nix
-index 362eff693d03..4c033d6d6718 100644
---- a/pkgs/development/python-modules/paypalhttp/default.nix
-+++ b/pkgs/development/python-modules/paypalhttp/default.nix
-@@ -16,13 +16,13 @@
- 
- buildPythonPackage rec {
-   pname = "paypalhttp";
--  version = "1.0.0";
-+  version = "1.0.1";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "paypal";
-     repo = "paypalhttp_python";
--    tag = version;
-+    tag = "1.0.0";
-     hash = "sha256-3ihcpYtpcejPkiyf4g4jveyNU6flQB2sv9EZ5Pd7tUc=";
-   };
- 
+### `x86_64-linux`
+
+🚫 → 🚫 · 1 package
+- `shadow.tests.shadow.system`
+
+✅ → ✅ · 2 packages
+- `shadow.tests.shadow.login`
+- `shadow`
