@@ -1,41 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LordMZTE" <LordMZTE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tirith: 0.5.0 -> 0.5.1
-Date: Fri, 25 Dec 2026 12:51:50 +0000
-Message-ID: <607206.patch.244e0563a006@nixpkgs.nixlore.dev>
-In-Reply-To: <607206@nixpkgs.nixlore.dev>
-References: <607206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitch-tui: 3.0.3 -> 3.0.4
+Date: Fri, 25 Dec 2026 12:58:01 +0000
+Message-ID: <607124.c8066875903@nixpkgs.nixlore.dev>
+In-Reply-To: <607124@nixpkgs.nixlore.dev>
+References: <607124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607206/commits/244e0563a006c52366d01240945268618097cc56
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607124#issuecomment-8066875903
+X-GitHub-Login: LordMZTE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tirith/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ti/tirith/package.nix b/pkgs/by-name/ti/tirith/package.nix
-index 98d505b53194..9f5e01e242a1 100644
---- a/pkgs/by-name/ti/tirith/package.nix
-+++ b/pkgs/by-name/ti/tirith/package.nix
-@@ -8,15 +8,15 @@
- }:
- rustPlatform.buildRustPackage (final: {
-   pname = "tirith";
--  version = "0.5.0";
-+  version = "0.5.1";
-   src = fetchFromGitHub {
-     owner = "sheeki03";
-     repo = "tirith";
-     tag = "v${final.version}";
--    hash = "sha256-3gnBEVkYyASzkR7hcZbPKV1QYB30AhS2TQsSY4LPgNU=";
-+    hash = "sha256-EGXmnHLkoJij02JCu1C36FHsuoUHoyxKd6BdoclV6bc=";
-   };
- 
--  cargoHash = "sha256-gM5ahD7EXWiYBskYlO9h54387S8pmean9WeVfFCN7KY=";
-+  cargoHash = "sha256-Hn71aogTPcYcc/4x9U96Z31HJnX3TQEOqEyC75pebmg=";
- 
-   cargoBuildFlags = [
-     "-p"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607124`
+Commit: `5f13c2df4f8cda8432058e1d9086c746757af081`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- twitch-tui
