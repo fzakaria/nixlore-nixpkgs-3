@@ -1,56 +1,94 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mistral-vibe: 3.2.7 -> 3.2.9
-Date: Fri, 25 Dec 2026 20:43:43 +0000
-Message-ID: <607375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.mistralai-otel-observability: init at 0.6.1
+Date: Fri, 25 Dec 2026 20:43:44 +0000
+Message-ID: <607375.patch.ff61e618783d@nixpkgs.nixlore.dev>
+In-Reply-To: <607375@nixpkgs.nixlore.dev>
+References: <607375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607375/commits/ff61e618783da30d5103cfb980bd1781805cedb6
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225204343.JWnjdzz2WGFfcrsXs6hjOF1JZ8GniPDbefKbj5oPm7E@z>
-
-
-Diff: https://github.com/mistralai/mistral-vibe/compare/v3.2.7...v3.2.9
-Changelog: https://github.com/mistralai/mistral-vibe/blob/refs/tags/v3.2.9/CHANGELOG.md
-
-cc @shikanime @mana-byte
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607375
-base-commit: e95b78460251936816fec7a0f42088e96b31bfe4
+ .../mistralai-otel-observability/default.nix  | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mistralai-otel-observability/default.nix
+
+diff --git a/pkgs/development/python-modules/mistralai-otel-observability/default.nix b/pkgs/development/python-modules/mistralai-otel-observability/default.nix
+new file mode 100644
+index 000000000000..4213c28ae795
+--- /dev/null
++++ b/pkgs/development/python-modules/mistralai-otel-observability/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++
++  # build-system
++  hatchling,
++  uv-dynamic-versioning,
++
++  # dependencies
++  opentelemetry-api,
++  opentelemetry-exporter-otlp-proto-http,
++  opentelemetry-sdk,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "mistralai-otel-observability";
++  version = "0.6.1";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "mistralai_otel_observability";
++    inherit (finalAttrs) version;
++    hash = "sha256-Gz5QfgesbSyJOobzRTynq53MZQDVwtaz0WxU8w1kUUA=";
++  };
++
++  build-system = [
++    hatchling
++    uv-dynamic-versioning
++  ];
++
++  # The sdist has no Git metadata for uv-dynamic-versioning
++  env.UV_DYNAMIC_VERSIONING_BYPASS = finalAttrs.version;
++
++  # Upstream requires 1.45.1, while nixpkgs currently provides 1.43.0
++  pythonRelaxDeps = [ "opentelemetry-api" ];
++  dependencies = [
++    opentelemetry-api
++    opentelemetry-exporter-otlp-proto-http
++    opentelemetry-sdk
++  ];
++
++  pythonImportsCheck = [ "mistralai.observability.otel" ];
++
++  doCheck = false; # No tests in the sdist
++
++  meta = {
++    description = "OTLP-first Mistral AI observability SDK";
++    homepage = "https://pypi.org/project/mistralai-otel-observability/";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 00cf4bbc65b3..1ee97bf82cc6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11230,6 +11230,10 @@ self: super: with self; {
+ 
+   mistralai = callPackage ../development/python-modules/mistralai { };
+ 
++  mistralai-otel-observability =
++    callPackage ../development/python-modules/mistralai-otel-observability
++      { };
++
+   mistralai-vibe-harness = callPackage ../development/python-modules/mistralai-vibe-harness { };
+ 
+   mistune = callPackage ../development/python-modules/mistune { };
