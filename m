@@ -1,42 +1,67 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.opentelemetry-instrumentation-sqlalchemy: support SQLAlchemy 2.1
-Date: Fri, 25 Dec 2026 01:09:07 +0000
-Message-ID: <607096.patch.b87c95eec44e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.opentelemetry-instrumentation-fastapi: disable broken tests
+Date: Fri, 25 Dec 2026 01:38:37 +0000
+Message-ID: <607096.c8052378269@nixpkgs.nixlore.dev>
 In-Reply-To: <607096@nixpkgs.nixlore.dev>
 References: <607096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607096/commits/b87c95eec44e0f568173b3a1a7c2ab36871145e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607096#issuecomment-8052378269
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225013837.NXQYpMtWAyJHfhG2Lmh7cDuGy3P7-pGYu2_zA4zPIss@z>
 
-Allow SQLAlchemy 2.1 by backporting upstream constraint change.
+## `nixpkgs-review` result
 
-Assisted-by: Devin SWE-2.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607096`
+Commit: `7008d8fd58a316723bf277d9af55977cd8f4fc64`
+
 ---
- .../opentelemetry-instrumentation-sqlalchemy/default.nix  | 8 ++++++++
- 1 file changed, 8 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix
-index f17e6bb9a2ec..35a993d187be 100644
---- a/pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix
-@@ -24,8 +24,16 @@ buildPythonPackage {
- 
-   sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-sqlalchemy";
- 
-+  postPatch = ''
-+    sed -i -E 's/sqlalchemy >= 1\.0\.0, < [0-9.]+/sqlalchemy >= 1.0.0/' src/opentelemetry/instrumentation/sqlalchemy/package.py
-+  '';
-+
-   build-system = [ hatchling ];
- 
-+  pythonRelaxDeps = [
-+    "sqlalchemy"
-+  ];
-+
-   dependencies = [
-     opentelemetry-api
-     opentelemetry-instrumentation
+  ❌ 9 packages failed to build:
+
+- python314Packages.chromadb
+- python314Packages.langchain-chroma
+- python314Packages.llama-index-vector-stores-chroma
+- seagoat
+- litellm
+- romm
+- hindsight-api-slim
+- crewai (python314Packages.crewai)
+- open-webui
+
+  ✅ 4 packages built:
+
+- python314Packages.opentelemetry-instrumentation-fastapi
+- vectorcode
+- vimPlugins.vectorcode-nvim
+- docling-serve (python314Packages.docling-serve)
+
+---
+
+python314Packages.chromadb
+<pre>
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/nix/store/x9fiih63kvvqszhml7am9xf29calsgav-python3.14-pytest-asyncio-1.5.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option &quot;asyncio_default_fixture_loop_scope&quot; is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to &quot;function&quot; scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: &quot;function&quot;, &quot;class&quot;, &quot;module&quot;, &quot;package&quot;, &quot;session&quot;. Set it to &quot;fixture-scope&quot; to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/nix/store/x9fiih63kvvqszhml7am9xf29calsgav-python3.14-pytest-asyncio-1.5.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option &quot;asyncio_default_fixture_loop_scope&quot; is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to &quot;function&quot; scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: &quot;function&quot;, &quot;class&quot;, &quot;module&quot;, &quot;package&quot;, &quot;session&quot;. Set it to &quot;fixture-scope&quot; to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/nix/store/x9fiih63kvvqszhml7am9xf29calsgav-python3.14-pytest-asyncio-1.5.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option &quot;asyncio_default_fixture_loop_scope&quot; is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to &quot;function&quot; scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: &quot;function&quot;, &quot;class&quot;, &quot;module&quot;, &quot;package&quot;, &quot;session&quot;. Set it to &quot;fixture-scope&quot; to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/nix/store/x9fiih63kvvqszhml7am9xf29calsgav-python3.14-pytest-asyncio-1.5.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option &quot;asyncio_default_fixture_loop_scope&quot; is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to &quot;function&quot; scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: &quot;function&quot;, &quot;class&quot;, &quot;module&quot;, &quot;package&quot;, &quot;session&quot;. Set it to &quot;fixture-scope&quot; to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+============================ 234 warnings in 4.63s =============================</pre>
