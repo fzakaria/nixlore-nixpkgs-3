@@ -1,28 +1,27 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "gs-101" <gs-101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-flutter-unattended-wayland: init at 1.5.0
-Date: Wed, 02 Dec 2026 11:10:48 +0000
-Message-ID: <561724.rc4768625228@nixpkgs.nixlore.dev>
-In-Reply-To: <561724.patch.7b7fc67422cb@nixpkgs.nixlore.dev>
-References: <561724@nixpkgs.nixlore.dev> <561724.patch.7b7fc67422cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] any2nix-{api, website}: init
+Date: Fri, 25 Dec 2026 21:32:08 +0000
+Message-ID: <607358.rc5057235434@nixpkgs.nixlore.dev>
+In-Reply-To: <607358.rc5057009866@nixpkgs.nixlore.dev>
+References: <607358@nixpkgs.nixlore.dev> <607358.rc5057009866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561724#discussion_r4768625228
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358#discussion_r5057235434
+X-GitHub-Login: gs-101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261202111048.IHXvFM65I8zoZiJkUNj-wA2u-aRjN70nxdIubKHq8gk@z>
 
-> diff --git a/pkgs/by-name/li/libdrmtap/package.nix b/pkgs/by-name/li/libdrmtap/package.nix
-> @@ -0,0 +1,80 @@
+> diff --git a/nixos/modules/services/misc/any2nix-website.nix b/nixos/modules/services/misc/any2nix-website.nix
+> @@ -0,0 +1,90 @@
 > [...]
-> +  pname = "libdrmtap";
-> +  version = "0.5.8";
+> +    };
 > +
-> +  src = fetchFromGitHub {
-> +    name = "${finalAttrs.pname}-${finalAttrs.version}-source";
-> +    owner = "rustdesk-org";
-> +    repo = "libdrmtap";
-> +    # Keep in sync with LIBDRMTAP_SHA_PINNED in RustDesk's build.py.
+> +    extraEnvironment = lib.mkOption {
+> +      type = lib.types.attrsOf lib.types.str;
+> +      default = { };
+> +      example = {
+> +        RUST_LOG = "debug";
+> +      };
 
-Rather than leaving this message, would it be possible to expose the rev & hash in RustDesk via `passthru`, so that they are linked together explicitly? Not sure if that's how such things are handled normally. Another alternative would be to merge the two packages into the same Nix file, so that there's no duplicate `src`.
+True. Since `trace` isn't a default feature, I think I'll leave this out.
