@@ -1,44 +1,27 @@
-From: "emilylange" <git@emilylange.de>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] miniflux: unbreak
-Date: Fri, 25 Dec 2026 20:55:07 +0000
-Message-ID: <607388.patch.fcb93ed01414@nixpkgs.nixlore.dev>
-In-Reply-To: <607388@nixpkgs.nixlore.dev>
-References: <607388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/initrd: add PKCS#11 support for LUKS unlocking
+Date: Fri, 25 Dec 2026 21:15:41 +0000
+Message-ID: <607101.rc5057171908@nixpkgs.nixlore.dev>
+In-Reply-To: <607101.patch.4350c8fc48fe@nixpkgs.nixlore.dev>
+References: <607101@nixpkgs.nixlore.dev> <607101.patch.4350c8fc48fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607388/commits/fcb93ed0141451b668d22fc9ce909af716dfc884
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607101#discussion_r5057171908
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~~
-Building subPackage .
-go: go.mod requires go >= 1.27.0 (running go 1.26.10; GOTOOLCHAIN=local)
-~~~
+> diff --git a/nixos/modules/system/boot/systemd/pcscd.nix b/nixos/modules/system/boot/systemd/pcscd.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +      ]
+> +      ++ cfg.plugins;
+> +
+> +      # Reproduce the upstream smartcard.target, shipped by systemd
+> +      # as an example unit rather than an installed system unit.
+> +      #
+> +      # Activated by systemd's smart card reader udev rules.
+> +      targets.smartcard = {
 
-Not-cherry-picked-because: build failure is unique to release-26.05
----
- pkgs/by-name/mi/miniflux/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/mi/miniflux/package.nix b/pkgs/by-name/mi/miniflux/package.nix
-index 0924a217feba..5c288a616509 100644
---- a/pkgs/by-name/mi/miniflux/package.nix
-+++ b/pkgs/by-name/mi/miniflux/package.nix
-@@ -1,13 +1,13 @@
- {
-   lib,
--  buildGo126Module,
-+  buildGo127Module,
-   fetchFromGitHub,
-   installShellFiles,
-   nixosTests,
-   nix-update-script,
- }:
- 
--buildGo126Module (finalAttrs: {
-+buildGo127Module (finalAttrs: {
-   pname = "miniflux";
-   version = "2.3.7";
- 
+This can just be in `additionalUpstreamUnits`, no?
