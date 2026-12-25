@@ -1,47 +1,56 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nano: fix cross compilation
-Date: Fri, 25 Dec 2026 15:35:28 +0000
-Message-ID: <607261.patch.4966752e60df@nixpkgs.nixlore.dev>
-In-Reply-To: <607261@nixpkgs.nixlore.dev>
-References: <607261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sphinxHook: run @sphinxBuild@ in __sphinxRoot
+Date: Fri, 25 Dec 2026 15:35:22 +0000
+Message-ID: <607260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607261/commits/4966752e60dfed6e9022c23a53eab67aad815fba
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607260
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225153522.uqtYzVRSy8NJymMDg3A1E6GfY0Z95muY2g5iAGiPVvs@z>
+
+Apparently these paths are assumed to be relative to conf.py.
+
+In a subshell, change working directory to that location before running @sphinxBuild@, and keep the output dir the same.
+
+Fixes #607229
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/na/nano/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/by-name/na/nano/package.nix b/pkgs/by-name/na/nano/package.nix
-index bf8522b0e45f..c8cb3198fa98 100644
---- a/pkgs/by-name/na/nano/package.nix
-+++ b/pkgs/by-name/na/nano/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
-   fetchFromGitHub,
-+  fetchpatch,
-   ncurses,
-   texinfo,
-   writeScript,
-@@ -38,6 +39,16 @@ stdenv.mkDerivation rec {
-     hash = "sha256-87aI9Q10WM1s/OoSAKja10Bf6S2nA2IA637PQkgMmb4=";
-   };
- 
-+  patches = [
-+    # gnulib: fix missing declaration of close() when the open() replacement
-+    # is used, which happens when cross-compiling
-+    (fetchpatch {
-+      url = "https://github.com/coreutils/gnulib/commit/c73ea2687f88759a7f68f6f8a881b458b85520bd.patch";
-+      includes = [ "lib/open.c" ];
-+      hash = "sha256-Ncrg7cMrudB7D2OsGuKuQZ15PN3FgO6UVPU9CXHgqAY=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ texinfo ] ++ lib.optional enableNls gettext;
-   buildInputs = [ ncurses ] ++ lib.optional (!enableTiny) file;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/607260
+base-commit: f0042b14e43f9400e4cdf8081856434e1e24ba03
