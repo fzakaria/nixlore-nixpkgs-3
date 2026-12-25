@@ -1,22 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multipath-tools: enable structuredAttrs, add pkgConfigModules/testMetaPkgConfig
-Date: Fri, 25 Dec 2026 11:59:32 +0000
-Message-ID: <602783.rc5054803596@nixpkgs.nixlore.dev>
-In-Reply-To: <602783.rc4954448541@nixpkgs.nixlore.dev>
-References: <602783@nixpkgs.nixlore.dev> <602783.rc4954448541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc-tweaks: 0.1.0 -> 0.3.0
+Date: Fri, 25 Dec 2026 12:01:53 +0000
+Message-ID: <605581.r6507341062@nixpkgs.nixlore.dev>
+In-Reply-To: <605581@nixpkgs.nixlore.dev>
+References: <605581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602783#discussion_r5054803596
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605581#pullrequestreview-6507341062
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/multipath-tools/package.nix b/pkgs/by-name/mu/multipath-tools/package.nix
-> @@ -71,10 +72,15 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    doInstallCheck = true;
->  
-> +  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+Approved.
 
-For now I've switched to `hasPkgConfigModules` and have explicitly set `versionCheck = false;`, even though that is the default, just to clarify things.
+Reviewed-by: romildo <romildo@users.noreply.github.com>
