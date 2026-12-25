@@ -1,94 +1,114 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.geojson-client: drop
-Date: Fri, 25 Dec 2026 01:11:04 +0000
-Message-ID: <607097.patch.fe27eea86efd@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.google-maps-routing: drop
+Date: Fri, 25 Dec 2026 01:11:05 +0000
+Message-ID: <607097.patch.732674ad3341@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/fe27eea86efdc3b15e0eb6060fd5641dbde760d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/732674ad3341aa6e2bb5aeca5b4721aa588c307c
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/geojson-client/default.nix | 42 -------------------
+ .../google-maps-routing/default.nix           | 62 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 44 deletions(-)
- delete mode 100644 pkgs/development/python-modules/geojson-client/default.nix
+ 3 files changed, 1 insertion(+), 64 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/google-maps-routing/default.nix
 
-diff --git a/pkgs/development/python-modules/geojson-client/default.nix b/pkgs/development/python-modules/geojson-client/default.nix
+diff --git a/pkgs/development/python-modules/google-maps-routing/default.nix b/pkgs/development/python-modules/google-maps-routing/default.nix
 deleted file mode 100644
-index 95c68b5e36bc..000000000000
---- a/pkgs/development/python-modules/geojson-client/default.nix
+index 0a69419bf169..000000000000
+--- a/pkgs/development/python-modules/google-maps-routing/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
+@@ -1,62 +0,0 @@
 -{
--  lib,
 -  buildPythonPackage,
 -  fetchFromGitHub,
--  geojson,
--  haversine,
--  pytz,
--  requests,
+-  gitUpdater,
+-  google-api-core,
+-  google-auth,
+-  google-geo-type,
+-  lib,
+-  proto-plus,
+-  protobuf,
+-  pytest-asyncio,
 -  pytestCheckHook,
+-  setuptools,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "geojson-client";
--  version = "0.8";
--  format = "setuptools";
+-  pname = "google-maps-routing";
+-  version = "0.11.2";
+-  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "exxamalte";
--    repo = "python-geojson-client";
--    tag = "v${version}";
--    hash = "sha256-nzM5P1ww6yWM3e2v3hRw0ECoYmRPhTs0Q7Wwicl+IpU=";
+-    owner = "googleapis";
+-    repo = "google-cloud-python";
+-    tag = "google-maps-routing-v${version}";
+-    hash = "sha256-b0FYupZU0ZNeIL9xJIqEXgg7ToRCQLjiswJ67YzX7OI=";
 -  };
 -
--  propagatedBuildInputs = [
--    geojson
--    haversine
--    pytz
--    requests
+-  sourceRoot = "${src.name}/packages/google-maps-routing";
+-
+-  build-system = [ setuptools ];
+-
+-  pythonRelaxDeps = [
+-    "protobuf"
 -  ];
 -
--  nativeCheckInputs = [ pytestCheckHook ];
+-  dependencies = [
+-    google-api-core
+-    google-auth
+-    proto-plus
+-    protobuf
+-    google-geo-type
+-  ]
+-  ++ google-api-core.optional-dependencies.grpc;
 -
--  pythonImportsCheck = [ "geojson_client" ];
+-  pythonImportsCheck = [ "google.maps.routing_v2" ];
+-
+-  nativeCheckInputs = [
+-    pytest-asyncio
+-    pytestCheckHook
+-  ];
+-
+-  passthru.skipBulkUpdate = true; # picks wrong tag
+-  passthru.updateScript = gitUpdater { rev-prefix = "google-maps-routing-v"; };
 -
 -  meta = {
--    description = "Python module for convenient access to GeoJSON feeds";
--    homepage = "https://github.com/exxamalte/python-geojson-client";
--    changelog = "https://github.com/exxamalte/python-geojson-client/blob/v${version}/CHANGELOG.md";
+-    changelog = "https://github.com/googleapis/google-cloud-python/blob/${src.tag}/packages/google-maps-routing/CHANGELOG.md";
+-    description = "Google Maps Routing API client library";
+-    homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-maps-routing";
 -    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ fab ];
+-    maintainers = with lib.maintainers; [ dotlambda ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index f6fdf18f17c8..7ba76d8af006 100644
+index 7ba76d8af006..5f87adf8c875 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -349,6 +349,7 @@ mapAliases {
-   garminconnect-ha = throw "'garminconnect-ha' has been renamed to/replaced by 'garminconnect'"; # Converted to throw 2025-10-29
-   garth = throw "'garth' was removed because Garmin changed its authentication flow, breaking new logins, and upstream is no longer maintained. See https://github.com/matin/garth#readme"; # Added 2026-11-09
-   GeoIP = throw "'GeoIP' has been renamed to/replaced by 'geoip'"; # Converted to throw 2025-10-29
-+  geojson-client = throw "'geojson-client' was removed because Home Assistant now uses 'aio-geojson-usgs-earthquakes'"; # added 2026-12-24
-   gepetto-gui = throw "'gepetto-gui' has been removed, as authors and most users moved to viser"; # Added 2026-03-24
-   gepetto-viewer = throw "'gepetto-viewer' has been removed, as authors and most users moved to viser"; # Added 2026-03-24
-   gepetto-viewer-corba = throw "'gepetto-viewer-corba' has been removed, as authors and most users moved to viser"; # Added 2026-03-24
+@@ -359,6 +359,7 @@ mapAliases {
+   GitPython = throw "'GitPython' has been renamed to/replaced by 'gitpython'"; # Converted to throw 2025-10-29
+   gitterpy = throw "'gitterpy' was removed. The service was migrated to Matrix"; # Added 2026-06-04
+   google-cloud-iot = throw "google-cloud-iot has been removed, as it has been archived upstream in 2023"; # added 2026-11-07
++  google-maps-routing = throw "'google-maps-routing' was removed because Home Assistant now uses 'python-google-maps-routing-api'"; # added 2026-12-24
+   google_api_python_client = throw "'google_api_python_client' has been renamed to/replaced by 'google-api-python-client'"; # Converted to throw 2025-10-29
+   googleapis_common_protos = throw "'googleapis_common_protos' has been renamed to/replaced by 'googleapis-common-protos'"; # Converted to throw 2025-10-29
+   gotrue = throw "'gotrue' has been replaced by 'supabase-auth'"; # Added 2026-03-08
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 08e95c9a5611..cbf8789327f6 100644
+index cbf8789327f6..5b15084f2356 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6895,8 +6895,6 @@ self: super: with self; {
+@@ -7286,8 +7286,6 @@ self: super: with self; {
  
-   geojson = callPackage ../development/python-modules/geojson { };
+   google-i18n-address = callPackage ../development/python-modules/google-i18n-address { };
  
--  geojson-client = callPackage ../development/python-modules/geojson-client { };
+-  google-maps-routing = callPackage ../development/python-modules/google-maps-routing { };
 -
-   geojson-pydantic = callPackage ../development/python-modules/geojson-pydantic { };
+   google-nest-sdm = callPackage ../development/python-modules/google-nest-sdm { };
  
-   geomet = callPackage ../development/python-modules/geomet { };
+   google-pasta = callPackage ../development/python-modules/google-pasta { };
