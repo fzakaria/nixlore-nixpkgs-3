@@ -1,109 +1,88 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python3Packages.withings-api: drop
-Date: Fri, 25 Dec 2026 01:12:09 +0000
-Message-ID: <607097.patch.9ae8cda7753d@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python3Packages.xboxapi: drop
+Date: Fri, 25 Dec 2026 01:12:10 +0000
+Message-ID: <607097.patch.9ed182d311ea@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/9ae8cda7753d2b7bc10435b0ab6de3daf86203d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/9ed182d311eaff127f9b1bf196faae456b33ba17
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/withings-api/default.nix   | 57 -------------------
+ .../python-modules/xboxapi/default.nix        | 36 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 59 deletions(-)
- delete mode 100644 pkgs/development/python-modules/withings-api/default.nix
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 38 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/xboxapi/default.nix
 
-diff --git a/pkgs/development/python-modules/withings-api/default.nix b/pkgs/development/python-modules/withings-api/default.nix
+diff --git a/pkgs/development/python-modules/xboxapi/default.nix b/pkgs/development/python-modules/xboxapi/default.nix
 deleted file mode 100644
-index 60e4efc65ceb..000000000000
---- a/pkgs/development/python-modules/withings-api/default.nix
+index 13a3d9d1ecfb..000000000000
+--- a/pkgs/development/python-modules/xboxapi/default.nix
 +++ /dev/null
-@@ -1,57 +0,0 @@
+@@ -1,36 +0,0 @@
 -{
 -  lib,
--  arrow,
 -  buildPythonPackage,
 -  fetchFromGitHub,
--  poetry-core,
--  pydantic,
--  pytest-cov-stub,
 -  pytestCheckHook,
--  requests-oauthlib,
--  responses,
--  typing-extensions,
+-  requests,
+-  setuptools,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "withings-api";
--  version = "2.4.0";
+-  pname = "xboxapi";
+-  version = "2.0.1";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "vangorra";
--    repo = "python_withings_api";
+-    owner = "mKeRix";
+-    repo = "xboxapi-python";
 -    tag = version;
--    hash = "sha256-8cOLHYnodPGk1b1n6xbVyW2iju3cG6MgnzYTKDsP/nw=";
+-    hash = "sha256-rX3lrXzUYqyRyI89fbCEEMevTdi5SBgSp8XxSanasII=";
 -  };
 -
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail 'requests-oauth = ">=0.4.1"' '''
--  '';
+-  build-system = [ setuptools ];
 -
--  build-system = [ poetry-core ];
+-  dependencies = [ requests ];
 -
--  dependencies = [
--    arrow
--    requests-oauthlib
--    typing-extensions
--    pydantic
--  ];
+-  nativeCheckInputs = [ pytestCheckHook ];
 -
--  nativeCheckInputs = [
--    pytest-cov-stub
--    pytestCheckHook
--    responses
--  ];
--
--  pythonImportsCheck = [ "withings_api" ];
+-  pythonImportsCheck = [ "xboxapi" ];
 -
 -  meta = {
--    description = "Library for the Withings Health API";
--    homepage = "https://github.com/vangorra/python_withings_api";
--    changelog = "https://github.com/vangorra/python_withings_api/releases/tag/${version}";
+-    description = "Python XBOX One API wrapper";
+-    homepage = "https://github.com/mKeRix/xboxapi-python";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ kittywitch ];
--    broken = lib.versionAtLeast pydantic.version "2";
+-    maintainers = with lib.maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 2e4cfe18efe7..73bb6953bed3 100644
+index 73bb6953bed3..8976d2b3e1e4 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -1002,6 +1002,7 @@ mapAliases {
-   websocket_client = throw "'websocket_client' has been renamed to/replaced by 'websocket-client'"; # Converted to throw 2025-10-29
-   wgnlpy = throw "'wgnlpy' has been removed, as the upstream repository was unmaintained for several years"; # Converted to throw 2025-11-24
-   whois = throw "'whois' has been removed because it is no longer supported upstream. Consider using whoisdomain instead."; # Added 2026-11-14
-+  withings-api = throw "'withings-api' was removed because Home Assistant now uses 'aiowithings'"; # added 2026-12-24
-   worldengine = throw "worldengine has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-04
-   WSME = throw "'WSME' has been renamed to/replaced by 'wsme'"; # Converted to throw 2025-10-29
-   wxPython_4_2 = throw "'wxPython_4_2' has been renamed to/replaced by 'wxpython'"; # Converted to throw 2025-10-29
+@@ -1009,6 +1009,7 @@ mapAliases {
+   x11_hash = throw "'x11_hash' has been renamed to/replaced by 'x11-hash'"; # Converted to throw 2025-10-29
+   xapp = throw "'xapp' has been renamed to/replaced by 'python-xapp'"; # Converted to throw 2025-10-29
+   xbox-webapi = throw "xbox-webapi was removed because Home Assistant switched to python-xbox"; # added 2025-12-03
++  xboxapi = throw "'xboxapi' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+   xcaplib = warnAlias "'xcaplib' has been renamed to/replaced by 'python3-xcaplib'" python3-xcaplib; # added 2026-10-21
+   xlib = python-xlib; # added 2026-06-21
+   XlsxWriter = throw "'XlsxWriter' has been renamed to/replaced by 'xlsxwriter'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fd5331307a2d..e4f2f244df81 100644
+index e4f2f244df81..9519f5a193b7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -23049,8 +23049,6 @@ self: super: with self; {
+@@ -23157,8 +23157,6 @@ self: super: with self; {
  
-   wirerope = callPackage ../development/python-modules/wirerope { };
+   xattr = callPackage ../development/python-modules/xattr { };
  
--  withings-api = callPackage ../development/python-modules/withings-api { };
+-  xboxapi = callPackage ../development/python-modules/xboxapi { };
 -
-   withings-sync = callPackage ../development/python-modules/withings-sync { };
+   xcffib = callPackage ../development/python-modules/xcffib { };
  
-   wktutils = callPackage ../development/python-modules/wktutils { };
+   xclim = callPackage ../development/python-modules/xclim { };
