@@ -1,16 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnircm: init at 1.1.1
-Date: Fri, 25 Dec 2026 03:20:51 +0000
-Message-ID: <607113.r6503664153@nixpkgs.nixlore.dev>
-In-Reply-To: <607113@nixpkgs.nixlore.dev>
-References: <607113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipcat: 0.28.0 -> 0.31.0
+Date: Fri, 25 Dec 2026 03:33:55 +0000
+Message-ID: <605642.closed.1798169635@nixpkgs.nixlore.dev>
+In-Reply-To: <605642@nixpkgs.nixlore.dev>
+References: <605642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607113#pullrequestreview-6503664153
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605642
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225032051.Vz0EL_6D4DA6ZX5kQgfn9hbMcM5syYRF1CkCIBd3Ak8@z>
 
-Thanks for you contribution! Some observations.
+Closed without merging.
