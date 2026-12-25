@@ -1,45 +1,42 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/54] liblzf: use meta.cmakeConfigModules, standardize test names
-Date: Fri, 25 Dec 2026 13:44:17 +0000
-Message-ID: <607221.patch.a67186c292df@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/54] libopus: use meta.pkgConfigModules
+Date: Fri, 25 Dec 2026 13:44:18 +0000
+Message-ID: <607221.patch.aa73e74303ea@nixpkgs.nixlore.dev>
 In-Reply-To: <607221@nixpkgs.nixlore.dev>
 References: <607221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/a67186c292dfd07f5cb78e982bfe0f70534142fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/aa73e74303ea80e7a963e264ede34fbe144c6c89
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225134417.JFXcLihB3ydHy1F3OMz8EV6cnXzcER2xgC0Ii1KzBKQ@z>
+Message-ID: <20261225134418.VgPEetox3FDHqZqmTCdrjV5dXgceg2GEs5-dCTGwBG4@z>
 
 ---
- pkgs/by-name/li/liblzf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libopus/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/li/liblzf/package.nix b/pkgs/by-name/li/liblzf/package.nix
-index 46c75dbd7124..e46ee03ae4cb 100644
---- a/pkgs/by-name/li/liblzf/package.nix
-+++ b/pkgs/by-name/li/liblzf/package.nix
-@@ -81,12 +81,11 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
+diff --git a/pkgs/by-name/li/libopus/package.nix b/pkgs/by-name/li/libopus/package.nix
+index 2f96cb8ca9da..2566d6dca935 100644
+--- a/pkgs/by-name/li/libopus/package.nix
++++ b/pkgs/by-name/li/libopus/package.nix
+@@ -85,10 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
+     tests = {
+       inherit ffmpeg-headless;
  
-   passthru.tests = {
--    cmakeConfigTest = testers.hasCmakeConfigModules {
-+    cmake-config = testers.hasCmakeConfigModules {
-       package = finalAttrs.finalPackage;
--      moduleNames = [ "liblzf" ];
+-      pkg-config = testers.hasPkgConfigModules {
+-        package = finalAttrs.finalPackage;
+-        moduleNames = [ "opus" ];
+-      };
++      pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
      };
+   };
  
--    pkgConfigTest = testers.hasPkgConfigModules {
-+    pkg-config = testers.hasPkgConfigModules {
-       package = finalAttrs.finalPackage;
-       versionCheck = true;
-     };
-@@ -157,5 +156,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -102,5 +99,6 @@ stdenv.mkDerivation (finalAttrs: {
+       getchoo
+       jopejoe1
      ];
-     platforms = lib.platforms.unix;
-     pkgConfigModules = [ "liblzf" ];
-+    cmakeConfigModules = [ "liblzf" ];
++    pkgConfigModules = [ "opus" ];
    };
  })
