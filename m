@@ -1,54 +1,109 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "uku" <hi@uku.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tauon: use finalAttrs
-Date: Fri, 25 Dec 2026 17:01:49 +0000
-Message-ID: <607298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tauon: use finalAttrs
+Date: Fri, 25 Dec 2026 17:01:50 +0000
+Message-ID: <607298.patch.6066f1000a17@nixpkgs.nixlore.dev>
+In-Reply-To: <607298@nixpkgs.nixlore.dev>
+References: <607298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607298/commits/6066f1000a17c265f8c6a46d5fee2b6a9e8e4a7f
 X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225170149.nfHpSmNHXEvq9cFUct95vDOhpufcdZtbNINfLbgE6I4@z>
-
-Depends on #600440
-
-Additionally modifies the derivation to support the finalAttrs pattern.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607298
-base-commit: 0323d4034d910bf7ffecf97d60f185b2987d2f22
+ pkgs/by-name/ta/tauon/package.nix | 55 +++++++++++++++----------------
+ 1 file changed, 27 insertions(+), 28 deletions(-)
+
+diff --git a/pkgs/by-name/ta/tauon/package.nix b/pkgs/by-name/ta/tauon/package.nix
+index cd49a0c7fc1a..6b9e2445922d 100644
+--- a/pkgs/by-name/ta/tauon/package.nix
++++ b/pkgs/by-name/ta/tauon/package.nix
+@@ -33,37 +33,19 @@
+   withDiscordRPC ? true,
+   withTransliteration ? true,
+ }:
+-let
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "tauon";
+   version = "15.2.0";
++
++  pyproject = true;
++
+   src = fetchFromGitHub {
+     owner = "Taiko2k";
+     repo = "Tauon";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-MVOjSNZqs4anroGaeeUMRuzeHU2GVwYSiJtQtGxr5gM=";
+   };
+ 
+-  lrclib-solver = rustPlatform.buildRustPackage {
+-    pname = "lrclib-solver";
+-    inherit version;
+-    src = "${src}/src/lrclib-solver";
+-    cargoHash = "sha256-uNEf0d462W9mJHGLeAE/aLjpyzKT5orKZ7BYQ+53msY=";
+-
+-    meta = {
+-      mainProgram = "lrclib-solver";
+-      license = lib.licenses.gpl3;
+-      maintainers = with lib.maintainers; [
+-        jansol
+-        alfarel
+-      ];
+-      platforms = lib.platforms.linux ++ lib.platforms.darwin;
+-    };
+-  };
+-in
+-python3Packages.buildPythonApplication {
+-  pname = "tauon";
+-  pyproject = true;
+-  inherit version src;
+-
+   postUnpack = ''
+     rmdir source/src/phazor/kissfft
+     ln -s ${kissfft.src} source/src/phazor/kissfft
+@@ -192,16 +174,33 @@ python3Packages.buildPythonApplication {
+     mkdir -p $out/share/icons/hicolor/scalable/apps
+     install -Dm644 extra/tauonmb{,-symbolic}.svg $out/share/icons/hicolor/scalable/apps
+ 
+-    ln -s ${lib.getExe lrclib-solver} $out/${python3Packages.python.sitePackages}/tauon/lrclib-solver
++    ln -s ${lib.getExe finalAttrs.passthru.lrclib-solver} $out/${python3Packages.python.sitePackages}/tauon/lrclib-solver
+   '';
+ 
+-  passthru = { inherit lrclib-solver; };
++  passthru = {
++    lrclib-solver = rustPlatform.buildRustPackage {
++      pname = "lrclib-solver";
++      inherit (finalAttrs) version;
++      src = "${finalAttrs.src}/src/lrclib-solver";
++      cargoHash = "sha256-uNEf0d462W9mJHGLeAE/aLjpyzKT5orKZ7BYQ+53msY=";
++
++      meta = {
++        mainProgram = "lrclib-solver";
++        license = lib.licenses.gpl3;
++        maintainers = with lib.maintainers; [
++          jansol
++          alfarel
++        ];
++        platforms = lib.platforms.linux ++ lib.platforms.darwin;
++      };
++    };
++  };
+ 
+   meta = {
+     description = "Linux desktop music player from the future";
+     mainProgram = "tauon";
+     homepage = "https://tauonmusicbox.rocks/";
+-    changelog = "https://github.com/Taiko2k/Tauon/releases/tag/v${version}";
++    changelog = "https://github.com/Taiko2k/Tauon/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.gpl3;
+     maintainers = with lib.maintainers; [
+       jansol
+@@ -209,4 +208,4 @@ python3Packages.buildPythonApplication {
+     ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+-}
++})
