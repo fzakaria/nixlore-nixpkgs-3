@@ -1,74 +1,173 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.lrcalc: rename from python3Packages.lrcalc-python, fix build
-Date: Fri, 25 Dec 2026 20:12:46 +0000
-Message-ID: <607362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.lrcalc: rename from lrcalc-python, make pythonMetadataCheckHook pass
+Date: Fri, 25 Dec 2026 20:12:47 +0000
+Message-ID: <607362.patch.993ee9f22ce5@nixpkgs.nixlore.dev>
+In-Reply-To: <607362@nixpkgs.nixlore.dev>
+References: <607362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607362/commits/993ee9f22ce544bca1438b446c8ac21c8f57a5bb
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seen failing here: https://hydra.nixos.org/build/358313206
-
-The Python project's name is "lrcalc". This is a little annoying in that it leads to a conflict between `pkgs.lrcalc` and `python3Packages.lrcalc`.
-
-The only dependent that might care about this is sage. I have not been able to build sage successfully :( but the failing tests don't seem related to lrcalc and I think dropping `pkgs.lrcalc` from sagelib's `propagatedBuildInputs` is fine:
-```
-----------------------------------------------------------------------
-../nix/store/2zc392wnfcjzqrkl1zbahpp0by53w5g1-sage-with-env-10.9/bin/sage -t --long --warn-long 30.0 --random-seed=140560567376489355478200968174081941795 /nix/store/9jpqa4xab857p7s4difszlgqp5xi1ha5-sage-sr
-c-10.9/src/sage/graphs/generators/trees.pyx  # 13 doctests failed
-../nix/store/2zc392wnfcjzqrkl1zbahpp0by53w5g1-sage-with-env-10.9/bin/sage -t --long --warn-long 30.0 --random-seed=140560567376489355478200968174081941795 /nix/store/9jpqa4xab857p7s4difszlgqp5xi1ha5-sage-sr
-c-10.9/src/sage/graphs/generic_graph.py  # 4 doctests failed
-../nix/store/2zc392wnfcjzqrkl1zbahpp0by53w5g1-sage-with-env-10.9/bin/sage -t --long --warn-long 30.0 --random-seed=140560567376489355478200968174081941795 /nix/store/9jpqa4xab857p7s4difszlgqp5xi1ha5-sage-sr
-c-10.9/src/sage/graphs/graph.py  # 3 doctests failed
-../nix/store/2zc392wnfcjzqrkl1zbahpp0by53w5g1-sage-with-env-10.9/bin/sage -t --long --warn-long 30.0 --random-seed=140560567376489355478200968174081941795 /nix/store/9jpqa4xab857p7s4difszlgqp5xi1ha5-sage-sr
-c-10.9/src/sage/graphs/graph_list.py  # 3 doctests failed
-----------------------------------------------------------------------
-Total time for all tests: 1478.8 seconds
-    cpu time: 4743.9 seconds
-    cumulative wall time: 4632.1 seconds
-Features detected for doctesting: brial,cddexec_gmp,conway_polynomials,cvxopt,database_cremona_mini_ellcurve,database_ellcurves,database_graphs,fpylll,gap_package_atlasrep,gap_package_polenta,gap_package_po
-lycyclic,gfan,giac,jupyter_sphinx,lrcalc_python,mpmath,nauty,networkx,numpy,palp,pexpect,pillow,polytopes_db,pplpy,primecountpy,ptyprocess,pyparsing,rpy2,rubiks,sage.combinat,sage.geometry.polyhedron,sage.g
-raphs,sage.groups,sage.libs.braiding,sage.libs.ecl,sage.libs.flint,sage.libs.gap,sage.libs.homfly,sage.libs.linbox,sage.libs.m4ri,sage.libs.ntl,sage.libs.pari,sage.libs.singular,sage.misc.cython,sage.modula
-r,sage.modules,sage.numerical.mip,sage.plot,sage.rings.complex_double,sage.rings.finite_rings,sage.rings.function_field,sage.rings.number_field,sage.rings.padics,sage.rings.real_double,sage.rings.real_mpfr,
-sage.schemes,sage.symbolic,scipy,singular,sphinx,sympy,threejs
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607362
-base-commit: 21508d947231c28e50f6fb6f302aa0b080127aae
+ pkgs/by-name/sa/sage/sagelib.nix              |  6 ++--
+ .../python-modules/lrcalc-python/default.nix  | 36 -------------------
+ .../python-modules/lrcalc/default.nix         | 36 +++++++++++++++++++
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  4 ++-
+ 5 files changed, 42 insertions(+), 41 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/lrcalc-python/default.nix
+ create mode 100644 pkgs/development/python-modules/lrcalc/default.nix
+
+diff --git a/pkgs/by-name/sa/sage/sagelib.nix b/pkgs/by-name/sa/sage/sagelib.nix
+index 5777a379e421..c2c58cba67a8 100644
+--- a/pkgs/by-name/sa/sage/sagelib.nix
++++ b/pkgs/by-name/sa/sage/sagelib.nix
+@@ -33,7 +33,6 @@
+   libmpc,
+   linbox,
+   lisp-compiler,
+-  lrcalc,
+   m4ri,
+   m4rie,
+   mpfi,
+@@ -60,7 +59,7 @@
+   ipywidgets,
+   jupyter-client,
+   jupyter-core,
+-  lrcalc-python,
++  lrcalc,
+   matplotlib,
+   memory-allocator,
+   meson-python,
+@@ -147,7 +146,6 @@ buildPythonPackage rec {
+     libmpc
+     linbox
+     lisp-compiler
+-    lrcalc
+     m4ri
+     m4rie
+     mpfi
+@@ -176,7 +174,7 @@ buildPythonPackage rec {
+     ipywidgets
+     jupyter-client
+     jupyter-core
+-    lrcalc-python
++    lrcalc
+     matplotlib
+     memory-allocator
+     mpmath
+diff --git a/pkgs/development/python-modules/lrcalc-python/default.nix b/pkgs/development/python-modules/lrcalc-python/default.nix
+deleted file mode 100644
+index 73a0a68082b9..000000000000
+--- a/pkgs/development/python-modules/lrcalc-python/default.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{
+-  lib,
+-  fetchPypi,
+-  buildPythonPackage,
+-  cython,
+-  pkg-config,
+-  lrcalc,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "lrcalc-python";
+-  version = "2.1";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit version;
+-    pname = "lrcalc";
+-    hash = "sha256-46BQmu2kh7QSs5GlLoF8o2tcBjqDBeCf1U1TJZ3Wqqk=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cython
+-    pkg-config
+-  ];
+-
+-  buildInputs = [ lrcalc ];
+-
+-  pythonImportsCheck = [ "lrcalc" ];
+-
+-  meta = {
+-    description = "Littlewood-Richardson Calculator bindings";
+-    homepage = "https://sites.math.rutgers.edu/~asbuch/lrcalc/";
+-    teams = [ lib.teams.sage ];
+-    license = lib.licenses.gpl3;
+-  };
+-}
+diff --git a/pkgs/development/python-modules/lrcalc/default.nix b/pkgs/development/python-modules/lrcalc/default.nix
+new file mode 100644
+index 000000000000..9c916f3994ad
+--- /dev/null
++++ b/pkgs/development/python-modules/lrcalc/default.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  fetchPypi,
++  buildPythonPackage,
++  cython,
++  pkg-config,
++  lrcalc,
++}:
++
++buildPythonPackage rec {
++  pname = "lrcalc";
++  version = "2.1";
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit version;
++    pname = "lrcalc";
++    hash = "sha256-46BQmu2kh7QSs5GlLoF8o2tcBjqDBeCf1U1TJZ3Wqqk=";
++  };
++
++  nativeBuildInputs = [
++    cython
++    pkg-config
++  ];
++
++  buildInputs = [ lrcalc ];
++
++  pythonImportsCheck = [ "lrcalc" ];
++
++  meta = {
++    description = "Littlewood-Richardson Calculator bindings";
++    homepage = "https://sites.math.rutgers.edu/~asbuch/lrcalc/";
++    teams = [ lib.teams.sage ];
++    license = lib.licenses.gpl3;
++  };
++}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 10997c983be5..260c6850c7b8 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -436,6 +436,7 @@ mapAliases {
+   lmcloud = throw "'lmcloud' has been renamed to/replaced by 'pylamarzocco'"; # Converted to throw 2025-10-29
+   logilab_common = throw "'logilab_common' has been renamed to/replaced by 'logilab-common'"; # Converted to throw 2025-10-29
+   loo-py = throw "'loo-py' has been renamed to/replaced by 'loopy'"; # Converted to throw 2025-10-29
++  lrcalc-python = warnAlias "'lrcalc-python' has been renamed to 'lrcalc'" lrcalc; # Added 2026-12-26
+   lsprotocol_2025 = lsprotocol; # added 2026-01-05
+   lxml-stubs = throw "'lxml-stubs' has been removed as it was broken and unmaintained upstream. Consider using 'types-lxml' instead."; # Converted to throw 2025-11-07
+   lzstring = throw "'lzstring' has been removed as it was unmaintained upstream"; # Added 2025-11-22
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 00cf4bbc65b3..d1c43a826251 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10606,7 +10606,9 @@ self: super: with self; {
+ 
+   lpips = callPackage ../development/python-modules/lpips { };
+ 
+-  lrcalc-python = callPackage ../development/python-modules/lrcalc-python { };
++  lrcalc = callPackage ../development/python-modules/lrcalc {
++    inherit (pkgs) lrcalc;
++  };
+ 
+   lrclibapi = callPackage ../development/python-modules/lrclibapi { };
+ 
