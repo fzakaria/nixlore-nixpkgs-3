@@ -1,18 +1,55 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnircm: init at 1.1.1
-Date: Fri, 25 Dec 2026 03:20:36 +0000
-Message-ID: <607113.rc5052189304@nixpkgs.nixlore.dev>
-In-Reply-To: <607113.patch.99ec8e344be2@nixpkgs.nixlore.dev>
-References: <607113@nixpkgs.nixlore.dev> <607113.patch.99ec8e344be2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] sc-controller_{0,1}: don't check Python metadata, fix updateScript
+Date: Fri, 25 Dec 2026 03:37:21 +0000
+Message-ID: <607118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607113#discussion_r5052189304
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607118
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225032036.FRFAyni4zBuokmwZmKh-2REO8fbj9R_6wcGVWF8g594@z>
 
-> diff --git a/pkgs/by-name/om/omnircm/70-switch.rules b/pkgs/by-name/om/omnircm/70-switch.rules
+update bot log: https://nixpkgs-update-logs.nixos.org/sc-controller_1/2026-12-19.log
 
-Is this necessary? I see it installs one [here](https://github.com/DefenderOfHyrule/OmniRCM/blob/bd00465db7114260bf075a24a043d5244ce2dd0e/rcm/UdevInstaller.cs#L34), so I'd assume the installPhase handles it. We might need to patch that with `substituteInPlace`
+Hydra log: https://hydra.nixos.org/build/358361969
+
+This fixes build failure for both variants and update script for _1.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607118
+base-commit: 068b83c6f326251b78937a823fc438e0da81ede9
