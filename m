@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.redis: 8.2.0 -> 8.2.1
-Date: Fri, 25 Dec 2026 20:58:31 +0000
-Message-ID: <607393.patch.357271fd6780@nixpkgs.nixlore.dev>
-In-Reply-To: <607393@nixpkgs.nixlore.dev>
-References: <607393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handheld-daemon: rename to hhd
+Date: Fri, 25 Dec 2026 21:01:50 +0000
+Message-ID: <607314.rc5057121184@nixpkgs.nixlore.dev>
+In-Reply-To: <607314.patch.8d9a8b8661c8@nixpkgs.nixlore.dev>
+References: <607314@nixpkgs.nixlore.dev> <607314.patch.8d9a8b8661c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607393/commits/357271fd67809c7c2bc69fde5c03fbf3dd617696
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607314#discussion_r5057121184
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 357271fd67809c7c2bc69fde5c03fbf3dd617696 is not available, so this message has no patch.]
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1279,6 +1278,7 @@ mapAliases {
+>    gyroflow-bin = warnAlias "'gyroflow-bin' has been replaced by 'gyroflow'" gyroflow; # Added 2026-08-02
+>    hacpack = throw "hacpack has been removed from nixpkgs, as it has been taken down upstream"; # Added 2025-09-26
+>    hamsket = throw "hamsket is no longer actively maintained by upstream"; # Added 2026-10-26
+> +  handheld-daemon = throw "handheld-daemon has been renamed to 'hhd'"; # Added 2026-12-25
+
+```suggestion
+  handheld-daemon = warnAlias "handheld-daemon has been renamed to 'hhd'"; # Added 2026-12-25
+```
