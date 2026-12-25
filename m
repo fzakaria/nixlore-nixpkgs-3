@@ -1,68 +1,397 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] linuxPackages.nvidiaPackages.legacy_580.open: 580.196.11 -> 580.196.11.v01
-Date: Fri, 25 Dec 2026 22:49:50 +0000
-Message-ID: <607425.patch.112d1388189a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] linuxPackages.nvidiaPackages.legacy_580.mod: cherry-pick compatibility patches
+Date: Fri, 25 Dec 2026 22:49:51 +0000
+Message-ID: <607425.patch.d4c72de3fea8@nixpkgs.nixlore.dev>
 In-Reply-To: <607425@nixpkgs.nixlore.dev>
 References: <607425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607425/commits/112d1388189a23bf741946fd30b333a4486a10a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607425/commits/d4c72de3fea85002cd381cd6456dd36e7f3d1fde
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NVIDIA publishes additional branches with compatibility fixes outside of the usual release schedule.
 ---
- pkgs/os-specific/linux/nvidia-x11/default.nix | 38 +++++++++++++++----
- 1 file changed, 30 insertions(+), 8 deletions(-)
+ pkgs/os-specific/linux/nvidia-x11/default.nix |   8 +
+ .../linux/nvidia-x11/legacy580-compat.patch   | 345 ++++++++++++++++++
+ 2 files changed, 353 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/nvidia-x11/legacy580-compat.patch
 
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index eb2cdc8aee16..3677b2618c55 100644
+index 3677b2618c55..7aa831a2f965 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -123,14 +123,36 @@ rec {
-   # adding to the `nvidia_x11_legacy*` entries.
- 
-   # LTSB supported until Aug 2028
--  legacy_580 = generic {
--    version = "580.196.11";
--    sha256_64bit = "sha256-/8mehS0xzA0B0kajU3TI/xgDW0rbMo6tTNBu+HjaxX4=";
--    sha256_aarch64 = "sha256-OEmotMtzovJ/jjGL6z+Dm9ClpbVqyS89yykymgvGzAQ=";
--    openSha256 = "sha256-A2N5vzN2ytANW/XN7JxdnGeGK3hl/TTJTwr7NdUPg+E=";
--    settingsSha256 = "sha256-ofNYUxXGOtC5F1X1C04pd/3JFV931ovWDatkiId9nzA=";
--    persistencedSha256 = "sha256-cb0YHUtOg7LCXVzfak6j567DW2SN3tTReFMOL/QT7Zc=";
--  };
-+  legacy_580 =
-+    (generic {
-+      version = "580.196.11";
-+      sha256_64bit = "sha256-/8mehS0xzA0B0kajU3TI/xgDW0rbMo6tTNBu+HjaxX4=";
-+      sha256_aarch64 = "sha256-OEmotMtzovJ/jjGL6z+Dm9ClpbVqyS89yykymgvGzAQ=";
-+      openSha256 = "sha256-A2N5vzN2ytANW/XN7JxdnGeGK3hl/TTJTwr7NdUPg+E=";
-+      settingsSha256 = "sha256-ofNYUxXGOtC5F1X1C04pd/3JFV931ovWDatkiId9nzA=";
-+      persistencedSha256 = "sha256-cb0YHUtOg7LCXVzfak6j567DW2SN3tTReFMOL/QT7Zc=";
-+    }).overrideAttrs
-+      (
-+        old:
-+        let
-+          # https://github.com/NVIDIA/open-gpu-kernel-modules/commits/580-linux-compat/
-+          version = "580.196.11.v01";
-+          rev = "f35bc0d0db2bcde87116902f0fe136a095c4df46";
-+          hash = "sha256-HpGabVJbFQ/HQbjfKJSlHn2ClV7YeX68u6H+SbJB0T4=";
-+        in
-+        {
-+          passthru = old.passthru // {
-+            open = old.passthru.open.overrideAttrs {
-+              version = "${version}-${kernel.version}";
-+              src = fetchFromGitHub {
-+                owner = "NVIDIA";
-+                repo = "open-gpu-kernel-modules";
-+                inherit rev hash;
-+              };
-+            };
-+          };
-+        }
-+      );
- 
-   # Last one without the bug reported here:
-   # https://bbs.archlinux.org/viewtopic.php?pid=2155426#p2155426
+@@ -131,6 +131,13 @@ rec {
+       openSha256 = "sha256-A2N5vzN2ytANW/XN7JxdnGeGK3hl/TTJTwr7NdUPg+E=";
+       settingsSha256 = "sha256-ofNYUxXGOtC5F1X1C04pd/3JFV931ovWDatkiId9nzA=";
+       persistencedSha256 = "sha256-cb0YHUtOg7LCXVzfak6j567DW2SN3tTReFMOL/QT7Zc=";
++
++      # Only fixes for proprietary kernel module, open module uses official branch below
++      patches = [
++        # cherry-pick eeb7ac9945eecec32e048773bdad4763c22b71ad and f2803fc148fc217cd0050cf3c95db48ccbdb4b6d from
++        # https://github.com/NVIDIA/open-gpu-kernel-modules/commits/580-linux-compat/
++        ./legacy580-compat.patch
++      ];
+     }).overrideAttrs
+       (
+         old:
+@@ -149,6 +156,7 @@ rec {
+                 repo = "open-gpu-kernel-modules";
+                 inherit rev hash;
+               };
++              patches = [];
+             };
+           };
+         }
+diff --git a/pkgs/os-specific/linux/nvidia-x11/legacy580-compat.patch b/pkgs/os-specific/linux/nvidia-x11/legacy580-compat.patch
+new file mode 100644
+index 000000000000..8578ed7c7097
+--- /dev/null
++++ b/pkgs/os-specific/linux/nvidia-x11/legacy580-compat.patch
+@@ -0,0 +1,345 @@
++From eeb7ac9945eecec32e048773bdad4763c22b71ad Mon Sep 17 00:00:00 2001
++From: Andy Ritger <aritger@nvidia.com>
++Date: Thu, 17 Dec 2026 15:10:07 -0800
++Subject: [PATCH 1/5] nvidia-drm.ko: Register DRM .atomic_create_state
++ callbacks if present
++
++---
++ kernel/conftest.sh                       | 102 ++++++++++++++++++
++ kernel/nvidia-drm/nvidia-drm-connector.c |   4 +
++ kernel/nvidia-drm/nvidia-drm-crtc.c      |  59 +++++++++-
++ kernel/nvidia-drm/nvidia-drm-sources.mk  |   6 ++
++ 4 files changed, 170 insertions(+), 1 deletion(-)
++
++diff --git a/kernel/conftest.sh b/kernel-open/conftest.sh
++index f270e7f25b..5cfb42b7ec 100755
++--- a/kernel/conftest.sh
+++++ b/kernel/conftest.sh
++@@ -5111,6 +5111,108 @@ compile_test() {
++             compile_check_conftest "$CODE" "NV_DRM_ATOMIC_COMMIT_STRUCT_PRESENT" "" "types"
++         ;;
++ 
+++        drm_atomic_helper_connector_state_init)
+++            #
+++            # Determine if __drm_atomic_helper_connector_state_init is present.
+++            #
+++            # Added by commit b74940afe5bc ("drm/atomic-state-helper: Rename
+++            # __drm_atomic_helper_connector_state_reset()") in v7.3-rc1.
+++            #
+++            CODE="
+++            #include <drm/drm_atomic_helper.h>
+++
+++            void conftest_drm_atomic_helper_connector_state_init() {
+++                __drm_atomic_helper_connector_state_init();
+++            }"
+++
+++            compile_check_conftest "$CODE" "NV_DRM_ATOMIC_HELPER_CONNECTOR_STATE_INIT" "" "functions"
+++        ;;
+++
+++        drm_atomic_helper_crtc_state_init)
+++            #
+++            # Determine if __drm_atomic_helper_crtc_state_init is present.
+++            #
+++            # Added by commit 915fdd2c7e87 ("drm/atomic-state-helper: Rename
+++            # __drm_atomic_helper_crtc_state_reset()") in v7.3-rc1.
+++            #
+++            CODE="
+++            #include <drm/drm_atomic_helper.h>
+++
+++            void conftest_drm_atomic_helper_crtc_state_init() {
+++                __drm_atomic_helper_crtc_state_init();
+++            }"
+++
+++            compile_check_conftest "$CODE" "NV_DRM_ATOMIC_HELPER_CRTC_STATE_INIT" "" "functions"
+++        ;;
+++
+++        drm_atomic_helper_plane_state_init)
+++            #
+++            # Determine if __drm_atomic_helper_plane_state_init is present.
+++            #
+++            # Added by commit 3e5656ea5e73 ("drm/atomic-state-helper: Rename
+++            # __drm_atomic_helper_plane_state_reset()") in v7.3-rc1.
+++            #
+++            CODE="
+++            #include <drm/drm_atomic_helper.h>
+++
+++            void conftest_drm_atomic_helper_plane_state_init() {
+++                __drm_atomic_helper_plane_state_init();
+++            }"
+++
+++            compile_check_conftest "$CODE" "NV_DRM_ATOMIC_HELPER_PLANE_STATE_INIT" "" "functions"
+++        ;;
+++
+++        drm_connector_funcs_has_atomic_create_state)
+++            #
+++            # Determine if drm_connector_funcs has a 'atomic_create_state' function pointer.
+++            #
+++            # Added by commit 6db0e11f4806 ("drm/connector: Add new atomic_create_state callback")
+++            # in v7.3-rc1.
+++            #
+++            CODE="
+++            #include <drm/drm_atomic_helper.h>
+++
+++            int conftest_drm_connector_funcs_has_atomic_create_state(void) {
+++                return offsetof(struct drm_connector_funcs, atomic_create_state);
+++            }"
+++
+++            compile_check_conftest "$CODE" "NV_DRM_CONNECTOR_FUNCS_HAS_ATOMIC_CREATE_STATE" "" "types"
+++        ;;
+++
+++        drm_crtc_funcs_has_atomic_create_state)
+++            #
+++            # Determine if drm_crtc_funcs has a 'atomic_create_state' function pointer.
+++            #
+++            # Added by commit 58d426b5ed0d ("drm/crtc: Add new atomic_create_state callback")
+++            # in v7.3-rc1.
+++            #
+++            CODE="
+++            #include <drm/drm_atomic_helper.h>
+++
+++            int conftest_drm_crtc_funcs_has_atomic_create_state(void) {
+++                return offsetof(struct drm_crtc_funcs, atomic_create_state);
+++            }"
+++
+++            compile_check_conftest "$CODE" "NV_DRM_CRTC_FUNCS_HAS_ATOMIC_CREATE_STATE" "" "types"
+++        ;;
+++
+++        drm_plane_funcs_has_atomic_create_state)
+++            #
+++            # Determine if drm_plane_funcs has a 'atomic_create_state' function pointer.
+++            #
+++            # Added by commit 1a185ddecaf9 ("drm/plane: Add new atomic_create_state callback")
+++            # in v7.3-rc1.
+++            #
+++            CODE="
+++            #include <drm/drm_atomic_helper.h>
+++
+++            int conftest_drm_plane_funcs_has_atomic_create_state(void) {
+++                return offsetof(struct drm_plane_funcs, atomic_create_state);
+++            }"
+++
+++            compile_check_conftest "$CODE" "NV_DRM_PLANE_FUNCS_HAS_ATOMIC_CREATE_STATE" "" "types"
+++        ;;
+++
++         # When adding a new conftest entry, please use the correct format for
++         # specifying the relevant upstream Linux kernel commit.  Please
++         # avoid specifying -rc kernels, and only use SHAs that actually exist
++diff --git a/kernel/nvidia-drm/nvidia-drm-connector.c b/kernel-open/nvidia-drm/nvidia-drm-connector.c
++index c90a5d2aa6..438ec87216 100644
++--- a/kernel/nvidia-drm/nvidia-drm-connector.c
+++++ b/kernel/nvidia-drm/nvidia-drm-connector.c
++@@ -229,7 +229,11 @@ nv_drm_connector_detect(struct drm_connector *connector, bool force)
++ 
++ static struct drm_connector_funcs nv_connector_funcs = {
++     .destroy                = nv_drm_connector_destroy,
+++#if defined(NV_DRM_CONNECTOR_FUNCS_HAS_ATOMIC_CREATE_STATE)
+++    .atomic_create_state    = drm_atomic_helper_connector_create_state,
+++#else
++     .reset                  = drm_atomic_helper_connector_reset,
+++#endif
++     .force                  = __nv_drm_connector_force,
++     .detect                 = nv_drm_connector_detect,
++     .fill_modes             = drm_helper_probe_single_connector_modes,
++diff --git a/kernel/nvidia-drm/nvidia-drm-crtc.c b/kernel-open/nvidia-drm/nvidia-drm-crtc.c
++index 47463bdfaf..91f6475c7b 100644
++--- a/kernel/nvidia-drm/nvidia-drm-crtc.c
+++++ b/kernel/nvidia-drm/nvidia-drm-crtc.c
++@@ -1912,6 +1912,31 @@ static int nv_drm_plane_atomic_get_property(
++     return -EINVAL;
++ }
++ 
+++#if defined(NV_DRM_PLANE_FUNCS_HAS_ATOMIC_CREATE_STATE)
+++/**
+++ * nv_drm_plane_atomic_create_state - plane state creation hook
+++ * @plane: DRM plane
+++ *
+++ * Allocate an empty DRM plane state.
+++ */
+++static struct drm_plane_state *nv_drm_plane_atomic_create_state(struct drm_plane *plane)
+++{
+++    struct nv_drm_plane_state *nv_plane_state =
+++        nv_drm_calloc(1, sizeof(*nv_plane_state));
+++
+++    if (!nv_plane_state) {
+++        return ERR_PTR(-ENOMEM);
+++    }
+++
+++#if defined(NV_DRM_ATOMIC_HELPER_PLANE_STATE_INIT)
+++    __drm_atomic_helper_plane_state_init(&nv_plane_state->base, plane);
+++#else
+++    __drm_atomic_helper_plane_state_reset(&nv_plane_state->base, plane);
+++#endif
+++
+++    return &nv_plane_state->base;
+++}
+++#else
++ /**
++  * nv_drm_plane_atomic_reset - plane state reset hook
++  * @plane: DRM plane
++@@ -1942,7 +1967,7 @@ static void nv_drm_plane_atomic_reset(struct drm_plane *plane)
++         kfree(nv_plane_state);
++     }
++ }
++-
+++#endif
++ 
++ static struct drm_plane_state *
++ nv_drm_plane_atomic_duplicate_state(struct drm_plane *plane)
++@@ -2056,7 +2081,11 @@ static const struct drm_plane_funcs nv_plane_funcs = {
++     .update_plane           = drm_atomic_helper_update_plane,
++     .disable_plane          = drm_atomic_helper_disable_plane,
++     .destroy                = nv_drm_plane_destroy,
+++#if defined(NV_DRM_PLANE_FUNCS_HAS_ATOMIC_CREATE_STATE)
+++    .atomic_create_state    = nv_drm_plane_atomic_create_state,
+++#else
++     .reset                  = nv_drm_plane_atomic_reset,
+++#endif
++     .atomic_get_property    = nv_drm_plane_atomic_get_property,
++     .atomic_set_property    = nv_drm_plane_atomic_set_property,
++     .atomic_duplicate_state = nv_drm_plane_atomic_duplicate_state,
++@@ -2142,7 +2171,30 @@ static inline struct nv_drm_crtc_state *nv_drm_crtc_state_alloc(void)
++     return nv_state;
++ }
++ 
+++#if defined(NV_DRM_CRTC_FUNCS_HAS_ATOMIC_CREATE_STATE)
+++/**
+++ * nv_drm_atomic_crtc_atomic_create_state - crtc state creation hook
+++ * @crtc: DRM crtc
+++ *
+++ * Allocate an empty DRM crtc state.
+++ */
+++static struct drm_crtc_state *nv_drm_atomic_crtc_atomic_create_state(struct drm_crtc *crtc)
+++{
+++    struct nv_drm_crtc_state *nv_state = nv_drm_crtc_state_alloc();
+++
+++    if (!nv_state) {
+++        return ERR_PTR(-ENOMEM);
+++    }
+++
+++#if defined(NV_DRM_ATOMIC_HELPER_CRTC_STATE_INIT)
+++    __drm_atomic_helper_crtc_state_init(&nv_state->base, crtc);
+++#else
+++    __drm_atomic_helper_crtc_state_reset(&nv_state->base, crtc);
+++#endif
++ 
+++    return &nv_state->base;
+++}
+++#else
++ /**
++  * nv_drm_atomic_crtc_reset - crtc state reset hook
++  * @crtc: DRM crtc
++@@ -2172,6 +2224,7 @@ static void nv_drm_atomic_crtc_reset(struct drm_crtc *crtc)
++         kfree(nv_state);
++     }
++ }
+++#endif
++ 
++ /**
++  * nv_drm_atomic_crtc_duplicate_state - crtc state duplicate hook
++@@ -2265,7 +2318,11 @@ static void nv_drm_atomic_crtc_destroy_state(struct drm_crtc *crtc,
++ static struct drm_crtc_funcs nv_crtc_funcs = {
++     .set_config             = drm_atomic_helper_set_config,
++     .page_flip              = drm_atomic_helper_page_flip,
+++#if defined(NV_DRM_CRTC_FUNCS_HAS_ATOMIC_CREATE_STATE)
+++    .atomic_create_state    = nv_drm_atomic_crtc_atomic_create_state,
+++#else
++     .reset                  = nv_drm_atomic_crtc_reset,
+++#endif
++     .destroy                = nv_drm_crtc_destroy,
++     .atomic_get_property    = nv_drm_atomic_crtc_get_property,
++     .atomic_set_property    = nv_drm_atomic_crtc_set_property,
++diff --git a/kernel/nvidia-drm/nvidia-drm-sources.mk b/kernel-open/nvidia-drm/nvidia-drm-sources.mk
++index abbce8e07f..19a9863878 100644
++--- a/kernel/nvidia-drm/nvidia-drm-sources.mk
+++++ b/kernel/nvidia-drm/nvidia-drm-sources.mk
++@@ -108,3 +108,9 @@ NV_CONFTEST_TYPE_COMPILE_TESTS += drm_driver_has_date
++ NV_CONFTEST_TYPE_COMPILE_TESTS += drm_connector_helper_funcs_mode_valid_has_const_mode_arg
++ NV_CONFTEST_TYPE_COMPILE_TESTS += drm_fb_create_takes_format_info
++ NV_CONFTEST_TYPE_COMPILE_TESTS += drm_atomic_commit_struct_present
+++NV_CONFTEST_TYPE_COMPILE_TESTS += drm_atomic_helper_connector_state_init
+++NV_CONFTEST_TYPE_COMPILE_TESTS += drm_atomic_helper_crtc_state_init
+++NV_CONFTEST_TYPE_COMPILE_TESTS += drm_atomic_helper_plane_state_init
+++NV_CONFTEST_TYPE_COMPILE_TESTS += drm_connector_funcs_has_atomic_create_state
+++NV_CONFTEST_TYPE_COMPILE_TESTS += drm_crtc_funcs_has_atomic_create_state
+++NV_CONFTEST_TYPE_COMPILE_TESTS += drm_plane_funcs_has_atomic_create_state
++
++From f2803fc148fc217cd0050cf3c95db48ccbdb4b6d Mon Sep 17 00:00:00 2001
++From: Andy Ritger <aritger@nvidia.com>
++Date: Thu, 17 Dec 2026 13:58:44 -0800
++Subject: [PATCH 4/5] nvidia-drm.ko: Move drm_fb_helper.h to drm/clients
++
++---
++ kernel/conftest.sh                 | 12 ++++++++++++
++ kernel/header-presence-tests.mk    |  1 +
++ kernel/nvidia-drm/nvidia-drm-drv.c |  4 ++++
++ 3 files changed, 17 insertions(+)
++
++diff --git a/kernel/conftest.sh b/kernel-open/conftest.sh
++index c94f711cbd..06c43e4bdd 100755
++--- a/kernel/conftest.sh
+++++ b/kernel/conftest.sh
++@@ -4282,7 +4282,11 @@ compile_test() {
++             # in v6.11.
++             #
++             CODE="
+++            #if defined(NV_DRM_CLIENTS_DRM_FBDEV_HELPER_H_PRESENT)
+++            #include <drm/clients/drm_fbdev_helper.h>
+++            #else
++             #include <drm/drm_fb_helper.h>
+++            #endif
++             #if defined(NV_DRM_DRM_FBDEV_GENERIC_H_PRESENT)
++             #include <drm/drm_fbdev_generic.h>
++             #endif
++@@ -4302,7 +4306,11 @@ compile_test() {
++             # 1000634477d8 ("drm/fbdev-ttm:Convert to client-setup") in v6.13.
++             #
++             CODE="
+++            #if defined(NV_DRM_CLIENTS_DRM_FBDEV_HELPER_H_PRESENT)
+++            #include <drm/clients/drm_fbdev_helper.h>
+++            #else
++             #include <drm/drm_fb_helper.h>
+++            #endif
++             #if defined(NV_DRM_DRM_FBDEV_TTM_H_PRESENT)
++             #include <drm/drm_fbdev_ttm.h>
++             #endif
++@@ -4324,7 +4332,11 @@ compile_test() {
++             # in linux-next b86711c6d6e2.
++             #
++             CODE="
+++            #if defined(NV_DRM_CLIENTS_DRM_FBDEV_HELPER_H_PRESENT)
+++            #include <drm/clients/drm_fbdev_helper.h>
+++            #else
++             #include <drm/drm_fb_helper.h>
+++            #endif
++             #if defined(NV_DRM_DRM_CLIENT_SETUP_H_PRESENT)
++             #include <drm/drm_client_setup.h>
++             #elif defined(NV_DRM_CLIENTS_DRM_CLIENT_SETUP_H_PRESENT)
++diff --git a/kernel/header-presence-tests.mk b/kernel-open/header-presence-tests.mk
++index 7ca0bd2a85..e529e23b12 100644
++--- a/kernel/header-presence-tests.mk
+++++ b/kernel/header-presence-tests.mk
++@@ -11,6 +11,7 @@ NV_HEADER_PRESENCE_TESTS = \
++   drm/drm_client_setup.h \
++   drm/drm_probe_helper.h \
++   drm/clients/drm_client_setup.h \
+++  drm/clients/drm_fbdev_helper.h \
++   dt-bindings/interconnect/tegra_icc_id.h \
++   generated/autoconf.h \
++   generated/compile.h \
++diff --git a/kernel/nvidia-drm/nvidia-drm-drv.c b/kernel-open/nvidia-drm/nvidia-drm-drv.c
++index f8376c46e0..905efdc196 100644
++--- a/kernel/nvidia-drm/nvidia-drm-drv.c
+++++ b/kernel/nvidia-drm/nvidia-drm-drv.c
++@@ -64,8 +64,12 @@
++ #endif
++ 
++ #if defined(NV_DRM_FBDEV_AVAILABLE)
+++#if defined(NV_DRM_CLIENTS_DRM_FBDEV_HELPER_H_PRESENT)
+++#include <drm/clients/drm_fbdev_helper.h>
+++#else
++ #include <drm/drm_fb_helper.h>
++ #endif
+++#endif
++ 
++ #if defined(NV_DRM_DRM_CLIENT_SETUP_H_PRESENT)
++ #include <drm/drm_client_setup.h>
