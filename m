@@ -1,35 +1,38 @@
-From: "kinnrai" <me@kinnrai.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] npm-lockfile-fix: fix Python metadata version mismatch
-Date: Fri, 25 Dec 2026 14:56:23 +0000
-Message-ID: <607248.patch.c626f2956891@nixpkgs.nixlore.dev>
-In-Reply-To: <607248@nixpkgs.nixlore.dev>
-References: <607248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/mautrix: unify bridge modules
+Date: Fri, 25 Dec 2026 14:56:41 +0000
+Message-ID: <581772.r6508555298@nixpkgs.nixlore.dev>
+In-Reply-To: <581772@nixpkgs.nixlore.dev>
+References: <581772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607248/commits/c626f2956891655667ce3f999e169113dfca42f4
-X-GitHub-Login: kinnrai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#pullrequestreview-6508555298
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/np/npm-lockfile-fix/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/by-name/np/npm-lockfile-fix/package.nix b/pkgs/by-name/np/npm-lockfile-fix/package.nix
-index 1a16aaeb3b1c..eecb5e6aa87b 100644
---- a/pkgs/by-name/np/npm-lockfile-fix/package.nix
-+++ b/pkgs/by-name/np/npm-lockfile-fix/package.nix
-@@ -19,6 +19,12 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     hash = "sha256-P93OowrVkkOfX5XKsRsg0c4dZLVn2ZOonJazPmHdD7g=";
-   };
- 
-+  # The v0.1.1 tag still declares 0.1.0 in setup.py.
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail 'version="0.1.0"' 'version="${finalAttrs.version}"'
-+  '';
-+
-   build-system = with python3.pkgs; [
-     setuptools
-   ];
+Thank you for doing this.
+
+For the mautrix-telegram bridge part:
+- The new Go `mautrix-telegram` package needs `NIXPKGS_ALLOW_INSECURE=1` due to
+  the `olm` dependency.
+  I think this could be avoided by building it with `goolm` by default like
+  it's already the case for the `mautrix-{signal,gmessages,whatsapp}` packages,
+  dropping the `withGoolm` option.
+- As you've said in the release notes, migrating the database of the Python
+  `mautrix-telegram` to the Go version requires `mautrix-telegram <= 26.09` and
+  cannot be done with later versions.
+  So I think we'll need to keep this intermediary version packaged in nixpkgs
+  beside the latest one, just for database migrations.
+- In the module, old Python `settings` attributes are being silently ignored.
+  Some assertion could be raised here to signal that a manual migration is
+  required.
+  Likewise with the old `MAUTRIX_TELEGRAM_*` env variables no longer being
+  read, either as assertions, or maybe in the release notes.
+- `mautrix-telegram` v26.12 is now out.
+- I no longer have time to maintain the `mautrix-telegram` module, so it's
+  probably best to remove me from its list of maintainers.
+  (Or I can submit that in a later pull request).
