@@ -1,87 +1,88 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python3Packages.pi1wire: drop
-Date: Fri, 25 Dec 2026 01:11:20 +0000
-Message-ID: <607097.patch.6f3b89f58906@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python3Packages.pubnubsub-handler: drop
+Date: Fri, 25 Dec 2026 01:11:21 +0000
+Message-ID: <607097.patch.c89a8a9611cd@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/6f3b89f589064ed02ea3de0abcb95c0f7bdb044b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/c89a8a9611cdf97eb293b2bff122b419902430af
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pi1wire/default.nix        | 35 -------------------
+ .../pubnubsub-handler/default.nix             | 36 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 37 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pi1wire/default.nix
+ 3 files changed, 1 insertion(+), 38 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pubnubsub-handler/default.nix
 
-diff --git a/pkgs/development/python-modules/pi1wire/default.nix b/pkgs/development/python-modules/pi1wire/default.nix
+diff --git a/pkgs/development/python-modules/pubnubsub-handler/default.nix b/pkgs/development/python-modules/pubnubsub-handler/default.nix
 deleted file mode 100644
-index 6795974c7a7b..000000000000
---- a/pkgs/development/python-modules/pi1wire/default.nix
+index 520acc0a1a76..000000000000
+--- a/pkgs/development/python-modules/pubnubsub-handler/default.nix
 +++ /dev/null
-@@ -1,35 +0,0 @@
+@@ -1,36 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchFromGitHub,
--  pytestCheckHook,
+-  fetchPypi,
+-  pubnub,
+-  pycryptodomex,
+-  requests,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "pi1wire";
--  version = "0.3.0";
--
+-  pname = "pubnubsub-handler";
+-  version = "1.0.9";
 -  format = "setuptools";
 -
--  src = fetchFromGitHub {
--    owner = "ushiboy";
--    repo = "pi1wire";
--    tag = "v${version}";
--    hash = "sha256-l/5w71QsAW4BvILOaLdUVvQ8xxUm1ZTzUESRFzUgtic=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256:1c44x19zi709sazgl060nkqa7vbaf3iyhwcnwdykhsbipvp6bscy";
 -  };
 -
--  nativeCheckInputs = [ pytestCheckHook ];
--
--  disabledTests = [
--    "test_find_all_sensors" # flaky
+-  propagatedBuildInputs = [
+-    pubnub
+-    pycryptodomex
+-    requests
 -  ];
 -
--  pythonImportsCheck = [ "pi1wire" ];
+-  # Project has no tests
+-  doCheck = false;
+-  pythonImportsCheck = [ "pubnubsubhandler" ];
 -
 -  meta = {
--    description = "1Wire Sensor Library for Raspberry PI";
--    homepage = "https://github.com/ushiboy/pi1wire";
+-    description = "PubNub subscription between PubNub and Home Assistant";
+-    homepage = "https://github.com/w1ll1am23/pubnubsub-handler";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ dotlambda ];
+-    maintainers = with lib.maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index d2381a673601..8a772d609ca3 100644
+index 8a772d609ca3..58d9148f109c 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -600,6 +600,7 @@ mapAliases {
-   pep257 = throw "'pep257' has been renamed to/replaced by 'pydocstyle'"; # Converted to throw 2025-10-29
-   pep517 = throw "'pep517' has been renamed to pyproject-hooks (low-level) and build (high-level)"; # Added 2026-11-02
-   percol = throw "percol has been removed because it hasn't been updated since 2019"; # added 2025-05-25
-+  pi1wire = throw "'pi1wire' was removed because Home Assistant now uses 'aio-ownet'"; # added 2026-12-24
-   piano-transcription-inference = throw "'piano-transcription-inference' has been removed, because its upstream repo was archived in 2025."; # added 2026-08-13
-   pilight = throw "'pilight' has been removed, because it is unmaintained since 2019 and the integration was removed from Home Assistant."; # added 2026-05-06
-   pillow-avif-plugin = throw "'pillow-avif-plugin' has been removed because 'pillow' has native avif support since 11.3"; # added 2025-11-26
+@@ -626,6 +626,7 @@ mapAliases {
+   proxy_tools = throw "'proxy_tools' has been renamed to/replaced by 'proxy-tools'"; # Converted to throw 2025-10-29
+   ptable = throw "ptable has been removed, as it is unmaintained and broken"; # added 2025-05-25
+   publicsuffix = throw "'publicsuffix' is unmaintained since 2019. The API compatible publicsuffix2 should be used instead."; # Added 2025-12-19
++  pubnubsub-handler = throw "'pubnubsub-handler' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+   push-receiver = throw "push-receiver has been removed since it is unmaintained for 3 years"; # added 2025-05-17
+   pushbullet = throw "'pushbullet' has been renamed to/replaced by 'pushbullet-py'"; # Converted to throw 2025-10-29
+   Pweave = throw "'Pweave' has been renamed to/replaced by 'pweave'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f9d2caf06d32..9bc0923d84f1 100644
+index 9bc0923d84f1..4931b035b7fe 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13802,8 +13802,6 @@ self: super: with self; {
+@@ -14478,8 +14478,6 @@ self: super: with self; {
  
-   phx-class-registry = callPackage ../development/python-modules/phx-class-registry { };
+   pubnub = callPackage ../development/python-modules/pubnub { };
  
--  pi1wire = callPackage ../development/python-modules/pi1wire { };
+-  pubnubsub-handler = callPackage ../development/python-modules/pubnubsub-handler { };
 -
-   piccata = callPackage ../development/python-modules/piccata { };
+   pudb = callPackage ../development/python-modules/pudb { };
  
-   piccolo = callPackage ../development/python-modules/piccolo { };
+   pueblo = callPackage ../development/python-modules/pueblo { };
