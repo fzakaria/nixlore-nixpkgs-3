@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: semaphore-compat-1.0.0
-Date: Fri, 25 Dec 2026 18:30:38 +0000
-Message-ID: <380815.closed.1798223438@nixpkgs.nixlore.dev>
-In-Reply-To: <380815@nixpkgs.nixlore.dev>
-References: <380815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cmake: reserve space for Swift install names on Darwin
+Date: Fri, 25 Dec 2026 18:30:41 +0000
+Message-ID: <606039.r6509664606@nixpkgs.nixlore.dev>
+In-Reply-To: <606039@nixpkgs.nixlore.dev>
+References: <606039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380815
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606039#pullrequestreview-6509664606
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+I have not and won't get the change to build this, but it looks fine to me
+
+Reviewed-by: Samasaur1 <Samasaur1@users.noreply.github.com>
