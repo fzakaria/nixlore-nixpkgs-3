@@ -1,72 +1,46 @@
 From: "madashti23" <madashti23@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rewuu-cli: init at 1.0.0
-Date: Fri, 25 Dec 2026 21:00:49 +0000
-Message-ID: <607395.patch.e61ffe5ae20b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rewuu-cli: enable structuredAttrs and fix formatting
+Date: Fri, 25 Dec 2026 21:00:50 +0000
+Message-ID: <607395.patch.7b94bf94284d@nixpkgs.nixlore.dev>
 In-Reply-To: <607395@nixpkgs.nixlore.dev>
 References: <607395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607395/commits/e61ffe5ae20b04d2e4c0ecdf14bd2b1711082051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607395/commits/7b94bf94284d27ef9161b6319fe8c0a1cd1b139d
 X-GitHub-Login: madashti23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225210049.bMv9oblXrYlZLf_VPeWNbArmdLciKznSvBGye8nrdQg@z>
 
 Assisted-by: OpenClaw (model: opencode-go/deepseek-v4.1-flash)
 ---
- pkgs/by-name/re/rewuu-cli/package.nix | 45 +++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/re/rewuu-cli/package.nix
+ pkgs/by-name/re/rewuu-cli/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/re/rewuu-cli/package.nix b/pkgs/by-name/re/rewuu-cli/package.nix
-new file mode 100644
-index 000000000000..ae721320dca5
---- /dev/null
+index ae721320dca5..9fc89b66fd95 100644
+--- a/pkgs/by-name/re/rewuu-cli/package.nix
 +++ b/pkgs/by-name/re/rewuu-cli/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  curl,
-+  jq,
-+}:
+@@ -18,6 +18,8 @@ stdenvNoCC.mkDerivation {
+     hash = "sha256-bEWgI2z8PAQePvyzXdK5tp/jCPHTCcmIYIsmBHEcdWY=";
+   };
+ 
++  __structuredAttrs = true;
 +
-+stdenvNoCC.mkDerivation {
-+  pname = "rewuu-cli";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "madashti23";
-+    repo = "rewuu-cli-docker";
-+    rev = "ecbe00ccd93b3acc4619a4031e7a800289110d68";
-+    hash = "sha256-bEWgI2z8PAQePvyzXdK5tp/jCPHTCcmIYIsmBHEcdWY=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  strictDeps = true;
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 bin/rewuu $out/bin/rewuu
-+    wrapProgram $out/bin/rewuu \
-+      --prefix PATH : ${lib.makeBinPath [ curl jq ]}
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "CLI for Rewuu Feedback Forms";
-+    homepage = "https://rewuu.com";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ madashti23 ];
-+    mainProgram = "rewuu";
-+    platforms = lib.platforms.unix;
-+  };
-+}
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   strictDeps = true;
+@@ -29,7 +31,12 @@ stdenvNoCC.mkDerivation {
+ 
+     install -Dm755 bin/rewuu $out/bin/rewuu
+     wrapProgram $out/bin/rewuu \
+-      --prefix PATH : ${lib.makeBinPath [ curl jq ]}
++      --prefix PATH : ${
++        lib.makeBinPath [
++          curl
++          jq
++        ]
++      }
+ 
+     runHook postInstall
+   '';
