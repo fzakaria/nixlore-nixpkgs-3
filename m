@@ -1,35 +1,54 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fex: build DLLs for ARM64 Wine
-Date: Tue, 08 Dec 2026 14:45:38 +0000
-Message-ID: <596488.rc4842519440@nixpkgs.nixlore.dev>
-In-Reply-To: <596488@nixpkgs.nixlore.dev>
-References: <596488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cudaPackages.cuda_cudart: expose CRT headers to host compilers on CUDA 12
+Date: Fri, 25 Dec 2026 22:27:09 +0000
+Message-ID: <607420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#discussion_r4842519440
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607420
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208144538.asxNKtJsR41xFKGvjwKyQ9ALH4hPxqRXwsya5vrUcu0@z>
+Message-ID: <20261225222709.oN8OtYtXvW2gSvlnlhZV2R7yol07QwF-tcEdlEdQrkI@z>
 
-> diff --git a/pkgs/by-name/fe/fex-dlls/package.nix b/pkgs/by-name/fe/fex-dlls/package.nix
-> @@ -0,0 +1,154 @@
-> [...]
-> +      extraArgs = [
-> +        "--version-regex"
-> +        "^FEX-(\\d+(?:\\.\\d+)?)$"
-> +      ];
-> +    };
-> +
-> +    meta = meta // {
-> +      platforms = [ "aarch64-darwin" ];
+Fixes #279872
 
-```suggestion
-      platforms = [
-        "aarch64-darwin"
-        "aarch64-linux"
-      ];
-```
+Assisted-by: OpenAI Codex (GPT-6.3-astra) · Nix · cuobjdump · readelf · C++ · Python · Google Colab CLI
 
-I assume we also want to support aarch64-linux? Does it require any other patches, or is the same build effectively good for both? I confirmed it built, but my builder is a VM. I’m not able to test with games.
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607420
+base-commit: 2e2928944af52d63d47869bc22faae86bd4c4f92
