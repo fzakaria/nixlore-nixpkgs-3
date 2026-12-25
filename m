@@ -1,29 +1,15 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] scroll: init at 1.12.22
-Date: Fri, 25 Dec 2026 20:07:34 +0000
-Message-ID: <544657.rc5056912346@nixpkgs.nixlore.dev>
-In-Reply-To: <544657.patch.0faa67b09ae4@nixpkgs.nixlore.dev>
-References: <544657@nixpkgs.nixlore.dev> <544657.patch.0faa67b09ae4@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 20:08:33 +0000
+Message-ID: <544657.r6510068739@nixpkgs.nixlore.dev>
+In-Reply-To: <544657@nixpkgs.nixlore.dev>
+References: <544657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657#discussion_r5056912346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657#pullrequestreview-6510068739
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scroll-unwrapped/package.nix b/pkgs/by-name/sc/scroll-unwrapped/package.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +      isNixOS
-> +      systemdSupport
-> +      trayEnabled
-> +      ;
-> +    src = fetchFromGitHub {
-> +      owner = "dawsers";
-> +      repo = "scroll";
-> +      rev = finalAttrs.version;
-
-```suggestion
-      tag = finalAttrs.version;
-```
+Review Assisted-by: Claude Code <Claude Opus 5.6>
