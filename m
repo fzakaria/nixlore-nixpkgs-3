@@ -1,52 +1,17 @@
-From: "assembledev" <299203145+assembledev@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] karakeep: fix evaluation with pnpm_11
-Date: Fri, 25 Dec 2026 16:34:51 +0000
-Message-ID: <607287.patch.0805e591dce0@nixpkgs.nixlore.dev>
-In-Reply-To: <607287@nixpkgs.nixlore.dev>
-References: <607287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-daemon: order after nss-user-lookup.target
+Date: Fri, 25 Dec 2026 16:35:04 +0000
+Message-ID: <590318.c8071242213@nixpkgs.nixlore.dev>
+In-Reply-To: <590318@nixpkgs.nixlore.dev>
+References: <590318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607287/commits/0805e591dce043f5967781f882e7b30bb22160b4
-X-GitHub-Login: assembledev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590318#issuecomment-8071242213
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/karakeep/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/ka/karakeep/package.nix b/pkgs/by-name/ka/karakeep/package.nix
-index 5a67bf181669..7250085ef4d8 100644
---- a/pkgs/by-name/ka/karakeep/package.nix
-+++ b/pkgs/by-name/ka/karakeep/package.nix
-@@ -12,7 +12,7 @@
-   python3,
-   srcOnly,
-   removeReferencesTo,
--  pnpm_11_27_0,
-+  pnpm_11,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   versionCheckHook,
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-     nodejs
-     node-gyp
-     pnpmConfigHook
--    pnpm_11_27_0
-+    pnpm_11
-   ];
- 
-   buildInputs = [
-@@ -64,9 +64,9 @@ stdenv.mkDerivation (finalAttrs: {
-       src
-       patches
-       ;
--    pnpm = pnpm_11_27_0;
-+    pnpm = pnpm_11;
-     fetcherVersion = 4;
--    hash = "sha256-NdJtw0RoGVlXaxGnpPF09P2H+xhfH1antgmUJz0kzFE=";
-+    hash = "sha256-B66ta91nInnrmR9OIzdx2gPsb0gMvaMkKtXa9PcDWWw=";
-   };
-   buildPhase = ''
-     runHook preBuild
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8277
