@@ -1,45 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qovery-cli: 1.190.0 -> 1.191.0
-Date: Fri, 25 Dec 2026 08:59:59 +0000
-Message-ID: <607151.patch.f2e5969fe100@nixpkgs.nixlore.dev>
-In-Reply-To: <607151@nixpkgs.nixlore.dev>
-References: <607151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-speed-cli: 1.0.12 -> 1.0.13
+Date: Fri, 25 Dec 2026 09:00:05 +0000
+Message-ID: <607088.c8061679358@nixpkgs.nixlore.dev>
+In-Reply-To: <607088@nixpkgs.nixlore.dev>
+References: <607088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607151/commits/f2e5969fe100a15ae6aa5182e1450235e6f1a4fb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607088#issuecomment-8061679358
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Qovery/qovery-cli/compare/v1.190.0...v1.191.0
+@KristijanZic wants to merge this PR.
 
-Changelog: https://github.com/Qovery/qovery-cli/releases/tag/v1.191.0
----
- pkgs/by-name/qo/qovery-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: KristijanZic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: KristijanZic is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/qo/qovery-cli/package.nix b/pkgs/by-name/qo/qovery-cli/package.nix
-index 1b888eb7506a..5f742a41b0c6 100644
---- a/pkgs/by-name/qo/qovery-cli/package.nix
-+++ b/pkgs/by-name/qo/qovery-cli/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "qovery-cli";
--  version = "1.190.0";
-+  version = "1.191.0";
- 
-   src = fetchFromGitHub {
-     owner = "Qovery";
-     repo = "qovery-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gzLuRz/S/TgGlPRRPrRoPAlLj07uNt2SGbn0DFLCOhY=";
-+    hash = "sha256-nxVgh+JLhmwGHYnVnrJbDOfaF0d9bCuWTOYdTrJJpOA=";
-   };
- 
--  vendorHash = "sha256-DKVmWARwAAYQHRrN/sOqW4jEUNwMHiJanai+OR8LaEc=";
-+  vendorHash = "sha256-xJ0t56TQsi2STJVvWHGsDecjYDURBcULLZ/sX+H02l8=";
- 
-   env.CGO_ENABLED = 0;
- 
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
