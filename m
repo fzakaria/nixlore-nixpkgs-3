@@ -1,27 +1,27 @@
-From: "gbr-ufs" <gbr-ufs@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] any2nix
-Date: Fri, 25 Dec 2026 20:44:38 +0000
-Message-ID: <607358.rc5057055966@nixpkgs.nixlore.dev>
-In-Reply-To: <607358.rc5057014204@nixpkgs.nixlore.dev>
-References: <607358@nixpkgs.nixlore.dev> <607358.rc5057014204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halloy: fix file dialogs on Linux
+Date: Fri, 25 Dec 2026 20:44:46 +0000
+Message-ID: <607014.c8076025788@nixpkgs.nixlore.dev>
+In-Reply-To: <607014@nixpkgs.nixlore.dev>
+References: <607014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358#discussion_r5057055966
-X-GitHub-Login: gbr-ufs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607014#issuecomment-8076025788
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/any2nix-cli/package.nix b/pkgs/by-name/an/any2nix-cli/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  postInstall = ''
-> +    $out/bin/any2nix --man > any2nix.1
-> +    installManPage any2nix.1
-> +    installShellCompletion --cmd any2nix \
-> +      --bash <($out/bin/any2nix --completions bash) \
-> +      --zsh <($out/bin/any2nix --completions zsh) \
-> +      --fish <($out/bin/any2nix --completions fish)
-> +  '';
+## `nixpkgs-review` result
 
-Thanks, I actually just learned about this from a different PR, but didn't apply here because I wanted quickly migrate this project to this account.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607014`
+Commit: `bd7a92790b2dcf64266b00e30d7fd32dfac3155a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- halloy
