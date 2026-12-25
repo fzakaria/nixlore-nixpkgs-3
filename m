@@ -1,28 +1,22 @@
 From: "assembledev" <assembledev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xilo: init at 2.0.10
-Date: Fri, 25 Dec 2026 21:56:09 +0000
-Message-ID: <602465.rc5057324142@nixpkgs.nixlore.dev>
-In-Reply-To: <602465.patch.eb2d7bd0ed6d@nixpkgs.nixlore.dev>
-References: <602465@nixpkgs.nixlore.dev> <602465.patch.eb2d7bd0ed6d@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 22:00:15 +0000
+Message-ID: <602465.r6510589626@nixpkgs.nixlore.dev>
+In-Reply-To: <602465@nixpkgs.nixlore.dev>
+References: <602465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602465#discussion_r5057324142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602465#pullrequestreview-6510589626
 X-GitHub-Login: assembledev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225215609.GosBpXq8yFtV3XW14ENLopc-q4lJjFTnw2F2YWCLjo4@z>
+Message-ID: <20261225220015.x9CrvNdKcFEwBR1Opu8DBB9HJoNBTfw8OaczZHeFPz4@z>
 
-> diff --git a/pkgs/by-name/xi/xilo/package.nix b/pkgs/by-name/xi/xilo/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +
-> +  # Client-only build without `xilo serve` and the admin UI.
-> +  tags = lib.optionals (!withServer) [ "noserver" ];
-> +
-> +  # The templ views are generated, not committed; templ comes from go.mod's
-> +  # tool directive so its output matches the runtime library it pins.
-> +  preBuild = lib.optionalString withServer ''
-> +    go tool templ generate
+Changes requested.
 
-Wouldn't this build `templ` for the target architecture when cross-compiling?
+In the project readme:
+> Upgrading from 2.0.5 or older
+> 2.0.6 contains security fixes. Before upgrading, check for:
+
+This PR is 2.0.5. You'll need to update before this can be approved.
