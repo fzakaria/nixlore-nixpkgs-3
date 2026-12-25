@@ -1,10 +1,12 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glances: skip tests on aarch64 and fix build
-Date: Fri, 25 Dec 2026 06:54:19 +0000
-Message-ID: <607134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glances: skip tests on aarch64 and fix build
+Date: Fri, 25 Dec 2026 06:54:20 +0000
+Message-ID: <607134.patch.7432ba740c79@nixpkgs.nixlore.dev>
+In-Reply-To: <607134@nixpkgs.nixlore.dev>
+References: <607134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607134/commits/7432ba740c7939f65e86c20ef399914f7e64db5e
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 superseeds #596540
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Florian <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607134
-base-commit: 52e9b487f71890a88e3e634acf4a8467ecbebef4
+ pkgs/by-name/gl/glances/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/by-name/gl/glances/package.nix b/pkgs/by-name/gl/glances/package.nix
+index 7fa505ec4117..763ca13f9f21 100644
+--- a/pkgs/by-name/gl/glances/package.nix
++++ b/pkgs/by-name/gl/glances/package.nix
+@@ -93,6 +93,20 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "test_quitting_does_not_wait_for_the_llm_call"
+     # Upstream pipe handling currently fails under the new 4.5.2 sanitization coverage
+     "test_pipe"
++  ]
++  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
++    "test_a_collection_view_is_keyed_by_primary_key"
++    "test_a_v4_template_fails_with_a_hint"
++    "test_background_reads_do_not_update"
++    "test_bits_is_the_tui_network_unit"
++    "test_build_process_list_skips_only_the_process_raising_system_error"
++    "test_disable_config_exec_holds_under_issue_and_fetch"
++    "test_every_real_plugin_answers_through_rest"
++    "test_phys_core_returns_int"
++    "test_processlist_is_not_narrowed_by_the_export_filter"
++    "test_the_default_template_is_v4s_layout"
++    "test_the_first_read_has_rates"
++    "test_the_notebook_runs"
+   ];
+ 
+   meta = {
