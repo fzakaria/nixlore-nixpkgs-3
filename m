@@ -1,41 +1,58 @@
-From: "SibaldH" <SibaldH@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: 1.1.4 -> 26.3
-Date: Fri, 25 Dec 2026 11:46:36 +0000
-Message-ID: <597281.rc5054730744@nixpkgs.nixlore.dev>
-In-Reply-To: <597281.rc4864040313@nixpkgs.nixlore.dev>
-References: <597281@nixpkgs.nixlore.dev> <597281.rc4864040313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ameba-ls: 0.2.0 -> 0.2.1
+Date: Fri, 25 Dec 2026 11:46:52 +0000
+Message-ID: <607180.r6507205878@nixpkgs.nixlore.dev>
+In-Reply-To: <607180@nixpkgs.nixlore.dev>
+References: <607180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597281#discussion_r5054730744
-X-GitHub-Login: SibaldH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607180#pullrequestreview-6507205878
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-> @@ -125,6 +119,7 @@ freecad-utils.makeCustomizable (
->        "-Wno-dev" # turns off warnings which otherwise makes it hard to see what is going on
->        (lib.cmakeBool "BUILD_DRAWING" true)
->        (lib.cmakeBool "BUILD_FLAT_MESH" true)
-> +      (lib.cmakeBool "ENABLE_DEVELOPER_TESTS" false)
->        (lib.cmakeBool "INSTALL_TO_SITEPACKAGES" false)
->        (lib.cmakeBool "FREECAD_USE_PYBIND11" true)
->        (lib.cmakeBool "BUILD_QT5" false)
+Approved.
 
-I built this PR at e28d9c7eb6bfffeccdeed9f0ca261f768d981c48 with only the suggested `FREECAD_USE_EXTERNAL_COIN_PIVY` line added. It builds and works fine for me.
+Added updateScript in https://github.com/NixOS/nixpkgs/pull/556801 seems working
 
-- **System:** x86_64-linux, NixOS 27.05.20261216.23bf328, Nix 2.35.6 (sandbox enabled)
-- **Tested:** [opened existing projects, rotated the 3D view, edited a sketch, made a pad ...]
-- **Problems:** none so far
+## `nixpkgs-review` result
 
-CMake finds the nixpkgs versions of both libraries:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
--- SWIG/Pivy runtime compatibility: PASSED
--- Coin3D:                      4.0.10
--- Coin3D_Source:               external
--- pivy:                        0.6.11
--- pivy_Source:                 external
-```
+Command: `nixpkgs-review pr 607180`
+Commit: `d1732f6314d2c6ba0a7915fb215b12151588a8c4`
 
-@srounce, could you apply the suggestion? If you're short on time, I'm happy to open a follow-up PR that keeps your authorship.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- ameba-ls
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- ameba-ls
+
+---
+### `aarch64-darwin` (sandbox=true)
+
+  ✅ 1 package built:
+
+- ameba-ls
+
+---
+### `aarch64-darwin` (sandbox=false)
+
+  ✅ 1 package built:
+
+- ameba-ls
+
+---
+
+[Built in this run](https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/51772528892) (nixpkgs-review 4.0.0)
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
