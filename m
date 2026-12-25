@@ -1,84 +1,82 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python3Packages.readlike: drop
-Date: Fri, 25 Dec 2026 01:11:47 +0000
-Message-ID: <607097.patch.617e6b78486e@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python3Packages.reparser: drop
+Date: Fri, 25 Dec 2026 01:11:48 +0000
+Message-ID: <607097.patch.0e198b4f27e2@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/617e6b78486e12bad33dd4cc7bae648f1db95d3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/0e198b4f27e2af5e72017aa0cfc16a685435e848
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/readlike/default.nix       | 32 -------------------
+ .../python-modules/reparser/default.nix       | 30 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 34 deletions(-)
- delete mode 100644 pkgs/development/python-modules/readlike/default.nix
+ 3 files changed, 1 insertion(+), 32 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/reparser/default.nix
 
-diff --git a/pkgs/development/python-modules/readlike/default.nix b/pkgs/development/python-modules/readlike/default.nix
+diff --git a/pkgs/development/python-modules/reparser/default.nix b/pkgs/development/python-modules/reparser/default.nix
 deleted file mode 100644
-index 0de5a89e99da..000000000000
---- a/pkgs/development/python-modules/readlike/default.nix
+index 71b7df10d62a..000000000000
+--- a/pkgs/development/python-modules/reparser/default.nix
 +++ /dev/null
-@@ -1,32 +0,0 @@
+@@ -1,30 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchFromGitHub,
--  unittestCheckHook,
 -}:
 -
--buildPythonPackage (finalAttrs: {
--  pname = "readlike";
--  version = "0.1.3";
+-buildPythonPackage rec {
+-  pname = "reparser";
+-  version = "1.4.3";
 -  format = "setuptools";
 -
 -  src = fetchFromGitHub {
--    owner = "jangler";
--    repo = "readlike";
--    tag = finalAttrs.version;
--    hash = "sha256-gWFkKrp9nyhYUSS89MfQJXISnbs8akH+ahgi3RSSiNc=";
+-    owner = "xmikos";
+-    repo = "reparser";
+-    rev = "v${version}";
+-    hash = "sha256-AX/qfyI6is5ie2qSEWpVRAM5xrQBlDMkFhJ4y0WBZxM=";
 -  };
 -
--  nativeCheckInputs = [ unittestCheckHook ];
+-  # no tests implemented
+-  doCheck = false;
 -
--  unittestFlags = [
--    "--start-directory=tests"
--  ];
+-  pythonImportsCheck = [ "reparser" ];
 -
 -  meta = {
--    description = "GNU Readline-like line editing module";
--    homepage = "https://github.com/jangler/readlike";
+-    description = "Simple regex-based lexer/parser for inline markup";
+-    homepage = "https://github.com/xmikos/reparser";
 -    license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ dotlambda ];
 -  };
--})
+-}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 10fb648c8e5f..ee0b6f98d433 100644
+index ee0b6f98d433..407a4c14234f 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -817,6 +817,7 @@ mapAliases {
-   raincloudy = throw "'raincloudy' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-   random-user-agent = throw "random-user-agent has been removed as it was abandoned upstream in 2018; use fake-useragent instead"; # Added 2025-10-17
-   raylib-python-cffi = raylib; # added 2026-09-07
-+  readlike = throw "'readlike' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+@@ -821,6 +821,7 @@ mapAliases {
    readme_renderer = throw "'readme_renderer' has been renamed to/replaced by 'readme-renderer'"; # Converted to throw 2025-10-29
    readthedocs-sphinx-ext = throw "'readthedocs-sphinx-ext' has been removed because it was archived upstream."; # added 2025-12-03
    recursivePthLoader = throw "'recursivePthLoader' has been renamed to/replaced by 'recursive-pth-loader'"; # Converted to throw 2025-10-29
++  reparser = throw "'reparser' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+   repeated_test = throw "'repeated_test' has been renamed to/replaced by 'repeated-test'"; # Converted to throw 2025-10-29
+   repoze_lru = throw "'repoze_lru' has been renamed to/replaced by 'repoze-lru'"; # Converted to throw 2025-10-29
+   repoze_sphinx_autointerface = throw "'repoze_sphinx_autointerface' has been renamed to/replaced by 'repoze-sphinx-autointerface'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index baaa310cd2b0..96515c81bc13 100644
+index 96515c81bc13..fc9052277594 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18251,8 +18251,6 @@ self: super: with self; {
+@@ -18375,8 +18375,6 @@ self: super: with self; {
  
-   readerwriterlock = callPackage ../development/python-modules/readerwriterlock { };
+   reorder-python-imports = callPackage ../development/python-modules/reorder-python-imports { };
  
--  readlike = callPackage ../development/python-modules/readlike { };
+-  reparser = callPackage ../development/python-modules/reparser { };
 -
-   readmdict = callPackage ../development/python-modules/readmdict { };
+   repath = callPackage ../development/python-modules/repath { };
  
-   readme = callPackage ../development/python-modules/readme { };
+   repeated-test = callPackage ../development/python-modules/repeated-test { };
