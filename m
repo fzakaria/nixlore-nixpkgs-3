@@ -1,17 +1,19 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] zennotes-desktop: 2.88.0 -> 2.102.1
-Date: Fri, 25 Dec 2026 19:33:34 +0000
-Message-ID: <607259.r6509948466@nixpkgs.nixlore.dev>
-In-Reply-To: <607259@nixpkgs.nixlore.dev>
-References: <607259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passt: enable structuredAttrs
+Date: Fri, 25 Dec 2026 19:35:32 +0000
+Message-ID: <607344.c8074728509@nixpkgs.nixlore.dev>
+In-Reply-To: <607344@nixpkgs.nixlore.dev>
+References: <607344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607259#pullrequestreview-6509948466
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607344#issuecomment-8074728509
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Please run this tool https://github.com/Defelo/nixpkgs-review-gha so we can immediately see if it build correctly.
 
-Reviewed-by: ShowhyT <ShowhyT@users.noreply.github.com>
+Can you please do that on each PR you submit ? It is definitely helping reviewers.
+
+Thank you and Happy Christmas!
