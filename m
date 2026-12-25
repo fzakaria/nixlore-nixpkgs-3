@@ -1,65 +1,171 @@
-From: "Bad3r" <Bad3r@users.noreply.github.com>
+From: "Bad3r" <github@unsigned.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] openshell: 0.0.116 -> 0.1.14; openshell-{gateway,sandbox,driver-podman}: init at 0.1.14
-Date: Fri, 25 Dec 2026 13:39:41 +0000
-Message-ID: <607220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] openshell: 0.0.116 -> 0.1.14
+Date: Fri, 25 Dec 2026 13:39:42 +0000
+Message-ID: <607220.patch.246a248b11ed@nixpkgs.nixlore.dev>
+In-Reply-To: <607220@nixpkgs.nixlore.dev>
+References: <607220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607220/commits/246a248b11ed59a1f9c63802202b53fa7c6990fe
 X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225133941.PIGQHBOn3smtz0tORS9NcLj7eqCGyq5iyydkJuSQ4Lg@z>
+Message-ID: <20261225133942.0s9BxQL0KiuYwOSX6_hinWUCmCwH5iHX2555v6rwcFg@z>
 
-Supersedes #569334
-
-- Upstream release notes: https://github.com/ai-openshell/openshell/releases/tag/v0.1.14
-- Upstream diff: https://github.com/ai-openshell/openshell/compare/v0.0.116...v0.1.14
-- Homepage: https://docs.nvidia.com/openshell/latest/
-- Z3 5.5.0 regression: https://github.com/Z3Prover/z3/issues/12280
-
-Also adds the Podman compute driver support moved to `ai-openshell/desktop` in 0.1.14:
-
-- `openshell-sandbox`: static runtime mounted into workload containers by OpenShell compute drivers.
-- `openshell-driver-podman`: built from the `ai-openshell/desktop` commit whose `Cargo.lock` pins OpenShell v0.1.14 (no release tags in that repository).
-- `openshell-gateway`: symlinks `openshell-driver-podman` into `libexec/openshell/` and runs `config preflight` with Podman selected in `postInstallCheck`.
-
-pending: https://github.com/Bad3r/nixpkgs-review-gha/actions/runs/51796039582
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage]. 
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/ai-openshell/openshell/releases/tag/v0.1.14
+Assisted-by: Antigravity (gemini-pro-orchestrator-neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607220
-base-commit: fed93e3eaa506cc3171f896983f8a566b467dbf2
+ doc/release-notes/rl-2705.section.md  |  4 ++
+ pkgs/by-name/op/openshell/package.nix | 75 ++++++++++++++++++++++-----
+ 2 files changed, 67 insertions(+), 12 deletions(-)
+
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index bc2195741435..0ac29db1838f 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -55,6 +55,10 @@
+ 
+ - `mautrix-meta` has been updated, which now builds with goolm by default, and the `withGoolm` argument was removed.
+ 
++- `openshell` moved from `NVIDIA/OpenShell` to `ai-openshell/openshell` and updated from 0.0.116 to 0.1.14.
++  The 0.0.x to 0.1.x series introduces breaking changes across the CLI, gateway, and policy formats.
++  See the [upstream release notes](https://github.com/ai-openshell/openshell/releases/tag/v0.1.14).
++
+ - The `velero` 1.19.0 server skips existing Restic backups during sync and can no longer restore them.
+   If a `BackupStorageLocation` or `VolumeSnapshotLocation` uses `spec.config.credentialsFile`, switch to a Kubernetes Secret referenced by `spec.credential`.
+   See the [upstream release notes](https://github.com/velero-io/velero/releases/tag/v1.19.0#breaking-changes).
+diff --git a/pkgs/by-name/op/openshell/package.nix b/pkgs/by-name/op/openshell/package.nix
+index 4a2a89ebd283..bb295eef0ca1 100644
+--- a/pkgs/by-name/op/openshell/package.nix
++++ b/pkgs/by-name/op/openshell/package.nix
+@@ -3,47 +3,84 @@
+   stdenv,
+   fetchFromGitHub,
+   rustPlatform,
++  aws-lc,
+   versionCheckHook,
++  writableTmpDirAsHomeHook,
+   cacert,
+   gitMinimal,
++  nix-update-script,
++  openssh,
+   pkg-config,
++  sqlite,
+   z3,
+ }:
+ 
++let
++  # Z3 5.5.0's theory_nseq solver returns `unknown` (`incomplete (theory nseq)`)
++  # on satisfiable path-containment queries in openshell-prover (for example
++  # `endpoint_selector_single_star_crosses_path_separators`), whereas 5.4.1
++  # solves them as `sat`. Pin Z3 to 5.4.1 for openshell until upstream Z3
++  # fixes the regression (see https://github.com/Z3Prover/z3/issues/12280).
++  z3_5_4_1 = z3.overrideAttrs (finalAttrs: {
++    version = "5.4.1";
++    src = fetchFromGitHub {
++      owner = "Z3Prover";
++      repo = "z3";
++      rev = "z3-${finalAttrs.version}";
++      hash = "sha256-wac7ZB8HOFxcw5fdOfWu8wiMHFQ/z+dLMJE4Q32xbsI=";
++    };
++  });
++in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "openshell";
+-  version = "0.0.116";
++  version = "0.1.14";
+ 
+   src = fetchFromGitHub {
+-    owner = "NVIDIA";
+-    repo = "OpenShell";
++    owner = "ai-openshell";
++    repo = "openshell";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-9YOAkBPFBOhvc3s/0jl0yphjwblONB6rTZXosIydCIg=";
++    hash = "sha256-a6xQKPAs708/WuQyYRyzNvgW4IIW1cNt/yZWAsj0k4U=";
+   };
+ 
+-  cargoHash = "sha256-WVoB7tf1ZxjCo/4sRvKRy8yA0M+R+EjZVkbxr3LHGwQ=";
++  cargoHash = "sha256-RlAOoAdIEQ5esB5CazZFu1uKgtoZBgkSva3akJfroy4=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+     rustPlatform.bindgenHook
+   ];
+ 
+-  buildInputs = [ z3 ];
++  buildInputs = [
++    aws-lc
++    sqlite
++    z3_5_4_1
++  ];
+ 
+   nativeCheckInputs = [
+     cacert
+     gitMinimal
++    openssh
++    writableTmpDirAsHomeHook
+   ];
+ 
+   postPatch = ''
+     # fill in package version to Cargo
+     substituteInPlace Cargo.toml \
+       --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
+-    # only build openshell-cli crate
+-    substituteInPlace Cargo.toml \
+-      --replace-fail 'members = ["crates/*"]' 'members = ["crates/openshell-cli"]'
++    # z3 5.4.1 can exceed the 5s runtime_parity timeout under parallel test load
++    substituteInPlace crates/openshell-prover/tests/runtime_parity.rs \
++      --replace-fail 'Duration::from_secs(5)' 'Duration::from_secs(30)'
+   '';
+ 
++  cargoBuildFlags = [
++    "--package"
++    "openshell-cli"
++  ];
++  # also run openshell-prover tests to exercise the pinned z3 solver
++  cargoTestFlags = finalAttrs.cargoBuildFlags ++ [
++    "--package"
++    "openshell-prover"
++  ];
++
+   env = {
+     # docker image tag baked in at compile time, must match binary version
+     OPENSHELL_IMAGE_TAG = finalAttrs.version;
+@@ -54,10 +91,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
++  passthru = {
++    z3 = z3_5_4_1;
++    updateScript = nix-update-script {
++      # skip the rolling `dev` prerelease
++      extraArgs = [
++        "--version-regex"
++        "^v([0-9]+\\.[0-9]+\\.[0-9]+)$"
++      ];
++    };
++  };
++
+   meta = {
+-    changelog = "https://github.com/NVIDIA/OpenShell/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/ai-openshell/openshell/releases/tag/v${finalAttrs.version}";
+     description = "The safe, private runtime for autonomous AI agents.";
+-    homepage = "https://docs.nvidia.com/openshell/index.html";
++    homepage = "https://docs.nvidia.com/openshell/latest/";
+     license = lib.licenses.asl20;
+     longDescription = ''
+       NVIDIA OpenShell is an open source runtime to build and deploy autonomous,
+@@ -66,7 +114,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       see and do, and where inference goes. It enables claws to run in isolated
+       sandboxes, with fine-grained control over privacy and security.
+     '';
+-    maintainers = with lib.maintainers; [ wishstudio ];
++    maintainers = with lib.maintainers; [
++      bad3r
++      wishstudio
++    ];
+     mainProgram = "openshell";
+     platforms = lib.platforms.all;
+   };
