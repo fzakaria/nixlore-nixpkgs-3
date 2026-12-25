@@ -1,91 +1,99 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python3Packages.python-nest: drop
-Date: Fri, 25 Dec 2026 01:11:41 +0000
-Message-ID: <607097.patch.2f42778627ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python3Packages.python-twitch-client: drop
+Date: Fri, 25 Dec 2026 01:11:42 +0000
+Message-ID: <607097.patch.9f69a65266a9@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/2f42778627aba800cf4317068268e2c28032f072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/9f69a65266a9a7c88502f00562e7b6afbbf230b3
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-nest/default.nix    | 39 -------------------
+ .../python-twitch-client/default.nix          | 47 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 41 deletions(-)
- delete mode 100644 pkgs/development/python-modules/python-nest/default.nix
+ 3 files changed, 1 insertion(+), 49 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/python-twitch-client/default.nix
 
-diff --git a/pkgs/development/python-modules/python-nest/default.nix b/pkgs/development/python-modules/python-nest/default.nix
+diff --git a/pkgs/development/python-modules/python-twitch-client/default.nix b/pkgs/development/python-modules/python-twitch-client/default.nix
 deleted file mode 100644
-index 3869cbd3c493..000000000000
---- a/pkgs/development/python-modules/python-nest/default.nix
+index bbbfed69a8d0..000000000000
+--- a/pkgs/development/python-modules/python-twitch-client/default.nix
 +++ /dev/null
-@@ -1,39 +0,0 @@
+@@ -1,47 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchPypi,
--  python-dateutil,
+-  fetchFromGitHub,
+-  pytestCheckHook,
 -  requests,
--  six,
--  sseclient-py,
+-  responses,
+-  setuptools,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "python-nest";
--  version = "4.2.0";
--  format = "setuptools";
+-  pname = "python-twitch-client";
+-  version = "0.7.1";
+-  pyproject = true;
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-01hoZbDssbJ10NA72gOtlzjZMGjsUBUoVDVM35uAOLU=";
+-  src = fetchFromGitHub {
+-    owner = "tsifrer";
+-    repo = "python-twitch-client";
+-    tag = version;
+-    hash = "sha256-gxBpltwExb9bg3HLkz/MNlP5Q3/x97RHxhbwNqqanIM=";
 -  };
 -
--  propagatedBuildInputs = [
--    python-dateutil
--    requests
--    six
--    sseclient-py
+-  nativeBuildInputs = [ setuptools ];
+-
+-  propagatedBuildInputs = [ requests ];
+-
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-    responses
 -  ];
 -
--  # Module has no tests
--  doCheck = false;
+-  pythonImportsCheck = [ "twitch" ];
 -
--  pythonImportsCheck = [ "nest" ];
+-  disabledTests = [
+-    # Tests require network access
+-    "test_delete_from_community"
+-    "test_update"
+-  ];
 -
 -  meta = {
--    description = "Python API and command line tool for talking to the Nest™ Thermostat";
--    homepage = "https://github.com/jkoelker/python-nest";
--    license = lib.licenses.cc-by-nc-sa-40;
--    maintainers = with lib.maintainers; [ jamiemagee ];
+-    description = "Python wrapper for the Twitch API";
+-    homepage = "https://github.com/tsifrer/python-twitch-client";
+-    changelog = "https://github.com/tsifrer/python-twitch-client/blob/${version}/CHANGELOG.md";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 7793a3e24502..5c7a134cbb3a 100644
+index 5c7a134cbb3a..b80fc5e7151c 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -765,6 +765,7 @@ mapAliases {
-   python-Levenshtein = throw "'python-Levenshtein' has been renamed to/replaced by 'levenshtein'"; # Converted to throw 2025-10-29
-   python-lz4 = throw "'python-lz4' has been renamed to/replaced by 'lz4'"; # Converted to throw 2025-10-29
-   python-mbedtls = throw "'python-mbedtls' has been removed as it is unmaintained";
-+  python-nest = throw "'python-nest' was removed because Home Assistant now uses 'google-nest-sdm'"; # added 2026-12-24
-   python-openzwave = throw "python-openzwave was removed because openzwave is no longer maintained upstream. Consider using python3Packages.zwave-js-server-python"; # Added 2026-05-14
-   python-otcextensions = otcextensions; # Added 2026-07-31
-   python-owasp-zap-v2-4 = zaproxy; # Added 2026-08-20
+@@ -772,6 +772,7 @@ mapAliases {
+   python-qt = throw "python-qt has been removed, because hard to maintain and not required by anything"; # Added 2025-01-14
+   python-simple-hipchat = throw "'python-simple-hipchat' has been removed because it was broken and unmaintained"; # added 2025-08-26
+   python-subunit = throw "'python-subunit' has been renamed to/replaced by 'subunit'"; # Converted to throw 2025-10-29
++  python-twitch-client = throw "'python-twitch-client' was removed because Home Assistant now uses 'twitchapi'"; # added 2026-12-24
+   python-twitter = throw "'python-twitter' has been removed because it is archived upstream"; # Added 2026-11-01
+   python-u2flib-server = throw "'python-u2flib-server' has been removed, since it was broken and archived upstream"; # added 2025-11-08
+   python-unrar = unrar; # Added 2026-08-25
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index edee5e145aa2..2015281b0196 100644
+index 2015281b0196..1bfa88ede086 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17429,8 +17429,6 @@ self: super: with self; {
+@@ -17599,8 +17599,6 @@ self: super: with self; {
  
-   python-ndn = callPackage ../development/python-modules/python-ndn { };
+   python-tsp = callPackage ../development/python-modules/python-tsp { };
  
--  python-nest = callPackage ../development/python-modules/python-nest { };
+-  python-twitch-client = callPackage ../development/python-modules/python-twitch-client { };
 -
-   python-neutronclient = callPackage ../development/python-modules/python-neutronclient { };
+   python-u2flib-host = callPackage ../development/python-modules/python-u2flib-host { };
  
-   python-nmap = callPackage ../development/python-modules/python-nmap { };
+   python-uinput = callPackage ../development/python-modules/python-uinput { };
