@@ -1,86 +1,62 @@
-From: "uzytkownik" <uzytkownik@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.marshmallow-3.26.1: requires flit-core 3.x
-Date: Fri, 25 Dec 2026 08:59:07 +0000
-Message-ID: <607150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glances: skip tests on aarch64 and fix build
+Date: Fri, 25 Dec 2026 08:59:55 +0000
+Message-ID: <607134.rc5053946733@nixpkgs.nixlore.dev>
+In-Reply-To: <607134.rc5053557661@nixpkgs.nixlore.dev>
+References: <607134@nixpkgs.nixlore.dev> <607134.rc5053557661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607150
-X-GitHub-Login: uzytkownik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607134#discussion_r5053946733
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/by-name/gl/glances/package.nix b/pkgs/by-name/gl/glances/package.nix
+> @@ -93,6 +93,20 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>      "test_quitting_does_not_wait_for_the_llm_call"
+>      # Upstream pipe handling currently fails under the new 4.5.2 sanitization coverage
+>      "test_pipe"
+> +  ]
+> +  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+> +    "test_a_collection_view_is_keyed_by_primary_key"
 
-- Unstable (27.05)
+My bet. It seems you are right.
+I'm using `boot.binfmt.emulatedSystems = [ "aarch64-linux" ];` which causes these errors.
 
-### Describe the bug
+I also just tested it with `aarch64-linux` on nixbuild.net and it fails with the following errors:
 ```
-┃        > pypa build flags: --no-isolation --outdir dist/ --wheel
-┃        > * Getting build dependencies for wheel...
-┃        >
-┃        > ERROR Unmet dependencies (checked against /nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11/bin/python3.14):
-┃        >      flit_core<4
-┃        >              wanted: <4
-┃        >              found: 4.2.0
-┃        For full logs, run:
-┃          nix log /nix/store/w2b6yy5zg5gfijnmbn2vkar4gl8fmakg-python3.14-marshmallow-3.26.1.drv
+glances-aarch64-linux> =================================== FAILURES ===================================
+glances-aarch64-linux> ___________________ test_a_collection_value_is_read_per_item ___________________
+glances-aarch64-linux>
+glances-aarch64-linux> gl = <glances.api.GlancesAPI object at 0xfffff0e252b0>
+glances-aarch64-linux>
+glances-aarch64-linux>     def test_a_collection_value_is_read_per_item(gl):
+glances-aarch64-linux>         ui = FetchUI(gl, color=False)
+glances-aarch64-linux> >       mount = gl.fs.keys()[0]
+glances-aarch64-linux>                 ^^^^^^^^^^^^^^^
+glances-aarch64-linux> E       IndexError: list index out of range
+glances-aarch64-linux>
+glances-aarch64-linux> tests/test_fetch.py:92: IndexError
+glances-aarch64-linux> ___________________ test_the_default_template_is_v4s_layout ____________________
+glances-aarch64-linux>
+glances-aarch64-linux> gl = <glances.api.GlancesAPI object at 0xfffff0e252b0>
+glances-aarch64-linux>
+glances-aarch64-linux>     def test_the_default_template_is_v4s_layout(gl):
+glances-aarch64-linux>         text = render(DEFAULT_TEMPLATE, gl, FetchUI(gl, color=False))
+glances-aarch64-linux>         for marker in (
+glances-aarch64-linux>             "✨",
+glances-aarch64-linux>             "💡 LOAD",
+glances-aarch64-linux>             "⚡ CPU",
+glances-aarch64-linux>             "🧠 MEM",
+glances-aarch64-linux>             "💾 DISK",
+glances-aarch64-linux>             "📡 NET",
+glances-aarch64-linux>             "🔥 TOP PROCESS by CPU",
+glances-aarch64-linux>             "🔥 TOP PROCESS by MEM",
+glances-aarch64-linux>         ):
+glances-aarch64-linux> >           assert marker in text, marker
+glances-aarch64-linux> E           AssertionError: 💾 DISK
+glances-aarch64-linux> E           assert '💾 DISK' in '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n✨ localhost | Uptime: 59s\n⚙️   64bi...         🧠 5.20MB MEM    ⚡ 0.0% CPU\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n'
+glances-aarch64-linux>
+glances-aarch64-linux> tests/test_fetch.py:145: AssertionError
 ```
-### Steps to reproduce
-
-Build package
-
-### Minimal reproducer
-```nix
-
-```
-### Expected behaviour
-
-Package builds
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.68, NixOS, 27.05 (Axolotl), 27.05.20261217.1e69be9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.6`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/pha443h90acp9ffp9qcgy62rn7irffjr-source`
-
-### Notify maintainers
-
-@cript0nauta
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/607150
