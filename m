@@ -1,42 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "gbr-ufs" <gbr-ufs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.idna: 3.21 -> 3.22
-Date: Fri, 25 Dec 2026 20:43:46 +0000
-Message-ID: <607376.patch.38729934ef76@nixpkgs.nixlore.dev>
-In-Reply-To: <607376@nixpkgs.nixlore.dev>
-References: <607376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] any2nix
+Date: Fri, 25 Dec 2026 20:43:50 +0000
+Message-ID: <607358.rc5057053064@nixpkgs.nixlore.dev>
+In-Reply-To: <607358.rc5057017288@nixpkgs.nixlore.dev>
+References: <607358@nixpkgs.nixlore.dev> <607358.rc5057017288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607376/commits/38729934ef768805f216b4533c5096184f983b16
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358#discussion_r5057053064
+X-GitHub-Login: gbr-ufs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kjd/idna/compare/v3.21...v3.22
+> diff --git a/nixos/modules/services/misc/any2nix-api.nix b/nixos/modules/services/misc/any2nix-api.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +      description = ''
+> +        The IP address on which any2nix-api listens.
+> +      '';
+> +    };
+> +
+> +    port = lib.mkOption {
+> +      type = lib.types.port;
+> +      default = 3000;
 
-Changelog: https://github.com/kjd/idna/blob/v3.22/HISTORY.md
----
- pkgs/development/python-modules/idna/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/idna/default.nix b/pkgs/development/python-modules/idna/default.nix
-index e1faebaf473b..6dcdfe2da179 100644
---- a/pkgs/development/python-modules/idna/default.nix
-+++ b/pkgs/development/python-modules/idna/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "idna";
--  version = "3.21";
-+  version = "3.22";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kjd";
-     repo = "idna";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gv9O1tdyY9u0+bLqdMPdeMJhO2iw+4vwZbaQAk9EBxI=";
-+    hash = "sha256-89kACx1pfA1cGf0ZhuvLPfwyhMwr1Dtdw0xcL1kLh8s=";
-   };
- 
-   build-system = [ flit-core ];
+These are not really meant to be used together because you can enable the `api` feature for the  `any2nix-website` crate to get an `/api` endpoint (which is actually `any2nix-api` underneath). That's mentioned [on the README](https://tangled.org/gs-101.dev/any2nix/tree/main/any2nix-website#crate-features), but maybe I should clarify this somewhere in here.
