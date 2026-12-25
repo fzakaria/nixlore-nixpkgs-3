@@ -1,59 +1,66 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] metallb-controller, metallb-speaker: init at 0.16.2
-Date: Fri, 25 Dec 2026 15:07:42 +0000
-Message-ID: <607251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] metallb-controller: init at 0.16.2
+Date: Fri, 25 Dec 2026 15:07:43 +0000
+Message-ID: <607251.patch.ff3626263098@nixpkgs.nixlore.dev>
+In-Reply-To: <607251@nixpkgs.nixlore.dev>
+References: <607251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607251/commits/ff36262630984bbe510b4838200fc038ff7cf164
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/metallb/metallb
-
-> MetalLB is a load-balancer implementation for bare metal Kubernetes clusters
-
-- `metallb-controller`
-- `metallb-speaker`
-
-## Things done
-
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 Assisted-by: Claude:claude-opus-5-6
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607251
-base-commit: 6dc650c2f2f920874e0f96664ba0c890ff6e2dee
+ .../by-name/me/metallb-controller/package.nix | 40 +++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/me/metallb-controller/package.nix
+
+diff --git a/pkgs/by-name/me/metallb-controller/package.nix b/pkgs/by-name/me/metallb-controller/package.nix
+new file mode 100644
+index 000000000000..54d86883641b
+--- /dev/null
++++ b/pkgs/by-name/me/metallb-controller/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "metallb-controller";
++  version = "0.16.2";
++
++  src = fetchFromGitHub {
++    owner = "metallb";
++    repo = "metallb";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-qpBKtz6i4hrEwWcDeUyui7DT/nlHoBOxxTrM3BDOIFU=";
++  };
++
++  vendorHash = "sha256-1ogy7I3B+uzmJF17AY1hfLNzrRJNKnPnFQw2o3LZG9c=";
++
++  subPackages = [ "controller" ];
++
++  env.CGO_ENABLED = 0;
++
++  ldflags = [ "-s" ];
++
++  __structuredAttrs = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Kubernetes controller that assigns IP addresses to `LoadBalancer` services";
++    homepage = "https://metallb.io";
++    changelog = "https://metallb.io/release-notes/";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ kiara ];
++    mainProgram = "controller";
++    platforms = lib.platforms.linux;
++  };
++})
