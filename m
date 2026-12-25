@@ -1,65 +1,53 @@
-From: "poz" <poz@poz.pet>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyst: init at 0.2.3
-Date: Thu, 24 Dec 2026 00:51:25 +0000
-Message-ID: <606721.patch.69820c9ea5fc@nixpkgs.nixlore.dev>
-In-Reply-To: <606721@nixpkgs.nixlore.dev>
-References: <606721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos/release-combined: disable amazonImage"
+Date: Fri, 25 Dec 2026 20:31:22 +0000
+Message-ID: <607368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606721/commits/69820c9ea5fc133ac17b75ff7752473a539d3112
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607368
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cyst/package.nix | 40 ++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/cy/cyst/package.nix
+This reverts commit 887fc131421819c77050d2886b01e97f47b85dd4.
 
-diff --git a/pkgs/by-name/cy/cyst/package.nix b/pkgs/by-name/cy/cyst/package.nix
-new file mode 100644
-index 000000000000..3c5cf6af14fc
---- /dev/null
-+++ b/pkgs/by-name/cy/cyst/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  nix-update-script,
-+  rustPlatform,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "cyst";
-+  version = "0.2.3";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "SquirrelJetpack";
-+    repo = "cyst";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ojXN7wa81DPihfigHmLq9a6WVozPBh8kM2SErGWFmU4=";
-+  };
-+
-+  cargoHash = "sha256-BwDfIYx+eZ6sPMZfeT7dIYkXlzNyLwkhSytbZ6YQ5Is=";
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://github.com/Squirreljetpack/cyst";
-+    description = "systemd TUI and CLI";
-+    license = lib.licenses.agpl3Only;
-+    platforms = [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-+    maintainers = with lib.maintainers; [ poz ];
-+    mainProgram = "cyst";
-+  };
-+})
+This got fixed by https://github.com/NixOS/nixpkgs/pull/607347.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607368
+base-commit: 05767c7dbcb38389b6cc8c93eb5a08ca36d38dd6
