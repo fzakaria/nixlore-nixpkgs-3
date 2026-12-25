@@ -1,54 +1,61 @@
-From: "curoky" <cccuroky@gmail.com>
+From: "curoky" <curoky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] temporal_capi: fix installCheckPhase for cross and static builds
-Date: Fri, 25 Dec 2026 15:54:25 +0000
-Message-ID: <607269.patch.c57cc236c976@nixpkgs.nixlore.dev>
-In-Reply-To: <607269@nixpkgs.nixlore.dev>
-References: <607269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skawarePackages: use prefixed pkg-config when cross-compiling
+Date: Fri, 25 Dec 2026 15:54:26 +0000
+Message-ID: <607270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607269/commits/c57cc236c97620e89018fde812f47e92036cabbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607270
 X-GitHub-Login: curoky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`installCheckPhase` invoked bare `pkg-config`, `cc`, and `c++` and passed
-the combined `--cflags --libs` flags before the source file, which broke
-both cross-compilation (where tools are target-prefixed) and static
-linking (where `-ltemporal_capi` must follow the source file).
+Cross-compiling `skawarePackages` (for example `pkgsCross.musl64.pkgsStatic.skawarePackages.s6`) fails because:
 
-Use `$PKG_CONFIG`, `$CC`, and `$CXX`, split `CFLAGS` and `LIBS` so
-`$LIBS` comes after the source file, and guard `doInstallCheck` with
-`stdenv.buildPlatform.canExecute stdenv.hostPlatform`.
+1. `build-skaware-package.nix` hardcodes `--with-pkgconfig=pkg-config`, so `configurePhase` fails with `pkg-config: command not found`.
+2. `execline/default.nix` invokes bare `pkg-config` in `postInstall` when compiling `execlineb-wrapper.c`.
+
+Use `${stdenv.cc.targetPrefix}pkg-config` in both places. Since `stdenv.cc.targetPrefix` is empty on native builds, native derivations are completely unchanged.
+
+Verification:
+- Confirmed native `drvPath` is identical (0 native rebuilds) across `skalibs`, `execline`, `s6`, `s6-rc`, `s6-dns`, `s6-networking`, and `s6-linux-init`.
+- Built `pkgsCross.musl64.pkgsStatic.skawarePackages.s6` and `pkgsCross.musl64.pkgsStatic.skawarePackages.s6-rc` from source.
+- Built `pkgsCross.aarch64-multiplatform-musl.pkgsStatic.skawarePackages.s6` from source.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/te/temporal_capi/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/te/temporal_capi/package.nix b/pkgs/by-name/te/temporal_capi/package.nix
-index 9442a6953ac7..fe6edbf39318 100644
---- a/pkgs/by-name/te/temporal_capi/package.nix
-+++ b/pkgs/by-name/te/temporal_capi/package.nix
-@@ -77,7 +77,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   # We don't want to run Rust checks, we only check the resulting lib using C/C++ in the installCheckPhase.
-   doCheck = false;
--  doInstallCheck = true;
-+  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-   nativeInstallCheckInputs = [
-     stdenv.cc
-     pkg-config
-@@ -85,10 +85,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   installCheckPhase = ''
-     runHook preInstallCheck
- 
--    FLAGS=$(PKG_CONFIG_PATH="$dev/lib/pkgconfig" pkg-config --cflags --libs temporal_capi)
--    cc $FLAGS temporal_capi/tests/c/simple.c -o c_test
-+    CFLAGS=$(PKG_CONFIG_PATH="$dev/lib/pkgconfig" "$PKG_CONFIG" --cflags temporal_capi)
-+    LIBS=$(PKG_CONFIG_PATH="$dev/lib/pkgconfig" "$PKG_CONFIG" --libs temporal_capi)
-+    "$CC" $CFLAGS temporal_capi/tests/c/simple.c -o c_test $LIBS
-     ./c_test
--    c++ $FLAGS temporal_capi/tests/cpp/simple.cpp -o cpp_test
-+    "$CXX" $CFLAGS temporal_capi/tests/cpp/simple.cpp -o cpp_test $LIBS
-     ./cpp_test
- 
-     runHook postInstallCheck
+GitHub: https://github.com/NixOS/nixpkgs/pull/607270
+base-commit: 7c2ec3fc1cf8dfb448e43b741dd8cfec308936c0
