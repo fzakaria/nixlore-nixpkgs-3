@@ -1,62 +1,53 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glances: skip tests on aarch64 and fix build
-Date: Fri, 25 Dec 2026 08:59:55 +0000
-Message-ID: <607134.rc5053946733@nixpkgs.nixlore.dev>
-In-Reply-To: <607134.rc5053557661@nixpkgs.nixlore.dev>
-References: <607134@nixpkgs.nixlore.dev> <607134.rc5053557661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qovery-cli: 1.190.0 -> 1.191.0
+Date: Fri, 25 Dec 2026 08:59:58 +0000
+Message-ID: <607151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607134#discussion_r5053946733
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607151
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glances/package.nix b/pkgs/by-name/gl/glances/package.nix
-> @@ -93,6 +93,20 @@ python3Packages.buildPythonApplication (finalAttrs: {
->      "test_quitting_does_not_wait_for_the_llm_call"
->      # Upstream pipe handling currently fails under the new 4.5.2 sanitization coverage
->      "test_pipe"
-> +  ]
-> +  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-> +    "test_a_collection_view_is_keyed_by_primary_key"
+Diff: https://github.com/Qovery/qovery-cli/compare/v1.190.0...v1.191.0
 
-My bet. It seems you are right.
-I'm using `boot.binfmt.emulatedSystems = [ "aarch64-linux" ];` which causes these errors.
+Changelog: https://github.com/Qovery/qovery-cli/releases/tag/v1.191.0
 
-I also just tested it with `aarch64-linux` on nixbuild.net and it fails with the following errors:
-```
-glances-aarch64-linux> =================================== FAILURES ===================================
-glances-aarch64-linux> ___________________ test_a_collection_value_is_read_per_item ___________________
-glances-aarch64-linux>
-glances-aarch64-linux> gl = <glances.api.GlancesAPI object at 0xfffff0e252b0>
-glances-aarch64-linux>
-glances-aarch64-linux>     def test_a_collection_value_is_read_per_item(gl):
-glances-aarch64-linux>         ui = FetchUI(gl, color=False)
-glances-aarch64-linux> >       mount = gl.fs.keys()[0]
-glances-aarch64-linux>                 ^^^^^^^^^^^^^^^
-glances-aarch64-linux> E       IndexError: list index out of range
-glances-aarch64-linux>
-glances-aarch64-linux> tests/test_fetch.py:92: IndexError
-glances-aarch64-linux> ___________________ test_the_default_template_is_v4s_layout ____________________
-glances-aarch64-linux>
-glances-aarch64-linux> gl = <glances.api.GlancesAPI object at 0xfffff0e252b0>
-glances-aarch64-linux>
-glances-aarch64-linux>     def test_the_default_template_is_v4s_layout(gl):
-glances-aarch64-linux>         text = render(DEFAULT_TEMPLATE, gl, FetchUI(gl, color=False))
-glances-aarch64-linux>         for marker in (
-glances-aarch64-linux>             "✨",
-glances-aarch64-linux>             "💡 LOAD",
-glances-aarch64-linux>             "⚡ CPU",
-glances-aarch64-linux>             "🧠 MEM",
-glances-aarch64-linux>             "💾 DISK",
-glances-aarch64-linux>             "📡 NET",
-glances-aarch64-linux>             "🔥 TOP PROCESS by CPU",
-glances-aarch64-linux>             "🔥 TOP PROCESS by MEM",
-glances-aarch64-linux>         ):
-glances-aarch64-linux> >           assert marker in text, marker
-glances-aarch64-linux> E           AssertionError: 💾 DISK
-glances-aarch64-linux> E           assert '💾 DISK' in '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n✨ localhost | Uptime: 59s\n⚙️   64bi...         🧠 5.20MB MEM    ⚡ 0.0% CPU\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n'
-glances-aarch64-linux>
-glances-aarch64-linux> tests/test_fetch.py:145: AssertionError
-```
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607151
+base-commit: c5a6888f4f88c08f6e50a00f0faea7b745c54e3d
