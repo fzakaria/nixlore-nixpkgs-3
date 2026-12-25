@@ -1,35 +1,22 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "WillemToorenburgh" <WillemToorenburgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] melonloader-installer: dotnet 9 -> 10
-Date: Thu, 24 Dec 2026 22:48:24 +0000
-Message-ID: <607034.c8048642168@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 06:03:01 +0000
+Message-ID: <607034.r6504841275@nixpkgs.nixlore.dev>
 In-Reply-To: <607034@nixpkgs.nixlore.dev>
 References: <607034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607034#issuecomment-8048642168
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607034#pullrequestreview-6504841275
+X-GitHub-Login: WillemToorenburgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224224824.LTFILjmYUwHQ6aXDGvzlCC_Z_izBFC3vL7PWMLK1Yss@z>
+Message-ID: <20261225060301.zmhNAe04DPWH7UqZvfPNSeo0lp_4m3meHuRK2yQrdgA@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+Seems good! The package correctly built and launched on my machine. I don't have a game I can test it on, but it compiling is enough for me at the moment. It also just happily runs on AArch64, and they officially support it in the project no less, so as part of the version update and modernizing, I can add the supported platform.
 
-Command: `nixpkgs-review pr 607034`
-Commit: [`c905fc13099ef9da4f0e49748b31313df48cad19`](https://github.com/NixOS/nixpkgs/commit/c905fc13099ef9da4f0e49748b31313df48cad19) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c905fc13099ef9da4f0e49748b31313df48cad19..pull/607034/head))
-Merge: [`e0f3728128df772f7956aae89b94269a4f36ed1c`](https://github.com/NixOS/nixpkgs/commit/e0f3728128df772f7956aae89b94269a4f36ed1c)
+If you have it easy at hand, would you mind pointing me to a resource for how to incorporate `finalAttrs`? I'm aware it's a thing, but not much beyond that. No worries if not, and thank you for the PR!
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/51663344707/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- melonloader-installer
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+Reviewed-by: WillemToorenburgh <WillemToorenburgh@users.noreply.github.com>
