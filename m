@@ -1,31 +1,59 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libasyncns: convert to sri hash
-Date: Fri, 25 Dec 2026 20:53:36 +0000
-Message-ID: <607386.patch.7fd304966978@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libasyncns: enable strictDeps, structuredAttrs, modernize
+Date: Fri, 25 Dec 2026 20:53:37 +0000
+Message-ID: <607386.patch.79d7eaf761e5@nixpkgs.nixlore.dev>
 In-Reply-To: <607386@nixpkgs.nixlore.dev>
 References: <607386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607386/commits/7fd3049669781963ffb49ac6363342aff38b8e9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607386/commits/79d7eaf761e58f89a8b3e213459780e59927bfd5
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libasyncns/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/libasyncns/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/li/libasyncns/package.nix b/pkgs/by-name/li/libasyncns/package.nix
-index 2ead8a3d208a..54d317d1c7d1 100644
+index 54d317d1c7d1..3d583857e905 100644
 --- a/pkgs/by-name/li/libasyncns/package.nix
 +++ b/pkgs/by-name/li/libasyncns/package.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  testers,
+ }:
  
-   src = fetchurl {
-     url = "https://0pointer.de/lennart/projects/libasyncns/libasyncns-${finalAttrs.version}.tar.gz";
--    sha256 = "0x5b6lcic4cd7q0bx00x93kvpyzl7n2abbgvqbrlzrfb8vknc6jg";
-+    hash = "sha256-Txpm50bL5U/zwvutpYQ99Pu750gdgL4APo0RFhk1q3Q=";
-   };
+ stdenv.mkDerivation (finalAttrs: {
+@@ -15,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     substituteInPlace libasyncns/asyncns.c \
+-      --replace '<arpa/nameser.h>' '<arpa/nameser_compat.h>'
++      --replace-fail '<arpa/nameser.h>' '<arpa/nameser_compat.h>'
+   '';
+ 
+   configureFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+@@ -23,10 +24,19 @@ stdenv.mkDerivation (finalAttrs: {
+     "ac_cv_func_realloc_0_nonnull=yes"
+   ];
+ 
++  strictDeps = true;
++
++  passthru.tests.pkg-config = testers.hasPkgConfigModules {
++    package = finalAttrs.finalPackage;
++  };
++
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "http://0pointer.de/lennart/projects/libasyncns/";
+     description = "C library for Linux/Unix for executing name service queries asynchronously";
+     license = lib.licenses.lgpl21;
+     platforms = lib.platforms.unix;
++    pkgConfigModules = [ "libasyncns" ];
+   };
+ })
