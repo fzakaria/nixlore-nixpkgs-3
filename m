@@ -1,41 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oxvg: 0.0.10 -> 0.0.11
-Date: Fri, 25 Dec 2026 09:54:34 +0000
-Message-ID: <607163.patch.b2fb4f2c593c@nixpkgs.nixlore.dev>
-In-Reply-To: <607163@nixpkgs.nixlore.dev>
-References: <607163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-can: 4.6.1 -> 4.7.0
+Date: Fri, 25 Dec 2026 09:54:58 +0000
+Message-ID: <607162.c8062828837@nixpkgs.nixlore.dev>
+In-Reply-To: <607162@nixpkgs.nixlore.dev>
+References: <607162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607163/commits/b2fb4f2c593c43525e1e677b15e80356ed956331
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607162#issuecomment-8062828837
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ox/oxvg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ox/oxvg/package.nix b/pkgs/by-name/ox/oxvg/package.nix
-index e69685f385d8..0497b9b6eddd 100644
---- a/pkgs/by-name/ox/oxvg/package.nix
-+++ b/pkgs/by-name/ox/oxvg/package.nix
-@@ -8,15 +8,15 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "oxvg";
--  version = "0.0.10";
-+  version = "0.0.11";
-   __structuredAttrs = true;
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-rx0/yyUPcRlazQteY5kmBGba7f21wvcglTMLA+13Uv0=";
-+    hash = "sha256-t06Dt7WundRI06bes97GVwqDqVIi347pNfbSFaAAGr4=";
-   };
- 
--  cargoHash = "sha256-aVd37ZxxCcsKaELSS/+iEC434WDecOe3zrB2D0HtfNA=";
-+  cargoHash = "sha256-YSEFdbdil/MjGrrsdop81MCYeEPIcgT0u3KYjP5FP2k=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607162`
+Commit: `5aa2bf00ccf969b318f1f34e561a6fdd9200bd52`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- expliot
+
+  ✅ 9 packages built:
+
+- python314Packages.python-can
+- python314Packages.canopen
+- python314Packages.pycyphal
+- klipper
+- yakut
+- python315Packages.python-can
+- python315Packages.canopen
+- python314Packages.cantools
+- python315Packages.pycyphal
