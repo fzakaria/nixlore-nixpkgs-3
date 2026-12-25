@@ -1,12 +1,12 @@
 From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpunit: 13.5.1 -> 13.5.4
-Date: Fri, 25 Dec 2026 19:44:59 +0000
-Message-ID: <605484.r6509998972@nixpkgs.nixlore.dev>
-In-Reply-To: <605484@nixpkgs.nixlore.dev>
-References: <605484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inhibridge: 0.3.0 -> 0.4.1
+Date: Fri, 25 Dec 2026 19:45:10 +0000
+Message-ID: <606038.r6509999712@nixpkgs.nixlore.dev>
+In-Reply-To: <606038@nixpkgs.nixlore.dev>
+References: <606038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605484#pullrequestreview-6509998972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606038#pullrequestreview-6509999712
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
