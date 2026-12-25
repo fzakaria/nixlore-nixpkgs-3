@@ -1,15 +1,15 @@
-From: "yeetologist" <yeetologist@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] misterdownloadmanager: init at 0.6.1
-Date: Fri, 25 Dec 2026 15:06:25 +0000
-Message-ID: <607250.patch.b9e5d7854903@nixpkgs.nixlore.dev>
-In-Reply-To: <607250@nixpkgs.nixlore.dev>
-References: <607250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] docbook-xsl-{nons,ns}: migrate to by-name, convert hashes to SRI, inline suffixes
+Date: Fri, 25 Dec 2026 15:06:30 +0000
+Message-ID: <606956.c8069461368@nixpkgs.nixlore.dev>
+In-Reply-To: <606956@nixpkgs.nixlore.dev>
+References: <606956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607250/commits/b9e5d7854903575d5bf2a20ba5d95933eb55d262
-X-GitHub-Login: yeetologist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606956#issuecomment-8069461368
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b9e5d7854903575d5bf2a20ba5d95933eb55d262 is not available, so this message has no patch.]
+@SFrijters I added your changes from the default.nix into the split package.nix files.
