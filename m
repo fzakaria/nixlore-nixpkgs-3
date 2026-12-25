@@ -1,55 +1,39 @@
-From: "jonahaberle" <jonahaberle@users.noreply.github.com>
+From: "Jonah Aberle" <15862601+jonahaberle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asunder: add wrapGAppsHook3
-Date: Fri, 25 Dec 2026 21:19:15 +0000
-Message-ID: <607401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asunder: add wrapGAppsHook3
+Date: Fri, 25 Dec 2026 21:19:16 +0000
+Message-ID: <607401.patch.0174fa99324c@nixpkgs.nixlore.dev>
+In-Reply-To: <607401@nixpkgs.nixlore.dev>
+References: <607401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607401/commits/0174fa99324c7c706a1aa73de9a6f0a942bb1de5
 X-GitHub-Login: jonahaberle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Fable 5.2)
-
-## Things done
-
-asunder package gets wrapGAppsHook3 added.
-
-Previous state crashed on Gnome when file picker appears.
-
-- [ x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607401
-base-commit: ebecf04cb8e1eadac8e6c5c44a604707b9ce7d40
+ pkgs/by-name/as/asunder/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/as/asunder/package.nix b/pkgs/by-name/as/asunder/package.nix
+index 31bb09cb0179..d5289f632b56 100644
+--- a/pkgs/by-name/as/asunder/package.nix
++++ b/pkgs/by-name/as/asunder/package.nix
+@@ -8,6 +8,7 @@
+   libcddb,
+   intltool,
+   pkg-config,
++  wrapGAppsHook3,
+   cdparanoia,
+   mp3Support ? false,
+   lame,
+@@ -52,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+     intltool
+     makeWrapper
+     pkg-config
++    wrapGAppsHook3
+   ];
+   buildInputs = [
+     gtk3
