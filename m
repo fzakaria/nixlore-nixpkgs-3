@@ -1,169 +1,477 @@
-From: "binli" <binli@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python314: fix documentation build after update to 3.14.11
-Date: Fri, 25 Dec 2026 14:12:31 +0000
-Message-ID: <607232@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskell.compiler.ghc966DebianBinary: drop
+Date: Fri, 25 Dec 2026 14:23:54 +0000
+Message-ID: <607234.patch.9ee9b01bd385@nixpkgs.nixlore.dev>
+In-Reply-To: <607234@nixpkgs.nixlore.dev>
+References: <607234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607232
-X-GitHub-Login: binli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607234/commits/9ee9b01bd385a9dc4684c75f359a6a4e37f0f7f9
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225141231.gFTThPOJIwoNDt_UOdKRoetnJzoisx6nZriuy9fvNKE@z>
-
-python3.14-3.14.11-doc build failed from unstable.
-```
-    (unstable.python3.withPackages (ps: with ps; [
-      flake8
-      jinja2
-      launchpadlib
-      llm-openrouter
-      pyyaml
-      requests
-    ]))
-```
-```
-Versions
-========
-
-* Platform:         linux; (Linux-7.3.10-x86_64-with-glibc2.44)
-* Python version:   3.14.11 (CPython)
-* Sphinx version:   9.2.0
-* Docutils version: 0.23.1
-* Jinja2 version:   3.1.6
-* Pygments version: 2.21.0
-
-Last Messages
-=============
-
-
-    looking for now-outdated files...
-    none found
-    pickling environment...
-    done
-    checking consistency...
-    /build/Python-3.14.11/Doc/howto/argparse.rst: document is referenced in multiple toctrees: ['howto/index', 'library/argparse'], selecting: library/argparse <- howto/argparse
-    done
-    preparing documents...
-    failed
-
-Loaded Extensions
-=================
-
-* sphinx.ext.mathjax (9.2.0)
-* alabaster (1.0.0)
-* sphinxcontrib.applehelp (2.0.0)
-* sphinxcontrib.devhelp (2.0.0)
-* sphinxcontrib.htmlhelp (2.1.0)
-* sphinxcontrib.serializinghtml (2.0.0)
-* sphinxcontrib.qthelp (2.0.0)
-* audit_events (2.0)
-* availability (1.0)
-* c_annotations (1.0)
-* changes (1.0)
-* glossary_search (1.0)
-* grammar_snippet (1.0)
-* implementation_detail (1.0)
-* issue_role (1.0)
-* lexers (1.0)
-* misc_news (1.0)
-* pydoc_topics (1.0)
-* pyspecific (1.0)
-* sphinx.ext.coverage (9.2.0)
-* sphinx.ext.doctest (9.2.0)
-* sphinx.ext.extlinks (9.2.0)
-* python_docs_theme (2026.4)
-
-Traceback
-=========
-
-    Traceback (most recent call last):
-      File "/nix/store/7ngv2yaqi9pkjzwlgvr3kbam7wpmd8lk-python3.14-sphinx-9.2.0/lib/python3.14/site-packages/sphinx/cmd/build.py", line 432, in build_main
-        app.build(args.force_all, args.filenames)
-        ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/nix/store/7ngv2yaqi9pkjzwlgvr3kbam7wpmd8lk-python3.14-sphinx-9.2.0/lib/python3.14/site-packages/sphinx/application.py", line 442, in build
-        self.builder.build_update()
-        ~~~~~~~~~~~~~~~~~~~~~~~~~^^
-      File "/nix/store/7ngv2yaqi9pkjzwlgvr3kbam7wpmd8lk-python3.14-sphinx-9.2.0/lib/python3.14/site-packages/sphinx/builders/__init__.py", line 381, in build_update
-        self.build(
-        ~~~~~~~~~~^
-            to_build,
-            ^^^^^^^^^
-        ...<2 lines>...
-            method='update',
-            ^^^^^^^^^^^^^^^^
-        )
-        ^
-      File "/nix/store/7ngv2yaqi9pkjzwlgvr3kbam7wpmd8lk-python3.14-sphinx-9.2.0/lib/python3.14/site-packages/sphinx/builders/__init__.py", line 460, in build
-        self.write(docnames, updated_docnames, method)
-        ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/nix/store/7ngv2yaqi9pkjzwlgvr3kbam7wpmd8lk-python3.14-sphinx-9.2.0/lib/python3.14/site-packages/sphinx/builders/__init__.py", line 742, in write
-        self.prepare_writing(docnames)
-        ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
-      File "/nix/store/7ngv2yaqi9pkjzwlgvr3kbam7wpmd8lk-python3.14-sphinx-9.2.0/lib/python3.14/site-packages/sphinx/builders/html/__init__.py", line 434, in prepare_writing
-        self.indexer = IndexBuilder(
-                       ~~~~~~~~~~~~^
-            self.env,
-            ^^^^^^^^^
-        ...<2 lines>...
-            self.config.html_search_scorer,
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        )
-        ^
-      File "/nix/store/7ngv2yaqi9pkjzwlgvr3kbam7wpmd8lk-python3.14-sphinx-9.2.0/lib/python3.14/site-packages/sphinx/search/__init__.py", line 315, in __init__
-        with open(scoring, 'rb') as fp:
-             ~~~~^^^^^^^^^^^^^^^
-    FileNotFoundError: [Errno 2] No such file or directory: 'tools/static/search_scorer.js'
-
-
-The full traceback has been saved in:
-/build/sphinx-err-86g3elei.log
-
-To report this error to the developers, please open an issue at <https://github.com/sphinx-doc/sphinx/issues/>. Thanks!
-Please also report this if it was a user error, so that a better error message can be provided next time.
-error: Cannot build '/nix/store/rqrcdj8jlrxgdingww4zagadp7rq6phs-python3.14-3.14.11-doc.drv'.
-       Reason: builder failed with exit code 2.
-       Output paths:
-         /nix/store/ldrw7n4r0l0rpai63fps787vznar44yx-python3.14-3.14.11-doc
-error: Cannot build '/nix/store/m4rpfcbir0hcbfa1xh17yxx0vcpj0b7l-system-path.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/839km6hvdhxd449xm6mcm1hy29pm0yfk-system-path
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607232
-base-commit: de31a3e615f43ac2c018b16c15187dd2306f27bc
+ ci/OWNERS                                     |   1 -
+ .../compilers/ghc/9.6.6-debian-binary.nix     | 358 ------------------
+ pkgs/top-level/haskell-packages.nix           |  43 +--
+ 3 files changed, 2 insertions(+), 400 deletions(-)
+ delete mode 100644 pkgs/development/compilers/ghc/9.6.6-debian-binary.nix
+
+diff --git a/ci/OWNERS b/ci/OWNERS
+index fbf961189d89..7bf72d7b145d 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -201,7 +201,6 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @Artturin @Ericson2314 @lo
+ /doc/languages-frameworks/haskell.section.md  @sternenseemann @maralorn @wolfgangwalther @NixOS/documentation-team
+ /maintainers/scripts/haskell                  @sternenseemann @maralorn @wolfgangwalther
+ /pkgs/development/compilers/ghc               @sternenseemann @maralorn @wolfgangwalther
+-/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix  @sternenseemann @maralorn @wolfgangwalther @OPNA2608 @liberodark @NixOS/loongarch64
+ /pkgs/development/compilers/ghc/9.10.3-debian-binary.nix  @sternenseemann @maralorn @wolfgangwalther @OPNA2608 @liberodark @NixOS/loongarch64
+ /pkgs/development/haskell-modules             @sternenseemann @maralorn @wolfgangwalther
+ /pkgs/test/haskell                            @sternenseemann @maralorn @wolfgangwalther
+diff --git a/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix b/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix
+deleted file mode 100644
+index 594c200811c0..000000000000
+--- a/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix
++++ /dev/null
+@@ -1,358 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  perl,
+-  gcc,
+-  ncurses5,
+-  ncurses6,
+-  gmp,
+-  libiconv,
+-  numactl,
+-  libffi,
+-  coreutils,
+-  targetPackages,
+-  llvmPackages,
+-  replaceVarsWith,
+-}:
+-
+-# Prebuilt only does native
+-assert stdenv.targetPlatform == stdenv.hostPlatform;
+-
+-let
+-  version = "9.6.6";
+-
+-  useLLVM = !(import ./common-have-ncg.nix { inherit lib stdenv version; });
+-
+-  # GHC upstream doesn't release bindist tarballs for some platforms.
+-  # We're using Debian's binary package, and patching it into a usable-in-Nixpkgs state.
+-  ghcDebs = {
+-    loongarch64-linux = {
+-      toolPrefix = "loongarch64-linux-gnu-";
+-      src = {
+-        urls = [
+-          "http://ftp.ports.debian.org/debian-ports/pool-loong64/main/g/ghc/ghc_9.6.6-4+b1_loong64.deb"
+-          "https://snapshot.debian.org/archive/debian-ports/20250222T020536Z/pool-loong64/main/g/ghc/ghc_9.6.6-4+b1_loong64.deb"
+-        ];
+-        sha256 = "f14b5e3c8e6bd233b5be8e72c369fea0644f2a804d7636f930c05b4abf77d57f";
+-      };
+-      exePathForLibraryCheck = null;
+-      archSpecificLibraries = [
+-        {
+-          nixPackage = gmp;
+-          fileToCheckFor = null;
+-        }
+-        {
+-          nixPackage = ncurses6;
+-          fileToCheckFor = "libtinfo.so.6";
+-        }
+-        {
+-          nixPackage = numactl;
+-          fileToCheckFor = null;
+-        }
+-        {
+-          nixPackage = libffi;
+-          fileToCheckFor = null;
+-        }
+-      ];
+-    };
+-    powerpc64-linux = {
+-      toolPrefix = "powerpc64-linux-gnu-";
+-      src = {
+-        urls = [
+-          "http://ftp.ports.debian.org/debian-ports/pool-ppc64/main/g/ghc/ghc_9.6.6-4_ppc64.deb"
+-          "https://snapshot.debian.org/archive/debian-ports/20250917T193713Z/pool-ppc64/main/g/ghc/ghc_9.6.6-4_ppc64.deb"
+-        ];
+-        sha256 = "722cc301b6ba70b342e5e3d9d0671440bcd749cd2f13dcccbd23c3f6a6060171";
+-      };
+-      exePathForLibraryCheck = null;
+-      archSpecificLibraries = [
+-        {
+-          nixPackage = gmp;
+-          fileToCheckFor = null;
+-        }
+-        {
+-          nixPackage = ncurses6;
+-          fileToCheckFor = "libtinfo.so.6";
+-        }
+-        {
+-          nixPackage = numactl;
+-          fileToCheckFor = null;
+-        }
+-        {
+-          nixPackage = libffi;
+-          fileToCheckFor = null;
+-        }
+-      ];
+-    };
+-    riscv64-linux = {
+-      toolPrefix = "riscv64-linux-gnu-";
+-      src = {
+-        urls = [
+-          "https://deb.debian.org/debian/pool/main/g/ghc/ghc_9.6.6-4_riscv64.deb"
+-          "https://snapshot.debian.org/archive/debian/20250218T211057Z/pool/main/g/ghc/ghc_9.6.6-4_riscv64.deb"
+-        ];
+-        sha256 = "01ff1fdec9e7581b05998b216399b316c41bdbbc813e3379c7f7a38223550ad0";
+-      };
+-      exePathForLibraryCheck = "ghc-debian-binary-9.6.6/usr/lib/ghc/bin/ghc-9.6.6";
+-      archSpecificLibraries = [
+-        {
+-          nixPackage = gmp;
+-          fileToCheckFor = null;
+-        }
+-        {
+-          nixPackage = ncurses6;
+-          fileToCheckFor = "libtinfo.so.6";
+-        }
+-        {
+-          nixPackage = numactl;
+-          fileToCheckFor = null;
+-        }
+-        {
+-          nixPackage = libffi;
+-          fileToCheckFor = null;
+-        }
+-      ];
+-    };
+-  };
+-
+-  debUsed =
+-    ghcDebs.${stdenv.hostPlatform.system}
+-      or (throw "cannot bootstrap GHC on this platform ('${stdenv.hostPlatform.system}') from Debian debs");
+-
+-  gmpUsed =
+-    (builtins.head (
+-      builtins.filter (drv: lib.hasPrefix "gmp" (drv.nixPackage.name or "")) debUsed.archSpecificLibraries
+-    )).nixPackage;
+-
+-  runtimeDeps = [
+-    targetPackages.stdenv.cc
+-    targetPackages.stdenv.cc.bintools
+-    coreutils # for cat
+-  ]
+-  # GHC 9.6 has no NCG for riscv64, it uses LLVM.
+-  ++ lib.optionals useLLVM [
+-    (replaceVarsWith {
+-      name = "subopt";
+-      src = ./subopt.bash;
+-      dir = "bin";
+-      isExecutable = true;
+-      preBuild = ''
+-        name=opt
+-      '';
+-      replacements = {
+-        inherit (stdenv) shell;
+-        opt = lib.getExe' llvmPackages.llvm "opt";
+-      };
+-    })
+-    (lib.getBin llvmPackages.llvm)
+-  ];
+-
+-  extraLibraryMapping = {
+-    gmp = gmpUsed;
+-    numa = numactl;
+-    ffi = libffi;
+-  };
+-
+-in
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  inherit version;
+-  pname = "ghc-debian-binary";
+-
+-  src = fetchurl debUsed.src;
+-
+-  nativeBuildInputs = [ perl ];
+-
+-  sourceRoot = "${finalAttrs.pname}-${finalAttrs.version}";
+-
+-  # Custom unpack phase to handle .deb files
+-  unpackPhase = ''
+-    runHook preUnpack
+-
+-    ar x $src
+-    tar xf data.tar.xz
+-    mkdir -p ${finalAttrs.sourceRoot}
+-    mv -t ${finalAttrs.sourceRoot}/ usr var
+-
+-    runHook postUnpack
+-  '';
+-
+-  postUnpack =
+-    # Verify our assumptions of which `libtinfo.so` (ncurses) version is used,
+-    # so that we know when ghc debs upgrade that and we need to update the
+-    # version used in `archSpecificLibraries`.
+-    lib.optionalString (debUsed.exePathForLibraryCheck != null) (
+-      lib.concatStringsSep "\n" [
+-        ''
+-          shopt -u nullglob
+-          echo "Checking that ghc binary exists in deb at ${debUsed.exePathForLibraryCheck}"
+-          if ! test -e ${debUsed.exePathForLibraryCheck}; then
+-            echo >&2 "GHC binary ${debUsed.exePathForLibraryCheck} could not be found in the deb unpack directory for arch ${stdenv.hostPlatform.system}, please check that ghcDebs correctly reflect the deb dependencies!"; exit 1;
+-          fi
+-        ''
+-        (lib.concatMapStringsSep "\n" (
+-          { fileToCheckFor, nixPackage }:
+-          lib.optionalString (fileToCheckFor != null) ''
+-            echo "Checking deb for ${fileToCheckFor} to ensure that is still used"
+-            if ! readelf -d ${debUsed.exePathForLibraryCheck} | grep "${fileToCheckFor}"; then
+-              echo >&2 "File ${fileToCheckFor} could not be found in ${debUsed.exePathForLibraryCheck} for arch ${stdenv.hostPlatform.system}, please check that ghcDebs correctly reflect the deb dependencies!"; exit 1;
+-            fi
+-
+-            echo "Checking that the nix package ${nixPackage} contains ${fileToCheckFor}"
+-            if ! test -e "${lib.getLib nixPackage}/lib/${fileToCheckFor}"; then
+-              echo >&2 "Nix package ${nixPackage} did not contain ${fileToCheckFor} for arch ${stdenv.hostPlatform.system}, please check that ghcDebs correctly reflect the deb dependencies!"; exit 1;
+-            fi
+-          ''
+-        ) debUsed.archSpecificLibraries)
+-      ]
+-    )
+-
+-    # Linking to non-compiler libraries requires GHC to know about our non-FHS paths for those libraries
+-    + (lib.strings.concatMapAttrsStringSep "\n" (libName: libPackage: ''
+-      for packageDbDir in $(find . -name package.conf.d); do
+-        for packageDb in $(grep -l 'extra-libraries:.*${libName}' "$packageDbDir"/*.conf); do
+-          echo "Patching include & library path for ${libName} into package DB: $packageDb"
+-          sed -i "$packageDb" \
+-            -e '/^[a-z-]*include-dirs/a \    ${lib.getDev libPackage}/include' \
+-            -e '/^[a-z-]*library-dirs/a \    ${lib.getLib libPackage}/lib'
+-        done
+-      done
+-    '') extraLibraryMapping)
+-
+-    +
+-      # Rename needed libraries and binaries, fix interpreter
+-      lib.optionalString stdenv.hostPlatform.isLinux ''
+-        find . -type f -executable -exec patchelf \
+-            --interpreter ${stdenv.cc.bintools.dynamicLinker} {} \;
+-      '';
+-
+-  # Not a bindist, nothing to configure
+-  dontConfigure = true;
+-
+-  # Not a bindist, it's already built
+-  dontBuild = true;
+-
+-  # Install prebuilt GHC files
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out
+-
+-    cp -t $out/ -a usr/*
+-    rm -f $out/lib/ghc/lib/package.conf.d
+-    find var -name "package.conf.d" -type d -exec cp -a {} $out/lib/ghc/lib/ \;
+-
+-    runHook postInstall
+-  '';
+-
+-  postInstall =
+-    # Patch scripts to include runtime dependencies in $PATH.
+-    ''
+-      for i in "$out/bin/"*; do
+-        test ! -h "$i" || continue
+-        isScript "$i" || continue
+-        sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' "$i"
+-      done
+-    ''
+-
+-    # Patch /usr paths
+-    + ''
+-      for i in "$out/bin/"*; do
+-        test ! -h "$i" || continue
+-        isScript "$i" || continue
+-        substituteInPlace "$i" \
+-          --replace-fail '="/usr' '="${placeholder "out"}'
+-      done
+-      find "$out/lib/ghc/lib/package.conf.d" -type f -name '*.conf' \
+-        -exec sed -i "s|/usr/|$out/|g" {} +
+-    ''
+-
+-    # Patch ghc settings
+-    + ''
+-      substituteInPlace $out/lib/ghc/lib/settings \
+-        --replace-fail ${debUsed.toolPrefix}gcc gcc \
+-        --replace-fail ${debUsed.toolPrefix}g++ g++ \
+-        --replace-fail ${debUsed.toolPrefix}ld ld \
+-        --replace-fail ${debUsed.toolPrefix}ar ar \
+-        --replace-fail ${debUsed.toolPrefix}ranlib ranlib \
+-        --replace-fail llc-18 llc \
+-        --replace-fail opt-18 opt
+-    '';
+-
+-  # On Linux, use patchelf to modify the executables so that they can
+-  # find editline/gmp.
+-  postFixup =
+-    lib.optionalString (stdenv.hostPlatform.isLinux && !(debUsed.isStatic or false))
+-      # Keep rpath as small as possible, running autoPatchelf makes everything segfault (maybe similar to patchelf#244).
+-      # All Elfs are 2 directories deep from $out/lib, so pooling symlinks there makes a short rpath.
+-      ''
+-        (cd $out/lib; ln -s ${ncurses6.out}/lib/libtinfo.so.6)
+-        (cd $out/lib; ln -s ${lib.getLib gmpUsed}/lib/libgmp.so.10)
+-        (cd $out/lib; ln -s ${numactl.out}/lib/libnuma.so.1)
+-        (cd $out/lib; ln -s ${libffi.out}/lib/libffi.so.8)
+-        for p in $(find "$out/lib" -type f -name "*\.so*"); do
+-          (cd $out/lib; ln -s $p)
+-        done
+-
+-        for p in $(find "$out/lib" -type f -executable); do
+-          if isELF "$p"; then
+-            echo "Patchelfing $p"
+-            patchelf --set-rpath "\$ORIGIN:\$ORIGIN/../.." $p
+-          fi
+-        done
+-      ''
+-    # Recache package db which needs to happen because
+-    # we modify the package db
+-    + ''
+-      "$out/bin/ghc-pkg" --package-db=$out/lib/ghc/lib/package.conf.d recache
+-    '';
+-
+-  doInstallCheck = true;
+-  installCheckPhase = ''
+-    # Sanity check, can ghc create executables?
+-    cd $TMP
+-    mkdir test-ghc; cd test-ghc
+-    cat > main.hs << EOF
+-      {-# LANGUAGE TemplateHaskell #-}
+-      module Main where
+-      main = putStrLn \$([|"yes"|])
+-    EOF
+-    env -i $out/bin/ghc --make main.hs || exit 1
+-    echo compilation ok
+-    [ $(./main) == "yes" ]
+-  '';
+-
+-  passthru = {
+-    targetPrefix = "";
+-    enableShared = true;
+-
+-    inherit llvmPackages;
+-
+-    # Our Cabal compiler name
+-    haskellCompilerName = "ghc-${version}";
+-
+-    # Normal GHC derivations expose the hadrian derivation used to build them
+-    # here. In the case of debs we just make sure that the attribute exists,
+-    # as it is used for checking if a GHC derivation has been built with hadrian.
+-    hadrian = null;
+-  };
+-
+-  meta = {
+-    homepage = "http://haskell.org/ghc";
+-    description = "Glasgow Haskell Compiler";
+-    license = lib.licenses.bsd3;
+-    platforms = builtins.attrNames ghcDebs;
+-    maintainers = [
+-      # powerpc64-linux
+-      lib.maintainers.OPNA2608
+-      # riscv64-linux
+-      lib.maintainers.liberodark
+-    ];
+-    teams = [
+-      lib.teams.haskell
+-      # loongarch64-linux
+-      lib.teams.loongarch64
+-    ];
+-  };
+-})
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 015c51be1107..21a2d29b006e 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -14,7 +14,6 @@ let
+     "native-bignum"
+     # Binary GHCs
+     "ghc902Binary"
+-    "ghc966DebianBinary"
+     "ghc984Binary"
+     "ghc9103DebianBinary"
+   ];
+@@ -100,10 +99,6 @@ in
+         inherit llvmPackages;
+       };
+ 
+-      ghc966DebianBinary = callPackage ../development/compilers/ghc/9.6.6-debian-binary.nix {
+-        inherit llvmPackages;
+-      };
+-
+       ghc984Binary = callPackage ../development/compilers/ghc/9.8.4-binary.nix { };
+ 
+       ghc9103DebianBinary = callPackage ../development/compilers/ghc/9.10.3-debian-binary.nix {
+@@ -120,41 +115,13 @@ in
+         inherit buildTargetLlvmPackages llvmPackages;
+       };
+       ghc967 = callPackage ../development/compilers/ghc/9.6.7.nix {
+-        bootPkgs =
+-          if
+-            stdenv.buildPlatform.isPower64
+-            && stdenv.buildPlatform.isBigEndian
+-            && pkgs.stdenv.hostPlatform.isAbiElfv1
+-          then
+-            # No bindist, "borrowing" the GHC from Debian
+-            bb.packages.ghc966DebianBinary
+-          else if stdenv.buildPlatform.isRiscV64 then
+-            bb.packages.ghc966DebianBinary
+-          else if stdenv.buildPlatform.isLoongArch64 then
+-            bb.packages.ghc966DebianBinary
+-          else
+-            bb.packages.ghc948;
++        bootPkgs = bb.packages.ghc948;
+         inherit (buildPackages.python3Packages) sphinx;
+         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+         inherit buildTargetLlvmPackages llvmPackages;
+       };
+       ghc984 = callPackage ../development/compilers/ghc/9.8.4.nix {
+-        bootPkgs =
+-          if
+-            stdenv.buildPlatform.isPower64
+-            && stdenv.buildPlatform.isBigEndian
+-            && pkgs.stdenv.hostPlatform.isAbiElfv1
+-          then
+-            # No bindist, "borrowing" the GHC from Debian
+-            bb.packages.ghc966DebianBinary
+-          else if stdenv.buildPlatform.isRiscV64 then
+-            bb.packages.ghc966DebianBinary
+-          else if stdenv.buildPlatform.isLoongArch64 then
+-            bb.packages.ghc966DebianBinary
+-          else if stdenv.buildPlatform.isi686 then
+-            bb.packages.ghc948
+-          else
+-            bb.packages.ghc984Binary;
++        bootPkgs = if stdenv.buildPlatform.isi686 then bb.packages.ghc948 else bb.packages.ghc984Binary;
+         inherit (buildPackages.python3Packages) sphinx;
+         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+         inherit buildTargetLlvmPackages llvmPackages;
+@@ -253,12 +220,6 @@ in
+         compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.0.x.nix { };
+         packageSetConfig = bootstrapPackageSet;
+       };
+-      ghc966DebianBinary = callPackage ../development/haskell-modules {
+-        buildHaskellPackages = bh.packages.ghc966DebianBinary;
+-        ghc = bh.compiler.ghc966DebianBinary;
+-        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.6.x.nix { };
+-        packageSetConfig = bootstrapPackageSet;
+-      };
+       ghc984Binary = callPackage ../development/haskell-modules {
+         buildHaskellPackages = bh.packages.ghc984Binary;
+         ghc = bh.compiler.ghc984Binary;
