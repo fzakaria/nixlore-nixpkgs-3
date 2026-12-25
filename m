@@ -1,51 +1,39 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fantashley" <fantashley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] haskell.compiler.ghc9103Binary: init
-Date: Fri, 25 Dec 2026 13:37:35 +0000
-Message-ID: <607219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] barman: 3.20.1 -> 3.21.0
+Date: Fri, 25 Dec 2026 17:28:46 +0000
+Message-ID: <607313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607219
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607313
+X-GitHub-Login: fantashley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225133735.JFIYfYirPzP9-n33K50ibkz5ongo9oJHcwqRYHYPCcE@z>
+Message-ID: <20261225172846.0-mvw9u79KyzK5eb5iWKNgkkQymb0ZviXK2OxTmNY10@z>
 
-Build GHC 9.10, 9.12, 9.14 and HEAD with a 9.10.3 bindist instead of 9.8.4. This avoids the fallback to GHC 9.6 for i686 and paves the way for removal of GHC 9.6.
+The nixpkgs update to python 3.14 caused backups to GCS to start failing with Barman 3.20.1, captured in this issue https://github.com/EnterpriseDB/barman/issues/1235 and fixed in 3.21.0. Claude made the code changes in this PR and I reviewed them.
 
-The `9.10.3-binary.nix` file was copied from `9.8.4-binary.nix`. I added notable non-version-specific changes (removal of dead code) as commits towards `9.8.4-binary.nix` for a better diff.
-
-This PR leaves the bindist for GHC 9.8.4 in place. A follow-up PR could either remove that bindist and build 9.8.4 with GHC 9.4 - or it could keep that bindist and remove all of GHC 9.4 instead (assuming something like #597366 can be considered a replacement for GHC 9.4's ability to cross-compile).
+Release Notes: https://github.com/EnterpriseDB/barman/blob/release/3.21.0/RELNOTES.md
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
-- Built on platform: (all builds while the branch was still based on `master`)
-  - [x] x86_64-linux GHC 9.10
-  - [x] x86_64-linux GHC 9.12
-  - [x] x86_64-linux GHC 9.14
-  - [x] x86_64-linux GHC HEAD
-  - [x] aarch64-linux GHC 9.10
-  - [x] aarch64-linux GHC 9.12
-  - [x] aarch64-linux GHC 9.14
-  - [x] aarch64-linux GHC HEAD
-  - [x] aarch64-darwin GHC 9.10
-  - [x] aarch64-darwin GHC 9.12
-  - [x] aarch64-darwin GHC 9.14 
-  - [ ] aarch64-darwin GHC HEAD
-  - [x] i686-linux GHC 9.10
-  - [x] i686-linux GHC 9.12
-  - [x] i686-linux GHC 9.14
-  - [x] i686-linux GHC HEAD
-  - [ ] ~~x86_64-linux musl GHC 9.10~~ (fails transitive dependency `sqlite`)
-  - [ ] ~~x86_64-linux musl GHC 9.12~~ (fails transitive dependency `sqlite`)
-  - [ ] ~~x86_64-linux musl GHC 9.14~~ (fails transitive dependency `sqlite`)
-  - [ ] ~~x86_64-linux musl GHC HEAD~~ (fails transitive dependency `sqlite`)
-  - [x] aarch64-linux musl GHC 9.10
-  - [x] aarch64-linux musl GHC 9.12
-  - [x] aarch64-linux musl GHC 9.14
-  - [x] aarch64-linux musl GHC HEAD
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -62,5 +50,5 @@ This PR leaves the bindist for GHC 9.8.4 in place. A follow-up PR could either r
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607219
-base-commit: 39ace2284c09af6e6dbf7a6324b05370247d13df
+GitHub: https://github.com/NixOS/nixpkgs/pull/607313
+base-commit: 0800c769e09186295110c0bfb8289a1adbfc10c0
