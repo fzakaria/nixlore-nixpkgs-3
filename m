@@ -1,63 +1,73 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] haskell.compiler.ghc9103Binary: init
-Date: Fri, 25 Dec 2026 13:37:35 +0000
-Message-ID: <607219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] haskell.compiler.ghc{902,966Debian,984}Binary: remove unused arguments
+Date: Fri, 25 Dec 2026 13:37:36 +0000
+Message-ID: <607219.patch.e0ecd36ffbb2@nixpkgs.nixlore.dev>
+In-Reply-To: <607219@nixpkgs.nixlore.dev>
+References: <607219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607219/commits/e0ecd36ffbb246f80b257491a9d44e4905dc2649
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build GHC 9.10, 9.12, 9.14 and HEAD with a 9.10.3 bindist instead of 9.8.4. This avoids the fallback to GHC 9.6 for i686 and paves the way for removal of GHC 9.6.
-
-The `9.10.3-binary.nix` file was copied from `9.8.4-binary.nix`. I added notable non-version-specific changes (removal of dead code) as commits towards `9.8.4-binary.nix` for a better diff.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform: (all builds while the branch was still based on `master`)
-  - [x] x86_64-linux GHC 9.10
-  - [x] x86_64-linux GHC 9.12
-  - [x] x86_64-linux GHC 9.14
-  - [x] x86_64-linux GHC HEAD
-  - [x] aarch64-linux GHC 9.10
-  - [x] aarch64-linux GHC 9.12
-  - [x] aarch64-linux GHC 9.14
-  - [x] aarch64-linux GHC HEAD
-  - [x] aarch64-darwin GHC 9.10
-  - [x] aarch64-darwin GHC 9.12
-  - [ ] aarch64-darwin GHC 9.14 
-  - [ ] aarch64-darwin GHC HEAD
-  - [x] i686-linux GHC 9.10
-  - [x] i686-linux GHC 9.12
-  - [x] i686-linux GHC 9.14
-  - [x] i686-linux GHC HEAD
-  - [ ] ~~x86_64-linux musl GHC 9.10~~ (fails transitive dependency `sqlite`)
-  - [ ] ~~x86_64-linux musl GHC 9.12~~ (fails transitive dependency `sqlite`)
-  - [ ] ~~x86_64-linux musl GHC 9.14~~ (fails transitive dependency `sqlite`)
-  - [ ] ~~x86_64-linux musl GHC HEAD~~ (fails transitive dependency `sqlite`)
-  - [x] aarch64-linux musl GHC 9.10
-  - [x] aarch64-linux musl GHC 9.12
-  - [ ] aarch64-linux musl GHC 9.14
-  - [ ] aarch64-linux musl GHC HEAD
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607219
-base-commit: 39ace2284c09af6e6dbf7a6324b05370247d13df
+ pkgs/development/compilers/ghc/9.0.2-binary.nix        | 1 -
+ pkgs/development/compilers/ghc/9.6.6-debian-binary.nix | 3 ---
+ pkgs/development/compilers/ghc/9.8.4-binary.nix        | 7 -------
+ 3 files changed, 11 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/9.0.2-binary.nix b/pkgs/development/compilers/ghc/9.0.2-binary.nix
+index f0e943da0a1c..b54840ffe968 100644
+--- a/pkgs/development/compilers/ghc/9.0.2-binary.nix
++++ b/pkgs/development/compilers/ghc/9.0.2-binary.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchurl,
+   perl,
+-  gcc,
+   ncurses5,
+   ncurses6,
+   gmp,
+diff --git a/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix b/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix
+index 594c200811c0..db49b4457834 100644
+--- a/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix
++++ b/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix
+@@ -3,11 +3,8 @@
+   stdenv,
+   fetchurl,
+   perl,
+-  gcc,
+-  ncurses5,
+   ncurses6,
+   gmp,
+-  libiconv,
+   numactl,
+   libffi,
+   coreutils,
+diff --git a/pkgs/development/compilers/ghc/9.8.4-binary.nix b/pkgs/development/compilers/ghc/9.8.4-binary.nix
+index 7984b5e9a36c..ad87c8962881 100644
+--- a/pkgs/development/compilers/ghc/9.8.4-binary.nix
++++ b/pkgs/development/compilers/ghc/9.8.4-binary.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchurl,
+   perl,
+-  gcc,
+   ncurses6,
+   gmp,
+   libiconv,
+@@ -11,12 +10,6 @@
+   libffi,
+   coreutils,
+   targetPackages,
+-
+-  # minimal = true; will remove files that aren't strictly necessary for
+-  # regular builds and GHC bootstrapping.
+-  # This is "useful" for staying within hydra's output limits for at least the
+-  # aarch64-linux architecture.
+-  minimal ? false,
+ }:
+ 
+ # Prebuilt only does native
