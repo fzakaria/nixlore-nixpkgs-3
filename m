@@ -1,10 +1,12 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "nicknb" <nicknb@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] onlykey-cli: disable pythonMetadataCheckPhase to fix build
-Date: Fri, 25 Dec 2026 22:29:55 +0000
-Message-ID: <607423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onlykey-cli: disable pythonMetadataCheckPhase to fix build
+Date: Fri, 25 Dec 2026 22:29:56 +0000
+Message-ID: <607423.patch.d15fa1e297de@nixpkgs.nixlore.dev>
+In-Reply-To: <607423@nixpkgs.nixlore.dev>
+References: <607423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607423/commits/d15fa1e297de2e5468ab0b9d78c805f95333cc6f
 X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +16,19 @@ This package is called "onlykey" on PyPI, whereas the derivation's pname
 is set to "onlykey-cli", which seems to be what upstream prefers to call
 the program, too. Either way, pname "onlykey" is already taken by the
 corresponding graphical application.
-
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607423
-base-commit: 2e2928944af52d63d47869bc22faae86bd4c4f92
+ pkgs/by-name/on/onlykey-cli/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/on/onlykey-cli/package.nix b/pkgs/by-name/on/onlykey-cli/package.nix
+index cd2016c45fb7..50624ba7925f 100644
+--- a/pkgs/by-name/on/onlykey-cli/package.nix
++++ b/pkgs/by-name/on/onlykey-cli/package.nix
+@@ -51,6 +51,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   # Requires having the physical onlykey (a usb security key)
+   doCheck = false;
++  dontCheckPythonMetadata = true;
+   pythonImportsCheck = [
+     "onlykey.client"
+     "onlykey.age_plugin.cli"
