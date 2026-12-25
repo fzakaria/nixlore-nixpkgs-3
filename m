@@ -1,16 +1,15 @@
-From: "cwelik67" <cwelik67@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pelikan-na-rowerze: init at 0.1.0
-Date: Fri, 25 Dec 2026 01:23:53 +0000
-Message-ID: <607098.c8052062330@nixpkgs.nixlore.dev>
-In-Reply-To: <607098@nixpkgs.nixlore.dev>
-References: <607098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-hub: 2.38.0 -> 2.43.1
+Date: Fri, 25 Dec 2026 01:28:53 +0000
+Message-ID: <602374.c8052167287@nixpkgs.nixlore.dev>
+In-Reply-To: <602374@nixpkgs.nixlore.dev>
+References: <602374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607098#issuecomment-8052062330
-X-GitHub-Login: cwelik67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602374#issuecomment-8052167287
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225012353.HHa8mrACu8lAdzrbr1Z2FRZFkBPUf8RmG5oFtIsAD0A@z>
 
-cc @NixOS/nixpkgs-maintainers — requesting review. Thank you!
+See https://github.com/NixOS/nixpkgs/pull/604157
