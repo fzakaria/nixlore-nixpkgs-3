@@ -1,15 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "realhackcraft" <realhackcraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-dnsmasq-exporter: 0.3.0 -> 0.4.0
-Date: Sat, 26 Dec 2026 21:55:31 +0000
-Message-ID: <607627.merged.1798322131@nixpkgs.nixlore.dev>
-In-Reply-To: <607627@nixpkgs.nixlore.dev>
-References: <607627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Change my Matrix ID
+Date: Fri, 25 Dec 2026 17:47:43 +0000
+Message-ID: <607320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607627
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607320
+X-GitHub-Login: realhackcraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225174743.mhDYz5msoYSpl2TBVqNzwLtJ6Vp2FKYL2GzgMY2mVt0@z>
 
-Merged into master as 8770e8d85881aa39f4c4042583b03d16f8971334.
+Updated the Matrix ID for Hackcraft.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607320
+base-commit: a1ee655979b174909c9c62d2a0f66f1f8862b1f0
