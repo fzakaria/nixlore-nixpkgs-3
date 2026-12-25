@@ -1,37 +1,38 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/53] libvmaf: use meta.pkgConfigModules
-Date: Fri, 25 Dec 2026 13:44:21 +0000
-Message-ID: <607221.patch.7770d4508d2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/53] libwbxml: use meta.cmakeConfigModules
+Date: Fri, 25 Dec 2026 13:44:22 +0000
+Message-ID: <607221.patch.61415633e3f7@nixpkgs.nixlore.dev>
 In-Reply-To: <607221@nixpkgs.nixlore.dev>
 References: <607221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/7770d4508d2be81ee48cd9c98ef83ca7949008fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/61415633e3f7fb2fab0a8d1be219c151a1bbff1f
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libvmaf/package.nix | 2 +-
+ pkgs/by-name/li/libwbxml/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libvmaf/package.nix b/pkgs/by-name/li/libvmaf/package.nix
-index 622cb415a2bf..c7e945caf3ad 100644
---- a/pkgs/by-name/li/libvmaf/package.nix
-+++ b/pkgs/by-name/li/libvmaf/package.nix
-@@ -56,7 +56,6 @@ stdenv.mkDerivation (finalAttrs: {
-     };
-     pkg-config = testers.hasPkgConfigModules {
+diff --git a/pkgs/by-name/li/libwbxml/package.nix b/pkgs/by-name/li/libwbxml/package.nix
+index bd4b03479ad4..87deb850f4d4 100644
+--- a/pkgs/by-name/li/libwbxml/package.nix
++++ b/pkgs/by-name/li/libwbxml/package.nix
+@@ -39,7 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
        package = finalAttrs.finalPackage;
--      moduleNames = [ "libvmaf" ];
+     };
+     cmake-config = testers.hasCmakeConfigModules {
+-      moduleNames = [ "libwbxml2" ];
+       package = finalAttrs.finalPackage;
      };
    };
- 
-@@ -70,5 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = [ lib.maintainers.cfsmp3 ];
-     mainProgram = "vmaf";
+@@ -51,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [ mh ];
      platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "libvmaf" ];
+     pkgConfigModules = [ "libwbxml2" ];
++    cmakeConfigModules = [ "libwbxml2" ];
+     license = lib.licenses.lgpl21Plus;
    };
  })
