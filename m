@@ -1,49 +1,50 @@
-From: "fantashley" <fantashley@users.noreply.github.com>
+From: "Ashley Nelson" <amn@fantashley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] or-tools: fix build with protobuf 37
-Date: Fri, 25 Dec 2026 19:07:58 +0000
-Message-ID: <607341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] or-tools: build pybind11-protobuf against the pinned protobuf
+Date: Fri, 25 Dec 2026 19:07:59 +0000
+Message-ID: <607341.patch.60ffc7de36f0@nixpkgs.nixlore.dev>
+In-Reply-To: <607341@nixpkgs.nixlore.dev>
+References: <607341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607341/commits/60ffc7de36f026211e473cf461f7167a491e8413
 X-GitHub-Login: fantashley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.6)
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607341
-base-commit: 4a2d9a75843a09f623803e3fa537721c682165d8
+ pkgs/by-name/or/or-tools/package.nix           | 1 +
+ pkgs/by-name/or/or-tools/pybind11-protobuf.nix | 6 ------
+ 2 files changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/or/or-tools/package.nix b/pkgs/by-name/or/or-tools/package.nix
+index c47f546c55eb..54cf6ba7b8aa 100644
+--- a/pkgs/by-name/or/or-tools/package.nix
++++ b/pkgs/by-name/or/or-tools/package.nix
+@@ -59,6 +59,7 @@ let
+   };
+   pybind11-protobuf' = callPackage ./pybind11-protobuf.nix {
+     inherit (python3.pkgs) buildPythonPackage;
++    protobuf = protobuf';
+     pybind11 = pybind11';
+   };
+   # re2 must also use the same abseil version, else these two versions will conflict during linking
+diff --git a/pkgs/by-name/or/or-tools/pybind11-protobuf.nix b/pkgs/by-name/or/or-tools/pybind11-protobuf.nix
+index 6e4df8b78a37..f64ec31632b7 100644
+--- a/pkgs/by-name/or/or-tools/pybind11-protobuf.nix
++++ b/pkgs/by-name/or/or-tools/pybind11-protobuf.nix
+@@ -32,12 +32,6 @@ buildPythonPackage {
+     # Original fix for version pinning
+     substituteInPlace cmake/dependencies/CMakeLists.txt \
+       --replace-fail 'find_package(protobuf 5.29.2 REQUIRED)' 'find_package(protobuf REQUIRED)'
+-
+-    # Fix for Protobuf 34.0 (absl::string_view migration)
+-    substituteInPlace pybind11_protobuf/proto_cast_util.cc \
+-      --replace-fail "const std::string& filename" "absl::string_view filename" \
+-      --replace-fail "const std::string& symbol_name" "absl::string_view symbol_name" \
+-      --replace-fail "const std::string& containing_type" "absl::string_view containing_type"
+   '';
+ 
+   nativeBuildInputs = [ cmake ];
