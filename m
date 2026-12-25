@@ -1,30 +1,49 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tauon: use finalAttrs
-Date: Fri, 25 Dec 2026 17:30:25 +0000
-Message-ID: <607298.rc5056300509@nixpkgs.nixlore.dev>
-In-Reply-To: <607298.patch.6fcaad039cf5@nixpkgs.nixlore.dev>
-References: <607298@nixpkgs.nixlore.dev> <607298.patch.6fcaad039cf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pwdsphinx: fix build
+Date: Fri, 25 Dec 2026 18:13:30 +0000
+Message-ID: <607328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607298#discussion_r5056300509
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607328
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225173025.qyAUJ_fAvL077oiBv0puk1JGv3yh2K2GFs3gqIJtyA4@z>
 
-> diff --git a/pkgs/by-name/ta/tauon/package.nix b/pkgs/by-name/ta/tauon/package.nix
-> @@ -32,19 +32,23 @@
-> [...]
->      owner = "Taiko2k";
->      repo = "Tauon";
-> -    tag = "v${version}";
-> +    tag = "v${finalAttrs.version}";
->      hash = "sha256-IKPNXKVI1hDrl3uJEBqYu2HU4YewaP1L0tJ6bup3YG8=";
->    };
->  
->    lrclib-solver = rustPlatform.buildRustPackage {
+## Things done
 
-This should probably be defined directly in `passthru`, and then the `ln` should reference the `finalAttrs.passthru.lrclib-solver` definition. That'll mean more code movement though, so it might be best to wait for the update, not sure how well it'll rebase (up to you!).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-You could, instead, rebase onto #600440, which should merge fine once that one is in. Again, up to you.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607328
+base-commit: d2e53e788f7c61acf8f7c58335b0bb2e0175def1
