@@ -1,52 +1,31 @@
-From: "VlaDexa" <VlaDexa@users.noreply.github.com>
+From: "Vladislav Grechannik" <vgrechannik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mission-center: fix build
-Date: Fri, 25 Dec 2026 15:51:24 +0000
-Message-ID: <607267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mission-center: fix build
+Date: Fri, 25 Dec 2026 15:51:25 +0000
+Message-ID: <607267.patch.4f79413b2afd@nixpkgs.nixlore.dev>
+In-Reply-To: <607267@nixpkgs.nixlore.dev>
+References: <607267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607267/commits/4f79413b2afd45380d615fe650e8a817b022b5f1
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build broke with cargo 1.100 new directory layout
-Closes #607214
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607267
-base-commit: 7c2ec3fc1cf8dfb448e43b741dd8cfec308936c0
+ pkgs/by-name/mi/mission-center/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/mi/mission-center/package.nix b/pkgs/by-name/mi/mission-center/package.nix
+index c13f88e3322a..49806f9965c3 100644
+--- a/pkgs/by-name/mi/mission-center/package.nix
++++ b/pkgs/by-name/mi/mission-center/package.nix
+@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+       substituteInPlace "$SRC_NVTOP_DIR/nvtop.json" \
+         --replace-fail "nvtop-${nvtop.rev}" "nvtop-src"
+ 
+-      DEST_NVTOP_DIR=$SRC_DIR/build/subprojects/magpie/src/debug/build/native/nvtop-src
++      DEST_NVTOP_DIR=$SRC_DIR/build/subprojects/magpie/src/debug/build/magpie-platform-linux/native/nvtop-src
+ 
+       mkdir -p "$DEST_NVTOP_DIR"
+       cp -r --no-preserve=mode,ownership "${nvtop}"/* "$DEST_NVTOP_DIR"
