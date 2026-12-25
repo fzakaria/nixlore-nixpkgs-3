@@ -1,20 +1,14 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] turbo-unwrapped: 2.11.14 -> 2.11.17
-Date: Fri, 25 Dec 2026 21:00:23 +0000
-Message-ID: <607394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.esper: 3.7 -> 3.9
+Date: Fri, 25 Dec 2026 22:56:25 +0000
+Message-ID: <607427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607394
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607427
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225210023.4OckNZPEvuQ0sbir-2QZZ61RbPFbGCVMAeSKN77CVCY@z>
-
-changelog: https://github.com/vercel/turborepo/releases/tag/v2.11.17
-diff: https://github.com/vercel/turborepo/compare/v2.11.14...v2.11.17
-
-Also [fixes the build](https://hydra.nixos.org/build/358377394).
 
 ## Things done
 
@@ -23,10 +17,10 @@ Also [fixes the build](https://hydra.nixos.org/build/358377394).
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -51,5 +45,5 @@ Also [fixes the build](https://hydra.nixos.org/build/358377394).
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607394
-base-commit: 2d72c13a15e35591cb88c1d21178f9c9ed0e2e57
+GitHub: https://github.com/NixOS/nixpkgs/pull/607427
+base-commit: 69d07fb66a3c847cfe75f249c13edec0554f7bc2
