@@ -1,34 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql.withPackages: Fix meta
-Date: Thu, 24 Dec 2026 16:40:31 +0000
-Message-ID: <606511.rc5048344325@nixpkgs.nixlore.dev>
-In-Reply-To: <606511.patch.e8528262fddd@nixpkgs.nixlore.dev>
-References: <606511@nixpkgs.nixlore.dev> <606511.patch.e8528262fddd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cherry-studio: 2.2.8 -> 2.2.9
+Date: Fri, 25 Dec 2026 08:17:22 +0000
+Message-ID: <605313.c8060779140@nixpkgs.nixlore.dev>
+In-Reply-To: <605313@nixpkgs.nixlore.dev>
+References: <605313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511#discussion_r5048344325
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605313#issuecomment-8060779140
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224164031.1MHx-Tc0WFlUvu6JQi0o6iWx3HdFpvxlwQ-dercCoo0@z>
 
-> diff --git a/pkgs/servers/sql/postgresql/wrapper.nix b/pkgs/servers/sql/postgresql/wrapper.nix
-> @@ -74,4 +74,19 @@ buildEnv (finalAttrs: {
-> [...]
-> +  meta = postgresql.meta // {
-> +    name = "${finalAttrs.pname}-${finalAttrs.version}";
-> +    description = "${postgresql.meta.description} (with the following external extensions: ${lib.join ", " (map (p: p.meta.name) installedExtensions)})";
-> +    outputsToInstall = [ "out" ];
-> +    license = lib.licenses.AND (
-> +      [
-> +        # Nixpkgs
-> +        lib.licenses.mit
+@xiaoxiangmoe wants to merge this PR.
 
-Note my comment in https://github.com/NixOS/nixpkgs/pull/562151#issuecomment-5630297593 listed two possible ways to approach the question of "what is the license of a buildEnv result". I don't believe the answer with Nixpkgs' license is a good one, though.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages on the master branch.
 
-*A lot* of packages have files in them, that are only available in Nixpkgs and not the upstream source. These would, technically, all also have the MIT license for Nixpkgs applied. I don't think we should start this pattern here.
-
-
-```suggestion
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
