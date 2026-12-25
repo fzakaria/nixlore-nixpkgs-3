@@ -1,18 +1,42 @@
-From: "Bad3r" <Bad3r@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openshell: 0.0.116 -> 0.1.7
-Date: Fri, 25 Dec 2026 13:39:43 +0000
-Message-ID: <569334.c8067720194@nixpkgs.nixlore.dev>
-In-Reply-To: <569334@nixpkgs.nixlore.dev>
-References: <569334@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/53] librealsense: use meta.cmakeConfigModules
+Date: Fri, 25 Dec 2026 13:44:19 +0000
+Message-ID: <607221.patch.147a97425d6e@nixpkgs.nixlore.dev>
+In-Reply-To: <607221@nixpkgs.nixlore.dev>
+References: <607221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569334#issuecomment-8067720194
-X-GitHub-Login: Bad3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/147a97425d6e7a4e96df98f801fbe87e62f5aab1
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225133943.QpMS0SnXueJiBT-xuigdAe5GpUfKYiJ2zE1_8lwEVOQ@z>
 
-Superseded by #607220
+---
+ pkgs/by-name/li/librealsense/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-upstream changed the repo and made breaking changes. seemed more reasonable to open a superseeding PR.
+diff --git a/pkgs/by-name/li/librealsense/package.nix b/pkgs/by-name/li/librealsense/package.nix
+index 33d62a7e5008..9ca500d9b15e 100644
+--- a/pkgs/by-name/li/librealsense/package.nix
++++ b/pkgs/by-name/li/librealsense/package.nix
+@@ -191,10 +191,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.tests = {
+     pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
+-    cmake-config = testers.hasCmakeConfigModules {
+-      moduleNames = [ "realsense2" ];
+-      package = finalAttrs.finalPackage;
+-    };
++    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
+   };
+ 
+   meta = {
+@@ -207,6 +204,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+       pbsds
+     ];
+     pkgConfigModules = [ "realsense2" ];
++    cmakeConfigModules = [ "realsense2" ];
+     platforms = lib.platforms.unix;
+     mainProgram = if enableGUI then "realsense-viewer" else "rs-enumerate-devices";
+   };
