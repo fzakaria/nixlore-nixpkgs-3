@@ -1,64 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RealHypnoticOcelot" <RealHypnoticOcelot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folia-major: 0.8.4 -> 0.8.6
-Date: Sat, 26 Dec 2026 19:14:16 +0000
-Message-ID: <607733.patch.2cfbda7ea37c@nixpkgs.nixlore.dev>
-In-Reply-To: <607733@nixpkgs.nixlore.dev>
-References: <607733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] omnircm: init at 1.1.1
+Date: Fri, 25 Dec 2026 03:03:51 +0000
+Message-ID: <607113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607733/commits/2cfbda7ea37ca3fc1c0f032a371c8f1091229fb4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607113
+X-GitHub-Login: RealHypnoticOcelot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225030351.kWBQQl5gGQQuJV8e82FNctQYkR6ZIG4AYcI6HJS5kDA@z>
+
+Adds [OmniRCM](https://github.com/DefenderOfHyrule/OmniRCM/), a tool to inject patches to Nintendo Switch devices.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/fo/folia-major/package.nix  | 6 +++---
- pkgs/by-name/fo/folia-major/sources.json | 8 ++++++++
- 2 files changed, 11 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fo/folia-major/package.nix b/pkgs/by-name/fo/folia-major/package.nix
-index 7c1d4aa2d922..fb20aef81f02 100644
---- a/pkgs/by-name/fo/folia-major/package.nix
-+++ b/pkgs/by-name/fo/folia-major/package.nix
-@@ -30,7 +30,7 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "folia-major";
--  version = "0.8.4";
-+  version = "0.8.6";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -44,10 +44,10 @@ buildNpmPackage (finalAttrs: {
-       git -C "$out" rev-parse HEAD > "$out/COMMIT"
-       find "$out" -name .git -print0 | xargs -0 rm -rf
-     '';
--    hash = "sha256-Wlh/kLc0GWpPD6RphoyX99oZFuuid8wZyiPJyNNEgtw=";
-+    hash = "sha256-N8pRw8zPWM7ebWNRmPfqUVZx/nVOcVWWcBh4IPHF3BM=";
-   };
- 
--  npmDepsHash = "sha256-lkEGz9aKzchLWOSoc1g57+Vx4gQplxlFnWA2NbTlNrs=";
-+  npmDepsHash = "sha256-QwrH7W+5mYLS5dHCMATYGOJGBxjl3o0mBJaoI33GvQk=";
- 
-   nativeBuildInputs = [
-     jq
-diff --git a/pkgs/by-name/fo/folia-major/sources.json b/pkgs/by-name/fo/folia-major/sources.json
-index d8edb12764e7..4d881898e600 100644
---- a/pkgs/by-name/fo/folia-major/sources.json
-+++ b/pkgs/by-name/fo/folia-major/sources.json
-@@ -15,6 +15,14 @@
-     {
-       "url": "https://github.com/chthollyphile/folia-major/releases/download/models-v1/htdemucs-wgsl.bin",
-       "hash": "sha256-J9UzGnSk4jsYFys9WdA3jmmP15vA0P7TMW2nfjo32NE="
-+    },
-+    {
-+      "url": "https://github.com/chthollyphile/folia-major/releases/download/models-v1/strokes-full6-wgsl.bin",
-+      "hash": "sha256-JDYeyy8Ej+kaGIAYZECQstOfCaI5zXccOridh4YcFCw="
-+    },
-+    {
-+      "url": "https://github.com/chthollyphile/folia-major/releases/download/models-v1/strokes-own2-wgsl.bin",
-+      "hash": "sha256-Df9k7GuaUbF4KyrOvzWEdqqgJbHAb+qd8N44iQhASCU="
-     }
-   ],
-   "windowtolayer": {
+GitHub: https://github.com/NixOS/nixpkgs/pull/607113
+base-commit: 252487fa987ec2eaef636888e4d367768d75ad36
