@@ -1,53 +1,68 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freshfetch: drop
-Date: Fri, 25 Dec 2026 23:48:00 +0000
-Message-ID: <607449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freshfetch: drop
+Date: Fri, 25 Dec 2026 23:48:01 +0000
+Message-ID: <607449.patch.1720c6e46a11@nixpkgs.nixlore.dev>
+In-Reply-To: <607449@nixpkgs.nixlore.dev>
+References: <607449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607449/commits/1720c6e46a11e843e87c89c7a71a03305a87f443
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/607169.
-
-Last commit was on 2022-04-17, last release on 2021-04-12: https://github.com/k4rakara/freshfetch.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607449
-base-commit: 1640c9438e91e0f47aa1be0cf0f99831424217e2
+ pkgs/by-name/fr/freshfetch/package.nix | 30 --------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ 2 files changed, 1 insertion(+), 30 deletions(-)
+ delete mode 100644 pkgs/by-name/fr/freshfetch/package.nix
+
+diff --git a/pkgs/by-name/fr/freshfetch/package.nix b/pkgs/by-name/fr/freshfetch/package.nix
+deleted file mode 100644
+index 0e7911b864dd..000000000000
+--- a/pkgs/by-name/fr/freshfetch/package.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{
+-  lib,
+-  rustPlatform,
+-  fetchFromGitHub,
+-}:
+-
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "freshfetch";
+-  version = "0.2.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "k4rakara";
+-    repo = "freshfetch";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "1l9zngr5l12g71j85iyph4jjri3crxc2pi9q0gczrrzvs03439mn";
+-  };
+-
+-  cargoHash = "sha256-LKltHVig33zUSWoRgCb1BgeKiJsDnlYEuPfQfrnhafI=";
+-
+-  # freshfetch depends on rust nightly features
+-  env.RUSTC_BOOTSTRAP = 1;
+-
+-  meta = {
+-    description = "Fresh take on neofetch";
+-    homepage = "https://github.com/k4rakara/freshfetch";
+-    license = lib.licenses.mit;
+-    maintainers = [ ];
+-    mainProgram = "freshfetch";
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index b5b3c330cc3f..f3a7f40315ff 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1044,6 +1044,7 @@ mapAliases {
+   freenet = warnAlias "freenet has been renamed to hyphanet" hyphanet; # Added 2026-08-19
+   freerdp3 = throw "'freerdp3' has been renamed to/replaced by 'freerdp'"; # Converted to throw 2025-10-27
+   freerdpUnstable = throw "'freerdpUnstable' has been renamed to/replaced by 'freerdp'"; # Converted to throw 2025-10-27
++  freshfetch = throw "'freshfetch' has been removed because it was unmaintained upstream. Consider using 'fastfetch', 'macchina' or the 'neowofetch' fork provided by 'hyfetch' instead."; # Added 2026-12-26
+   frozen-bubble = throw "'frozen-bubble' has been removed because it is broken and unmaintained"; # Added 2026-05-17
+   frugal = throw "'frugal' was removed because upstream has been pulled"; # Added 2025-12-20
+   fscrypt-experimental = warnAlias "'fscrypt-experimental' has been renamed to/replaced by 'fscrypt'" fscrypt; # Added 2026-01-19
