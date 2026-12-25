@@ -1,17 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngrok: 3.39.13 -> 3.39.16
-Date: Fri, 25 Dec 2026 22:11:48 +0000
-Message-ID: <605257.r6510638682@nixpkgs.nixlore.dev>
-In-Reply-To: <605257@nixpkgs.nixlore.dev>
-References: <605257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rendercanvas: 2.7.2 -> 3.1.2; python3Packages.wgpu: 0.32.0 -> 0.33.0
+Date: Fri, 25 Dec 2026 22:12:26 +0000
+Message-ID: <607278.merged.1798236746@nixpkgs.nixlore.dev>
+In-Reply-To: <607278@nixpkgs.nixlore.dev>
+References: <607278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605257#pullrequestreview-6510638682
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607278
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
+Merged into master as 2e2928944af52d63d47869bc22faae86bd4c4f92.
