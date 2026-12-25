@@ -1,58 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
-Date: Fri, 25 Dec 2026 16:22:55 +0000
-Message-ID: <579760.rc5056025130@nixpkgs.nixlore.dev>
-In-Reply-To: <579760.rc4722891936@nixpkgs.nixlore.dev>
-References: <579760@nixpkgs.nixlore.dev> <579760.rc4722891936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-hub: 4.2.1 -> 5.1.0
+Date: Fri, 25 Dec 2026 16:23:29 +0000
+Message-ID: <607233.merged.1798215809@nixpkgs.nixlore.dev>
+In-Reply-To: <607233@nixpkgs.nixlore.dev>
+References: <607233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r5056025130
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607233
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/modular-services.md b/nixos/doc/manual/development/modular-services.md
-> @@ -78,6 +78,83 @@ This can be achieved in two ways:
-> [...]
-> +
-> +```nix
-> +{
-> +  system.services.my-app = { config, ... }: {
-> +    # imports = [ ... ];
-> +    services.web = {
-> +      # Run the web instance as the worker sub-service's user.
-> +      identity.sameUser = config.services.example-2;
-
-I agree with @roberth, I like it being explicit, because it's generally a lot more cleaner and explicit if you want one to be on a specific group, but have the users shared for example.
-
-Current:
-```nix
-{ config, ... }: {
-  services.foo = {
-    imports = [ ./foo.nix ];
-  };
-  services.bar = {
-    imports = [ ./bar.nix ];
-    identity = {
-      group = "bar-bar";
-      sameUser = config.services.foo.identity;
-    };
-  };
-}
-```
-
-Proposing:
-```nix
-{ config, ... }: {
-  services.foo = {
-    imports = [ ./foo.nix ];
-  };
-  services.bar = {
-    imports = [ ./bar.nix ];
-    identity = config.services.foo.identity // {
-      group = "bar-bar";
-    }; 
-  };
-}
-```
+Merged into master as 4fad9c8757e99bf51408b752e42a7f3c9f32adc7.
