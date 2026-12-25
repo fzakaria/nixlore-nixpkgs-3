@@ -1,21 +1,15 @@
 From: "alorans" <alorans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bisq1: 1.10.10 -> 1.10.13
-Date: Fri, 25 Dec 2026 01:51:26 +0000
-Message-ID: <594509.rc5051701901@nixpkgs.nixlore.dev>
-In-Reply-To: <594509.patch.b6ebdcb8c8f2@nixpkgs.nixlore.dev>
-References: <594509@nixpkgs.nixlore.dev> <594509.patch.b6ebdcb8c8f2@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 01:52:20 +0000
+Message-ID: <594509.r6502992942@nixpkgs.nixlore.dev>
+In-Reply-To: <594509@nixpkgs.nixlore.dev>
+References: <594509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594509#discussion_r5051701901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594509#pullrequestreview-6502992942
 X-GitHub-Login: alorans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bisq1/package.nix b/pkgs/by-name/bi/bisq1/package.nix
-
-```suggestion
-    writeShellScript "bisq-launcher" ''
-      rm -f "$HOME/.local/share/Bisq/btc_mainnet/tor/version"
-```
-Adding this would protect against an old version of Tor being used instead of extracting the new one.
+Thanks very much for making this. I think you should change the jdk to not have the enableJavaFX override because currently it is vulnerable to java4shell.
