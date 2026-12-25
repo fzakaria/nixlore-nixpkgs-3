@@ -1,28 +1,34 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] orion-browser: 151 -> 155
-Date: Sun, 20 Dec 2026 15:21:02 +0000
-Message-ID: <605086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jrnl: fix build
+Date: Fri, 25 Dec 2026 10:42:39 +0000
+Message-ID: <607181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605086
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607181
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220152102.H0su4ybsqT01YVD-0zKnZGMGWknfJE7CvaB8mHSAZ7Y@z>
-
-Release notes:
-- https://orionbrowser.com/updates/orion-release-notes.html#macos-orion-1-1-5-154
-- https://orionbrowser.com/updates/orion-release-notes.html#macos-orion-1-1-6-155
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] aarch64-darwin
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -39,5 +45,5 @@ Release notes:
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605086
+GitHub: https://github.com/NixOS/nixpkgs/pull/607181
 base-commit: 734a41bf0eeb2b44cdcf9dc9a5a4821d05bcdbcd
