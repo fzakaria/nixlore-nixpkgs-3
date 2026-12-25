@@ -1,53 +1,42 @@
-From: "AshamedConsequence" <AshamedConsequence@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] waypaper: 2.8 -> 2.9
-Date: Sat, 26 Dec 2026 01:41:43 +0000
-Message-ID: <607469@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/54] linphonePackages.bc-ispell: use meta.cmakeConfigModules
+Date: Fri, 25 Dec 2026 13:44:00 +0000
+Message-ID: <607221.patch.9930290e6eb4@nixpkgs.nixlore.dev>
+In-Reply-To: <607221@nixpkgs.nixlore.dev>
+References: <607221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607469
-X-GitHub-Login: AshamedConsequence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/9930290e6eb46cfae3f5651919433a7c5d0d3e58
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226014143.oXeW5xbvu2mZE6DnL6a7LTYLj0D-2yUIDnpa29tH6ss@z>
-
-Updated waypaper to version 2.9
-Reverted hardcoding the revision number to using the tag.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261225134400.41yGsc_SXBQaO2DlaoSK3gUAmeVe-mXYSASkAyqQd54@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607469
-base-commit: fcca4463a9edf36c601a771756cc8efd966aac01
+ .../instant-messengers/linphone/bc-ispell/default.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/linphone/bc-ispell/default.nix b/pkgs/applications/networking/instant-messengers/linphone/bc-ispell/default.nix
+index e9190be0a4b2..ebcbcea7a414 100644
+--- a/pkgs/applications/networking/instant-messengers/linphone/bc-ispell/default.nix
++++ b/pkgs/applications/networking/instant-messengers/linphone/bc-ispell/default.nix
+@@ -44,9 +44,6 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.tests = {
+     cmake-config = testers.hasCmakeConfigModules {
+       package = finalAttrs.finalPackage;
+-      moduleNames = [
+-        "ISpell"
+-      ];
+     };
+   };
+ 
+@@ -67,5 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       naxdy
+     ];
++    cmakeConfigModules = [
++      "ISpell"
++    ];
+   };
+ })
