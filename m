@@ -1,82 +1,86 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.somfy-mylink-synergy: drop
-Date: Fri, 25 Dec 2026 01:11:59 +0000
-Message-ID: <607097.patch.f7c8cc0d4f90@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python3Packages.sunwatcher: drop
+Date: Fri, 25 Dec 2026 01:12:00 +0000
+Message-ID: <607097.patch.7cef661bd7fc@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/f7c8cc0d4f90f65539fa29e5c7da911b48a94f2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/7cef661bd7fc0dc8d508d8315c6c63cb85ddf310
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../somfy-mylink-synergy/default.nix          | 30 -------------------
+ .../python-modules/sunwatcher/default.nix     | 34 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 32 deletions(-)
- delete mode 100644 pkgs/development/python-modules/somfy-mylink-synergy/default.nix
+ 3 files changed, 1 insertion(+), 36 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/sunwatcher/default.nix
 
-diff --git a/pkgs/development/python-modules/somfy-mylink-synergy/default.nix b/pkgs/development/python-modules/somfy-mylink-synergy/default.nix
+diff --git a/pkgs/development/python-modules/sunwatcher/default.nix b/pkgs/development/python-modules/sunwatcher/default.nix
 deleted file mode 100644
-index 665623f45df2..000000000000
---- a/pkgs/development/python-modules/somfy-mylink-synergy/default.nix
+index b0d11070116a..000000000000
+--- a/pkgs/development/python-modules/sunwatcher/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
+@@ -1,34 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchFromGitHub,
+-  fetchPypi,
+-  requests,
+-  setuptools,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "somfy-mylink-synergy";
--  version = "1.0.6";
--  format = "setuptools";
+-  pname = "sunwatcher";
+-  version = "0.2.1";
+-  pyproject = true;
 -
--  src = fetchFromGitHub {
--    owner = "bendews";
--    repo = "somfy-mylink-synergy";
--    rev = "v${version}";
--    hash = "sha256-+dWHtfDqi48Obknjdu5XbrY0/DRc6vOJcr91WhY6Qak=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-u0vHCw0h0h6pgadBLPBSwv/4CXNj+3HIJCEtt2rdlWs=";
 -  };
 -
--  # no tests implemented
+-  build-system = [ setuptools ];
+-
+-  dependencies = [ requests ];
+-
+-  # Project has no tests
 -  doCheck = false;
 -
--  pythonImportsCheck = [ "somfy_mylink_synergy" ];
+-  pythonImportsCheck = [ "sunwatcher" ];
 -
 -  meta = {
--    description = "Python API to utilise the Somfy Synergy JsonRPC API";
--    homepage = "https://github.com/bendews/somfy-mylink-synergy";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ dotlambda ];
+-    description = "Python module for the SolarLog HTTP API";
+-    homepage = "https://bitbucket.org/Lavode/sunwatcher/src/master/";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 619669c25fb0..f42dde2ca6a9 100644
+index f42dde2ca6a9..f482a1bcda2a 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -881,6 +881,7 @@ mapAliases {
-   smhi-pkg = throw "'smhi-pkg' was removed because Home Assistant now uses 'pysmhi'"; # added 2026-12-24
-   smpp_pdu = throw "'smpp_pdu' has been renamed to/replaced by 'smpp-pdu'"; # Converted to throw 2025-10-29
-   solaredge-local = throw "'solaredge-local' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-+  somfy-mylink-synergy = throw "'somfy-mylink-synergy' was removed because Home Assistant now uses 'pysomfymylink'"; # added 2026-12-24
-   sorl_thumbnail = throw "'sorl_thumbnail' has been renamed to/replaced by 'sorl-thumbnail'"; # Converted to throw 2025-10-29
-   spacy_models = throw "'spacy_models' has been renamed to/replaced by 'spacy-models'"; # Converted to throw 2025-10-29
-   spark_parser = throw "'spark_parser' has been renamed to/replaced by 'spark-parser'"; # Converted to throw 2025-10-29
+@@ -912,6 +912,7 @@ mapAliases {
+   strawberry-django = strawberry-graphql-django; # Added 2026-07-14
+   subunit2sql = throw "subunit2sql has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-04
+   subunit = python-subunit; # added 2026-06-21
++  sunwatcher = throw "'sunwatcher' was removed because Home Assistant now uses 'solarlog-cli'"; # added 2026-12-24
+   supafunc = throw "'supafunc' has been replaced by 'supabase-functions'"; # Added 2026-03-08
+   supervise_api = throw "'supervise_api' has been renamed to/replaced by 'supervise-api'"; # Converted to throw 2025-10-29
+   swh-perfecthash = throw "'swh-perfecthash' has been renamed to/replaced by 'swh-shard'"; # added 2025-11-13
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fe8d64936939..8b417f9dd0d9 100644
+index 8b417f9dd0d9..584ac3aaaf9b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19799,8 +19799,6 @@ self: super: with self; {
+@@ -20574,8 +20574,6 @@ self: super: with self; {
  
-   somajo = callPackage ../development/python-modules/somajo { };
+   suntime = callPackage ../development/python-modules/suntime { };
  
--  somfy-mylink-synergy = callPackage ../development/python-modules/somfy-mylink-synergy { };
+-  sunwatcher = callPackage ../development/python-modules/sunwatcher { };
 -
-   somweb = callPackage ../development/python-modules/somweb { };
+   sunweg = callPackage ../development/python-modules/sunweg { };
  
-   sonos-websocket = callPackage ../development/python-modules/sonos-websocket { };
+   supabase = callPackage ../development/python-modules/supabase { };
