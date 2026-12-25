@@ -1,41 +1,15 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi: 3.273.0 -> 3.283.0
-Date: Fri, 25 Dec 2026 20:39:37 +0000
-Message-ID: <592110.c8075928833@nixpkgs.nixlore.dev>
-In-Reply-To: <592110@nixpkgs.nixlore.dev>
-References: <592110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nvidia-ml-py: 13.615.71 -> 13.620.70
+Date: Fri, 25 Dec 2026 20:40:37 +0000
+Message-ID: <603005.merged.1798231237@nixpkgs.nixlore.dev>
+In-Reply-To: <603005@nixpkgs.nixlore.dev>
+References: <603005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592110#issuecomment-8075928833
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603005
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 592110 --package pulumi`
-Commit: `be01a69f5dc8b09360e7aa5f6f9fbf29ef013973`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- pulumi
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- pulumi
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- pulumi
+Merged into master as f55bdba5da37c5619065d80d7e4edc57f84698a9.
