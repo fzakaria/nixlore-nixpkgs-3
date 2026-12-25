@@ -1,39 +1,22 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "toast003" <toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tables: fix Blosc2 filter buffer size
-Date: Fri, 25 Dec 2026 22:35:02 +0000
-Message-ID: <607424.patch.0e956204c895@nixpkgs.nixlore.dev>
-In-Reply-To: <607424@nixpkgs.nixlore.dev>
-References: <607424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handheld-daemon: rename to hhd
+Date: Fri, 25 Dec 2026 22:35:45 +0000
+Message-ID: <607314.rc5057470113@nixpkgs.nixlore.dev>
+In-Reply-To: <607314.rc5057121184@nixpkgs.nixlore.dev>
+References: <607314@nixpkgs.nixlore.dev> <607314.rc5057121184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607424/commits/0e956204c895564bda3fae70c072da526e8f0bdb
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607314#discussion_r5057470113
+X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply upstream Blosc2 filter buffer-size fix.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1279,6 +1278,7 @@ mapAliases {
+>    gyroflow-bin = warnAlias "'gyroflow-bin' has been replaced by 'gyroflow'" gyroflow; # Added 2026-08-02
+>    hacpack = throw "hacpack has been removed from nixpkgs, as it has been taken down upstream"; # Added 2025-09-26
+>    hamsket = throw "hamsket is no longer actively maintained by upstream"; # Added 2026-10-26
+> +  handheld-daemon = throw "handheld-daemon has been renamed to 'hhd'"; # Added 2026-12-25
 
-Assisted-by: Devin SWE-2.1
----
- pkgs/development/python-modules/tables/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/python-modules/tables/default.nix b/pkgs/development/python-modules/tables/default.nix
-index a52a8caf005c..af5a96683a6c 100644
---- a/pkgs/development/python-modules/tables/default.nix
-+++ b/pkgs/development/python-modules/tables/default.nix
-@@ -51,6 +51,13 @@ buildPythonPackage (finalAttrs: {
-       includes = [ "hdf5-blosc2/src/blosc2_filter.c" ];
-       hash = "sha256-TgUWNuTHZucI2skqPZY/JMumT4m3fePWyGP7oLn2ukI=";
-     })
-+    # included in next release
-+    (fetchpatch {
-+      name = "blosc2-filter-buffer-size.patch";
-+      url = "https://github.com/PyTables/PyTables/commit/ff91a0d31b3906f3b9001dfb822c33eca7d575b0.patch";
-+      includes = [ "hdf5-blosc2/src/blosc2_filter.c" ];
-+      hash = "sha256-Ks5lBVo3rKMiU5yAfVG2e4yXfH7XJpk1dKJ1zDXykdg=";
-+    })
-   ];
- 
-   build-system = [
+My bad, not sure how I didn't s[pt the `warnAlias` that was right above it :sweat_smile:
