@@ -1,86 +1,30 @@
-From: "Arsenii Zorin" <me@wrb.bz>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulumi: 3.273.0 -> 3.283.0
-Date: Mon, 23 Nov 2026 12:51:16 +0000
-Message-ID: <592110.patch.653832e7c74d@nixpkgs.nixlore.dev>
-In-Reply-To: <592110@nixpkgs.nixlore.dev>
-References: <592110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitch-tui: 3.0.3 -> 3.0.4
+Date: Fri, 25 Dec 2026 13:14:04 +0000
+Message-ID: <607124.c8067203524@nixpkgs.nixlore.dev>
+In-Reply-To: <607124@nixpkgs.nixlore.dev>
+References: <607124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592110/commits/653832e7c74d40696360beb08f3482f7257ecd2a
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607124#issuecomment-8067203524
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/pulumi/package.nix                       | 6 +++---
- pkgs/by-name/pu/pulumi/plugins/pulumi-go/package.nix     | 2 +-
- pkgs/by-name/pu/pulumi/plugins/pulumi-nodejs/package.nix | 2 +-
- pkgs/by-name/pu/pulumi/plugins/pulumi-python/package.nix | 2 +-
- 4 files changed, 6 insertions(+), 6 deletions(-)
+@LordMZTE wants to merge this PR.
 
-diff --git a/pkgs/by-name/pu/pulumi/package.nix b/pkgs/by-name/pu/pulumi/package.nix
-index 636488e7c985..f93204355236 100644
---- a/pkgs/by-name/pu/pulumi/package.nix
-+++ b/pkgs/by-name/pu/pulumi/package.nix
-@@ -17,18 +17,18 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "pulumi";
--  version = "3.273.0";
-+  version = "3.283.0";
- 
-   src = fetchFromGitHub {
-     owner = "pulumi";
-     repo = "pulumi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3oTzIgMcrHujogWPbo2lJfw9n/BEc/nxUyAu+WMXEUA=";
-+    hash = "sha256-WG+7/tQGMkjTyyzgyRY1FwrAA/EjUhVLWLahcS9ZK0I=";
-     # Some tests rely on checkout directory name
-     name = "pulumi";
-   };
- 
--  vendorHash = "sha256-2gshVmFPjQ+IAXQb8EC02CD8NyfF/UhpIy8wrANx9Aw=";
-+  vendorHash = "sha256-eOVXX3xc7B3GjJ1719NWMUv5YcPffdsCidem3PBCj/Q=";
- 
-   sourceRoot = "${finalAttrs.src.name}/pkg";
- 
-diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-go/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-go/package.nix
-index 84238b260dad..7a0da2604b74 100644
---- a/pkgs/by-name/pu/pulumi/plugins/pulumi-go/package.nix
-+++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-go/package.nix
-@@ -9,7 +9,7 @@ buildGoModule (finalAttrs: {
- 
-   sourceRoot = "${finalAttrs.src.name}/sdk/go/pulumi-language-go";
- 
--  vendorHash = "sha256-S6KoEI12n8n4sYOHYgtCPhNXd7lTkem5+t7rVoPnjWA=";
-+  vendorHash = "sha256-NehRoA53j/tfnRA2JAoHjuEVq/wgGekg06gM4gbK3Mk=";
- 
-   ldflags = [
-     "-s"
-diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-nodejs/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-nodejs/package.nix
-index 9cf25c9c736c..e42e8f0914e8 100644
---- a/pkgs/by-name/pu/pulumi/plugins/pulumi-nodejs/package.nix
-+++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-nodejs/package.nix
-@@ -12,7 +12,7 @@ buildGoModule (finalAttrs: {
- 
-   sourceRoot = "${finalAttrs.src.name}/sdk/nodejs/cmd/pulumi-language-nodejs";
- 
--  vendorHash = "sha256-TN3CvIkUivZEBYQOxoUnU5KV/WFikmWRox5T4+3/xww=";
-+  vendorHash = "sha256-DM1Q+zJJKr3ka0AC0WIdCeOL8j36m268mecWKIGpxuY=";
- 
-   ldflags = [
-     "-s"
-diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-python/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-python/package.nix
-index eb4f07f80792..342257abdcf3 100644
---- a/pkgs/by-name/pu/pulumi/plugins/pulumi-python/package.nix
-+++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-python/package.nix
-@@ -12,7 +12,7 @@ buildGoModule (finalAttrs: {
- 
-   sourceRoot = "${finalAttrs.src.name}/sdk/python/cmd/pulumi-language-python";
- 
--  vendorHash = "sha256-n4ee9Gs4Mg74wAq6/y5/Z93NtEwzkJuLZ4S0x8Ldqns=";
-+  vendorHash = "sha256-gamBEPA+AWul+aCTE2TUhs0r62n5Xrhsfy91bkYS6l4=";
- 
-   ldflags = [
-     "-s"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: LordMZTE is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: LordMZTE is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
