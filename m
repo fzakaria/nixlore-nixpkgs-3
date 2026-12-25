@@ -1,19 +1,15 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlton20210117Binary: unbreak on darwin
-Date: Fri, 25 Dec 2026 21:43:12 +0000
-Message-ID: <597349.r6510517404@nixpkgs.nixlore.dev>
-In-Reply-To: <597349@nixpkgs.nixlore.dev>
-References: <597349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libmng: enable strictDeps, structuredAttrs, modernize
+Date: Fri, 25 Dec 2026 21:43:16 +0000
+Message-ID: <607385.merged.1798234996@nixpkgs.nixlore.dev>
+In-Reply-To: <607385@nixpkgs.nixlore.dev>
+References: <607385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597349#pullrequestreview-6510517404
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607385
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-looks good, thank you! will try to verify myself soon
-
-Reviewed-by: imnotpoz <imnotpoz@users.noreply.github.com>
+Merged into staging as 2737fb935549354e7db9d82a564594c06b64127d.
