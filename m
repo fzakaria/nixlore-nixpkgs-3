@@ -1,57 +1,48 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libcanberra{-gtk3,_kde}: migrate wrapper to by-name, drop libcanberra_kde
-Date: Fri, 25 Dec 2026 18:39:01 +0000
-Message-ID: <607334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libcanberra-gtk3: migrate override wrapper to by-name
+Date: Fri, 25 Dec 2026 18:39:02 +0000
+Message-ID: <607334.patch.62c7dbf05e8f@nixpkgs.nixlore.dev>
+In-Reply-To: <607334@nixpkgs.nixlore.dev>
+References: <607334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607334/commits/62c7dbf05e8f54d316d43a9f4ff4a00724270011
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove the legacy `libcanberra_kde` binding from `pkgs/top-level/all-packages.nix`, migrate `libcanberra-gtk3` override wrapper to by-name
-
-### Rationale
-- **No in-tree callers:** `grep -R "libcanberra_kde"` returns only its own definition in `pkgs/top-level/all-packages.nix`.
-- **Dead branch / always true:** Its condition (`config.kde_runtime.libcanberraWithoutGTK or true`) always evaluates to `true`, so the `else pkgs.libcanberra-gtk2;` fallback is dead code.
-- **Broken fallback:** `libcanberra-gtk2` has already been removed from Nixpkgs and now throws.
-- **Downstream impact:** External GitHub code search hits are mostly legacy Nixpkgs forks, vendored snapshots, and old Plasma 5 trees (plus a couple of small downstream flakes). Deleting it outright avoids adding unnecessary noise to `pkgs/top-level/aliases.nix`; downstream callers can switch directly to `libcanberra`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607334
-base-commit: 892ea82249e8ab64d595c0725710288546de93cb
+ pkgs/by-name/li/libcanberra-gtk3/package.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix              | 4 ----
+ 2 files changed, 7 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/li/libcanberra-gtk3/package.nix
+
+diff --git a/pkgs/by-name/li/libcanberra-gtk3/package.nix b/pkgs/by-name/li/libcanberra-gtk3/package.nix
+new file mode 100644
+index 000000000000..31ad3cb46834
+--- /dev/null
++++ b/pkgs/by-name/li/libcanberra-gtk3/package.nix
+@@ -0,0 +1,7 @@
++{
++  libcanberra,
++}:
++
++libcanberra.override {
++  gtkSupport = "gtk3";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2513ea78bce9..0627a831c279 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5381,10 +5381,6 @@ with pkgs;
+ 
+   libcamera-qcam = callPackage ../by-name/li/libcamera/package.nix { withQcam = true; };
+ 
+-  libcanberra-gtk3 = pkgs.libcanberra.override {
+-    gtkSupport = "gtk3";
+-  };
+-
+   libcanberra_kde =
+     if (config.kde_runtime.libcanberraWithoutGTK or true) then
+       pkgs.libcanberra
