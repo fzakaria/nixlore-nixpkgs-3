@@ -1,106 +1,86 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.skybellpy: drop
-Date: Fri, 25 Dec 2026 01:11:54 +0000
-Message-ID: <607097.patch.77d5802fe2ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.sleepyq: drop
+Date: Fri, 25 Dec 2026 01:11:55 +0000
+Message-ID: <607097.patch.f4a2d6f18f71@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/77d5802fe2ae8ddf0f3c80beee770807943e7711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/f4a2d6f18f713da596a20600df303345cd270afa
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/skybellpy/default.nix      | 54 -------------------
+ .../python-modules/sleepyq/default.nix        | 34 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 56 deletions(-)
- delete mode 100644 pkgs/development/python-modules/skybellpy/default.nix
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 36 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/sleepyq/default.nix
 
-diff --git a/pkgs/development/python-modules/skybellpy/default.nix b/pkgs/development/python-modules/skybellpy/default.nix
+diff --git a/pkgs/development/python-modules/sleepyq/default.nix b/pkgs/development/python-modules/sleepyq/default.nix
 deleted file mode 100644
-index 8d610327ca09..000000000000
---- a/pkgs/development/python-modules/skybellpy/default.nix
+index b0ccfaceef72..000000000000
+--- a/pkgs/development/python-modules/sleepyq/default.nix
 +++ /dev/null
-@@ -1,54 +0,0 @@
+@@ -1,34 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  colorlog,
--  fetchFromGitHub,
--  pytest-sugar,
--  pytest-timeout,
--  pytestCheckHook,
--  pythonAtLeast,
+-  fetchPypi,
+-  inflection,
 -  requests,
--  requests-mock,
--  setuptools,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "skybellpy";
--  version = "0.6.3";
--  pyproject = true;
+-  pname = "sleepyq";
+-  version = "0.8.1";
+-  format = "setuptools";
 -
--  # Still uses distrutils, https://github.com/MisterWil/skybellpy/issues/22
--  disabled = pythonAtLeast "3.12";
--
--  src = fetchFromGitHub {
--    owner = "MisterWil";
--    repo = "skybellpy";
--    tag = "v${version}";
--    hash = "sha256-/+9KYxXYTN0T6PoccAA/pwdwWqOzCSZdNxj6xi6oG74=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-+7zj4+FtI6UAlCBBgC/Bf6ta28ndf4cXJtzR92/PH64=";
 -  };
 -
--  build-system = [ setuptools ];
--
--  dependencies = [
--    colorlog
+-  propagatedBuildInputs = [
+-    inflection
 -    requests
 -  ];
 -
--  nativeCheckInputs = [
--    pytest-sugar
--    pytest-timeout
--    pytestCheckHook
--    requests-mock
--  ];
--
--  pythonImportsCheck = [ "skybellpy" ];
+-  # Project has no tests
+-  doCheck = false;
+-  pythonImportsCheck = [ "sleepyq" ];
 -
 -  meta = {
--    description = "Python wrapper for the Skybell alarm API";
--    homepage = "https://github.com/MisterWil/skybellpy";
--    changelog = "https://github.com/MisterWil/skybellpy/releases/tag/v${version}";
+-    description = "Python module for SleepIQ API";
+-    homepage = "https://github.com/technicalpickles/sleepyq";
 -    license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ fab ];
--    mainProgram = "skybellpy";
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index e24d7fe82d54..166722f1bd1f 100644
+index 166722f1bd1f..e576ed04f1f4 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -870,6 +870,7 @@ mapAliases {
-   sip_4 = throw "'sip_4' has been renamed to/replaced by 'sip4'"; # Converted to throw 2025-10-29
-   sipsimple = lib.warnOnInstantiate "'sipsimple' has been renamed to 'python3-sipsimple' to fit upstream naming" python3-sipsimple; # added 2026-01-05
-   skodaconnect = throw "'skodaconnect' has been removed because the package is deprecated and the upstream is unmaintained"; # added 2026-11-01
-+  skybellpy = throw "'skybellpy' was removed because Home Assistant now uses 'aioskybell'"; # added 2026-12-24
+@@ -873,6 +873,7 @@ mapAliases {
+   skybellpy = throw "'skybellpy' was removed because Home Assistant now uses 'aioskybell'"; # added 2026-12-24
    slackclient = throw "'slackclient' has been renamed to/replaced by 'slack-sdk'"; # Converted to throw 2025-10-29
    sleekxmpp = throw "'sleekxmpp' has been removed because it was deprecated in favor of 'slixmpp'"; # added 2026-01-19
++  sleepyq = throw "'sleepyq' was removed because Home Assistant now uses 'asyncsleepiq'"; # added 2026-12-24
    slicedimage = throw "'slicedimage' has been removed because it was unused"; # Added 2026-08-14
+   slugid = throw "'slugid' has been removed as it was deprecated upstream."; # Added 2026-09-04
+   smart_open = throw "'smart_open' has been renamed to/replaced by 'smart-open'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 77a8dc7c97af..a8d7b10a1c8c 100644
+index a8d7b10a1c8c..a42f410c7c6c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19536,8 +19536,6 @@ self: super: with self; {
+@@ -19564,8 +19564,6 @@ self: super: with self; {
  
-   skrl = callPackage ../development/python-modules/skrl { };
+   sleekxmppfs = callPackage ../development/python-modules/sleekxmppfs { };
  
--  skybellpy = callPackage ../development/python-modules/skybellpy { };
+-  sleepyq = callPackage ../development/python-modules/sleepyq { };
 -
-   skyboxremote = callPackage ../development/python-modules/skyboxremote { };
- 
-   skyfield = callPackage ../development/python-modules/skyfield { };
+   slepc4py = toPythonModule (
+     pkgs.slepc.override {
+       pythonSupport = true;
