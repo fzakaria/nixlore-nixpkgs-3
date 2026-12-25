@@ -1,15 +1,15 @@
-From: "DomagojAlaber" <DomagojAlaber@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apidog: 2.8.56 -> 2.8.58
-Date: Fri, 25 Dec 2026 15:08:16 +0000
-Message-ID: <604028.c8069497135@nixpkgs.nixlore.dev>
-In-Reply-To: <604028@nixpkgs.nixlore.dev>
-References: <604028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-advanced-masks: fix build on darwin
+Date: Fri, 25 Dec 2026 15:09:05 +0000
+Message-ID: <607199.merged.1798211345@nixpkgs.nixlore.dev>
+In-Reply-To: <607199@nixpkgs.nixlore.dev>
+References: <607199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604028#issuecomment-8069497135
-X-GitHub-Login: DomagojAlaber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607199
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 86c16751ee4f36491cbcf09647ababad16bd4977.
