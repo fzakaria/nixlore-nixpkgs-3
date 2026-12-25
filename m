@@ -1,41 +1,37 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/53] openimagedenoise: use meta.cmakeConfigModules
-Date: Fri, 25 Dec 2026 13:44:32 +0000
-Message-ID: <607221.patch.c5d8b7f9c26b@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/53] pagmo2: use meta.cmakeConfigModules
+Date: Fri, 25 Dec 2026 13:44:33 +0000
+Message-ID: <607221.patch.9f45b644b0e5@nixpkgs.nixlore.dev>
 In-Reply-To: <607221@nixpkgs.nixlore.dev>
 References: <607221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/c5d8b7f9c26b99a097d261dadda10ef851ab0540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/9f45b644b0e512d899170cf2a534e17f158fd276
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openimagedenoise/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/pa/pagmo2/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/op/openimagedenoise/package.nix b/pkgs/by-name/op/openimagedenoise/package.nix
-index 3bc65519c959..09367bacc328 100644
---- a/pkgs/by-name/op/openimagedenoise/package.nix
-+++ b/pkgs/by-name/op/openimagedenoise/package.nix
-@@ -59,10 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "TBB_ROOT" "${onetbb}")
-   ];
+diff --git a/pkgs/by-name/pa/pagmo2/package.nix b/pkgs/by-name/pa/pagmo2/package.nix
+index 8b3b3c19084e..97395eb0c6a1 100644
+--- a/pkgs/by-name/pa/pagmo2/package.nix
++++ b/pkgs/by-name/pa/pagmo2/package.nix
+@@ -63,7 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
  
--  passthru.tests.cmake-config = testers.hasCmakeConfigModules {
--    moduleNames = [ "OpenImageDenoise" ];
--    package = finalAttrs.finalPackage;
--  };
-+  passthru.tests.cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
- 
-   meta = {
-     homepage = "https://www.openimagedenoise.org";
-@@ -71,5 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = [ lib.maintainers.leshainc ];
+   passthru = {
+     tests.cmake-config = testers.hasCmakeConfigModules {
+-      moduleNames = [ "pagmo" ];
+       package = finalAttrs.finalPackage;
+     };
+   };
+@@ -74,5 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl3Plus;
      platforms = lib.platforms.unix;
-     changelog = "https://github.com/RenderKit/oidn/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    cmakeConfigModules = [ "OpenImageDenoise" ];
+     maintainers = [ lib.maintainers.costrouc ];
++    cmakeConfigModules = [ "pagmo" ];
    };
  })
