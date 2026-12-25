@@ -1,31 +1,42 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fetchPnpmCache: init
-Date: Fri, 25 Dec 2026 17:36:27 +0000
-Message-ID: <531657.c8072445724@nixpkgs.nixlore.dev>
-In-Reply-To: <531657@nixpkgs.nixlore.dev>
-References: <531657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] groonga: use meta.{pkg,cmake}ConfigModules, fix new cmake-config test
+Date: Fri, 25 Dec 2026 17:37:12 +0000
+Message-ID: <607222.c8072460380@nixpkgs.nixlore.dev>
+In-Reply-To: <607222@nixpkgs.nixlore.dev>
+References: <607222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#issuecomment-8072445724
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607222#issuecomment-8072460380
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I moved immich to `fetchPnpmCache` to test it, and it seems to have built, but there are some possibly concerning warnings:
-> 
->     * `.../node_modules/better-sqlite3 install: prebuild-install warn install tunneling socket could not be established, cause=connect ENETUNREACH 0.0.163.89:80 - Local (0.0.0.0:0)` (is mitm-proxy affecting other programs?)
-> 
->     * ```
->         immich> Error: ERR_PNPM_FETCH_404
->         immich>
->         immich>   x installing dependencies
->         immich>   `-> Failed to resolve dependency tree: GET https://registry.npmjs.org/
->         immich>       @biomejs%2Fbiome: Not Found - 404
->         immich>   help: @biomejs/biome is not in the npm registry, or you have no permission
->         immich>         to fetch it.
->         immich>
->         immich>         No authorization header was set for the request.
->       ```
+## `nixpkgs-review` result
 
-I have set `pnpm_config_verify_deps_before_run=false` in the config hook to solve this.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607222 --tests`
+Commit: `5622615e288333c64b788ed2dffc457057fee1be`
+
+---
+### `x86_64-linux`
+
+  ✅ 8 tests built:
+
+- groonga.tests.cmake-config
+- groonga.tests.pgroonga (postgresql18Packages.pgroonga, postgresqlPackages.pgroonga)
+- groonga.tests.pkg-config
+- groonga.tests.pgroonga.tests.regression (postgresql18Packages.pgroonga.tests.regression, postgresqlPackages.pgroonga.tests.regression)
+- postgresql16Packages.pgroonga.tests.regression
+- postgresql17Packages.pgroonga.tests.regression
+- postgresql19Packages.pgroonga.tests.regression
+- postgresql15Packages.pgroonga.tests.regression
+
+  ✅ 5 packages built:
+
+- groonga
+- postgresql15Packages.pgroonga
+- postgresql16Packages.pgroonga
+- postgresql17Packages.pgroonga
+- postgresql19Packages.pgroonga
