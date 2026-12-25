@@ -1,27 +1,53 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/testing: add Rewind VM as a test driver
-Date: Fri, 25 Dec 2026 22:34:21 +0000
-Message-ID: <606353.rc5057464831@nixpkgs.nixlore.dev>
-In-Reply-To: <606353.rc5047536041@nixpkgs.nixlore.dev>
-References: <606353@nixpkgs.nixlore.dev> <606353.rc5047536041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tables: fix Blosc2 filter buffer size
+Date: Fri, 25 Dec 2026 22:35:01 +0000
+Message-ID: <607424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606353#discussion_r5057464831
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607424
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
-> @@ -196,6 +196,39 @@ Use the Nix option
-> [...]
-> +The [`containers`](#test-opt-containers) of the test run in the VM.
-> +The machine runs Rewind VM's kernel, which does not support `boot.kernelPackages` or `boot.kernelModules`.
-> +The VM has one vCPU, and a thread gives it up only when the thread makes a system call that Rewind VM sees. Programs that spin while they await other threads hang the test.
-> +The VM has no network device: each interface of the machine is a veth, connected to the bridge of its VLAN, where the containers connect too. The machine and the containers reach each other at their addresses, as nodes do.
-> +
-> +Run results differ by CPU vendor, so the vendor is part of the test derivation. To set the vendor and seed in the test, use [`rewind.vm.cpuVendor`](#test-opt-rewind.vm.cpuVendor) and `rewind.vm.seed`.
-> +Rewind VM tests need system features `kvm` and `rewind-<vendor>`, where `<vendor>` is the CPU vendor.
-> +On a NixOS builder, add the feature for its CPU, for example with `nix.settings.extra-system-features = [ "rewind-intel" ];`.
+Apply upstream Blosc2 filter buffer-size fix.
 
-nah, there's no daemon, the test driver just boots one as needed
+Assisted-by: Devin SWE-2.1
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607424
+base-commit: aa3c8632e455f80210e3283600ba57f155157a3b
