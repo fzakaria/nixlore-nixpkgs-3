@@ -1,17 +1,17 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kwi: 0.2.0 -> 0.3.0
-Date: Fri, 25 Dec 2026 17:15:48 +0000
-Message-ID: <606347.r6509319291@nixpkgs.nixlore.dev>
-In-Reply-To: <606347@nixpkgs.nixlore.dev>
-References: <606347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanban: allow local networking in the darwin sandbox
+Date: Fri, 25 Dec 2026 17:15:49 +0000
+Message-ID: <607238.r6509322491@nixpkgs.nixlore.dev>
+In-Reply-To: <607238@nixpkgs.nixlore.dev>
+References: <607238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606347#pullrequestreview-6509319291
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607238#pullrequestreview-6509322491
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-lgtm, if possible could you also add me to libghostty maintainers?
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
