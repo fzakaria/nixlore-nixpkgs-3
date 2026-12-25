@@ -1,68 +1,330 @@
-From: "cwel" <cwel67@muse.ai>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pelikan-na-rowerze: init at 0.1.0-unstable-2026-12-25
-Date: Fri, 25 Dec 2026 01:14:39 +0000
-Message-ID: <607098.patch.135d89f5ca9b@nixpkgs.nixlore.dev>
-In-Reply-To: <607098@nixpkgs.nixlore.dev>
-References: <607098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages: drop 100 unused Home Assistant dependencies
+Date: Fri, 25 Dec 2026 01:16:37 +0000
+Message-ID: <607097.c8051907155@nixpkgs.nixlore.dev>
+In-Reply-To: <607097@nixpkgs.nixlore.dev>
+References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607098/commits/135d89f5ca9bebfbec0ed3f5f549fffb5c166588
-X-GitHub-Login: cwelik67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097#issuecomment-8051907155
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/pe/pelikan-na-rowerze/package.nix | 43 +++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/pe/pelikan-na-rowerze/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pe/pelikan-na-rowerze/package.nix b/pkgs/by-name/pe/pelikan-na-rowerze/package.nix
-new file mode 100644
-index 000000000000..6229cda2ce2a
---- /dev/null
-+++ b/pkgs/by-name/pe/pelikan-na-rowerze/package.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  sdl3,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "pelikan-na-rowerze";
-+  version = "0.1.0-unstable-2026-12-25";
-+
-+  src = fetchFromGitHub {
-+    owner = "cwelik67";
-+    repo = "pelikan-na-rowerze";
-+    rev = "f74256ed6dac43d9ff596ecea9f69d8c16f9b932";
-+    hash = "sha256-pkiUTRVHx2sMqxchfPdpXuvqvBWJkyDL9QeMqtFtMOQ=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ sdl3 ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    cc -O2 -Wall -Wextra -o pelikan-na-rowerze src/main.c $(pkg-config --cflags --libs sdl3) -lm
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 pelikan-na-rowerze $out/bin/pelikan-na-rowerze
-+    install -Dm644 assets/pelikan.svg $out/share/pelikan-na-rowerze/pelikan.svg
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Hand-written SVG pelican on a bicycle, rendered by an own SDL3 SVG renderer";
-+    homepage = "https://github.com/cwelik67/pelikan-na-rowerze";
-+    license = lib.licenses.mit;
-+    mainProgram = "pelikan-na-rowerze";
-+    platforms = lib.platforms.linux;
-+  };
-+}
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 607097`
+Commit: [`8b35e52e7f435a8424fdba4aa921e6bd606f8558`](https://github.com/NixOS/nixpkgs/commit/8b35e52e7f435a8424fdba4aa921e6bd606f8558) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8b35e52e7f435a8424fdba4aa921e6bd606f8558..pull/607097/head))
+Merge: [`38a84260a7f3b5e423752fdcc9dd55fbbe8afc26`](https://github.com/NixOS/nixpkgs/commit/38a84260a7f3b5e423752fdcc9dd55fbbe8afc26)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/51699585159/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 148 packages present in ofBorgs evaluation, but not found in the checkout:
+
+- python314Packages.aiodukeenergy
+- python314Packages.aiohttp-session
+- python314Packages.aiohttp-wsgi
+- python314Packages.aiolifx-connection
+- python314Packages.aiolifx-effects
+- python314Packages.aiolifx-themes
+- python314Packages.aionanoleaf
+- python314Packages.aiooncue
+- python314Packages.aiopvpc
+- python314Packages.aiopylgtv
+- python314Packages.aladdin-connect
+- python314Packages.apcaccess
+- python314Packages.asterisk-mbox
+- python314Packages.beacontools
+- python314Packages.bme280spi
+- python314Packages.bme680
+- python314Packages.bond-api
+- python314Packages.bravia-tv
+- python314Packages.bt-proximity
+- python314Packages.btlewrap
+- python314Packages.circuit-webhook
+- python314Packages.click-datetime
+- python314Packages.co2signal
+- python314Packages.crownstone-cloud
+- python314Packages.crownstone-sse
+- python314Packages.crownstone-uart
+- python314Packages.envoy-reader
+- python314Packages.fiblary3-fork
+- python314Packages.firetv
+- python314Packages.fitbit
+- python314Packages.fitbit-web-api
+- python314Packages.garminconnect-aio
+- python314Packages.geojson-client
+- python314Packages.google-maps-routing
+- python314Packages.habitipy
+- python314Packages.herepy
+- python314Packages.homeconnect
+- python314Packages.hydrawiser
+- python314Packages.i2csense
+- python314Packages.libpurecool
+- python314Packages.life360
+- python314Packages.lmnotify
+- python314Packages.meteoalertapi
+- python314Packages.miniupnpc
+- python314Packages.nanoleaf
+- python314Packages.onkyo-eiscp
+- python314Packages.openevsewifi
+- python314Packages.oru
+- python314Packages.pi1wire
+- python314Packages.pubnubsub-handler
+- python314Packages.pure-pcapy3
+- python314Packages.py-zabbix
+- python314Packages.pyarlo
+- python314Packages.pyasuswrt
+- python314Packages.pyclimacell
+- python314Packages.pydeako
+- python314Packages.pyeight
+- python314Packages.pyipp
+- python314Packages.pymfy
+- python314Packages.pynanoleaf
+- python314Packages.pynello
+- python314Packages.pynut2
+- python314Packages.pyopnsense
+- python314Packages.pyoppleio
+- python314Packages.pysonos
+- python314Packages.pytankerkoenig
+- python314Packages.python-duco-client
+- python314Packages.python-juicenet
+- python314Packages.python-twitch-client
+- python314Packages.python-velbus
+- python314Packages.python-wink
+- python314Packages.pyunifi
+- python314Packages.readlike
+- python314Packages.reparser
+- python314Packages.rjpl
+- python314Packages.roku
+- python314Packages.russound
+- python314Packages.samsungctl
+- python314Packages.schiene
+- python314Packages.sleepyq
+- python314Packages.smarthab
+- python314Packages.smhi-pkg
+- python314Packages.solaredge-local
+- python314Packages.somfy-mylink-synergy
+- python314Packages.sunwatcher
+- python314Packages.teslajsonpy
+- python314Packages.travispy
+- python314Packages.tuya-iot-py-sdk
+- python314Packages.twinkly-client
+- python314Packages.ueagle
+- python314Packages.waqiasync
+- python314Packages.warrant
+- python314Packages.wazeroutecalculator
+- python314Packages.xboxapi
+- python314Packages.zigpy-cc
+- python315Packages.aladdin-connect
+- python315Packages.apcaccess
+- python315Packages.asterisk-mbox
+- python315Packages.beacontools
+- python315Packages.bme280spi
+- python315Packages.bme680
+- python315Packages.bravia-tv
+- python315Packages.bt-proximity
+- python315Packages.btlewrap
+- python315Packages.circuit-webhook
+- python315Packages.click-datetime
+- python315Packages.co2signal
+- python315Packages.crownstone-uart
+- python315Packages.habitipy
+- python315Packages.herepy
+- python315Packages.i2csense
+- python315Packages.libpurecool
+- python315Packages.meteoalertapi
+- python315Packages.miniupnpc
+- python315Packages.nanoleaf
+- python315Packages.onkyo-eiscp
+- python315Packages.pi1wire
+- python315Packages.pure-pcapy3
+- python315Packages.py-zabbix
+- python315Packages.pydeako
+- python315Packages.pynanoleaf
+- python315Packages.pynut2
+- python315Packages.pyopnsense
+- python315Packages.pyoppleio
+- python315Packages.pytankerkoenig
+- python315Packages.python-gammu
+- python315Packages.python-nest
+- python315Packages.python-twitch-client
+- python315Packages.python-velbus
+- python315Packages.python-wink
+- python315Packages.pyunifi
+- python315Packages.readlike
+- python315Packages.reparser
+- python315Packages.rjpl
+- python315Packages.russound
+- python315Packages.samsungctl
+- python315Packages.schiene
+- python315Packages.sleepyq
+- python315Packages.somfy-mylink-synergy
+- python315Packages.sunwatcher
+- python315Packages.travispy
+- python315Packages.tuya-iot-py-sdk
+- python315Packages.ueagle
+- python315Packages.warrant
+- python315Packages.wazeroutecalculator
+- python315Packages.xboxapi
+- python314Packages.python-nest
+- python314Packages.python-gammu
+
+---
+### `aarch64-linux`
+:fast_forward: 148 packages present in ofBorgs evaluation, but not found in the checkout:
+
+- python314Packages.aiodukeenergy
+- python314Packages.aiohttp-session
+- python314Packages.aiohttp-wsgi
+- python314Packages.aiolifx-connection
+- python314Packages.aiolifx-effects
+- python314Packages.aiolifx-themes
+- python314Packages.aionanoleaf
+- python314Packages.aiooncue
+- python314Packages.aiopvpc
+- python314Packages.aiopylgtv
+- python314Packages.aladdin-connect
+- python314Packages.apcaccess
+- python314Packages.asterisk-mbox
+- python314Packages.beacontools
+- python314Packages.bme280spi
+- python314Packages.bme680
+- python314Packages.bond-api
+- python314Packages.bravia-tv
+- python314Packages.bt-proximity
+- python314Packages.btlewrap
+- python314Packages.circuit-webhook
+- python314Packages.click-datetime
+- python314Packages.co2signal
+- python314Packages.crownstone-cloud
+- python314Packages.crownstone-sse
+- python314Packages.crownstone-uart
+- python314Packages.envoy-reader
+- python314Packages.fiblary3-fork
+- python314Packages.firetv
+- python314Packages.fitbit
+- python314Packages.fitbit-web-api
+- python314Packages.garminconnect-aio
+- python314Packages.geojson-client
+- python314Packages.google-maps-routing
+- python314Packages.habitipy
+- python314Packages.herepy
+- python314Packages.homeconnect
+- python314Packages.hydrawiser
+- python314Packages.i2csense
+- python314Packages.libpurecool
+- python314Packages.life360
+- python314Packages.lmnotify
+- python314Packages.meteoalertapi
+- python314Packages.miniupnpc
+- python314Packages.nanoleaf
+- python314Packages.onkyo-eiscp
+- python314Packages.openevsewifi
+- python314Packages.oru
+- python314Packages.pi1wire
+- python314Packages.pubnubsub-handler
+- python314Packages.pure-pcapy3
+- python314Packages.py-zabbix
+- python314Packages.pyarlo
+- python314Packages.pyasuswrt
+- python314Packages.pyclimacell
+- python314Packages.pydeako
+- python314Packages.pyeight
+- python314Packages.pyipp
+- python314Packages.pymfy
+- python314Packages.pynanoleaf
+- python314Packages.pynello
+- python314Packages.pynut2
+- python314Packages.pyopnsense
+- python314Packages.pyoppleio
+- python314Packages.pysonos
+- python314Packages.python-gammu
+- python314Packages.python-juicenet
+- python314Packages.python-nest
+- python314Packages.python-twitch-client
+- python314Packages.python-velbus
+- python314Packages.python-wink
+- python314Packages.pyunifi
+- python314Packages.readlike
+- python314Packages.reparser
+- python314Packages.rjpl
+- python314Packages.roku
+- python314Packages.russound
+- python314Packages.samsungctl
+- python314Packages.schiene
+- python314Packages.sleepyq
+- python314Packages.smarthab
+- python314Packages.smhi-pkg
+- python314Packages.solaredge-local
+- python314Packages.somfy-mylink-synergy
+- python314Packages.sunwatcher
+- python314Packages.teslajsonpy
+- python314Packages.travispy
+- python314Packages.tuya-iot-py-sdk
+- python314Packages.twinkly-client
+- python314Packages.ueagle
+- python314Packages.waqiasync
+- python314Packages.warrant
+- python314Packages.wazeroutecalculator
+- python314Packages.xboxapi
+- python314Packages.zigpy-cc
+- python315Packages.aladdin-connect
+- python315Packages.apcaccess
+- python315Packages.asterisk-mbox
+- python315Packages.beacontools
+- python315Packages.bme280spi
+- python315Packages.bme680
+- python315Packages.bravia-tv
+- python315Packages.bt-proximity
+- python315Packages.btlewrap
+- python315Packages.circuit-webhook
+- python315Packages.click-datetime
+- python315Packages.co2signal
+- python315Packages.crownstone-uart
+- python315Packages.habitipy
+- python315Packages.herepy
+- python315Packages.i2csense
+- python315Packages.libpurecool
+- python315Packages.meteoalertapi
+- python315Packages.miniupnpc
+- python315Packages.nanoleaf
+- python315Packages.onkyo-eiscp
+- python315Packages.pi1wire
+- python315Packages.pure-pcapy3
+- python315Packages.py-zabbix
+- python315Packages.pydeako
+- python315Packages.pynanoleaf
+- python315Packages.pynut2
+- python315Packages.pyopnsense
+- python315Packages.pyoppleio
+- python315Packages.pytankerkoenig
+- python315Packages.python-gammu
+- python315Packages.python-nest
+- python315Packages.python-twitch-client
+- python315Packages.python-velbus
+- python315Packages.python-wink
+- python315Packages.pyunifi
+- python315Packages.readlike
+- python315Packages.reparser
+- python315Packages.rjpl
+- python315Packages.russound
+- python315Packages.samsungctl
+- python315Packages.schiene
+- python315Packages.sleepyq
+- python315Packages.somfy-mylink-synergy
+- python315Packages.sunwatcher
+- python315Packages.travispy
+- python315Packages.tuya-iot-py-sdk
+- python315Packages.ueagle
+- python315Packages.warrant
+- python315Packages.wazeroutecalculator
+- python315Packages.xboxapi
+- python314Packages.pytankerkoenig
+- python314Packages.python-duco-client
