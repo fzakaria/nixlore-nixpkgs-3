@@ -1,28 +1,28 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.pyasuswrt: drop
-Date: Fri, 25 Dec 2026 01:11:25 +0000
-Message-ID: <607097.patch.d57899733708@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.pyclimacell: drop
+Date: Fri, 25 Dec 2026 01:11:26 +0000
+Message-ID: <607097.patch.62f89b667bb9@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/d5789973370867186c341f8e807568ed47661a00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/62f89b667bb9827ad19c9d4397f5bd649b61aa52
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyasuswrt/default.nix      | 37 -------------------
+ .../python-modules/pyclimacell/default.nix    | 37 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
  3 files changed, 1 insertion(+), 39 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pyasuswrt/default.nix
+ delete mode 100644 pkgs/development/python-modules/pyclimacell/default.nix
 
-diff --git a/pkgs/development/python-modules/pyasuswrt/default.nix b/pkgs/development/python-modules/pyasuswrt/default.nix
+diff --git a/pkgs/development/python-modules/pyclimacell/default.nix b/pkgs/development/python-modules/pyclimacell/default.nix
 deleted file mode 100644
-index dc415a846565..000000000000
---- a/pkgs/development/python-modules/pyasuswrt/default.nix
+index 0d7dd2ff36c2..000000000000
+--- a/pkgs/development/python-modules/pyclimacell/default.nix
 +++ /dev/null
 @@ -1,37 +0,0 @@
 -{
@@ -30,60 +30,60 @@ index dc415a846565..000000000000
 -  aiohttp,
 -  buildPythonPackage,
 -  fetchFromGitHub,
--  setuptools,
+-  pytestCheckHook,
+-  pytz,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "pyasuswrt";
--  version = "0.1.21";
--  pyproject = true;
+-  pname = "pyclimacell";
+-  version = "0.18.2";
+-  format = "setuptools";
 -
 -  src = fetchFromGitHub {
--    owner = "ollo69";
--    repo = "pyasuswrt";
--    tag = "v${version}";
--    hash = "sha256-kg475AWmc0i/W4dBg8jFmNyz3V67xjvzPkSlS09/9Oc=";
+-    owner = "raman325";
+-    repo = "pyclimacell";
+-    rev = "v${version}";
+-    hash = "sha256-jWHjnebg4Aar48gid7bB7XYXOQtSqbmVmASsZd0YoPc=";
 -  };
 -
--  nativeBuildInputs = [ setuptools ];
+-  propagatedBuildInputs = [
+-    aiohttp
+-    pytz
+-  ];
 -
--  propagatedBuildInputs = [ aiohttp ];
+-  nativeCheckInputs = [ pytestCheckHook ];
 -
--  # Tests require physical hardware
--  doCheck = false;
--
--  pythonImportsCheck = [ "pyasuswrt" ];
+-  pythonImportsCheck = [ "pyclimacell" ];
 -
 -  meta = {
--    description = "Library for communication with ASUSWRT routers via HTTP";
--    homepage = "https://github.com/ollo69/pyasuswrt";
--    changelog = "https://github.com/ollo69/pyasuswrt/releases/tag/v${version}";
+-    description = "Python client for ClimaCell API";
+-    homepage = "https://github.com/raman325/pyclimacell";
 -    license = lib.licenses.mit;
--    maintainers = [ ];
+-    maintainers = with lib.maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 7b27eda696c7..05ab1445e807 100644
+index 05ab1445e807..acfaaafe1f25 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -642,6 +642,7 @@ mapAliases {
-   py_stringmatching = throw "'py_stringmatching' has been renamed to/replaced by 'py-stringmatching'"; # Converted to throw 2025-10-29
-   pyacaia-async = throw "'pyacaia-async' has been renamed to/replaced by 'aioacaia'"; # added 2026-08-26
-   pyarlo = throw "'pyarlo' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-+  pyasuswrt = throw "'pyasuswrt' was removed because Home Assistant now uses 'aioasuswrt' and 'asusrouter'"; # added 2026-12-24
-   pybind11-protobuf = throw "'pybind11-protobuf' was only used by or-tools, and with some overrides, so vendored in there until it's used in other places."; # Converted to throw 2025-11-06
+@@ -647,6 +647,7 @@ mapAliases {
    pybox2d = box2d; # added 2026-11-25
    pycategories = throw "'pycategories' has been removed as it was broken and unmaintained"; # added 2025-11-08
+   PyChromecast = throw "'PyChromecast' has been renamed to/replaced by 'pychromecast'"; # Converted to throw 2025-10-29
++  pyclimacell = throw "'pyclimacell' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+   pycrc = throw "'pycrc' has been removed because its source is unavailable"; # Added 2025-12-22
+   pycxx = cxx; # Added 2026-10-31
+   pydevccu = throw "'pydevccu' has been removed because aiohomematic replaced it with 'godevccu'"; # added 2026-11-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a089665470e9..c76ab5a00d38 100644
+index c76ab5a00d38..89cf0fe42b40 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14796,8 +14796,6 @@ self: super: with self; {
+@@ -14942,8 +14942,6 @@ self: super: with self; {
  
-   pyasn1-modules = callPackage ../development/python-modules/pyasn1-modules { };
+   pyclibrary = callPackage ../development/python-modules/pyclibrary { };
  
--  pyasuswrt = callPackage ../development/python-modules/pyasuswrt { };
+-  pyclimacell = callPackage ../development/python-modules/pyclimacell { };
 -
-   pyasynchat = callPackage ../development/python-modules/pyasynchat { };
+   pyclip = callPackage ../development/python-modules/pyclip { };
  
-   pyasyncialarm = callPackage ../development/python-modules/pyasyncialarm { };
+   pyclipper = callPackage ../development/python-modules/pyclipper { };
