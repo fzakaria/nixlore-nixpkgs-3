@@ -1,28 +1,20 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "alorans" <alorans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bisq1: 1.10.10 -> 1.10.13
-Date: Tue, 01 Dec 2026 18:55:31 +0000
-Message-ID: <594509.rc4759286325@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 01:48:36 +0000
+Message-ID: <594509.rc5051688001@nixpkgs.nixlore.dev>
 In-Reply-To: <594509.patch.209a236ca5c2@nixpkgs.nixlore.dev>
 References: <594509@nixpkgs.nixlore.dev> <594509.patch.209a236ca5c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594509#discussion_r4759286325
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594509#discussion_r5051688001
+X-GitHub-Login: alorans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201185531.l4bt-NB01WDO7cGgXG4ZUpe1igmMTG3HhPLhCV3w660@z>
+Message-ID: <20261225014836.I1zxseSr2rnWgTCS2QFz1MKbCY0-7q6y-SkbvyyLc98@z>
 
 > diff --git a/pkgs/by-name/bi/bisq1/package.nix b/pkgs/by-name/bi/bisq1/package.nix
-> @@ -209,14 +239,66 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    # (native/linux/x64/tor.tar.xz) with the Tor binary from Nixpkgs. The
-> -    # bundled tor is a dynamically-linked ELF expecting the
-> -    # /lib64/ld-linux-x86-64.so.2 interpreter, which does not exist on NixOS.
-> -    makeWrapper ${lib.getExe' tor "tor"} ./tor
-> -    mkdir -p native/linux/x64
-> -    tar -cf - ./tor | xz > native/linux/x64/tor.tar.xz
-> -    zip opt/bisq/lib/app/tor-binary-linux64-*.jar native/linux/x64/tor.tar.xz >/dev/null
-> +    # The Tor expert bundle inside the jar of the Tor library is built for a
 
-"Tor expert bundle" looks like a typo.
+With the enableJavaFX override, this results in version openjdk 21.0.11 and Zulu21.50+19-CA. This is vulnerable to java4shell.
+
+By removing the override and just using `jdk = zulu21`, it results in the patched version opendfk 21.0.13.1 and Zulu21.53+201+CA, which is safe.
