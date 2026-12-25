@@ -1,17 +1,15 @@
-From: "numkem" <numkem@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adguardhome: 1.0.2 -> 1.0.3
-Date: Fri, 25 Dec 2026 22:51:14 +0000
-Message-ID: <607391.r6510808180@nixpkgs.nixlore.dev>
-In-Reply-To: <607391@nixpkgs.nixlore.dev>
-References: <607391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hardinfo2: give the root helper the tools it needs
+Date: Fri, 25 Dec 2026 22:51:27 +0000
+Message-ID: <560671.r6510809080@nixpkgs.nixlore.dev>
+In-Reply-To: <560671@nixpkgs.nixlore.dev>
+References: <560671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607391#pullrequestreview-6510808180
-X-GitHub-Login: numkem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560671#pullrequestreview-6510809080
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: numkem <numkem@users.noreply.github.com>
+Could you add a passthru nixos vm test btw? Would be nice :)
