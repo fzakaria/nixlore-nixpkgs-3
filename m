@@ -1,64 +1,62 @@
-From: "Shrub24" <Shrub24@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] bifrost: 2.8.0 -> 2.9.2, add passthru.buildPlugin
-Date: Fri, 25 Dec 2026 16:22:08 +0000
-Message-ID: <607281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mission-center: fix build
+Date: Fri, 25 Dec 2026 17:25:36 +0000
+Message-ID: <607267.c8072235118@nixpkgs.nixlore.dev>
+In-Reply-To: <607267@nixpkgs.nixlore.dev>
+References: <607267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607281
-X-GitHub-Login: Shrub24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607267#issuecomment-8072235118
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225162208.gKNn6P5DvrwY5uezwOtnIC-y8pcVIHkjSRmZhz23qbM@z>
 
-Update `bifrost` from 2.8.0 to 2.9.2. Fixed update script failure and cleaned up derivation. Added passthru.buildPlugin for compiled in go plugins.
+## :white_check_mark: `nixpkgs-review` result
 
-- Changelog: https://github.com/maximhq/bifrost/releases/tag/transports/v2.9.2
-- Diff: https://github.com/maximhq/bifrost/compare/transports/v2.8.0...transports/v2.9.2
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-## Changes
+Command: `nixpkgs-review pr 607267`
+Commit: [`4f79413b2afd45380d615fe650e8a817b022b5f1`](https://github.com/NixOS/nixpkgs/commit/4f79413b2afd45380d615fe650e8a817b022b5f1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4f79413b2afd45380d615fe650e8a817b022b5f1..pull/607267/head))
+Merge: [`99c68a4ad5b92a3a02384d43c49d5ac72bb68b69`](https://github.com/NixOS/nixpkgs/commit/99c68a4ad5b92a3a02384d43c49d5ac72bb68b69)
 
-- **Version bump:** 2.8.0 → 2.9.2
-- **Published module graph:** removed `postPatch` appending workspace `replace` directives for the sibling modules - not needed as  `transports/go.mod` already requires published versions, which the vendor fetcher resolves. Removed unused `pkg-config` and `sqlite` inputs (the `mattn/go-sqlite3` driver compiles its own vendored copy of SQLite). Added `v` prefix to `main.Version` ldflag to match upstream versioning
-- **Update script:** refreshes the `ui` subpackage `npmDepsHash` (`--subpackage ui`), so automatic version bumps no longer fail.
-- **`passthru.buildPlugin`:** builds a plugin inside the host module against the host's vendored dependencies (its own `go.mod`/`go.sum` are dropped) and installs to `lib/bifrost/<pname>.so`.
-- **Test:** `nixosTests.bifrost` builds upstream's hello-world example plugin via `buildPlugin`, loads it through `settings.plugins`, and asserts that its hook runs.
-- **Maintainers:** added `Shrub24`.
+Triggered by @VlaDexa (52157081)
+Logs: https://github.com/VlaDexa/nixpkgs-review-gha/actions/runs/51810134279/attempts/5
 
-## Things done
+Download packages from cache:
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://vladexa.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    vladexa.cachix.org-1:ThmpOQRxh92xt3RMgUA5XOEklLhW1pLQa5lPTREozO4=
+  ' \
+  /nix/store/zl1dyzs1kkic2bz0pis69jqx38wvkii2-mission-center-1.2.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://vladexa.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    vladexa.cachix.org-1:ThmpOQRxh92xt3RMgUA5XOEklLhW1pLQa5lPTREozO4=
+  ' \
+  /nix/store/pj2vv986fsvj6dw322wr7s5qwmdfsh8v-mission-center-1.2.0
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+- mission-center
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607281
-base-commit: e4310ee9a3148ab9ee2f0aa2442cf1c558ac5e09
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- mission-center
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
