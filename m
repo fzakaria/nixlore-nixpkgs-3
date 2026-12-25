@@ -1,23 +1,31 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Shrub24" <Shrub24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluidsynth: 2.6.3 -> 2.6.4
-Date: Fri, 25 Dec 2026 16:20:09 +0000
-Message-ID: <607280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] bifrost: 2.8.0 -> 2.9.2, add passthru.buildPlugin
+Date: Fri, 25 Dec 2026 16:22:08 +0000
+Message-ID: <607281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607280
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607281
+X-GitHub-Login: Shrub24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225162009.r1bWLppPGgvAaztqYxiRop1wPSCTAOKdj-RCIG6W5A4@z>
+Message-ID: <20261225162208.RxYMqEMcXPLjdqaQceBt5kzrgpN-sTaiug61IRm7PjU@z>
 
-Changelog: https://github.com/FluidSynth/fluidsynth/releases/tag/v2.6.4
-Diff: https://github.com/FluidSynth/fluidsynth/compare/v2.6.3...v2.6.4
+Update bifrost from 2.8.0 to 2.9.2.
+
+Changelog: https://github.com/maximhq/bifrost/releases/tag/transports/v2.9.2
+Diff: https://github.com/maximhq/bifrost/compare/transports/v2.8.0...transports/v2.9.2
+
+While doing the update I also cleaned up how the package is built. It no longer needs the `postPatch` that rewrote `go.mod` to point at the sibling modules in the repo — the published versions resolve fine through the vendor fetcher — and the `pkg-config`/`sqlite` inputs were unused (the sqlite driver ships its own amalgamation), so those go too. The version ldflag also gets the `v` prefix upstream uses.
+
+The update script now refreshes the UI's `npmDepsHash` too (`--subpackage ui`), so version bumps don't need a manual fixup there.
+
+Finally, this adds `passthru.buildPlugin` for building bifrost plugins. Go only loads a plugin if the packages it shares with the host were built identically, so a plugin has to be compiled inside the host's module using its vendored dependencies; the plugin's own `go.mod`/`go.sum` are dropped. The result is installed as `lib/bifrost/<pname>.so`. The NixOS test builds upstream's hello-world example this way and checks that its hook actually runs.
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
@@ -49,5 +57,5 @@ Diff: https://github.com/FluidSynth/fluidsynth/compare/v2.6.3...v2.6.4
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607280
-base-commit: 25a2789b583b285ec8d466e7627b4f17bca2280c
+GitHub: https://github.com/NixOS/nixpkgs/pull/607281
+base-commit: de4c2f536a9fa8e7afc2733778ed74ca850fb74e
