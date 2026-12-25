@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ratspeak: 2.0.2 -> 2.0.3
-Date: Fri, 25 Dec 2026 21:19:38 +0000
-Message-ID: <607370.r6510415168@nixpkgs.nixlore.dev>
-In-Reply-To: <607370@nixpkgs.nixlore.dev>
-References: <607370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumiPackages.pulumi-java: 1.40.5 -> 1.40.7
+Date: Fri, 25 Dec 2026 21:20:01 +0000
+Message-ID: <603868.merged.1798233601@nixpkgs.nixlore.dev>
+In-Reply-To: <603868@nixpkgs.nixlore.dev>
+References: <603868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607370#pullrequestreview-6510415168
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603868
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, let's wait for the end of https://github.com/drupol/nixpkgs-review-gha/actions/runs/51848343450
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 7cf20a08eeb37d16b8ea39f9725579c0e09a76be.
