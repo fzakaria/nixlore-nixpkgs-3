@@ -1,17 +1,19 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.hid-parser: pin to flit-core_3, adopt
-Date: Fri, 25 Dec 2026 22:28:35 +0000
-Message-ID: <607160.r6510710948@nixpkgs.nixlore.dev>
-In-Reply-To: <607160@nixpkgs.nixlore.dev>
-References: <607160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] t3code: bake T3 Connect public identifiers into the web client
+Date: Fri, 25 Dec 2026 22:29:13 +0000
+Message-ID: <555921.r6510713534@nixpkgs.nixlore.dev>
+In-Reply-To: <555921@nixpkgs.nixlore.dev>
+References: <555921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607160#pullrequestreview-6510710948
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555921#pullrequestreview-6510713534
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+lgmt, thanks!
+
+Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
