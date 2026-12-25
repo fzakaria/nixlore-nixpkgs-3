@@ -1,105 +1,82 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.beacontools: drop
-Date: Fri, 25 Dec 2026 01:10:45 +0000
-Message-ID: <607097.patch.8c6d16cf33e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.bme280spi: drop
+Date: Fri, 25 Dec 2026 01:10:46 +0000
+Message-ID: <607097.patch.7e6cecbab0cf@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/8c6d16cf33e6c6bd2d362208a97dbe18c8400a39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/7e6cecbab0cf4f86defd77990f3691fb9353014a
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/beacontools/default.nix    | 53 -------------------
+ .../python-modules/bme280spi/default.nix      | 30 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 55 deletions(-)
- delete mode 100644 pkgs/development/python-modules/beacontools/default.nix
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 32 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/bme280spi/default.nix
 
-diff --git a/pkgs/development/python-modules/beacontools/default.nix b/pkgs/development/python-modules/beacontools/default.nix
+diff --git a/pkgs/development/python-modules/bme280spi/default.nix b/pkgs/development/python-modules/bme280spi/default.nix
 deleted file mode 100644
-index 8e6315db900f..000000000000
---- a/pkgs/development/python-modules/beacontools/default.nix
+index 2bcf8b165477..000000000000
+--- a/pkgs/development/python-modules/bme280spi/default.nix
 +++ /dev/null
-@@ -1,53 +0,0 @@
+@@ -1,30 +0,0 @@
 -{
--  ahocorapy,
--  buildPythonPackage,
--  construct,
--  fetchFromGitHub,
 -  lib,
--  pybluez,
--  pytestCheckHook,
--  setuptools,
--  stdenv,
+-  buildPythonPackage,
+-  fetchPypi,
+-  spidev,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "beacontools";
--  version = "2.1.0";
--  pyproject = true;
+-  pname = "bme280spi";
+-  version = "0.2.0";
+-  format = "setuptools";
 -
--  src = fetchFromGitHub {
--    owner = "citruz";
--    repo = "beacontools";
--    tag = "v${version}";
--    hash = "sha256-3a/HDssOqIfReSijRvmiXwuZjvWLJfDaDyUdA2vv/jA=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-UWgqzv2m8p6q+fN4Fe2/3UjvDp8VCUGezq/ntEDt3G4=";
 -  };
 -
--  build-system = [ setuptools ];
+-  propagatedBuildInputs = [ spidev ];
 -
--  pythonRelaxDeps = [
--    "ahocorapy"
--  ];
--
--  dependencies = [
--    ahocorapy
--    construct
--  ];
--
--  optional-dependencies = {
--    scan = lib.optionals stdenv.hostPlatform.isLinux [ pybluez ];
--  };
--
--  pythonImportsCheck = [ "beacontools" ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
+-  # no tests implemented
+-  doCheck = false;
 -
 -  meta = {
--    changelog = "https://github.com/citruz/beacontools/releases/tag/${src.tag}";
--    description = "Python library for working with various types of Bluetooth LE Beacons";
--    homepage = "https://github.com/citruz/beacontools";
+-    description = "Library for BME280 sensor through spidev";
+-    mainProgram = "bme280spi";
+-    homepage = "https://github.com/Kuzj/bme280spi";
 -    license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ dotlambda ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 3442e94bef41..871fcd7dbebd 100644
+index 871fcd7dbebd..3057ab8ff7eb 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -148,6 +148,7 @@ mapAliases {
-   basedtyping = throw "basedtyping has been deprecated by upstream."; # added 2026-02-03
-   basewood-av = throw "'basewood-av' has been removed due to being archived upstream and unused"; # added 2025-11-26
-   bash_kernel = throw "'bash_kernel' has been renamed to/replaced by 'bash-kernel'"; # Converted to throw 2025-10-29
-+  beacontools = throw "'beacontools' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-   beancount_docverif = throw "'beancount_docverif' has been renamed to/replaced by 'beancount-docverif'"; # Converted to throw 2025-10-29
-   beets-stable = lib.warn "beets-stable was aliased to beets, since upstream releases are frequent nowadays" self.beets; # added 2025-10-16
-   beets-unstable = lib.warn "beets-unstable was aliased to beets, since upstream releases are frequent nowadays" self.beets; # added 2025-10-16
+@@ -165,6 +165,7 @@ mapAliases {
+   BlinkStick = throw "'BlinkStick' has been renamed to/replaced by 'blinkstick'"; # Converted to throw 2025-10-29
+   blockchain = throw "'blockchain' has been removed because its source is unavailable"; # added 2026-07-20
+   bloodhound-py = bloodhound; # added 2026-08-04
++  bme280spi = throw "'bme280spi' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+   boiboite-opener-framework = throw "'boiboite-opener-framework' has been removed as it was unmaintained upstream"; # Added 2026-03-23
+   brother-ql = brother-ql-next; # Added 2026-08-08
+   bsblan = throw "'bsblan' has been renamed to/replaced by 'python-bsblan'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b0d69f129e68..d797a640e2a6 100644
+index d797a640e2a6..c6526a3ef49d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2299,8 +2299,6 @@ self: super: with self; {
+@@ -2609,8 +2609,6 @@ self: super: with self; {
  
-   bdffont = callPackage ../development/python-modules/bdffont { };
+   blurhash-python = callPackage ../development/python-modules/blurhash-python { };
  
--  beacontools = callPackage ../development/python-modules/beacontools { };
+-  bme280spi = callPackage ../development/python-modules/bme280spi { };
 -
-   beaker = callPackage ../development/python-modules/beaker { };
+   bme680 = callPackage ../development/python-modules/bme680 { };
  
-   beancount = callPackage ../development/python-modules/beancount { };
+   bnnumerizer = callPackage ../development/python-modules/bnnumerizer { };
