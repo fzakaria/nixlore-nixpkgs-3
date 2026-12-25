@@ -1,18 +1,18 @@
 From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] bulwark: 1.14.2 -> 1.25.2, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Thu, 24 Dec 2026 13:40:13 +0000
-Message-ID: <574920.c8034775821@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 01:12:38 +0000
+Message-ID: <574920.c8051819710@nixpkgs.nixlore.dev>
 In-Reply-To: <574920@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-8034775821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-8051819710
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224134013.EU2g5Pd5rGlqEnKuGxHZet2F7f6A1VZuivvtg6n53zU@z>
+Message-ID: <20261225011238.FKW4iwYLX_WiRD3tWHE5cUfcAmjnl8fDC3iRm5P9_pc@z>
 
-The lists inside a statement (e.g. `permissions` or `apiPostPaths`) need to be sorted...
+How do we deal with plugin removals? Is it necessary to set an alias like for normal [package removals](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#deprecatingremoving-packages)? I assume this is also not done for e.g. Nextcloud plugins.
 
-UPDATE: Done now
+Because https://github.com/samuelmiller36/bulwark-gpg is archived and I am not sure how sustainable https://github.com/shukiv/plugins (libravatar plugin) is, which is just a fork of the example plugin repo with a single commit from 6 months ago, done by AI.
