@@ -1,27 +1,19 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
-Date: Fri, 25 Dec 2026 15:57:52 +0000
-Message-ID: <579760.rc5055909150@nixpkgs.nixlore.dev>
-In-Reply-To: <579760.rc4722814620@nixpkgs.nixlore.dev>
-References: <579760@nixpkgs.nixlore.dev> <579760.rc4722814620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal_capi: fix installCheckPhase for cross and static builds
+Date: Fri, 25 Dec 2026 15:59:57 +0000
+Message-ID: <607269.r6508946460@nixpkgs.nixlore.dev>
+In-Reply-To: <607269@nixpkgs.nixlore.dev>
+References: <607269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r5055909150
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607269#pullrequestreview-6508946460
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/modular-services.md b/nixos/doc/manual/development/modular-services.md
-> @@ -78,6 +78,83 @@ This can be achieved in two ways:
-> [...]
-> +
-> +```nix
-> +{
-> +  system.services.my-app = { config, ... }: {
-> +    # imports = [ ... ];
-> +    services.web = {
-> +      # Run the web instance as the worker sub-service's user.
-> +      identity.sameUser = config.services.example-2;
+Changes requested.
 
-I added `imports` examples & also changed this to api as you suggested.
+The PR's base branch is set to `master`, but this PR causes 11875 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
