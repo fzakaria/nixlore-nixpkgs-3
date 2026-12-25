@@ -1,93 +1,111 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python3Packages.crownstone-uart: drop
-Date: Fri, 25 Dec 2026 01:10:57 +0000
-Message-ID: <607097.patch.fc5e03166767@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python3Packages.envoy-reader: drop
+Date: Fri, 25 Dec 2026 01:10:58 +0000
+Message-ID: <607097.patch.9de9124ac06c@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/fc5e031667676fc2269bbab9ef8eef38db82dad0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/9de9124ac06c91122a98ddb99788a5eb615d6874
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../crownstone-uart/default.nix               | 41 -------------------
+ .../python-modules/envoy-reader/default.nix   | 59 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 43 deletions(-)
- delete mode 100644 pkgs/development/python-modules/crownstone-uart/default.nix
+ 3 files changed, 1 insertion(+), 61 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/envoy-reader/default.nix
 
-diff --git a/pkgs/development/python-modules/crownstone-uart/default.nix b/pkgs/development/python-modules/crownstone-uart/default.nix
+diff --git a/pkgs/development/python-modules/envoy-reader/default.nix b/pkgs/development/python-modules/envoy-reader/default.nix
 deleted file mode 100644
-index a5d74a2802d2..000000000000
---- a/pkgs/development/python-modules/crownstone-uart/default.nix
+index e43ccdd4728a..000000000000
+--- a/pkgs/development/python-modules/envoy-reader/default.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
+@@ -1,59 +0,0 @@
 -{
 -  lib,
--  crownstone-core,
+-  beautifulsoup4,
 -  buildPythonPackage,
--  pyserial,
+-  envoy-utils,
 -  fetchFromGitHub,
 -  setuptools,
+-  httpx,
+-  pyjwt,
+-  pytest-asyncio,
+-  pytestCheckHook,
+-  pytest-raises,
+-  respx,
 -}:
 -
--buildPythonPackage (finalAttrs: {
--  pname = "crownstone-uart";
--  version = "2.7.0";
+-buildPythonPackage rec {
+-  pname = "envoy-reader";
+-  version = "0.21.3";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "crownstone";
--    repo = "crownstone-lib-python-uart";
--    tag = finalAttrs.version;
--    hash = "sha256-Sc6BCIRbf1+GraTScmV4EAgwtSE/JXNe0f2XhKyACIY=";
+-    owner = "jesserizzo";
+-    repo = "envoy_reader";
+-    rev = version;
+-    hash = "sha256-aIpZ4ln4L57HwK8H0FqsyNnXosnAp3ingrJI6/MPS90=";
 -  };
 -
 -  build-system = [ setuptools ];
 -
 -  dependencies = [
--    crownstone-core
--    pyserial
+-    beautifulsoup4
+-    envoy-utils
+-    httpx
+-    pyjwt
 -  ];
 -
--  # Project has no tests
--  doCheck = false;
+-  nativeCheckInputs = [
+-    pytest-raises
+-    pytest-asyncio
+-    pytestCheckHook
+-    respx
+-  ];
 -
--  pythonImportsCheck = [ "crownstone_uart" ];
+-  pythonRelaxDeps = [ "pyjwt" ];
+-
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace-fail "pytest-runner>=5.2" ""
+-  '';
+-
+-  pythonImportsCheck = [ "envoy_reader" ];
 -
 -  meta = {
--    description = "Python module for communicating with Crownstone USB dongles";
--    homepage = "https://github.com/crownstone/crownstone-lib-python-uart";
--    changelog = "https://github.com/crownstone/crownstone-lib-python-uart/blob/${finalAttrs.version}/CHANGELOG.md";
+-    description = "Python module to read from Enphase Envoy units";
+-    homepage = "https://github.com/jesserizzo/envoy_reader";
 -    license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ fab ];
 -  };
--})
+-}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 2ff6d227253c..fd66f8fd1cff 100644
+index fd66f8fd1cff..ab33f01e80e7 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -212,6 +212,7 @@ mapAliases {
-   crontab = throw "'crontab' has been removed, migrate to either 'python-crontab' or 'parse-crontab'"; # Added 2026-08-25
-   crownstone-cloud = throw "'crownstone-cloud' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-   crownstone-sse = throw "'crownstone-sse' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-+  crownstone-uart = throw "'crownstone-uart' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-   cx_Freeze = throw "'cx_Freeze' has been renamed to/replaced by 'cx-freeze'"; # Converted to throw 2025-10-29
-   cx_oracle = throw "'cx_oracle' has been renamed to/replaced by 'cx-oracle'"; # Converted to throw 2025-10-29
-   cyclonedds-python = cyclonedds; # added 2026-11-25
+@@ -290,6 +290,7 @@ mapAliases {
+   email_validator = throw "'email_validator' has been renamed to/replaced by 'email-validator'"; # Converted to throw 2025-10-29
+   emailthreads = throw "'emailthreads' has been removed because the upstream repository was archived in 2024"; # Added 2026-04-09
+   enocean = throw "'enocean' was removed because Home Assistant switched to 'enocean-async'"; # added 2026-03-31
++  envoy-reader = throw "'envoy-reader' was removed because Home Assistant now uses 'pyenphase'"; # added 2026-12-24
+   eris = throw "eris has been removed due to a hostile upstream moving tags and breaking src FODs"; # Added 2025-09-01
+   esig = throw "'esig' has been removed as it was broken and unmaintained upstream"; # Added 2026-05-27
+   et_xmlfile = throw "'et_xmlfile' has been renamed to/replaced by 'et-xmlfile'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3c7c4c08bb4e..d1b3fab41aa8 100644
+index d1b3fab41aa8..3bdbc7ee345b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3869,8 +3869,6 @@ self: super: with self; {
+@@ -5707,8 +5707,6 @@ self: super: with self; {
  
-   crownstone-core = callPackage ../development/python-modules/crownstone-core { };
+   envoy-data-plane = callPackage ../development/python-modules/envoy-data-plane { };
  
--  crownstone-uart = callPackage ../development/python-modules/crownstone-uart { };
+-  envoy-reader = callPackage ../development/python-modules/envoy-reader { };
 -
-   crypt4gh = callPackage ../development/python-modules/crypt4gh { };
+   envoy-utils = callPackage ../development/python-modules/envoy-utils { };
  
-   cryptg = callPackage ../development/python-modules/cryptg { };
+   envs = callPackage ../development/python-modules/envs { };
