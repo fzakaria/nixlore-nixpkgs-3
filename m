@@ -1,94 +1,89 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.aiopylgtv: drop
-Date: Fri, 25 Dec 2026 01:10:41 +0000
-Message-ID: <607097.patch.d2675c19655a@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.aladdin-connect: drop
+Date: Fri, 25 Dec 2026 01:10:42 +0000
+Message-ID: <607097.patch.6b8daef64c5b@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/d2675c19655a707ac0c965d6eb10e0595203a9e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/6b8daef64c5b426df932a21dc2dc138c049febf4
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiopylgtv/default.nix      | 42 -------------------
+ .../aladdin-connect/default.nix               | 37 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 44 deletions(-)
- delete mode 100644 pkgs/development/python-modules/aiopylgtv/default.nix
+ 3 files changed, 1 insertion(+), 39 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/aladdin-connect/default.nix
 
-diff --git a/pkgs/development/python-modules/aiopylgtv/default.nix b/pkgs/development/python-modules/aiopylgtv/default.nix
+diff --git a/pkgs/development/python-modules/aladdin-connect/default.nix b/pkgs/development/python-modules/aladdin-connect/default.nix
 deleted file mode 100644
-index 3387e47afa93..000000000000
---- a/pkgs/development/python-modules/aiopylgtv/default.nix
+index c02a12c68ee9..000000000000
+--- a/pkgs/development/python-modules/aladdin-connect/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
+@@ -1,37 +0,0 @@
 -{
 -  lib,
+-  requests,
 -  buildPythonPackage,
 -  fetchFromGitHub,
--  numpy,
 -  setuptools,
--  sqlitedict,
--  websockets,
 -}:
 -
 -buildPythonPackage (finalAttrs: {
--  pname = "aiopylgtv";
--  version = "0.4.1";
+-  pname = "aladdin-connect";
+-  version = "0.4";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "bendavid";
--    repo = "aiopylgtv";
+-    owner = "shoejosh";
+-    repo = "aladdin-connect";
 -    tag = finalAttrs.version;
--    hash = "sha256-NkWJGy5QUrhpbARoscrXy/ilCjAz01YxeVTH0I+IjNM=";
+-    hash = "sha256-kLvMpSGa5WyDOH3ejAJyFGsB9IiMXp+nvVxM/ZkxyFw=";
 -  };
 -
 -  build-system = [ setuptools ];
 -
--  dependencies = [
--    numpy
--    sqlitedict
--    websockets
--  ];
+-  dependencies = [ requests ];
 -
 -  # Project has no tests
 -  doCheck = false;
--  pythonImportsCheck = [ "aiopylgtv" ];
+-
+-  pythonImportsCheck = [ "aladdin_connect" ];
 -
 -  meta = {
--    description = "Python library to control webOS based LG TV units";
--    mainProgram = "aiopylgtvcommand";
--    homepage = "https://github.com/bendavid/aiopylgtv";
+-    description = "Python library for interacting with Genie Aladdin Connect devices";
+-    homepage = "https://github.com/shoejosh/aladdin-connect";
+-    changelog = "https://github.com/shoejosh/aladdin-connect/releases/tag/${finalAttrs.version}";
 -    license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ fab ];
 -  };
 -})
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 2cb723465468..c528d15496a4 100644
+index c528d15496a4..8ca2eb20031f 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -93,6 +93,7 @@ mapAliases {
-   aiooncue = throw "'aiooncue' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-   aiopowerwall = throw "'aiopowerwall' was removed because Home Assistant no longer uses it"; # added 2026-12-07
-   aiopvpc = throw "'aiopvpc' was removed because Home Assistant now uses 'esios-api'"; # added 2026-12-24
-+  aiopylgtv = throw "'aiopylgtv' was removed because Home Assistant now uses 'aiowebostv'"; # added 2026-12-24
-   aioquic_1_2 = throw "'aioquic_1_2' has been removed because mitmproxy upgraded to a newer version."; # Added 2026-12-18
-   aiosasl = throw "'aiosasl' was removed because it is abandoned upstream and does not work on modern Python versions."; # Added 2026-06-28
-   aiosenz = throw "aiosenz was removed because Home Assistant switched to pysenz"; # added 2025-12-29
+@@ -100,6 +100,7 @@ mapAliases {
+   aioshutil = throw "'aioshutil' was removed because uiprotect no longer depends on it"; # added 2026-02-16
+   aioxmpp = throw "'aioxmpp' was removed because it depends on aiosasl, which is abandoned and does not work on modern Python versions."; # Added 2026-06-28
+   aiscot = throw "'aiscot' was removed because its source is unavailable"; # added 2026-11-27
++  aladdin-connect = throw "'aladdin-connect' was removed because Home Assistant now uses 'genie-partner-sdk'"; # added 2026-12-24
+   albumentations = throw "'albumentations' was removed because it is unmaintained since 2025. You may now use albumentationsx"; # added 2026-07-18
+   amazon-kclpy = throw "amazon-kclpy has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-03
+   amazon_kclpy = throw "'amazon_kclpy' has been renamed to/replaced by 'amazon-kclpy'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 788449acf385..693652d56f1d 100644
+index 693652d56f1d..985b5a83a1ad 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -506,8 +506,6 @@ self: super: with self; {
+@@ -676,8 +676,6 @@ self: super: with self; {
  
-   aiopyarr = callPackage ../development/python-modules/aiopyarr { };
+   alabaster = callPackage ../development/python-modules/alabaster { };
  
--  aiopylgtv = callPackage ../development/python-modules/aiopylgtv { };
+-  aladdin-connect = callPackage ../development/python-modules/aladdin-connect { };
 -
-   aioqsw = callPackage ../development/python-modules/aioqsw { };
+   alarmdecoder = callPackage ../development/python-modules/alarmdecoder { };
  
-   aioquic = callPackage ../development/python-modules/aioquic { };
+   albucore = callPackage ../development/python-modules/albucore { };
