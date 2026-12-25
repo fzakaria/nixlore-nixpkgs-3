@@ -1,26 +1,19 @@
-From: "rozoandmc" <rozoandmc@users.noreply.github.com>
+From: "VlaDexa" <VlaDexa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Tetrio desktop 11
-Date: Thu, 10 Dec 2026 15:26:52 +0000
-Message-ID: <600374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zluda: fix rust 1.100 build
+Date: Fri, 25 Dec 2026 16:38:07 +0000
+Message-ID: <607288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600374
-X-GitHub-Login: rozoandmc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607288
+X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210152652.M0lp6MnNcJ8co9wA1Mi97aeGPx8a1MmNIuccPDOOfBU@z>
+Message-ID: <20261225163807.pZ9uHawG_HE_JQ-nqQmI6-SLcrXNO9Ur0GjZHtma3Rw@z>
+
+Alternatively, one could update the package to latest unstable, which includes this fix
 
 ## Things done
-closes #595000
-
-updates the tetrio desktop from 10 to 11
-
-changelog here: https://tetr.io/about/desktop/history/
-
-tested on linux x86_64. game ran fine, some errors for ad serving but didn't effect the actual performance or play of the game. tested single player and multiplayer both ran fine.
-
-didn't test macOS (the hash came from nix store prefetch-file), withTetrioPlus, and nixpkgs-review.
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -29,7 +22,7 @@ didn't test macOS (the hash came from nix store prefetch-file), withTetrioPlus, 
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -55,5 +48,5 @@ didn't test macOS (the hash came from nix store prefetch-file), withTetrioPlus, 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600374
-base-commit: 447f4bb3975b5e0fa2984b432625785fce0af481
+GitHub: https://github.com/NixOS/nixpkgs/pull/607288
+base-commit: b1dc1f388c5991542b011bbebb8874ac4c545d32
