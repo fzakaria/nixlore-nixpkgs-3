@@ -1,51 +1,54 @@
-From: "Maxime Morize" <maximemorize@g.ucla.edu>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] waypaper: 2.8 -> 2.9
-Date: Sat, 26 Dec 2026 01:41:45 +0000
-Message-ID: <607469.patch.e50da3d3a73d@nixpkgs.nixlore.dev>
-In-Reply-To: <607469@nixpkgs.nixlore.dev>
-References: <607469@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/54] treewide: use meta.{cmake,pkg}ConfigModules where possible
+Date: Fri, 25 Dec 2026 13:43:59 +0000
+Message-ID: <607221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607469/commits/e50da3d3a73d17571527b0d12b1071c8af816bb1
-X-GitHub-Login: AshamedConsequence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225134359.jPuKER9robrzU_dJyoTHmmVXn6kHVEeNmQcp29oN7TU@z>
 
-Reverted hardcoding the revision number to using the tag.
+This should have better discoverability than function arguments to the testers.
+
+Some number of rebuilds because the Haskell builder actually looks at `meta.pkgConfigModules` (one of the reasons to use it instead of `moduleNames`).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/wa/waypaper/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/wa/waypaper/package.nix b/pkgs/by-name/wa/waypaper/package.nix
-index 94fe078ea704..86c9f91f9c30 100644
---- a/pkgs/by-name/wa/waypaper/package.nix
-+++ b/pkgs/by-name/wa/waypaper/package.nix
-@@ -10,15 +10,15 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "waypaper";
--  version = "2.8";
-+  version = "2.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "anufrievroman";
-     repo = "waypaper";
--    rev = "17f60be4c6abc5ab9c5d4837d930015661ccdd3d";
--    hash = "sha256-HkWsffcK/FjXeyzp948xhvMbrdrBcGwkuTI9O16OWbo=";
--  };
-+    tag = finalAttrs.version;
-+    hash = "sha256-WrtbA1V+JBimr+VR0rOf/FFT6tzUXCvV8Ut8O1M2ElQ=";
-+};
- 
-   nativeBuildInputs = [
-     gobject-introspection
-@@ -64,6 +64,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       prince213
-       totalchaos
-+      AshamedConsequence
-     ];
-     platforms = lib.platforms.linux;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/607221
+base-commit: fcca4463a9edf36c601a771756cc8efd966aac01
