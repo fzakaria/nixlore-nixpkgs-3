@@ -1,30 +1,19 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.redis-om: relax python-ulid
-Date: Fri, 25 Dec 2026 21:05:43 +0000
-Message-ID: <607397.patch.3fa42da5d652@nixpkgs.nixlore.dev>
-In-Reply-To: <607397@nixpkgs.nixlore.dev>
-References: <607397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] termscp: 1.2.2 -> 1.2.3
+Date: Fri, 25 Dec 2026 21:05:53 +0000
+Message-ID: <604465.r6510354727@nixpkgs.nixlore.dev>
+In-Reply-To: <604465@nixpkgs.nixlore.dev>
+References: <604465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607397/commits/3fa42da5d6523732c3a5f85129a5353d54fc4726
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604465#pullrequestreview-6510354727
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/redis-om/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/redis-om/default.nix b/pkgs/development/python-modules/redis-om/default.nix
-index dd923a48d3d0..9d8aa8a92c84 100644
---- a/pkgs/development/python-modules/redis-om/default.nix
-+++ b/pkgs/development/python-modules/redis-om/default.nix
-@@ -34,6 +34,7 @@ buildPythonPackage rec {
- 
-   pythonRelaxDeps = [
-     "more-itertools"
-+    "python-ulid"
-     "redis"
-   ];
- 
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
