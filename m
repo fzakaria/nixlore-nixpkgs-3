@@ -1,66 +1,77 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] mautrix-*,meowlnir: fix updateScript
-Date: Fri, 25 Dec 2026 01:02:54 +0000
-Message-ID: <607095@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] mautrix-gvoice: fix update script
+Date: Fri, 25 Dec 2026 01:02:56 +0000
+Message-ID: <607095.patch.e45846417890@nixpkgs.nixlore.dev>
+In-Reply-To: <607095@nixpkgs.nixlore.dev>
+References: <607095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607095/commits/e458464178905353283cb9f8c3b6a27522cbe88b
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225010254.0nEAodQNzTc2aNsFNbQF5at6XJOoGzpBGSIHMFA0Eew@z>
-
-Fixes? Stops? #606824 for the following packages:
-```
-pkgs/by-name/ma/mautrix-gmessages/package.nix
-pkgs/by-name/ma/mautrix-gvoice/package.nix
-pkgs/by-name/ma/mautrix-linkedin/package.nix
-pkgs/by-name/ma/mautrix-meta/package.nix
-pkgs/by-name/ma/mautrix-slack/package.nix
-pkgs/by-name/ma/mautrix-twitter/package.nix
-pkgs/by-name/ma/mautrix-whatsapp/package.nix
-pkgs/by-name/ma/mautrix-zulip/package.nix
-pkgs/by-name/me/meowlnir/package.nix
-```
-Update script inspired by that of `gomuks-web`.
-
-For `mautrix-zulip`, disables autoupdate as there's no releases recently.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607095
-base-commit: 2480f9a303bf0a1d1622efb0938a3f285dcbcc81
+ pkgs/by-name/ma/mautrix-gvoice/package.nix | 11 ++++++++---
+ pkgs/by-name/ma/mautrix-gvoice/update.sh   | 16 ++++++++++++++++
+ 2 files changed, 24 insertions(+), 3 deletions(-)
+ create mode 100755 pkgs/by-name/ma/mautrix-gvoice/update.sh
+
+diff --git a/pkgs/by-name/ma/mautrix-gvoice/package.nix b/pkgs/by-name/ma/mautrix-gvoice/package.nix
+index 241bf3917805..38648466cacc 100644
+--- a/pkgs/by-name/ma/mautrix-gvoice/package.nix
++++ b/pkgs/by-name/ma/mautrix-gvoice/package.nix
+@@ -2,14 +2,19 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+-  nix-update-script,
+   versionCheckHook,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "mautrix-gvoice";
+-  tag = "v0.2612.0";
+   version = "26.12";
++  tag =
++    let
++      parts = lib.splitString "." finalAttrs.version;
++    in
++    "v0.${builtins.elemAt parts 0}${builtins.elemAt parts 1}.${
++      if builtins.length parts == 2 then "0" else builtins.elemAt parts 2
++    }";
+ 
+   __structuredAttrs = true;
+ 
+@@ -32,7 +37,7 @@ buildGoModule (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = ./update.sh;
+ 
+   meta = {
+     homepage = "https://github.com/mautrix/gvoice";
+diff --git a/pkgs/by-name/ma/mautrix-gvoice/update.sh b/pkgs/by-name/ma/mautrix-gvoice/update.sh
+new file mode 100755
+index 000000000000..dac6d7575b14
+--- /dev/null
++++ b/pkgs/by-name/ma/mautrix-gvoice/update.sh
+@@ -0,0 +1,16 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq nix-update
++
++set -euo pipefail
++
++RELEASE=$(curl -sSL https://api.github.com/repos/mautrix/gvoice/releases/latest | jq -r .name)
++
++if [ -z "$RELEASE" ]; then
++    echo "Failed to fetch latest release"
++    exit 1
++fi
++
++# Strip leading v from version
++VERSION="${RELEASE#v}"
++
++nix-update --commit --version "${VERSION}" mautrix-gvoice
