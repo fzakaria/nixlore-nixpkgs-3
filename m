@@ -1,114 +1,91 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.rendercanvas: 2.7.2 -> 3.1.2
-Date: Fri, 25 Dec 2026 16:14:45 +0000
-Message-ID: <607278.patch.9144b1b855cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.wgpu: 0.32.0 -> 0.33.0
+Date: Fri, 25 Dec 2026 16:14:46 +0000
+Message-ID: <607278.patch.536131476164@nixpkgs.nixlore.dev>
 In-Reply-To: <607278@nixpkgs.nixlore.dev>
 References: <607278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607278/commits/9144b1b855cbfe3489e8e79f62b5ac62fcce07d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607278/commits/53613147616418191088ea6258633df929cdcc45
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225161445.jVBBSoEwmIyX4NmJXARqia_kAkLYhMBCbSOZlBHrd58@z>
 
-Diff: https://github.com/pygfx/rendercanvas/compare/v2.7.2...v3.1.2
+Diff: https://github.com/pygfx/wgpu-py/compare/v0.32.0...v0.33.0
 
-Changelog: https://github.com/pygfx/rendercanvas/releases/tag/v3.1.2
+Changelog: https://github.com/pygfx/wgpu-py/blob/v0.33.0/CHANGELOG.md
 ---
- .../python-modules/rendercanvas/default.nix   | 43 ++++++++-----------
- 1 file changed, 19 insertions(+), 24 deletions(-)
+ .../python-modules/wgpu/default.nix           | 25 +++++++++++++------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rendercanvas/default.nix b/pkgs/development/python-modules/rendercanvas/default.nix
-index d048419cbee9..55b6ca13da00 100644
---- a/pkgs/development/python-modules/rendercanvas/default.nix
-+++ b/pkgs/development/python-modules/rendercanvas/default.nix
-@@ -9,27 +9,30 @@
-   # dependencies
-   numpy,
- 
--  # nativeCheckInputs
-+  # tests
-   pytestCheckHook,
-   imageio,
-   glfw,
-   trio,
-   wgpu,
+diff --git a/pkgs/development/python-modules/wgpu/default.nix b/pkgs/development/python-modules/wgpu/default.nix
+index cf1bb998a6c5..6db3ebe3cd09 100644
+--- a/pkgs/development/python-modules/wgpu/default.nix
++++ b/pkgs/development/python-modules/wgpu/default.nix
+@@ -39,14 +39,14 @@
  }:
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "rendercanvas";
--  version = "2.7.2";
-+  version = "3.1.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "wgpu";
+-  version = "0.32.0";
++  version = "0.33.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "pygfx";
-     repo = "rendercanvas";
--    tag = "v${version}";
--    hash = "sha256-ht9oFB1pQu+NGQ7CIE+5iWM6NSd8gpgrSgeclGDZJDs=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-HebP5V5wXQK3laWOQtdgatRA+JJH3XlDOBBgJhTZSL0=";
+     repo = "wgpu-py";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-YkzZ0ZTq+zJfCctRn9WtoBI6l36uPnMlc/wc+OSJ8jQ=";
++    hash = "sha256-IP4PBv1r+oIydZUuW+Nkhka8eq+NVhk7xyECZM5FpZE=";
    };
  
-   postPatch = ''
--    rm -r rendercanvas/__pyinstaller
-+    substituteInPlace pyproject.toml \
-+      --replace-fail \
-+        'flit_core >=3.2,<4' \
-+        'flit_core >=3.2'
-   '';
+   postPatch =
+@@ -55,9 +55,15 @@ buildPythonPackage (finalAttrs: {
+     # remove an extra dependency.
+     ''
+       substituteInPlace pyproject.toml \
+-        --replace-fail 'requires = ["requests", "hatchling"]' 'requires = ["hatchling"]' \
+-        --replace-fail '[tool.hatch.build.targets.wheel.hooks.custom]' "" \
+-        --replace-fail 'path = "tools/hatch_build.py"' ""
++        --replace-fail \
++          'requires = ["requests", "hatchling"]' \
++          'requires = ["hatchling"]' \
++        --replace-fail \
++          '[tool.hatch.build.targets.wheel.hooks.custom]' \
++          "" \
++        --replace-fail \
++          'path = "tools/hatch_build.py"' \
++          ""
+     ''
+     # Skip the compute_textures example during testing, as it uses `imageio` to
+     # retrieve an image of an astronaut, which touches the network.
+@@ -65,7 +71,9 @@ buildPythonPackage (finalAttrs: {
+     # as they depend on imgui_bundle which has not been packaged for nixpkgs.
+     + ''
+       substituteInPlace examples/{compute_textures.py,imgui_backend_sea.py,imgui_basic_example.py} \
+-        --replace-fail 'import wgpu' 'import wgpu # run_example = false'
++        --replace-fail \
++          'import wgpu' \
++          'import wgpu # run_example = false'
+     '';
  
-   env = {
-@@ -41,6 +44,8 @@ buildPythonPackage rec {
+   # wgpu-py expects to have an appropriately named wgpu-native library in wgpu/resources
+@@ -76,6 +84,9 @@ buildPythonPackage (finalAttrs: {
  
-   dependencies = [ numpy ];
+   build-system = [ hatchling ];
  
-+  pythonImportsCheck = [ "rendercanvas" ];
-+
++  pythonRemoveDeps = [
++    "requests"
++  ];
+   dependencies =
+     # Runtime dependencies
+     [
+@@ -100,8 +111,6 @@ buildPythonPackage (finalAttrs: {
+     ];
+   };
+ 
+-  pythonRemoveDeps = [ "requests" ];
+-
+   pythonImportsCheck = [ "wgpu" ];
+ 
    nativeCheckInputs = [
-     pytestCheckHook
-     glfw
-@@ -51,33 +56,23 @@ buildPythonPackage rec {
-     (wgpu.overrideAttrs { doInstallCheck = false; })
-   ];
- 
--  disabledTests = [
--    # flaky timing and / or interrupt based tests
--    "test_offscreen_event_loop"
--    "test_call_later_thread"
--
--    # AssertionError
--    "test_that_we_are_on_lavapipe"
-+  # rendercanvas/__pyinstaller - ModuleNotFoundError: No module named 'PyInstaller'
-+  preCheck = ''
-+    rm -r rendercanvas/__pyinstaller
-+  '';
- 
--    # assert ('jpeg' in 'image/png')
-+  disabledTests = [
-+    # Require simplejpeg, which is not packaged in nixpkgs
-     "test_encode_array"
--
--    # encode_jpeg() needs simplejpeg but it is not installed.
-     "test_encode_jpeg"
-   ];
--  disabledTestPaths = [
--    "tests/test_loop.py"
--    "tests/test_scheduling.py"
--  ];
--
--  pythonImportsCheck = [ "rendercanvas" ];
- 
-   meta = {
-     description = "One canvas API, multiple backends";
-     homepage = "https://github.com/pygfx/rendercanvas";
--    changelog = "https://github.com/pygfx/rendercanvas/releases/tag/${src.tag}";
-+    changelog = "https://github.com/pygfx/rendercanvas/releases/tag/${finalAttrs.src.tag}";
-     platforms = lib.platforms.all;
-     license = lib.licenses.bsd2;
-     maintainers = [ lib.maintainers.bengsparks ];
-   };
--}
-+})
