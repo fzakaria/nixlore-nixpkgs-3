@@ -1,33 +1,42 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Shrub24" <Shrub24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluidsynth: 2.6.3 -> 2.6.4
-Date: Fri, 25 Dec 2026 16:20:09 +0000
-Message-ID: <607280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] bifrost: 2.8.0 -> 2.9.2, add passthru.buildPlugin
+Date: Fri, 25 Dec 2026 16:22:08 +0000
+Message-ID: <607281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607280
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607281
+X-GitHub-Login: Shrub24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225162009.ZBhdjsHX7aQ-gnPD9YQv9QTCfxD2q5_EMpTkW4FM9ps@z>
+Message-ID: <20261225162208.VAaJvEmlo62yFp-d2JOYc3qzkhnmolKXwyTau-4DkdE@z>
 
-Changelog: https://github.com/FluidSynth/fluidsynth/releases/tag/v2.6.4
-Diff: https://github.com/FluidSynth/fluidsynth/compare/v2.6.3...v2.6.4
+Update `bifrost` from 2.8.0 to 2.9.2.
 
-Built via cherrypick on 7c2ec3fc1cf8
+- Changelog: https://github.com/maximhq/bifrost/releases/tag/transports/v2.9.2
+- Diff: https://github.com/maximhq/bifrost/compare/transports/v2.8.0...transports/v2.9.2
+
+## Changes
+
+- **Version bump:** 2.8.0 → 2.9.2 (`src`, `vendorHash`, and `npmDepsHash` updated).
+- **Published module graph:** removed the `postPatch` that appended workspace `replace` directives for the sibling modules; `transports/go.mod` already requires published versions, which the vendor fetcher resolves. Removed the unused `pkg-config` and `sqlite` inputs (the `mattn/go-sqlite3` driver compiles its bundled amalgamation). The `main.Version` ldflag now carries the `v` prefix used upstream.
+- **Update script:** refreshes the `ui` subpackage `npmDepsHash` (`--subpackage ui`), so version bumps no longer require a manual fixup.
+- **`passthru.buildPlugin`:** builds a plugin inside the host module against the host's vendored dependencies (its own `go.mod`/`go.sum` are dropped), as Go only loads plugins whose shared packages were built identically to the host. Installs to `lib/bifrost/<pname>.so`.
+- **Test:** `nixosTests.bifrost` builds upstream's hello-world example plugin via `buildPlugin`, loads it through `settings.plugins`, and asserts that its hook runs.
+- **Maintainers:** added `Shrub24`.
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -51,5 +60,5 @@ Built via cherrypick on 7c2ec3fc1cf8
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607280
-base-commit: 25a2789b583b285ec8d466e7627b4f17bca2280c
+GitHub: https://github.com/NixOS/nixpkgs/pull/607281
+base-commit: de4c2f536a9fa8e7afc2733778ed74ca850fb74e
