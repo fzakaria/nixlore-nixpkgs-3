@@ -1,114 +1,55 @@
-From: "Arsenii Zorin" <me@wrb.bz>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulumi: 3.273.0 -> 3.283.0
-Date: Mon, 23 Nov 2026 12:51:16 +0000
-Message-ID: <592110.patch.88733961a851@nixpkgs.nixlore.dev>
-In-Reply-To: <592110@nixpkgs.nixlore.dev>
-References: <592110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xsystem35-sdl2: 2.20.0 -> 2.21.0
+Date: Fri, 25 Dec 2026 15:24:33 +0000
+Message-ID: <607255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592110/commits/88733961a851f40ecf9e49f12ecdb5805590d72d
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607255
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225152433.ypr9vMrax6eicnM4PPL0p8jKlWFC-NMfj6M3oy2AZqU@z>
+
+Release: https://github.com/kichikuou/xsystem35-sdl2/releases/tag/v2.21.0
+Diff: https://github.com/kichikuou/xsystem35-sdl2/compare/v2.20.0...v2.21.0
+
+Upstream added SDL3 support in this release
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/pu/pulumi/package.nix                  | 13 ++++++++++---
- .../by-name/pu/pulumi/plugins/pulumi-go/package.nix |  2 +-
- .../pu/pulumi/plugins/pulumi-nodejs/package.nix     |  2 +-
- .../pu/pulumi/plugins/pulumi-python/package.nix     |  2 +-
- 4 files changed, 13 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/pu/pulumi/package.nix b/pkgs/by-name/pu/pulumi/package.nix
-index 636488e7c985..40e1a8962714 100644
---- a/pkgs/by-name/pu/pulumi/package.nix
-+++ b/pkgs/by-name/pu/pulumi/package.nix
-@@ -17,18 +17,18 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "pulumi";
--  version = "3.273.0";
-+  version = "3.283.0";
- 
-   src = fetchFromGitHub {
-     owner = "pulumi";
-     repo = "pulumi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3oTzIgMcrHujogWPbo2lJfw9n/BEc/nxUyAu+WMXEUA=";
-+    hash = "sha256-WG+7/tQGMkjTyyzgyRY1FwrAA/EjUhVLWLahcS9ZK0I=";
-     # Some tests rely on checkout directory name
-     name = "pulumi";
-   };
- 
--  vendorHash = "sha256-2gshVmFPjQ+IAXQb8EC02CD8NyfF/UhpIy8wrANx9Aw=";
-+  vendorHash = "sha256-eOVXX3xc7B3GjJ1719NWMUv5YcPffdsCidem3PBCj/Q=";
- 
-   sourceRoot = "${finalAttrs.src.name}/pkg";
- 
-@@ -91,6 +91,11 @@ buildGoModule (finalAttrs: {
-         "TestRetrieveNonExistingTemplate"
-         "TestRetrieveNonExistingTemplateSimilar"
- 
-+        # Tries to clone repo: github.com/pulumi/templates-policy.git
-+        "TestCreatingPolicyPackWithArgsSpecifiedName"
-+        "TestCreatingPolicyPackWithPromptedName"
-+        "TestInvalidPolicyPackTemplateName"
-+
-         # Connects to https://api.pulumi.com/…
-         "TestGetLatestPluginIncludedVersion"
- 
-@@ -114,6 +119,7 @@ buildGoModule (finalAttrs: {
-         "TestGuidedNewExistingStackNameAsksBeforeBlock"
-         "TestGeneratingProjectWithExistingArgsSpecifiedNameSucceeds"
-         "TestGeneratingProjectWithExistingPromptedNameSucceeds"
-+        "TestGuidedNewWithStackSavesConfigAskedUpFront"
- 
-         # Downloads pulumi-resource-random from Pulumi plugin registry.
-         "TestPluginInstallCancellation"
-@@ -159,6 +165,7 @@ buildGoModule (finalAttrs: {
-         "TestProcessCmdErrorsPrintsAgentAuthRequiredInstructionForAPIUnauthorized"
-         "TestProcessCmdErrorsPrintsAgentClaimWarningForNonLoginError"
-         "TestRetrievePrivatePulumiCloudTemplateFallsBackToAgentCredentials"
-+        "TestAuthRequiredMessageKeepsUnavailableWhenStillNotClaimable"
- 
-         # Probably flaky.
-         "TestTokenSourceWithClient"
-diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-go/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-go/package.nix
-index 84238b260dad..7a0da2604b74 100644
---- a/pkgs/by-name/pu/pulumi/plugins/pulumi-go/package.nix
-+++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-go/package.nix
-@@ -9,7 +9,7 @@ buildGoModule (finalAttrs: {
- 
-   sourceRoot = "${finalAttrs.src.name}/sdk/go/pulumi-language-go";
- 
--  vendorHash = "sha256-S6KoEI12n8n4sYOHYgtCPhNXd7lTkem5+t7rVoPnjWA=";
-+  vendorHash = "sha256-NehRoA53j/tfnRA2JAoHjuEVq/wgGekg06gM4gbK3Mk=";
- 
-   ldflags = [
-     "-s"
-diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-nodejs/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-nodejs/package.nix
-index 9cf25c9c736c..e42e8f0914e8 100644
---- a/pkgs/by-name/pu/pulumi/plugins/pulumi-nodejs/package.nix
-+++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-nodejs/package.nix
-@@ -12,7 +12,7 @@ buildGoModule (finalAttrs: {
- 
-   sourceRoot = "${finalAttrs.src.name}/sdk/nodejs/cmd/pulumi-language-nodejs";
- 
--  vendorHash = "sha256-TN3CvIkUivZEBYQOxoUnU5KV/WFikmWRox5T4+3/xww=";
-+  vendorHash = "sha256-DM1Q+zJJKr3ka0AC0WIdCeOL8j36m268mecWKIGpxuY=";
- 
-   ldflags = [
-     "-s"
-diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-python/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-python/package.nix
-index eb4f07f80792..342257abdcf3 100644
---- a/pkgs/by-name/pu/pulumi/plugins/pulumi-python/package.nix
-+++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-python/package.nix
-@@ -12,7 +12,7 @@ buildGoModule (finalAttrs: {
- 
-   sourceRoot = "${finalAttrs.src.name}/sdk/python/cmd/pulumi-language-python";
- 
--  vendorHash = "sha256-n4ee9Gs4Mg74wAq6/y5/Z93NtEwzkJuLZ4S0x8Ldqns=";
-+  vendorHash = "sha256-gamBEPA+AWul+aCTE2TUhs0r62n5Xrhsfy91bkYS6l4=";
- 
-   ldflags = [
-     "-s"
+GitHub: https://github.com/NixOS/nixpkgs/pull/607255
+base-commit: aeef614cb43c12eb86ecef3b4fdedb14fc25d32e
