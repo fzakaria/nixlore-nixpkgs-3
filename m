@@ -1,124 +1,127 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.rendercanvas: 2.7.2 -> 3.1.2
-Date: Fri, 25 Dec 2026 16:14:45 +0000
-Message-ID: <607278.patch.4d14ab83a718@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.wgpu: 0.32.0 -> 0.33.0
+Date: Fri, 25 Dec 2026 16:14:46 +0000
+Message-ID: <607278.patch.24de23dc70df@nixpkgs.nixlore.dev>
 In-Reply-To: <607278@nixpkgs.nixlore.dev>
 References: <607278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607278/commits/4d14ab83a7184593ad8ffd3376da2b635f85703a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607278/commits/24de23dc70df76d133910ccd869f4d0392cc5b67
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pygfx/rendercanvas/compare/v2.7.2...v3.1.2
+Diff: https://github.com/pygfx/wgpu-py/compare/v0.32.0...v0.33.0
 
-Changelog: https://github.com/pygfx/rendercanvas/releases/tag/v3.1.2
+Changelog: https://github.com/pygfx/wgpu-py/blob/v0.33.0/CHANGELOG.md
 ---
- .../python-modules/rendercanvas/default.nix   | 48 +++++++++----------
- 1 file changed, 24 insertions(+), 24 deletions(-)
+ .../python-modules/wgpu/default.nix           | 51 +++++++++++--------
+ 1 file changed, 30 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rendercanvas/default.nix b/pkgs/development/python-modules/rendercanvas/default.nix
-index d048419cbee9..484cb46d2439 100644
---- a/pkgs/development/python-modules/rendercanvas/default.nix
-+++ b/pkgs/development/python-modules/rendercanvas/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   fetchFromGitHub,
-   buildPythonPackage,
- 
-@@ -9,27 +10,30 @@
-   # dependencies
-   numpy,
- 
--  # nativeCheckInputs
-+  # tests
-   pytestCheckHook,
-   imageio,
-   glfw,
-   trio,
-   wgpu,
+diff --git a/pkgs/development/python-modules/wgpu/default.nix b/pkgs/development/python-modules/wgpu/default.nix
+index cf1bb998a6c5..72fdd1a57c09 100644
+--- a/pkgs/development/python-modules/wgpu/default.nix
++++ b/pkgs/development/python-modules/wgpu/default.nix
+@@ -39,14 +39,14 @@
  }:
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "rendercanvas";
--  version = "2.7.2";
-+  version = "3.1.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "wgpu";
+-  version = "0.32.0";
++  version = "0.33.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "pygfx";
-     repo = "rendercanvas";
--    tag = "v${version}";
--    hash = "sha256-ht9oFB1pQu+NGQ7CIE+5iWM6NSd8gpgrSgeclGDZJDs=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-HebP5V5wXQK3laWOQtdgatRA+JJH3XlDOBBgJhTZSL0=";
+     repo = "wgpu-py";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-YkzZ0ZTq+zJfCctRn9WtoBI6l36uPnMlc/wc+OSJ8jQ=";
++    hash = "sha256-IP4PBv1r+oIydZUuW+Nkhka8eq+NVhk7xyECZM5FpZE=";
    };
  
-   postPatch = ''
--    rm -r rendercanvas/__pyinstaller
-+    substituteInPlace pyproject.toml \
-+      --replace-fail \
-+        'flit_core >=3.2,<4' \
-+        'flit_core >=3.2'
-   '';
+   postPatch =
+@@ -55,9 +55,15 @@ buildPythonPackage (finalAttrs: {
+     # remove an extra dependency.
+     ''
+       substituteInPlace pyproject.toml \
+-        --replace-fail 'requires = ["requests", "hatchling"]' 'requires = ["hatchling"]' \
+-        --replace-fail '[tool.hatch.build.targets.wheel.hooks.custom]' "" \
+-        --replace-fail 'path = "tools/hatch_build.py"' ""
++        --replace-fail \
++          'requires = ["requests", "hatchling"]' \
++          'requires = ["hatchling"]' \
++        --replace-fail \
++          '[tool.hatch.build.targets.wheel.hooks.custom]' \
++          "" \
++        --replace-fail \
++          'path = "tools/hatch_build.py"' \
++          ""
+     ''
+     # Skip the compute_textures example during testing, as it uses `imageio` to
+     # retrieve an image of an astronaut, which touches the network.
+@@ -65,7 +71,9 @@ buildPythonPackage (finalAttrs: {
+     # as they depend on imgui_bundle which has not been packaged for nixpkgs.
+     + ''
+       substituteInPlace examples/{compute_textures.py,imgui_backend_sea.py,imgui_basic_example.py} \
+-        --replace-fail 'import wgpu' 'import wgpu # run_example = false'
++        --replace-fail \
++          'import wgpu' \
++          'import wgpu # run_example = false'
+     '';
  
-   env = {
-@@ -41,6 +45,8 @@ buildPythonPackage rec {
+   # wgpu-py expects to have an appropriately named wgpu-native library in wgpu/resources
+@@ -76,6 +84,9 @@ buildPythonPackage (finalAttrs: {
  
-   dependencies = [ numpy ];
+   build-system = [ hatchling ];
  
-+  pythonImportsCheck = [ "rendercanvas" ];
-+
++  pythonRemoveDeps = [
++    "requests"
++  ];
+   dependencies =
+     # Runtime dependencies
+     [
+@@ -100,8 +111,6 @@ buildPythonPackage (finalAttrs: {
+     ];
+   };
+ 
+-  pythonRemoveDeps = [ "requests" ];
+-
+   pythonImportsCheck = [ "wgpu" ];
+ 
    nativeCheckInputs = [
-     pytestCheckHook
-     glfw
-@@ -51,33 +57,27 @@ buildPythonPackage rec {
-     (wgpu.overrideAttrs { doInstallCheck = false; })
+@@ -117,22 +126,22 @@ buildPythonPackage (finalAttrs: {
+     trio
    ];
  
--  disabledTests = [
--    # flaky timing and / or interrupt based tests
--    "test_offscreen_event_loop"
--    "test_call_later_thread"
--
--    # AssertionError
--    "test_that_we_are_on_lavapipe"
-+  # rendercanvas/__pyinstaller - ModuleNotFoundError: No module named 'PyInstaller'
-+  preCheck = ''
-+    rm -r rendercanvas/__pyinstaller
-+  '';
+-  # Tests break in Linux CI due to wgpu being unable to find any adapters.
+-  # Ordinarily, this would be fixed in an approach similar to `pkgs/by-name/wg/wgpu-native/examples.nix`'s
+-  # usage of `runtimeInputs` and `makeWrapperArgs`.
+-  # Unfortunately, as this is a Python module without a `mainProgram`, `makeWrapperArgs` will not apply here,
+-  # as there is no "script" to wrap.
+-  doCheck = stdenv.hostPlatform.isDarwin;
++  doCheck = true;
  
--    # assert ('jpeg' in 'image/png')
-+  disabledTests = [
-+    # Require simplejpeg, which is not packaged in nixpkgs
-     "test_encode_array"
--
--    # encode_jpeg() needs simplejpeg but it is not installed.
-     "test_encode_jpeg"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # AssertionError: assert is_lavapipe
-+    "test_that_we_are_on_lavapipe"
-   ];
--  disabledTestPaths = [
--    "tests/test_loop.py"
--    "tests/test_scheduling.py"
--  ];
--
--  pythonImportsCheck = [ "rendercanvas" ];
+-  installCheckPhase = ''
+-    runHook preInstallCheck
++  installCheckPhase =
++    # The remaining tests and examples require a graphics adapter, unavailable on CI builders.
++    ''
++      runHook preInstallCheck
  
-   meta = {
-     description = "One canvas API, multiple backends";
-     homepage = "https://github.com/pygfx/rendercanvas";
--    changelog = "https://github.com/pygfx/rendercanvas/releases/tag/${src.tag}";
-+    changelog = "https://github.com/pygfx/rendercanvas/releases/tag/${finalAttrs.src.tag}";
-     platforms = lib.platforms.all;
-     license = lib.licenses.bsd2;
-     maintainers = [ lib.maintainers.bengsparks ];
-   };
--}
-+})
+-    pytest tests -k "not test_render_timestamps_inside_encoder"
+-    pytest examples
+-    pytest tests_mem
++      pytest \
++        tests/test_api.py \
++        tests/test_async.py \
++        tests/test_diagnostics.py \
++        tests/test_util_core.py \
++        tests/test_wgpu_native_poller.py
+ 
+-    runHook postInstallCheck
+-  '';
++      runHook postInstallCheck
++    '';
+ 
+   passthru.tests.version = testers.testVersion {
+     package = wgpu;
