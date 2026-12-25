@@ -1,15 +1,19 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "KristijanZic" <KristijanZic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql.withPackages: Fix meta
-Date: Fri, 25 Dec 2026 08:52:38 +0000
-Message-ID: <606511.c8061525118@nixpkgs.nixlore.dev>
-In-Reply-To: <606511@nixpkgs.nixlore.dev>
-References: <606511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-speed-cli: 1.0.12 -> 1.0.13
+Date: Fri, 25 Dec 2026 08:53:17 +0000
+Message-ID: <607088.r6506099745@nixpkgs.nixlore.dev>
+In-Reply-To: <607088@nixpkgs.nixlore.dev>
+References: <607088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511#issuecomment-8061525118
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607088#pullrequestreview-6506099745
+X-GitHub-Login: KristijanZic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did something cursed, not sure if that's okay, or if I should instead make separate commits to fix whichever other packages are relying on the wrapper, and add the metadata we need.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: KristijanZic <KristijanZic@users.noreply.github.com>
