@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mycli: 2.32.0 -> 2.34.0
-Date: Fri, 25 Dec 2026 08:50:11 +0000
-Message-ID: <607146.patch.170ff9d76dc0@nixpkgs.nixlore.dev>
-In-Reply-To: <607146@nixpkgs.nixlore.dev>
-References: <607146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: fix build by adding nettle_3
+Date: Fri, 25 Dec 2026 08:50:40 +0000
+Message-ID: <607145.c8061482868@nixpkgs.nixlore.dev>
+In-Reply-To: <607145@nixpkgs.nixlore.dev>
+References: <607145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607146/commits/170ff9d76dc0b56c9cef3c0735a48a3833fab9c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607145#issuecomment-8061482868
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/mycli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/my/mycli/package.nix b/pkgs/by-name/my/mycli/package.nix
-index 7b1049a4ea6e..f10c0faa9e49 100644
---- a/pkgs/by-name/my/mycli/package.nix
-+++ b/pkgs/by-name/my/mycli/package.nix
-@@ -6,7 +6,7 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mycli";
--  version = "2.32.0";
-+  version = "2.34.0";
-   pyproject = true;
- 
-   # test_ssh_tunnel.py binds to localhost to find a free port; the darwin
-@@ -17,7 +17,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "dbcli";
-     repo = "mycli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3Di1YoLR2x87Fjswi2h4trewYgi2gCsSx5fdu1eThYc=";
-+    hash = "sha256-i8cCTGEoA8Zh9a5trkNGcCNG6eebkraXGqYfyoSY+kg=";
-   };
- 
-   pythonRelaxDeps = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 607145`
+Commit: [`d997acb03a73716e896cdefa32b83b870f6b2754`](https://github.com/NixOS/nixpkgs/commit/d997acb03a73716e896cdefa32b83b870f6b2754) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d997acb03a73716e896cdefa32b83b870f6b2754..pull/607145/head))
+Merge: [`241f3dd489131616704903b8499656a50323d7df`](https://github.com/NixOS/nixpkgs/commit/241f3dd489131616704903b8499656a50323d7df)
+
+Triggered by @knightfemale (124773040)
+Logs: https://github.com/knightfemale/nixpkgs-review-gha/actions/runs/51756993252/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- qq
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- qq
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
