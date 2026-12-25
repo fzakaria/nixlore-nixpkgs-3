@@ -1,55 +1,23 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minizip: enable strictDeps, structuredAttrs, add pkgConfigModules and test
-Date: Fri, 25 Dec 2026 20:49:18 +0000
-Message-ID: <607381.patch.02082c0b1713@nixpkgs.nixlore.dev>
-In-Reply-To: <607381@nixpkgs.nixlore.dev>
-References: <607381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.25.1, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
+Date: Fri, 25 Dec 2026 20:49:35 +0000
+Message-ID: <574920.c8076115584@nixpkgs.nixlore.dev>
+In-Reply-To: <574920@nixpkgs.nixlore.dev>
+References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607381/commits/02082c0b17132e7fde37d015b1fac7ad3e3696c8
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-8076115584
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minizip/package.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+> As a rule of thumb unmaintained upstream packages are dropped with an alias that explains the reason for dropping, I believe the same principle can be applied here.
 
-diff --git a/pkgs/by-name/mi/minizip/package.nix b/pkgs/by-name/mi/minizip/package.nix
-index d3e5221c3c51..fb25746c26d8 100644
---- a/pkgs/by-name/mi/minizip/package.nix
-+++ b/pkgs/by-name/mi/minizip/package.nix
-@@ -3,20 +3,30 @@
-   stdenv,
-   zlib,
-   autoreconfHook,
-+  testers,
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "minizip";
-   inherit (zlib) src version;
- 
-   nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [ zlib ];
- 
-+  strictDeps = true;
-+
-   sourceRoot = "zlib-${zlib.version}/contrib/minizip";
- 
-+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
-+    package = finalAttrs.finalPackage;
-+  };
-+
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Compression library implementing the deflate compression method found in gzip and PKZIP";
-     inherit (zlib.meta) license homepage;
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "minizip" ];
-   };
--}
-+})
+I tried to add it to the `mapAliases` in `aliases.nix` like this
+
+```nix
+bulwark-plugins.openpgp = throw "'bulwark-plugins-openpgp' has been removed as it has been archived upstream.";
+```
+
+but I get told that `bulwark-plugins` is still in `all-packages.nix`.
