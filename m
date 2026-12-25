@@ -1,37 +1,37 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/53] jwt-cpp: use meta.cmakeConfigModules
-Date: Fri, 25 Dec 2026 13:44:12 +0000
-Message-ID: <607221.patch.e1918ca004aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/53] kagen: use meta.cmakeConfigModules
+Date: Fri, 25 Dec 2026 13:44:13 +0000
+Message-ID: <607221.patch.437fd07d34d4@nixpkgs.nixlore.dev>
 In-Reply-To: <607221@nixpkgs.nixlore.dev>
 References: <607221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/e1918ca004aa37921e9f89165a8837367af9605c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/437fd07d34d48d166540938fbb78e22c67868297
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jw/jwt-cpp/package.nix | 2 +-
+ pkgs/by-name/ka/kagen/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/jw/jwt-cpp/package.nix b/pkgs/by-name/jw/jwt-cpp/package.nix
-index 1214d56c7ccb..7ff634c52b48 100644
---- a/pkgs/by-name/jw/jwt-cpp/package.nix
-+++ b/pkgs/by-name/jw/jwt-cpp/package.nix
-@@ -36,7 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   passthru.tests.cmake-config = testers.hasCmakeConfigModules {
--    moduleNames = [ "jwt-cpp" ];
-     package = finalAttrs.finalPackage;
-   };
- 
-@@ -47,5 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ ethancedwards8 ];
+diff --git a/pkgs/by-name/ka/kagen/package.nix b/pkgs/by-name/ka/kagen/package.nix
+index 37bef00113f4..941ff30f8ef4 100644
+--- a/pkgs/by-name/ka/kagen/package.nix
++++ b/pkgs/by-name/ka/kagen/package.nix
+@@ -78,7 +78,6 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     tests = {
+       cmake-config = testers.hasCmakeConfigModules {
+-        moduleNames = [ "KaGen" ];
+         package = finalAttrs.finalPackage;
+       };
+     };
+@@ -97,5 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
      platforms = lib.platforms.unix;
-+    cmakeConfigModules = [ "jwt-cpp" ];
+     maintainers = with lib.maintainers; [ qbisi ];
++    cmakeConfigModules = [ "KaGen" ];
    };
  })
