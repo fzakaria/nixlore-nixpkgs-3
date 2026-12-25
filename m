@@ -1,30 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-hub: 2.38.0 -> 2.41.3
-Date: Fri, 25 Dec 2026 00:48:50 +0000
-Message-ID: <604157.c8051306500@nixpkgs.nixlore.dev>
-In-Reply-To: <604157@nixpkgs.nixlore.dev>
-References: <604157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: linux-compatible bin directory on macos
+Date: Fri, 25 Dec 2026 00:50:17 +0000
+Message-ID: <606839.c8051339079@nixpkgs.nixlore.dev>
+In-Reply-To: <606839@nixpkgs.nixlore.dev>
+References: <606839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604157#issuecomment-8051306500
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606839#issuecomment-8051339079
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@BohdanTkachenko wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: BohdanTkachenko is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: BohdanTkachenko is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 606839`
+Commit: [`09f5fc098ddb8a75a435265fe3b9a0ed3292829b`](https://github.com/NixOS/nixpkgs/commit/09f5fc098ddb8a75a435265fe3b9a0ed3292829b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/09f5fc098ddb8a75a435265fe3b9a0ed3292829b..pull/606839/head))
+Merge: [`7c81a7c90d14ecf567877eabccbf4d423e560811`](https://github.com/NixOS/nixpkgs/commit/7c81a7c90d14ecf567877eabccbf4d423e560811)
+
+Triggered by @samirbgno (96266166)
+Logs: https://github.com/samirbgno/nixpkgs-review-gha/actions/runs/51689475975/attempts/3
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
+
+- bruno
