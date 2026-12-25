@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.markdown: 3.11.4 -> 3.11.5
-Date: Fri, 25 Dec 2026 20:46:21 +0000
-Message-ID: <607377.closed.1798231581@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 20:46:23 +0000
+Message-ID: <607377.reopened.1798231583@nixpkgs.nixlore.dev>
 In-Reply-To: <607377@nixpkgs.nixlore.dev>
 References: <607377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
