@@ -1,86 +1,109 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python3Packages.wazeroutecalculator: drop
-Date: Fri, 25 Dec 2026 01:12:08 +0000
-Message-ID: <607097.patch.543d2526e0bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python3Packages.withings-api: drop
+Date: Fri, 25 Dec 2026 01:12:09 +0000
+Message-ID: <607097.patch.9ae8cda7753d@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/543d2526e0bc300c10cb182c69201e7f02598642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/9ae8cda7753d2b7bc10435b0ab6de3daf86203d9
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../wazeroutecalculator/default.nix           | 34 -------------------
+ .../python-modules/withings-api/default.nix   | 57 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 36 deletions(-)
- delete mode 100644 pkgs/development/python-modules/wazeroutecalculator/default.nix
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 59 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/withings-api/default.nix
 
-diff --git a/pkgs/development/python-modules/wazeroutecalculator/default.nix b/pkgs/development/python-modules/wazeroutecalculator/default.nix
+diff --git a/pkgs/development/python-modules/withings-api/default.nix b/pkgs/development/python-modules/withings-api/default.nix
 deleted file mode 100644
-index e7ddfa028e05..000000000000
---- a/pkgs/development/python-modules/wazeroutecalculator/default.nix
+index 60e4efc65ceb..000000000000
+--- a/pkgs/development/python-modules/withings-api/default.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
+@@ -1,57 +0,0 @@
 -{
 -  lib,
+-  arrow,
 -  buildPythonPackage,
--  fetchPypi,
--  requests,
--  setuptools,
+-  fetchFromGitHub,
+-  poetry-core,
+-  pydantic,
+-  pytest-cov-stub,
+-  pytestCheckHook,
+-  requests-oauthlib,
+-  responses,
+-  typing-extensions,
 -}:
 -
--buildPythonPackage (finalAttrs: {
--  pname = "wazeroutecalculator";
--  version = "0.16";
+-buildPythonPackage rec {
+-  pname = "withings-api";
+-  version = "2.4.0";
 -  pyproject = true;
 -
--  src = fetchPypi {
--    inherit (finalAttrs) pname version;
--    hash = "sha256-tJip0tSlwr7a5UVH77dAPNHag4v1JShU1vHA9xKhbwg=";
+-  src = fetchFromGitHub {
+-    owner = "vangorra";
+-    repo = "python_withings_api";
+-    tag = version;
+-    hash = "sha256-8cOLHYnodPGk1b1n6xbVyW2iju3cG6MgnzYTKDsP/nw=";
 -  };
 -
--  build-system = [ setuptools ];
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail 'requests-oauth = ">=0.4.1"' '''
+-  '';
 -
--  dependencies = [ requests ];
+-  build-system = [ poetry-core ];
 -
--  # there are no tests
--  doCheck = false;
+-  dependencies = [
+-    arrow
+-    requests-oauthlib
+-    typing-extensions
+-    pydantic
+-  ];
 -
--  pythonImportsCheck = [ "WazeRouteCalculator" ];
+-  nativeCheckInputs = [
+-    pytest-cov-stub
+-    pytestCheckHook
+-    responses
+-  ];
+-
+-  pythonImportsCheck = [ "withings_api" ];
 -
 -  meta = {
--    description = "Calculate actual route time and distance with Waze API";
--    homepage = "https://github.com/kovacsbalu/WazeRouteCalculator";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ peterhoeg ];
+-    description = "Library for the Withings Health API";
+-    homepage = "https://github.com/vangorra/python_withings_api";
+-    changelog = "https://github.com/vangorra/python_withings_api/releases/tag/${version}";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ kittywitch ];
+-    broken = lib.versionAtLeast pydantic.version "2";
 -  };
--})
+-}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 662cfe2684f9..2e4cfe18efe7 100644
+index 2e4cfe18efe7..73bb6953bed3 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -998,6 +998,7 @@ mapAliases {
-   waqiasync = throw "'waqiasync' was removed because Home Assistant now uses 'aiowaqi'"; # added 2026-12-24
-   warrant = throw "'warrant' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-   WazeRouteCalculator = throw "'WazeRouteCalculator' has been renamed to/replaced by 'wazeroutecalculator'"; # Converted to throw 2025-10-29
-+  wazeroutecalculator = throw "'wazeroutecalculator' was removed because Home Assistant now uses 'pywaze'"; # added 2026-12-24
+@@ -1002,6 +1002,7 @@ mapAliases {
    websocket_client = throw "'websocket_client' has been renamed to/replaced by 'websocket-client'"; # Converted to throw 2025-10-29
    wgnlpy = throw "'wgnlpy' has been removed, as the upstream repository was unmaintained for several years"; # Converted to throw 2025-11-24
    whois = throw "'whois' has been removed because it is no longer supported upstream. Consider using whoisdomain instead."; # Added 2026-11-14
++  withings-api = throw "'withings-api' was removed because Home Assistant now uses 'aiowithings'"; # added 2026-12-24
+   worldengine = throw "worldengine has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-04
+   WSME = throw "'WSME' has been renamed to/replaced by 'wsme'"; # Converted to throw 2025-10-29
+   wxPython_4_2 = throw "'wxPython_4_2' has been renamed to/replaced by 'wxpython'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fae2169c54b8..fd5331307a2d 100644
+index fd5331307a2d..e4f2f244df81 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -22876,8 +22876,6 @@ self: super: with self; {
+@@ -23049,8 +23049,6 @@ self: super: with self; {
  
-   waymax = callPackage ../development/python-modules/waymax { };
+   wirerope = callPackage ../development/python-modules/wirerope { };
  
--  wazeroutecalculator = callPackage ../development/python-modules/wazeroutecalculator { };
+-  withings-api = callPackage ../development/python-modules/withings-api { };
 -
-   wcag-contrast-ratio = callPackage ../development/python-modules/wcag-contrast-ratio { };
+   withings-sync = callPackage ../development/python-modules/withings-sync { };
  
-   wcmatch = callPackage ../development/python-modules/wcmatch { };
+   wktutils = callPackage ../development/python-modules/wktutils { };
