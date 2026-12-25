@@ -1,15 +1,20 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] zennotes-desktop: 2.88.0 -> 2.102.1
-Date: Fri, 25 Dec 2026 19:35:55 +0000
-Message-ID: <607259.c8074735765@nixpkgs.nixlore.dev>
-In-Reply-To: <607259@nixpkgs.nixlore.dev>
-References: <607259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Change my Matrix ID
+Date: Fri, 25 Dec 2026 19:39:54 +0000
+Message-ID: <607320.r6509976952@nixpkgs.nixlore.dev>
+In-Reply-To: <607320@nixpkgs.nixlore.dev>
+References: <607320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607259#issuecomment-8074735765
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607320#pullrequestreview-6509976952
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> Commit c5e781882ccbfae9190737444ae773ba3c3ebf11's message's subject ("Change my Matrix ID") was detected as not meeting our guidelines because it does not contain a colon followed by a whitespace. There are likely other issues as well.
+> Error: Please review the guidelines at <https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions>, as well as the applicable area-specific guidelines linked there.
+
+Please use a commit message along the lines of:
+
+`maintainers: update realhackcraft Matrix user ID`
