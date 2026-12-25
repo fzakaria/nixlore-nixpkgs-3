@@ -1,94 +1,94 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python3Packages.garminconnect-aio: drop
-Date: Fri, 25 Dec 2026 01:11:03 +0000
-Message-ID: <607097.patch.7162b987b0d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python3Packages.geojson-client: drop
+Date: Fri, 25 Dec 2026 01:11:04 +0000
+Message-ID: <607097.patch.fe27eea86efd@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/7162b987b0d7c4042d93a3fd9f784497b89409dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/fe27eea86efdc3b15e0eb6060fd5641dbde760d1
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../garminconnect-aio/default.nix             | 42 -------------------
+ .../python-modules/geojson-client/default.nix | 42 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
  3 files changed, 1 insertion(+), 44 deletions(-)
- delete mode 100644 pkgs/development/python-modules/garminconnect-aio/default.nix
+ delete mode 100644 pkgs/development/python-modules/geojson-client/default.nix
 
-diff --git a/pkgs/development/python-modules/garminconnect-aio/default.nix b/pkgs/development/python-modules/garminconnect-aio/default.nix
+diff --git a/pkgs/development/python-modules/geojson-client/default.nix b/pkgs/development/python-modules/geojson-client/default.nix
 deleted file mode 100644
-index 906009976698..000000000000
---- a/pkgs/development/python-modules/garminconnect-aio/default.nix
+index 95c68b5e36bc..000000000000
+--- a/pkgs/development/python-modules/geojson-client/default.nix
 +++ /dev/null
 @@ -1,42 +0,0 @@
 -{
 -  lib,
--  aiohttp,
--  brotlipy,
 -  buildPythonPackage,
 -  fetchFromGitHub,
--  yarl,
--  setuptools,
+-  geojson,
+-  haversine,
+-  pytz,
+-  requests,
+-  pytestCheckHook,
 -}:
 -
--buildPythonPackage (finalAttrs: {
--  pname = "garminconnect-aio";
--  version = "0.1.4";
--  pyproject = true;
+-buildPythonPackage rec {
+-  pname = "geojson-client";
+-  version = "0.8";
+-  format = "setuptools";
 -
 -  src = fetchFromGitHub {
--    owner = "cyberjunky";
--    repo = "python-garminconnect-aio";
--    tag = finalAttrs.version;
--    hash = "sha256-GWY2kTG2D+wOJqM/22pNV5rLvWjAd4jxVGlHBou/T2g=";
+-    owner = "exxamalte";
+-    repo = "python-geojson-client";
+-    tag = "v${version}";
+-    hash = "sha256-nzM5P1ww6yWM3e2v3hRw0ECoYmRPhTs0Q7Wwicl+IpU=";
 -  };
 -
--  build-system = [ setuptools ];
--
--  dependencies = [
--    aiohttp
--    brotlipy
--    yarl
+-  propagatedBuildInputs = [
+-    geojson
+-    haversine
+-    pytz
+-    requests
 -  ];
 -
--  # Project has no tests
--  doCheck = false;
+-  nativeCheckInputs = [ pytestCheckHook ];
 -
--  pythonImportsCheck = [ "garminconnect_aio" ];
+-  pythonImportsCheck = [ "geojson_client" ];
 -
 -  meta = {
--    description = "Python module to interact with Garmin Connect";
--    homepage = "https://github.com/cyberjunky/python-garminconnect-aio";
--    license = lib.licenses.mit;
+-    description = "Python module for convenient access to GeoJSON feeds";
+-    homepage = "https://github.com/exxamalte/python-geojson-client";
+-    changelog = "https://github.com/exxamalte/python-geojson-client/blob/v${version}/CHANGELOG.md";
+-    license = lib.licenses.asl20;
 -    maintainers = with lib.maintainers; [ fab ];
 -  };
--})
+-}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index d0326a2e310b..f6fdf18f17c8 100644
+index f6fdf18f17c8..7ba76d8af006 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -345,6 +345,7 @@ mapAliases {
-   frida-python = frida; # added 2026-11-26
-   fuse = throw "'fuse-python' was removed, because it is stuck on the old, unmaintained fuse 2.x"; # Added 2026-05-30
-   fvs = throw "'fvs' has been removed due to being unused"; # Added 2026-05-23
-+  garminconnect-aio = throw "'garminconnect-aio' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+@@ -349,6 +349,7 @@ mapAliases {
    garminconnect-ha = throw "'garminconnect-ha' has been renamed to/replaced by 'garminconnect'"; # Converted to throw 2025-10-29
    garth = throw "'garth' was removed because Garmin changed its authentication flow, breaking new logins, and upstream is no longer maintained. See https://github.com/matin/garth#readme"; # Added 2026-11-09
    GeoIP = throw "'GeoIP' has been renamed to/replaced by 'geoip'"; # Converted to throw 2025-10-29
++  geojson-client = throw "'geojson-client' was removed because Home Assistant now uses 'aio-geojson-usgs-earthquakes'"; # added 2026-12-24
+   gepetto-gui = throw "'gepetto-gui' has been removed, as authors and most users moved to viser"; # Added 2026-03-24
+   gepetto-viewer = throw "'gepetto-viewer' has been removed, as authors and most users moved to viser"; # Added 2026-03-24
+   gepetto-viewer-corba = throw "'gepetto-viewer-corba' has been removed, as authors and most users moved to viser"; # Added 2026-03-24
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f8a83e478ec1..08e95c9a5611 100644
+index 08e95c9a5611..cbf8789327f6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6765,8 +6765,6 @@ self: super: with self; {
+@@ -6895,8 +6895,6 @@ self: super: with self; {
  
-   garminconnect = callPackage ../development/python-modules/garminconnect { };
+   geojson = callPackage ../development/python-modules/geojson { };
  
--  garminconnect-aio = callPackage ../development/python-modules/garminconnect-aio { };
+-  geojson-client = callPackage ../development/python-modules/geojson-client { };
 -
-   gassist-text = callPackage ../development/python-modules/gassist-text { };
+   geojson-pydantic = callPackage ../development/python-modules/geojson-pydantic { };
  
-   gast = callPackage ../development/python-modules/gast { };
+   geomet = callPackage ../development/python-modules/geomet { };
