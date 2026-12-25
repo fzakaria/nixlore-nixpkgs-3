@@ -1,65 +1,87 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio: add extraPythonPackages to wrapOBS
-Date: Fri, 25 Dec 2026 11:32:28 +0000
-Message-ID: <607194.patch.d10fc2d12401@nixpkgs.nixlore.dev>
-In-Reply-To: <607194@nixpkgs.nixlore.dev>
-References: <607194@nixpkgs.nixlore.dev>
+Subject: Build failure: cargo-llvm-cov
+Date: Fri, 25 Dec 2026 11:32:38 +0000
+Message-ID: <607195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607194/commits/d10fc2d12401e3e75702c7a8b7c825da5a13b91f
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607195
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/ob/obs-studio/package.nix | 2 +-
- pkgs/by-name/ob/obs-studio/wrapper.nix | 8 ++++++++
- 2 files changed, 9 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ob/obs-studio/package.nix b/pkgs/by-name/ob/obs-studio/package.nix
-index 2731e7b00af9..7c6ee69689a7 100644
---- a/pkgs/by-name/ob/obs-studio/package.nix
-+++ b/pkgs/by-name/ob/obs-studio/package.nix
-@@ -334,7 +334,7 @@ stdenv.mkDerivation (finalAttrs: {
-   );
- 
-   passthru = {
--    inherit cef;
-+    inherit cef python3;
-     updateScript = ./update.sh;
- 
-     # obs-studio-plugins, built against this OBS
-diff --git a/pkgs/by-name/ob/obs-studio/wrapper.nix b/pkgs/by-name/ob/obs-studio/wrapper.nix
-index 5f3a5fbf9859..40981dab5adf 100644
---- a/pkgs/by-name/ob/obs-studio/wrapper.nix
-+++ b/pkgs/by-name/ob/obs-studio/wrapper.nix
-@@ -9,12 +9,17 @@
- 
- {
-   plugins ? [ ],
-+  extraPythonPackages ? (_: [ ]),
- }:
- 
- let
-   # Some plugins needs extra environment, see obs-gstreamer for an example.
-   pluginArguments = lib.concatMap (plugin: plugin.obsWrapperArguments or [ ]) plugins;
-+  pythonPackages = extraPythonPackages obs-studio.python3.pkgs;
- in
-+assert lib.assertMsg (
-+  stdenv.hostPlatform.isDarwin -> pythonPackages == [ ]
-+) "wrapOBS: extraPythonPackages is only supported on Linux, where OBS embeds its own Python";
- if stdenv.hostPlatform.isDarwin then
-   # OBS.app, which starts OBS with the plugins' bundles
-   # (lib/obs-plugins/*.plugin) in OBS_PLUGINS_PATH. OBS loads its own modules
-@@ -89,6 +94,9 @@ else
-           ''--set OBS_LEGACY_PLUGINS_PATH "${pluginsJoined}/lib/obs-plugins"''
-           ''--set OBS_LEGACY_PLUGINS_DATA_PATH "${pluginsJoined}/share/obs/obs-plugins"''
-         ]
-+        ++ lib.optional (
-+          pythonPackages != [ ]
-+        ) ''--prefix PYTHONPATH : "${obs-studio.python3.pkgs.makePythonPath pythonPackages}"''
-         ++ lib.unique pluginArguments;
-       in
-       # Plugins in the new layout install lib/obs-modules/plugins/<plugin>.so
+- Unstable (27.05)
+
+### Steps to reproduce
+
+nix-build -A cargo-llvm-cov
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/358547123
+
+### Relevant log output
+
+```console
+failures:
+
+---- issue520 stdout ----
+
+thread 'issue520' (14795) panicked at tests/test.rs:518:45:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    issue520
+
+test result: FAILED. 39 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out;
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.4.0, NixOS, 27.05 (Axolotl), 27.05.20261223.8afdcc0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.36.1+1`
+ - nixpkgs: `/nix/store/a1mvk9wkgxxx55clbfwjjavdwq8h1yw9-source`
+
+### Notify maintainers
+
+@wucke13
+@matthiasbeyer
+@CobaltCause
+@chrjabs
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/607195
