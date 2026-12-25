@@ -1,41 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.2-38 -> 7.1.2-39
-Date: Fri, 25 Dec 2026 21:10:38 +0000
-Message-ID: <607398.patch.191328d3f338@nixpkgs.nixlore.dev>
-In-Reply-To: <607398@nixpkgs.nixlore.dev>
-References: <607398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] euphonica: add withMpd option for standalone player mode
+Date: Fri, 25 Dec 2026 21:11:05 +0000
+Message-ID: <607340.c8076518766@nixpkgs.nixlore.dev>
+In-Reply-To: <607340@nixpkgs.nixlore.dev>
+References: <607340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607398/commits/191328d3f3381fb0d5b3f8a3fde0502f79edc68e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607340#issuecomment-8076518766
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-38...7.1.2-39
+## `nixpkgs-review` result
 
-Changelog: https://github.com/ImageMagick/Website/blob/main/docs/changelog/index.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607340`
+Commit: `0fad4a5f07f455b71e41eec8d34dcec553d7ca35`
+
 ---
- pkgs/by-name/im/imagemagick/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/im/imagemagick/package.nix b/pkgs/by-name/im/imagemagick/package.nix
-index aadadcf3314c..62aeb8f1e3b3 100644
---- a/pkgs/by-name/im/imagemagick/package.nix
-+++ b/pkgs/by-name/im/imagemagick/package.nix
-@@ -69,13 +69,13 @@ assert libraqmSupport -> freetypeSupport;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.2-38";
-+  version = "7.1.2-39";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     tag = finalAttrs.version;
--    hash = "sha256-pmVlfiIUVwFRDA8/H8aXTsErP31rlmjiv1QTJkbVH0E=";
-+    hash = "sha256-AWLOKTk04jDnQsqAq/jd8ht0rq3hKdCBvd5oB0Hu1Bc=";
-   };
- 
-   outputs = [
+  ✅ 1 package built:
+
+- euphonica
