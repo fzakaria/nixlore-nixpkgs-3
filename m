@@ -1,27 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "dfjay" <dfjay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/initrd: add PKCS#11 support for LUKS unlocking
-Date: Fri, 25 Dec 2026 09:27:30 +0000
-Message-ID: <607101.rc5054077658@nixpkgs.nixlore.dev>
-In-Reply-To: <607101.patch.da2c332a3125@nixpkgs.nixlore.dev>
-References: <607101@nixpkgs.nixlore.dev> <607101.patch.da2c332a3125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerospace: 0.21.3-Beta -> 0.23.0-Beta
+Date: Fri, 25 Dec 2026 09:30:22 +0000
+Message-ID: <601806.c8062324268@nixpkgs.nixlore.dev>
+In-Reply-To: <601806@nixpkgs.nixlore.dev>
+References: <601806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607101#discussion_r5054077658
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601806#issuecomment-8062324268
+X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-initrd-luks-pkcs11.nix b/nixos/tests/systemd-initrd-luks-pkcs11.nix
-> @@ -0,0 +1,184 @@
-> [...]
-> +
-> +  # Allow the test node to set nixpkgs.overlays for the vmTools workaround.
-> +  node.pkgsReadOnly = false;
-> +
-> +  nodes.machine =
-> +    { pkgs, ... }:
-> +    {
-> +      # Temporary workaround: vmTools.initrdUtils omits libz.so.1. The disk
+## `nixpkgs-review` result
 
-Why and where do you need libz.so.1? Is there another issue / PR tracking the underlying issue?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601806`
+Commit: `73129f83732727b888641a1ceee6ad9e8f5d3abf`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- aerospace
