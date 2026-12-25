@@ -1,49 +1,15 @@
-From: "Marcel" <me@m4rc3l.de>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fractal: 14.3 -> 14.4
-Date: Fri, 25 Dec 2026 10:43:24 +0000
-Message-ID: <607182.patch.f827e8bcb295@nixpkgs.nixlore.dev>
-In-Reply-To: <607182@nixpkgs.nixlore.dev>
-References: <607182@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.marshmallow-3.26.1: requires flit-core 3.x
+Date: Fri, 25 Dec 2026 10:46:32 +0000
+Message-ID: <607150.c8063866764@nixpkgs.nixlore.dev>
+In-Reply-To: <607150@nixpkgs.nixlore.dev>
+References: <607150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607182/commits/f827e8bcb295ea843f3f54bbe7182e047f4d57d5
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607150#issuecomment-8063866764
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.gnome.org/World/fractal/-/compare/14.3...14.4
-
-Changelog: https://gitlab.gnome.org/World/fractal/-/releases/14.4
----
- pkgs/by-name/fr/fractal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fr/fractal/package.nix b/pkgs/by-name/fr/fractal/package.nix
-index 0daa6aec8184..031ae0caf004 100644
---- a/pkgs/by-name/fr/fractal/package.nix
-+++ b/pkgs/by-name/fr/fractal/package.nix
-@@ -34,7 +34,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fractal";
--  version = "14.3";
-+  version = "14.4";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -44,12 +44,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "World";
-     repo = "fractal";
-     tag = finalAttrs.version;
--    hash = "sha256-AHksQ+DXIf/wFj/K24xbiT5Qr6tbzRHOLnCDMlAbTC0=";
-+    hash = "sha256-ZIbSTO330UKQyim6bKbnqSNujtflKwlnOvC8tu+PkRw=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-wRTXNnM8NscEjNbO7sXaO8LM1u2iuDYUtVuot7csBcg=";
-+    hash = "sha256-gd+l5rUnU9iEPFJIh0RLl0n8YGKp7SU6UWcIXKyBFiQ=";
-   };
- 
-   patches = [
+see https://github.com/NixOS/nixpkgs/pull/607168
