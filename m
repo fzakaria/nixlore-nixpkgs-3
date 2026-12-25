@@ -1,51 +1,77 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpqxx: use meta.cmakeConfigModules, fix its test, use --replace-fail, tag
-Date: Fri, 25 Dec 2026 13:45:17 +0000
-Message-ID: <607223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpqxx: use meta.cmakeConfigModules, fix its test, use --replace-fail, tag
+Date: Fri, 25 Dec 2026 13:45:18 +0000
+Message-ID: <607223.patch.cb0a22734444@nixpkgs.nixlore.dev>
+In-Reply-To: <607223@nixpkgs.nixlore.dev>
+References: <607223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607223/commits/cb0a2273444458008f97e80d9196a63d4e546a0f
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split off from https://github.com/NixOS/nixpkgs/pull/607221 because it changes the actual derivation.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607223
-base-commit: 8d8a7d3b8f6298758e3b752511ebc62f16a9f433
+ pkgs/by-name/li/libpqxx/package.nix | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/li/libpqxx/package.nix b/pkgs/by-name/li/libpqxx/package.nix
+index cf894fe6a824..d894383e1eba 100644
+--- a/pkgs/by-name/li/libpqxx/package.nix
++++ b/pkgs/by-name/li/libpqxx/package.nix
+@@ -19,7 +19,7 @@
+   src = fetchFromGitHub {
+     owner = "jtv";
+     repo = "libpqxx";
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     hash = "sha256-A33Z6xSIReYHHS3KerBSDTuo59tixduxXVEMfa/2I7A=";
+   };
+ 
+@@ -31,7 +31,7 @@
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = [ libpq ];
++  propagatedBuildInputs = [ libpq ];
+ 
+   nativeCheckInputs = [
+     postgresql
+@@ -45,11 +45,11 @@
+   postInstall = ''
+     # cmake somehow messes up that file so make it manually
+     substitute ../libpqxx.pc.in $out/lib/pkgconfig/libpqxx.pc \
+-      --subst-var-by prefix ${placeholder "out"} \
+-      --subst-var-by exec_prefix ${placeholder "out"} \
+-      --subst-var-by libdir ${placeholder "out"}/lib \
+-      --subst-var-by includedir ${placeholder "dev"}/include \
+-      --subst-var-by VERSION ${lib.escapeShellArg finalAttrs.version}
++      --replace-fail "@prefix@" ${placeholder "out"} \
++      --replace-fail "@exec_prefix@" ${placeholder "out"} \
++      --replace-fail "@libdir@" ${placeholder "out"}/lib \
++      --replace-fail "@includedir@" ${placeholder "dev"}/include \
++      --replace-fail "@VERSION@" ${lib.escapeShellArg finalAttrs.version}
+   '';
+ 
+   checkPhase = ''
+@@ -66,10 +66,7 @@
+ 
+   passthru.tests = {
+     pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
+-    cmake-config = testers.hasCmakeConfigModules {
+-      package = finalAttrs.finalPackage;
+-      moduleNames = [ "libpqxx" ];
+-    };
++    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
+   };
+ 
+   meta = {
+@@ -80,6 +77,7 @@
+     license = lib.licenses.bsd3;
+     maintainers = [ ];
+     pkgConfigModules = [ "libpqxx" ];
++    cmakeConfigModules = [ "libpqxx" ];
+     platforms = lib.platforms.unix;
+   };
+ })
