@@ -1,42 +1,52 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/53] dlib: use meta.cmakeConfigModules
-Date: Fri, 25 Dec 2026 13:44:09 +0000
-Message-ID: <607221.patch.fea913a855f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/53] hdf5: use meta.{pkg,cmake}ConfigModules, add test, standardize test name
+Date: Fri, 25 Dec 2026 13:44:10 +0000
+Message-ID: <607221.patch.c01696075edd@nixpkgs.nixlore.dev>
 In-Reply-To: <607221@nixpkgs.nixlore.dev>
 References: <607221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/fea913a855f6b814c2d9c7cdddb30d7ee5dc68cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/c01696075edd9a6b5c9de20b6e1946fc91f2ee63
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dl/dlib/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/hd/hdf5/package.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/dl/dlib/package.nix b/pkgs/by-name/dl/dlib/package.nix
-index bd8a63cb6f50..fb331fa57c46 100644
---- a/pkgs/by-name/dl/dlib/package.nix
-+++ b/pkgs/by-name/dl/dlib/package.nix
-@@ -86,10 +86,7 @@
+diff --git a/pkgs/by-name/hd/hdf5/package.nix b/pkgs/by-name/hd/hdf5/package.nix
+index 1f42733f6a43..562a27e3bd0e 100644
+--- a/pkgs/by-name/hd/hdf5/package.nix
++++ b/pkgs/by-name/hd/hdf5/package.nix
+@@ -112,12 +112,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru = {
      tests = {
-       python-dlib = python3Packages.dlib;
-       pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
--      cmake-config = testers.hasCmakeConfigModules {
--        moduleNames = [ "dlib" ];
--        package = finalAttrs.finalPackage;
+-      cmake = testers.hasCmakeConfigModules {
+-        package = finalAttrs.finalPackage.dev;
+-        moduleNames = [
+-          "hdf5"
+-        ];
 -      };
-+      cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
++      cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage.dev; };
++      pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage.dev; };
+       inherit (python3Packages) xarray;
      };
      inherit
-       cudaSupport
-@@ -106,6 +103,7 @@
-     license = lib.licenses.boost;
-     maintainers = with lib.maintainers; [ christopherpoole ];
-     pkgConfigModules = [ "dlib-1" ];
-+    cmakeConfigModules = [ "dlib" ];
+@@ -220,5 +216,14 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+     homepage = "https://www.hdfgroup.org/HDF5/";
      platforms = lib.platforms.unix;
++    pkgConfigModules = [
++      "hdf5"
++      "hdf5_cpp"
++      "hdf5_hl"
++      "hdf5_hl_cpp"
++    ];
++    cmakeConfigModules = [
++      "hdf5"
++    ];
    };
  })
