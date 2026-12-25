@@ -1,15 +1,15 @@
 From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simh: 3.12-2 -> 3.12-5
-Date: Fri, 25 Dec 2026 19:46:37 +0000
-Message-ID: <607353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] spigot: 20240909.f158e08 -> 20261009.b2c2295
+Date: Fri, 25 Dec 2026 19:47:12 +0000
+Message-ID: <607354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607354
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225194637.OKY-HWppcX3XX6ZVgpsq5l6R--Uqfq_brd4yGFElOHQ@z>
+Message-ID: <20261225194712.j-pxaM5divm7LYiBnAlSBrerzK15maYaWnL4aYKrEwg@z>
 
 
 Assisted-by: Claude Code (claude-sonnet-5-6)
@@ -50,5 +50,5 @@ Assisted-by: Claude Code (claude-sonnet-5-6)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607353
+GitHub: https://github.com/NixOS/nixpkgs/pull/607354
 base-commit: 5a58e4223f2b67e5e227577aa1f10e51b9e71104
