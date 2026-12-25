@@ -1,272 +1,243 @@
-From: "ginkogruen" <jasper@wolter-koeln.de>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gleam: 1.19.2 -> 1.20.0
-Date: Mon, 21 Dec 2026 14:24:35 +0000
-Message-ID: <605561.patch.055c05df0086@nixpkgs.nixlore.dev>
-In-Reply-To: <605561@nixpkgs.nixlore.dev>
-References: <605561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.forecast-solar: pin to pytest 9.1
+Date: Fri, 25 Dec 2026 19:17:01 +0000
+Message-ID: <607345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605561/commits/055c05df0086d8c8ccd45881a766a20931cc1486
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607345
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../fix-for-CVE-2026-115905-cargoDeps.patch   | 152 ------------------
- .../gl/gleam/fix-for-CVE-2026-115905.patch    |  44 -----
- pkgs/by-name/gl/gleam/package.nix             |  17 +-
- 3 files changed, 7 insertions(+), 206 deletions(-)
- delete mode 100644 pkgs/by-name/gl/gleam/fix-for-CVE-2026-115905-cargoDeps.patch
- delete mode 100644 pkgs/by-name/gl/gleam/fix-for-CVE-2026-115905.patch
+similar to https://github.com/NixOS/nixpkgs/pull/606846
 
-diff --git a/pkgs/by-name/gl/gleam/fix-for-CVE-2026-115905-cargoDeps.patch b/pkgs/by-name/gl/gleam/fix-for-CVE-2026-115905-cargoDeps.patch
-deleted file mode 100644
-index 8c2cece5a399..000000000000
---- a/pkgs/by-name/gl/gleam/fix-for-CVE-2026-115905-cargoDeps.patch
-+++ /dev/null
-@@ -1,152 +0,0 @@
--From d910d560242581cb47742ec6928e04f2a18a9fb6 Mon Sep 17 00:00:00 2001
--From: Jan Fooken <dev@janvhs.com>
--Date: Sat, 28 Nov 2026 13:37:49 +0100
--Subject: [PATCH] Update Cargo.lock file due to several security issues in the
-- zip crate
--
--The zip crate prior to version 9.0.5 is affected by the following CVEs:
--  * CVE-2026-115905
--  * CVE-2026-115906
--  * CVE-2026-115907
--  * CVE-2026-115908
--  * CVE-2026-115909
--
--Versions prior to 9.1.0 are affected by the following relevant GitHub
--security advisories:
--  * GHSA-wjr6-mhvj-cjvm
--  * GHSA-gmfj-vffv-32pw
-----
-- Cargo.lock | 39 +++++++++++++++++++++++++++------------
-- 1 file changed, 27 insertions(+), 12 deletions(-)
--
--diff --git a/Cargo.lock b/Cargo.lock
--index 6c172ab68..8b6f90eb6 100644
----- a/Cargo.lock
--+++ b/Cargo.lock
--@@ -738,6 +738,15 @@ version = "0.10.2"
-- source = "registry+https://github.com/rust-lang/crates.io-index"
-- checksum = "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
-- 
--+[[package]]
--+name = "constant_time_eq"
--+version = "0.6.2"
--+source = "registry+https://github.com/rust-lang/crates.io-index"
--+checksum = "144e7f1de087984240b7816d47f698b414979faa6f40839c5b86d6bd47db57b7"
--+dependencies = [
--+ "rustversion",
--+]
--+
-- [[package]]
-- name = "cookie-factory"
-- version = "0.3.3"
--@@ -1536,7 +1545,7 @@ dependencies = [
--  "ignore",
--  "imbl",
--  "insta",
--- "itertools 0.13.0",
--+ "itertools 0.15.0",
--  "lsp-server",
--  "opener",
--  "pretty_assertions",
--@@ -1548,7 +1557,7 @@ dependencies = [
--  "same-file",
--  "serde",
--  "serde_json",
--- "sha2 0.10.9",
--+ "sha2 0.11.0",
--  "strum",
--  "tar",
--  "tempfile",
--@@ -1591,7 +1600,7 @@ dependencies = [
--  "imbl",
--  "indexmap",
--  "insta",
--- "itertools 0.13.0",
--+ "itertools 0.15.0",
--  "lsp-server",
--  "num-bigint 0.5.1",
--  "num-traits",
--@@ -1630,7 +1639,7 @@ dependencies = [
--  "camino",
--  "ecow",
--  "gleam-core",
--- "itertools 0.13.0",
--+ "itertools 0.15.0",
--  "pretty-arena",
--  "pretty_assertions",
--  "src-span",
--@@ -1650,7 +1659,7 @@ dependencies = [
--  "hexpm",
--  "imbl",
--  "insta",
--- "itertools 0.13.0",
--+ "itertools 0.15.0",
--  "lsp-server",
--  "num-bigint 0.5.1",
--  "serde",
--@@ -1673,7 +1682,7 @@ dependencies = [
--  "gleam-format",
--  "hexpm",
--  "imbl",
--- "itertools 0.13.0",
--+ "itertools 0.15.0",
--  "serde",
--  "serde-wasm-bindgen",
--  "termcolor",
--@@ -4091,7 +4100,7 @@ dependencies = [
--  "gleam-core",
--  "imbl",
--  "insta",
--- "itertools 0.13.0",
--+ "itertools 0.15.0",
--  "regex",
--  "test-helpers-rs",
--  "toml 1.1.4+spec-1.1.0",
--@@ -4105,7 +4114,7 @@ dependencies = [
--  "gleam-core",
--  "imbl",
--  "insta",
--- "itertools 0.13.0",
--+ "itertools 0.15.0",
--  "regex",
--  "test-helpers-rs",
--  "toml 1.1.4+spec-1.1.0",
--@@ -4457,9 +4466,9 @@ checksum = "6af6ae20167a9ece4bcb41af5b80f8a1f1df981f6391189ce00fd257af04126a"
-- 
-- [[package]]
-- name = "typed-path"
---version = "0.12.3"
--+version = "0.13.0"
-- source = "registry+https://github.com/rust-lang/crates.io-index"
---checksum = "8e28f89b80c87b8fb0cf04ab448d5dd0dd0ade2f8891bae878de66a75a28600e"
--+checksum = "9ce898823d8cd0f028662d2f349694b1af0a5cc9be83f1d213a00d3147445e1e"
-- 
-- [[package]]
-- name = "typenum"
--@@ -5098,15 +5107,21 @@ dependencies = [
-- 
-- [[package]]
-- name = "zip"
---version = "8.6.0"
--+version = "9.9.0"
-- source = "registry+https://github.com/rust-lang/crates.io-index"
---checksum = "2d04a6b5381502aa6087c94c669499eb1602eb9c5e8198e534de571f7154809b"
--+checksum = "07db37dec4a7c468df4723fba4cadb4822d1d0f10dbea367100b6a6881b2a9c9"
-- dependencies = [
--+ "constant_time_eq",
--  "crc32fast",
--  "flate2",
--+ "getrandom 0.4.3",
--  "indexmap",
--+ "libc",
--  "memchr",
--+ "nix",
--  "typed-path",
--+ "windows-sys 0.61.2",
--+ "zeroize",
--  "zopfli",
-- ]
-- 
---- 
--2.54.0
--
-diff --git a/pkgs/by-name/gl/gleam/fix-for-CVE-2026-115905.patch b/pkgs/by-name/gl/gleam/fix-for-CVE-2026-115905.patch
-deleted file mode 100644
-index e0550fb1a1b1..000000000000
---- a/pkgs/by-name/gl/gleam/fix-for-CVE-2026-115905.patch
-+++ /dev/null
-@@ -1,44 +0,0 @@
--From: Jan Fooken <jan.fooken@suse.com>
--Date: 2026-10-27 14:21:33 +0000
--Subject: Update zip crate due to several security issues
--References: bsc#1287931 GHSA-wjr6-mhvj-cjvm GHSA-gmfj-vffv-32pw
--Upstream: never
--
--The zip crate prior to version 9.0.5 is affected by the following CVEs:
--  * CVE-2026-115905
--  * CVE-2026-115906
--  * CVE-2026-115907
--  * CVE-2026-115908
--  * CVE-2026-115909
--
--Versions prior to 9.1.0 are affected by the following relevant GitHub
--security advisories:
--  * GHSA-wjr6-mhvj-cjvm
--  * GHSA-gmfj-vffv-32pw
--
--Index: gleam-1.17.0/compiler-cli/Cargo.toml
--===================================================================
----- gleam-1.17.0.orig/compiler-cli/Cargo.toml
--+++ gleam-1.17.0/compiler-cli/Cargo.toml
--@@ -34,7 +34,7 @@ fslock = "0"
-- # Provides a way to determine if two files are the same using filesystem node ids
-- same-file = "1"
-- # Creation of zip files
---zip = { version = "8", features = ["deflate"], default-features = false }
--+zip = { version = "9.1.0", features = ["deflate"], default-features = false }
-- 
-- async-trait.workspace = true
-- base16.workspace = true
--Index: gleam-1.17.0/compiler-cli/src/fs.rs
--===================================================================
----- gleam-1.17.0.orig/compiler-cli/src/fs.rs
--+++ gleam-1.17.0/compiler-cli/src/fs.rs
--@@ -866,7 +866,7 @@ impl<W: Write + io::Seek> ZipArchive<W>
--         Ok(())
--     }
-- 
---    fn options(&self) -> zip::write::FileOptions<'static, ()> {
--+    fn options(&self) -> zip::write::FileOptions<'static, 'static, ()> {
--         zip::write::SimpleFileOptions::default()
--     }
-- }
-diff --git a/pkgs/by-name/gl/gleam/package.nix b/pkgs/by-name/gl/gleam/package.nix
-index 2eefe1450bad..dc4bdd4580db 100644
---- a/pkgs/by-name/gl/gleam/package.nix
-+++ b/pkgs/by-name/gl/gleam/package.nix
-@@ -17,23 +17,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gleam";
--  version = "1.19.2";
-+  version = "1.20.0-rc1";
- 
-   src = fetchFromGitHub {
-     owner = "gleam-lang";
-     repo = "gleam";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-L7M1/nGDiB4D+yX1cjQ7mqNQ7YuC1BctLXEvnNjPz7A=";
-+    hash = "sha256-94GKL60utd9qOctd/yq2/SpuZH4Onju0BU1z7AGFufw=";
-   };
- 
--  cargoPatches = [
--    # Upgrade the zip crate to at least version 9.1 due to several CVEs
--    ./fix-for-CVE-2026-115905.patch
--    # Upgrade the Cargo lock file, because of the Nix offline builds
--    ./fix-for-CVE-2026-115905-cargoDeps.patch
--  ];
--
--  cargoHash = "sha256-BPp86e7TAEZb8iEFmqewqDna3Xf3tcZooO9iTfQA9q0=";
-+  cargoHash = "sha256-kdVEZM03rXF7bAznw44eGWFg7Quh/ViugTRh2+IWa/w=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -60,6 +53,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # These tests make network requests
-     "--skip=tests::output::echo_dict"
-     "--skip=tests::escript_success_with_dependency"
-+    "--skip=tests::gleam_docs_build"
-+    "--skip=tests::publish_default_main"
-+    "--skip=tests::gleam_run_and_test_inside_newly_created_project"
-+    "--skip=tests::root_package_is_not_compiled_when_running_a_dependency_module"
-     # checks files that would be gitignored, but we're not in a git repo
-     "--skip=tests::all_files_have_copyright_notice"
-   ];
+package doesn't build on `nixos-unstable` (or `master` for that matter) due to failures in `pytestCheckPhase`, pinning pytest to 9.1 fixes it
+
+seems related to / caused by https://github.com/pytest-dev/pytest/pull/14984/
+
+build log on current `master`
+```
+building '/nix/store/2ricz9rdmg2ifq9f2vr0chyyf1mqahm4-python3.14-forecast-solar-6.0.0.drv'...
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing pypa-build-hook
+Using pypaBuildPhase
+Sourcing python-runtime-deps-check-hook
+Using pythonRuntimeDepsCheckHook
+Sourcing pypa-install-hook
+Using pypaInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-metadata-check-hook.sh
+Using pythonMetadataCheckPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing pyproject-version-patch-hook.sh
+Sourcing pytest-check-hook
+Using pytestCheckPhase
+Running phase: unpackPhase
+unpacking source archive /nix/store/j0l50v7b9y041kyylsf4kxp24fmp5fq3-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/uv.lock"
+Running phase: patchPhase
+Executing pyprojectVersionPatchPhase
+Changing version in pyproject.toml from '0.0.0' to '6.0.0'.
+Finished executing pyprojectVersionPatchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built forecast_solar-6.0.0-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for forecast_solar-6.0.0-py3-none-any.whl
+Finished executing pythonRuntimeDepsCheck
+Running phase: installPhase
+Executing pypaInstallPhase
+Successfully installed forecast_solar-6.0.0-py3-none-any.whl
+Finished executing pypaInstallPhase
+Running phase: pythonOutputDistPhase
+Executing pythonOutputDistPhase
+Finished executing pythonOutputDistPhase
+Running phase: fixupPhase
+shrinking RPATHs of ELF executables and libraries in /nix/store/zkbn6irrldl5g1s9v4rp1c9yx3332qv1-python3.14-forecast-solar-6.0.0-dist
+checking for references to /build/ in /nix/store/zkbn6irrldl5g1s9v4rp1c9yx3332qv1-python3.14-forecast-solar-6.0.0-dist...
+patching script interpreter paths in /nix/store/zkbn6irrldl5g1s9v4rp1c9yx3332qv1-python3.14-forecast-solar-6.0.0-dist
+shrinking RPATHs of ELF executables and libraries in /nix/store/5i99qi77nvz8f00zq34vhwv6lf1c4gch-python3.14-forecast-solar-6.0.0
+checking for references to /build/ in /nix/store/5i99qi77nvz8f00zq34vhwv6lf1c4gch-python3.14-forecast-solar-6.0.0...
+patching script interpreter paths in /nix/store/5i99qi77nvz8f00zq34vhwv6lf1c4gch-python3.14-forecast-solar-6.0.0
+stripping (with command strip and flags -S -p) in /nix/store/5i99qi77nvz8f00zq34vhwv6lf1c4gch-python3.14-forecast-solar-6.0.0/lib
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+Running phase: pythonRemoveBinBytecodePhase
+Running phase: pythonImportsCheckPhase
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: forecast_solar
+Running phase: pythonMetadataCheckPhase
+Executing pythonMetadataCheckPhase
+Running phase: pytestCheckPhase
+Executing pytestCheckPhase
+pytest flags: -m pytest -k not\ \(test_api_key_validation\)\ and\ not\ \(test_estimated_forecast\)\ and\ not\ \(test_internal_session\)\ and\ not\ \(test_json_request\)\ and\ not\ \(test_plane_validation\)\ and\ not\ \(test_status_400\)\ and\ not\ \(test_status_401\)\ and\ not\ \(test_status_422\)\ and\ not\ \(test_status_429\)
+/nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:217: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.14.11, pytest-9.2.0, pluggy-1.7.0
+rootdir: /build/source
+configfile: pyproject.toml
+plugins: aresponses-3.0.0, asyncio-0.26.0, cov-stub-1.0.0, pytest_freezer-0.4.9, syrupy-7.0.4
+asyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 0 items / 3 errors
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_exceptions.py ___________________
+/nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:762: in _patched_collect
+    return collector.__original_collect()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/nix/store/pj1jrpvasywq3wgdjs296hxrrg62iw14-python3.14-pytest-9.2.0/lib/python3.14/site-packages/_pytest/python.py:587: in collect
+    return super().collect()
+           ^^^^^^^^^^^^^^^^^
+/nix/store/pj1jrpvasywq3wgdjs296hxrrg62iw14-python3.14-pytest-9.2.0/lib/python3.14/site-packages/_pytest/python.py:453: in collect
+    res = ihook.pytest_pycollect_makeitem(
+/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:647: in pytest_pycollect_makeitem_convert_async_functions_to_subclass
+    ) = hook_result.get_result()
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+          ^^^^^
+/nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:629: in pytest_pycollect_makeitem_preprocess_async_fixtures
+    _preprocess_async_fixtures(collector, _HOLDER)
+/nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:251: in _preprocess_async_fixtures
+    for fixtures in fixturemanager._arg2fixturedefs.values():
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'FixtureManager' object has no attribute '_arg2fixturedefs'. Did you mean: '_arg2node2fixturedefs'?
+___________________ ERROR collecting tests/test_forecast.py ____________________
+/nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:762: in _patched_collect
+    return collector.__original_collect()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/nix/store/pj1jrpvasywq3wgdjs296hxrrg62iw14-python3.14-pytest-9.2.0/lib/python3.14/site-packages/_pytest/python.py:587: in collect
+    return super().collect()
+           ^^^^^^^^^^^^^^^^^
+/nix/store/pj1jrpvasywq3wgdjs296hxrrg62iw14-python3.14-pytest-9.2.0/lib/python3.14/site-packages/_pytest/python.py:453: in collect
+    res = ihook.pytest_pycollect_makeitem(
+/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:647: in pytest_pycollect_makeitem_convert_async_functions_to_subclass
+    ) = hook_result.get_result()
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+          ^^^^^
+/nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:629: in pytest_pycollect_makeitem_preprocess_async_fixtures
+    _preprocess_async_fixtures(collector, _HOLDER)
+/nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:251: in _preprocess_async_fixtures
+    for fixtures in fixturemanager._arg2fixturedefs.values():
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'FixtureManager' object has no attribute '_arg2fixturedefs'. Did you mean: '_arg2node2fixturedefs'?
+____________________ ERROR collecting tests/test_models.py _____________________
+/nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:762: in _patched_collect
+    return collector.__original_collect()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/nix/store/pj1jrpvasywq3wgdjs296hxrrg62iw14-python3.14-pytest-9.2.0/lib/python3.14/site-packages/_pytest/python.py:587: in collect
+    return super().collect()
+           ^^^^^^^^^^^^^^^^^
+/nix/store/pj1jrpvasywq3wgdjs296hxrrg62iw14-python3.14-pytest-9.2.0/lib/python3.14/site-packages/_pytest/python.py:453: in collect
+    res = ihook.pytest_pycollect_makeitem(
+/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:647: in pytest_pycollect_makeitem_convert_async_functions_to_subclass
+    ) = hook_result.get_result()
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+          ^^^^^
+/nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:629: in pytest_pycollect_makeitem_preprocess_async_fixtures
+    _preprocess_async_fixtures(collector, _HOLDER)
+/nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:251: in _preprocess_async_fixtures
+    for fixtures in fixturemanager._arg2fixturedefs.values():
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'FixtureManager' object has no attribute '_arg2fixturedefs'. Did you mean: '_arg2node2fixturedefs'?
+=============================== warnings summary ===============================
+../../nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:14
+../../nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:14
+  /nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:14: DeprecationWarning: 'asyncio.AbstractEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+    from asyncio import AbstractEventLoop, AbstractEventLoopPolicy
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_exceptions.py - AttributeError: 'FixtureManager' object has no attribute '_arg2fixturedefs'...
+ERROR tests/test_forecast.py - AttributeError: 'FixtureManager' object has no attribute '_arg2fixturedefs'...
+ERROR tests/test_models.py - AttributeError: 'FixtureManager' object has no attribute '_arg2fixturedefs'...
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+======================== 2 warnings, 3 errors in 0.28s =========================
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607345
+base-commit: 0d29900d8b3db967dd54b1b7f41bdf26b812030c
