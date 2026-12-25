@@ -1,89 +1,87 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python3Packages.samsungctl: drop
-Date: Fri, 25 Dec 2026 01:11:52 +0000
-Message-ID: <607097.patch.38280230a405@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python3Packages.schiene: drop
+Date: Fri, 25 Dec 2026 01:11:53 +0000
+Message-ID: <607097.patch.11b342c1bbe7@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/38280230a40532d5a0bd5ed02c85bcf587cbdfec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/11b342c1bbe78f8d653ee8f07c62faa8150247c6
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/samsungctl/default.nix     | 37 -------------------
+ .../python-modules/schiene/default.nix        | 35 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 39 deletions(-)
- delete mode 100644 pkgs/development/python-modules/samsungctl/default.nix
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 37 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/schiene/default.nix
 
-diff --git a/pkgs/development/python-modules/samsungctl/default.nix b/pkgs/development/python-modules/samsungctl/default.nix
+diff --git a/pkgs/development/python-modules/schiene/default.nix b/pkgs/development/python-modules/schiene/default.nix
 deleted file mode 100644
-index 801375b5f339..000000000000
---- a/pkgs/development/python-modules/samsungctl/default.nix
+index 2c3483ac0e95..000000000000
+--- a/pkgs/development/python-modules/schiene/default.nix
 +++ /dev/null
-@@ -1,37 +0,0 @@
+@@ -1,35 +0,0 @@
 -{
 -  lib,
+-  beautifulsoup4,
 -  buildPythonPackage,
 -  fetchPypi,
--
--  # extra: websocket
--  websocket-client,
+-  requests,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "samsungctl";
--  version = "0.7.1";
+-  pname = "schiene";
+-  version = "0.26";
 -  format = "setuptools";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-L8F1+3MLOeuu1dldsXim2u7BuAIUawEW7RPnYpob/0Y=";
+-    hash = "sha256-sCaVrHqQZwAZDXIjh4Rg9ZT/EQSbrOPdSyT8oofCsmA=";
 -  };
 -
--  optional-dependencies = {
--    websocket = [ websocket-client ];
--    # interactive_ui requires curses package
--  };
+-  propagatedBuildInputs = [
+-    requests
+-    beautifulsoup4
+-  ];
 -
--  # no tests
+-  # Module has no tests
 -  doCheck = false;
 -
--  pythonImportsCheck = [ "samsungctl" ];
+-  pythonImportsCheck = [ "schiene" ];
 -
 -  meta = {
--    description = "Remote control Samsung televisions via a TCP/IP connection";
--    mainProgram = "samsungctl";
--    homepage = "https://github.com/Ape/samsungctl";
+-    description = "Python library for interacting with Bahn.de";
+-    homepage = "https://github.com/kennell/schiene";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ hexa ];
+-    maintainers = with lib.maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index c0ec0b508152..5eb4c6158dae 100644
+index 5eb4c6158dae..e24d7fe82d54 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -848,6 +848,7 @@ mapAliases {
-   ruffus = throw "'ruffus' has been removed as it was unmaintained and abandoned upstream"; # Added 2026-03-21
-   russound = throw "'russound' was removed because Home Assistant now uses 'aiorussound'"; # added 2026-12-24
-   sabyenc3 = throw "'sabyenc3' was removed because its only consumer, SABnzbd, now uses 'sabctools'"; # added 2026-12-21
-+  samsungctl = throw "'samsungctl' was removed because Home Assistant now uses 'samsungtvws'"; # added 2026-12-24
+@@ -852,6 +852,7 @@ mapAliases {
    sane = python-sane; # added 2026-12-16
    sapi-python-client = throw "'sapi-python-client' has been renamed to/replaced by 'kbcstorage'"; # Converted to throw 2025-10-29
    schemainspect = throw "schemainspect has been removed because it has transitively been marked broken since May 2024, and is unmaintained upstream."; # Added 2025-10-11
++  schiene = throw "'schiene' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+   scikitimage = throw "'scikitimage' has been renamed to/replaced by 'scikit-image'"; # Converted to throw 2025-10-29
+   scikitlearn = throw "'scikitlearn' has been renamed to/replaced by 'scikit-learn'"; # Converted to throw 2025-10-29
+   scrapy-fake-useragent = throw "scrapy-fake-useragent has been removed because it is incompatible with scrapy >= 2.14"; # Added 2026-01-14
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c39a9f6a10f9..f1ae8fe6860d 100644
+index f1ae8fe6860d..77a8dc7c97af 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18912,8 +18912,6 @@ self: super: with self; {
+@@ -18994,8 +18994,6 @@ self: super: with self; {
  
-   samsung-exlink = callPackage ../development/python-modules/samsung-exlink { };
+   schemdraw = callPackage ../development/python-modules/schemdraw { };
  
--  samsungctl = callPackage ../development/python-modules/samsungctl { };
+-  schiene = callPackage ../development/python-modules/schiene { };
 -
-   samsungtvws = callPackage ../development/python-modules/samsungtvws { };
+   scholarly = callPackage ../development/python-modules/scholarly { };
  
-   saneyaml = callPackage ../development/python-modules/saneyaml { };
+   schwifty = callPackage ../development/python-modules/schwifty { };
