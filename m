@@ -1,20 +1,20 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rose-pine-icon-theme: fix version
-Date: Fri, 25 Dec 2026 23:40:18 +0000
-Message-ID: <607446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] selectdefaultapplication: fix version
+Date: Fri, 25 Dec 2026 23:46:09 +0000
+Message-ID: <607448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607448
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225234018.9hB7F2WAZxWTsLP4Dq0S_DCtXIvFbRAGhCYqr1VrIW0@z>
+Message-ID: <20261225234609.nUhwrUvBJ0J62291mJX6sSK2kpFf_RJW8pYiEaKe1TM@z>
 
 ## Things done
 
 - part of: https://github.com/NixOS/nixpkgs/issues/541820
-- see https://github.com/rose-pine/gtk/commit/7a4c40989fd42fd8d4a797f460c79fc4a085c304
+- see https://github.com/sandsmark/selectdefaultapplication/commit/c752df6ba8caceeef54bcf6527f1bccc2ca8202a
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -49,5 +49,5 @@ Message-ID: <20261225234018.9hB7F2WAZxWTsLP4Dq0S_DCtXIvFbRAGhCYqr1VrIW0@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607446
-base-commit: a744174f99cce577744fa4629dff04dc862ff9f0
+GitHub: https://github.com/NixOS/nixpkgs/pull/607448
+base-commit: 1640c9438e91e0f47aa1be0cf0f99831424217e2
