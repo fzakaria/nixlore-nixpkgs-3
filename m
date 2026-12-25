@@ -1,30 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskell.compiler.ghc9103DebianBinary: init
-Date: Fri, 25 Dec 2026 17:23:59 +0000
-Message-ID: <607234.rc5056274447@nixpkgs.nixlore.dev>
-In-Reply-To: <607234.rc5055521670@nixpkgs.nixlore.dev>
-References: <607234@nixpkgs.nixlore.dev> <607234.rc5055521670@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 23:32:34 +0000
+Message-ID: <607234.c8079109984@nixpkgs.nixlore.dev>
+In-Reply-To: <607234@nixpkgs.nixlore.dev>
+References: <607234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607234#discussion_r5056274447
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607234#issuecomment-8079109984
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225172359.QPN2wd4-8sKMXgG-6OcA8mcIO1Q6MQNlF1j5jq8GxNg@z>
+Message-ID: <20261225233234.cW6G1jGYpCP2t2Wx19owpInBUItu2pKtMu6xvLSiekM@z>
 
-> diff --git a/pkgs/development/compilers/ghc/9.10.3-debian-binary.nix b/pkgs/development/compilers/ghc/9.10.3-debian-binary.nix
-> @@ -0,0 +1,357 @@
-> [...]
-> +      ];
-> +    };
-> +    powerpc64-linux = {
-> +      toolPrefix = "powerpc64-linux-gnu-";
-> +      src = {
-> +        urls = [
-> +          "https://deb.debian.org/debian/pool/main/g/ghc/ghc_9.10.3-4_ppc64el.deb"
-> +          "https://snapshot.debian.org/archive/debian/20261225T123334Z/pool/main/g/ghc/ghc_9.10.3-4_ppc64el.deb"
+Looks like this needs a few updates (for example, 18 -> 21 on loongarch64-linux, at least):
 
-> Please stick to `ftp.ports.debian.org/debian-ports/pool-ppc64` for the live URL, and `snapshot.debian.org/archive/debian-ports/<timestamp>/pool-ppc64` for the longer-living one.
+https://github.com/NixOS/nixpkgs/blob/b8956a0a2daa7cd651bf8ebb4eed39e1e63857a1/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix#L273-L280
 
-Done.
+However, `/nix/store/q1bz6sk1gg8g16rwrnlrphz3l1m9lv3n-ghc-debian-binary-9.10.3/bin/ghc` segfaults on my loongarch64-linux machine, and I have no idea why. I'll probably have a look when I get back from holidays...
