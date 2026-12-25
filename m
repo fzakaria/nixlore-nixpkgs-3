@@ -1,87 +1,105 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python3Packages.pyoppleio: drop
-Date: Fri, 25 Dec 2026 01:11:35 +0000
-Message-ID: <607097.patch.8d5e18ad72a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python3Packages.pysonos: drop
+Date: Fri, 25 Dec 2026 01:11:36 +0000
+Message-ID: <607097.patch.ad60520c054c@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/8d5e18ad72a570fc3586f45e059351e9d9765d35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/ad60520c054c0cd3d9cbe1172672fa22353a8ec4
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyoppleio/default.nix      | 35 -------------------
+ .../python-modules/pysonos/default.nix        | 53 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 37 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pyoppleio/default.nix
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 55 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pysonos/default.nix
 
-diff --git a/pkgs/development/python-modules/pyoppleio/default.nix b/pkgs/development/python-modules/pyoppleio/default.nix
+diff --git a/pkgs/development/python-modules/pysonos/default.nix b/pkgs/development/python-modules/pysonos/default.nix
 deleted file mode 100644
-index 8cc71b12fba1..000000000000
---- a/pkgs/development/python-modules/pyoppleio/default.nix
+index 5e06250f4761..000000000000
+--- a/pkgs/development/python-modules/pysonos/default.nix
 +++ /dev/null
-@@ -1,35 +0,0 @@
+@@ -1,53 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  crc16,
--  fetchPypi,
--  setuptools,
+-  fetchFromGitHub,
+-  isPy3k,
+-  xmltodict,
+-  ifaddr,
+-  requests,
+-
+-  # Test dependencies
+-  pytestCheckHook,
+-  mock,
+-  requests-mock,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "pyoppleio";
--  version = "1.0.7";
--  pyproject = true;
+-  pname = "pysonos";
+-  version = "0.0.54";
+-  format = "setuptools";
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-S1w3pPqhX903kkXUq9ALz0+zRvNGOimLughRRVKjV8E=";
+-  disabled = !isPy3k;
+-
+-  # pypi package is missing test fixtures
+-  src = fetchFromGitHub {
+-    owner = "amelchio";
+-    repo = "pysonos";
+-    rev = "v${version}";
+-    hash = "sha256-gBOknYHL5nQWFVhCbLN0Ah+1fovcNY4P2myryZnUadk=";
 -  };
 -
--  build-system = [ setuptools ];
+-  propagatedBuildInputs = [
+-    ifaddr
+-    requests
+-    xmltodict
+-  ];
 -
--  dependencies = [ crc16 ];
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-    mock
+-    requests-mock
+-  ];
 -
--  # Module has no tests
--  doCheck = false;
--
--  pythonImportsCheck = [ "pyoppleio" ];
+-  disabledTests = [
+-    "test_desc_from_uri" # test requires network access
+-  ];
 -
 -  meta = {
--    description = "Library for interacting with OPPLE lights";
--    homepage = "https://github.com/jedmeng/python-oppleio";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ fab ];
--    mainProgram = "oppleio";
+-    description = "SoCo fork with fixes for Home Assistant";
+-    homepage = "https://github.com/amelchio/pysonos";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ juaningan ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 9e1b5af28766..a8a0242cd86c 100644
+index a8a0242cd86c..2e3d5b55e2be 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -695,6 +695,7 @@ mapAliases {
-   pynut2 = throw "'pynut2' was removed because Home Assistant now uses 'aionut'"; # added 2026-12-24
-   pyobject = throw "'pyobject' has been removed because it was only supporting python 2"; # Added 2026-01-24
-   pyopnsense = throw "'pyopnsense' was removed because Home Assistant now uses 'aiopnsense'"; # added 2026-12-24
-+  pyoppleio = throw "'pyoppleio' was removed because Home Assistant now uses 'pyoppleio-legacy'"; # added 2026-12-24
-   pyosmium = warnAlias "'pyosmium' has been renamed to 'osmium'" osmium; # Added 2026-07-27
-   pyosohotwaterapi = throw "'pyosohotwaterapi' has been renamed to 'pyosoenergyapi'"; # Added 2026-09-29
-   pyownet = throw "pyownet was removed because Home Assistant switched to aio-ownet"; # added 2025-10-31
+@@ -733,6 +733,7 @@ mapAliases {
+   pySmartDL = throw "'pySmartDL' has been renamed to/replaced by 'pysmartdl'"; # Converted to throw 2025-10-29
+   pysmi-lextudio = throw "'pysmi-lextudio' has been renamed to/replaced by 'pysmi'"; # Converted to throw 2025-10-29
+   pysnmp-lextudio = throw "'pysnmp-lextudio' has been renamed to/replaced by 'pysnmp'"; # Converted to throw 2025-10-29
++  pysonos = throw "'pysonos' was removed because Home Assistant now uses 'soco'"; # added 2026-12-24
+   pysqlcipher3 = throw "'pysqlcipher3' has been removed as it was abandoned upstream and broken"; # Added 2025-12-30
+   PyStemmer = throw "'PyStemmer' has been renamed to/replaced by 'pystemmer'"; # Converted to throw 2025-10-29
+   pysuez = throw "'pysuez' has been renamed to/replaced by 'pysuezv2'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e86a5628fcd5..d86bad6628cf 100644
+index d86bad6628cf..7a4ee4f35fd5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16070,8 +16070,6 @@ self: super: with self; {
+@@ -16646,8 +16646,6 @@ self: super: with self; {
  
-   pyopenweathermap = callPackage ../development/python-modules/pyopenweathermap { };
+   pysomfymylink = callPackage ../development/python-modules/pysomfymylink { };
  
--  pyoppleio = callPackage ../development/python-modules/pyoppleio { };
+-  pysonos = callPackage ../development/python-modules/pysonos { };
 -
-   pyoppleio-legacy = callPackage ../development/python-modules/pyoppleio-legacy { };
+   pysoundfile = self.soundfile; # Alias added 23-06-2019
  
-   pyoprf = callPackage ../development/python-modules/pyoprf { };
+   pyspark = callPackage ../development/python-modules/pyspark { };
