@@ -1,17 +1,30 @@
-From: "raj-magesh" <raj-magesh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_zotero_10.0.10_=E2=86=92_11.0?=
-Date: Fri, 25 Dec 2026 03:46:48 +0000
-Message-ID: <605887.c8055052791@nixpkgs.nixlore.dev>
-In-Reply-To: <605887@nixpkgs.nixlore.dev>
-References: <605887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 2.20.6 -> 2.20.7
+Date: Fri, 25 Dec 2026 03:49:48 +0000
+Message-ID: <606998.c8055113055@nixpkgs.nixlore.dev>
+In-Reply-To: <606998@nixpkgs.nixlore.dev>
+References: <606998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/605887#issuecomment-8055052791
-X-GitHub-Login: raj-magesh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606998#issuecomment-8055113055
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, I'm waiting for a git tag first.
+@anthr76 wants to merge this PR.
 
-Would this not have been automatically created during the release process? If it's a manual step, could it have slipped by the maintainers? Should I ping them?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: anthr76 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: anthr76 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
