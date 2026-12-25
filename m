@@ -1,17 +1,22 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ente-desktop: 1.7.27 -> 2.0.0
-Date: Thu, 24 Dec 2026 22:58:14 +0000
-Message-ID: <607076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pytaglib: 3.2.0 -> 4.0.1
+Date: Fri, 25 Dec 2026 14:29:40 +0000
+Message-ID: <607237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607076
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607237
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224225814.pYR7AUe31UGR3w6yQVGj1jAxs8t0OXYpexuhRwCFmfE@z>
+Message-ID: <20261225142940.C82riZpfSPCdcfNHKraXdmmE1wpwLmbxfUo1RyRWmGY@z>
 
-Assisted-By: GitHub Copilot:gpt-astra-6.2
+changelog: https://github.com/supermihi/pytaglib/blob/v4.0.1/CHANGELOG.md
+diff: https://github.com/supermihi/pytaglib/compare/v3.2.0...v4.0.1
+
+Also fixes the [build (test) failure](https://hydra.nixos.org/build/358321990) that was caused by #519041.
+
+CC @aanderse
 
 ## Things done
 
@@ -23,7 +28,7 @@ Assisted-By: GitHub Copilot:gpt-astra-6.2
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +53,5 @@ Assisted-By: GitHub Copilot:gpt-astra-6.2
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607076
-base-commit: fd65183b2408790cbf8d43279b61b043258b4bdb
+GitHub: https://github.com/NixOS/nixpkgs/pull/607237
+base-commit: de31a3e615f43ac2c018b16c15187dd2306f27bc
