@@ -1,54 +1,33 @@
-From: "magicquark" <198001825+magicquark@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/37] openttd-nml: fix broken build
-Date: Fri, 25 Dec 2026 15:54:34 +0000
-Message-ID: <607269.patch.5cd79628255d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/37] obs-studio-plugins.obs-advanced-masks: fix build on darwin
+Date: Fri, 25 Dec 2026 15:54:35 +0000
+Message-ID: <607269.patch.c8102afa1f44@nixpkgs.nixlore.dev>
 In-Reply-To: <607269@nixpkgs.nixlore.dev>
 References: <607269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607269/commits/5cd79628255d08650ec237b6af1405f2c83d6588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607269/commits/c8102afa1f443ed5ce7efc319ff22a5fb4f52dc4
 X-GitHub-Login: curoky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR #586294 now enforces the metadata check for python applications and
-`openttd-nml` fails the checks. The following updates have been made to
-fix the broken build.
-
-- Update `pname` from `openttd-nml` to `nml`, which matches the upstream
-`setup.py` file and matches the current `nixpkgs` contributing guidance.
-
-- Patch the `setup.py` file to ensure that the correct `NML_VERSION` is
-set. Presently it depends on `git` being present with a `.git` folder,
-and because it is not the version defaults to the incorrect value of
-`0.0.0`.
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
- pkgs/by-name/op/openttd-nml/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../plugins/obs-advanced-masks/package.nix                     | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/op/openttd-nml/package.nix b/pkgs/by-name/op/openttd-nml/package.nix
-index b614f309f622..ee08d62f0495 100644
---- a/pkgs/by-name/op/openttd-nml/package.nix
-+++ b/pkgs/by-name/op/openttd-nml/package.nix
-@@ -6,7 +6,7 @@
- }:
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-advanced-masks/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-advanced-masks/package.nix
+index 3eeef0c7d142..7c09b96e4e1e 100644
+--- a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-advanced-masks/package.nix
++++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-advanced-masks/package.nix
+@@ -42,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_JSON" "${nlohmann_json.src}")
+   ];
  
- python3Packages.buildPythonApplication (finalAttrs: {
--  pname = "openttd-nml";
-+  pname = "nml";
-   version = "0.9.0";
-   pyproject = true;
- 
-@@ -27,6 +27,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     # Ply's source code is vendored.
-     substituteInPlace pyproject.toml \
-       --replace-fail '"setuptools", "ply"' '"setuptools"'
++  # nlohmann_json uses char_traits<unsigned char>, which is deprecated in libc++
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
 +
-+    # The setup.py script depends on Git information being present, which is
-+    # stripped, to obtain the source version.
-+    substituteInPlace setup.py \
-+      --replace-fail 'version=NML_VERSION' 'version="${finalAttrs.version}"'
-   '';
+   dontWrapQtApps = true;
  
-   dependencies = [
+   passthru.updateScript = nix-update-script { };
