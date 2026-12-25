@@ -1,89 +1,89 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.lmnotify: drop
-Date: Fri, 25 Dec 2026 01:11:13 +0000
-Message-ID: <607097.patch.3b777e410f72@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python3Packages.meteoalertapi: drop
+Date: Fri, 25 Dec 2026 01:11:14 +0000
+Message-ID: <607097.patch.99ed89ac0f07@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/3b777e410f726d1913eba267cbc76546cdd5bfea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/99ed89ac0f0715bbc89dfa71d46b97d684a9dd26
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lmnotify/default.nix       | 37 -------------------
+ .../python-modules/meteoalertapi/default.nix  | 37 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
  3 files changed, 1 insertion(+), 39 deletions(-)
- delete mode 100644 pkgs/development/python-modules/lmnotify/default.nix
+ delete mode 100644 pkgs/development/python-modules/meteoalertapi/default.nix
 
-diff --git a/pkgs/development/python-modules/lmnotify/default.nix b/pkgs/development/python-modules/lmnotify/default.nix
+diff --git a/pkgs/development/python-modules/meteoalertapi/default.nix b/pkgs/development/python-modules/meteoalertapi/default.nix
 deleted file mode 100644
-index 8a1211c5425c..000000000000
---- a/pkgs/development/python-modules/lmnotify/default.nix
+index 946294a1c27b..000000000000
+--- a/pkgs/development/python-modules/meteoalertapi/default.nix
 +++ /dev/null
 @@ -1,37 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchPypi,
--  oauthlib,
+-  fetchFromGitHub,
 -  requests,
--  requests-oauthlib,
+-  xmltodict,
 -}:
 -
--buildPythonPackage rec {
--  pname = "lmnotify";
--  version = "0.0.6";
+-buildPythonPackage (finalAttrs: {
+-  pname = "meteoalertapi";
+-  version = "0.3.1";
 -  format = "setuptools";
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-cCP7BU2f7QJe9gAI298cvkp3OGijvBv8G1RN7qfZ5PE=";
+-  src = fetchFromGitHub {
+-    owner = "rolfberkenbosch";
+-    repo = "meteoalert-api";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-Imb4DVcNB3QiVSCLCI+eKpfl73aMn4NIItQVf7p0H+E=";
 -  };
 -
 -  propagatedBuildInputs = [
--    oauthlib
 -    requests
--    requests-oauthlib
+-    xmltodict
 -  ];
 -
--  # Module has no tests
+-  # Tests require network access
 -  doCheck = false;
 -
--  pythonImportsCheck = [ "lmnotify" ];
+-  pythonImportsCheck = [ "meteoalertapi" ];
 -
 -  meta = {
--    description = "Python package for sending notifications to LaMetric Time";
--    homepage = "https://github.com/keans/lmnotify";
+-    description = "Python wrapper for MeteoAlarm.org";
+-    homepage = "https://github.com/rolfberkenbosch/meteoalert-api";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ rhoriguchi ];
+-    maintainers = with lib.maintainers; [ fab ];
 -  };
--}
+-})
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 80420c0c6812..47a49ddb77f8 100644
+index 47a49ddb77f8..4de42c561fee 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -475,6 +475,7 @@ mapAliases {
-   llamaindex-py-client = throw "'llamaindex-pyclient' has been removed as it was removed from upstream"; # Added 2026-04-03
-   llfuse = throw "'llfuse' hase been removed, as it depends on fuse2, and is no longer developed. Please use 'mfusepy' instead"; # Added 2026-05-20
-   lmcloud = throw "'lmcloud' has been renamed to/replaced by 'pylamarzocco'"; # Converted to throw 2025-10-29
-+  lmnotify = throw "'lmnotify' was removed because Home Assistant now uses 'demetriek'"; # added 2026-12-24
-   logilab_common = throw "'logilab_common' has been renamed to/replaced by 'logilab-common'"; # Converted to throw 2025-10-29
-   loo-py = throw "'loo-py' has been renamed to/replaced by 'loopy'"; # Converted to throw 2025-10-29
-   lsprotocol_2025 = lsprotocol; # added 2026-01-05
+@@ -501,6 +501,7 @@ mapAliases {
+   memory_profiler = throw "'memory_profiler' has been renamed to/replaced by 'memory-profiler'"; # Converted to throw 2025-10-29
+   mesa = throw "python3Packages.mesa has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-03
+   mesonpep517 = throw "'mesonpep517' has been removed as it was broken and unmaintained."; # added 2025-11-08
++  meteoalertapi = throw "'meteoalertapi' was removed because Home Assistant now uses 'meteoalarmapi'"; # added 2026-12-24
+   mindsdb-evaluator = throw "'mindsdb-evaluator' has been removed as it was unmaintained upstream"; # added 2026-11-02
+   minikerberos-bad = throw "'minikerberos-bad' has been renamed to/replaced by 'kerbad'"; # added 2025-11-06
+   mir_eval = throw "'mir_eval' has been renamed to/replaced by 'mir-eval'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 241e944012f9..a460a40a253a 100644
+index a460a40a253a..717bae7bb8c7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10410,8 +10410,6 @@ self: super: with self; {
+@@ -10992,8 +10992,6 @@ self: super: with self; {
  
-   lml = callPackage ../development/python-modules/lml { };
+   meteoalarmapi = callPackage ../development/python-modules/meteoalarmapi { };
  
--  lmnotify = callPackage ../development/python-modules/lmnotify { };
+-  meteoalertapi = callPackage ../development/python-modules/meteoalertapi { };
 -
-   lmstudio = callPackage ../development/python-modules/lmstudio { };
+   meteocalc = callPackage ../development/python-modules/meteocalc { };
  
-   lmtpd = callPackage ../development/python-modules/lmtpd { };
+   meteofrance-api = callPackage ../development/python-modules/meteofrance-api { };
