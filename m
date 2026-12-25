@@ -1,15 +1,18 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cherry-studio: 2.2.8 -> 2.2.9
-Date: Fri, 25 Dec 2026 08:12:13 +0000
-Message-ID: <605313.c8060667740@nixpkgs.nixlore.dev>
-In-Reply-To: <605313@nixpkgs.nixlore.dev>
-References: <605313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql.withPackages: Fix meta
+Date: Fri, 25 Dec 2026 08:06:12 +0000
+Message-ID: <606511.c8060536402@nixpkgs.nixlore.dev>
+In-Reply-To: <606511@nixpkgs.nixlore.dev>
+References: <606511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605313#issuecomment-8060667740
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511#issuecomment-8060536402
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225080612.pfNu616LATsib-EIBb5opBPu1uvZRwWDUQMmafzfjeU@z>
 
-@NixOS/nixpkgs-merge-bot merge
+I'm not sure why CI is failing with `error: attribute 'teams' missing`.
+
+Edit: I think it's because `orioledb` doesn't have those.
