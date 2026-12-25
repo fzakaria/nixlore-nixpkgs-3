@@ -1,54 +1,63 @@
-From: "magicquark" <198001825+magicquark@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openttd-nml: fix broken build
-Date: Fri, 25 Dec 2026 05:16:59 +0000
-Message-ID: <607127.patch.5cd79628255d@nixpkgs.nixlore.dev>
-In-Reply-To: <607127@nixpkgs.nixlore.dev>
-References: <607127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clipcat: 0.28.0 -> 0.32.0
+Date: Fri, 25 Dec 2026 03:46:22 +0000
+Message-ID: <607121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607127/commits/5cd79628255d08650ec237b6af1405f2c83d6588
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607121
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225034622.O1T14cRvR41tZQecF7jaR-J_fANoA2joHZU-kFWARWc@z>
 
-PR #586294 now enforces the metadata check for python applications and
-`openttd-nml` fails the checks. The following updates have been made to
-fix the broken build.
+## Things done
 
-- Update `pname` from `openttd-nml` to `nml`, which matches the upstream
-`setup.py` file and matches the current `nixpkgs` contributing guidance.
 
-- Patch the `setup.py` file to ensure that the correct `NML_VERSION` is
-set. Presently it depends on `git` being present with a `.git` folder,
-and because it is not the version defaults to the incorrect value of
-`0.0.0`.
+Update `clipcat` to the latest release.
+
+> **macOS status:** Starting from `0.31.0`, macOS is no longer supported. Clipcat is developed and tested on Linux.
+
+https://github.com/xrelkd/clipcat/releases/tag/v0.32.0
+
+- Set meta.platforms to lib.platforms.linux following upstream dropping macOS support in 0.31.0,
+  and drop writableTmpDirAsHomeHook.
+- Add Linux graphics/X11/Wayland buildInputs and wrapProgram LD_LIBRARY_PATH for clipcat-gui
+  (and Wayland libraries for clipcatd/clipcat-notify).
+- Install shell completions for clipcat-gui and install desktop entry and icon assets on Linux.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/op/openttd-nml/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/op/openttd-nml/package.nix b/pkgs/by-name/op/openttd-nml/package.nix
-index b614f309f622..ee08d62f0495 100644
---- a/pkgs/by-name/op/openttd-nml/package.nix
-+++ b/pkgs/by-name/op/openttd-nml/package.nix
-@@ -6,7 +6,7 @@
- }:
- 
- python3Packages.buildPythonApplication (finalAttrs: {
--  pname = "openttd-nml";
-+  pname = "nml";
-   version = "0.9.0";
-   pyproject = true;
- 
-@@ -27,6 +27,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     # Ply's source code is vendored.
-     substituteInPlace pyproject.toml \
-       --replace-fail '"setuptools", "ply"' '"setuptools"'
-+
-+    # The setup.py script depends on Git information being present, which is
-+    # stripped, to obtain the source version.
-+    substituteInPlace setup.py \
-+      --replace-fail 'version=NML_VERSION' 'version="${finalAttrs.version}"'
-   '';
- 
-   dependencies = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/607121
+base-commit: 5606428585071069beb163dd1449ae47c02c4309
