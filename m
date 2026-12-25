@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/frigate: restore proxy_http_version 1.1 in nginx proxy settings
-Date: Fri, 25 Dec 2026 23:41:02 +0000
-Message-ID: <607103.merged.1798242062@nixpkgs.nixlore.dev>
-In-Reply-To: <607103@nixpkgs.nixlore.dev>
-References: <607103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nixos/frigate: restore proxy_http_version 1.1 in nginx proxy settings
+Date: Fri, 25 Dec 2026 23:41:23 +0000
+Message-ID: <607447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607103
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607447
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25d0df38be0e2ba2660965c0e9134f3106050716.
+Bot-based backport to `release-26.11`, triggered by a label in #607103.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607447
+base-commit: e494b38b3d07568d77e2d2e5d79a8ddbd04d00b0
