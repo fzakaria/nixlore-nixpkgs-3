@@ -1,15 +1,15 @@
-From: "Rhys-T" <Rhys-T@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: llama-cpp with vulkanSupport - tries to fetch shaderc sources at build time
-Date: Fri, 25 Dec 2026 20:29:35 +0000
-Message-ID: <607336.c8075741093@nixpkgs.nixlore.dev>
-In-Reply-To: <607336@nixpkgs.nixlore.dev>
-References: <607336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyst: init at 0.2.3
+Date: Fri, 25 Dec 2026 20:30:39 +0000
+Message-ID: <606721.c8075760802@nixpkgs.nixlore.dev>
+In-Reply-To: <606721@nixpkgs.nixlore.dev>
+References: <606721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607336#issuecomment-8075741093
-X-GitHub-Login: Rhys-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606721#issuecomment-8075760802
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gah - searched the issues for duplicates, but forgot to check for PRs! 🤦 Thanks.
+ok that's silly
