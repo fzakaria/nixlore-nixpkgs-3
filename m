@@ -1,46 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "gbr-ufs" <gbr-ufs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.baize: use finalAttrs
-Date: Fri, 25 Dec 2026 21:16:51 +0000
-Message-ID: <607400.patch.e2181123cf84@nixpkgs.nixlore.dev>
-In-Reply-To: <607400@nixpkgs.nixlore.dev>
-References: <607400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] any2nix-{api, website}: init
+Date: Fri, 25 Dec 2026 21:17:07 +0000
+Message-ID: <607358.rc5057177631@nixpkgs.nixlore.dev>
+In-Reply-To: <607358.rc5057014204@nixpkgs.nixlore.dev>
+References: <607358@nixpkgs.nixlore.dev> <607358.rc5057014204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607400/commits/e2181123cf84329aac9f646b963fbce7b99f188c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358#discussion_r5057177631
+X-GitHub-Login: gbr-ufs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/baize/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/an/any2nix-cli/package.nix b/pkgs/by-name/an/any2nix-cli/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  postInstall = ''
+> +    $out/bin/any2nix --man > any2nix.1
+> +    installManPage any2nix.1
+> +    installShellCompletion --cmd any2nix \
+> +      --bash <($out/bin/any2nix --completions bash) \
+> +      --zsh <($out/bin/any2nix --completions zsh) \
+> +      --fish <($out/bin/any2nix --completions fish)
+> +  '';
 
-diff --git a/pkgs/development/python-modules/baize/default.nix b/pkgs/development/python-modules/baize/default.nix
-index 22562798991a..64d98bd0a358 100644
---- a/pkgs/development/python-modules/baize/default.nix
-+++ b/pkgs/development/python-modules/baize/default.nix
-@@ -10,7 +10,7 @@
-   starlette,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "baize";
-   version = "0.24.0";
-   pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "abersheeran";
-     repo = "baize";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-7K94mrU/OrQOF0UOTeuOUmIDo7k6lzNXT6pEV4EV8w4=";
-   };
- 
-@@ -45,4 +45,4 @@ buildPythonPackage rec {
-       bot-wxt1221
-     ];
-   };
--}
-+})
+Thanks, I actually just learned about this from a different PR, but didn't apply here because I wanted quickly migrate this project to this account.
