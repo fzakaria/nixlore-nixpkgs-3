@@ -1,51 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.57 -> 0.3.58
-Date: Fri, 25 Dec 2026 09:00:08 +0000
-Message-ID: <607152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyexploitdb: 0.3.57 -> 0.3.58
+Date: Fri, 25 Dec 2026 09:00:09 +0000
+Message-ID: <607152.patch.a7f231c066be@nixpkgs.nixlore.dev>
+In-Reply-To: <607152@nixpkgs.nixlore.dev>
+References: <607152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607152/commits/a7f231c066be6e7c2f5b3785b53d6dd3ea8de18a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Hackman238/pyExploitDb/blob/master/ChangeLog.md
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607152
-base-commit: c5a6888f4f88c08f6e50a00f0faea7b745c54e3d
+ pkgs/development/python-modules/pyexploitdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyexploitdb/default.nix b/pkgs/development/python-modules/pyexploitdb/default.nix
+index 0f89d32fb11c..551f6bca4457 100644
+--- a/pkgs/development/python-modules/pyexploitdb/default.nix
++++ b/pkgs/development/python-modules/pyexploitdb/default.nix
+@@ -9,12 +9,12 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pyexploitdb";
+-  version = "0.3.57";
++  version = "0.3.58";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-t3hyrlU1phyGjUG+QqHZ0gWRTVcUcqJsBGD29OAtm30=";
++    hash = "sha256-sKZ27UNLl88gpEF3r5tniDUHyztVQDJcuumziF0T5sM=";
+   };
+ 
+   build-system = [ setuptools ];
