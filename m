@@ -1,27 +1,27 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.secretspec: init at 0.22.0
-Date: Fri, 25 Dec 2026 20:14:19 +0000
-Message-ID: <601349.rc5056938287@nixpkgs.nixlore.dev>
-In-Reply-To: <601349.patch.7078972c4fc0@nixpkgs.nixlore.dev>
-References: <601349@nixpkgs.nixlore.dev> <601349.patch.7078972c4fc0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rendercanvas: 2.7.2 -> 3.1.2; python3Packages.wgpu: 0.32.0 -> 0.33.0
+Date: Fri, 25 Dec 2026 20:14:31 +0000
+Message-ID: <607278.rc5056938898@nixpkgs.nixlore.dev>
+In-Reply-To: <607278.patch.9144b1b855cb@nixpkgs.nixlore.dev>
+References: <607278@nixpkgs.nixlore.dev> <607278.patch.9144b1b855cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601349#discussion_r5056938287
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607278#discussion_r5056938898
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/secretspec/default.nix b/pkgs/development/python-modules/secretspec/default.nix
-> @@ -0,0 +1,82 @@
+> diff --git a/pkgs/development/python-modules/rendercanvas/default.nix b/pkgs/development/python-modules/rendercanvas/default.nix
+> @@ -9,27 +9,30 @@
 > [...]
-> +  rustPlatform,
-> +  cmake,
-> +  llvmPackages,
-> +  pkg-config,
-> +  pytestCheckHook,
-> +}:
-> +
-> +buildPythonPackage rec {
+> -    tag = "v${version}";
+> -    hash = "sha256-ht9oFB1pQu+NGQ7CIE+5iWM6NSd8gpgrSgeclGDZJDs=";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-HebP5V5wXQK3laWOQtdgatRA+JJH3XlDOBBgJhTZSL0=";
+>    };
+>  
+>    postPatch = ''
+> -    rm -r rendercanvas/__pyinstaller
 
-use `finalAttrs` instead of `rec`
+Why remove the removal of the pyinstaller folder?
