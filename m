@@ -1,49 +1,31 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "Hugh O'Brien" <github@hughobrien.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/frigate: restore proxy_http_version 1.1 in nginx proxy settings
-Date: Fri, 25 Dec 2026 01:45:27 +0000
-Message-ID: <607103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/frigate: restore proxy_http_version 1.1 in nginx proxy settings
+Date: Fri, 25 Dec 2026 01:45:28 +0000
+Message-ID: <607103.patch.04798ddc6bdd@nixpkgs.nixlore.dev>
+In-Reply-To: <607103@nixpkgs.nixlore.dev>
+References: <607103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607103/commits/04798ddc6bdd84c26587b32bf4ae5564c1c0355d
 X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Google Antigravity (Gemini)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607103
-base-commit: 9e4891880d2370e659509e32c8e5c2295bc96e22
+ nixos/modules/services/video/frigate.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+index 2f30b27b222a..18cf857f65e6 100644
+--- a/nixos/modules/services/video/frigate.nix
++++ b/nixos/modules/services/video/frigate.nix
+@@ -132,6 +132,7 @@ let
+     client_body_buffer_size 128k;
+     proxy_next_upstream error timeout invalid_header http_500 http_502 http_503; ## Timeout if the real server is dead.
+     proxy_redirect  http://  $scheme://;
++    proxy_http_version 1.1;
+     proxy_cache_bypass $cookie_session;
+     proxy_no_cache $cookie_session;
+     proxy_buffers 64 256k;
