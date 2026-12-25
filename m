@@ -1,86 +1,87 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3Packages.sleepyq: drop
-Date: Fri, 25 Dec 2026 01:11:55 +0000
-Message-ID: <607097.patch.f4a2d6f18f71@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3Packages.smarthab: drop
+Date: Fri, 25 Dec 2026 01:11:56 +0000
+Message-ID: <607097.patch.7a803b712845@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/f4a2d6f18f713da596a20600df303345cd270afa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/7a803b71284592651278f8b77c4daffb3eb20508
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sleepyq/default.nix        | 34 -------------------
+ .../python-modules/smarthab/default.nix       | 35 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 36 deletions(-)
- delete mode 100644 pkgs/development/python-modules/sleepyq/default.nix
+ 3 files changed, 1 insertion(+), 37 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/smarthab/default.nix
 
-diff --git a/pkgs/development/python-modules/sleepyq/default.nix b/pkgs/development/python-modules/sleepyq/default.nix
+diff --git a/pkgs/development/python-modules/smarthab/default.nix b/pkgs/development/python-modules/smarthab/default.nix
 deleted file mode 100644
-index b0ccfaceef72..000000000000
---- a/pkgs/development/python-modules/sleepyq/default.nix
+index 27338295d123..000000000000
+--- a/pkgs/development/python-modules/smarthab/default.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
+@@ -1,35 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchPypi,
--  inflection,
--  requests,
+-  aiohttp,
+-  setuptools,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "sleepyq";
--  version = "0.8.1";
--  format = "setuptools";
+-  pname = "smarthab";
+-  version = "0.21";
+-  pyproject = true;
 -
 -  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-+7zj4+FtI6UAlCBBgC/Bf6ta28ndf4cXJtzR92/PH64=";
+-    pname = "SmartHab";
+-    inherit version;
+-    hash = "sha256-v5KUVaL3zB4nWzMd5z2YNYcTio2ReVdJiLoF+hUtPM8=";
 -  };
 -
--  propagatedBuildInputs = [
--    inflection
--    requests
--  ];
+-  build-system = [ setuptools ];
 -
--  # Project has no tests
+-  dependencies = [ aiohttp ];
+-
+-  # no tests on PyPI, no tags on GitLab
 -  doCheck = false;
--  pythonImportsCheck = [ "sleepyq" ];
+-
+-  pythonImportsCheck = [ "pysmarthab" ];
 -
 -  meta = {
--    description = "Python module for SleepIQ API";
--    homepage = "https://github.com/technicalpickles/sleepyq";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ fab ];
+-    description = "Control devices in a SmartHab-powered home";
+-    homepage = "https://gitlab.com/outadoc/python-smarthab";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ dotlambda ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 166722f1bd1f..e576ed04f1f4 100644
+index e576ed04f1f4..30cf47fedad9 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -873,6 +873,7 @@ mapAliases {
-   skybellpy = throw "'skybellpy' was removed because Home Assistant now uses 'aioskybell'"; # added 2026-12-24
-   slackclient = throw "'slackclient' has been renamed to/replaced by 'slack-sdk'"; # Converted to throw 2025-10-29
-   sleekxmpp = throw "'sleekxmpp' has been removed because it was deprecated in favor of 'slixmpp'"; # added 2026-01-19
-+  sleepyq = throw "'sleepyq' was removed because Home Assistant now uses 'asyncsleepiq'"; # added 2026-12-24
+@@ -877,6 +877,7 @@ mapAliases {
    slicedimage = throw "'slicedimage' has been removed because it was unused"; # Added 2026-08-14
    slugid = throw "'slugid' has been removed as it was deprecated upstream."; # Added 2026-09-04
    smart_open = throw "'smart_open' has been renamed to/replaced by 'smart-open'"; # Converted to throw 2025-10-29
++  smarthab = throw "'smarthab' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+   smpp_pdu = throw "'smpp_pdu' has been renamed to/replaced by 'smpp-pdu'"; # Converted to throw 2025-10-29
+   sorl_thumbnail = throw "'sorl_thumbnail' has been renamed to/replaced by 'sorl-thumbnail'"; # Converted to throw 2025-10-29
+   spacy_models = throw "'spacy_models' has been renamed to/replaced by 'spacy-models'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a8d7b10a1c8c..a42f410c7c6c 100644
+index a42f410c7c6c..5677f9679bf0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19564,8 +19564,6 @@ self: super: with self; {
+@@ -19609,8 +19609,6 @@ self: super: with self; {
  
-   sleekxmppfs = callPackage ../development/python-modules/sleekxmppfs { };
+   smart-open = callPackage ../development/python-modules/smart-open { };
  
--  sleepyq = callPackage ../development/python-modules/sleepyq { };
+-  smarthab = callPackage ../development/python-modules/smarthab { };
 -
-   slepc4py = toPythonModule (
-     pkgs.slepc.override {
-       pythonSupport = true;
+   smartthings-local = callPackage ../development/python-modules/smartthings-local { };
+ 
+   smartypants = callPackage ../development/python-modules/smartypants { };
