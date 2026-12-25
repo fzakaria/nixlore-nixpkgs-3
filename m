@@ -1,44 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcp-hub: 4.2.1 -> 5.1.0
-Date: Fri, 25 Dec 2026 14:20:53 +0000
-Message-ID: <607233.patch.d88f4246df5f@nixpkgs.nixlore.dev>
-In-Reply-To: <607233@nixpkgs.nixlore.dev>
-References: <607233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixt: 2.9.4 -> 2.9.5
+Date: Fri, 25 Dec 2026 14:23:26 +0000
+Message-ID: <598201.r6508386637@nixpkgs.nixlore.dev>
+In-Reply-To: <598201@nixpkgs.nixlore.dev>
+References: <598201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607233/commits/d88f4246df5f382b2f41af3fbbe8cd8a8562fe38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598201#pullrequestreview-6508386637
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcp-hub/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mc/mcp-hub/package.nix b/pkgs/by-name/mc/mcp-hub/package.nix
-index 2cca4a2538b7..8618a6b77160 100644
---- a/pkgs/by-name/mc/mcp-hub/package.nix
-+++ b/pkgs/by-name/mc/mcp-hub/package.nix
-@@ -7,7 +7,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "mcp-hub";
--  version = "4.2.1";
-+  version = "5.1.0";
- 
-   __structuredAttrs = true;
- 
-@@ -15,10 +15,10 @@ buildNpmPackage (finalAttrs: {
-     owner = "ravitemer";
-     repo = "mcp-hub";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KakvXZf0vjdqzyT+LsAKHEr4GLICGXPmxl1hZ3tI7Yg=";
-+    hash = "sha256-YfGvWx/SGmfJMTYB28Edk2Wm+hQtOMRDo3vpL9H9f18=";
-   };
- 
--  npmDepsHash = "sha256-nyenuxsKRAL0PU/UPSJsz8ftHIF+LBTGdygTqxti38g=";
-+  npmDepsHash = "sha256-8LTgnKKgEQWUhYjOp8lUxY973z/oPTar2BpURxE+1vA=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+`devenv` is already broken on master (8d8a7d3b8f6298758e3b752511ebc62f16a9f433). https://hydra.nixos.org/build/358697617
+
+Reviewed-by: ilkecan <ilkecan@users.noreply.github.com>
