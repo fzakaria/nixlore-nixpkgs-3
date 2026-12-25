@@ -1,15 +1,15 @@
-From: "binli" <binli@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314: fix documentation build after update to 3.14.11
-Date: Fri, 25 Dec 2026 14:12:32 +0000
-Message-ID: <607232.patch.4ecb9fe9a6f1@nixpkgs.nixlore.dev>
-In-Reply-To: <607232@nixpkgs.nixlore.dev>
-References: <607232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitch-tui: 3.0.3 -> 3.0.4
+Date: Fri, 25 Dec 2026 14:18:26 +0000
+Message-ID: <607124.merged.1798208306@nixpkgs.nixlore.dev>
+In-Reply-To: <607124@nixpkgs.nixlore.dev>
+References: <607124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607232/commits/4ecb9fe9a6f19f8050be26ba9bb2c28017d33c7b
-X-GitHub-Login: binli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607124
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4ecb9fe9a6f19f8050be26ba9bb2c28017d33c7b is not available, so this message has no patch.]
+Merged into master as de31a3e615f43ac2c018b16c15187dd2306f27bc.
