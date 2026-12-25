@@ -1,53 +1,32 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rivalcfg: fix build by pinning flit-core to 3.x, enable tests
-Date: Fri, 25 Dec 2026 23:50:22 +0000
-Message-ID: <607451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rivalcfg: fix build by pinning flit-core to 3.x
+Date: Fri, 25 Dec 2026 23:50:23 +0000
+Message-ID: <607451.patch.c140c2e9d5dd@nixpkgs.nixlore.dev>
+In-Reply-To: <607451@nixpkgs.nixlore.dev>
+References: <607451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607451/commits/c140c2e9d5dd1ba50e6791373c76f2e2dcb17e23
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra log: https://hydra.nixos.org/build/358354899
-
-The build fails on all three systems since nixpkgs moved to flit 4, because rivalcfg asks for `flit_core >=3.2,<4`, also enable tests by adding two environment variables from upstream's noxfile.py.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607451
-base-commit: 18d48948f03e3814390a3032b8a947b03ad0d43d
+ pkgs/by-name/ri/rivalcfg/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ri/rivalcfg/package.nix b/pkgs/by-name/ri/rivalcfg/package.nix
+index c9d3c7357b94..404348f9940b 100644
+--- a/pkgs/by-name/ri/rivalcfg/package.nix
++++ b/pkgs/by-name/ri/rivalcfg/package.nix
+@@ -16,7 +16,7 @@ python3Packages.buildPythonPackage rec {
+     sha256 = "sha256-MUbt8beVG6UjpLFqxGC8nTaSswvHN3PJ/jE28BBL8bs=";
+   };
+ 
+-  build-system = with python3Packages; [ flit-core ];
++  build-system = with python3Packages; [ flit-core_3 ];
+ 
+   dependencies = with python3Packages; [
+     hidapi
