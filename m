@@ -1,36 +1,77 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darkly: 0.5.49 -> 0.6.4
-Date: Wed, 30 Dec 2026 02:10:21 +0000
-Message-ID: <609234.c8207000931@nixpkgs.nixlore.dev>
-In-Reply-To: <609234@nixpkgs.nixlore.dev>
-References: <609234@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] haskell.compiler.ghc9103DebianBinary: fix loongarch64-linux build
+Date: Fri, 25 Dec 2026 14:23:56 +0000
+Message-ID: <607234.patch.3b7d68c87237@nixpkgs.nixlore.dev>
+In-Reply-To: <607234@nixpkgs.nixlore.dev>
+References: <607234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609234#issuecomment-8207000931
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607234/commits/3b7d68c8723709fd1ef7bd8fd67a4790e731a280
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
-
-Command: `nixpkgs-review pr 609234`
-Commit: [`287fe0956e6cb3c97038edc6c7cb542405db5f6d`](https://github.com/NixOS/nixpkgs/commit/287fe0956e6cb3c97038edc6c7cb542405db5f6d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/287fe0956e6cb3c97038edc6c7cb542405db5f6d..pull/609234/head))
-Merge: [`0278ced34b04b1d6d621ca5f562d9161617f7a5d`](https://github.com/NixOS/nixpkgs/commit/0278ced34b04b1d6d621ca5f562d9161617f7a5d)
-
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/52659901092/attempts/1
+Message-ID: <20261225142356.Juu2_8uk-Ve5yrygFto6YPFebtg_FGhFiuhi9jSOXOY@z>
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+ .../compilers/ghc/9.10.3-debian-binary.nix    | 22 ++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-- darkly
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- darkly
+diff --git a/pkgs/development/compilers/ghc/9.10.3-debian-binary.nix b/pkgs/development/compilers/ghc/9.10.3-debian-binary.nix
+index 69dcac14eb15..fe9c4156582b 100644
+--- a/pkgs/development/compilers/ghc/9.10.3-debian-binary.nix
++++ b/pkgs/development/compilers/ghc/9.10.3-debian-binary.nix
+@@ -24,6 +24,12 @@ let
+ 
+   useLLVM = !(import ./common-have-ncg.nix { inherit lib stdenv version; });
+ 
++  # Debian's binaries use 16 KiB page size, while PatchELF defaults to 64 KiB. Not sure why...
++  patchelfFlags = lib.optionals stdenv.hostPlatform.isLoongArch64 [
++    "--page-size"
++    "16384"
++  ];
++
+   # GHC upstream doesn't release bindist tarballs for some platforms.
+   # We're using Debian's binary package, and patching it into a usable-in-Nixpkgs state.
+   ghcDebs = {
+@@ -222,7 +228,7 @@ stdenv.mkDerivation (finalAttrs: {
+     +
+       # Rename needed libraries and binaries, fix interpreter
+       lib.optionalString stdenv.hostPlatform.isLinux ''
+-        find . -type f -executable -exec patchelf \
++        find . -type f -executable -exec patchelf ${lib.escapeShellArgs patchelfFlags} \
+             --interpreter ${stdenv.cc.bintools.dynamicLinker} {} \;
+       '';
+ 
+@@ -272,11 +278,21 @@ stdenv.mkDerivation (finalAttrs: {
+       substituteInPlace $out/lib/ghc/lib/settings \
+         --replace-fail ${debUsed.toolPrefix}gcc gcc \
+         --replace-fail ${debUsed.toolPrefix}g++ g++ \
+-        --replace-fail /usr/bin/${debUsed.toolPrefix}ld ld \
++        --replace-warn /usr/bin/${debUsed.toolPrefix}ld ld \
+         --replace-fail ${debUsed.toolPrefix}ar ar \
+         --replace-fail ${debUsed.toolPrefix}ranlib ranlib \
+         --replace-fail llc-21 llc \
+         --replace-fail opt-21 opt
++    ''
++    # Debian switched to LLVM's assembler and linker on loongarch64-linux since 9.10.3-4.
++    # We patch the settings to use GCC's equivalents instead.
++    + lib.optionalString stdenv.hostPlatform.isLoongArch64 ''
++      substituteInPlace "$out/lib/ghc/lib/settings" \
++        --replace-fail "clang-21" "gcc" \
++        --replace-fail "/usr/bin/ld.lld" "ld"
++
++      substituteInPlace "$out/lib/ghc/lib/settings" "$out/bin/hsc2hs-ghc-${version}" \
++        --replace-fail "-fuse-ld=lld " ""
+     '';
+ 
+   # On Linux, use patchelf to modify the executables so that they can
+@@ -297,7 +313,7 @@ stdenv.mkDerivation (finalAttrs: {
+         for p in $(find "$out/lib" -type f -executable); do
+           if isELF "$p"; then
+             echo "Patchelfing $p"
+-            patchelf --set-rpath "\$ORIGIN:\$ORIGIN/../.." $p
++            patchelf ${lib.escapeShellArgs patchelfFlags} --set-rpath "\$ORIGIN:\$ORIGIN/../.." $p
+           fi
+         done
+       ''
