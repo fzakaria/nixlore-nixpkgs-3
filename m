@@ -1,32 +1,37 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpqxx: use meta.cmakeConfigModules, fix its test, use --replace-fail, tag
-Date: Fri, 25 Dec 2026 17:21:58 +0000
-Message-ID: <607223.c8072163515@nixpkgs.nixlore.dev>
-In-Reply-To: <607223@nixpkgs.nixlore.dev>
-References: <607223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.cord-nvim: add patch for upstream fix
+Date: Fri, 25 Dec 2026 17:22:15 +0000
+Message-ID: <607293.rc5056267870@nixpkgs.nixlore.dev>
+In-Reply-To: <607293.patch.a911229f8794@nixpkgs.nixlore.dev>
+References: <607293@nixpkgs.nixlore.dev> <607293.patch.a911229f8794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607223#issuecomment-8072163515
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607293#discussion_r5056267870
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/cord-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/cord-nvim/default.nix
+> @@ -26,6 +26,14 @@ let
+> [...]
+>  
+> +    # Temporary patch for this PR:
+> +    # `https://github.com/vyfor/cord.nvim/pull/365`
+> +    #
+> +    # Should be dropped on next release.
+> +    patches = [
+> +      ./cord-nvim-unreachable.patch
+> +    ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607223 --tests`
-Commit: `cb0a2273444458008f97e80d9196a63d4e546a0f`
-
----
-### `x86_64-linux`
-
-  ✅ 2 tests built:
-
-- libpqxx.tests.cmake-config
-- libpqxx.tests.pkg-config
-
-  ✅ 1 package built:
-
-- libpqxx
+```suggestion
+    patches = [
+      # fix: build error because of From<ParseError> impl
+      # https://github.com/vyfor/cord.nvim/pull/365
+      # Remove on next release
+      (fetchpatch {
+        url = "https://github.com/vyfor/cord.nvim/commit/f76c0b5673ce4ef32bf8ca52974ae7f3a98b6948.patch";
+        hash = "";
+      })
+    ];
+```
