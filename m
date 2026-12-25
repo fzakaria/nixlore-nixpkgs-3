@@ -1,54 +1,66 @@
-From: "sweenu" <sweenu@users.noreply.github.com>
+From: "sweenu" <contact@sweenu.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] n8n: 2.39.6 -> 3.6.8
-Date: Fri, 25 Dec 2026 14:00:11 +0000
-Message-ID: <607226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] n8n: 2.50.20 -> 3.6.8
+Date: Fri, 25 Dec 2026 14:00:12 +0000
+Message-ID: <607226.patch.e1fdfd06fc7e@nixpkgs.nixlore.dev>
+In-Reply-To: <607226@nixpkgs.nixlore.dev>
+References: <607226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607226/commits/e1fdfd06fc7e0283acdfc7ef8b27a59c3d5c2ffd
 X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225140011.m312RZBBepBHSXkOapYA3gHfB-t7bdPbHt5ssLPtRPY@z>
 
-Do you want me to split the PR in two? I figured, the extra changes are warranted here as we're upgrading to a new major version anyway. The extra changes are mostly removing code that is not useful anymore.
-
-Assisted by Claude Opus 5.6
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607226
-base-commit: d03620059790458378de27cb3a0330e0edc74fcd
+ doc/release-notes/rl-2705.section.md | 7 +++++++
+ pkgs/by-name/n8/n8n/package.nix      | 6 +++---
+ 2 files changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index 6089ab7701dc..a58ba3616c22 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -94,6 +94,13 @@
+ 
+ - `egglog` has been updated from 0.4.0 to 3.0.0, with breaking language changes. See the [upstream changelog](https://github.com/egraphs-good/egglog/blob/v3.0.0/CHANGELOG.md).
+ 
++- `n8n` 3 introduces breaking changes, including:
++  - Chat hub is off by default. To keep it, add `chat-hub` to `N8N_ENABLED_MODULES`.
++  - The Execute Sub-workflow node drops the "Local File" and "URL" sources.
++  - n8n enforces a Content-Security-Policy on its own pages.
++
++  See the [full list of breaking changes](https://docs.n8n.io/changelog/v30-breaking-changes).
++
+ - `mautrix-gmessages` has been updated to 26.12, which now builds with goolm by default, and the `withGoolm` argument was removed.
+ 
+ - `suitesparse` no longer builds GraphBLAS, LAGraph and Mongoose. Use `suitesparse-graphblas`, `suitesparse-lagraph` and `mongoose` instead.
+diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
+index a5b0b8d2805a..3132d9d60c6a 100644
+--- a/pkgs/by-name/n8/n8n/package.nix
++++ b/pkgs/by-name/n8/n8n/package.nix
+@@ -41,20 +41,20 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "n8n";
+-  version = "2.50.20";
++  version = "3.6.8";
+ 
+   src = fetchFromGitHub {
+     owner = "n8n-io";
+     repo = "n8n";
+     tag = "n8n@${finalAttrs.version}";
+-    hash = "sha256-6bxXZcvg17hi4WWIlIm0iI/rvHz0kkxx4SfuXKcVn8A=";
++    hash = "sha256-ksucgYrQRtiIPptofiHrQcxIdV97lhgePlxo0S+8r20=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 5;
+-    hash = "sha256-gGRgGwYWcrKzbmXaXxbnr0O6U4+hSBDfstDqOHa5EgQ=";
++    hash = "sha256-0flYncbBhhSotn/EBM28Ys0TAIbAImN1rGYfTsyR5Xw=";
+   };
+ 
+   nativeBuildInputs = [
