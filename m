@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "gbr-ufs" <gbr-ufs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.11] atril: 1.28.7 -> 1.28.10
-Date: Fri, 25 Dec 2026 13:17:44 +0000
-Message-ID: <606958.merged.1798204664@nixpkgs.nixlore.dev>
-In-Reply-To: <606958@nixpkgs.nixlore.dev>
-References: <606958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mars-mips: 4.5 -> 4.5.1
+Date: Fri, 25 Dec 2026 13:17:53 +0000
+Message-ID: <503903.c8067278853@nixpkgs.nixlore.dev>
+In-Reply-To: <503903@nixpkgs.nixlore.dev>
+References: <503903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606958
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503903#issuecomment-8067278853
+X-GitHub-Login: gbr-ufs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 8399debe65660ba6f2975bef382325e6d8a3a285.
+@emilytrau Can you please review this? I'm doing a cleanup on my list of repos and this PR is the only pending one before I get to delete this account's nixpkgs fork.
