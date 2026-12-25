@@ -1,81 +1,53 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] python3Packages.vllm: fix compatibility with transformers 5.27
-Date: Fri, 25 Dec 2026 17:39:18 +0000
-Message-ID: <607317.patch.c3da6db29f9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] frigate: fix compatibility with tokenizers 1.x
+Date: Fri, 25 Dec 2026 17:39:19 +0000
+Message-ID: <607317.patch.786d0291cc00@nixpkgs.nixlore.dev>
 In-Reply-To: <607317@nixpkgs.nixlore.dev>
 References: <607317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607317/commits/c3da6db29f9ca1420d02b06d88e63af854efa680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607317/commits/786d0291cc00eeba39a6529ce9d6168c998950f1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pin vLLM and its transitive dependencies to transformers_5_25, as required by vLLM 0.35.
+Keep the private legacy Tokenizers override aligned with tokenizers_0.
 
 Assisted-by: OpenCode (mistral-5-flash)
 ---
- .../development/python-modules/vllm/default.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/by-name/fr/frigate/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-index 46df95a5de9d..c631406be790 100644
---- a/pkgs/development/python-modules/vllm/default.nix
-+++ b/pkgs/development/python-modules/vllm/default.nix
-@@ -82,12 +82,14 @@
-   ray,
-   sentencepiece,
-   setproctitle,
-+  six,
-   tiktoken,
--  tokenizers,
-+  tokenizers_0,
-   torch,
-   torchaudio,
-   torchvision,
--  transformers,
-+  # vLLM 0.35 requires transformers>=5.16.1,<5.26
-+  transformers_5_25,
-   uvicorn,
-   xgrammar,
-   # linux-only
-@@ -640,7 +642,7 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
-     blake3
-     cachetools
-     cbor2
--    compressed-tensors
-+    (compressed-tensors.override { transformers = transformers_5_25; })
-     depyf
-     einops
-     fastapi
-@@ -665,7 +667,7 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
-     opentelemetry-exporter-otlp
-     opentelemetry-sdk
-     opentelemetry-semantic-conventions-ai
--    outlines
-+    (outlines.override { transformers = transformers_5_25; })
-     pandas
-     partial-json-parser
-     prometheus-fastapi-instrumentator
-@@ -680,16 +682,17 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
-     ray
-     sentencepiece
-     setproctitle
-+    six
-     tiktoken
--    tokenizers
-+    tokenizers_0
-     torch
-     # vLLM needs Torch's compiler to be present in order to use torch.compile
-     torch.stdenv.cc
-     torchaudio
-     torchvision
--    transformers
-+    transformers_5_25
-     uvicorn
--    xgrammar
-+    (xgrammar.override { transformers = transformers_5_25; })
-   ]
-   ++ uvicorn.optional-dependencies.standard
-   ++ aioprometheus.optional-dependencies.starlette
+diff --git a/pkgs/by-name/fr/frigate/package.nix b/pkgs/by-name/fr/frigate/package.nix
+index f11eeba44097..f4866be8d199 100644
+--- a/pkgs/by-name/fr/frigate/package.nix
++++ b/pkgs/by-name/fr/frigate/package.nix
+@@ -16,8 +16,8 @@
+ let
+   python3Packages = python313Packages.overrideScope (
+     self: super: {
+-      # transformers 4.* is not compatible with the latest tokenizers
+-      tokenizers = super.tokenizers.overridePythonAttrs (
++      # Legacy consumers are not compatible with tokenizers 1.x
++      tokenizers_0 = super.tokenizers_0.overridePythonAttrs (
+         oldAttrs:
+         let
+           version = "0.22.1";
+@@ -32,7 +32,7 @@ let
+         {
+           inherit version src sourceRoot;
+ 
+-          # Account for divergences with the main `tokenizers` derivation:
++          # Account for divergences with the legacy `tokenizers_0` derivation:
+           postPatch = "";
+           # datasets>=5 is incompatible with huggingface-hub_0
+           nativeCheckInputs = builtins.filter (p: p.pname or "" != "datasets") oldAttrs.nativeCheckInputs;
+@@ -60,6 +60,7 @@ let
+           };
+         }
+       );
++      tokenizers = self.tokenizers_0;
+ 
+       huggingface-hub = super.huggingface-hub_0;
+       transformers = super.transformers_4;
