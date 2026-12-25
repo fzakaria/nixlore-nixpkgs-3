@@ -1,38 +1,38 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/54] parmmg: use meta.cmakeConfigModules
-Date: Fri, 25 Dec 2026 13:44:35 +0000
-Message-ID: <607221.patch.60f8d9898db8@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/54] plutosvg: use meta.cmakeConfigModules
+Date: Fri, 25 Dec 2026 13:44:36 +0000
+Message-ID: <607221.patch.f3a3c12bb142@nixpkgs.nixlore.dev>
 In-Reply-To: <607221@nixpkgs.nixlore.dev>
 References: <607221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/60f8d9898db866a8848e560e0f97f44941df3815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/f3a3c12bb14262782bdf99f21125ab938b08bd33
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225134435.S3I0uwH5r_VQUSC5DcBIa5PNRzW2cJ500frm_PFIh9I@z>
+Message-ID: <20261225134436.0lq73V0QnTmlqR9HJgrD-d_Q74ohWzJfxB64maicchI@z>
 
 ---
- pkgs/by-name/pa/parmmg/package.nix | 2 +-
+ pkgs/by-name/pl/plutosvg/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pa/parmmg/package.nix b/pkgs/by-name/pa/parmmg/package.nix
-index 9623b341eb53..bbdfd2bce542 100644
---- a/pkgs/by-name/pa/parmmg/package.nix
-+++ b/pkgs/by-name/pa/parmmg/package.nix
-@@ -72,7 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru.tests = {
+diff --git a/pkgs/by-name/pl/plutosvg/package.nix b/pkgs/by-name/pl/plutosvg/package.nix
+index 06646aa52a16..d07dba5fdff5 100644
+--- a/pkgs/by-name/pl/plutosvg/package.nix
++++ b/pkgs/by-name/pl/plutosvg/package.nix
+@@ -52,7 +52,6 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
      cmake-config = testers.hasCmakeConfigModules {
--      moduleNames = [ "ParMmg" ];
        package = finalAttrs.finalPackage;
+-      moduleNames = [ "plutosvg" ];
+       versionCheck = true;
      };
    };
-@@ -83,5 +82,6 @@ stdenv.mkDerivation (finalAttrs: {
-     platforms = lib.platforms.unix;
-     license = lib.licenses.lgpl3Plus;
-     maintainers = with lib.maintainers; [ mkez ];
-+    cmakeConfigModules = [ "ParMmg" ];
+@@ -66,5 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ marcin-serwin ];
+     pkgConfigModules = [ "plutosvg" ];
++    cmakeConfigModules = [ "plutosvg" ];
    };
  })
