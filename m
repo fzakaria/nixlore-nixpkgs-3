@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pitchfork: 2.35.0 -> 2.40.0
-Date: Fri, 25 Dec 2026 18:17:06 +0000
-Message-ID: <595856.c8073230908@nixpkgs.nixlore.dev>
-In-Reply-To: <595856@nixpkgs.nixlore.dev>
-References: <595856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloakPlugins.keycloak-magic-link: 0.94 -> 0.100
+Date: Fri, 25 Dec 2026 18:17:07 +0000
+Message-ID: <597176.c8073231235@nixpkgs.nixlore.dev>
+In-Reply-To: <597176@nixpkgs.nixlore.dev>
+References: <597176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595856#issuecomment-8073230908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597176#issuecomment-8073231235
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
