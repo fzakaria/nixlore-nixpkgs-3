@@ -1,43 +1,42 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/54] spfft: use meta.cmakeConfigModules
-Date: Fri, 25 Dec 2026 13:44:40 +0000
-Message-ID: <607221.patch.ce34840e2d17@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/54] spla: use meta.cmakeConfigModules
+Date: Fri, 25 Dec 2026 13:44:41 +0000
+Message-ID: <607221.patch.d2b18e7a7ad3@nixpkgs.nixlore.dev>
 In-Reply-To: <607221@nixpkgs.nixlore.dev>
 References: <607221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/ce34840e2d177b55b6e76847d744aa258a32fdac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/d2b18e7a7ad3953c14dd3aa256a160aa891d6711
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225134440.Z7gI04P86prgOTkvJ7JVQk5B-UIT5jm0bHx-sbPTsS8@z>
+Message-ID: <20261225134441.P7G-MhObKMOu8IJ-mSJ_XeUaTsgXtpZqW9AMBbHJo9g@z>
 
 ---
- pkgs/by-name/sp/spfft/package.nix | 6 ++----
+ pkgs/by-name/sp/spla/package.nix | 6 ++----
  1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/sp/spfft/package.nix b/pkgs/by-name/sp/spfft/package.nix
-index 1378f522bca6..3bba1e0e1f4f 100644
---- a/pkgs/by-name/sp/spfft/package.nix
-+++ b/pkgs/by-name/sp/spfft/package.nix
-@@ -96,10 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/sp/spla/package.nix b/pkgs/by-name/sp/spla/package.nix
+index 6727e4f88695..06a69c0735e2 100644
+--- a/pkgs/by-name/sp/spla/package.nix
++++ b/pkgs/by-name/sp/spla/package.nix
+@@ -92,10 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    passthru.tests = {
      pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
 -    cmake-config = testers.hasCmakeConfigModules {
--      moduleNames = [ "SpFFT" ];
+-      moduleNames = [ "SPLA" ];
 -      package = finalAttrs.finalPackage;
 -    };
 +    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
    };
  
    meta = {
-@@ -109,6 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -105,5 +102,6 @@ stdenv.mkDerivation (finalAttrs: {
      license = lib.licenses.bsd3;
      maintainers = [ lib.maintainers.sheepforce ];
-     pkgConfigModules = [ "SpFFT" ];
-+    cmakeConfigModules = [ "SpFFT" ];
-     platforms = lib.platforms.linux;
+     pkgConfigModules = [ "SPLA" ];
++    cmakeConfigModules = [ "SPLA" ];
    };
  })
