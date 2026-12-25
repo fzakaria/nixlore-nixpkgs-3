@@ -1,28 +1,45 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] odin4: init at 7.3.1
-Date: Sun, 13 Dec 2026 21:41:29 +0000
-Message-ID: <593936.rc4906373429@nixpkgs.nixlore.dev>
-In-Reply-To: <593936.patch.99086361ae93@nixpkgs.nixlore.dev>
-References: <593936@nixpkgs.nixlore.dev> <593936.patch.99086361ae93@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] haskell.compiler.ghc9103DebianBinary: init
+Date: Fri, 25 Dec 2026 14:23:52 +0000
+Message-ID: <607234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593936#discussion_r4906373429
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607234
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213214129.VyUnydAjom0s5GpYPe3QbX4nNBnvmvN9Pb3RcxvY86s@z>
+Message-ID: <20261225142352.woa2n4VlHN74-LZnxA5PQQ_CoekpyZvmOAG_xDRWVCY@z>
 
-> diff --git a/pkgs/by-name/od/odin4/package.nix b/pkgs/by-name/od/odin4/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin/ $out/lib/udev/rules.d
-> +    cp -v ${finalAttrs.pname} $out/bin
-> +    cp -v ${finalAttrs.pname}-gui $out/bin
-> +    cp -v ${finalAttrs.src}/udev/60-${finalAttrs.pname}.rules $out/lib/udev/rules.d
+Similar to #607219, but for the debian bindist.
 
-This runs inside src; so we don’t need to use the final attrs src pattern
+This removes the ability to build GHC 9.6 and GHC 9.8 on these platforms, but I think that should be fine - the default is 9.12 by now anyway and 9.6 is the next target for removal entirely.
+
+Don't have the ability to build anything, would appreciate builds and feedback by the respective maintainers. Feel free to push fixes to the PR, too, if you're able.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] loongarch64-linux
+  - [ ] powerpc64-linux
+  - [ ] riscv64-linux
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607234
+base-commit: 39ace2284c09af6e6dbf7a6324b05370247d13df
