@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] Merge master into staging-nixos
-Date: Thu, 24 Dec 2026 09:06:17 +0000
-Message-ID: <606823.patch.edab817dd192@nixpkgs.nixlore.dev>
-In-Reply-To: <606823@nixpkgs.nixlore.dev>
-References: <606823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.linear-operator: 0.6.1 -> 0.6.2
+Date: Fri, 25 Dec 2026 18:06:49 +0000
+Message-ID: <605960.merged.1798222009@nixpkgs.nixlore.dev>
+In-Reply-To: <605960@nixpkgs.nixlore.dev>
+References: <605960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/edab817dd192039e555fcff47fb34ed2cfece6d6
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605960
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit edab817dd192039e555fcff47fb34ed2cfece6d6 is a merge and has no patch of its own.]
+Merged into master as be15f99e8abd8be34692bd9d24b5beb4d5b2a805.
