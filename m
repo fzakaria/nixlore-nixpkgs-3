@@ -1,42 +1,35 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groonga: use meta.{pkg,cmake}ConfigModules, fix new cmake-config test
-Date: Fri, 25 Dec 2026 17:37:12 +0000
-Message-ID: <607222.c8072460380@nixpkgs.nixlore.dev>
-In-Reply-To: <607222@nixpkgs.nixlore.dev>
-References: <607222@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] python3Packages: update hugging-face ecosystem
+Date: Fri, 25 Dec 2026 17:39:02 +0000
+Message-ID: <607317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607222#issuecomment-8072460380
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607317
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- **python3Packages: add huggingface compatibility aliases**
+- **python3Packages.hf-xet: 1.8.0 -> 1.8.2** ([Diff](https://github.com/huggingface/xet-core/compare/v1.8.0...v1.8.2), [Changelog](https://github.com/huggingface/xet-core/releases/tag/v1.8.2))
+- **python3Packages.kernels: 0.17.2 -> 0.19.3** ([Diff](https://github.com/huggingface/kernels/compare/v0.17.2...v0.19.3), [Changelog](https://github.com/huggingface/kernels/releases/tag/v0.19.3))
+- **python3Packages.tokenizers: 0.23.3 -> 1.0.1** ([Diff](https://github.com/huggingface/tokenizers/compare/v0.23.3...v1.0.1), [Changelog](https://github.com/huggingface/tokenizers/releases/tag/v1.0.1))
+- **python3Packages.transformers: 5.22.1 -> 5.27.1** ([Diff](https://github.com/huggingface/transformers/compare/v5.22.1...v5.27.1), [Changelog](https://github.com/huggingface/transformers/releases/tag/v5.27.1))
+- **python3Packages.datasets: 5.1.0 -> 5.2.0** ([Diff](https://github.com/huggingface/datasets/compare/5.1.0...5.2.0), [Changelog](https://github.com/huggingface/datasets/releases/tag/5.2.0))
+- **python3Packages.diffusers: 0.42.1 -> 0.43.0** ([Diff](https://github.com/huggingface/diffusers/compare/v0.42.1...v0.43.0), [Changelog](https://github.com/huggingface/diffusers/releases/tag/v0.43.0))
+- **python3Packages.accelerate: 1.14.0 -> 1.16.0** ([Diff](https://github.com/huggingface/accelerate/compare/v1.14.0...v1.16.0), [Changelog](https://github.com/huggingface/accelerate/releases/tag/v1.16.0))
+- **python3Packages.peft: 0.18.1 -> 0.22.0** ([Diff](https://github.com/huggingface/peft/compare/v0.18.1...v0.22.0), [Changelog](https://github.com/huggingface/peft/releases/tag/v0.22.0))
+- **python3Packages.sentence-transformers: 6.2.0 -> 6.3.0** ([Diff](https://github.com/huggingface/sentence-transformers/compare/v6.2.0...v6.3.0), [Changelog](https://github.com/huggingface/sentence-transformers/releases/tag/v6.3.0))
+- **python3Packages.smolagents: 1.26.0 -> 1.26.2** ([Diff](https://github.com/huggingface/smolagents/compare/v1.26.0...v1.26.2), [Changelog](https://github.com/huggingface/smolagents/releases/tag/v1.26.2))
+- **python3Packages.lerobot: 0.7.0 -> 0.7.1** ([Diff](https://github.com/huggingface/lerobot/compare/v0.7.0...v0.7.1), [Changelog](https://github.com/huggingface/lerobot/releases/tag/v0.7.1))
+- **python3Packages.trl: 1.18.2 -> 1.20.0** ([Diff](https://github.com/huggingface/trl/compare/v1.18.2...v1.20.0), [Changelog](https://github.com/huggingface/trl/releases/tag/v1.20.0))
+- **datatrove: 0.2.0 -> 0.11.0** ([Diff](https://github.com/huggingface/datatrove/compare/v0.2.0...v0.11.0), [Changelog](https://github.com/huggingface/datatrove/releases/tag/v0.11.0))
+- **python3Packages: migrate legacy consumers to tokenizers_0**
+- **python3Packages.vllm: fix compatibility with transformers 5.27**
+- **frigate: fix compatibility with tokenizers 1.x**
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607222 --tests`
-Commit: `5622615e288333c64b788ed2dffc457057fee1be`
+This PR was prepared with the assistance of OpenCode (mistral-5-flash).
 
 ---
-### `x86_64-linux`
-
-  ✅ 8 tests built:
-
-- groonga.tests.cmake-config
-- groonga.tests.pgroonga (postgresql18Packages.pgroonga, postgresqlPackages.pgroonga)
-- groonga.tests.pkg-config
-- groonga.tests.pgroonga.tests.regression (postgresql18Packages.pgroonga.tests.regression, postgresqlPackages.pgroonga.tests.regression)
-- postgresql16Packages.pgroonga.tests.regression
-- postgresql17Packages.pgroonga.tests.regression
-- postgresql19Packages.pgroonga.tests.regression
-- postgresql15Packages.pgroonga.tests.regression
-
-  ✅ 5 packages built:
-
-- groonga
-- postgresql15Packages.pgroonga
-- postgresql16Packages.pgroonga
-- postgresql17Packages.pgroonga
-- postgresql19Packages.pgroonga
+GitHub: https://github.com/NixOS/nixpkgs/pull/607317
+base-commit: 2b0f35b36fbc4303cab378b55a71b155a61be934
