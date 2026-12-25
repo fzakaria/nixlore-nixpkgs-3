@@ -1,38 +1,70 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sphinxHook: run @sphinxBuild@ in __sphinxRoot
-Date: Fri, 25 Dec 2026 15:35:23 +0000
-Message-ID: <607260.patch.27fd1bed2475@nixpkgs.nixlore.dev>
-In-Reply-To: <607260@nixpkgs.nixlore.dev>
-References: <607260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nano: fix cross compilation
+Date: Fri, 25 Dec 2026 15:35:27 +0000
+Message-ID: <607261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607260/commits/27fd1bed24753c0ab0abadb26bc4d5e07c32b02d
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607261
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently these paths are assumed to be relative to conf.py.
 
-In a subshell, change working directory to that location before running
-@sphinxBuild@, and keep the output dir the same.
+```
+open.c: In function 'rpl_open':
+open.c:231:11: error: implicit declaration of function 'close' [-Wimplicit-function-declaration]
+  231 |           close (fd);
+      |           ^~~~~
+riscv64-unknown-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..     -Wno-cast-qual -Wno-conversion -Wno-float-equal -Wno-sign-compare -Wno-undef -Wno-unused-function -Wno-unused-parameter -Wno-float-conversion -Wimplicit-fa
+llthrough -Wno-pedantic -Wno-sign-conversion -Wno-type-limits -Wno-unused-const-variable -Wno-unsuffixed-float-constants -Wno-error -g -O2 -Wall -c -o libgnu_a-stat-time.o `test -f 'stat-time.c' || echo './'`stat-t
+ime.c
+make[4]: *** [Makefile:5065: libgnu_a-open.o] Error 1
+make[4]: *** Waiting for unfinished jobs....
+make[4]: Leaving directory '/build/nano-9.4/lib'
+make[3]: *** [Makefile:6600: all-recursive] Error 1
+make[3]: Leaving directory '/build/nano-9.4/lib'
+make[2]: *** [Makefile:3188: all] Error 2
+make[2]: Leaving directory '/build/nano-9.4/lib'
+make[1]: *** [Makefile:2337: all-recursive] Error 1
+make[1]: Leaving directory '/build/nano-9.4'
+make: *** [Makefile:2278: all] Error 2
+```
+## Things done
 
-Fixes #607229
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux (pkgs.nano)
+  - [X] x86_64-linux (pkgsCross.riscv64.nano)
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/interpreters/python/hooks/sphinx-hook.sh | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/interpreters/python/hooks/sphinx-hook.sh b/pkgs/development/interpreters/python/hooks/sphinx-hook.sh
-index 37f48f72021b..cac305b69380 100644
---- a/pkgs/development/interpreters/python/hooks/sphinx-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/sphinx-hook.sh
-@@ -35,7 +35,8 @@ buildSphinxPhase() {
- 
-     for __builder in "${__sphinxBuilders[@]}"; do
-         echo "Executing sphinx-build with ${__builder} builder"
--        @sphinxBuild@ -M "${__builder}" "${__sphinxRoot}" ".sphinx/${__builder}" -v
-+        __pwd="${PWD}"
-+        (cd "${__sphinxRoot}" && @sphinxBuild@ -M "${__builder}" . "${__pwd}/.sphinx/${__builder}" -v)
-     done
- 
-     runHook postBuildSphinx
+GitHub: https://github.com/NixOS/nixpkgs/pull/607261
+base-commit: 0bb1ef4f3160114f29e7415a39e59b752df865b4
