@@ -1,36 +1,28 @@
-From: "AtilaSaraiva" <atilasaraiva@gmail.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wolframscript: src 14.1.0 -> 15.0.0
-Date: Fri, 25 Dec 2026 04:53:20 +0000
-Message-ID: <607126.patch.7928fe5b67a3@nixpkgs.nixlore.dev>
-In-Reply-To: <607126@nixpkgs.nixlore.dev>
-References: <607126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] degoog: init at 1.3.0
+Date: Fri, 25 Dec 2026 04:53:43 +0000
+Message-ID: <598221.rc5052660286@nixpkgs.nixlore.dev>
+In-Reply-To: <598221.rc5052637062@nixpkgs.nixlore.dev>
+References: <598221@nixpkgs.nixlore.dev> <598221.rc5052637062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607126/commits/7928fe5b67a3f1806c0a0f6e5ecafed91cd7dab7
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598221#discussion_r5052660286
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/wolfram-engine/l10ns.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/by-name/de/degoog/package.nix b/pkgs/by-name/de/degoog/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    description = "Search engine aggregator with a comprehensive plugin/extension system";
+> +    homepage = "https://github.com/degoog-org/degoog";
+> +    license = lib.licenses.agpl3Only;
+> +    mainProgram = "degoog";
+> +    maintainers = with lib.maintainers; [
+> +      cybardev
+> +    ];
+> +    platforms = with lib.platforms; linux ++ darwin;
 
-diff --git a/pkgs/by-name/wo/wolfram-engine/l10ns.nix b/pkgs/by-name/wo/wolfram-engine/l10ns.nix
-index b362e6de0594..77d2c6173a89 100644
---- a/pkgs/by-name/wo/wolfram-engine/l10ns.nix
-+++ b/pkgs/by-name/wo/wolfram-engine/l10ns.nix
-@@ -10,6 +10,13 @@ let
-     lib.flip map
-       # N.B. Versions in this list should be ordered from newest to oldest.
-       [
-+        {
-+          version = "15.0.0";
-+          lang = "en";
-+          language = "English";
-+          sha256 = "5352d1e544db742a9ae493770e5b87e08abb605f8a7d96d9c77e585551c032ee";
-+          installer = "WolframEngine_15_LIN.sh";
-+        }
-         {
-           version = "14.1.0";
-           lang = "en";
+cuz I can only guarantee linux and darwin, not all the stuff listed here:
+https://github.com/NixOS/nixpkgs/blob/1a3da38144e84d1b634b3693e7be72c2b216bda2/lib/systems/inspect.nix#L354-L361
