@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some haskellPackages on x86_64-darwin have a broken package db due to store corruption on a Hydra builder
-Date: Fri, 25 Dec 2026 18:29:50 +0000
-Message-ID: <356741.closed.1798223390@nixpkgs.nixlore.dev>
-In-Reply-To: <356741@nixpkgs.nixlore.dev>
-References: <356741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] font-smc-meera: use installFonts
+Date: Fri, 25 Dec 2026 18:29:56 +0000
+Message-ID: <606923.merged.1798223396@nixpkgs.nixlore.dev>
+In-Reply-To: <606923@nixpkgs.nixlore.dev>
+References: <606923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356741
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606923
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Merged into master as 892ea82249e8ab64d595c0725710288546de93cb.
