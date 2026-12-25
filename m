@@ -1,23 +1,17 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.lrcalc: rename from python3Packages.lrcalc-python, fix build
-Date: Fri, 25 Dec 2026 20:12:46 +0000
-Message-ID: <607362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xrandr: enable structuredAttrs
+Date: Fri, 25 Dec 2026 20:48:14 +0000
+Message-ID: <607379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607362
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607379
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225201246.h9Mz1r6IJ-ljc9S3neTeejWEb33ZfPKaCIWDp4qqIOo@z>
+Message-ID: <20261225204814.IhrsaT7iulOwdao6pWwn6R-Wnh9ds7v1WlArVoPLfZ0@z>
 
-Seen failing here: https://hydra.nixos.org/build/358313206
-
-Caused (indirectly) by https://github.com/NixOS/nixpkgs/pull/591501, namely this change: https://github.com/NixOS/nixpkgs/pull/591501/changes#diff-c263b18f23de7c1f00ed846783c3b977718aae8cdfdd89fc82adcf365d1d8beb
-
-The Python project's name is "lrcalc". This is a little annoying in that it leads to a conflict between `pkgs.lrcalc` and `python3Packages.lrcalc`.
-
-The only dependent that might care about this is sage. Getting sage to build required the fix from https://github.com/NixOS/nixpkgs/pull/607369, but after that all its tests pass and it seems dropping `pkgs.lrcalc` from sagelib's `propagatedBuildInputs` is indeed fine.
+No change in CA hash of the output (when cherry-picked onto master).
 
 ## Things done
 
@@ -54,5 +48,5 @@ The only dependent that might care about this is sage. Getting sage to build req
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607362
-base-commit: 21508d947231c28e50f6fb6f302aa0b080127aae
+GitHub: https://github.com/NixOS/nixpkgs/pull/607379
+base-commit: 3bcd1e3cc1197bea329761081098eea280737767
