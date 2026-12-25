@@ -1,43 +1,63 @@
-From: "Jeremy Fleischman" <me@jfly.fyi>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inkscape-extensions.silhouette: fix build
-Date: Sun, 27 Dec 2026 08:38:49 +0000
-Message-ID: <607960.patch.4dfbf15df923@nixpkgs.nixlore.dev>
-In-Reply-To: <607960@nixpkgs.nixlore.dev>
-References: <607960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clipcat: 0.28.0 -> 0.32.0
+Date: Fri, 25 Dec 2026 03:46:22 +0000
+Message-ID: <607121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607960/commits/4dfbf15df923f1577c82727f79c6e61531e40ae3
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607121
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225034622.v2ClA2JixTJVUfLSGhROW60WQwlBfnUDzRrKj7IKyaA@z>
 
-We were crashing trying to check package metadata:
+## Things done
 
-```console
-$ nix-build -A inkscape-extensions.silhouette
-...
-Executing pythonMetadataCheckPhase
-No package metadata was found for inkscape-silhouette
-This usually means that the derivation's pname does not correspond to the project name, as found on PyPI, in pyproject.toml, or in setup.{py,cfg}.
-Use the normalized name for the derivation's pname and its attribute name in python3Packages.
-See https://packaging.python.org/en/latest/specifications/name-normalization/.
-```
 
-There might be a better fix for this, but I'm pretty sure this is the simplest fix.
+Update `clipcat` to the latest release.
+
+> **macOS status:** Starting from `0.31.0`, macOS is no longer supported. Clipcat is developed and tested on Linux.
+
+https://github.com/xrelkd/clipcat/releases/tag/v0.32.0
+
+- Set meta.platforms to lib.platforms.linux following upstream dropping macOS support in 0.31.0,
+  and drop writableTmpDirAsHomeHook.
+- Add Linux graphics/X11/Wayland buildInputs and wrapProgram LD_LIBRARY_PATH for clipcat-gui
+  (and Wayland libraries for clipcatd/clipcat-notify).
+- Install shell completions for clipcat-gui and install desktop entry and icon assets on Linux.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../graphics/inkscape/extensions/silhouette/default.nix          | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/graphics/inkscape/extensions/silhouette/default.nix b/pkgs/applications/graphics/inkscape/extensions/silhouette/default.nix
-index ed296d119eda..f501bd4229a6 100644
---- a/pkgs/applications/graphics/inkscape/extensions/silhouette/default.nix
-+++ b/pkgs/applications/graphics/inkscape/extensions/silhouette/default.nix
-@@ -64,6 +64,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
- 
-   doCheck = true;
-   doInstallCheck = true;
-+  dontCheckPythonMetadata = true; # The Makefile doesn't install python package metadata.
- 
-   installPhase = ''
-     runHook preInstall
+GitHub: https://github.com/NixOS/nixpkgs/pull/607121
+base-commit: a13ed24200bf413fc8afd52bb8511babeb1282cc
