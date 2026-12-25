@@ -1,19 +1,36 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] famistudio: Replace OPNA2608 maintenance with Gaming team maintenance
-Date: Fri, 25 Dec 2026 02:38:06 +0000
-Message-ID: <607092.c8053633266@nixpkgs.nixlore.dev>
-In-Reply-To: <607092@nixpkgs.nixlore.dev>
-References: <607092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sping: init at 1.9.0
+Date: Fri, 25 Dec 2026 02:40:00 +0000
+Message-ID: <589451.c8053673093@nixpkgs.nixlore.dev>
+In-Reply-To: <589451@nixpkgs.nixlore.dev>
+References: <589451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607092#issuecomment-8053633266
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589451#issuecomment-8053673093
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For context, the conversation was about adding a PR to a GitHub project board, and at no point did anyone talk about a maintainership takeover of any kind. Quite the opposite, there is a whole team (19 humans) interested in helping and sharing.
+## :white_check_mark: `nixpkgs-review` result
 
-As per the [maintainers README](https://github.com/NixOS/nixpkgs/blob/de33c57163459cdc17394afc93fd13e84bc7dbb8/maintainers/README.md?plain=1#L3), "the maintainer doesn't have exclusive control over the packages and modules they maintain", so it feels weird to be asked to ignore a package without a clear reason.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-I merely stated our reasoning. What is your concern with having it tracked there? If you still don't want that package PR on the board, let me know and I'll bring it to the team.
+Command: `nixpkgs-review pr 589451`
+Commit: [`9c1b2878c1556e7baa4ff67b267c83a58031e5d7`](https://github.com/NixOS/nixpkgs/commit/9c1b2878c1556e7baa4ff67b267c83a58031e5d7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9c1b2878c1556e7baa4ff67b267c83a58031e5d7..pull/589451/head))
+Merge: [`28ad7a8b4cb3418611f688011986ff4b43ee9c81`](https://github.com/NixOS/nixpkgs/commit/28ad7a8b4cb3418611f688011986ff4b43ee9c81)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/51710535595/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- sping
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- sping
