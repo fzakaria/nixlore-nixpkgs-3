@@ -1,15 +1,17 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iso-flags-png-320x240: migrate override wrapper to by-name
-Date: Fri, 25 Dec 2026 15:54:30 +0000
-Message-ID: <607272.patch.2f7070069811@nixpkgs.nixlore.dev>
-In-Reply-To: <607272@nixpkgs.nixlore.dev>
-References: <607272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opendal: 0.47.12 -> 0.48.0
+Date: Fri, 25 Dec 2026 16:05:35 +0000
+Message-ID: <604929.r6508983362@nixpkgs.nixlore.dev>
+In-Reply-To: <604929@nixpkgs.nixlore.dev>
+References: <604929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607272/commits/2f7070069811d2977ffef101985109233f7e9339
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604929#pullrequestreview-6508983362
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2f7070069811d2977ffef101985109233f7e9339 is not available, so this message has no patch.]
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
