@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twitch-tui: 3.0.3 -> 3.0.4
-Date: Fri, 25 Dec 2026 04:26:56 +0000
-Message-ID: <607124.patch.5f13c2df4f8c@nixpkgs.nixlore.dev>
-In-Reply-To: <607124@nixpkgs.nixlore.dev>
-References: <607124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hledger-lsp: 0.4.2 -> 0.4.5
+Date: Fri, 25 Dec 2026 04:43:42 +0000
+Message-ID: <607062.r6504273126@nixpkgs.nixlore.dev>
+In-Reply-To: <607062@nixpkgs.nixlore.dev>
+References: <607062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607124/commits/5f13c2df4f8cda8432058e1d9086c746757af081
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607062#pullrequestreview-6504273126
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tw/twitch-tui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/tw/twitch-tui/package.nix b/pkgs/by-name/tw/twitch-tui/package.nix
-index 3754c7919423..c8376bf125c0 100644
---- a/pkgs/by-name/tw/twitch-tui/package.nix
-+++ b/pkgs/by-name/tw/twitch-tui/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "twitch-tui";
--  version = "3.0.3";
-+  version = "3.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "Xithrius";
-     repo = "twitch-tui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+wejhvBvuBwaxnOqy6Bk9E37L894UmoHHnUBplg74AQ=";
-+    hash = "sha256-BlX9vTstfJmTJBQkQUkcXb3sht5qodv9d/sCTV+KW88=";
-   };
- 
--  cargoHash = "sha256-xVcySDXVdXSffysVJr5e+7bm3uaeWM/rKYRQSF+eg2g=";
-+  cargoHash = "sha256-fFCsTkHu2qbOIB1m9fS71/M+VcaDMPR2ie/T7oMf6uU=";
- 
-   nativeBuildInputs = [
-     pkg-config
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607062`
+Commit: `cdecef7da72139b778adadc906234ba891bc1599`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- hledger-lsp
+
+Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>
