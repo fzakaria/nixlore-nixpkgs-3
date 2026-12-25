@@ -1,19 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.baize: 0.23.1 -> 0.24.0
-Date: Fri, 25 Dec 2026 21:22:55 +0000
-Message-ID: <607400.r6510429112@nixpkgs.nixlore.dev>
-In-Reply-To: <607400@nixpkgs.nixlore.dev>
-References: <607400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] miniflux: 2.3.6 -> 2.3.7
+Date: Fri, 25 Dec 2026 21:30:38 +0000
+Message-ID: <607388.merged.1798234238@nixpkgs.nixlore.dev>
+In-Reply-To: <607388@nixpkgs.nixlore.dev>
+References: <607388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607400#pullrequestreview-6510429112
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607388
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225212255.Gt_0ZalFCJ88Om6jLa-ePOxt7g83EtW7MqsfAu6zlrQ@z>
 
-The PR's base branch is set to `master`, and this PR causes 877 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Merged into release-26.05 as 838581aa4c1bd666fafadbcd2384f83afb9cafd2.
