@@ -1,45 +1,38 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/54] blosc2: use meta.cmakeConfigModules
-Date: Fri, 25 Dec 2026 13:44:05 +0000
-Message-ID: <607221.patch.5d9c5a6019f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/54] catalyst: use meta.cmakeConfigModules
+Date: Fri, 25 Dec 2026 13:44:06 +0000
+Message-ID: <607221.patch.3c501ceb1277@nixpkgs.nixlore.dev>
 In-Reply-To: <607221@nixpkgs.nixlore.dev>
 References: <607221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/5d9c5a6019f31ea5adc5733cad259e1dc0a18f47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/3c501ceb12774045183f0c6bcf90568b9d049a72
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225134405.KdMdaPny88kxnx7uDGTNin8ZAnU0oTPcmdeDmSW6S50@z>
+Message-ID: <20261225134406.apL6Rz9apbm7U2pSP0sEr3ej2tNEXSzEPZ4yc7WnQFc@z>
 
 ---
- pkgs/by-name/c-/c-blosc2/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/by-name/ca/catalyst/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/c-/c-blosc2/package.nix b/pkgs/by-name/c-/c-blosc2/package.nix
-index f4157e2a4390..4594f6c3fa0b 100644
---- a/pkgs/by-name/c-/c-blosc2/package.nix
-+++ b/pkgs/by-name/c-/c-blosc2/package.nix
-@@ -66,11 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+diff --git a/pkgs/by-name/ca/catalyst/package.nix b/pkgs/by-name/ca/catalyst/package.nix
+index 66bf23b3947b..3bf6a6cc5bbe 100644
+--- a/pkgs/by-name/ca/catalyst/package.nix
++++ b/pkgs/by-name/ca/catalyst/package.nix
+@@ -84,7 +84,6 @@ stdenv.mkDerivation (finalAttrs: {
  
    passthru.tests = {
--    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
--    cmake-config = testers.hasCmakeConfigModules {
--      moduleNames = [ "Blosc2" ];
--      package = finalAttrs.finalPackage;
--    };
-+    pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
-+    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
+     cmake-config = testers.hasCmakeConfigModules {
+-      moduleNames = [ "catalyst" ];
+       package = finalAttrs.finalPackage;
+     };
+     serial = catalyst.override { mpiSupport = false; };
+@@ -102,5 +101,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+     maintainers = with lib.maintainers; [ qbisi ];
+     platforms = lib.platforms.unix;
++    cmakeConfigModules = [ "catalyst" ];
    };
- 
-   meta = {
-@@ -78,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://www.blosc.org";
-     changelog = "https://github.com/Blosc/c-blosc2/releases/tag/v${finalAttrs.version}";
-     pkgConfigModules = [ "blosc2" ];
-+    cmakeConfigModules = [ "Blosc2" ];
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ ris ];
+ })
