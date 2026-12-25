@@ -1,19 +1,51 @@
-From: "bodharma" <bodharma@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ipfs-cluster: fix Go 1.27 build and start initialization with multi-user.target
-Date: Fri, 25 Dec 2026 13:17:00 +0000
-Message-ID: <606178.c8067261250@nixpkgs.nixlore.dev>
-In-Reply-To: <606178@nixpkgs.nixlore.dev>
-References: <606178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] proton-vpn: disable Python metadata check
+Date: Fri, 25 Dec 2026 13:17:41 +0000
+Message-ID: <607213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606178#issuecomment-8067261250
-X-GitHub-Login: bodharma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607213
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for looking and for opening the upstream issue. I agree, Go 1.26 is simpler. I switched the package to buildGo126Module and dropped all the patches. The PR template is back too.
+Failing Hydra build: https://hydra.nixos.org/build/358297919
 
-To answer your question about the other two patches:
-- The header one only changed tests. Go 1.27 limits the number of header values, and the tests were hitting that instead of the size limit they check.
-- The gorpc one was for TestAddOnePeerFails, which hung on my machine until the 10 minute timeout. It also hung with Go 1.26, so it's a separate bug from the build failure. It passed on Hydra with 1.26, so I skip that test here and can report the bug to go-libp2p-gorpc.
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607213
+base-commit: c96a1b6bfda45855e33fd9422b9220a9a7af3ba6
