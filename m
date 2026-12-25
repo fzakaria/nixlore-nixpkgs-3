@@ -1,88 +1,89 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python3Packages.ueagle: drop
-Date: Fri, 25 Dec 2026 01:12:05 +0000
-Message-ID: <607097.patch.3416f77c4478@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python3Packages.waqiasync: drop
+Date: Fri, 25 Dec 2026 01:12:06 +0000
+Message-ID: <607097.patch.80eea68abf46@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/3416f77c44780f50ee959da3ef465bb0ace23e48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/80eea68abf46070284f15750e9e3f4ea918b0e7d
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ueagle/default.nix         | 36 -------------------
+ .../python-modules/waqiasync/default.nix      | 37 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 38 deletions(-)
- delete mode 100644 pkgs/development/python-modules/ueagle/default.nix
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 39 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/waqiasync/default.nix
 
-diff --git a/pkgs/development/python-modules/ueagle/default.nix b/pkgs/development/python-modules/ueagle/default.nix
+diff --git a/pkgs/development/python-modules/waqiasync/default.nix b/pkgs/development/python-modules/waqiasync/default.nix
 deleted file mode 100644
-index 317a7d737499..000000000000
---- a/pkgs/development/python-modules/ueagle/default.nix
+index d3c3833ffd1a..000000000000
+--- a/pkgs/development/python-modules/waqiasync/default.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
+@@ -1,37 +0,0 @@
 -{
 -  lib,
+-  aiohttp,
+-  async-timeout,
 -  buildPythonPackage,
--  fetchFromGitHub,
+-  fetchPypi,
 -  setuptools,
--  requests,
 -}:
 -
 -buildPythonPackage (finalAttrs: {
--  pname = "ueagle";
--  version = "0.0.2";
+-  pname = "waqiasync";
+-  version = "1.1.0";
 -  pyproject = true;
 -
--  src = fetchFromGitHub {
--    owner = "jcalbert";
--    repo = "uEagle";
--    tag = finalAttrs.version;
--    hash = "sha256-h4/cUxgBlTLEUDVPEVkPmMdldW8nJB8Gg3VTRVWZvMM=";
+-  src = fetchPypi {
+-    inherit (finalAttrs) pname version;
+-    hash = "sha256-SOs998BQV4UlLnRB3Yf7zze51u43g2Npwgk6y80S+m8=";
 -  };
 -
 -  build-system = [ setuptools ];
 -
--  dependencies = [ requests ];
+-  dependencies = [
+-    aiohttp
+-    async-timeout
+-  ];
 -
 -  # Project has no tests
 -  doCheck = false;
--
--  pythonImportsCheck = [ "uEagle" ];
+-  pythonImportsCheck = [ "waqiasync" ];
 -
 -  meta = {
--    description = "Python library Rainforest EAGLE devices";
--    homepage = "https://github.com/jcalbert/uEagle";
+-    description = "Python library for http://aqicn.org";
+-    homepage = "https://github.com/andrey-git/waqi-async";
 -    license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ fab ];
 -  };
 -})
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index d3481c876789..cdb325b85d41 100644
+index cdb325b85d41..76707c50fa52 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -973,6 +973,7 @@ mapAliases {
-   typesystem = throw "'typesystem' has been removed as it was broken, unmaintained, and archived upstream"; # Added 2025-11-27
-   typical = throw "'typical' has been removed as it was broken and archived upstream"; # Added 2025-11-27
-   uamqp = throw "'uamqp' has been removed because it is broken and unmaintained."; # added 2025-06-11
-+  ueagle = throw "'ueagle' was removed because Home Assistant now uses 'aioeagle' and 'eagle100'"; # added 2026-12-24
-   uefi-firmware-parser = uefi-firmware; # Added 2026-08-19
-   ufoLib2 = throw "'ufoLib2' has been renamed to/replaced by 'ufolib2'"; # Converted to throw 2025-10-29
-   unicode-slugify = throw "'unicode-slugify' has been removed becaues it was broken and unmaintained. Consider using 'python-slugify' instead."; # added 2025-10-05
+@@ -995,6 +995,7 @@ mapAliases {
+   vulcan-api = throw "vulcan-api has been removed. Their API has changed and they don't allow access from unofficial software anymore."; # added 2025-09-05
+   vxi11 = throw "'vxi11' has been removed as it was broken and unmaintained upstream"; # Added 2025-11-27
+   Wand = throw "'Wand' has been renamed to/replaced by 'wand'"; # Converted to throw 2025-10-29
++  waqiasync = throw "'waqiasync' was removed because Home Assistant now uses 'aiowaqi'"; # added 2026-12-24
+   WazeRouteCalculator = throw "'WazeRouteCalculator' has been renamed to/replaced by 'wazeroutecalculator'"; # Converted to throw 2025-10-29
+   websocket_client = throw "'websocket_client' has been renamed to/replaced by 'websocket-client'"; # Converted to throw 2025-10-29
+   wgnlpy = throw "'wgnlpy' has been removed, as the upstream repository was unmaintained for several years"; # Converted to throw 2025-11-24
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 19bed5567fa8..b41ba1f2e6f4 100644
+index b41ba1f2e6f4..85c92f51cdae 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -22259,8 +22259,6 @@ self: super: with self; {
+@@ -22813,8 +22813,6 @@ self: super: with self; {
  
-   udtools = callPackage ../development/python-modules/udtools { };
+   wapiti-swagger = callPackage ../development/python-modules/wapiti-swagger { };
  
--  ueagle = callPackage ../development/python-modules/ueagle { };
+-  waqiasync = callPackage ../development/python-modules/waqiasync { };
 -
-   ueberzug = callPackage ../development/python-modules/ueberzug {
-     inherit (pkgs) libx11 libxext;
-   };
+   warble = callPackage ../development/python-modules/warble { };
+ 
+   warcio = callPackage ../development/python-modules/warcio { };
