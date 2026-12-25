@@ -1,102 +1,99 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python3Packages.py-zabbix: drop
-Date: Fri, 25 Dec 2026 01:11:23 +0000
-Message-ID: <607097.patch.84d9a272bcd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python3Packages.pyarlo: drop
+Date: Fri, 25 Dec 2026 01:11:24 +0000
+Message-ID: <607097.patch.b42d3ecc5ff0@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/84d9a272bcd924ff3eb1936043c920019aa764e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/b42d3ecc5ff06087ffc05a45c13397ca6bad8027
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/py-zabbix/default.nix      | 50 -------------------
+ .../python-modules/pyarlo/default.nix         | 47 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 52 deletions(-)
- delete mode 100644 pkgs/development/python-modules/py-zabbix/default.nix
+ 3 files changed, 1 insertion(+), 49 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pyarlo/default.nix
 
-diff --git a/pkgs/development/python-modules/py-zabbix/default.nix b/pkgs/development/python-modules/py-zabbix/default.nix
+diff --git a/pkgs/development/python-modules/pyarlo/default.nix b/pkgs/development/python-modules/pyarlo/default.nix
 deleted file mode 100644
-index 4fe618afc9ca..000000000000
---- a/pkgs/development/python-modules/py-zabbix/default.nix
+index 67b8c6a9d320..000000000000
+--- a/pkgs/development/python-modules/pyarlo/default.nix
 +++ /dev/null
-@@ -1,50 +0,0 @@
+@@ -1,47 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchFromGitHub,
--  fetchpatch,
+-  mock,
 -  pytestCheckHook,
--  pythonAtLeast,
+-  requests,
+-  requests-mock,
 -  setuptools,
+-  sseclient-py,
 -}:
 -
--buildPythonPackage rec {
--  pname = "py-zabbix";
--  version = "1.1.7";
+-buildPythonPackage (finalattrs: {
+-  pname = "pyarlo";
+-  version = "0.2.4";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "adubkov";
--    repo = "py-zabbix";
--    tag = version;
--    hash = "sha256-aPQc188pszfDQvNtsGYlRLHS5CG5VyqptSoe4/GJVvE=";
+-    owner = "tchellomello";
+-    repo = "python-arlo";
+-    tag = finalattrs.version;
+-    hash = "sha256-YyLdcnlDYXJR0xorLEjFv/AHtOpFngK/cbaTSanw514=";
 -  };
--
--  patches = [
--    # Remove Python2 comp, https://github.com/adubkov/py-zabbix/pull/154
--    (fetchpatch {
--      name = "no-more-py2.patch";
--      url = "https://github.com/adubkov/py-zabbix/commit/8deedb860f52870fbeacc54a40341520702341e2.patch";
--      hash = "sha256-Af7pnCZIObC0ZQLaamBK1pTAVAFs/Mh7+og5jAKqk4s=";
--    })
--  ];
 -
 -  build-system = [ setuptools ];
 -
--  nativeCheckInputs = [ pytestCheckHook ];
--
--  pythonImportsCheck = [ "pyzabbix" ];
--
--  disabledTests = lib.optionals (pythonAtLeast "3.12") [
--    # AttributeError: 'RawConfigParser' object has no attribute 'readfp'
--    "config"
+-  dependencies = [
+-    requests
+-    sseclient-py
 -  ];
 -
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-    mock
+-    requests-mock
+-  ];
+-
+-  pythonImportsCheck = [ "pyarlo" ];
+-
 -  meta = {
--    description = "Python module to interact with Zabbix";
--    homepage = "https://github.com/adubkov/py-zabbix";
--    changelog = "https://github.com/adubkov/py-zabbix/releases/tag/${version}";
--    license = lib.licenses.gpl2Only;
+-    description = "Python library to work with Netgear Arlo cameras";
+-    homepage = "https://github.com/tchellomello/python-arlo";
+-    changelog = "https://github.com/tchellomello/python-arlo/releases/tag/${finalattrs.src.tag}";
+-    license = lib.licenses.lgpl3Plus;
 -    maintainers = with lib.maintainers; [ fab ];
 -  };
--}
+-})
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 442be2aba1ce..4775af4e7197 100644
+index 4775af4e7197..7b27eda696c7 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -638,6 +638,7 @@ mapAliases {
-   py-libzfs = libzfs; # added 2026-11-16
-   py-multiaddr = multiaddr; # added 2026-06-27
-   py-scrypt = scrypt; # added 2025-08-07
-+  py-zabbix = throw "'py-zabbix' was removed because Home Assistant now uses 'zabbix-utils'"; # added 2026-12-24
+@@ -641,6 +641,7 @@ mapAliases {
+   py-zabbix = throw "'py-zabbix' was removed because Home Assistant now uses 'zabbix-utils'"; # added 2026-12-24
    py_stringmatching = throw "'py_stringmatching' has been renamed to/replaced by 'py-stringmatching'"; # Converted to throw 2025-10-29
    pyacaia-async = throw "'pyacaia-async' has been renamed to/replaced by 'aioacaia'"; # added 2026-08-26
++  pyarlo = throw "'pyarlo' was removed because Home Assistant no longer uses it"; # added 2026-12-24
    pybind11-protobuf = throw "'pybind11-protobuf' was only used by or-tools, and with some overrides, so vendored in there until it's used in other places."; # Converted to throw 2025-11-06
+   pybox2d = box2d; # added 2026-11-25
+   pycategories = throw "'pycategories' has been removed as it was broken and unmaintained"; # added 2025-11-08
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 87ab0a89d6f8..3af2403714a5 100644
+index 3af2403714a5..a089665470e9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14687,8 +14687,6 @@ self: super: with self; {
+@@ -14780,8 +14780,6 @@ self: super: with self; {
  
-   py-vapid = callPackage ../development/python-modules/py-vapid { };
+   pyaqvify = callPackage ../development/python-modules/pyaqvify { };
  
--  py-zabbix = callPackage ../development/python-modules/py-zabbix { };
+-  pyarlo = callPackage ../development/python-modules/pyarlo { };
 -
-   py2bit = callPackage ../development/python-modules/py2bit { };
+   pyarr = callPackage ../development/python-modules/pyarr { };
  
-   py2vega = callPackage ../development/python-modules/py2vega { };
+   pyarrow = callPackage ../development/python-modules/pyarrow { inherit (pkgs) arrow-cpp cmake; };
