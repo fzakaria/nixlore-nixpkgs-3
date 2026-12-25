@@ -2,11 +2,11 @@ From: "Henri" <mailhenrimal@web.de>
 To: nixpkgs@nixlore.dev
 Subject: [PATCH 2/2] openexpress: init at 0.20.2
 Date: Fri, 25 Dec 2026 04:01:01 +0000
-Message-ID: <607123.patch.446a544317e4@nixpkgs.nixlore.dev>
+Message-ID: <607123.patch.332131e7ea1a@nixpkgs.nixlore.dev>
 In-Reply-To: <607123@nixpkgs.nixlore.dev>
 References: <607123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607123/commits/446a544317e479a6d7d81ec2efe4023bb9009d91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607123/commits/332131e7ea1a5bfe0142b40dadab3b026bf4fc7f
 X-GitHub-Login: integeresting
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Content-Transfer-Encoding: 8bit
 
 diff --git a/pkgs/by-name/op/openexpress/package.nix b/pkgs/by-name/op/openexpress/package.nix
 new file mode 100644
-index 000000000000..3093336ab6e2
+index 000000000000..5f8a75c21134
 --- /dev/null
 +++ b/pkgs/by-name/op/openexpress/package.nix
 @@ -0,0 +1,116 @@
@@ -136,6 +136,6 @@ index 000000000000..3093336ab6e2
 +    '';
 +    platforms = lib.platforms.linux;
 +    mainProgram = "openexpress";
-+    maintainers = with lib.maintainers; [ Integeresting ];
++    maintainers = with lib.maintainers; [ integeresting ];
 +  };
 +}
