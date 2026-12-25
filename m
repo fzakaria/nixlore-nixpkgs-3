@@ -1,63 +1,37 @@
-From: "madashti23" <madashti23@users.noreply.github.com>
+From: "madashti23" <madashti23@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rewuu-cli: init at 1.0.0
-Date: Fri, 25 Dec 2026 21:00:47 +0000
-Message-ID: <607395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add madashti23
+Date: Fri, 25 Dec 2026 21:00:48 +0000
+Message-ID: <607395.patch.eaec0bbac223@nixpkgs.nixlore.dev>
+In-Reply-To: <607395@nixpkgs.nixlore.dev>
+References: <607395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607395/commits/eaec0bbac22319a7fa42c55e875f901c053d3f4f
 X-GitHub-Login: madashti23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225210047.FVykyD5S61DbOUloZTLeKqORHrr43VSW-kjnP87VO04@z>
+Message-ID: <20261225210048.P5TMB01BEvPw4XDP0k7e8EwIN-LjKPtl2GbJjvM1GDY@z>
 
-## Summary
-
-Adds `rewuu-cli` 1.0.0 at `pkgs/by-name/re/rewuu-cli/package.nix` — a small CLI for the Rewuu Feedback Forms API, installed from upstream's shell script and wrapped so `curl` and `jq` are on `PATH`.
-
-A separate commit, `maintainers: add madashti23`, adds the maintainer entry to `maintainers/maintainer-list.nix` (inserted alphabetically after `macronova`).
-
-- Upstream: https://github.com/madashti23/rewuu-cli-docker (MIT), commit `ecbe00ccd93b3acc4619a4031e7a800289110d68`
-- Homepage: https://rewuu.com
-
-## Disclosure
-
-This derivation and PR were drafted with AI assistance (OpenClaw) and submitted on behalf of the upstream maintainer, `madashti23`. The two commits carry an `Assisted-by:` trailer naming the tool and model. `madashti23` is the accountable submitter and reviews the diff before marking this draft ready for review.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: OpenClaw (model: opencode-go/deepseek-v4.1-flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607395
-base-commit: 2d72c13a15e35591cb88c1d21178f9c9ed0e2e57
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index eae5feae1936..561141bab7d3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18247,6 +18247,12 @@
+     githubId = 60079945;
+     keys = [ { fingerprint = "7590 C9DD E19D 4497 9EE9  0B14 CE96 9670 FB4B 4A56"; } ];
+   };
++  madashti23 = {
++    name = "Mohammed Ali Dashti";
++    email = "madashti23@gmail.com";
++    github = "madashti23";
++    githubId = 215820279;
++  };
+   madebydamo = {
+     email = "damian.d.moser@gmail.com";
+     github = "madebydamo";
