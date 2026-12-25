@@ -1,16 +1,16 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pest: 3.8.7 -> 5.4.0
-Date: Mon, 21 Dec 2026 12:06:15 +0000
-Message-ID: <605480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.hid-parser: pin to flit-core_3, adopt
+Date: Fri, 25 Dec 2026 09:42:17 +0000
+Message-ID: <607160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605480
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607160
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221120615.oSf9cj5BGEUN5_oE21e08dY9hgmujcEm12ezwcQW174@z>
 
+Closes: #607147
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
@@ -20,7 +20,7 @@ Message-ID: <20261221120615.oSf9cj5BGEUN5_oE21e08dY9hgmujcEm12ezwcQW174@z>
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -46,5 +46,5 @@ Message-ID: <20261221120615.oSf9cj5BGEUN5_oE21e08dY9hgmujcEm12ezwcQW174@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605480
-base-commit: bfa16c535bd93bec20d41c97927ef1eac8790a43
+GitHub: https://github.com/NixOS/nixpkgs/pull/607160
+base-commit: 63a419783d5c5c899846b90c9dcdb1e2825cf652
