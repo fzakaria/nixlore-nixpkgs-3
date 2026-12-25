@@ -1,12 +1,12 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] metallb-controller: init at 0.16.2
-Date: Fri, 25 Dec 2026 15:07:43 +0000
-Message-ID: <607251.patch.ff3626263098@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] metallb-speaker: init at 0.16.2
+Date: Fri, 25 Dec 2026 15:07:44 +0000
+Message-ID: <607251.patch.9616a121a221@nixpkgs.nixlore.dev>
 In-Reply-To: <607251@nixpkgs.nixlore.dev>
 References: <607251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607251/commits/ff36262630984bbe510b4838200fc038ff7cf164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607251/commits/9616a121a2211e69ee5e1d632c514434c07ffdb4
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude:claude-opus-5-6
 ---
- .../by-name/me/metallb-controller/package.nix | 40 +++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/me/metallb-controller/package.nix
+ pkgs/by-name/me/metallb-speaker/package.nix | 32 +++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/me/metallb-speaker/package.nix
 
-diff --git a/pkgs/by-name/me/metallb-controller/package.nix b/pkgs/by-name/me/metallb-controller/package.nix
+diff --git a/pkgs/by-name/me/metallb-speaker/package.nix b/pkgs/by-name/me/metallb-speaker/package.nix
 new file mode 100644
-index 000000000000..54d86883641b
+index 000000000000..da00730f8b9c
 --- /dev/null
-+++ b/pkgs/by-name/me/metallb-controller/package.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/me/metallb-speaker/package.nix
+@@ -0,0 +1,32 @@
 +{
 +  lib,
 +  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
++  metallb-controller,
 +}:
 +
-+buildGoModule (finalAttrs: {
-+  pname = "metallb-controller";
-+  version = "0.16.2";
++buildGoModule {
++  pname = "metallb-speaker";
 +
-+  src = fetchFromGitHub {
-+    owner = "metallb";
-+    repo = "metallb";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-qpBKtz6i4hrEwWcDeUyui7DT/nlHoBOxxTrM3BDOIFU=";
-+  };
++  # `metallb-controller` has the update script for the two packages.
++  inherit (metallb-controller) version src vendorHash;
 +
-+  vendorHash = "sha256-1ogy7I3B+uzmJF17AY1hfLNzrRJNKnPnFQw2o3LZG9c=";
-+
-+  subPackages = [ "controller" ];
++  subPackages = [ "speaker" ];
 +
 +  env.CGO_ENABLED = 0;
 +
@@ -52,15 +44,15 @@ index 000000000000..54d86883641b
 +
 +  __structuredAttrs = true;
 +
-+  passthru.updateScript = nix-update-script { };
-+
 +  meta = {
-+    description = "Kubernetes controller that assigns IP addresses to `LoadBalancer` services";
-+    homepage = "https://metallb.io";
-+    changelog = "https://metallb.io/release-notes/";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ kiara ];
-+    mainProgram = "controller";
-+    platforms = lib.platforms.linux;
++    description = "Kubernetes node agent that announces the IP addresses of `LoadBalancer` services";
++    mainProgram = "speaker";
++    inherit (metallb-controller.meta)
++      homepage
++      changelog
++      license
++      maintainers
++      platforms
++      ;
 +  };
-+})
++}
