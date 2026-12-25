@@ -1,73 +1,86 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] python3Packages.smolagents: 1.26.0 -> 1.26.2
-Date: Fri, 25 Dec 2026 17:39:13 +0000
-Message-ID: <607317.patch.de2e95ada848@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] python3Packages.lerobot: 0.7.0 -> 0.7.1
+Date: Fri, 25 Dec 2026 17:39:14 +0000
+Message-ID: <607317.patch.6726a67f6858@nixpkgs.nixlore.dev>
 In-Reply-To: <607317@nixpkgs.nixlore.dev>
 References: <607317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607317/commits/de2e95ada84851784f21996911018b8e8393d452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607317/commits/6726a67f6858fbe9c59f4a55b39cb71b5517bd58
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/smolagents/compare/v1.26.0...v1.26.2
+Diff: https://github.com/huggingface/lerobot/compare/v0.7.0...v0.7.1
 
-Changelog: https://github.com/huggingface/smolagents/releases/tag/v1.26.2
+Changelog: https://github.com/huggingface/lerobot/releases/tag/v0.7.1
 
 Assisted-by: OpenCode (mistral-5-flash)
 ---
- .../python-modules/smolagents/default.nix          | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ .../python-modules/lerobot/default.nix          | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/smolagents/default.nix b/pkgs/development/python-modules/smolagents/default.nix
-index 19fa017a1e40..427c72b048e2 100644
---- a/pkgs/development/python-modules/smolagents/default.nix
-+++ b/pkgs/development/python-modules/smolagents/default.nix
-@@ -29,7 +29,7 @@
-   # litellm
-   litellm,
-   # mcp
--  mcp,
-+  mcp_1,
-   mcpadapt,
-   # openai
-   openai,
-@@ -54,21 +54,18 @@
+diff --git a/pkgs/development/python-modules/lerobot/default.nix b/pkgs/development/python-modules/lerobot/default.nix
+index f5925c247703..5babcfd290f5 100644
+--- a/pkgs/development/python-modules/lerobot/default.nix
++++ b/pkgs/development/python-modules/lerobot/default.nix
+@@ -36,14 +36,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "smolagents";
--  version = "1.26.0";
-+  version = "1.26.2";
+   pname = "lerobot";
+-  version = "0.7.0";
++  version = "0.7.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "huggingface";
-     repo = "smolagents";
+     repo = "lerobot";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-FYxPz5vmISSgWDVBaRmnEygP60IkUHUtojMSXluEiJg=";
-+    hash = "sha256-xDH7UzMw9cF97O1us4ThCDjrsI4PdX10OfLKXgOM410=";
+-    hash = "sha256-2NUijbKINcC1p+lSnLHMiKYl+0DZKxFHX5vFr25vlS4=";
++    hash = "sha256-C2PFbB+doULt56ZqXSMYoy+cQjEvpCwSGMtpLsXSU18=";
    };
  
-   build-system = [ setuptools ];
+   patches = [
+@@ -58,10 +58,6 @@ buildPythonPackage (finalAttrs: {
+   ];
+   dontUseCmakeConfigure = true;
  
 -  pythonRelaxDeps = [
--    "huggingface-hub"
+-    "cmake"
+-    "numpy"
 -  ];
    dependencies = [
-     huggingface-hub
-     jinja2
-@@ -95,9 +92,10 @@ buildPythonPackage (finalAttrs: {
-     # ];
-     gradio = [ gradio ];
-     litellm = [ litellm ];
-+    # mcpadapt is not yet compatible with MCP 2.x
-     mcp = [
--      mcp
--      mcpadapt
-+      mcp_1
-+      (mcpadapt.override { mcp = mcp_1; })
-     ];
-     # modal = [
-     #   modal
+     cmake
+     draccus
+@@ -104,7 +100,12 @@ buildPythonPackage (finalAttrs: {
+     "test_make_env_from_hub_with_trust"
+     "test_policy_defaults"
+     "test_save_and_load_pretrained"
++    "test_save_pretrained_sharded_artifact"
+     "test_save_pretrained_single_file_artifact"
++    "test_sharded_load_gives_the_policy_hook_the_whole_checkpoint_once"
++    "test_sharded_load_keeps_the_hook_strictness_for_shape_mismatches"
++    "test_sharded_load_satisfies_a_hook_that_checks_completeness"
++    "test_sharded_load_without_a_hook_streams_the_shards"
+ 
+     # Hang indefinitely
+     "test_aggregate_datasets"
+@@ -124,6 +125,9 @@ buildPythonPackage (finalAttrs: {
+     "test_reencode_video"
+     "test_reencode_video_trim_window"
+     "test_returns_all_stream_fields"
++    # PyAV cannot open the generated .ffconcat manifest for the encoded_videos
++    # fixtures: [Errno 1094995529] Invalid data found when processing input
++    "test_special_characters_in_paths"
+     "test_stream_copy_declines_open_gop_keyframes"
+     "test_stream_derived_keys_take_precedence_over_config"
+     "test_three_clips_frame_count"
+@@ -144,6 +148,7 @@ buildPythonPackage (finalAttrs: {
+ 
+     # RuntimeError: --docker=true builds simulator images from a LeRobot source checkout
+     "test_docker_launch_builds_a_local_envhub_directory"
++    "test_docker_launch_builds_the_repository_image_first"
+     "test_docker_launch_selects_backend_from_overridden_config"
+     "test_docker_launch_serves_an_envhub_repository"
+ 
