@@ -1,27 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] euphonica: add withMpd option for standalone player mode
-Date: Fri, 25 Dec 2026 21:11:05 +0000
-Message-ID: <607340.c8076518766@nixpkgs.nixlore.dev>
-In-Reply-To: <607340@nixpkgs.nixlore.dev>
-References: <607340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.alexapy: 1.40.1 -> 1.40.3
+Date: Fri, 25 Dec 2026 21:11:07 +0000
+Message-ID: <592249.merged.1798233067@nixpkgs.nixlore.dev>
+In-Reply-To: <592249@nixpkgs.nixlore.dev>
+References: <592249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607340#issuecomment-8076518766
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592249
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607340`
-Commit: `0fad4a5f07f455b71e41eec8d34dcec553d7ca35`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- euphonica
+Merged into master as 0c209e7bbc544b01385d246b5a44cce444303a9b.
