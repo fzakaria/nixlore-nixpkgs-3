@@ -1,205 +1,215 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Malc832" <Malc832@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.27.0 -> 7.29.0
-Date: Mon, 14 Dec 2026 23:44:28 +0000
-Message-ID: <602185.c7717773589@nixpkgs.nixlore.dev>
-In-Reply-To: <602185@nixpkgs.nixlore.dev>
-References: <602185@nixpkgs.nixlore.dev>
+Subject: Build failure: open-webui 0.14.1
+Date: Fri, 25 Dec 2026 19:04:46 +0000
+Message-ID: <607338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602185#issuecomment-7717773589
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607338
+X-GitHub-Login: Malc832
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214234428.tcMG8K4jaG2c2LtQ3f74t6eyPBjpZ9tNkMX2aRKmpck@z>
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+26.11
 
-Command: `nixpkgs-review pr 602185 --additional-package openapi-generator-cli.tests`
-Commit: `33f9ea6ba81defd854748ef1055da2c26c605571`
+### Steps to reproduce
+
+Hi , open-webui 0.14.1 fails to build.
+
+### Can Hydra reproduce this build failure?
+
+Please select the Hydra Status.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+```console
+Last 25 log lines:
+       > ------------------------------ Captured log call -------------------------------
+       > ERROR    opentelemetry.instrumentation.instrumentor:instrumentor.py:108 DependencyConflict: requested: "sqlalchemy >= 1.0.0, < 2.1.0" but found: "sqlalchemy 2.1.10"
+       > INFO     sqlalchemy.engine.Engine:base.py:2698 BEGIN (implicit)
+       > INFO     sqlalchemy.engine.Engine:base.py:1868 SELECT  1;
+       > INFO     sqlalchemy.engine.Engine:base.py:1927 [generated in 0.00017s] ()
+       > WARNING  opentelemetry.instrumentation.instrumentor:instrumentor.py:132 Attempting to uninstrument while already uninstrumented
+       > =============================== warnings summary ===============================
+       > ../../../../nix/store/pj1jrpvasywq3wgdjs296hxrrg62iw14-python3.14-pytest-9.2.0/lib/python3.14/site-packages/_pytest/cacheprovider.py:487
+       >   /nix/store/pj1jrpvasywq3wgdjs296hxrrg62iw14-python3.14-pytest-9.2.0/lib/python3.14/site-packages/_pytest/cacheprovider.py:487: PytestCacheWarning: could not create cache path /build/source/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: '/build/source/pytest-cache-files-yg7qoju2'
+       >     config.cache.set("cache/nodeids", sorted(str(n) for n in self.cached_nodeids))
+       >
+       > ../../../../nix/store/pj1jrpvasywq3wgdjs296hxrrg62iw14-python3.14-pytest-9.2.0/lib/python3.14/site-packages/_pytest/cacheprovider.py:439
+       >   /nix/store/pj1jrpvasywq3wgdjs296hxrrg62iw14-python3.14-pytest-9.2.0/lib/python3.14/site-packages/_pytest/cacheprovider.py:439: PytestCacheWarning: could not create cache path /build/source/.pytest_cache/v/cache/lastfailed: [Errno 13] Permission denied: '/build/source/pytest-cache-files-ii26hu2j'
+       >     config.cache.set("cache/lastfailed", current_lastfailed)
+       >
+       > -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+       > =========================== short test summary info ============================
+       > SKIPPED [1] tests/test_sqlalchemy.py:124: only run async tests for 1.4
+       > SKIPPED [1] tests/test_sqlalchemy.py:375: only run async tests for 1.4
+       > SKIPPED [1] tests/test_sqlalchemy.py:406: only run async tests for 1.4
+       > SKIPPED [1] tests/test_sqlalchemy.py:483: only run async tests for 1.4
+       > SKIPPED [1] tests/test_sqlalchemy.py:444: only run async tests for 1.4
+       > SKIPPED [1] tests/test_sqlalchemy.py:524: only run async tests for 1.4
+       > SKIPPED [1] tests/test_sqlalchemy.py:670: only run async tests for 1.4
+       > ============= 37 failed, 22 passed, 7 skipped, 2 warnings in 2.09s =============
+       For full logs, run:
+         nix log /nix/store/63wdp4dfk7rcnc4qdcc4p7r3f0qd3cs0-python3.14-opentelemetry-instrumentation-sqlalchemy-0.64b0.drv
+error: Cannot build '/nix/store/zj15alx1m48hri10l3aqajcbv8bh8wkm-open-webui-0.14.1.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/ia0a76rxk2z55iyp1w7wi5msbd6calnq-open-webui-0.14.1
+         /nix/store/ilsawv6a8qfdawiadarbs3x7dsx3g5j0-open-webui-0.14.1-dist
+error: Cannot build '/nix/store/d2nqxvm9kgdl3y8rvp0pclm17kcryr7j-system-path.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/0lk66k6ph56hmnfgdh5rp2n69icvyhby-system-path
+error: Cannot build '/nix/store/gary4ysf4rqs5grvgn2nm8p7yys5r6vi-nixos-system-Malc-nixos-26.11.3468.a70507a5bf7d.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/jv1m9ffhzjnhp9q2nvki14spcnf5k7k2-nixos-system-Malc-nixos-26.11.3468.a70507a5bf7d
+╭─  nixos-system-Malc-nixos-26.11.3468.a70507a5bf7d  dependency failed
+│  ├─  system-path  dependency failed
+│  │  ╰─  open-webui-0.14.1  dependency failed
+│  │     ├─  python3.14-opentelemetry-instrumentation-sqlalchemy-0.64b0  failed
+│  │     ╰─  python3.14-chromadb-1.5.9
+│  ├─  etc
+│  │  ├─  user-units
+│  │  │  ╰─  unit-dbus-broker.service
+│  │  │     ╰─  X-Restart-Triggers-dbus-broker
+│  │  ├─  system-units
+│  │  │  ├─  unit-dbus-broker.service
+│  │  │  ├─  unit-polkit.service
+│  │  │  │  ╰─  X-Restart-Triggers-polkit
+│  │  │  ├─  unit-accounts-daemon.service
+│  │  │  ├─  unit-llama-server.service
+│  │  │  ╰─  unit-open-webui.service
+│  │  │     ╰─  open-webui-0.14.1
+│  │  │        ╰─  open-webui-frontend-0.14.1  5s
+│  │  ├─  crontabs
+│  │  │  ╰─  system-crontab
+│  │  ╰─  dbus-1
+│  ╰─  activate
+┕━ Exited with 4 failed build(s) after 20s
+Error: Command exited with status ExitStatus(Exited(1))
+
+Context:
+  0: Failed to build configuration
+     at crates/nh-nixos/src/nixos.rs:817:6
+
+Location:
+  crates/nh-core/src/command.rs:955:7
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+Base : 26.11 , Package pulling from nix-unstable
+Here is the module config :
+
+{ config, pkgs, lib, ... }:
+let
+  gatewayUser = "malc";
+  llamaServerPort = 18789;
+  llamaServerUrl = "http://127.0.0.1:${toString llamaServerPort}";
+
+  modelPath = "/home/malc/models/qwen4_35b-a3b-q4_K_M.gguf";
+  mmprojPath = "/home/malc/models/mmproj-F16.gguf";
+  unstablePkgs = import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz") {
+    inherit (config.nixpkgs) config;
+    overlays = [ ];
+  };
+in
+{
+
+  systemd.services.llama-server = {
+    description = "llama.cpp OpenAI-compatible server";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network.target" ];
+
+    serviceConfig = {
+      Type = "simple";
+      User = "${gatewayUser}";
+      ExecStart = lib.escapeShellArgs [
+        "${unstablePkgs.llama-cpp-rocm}/bin/llama-server"
+        "--host" "127.0.0.1"
+        "--port" "${toString llamaServerPort}"
+        "--model" "${modelPath}"
+        "--mmproj" "${mmprojPath}"
+        "--alias" "qwen4_35b-a3b-q4_K_M"
+        "--ctx-size" "230000"
+        "--n-gpu-layers" "14"
+        "--flash-attn" "auto"
+        "--parallel" "1"
+        "--sleep-idle-seconds" "900"
+        "--cors-origins" "*"
+        # repetition control
+        "--temp" "0.7"
+        "--top-k" "40"
+        "--top-p" "0.9"
+        "--min-p" "0.05"
+        "--repeat-penalty" "1.1"
+        "--repeat-last-n" "64"
+        "--presence-penalty" "0.1"
+        "--frequency-penalty" "0.1"
+        # Explicit sampler order — penalties first, temperature last
+        "--samplers" "penalties;top_n_sigma;top_k;typ_p;top_p;min_p;xtc;temperature"
+        # Increase max output to prevent mid-word truncation
+        "--n-predict" "4096"
+      ];
+      Restart = "always";
+      RestartSec = 5;
+    };
+
+    environment = {
+      ROCR_VISIBLE_DEVICES = "0";
+      HSA_OVERRIDE_GFX_VERSION = "12.0.1";
+    };
+  };
+
+  hardware.graphics.extraPackages = with pkgs; [ rocmPackages.clr.icd ];
+
+  environment.systemPackages = [
+    unstablePkgs.ollama-rocm
+    unstablePkgs.llama-cpp-rocm
+    # unstablePkgs.whisper-cpp-vulkan
+    # unstablePkgs.aider-chat-full
+    unstablePkgs.open-webui
+    # unstablePkgs.open-terminal
+  ];
+
+  services.open-webui = {
+    enable = true;
+    port = 8081;
+    environment = {
+      OPENAI_API_BASE_URL = "${llamaServerUrl}/v1";
+      OPENAI_API_KEY = "not-needed";
+    };
+  };
+}
+
+### Notify maintainers
 
 ---
-### `x86_64-linux`
 
-  ❌ 4 packages failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- authentik-outposts.ldap
-- authentik-outposts.proxy
-- authentik-outposts.radius
-- authentik
+### I assert that this issue is relevant for Nixpkgs
 
-  ✅ 1 test built:
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
 
-- openapi-generator-cli.tests.example
+### Is this issue important to you?
 
-  ✅ 2 packages built:
+Add a :+1: [reaction] to [issues you find important].
 
-- openapi-generator-cli
-- warpgate
-
----
-### `aarch64-linux`
-
-  ❌ 4 packages failed to build:
-
-- authentik-outposts.ldap
-- authentik-outposts.proxy
-- authentik-outposts.radius
-- authentik
-
-  ✅ 1 test built:
-
-- openapi-generator-cli.tests.example
-
-  ✅ 2 packages built:
-
-- openapi-generator-cli
-- warpgate
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  ✅ 1 test built:
-
-- openapi-generator-cli.tests.example
-
-  ✅ 2 packages built:
-
-- openapi-generator-cli
-- warpgate
-
----
-
-Error logs: `x86_64-linux`
-
-authentik-outposts.ldap
-<pre>https://attic.home.arpa/default/rz3zc748ay2bgp40ddikw9d2p7dn56c8.narinfo
-https://cache.ihar.dev/github/rz3zc748ay2bgp40ddikw9d2p7dn56c8.narinfo
-https://cache.nixos.org/rz3zc748ay2bgp40ddikw9d2p7dn56c8.narinfo
-https://cache.nixos.org/nar/1zpigr18bzqbsnkd7z2xrm4yq5s83779hz1h0h49ls0jhmkwwl0i.nar.zst
-https://attic.home.arpa/default/yzc4860kp8zjx1025ydfhadx7pww5ndw.narinfo
-Running phase: unpackPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;unpackPhase&quot;}
-unpacking source archive /nix/store/jaq28kr4d60di5sz6d2mjhvz2rkp8n20-source
-source root is source
-Running phase: patchPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;patchPhase&quot;}
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;updateAutotoolsGnuConfigScriptsPhase&quot;}
-Running phase: configurePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;configurePhase&quot;}
-Finished authentikApiGoVendorHook
-Running phase: buildPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;buildPhase&quot;}
-Building subPackage ./cmd/ldap
-packages/client-go/model_challenge_types.go:17:2: cannot find module providing package gopkg.in/validator.v2: import lookup disabled by -mod=vendor</pre>
-
-authentik-outposts.proxy
-<pre>https://attic.home.arpa/default/nar/8fc42g3fjkyy8fzi65ly0gssnsc14fic.nar
-https://cache.nixos.org/nar/125q6bypm633ybgv0zihya1gqn6wls939hinrsxjbfgg7375fxzw.nar.zst
-https://cache.nixos.org/nar/1zpigr18bzqbsnkd7z2xrm4yq5s83779hz1h0h49ls0jhmkwwl0i.nar.zst
-https://attic.home.arpa/default/nar/xyi71qqygdx36hfdqq18yyaaxz1kwnlm.nar
-https://cache.ihar.dev/github/a3v970243bnc31sffqc617dgsmdvahwb.narinfo
-Running phase: unpackPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;unpackPhase&quot;}
-unpacking source archive /nix/store/jaq28kr4d60di5sz6d2mjhvz2rkp8n20-source
-source root is source
-Running phase: patchPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;patchPhase&quot;}
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;updateAutotoolsGnuConfigScriptsPhase&quot;}
-Running phase: configurePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;configurePhase&quot;}
-Finished authentikApiGoVendorHook
-Running phase: buildPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;buildPhase&quot;}
-Building subPackage ./cmd/proxy
-packages/client-go/model_challenge_types.go:17:2: cannot find module providing package gopkg.in/validator.v2: import lookup disabled by -mod=vendor</pre>
-
-authentik-outposts.radius
-<pre>https://cache.nixos.org/8fc42g3fjkyy8fzi65ly0gssnsc14fic.narinfo
-https://nix-community.cachix.org/xyi71qqygdx36hfdqq18yyaaxz1kwnlm.narinfo
-https://temp-cache.nix-community.org/xyi71qqygdx36hfdqq18yyaaxz1kwnlm.narinfo
-https://cache.nixos.org/nar/1zpigr18bzqbsnkd7z2xrm4yq5s83779hz1h0h49ls0jhmkwwl0i.nar.zst
-Running phase: unpackPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;unpackPhase&quot;}
-unpacking source archive /nix/store/jaq28kr4d60di5sz6d2mjhvz2rkp8n20-source
-source root is source
-Running phase: patchPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;patchPhase&quot;}
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;updateAutotoolsGnuConfigScriptsPhase&quot;}
-Running phase: configurePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;configurePhase&quot;}
-Finished authentikApiGoVendorHook
-Running phase: buildPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;buildPhase&quot;}
-Building subPackage ./cmd/radius
-packages/client-go/model_challenge_types.go:17:2: cannot find module providing package gopkg.in/validator.v2: import lookup disabled by -mod=vendor</pre>
-
----
-
-Error logs: `aarch64-linux`
-
-authentik-outposts.ldap
-<pre>https://cache.nixos.org/cq4aapfqc2accv4q3s3y0cpx9bkn09as.narinfo
-https://cache.nixos.org/rz3zc748ay2bgp40ddikw9d2p7dn56c8.narinfo
-https://cache.nixos.org/nar/05sp9japg9ziph7qdf362kffhchms68c1knq1bwyc663ajkm9vz9.nar.zst
-https://cache.nixos.org/nar/1zpigr18bzqbsnkd7z2xrm4yq5s83779hz1h0h49ls0jhmkwwl0i.nar.zst
-Running phase: unpackPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;unpackPhase&quot;}
-unpacking source archive /nix/store/jaq28kr4d60di5sz6d2mjhvz2rkp8n20-source
-source root is source
-Running phase: patchPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;patchPhase&quot;}
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;updateAutotoolsGnuConfigScriptsPhase&quot;}
-Running phase: configurePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;configurePhase&quot;}
-Finished authentikApiGoVendorHook
-Running phase: buildPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;buildPhase&quot;}
-Building subPackage ./cmd/ldap
-packages/client-go/model_challenge_types.go:17:2: cannot find module providing package gopkg.in/validator.v2: import lookup disabled by -mod=vendor</pre>
-
-authentik-outposts.proxy
-<pre>https://cache.nixos.org/nar/1zpigr18bzqbsnkd7z2xrm4yq5s83779hz1h0h49ls0jhmkwwl0i.nar.zst
-https://nix-community.cachix.org/gigch26qjzzwgnm8dcyh3w1ly5hm73kq.narinfo
-https://temp-cache.nix-community.org/gigch26qjzzwgnm8dcyh3w1ly5hm73kq.narinfo
-Running phase: unpackPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;unpackPhase&quot;}
-unpacking source archive /nix/store/jaq28kr4d60di5sz6d2mjhvz2rkp8n20-source
-source root is source
-Running phase: patchPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;patchPhase&quot;}
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;updateAutotoolsGnuConfigScriptsPhase&quot;}
-Running phase: configurePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;configurePhase&quot;}
-Finished authentikApiGoVendorHook
-Running phase: buildPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;buildPhase&quot;}
-Building subPackage ./cmd/proxy
-packages/client-go/model_challenge_types.go:17:2: cannot find module providing package gopkg.in/validator.v2: import lookup disabled by -mod=vendor</pre>
-
-authentik-outposts.radius
-<pre>https://cache.nixos.org/nar/1zpigr18bzqbsnkd7z2xrm4yq5s83779hz1h0h49ls0jhmkwwl0i.nar.zst
-https://nix-community.cachix.org/j9kiqwvlv6kx6jj3bb74875j2p5rnarz.narinfo
-https://temp-cache.nix-community.org/j9kiqwvlv6kx6jj3bb74875j2p5rnarz.narinfo
-Running phase: unpackPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;unpackPhase&quot;}
-unpacking source archive /nix/store/jaq28kr4d60di5sz6d2mjhvz2rkp8n20-source
-source root is source
-Running phase: patchPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;patchPhase&quot;}
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;updateAutotoolsGnuConfigScriptsPhase&quot;}
-Running phase: configurePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;configurePhase&quot;}
-Finished authentikApiGoVendorHook
-Running phase: buildPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;buildPhase&quot;}
-Building subPackage ./cmd/radius
-packages/client-go/model_challenge_types.go:17:2: cannot find module providing package gopkg.in/validator.v2: import lookup disabled by -mod=vendor</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/607338
