@@ -1,24 +1,20 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handheld-daemon: rename to hhd
-Date: Fri, 25 Dec 2026 21:01:50 +0000
-Message-ID: <607314.rc5057121184@nixpkgs.nixlore.dev>
-In-Reply-To: <607314.patch.8d9a8b8661c8@nixpkgs.nixlore.dev>
-References: <607314@nixpkgs.nixlore.dev> <607314.patch.8d9a8b8661c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruby_4_1: init at 4.1.0
+Date: Fri, 25 Dec 2026 21:01:58 +0000
+Message-ID: <576805.r6510337659@nixpkgs.nixlore.dev>
+In-Reply-To: <576805@nixpkgs.nixlore.dev>
+References: <576805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607314#discussion_r5057121184
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576805#pullrequestreview-6510337659
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1279,6 +1278,7 @@ mapAliases {
->    gyroflow-bin = warnAlias "'gyroflow-bin' has been replaced by 'gyroflow'" gyroflow; # Added 2026-08-02
->    hacpack = throw "hacpack has been removed from nixpkgs, as it has been taken down upstream"; # Added 2025-09-26
->    hamsket = throw "hamsket is no longer actively maintained by upstream"; # Added 2026-10-26
-> +  handheld-daemon = throw "handheld-daemon has been renamed to 'hhd'"; # Added 2026-12-25
+Changes requested.
 
-```suggestion
-  handheld-daemon = warnAlias "handheld-daemon has been renamed to 'hhd'"; # Added 2026-12-25
-```
+The PR's base branch is set to `master`, and this PR causes 570 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
