@@ -1,39 +1,40 @@
 From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] mautrix-linkedin: fix update script
-Date: Fri, 25 Dec 2026 01:02:57 +0000
-Message-ID: <607095.patch.01606fd2c952@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] mautrix-meta: fix update script
+Date: Fri, 25 Dec 2026 01:02:58 +0000
+Message-ID: <607095.patch.46ee2e9e4be4@nixpkgs.nixlore.dev>
 In-Reply-To: <607095@nixpkgs.nixlore.dev>
 References: <607095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607095/commits/01606fd2c952744e5241baf01e9e1150ddc06609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607095/commits/46ee2e9e4be4ef700d8b4c03e3fb85e57979850a
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mautrix-linkedin/package.nix | 11 ++++++++---
- pkgs/by-name/ma/mautrix-linkedin/update.sh   | 16 ++++++++++++++++
+ pkgs/by-name/ma/mautrix-meta/package.nix | 11 ++++++++---
+ pkgs/by-name/ma/mautrix-meta/update.sh   | 16 ++++++++++++++++
  2 files changed, 24 insertions(+), 3 deletions(-)
- create mode 100755 pkgs/by-name/ma/mautrix-linkedin/update.sh
+ create mode 100755 pkgs/by-name/ma/mautrix-meta/update.sh
 
-diff --git a/pkgs/by-name/ma/mautrix-linkedin/package.nix b/pkgs/by-name/ma/mautrix-linkedin/package.nix
-index 18e27a03c695..3ab6cb8fe4cc 100644
---- a/pkgs/by-name/ma/mautrix-linkedin/package.nix
-+++ b/pkgs/by-name/ma/mautrix-linkedin/package.nix
-@@ -2,14 +2,19 @@
-   lib,
+diff --git a/pkgs/by-name/ma/mautrix-meta/package.nix b/pkgs/by-name/ma/mautrix-meta/package.nix
+index 9c570e1d47c3..4607b75f230a 100644
+--- a/pkgs/by-name/ma/mautrix-meta/package.nix
++++ b/pkgs/by-name/ma/mautrix-meta/package.nix
+@@ -1,7 +1,6 @@
+ {
    buildGoModule,
    fetchFromGitHub,
 -  nix-update-script,
-   versionCheckHook,
- }:
- 
+   lib,
+   nixosTests,
+   testers,
+@@ -11,7 +10,13 @@
  buildGoModule (finalAttrs: {
-   pname = "mautrix-linkedin";
--  tag = "v0.2611.0";
-   version = "26.11";
+   pname = "mautrix-meta";
+   version = "26.12";
+-  tag = "v0.2612.0";
 +  tag =
 +    let
 +      parts = lib.splitString "." finalAttrs.version;
@@ -42,29 +43,29 @@ index 18e27a03c695..3ab6cb8fe4cc 100644
 +      if builtins.length parts == 2 then "0" else builtins.elemAt parts 2
 +    }";
  
-   __structuredAttrs = true;
+   subPackages = [
+     "cmd/mautrix-meta"
+@@ -47,7 +52,7 @@ buildGoModule (finalAttrs: {
+       };
+     };
  
-@@ -35,7 +40,7 @@ buildGoModule (finalAttrs: {
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = ./update.sh;
+-    updateScript = nix-update-script { };
++    updateScript = ./update.sh;
+   };
  
    meta = {
-     homepage = "https://github.com/mautrix/linkedin";
-diff --git a/pkgs/by-name/ma/mautrix-linkedin/update.sh b/pkgs/by-name/ma/mautrix-linkedin/update.sh
+diff --git a/pkgs/by-name/ma/mautrix-meta/update.sh b/pkgs/by-name/ma/mautrix-meta/update.sh
 new file mode 100755
-index 000000000000..be370d2fd37e
+index 000000000000..7e63f8df24bc
 --- /dev/null
-+++ b/pkgs/by-name/ma/mautrix-linkedin/update.sh
++++ b/pkgs/by-name/ma/mautrix-meta/update.sh
 @@ -0,0 +1,16 @@
 +#!/usr/bin/env nix-shell
 +#!nix-shell -i bash -p curl jq nix-update
 +
 +set -euo pipefail
 +
-+RELEASE=$(curl -sSL https://api.github.com/repos/mautrix/linkedin/releases/latest | jq -r .name)
++RELEASE=$(curl -sSL https://api.github.com/repos/mautrix/meta/releases/latest | jq -r .name)
 +
 +if [ -z "$RELEASE" ]; then
 +    echo "Failed to fetch latest release"
@@ -74,4 +75,4 @@ index 000000000000..be370d2fd37e
 +# Strip leading v from version
 +VERSION="${RELEASE#v}"
 +
-+nix-update --commit --version "${VERSION}" mautrix-linkedin
++nix-update --commit --version "${VERSION}" mautrix-meta
