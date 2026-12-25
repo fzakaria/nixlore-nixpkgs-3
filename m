@@ -1,92 +1,97 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python3Packages.pynut2: drop
-Date: Fri, 25 Dec 2026 01:11:33 +0000
-Message-ID: <607097.patch.2ed3cdd39224@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python3Packages.pyopnsense: drop
+Date: Fri, 25 Dec 2026 01:11:34 +0000
+Message-ID: <607097.patch.f46b9bf6ee4c@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/2ed3cdd39224fa2e38576fe803a5a8b5cfda5aac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/f46b9bf6ee4c74d6b6b1edee2600cd8bf8202d4d
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pynut2/default.nix         | 40 -------------------
+ .../python-modules/pyopnsense/default.nix     | 45 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 42 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pynut2/default.nix
+ 3 files changed, 1 insertion(+), 47 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pyopnsense/default.nix
 
-diff --git a/pkgs/development/python-modules/pynut2/default.nix b/pkgs/development/python-modules/pynut2/default.nix
+diff --git a/pkgs/development/python-modules/pyopnsense/default.nix b/pkgs/development/python-modules/pyopnsense/default.nix
 deleted file mode 100644
-index 05d865c4f381..000000000000
---- a/pkgs/development/python-modules/pynut2/default.nix
+index ffd2409b8bf8..000000000000
+--- a/pkgs/development/python-modules/pyopnsense/default.nix
 +++ /dev/null
-@@ -1,40 +0,0 @@
+@@ -1,45 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchFromGitHub,
+-  fetchPypi,
+-  fixtures,
+-  mock,
+-  pbr,
+-  pytestCheckHook,
 -  requests,
--  standard-telnetlib,
--  setuptools,
+-  testtools,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "pynut2";
--  version = "2.1.2";
+-  pname = "pyopnsense";
+-  version = "0.4.0";
 -  pyproject = true;
 -
--  src = fetchFromGitHub {
--    owner = "mezz64";
--    repo = "python-nut2";
--    rev = version;
--    hash = "sha256-Hd4WpPp9AtPMNozyeN2p/Rs2DwxUa6DH4c81m12w59E=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-3DKlVrOtMa55gTu557pgojRpdgrO5pEZ3L+9gKoW9yg=";
 -  };
 -
--  build-system = [ setuptools ];
+-  build-system = [ pbr ];
 -
 -  dependencies = [
 -    requests
--    standard-telnetlib
 -  ];
 -
--  pythonImportsCheck = [ "pynut2.nut2" ];
+-  nativeCheckInputs = [
+-    fixtures
+-    mock
+-    pytestCheckHook
+-    testtools
+-  ];
 -
--  # tests are unmaintained and broken
--  doCheck = false;
+-  pythonImportsCheck = [ "pyopnsense" ];
 -
 -  meta = {
--    description = "API overhaul of PyNUT, a Python library to allow communication with NUT (Network UPS Tools) servers";
--    homepage = "https://github.com/mezz64/python-nut2";
+-    description = "Python client for the OPNsense API";
+-    homepage = "https://github.com/mtreinish/pyopnsense";
+-    changelog = "https://github.com/mtreinish/pyopnsense/releases/tag/${version}";
 -    license = lib.licenses.gpl3Plus;
--    maintainers = [ lib.maintainers.luker ];
+-    maintainers = with lib.maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 8f738660694b..95dc278ac503 100644
+index 95dc278ac503..9e1b5af28766 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -692,6 +692,7 @@ mapAliases {
-   pynello = throw "'pynello' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-   pynotifier = py-notifier; # Added 2026-07-27
+@@ -694,6 +694,7 @@ mapAliases {
    pynslookup = throw "'pynslookup' has been renamed to 'nslookup'"; # Added 2026-08-10
-+  pynut2 = throw "'pynut2' was removed because Home Assistant now uses 'aionut'"; # added 2026-12-24
+   pynut2 = throw "'pynut2' was removed because Home Assistant now uses 'aionut'"; # added 2026-12-24
    pyobject = throw "'pyobject' has been removed because it was only supporting python 2"; # Added 2026-01-24
++  pyopnsense = throw "'pyopnsense' was removed because Home Assistant now uses 'aiopnsense'"; # added 2026-12-24
    pyosmium = warnAlias "'pyosmium' has been renamed to 'osmium'" osmium; # Added 2026-07-27
    pyosohotwaterapi = throw "'pyosohotwaterapi' has been renamed to 'pyosoenergyapi'"; # Added 2026-09-29
+   pyownet = throw "pyownet was removed because Home Assistant switched to aio-ownet"; # added 2025-10-31
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 107c6ed045f8..cfc9a365aec5 100644
+index cfc9a365aec5..e86a5628fcd5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15962,8 +15962,6 @@ self: super: with self; {
+@@ -16070,8 +16070,6 @@ self: super: with self; {
  
-   pynuki = callPackage ../development/python-modules/pynuki { };
+   pyopenweathermap = callPackage ../development/python-modules/pyopenweathermap { };
  
--  pynut2 = callPackage ../development/python-modules/pynut2 { };
+-  pyopnsense = callPackage ../development/python-modules/pyopnsense { };
 -
-   pynvim = callPackage ../development/python-modules/pynvim { };
+   pyoppleio = callPackage ../development/python-modules/pyoppleio { };
  
-   pynvim-pp = callPackage ../development/python-modules/pynvim-pp { };
+   pyoppleio-legacy = callPackage ../development/python-modules/pyoppleio-legacy { };
