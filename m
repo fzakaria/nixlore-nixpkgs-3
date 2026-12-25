@@ -1,73 +1,94 @@
 From: "Gabriel Santos" <git@gs-101.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] any2nix-gui: init at 0.1.4
-Date: Fri, 25 Dec 2026 20:02:33 +0000
-Message-ID: <607358.patch.d28be21bf171@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] any2nix-website: init at 0.1.8
+Date: Fri, 25 Dec 2026 20:02:34 +0000
+Message-ID: <607358.patch.098bbe661658@nixpkgs.nixlore.dev>
 In-Reply-To: <607358@nixpkgs.nixlore.dev>
 References: <607358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358/commits/d28be21bf171dba2581d416a53d9d97e99b2826d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358/commits/098bbe66165841293327d3af4c5a09c773c79316
 X-GitHub-Login: gs-101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/any2nix-gui/package.nix | 50 +++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/an/any2nix-gui/package.nix
+ pkgs/by-name/an/any2nix-website/package.nix | 71 +++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/an/any2nix-website/package.nix
 
-diff --git a/pkgs/by-name/an/any2nix-gui/package.nix b/pkgs/by-name/an/any2nix-gui/package.nix
+diff --git a/pkgs/by-name/an/any2nix-website/package.nix b/pkgs/by-name/an/any2nix-website/package.nix
 new file mode 100644
-index 000000000000..8922ab198b18
+index 000000000000..31bbb5ad5cd8
 --- /dev/null
-+++ b/pkgs/by-name/an/any2nix-gui/package.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/by-name/an/any2nix-website/package.nix
+@@ -0,0 +1,71 @@
 +{
++  bun,
 +  fetchFromTangled,
-+  gtk4,
-+  gtksourceview5,
 +  lib,
-+  libadwaita,
 +  nix-update-script,
-+  pkg-config,
 +  rustPlatform,
-+  wrapGAppsHook4,
++  stdenvNoCC,
++  writableTmpDirAsHomeHook,
 +}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "any2nix-gui";
-+  version = "0.1.4";
-+  __structuredAttrs = true;
++let
++  pname = "any2nix-website";
++  version = "0.1.8";
 +  src = fetchFromTangled {
 +    did = "did:plc:6apx5fp53feyw3wp45cs3qm3";
-+    tag = "${finalAttrs.pname}-v${finalAttrs.version}";
-+    hash = "sha256-nL07U3D3TS6gz1/yRVrk7Zb7hHdDEB4vVBuRHLlA2xo=";
++    tag = "${pname}-v${version}";
++    hash = "sha256-RfRxb1nSWbrLBt1/Pqu4wcqPlNac94J6GhtwWUzqxYg=";
 +  };
-+  cargoHash = "sha256-hkk5gnRl+H/RxrbTAouqDqZhv8yttbWXwFD/F01JdIg=";
-+  buildAndTestSubdir = "any2nix-gui";
++  node_modules = stdenvNoCC.mkDerivation {
++    pname = "${pname}-node_modules";
++    inherit version;
++    src = "${src}/any2nix-website";
++    nativeBuildInputs = [
++      bun
++      writableTmpDirAsHomeHook
++    ];
++    dontConfigure = true;
++    dontFixup = true;
++    buildPhase = ''
++      bun install --frozen-lockfile --no-progress
++    '';
++    installPhase = ''
++      mkdir -p $out
++      cp -r node_modules $out/
++    '';
++    outputHash = "sha256-uQwopz6lzrGXXFezOtG/z+WUSUQxnP0GTHLAIazcBqw=";
++    outputHashAlgo = "sha256";
++    outputHashMode = "recursive";
++  };
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  inherit pname version src;
++  __structuredAttrs = true;
++  cargoHash = "sha256-k+7FXcyn5hdW3da9xFMePaZZ90ET3zrq0HtSHgGdS0I=";
++  buildAndTestSubdir = "any2nix-website";
 +  nativeBuildInputs = [
-+    pkg-config
-+    wrapGAppsHook4
++    bun
++    writableTmpDirAsHomeHook
 +  ];
-+  buildInputs = [
-+    gtk4
-+    gtksourceview5
-+    libadwaita
-+  ];
-+  postInstall = ''
-+    install -Dm644 any2nix-gui/data/dev.gs-101.any2nix.desktop $out/share/applications/dev.gs-101.any2nix.desktop
-+    install -Dm644 any2nix-gui/assets/img/any2nix.svg $out/share/icons/hicolor/scalable/apps/dev.gs-101.any2nix.svg
++  preBuild = ''
++    cp -r --no-preserve=mode ${node_modules}/node_modules any2nix-website/
++    cd any2nix-website
++    bun build assets/js/index.js --outdir dist --minify
++    bun build assets/css/index.css --outdir dist --minify
++    rm -rf node_modules
++    cd ..
 +  '';
 +  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version-regex=${finalAttrs.pname}-v(.*)" ];
++    extraArgs = [ "--version-regex=${pname}-v(.*)" ];
 +  };
 +  meta = {
-+    description = "Graphical interface for translating from various formats to Nix";
++    description = "Web interface for translating from various formats to Nix";
 +    homepage = "https://tangled.org/gs-101.dev/any2nix";
 +    license = with lib.licenses; [
 +      gpl3Plus
 +    ];
-+    mainProgram = "any2nix-gui";
++    mainProgram = "any2nix-website";
 +    maintainers = with lib.maintainers; [
 +      gs-101
 +    ];
