@@ -1,36 +1,53 @@
-From: "Alex Epelde" <alex@epelde.net>
+From: "eldios" <eldios@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sage: fix build with networkx 3.7
-Date: Fri, 25 Dec 2026 20:31:52 +0000
-Message-ID: <607369.patch.7c7bef491304@nixpkgs.nixlore.dev>
-In-Reply-To: <607369@nixpkgs.nixlore.dev>
-References: <607369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ratspeak: 2.0.2 -> 2.0.3
+Date: Fri, 25 Dec 2026 20:32:07 +0000
+Message-ID: <607370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607369/commits/7c7bef4913048abc59c7e207da1d0fb417c4a37c
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607370
+X-GitHub-Login: eldios
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sage/sage-src.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Changelogs:
+- https://github.com/ratspeak/Ratspeak/releases/tag/v2.0.3
+- https://github.com/ratspeak/ratspeak-core/releases/tag/v1.0.3
 
-diff --git a/pkgs/by-name/sa/sage/sage-src.nix b/pkgs/by-name/sa/sage/sage-src.nix
-index 267d87e89ace..8afdbaa14468 100644
---- a/pkgs/by-name/sa/sage/sage-src.nix
-+++ b/pkgs/by-name/sa/sage/sage-src.nix
-@@ -183,6 +183,13 @@ stdenv.mkDerivation (finalAttrs: {
-     # work around https://github.com/scipy/scipy/issues/25471, which is
-     # fixed as part of SciPy 1.18.1.
-     ./patches/scipy-1_18-workaround.patch
-+
-+    # https://github.com/sagemath/sage/pull/42835, landed in 11.0.beta0
-+    (fetchpatch2 {
-+      name = "networkx-3.7-update.patch";
-+      url = "https://github.com/sagemath/sage/commit/64641e6336635af61bc3216c747c70506817436a.patch?full_index=1";
-+      hash = "sha256-qJoNqUKFWGjP6OkMlySjUIo2I3xEsT2n8B4mz7XkFqY=";
-+    })
-   ];
- 
-   patches = finalAttrs.nixPatches ++ finalAttrs.bugfixPatches ++ finalAttrs.packageUpgradePatches;
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607370
+base-commit: 05767c7dbcb38389b6cc8c93eb5a08ca36d38dd6
