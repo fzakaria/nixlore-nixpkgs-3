@@ -1,57 +1,52 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "fantashley" <fantashley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qdigidoc: 4.9.1 -> 4.11.2
-Date: Thu, 24 Dec 2026 10:50:45 +0000
-Message-ID: <606852.patch.01dd3cc7a6e3@nixpkgs.nixlore.dev>
-In-Reply-To: <606852@nixpkgs.nixlore.dev>
-References: <606852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] or-tools: fix build with protobuf 37
+Date: Fri, 25 Dec 2026 19:07:58 +0000
+Message-ID: <607341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606852/commits/01dd3cc7a6e325b194f16e01a38a567e9f11a424
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607341
+X-GitHub-Login: fantashley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225190758.aXkqf_Q3zSnVIhzIhSRcOnV1dg66K24G2-dZwhuXYlA@z>
 
-CMakeLists.txt has been changed, setting TSL_URL etc doesn't work alone
-anymore.
-There's a new download_tsl.py script that gets executed now if some
-files are missing.
+or-tools was building with protobuf 32 but its helper was building with the newest protobuf in nixpkgs, causing test failures https://hydra.nixos.org/build/358278612. This pins them both to the same protobuf version so they're compatible with each other, and removes the workaround that was added for the protobuf 34 mismatch. Claude authored this PR and I reviewed.
 
-The officially documented[^1] way to build this sandboxed is by putting
-the artifacts in the source dir before running the build, and with that,
-the python script is not executed.
-The Archlinux PKGBUILD uses the same mechanism, so switch to it as well.
+## Things done
 
-qdigidoc also switched from RSA to ECDSA recently, so we need to bake
-these keys in to get the correct config for the TSS and SmartID
-endpoints.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-[^1]: https://github.com/open-eid/DigiDoc4-Client/wiki/DeveloperTips
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/qd/qdigidoc/package.nix          |   27 +-
- pkgs/by-name/qd/qdigidoc/vendor/config.ecc    |    3 +
- pkgs/by-name/qd/qdigidoc/vendor/config.ecpub  |    6 +
- pkgs/by-name/qd/qdigidoc/vendor/config.json   |   55 +-
- pkgs/by-name/qd/qdigidoc/vendor/config.pub    |    8 -
- pkgs/by-name/qd/qdigidoc/vendor/config.rsa    |    5 -
- .../qd/qdigidoc/vendor/estonian-tsl.xml       | 5234 +++++++++++++++++
- pkgs/by-name/qd/qdigidoc/vendor/eu-lotl.xml   |  391 +-
- 8 files changed, 5501 insertions(+), 228 deletions(-)
- create mode 100644 pkgs/by-name/qd/qdigidoc/vendor/config.ecc
- create mode 100644 pkgs/by-name/qd/qdigidoc/vendor/config.ecpub
- delete mode 100644 pkgs/by-name/qd/qdigidoc/vendor/config.pub
- delete mode 100644 pkgs/by-name/qd/qdigidoc/vendor/config.rsa
- create mode 100644 pkgs/by-name/qd/qdigidoc/vendor/estonian-tsl.xml
-
-[nixlore: this patch is 1055362 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/by-name/qd/qdigidoc/package.nix b/pkgs/by-name/qd/qdigidoc/package.nix
-diff --git a/pkgs/by-name/qd/qdigidoc/vendor/config.ecc b/pkgs/by-name/qd/qdigidoc/vendor/config.ecc
-diff --git a/pkgs/by-name/qd/qdigidoc/vendor/config.ecpub b/pkgs/by-name/qd/qdigidoc/vendor/config.ecpub
-diff --git a/pkgs/by-name/qd/qdigidoc/vendor/config.json b/pkgs/by-name/qd/qdigidoc/vendor/config.json
-diff --git a/pkgs/by-name/qd/qdigidoc/vendor/config.pub b/pkgs/by-name/qd/qdigidoc/vendor/config.pub
-diff --git a/pkgs/by-name/qd/qdigidoc/vendor/config.rsa b/pkgs/by-name/qd/qdigidoc/vendor/config.rsa
-diff --git a/pkgs/by-name/qd/qdigidoc/vendor/estonian-tsl.xml b/pkgs/by-name/qd/qdigidoc/vendor/estonian-tsl.xml
-diff --git a/pkgs/by-name/qd/qdigidoc/vendor/eu-lotl.xml b/pkgs/by-name/qd/qdigidoc/vendor/eu-lotl.xml
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/01dd3cc7a6e325b194f16e01a38a567e9f11a424.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/607341
+base-commit: 4a2d9a75843a09f623803e3fa537721c682165d8
