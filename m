@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ytmusicapi: 1.12.4 -> 1.12.5
-Date: Fri, 25 Dec 2026 21:22:43 +0000
-Message-ID: <607402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ytmusicapi: 1.12.4 -> 1.12.5
+Date: Fri, 25 Dec 2026 21:22:44 +0000
+Message-ID: <607402.patch.07e08fb42d1f@nixpkgs.nixlore.dev>
+In-Reply-To: <607402@nixpkgs.nixlore.dev>
+References: <607402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607402/commits/07e08fb42d1f857699cb2cfd6328417b10c03334
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/sigma67/ytmusicapi/compare/1.12.4...1.12.5
 
 Changelog: https://github.com/sigma67/ytmusicapi/releases/tag/1.12.5
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607402
-base-commit: 7cf20a08eeb37d16b8ea39f9725579c0e09a76be
+ pkgs/development/python-modules/ytmusicapi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ytmusicapi/default.nix b/pkgs/development/python-modules/ytmusicapi/default.nix
+index eed067ce47d3..56cd68b20e17 100644
+--- a/pkgs/development/python-modules/ytmusicapi/default.nix
++++ b/pkgs/development/python-modules/ytmusicapi/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "ytmusicapi";
+-  version = "1.12.4";
++  version = "1.12.5";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "sigma67";
+     repo = "ytmusicapi";
+     tag = version;
+-    hash = "sha256-JdAiacbuyUwtEFu8FtBnNeueJlI89wo+k41gNC8g+oA=";
++    hash = "sha256-pygSoSJ5rN/P+qzF5CA0d6oDhZO1vScSfNd7OqfsB6k=";
+   };
+ 
+   build-system = [ setuptools-scm ];
