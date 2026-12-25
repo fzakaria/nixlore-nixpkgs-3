@@ -1,40 +1,26 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firebase-tools: use nodejs_24
-Date: Fri, 25 Dec 2026 01:16:54 +0000
-Message-ID: <607099.patch.7ce69567c9ce@nixpkgs.nixlore.dev>
-In-Reply-To: <607099@nixpkgs.nixlore.dev>
-References: <607099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qcm: drop
+Date: Fri, 25 Dec 2026 01:18:03 +0000
+Message-ID: <606880.r6502807589@nixpkgs.nixlore.dev>
+In-Reply-To: <606880@nixpkgs.nixlore.dev>
+References: <606880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607099/commits/7ce69567c9ce6a615454178bf641fb9fb64feb57
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606880#pullrequestreview-6502807589
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-re2 1.24.0 fails to build on Node 26. Reported upstream to Google.
----
- pkgs/by-name/fi/firebase-tools/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/fi/firebase-tools/package.nix b/pkgs/by-name/fi/firebase-tools/package.nix
-index e06e3d499e5c..93953910f82e 100644
---- a/pkgs/by-name/fi/firebase-tools/package.nix
-+++ b/pkgs/by-name/fi/firebase-tools/package.nix
-@@ -6,6 +6,7 @@
-   python3,
-   xcbuild,
-   nix-update-script,
-+  nodejs_24,
- }:
- 
- buildNpmPackage (finalAttrs: {
-@@ -23,6 +24,8 @@ buildNpmPackage (finalAttrs: {
- 
-   npmDepsHash = "sha256-ywqpWSDgu6c5hgO+CQ5pILWCRbsa9bJapNj7VBK+5kk=";
- 
-+  nodejs = nodejs_24;
-+
-   # No more package-lock.json in upstream src
-   postPatch = ''
-     cp ./npm-shrinkwrap.json ./package-lock.json
+Seems like a drop we probably can even backport to 26.11 without it beeing considered breaking.
+
+[nixpkgs.qcm.aarch64-linux](https://hydra.nixos.org/job/nixos/unstable/nixpkgs.qcm.aarch64-linux): https://hydra.nixos.org/build/358662237
+[nixpkgs.qcm.x86_64-linux](https://hydra.nixos.org/job/nixos/unstable/nixpkgs.qcm.x86_64-linux): https://hydra.nixos.org/build/358661765
+[qcm.x86_64-linux](https://hydra.nixos.org/job/nixpkgs/unstable/qcm.x86_64-linux): https://hydra.nixos.org/build/358695677
+[qcm.aarch64-linux](https://hydra.nixos.org/job/nixpkgs/unstable/qcm.aarch64-linux) : https://hydra.nixos.org/build/358695676
+
+Thanks :)
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
