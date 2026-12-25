@@ -1,17 +1,15 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pythonnet: fix build
-Date: Fri, 25 Dec 2026 16:41:57 +0000
-Message-ID: <603034.r6509161961@nixpkgs.nixlore.dev>
-In-Reply-To: <603034@nixpkgs.nixlore.dev>
-References: <603034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github: Bump actions/create-github-app-token from 3.4.0 to 3.5.0
+Date: Fri, 25 Dec 2026 16:43:01 +0000
+Message-ID: <607190.merged.1798216981@nixpkgs.nixlore.dev>
+In-Reply-To: <607190@nixpkgs.nixlore.dev>
+References: <607190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603034#pullrequestreview-6509161961
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607190
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+Merged into master as d733cfb8a3e9450ba57d66f90838f9f5b2d7c527.
