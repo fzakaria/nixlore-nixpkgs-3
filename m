@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb-mcp-server: 0.5.0 -> 0.5.1
-Date: Fri, 25 Dec 2026 07:36:26 +0000
-Message-ID: <607059.merged.1798184186@nixpkgs.nixlore.dev>
-In-Reply-To: <607059@nixpkgs.nixlore.dev>
-References: <607059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leancrypto: fix cross compilation
+Date: Fri, 25 Dec 2026 07:36:41 +0000
+Message-ID: <607043.c8059897858@nixpkgs.nixlore.dev>
+In-Reply-To: <607043@nixpkgs.nixlore.dev>
+References: <607043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607059
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607043#issuecomment-8059897858
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as feaf760de84afeefb6fc90e19ff9bcf0b1a309d8.
+Fixed, thanks!
