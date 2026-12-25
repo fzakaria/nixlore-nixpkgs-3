@@ -1,62 +1,66 @@
-From: "curoky" <cccuroky@gmail.com>
+From: "curoky" <curoky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skawarePackages: use prefixed pkg-config when cross-compiling
-Date: Fri, 25 Dec 2026 15:54:27 +0000
-Message-ID: <607270.patch.72259745dff4@nixpkgs.nixlore.dev>
-In-Reply-To: <607270@nixpkgs.nixlore.dev>
-References: <607270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghostscript: fix static builds
+Date: Fri, 25 Dec 2026 15:54:29 +0000
+Message-ID: <607271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607270/commits/72259745dff49c245d4cdaf5c94649ca80cf330f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607271
 X-GitHub-Login: curoky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`build-skaware-package.nix` passed `--with-pkgconfig=pkg-config` and
-`execline/default.nix` invoked bare `pkg-config` in `postInstall`, causing
-cross builds to fail with `pkg-config: command not found`.
+Static builds such as `pkgsCross.musl64.pkgsStatic.ghostscript_headless` fail during `buildPhase` when linking `sobin/libgs.so.*`:
 
-Use `${stdenv.cc.targetPrefix}pkg-config` in both places. On native builds
-`targetPrefix` is empty, so native derivations are unchanged.
+```
+crtbeginT.o: relocation R_X86_64_32 against hidden symbol `__TMC_END__' can not be used when making a shared object
+```
+
+When targeting a static host (`stdenv.hostPlatform.isStatic`):
+- Default `dynamicDrivers` to `!stdenv.hostPlatform.isStatic`.
+- Omit `"so"` from `buildFlags` and use `installTargets = [ "install" ]` instead of `soinstall`.
+- Skip the `gsc -> gs` symlink in `postInstall` (static `install` already installs `bin/gs`) and the `$out/bin/gsx --version` check in `installCheckPhase` (only produced by shared builds).
+
+Native non-static builds are unaffected.
+
+Verification:
+- Confirmed native `ghostscript` and `ghostscript_headless` `drvPath` are identical (0 native rebuilds).
+- Built `pkgsCross.musl64.pkgsStatic.ghostscript_headless` from source; full `installCheckPhase` (rendering all `.ps`, `.eps`, and `.pdf` examples) passed, and `$out/bin/gs --version` outputs `10.08.1`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/skaware-packages/build-skaware-package.nix | 2 +-
- pkgs/development/skaware-packages/execline/default.nix      | 5 +++--
- 2 files changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/skaware-packages/build-skaware-package.nix b/pkgs/development/skaware-packages/build-skaware-package.nix
-index 76ec796c5f7b..93535b60d5ee 100644
---- a/pkgs/development/skaware-packages/build-skaware-package.nix
-+++ b/pkgs/development/skaware-packages/build-skaware-package.nix
-@@ -90,7 +90,7 @@ lib.extendMkDerivation {
-           "--with-sysdep-devurandom=yes"
-           (if stdenv.hostPlatform.isDarwin then "--disable-shared" else "--enable-shared")
-           # Use pkg-config
--          "--with-pkgconfig=pkg-config"
-+          "--with-pkgconfig=${stdenv.cc.targetPrefix}pkg-config"
-           "--enable-pkgconfig"
-         ]
-         # On Darwin, the target triplet from -dumpmachine includes version number,
-diff --git a/pkgs/development/skaware-packages/execline/default.nix b/pkgs/development/skaware-packages/execline/default.nix
-index 52a2902a3e2e..dce5f7d11501 100644
---- a/pkgs/development/skaware-packages/execline/default.nix
-+++ b/pkgs/development/skaware-packages/execline/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   skawarePackages,
-   skalibs,
-   execline,
-@@ -70,10 +71,10 @@ skawarePackages.buildPackage {
-       -Wall -Wpedantic \
-       -D "EXECLINEB_PATH()=\"$bin/bin/.execlineb-wrapped\"" \
-       -D "EXECLINE_BIN_PATH()=\"$bin/bin\"" \
--      $(pkg-config --cflags libskarnet) \
-+      $(${stdenv.cc.targetPrefix}pkg-config --cflags libskarnet) \
-       -o "$bin/bin/execlineb" \
-       ${./execlineb-wrapper.c} \
--      $(pkg-config --libs libskarnet)
-+      $(${stdenv.cc.targetPrefix}pkg-config --libs libskarnet)
-   '';
- 
-   # Write an execline script.
+GitHub: https://github.com/NixOS/nixpkgs/pull/607271
+base-commit: 7c2ec3fc1cf8dfb448e43b741dd8cfec308936c0
