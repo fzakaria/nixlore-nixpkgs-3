@@ -1,19 +1,31 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octoprint.plugins.*: do not check Python metadata
-Date: Fri, 25 Dec 2026 00:24:56 +0000
-Message-ID: <606970.r6502391281@nixpkgs.nixlore.dev>
-In-Reply-To: <606970@nixpkgs.nixlore.dev>
-References: <606970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-7_0: 7.0.48 -> 7.0.50
+Date: Fri, 25 Dec 2026 00:26:17 +0000
+Message-ID: <601533.c8050782455@nixpkgs.nixlore.dev>
+In-Reply-To: <601533@nixpkgs.nixlore.dev>
+References: <601533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606970#pullrequestreview-6502391281
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601533#issuecomment-8050782455
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-this makes sense to me
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Command: `nixpkgs-review pr 601533 --additional-package nixosTests.mongodb`
+Commit: `bc2d75c76ebf47be759690de94a8cfaa43b6860c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- nixosTests.mongodb
+
+  ✅ 1 package built:
+
+- mongodb (mongodb-7_0)
