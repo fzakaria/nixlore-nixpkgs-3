@@ -1,66 +1,51 @@
-From: "nag2548" <nag2548@users.noreply.github.com>
+From: "DhashS" <DhashS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: eddie: eddie-ui cannot elevate: "client not in elevated directory"
-Date: Fri, 25 Dec 2026 11:16:35 +0000
-Message-ID: <607187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] consul-bin: init at 2.1.1
+Date: Fri, 25 Dec 2026 11:17:06 +0000
+Message-ID: <607188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607187
-X-GitHub-Login: nag2548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607188
+X-GitHub-Login: DhashS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Consul is BSL, this package mirrors what vault-bin does and pulls the binary directly from hashicorp releases
 
-27.05.20261216.23bf328, rev 23bf3288d87fd6d46b0f2ef6e7050b770839f5d6, x86_64-linux
+## Things done
 
-### Package
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-`eddie` 2.27.3
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Steps to reproduce
-
-1. Install `eddie`.
-2. Run `eddie-ui`.
-
-### Actual behaviour
-
-    Unable to obtain elevated privileges (required): Unable to start (Client not allowed:
-    Integrity check failed (client not in elevated directory)).
-
-### Expected behaviour
-
-The GUI elevates and starts.
-
-### Cause
-
-The elevated helper only accepts a client whose executable (`/proc/<pid>/exe`) is in the helper's own directory (`IBase::IntegrityCheckFileKnown` in `src/Lib.CLI.Elevated/src/ibase.cpp`).
-
-The helper is in `$out/lib/eddie-ui`, but `bin/eddie-ui` runs `App.Forms.Linux.exe` with `${mono}/bin/mono`, so the client executable is in the mono store path.
-
-Upstream avoids this by building the GUI into a native binary with `mkbundle` (`repository/linux_portable/build.sh`) and installing it next to the helper.
-
-The same version was backported to release-26.11 (#598150); I have not tested that branch.
-
-### Workaround
-
-This override copies `mono` next to the helper, and the GUI then works:
-```nix
-eddie.overrideAttrs (old: {
-  postFixup = (old.postFixup or "") + ''
-    cp -L ${mono}/bin/mono $out/lib/eddie-ui/mono
-    substituteInPlace $out/bin/eddie-ui \
-      --replace-fail ${mono}/bin/mono $out/lib/eddie-ui/mono
-  '';
-})
-```
-A proper fix could do the same in the package, or build with `mkbundle` as upstream does.
-
-_Diagnosed and drafted with Claude Code._
-
-### Notify maintainers
-
-@ryand56
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/607187
+GitHub: https://github.com/NixOS/nixpkgs/pull/607188
+base-commit: f07c65899d5464a2fd22d9086711141eb79d58bf
