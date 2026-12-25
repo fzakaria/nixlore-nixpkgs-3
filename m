@@ -1,58 +1,42 @@
-From: "deadbaed" <deadbaed@users.noreply.github.com>
+From: "Philippe Loctaux" <p@philippeloctaux.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] fluffychat: 2.11.5 -> 2.12.0
-Date: Fri, 25 Dec 2026 23:00:47 +0000
-Message-ID: <607431@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] vodozemac-wasm: wasm-bindgen-cli_0_2_100 -> wasm-bindgen-cli_0_2_130
+Date: Fri, 25 Dec 2026 23:00:53 +0000
+Message-ID: <607431.patch.2b947ac7d0c0@nixpkgs.nixlore.dev>
+In-Reply-To: <607431@nixpkgs.nixlore.dev>
+References: <607431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607431/commits/2b947ac7d0c0b21d63618f2fab2a691757a465cf
 X-GitHub-Login: deadbaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225230047.BTaNSxLUK22AhS71gA6uVdpmdyt0z35wanLvRzXIl34@z>
+Message-ID: <20261225230053.r4SQg_6_xWENZ8KxKeTD4tn0VC9R8GkIYKx6-1DwA6M@z>
 
-The motive for this change is to fix the font issue on aarch64-linux as reported by https://github.com/NixOS/nixpkgs/issues/573374. To fix the font issue flutter 3.50 was required and I initially only wanted to upgrade the flutter version, and keep the current fluffychat version.
-
-After looking at the upstream git repo, only fluffychat version 2.12.0 supports building with flutter 3.50.
-
-I had to add version of some dependencies along the way, and fix a URL because repository moved, which caused a HTTP 404 on a script.
-
-~~currently does not build because it's trying to access github.com (which is blocked by the sandbox, have not taken a look yet and I need to go sleep now). I have attached the output of the build log (`nix-store -l /nix/store/1bf7kk7a512vqgjh90f0srb9mcahza0i-fluffychat-linux-2.12.0.drv`) [fluffychat-build.log](https://github.com/user-attachments/files/36852405/fluffychat-build.log)~~ the LLM helped me to get started and put a inline derivation in `fluffychat/package.nix`, and I took over and created a proper `livekit_ffi` package, I looked at other packages inside `pkgs/development/compilers/dart/package-source-builders` to create something similar. Feel free to correct me on this.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+following the fluffychat update to 2.12.0, required to fix the build of fluffychat-web
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607431
-base-commit: 69d07fb66a3c847cfe75f249c13edec0554f7bc2
+ pkgs/by-name/fl/fluffychat/vodozemac-wasm.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fl/fluffychat/vodozemac-wasm.nix b/pkgs/by-name/fl/fluffychat/vodozemac-wasm.nix
+index ef8a0888a144..9a13ff238382 100644
+--- a/pkgs/by-name/fl/fluffychat/vodozemac-wasm.nix
++++ b/pkgs/by-name/fl/fluffychat/vodozemac-wasm.nix
+@@ -11,7 +11,7 @@
+   flutter_rust_bridge_codegen,
+   which,
+   wasm-pack,
+-  wasm-bindgen-cli_0_2_100,
++  wasm-bindgen-cli_0_2_130,
+   binaryen,
+   writableTmpDirAsHomeHook,
+   runCommand,
+@@ -86,7 +86,7 @@ stdenv.mkDerivation {
+     flutter_rust_bridge_codegen
+     which
+     wasm-pack
+-    wasm-bindgen-cli_0_2_100
++    wasm-bindgen-cli_0_2_130
+     binaryen
+     writableTmpDirAsHomeHook
+     removeReferencesTo
