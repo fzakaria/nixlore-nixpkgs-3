@@ -1,22 +1,20 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "zibaone" <zibaone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handheld-daemon: rename to hhd
-Date: Fri, 25 Dec 2026 22:42:22 +0000
-Message-ID: <607314.rc5057494732@nixpkgs.nixlore.dev>
-In-Reply-To: <607314.patch.3f3b64d3402d@nixpkgs.nixlore.dev>
-References: <607314@nixpkgs.nixlore.dev> <607314.patch.3f3b64d3402d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kodiPackages.sendtokodi: 0.9.924 -> 0.11.3
+Date: Fri, 25 Dec 2026 22:42:48 +0000
+Message-ID: <570970.c8078204713@nixpkgs.nixlore.dev>
+In-Reply-To: <570970@nixpkgs.nixlore.dev>
+References: <570970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607314#discussion_r5057494732
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570970#issuecomment-8078204713
+X-GitHub-Login: zibaone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1279,6 +1278,7 @@ mapAliases {
->    gyroflow-bin = warnAlias "'gyroflow-bin' has been replaced by 'gyroflow'" gyroflow; # Added 2026-08-02
->    hacpack = throw "hacpack has been removed from nixpkgs, as it has been taken down upstream"; # Added 2025-09-26
->    hamsket = throw "hamsket is no longer actively maintained by upstream"; # Added 2026-10-26
-> +  handheld-daemon = warnAlias "handheld-daemon has been renamed to 'hhd'"; # Added 2026-12-25
 
-implicit alias has first would be prefered
+> ## Automation/AI disclosure
+> 
+> Per the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy): this change — package file, commit messages and this description — was developed with the assistance of an LLM-based tool (**Hermes Agent**, primary model `deepseek-v4.1-flash`). It was reviewed, tested and is submitted by me (@zibaone), who is responsible for it and can answer questions about it. Testing was scripted (headless Kodi, driven over JSON-RPC) and reproducible; scripts available on request. The commits carry an `Assisted-by:` trailer.
+
+Moreover, it was specified from the beginning.
