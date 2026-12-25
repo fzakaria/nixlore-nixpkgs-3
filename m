@@ -1,27 +1,27 @@
-From: "gs-101" <gs-101@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] any2nix-{api, website}: init
+Subject: Re: [PATCH 0/1] mutt: 2.4.3 -> 2.5.0
 Date: Fri, 25 Dec 2026 21:18:47 +0000
-Message-ID: <607358.rc5057184156@nixpkgs.nixlore.dev>
-In-Reply-To: <607358.rc5057005869@nixpkgs.nixlore.dev>
-References: <607358@nixpkgs.nixlore.dev> <607358.rc5057005869@nixpkgs.nixlore.dev>
+Message-ID: <607399.c8076663545@nixpkgs.nixlore.dev>
+In-Reply-To: <607399@nixpkgs.nixlore.dev>
+References: <607399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358#discussion_r5057184156
-X-GitHub-Login: gs-101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607399#issuecomment-8076663545
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/any2nix-website/package.nix b/pkgs/by-name/an/any2nix-website/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +    cp -r --no-preserve=mode ${node_modules}/node_modules any2nix-website/
-> +    cd any2nix-website
-> +    bun build assets/js/index.js --outdir dist --minify
-> +    bun build assets/css/index.css --outdir dist --minify
-> +    rm -rf node_modules
-> +    cd ..
-> +  '';
-> +  passthru.updateScript = nix-update-script { };
+## `nixpkgs-review` result
 
-It seems I forgot to do this in the commit for the `any2nix-website` module, thanks.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607399`
+Commit: `5468bd0a7806feb1e092bb01be232b29233dfd77`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- mutt
