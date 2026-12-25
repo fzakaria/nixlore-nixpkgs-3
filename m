@@ -1,28 +1,28 @@
 From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] any2nix-{api, website}: init
-Date: Fri, 25 Dec 2026 20:34:14 +0000
-Message-ID: <607358.rc5057014204@nixpkgs.nixlore.dev>
-In-Reply-To: <607358.patch.0c8b22b3f9c4@nixpkgs.nixlore.dev>
-References: <607358@nixpkgs.nixlore.dev> <607358.patch.0c8b22b3f9c4@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 20:35:00 +0000
+Message-ID: <607358.rc5057017288@nixpkgs.nixlore.dev>
+In-Reply-To: <607358.patch.049b09886b79@nixpkgs.nixlore.dev>
+References: <607358@nixpkgs.nixlore.dev> <607358.patch.049b09886b79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358#discussion_r5057014204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358#discussion_r5057017288
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225203414.y9zimkDhCmXVN64vAYLSfUEOL9yY5agdrBbZiWODTxI@z>
+Message-ID: <20261225203500.hk9xCs33KfwYxuji552I6AtKjuKeDba7BulCR-L3HUg@z>
 
-> diff --git a/pkgs/by-name/an/any2nix-cli/package.nix b/pkgs/by-name/an/any2nix-cli/package.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/nixos/modules/services/misc/any2nix-api.nix b/nixos/modules/services/misc/any2nix-api.nix
+> @@ -0,0 +1,90 @@
 > [...]
-> +  postInstall = ''
-> +    $out/bin/any2nix --man > any2nix.1
-> +    installManPage any2nix.1
-> +    installShellCompletion --cmd any2nix \
-> +      --bash <($out/bin/any2nix --completions bash) \
-> +      --zsh <($out/bin/any2nix --completions zsh) \
-> +      --fish <($out/bin/any2nix --completions fish)
-> +  '';
+> +      description = ''
+> +        The IP address on which any2nix-api listens.
+> +      '';
+> +    };
+> +
+> +    port = lib.mkOption {
+> +      type = lib.types.port;
+> +      default = 3000;
 
-might want to wrap in `lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)` so you don't break cross compilation
+both of these default to `3000`, is that intentional / are these not meant to be used together?
