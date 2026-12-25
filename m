@@ -1,15 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] t3code: bake T3 Connect public identifiers into the web client
-Date: Fri, 25 Dec 2026 22:30:29 +0000
-Message-ID: <555921.c8077982724@nixpkgs.nixlore.dev>
-In-Reply-To: <555921@nixpkgs.nixlore.dev>
-References: <555921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloakPlugins.keycloak-orgs: 0.205 -> 0.217
+Date: Fri, 25 Dec 2026 22:31:11 +0000
+Message-ID: <607384.c8077995417@nixpkgs.nixlore.dev>
+In-Reply-To: <607384@nixpkgs.nixlore.dev>
+References: <607384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555921#issuecomment-8077982724
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607384#issuecomment-8077995417
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh, could you wrap it into a single commit? as the second one is just adjusting something from the first
+@NixOS/nixpkgs-merge-bot merge
