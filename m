@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plugwise: 1.17.1 -> 1.17.2
-Date: Fri, 25 Dec 2026 09:35:25 +0000
-Message-ID: <607149.c8062429755@nixpkgs.nixlore.dev>
-In-Reply-To: <607149@nixpkgs.nixlore.dev>
-References: <607149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.57 -> 0.3.58
+Date: Fri, 25 Dec 2026 09:35:48 +0000
+Message-ID: <607152.c8062438232@nixpkgs.nixlore.dev>
+In-Reply-To: <607152@nixpkgs.nixlore.dev>
+References: <607152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607149#issuecomment-8062429755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607152#issuecomment-8062438232
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 607149`
-Commit: `20213eed78a0cfdacd6ca145389bc51ce6c694b7`
+Command: `nixpkgs-review pr 607152`
+Commit: `a7f231c066be6e7c2f5b3785b53d6dd3ea8de18a`
 
 ---
 ### `x86_64-linux`
 
   ✅ 2 packages built:
 
-- python314Packages.plugwise
-- tests.home-assistant-components.plugwise
+- python314Packages.pyexploitdb
+- python315Packages.pyexploitdb
