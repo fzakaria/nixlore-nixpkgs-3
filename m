@@ -1,38 +1,42 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/54] libweaver: use meta.cmakeConfigModules
-Date: Fri, 25 Dec 2026 13:44:23 +0000
-Message-ID: <607221.patch.e305a77a3688@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/54] lz4: use meta.{pkg,cmake}ConfigModules, add test
+Date: Fri, 25 Dec 2026 13:44:24 +0000
+Message-ID: <607221.patch.82a90ffe5719@nixpkgs.nixlore.dev>
 In-Reply-To: <607221@nixpkgs.nixlore.dev>
 References: <607221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/e305a77a3688253dd358cf4c386951ebb1a674dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/82a90ffe571925760e1de0e9d08b2e9430c77274
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225134423.6WtkKl6qY8_7OKEIxN3UtfrjOT09RiIaXXweThk-H-A@z>
+Message-ID: <20261225134424.H2T7yr8krSAHa_XqtzyHmchDsDtN-ob69fTGiyQFrlU@z>
 
 ---
- pkgs/by-name/li/libweaver/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/lz/lz4/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libweaver/package.nix b/pkgs/by-name/li/libweaver/package.nix
-index 575cbf400b18..e0022ca0eda3 100644
---- a/pkgs/by-name/li/libweaver/package.nix
-+++ b/pkgs/by-name/li/libweaver/package.nix
-@@ -34,7 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
-     updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
-     tests.cmake-config = testers.hasCmakeConfigModules {
+diff --git a/pkgs/by-name/lz/lz4/package.nix b/pkgs/by-name/lz/lz4/package.nix
+index cd80e9302417..d026cfed3c5b 100644
+--- a/pkgs/by-name/lz/lz4/package.nix
++++ b/pkgs/by-name/lz/lz4/package.nix
+@@ -50,7 +50,9 @@ stdenv.mkDerivation (finalAttrs: {
+     };
+     pkg-config = testers.hasPkgConfigModules {
        package = finalAttrs.finalPackage;
--      moduleNames = [ "libweaver" ];
+-      moduleNames = [ "liblz4" ];
++    };
++    cmake-config = testers.hasCmakeConfigModules {
++      package = finalAttrs.finalPackage;
      };
    };
  
-@@ -45,5 +44,6 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = [
-       lib.maintainers.RossSmyth
-     ];
-+    cmakeConfigModules = [ "libweaver" ];
+@@ -74,5 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "lz4";
+     maintainers = [ lib.maintainers.tobim ];
+     identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "lz4_project" finalAttrs.version;
++    pkgConfigModules = [ "liblz4" ];
++    cmakeConfigModules = [ "lz4" ];
    };
  })
