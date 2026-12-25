@@ -1,18 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] docbook-xsl-{nons,ns}: migrate to by-name, convert hashes to SRI, inline suffixes
-Date: Thu, 24 Dec 2026 23:40:14 +0000
-Message-ID: <606956.c8049765415@nixpkgs.nixlore.dev>
-In-Reply-To: <606956@nixpkgs.nixlore.dev>
-References: <606956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresql.withPackages: Fix meta
+Date: Fri, 25 Dec 2026 15:03:07 +0000
+Message-ID: <606511.merged.1798210987@nixpkgs.nixlore.dev>
+In-Reply-To: <606511@nixpkgs.nixlore.dev>
+References: <606511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606956#issuecomment-8049765415
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224234014.tJe1ZSEXwbXpxwsChK7duiLvkiMxIm1G7Ssw6IKa7zo@z>
 
->     * Note: compared to the previous `default.nix`, `preFixup` (`chmod a-x` on `dbtoepub` and `pdf2index`) and `passthru.pdf2index` are not present in the split derivations.
-
-Why would you undo that recent change?
+Merged into master as 6dc650c2f2f920874e0f96664ba0c890ff6e2dee.
