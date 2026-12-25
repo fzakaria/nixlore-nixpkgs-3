@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "assembledev" <assembledev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libmng: enable strictDeps, structuredAttrs, modernize
-Date: Fri, 25 Dec 2026 21:49:58 +0000
-Message-ID: <607385.c8077237243@nixpkgs.nixlore.dev>
-In-Reply-To: <607385@nixpkgs.nixlore.dev>
-References: <607385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xilo: init at 2.0.5
+Date: Fri, 25 Dec 2026 21:51:11 +0000
+Message-ID: <602465.c8077259450@nixpkgs.nixlore.dev>
+In-Reply-To: <602465@nixpkgs.nixlore.dev>
+References: <602465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607385#issuecomment-8077237243
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602465#issuecomment-8077259450
+X-GitHub-Login: assembledev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the PR title was getting a bit long, so I prioritized the stuff that changes the actual derivation as the headline :)
+Please note that AI generated PR descriptions are not welcome under [nixpkgs ai policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#use-of-llm-output-in-prose), even when disclosed.
