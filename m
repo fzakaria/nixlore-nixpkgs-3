@@ -1,32 +1,26 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "Stzx" <Stzx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
-Date: Wed, 16 Dec 2026 20:56:54 +0000
-Message-ID: <579760.rc4953122619@nixpkgs.nixlore.dev>
-In-Reply-To: <579760.patch.4c8b422e00dd@nixpkgs.nixlore.dev>
-References: <579760@nixpkgs.nixlore.dev> <579760.patch.4c8b422e00dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/ccache: love and attention
+Date: Fri, 25 Dec 2026 15:08:35 +0000
+Message-ID: <592824.rc5055705750@nixpkgs.nixlore.dev>
+In-Reply-To: <592824.patch.66d87942ef27@nixpkgs.nixlore.dev>
+References: <592824@nixpkgs.nixlore.dev> <592824.patch.66d87942ef27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4953122619
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592824#discussion_r5055705750
+X-GitHub-Login: Stzx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216205654.SaJ4wtcCMY27fTV7ujU0Zikkck6jCLhTwXQvZa0jGeg@z>
 
-> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
-> @@ -758,7 +758,9 @@ Notable attributes:
+> diff --git a/nixos/modules/programs/ccache.nix b/nixos/modules/programs/ccache.nix
+> @@ -7,6 +7,36 @@
 >  
->  Compliance suite for [modular service](https://nixos.org/manual/nixos/unstable/#modular-services) integrations.
->  
-> -Tests that a service manager integration correctly handles the portable modular services contract: `process.argv`, sub-services, assertions, and warnings.
-> +Tests that a service manager integration correctly handles the portable modular services contract: `process.argv`, sub-services, assertions, warnings, and identity (user/group requests).
+>  let
+>    cfg = config.programs.ccache;
 > +
-> +The identity coverage is probed: services that make no identity requests must resolve to a user name derived from the service's attribute path on platforms that support users, and to `null` everywhere on platforms without user support. When user support is present, the suite checks the default resolution, the pass-through of requests, `identity.sameUser` references and the precedence of requests set on the referencing service, and it runs a service that records the user and group it actually runs as.
+> +  ccacheConfigFile = "${pkgs.writeText "ccache.conf" (
+> +    lib.concatMapAttrsStringSep "\n" renderConfigOption (lib.filterAttrs (_: v: v != [ ]) cfg.settings)
+> +  )}";
+> +  renderConfigOption = name: value: "${name} = ${genericToString value}";
 
-Please use one sentence per line.
-
-*username
-
-What is "the pass-through of requests"? Maybe missing a noun? Or is "the pass-through" clear as a noun by itself?
-
-*references, and — consistent Oxford comma
+Would it be better to switch to `lib.generators.toKeyValue`?
