@@ -1,260 +1,149 @@
-From: "HypnoticOcelot" <57046530+RealHypnoticOcelot@users.noreply.github.com>
+From: "knightfemale" <knightfemale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omnircm: init at 1.1.1
-Date: Fri, 25 Dec 2026 03:03:52 +0000
-Message-ID: <607113.patch.96ec897bb02b@nixpkgs.nixlore.dev>
-In-Reply-To: <607113@nixpkgs.nixlore.dev>
-References: <607113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binance: init at 2.6.1
+Date: Fri, 25 Dec 2026 03:05:59 +0000
+Message-ID: <604289.c8054213189@nixpkgs.nixlore.dev>
+In-Reply-To: <604289@nixpkgs.nixlore.dev>
+References: <604289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607113/commits/96ec897bb02b2950516a1749ffccb3144fff6600
-X-GitHub-Login: RealHypnoticOcelot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604289#issuecomment-8054213189
+X-GitHub-Login: knightfemale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix         |   5 +
- pkgs/by-name/om/omnircm/70-switch.rules |   1 +
- pkgs/by-name/om/omnircm/deps.json       | 142 ++++++++++++++++++++++++
- pkgs/by-name/om/omnircm/package.nix     |  59 ++++++++++
- 4 files changed, 207 insertions(+)
- create mode 100644 pkgs/by-name/om/omnircm/70-switch.rules
- create mode 100644 pkgs/by-name/om/omnircm/deps.json
- create mode 100644 pkgs/by-name/om/omnircm/package.nix
+Switched the package to nixpkgs' `electron` instead of bundling Electron 42, and addressed the remaining review points.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 08ab82e12bda..921408a586ad 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12172,6 +12172,11 @@
-     github = "hxtmdev";
-     githubId = 7771007;
-   };
-+  hypnoticocelot = {
-+    name = "HypnoticOcelot";
-+    github = "RealHypnoticOcelot";
-+    githubId = 57046530;
-+  };
-   hythera = {
-     name = "Hythera";
-     github = "Hythera";
-diff --git a/pkgs/by-name/om/omnircm/70-switch.rules b/pkgs/by-name/om/omnircm/70-switch.rules
-new file mode 100644
-index 000000000000..53e989a168d0
---- /dev/null
-+++ b/pkgs/by-name/om/omnircm/70-switch.rules
-@@ -0,0 +1 @@
-+SUBSYSTEMS=="usb", ATTRS{manufacturer}=="NVIDIA Corp.", ATTRS{product}=="APX"
-diff --git a/pkgs/by-name/om/omnircm/deps.json b/pkgs/by-name/om/omnircm/deps.json
-new file mode 100644
-index 000000000000..d98fe08653e5
---- /dev/null
-+++ b/pkgs/by-name/om/omnircm/deps.json
-@@ -0,0 +1,142 @@
-+[
-+  {
-+    "pname": "Avalonia",
-+    "version": "11.2.7",
-+    "hash": "sha256-WXMsXV1xRvgDcLcEvxUCK9hOXOhYKzizOuJw0fyDz6U="
-+  },
-+  {
-+    "pname": "Avalonia.Angle.Windows.Natives",
-+    "version": "2.1.22045.20230930",
-+    "hash": "sha256-RxPcWUT3b/+R3Tu5E5ftpr5ppCLZrhm+OTsi0SwW3pc="
-+  },
-+  {
-+    "pname": "Avalonia.BuildServices",
-+    "version": "0.0.31",
-+    "hash": "sha256-wgtodGf644CsUZEBIpFKcUjYHTbnu7mZmlr8uHIxeKA="
-+  },
-+  {
-+    "pname": "Avalonia.Controls.ColorPicker",
-+    "version": "11.2.7",
-+    "hash": "sha256-xTG0LUEgI+gs+nwSyijAZ8pLR6u1PkAcBRWLC4LAwZ4="
-+  },
-+  {
-+    "pname": "Avalonia.Controls.DataGrid",
-+    "version": "11.2.7",
-+    "hash": "sha256-hxi7u+d/CkqBqHkJo0hbSnHYM9CLTmd3G4Z5gJQtKR4="
-+  },
-+  {
-+    "pname": "Avalonia.Desktop",
-+    "version": "11.2.7",
-+    "hash": "sha256-j9o9OuaNhOKrkUfY5I2kp8N+aDP/xcTD2Es48o64INs="
-+  },
-+  {
-+    "pname": "Avalonia.Diagnostics",
-+    "version": "11.2.7",
-+    "hash": "sha256-zCT+HFN2z9TFFuzfMD0Bw3D6UgW5Kp2OZsAf733+jP0="
-+  },
-+  {
-+    "pname": "Avalonia.Fonts.Inter",
-+    "version": "11.2.7",
-+    "hash": "sha256-HJPHFEHUmvuAl4oeC0U+RGKt55qg7wdYooFVZm/rmTc="
-+  },
-+  {
-+    "pname": "Avalonia.FreeDesktop",
-+    "version": "11.2.7",
-+    "hash": "sha256-on2Fwm37hV2duC2kYbDfIo5SdBqJM61YSI7wtQrmFvM="
-+  },
-+  {
-+    "pname": "Avalonia.Native",
-+    "version": "11.2.7",
-+    "hash": "sha256-82QIEiB50Quk4paFWpkMArKf7TBtgy4BhywS57tUB7c="
-+  },
-+  {
-+    "pname": "Avalonia.Remote.Protocol",
-+    "version": "11.2.7",
-+    "hash": "sha256-Kry9PxzsqZeQKEFOFWme2m2O+aVYuC4ixJ12n9TmOzA="
-+  },
-+  {
-+    "pname": "Avalonia.Skia",
-+    "version": "11.2.7",
-+    "hash": "sha256-RUb31FfQJKWWv1vYlfcly4s0mfips7/6YVu1M9PSFdk="
-+  },
-+  {
-+    "pname": "Avalonia.Themes.Fluent",
-+    "version": "11.2.7",
-+    "hash": "sha256-QL2i0X/E2cz2xeUfQb2ISifg5a4c0sXDVbBhq9DVq2c="
-+  },
-+  {
-+    "pname": "Avalonia.Themes.Simple",
-+    "version": "11.2.7",
-+    "hash": "sha256-2RcyFgnX1jVKZ0jcZ9ae2Ml15I2fBRAFhtJOo0m1FNE="
-+  },
-+  {
-+    "pname": "Avalonia.Win32",
-+    "version": "11.2.7",
-+    "hash": "sha256-pOBcMcGE3XFrdikgh4XwVB8WbK+1rgNUbOpjJ11sVGc="
-+  },
-+  {
-+    "pname": "Avalonia.X11",
-+    "version": "11.2.7",
-+    "hash": "sha256-5yadbNSkrHrjFBrEY3uCjF9yERZqK5peh7PIAx9E3HU="
-+  },
-+  {
-+    "pname": "HarfBuzzSharp",
-+    "version": "7.3.0.3",
-+    "hash": "sha256-1vDIcG1aVwVABOfzV09eAAbZLFJqibip9LaIx5k+JxM="
-+  },
-+  {
-+    "pname": "HarfBuzzSharp.NativeAssets.Linux",
-+    "version": "7.3.0.3",
-+    "hash": "sha256-HW5r16wdlgDMbE/IfE5AQGDVFJ6TS6oipldfMztx+LM="
-+  },
-+  {
-+    "pname": "HarfBuzzSharp.NativeAssets.macOS",
-+    "version": "7.3.0.3",
-+    "hash": "sha256-UpAVfRIYY8Wh8xD4wFjrXHiJcvlBLuc2Xdm15RwQ76w="
-+  },
-+  {
-+    "pname": "HarfBuzzSharp.NativeAssets.WebAssembly",
-+    "version": "7.3.0.3",
-+    "hash": "sha256-jHrU70rOADAcsVfVfozU33t/5B5Tk0CurRTf4fVQe3I="
-+  },
-+  {
-+    "pname": "HarfBuzzSharp.NativeAssets.Win32",
-+    "version": "7.3.0.3",
-+    "hash": "sha256-v/PeEfleJcx9tsEQAo5+7Q0XPNgBqiSLNnB2nnAGp+I="
-+  },
-+  {
-+    "pname": "MicroCom.Runtime",
-+    "version": "0.11.0",
-+    "hash": "sha256-VdwpP5fsclvNqJuppaOvwEwv2ofnAI5ZSz2V+UEdLF0="
-+  },
-+  {
-+    "pname": "SkiaSharp",
-+    "version": "2.88.9",
-+    "hash": "sha256-jZ/4nVXYJtrz9SBf6sYc/s0FxS7ReIYM4kMkrhZS+24="
-+  },
-+  {
-+    "pname": "SkiaSharp.NativeAssets.Linux",
-+    "version": "2.88.9",
-+    "hash": "sha256-mQ/oBaqRR71WfS66mJCvcc3uKW7CNEHoPN2JilDbw/A="
-+  },
-+  {
-+    "pname": "SkiaSharp.NativeAssets.macOS",
-+    "version": "2.88.9",
-+    "hash": "sha256-qvGuAmjXGjGKMzOPBvP9VWRVOICSGb7aNVejU0lLe/g="
-+  },
-+  {
-+    "pname": "SkiaSharp.NativeAssets.WebAssembly",
-+    "version": "2.88.9",
-+    "hash": "sha256-vgFL4Pdy3O1RKBp+T9N3W4nkH9yurZ0suo8u3gPmmhY="
-+  },
-+  {
-+    "pname": "SkiaSharp.NativeAssets.Win32",
-+    "version": "2.88.9",
-+    "hash": "sha256-kP5XM5GgwHGfNJfe4T2yO5NIZtiF71Ddp0pd1vG5V/4="
-+  },
-+  {
-+    "pname": "Tmds.DBus.Protocol",
-+    "version": "0.20.0",
-+    "hash": "sha256-CRW/tkgsuBiBJfRwou12ozRQsWhHDooeP88E5wWpWJw="
-+  }
-+]
-diff --git a/pkgs/by-name/om/omnircm/package.nix b/pkgs/by-name/om/omnircm/package.nix
-new file mode 100644
-index 000000000000..4e5a686eb5da
---- /dev/null
-+++ b/pkgs/by-name/om/omnircm/package.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  buildDotnetModule,
-+  dotnetCorePackages,
-+}:
-+
-+buildDotnetModule (finalAttrs: {
-+  pname = "omnircm";
-+  version = "1.1.1";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "DefenderOfHyrule";
-+    repo = "OmniRCM";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-u3xeBibPUTepAl3SZpuSI2s4y8pU60zlMCO5p7FHzMQ=";
-+  };
-+
-+  projectFile = "./OmniRCM.csproj";
-+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-+  dotnet-runtime = dotnetCorePackages.runtime_10_0;
-+  nugetDeps = ./deps.json;
-+
-+  executables = [ "OmniRCM" ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    runHook dotnetInstallPhase
-+    mkdir -p $out/lib/udev/rules.d
-+    cp ${./70-switch.rules} $out/lib/udev/rules.d/
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "OmniRCM";
-+      exec = "OmniRCM";
-+      desktopName = "OmniRCM";
-+      genericName = "A payload injector for the Nintendo Switch that aims to cover all user platforms.";
-+    })
-+  ];
-+
-+  meta = {
-+    description = "A payload injector for the Nintendo Switch that aims to cover all user platforms.";
-+    homepage = "https://github.com/DefenderOfHyrule/OmniRCM/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3;
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-+    mainProgram = "OmniRCM";
-+    maintainers = with lib.maintainers; [ hypnoticocelot ];
-+  };
-+})
+Click to expand code
+```nix
+{
+  lib,
+  stdenv,
+  autoPatchelfHook,
+  common-updater-scripts,
+  curl,
+  dpkg,
+  electron,
+  fetchurl,
+  glib,
+  gnused,
+  libdbusmenu,
+  libsecret,
+  makeWrapper,
+  procps,
+  writeShellApplication,
+  xdg-utils,
+  commandLineArgs ? "",
+}:
+
+stdenv.mkDerivation (finalAttrs: {
+  pname = "binance";
+  version = "2.6.1";
+
+  src = fetchurl {
+    url = "https://download.binance.com/desktop/linux/production/binance-${finalAttrs.version}-amd64-linux.deb";
+    hash = "sha256-dYDJBKSGe4QPS9xDu+R/IDoUiJPpaaF0XhGjLM4ctK0=";
+  };
+
+  nativeBuildInputs = [
+    dpkg
+    autoPatchelfHook
+    makeWrapper
+  ];
+
+  buildInputs = [
+    glib
+    libsecret
+    stdenv.cc.cc.lib
+  ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  dontConfigure = true;
+  dontBuild = true;
+
+  installPhase = ''
+    runHook preInstall
+
+    mkdir -p "$out/lib/binance/resources" "$out/share"
+    cp -r opt/Binance/resources/app.asar "$out/lib/binance/resources/"
+    cp -r opt/Binance/resources/app.asar.unpacked "$out/lib/binance/resources/"
+    cp -r usr/share/* "$out/share/"
+
+    substituteInPlace "$out/share/applications/binance.desktop" \
+      --replace-fail "/opt/Binance/binance" "$out/bin/binance"
+
+    runHook postInstall
+  '';
+
+  postFixup = ''
+    makeWrapper ${lib.getExe electron} "$out/bin/binance" \
+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libdbusmenu ]}" \
+      --suffix PATH : "${
+        lib.makeBinPath [
+          procps
+          xdg-utils
+        ]
+      }" \
+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+      --add-flags ${lib.escapeShellArg commandLineArgs} \
+      --add-flags "$out/lib/binance/resources/app.asar" \
+      --set-default ELECTRON_FORCE_IS_PACKAGED 1
+  '';
+
+  passthru.updateScript = lib.getExe (writeShellApplication {
+    name = "update-binance";
+
+    runtimeInputs = [
+      curl
+      gnused
+      common-updater-scripts
+    ];
+
+    text = ''
+      set -euo pipefail
+
+      yml="$(curl -fsSL "https://ftp.binance.com/electron-desktop/linux/production/latest-linux.yml")"
+      version="$(sed -n '/^version:/{s/^version:[[:space:]]*//;s/[[:space:]]*$//;p;q;}' <<< "$yml")"
+      if [[ -z "$version" ]]; then
+        echo "Could not determine latest Binance version" >&2
+        exit 1
+      fi
+
+      update-source-version "''${UPDATE_NIX_ATTR_PATH:-binance}" "$version"
+    '';
+  });
+
+  meta = {
+    description = "Binance desktop application";
+    homepage = "https://www.binance.com/";
+    mainProgram = "binance";
+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+    license = lib.licenses.unfree;
+    maintainers = with lib.maintainers; [ Ruixi-rebirth ];
+    platforms = [ "x86_64-linux" ];
+  };
+})
+
+```
+Click to expand details
+### Move to nixpkgs Electron
+- Upstream bundles Electron 42.3.3, which is EOL and no longer supported by nixpkgs. Switched to nixpkgs' unversioned `electron` package (currently Electron 45.8.2) so the package follows the nixpkgs default instead of pinning an older major. Both native modules in `app.asar.unpacked` (`keytar.node` and `desktop-core...node`) use N-API, so they remain ABI-compatible.
+- `postFixup` now wraps `${lib.getExe electron}` instead of `$out/lib/binance/binance`, passing `$out/lib/binance/resources/app.asar` as the app entry.
+- Removed `wrapGAppsHook3`/`gappsWrapperArgs` and the bundled-Electron-only dependencies/patches (`alsa-lib`, `at-spi2-core`, `gtk3`, `libgbm`, `libglvnd`, `nss`, `libxscrnsaver`, `libxtst`, `libnotify` runtimeDependencies, and `libglvnd` appendRunpaths). The nixpkgs Electron wrapper handles GApps/GTK, and `autoPatchelfHook` now only needs `glib`, `libsecret`, and `stdenv.cc.cc.lib` for the remaining `.node` modules.
+- Added `--prefix LD_LIBRARY_PATH` with `libdbusmenu`: Electron dlopens it for the X11 global menu and it is not in Electron's own RUNPATH. `libpulseaudio` and `pipewire` are already in nixpkgs Electron's RUNPATH (verified for `electron-unwrapped-45.8.2`), so they are not duplicated in the wrapper.
+- Added `--set-default ELECTRON_FORCE_IS_PACKAGED 1`: Binance uses `app.isPackaged` to locate the unpacked resource root for `resources/bindings/.../desktop-core...node`, `keytar.node`, and workers under `app.asar.unpacked`. Without it, the app takes the dev path or binding download fallback and fails to load the installed native bindings.
+
+### Installation cleanup
+- Only install `resources/app.asar`, `resources/app.asar.unpacked`, and `usr/share`. Previously `cp -r opt/Binance/*` copied the entire bundled Electron runtime (binary, `lib*.so`, `chrome-sandbox`, locales, `.pak` files, etc.); now all bundled Electron files are excluded while the app code, native modules, workers, and embedded apps remain.
+- Dropped `rm -f app-update.yml package-type`: these files are no longer copied into `$out`, so the built-in updater configuration is absent by construction.
+- Dropped `mkdir -p $out/bin`; `makeWrapper` creates the directory. The desktop `Exec` substitution is unchanged.
+
+### PATH helpers / comment cleanup
+- Dropped the old `# Used at runtime for periodic resource monitoring` comment: it was placed above both `procps` and `xdg-utils`, but only described `procps`; it would be misleading for `xdg-utils` (used for `xdg-open`/external links). The `procps`/`xdg-utils` PATH suffix behavior is unchanged.
+
+### updateScript
+- Kept `lib.getExe (writeShellApplication ...)` so `passthru.updateScript` still resolves to the executable wrapper.
+- Added `set -euo pipefail` and an explicit empty-version check; the existing `curl -fsSL` + `sed ...` extraction (with trailing-whitespace trimming and `q`) is kept, so a failed/empty parse exits early instead of calling `update-source-version` with an empty version.
+- The `update-source-version` invocation itself is unchanged.
