@@ -1,12 +1,12 @@
 From: "alorans" <alorans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bisq1: 1.10.10 -> 1.10.13
-Date: Fri, 25 Dec 2026 01:48:36 +0000
-Message-ID: <594509.rc5051688001@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 01:51:26 +0000
+Message-ID: <594509.rc5051701901@nixpkgs.nixlore.dev>
 In-Reply-To: <594509.patch.b6ebdcb8c8f2@nixpkgs.nixlore.dev>
 References: <594509@nixpkgs.nixlore.dev> <594509.patch.b6ebdcb8c8f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594509#discussion_r5051688001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594509#discussion_r5051701901
 X-GitHub-Login: alorans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +14,8 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/bi/bisq1/package.nix b/pkgs/by-name/bi/bisq1/package.nix
 
-With the enableJavaFX override, this results in version openjdk 21.0.11 and Zulu21.50+19-CA. This is vulnerable to java4shell.
-
-By removing the override and just using `jdk = zulu21`, it results in the patched version opendfk 21.0.13.1 and Zulu21.53+201+CA, which is safe.
+```suggestion
+    writeShellScript "bisq-launcher" ''
+      rm -f "$HOME/.local/share/Bisq/btc_mainnet/tor/version"
+```
+Adding this would protect against an old version of Tor being used instead of extracting the new one.
