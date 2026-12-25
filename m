@@ -1,16 +1,18 @@
-From: "cwelik67" <cwelik67@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pelikan-na-rowerze: init at 0.1.0
-Date: Fri, 25 Dec 2026 01:23:53 +0000
-Message-ID: <607098.c8052062330@nixpkgs.nixlore.dev>
-In-Reply-To: <607098@nixpkgs.nixlore.dev>
-References: <607098@nixpkgs.nixlore.dev>
+Subject: Re: [feat] NixOS virtual machines asynchrounous test library
+Date: Fri, 25 Dec 2026 01:25:23 +0000
+Message-ID: <604045.c8052094167@nixpkgs.nixlore.dev>
+In-Reply-To: <604045@nixpkgs.nixlore.dev>
+References: <604045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607098#issuecomment-8052062330
-X-GitHub-Login: cwelik67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/604045#issuecomment-8052094167
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225012353.58zB-leY5M_RCYSFVZuTUATH9ApiyQ5Rgr9Hx4wL1p4@z>
+Message-ID: <20261225012523.aerlLHZEjppTi-ZBdcL7ggLcXYumPheldIp7dBMx7z4@z>
 
-cc @NixOS/nixpkgs-maintainers — requesting review. Thank you!
+I mean.. you can run async functions just fine. `testScript` is a normal Python script, you can write async functions and use `asyncio` to run them. I'm thinking you're referring to the test routines as well, which could be possible but I really wonder what is the usecase?
+
+Moving to Rust, as your post also seems to be implying, would be much harder and honestly I don't think it's useful at all.
