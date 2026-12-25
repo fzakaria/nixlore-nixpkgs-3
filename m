@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lemmy: fix nginx integration
-Date: Fri, 25 Dec 2026 14:19:05 +0000
-Message-ID: <607093.c8068522397@nixpkgs.nixlore.dev>
-In-Reply-To: <607093@nixpkgs.nixlore.dev>
-References: <607093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] mochi: 26.12.1 -> 26.12.2
+Date: Fri, 25 Dec 2026 14:20:13 +0000
+Message-ID: <607078.merged.1798208413@nixpkgs.nixlore.dev>
+In-Reply-To: <607078@nixpkgs.nixlore.dev>
+References: <607078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607093#issuecomment-8068522397
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607078
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff looks good, can you run a nixpkgs review with the nixos tests ?
+Merged into release-26.11 as e76ae43764fad3433e652d26ae1b6522503fae8c.
