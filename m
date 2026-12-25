@@ -1,22 +1,27 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] scroll: init at 1.12.21
-Date: Thu, 24 Dec 2026 13:36:29 +0000
-Message-ID: <544657.rc5046756114@nixpkgs.nixlore.dev>
-In-Reply-To: <544657.patch.05cd813c9787@nixpkgs.nixlore.dev>
-References: <544657@nixpkgs.nixlore.dev> <544657.patch.05cd813c9787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnustep-base: fix build for Clang 23
+Date: Fri, 25 Dec 2026 18:08:41 +0000
+Message-ID: <607236.c8073066745@nixpkgs.nixlore.dev>
+In-Reply-To: <607236@nixpkgs.nixlore.dev>
+References: <607236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657#discussion_r5046756114
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607236#issuecomment-8073066745
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224133629.i7YghwZoM36e2A6IS5qshTKvf8jl-GKTzJys05CrVtw@z>
 
-> diff --git a/pkgs/by-name/sc/scroll-unwrapped/package.nix b/pkgs/by-name/sc/scroll-unwrapped/package.nix
+## `nixpkgs-review` result
 
-Hello, I am interested in seeing this in nixpkgs, and I can help with the review
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-So far, looking at your flake, I do not see any issues. Also, the json_c memory leak [seems to be patched in nixpkgs](https://github.com/NixOS/nixpkgs/blob/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6/pkgs/by-name/js/json_c/package.nix#L21-L27)
+Command: `nixpkgs-review pr 607236 --tests --package gnustep-base`
+Commit: `58bb696fd723fa59d82e6522e8532e5b887a17a7`
 
-Could you please update this PR?
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- gnustep-base
