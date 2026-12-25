@@ -1,27 +1,29 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "gbr-ufs" <gbr-ufs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/initrd: add PKCS#11 support for LUKS unlocking
-Date: Fri, 25 Dec 2026 20:53:57 +0000
-Message-ID: <607101.rc5057091324@nixpkgs.nixlore.dev>
-In-Reply-To: <607101.patch.da2c332a3125@nixpkgs.nixlore.dev>
-References: <607101@nixpkgs.nixlore.dev> <607101.patch.da2c332a3125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] any2nix
+Date: Fri, 25 Dec 2026 20:54:27 +0000
+Message-ID: <607358.rc5057093340@nixpkgs.nixlore.dev>
+In-Reply-To: <607358.rc5056977833@nixpkgs.nixlore.dev>
+References: <607358@nixpkgs.nixlore.dev> <607358.rc5056977833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607101#discussion_r5057091324
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358#discussion_r5057093340
+X-GitHub-Login: gbr-ufs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/pkcs11.nix b/nixos/modules/system/boot/systemd/pkcs11.nix
-> @@ -0,0 +1,78 @@
+> diff --git a/pkgs/by-name/an/any2nix-api/package.nix b/pkgs/by-name/an/any2nix-api/package.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +  openscModule = "${pkgs.opensc}/lib/opensc-pkcs11.so";
-> +
-> +  # Only configure cryptsetup services that use PKCS#11.
-> +  pkcs11Devices = lib.filterAttrs (
-> +    _: device: lib.any (lib.hasPrefix "pkcs11-uri=") device.crypttabExtraOpts
-> +  ) config.boot.initrd.luks.devices;
-> +
-> +  cryptsetupServices = lib.mapAttrs' (
+> +  passthru = {
+> +    tests = {
+> +      inherit (nixosTests) any2nix-api;
+> +    };
+> +    updateScript = nix-update-script { };
+> +  };
+> +  meta = {
+> +    description = "JSON-based API for translating from different formats to Nix.";
 
-Why is this needed all? Is this an upstream bug? I would expect the upstream generator to produce the necessary dependencies itself. If not, that seems like a bug; and if upstream doesn't consider that a bug, then we should understand why, because we may not need it either.
+- Ok.
+- There actually used to be changelogs. In #575331 you can see that I had changelogs set up. I read somewhere that Tangled didn't have changelogs for releases, but looking at https://tangled.org/tangled.org/core/tags/knot-v1.21.0 you can see that it actually uses Git tag messages for that. I need to update my setup.
+- I recently decided to not separate things with newlines on Nix. I forgot to update these other files.
