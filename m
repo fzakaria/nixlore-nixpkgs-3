@@ -1,30 +1,30 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python3Packages.python-wink: drop
-Date: Fri, 25 Dec 2026 01:11:44 +0000
-Message-ID: <607097.patch.d151dca5621a@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.pyunifi: drop
+Date: Fri, 25 Dec 2026 01:11:45 +0000
+Message-ID: <607097.patch.f6c4cc3e5c8f@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/d151dca5621a3971d3623d0aba17935b5f9cdae3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/f6c4cc3e5c8f0ca89ee73c8e7786b3869104852f
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-wink/default.nix    | 30 -------------------
+ .../python-modules/pyunifi/default.nix        | 26 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 32 deletions(-)
- delete mode 100644 pkgs/development/python-modules/python-wink/default.nix
+ 3 files changed, 1 insertion(+), 28 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pyunifi/default.nix
 
-diff --git a/pkgs/development/python-modules/python-wink/default.nix b/pkgs/development/python-modules/python-wink/default.nix
+diff --git a/pkgs/development/python-modules/pyunifi/default.nix b/pkgs/development/python-modules/pyunifi/default.nix
 deleted file mode 100644
-index fd22d5211c22..000000000000
---- a/pkgs/development/python-modules/python-wink/default.nix
+index a4583bf0f6fb..000000000000
+--- a/pkgs/development/python-modules/pyunifi/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
+@@ -1,26 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
@@ -33,50 +33,46 @@ index fd22d5211c22..000000000000
 -}:
 -
 -buildPythonPackage rec {
--  pname = "python-wink";
--  version = "1.10.5";
+-  pname = "pyunifi";
+-  version = "2.21";
 -  format = "setuptools";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-gHbuidZNBX/tP3RQ7Zf64t3ESQPmgyAtpcP7ju1S2OQ=";
+-    hash = "sha256-6nkZyu4Uq+dBAW2ON+lrxnpD4i93wHnlWWInPznb6k4=";
 -  };
 -
 -  propagatedBuildInputs = [ requests ];
 -
--  # Project has no tests
--  doCheck = false;
--  pythonImportsCheck = [ "pywink" ];
--
 -  meta = {
--    description = "Python implementation of the Wink API";
--    homepage = "https://github.com/python-wink/python-wink";
+-    description = "API towards Ubiquity Networks UniFi controller";
+-    homepage = "https://github.com/finish06/unifi-api";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ fab ];
+-    maintainers = with lib.maintainers; [ peterhoeg ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index e494482e3b31..77f95e635aff 100644
+index 77f95e635aff..df800a9fb096 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -778,6 +778,7 @@ mapAliases {
-   python-unrar = unrar; # Added 2026-08-25
-   python-unshare = throw "python-unshare was removed as unmaintained since 2016"; # added 2025-05-25
-   python-velbus = throw "'python-velbus' was removed because Home Assistant now uses 'velbus-aio'"; # added 2026-12-24
-+  python-wink = throw "'python-wink' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-   python-zbar = zbar; # Added 2026-08-08
-   python_docs_theme = throw "'python_docs_theme' has been renamed to/replaced by 'python-docs-theme'"; # Converted to throw 2025-10-29
-   python_fedora = throw "'python_fedora' has been renamed to/replaced by 'python-fedora'"; # Converted to throw 2025-10-29
+@@ -792,6 +792,7 @@ mapAliases {
+   pytorchWithCuda = throw "'pytorchWithCuda' has been renamed to/replaced by 'torchWithCuda'"; # Converted to throw 2025-10-29
+   pytorchWithoutCuda = throw "'pytorchWithoutCuda' has been renamed to/replaced by 'torchWithoutCuda'"; # Converted to throw 2025-10-29
+   pytwitchapi = throw "'pytwitchapi' has been renamed to/replaced by 'twitchapi'"; # Converted to throw 2025-10-29
++  pyunifi = throw "'pyunifi' was removed because Home Assistant now uses 'aiounifi'"; # added 2026-12-24
+   pyupdate = throw "'pyupdate' has been removed because it was unused and unmaintained upstream"; # added 2026-06-11
+   pyvicare-neo = throw "'pyvicare-neo' has been renamed to/replaced by 'pyvicare'"; # Converted to throw 2025-10-29
+   PyVirtualDisplay = throw "'PyVirtualDisplay' has been renamed to/replaced by 'pyvirtualdisplay'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 89653778f445..d3cad70b0bc2 100644
+index d3cad70b0bc2..fb1288a0b3de 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17619,8 +17619,6 @@ self: super: with self; {
+@@ -17794,8 +17794,6 @@ self: super: with self; {
  
-   python-whois = callPackage ../development/python-modules/python-whois { };
+   pyunbound = callPackage ../development/python-modules/pyunbound { };
  
--  python-wink = callPackage ../development/python-modules/python-wink { };
+-  pyunifi = callPackage ../development/python-modules/pyunifi { };
 -
-   python-xapp = callPackage ../development/python-modules/python-xapp {
-     inherit (pkgs.buildPackages) meson;
-     inherit (pkgs)
+   pyunormalize = callPackage ../development/python-modules/pyunormalize { };
+ 
+   pyunpack = callPackage ../development/python-modules/pyunpack { };
