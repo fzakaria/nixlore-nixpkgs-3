@@ -1,31 +1,36 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] python3Packages: fix tokenizers alias spacing
-Date: Fri, 25 Dec 2026 17:39:20 +0000
-Message-ID: <607317.patch.ea17f0ccd430@nixpkgs.nixlore.dev>
-In-Reply-To: <607317@nixpkgs.nixlore.dev>
-References: <607317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyst: init at 0.2.3
+Date: Fri, 25 Dec 2026 20:29:04 +0000
+Message-ID: <606721.c8075731477@nixpkgs.nixlore.dev>
+In-Reply-To: <606721@nixpkgs.nixlore.dev>
+References: <606721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607317/commits/ea17f0ccd4302e1829ef702624aa2fd25fb6fb3f
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606721#issuecomment-8075731477
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenCode (mistral-5-flash)
----
- pkgs/top-level/python-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4a6af1c7dff5..4e5d0c89ef49 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -21404,6 +21404,7 @@ self: super: with self; {
-   tokenize-rt = callPackage ../development/python-modules/tokenize-rt { };
- 
-   tokenizers = callPackage ../development/python-modules/tokenizers { };
-+
-   tokenizers_0 = callPackage ../development/python-modules/tokenizers/0.nix { };
- 
-   tokenlib = callPackage ../development/python-modules/tokenlib { };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 606721`
+Commit: [`40c09c35373a695e56373610bda64fc0cfae2a48`](https://github.com/NixOS/nixpkgs/commit/40c09c35373a695e56373610bda64fc0cfae2a48) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/40c09c35373a695e56373610bda64fc0cfae2a48..pull/606721/head))
+Merge: [`48d53b6520a70c73275421d1aa050a0731f3cbca`](https://github.com/NixOS/nixpkgs/commit/48d53b6520a70c73275421d1aa050a0731f3cbca)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/51843377753/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- cyst
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- cyst
