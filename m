@@ -1,27 +1,19 @@
 From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vellum: 1.0.0 -> 2.0.1, nixos/vellum: add graphics driver selection
-Date: Fri, 25 Dec 2026 11:50:29 +0000
-Message-ID: <597599.rc5054751178@nixpkgs.nixlore.dev>
-In-Reply-To: <597599.patch.b17c8a1fc1b2@nixpkgs.nixlore.dev>
-References: <597599@nixpkgs.nixlore.dev> <597599.patch.b17c8a1fc1b2@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 11:55:58 +0000
+Message-ID: <597599.r6507237063@nixpkgs.nixlore.dev>
+In-Reply-To: <597599@nixpkgs.nixlore.dev>
+References: <597599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597599#discussion_r5054751178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597599#pullrequestreview-6507237063
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/wayland/vellum.nix b/nixos/modules/services/wayland/vellum.nix
-> @@ -48,9 +52,30 @@ in
-> [...]
-> +    };
->    };
->  
->    config = mkIf cfg.enable {
-> +    assertions = [
-> +      {
-> +        assertion =
-> +          cfg.graphicsDriver != "nvidia" || lib.elem "nvidia" config.services.xserver.videoDrivers;
+sorry for the long wait for the review!
 
-I'm not sure if this is the best way to check if we're on nvidia?
+I don't use nvidia myself but I'll try to find someone who knows a bit more about it to review
+
+otherwise looks good, package builds on both `aarch64-linux` and `x86_64-linux`
