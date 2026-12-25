@@ -1,67 +1,49 @@
-From: "jay-mtl" <jay-mtl@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python3.14-3.14.11-doc (html_search_scorer path resolved against CWD, not Doc/)
-Date: Fri, 25 Dec 2026 14:03:50 +0000
-Message-ID: <607229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.flask-dance: remove flit_core version
+Date: Fri, 25 Dec 2026 14:05:56 +0000
+Message-ID: <607230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607229
-X-GitHub-Login: jay-mtl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607230
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (26.05pre) — reproduced at `cdaea047fcab9e534ffff5011e32872ec500665d` (2026-12-24); still broken on master as of 2026-12-25.
-- Introduced by `d6382c476c` "python314: 3.14.10 -> 3.14.11" (2026-12-08).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-### Steps to reproduce
-```bash
-nix build nixpkgs#python3.doc
-```
-Note: the doc output is pulled into NixOS system closures automatically — the `system-path` buildEnv includes python3's `out` and `doc` outputs as one profile entry — so any system with `python3` in `environment.systemPackages` fails to build with this error.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Can Hydra reproduce this build failure?
-
-Not verified — reproduces locally on x86_64-linux.
-
-### Relevant log output
-```
-FileNotFoundError: [Errno 2] No such file or directory: 'tools/static/search_scorer.js'
-```
-(during `sphinx-build -M html Doc .sphinx/html -v`)
-
-### Analysis
-
-1. CPython 3.14.11 added this to `Doc/conf.py`:
-
-   ```python
-   html_search_scorer = "tools/static/search_scorer.js"
-   ```
-   — a path relative to `Doc/`. The file `Doc/tools/static/search_scorer.js` is new in 3.14.11; 3.14.10's conf.py has no `html_search_scorer` line at all, which is why `python3.14-3.14.10-doc` built fine.
-2. nixpkgs' sphinx hook (`pkgs/development/interpreters/python/hooks/sphinx-hook.sh`, `buildSphinxPhase`) invokes
-
-   ```
-   @sphinxBuild@ -M "${__builder}" "${__sphinxRoot}" ".sphinx/${__builder}" -v
-   ```
-   with CWD = the source root — it never cd's into the doc root.
-3. Sphinx reads `html_search_scorer` with a plain `open()` resolved against the CWD (`sphinx/search/__init__.py`, `IndexBuilder.__init__`; the code is identical in Sphinx 9.1.0 and 9.2.0, so the sphinx 9.1 → 9.2 bump in the same snapshot is *not* the cause). From the source root it looks for `<root>/tools/static/search_scorer.js`, which does not exist — the real file is `<root>/Doc/tools/static/search_scorer.js`.
-4. CPython's own docs build (`make -C Doc html`) runs with CWD = `Doc/`, where the relative path resolves — the conf.py value only works from inside `Doc/`.
-
-### Local workaround
-```nix
-# overlay
-python3 = prev.python3 // {
-  doc = prev.python3.doc.overrideAttrs (old: {
-    preBuildSphinx = ''
-      [ -e tools ] || ln -s Doc/tools tools
-    '';
-  });
-};
-```
-### Suggested fix
-
-Run sphinx-build with CWD = the doc root in `buildSphinxPhase` (cd into `$__sphinxRoot` and adjust the output dir paths), so conf.py-relative paths resolve the way upstream projects (and CPython's own Makefile) expect. Additionally worth reporting to CPython: path-valued Sphinx options (e.g. `html_static_path`) are resolved relative to confdir, so a CWD-relative `html_search_scorer` is surprising and fragile for downstream packagers.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/607229
+GitHub: https://github.com/NixOS/nixpkgs/pull/607230
+base-commit: 2d4b65c1c2debf13d1ce95eb60347739a8037b2d
