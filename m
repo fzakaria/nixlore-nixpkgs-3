@@ -1,19 +1,41 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] voxtype: Enable SIMD in the bundled whisper.cpp & add sh to wrapper path
-Date: Fri, 25 Dec 2026 15:35:38 +0000
-Message-ID: <606978.r6508798331@nixpkgs.nixlore.dev>
-In-Reply-To: <606978@nixpkgs.nixlore.dev>
-References: <606978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsystem35-sdl2: 2.20.0 -> 2.21.0
+Date: Fri, 25 Dec 2026 15:36:03 +0000
+Message-ID: <607255.c8070054294@nixpkgs.nixlore.dev>
+In-Reply-To: <607255@nixpkgs.nixlore.dev>
+References: <607255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606978#pullrequestreview-6508798331
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607255#issuecomment-8070054294
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Looks good to me
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: DuskyElf <DuskyElf@users.noreply.github.com>
+Command: `nixpkgs-review pr 607255`
+Commit: `eadc8c97c2fc8e07723a61d39d2d9c0a7b5403ac`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- xsystem35-sdl2
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- xsystem35-sdl2
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- xsystem35-sdl2
