@@ -1,106 +1,86 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.aiohttp-session: drop
-Date: Fri, 25 Dec 2026 01:10:33 +0000
-Message-ID: <607097.patch.797cab6d872b@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.aiohttp-wsgi: drop
+Date: Fri, 25 Dec 2026 01:10:34 +0000
+Message-ID: <607097.patch.a56d2caebd93@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/797cab6d872bae4eb25383efbd3584f01bf26caf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/a56d2caebd9314eba7e7914931524222fa05ef50
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../aiohttp-session/default.nix               | 54 -------------------
+ .../python-modules/aiohttp-wsgi/default.nix   | 34 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 56 deletions(-)
- delete mode 100644 pkgs/development/python-modules/aiohttp-session/default.nix
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 36 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/aiohttp-wsgi/default.nix
 
-diff --git a/pkgs/development/python-modules/aiohttp-session/default.nix b/pkgs/development/python-modules/aiohttp-session/default.nix
+diff --git a/pkgs/development/python-modules/aiohttp-wsgi/default.nix b/pkgs/development/python-modules/aiohttp-wsgi/default.nix
 deleted file mode 100644
-index b7ffd5565eed..000000000000
---- a/pkgs/development/python-modules/aiohttp-session/default.nix
+index 894fbd73175a..000000000000
+--- a/pkgs/development/python-modules/aiohttp-wsgi/default.nix
 +++ /dev/null
-@@ -1,54 +0,0 @@
+@@ -1,34 +0,0 @@
 -{
 -  lib,
+-  aiohttp,
 -  buildPythonPackage,
 -  fetchFromGitHub,
--
--  # build-system
--  setuptools,
--
--  # dependencies
--  aiohttp,
--
--  # optional-dependencies
--  aiomcache,
--  cryptography,
--  pynacl,
--  redis,
+-  pytestCheckHook,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "aiohttp-session";
--  version = "2.12.1";
--  pyproject = true;
+-  pname = "aiohttp-wsgi";
+-  version = "0.10.0";
+-  format = "setuptools";
 -
 -  src = fetchFromGitHub {
--    owner = "aio-libs";
--    repo = "aiohttp-session";
--    tag = "v${version}";
--    hash = "sha256-mGWtHo/+jdCmv3TmUUv42hWSiLzPiP5ytB25pVyvZig=";
+-    owner = "etianen";
+-    repo = "aiohttp-wsgi";
+-    rev = "v${version}";
+-    hash = "sha256-3Q00FidZWV1KueuHyHKQf1PsDJGOaRW6v/kBy7lzD4Q=";
 -  };
 -
--  build-system = [ setuptools ];
+-  propagatedBuildInputs = [ aiohttp ];
 -
--  dependencies = [ aiohttp ];
+-  nativeCheckInputs = [ pytestCheckHook ];
 -
--  optional-dependencies = {
--    aioredis = [ redis ];
--    aiomcache = [ aiomcache ];
--    pycrypto = [ cryptography ];
--    secure = [ cryptography ];
--    pynacl = [ pynacl ];
--  };
--
--  doCheck = false; # runs redis in docker
--
--  pythonImportsCheck = [ "aiohttp_session" ];
+-  pythonImportsCheck = [ "aiohttp_wsgi" ];
 -
 -  meta = {
--    description = "Web sessions for aiohttp.web";
--    homepage = "https://github.com/aio-libs/aiohttp-session";
--    changelog = "https://github.com/aio-libs/aiohttp-session/blob/${src.rev}/CHANGES.txt";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ hexa ];
+-    description = "WSGI adapter for aiohttp";
+-    mainProgram = "aiohttp-wsgi-serve";
+-    homepage = "https://github.com/etianen/aiohttp-wsgi";
+-    license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index b244bf680c94..e6a85cee31ec 100644
+index e6a85cee31ec..14bb7b858c9b 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -83,6 +83,7 @@ mapAliases {
-   affine-gaps = throw "'affine-gaps' has been renamed to 'affinegaps'"; # Added 2026-11-16
+@@ -84,6 +84,7 @@ mapAliases {
    ailment = throw "'ailment' has been merged into 'angr'"; # Added 2026-08-20
    aiodukeenergy = throw "'aiodukeenergy' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-+  aiohttp-session = throw "'aiohttp-session' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+   aiohttp-session = throw "'aiohttp-session' was removed because Home Assistant no longer uses it"; # added 2026-12-24
++  aiohttp-wsgi = throw "'aiohttp-wsgi' was removed because 'homematicip' no longer depends on it"; # added 2026-12-24
    aioinflux = throw "'aioinflux' was removed because it is abandoned upstream. For InfluxDB v2+ support, please use the official Python client library"; # Added 2026-01-15
    aiopowerwall = throw "'aiopowerwall' was removed because Home Assistant no longer uses it"; # added 2026-12-07
    aioquic_1_2 = throw "'aioquic_1_2' has been removed because mitmproxy upgraded to a newer version."; # Added 2026-12-18
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 673ad5c38ed5..dad2f20757ec 100644
+index dad2f20757ec..1c368b2569db 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -382,8 +382,6 @@ self: super: with self; {
+@@ -394,8 +394,6 @@ self: super: with self; {
  
-   aiohttp-retry = callPackage ../development/python-modules/aiohttp-retry { };
+   aiohttp-utils = callPackage ../development/python-modules/aiohttp-utils { };
  
--  aiohttp-session = callPackage ../development/python-modules/aiohttp-session { };
+-  aiohttp-wsgi = callPackage ../development/python-modules/aiohttp-wsgi { };
 -
-   aiohttp-socks = callPackage ../development/python-modules/aiohttp-socks { };
+   aiohue = callPackage ../development/python-modules/aiohue { };
  
-   aiohttp-sse = callPackage ../development/python-modules/aiohttp-sse { };
+   aiohwenergy = callPackage ../development/python-modules/aiohwenergy { };
