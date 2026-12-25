@@ -1,38 +1,17 @@
-From: "Aman Verma" <code@averms.org>
+From: "ekhh" <ekhh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyp: skip python metadata check
-Date: Fri, 25 Dec 2026 22:21:23 +0000
-Message-ID: <607419.patch.f1af1cac5bb9@nixpkgs.nixlore.dev>
-In-Reply-To: <607419@nixpkgs.nixlore.dev>
-References: <607419@nixpkgs.nixlore.dev>
+Subject: Re: amberol: background playback fails
+Date: Fri, 25 Dec 2026 22:23:12 +0000
+Message-ID: <607132.c8077849404@nixpkgs.nixlore.dev>
+In-Reply-To: <607132@nixpkgs.nixlore.dev>
+References: <607132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607419/commits/f1af1cac5bb90ec32c45f8fc66721f3ec4540e8f
-X-GitHub-Login: averms
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607132#issuecomment-8077849404
+X-GitHub-Login: ekhh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In #586294, pythonMetadataCheckHook was made to also run on Python applications
-like this one. I looked at how epy, gixy, isd (PR still open), everest-mons (PR
-still open) --- other apps where the PyPI name is different from pname --- solve
-this and the solution seems to be to opt out rather than change pname.
+> It works well normally but if you start it from the command line the background play doesn't work.
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/py/pyp/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/py/pyp/package.nix b/pkgs/by-name/py/pyp/package.nix
-index 59d25253a9f6..db2c3f4b5a9a 100644
---- a/pkgs/by-name/py/pyp/package.nix
-+++ b/pkgs/by-name/py/pyp/package.nix
-@@ -48,6 +48,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   pythonImportsCheck = [ "pyp" ];
- 
-+  # Python project is called pypyp
-+  dontCheckPythonMetadata = true;
-+
-   meta = {
-     homepage = "https://github.com/hauntsaninja/pyp";
-     description = "Easily run Python at the shell";
+I had tried starting it through GNOME's launcher, but even then it did not work for me.
