@@ -1,68 +1,60 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] python3Packages.datasets: 5.1.0 -> 5.2.0
-Date: Fri, 25 Dec 2026 17:39:08 +0000
-Message-ID: <607317.patch.ebb8a37d15b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] python3Packages.diffusers: 0.42.1 -> 0.43.0
+Date: Fri, 25 Dec 2026 17:39:09 +0000
+Message-ID: <607317.patch.a8f10bbdd4ac@nixpkgs.nixlore.dev>
 In-Reply-To: <607317@nixpkgs.nixlore.dev>
 References: <607317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607317/commits/ebb8a37d15b8ca7e6c712ce9eea9f26e09c3e86c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607317/commits/a8f10bbdd4ac3b2593f1f6164ee09e131d1990fd
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/datasets/compare/5.1.0...5.2.0
+Diff: https://github.com/huggingface/diffusers/compare/v0.42.1...v0.43.0
 
-Changelog: https://github.com/huggingface/datasets/releases/tag/5.2.0
+Changelog: https://github.com/huggingface/diffusers/releases/tag/v0.43.0
 
 Assisted-by: OpenCode (mistral-5-flash)
 ---
- pkgs/development/python-modules/datasets/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/diffusers/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/datasets/default.nix b/pkgs/development/python-modules/datasets/default.nix
-index 9c2b31cd9425..adc0cef71e19 100644
---- a/pkgs/development/python-modules/datasets/default.nix
-+++ b/pkgs/development/python-modules/datasets/default.nix
-@@ -12,6 +12,7 @@
-   huggingface-hub,
-   multiprocess,
-   numpy,
-+  packaging,
-   pandas,
-   pyarrow,
-   pyyaml,
-@@ -20,14 +21,14 @@
- }:
+diff --git a/pkgs/development/python-modules/diffusers/default.nix b/pkgs/development/python-modules/diffusers/default.nix
+index 5a8a9a700ec9..1836e43db40e 100644
+--- a/pkgs/development/python-modules/diffusers/default.nix
++++ b/pkgs/development/python-modules/diffusers/default.nix
+@@ -23,6 +23,7 @@
+   peft,
+   protobuf,
+   tensorboard,
++  timm,
+   torch,
+ 
+   # tests
+@@ -42,14 +43,14 @@
+ 
  buildPythonPackage (finalAttrs: {
-   pname = "datasets";
--  version = "5.1.0";
-+  version = "5.2.0";
+   pname = "diffusers";
+-  version = "0.42.1";
++  version = "0.43.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "huggingface";
-     repo = "datasets";
-     tag = finalAttrs.version;
--    hash = "sha256-lQL9DeEU5FdPQESO7kwsV9zl8UHwweFKeFhp1587EYc=";
-+    hash = "sha256-Qv6pFttmxfpgAfZky+dAjpZgHZLr1n1ySdrWEQnVqgM=";
+     repo = "diffusers";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IVenXKmO+vOkYjkKnkHbm6LQ+4+ywqaCzzAAbdnmdyk=";
++    hash = "sha256-T2z00R1JEFa2y9f90DbXUqoCyh0YhqMHHuNNC2EX/oM=";
    };
  
-   build-system = [
-@@ -41,13 +42,13 @@ buildPythonPackage (finalAttrs: {
-     huggingface-hub
-     multiprocess
-     numpy
-+    packaging
-     pandas
-     pyarrow
-     pyyaml
-     tqdm
-     xxhash
--  ]
--  ++ fsspec.optional-dependencies.http;
-+  ];
+   build-system = [ setuptools ];
+@@ -77,6 +78,7 @@ buildPythonPackage (finalAttrs: {
+       peft
+       protobuf
+       tensorboard
++      timm
+     ];
+   };
  
-   # Tests require pervasive internet access
-   doCheck = false;
