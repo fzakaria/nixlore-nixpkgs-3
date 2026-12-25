@@ -1,64 +1,24 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jasper: enable structuredAttrs, use tag, add pkgConfigModules and test
-Date: Fri, 25 Dec 2026 20:54:55 +0000
-Message-ID: <607387.patch.c7d28a497d45@nixpkgs.nixlore.dev>
-In-Reply-To: <607387@nixpkgs.nixlore.dev>
-References: <607387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] miniflux: 2.3.6 -> 2.3.7
+Date: Fri, 25 Dec 2026 20:55:05 +0000
+Message-ID: <607388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607387/commits/c7d28a497d45af5fb284eeb7af7d995109e6138d
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607388
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jasper/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #606975.
 
-diff --git a/pkgs/by-name/ja/jasper/package.nix b/pkgs/by-name/ja/jasper/package.nix
-index eafddf6b27f5..fa6314a14145 100644
---- a/pkgs/by-name/ja/jasper/package.nix
-+++ b/pkgs/by-name/ja/jasper/package.nix
-@@ -8,6 +8,7 @@
-   libjpeg,
-   pkg-config,
-   stdenv,
-+  testers,
-   enableHEIFCodec ? true,
-   enableJPGCodec ? true,
-   enableOpenGL ? true,
-@@ -20,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "jasper-software";
-     repo = "jasper";
--    rev = "version-${finalAttrs.version}";
-+    tag = "version-${finalAttrs.version}";
-     hash = "sha256-Z3eg3xNGFpvzvDp9ldYwh0JnrqfoaZQ7jc58hcZo+Qo=";
-   };
- 
-@@ -70,9 +71,15 @@ stdenv.mkDerivation (finalAttrs: {
-   # workaround taken from
-   # https://github.com/openembedded/meta-openembedded/blob/907b9c0a/meta-oe/recipes-graphics/jasper/jasper_4.1.1.bb#L16
-   preConfigure = lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    cmakeFlagsArray+=(-DJAS_STDC_VERSION="$(echo __STDC_VERSION__ | $CXX -E -P -)")
-+    cmakeFlags+=(-DJAS_STDC_VERSION="$(echo __STDC_VERSION__ | $CXX -E -P -)")
-   '';
- 
-+  __structuredAttrs = true;
-+
-+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
-+    package = finalAttrs.finalPackage;
-+  };
-+
-   meta = {
-     homepage = "https://jasper-software.github.io/jasper/";
-     description = "Image processing/coding toolkit";
-@@ -97,6 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "jasper";
-     maintainers = [ ];
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "jasper" ];
-   };
- })
- # TODO: investigate opengl support
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607388
+base-commit: acafac59467ec62b829f93c83876dec58d65d043
