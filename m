@@ -1,24 +1,18 @@
-From: "NeuralModder" <NeuralModder@users.noreply.github.com>
+From: "imcquee" <imcquee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nerd-fonts: 3.5.0 -> 3.5.1
-Date: Fri, 25 Dec 2026 05:24:04 +0000
-Message-ID: <607128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atuin: 18.28.0 -> 18.29.0
+Date: Fri, 25 Dec 2026 17:59:24 +0000
+Message-ID: <607322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607128
-X-GitHub-Login: NeuralModder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607322
+X-GitHub-Login: imcquee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225052404.APtI3ygF-7KySm9yougFRfK7z8L2PufHRdNDvkQtmuE@z>
 
-Diff: https://github.com/ryanoasis/nerd-fonts/compare/v3.5.0...v3.5.1 (can't view this currently, github seems to be having a moment)
-Changelog: https://github.com/ryanoasis/nerd-fonts/releases/tag/v3.5.0
+ Changelog: https://github.com/atuinsh/atuin/releases/tag/v18.29.0
 
-Just a basic updater.py run, upstream released this a couple weeks after the last update, though it seems nobody here noticed this until now.
-
-Built a single variant locally instead of building every single one, hope that's ok.
-
-Cc @mdaniels5757 (reviewer of last package update)
+Minor update to Atuin to 18.29. Tested terminal history with zsh and ran all applicable tests on both arm mac and x86 linux.
 
 ## Things done
 
@@ -27,18 +21,18 @@ Cc @mdaniels5757 (reviewer of last package update)
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [~] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [~] [Package tests] at `passthru.tests`.
-  - [~] [NixOS tests] in [nixos/tests].
-  - [~] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
-  - [~] Package update: when the change is major or breaking.
+  - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
-  - [~] Module addition: when adding a new NixOS module.
-  - [~] Module update: when the change is significant.
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -55,5 +49,5 @@ Cc @mdaniels5757 (reviewer of last package update)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607128
-base-commit: 10a148196f941f371f313ab4f1de9fbf6b7c8476
+GitHub: https://github.com/NixOS/nixpkgs/pull/607322
+base-commit: 4038324c3e30660ffdb9b7fcfbaacc2b654615f1
