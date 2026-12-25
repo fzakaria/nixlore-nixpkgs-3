@@ -1,19 +1,27 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "beviu" <beviu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] metallb-controller, metallb-speaker: init at 0.16.2
-Date: Fri, 25 Dec 2026 15:07:42 +0000
-Message-ID: <607251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sphinx: add patch for relative html_search_scorer
+Date: Fri, 25 Dec 2026 15:45:51 +0000
+Message-ID: <607264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607251
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607264
+X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225150742.lninAyO219JxvGTxljlBHKtU1SAMdoynY7JfYB8287M@z>
+Message-ID: <20261225154551.4CXWvZzr37cEWs4HEQ7BLQtC4jGzHQZjpb5ohtyn3kI@z>
 
-Add packages `metallb-controller` and `metallb-speaker` from [MetalLB](https://github.com/metallb/metallb), a load-balancer implementation for bare-metal Kubernetes clusters
+Python 3.14.11 started setting html_search_scorer in Doc/conf.py.
+
+Sphinx's documentation says it's a path relative to the configuration directory but the code doesn't actually do that.
+
+Nixpkgs' sphinxHook executes sphinx-build in the current directory, passing the sphinxRoot to it as an argument instead of cd-ing into the sphinxRoot so Python's documentation was [failing to build](https://github.com/NixOS/nixpkgs/issues/607229).
+
+Closes https://github.com/NixOS/nixpkgs/issues/607229.
 
 ## Things done
+
+Tested building python3.doc (before rebasing to staging).
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -22,8 +30,8 @@ Add packages `metallb-controller` and `metallb-speaker` from [MetalLB](https://g
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -47,8 +55,6 @@ Add packages `metallb-controller` and `metallb-speaker` from [MetalLB](https://g
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-Assisted-by: Claude:claude-opus-5-6
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607251
-base-commit: aeef614cb43c12eb86ecef3b4fdedb14fc25d32e
+GitHub: https://github.com/NixOS/nixpkgs/pull/607264
+base-commit: 25a2789b583b285ec8d466e7627b4f17bca2280c
