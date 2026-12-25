@@ -1,56 +1,114 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.rendercanvas: 2.7.2 -> 3.1.2
-Date: Fri, 25 Dec 2026 16:14:44 +0000
-Message-ID: <607278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.rendercanvas: 2.7.2 -> 3.1.2
+Date: Fri, 25 Dec 2026 16:14:45 +0000
+Message-ID: <607278.patch.9144b1b855cb@nixpkgs.nixlore.dev>
+In-Reply-To: <607278@nixpkgs.nixlore.dev>
+References: <607278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607278/commits/9144b1b855cbfe3489e8e79f62b5ac62fcce07d2
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225161444.oR_DHXvhD8TsEipA-zOgVh3_ngjNFV5UljIcht3RwMw@z>
-
+Message-ID: <20261225161445.jVBBSoEwmIyX4NmJXARqia_kAkLYhMBCbSOZlBHrd58@z>
 
 Diff: https://github.com/pygfx/rendercanvas/compare/v2.7.2...v3.1.2
+
 Changelog: https://github.com/pygfx/rendercanvas/releases/tag/v3.1.2
-
-cc @bengsparks
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607278
-base-commit: b1dc1f388c5991542b011bbebb8874ac4c545d32
+ .../python-modules/rendercanvas/default.nix   | 43 ++++++++-----------
+ 1 file changed, 19 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rendercanvas/default.nix b/pkgs/development/python-modules/rendercanvas/default.nix
+index d048419cbee9..55b6ca13da00 100644
+--- a/pkgs/development/python-modules/rendercanvas/default.nix
++++ b/pkgs/development/python-modules/rendercanvas/default.nix
+@@ -9,27 +9,30 @@
+   # dependencies
+   numpy,
+ 
+-  # nativeCheckInputs
++  # tests
+   pytestCheckHook,
+   imageio,
+   glfw,
+   trio,
+   wgpu,
+ }:
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "rendercanvas";
+-  version = "2.7.2";
++  version = "3.1.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pygfx";
+     repo = "rendercanvas";
+-    tag = "v${version}";
+-    hash = "sha256-ht9oFB1pQu+NGQ7CIE+5iWM6NSd8gpgrSgeclGDZJDs=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-HebP5V5wXQK3laWOQtdgatRA+JJH3XlDOBBgJhTZSL0=";
+   };
+ 
+   postPatch = ''
+-    rm -r rendercanvas/__pyinstaller
++    substituteInPlace pyproject.toml \
++      --replace-fail \
++        'flit_core >=3.2,<4' \
++        'flit_core >=3.2'
+   '';
+ 
+   env = {
+@@ -41,6 +44,8 @@ buildPythonPackage rec {
+ 
+   dependencies = [ numpy ];
+ 
++  pythonImportsCheck = [ "rendercanvas" ];
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     glfw
+@@ -51,33 +56,23 @@ buildPythonPackage rec {
+     (wgpu.overrideAttrs { doInstallCheck = false; })
+   ];
+ 
+-  disabledTests = [
+-    # flaky timing and / or interrupt based tests
+-    "test_offscreen_event_loop"
+-    "test_call_later_thread"
+-
+-    # AssertionError
+-    "test_that_we_are_on_lavapipe"
++  # rendercanvas/__pyinstaller - ModuleNotFoundError: No module named 'PyInstaller'
++  preCheck = ''
++    rm -r rendercanvas/__pyinstaller
++  '';
+ 
+-    # assert ('jpeg' in 'image/png')
++  disabledTests = [
++    # Require simplejpeg, which is not packaged in nixpkgs
+     "test_encode_array"
+-
+-    # encode_jpeg() needs simplejpeg but it is not installed.
+     "test_encode_jpeg"
+   ];
+-  disabledTestPaths = [
+-    "tests/test_loop.py"
+-    "tests/test_scheduling.py"
+-  ];
+-
+-  pythonImportsCheck = [ "rendercanvas" ];
+ 
+   meta = {
+     description = "One canvas API, multiple backends";
+     homepage = "https://github.com/pygfx/rendercanvas";
+-    changelog = "https://github.com/pygfx/rendercanvas/releases/tag/${src.tag}";
++    changelog = "https://github.com/pygfx/rendercanvas/releases/tag/${finalAttrs.src.tag}";
+     platforms = lib.platforms.all;
+     license = lib.licenses.bsd2;
+     maintainers = [ lib.maintainers.bengsparks ];
+   };
+-}
++})
