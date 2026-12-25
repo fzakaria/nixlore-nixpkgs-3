@@ -1,117 +1,68 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] python3Packages.transformers: 5.22.1 -> 5.27.1
-Date: Fri, 25 Dec 2026 17:39:07 +0000
-Message-ID: <607317.patch.feb32497de6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] python3Packages.datasets: 5.1.0 -> 5.2.0
+Date: Fri, 25 Dec 2026 17:39:08 +0000
+Message-ID: <607317.patch.ebb8a37d15b8@nixpkgs.nixlore.dev>
 In-Reply-To: <607317@nixpkgs.nixlore.dev>
 References: <607317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607317/commits/feb32497de6ddf7a7cf71d0ba305a1fccbe78d5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607317/commits/ebb8a37d15b8ca7e6c712ce9eea9f26e09c3e86c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/transformers/compare/v5.22.1...v5.27.1
+Diff: https://github.com/huggingface/datasets/compare/5.1.0...5.2.0
 
-Changelog: https://github.com/huggingface/transformers/releases/tag/v5.27.1
+Changelog: https://github.com/huggingface/datasets/releases/tag/5.2.0
 
 Assisted-by: OpenCode (mistral-5-flash)
 ---
- .../python-modules/transformers/default.nix   | 25 +++++++++----------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/datasets/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
-index 915be79b15fe..db21bd255156 100644
---- a/pkgs/development/python-modules/transformers/default.nix
-+++ b/pkgs/development/python-modules/transformers/default.nix
-@@ -8,12 +8,14 @@
- 
-   # dependencies
+diff --git a/pkgs/development/python-modules/datasets/default.nix b/pkgs/development/python-modules/datasets/default.nix
+index 9c2b31cd9425..adc0cef71e19 100644
+--- a/pkgs/development/python-modules/datasets/default.nix
++++ b/pkgs/development/python-modules/datasets/default.nix
+@@ -12,6 +12,7 @@
    huggingface-hub,
-+  kernels,
+   multiprocess,
    numpy,
-   packaging,
++  packaging,
+   pandas,
+   pyarrow,
    pyyaml,
-   regex,
-   safetensors,
--  tokenizers,
-+  # tokenizers 1.x compatibility: https://github.com/huggingface/transformers/pull/49764
-+  tokenizers_0,
-   tqdm,
-   typer,
- 
-@@ -44,8 +46,6 @@
-   optuna,
-   # ray
-   ray,
--  # kernels
--  kernels,
-   # serving
-   openai,
-   pydantic,
-@@ -54,11 +54,9 @@
-   starlette,
-   rich,
-   # audio
--  librosa,
--  # pyctcdecode,
--  phonemizer,
--  # kenlm,
-   torchaudio,
-+  soundfile,
-+  soxr,
-   # vision
-   pillow,
-   # timm
-@@ -92,26 +90,27 @@
- 
+@@ -20,14 +21,14 @@
+ }:
  buildPythonPackage (finalAttrs: {
-   pname = "transformers";
--  version = "5.22.1";
-+  version = "5.27.1";
+   pname = "datasets";
+-  version = "5.1.0";
++  version = "5.2.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "huggingface";
-     repo = "transformers";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mAo8RhoEWOkCI7XD5LDdN8fiptAN2ljWwd1RR6MGLyo=";
-+    hash = "sha256-UB1IoESLyk5y36ghjG7jCWLvs5k/7rlIybh6XYPB/88=";
+     repo = "datasets";
+     tag = finalAttrs.version;
+-    hash = "sha256-lQL9DeEU5FdPQESO7kwsV9zl8UHwweFKeFhp1587EYc=";
++    hash = "sha256-Qv6pFttmxfpgAfZky+dAjpZgHZLr1n1ySdrWEQnVqgM=";
    };
  
-   build-system = [ setuptools ];
- 
-   dependencies = [
+   build-system = [
+@@ -41,13 +42,13 @@ buildPythonPackage (finalAttrs: {
      huggingface-hub
-+    kernels
+     multiprocess
      numpy
-     packaging
++    packaging
+     pandas
+     pyarrow
      pyyaml
-     regex
-     safetensors
--    tokenizers
-+    tokenizers_0
      tqdm
-     typer
-   ];
-@@ -130,6 +129,7 @@ buildPythonPackage (finalAttrs: {
-     torch = [
-       torch
-       accelerate
-+      kernels
-     ];
-     accelerate = [ accelerate ];
-     retrieval = [
-@@ -159,9 +159,8 @@ buildPythonPackage (finalAttrs: {
-     ++ self.torch;
-     audio = [
-       torchaudio
--      librosa
--      # pyctcdecode
--      phonemizer
-+      soundfile
-+      soxr
-     ];
-     vision = [
-       torchvision
+     xxhash
+-  ]
+-  ++ fsspec.optional-dependencies.http;
++  ];
+ 
+   # Tests require pervasive internet access
+   doCheck = false;
