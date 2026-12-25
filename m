@@ -1,88 +1,104 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python3Packages.i2csense: drop
-Date: Fri, 25 Dec 2026 01:11:10 +0000
-Message-ID: <607097.patch.da98d5b89a72@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python3Packages.libpurecool: drop
+Date: Fri, 25 Dec 2026 01:11:11 +0000
+Message-ID: <607097.patch.579883479da4@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/da98d5b89a72ff6cfe33600bd059aca21016ba1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/579883479da4a3e800e9788fa47f80061ccf151d
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/i2csense/default.nix       | 36 -------------------
+ .../python-modules/libpurecool/default.nix    | 52 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 38 deletions(-)
- delete mode 100644 pkgs/development/python-modules/i2csense/default.nix
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 54 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/libpurecool/default.nix
 
-diff --git a/pkgs/development/python-modules/i2csense/default.nix b/pkgs/development/python-modules/i2csense/default.nix
+diff --git a/pkgs/development/python-modules/libpurecool/default.nix b/pkgs/development/python-modules/libpurecool/default.nix
 deleted file mode 100644
-index 87e40b06a648..000000000000
---- a/pkgs/development/python-modules/i2csense/default.nix
+index 2c4777d1e1d5..000000000000
+--- a/pkgs/development/python-modules/libpurecool/default.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
+@@ -1,52 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchPypi,
--  smbus-cffi,
+-  setuptools,
+-  netifaces,
+-  paho-mqtt,
+-  pycryptodome,
+-  requests,
+-  six,
+-  zeroconf,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "i2csense";
--  version = "0.0.4";
--  format = "setuptools";
+-  pname = "libpurecool";
+-  version = "0.6.4";
+-  pyproject = true;
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-b5wKN9lx5bimDFSYK9WAz/hL+U/twIwJfmA6jlYJwz8=";
+-    hash = "sha256-HU/EkmWF2noJhjIh1cHb4fDoguLS9LuCYo5E8JaNi88=";
 -  };
 -
--  propagatedBuildInputs = [ smbus-cffi ];
+-  # Remove vendorized zeroconf, https://github.com/etheralm/libpurecool/issues/33
+-  postPatch = ''
+-    rm libpurecool/zeroconf.py
+-    substituteInPlace libpurecool/dyson_pure_cool_link.py \
+-      --replace-fail "from .zeroconf import ServiceBrowser, Zeroconf" "from zeroconf import ServiceBrowser, Zeroconf"
+-  '';
 -
--  # no tests implemented
--  doCheck = false;
+-  build-system = [ setuptools ];
 -
--  pythonImportsCheck = [
--    "i2csense.bme280"
--    "i2csense.bh1750"
--    "i2csense.htu21d"
+-  dependencies = [
+-    netifaces
+-    paho-mqtt
+-    pycryptodome
+-    requests
+-    six
+-    zeroconf
 -  ];
 -
+-  # Tests are only present in repo, https://github.com/etheralm/libpurecool/issues/36
+-  doCheck = false;
+-  pythonImportsCheck = [ "libpurecool" ];
+-
 -  meta = {
--    description = "Library to handle i2c sensors with the Raspberry Pi";
--    mainProgram = "i2csense";
--    homepage = "https://github.com/azogue/i2csense";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ dotlambda ];
+-    description = "Python library for Dyson devices";
+-    homepage = "http://libpurecool.readthedocs.io";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index d9c64b7059c1..e2f44f08c4ed 100644
+index e2f44f08c4ed..e7d30402d690 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -397,6 +397,7 @@ mapAliases {
-   HTSeq = throw "'HTSeq' has been renamed to/replaced by 'htseq'"; # Converted to throw 2025-10-29
-   hydrawiser = throw "'hydrawiser' was removed because Home Assistant now uses 'pydrawise'"; # added 2026-12-24
-   hypothesis_6_136 = throw "'hypothesis_6_136' has been removed as it's not needed anymore"; # Added 2026-08-26
-+  i2csense = throw "'i2csense' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-   i-pi = ipi; # added 2026-11-25
-   ibmiotf = throw "'ibmiotf' has been removed as it was unmaintained upstream and the corresponding home-assistant integration was removed"; # Added 2026-05-04
-   idna-ssl = throw "'idna-ssl' has been removed as it was archived upstream"; # Added 2026-04-23
+@@ -458,6 +458,7 @@ mapAliases {
+   libgpiod = gpiod; # added 2026-03-30
+   libparse-python = lib.warnOnInstantiate "'libparse-python' has been renamed to 'lln-libparse'" lln-libparse; # Added 2026-11-01
+   libpass = passlib; # added 2026-11-23
++  libpurecool = throw "'libpurecool' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+   libpyfoscam = throw "libpyfoscam was removed because Home Assistant switched to libpyfoscamcgi"; # added 2025-07-03
+   libvirt = libvirt-python; # added 2026-07-20
+   line_profiler = throw "'line_profiler' has been renamed to/replaced by 'line-profiler'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 257be6836f04..40552a8698ff 100644
+index 40552a8698ff..8c83d3f0bc0c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8315,8 +8315,6 @@ self: super: with self; {
+@@ -9893,8 +9893,6 @@ self: super: with self; {
  
-   i2c-tools = callPackage ../development/python-modules/i2c-tools { inherit (pkgs) i2c-tools; };
+   libpulse = callPackage ../development/python-modules/libpulse { };
  
--  i2csense = callPackage ../development/python-modules/i2csense { };
+-  libpurecool = callPackage ../development/python-modules/libpurecool { };
 -
-   i3-py = callPackage ../development/python-modules/i3-py { };
- 
-   i3ipc = callPackage ../development/python-modules/i3ipc { };
+   libpwquality = lib.pipe pkgs.libpwquality [
+     toPythonModule
+     (
