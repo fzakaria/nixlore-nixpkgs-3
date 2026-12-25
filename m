@@ -1,65 +1,50 @@
-From: "poz" <poz@poz.pet>
+From: "gs-101" <gs-101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyst: init at 0.2.3
-Date: Thu, 24 Dec 2026 00:51:25 +0000
-Message-ID: <606721.patch.40c09c35373a@nixpkgs.nixlore.dev>
-In-Reply-To: <606721@nixpkgs.nixlore.dev>
-References: <606721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] any2nix
+Date: Fri, 25 Dec 2026 20:02:29 +0000
+Message-ID: <607358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606721/commits/40c09c35373a695e56373610bda64fc0cfae2a48
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358
+X-GitHub-Login: gs-101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225200229.VmFmPYzQywVnq1kIO29dUpfRW3wxXfPdm4yx94VSd_0@z>
+
+[any2nix](https://tangled.org/gs-101.dev/any2nix) is a suite of software for translating files in different configuration formats to Nix expressions. Because it's a whole family of software, I thought that it was appropriate to tie all of these commits into a single PR. Besides the packages (API, CLI, GUI, web app), two NixOS modules are included: one for the API and another for the web app.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- pkgs/by-name/cy/cyst/package.nix | 40 ++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/cy/cyst/package.nix
-
-diff --git a/pkgs/by-name/cy/cyst/package.nix b/pkgs/by-name/cy/cyst/package.nix
-new file mode 100644
-index 000000000000..4dcc11a8de85
---- /dev/null
-+++ b/pkgs/by-name/cy/cyst/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  nix-update-script,
-+  rustPlatform,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "cyst";
-+  version = "0.2.3";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "SquirrelJetpack";
-+    repo = "cyst";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-PaprVytC47Zeqvqnfd0DlPcDl1lflD2eLItRBUQaYbw=";
-+  };
-+
-+  cargoHash = "sha256-BwDfIYx+eZ6sPMZfeT7dIYkXlzNyLwkhSytbZ6YQ5Is=";
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://github.com/Squirreljetpack/cyst";
-+    description = "systemd TUI and CLI";
-+    license = lib.licenses.agpl3Only;
-+    platforms = [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-+    maintainers = with lib.maintainers; [ poz ];
-+    mainProgram = "cyst";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/607358
+base-commit: 05767c7dbcb38389b6cc8c93eb5a08ca36d38dd6
