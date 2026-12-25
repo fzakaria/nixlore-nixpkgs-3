@@ -1,63 +1,28 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.25.1, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Fri, 27 Nov 2026 17:03:01 +0000
-Message-ID: <574920.rc4721977738@nixpkgs.nixlore.dev>
-In-Reply-To: <574920@nixpkgs.nixlore.dev>
-References: <574920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust platform: cross-compilation correct libs for build platform linking
+Date: Fri, 25 Dec 2026 10:38:15 +0000
+Message-ID: <592304.r6506740478@nixpkgs.nixlore.dev>
+In-Reply-To: <592304@nixpkgs.nixlore.dev>
+References: <592304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4721977738
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592304#pullrequestreview-6506740478
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127170301.sftzsUFLYHQy64rzXoFkDgBp-jLG-jLUjQsU-WQpXRw@z>
 
-> diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
-> @@ -28,23 +39,54 @@ let
-> [...]
-> +
-> +  merge_level =
-> +    parent_name: v:
-> +    mapAttrs' (child_name: child_value: nameValuePair "${parent_name}_${child_name}" child_value) v;
-> +  flatten =
-> +    attrs: concatMapAttrs (n: v: if isAttrs v then flatten (merge_level n v) else { ${n} = v; }) attrs;
-> +
-> +  credentials = filterAttrsRecursive (n: v: isAttrs v || (hasSuffix "File" n && v != null)) {
+Approved.
 
-This filter here is causing your inifinite recursion issue with the `signingKeyFile`. 
+I tested this on `x86_64-linux`. Since staging is mostly uncached, I replayed f651db53c8 on top of master (f2560a618324) instead.
 
-If you filter out derivations it doesn't recurse anymore:
+- `rustPlatform.cargoSetupHook.tests` builds, including the new `pkgConfig` and `pkgConfigCross` tests.
+- `hydra-builder` builds natively and for `pkgsCross.aarch64-multiplatform` with its manual `env.HOST_PKG_CONFIG = "pkg-config";` removed.
+- `pkgsCross.aarch64-multiplatform.stalwart_1` fails on master and builds with this PR, without any change to the package.
 
-```shell
-nix-repl> :p lib.filterAttrsRecursive (n: v: (lib.isAttrs v && !lib.isDerivation v)  || (lib.hasSuffix "File" n && v != null)) { settings = systemEval.config.services.bulwark.settings; } 
-{
-  settings = {
-    branding = { };
-    domainBranding = «repeated»;
-    jmapServers = «repeated»;
-    oauth = «error: The option `services.bulwark.settings.oauth.clientId' was accessed but has no value defined. Try setting the option.»;
-    pluginSigningKeyFile = {
-      drvAttrs = {
-        passAsFile = [ "buildCommand" ];
-      };
-      meta = {
-        identifiers = {
-          cpeParts = «repeated»;
-          purlParts = «repeated»;
-          v1 = {
-            cpeParts = «repeated»;
-          };
-        };
-        problems = «repeated»;
-      };
-      passAsFile = [ "buildCommand" ];
-      passthru = «repeated»;
-    };
-  };
-}
-```
+---
 
-But as you can see it doesn't do what is expected. It spits out the attributes attached to the derivation instead.
+Nit, there is a typo in the last paragraph of the commit body and the usage of "host" mixes Cargo terminology with Nix and is confusing. I suggest this:
+> This is to let cross-compilation that has an intermediary step of running a tool built for the build platform link against the correct libraries to run on the build platform.
 
-Perhaps that option shouldn't be in `settings`. As far as I understand that keyfile doesn't have to be exposed to the application?
+Reviewed-by: ilkecan <ilkecan@users.noreply.github.com>
