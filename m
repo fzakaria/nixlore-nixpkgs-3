@@ -1,80 +1,90 @@
 From: "Bad3r" <github@unsigned.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] openshell-sandbox: init at 0.1.15
-Date: Fri, 25 Dec 2026 13:39:44 +0000
-Message-ID: <607220.patch.a64828f16693@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] openshell-driver-podman: init at 0.1.15
+Date: Fri, 25 Dec 2026 13:39:45 +0000
+Message-ID: <607220.patch.22ee9b14e16a@nixpkgs.nixlore.dev>
 In-Reply-To: <607220@nixpkgs.nixlore.dev>
 References: <607220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607220/commits/a64828f166938f1df80d986ae8c66e5ea014486d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607220/commits/22ee9b14e16a4f80e0e8bf9c01bbf5d46c47d673
 X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The compute drivers mount this static runtime into workload
-containers that may use a different libc.
+Use the matching release tag from ai-openshell/desktop. Verified
+that Cargo.lock pins the same OpenShell commit as the gateway.
 
 Evaluated on x86_64-linux and aarch64-linux.
 
 Assisted-by: Antigravity (gemini-pro-orchestrator-neon)
 ---
- pkgs/by-name/op/openshell-sandbox/package.nix | 49 +++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/op/openshell-sandbox/package.nix
+ .../op/openshell-driver-podman/package.nix    | 59 +++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/op/openshell-driver-podman/package.nix
 
-diff --git a/pkgs/by-name/op/openshell-sandbox/package.nix b/pkgs/by-name/op/openshell-sandbox/package.nix
+diff --git a/pkgs/by-name/op/openshell-driver-podman/package.nix b/pkgs/by-name/op/openshell-driver-podman/package.nix
 new file mode 100644
-index 000000000000..dd8270bf46ce
+index 000000000000..cf045c9aab85
 --- /dev/null
-+++ b/pkgs/by-name/op/openshell-sandbox/package.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/by-name/op/openshell-driver-podman/package.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
-+  pkgsStatic,
++  rustPlatform,
++  fetchFromGitHub,
++  aws-lc,
 +  openshell,
 +  versionCheckHook,
++  pkg-config,
 +}:
 +
-+# the drivers mount this binary into arbitrary container images
-+pkgsStatic.rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "openshell-sandbox";
-+  # the gateway and the sandbox must come from the same release
-+  inherit (openshell) version src cargoHash;
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "openshell-driver-podman";
++  inherit (openshell) version;
 +  __structuredAttrs = true;
 +
++  src = fetchFromGitHub {
++    owner = "ai-openshell";
++    repo = "desktop";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-pRPqkd2G21etOanedeWk0xOyfe3rgVVdsDTx6zluqQY=";
++  };
++
++  cargoHash = "sha256-9vMLUJ37L/qR+bog0vkARw9wac5cOnfSNFCKLQrFDlM=";
++
 +  nativeBuildInputs = [
-+    pkgsStatic.buildPackages.pkg-config
-+    pkgsStatic.rustPlatform.bindgenHook
++    pkg-config
++    rustPlatform.bindgenHook
 +  ];
 +
-+  buildInputs = [ pkgsStatic.aws-lc ];
++  buildInputs = [ aws-lc ];
 +
 +  postPatch = ''
-+    substituteInPlace Cargo.toml \
-+      --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
++    # build scripts of the vendored openshell crates read ../../proto
++    cp -r ${openshell.src}/proto "$cargoDepsCopy/proto"
 +  '';
 +
 +  cargoBuildFlags = [
 +    "--package"
-+    "openshell-sandbox"
++    "openshell-driver-podman"
 +  ];
++  cargoTestFlags = finalAttrs.cargoBuildFlags;
 +
-+  # the unit tests build libc::msghdr by literal, which does not compile on musl
-+  doCheck = false;
++  env = {
++    # read by the vendored openshell-core at compile time
++    OPENSHELL_GIT_VERSION = finalAttrs.version;
++    OPENSHELL_IMAGE_TAG = finalAttrs.version;
++  };
 +
 +  nativeInstallCheckInputs = [ versionCheckHook ];
 +  doInstallCheck = true;
 +
 +  meta = {
-+    inherit (openshell.meta)
-+      changelog
-+      homepage
-+      license
-+      maintainers
-+      ;
-+    description = "Static sandbox runtime that OpenShell compute drivers mount into workloads";
-+    mainProgram = "openshell-sandbox";
++    inherit (openshell.meta) license maintainers;
++    description = "Podman compute driver launched by the OpenShell gateway";
++    homepage = "https://github.com/ai-openshell/desktop";
++    mainProgram = "openshell-driver-podman";
 +    platforms = lib.platforms.linux;
 +  };
 +})
