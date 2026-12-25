@@ -1,44 +1,30 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riven: init at 1.3.2
-Date: Thu, 22 Oct 2026 14:05:29 +0000
-Message-ID: <574363.rc4349304380@nixpkgs.nixlore.dev>
-In-Reply-To: <574363.patch.1e0affe701d4@nixpkgs.nixlore.dev>
-References: <574363@nixpkgs.nixlore.dev> <574363.patch.1e0affe701d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-plugin-fido2prf: 0.3.1 -> 0.4.0
+Date: Fri, 25 Dec 2026 13:24:03 +0000
+Message-ID: <605190.c8067403533@nixpkgs.nixlore.dev>
+In-Reply-To: <605190@nixpkgs.nixlore.dev>
+References: <605190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574363#discussion_r4349304380
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605190#issuecomment-8067403533
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261022140529.ee5X9bPAtK7cvr2g6EGLUsoACI0iRT1smi7OmGJgGQo@z>
 
-> diff --git a/pkgs/by-name/ri/riven/package.nix b/pkgs/by-name/ri/riven/package.nix
-> @@ -0,0 +1,164 @@
-> [...]
-> +    description = "Minecraft launcher and modpack toolkit";
-> +    longDescription = ''
-> +      Riven Launcher is a Minecraft launcher with its own modpack format:
-> +      install and update packs by link, author them from the CLI or the
-> +      launcher's developer section.
-> +    '';
-> +    homepage = "https://github.com/BX-Team/Riven";
-> +    changelog = "https://github.com/BX-Team/Riven/releases/tag/v${finalAttrs.version}";
+@claraphyll wants to merge this PR.
 
-```suggestion
-    changelog = "https://github.com/BX-Team/Riven/releases/tag/${finalAttrs.src.tag}";
-```
-It uses `finalAttrs.src.tag` in the changelog URL.
-This value is the same value that defines the source tag.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: claraphyll is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: claraphyll is a maintainer of all touched packages on the master branch.
 
-The old line built the tag from `finalAttrs.version`.
-That method assumes the tag format is always `v<version>`.
-
-The new line removes that assumption.
-It uses one source of truth for both source and changelog.
-
-This gives these benefits:
-- It reduces maintenance work.
-- It prevents mismatch between source and changelog.
-- It keeps the URL correct if the upstream tag format changes.
-- It makes the intent clear in the code.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
