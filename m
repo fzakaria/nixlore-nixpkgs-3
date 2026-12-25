@@ -1,17 +1,17 @@
-From: "dshatz" <dshatz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kraft-invoicing: init at 2.1.0
-Date: Fri, 25 Dec 2026 17:03:04 +0000
-Message-ID: <492567.c8071789543@nixpkgs.nixlore.dev>
-In-Reply-To: <492567@nixpkgs.nixlore.dev>
-References: <492567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: follow some GitHub redirects for fetchFromGitHub
+Date: Fri, 25 Dec 2026 17:03:17 +0000
+Message-ID: <602710.c8071793904@nixpkgs.nixlore.dev>
+In-Reply-To: <602710@nixpkgs.nixlore.dev>
+References: <602710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#issuecomment-8071789543
-X-GitHub-Login: dshatz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602710#issuecomment-8071793904
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please use it with https://github.com/Defelo/nixpkgs-review-gha
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Added weasyprint runtime dependency, will run nixpkgs-review-gha after CI passes.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8278
