@@ -1,99 +1,28 @@
-From: "Dr. Jonathan Berrisch" <Jonathan@Berrisch.biz>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.secretspec: init at 0.22.0
-Date: Sat, 12 Dec 2026 13:32:28 +0000
-Message-ID: <601349.patch.2a0860d88fbc@nixpkgs.nixlore.dev>
-In-Reply-To: <601349@nixpkgs.nixlore.dev>
-References: <601349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.secretspec: init at 0.22.0
+Date: Fri, 25 Dec 2026 20:07:14 +0000
+Message-ID: <601349.rc5056911149@nixpkgs.nixlore.dev>
+In-Reply-To: <601349.patch.2a0860d88fbc@nixpkgs.nixlore.dev>
+References: <601349@nixpkgs.nixlore.dev> <601349.patch.2a0860d88fbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601349/commits/2a0860d88fbc8d4707824c73575bc7eef8fd2737
-X-GitHub-Login: BerriJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601349#discussion_r5056911149
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225200714.2gJhujNbBiK4BMUMrHxYWHShUDBd1h_BV4u1OCFI5Ww@z>
 
----
- .../python-modules/secretspec/default.nix     | 74 +++++++++++++++++++
- 1 file changed, 74 insertions(+)
- create mode 100644 pkgs/development/python-modules/secretspec/default.nix
+> diff --git a/pkgs/development/python-modules/secretspec/default.nix b/pkgs/development/python-modules/secretspec/default.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "secretspec"
+> +  ];
+> +
+> +  meta = {
+> +    description = "Python bindings for SecretSpec, a declarative secrets manager.";
 
-diff --git a/pkgs/development/python-modules/secretspec/default.nix b/pkgs/development/python-modules/secretspec/default.nix
-new file mode 100644
-index 000000000000..8bd4e9fde8d8
---- /dev/null
-+++ b/pkgs/development/python-modules/secretspec/default.nix
-@@ -0,0 +1,74 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  buildPythonPackage,
-+  rustPlatform,
-+  pkg-config,
-+  pytestCheckHook,
-+  aws-lc,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "secretspec";
-+  version = "0.22.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cachix";
-+    repo = "secretspec";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-87nFqYWoIu9G5gdzIkH/AsrF/cHDk6O4KG3UvFzduXw=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/secretspec-py";
-+  cargoRoot = "..";
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      sourceRoot
-+      cargoRoot
-+      ;
-+    hash = "sha256-4i5JNtH/jpWtzfhp0+TkZCBkPbfLtTjmGG1mzJdy8zo=";
-+  };
-+
-+  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+  ];
-+
-+  env.CARGO_TARGET_DIR = "./target";
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  preCheck = ''
-+    cd tests
-+  '';
-+
-+  # The installed wheel already contains the extension. The upstream conftest
-+  # rebuilds it with `maturin develop`, which is only needed for source trees.
-+  pytestFlags = [
-+    "--noconftest"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "secretspec"
-+  ];
-+
-+  meta = {
-+    description = "Python bindings for SecretSpec, a declarative secrets manager";
-+    homepage = "https://github.com/cachix/secretspec";
-+    changelog = "https://github.com/cachix/secretspec/blob/main/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ berrij ];
-+  };
-+})
+description should not end with a period
