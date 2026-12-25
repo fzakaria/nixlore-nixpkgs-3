@@ -1,177 +1,117 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] python3Packages.tokenizers: 0.23.3 -> 1.0.1
-Date: Fri, 25 Dec 2026 17:39:06 +0000
-Message-ID: <607317.patch.ebcf380dfe70@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] python3Packages.transformers: 5.22.1 -> 5.27.1
+Date: Fri, 25 Dec 2026 17:39:07 +0000
+Message-ID: <607317.patch.feb32497de6d@nixpkgs.nixlore.dev>
 In-Reply-To: <607317@nixpkgs.nixlore.dev>
 References: <607317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607317/commits/ebcf380dfe7085e52d5f24c0eb2eb95ac3b12e87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607317/commits/feb32497de6ddf7a7cf71d0ba305a1fccbe78d5b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/tokenizers/compare/v0.23.3...v1.0.1
+Diff: https://github.com/huggingface/transformers/compare/v5.22.1...v5.27.1
 
-Changelog: https://github.com/huggingface/tokenizers/releases/tag/v1.0.1
+Changelog: https://github.com/huggingface/transformers/releases/tag/v5.27.1
 
 Assisted-by: OpenCode (mistral-5-flash)
 ---
- .../python-modules/tokenizers/default.nix     | 79 +++----------------
- 1 file changed, 12 insertions(+), 67 deletions(-)
+ .../python-modules/transformers/default.nix   | 25 +++++++++----------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tokenizers/default.nix b/pkgs/development/python-modules/tokenizers/default.nix
-index d26cc246ad38..ec0462bc7354 100644
---- a/pkgs/development/python-modules/tokenizers/default.nix
-+++ b/pkgs/development/python-modules/tokenizers/default.nix
-@@ -5,28 +5,15 @@
-   buildPythonPackage,
-   fetchFromGitHub,
- 
--  # nativeBuildInputs
--  cargo,
--  pkg-config,
-   rustPlatform,
--  rustc,
--  setuptools-rust,
--
--  # buildInputs
--  openssl,
--  oniguruma,
+diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
+index 915be79b15fe..db21bd255156 100644
+--- a/pkgs/development/python-modules/transformers/default.nix
++++ b/pkgs/development/python-modules/transformers/default.nix
+@@ -8,12 +8,14 @@
  
    # dependencies
    huggingface-hub,
- 
-   # tests
--  datasets,
++  kernels,
    numpy,
--  pytest-asyncio,
-   pytestCheckHook,
--  requests,
--  tiktoken,
--  writableTmpDirAsHomeHook,
-+  torch,
- }:
+   packaging,
+   pyyaml,
+   regex,
+   safetensors,
+-  tokenizers,
++  # tokenizers 1.x compatibility: https://github.com/huggingface/transformers/pull/49764
++  tokenizers_0,
+   tqdm,
+   typer,
  
- let
-@@ -38,32 +25,27 @@ let
-     };
+@@ -44,8 +46,6 @@
+   optuna,
+   # ray
+   ray,
+-  # kernels
+-  kernels,
+   # serving
+   openai,
+   pydantic,
+@@ -54,11 +54,9 @@
+   starlette,
+   rich,
+   # audio
+-  librosa,
+-  # pyctcdecode,
+-  phonemizer,
+-  # kenlm,
+   torchaudio,
++  soundfile,
++  soxr,
+   # vision
+   pillow,
+   # timm
+@@ -92,26 +90,27 @@
  
-   # The test suite downloads those files from the `hf-internal-testing/tokenizers-test-data`
--  # dataset. See https://github.com/huggingface/tokenizers/blob/main/bindings/python/tests/utils.py
-+  # dataset. See https://github.com/huggingface/tokenizers/blob/main/bindings/python/Makefile
-   test-data = linkFarm "tokenizers-test-data" (
-     lib.mapAttrs fetchTestData {
-       "albert-base-v1-tokenizer.json" = "sha256-biqj1cpMaEG8NqUCgXnLTWPBKZMfoY/OOP2zjOxNKsM=";
--      "bert-base-uncased-vocab.txt" = "sha256-B+ztN1zsFE0nyQAkHz4zlHjeyVj5L928VR8pXJkgOKM=";
-       "bert-wiki.json" = "sha256-i533xC8J5CDMNxBjo+p6avIM8UOcui8RmGAmK0GmfBc=";
--      "big.txt" = "sha256-+gZsfUDw8gGsQUTmUqpiQw5YprOAXscGUPZ42lgE6Hs=";
--      "openai-gpt-merges.txt" = "sha256-Dqm1GuaVBzzYceA1j3AWMR1nGn/zlj42fVI2Ui8pRyU=";
--      "openai-gpt-vocab.json" = "sha256-/fSbGefeI2hSCR2gm4Sno81eew55kWN2z0X2uBJ7gHg=";
--      "roberta-base-merges.txt" = "sha256-HOFmR3PFDz4MyIQmGak+3EYkUltyixiKngvjO3cmrcU=";
--      "roberta-base-vocab.json" = "sha256-nn9jwtFdZmtS4h0lDS5RO4fJtxPPpph6gu2J5eblBlU=";
--      "small.txt" = "sha256-sE7qWm92PyCeBF5PYJDASlT7wkAOdmLtIegrGh2sQVc=";
-+      "gpt2.json" = "sha256-hBTKuSTYubMwE/DSIcWGLzZe6b45xcK/ropanpcEeKY=";
-+      "llama-3-tokenizer.json" = "sha256-duSHmbCZ1DNlvSTM2OzFrtrIMXGNp4BVLwOwputEEqo=";
-       "tokenizer-wiki.json" = "sha256-ipY9d5DR5nxoO6kj7rItueZ9AO5wq9+Nzr6GuEIfIBI=";
-     }
-   );
- in
  buildPythonPackage (finalAttrs: {
-   pname = "tokenizers";
--  version = "0.23.3";
-+  version = "1.0.1";
+   pname = "transformers";
+-  version = "5.22.1";
++  version = "5.27.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "huggingface";
-     repo = "tokenizers";
+     repo = "transformers";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-vpEkYbELFqS1Jt3q0AxCAkmMO5uiCwkYS0ugicQz7Bc=";
-+    hash = "sha256-UBsA6Is1UCh6/u3Y9DEY1u/N8BlQFLo5QfWp6LlGtm4=";
+-    hash = "sha256-mAo8RhoEWOkCI7XD5LDdN8fiptAN2ljWwd1RR6MGLyo=";
++    hash = "sha256-UB1IoESLyk5y36ghjG7jCWLvs5k/7rlIybh6XYPB/88=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-@@ -73,23 +55,14 @@ buildPythonPackage (finalAttrs: {
-       src
-       sourceRoot
-       ;
--    hash = "sha256-LODG+UHDXT5KeJpzytD+tZx5SHydfE8KqzEtwL0iy/o=";
-+    hash = "sha256-sYCW6kImVdcyo+43cwly6BMDpOMuahre6tCuvzV94sw=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/bindings/python";
- 
-   nativeBuildInputs = [
--    cargo
--    pkg-config
-     rustPlatform.cargoSetupHook
-     rustPlatform.maturinBuildHook
--    rustc
--    setuptools-rust
--  ];
--
--  buildInputs = [
--    openssl
--    oniguruma
-   ];
+   build-system = [ setuptools ];
  
    dependencies = [
-@@ -97,51 +70,23 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   nativeCheckInputs = [
--    datasets
+     huggingface-hub
++    kernels
      numpy
--    pytest-asyncio
-     pytestCheckHook
--    requests
--    tiktoken
--    writableTmpDirAsHomeHook
-+    torch
+     packaging
+     pyyaml
+     regex
+     safetensors
+-    tokenizers
++    tokenizers_0
+     tqdm
+     typer
    ];
- 
-   postUnpack =
-     # Add data files for tests, otherwise tests attempt network access
-     ''
--      mkdir $sourceRoot/tests/data
--      ln -s ${test-data}/* $sourceRoot/tests/data/
--    '';
--
--  postPatch =
--    # Read the test data from the local `tests/data` directory populated in `postUnpack`
--    # rather than downloading it from the Hugging Face Hub
--    ''
--      substituteInPlace tests/utils.py \
--        --replace-fail \
--          'return hf_hub_download(repo_id=HF_TEST_REPO, filename=filename, repo_type="dataset")' \
--          'return os.path.join(DATA_PATH, filename)'
-+      mkdir $sourceRoot/data
-+      ln -s ${test-data}/* $sourceRoot/data/
-     '';
- 
-   pythonImportsCheck = [ "tokenizers" ];
- 
-   disabledTests = [
--    # Downloads a dataset using the `datasets` module
--    "TestTrainFromIterators"
--
--    # Require downloading models from the Hugging Face Hub
--    "TestAsyncTokenizer"
--    "test_decode_skip_special_tokens"
--    "test_decode_stream_fallback"
--    "test_encode_special_tokens"
--    "test_from_pretrained"
--    "test_from_pretrained_revision"
--    "test_splitting"
--  ];
--
--  disabledTestPaths = [
--    # fixture 'model' not found
--    "benches/test_tiktoken.py"
-+    # Require internet access
-+    "test_honours_the_revision"
-   ];
- 
-   meta = {
+@@ -130,6 +129,7 @@ buildPythonPackage (finalAttrs: {
+     torch = [
+       torch
+       accelerate
++      kernels
+     ];
+     accelerate = [ accelerate ];
+     retrieval = [
+@@ -159,9 +159,8 @@ buildPythonPackage (finalAttrs: {
+     ++ self.torch;
+     audio = [
+       torchaudio
+-      librosa
+-      # pyctcdecode
+-      phonemizer
++      soundfile
++      soxr
+     ];
+     vision = [
+       torchvision
