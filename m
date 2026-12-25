@@ -1,53 +1,48 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "AtilaSaraiva" <atilasaraiva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wolfram-engine: 14.1.0 -> 15.0.0
-Date: Fri, 25 Dec 2026 04:53:18 +0000
-Message-ID: <607126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wolframscript: removing mcc binary as it is not provided anymore, and symlinking the icons
+Date: Fri, 25 Dec 2026 04:53:19 +0000
+Message-ID: <607126.patch.801369d247cb@nixpkgs.nixlore.dev>
+In-Reply-To: <607126@nixpkgs.nixlore.dev>
+References: <607126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607126/commits/801369d247cb78dbeba2c560d77d41f043959ccb
 X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating the version of Wolfram Engine to 15.0.0. It brings many new features I would like to make available to nixpkgs users.
-
-[Here is a breakdown of all the changes](https://www.wolfram.com/language/quick-revision-history/).
-
-## Things done
-
-- [ X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607126
-base-commit: 1a3da38144e84d1b634b3693e7be72c2b216bda2
+ pkgs/by-name/wo/wolfram-engine/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/wo/wolfram-engine/package.nix b/pkgs/by-name/wo/wolfram-engine/package.nix
+index 0dcd79b98ea8..6601afbd73a6 100644
+--- a/pkgs/by-name/wo/wolfram-engine/package.nix
++++ b/pkgs/by-name/wo/wolfram-engine/package.nix
+@@ -125,9 +125,12 @@ stdenv.mkDerivation rec {
+ 
+     ./MathInstaller -auto -createdir=y -execdir=$out/bin -targetdir=$out/libexec/${dirName} -silent
+ 
++    # The installer symlinks some executables into $out/bin; replace them with wrappers below
++    rm -f $out/bin/*
++
+     # Fix library paths
+     cd $out/libexec/${dirName}/Executables
+-    for path in MathKernel math mcc wolfram; do
++    for path in MathKernel math wolfram; do
+       makeWrapper $out/libexec/${dirName}/Executables/$path $out/bin/$path --set LD_LIBRARY_PATH "${zlib}/lib:${lib.getLib stdenv.cc.cc}/lib:${libssh2}/lib:\''${LD_LIBRARY_PATH}"
+     done
+ 
+@@ -147,6 +150,11 @@ stdenv.mkDerivation rec {
+       makeWrapper $out/libexec/${dirName}/Executables/$path $out/bin/$path
+     done
+ 
++    # Icons are versioned since 15.0; keep the unversioned names for consumers
++    for icon in $out/share/icons/hicolor/*/apps/wolfram-wolframlanguage-*.png; do
++      ln -s "$(basename "$icon")" "$(dirname "$icon")/wolfram-wolframlanguage.png"
++    done
++
+     # Install man pages
+     installManPage $out/libexec/${dirName}/SystemFiles/SystemDocumentation/Unix/*
+   '';
