@@ -1,44 +1,16 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.meteorjson: disable `test_deep_loads_with_small_stack`
-Date: Fri, 25 Dec 2026 12:50:17 +0000
-Message-ID: <607205.patch.e023fcf609f5@nixpkgs.nixlore.dev>
-In-Reply-To: <607205@nixpkgs.nixlore.dev>
-References: <607205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python3Packages.meteorjson: disable `test_deep_loads_with_small_stack`
+Date: Fri, 25 Dec 2026 12:50:18 +0000
+Message-ID: <601828.c8066707301@nixpkgs.nixlore.dev>
+In-Reply-To: <601828@nixpkgs.nixlore.dev>
+References: <601828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607205/commits/e023fcf609f5c64aa3e244577955766b1fd881c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601828#issuecomment-8066707301
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/357381475/step/2/log
-
-Locally reproducing the test failure shows that the segfault already
-happens at import time. A stack size limit of 96K seems very low for
-running Python in general, and the actual stack usage can vary depending
-on various factors, so I don't think this test is very useful for us.
-
-(cherry picked from commit edb5a13685283ad36722348f91f0903e67d493e6)
----
- pkgs/development/python-modules/meteorjson/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/python-modules/meteorjson/default.nix b/pkgs/development/python-modules/meteorjson/default.nix
-index 8ad10adb676e..0917b582b3a0 100644
---- a/pkgs/development/python-modules/meteorjson/default.nix
-+++ b/pkgs/development/python-modules/meteorjson/default.nix
-@@ -55,6 +55,13 @@ buildPythonPackage (finalAttrs: {
-     pytz
-   ];
- 
-+  disabledTestPaths = [
-+    # Segfaults at import time. A stack size limit of 96K seems very low for
-+    # running Python in general, and the actual stack usage can vary depending
-+    # on various factors.
-+    "test/test_issue19.py::test_deep_loads_with_small_stack"
-+  ];
-+
-   meta = {
-     changelog = "https://github.com/trailofbits/meteorjson/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     description = "Fast Python JSON library";
+Successfully created backport PR for `staging-next-26.11`:
+- #607205
