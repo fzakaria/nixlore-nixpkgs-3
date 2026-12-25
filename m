@@ -1,41 +1,58 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluebuild: 0.9.42 -> 0.9.44
-Date: Fri, 25 Dec 2026 19:57:02 +0000
-Message-ID: <607316.c8075130837@nixpkgs.nixlore.dev>
-In-Reply-To: <607316@nixpkgs.nixlore.dev>
-References: <607316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umap: fix build
+Date: Fri, 25 Dec 2026 19:57:26 +0000
+Message-ID: <607324.c8075138237@nixpkgs.nixlore.dev>
+In-Reply-To: <607324@nixpkgs.nixlore.dev>
+References: <607324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607316#issuecomment-8075130837
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607324#issuecomment-8075138237
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 607316`
-Commit: [`e4acf22983a7fb9f44d3593f241cd80d1836a598`](https://github.com/NixOS/nixpkgs/commit/e4acf22983a7fb9f44d3593f241cd80d1836a598) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e4acf22983a7fb9f44d3593f241cd80d1836a598..pull/607316/head))
-Merge: [`5fbc5a86c498244d4b92798e166396f935f0f29f`](https://github.com/NixOS/nixpkgs/commit/5fbc5a86c498244d4b92798e166396f935f0f29f)
-
-Logs: https://github.com/4evy/nixpkgs-review-gha/actions/runs/51838197890/attempts/1
+Command: `nixpkgs-review pr 607324`
+Commit: `8fe9766395e715c6df2d832b1d94ae190fb34957`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ❌ 1 package failed to build:
 
-- bluebuild
+- umap
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 1 package built:
 
-- bluebuild
+- umap
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+
+umap
+<pre>ERROR umap/tests/test_datalayer_views.py::test_version_should_return_403_if_not_allowed - django.db.utils.OperationalError: out of shared memory
+ERROR umap/tests/test_views.py::test_websocket_token_is_generated_for_anonymous - django.db.utils.OperationalError: out of shared memory
+ERROR umap/tests/test_map_views.py::test_anonymous_can_access_map_with_share_status_accessible[2] - django.db.utils.OperationalError: out of shared memory
+ERROR umap/tests/test_dashboard.py::test_user_dashboard_display_user_team_maps[0] - django.db.utils.OperationalError: out of shared memory
+ERROR umap/tests/test_map_views.py::test_download_my_map_blocked_or_deleted[99] - django.db.utils.OperationalError: out of shared memory
+ERROR umap/tests/test_map_views.py::test_non_public_map_should_have_noindex_meta - django.db.utils.OperationalError: out of shared memory
+ERROR umap/tests/test_dashboard.py::test_user_dashboard_display_user_team_maps[3] - django.db.utils.OperationalError: out of shared memory
+================ 124 passed, 144 warnings, 151 errors in 23.71s ================
+Loaded local config from umap/tests/settings.py
+stopping postgresql
+waiting for server to shut down....2026-12-25 19:56:30.249 UTC [1289] LOG:  received fast shutdown request
+2026-12-25 19:56:30.250 UTC [1289] LOG:  aborting any active transactions
+2026-12-25 19:56:30.251 UTC [1289] LOG:  background worker &quot;logical replication launcher&quot; (PID 1298) exited with exit code 1
+2026-12-25 19:56:30.887 UTC [1293] LOG:  checkpoint complete: wrote 7629 buffers (46.6%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 33 recycled; write=17.724 s, sync=0.572 s, total=18.986 s; sync files=22875, longest=0.001 s, average=0.001 s; distance=543324 kB, estimate=543324 kB; lsn=0/257BC808, redo lsn=0/22A0F5A0
+2026-12-25 19:56:30.888 UTC [1293] LOG:  shutting down
+2026-12-25 19:56:30.889 UTC [1293] LOG:  checkpoint starting: shutdown immediate
+2026-12-25 19:56:30.977 UTC [1293] LOG:  checkpoint complete: wrote 550 buffers (3.4%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=0.007 s, sync=0.080 s, total=0.089 s; sync files=298, longest=0.001 s, average=0.001 s; distance=46772 kB, estimate=493669 kB; lsn=0/257BC880, redo lsn=0/257BC880
+2026-12-25 19:56:30.994 UTC [1289] LOG:  database system is shut down
+ done
+server stopped</pre>
