@@ -1,15 +1,16 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scorecard: enable structuredAttrs
-Date: Fri, 25 Dec 2026 23:25:11 +0000
-Message-ID: <606564.merged.1798241111@nixpkgs.nixlore.dev>
-In-Reply-To: <606564@nixpkgs.nixlore.dev>
-References: <606564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] n8n: 2.39.6 -> 3.6.8
+Date: Fri, 25 Dec 2026 23:24:26 +0000
+Message-ID: <607226.c8078962502@nixpkgs.nixlore.dev>
+In-Reply-To: <607226@nixpkgs.nixlore.dev>
+References: <607226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606564
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607226#issuecomment-8078962502
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225232426.kM4JtsC2P7pZ4ByoPbvijkq4sQJcYqT2onkivEPZtqY@z>
 
-Merged into master as b8956a0a2daa7cd651bf8ebb4eed39e1e63857a1.
+Splitting the PR to one that updates to the latest 2.x.x and another to 3.x.x would be nice, because we can backport the 2.xx.x changes.
