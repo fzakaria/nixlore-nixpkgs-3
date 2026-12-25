@@ -1,15 +1,33 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Shrub24" <Shrub24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] .github: Bump actions/create-github-app-token from 3.4.0 to 3.5.0
-Date: Fri, 25 Dec 2026 17:16:47 +0000
-Message-ID: <607290.merged.1798219007@nixpkgs.nixlore.dev>
-In-Reply-To: <607290@nixpkgs.nixlore.dev>
-References: <607290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opentodo: init at 1.29.0
+Date: Fri, 25 Dec 2026 17:16:55 +0000
+Message-ID: <603465.c8072064972@nixpkgs.nixlore.dev>
+In-Reply-To: <603465@nixpkgs.nixlore.dev>
+References: <603465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607290
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603465#issuecomment-8072064972
+X-GitHub-Login: Shrub24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as c02b3ae4b629f641e3ca0b9ce21b28bf1329cc87.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603465`
+Commit: `ff2457092cdc2cb583f8ab5879ac6bb493e9b0dd`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 2 packages built:
+
+- opentodo
+- opentodo-cli
