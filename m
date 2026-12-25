@@ -1,113 +1,55 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/37] nixos/pocket-id: allow lists and attrsets for settings, add example
-Date: Fri, 25 Dec 2026 15:54:26 +0000
-Message-ID: <607269.patch.52c9e24c6689@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/37] phpPackages.psalm: 7.32.0 -> 7.45.2
+Date: Fri, 25 Dec 2026 15:54:27 +0000
+Message-ID: <607269.patch.7fcfa45778ec@nixpkgs.nixlore.dev>
 In-Reply-To: <607269@nixpkgs.nixlore.dev>
 References: <607269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607269/commits/52c9e24c6689102840ec4db19c2cfa75949d4630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607269/commits/7fcfa45778ec44d59b97ac71515c8b158cdd8c90
 X-GitHub-Login: curoky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/pocket-id.nix | 35 +++++++++++++++++--
- nixos/tests/pocket-id.nix                     |  4 +++
- 2 files changed, 37 insertions(+), 2 deletions(-)
+ pkgs/development/php-packages/psalm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/security/pocket-id.nix b/nixos/modules/services/security/pocket-id.nix
-index b86e982e25c1..a6aa556f3a21 100644
---- a/nixos/modules/services/security/pocket-id.nix
-+++ b/nixos/modules/services/security/pocket-id.nix
-@@ -10,7 +10,10 @@ let
-     concatMap
-     concatStringsSep
-     getExe
-+    isAttrs
-+    isList
-     maintainers
-+    mapAttrs
-     mkEnableOption
-     mkIf
-     mkOption
-@@ -21,6 +24,11 @@ let
-   inherit (lib.types)
-     attrsOf
-     bool
-+    float
-+    int
-+    listOf
-+    nullOr
-+    oneOf
-     path
-     str
-     submodule
-@@ -29,7 +37,10 @@ let
-   cfg = config.services.pocket-id;
+diff --git a/pkgs/development/php-packages/psalm/default.nix b/pkgs/development/php-packages/psalm/default.nix
+index 111d20cb6110..29ffc7a57c93 100644
+--- a/pkgs/development/php-packages/psalm/default.nix
++++ b/pkgs/development/php-packages/psalm/default.nix
+@@ -10,20 +10,20 @@
  
-   format = pkgs.formats.keyValue { };
--  settingsFile = format.generate "pocket-id-env-vars" cfg.settings;
-+  jsonFormat = pkgs.formats.json { };
-+  settingsFile = format.generate "pocket-id-env-vars" (
-+    mapAttrs (_: v: if isAttrs v || isList v then builtins.toJSON v else v) cfg.settings
-+  );
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "psalm";
+-  version = "7.32.0";
++  version = "7.45.2";
  
-   exportCredentials =
-     n: _: ''export ${n}="$(${config.systemd.package}/bin/systemd-creds cat ${n}_FILE)"'';
-@@ -85,7 +96,16 @@ in
+   src = fetchFromGitHub {
+     owner = "vimeo";
+     repo = "psalm";
+     tag = finalAttrs.version;
+-    hash = "sha256-1yq+Bg1oySTRQ3kVAAl4U8bqe2Qu7Zztseyf8r8NTzY=";
++    hash = "sha256-tMIduzVrXUhKAyqjdSrVDBVqdt9+pcKi2lTGF7vgC5k=";
+   };
  
-     settings = mkOption {
-       type = submodule {
--        freeformType = format.type;
-+        freeformType = attrsOf (
-+          nullOr (oneOf [
-+            bool
-+            int
-+            float
-+            str
-+            (attrsOf jsonFormat.type)
-+            (listOf jsonFormat.type)
-+          ])
-+        );
+   composerLock = runCommand "composer.lock" { } ''
+     ${lib.getExe php} -r '$phar = new Phar("${finalAttrs.passthru.psalm-phar}"); $phar->extractTo(".", "composer.lock");'
+     cp composer.lock $out
+   '';
+-  vendorHash = "sha256-eViyvIXkFCH3vZXDKSuWOqa6TKPcFoZfqockuTBw4Lg=";
++  vendorHash = "sha256-HJEgwUYnhZNs2Xp6WDpg54rOUy6bCTbeRc5RNIMRqzs=";
  
-         options = {
-           APP_URL = mkOption {
-@@ -118,10 +138,21 @@ in
- 
-       default = { };
- 
-+      example = {
-+        APP_URL = "https://id.example.com";
-+        TRUST_PROXY = true;
-+        ENABLED_FEATURES = [ "cimd" ];
-+        APPEARANCE = {
-+          signInLayout = "card";
-+        };
-+      };
-+
-       description = ''
-         Environment variables to be passed.
- 
-         See [PocketID environment variables](https://pocket-id.org/docs/configuration/environment-variables).
-+
-+        Attribute sets and lists are serialized to JSON.
-       '';
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
+@@ -32,7 +32,7 @@ php.buildComposerProject2 (finalAttrs: {
+     # The PHAR file is only required to get the `composer.lock` file
+     psalm-phar = fetchurl {
+       url = "https://github.com/vimeo/psalm/releases/download/${finalAttrs.version}/psalm.phar";
+-      hash = "sha256-mxC0KtSwD2vvxynzUVkkB6EHsfT3q12952V0W9Cc80c=";
++      hash = "sha256-bph8Fv5cMgNqKu5l6ukEm4A2hiLlaHvzSz1voRWm08E=";
      };
- 
-diff --git a/nixos/tests/pocket-id.nix b/nixos/tests/pocket-id.nix
-index 5acbd9e5575d..4e5a5aabdb7c 100644
---- a/nixos/tests/pocket-id.nix
-+++ b/nixos/tests/pocket-id.nix
-@@ -19,6 +19,10 @@ in
-           enable = true;
-           settings = {
-             PORT = 10001;
-+            ENABLED_FEATURES = [ "cimd" ];
-+            APPEARANCE = {
-+              signInLayout = "card";
-+            };
-           };
-           credentials = {
-             inherit ENCRYPTION_KEY;
+     updateScript = nix-update-script {
+       extraArgs = [
