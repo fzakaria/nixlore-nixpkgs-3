@@ -1,82 +1,83 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python3Packages.reparser: drop
-Date: Fri, 25 Dec 2026 01:11:48 +0000
-Message-ID: <607097.patch.0e198b4f27e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python3Packages.rjpl: drop
+Date: Fri, 25 Dec 2026 01:11:49 +0000
+Message-ID: <607097.patch.f89acd472074@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/0e198b4f27e2af5e72017aa0cfc16a685435e848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/f89acd47207433f3f60d8cdfeead809f49a75439
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/reparser/default.nix       | 30 -------------------
+ .../python-modules/rjpl/default.nix           | 31 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 32 deletions(-)
- delete mode 100644 pkgs/development/python-modules/reparser/default.nix
+ 3 files changed, 1 insertion(+), 33 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/rjpl/default.nix
 
-diff --git a/pkgs/development/python-modules/reparser/default.nix b/pkgs/development/python-modules/reparser/default.nix
+diff --git a/pkgs/development/python-modules/rjpl/default.nix b/pkgs/development/python-modules/rjpl/default.nix
 deleted file mode 100644
-index 71b7df10d62a..000000000000
---- a/pkgs/development/python-modules/reparser/default.nix
+index 9c7c58856a4c..000000000000
+--- a/pkgs/development/python-modules/rjpl/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
+@@ -1,31 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchFromGitHub,
+-  requests,
+-  fetchPypi,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "reparser";
--  version = "1.4.3";
+-  pname = "rjpl";
+-  version = "0.3.6";
 -  format = "setuptools";
 -
--  src = fetchFromGitHub {
--    owner = "xmikos";
--    repo = "reparser";
--    rev = "v${version}";
--    hash = "sha256-AX/qfyI6is5ie2qSEWpVRAM5xrQBlDMkFhJ4y0WBZxM=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-GLNIpZuM3yuCnPyjBa8KjdaL5cFK8InluuY+LTCrimc=";
 -  };
 -
--  # no tests implemented
+-  propagatedBuildInputs = [ requests ];
+-
+-  # Module has no tests
 -  doCheck = false;
 -
--  pythonImportsCheck = [ "reparser" ];
+-  pythonImportsCheck = [ "rjpl" ];
 -
 -  meta = {
--    description = "Simple regex-based lexer/parser for inline markup";
--    homepage = "https://github.com/xmikos/reparser";
+-    description = "Library for interacting with the Rejseplanen API";
+-    homepage = "https://github.com/tomatpasser/python-rejseplanen";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ dotlambda ];
+-    maintainers = with lib.maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index ee0b6f98d433..407a4c14234f 100644
+index 407a4c14234f..6fcea2b1e865 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -821,6 +821,7 @@ mapAliases {
-   readme_renderer = throw "'readme_renderer' has been renamed to/replaced by 'readme-renderer'"; # Converted to throw 2025-10-29
-   readthedocs-sphinx-ext = throw "'readthedocs-sphinx-ext' has been removed because it was archived upstream."; # added 2025-12-03
-   recursivePthLoader = throw "'recursivePthLoader' has been renamed to/replaced by 'recursive-pth-loader'"; # Converted to throw 2025-10-29
-+  reparser = throw "'reparser' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-   repeated_test = throw "'repeated_test' has been renamed to/replaced by 'repeated-test'"; # Converted to throw 2025-10-29
-   repoze_lru = throw "'repoze_lru' has been renamed to/replaced by 'repoze-lru'"; # Converted to throw 2025-10-29
-   repoze_sphinx_autointerface = throw "'repoze_sphinx_autointerface' has been renamed to/replaced by 'repoze-sphinx-autointerface'"; # Converted to throw 2025-10-29
+@@ -834,6 +834,7 @@ mapAliases {
+   retinaface = retina-face; # Added 2026-08-13
+   retry_decorator = throw "'retry_decorator' has been renamed to/replaced by 'retry-decorator'"; # Converted to throw 2025-10-29
+   retworkx = throw "'retworkx' has been renamed to/replaced by 'rustworkx'"; # Converted to throw 2025-10-29
++  rjpl = throw "'rjpl' was removed because Home Assistant now uses 'pyrejseplan'"; # added 2026-12-24
+   rki-covid-parser = throw "rki-covid-parser has been removed because it is unmaintained and broken"; # added 2025-09-20
+   robotframework-tools = throw "'robotframework-tools' has been removed because it is unmaintained"; # Added 2026-01-19
+   roman-numerals-py = roman-numerals; # added 2025-12-03
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 96515c81bc13..fc9052277594 100644
+index fc9052277594..f805de8a4389 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18375,8 +18375,6 @@ self: super: with self; {
+@@ -18608,8 +18608,6 @@ self: super: with self; {
  
-   reorder-python-imports = callPackage ../development/python-modules/reorder-python-imports { };
+   rivet = toPythonModule (pkgs.rivet.override { python3 = python; });
  
--  reparser = callPackage ../development/python-modules/reparser { };
+-  rjpl = callPackage ../development/python-modules/rjpl { };
 -
-   repath = callPackage ../development/python-modules/repath { };
+   rjsmin = callPackage ../development/python-modules/rjsmin { };
  
-   repeated-test = callPackage ../development/python-modules/repeated-test { };
+   rkm-codes = callPackage ../development/python-modules/rkm-codes { };
