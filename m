@@ -1,93 +1,91 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3Packages.herepy: drop
-Date: Fri, 25 Dec 2026 01:11:07 +0000
-Message-ID: <607097.patch.eefe31900608@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3Packages.homeconnect: drop
+Date: Fri, 25 Dec 2026 01:11:08 +0000
+Message-ID: <607097.patch.60ce02417a21@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/eefe3190060856f8689044bac39146bef042dd46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/60ce02417a214ecd4908b836e16c41ef3235ce75
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/herepy/default.nix         | 41 -------------------
+ .../python-modules/homeconnect/default.nix    | 39 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 43 deletions(-)
- delete mode 100644 pkgs/development/python-modules/herepy/default.nix
+ 3 files changed, 1 insertion(+), 41 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/homeconnect/default.nix
 
-diff --git a/pkgs/development/python-modules/herepy/default.nix b/pkgs/development/python-modules/herepy/default.nix
+diff --git a/pkgs/development/python-modules/homeconnect/default.nix b/pkgs/development/python-modules/homeconnect/default.nix
 deleted file mode 100644
-index 0d5c3812c8f1..000000000000
---- a/pkgs/development/python-modules/herepy/default.nix
+index 02dd2611e070..000000000000
+--- a/pkgs/development/python-modules/homeconnect/default.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
+@@ -1,39 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchFromGitHub,
--  hatchling,
+-  fetchPypi,
 -  requests,
--  pytestCheckHook,
--  responses,
+-  requests-oauthlib,
+-  setuptools,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "herepy";
--  version = "3.6.6";
+-  pname = "homeconnect";
+-  version = "0.8.0";
 -  pyproject = true;
 -
--  src = fetchFromGitHub {
--    owner = "abdullahselek";
--    repo = "HerePy";
--    tag = version;
--    hash = "sha256-JJUfQClB4gExxqNfL8u//HCvnO049hm8n3zuRnB0sBE=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-W475a+TlGiKRR1EDYiFVmApmQfmft85iBQLRnbEmcuA=";
 -  };
 -
--  build-system = [ hatchling ];
+-  build-system = [ setuptools ];
 -
--  dependencies = [ requests ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--    responses
+-  dependencies = [
+-    requests
+-    requests-oauthlib
 -  ];
 -
--  pythonImportsCheck = [ "herepy" ];
+-  # Project has no tests
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "homeconnect" ];
 -
 -  meta = {
--    changelog = "https://github.com/abdullahselek/HerePy/releases/tag/${version}";
--    description = "Library that provides a Python interface to the HERE APIs";
--    homepage = "https://github.com/abdullahselek/HerePy";
+-    description = "Python client for the BSH Home Connect REST API";
+-    homepage = "https://github.com/DavidMStraub/homeconnect";
+-    changelog = "https://github.com/DavidMStraub/homeconnect/releases/tag/v${version}";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ dotlambda ];
+-    maintainers = with lib.maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 1ecc4e84046e..d6a5521c7c02 100644
+index d6a5521c7c02..7c380cc9a8d4 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -383,6 +383,7 @@ mapAliases {
-   HAP-python = throw "'HAP-python' has been renamed to/replaced by 'hap-python'"; # Converted to throw 2025-10-29
-   hcs_utils = throw "'hcs_utils' has been renamed to/replaced by 'hcs-utils'"; # Converted to throw 2025-10-29
-   heif-image-plugin = throw "heif-image-plugin has been removed due to lack of upstream maintenance and breakage. Use `pillow-heif` instead."; # added 2025-09-17
-+  herepy = throw "'herepy' was removed because Home Assistant now uses 'here-routing' and 'here-transit'"; # added 2026-12-24
-   hg-commitsigs = throw "'hg-commitsigs' was removed because it was broken"; # Added 2026-04-25
-   hglib = throw "'hglib' has been renamed to/replaced by 'python-hglib'"; # Converted to throw 2025-10-29
-   hijri-converter = hijridate; # added 2025-08-07
+@@ -391,6 +391,7 @@ mapAliases {
+   hologram = throw "'hologram' has been removed as it was unmaintained upstream"; # Added 2026-03-22
+   homeassistant-bring-api = throw "'homeassistant-bring-api' has been renamed to/replaced by 'bring-api'"; # Converted to throw 2025-10-29
+   homeassistant-stubs = throw "'homeassistant-stubs' has been archived upstream. Use the full 'home-assistant' package instead for typing information."; # added 2026-10-07"
++  homeconnect = throw "'homeconnect' was removed because Home Assistant now uses 'aiohomeconnect'"; # added 2026-12-24
+   homepluscontrol = throw "'homepluscontrol' has been removed as it was unmaintained upstream"; # Added 2026-03-22
+   howdoi = throw "'howdoi' has been removed as it was unmaintained upstream"; # Added 2026-04-19
+   HTSeq = throw "'HTSeq' has been renamed to/replaced by 'htseq'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 86d1d3ecc22a..479d5fb61e9f 100644
+index 479d5fb61e9f..f0faf860085f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7779,8 +7779,6 @@ self: super: with self; {
+@@ -7889,8 +7889,6 @@ self: super: with self; {
  
-   here-transit = callPackage ../development/python-modules/here-transit { };
+   home-connect-async = callPackage ../development/python-modules/home-connect-async { };
  
--  herepy = callPackage ../development/python-modules/herepy { };
+-  homeconnect = callPackage ../development/python-modules/homeconnect { };
 -
-   heretic-llm = callPackage ../development/python-modules/heretic-llm { };
+   homekit-audio-proxy = callPackage ../development/python-modules/homekit-audio-proxy { };
  
-   hetzner = callPackage ../development/python-modules/hetzner { };
+   homelink-integration-api = callPackage ../development/python-modules/homelink-integration-api { };
