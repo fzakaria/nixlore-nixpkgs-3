@@ -1,99 +1,70 @@
-From: "imxyy1soope1" <imxyy1soope1@users.noreply.github.com>
+From: "flaviut" <flaviut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: mautrix-telegram
-Date: Sat, 26 Dec 2026 02:06:37 +0000
-Message-ID: <607473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vtk: fix build compatibility with OCCT 8
+Date: Fri, 25 Dec 2026 18:05:07 +0000
+Message-ID: <607326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607473
-X-GitHub-Login: imxyy1soope1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607326
+X-GitHub-Login: flaviut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225180507.Sgv7TlZNYwVxPi3K4LlXyLNsxlqyER2woPantesdHSM@z>
 
-### Nixpkgs version
+This is a step in getting FreeCAD 26.3 packaged with the proper OCCT 8 release.
 
-- Unstable (27.05)
-
-### Steps to reproduce
-
-1. Run `NIXPKGS_ALLOW_INSECURE=1 nix build github:NixOS/nixpkgs/6303457f2fb12eb269851596f8f82b0a5997de1d#mautrix-telegram --impure`
-2. Wait for `pythonMetadataCheckPhase`
-3. The build fails because `.dist-info/METADATA` has version `0.15.3+dev.unknown`, while the derivation version is `0.15.3`.
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/358261701
-
-### Relevant log output
-
+## Before
 ```console
-Running phase: pythonImportsCheckPhase
-Executing pythonImportsCheckPhase
-Running phase: pythonMetadataCheckPhase
-Executing pythonMetadataCheckPhase
-The 'mautrix-telegram' derivation has version '0.15.3' but .dist-info/METADATA specifies version '0.15.3+dev.unknown'.
-This usually means that the wrong version is hardcoded in pyproject.toml or setup.{py,cfg}.
-Use the pyprojectVersionPatchHook or patch the version manually so that the project metadata matches the derivation's version.
+$ nix-build --no-out-link -E 'with import ./. {}; vtk.override { opencascade-occt = opencascade-occt_8; }'
+...
+Building CXX object IO/OCCT/CMakeFiles/IOOCCT.dir/vtkOCCTReader.cxx.o
+/build/VTK-9.5.2/IO/OCCT/vtkOCCTReader.cxx:29:10: fatal error: Standard_PrimitiveTypes.hxx: No such file or directory
+compilation terminated.
+...
+make: *** [Makefile:197: vtkOCCTReader.cxx.o] Error 2
 ```
-
-### Additional context
-
-Upstream `setup.py` gets the version from `mautrix_telegram/get_version.py`, which reads git tags and revision. Source tarball has no `.git` directory so it produces `0.15.3+dev.unknown`:
-
-- `git_tag = None`
-- `git_revision = "unknown"`
-- version = `0.15.3+dev.unknown`
-
-The newly enabled `pythonMetadataCheckPhase` now rejects this mismatch.
-
-A possible fix is to patch `git_tag` in `get_version.py` during `postPatch`:
-
-```nix
-postPatch = ''
-  substituteInPlace mautrix_telegram/get_version.py \
-    --replace-fail 'git_tag = None' 'git_tag = "v${finalAttrs.version}"'
-'';
+## After
+```console
+$ nix-build --no-out-link -E 'with import ./. {}; vtk.override { opencascade-occt = opencascade-occt_8; }'
+...
+Building CXX object IO/OCCT/CMakeFiles/IOOCCT.dir/vtkOCCTReader.cxx.o
+...
+Running phase: installPhase
 ```
+## Things done
 
-This makes both the wheel and .dist-info/METADATA report 0.15.3.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-### System metadata
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
- - system: `"x86_64-linux"`
- - host os: `Linux 7.4.0-cachyos, NixOS, 27.05 (Axolotl), 27.05.20261224.cdaea04`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.6+1`
- - nixpkgs: `/nix/store/yjyzlba60d73wrg63794s7d9x4pxhm1k-source`
-
-
-
-### Notify maintainers
-
-@nyanloutre @NickCao 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/607473
+GitHub: https://github.com/NixOS/nixpkgs/pull/607326
+base-commit: 4038324c3e30660ffdb9b7fcfbaacc2b654615f1
