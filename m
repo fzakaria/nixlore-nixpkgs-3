@@ -1,27 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] any2nix-{api, website}: init
-Date: Fri, 25 Dec 2026 20:03:11 +0000
-Message-ID: <607358.r6510077774@nixpkgs.nixlore.dev>
-In-Reply-To: <607358@nixpkgs.nixlore.dev>
-References: <607358@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 20:24:44 +0000
+Message-ID: <607358.rc5056977833@nixpkgs.nixlore.dev>
+In-Reply-To: <607358.patch.90e32285ef23@nixpkgs.nixlore.dev>
+References: <607358@nixpkgs.nixlore.dev> <607358.patch.90e32285ef23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358#pullrequestreview-6510077774
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358#discussion_r5056977833
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225200311.O0eczoCFnEGQVtd-DorQBH3r--lzwtEgDdUZVKXyhf8@z>
+Message-ID: <20261225202444.UHSEifZq3lQCKHJJ8osHBquAuv120UWNVaBjAOoby_M@z>
 
-Thanks for contributing to the documentation.
+> diff --git a/pkgs/by-name/an/any2nix-api/package.nix b/pkgs/by-name/an/any2nix-api/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  passthru = {
+> +    tests = {
+> +      inherit (nixosTests) any2nix-api;
+> +    };
+> +    updateScript = nix-update-script { };
+> +  };
+> +  meta = {
+> +    description = "JSON-based API for translating from different formats to Nix.";
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+applies to the files added under `pkgs/by-name/an`:
+* description should not end with a period
+* missing changelog?
+* i think the newlines in these files might've gotten dropped, I see the other files have them
