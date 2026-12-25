@@ -1,50 +1,55 @@
-From: "Adib Hanna" <adibhanna@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zennotes-desktop: 2.88.0 -> 2.102.1
-Date: Fri, 25 Dec 2026 15:35:14 +0000
-Message-ID: <607259.patch.f389fa2f1808@nixpkgs.nixlore.dev>
-In-Reply-To: <607259@nixpkgs.nixlore.dev>
-References: <607259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sphinxHook: run @sphinxBuild@ in __sphinxRoot
+Date: Fri, 25 Dec 2026 15:35:22 +0000
+Message-ID: <607260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607259/commits/f389fa2f1808d6d5d1b3b001a50698c46a59bd2f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607260
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f758abf4c835c9cc035557dd721ba9c645276f9e)
----
- pkgs/by-name/ze/zennotes-desktop/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Apparently these paths are assumed to be relative to conf.py.
 
-diff --git a/pkgs/by-name/ze/zennotes-desktop/package.nix b/pkgs/by-name/ze/zennotes-desktop/package.nix
-index a737572e3d25..67be9f34a0b4 100644
---- a/pkgs/by-name/ze/zennotes-desktop/package.nix
-+++ b/pkgs/by-name/ze/zennotes-desktop/package.nix
-@@ -13,14 +13,14 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "zennotes-desktop";
--  version = "2.88.0";
--  npmDepsHash = "sha256-98IuhOR+F2FLGvtjF0JAJolv/VzX1HmyEE4N+unvsBo=";
-+  version = "2.102.1";
-+  npmDepsHash = "sha256-HeIxZVePBguYtUlsTep7Lqzv0XBtDKdFlzygfc9KLao=";
- 
-   src = fetchFromGitHub {
-     owner = "ZenNotes";
-     repo = "zennotes";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2Ztn3cfL+9qjt9j5JZHwGBjAaC3Qj4G9ZXb2qB/UcD0=";
-+    hash = "sha256-hN8yE6IWsnVClVRmsRKITJFf/SgQglOStqjOd5MYtIc=";
-   };
- 
-   npmWorkspace = "apps/desktop";
-@@ -77,7 +77,7 @@ buildNpmPackage (finalAttrs: {
- 
-   desktopItems = [
-     (makeDesktopItem {
--      name = "zennotes-desktop";
-+      name = "zennotes";
-       desktopName = "ZenNotes";
-       exec = "zennotes-desktop %U";
-       icon = "zennotes-desktop";
+In a subshell, change working directory to that location before running @sphinxBuild@, and keep the output dir the same.
+
+Fixes #607229
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607260
+base-commit: f0042b14e43f9400e4cdf8081856434e1e24ba03
