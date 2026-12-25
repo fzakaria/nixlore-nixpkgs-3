@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tbls: 1.97.0 -> 1.98.0
-Date: Fri, 25 Dec 2026 12:47:37 +0000
-Message-ID: <607203.patch.3b7914c42dde@nixpkgs.nixlore.dev>
-In-Reply-To: <607203@nixpkgs.nixlore.dev>
-References: <607203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] termscp: 1.2.2 -> 1.2.3
+Date: Fri, 25 Dec 2026 12:47:47 +0000
+Message-ID: <604465.c8066638428@nixpkgs.nixlore.dev>
+In-Reply-To: <604465@nixpkgs.nixlore.dev>
+References: <604465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607203/commits/3b7914c42dde0aa9d27682b2a741a8a8c01e08c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604465#issuecomment-8066638428
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tb/tbls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tb/tbls/package.nix b/pkgs/by-name/tb/tbls/package.nix
-index a0134613fdc1..d4c9e707ced9 100644
---- a/pkgs/by-name/tb/tbls/package.nix
-+++ b/pkgs/by-name/tb/tbls/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tbls";
--  version = "1.97.0";
-+  version = "1.98.0";
- 
-   src = fetchFromGitHub {
-     owner = "k1LoW";
-     repo = "tbls";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LgfHhZQFuHII56Hus+ur46utKcn+zFIdjS19kvhzLjo=";
-+    hash = "sha256-xVk+TEZwYFMuTCFaLkli+0vp4MGzW5IuTvZzidFEEtY=";
-   };
- 
--  vendorHash = "sha256-jbM+Fnsq0z0ac860yYwfdWZYc4XLYV19W46sDNYHh98=";
-+  vendorHash = "sha256-Tetl1nor7XJWCsORZ5OnavO7sbq6smKY57aAUY8gcoo=";
- 
-   excludedPackages = [ "scripts/jsonschema" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604465`
+Commit: `738e8575e4d0d0b596f7b73a1cb5d13f9aca4e1c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- termscp
