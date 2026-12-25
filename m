@@ -1,31 +1,54 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.ghc9103DebianBinary: init
-Date: Fri, 25 Dec 2026 16:58:24 +0000
-Message-ID: <607234.rc5056171093@nixpkgs.nixlore.dev>
-In-Reply-To: <607234.rc5055521670@nixpkgs.nixlore.dev>
-References: <607234@nixpkgs.nixlore.dev> <607234.rc5055521670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asahi-fwextract: fix build
+Date: Fri, 25 Dec 2026 16:59:10 +0000
+Message-ID: <607297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607234#discussion_r5056171093
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607297
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/9.10.3-debian-binary.nix b/pkgs/development/compilers/ghc/9.10.3-debian-binary.nix
-> @@ -0,0 +1,357 @@
-> [...]
-> +      ];
-> +    };
-> +    powerpc64-linux = {
-> +      toolPrefix = "powerpc64-linux-gnu-";
-> +      src = {
-> +        urls = [
-> +          "https://deb.debian.org/debian/pool/main/g/ghc/ghc_9.10.3-4_ppc64el.deb"
-> +          "https://snapshot.debian.org/archive/debian/20261225T123334Z/pool/main/g/ghc/ghc_9.10.3-4_ppc64el.deb"
+The python library is called asahi_firmware, but it currently only exposes a single entrypoint, asahi-fwextract, under which it is exposed in nixpkgs.
 
-This is [powerpc64le-linux](https://wiki.debian.org/ppc64el) (little-endian, POWER8 or later, AltiVec + VSX extensions), not [powerpc64-linux](https://wiki.debian.org/PPC64) (big-endian, supports much older CPUs, only *maybe* AltiVec). ppc64el lives in Debian proper because it's what IBM still supports, ppc64 lives in Debian Ports instead: https://www.debian.org/ports/
+A new hook complains about this, so update pname to asahi_firmware, but keep asahi-fwextract as the nixpkgs attribute to avoid unnecessary churn for end-users.
+Also patch the version string to match the tag we fetch, to avoid yet another hook failing the build.
 
-Please stick to `ftp.ports.debian.org/debian-ports/pool-ppc64` for the live URL, and `snapshot.debian.org/archive/debian-ports/<timestamp>/pool-ppc64` for the longer-living one.
+## Things done
 
-Adding a separate `ghc*DebianBinary` entry for powerpc64le-linux was being done in https://github.com/NixOS/nixpkgs/pull/489139 , seems like it was waiting for one of GHC maintainers to give it another look before it went stale?
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607297
+base-commit: fe26bfef8c0855b6797f103d4354c25645fef303
