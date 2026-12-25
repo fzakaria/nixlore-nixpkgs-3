@@ -1,19 +1,44 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dnsmasq: enable strictDeps, structuredAttrs
-Date: Fri, 25 Dec 2026 19:19:47 +0000
-Message-ID: <607343.r6509886955@nixpkgs.nixlore.dev>
-In-Reply-To: <607343@nixpkgs.nixlore.dev>
-References: <607343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] zennotes-desktop: 2.88.0 -> 2.102.1
+Date: Fri, 25 Dec 2026 19:33:24 +0000
+Message-ID: <607259.c8074687825@nixpkgs.nixlore.dev>
+In-Reply-To: <607259@nixpkgs.nixlore.dev>
+References: <607259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607343#pullrequestreview-6509886955
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607259#issuecomment-8074687825
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225191947.q2gQdFi-8ndCt26rz8SwUgWB-qykYrH_mbgRzQiSgrA@z>
 
-The PR's base branch is set to `master`, and this PR causes 516 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+## :white_check_mark: `nixpkgs-review` result for [#607259](https://github.com/NixOS/nixpkgs/pull/607259)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 607259`
+Commit: [`f389fa2f1808d6d5d1b3b001a50698c46a59bd2f`](https://github.com/NixOS/nixpkgs/commit/f389fa2f1808d6d5d1b3b001a50698c46a59bd2f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f389fa2f1808d6d5d1b3b001a50698c46a59bd2f..pull/607259/head))
+Merge: [`90b50ffe14642edafddeb6daa06b6d48da49b818`](https://github.com/NixOS/nixpkgs/commit/90b50ffe14642edafddeb6daa06b6d48da49b818)
+
+Logs: https://github.com/ShowhyT/nixpkgs-review-gha/actions/runs/51835017311/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zennotes-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zennotes-desktop
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- zennotes-desktop
