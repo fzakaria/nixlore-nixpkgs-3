@@ -1,27 +1,17 @@
-From: "Blu3SoulsIT" <Blu3SoulsIT@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arcdps-log-manager: dotnet 8 -> 10
-Date: Fri, 25 Dec 2026 17:26:15 +0000
-Message-ID: <607036.c8072247165@nixpkgs.nixlore.dev>
-In-Reply-To: <607036@nixpkgs.nixlore.dev>
-References: <607036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gopher64: 1.2.2 -> 1.2.6
+Date: Fri, 25 Dec 2026 17:26:28 +0000
+Message-ID: <606946.c8072251526@nixpkgs.nixlore.dev>
+In-Reply-To: <606946@nixpkgs.nixlore.dev>
+References: <606946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607036#issuecomment-8072247165
-X-GitHub-Login: Blu3SoulsIT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606946#issuecomment-8072251526
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Newest version needs 1.101.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607036`
-Commit: `cd9c6945072d83e7bf15a8113210b969f17ff446`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- arcdps-log-manager
+why does a project gotta be so bleeding edge...
