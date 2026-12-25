@@ -1,40 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-mysqlclient: 2.3.0.20261122 -> 2.3.0.20261220
-Date: Fri, 25 Dec 2026 17:04:49 +0000
-Message-ID: <607303.patch.b351baa77ba7@nixpkgs.nixlore.dev>
-In-Reply-To: <607303@nixpkgs.nixlore.dev>
-References: <607303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shadow: 4.20.5 -> 4.21.1
+Date: Fri, 25 Dec 2026 04:53:03 +0000
+Message-ID: <607125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607303/commits/b351baa77ba722d82368f9262a396cc39b43be20
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607125
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225045303.i8xBwJ3oYYOSkaI1T-ZmMh_lfrZ7H7FJEFWB17G6fnI@z>
+
+Diff: https://github.com/shadow-maint/shadow/compare/4.20.5...4.21.1
+
+Changelog: https://github.com/shadow-maint/shadow/releases/tag/4.21.1
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/types-mysqlclient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/types-mysqlclient/default.nix b/pkgs/development/python-modules/types-mysqlclient/default.nix
-index 52ec103bd1ae..26671d95ca52 100644
---- a/pkgs/development/python-modules/types-mysqlclient/default.nix
-+++ b/pkgs/development/python-modules/types-mysqlclient/default.nix
-@@ -5,7 +5,7 @@
-   setuptools,
- }:
- let
--  version = "2.3.0.20261122";
-+  version = "2.3.0.20261220";
- in
- buildPythonPackage {
-   inherit version;
-@@ -15,7 +15,7 @@ buildPythonPackage {
-   src = fetchPypi {
-     inherit version;
-     pname = "types_mysqlclient";
--    hash = "sha256-dVW2jTtpEXiAIsQQPcikD7qSZ/Dg8TDr7MKzgm5l1T8=";
-+    hash = "sha256-9BMrVYdKR2jFOe/fLMc1Vh3+H6c7swgLL89bZFNUiHM=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/607125
+base-commit: 2c9e580ebd1a95beff231a09d789d4db531f66a7
