@@ -1,17 +1,18 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "realhackcraft" <realhackcraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnircm: init at 1.1.1
-Date: Sat, 26 Dec 2026 21:57:32 +0000
-Message-ID: <607113.r6517294420@nixpkgs.nixlore.dev>
-In-Reply-To: <607113@nixpkgs.nixlore.dev>
-References: <607113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update realhackcraft's Matrix ID
+Date: Fri, 25 Dec 2026 17:47:43 +0000
+Message-ID: <607320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607113#pullrequestreview-6517294420
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607320
+X-GitHub-Login: realhackcraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225174743.HWzyM5gIRrHJlZnEAQ8g9pSYhmBmH7Cv0o2bQpQUF_U@z>
 
-Approved.
+Updated the Matrix ID for Hackcraft.
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607320
+base-commit: a1ee655979b174909c9c62d2a0f66f1f8862b1f0
