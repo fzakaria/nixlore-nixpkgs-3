@@ -1,38 +1,38 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/54] mmg: use meta.cmakeConfigModules
-Date: Fri, 25 Dec 2026 13:44:26 +0000
-Message-ID: <607221.patch.62eb4ccbd06b@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/54] mpv-unwrapped: use meta.pkgConfigModules
+Date: Fri, 25 Dec 2026 13:44:27 +0000
+Message-ID: <607221.patch.44ac14ff2a3a@nixpkgs.nixlore.dev>
 In-Reply-To: <607221@nixpkgs.nixlore.dev>
 References: <607221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/62eb4ccbd06b642acfdd4aae9b3f3cfa973971b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/44ac14ff2a3a2a76870f9e2daa85cdd21d0cd91b
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225134426.cxUcBjyrS9ShZwbT174gmtJIrD9M6TCw7nsbhj9KwMM@z>
+Message-ID: <20261225134427.3-pAZ9Wxg3I9xP_YLrWIq8qlRK0TNsA69jFCwjPJxEg@z>
 
 ---
- pkgs/by-name/mm/mmg/package.nix | 2 +-
+ pkgs/by-name/mp/mpv-unwrapped/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/mm/mmg/package.nix b/pkgs/by-name/mm/mmg/package.nix
-index 5ee5814cfd14..3d823b705f36 100644
---- a/pkgs/by-name/mm/mmg/package.nix
-+++ b/pkgs/by-name/mm/mmg/package.nix
-@@ -51,7 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/mp/mpv-unwrapped/package.nix b/pkgs/by-name/mp/mpv-unwrapped/package.nix
+index 3f1a1a0074e7..84ffec1711fe 100644
+--- a/pkgs/by-name/mp/mpv-unwrapped/package.nix
++++ b/pkgs/by-name/mp/mpv-unwrapped/package.nix
+@@ -302,7 +302,6 @@ stdenv.mkDerivation (finalAttrs: {
  
-   passthru.tests = {
-     cmake-config = testers.hasCmakeConfigModules {
--      moduleNames = [ "mmg" ];
-       package = finalAttrs.finalPackage;
+       pkg-config = testers.hasPkgConfigModules {
+         package = finalAttrs.finalPackage;
+-        moduleNames = [ "mpv" ];
+       };
      };
    };
-@@ -62,5 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -326,5 +325,6 @@ stdenv.mkDerivation (finalAttrs: {
+       SchweGELBin
+     ];
      platforms = lib.platforms.unix;
-     license = lib.licenses.lgpl3Plus;
-     maintainers = with lib.maintainers; [ mkez ];
-+    cmakeConfigModules = [ "mmg" ];
++    pkgConfigModules = [ "mpv" ];
    };
  })
