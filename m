@@ -1,87 +1,92 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python3Packages.pynanoleaf: drop
-Date: Fri, 25 Dec 2026 01:11:31 +0000
-Message-ID: <607097.patch.3f34ccfb3506@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python3Packages.pynello: drop
+Date: Fri, 25 Dec 2026 01:11:32 +0000
+Message-ID: <607097.patch.39956d6e65f1@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/3f34ccfb35069edc82f893dcf29bf302ce7b094a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/39956d6e65f16a08498304c9c83ea46488e08939
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pynanoleaf/default.nix     | 35 -------------------
+ .../python-modules/pynello/default.nix        | 40 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 37 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pynanoleaf/default.nix
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 42 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pynello/default.nix
 
-diff --git a/pkgs/development/python-modules/pynanoleaf/default.nix b/pkgs/development/python-modules/pynanoleaf/default.nix
+diff --git a/pkgs/development/python-modules/pynello/default.nix b/pkgs/development/python-modules/pynello/default.nix
 deleted file mode 100644
-index 0c22beb5cffe..000000000000
---- a/pkgs/development/python-modules/pynanoleaf/default.nix
+index 62ba307a0cf2..000000000000
+--- a/pkgs/development/python-modules/pynello/default.nix
 +++ /dev/null
-@@ -1,35 +0,0 @@
+@@ -1,40 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchPypi,
+-  fetchFromGitHub,
+-  python-dateutil,
 -  requests,
--  setuptools,
+-  requests-oauthlib,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "pynanoleaf";
--  version = "0.1.1";
--  pyproject = true;
+-  pname = "pynello";
+-  version = "2.0.3";
+-  format = "setuptools";
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-MqCDdZxPmeAZ4AE2cEh4Qfjt+AfHoHdCqXH6GHBwcqc=";
+-  src = fetchFromGitHub {
+-    owner = "pschmitt";
+-    repo = "pynello";
+-    rev = version;
+-    hash = "sha256-sUy37sEPEMyFYFVBzFVdcg31nZAyC+Ricm4LqxmjuQQ=";
 -  };
 -
--  build-system = [ setuptools ];
+-  propagatedBuildInputs = [
+-    python-dateutil
+-    requests
+-    requests-oauthlib
+-  ];
 -
--  dependencies = [ requests ];
--
--  # pynanoleaf does not contain tests
+-  # Project has no tests
 -  doCheck = false;
 -
--  pythonImportsCheck = [ "pynanoleaf" ];
+-  pythonImportsCheck = [ "pynello" ];
 -
 -  meta = {
--    description = "Python3 wrapper for the Nanoleaf API, capable of controlling both Nanoleaf Aurora and Nanoleaf Canvas";
--    homepage = "https://github.com/Oro/pynanoleaf";
--    changelog = "https://github.com/Oro/pynanoleaf/releases/tag/${version}";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ oro ];
+-    description = "Python library for nello.io intercoms";
+-    mainProgram = "nello";
+-    homepage = "https://github.com/pschmitt/pynello";
+-    license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 4d0b59d15aa4..1fe4410093da 100644
+index 1fe4410093da..8f738660694b 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -688,6 +688,7 @@ mapAliases {
-   PyMVGLive = throw "'PyMVGLive' has been renamed to/replaced by 'pymvglive'"; # Converted to throw 2025-10-29
+@@ -689,6 +689,7 @@ mapAliases {
    pymyq = throw "'pymyq' has been renamed to/replaced by 'python-myq'"; # Converted to throw 2025-10-29
    pymystem3 = throw "'pymystem3' has been removed because it is broken and unmaintained"; # Added 2026-04-19
-+  pynanoleaf = throw "'pynanoleaf' was removed because Home Assistant now uses 'aionanoleaf2'"; # added 2026-12-24
+   pynanoleaf = throw "'pynanoleaf' was removed because Home Assistant now uses 'aionanoleaf2'"; # added 2026-12-24
++  pynello = throw "'pynello' was removed because Home Assistant no longer uses it"; # added 2026-12-24
    pynotifier = py-notifier; # Added 2026-07-27
    pynslookup = throw "'pynslookup' has been renamed to 'nslookup'"; # Added 2026-08-10
    pyobject = throw "'pyobject' has been removed because it was only supporting python 2"; # Added 2026-01-24
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cf4b7587d24a..479f026016ee 100644
+index 479f026016ee..107c6ed045f8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15906,8 +15906,6 @@ self: super: with self; {
+@@ -15912,8 +15912,6 @@ self: super: with self; {
  
-   pynamodb = callPackage ../development/python-modules/pynamodb { };
+   pynecil = callPackage ../development/python-modules/pynecil { };
  
--  pynanoleaf = callPackage ../development/python-modules/pynanoleaf { };
+-  pynello = callPackage ../development/python-modules/pynello { };
 -
-   pynauty = callPackage ../development/python-modules/pynauty { };
+   pynentry = callPackage ../development/python-modules/pynentry { };
  
-   pync = callPackage ../development/python-modules/pync { inherit (pkgs) which; };
+   pynest2d = callPackage ../development/python-modules/pynest2d { };
