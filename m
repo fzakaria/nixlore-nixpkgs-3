@@ -1,93 +1,83 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python3Packages.nanoleaf: drop
-Date: Fri, 25 Dec 2026 01:11:16 +0000
-Message-ID: <607097.patch.621378aec397@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python3Packages.onkyo-eiscp: drop
+Date: Fri, 25 Dec 2026 01:11:17 +0000
+Message-ID: <607097.patch.692ea564a043@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/621378aec3970a251ab92c694978b5c763d88e23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/692ea564a04323bd6ef9e80cad3560bbeaf3835e
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nanoleaf/default.nix       | 41 -------------------
+ .../python-modules/onkyo-eiscp/default.nix    | 31 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 43 deletions(-)
- delete mode 100644 pkgs/development/python-modules/nanoleaf/default.nix
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 33 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/onkyo-eiscp/default.nix
 
-diff --git a/pkgs/development/python-modules/nanoleaf/default.nix b/pkgs/development/python-modules/nanoleaf/default.nix
+diff --git a/pkgs/development/python-modules/onkyo-eiscp/default.nix b/pkgs/development/python-modules/onkyo-eiscp/default.nix
 deleted file mode 100644
-index abec7296539e..000000000000
---- a/pkgs/development/python-modules/nanoleaf/default.nix
+index 5e59a60a41d6..000000000000
+--- a/pkgs/development/python-modules/onkyo-eiscp/default.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
+@@ -1,31 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchPypi,
--  requests,
--  setuptools,
+-  docopt,
+-  netifaces,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "nanoleaf";
--  version = "0.4.1";
--  pyproject = true;
+-  pname = "onkyo-eiscp";
+-  version = "1.2.7";
+-  format = "setuptools";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-GmnwW/IleBlvsGj1YwSPZrOho9uVlWeNzpZX6VbstZ0=";
+-    hash = "sha256-dhq7FsZUoRNnY7kn0JQXTUHygoCeROoyzUfhmd152ck=";
 -  };
 -
--  prePatch = ''
--    sed -i '/^gitVersion =/d' setup.py
--    substituteInPlace setup.py \
--      --replace-fail 'gitVersion' '"${version}"'
--  '';
--
--  build-system = [ setuptools ];
--
--  dependencies = [ requests ];
--
--  # Module has no test
--  doCheck = false;
--
--  pythonImportsCheck = [ "nanoleaf" ];
+-  propagatedBuildInputs = [
+-    docopt
+-    netifaces
+-  ];
 -
 -  meta = {
--    description = "Module for interacting with Nanoleaf Aurora lighting";
--    homepage = "https://github.com/software-2/nanoleaf";
--    changelog = "https://github.com/software-2/nanoleaf/releases/tag/${version}";
+-    description = "Control Onkyo receivers over ethernet";
+-    mainProgram = "onkyo";
+-    homepage = "https://github.com/miracle2k/onkyo-eiscp";
 -    license = lib.licenses.mit;
--    maintainers = [ ];
+-    maintainers = with lib.maintainers; [ peterhoeg ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 2ed8bd6c6be5..f742174eb32e 100644
+index f742174eb32e..a7a30392ac85 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -527,6 +527,7 @@ mapAliases {
-   mypermobil = throw "'mypermobil' was removed because Home Assistant dropped the integration"; # added 2026-08-05
-   mysql-connector = mysql-connector-python; # added 2026-06-21
-   myst-docutils = warnAlias "'myst-docutils' has been removed as it was identical to 'myst-parser'" myst-parser;
-+  nanoleaf = throw "'nanoleaf' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-   nanomsg-python = warnAlias "'nanomsg-python' has been renamed to 'nanomsg'" nanomsg; # added 2026-11-25
-   napari-npe2 = warnAlias "napari-npe2 has been renamed to 'npe2'" npe2; # added 2026-07-28
-   net2grid = throw "'net2grid' has been renamed to/replaced by 'gridnet'"; # Converted to throw 2025-10-29
+@@ -559,6 +559,7 @@ mapAliases {
+   objax = throw "objax has been removed because the upstream project was archived."; # Added 2025-10-04
+   ocrmypdf_16 = throw "'ocrmypdf_16' was removed because paperless-ngx no longer uses it"; # Added 2026-07-23
+   ofxclient = throw "ofxclient has been removed as upstream has been unmaintained for 6 years"; # Added 2025-08-26
++  onkyo-eiscp = throw "'onkyo-eiscp' was removed because Home Assistant now uses 'aioonkyo'"; # added 2026-12-24
+   openai-triton = throw "'openai-triton' has been renamed to/replaced by 'triton'"; # Converted to throw 2025-10-29
+   openai-triton-bin = throw "'openai-triton-bin' has been renamed to/replaced by 'triton-bin'"; # Converted to throw 2025-10-29
+   openai-triton-cuda = throw "'openai-triton-cuda' has been renamed to/replaced by 'triton-cuda'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5e3c83143daa..f82865e21548 100644
+index f82865e21548..2ae8e74db3d3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12099,8 +12099,6 @@ self: super: with self; {
+@@ -12767,8 +12767,6 @@ self: super: with self; {
  
-   nanoid = callPackage ../development/python-modules/nanoid { };
+   onigurumacffi = callPackage ../development/python-modules/onigurumacffi { };
  
--  nanoleaf = callPackage ../development/python-modules/nanoleaf { };
+-  onkyo-eiscp = callPackage ../development/python-modules/onkyo-eiscp { };
 -
-   nanomsg = callPackage ../development/python-modules/nanomsg {
-     inherit (pkgs) nanomsg;
-   };
+   online-judge-api-client = callPackage ../development/python-modules/online-judge-api-client { };
+ 
+   online-judge-tools = callPackage ../development/python-modules/online-judge-tools { };
