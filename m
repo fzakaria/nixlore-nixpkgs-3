@@ -1,27 +1,27 @@
-From: "gbr-ufs" <gbr-ufs@users.noreply.github.com>
+From: "gs-101" <gs-101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] any2nix-{api, website}: init
-Date: Fri, 25 Dec 2026 21:17:07 +0000
-Message-ID: <607358.rc5057177631@nixpkgs.nixlore.dev>
-In-Reply-To: <607358.rc5057014204@nixpkgs.nixlore.dev>
-References: <607358@nixpkgs.nixlore.dev> <607358.rc5057014204@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 21:17:36 +0000
+Message-ID: <607358.rc5057179529@nixpkgs.nixlore.dev>
+In-Reply-To: <607358.rc5057017288@nixpkgs.nixlore.dev>
+References: <607358@nixpkgs.nixlore.dev> <607358.rc5057017288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358#discussion_r5057177631
-X-GitHub-Login: gbr-ufs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358#discussion_r5057179529
+X-GitHub-Login: gs-101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/any2nix-cli/package.nix b/pkgs/by-name/an/any2nix-cli/package.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/nixos/modules/services/misc/any2nix-api.nix b/nixos/modules/services/misc/any2nix-api.nix
+> @@ -0,0 +1,90 @@
 > [...]
-> +  postInstall = ''
-> +    $out/bin/any2nix --man > any2nix.1
-> +    installManPage any2nix.1
-> +    installShellCompletion --cmd any2nix \
-> +      --bash <($out/bin/any2nix --completions bash) \
-> +      --zsh <($out/bin/any2nix --completions zsh) \
-> +      --fish <($out/bin/any2nix --completions fish)
-> +  '';
+> +      description = ''
+> +        The IP address on which any2nix-api listens.
+> +      '';
+> +    };
+> +
+> +    port = lib.mkOption {
+> +      type = lib.types.port;
+> +      default = 3000;
 
-Thanks, I actually just learned about this from a different PR, but didn't apply here because I wanted quickly migrate this project to this account.
+These are not really meant to be used together because you can enable the `api` feature for the  `any2nix-website` crate to get an `/api` endpoint (which is actually `any2nix-api` underneath). That's mentioned [on the README](https://tangled.org/gs-101.dev/any2nix/tree/main/any2nix-website#crate-features), but maybe I should clarify this somewhere in here.
