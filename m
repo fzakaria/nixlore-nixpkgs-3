@@ -1,15 +1,27 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amberol: background playback fails
-Date: Fri, 25 Dec 2026 09:25:27 +0000
-Message-ID: <607132.c8062222791@nixpkgs.nixlore.dev>
-In-Reply-To: <607132@nixpkgs.nixlore.dev>
-References: <607132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/initrd: add PKCS#11 support for LUKS unlocking
+Date: Fri, 25 Dec 2026 09:27:30 +0000
+Message-ID: <607101.rc5054077658@nixpkgs.nixlore.dev>
+In-Reply-To: <607101.patch.da2c332a3125@nixpkgs.nixlore.dev>
+References: <607101@nixpkgs.nixlore.dev> <607101.patch.da2c332a3125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607132#issuecomment-8062222791
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607101#discussion_r5054077658
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also noticed this problem. It works well normally but if you start it from the command line the background play doesn't work. I thought this is expected though.
+> diff --git a/nixos/tests/systemd-initrd-luks-pkcs11.nix b/nixos/tests/systemd-initrd-luks-pkcs11.nix
+> @@ -0,0 +1,184 @@
+> [...]
+> +
+> +  # Allow the test node to set nixpkgs.overlays for the vmTools workaround.
+> +  node.pkgsReadOnly = false;
+> +
+> +  nodes.machine =
+> +    { pkgs, ... }:
+> +    {
+> +      # Temporary workaround: vmTools.initrdUtils omits libz.so.1. The disk
+
+Why and where do you need libz.so.1? Is there another issue / PR tracking the underlying issue?
