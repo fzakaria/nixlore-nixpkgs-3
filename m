@@ -1,18 +1,16 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tauon: use finalAttrs
-Date: Fri, 25 Dec 2026 17:18:40 +0000
-Message-ID: <607298.r6509336319@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 17:23:42 +0000
+Message-ID: <607298.c8072197890@nixpkgs.nixlore.dev>
 In-Reply-To: <607298@nixpkgs.nixlore.dev>
 References: <607298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607298#pullrequestreview-6509336319
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607298#issuecomment-8072197890
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225171840.y7Rlp5LFKS-Epn_vkXwa2DntHXfNeAVEGd6q7v9k5q0@z>
+Message-ID: <20261225172342.HCqc0ais-qTchQry_41zAnQjMa3COHQUUTqaRAWi0ms@z>
 
-Changes requested.
-
-See earlier comment.
+Oops, didn't see that you fixed it a couple minutes before I did. I removed the commit.
