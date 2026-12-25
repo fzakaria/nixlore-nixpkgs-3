@@ -1,18 +1,19 @@
-From: "cwelik67" <cwelik67@users.noreply.github.com>
+From: "alorans" <alorans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pelikan-na-rowerze: init at 0.1.0
-Date: Fri, 25 Dec 2026 01:35:39 +0000
-Message-ID: <607098.c8052313502@nixpkgs.nixlore.dev>
-In-Reply-To: <607098@nixpkgs.nixlore.dev>
-References: <607098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq1: 1.10.10 -> 1.10.13
+Date: Fri, 25 Dec 2026 01:48:36 +0000
+Message-ID: <594509.rc5051688001@nixpkgs.nixlore.dev>
+In-Reply-To: <594509.patch.b6ebdcb8c8f2@nixpkgs.nixlore.dev>
+References: <594509@nixpkgs.nixlore.dev> <594509.patch.b6ebdcb8c8f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607098#issuecomment-8052313502
-X-GitHub-Login: cwelik67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594509#discussion_r5051688001
+X-GitHub-Login: alorans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225013539.pRYxEL2QUMFU3c-IoV5TY6hqORTP-baq17xp_mz3Stg@z>
 
-Force-pushed a squashed commit and fixed the failing Actions: added `cwelik67` to the maintainer list and `meta.maintainers` to the package, which should fix `Lint / nixpkgs-vet`.
+> diff --git a/pkgs/by-name/bi/bisq1/package.nix b/pkgs/by-name/bi/bisq1/package.nix
 
-囍 Also, by popular demand: a Chinese-style lesbian wedding (Korone ♥ Okayu) was held over at https://github.com/cwelik67/chinski-lesbijski-slub — the pelican was the ring bearer. 🦩💜
+With the enableJavaFX override, this results in version openjdk 21.0.11 and Zulu21.50+19-CA. This is vulnerable to java4shell.
+
+By removing the override and just using `jdk = zulu21`, it results in the patched version opendfk 21.0.13.1 and Zulu21.53+201+CA, which is safe.
