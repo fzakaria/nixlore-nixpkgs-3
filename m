@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keycloakPlugins.keycloak-orgs: 0.205 -> 0.217
-Date: Fri, 25 Dec 2026 20:51:20 +0000
-Message-ID: <607384.patch.5b9a78f3c131@nixpkgs.nixlore.dev>
-In-Reply-To: <607384@nixpkgs.nixlore.dev>
-References: <607384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ixwebsocket: 12.1.0 -> 13.0.0
+Date: Fri, 25 Dec 2026 20:51:55 +0000
+Message-ID: <595311.c8076158742@nixpkgs.nixlore.dev>
+In-Reply-To: <595311@nixpkgs.nixlore.dev>
+References: <595311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607384/commits/5b9a78f3c1317e0dc83885d1c991dc69e2ef2d1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595311#issuecomment-8076158742
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@MysaaJava wants to merge this PR.
 
-diff --git a/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix b/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix
-index c087baeaa846..48bdf3349b10 100644
---- a/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix
-+++ b/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix
-@@ -6,16 +6,16 @@
- }:
- maven.buildMavenPackage (finalAttrs: {
-   pname = "keycloak-orgs";
--  version = "0.205";
-+  version = "0.217";
- 
-   src = fetchFromGitHub {
-     owner = "p2-inc";
-     repo = "keycloak-orgs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/JYoZG7YZUCLi+ZTyRC0dtWt4EtfbqO4gTup/vXZphA=";
-+    hash = "sha256-ms/TjAszGrzngbHl6qKX3LoTWg31eW0mXPJ1O+nkYW8=";
-   };
- 
--  mvnHash = "sha256-tNEH593YoDR7ZY6DPOIFFzTeY/hCXEzluv3ejle8VRw=";
-+  mvnHash = "sha256-DQpJU3qvllkZN7ixl/V/WgDfIfwbYS/HcOT8yhPrSsA=";
- 
-   # no .git present, so give buildnumber a fallback and skip the spotless check
-   mvnParameters = "-Dmaven.buildNumber.revisionOnScmFailure=v${finalAttrs.version} -DskipTests -Dspotless.check.skip=true";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: MysaaJava is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: MysaaJava is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
