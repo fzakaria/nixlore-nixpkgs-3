@@ -1,17 +1,29 @@
-From: "uzytkownik" <uzytkownik@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.hid-parser-0.1.0: requires flit-core 3.x
-Date: Fri, 25 Dec 2026 08:54:28 +0000
-Message-ID: <607147.c8061564597@nixpkgs.nixlore.dev>
-In-Reply-To: <607147@nixpkgs.nixlore.dev>
-References: <607147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fastbencode: enable tests
+Date: Fri, 25 Dec 2026 08:54:55 +0000
+Message-ID: <606102.rc5053921827@nixpkgs.nixlore.dev>
+In-Reply-To: <606102.rc5050292307@nixpkgs.nixlore.dev>
+References: <606102@nixpkgs.nixlore.dev> <606102.rc5050292307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607147#issuecomment-8061564597
-X-GitHub-Login: uzytkownik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606102#discussion_r5053921827
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are no maintainers but solaar and hardware.logitech.wireless.enable depend on it. Adding solaar maintainers:
+> diff --git a/pkgs/development/python-modules/fastbencode/default.nix b/pkgs/development/python-modules/fastbencode/default.nix
+> @@ -40,17 +40,18 @@ buildPythonPackage rec {
+>  
+>    pythonImportsCheck = [ "fastbencode" ];
+>  
+> -  checkPhase = ''
+> -    runHook preCheck
+> -    ${python.interpreter} -m unittest tests.test_suite
+> -    runHook postCheck
+> +  nativeCheckInputs = [ unittestCheckHook ];
 
-@spinus @ysndr @oxalica @ilkecan @Svenum
+I rebased PR #525430 which teaches `unittestCheckHook` structural flags like `pytestCheckHook`.
+It also updated the document adding the caveats of using `pytestCheckHook` instead of `unittestCheckHook`.
+Please take a look!
+- #525430
