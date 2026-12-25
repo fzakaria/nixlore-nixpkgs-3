@@ -1,101 +1,74 @@
-From: "repparw" <ubritos@gmail.com>
+From: "deadbaed" <deadbaed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.cuda_cudart: expose CRT headers to host compilers on CUDA 12
-Date: Fri, 25 Dec 2026 22:27:10 +0000
-Message-ID: <607420.patch.7b48f5a4b864@nixpkgs.nixlore.dev>
-In-Reply-To: <607420@nixpkgs.nixlore.dev>
-References: <607420@nixpkgs.nixlore.dev>
+Subject: Re: localsend: Font rendering broken on aarch64 machines, may affect all flutter apps
+Date: Fri, 25 Dec 2026 22:27:37 +0000
+Message-ID: <573374.c8077930312@nixpkgs.nixlore.dev>
+In-Reply-To: <573374@nixpkgs.nixlore.dev>
+References: <573374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607420/commits/7b48f5a4b864cb94a08039c11819f653a5d88728
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573374#issuecomment-8077930312
+X-GitHub-Login: deadbaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: https://github.com/NixOS/nixpkgs/issues/279872
-Assisted-by: OpenAI Codex (GPT-6.3-astra)
----
- .../cuda-modules/packages/cuda_cudart.nix     | 48 ++++++++++++-------
- 1 file changed, 30 insertions(+), 18 deletions(-)
+after running
 
-diff --git a/pkgs/development/cuda-modules/packages/cuda_cudart.nix b/pkgs/development/cuda-modules/packages/cuda_cudart.nix
-index a186f5a7f59d..17c5dc8d8c4e 100644
---- a/pkgs/development/cuda-modules/packages/cuda_cudart.nix
-+++ b/pkgs/development/cuda-modules/packages/cuda_cudart.nix
-@@ -1,8 +1,7 @@
--# TODO(@connorbaker): cuda_cudart.dev depends on crt/host_config.h, which is from
--# (getDev cuda_nvcc). It would be nice to be able to encode that.
- {
-   _cuda,
-   addDriverRunpath,
-+  backendStdenv,
-   buildRedist,
-   cccl,
-   cuda_compat,
-@@ -11,7 +10,21 @@
-   cudaAtLeast,
-   lib,
-   pkg-config,
-+  runCommand,
- }:
-+let
-+  # Before CUDA 13 the CRT headers ship with NVCC. Copy just those headers
-+  # so a host compiler can use cuda_runtime_api.h without pulling in NVCC.
-+  crtHeaders =
-+    if cudaAtLeast "13.0" then
-+      lib.getOutput "include" cuda_crt
-+    else
-+      runCommand "${cuda_nvcc.name}-crt-headers" { meta.license = cuda_nvcc.meta.license; } ''
-+        mkdir -p "$out/include"
-+        cp -r ${cuda_nvcc}/include/crt "$out/include/"
-+        cp ${cuda_nvcc}/LICENSE "$out/"
-+      '';
-+in
- buildRedist (finalAttrs: {
-   redistName = "cuda";
-   pname = "cuda_cudart";
-@@ -35,22 +48,11 @@ buildRedist (finalAttrs: {
-   # When cuda_compat is available, propagate it.
-   # NOTE: `cuda_compat` can be disabled by setting the package to `null`. This is useful in cases where
-   # the host OS has a recent enough CUDA driver that the compatibility library isn't needed.
--  propagatedBuildInputs =
--    # TODO(@SomeoneSerge): Consider propagating `crt/host_config.h`, but only
--    # once we managed to split out `cuda_nvcc`'s headers into a separate output
--    #
--    # TODO(@connorbaker): Check that the dependency offset for this is correct.
--    #
--    # [ (lib.getInclude cuda_nvcc) ]
--
--    # TODO(@connorbaker): From CUDA 13.0, crt/host_config.h is in cuda_crt
--    lib.optionals (cudaAtLeast "13.0") [ (lib.getOutput "include" cuda_crt) ]
--    # Add the dependency on CCCL's include directory.
--    # - nv/target
--    # TODO(@connorbaker): Check that the dependency offset for this is correct.
--    ++ [ (lib.getOutput "include" cccl) ]
--    # NOTE: cuda_compat may be null or unavailable
--    ++ lib.optionals (cuda_compat.meta.available or false) [ cuda_compat ];
-+  propagatedBuildInputs = [
-+    crtHeaders
-+    (lib.getOutput "include" cccl) # nv/target
-+  ]
-+  ++ lib.optionals (cuda_compat.meta.available or false) [ cuda_compat ];
+```shell
+git clone https://github.com/localsend/localsend
+cd localsend
+git checkout v1.19.1
+nix-shell -p yq --run "yq . ./pubspec.lock" > /home/phil/src/nixpkgs/.worktree/localsend-flutter3.50/pkgs/by-name/lo/localsend/pubspec.lock.json
+```
+
+and specifying a hash for `desktop_drop`:
+```diff
+diff --git a/pkgs/by-name/lo/localsend/linux.nix b/pkgs/by-name/lo/localsend/linux.nix
+index aeb6be90435e..d5dcc0ebd573 100644
+--- a/pkgs/by-name/lo/localsend/linux.nix
++++ b/pkgs/by-name/lo/localsend/linux.nix
+@@ -41,6 +41,7 @@ flutter341.buildFlutterApplication (finalAttrs: {
+     device_apps = "sha256-oreTBOYh4J2N4HhY2gxNwwxfl1OSAZRH1GOeVrH8LG8=";
+     pasteboard = "sha256-lJA5OWoAHfxORqWMglKzhsL1IFr9YcdAQP/NVOLYB4o=";
+     permission_handler_windows = "sha256-+TP3neqlQRZnW6BxHaXr2EbmdITIx1Yo7AEn5iwAhwM=";
++    desktop_drop = "sha256-1NDtCXAEFM0zJGSYg3EEjJY0gKsRuFRCi3yzCqmy9Y0=";
+   };
  
-   allowFHSReferences = false;
- 
-@@ -106,6 +108,16 @@ buildRedist (finalAttrs: {
-   # "Never again", cf. https://github.com/NixOS/nixpkgs/pull/457424
-   disallowedRequisites = [ (lib.getBin cuda_nvcc) ];
- 
-+  passthru.tests.host-headers = backendStdenv.mkDerivation {
-+    name = "${finalAttrs.finalPackage.name}-host-headers";
-+    strictDeps = true;
-+    buildInputs = [ finalAttrs.finalPackage ];
-+    buildCommand = ''
-+      echo '#include <cuda_runtime_api.h>' | $CXX -x c++ -fsyntax-only -
-+      touch "$out"
-+    '';
-+  };
-+
-   meta = {
-     description = "CUDA Runtime";
-     pkgConfigModules = [
+   postPatch = ''
+```
+
+I still get the same error as before.
+
+
+I looked at the final diff after the LLM did its thing:
+```diff
+diff --git a/pkgs/by-name/lo/localsend/pubspec.lock.json b/pkgs/by-name/lo/localsend/pubspec.lock.json
+index f6161ecc8d3c..1ea223ffc1ab 100644
+--- a/pkgs/by-name/lo/localsend/pubspec.lock.json
++++ b/pkgs/by-name/lo/localsend/pubspec.lock.json
+@@ -1085,6 +1085,16 @@
+       "source": "hosted",
+       "version": "6.1.0"
+     },
++    "listen": {
++      "dependency": "transitive",
++      "description": {
++        "name": "listen",
++        "sha256": "47501a08016a43fcad79252439d723f50f14f88fa7bfd8a177e0a417e5c9e1f2",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.0.1"
++    },
+     "local_hero": {
+       "dependency": "transitive",
+       "description": {
+```
+
+it's the dependency breaking the build. but what's weird is that upstream does not contain this dependency in its lock file (both at `v1.19.1` and on `main`), and after digging for a bit I saw [this notice in the readme](https://github.com/localsend/localsend/blob/0ec50e5829e8cdb3e8b53379b25edccbdb42f47d/README.md?plain=1#L152) with [this file](https://github.com/localsend/localsend/blob/0ec50e5829e8cdb3e8b53379b25edccbdb42f47d/.fvmrc). Upstream also tried to upgrade to flutter 3.47 but they [reverted hte change](https://github.com/localsend/localsend/pull/3717).
+
+I looked at [fluffychat](https://github.com/krille-chan/fluffychat) as a point of comparaison  and they do have the `listen` dependency in their lockfile, and they have flutter 3.50 in their `fvmrc` file (for their latest release, but not the previous one).
+
+I am guessing the `listen` dependency is needed to build on flutter 3.50 (or some other dependency requires it), but since upstream is stuck on flutter 3.47 they do not need it in their lock file.
+
+Does this mean this nix package is stuck for aarch64? should it be marked at broken?
