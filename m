@@ -1,105 +1,94 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3Packages.fitbit-web-api: drop
-Date: Fri, 25 Dec 2026 01:11:02 +0000
-Message-ID: <607097.patch.b33316fd5f9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python3Packages.garminconnect-aio: drop
+Date: Fri, 25 Dec 2026 01:11:03 +0000
+Message-ID: <607097.patch.7162b987b0d7@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/b33316fd5f9f5e39208a54d1019ac3676d0b4a30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/7162b987b0d7c4042d93a3fd9f784497b89409dd
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fitbit-web-api/default.nix | 53 -------------------
+ .../garminconnect-aio/default.nix             | 42 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 55 deletions(-)
- delete mode 100644 pkgs/development/python-modules/fitbit-web-api/default.nix
+ 3 files changed, 1 insertion(+), 44 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/garminconnect-aio/default.nix
 
-diff --git a/pkgs/development/python-modules/fitbit-web-api/default.nix b/pkgs/development/python-modules/fitbit-web-api/default.nix
+diff --git a/pkgs/development/python-modules/garminconnect-aio/default.nix b/pkgs/development/python-modules/garminconnect-aio/default.nix
 deleted file mode 100644
-index a5bc5ca0e787..000000000000
---- a/pkgs/development/python-modules/fitbit-web-api/default.nix
+index 906009976698..000000000000
+--- a/pkgs/development/python-modules/garminconnect-aio/default.nix
 +++ /dev/null
-@@ -1,53 +0,0 @@
+@@ -1,42 +0,0 @@
 -{
 -  lib,
+-  aiohttp,
+-  brotlipy,
 -  buildPythonPackage,
 -  fetchFromGitHub,
--  hatchling,
--  aiohttp,
--  aiohttp-retry,
--  pydantic,
--  pytest-aiohttp,
--  pytestCheckHook,
--  python-dateutil,
--  typing-extensions,
--  urllib3,
+-  yarl,
+-  setuptools,
 -}:
 -
--buildPythonPackage rec {
--  pname = "fitbit-web-api";
--  version = "2.15.0";
+-buildPythonPackage (finalAttrs: {
+-  pname = "garminconnect-aio";
+-  version = "0.1.4";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "allenporter";
--    repo = "fitbit-web-api";
--    tag = "v${version}";
--    hash = "sha256-1XqUhQQRTlEOIbZGzRx9CvJVAE50Enu+4fQXpOgNPdA=";
+-    owner = "cyberjunky";
+-    repo = "python-garminconnect-aio";
+-    tag = finalAttrs.version;
+-    hash = "sha256-GWY2kTG2D+wOJqM/22pNV5rLvWjAd4jxVGlHBou/T2g=";
 -  };
 -
--  build-system = [ hatchling ];
+-  build-system = [ setuptools ];
 -
 -  dependencies = [
 -    aiohttp
--    aiohttp-retry
--    pydantic
--    python-dateutil
--    typing-extensions
--    urllib3
+-    brotlipy
+-    yarl
 -  ];
 -
--  pythonImportsCheck = [ "fitbit_web_api" ];
+-  # Project has no tests
+-  doCheck = false;
 -
--  nativeCheckInputs = [
--    pytest-aiohttp
--    pytestCheckHook
--  ];
+-  pythonImportsCheck = [ "garminconnect_aio" ];
 -
 -  meta = {
--    changelog = "https://github.com/allenporter/fitbit-web-api/blob/${src.tag}/CHANGELOG.md";
--    description = "Access data from Fitbit activity trackers, Aria scale, and manually entered logs";
--    homepage = "https://github.com/allenporter/fitbit-web-api";
--    license = lib.licenses.asl20;
--    maintainers = [ lib.maintainers.dotlambda ];
+-    description = "Python module to interact with Garmin Connect";
+-    homepage = "https://github.com/cyberjunky/python-garminconnect-aio";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ fab ];
 -  };
--}
+-})
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index d7231c3d953a..d0326a2e310b 100644
+index d0326a2e310b..f6fdf18f17c8 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -315,6 +315,7 @@ mapAliases {
-   fints_4 = throw "fints_4 has been removed, migrate to fints"; # added 2026-06-04
-   firetv = throw "'firetv' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-   fitbit = throw "'fitbit' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-+  fitbit-web-api = throw "'fitbit-web-api' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-   flake8-future-import = throw "'flake8-future-import' has been removed as it was unmaintained upstream"; # Added 2026-03-22
-   flashinfer = warnAlias "'flashinfer' has been renamed to 'flashinfer-python'" flashinfer-python; # Added 2026-08-13
-   flask-security-too = throw "'flask-security-too' has been renamed to/replaced by 'flask-security'"; # Converted to throw 2025-10-29
+@@ -345,6 +345,7 @@ mapAliases {
+   frida-python = frida; # added 2026-11-26
+   fuse = throw "'fuse-python' was removed, because it is stuck on the old, unmaintained fuse 2.x"; # Added 2026-05-30
+   fvs = throw "'fvs' has been removed due to being unused"; # Added 2026-05-23
++  garminconnect-aio = throw "'garminconnect-aio' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+   garminconnect-ha = throw "'garminconnect-ha' has been renamed to/replaced by 'garminconnect'"; # Converted to throw 2025-10-29
+   garth = throw "'garth' was removed because Garmin changed its authentication flow, breaking new logins, and upstream is no longer maintained. See https://github.com/matin/garth#readme"; # Added 2026-11-09
+   GeoIP = throw "'GeoIP' has been renamed to/replaced by 'geoip'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9f3545775289..f8a83e478ec1 100644
+index f8a83e478ec1..08e95c9a5611 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6271,8 +6271,6 @@ self: super: with self; {
+@@ -6765,8 +6765,6 @@ self: super: with self; {
  
-   fissix = callPackage ../development/python-modules/fissix { };
+   garminconnect = callPackage ../development/python-modules/garminconnect { };
  
--  fitbit-web-api = callPackage ../development/python-modules/fitbit-web-api { };
+-  garminconnect-aio = callPackage ../development/python-modules/garminconnect-aio { };
 -
-   fitdecode = callPackage ../development/python-modules/fitdecode { };
+   gassist-text = callPackage ../development/python-modules/gassist-text { };
  
-   fitfile = callPackage ../development/python-modules/fitfile { };
+   gast = callPackage ../development/python-modules/gast { };
