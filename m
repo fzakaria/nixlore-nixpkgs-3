@@ -1,23 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: fix build
-Date: Fri, 25 Dec 2026 18:22:32 +0000
-Message-ID: <607306.rc5056506163@nixpkgs.nixlore.dev>
-In-Reply-To: <607306.patch.31329f5e786e@nixpkgs.nixlore.dev>
-References: <607306@nixpkgs.nixlore.dev> <607306.patch.31329f5e786e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanata: 1.12.0 -> 1.13.0
+Date: Fri, 25 Dec 2026 18:22:47 +0000
+Message-ID: <604380.merged.1798222967@nixpkgs.nixlore.dev>
+In-Reply-To: <604380@nixpkgs.nixlore.dev>
+References: <604380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607306#discussion_r5056506163
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604380
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/io/iosevka/package.nix b/pkgs/by-name/io/iosevka/package.nix
-> @@ -119,7 +119,7 @@ buildNpmPackage rec {
->      runHook preBuild
->  
->      # pipe to cat to disable progress bar
-> -    npm run build --no-update-notifier --targets ttf::"$pname" -- --jCmd=$NIX_BUILD_CORES --verbosity=9 | cat
-> +    npm run build --no-update-notifier -- --targets ttf::"$pname" --jCmd=$NIX_BUILD_CORES --verbosity=9 | cat
-
-I also think `--targets` can be removed, ref. https://github.com/be5invis/iosevka/blob/main/doc/custom-build.md#customized-build, and that is what I did in #607305, which build fine
+Merged into master as e57e73c7928a465504846fde3d8a0d4602408f85.
