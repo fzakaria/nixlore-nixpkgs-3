@@ -1,225 +1,30 @@
-From: "yeetologist" <71173561+yeetologist@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] misterdownloadmanager: init at 0.6.1
-Date: Fri, 25 Dec 2026 15:06:26 +0000
-Message-ID: <607250.patch.b1e96d1a130b@nixpkgs.nixlore.dev>
-In-Reply-To: <607250@nixpkgs.nixlore.dev>
-References: <607250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] alp: 1.2.0 -> 2.0.0
+Date: Fri, 25 Dec 2026 15:42:13 +0000
+Message-ID: <607256.c8070176146@nixpkgs.nixlore.dev>
+In-Reply-To: <607256@nixpkgs.nixlore.dev>
+References: <607256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607250/commits/b1e96d1a130b2aa9771bb9345ca22d8a50079371
-X-GitHub-Login: yeetologist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607256#issuecomment-8070176146
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: T3 Code (Gemini 4 Neon)
----
- .../mi/misterdownloadmanager/package.nix      | 199 ++++++++++++++++++
- 1 file changed, 199 insertions(+)
- create mode 100644 pkgs/by-name/mi/misterdownloadmanager/package.nix
+@gernotfeichter wants to merge this PR.
 
-diff --git a/pkgs/by-name/mi/misterdownloadmanager/package.nix b/pkgs/by-name/mi/misterdownloadmanager/package.nix
-new file mode 100644
-index 000000000000..7f0ae1e36bd6
---- /dev/null
-+++ b/pkgs/by-name/mi/misterdownloadmanager/package.nix
-@@ -0,0 +1,199 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  cmake,
-+  gitMinimal,
-+  copyDesktopItems,
-+  imagemagick,
-+  makeDesktopItem,
-+  makeWrapper,
-+  perl,
-+  pkg-config,
-+  aws-lc,
-+  alsa-utils,
-+  ffmpeg,
-+  fontconfig,
-+  glib,
-+  gsettings-desktop-schemas,
-+  libglvnd,
-+  libx11,
-+  libxcb,
-+  libxcursor,
-+  libxi,
-+  libxinerama,
-+  libxkbcommon,
-+  libxrandr,
-+  libxxf86vm,
-+  pulseaudio,
-+  systemd,
-+  vulkan-loader,
-+  wayland,
-+  xdg-utils,
-+  yt-dlp,
-+  zstd,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+let
-+  dlopenLibs = [
-+    libglvnd
-+    libx11
-+    libxcb
-+    libxcursor
-+    libxi
-+    libxinerama
-+    libxkbcommon
-+    libxrandr
-+    libxxf86vm
-+    wayland
-+    vulkan-loader
-+  ];
-+
-+  runtimeTools = [
-+    alsa-utils
-+    ffmpeg
-+    fontconfig
-+    glib
-+    pulseaudio
-+    systemd
-+    xdg-utils
-+    yt-dlp
-+  ];
-+in
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "misterdownloadmanager";
-+  version = "0.6.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "anefzaoui";
-+    repo = "misterdownloadmanager";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Gkg4uNnQ7q0V7jtV/kG6fTowvBcS9koZmLYXpM/1bWM=";
-+  };
-+
-+  cargoHash = "sha256-uCIObl5ltonpX69V8GBNVTvsjrUmgE9zC60ThvEz3gw=";
-+
-+  cargoBuildFlags = [
-+    "-p"
-+    "mdm-app"
-+    "-p"
-+    "mdm-nmhost"
-+    "-p"
-+    "mdm-cli"
-+    "-p"
-+    "mdm-mcp"
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    gitMinimal
-+    copyDesktopItems
-+    imagemagick
-+    makeWrapper
-+    perl
-+    pkg-config
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+    zstd
-+  ];
-+
-+  postPatch = ''
-+    # Prevent in-place self-updates for Nix store binaries.
-+    substituteInPlace crates/tools/src/update.rs \
-+      --replace-fail '    let Some(path) = exe.to_str() else {' \
-+        '    if exe.starts_with("/nix/store/") {
-+            return Install::System;
-+        }
-+        let Some(path) = exe.to_str() else {'
-+
-+    # Allow falling back to PATH helpers (yt-dlp, ffmpeg, gallery-dl) on NixOS, where
-+    # dynamically linked upstream helper binaries cannot run without nix-ld.
-+    substituteInPlace crates/tools/src/system.rs \
-+      --replace-fail 'pub(crate) fn without_own(name: &str, has_own: bool) -> Option<Installed> {
-+        if has_own {
-+            return None;
-+        }
-+        installed(name)
-+    }' \
-+        'pub(crate) fn without_own(name: &str, _has_own: bool) -> Option<Installed> {
-+        installed(name)
-+    }'
-+
-+    # Prefer the wrapper path for autostart entries so they inherit the wrapped environment.
-+    substituteInPlace crates/app/src/unix.rs \
-+      --replace-fail '    std::env::var_os("APPIMAGE")
-+            .map(PathBuf::from)
-+            .or_else(|| std::env::current_exe().ok().map(present))' \
-+        '    std::env::var_os("MDM_PROGRAM")
-+            .map(PathBuf::from)
-+            .or_else(|| std::env::var_os("APPIMAGE").map(PathBuf::from))
-+            .or_else(|| std::env::current_exe().ok().map(present))'
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "misterdownloadmanager";
-+      desktopName = "Mister Download Manager";
-+      comment = "Download manager";
-+      exec = "misterdownloadmanager %U";
-+      icon = "misterdownloadmanager";
-+      startupWMClass = "misterdownloadmanager";
-+      categories = [
-+        "Network"
-+        "FileTransfer"
-+      ];
-+      mimeTypes = [
-+        "x-scheme-handler/magnet"
-+        "application/x-bittorrent"
-+      ];
-+      keywords = [
-+        "mdm"
-+        "idm"
-+        "download manager"
-+      ];
-+    })
-+  ];
-+
-+  postInstall = ''
-+    install -Dm644 "art/Mister Download Manager.png" "$TMPDIR/mdm-icon.png"
-+    install -d $out/share/icons/hicolor/256x256/apps
-+    magick "$TMPDIR/mdm-icon.png" -resize 256x256 \
-+      $out/share/icons/hicolor/256x256/apps/misterdownloadmanager.png
-+
-+    install -Dm644 crates/app/assets/icons/app/mdm-symbolic.svg \
-+      $out/share/icons/hicolor/scalable/apps/misterdownloadmanager-symbolic.svg
-+
-+    wrapProgram $out/bin/misterdownloadmanager \
-+      --set MDM_PROGRAM $out/bin/misterdownloadmanager \
-+      --suffix PATH : ${lib.makeBinPath runtimeTools} \
-+      --suffix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}
-+  '';
-+
-+  postFixup = ''
-+    patchelf --add-rpath ${lib.makeLibraryPath dlopenLibs} $out/bin/.misterdownloadmanager-wrapped
-+  '';
-+
-+  # Upstream tests spawn local HTTP/FTP lab servers and exercise the GUI CLI.
-+  doCheck = false;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+  versionCheckProgram = "${placeholder "out"}/bin/misterdownloadmanager-cli";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Download manager with torrents, video downloads, and browser integration";
-+    homepage = "https://misterdownloadmanager.com";
-+    changelog = "https://github.com/anefzaoui/misterdownloadmanager/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ yeetologist ];
-+    mainProgram = "misterdownloadmanager";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: gernotfeichter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: gernotfeichter is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
