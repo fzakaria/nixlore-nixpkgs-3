@@ -1,245 +1,67 @@
-From: "Rhys-T" <Rhys-T@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: llama-cpp with vulkanSupport - tries to fetch shaderc sources at build time
-Date: Fri, 25 Dec 2026 18:49:07 +0000
-Message-ID: <607336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rendercanvas: 2.7.2 -> 3.1.2; python3Packages.wgpu: 0.32.0 -> 0.33.0
+Date: Fri, 25 Dec 2026 18:49:54 +0000
+Message-ID: <607278.c8073859357@nixpkgs.nixlore.dev>
+In-Reply-To: <607278@nixpkgs.nixlore.dev>
+References: <607278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607336
-X-GitHub-Login: Rhys-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607278#issuecomment-8073859357
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (27.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 607278`
+Commit: `6b33b1080141e721fc0884b315c06f1c62a3c512`
 
-`nix-build <nixpkgs> -A llama-cpp-vulkan`
-_or_
-`nix build 'nixpkgs#llama-cpp-vulkan'`
+---
+### `aarch64-linux`
 
-### Can Hydra reproduce this build failure?
+  ⏩ 1 package marked as broken and skipped:
 
-Yes, Hydra can reproduce this build failure.
+- python315Packages.wgpu
 
-### Link to Hydra build job
+  ✅ 2 packages built:
 
-[`x86_64-linux`](https://hydra.nixos.org/build/358255444), [`aarch64-linux`](https://hydra.nixos.org/build/358255442), [`aarch64-darwin`](https://hydra.nixos.org/build/358255443)
+- python314Packages.rendercanvas
+- python314Packages.wgpu
 
-### Relevant log output
-```console
-[…]
-[38/653] Performing configure step for 'ggml-vulkan-shaderc-build'
-FAILED: [code=1] ggml/src/ggml-vulkan/ggml-vulkan-shaderc-build-prefix/src/ggml-vulkan-shaderc-build-stamp/ggml-vulkan-shaderc-build-configure /build/source/build/ggml/src/ggml-vulkan/ggml-vulkan-shaderc-build-prefix/src/ggml-vulkan-shaderc-build-stamp/ggml-vulkan-shaderc-build-configure 
-cd /build/source/build/vk-shaderc && /nix/store/qx62rvc5zdmfg4dq0a9rxgmj493rh688-cmake-4.5.1/bin/cmake -C /build/source/build/ggml/src/ggml-vulkan/shaderc-toolchain.cmake -DGGML_VK_SHADERC_ARCHIVE_PREFIX:STRING=lib -GNinja -S /build/source/ggml/src/ggml-vulkan/cmake/shaderc -B /build/source/build/vk-shaderc && /nix/store/qx62rvc5zdmfg4dq0a9rxgmj493rh688-cmake-4.5.1/bin/cmake -E touch /build/source/build/ggml/src/ggml-vulkan/ggml-vulkan-shaderc-build-prefix/src/ggml-vulkan-shaderc-build-stamp/ggml-vulkan-shaderc-build-configure
-loading initial cache file /build/source/build/ggml/src/ggml-vulkan/shaderc-toolchain.cmake
--- The C compiler identification is GNU 16.2.0
--- The CXX compiler identification is GNU 16.2.0
--- Detecting C compiler ABI info
--- Detecting C compiler ABI info - done
--- Check for working C compiler: /nix/store/xpr2di452kmp3a60inpzr51drpfd9gxw-gcc-wrapper-16.2.0/bin/gcc - skipped
--- Detecting C compile features
--- Detecting C compile features - done
--- Detecting CXX compiler ABI info
--- Detecting CXX compiler ABI info - done
--- Check for working CXX compiler: /nix/store/xpr2di452kmp3a60inpzr51drpfd9gxw-gcc-wrapper-16.2.0/bin/g++ - skipped
--- Detecting CXX compile features
--- Detecting CXX compile features - done
-[1/9] Creating directories for 'shaderc-populate'
-[1/9] Performing download step (download, verify and extract) for 'shaderc-populate'
--- Downloading...
-   dst='/build/source/build/vk-shaderc/_deps/shaderc-subbuild/shaderc-populate-prefix/src/archive.tar'
-   timeout='none'
-   inactivity timeout='none'
--- Using src='https://codeload.github.com/google/shaderc/tar.gz/b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc'
--- Retrying...
--- Using src='https://codeload.github.com/google/shaderc/tar.gz/b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc'
--- Retry after 5 seconds (attempt #2) ...
--- Using src='https://codeload.github.com/google/shaderc/tar.gz/b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc'
--- Retry after 5 seconds (attempt #3) ...
--- Using src='https://codeload.github.com/google/shaderc/tar.gz/b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc'
--- Retry after 15 seconds (attempt #4) ...
--- Using src='https://codeload.github.com/google/shaderc/tar.gz/b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc'
--- Retry after 60 seconds (attempt #5) ...
--- Using src='https://codeload.github.com/google/shaderc/tar.gz/b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc'
-CMake Error at shaderc-subbuild/shaderc-populate-prefix/src/shaderc-populate-stamp/download-shaderc-populate.cmake:163 (message):
-  Each download failed!
+---
+### `aarch64-darwin`
 
-    error: downloading 'https://codeload.github.com/google/shaderc/tar.gz/b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc' failed
-          status_code: 6
-          status_string: "Could not resolve hostname"
-          log:
-          --- LOG BEGIN ---
-          Could not resolve host: codeload.github.com
+  ❌ 1 package failed to build:
 
-  Could not resolve host: codeload.github.com
+- python314Packages.rendercanvas
 
-  Could not resolve: codeload.github.com:443
+  ✅ 1 package built:
 
-  closing connection #0
-
-
-
-          --- LOG END ---
-          error: downloading 'https://codeload.github.com/google/shaderc/tar.gz/b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc' failed
-          status_code: 6
-          status_string: "Could not resolve hostname"
-          log:
-          --- LOG BEGIN ---
-          Could not resolve host: codeload.github.com
-
-  Could not resolve host: codeload.github.com
-
-  Could not resolve: codeload.github.com:443
-
-  closing connection #0
-
-
-
-          --- LOG END ---
-          error: downloading 'https://codeload.github.com/google/shaderc/tar.gz/b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc' failed
-          status_code: 6
-          status_string: "Could not resolve hostname"
-          log:
-          --- LOG BEGIN ---
-          Could not resolve host: codeload.github.com
-
-  Could not resolve host: codeload.github.com
-
-  Could not resolve: codeload.github.com:443
-
-  closing connection #0
-
-
-
-          --- LOG END ---
-          error: downloading 'https://codeload.github.com/google/shaderc/tar.gz/b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc' failed
-          status_code: 6
-          status_string: "Could not resolve hostname"
-          log:
-          --- LOG BEGIN ---
-          Could not resolve host: codeload.github.com
-
-  Could not resolve host: codeload.github.com
-
-  Could not resolve: codeload.github.com:443
-
-  closing connection #0
-
-
-
-          --- LOG END ---
-          error: downloading 'https://codeload.github.com/google/shaderc/tar.gz/b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc' failed
-          status_code: 6
-          status_string: "Could not resolve hostname"
-          log:
-          --- LOG BEGIN ---
-          Could not resolve host: codeload.github.com
-
-  Could not resolve host: codeload.github.com
-
-  Could not resolve: codeload.github.com:443
-
-  closing connection #0
-
-
-
-          --- LOG END ---
-          error: downloading 'https://codeload.github.com/google/shaderc/tar.gz/b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc' failed
-          status_code: 6
-          status_string: "Could not resolve hostname"
-          log:
-          --- LOG BEGIN ---
-          Could not resolve host: codeload.github.com
-
-  Could not resolve host: codeload.github.com
-
-  Could not resolve: codeload.github.com:443
-
-  closing connection #0
-
-
-
-          --- LOG END ---
-          
-    
-
-
-FAILED: [code=1] shaderc-populate-prefix/src/shaderc-populate-stamp/shaderc-populate-download /build/source/build/vk-shaderc/_deps/shaderc-subbuild/shaderc-populate-prefix/src/shaderc-populate-stamp/shaderc-populate-download 
-cd /build/source/build/vk-shaderc/_deps && /nix/store/qx62rvc5zdmfg4dq0a9rxgmj493rh688-cmake-4.5.1/bin/cmake -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P /build/source/build/vk-shaderc/_deps/shaderc-subbuild/shaderc-populate-prefix/src/shaderc-populate-stamp/download-shaderc-populate.cmake && /nix/store/qx62rvc5zdmfg4dq0a9rxgmj493rh688-cmake-4.5.1/bin/cmake -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P /build/source/build/vk-shaderc/_deps/shaderc-subbuild/shaderc-populate-prefix/src/shaderc-populate-stamp/verify-shaderc-populate.cmake && /nix/store/qx62rvc5zdmfg4dq0a9rxgmj493rh688-cmake-4.5.1/bin/cmake -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P /build/source/build/vk-shaderc/_deps/shaderc-subbuild/shaderc-populate-prefix/src/shaderc-populate-stamp/extract-shaderc-populate.cmake && /nix/store/qx62rvc5zdmfg4dq0a9rxgmj493rh688-cmake-4.5.1/bin/cmake -E touch /build/source/build/vk-shaderc/_deps/shaderc-subbuild/shaderc-populate-prefix/src/shaderc-populate-stamp/shaderc-populate-download
-ninja: build stopped: subcommand failed.
-
-CMake Error at /nix/store/qx62rvc5zdmfg4dq0a9rxgmj493rh688-cmake-4.5.1/share/cmake-4.5/Modules/FetchContent.cmake:1933 (message):
-  Build step for shaderc failed: 1
-Call Stack (most recent call first):
-  /nix/store/qx62rvc5zdmfg4dq0a9rxgmj493rh688-cmake-4.5.1/share/cmake-4.5/Modules/FetchContent.cmake:1622 (__FetchContent_populateSubbuild)
-  /nix/store/qx62rvc5zdmfg4dq0a9rxgmj493rh688-cmake-4.5.1/share/cmake-4.5/Modules/FetchContent.cmake:2160:EVAL:2 (__FetchContent_doPopulation)
-  /nix/store/qx62rvc5zdmfg4dq0a9rxgmj493rh688-cmake-4.5.1/share/cmake-4.5/Modules/FetchContent.cmake:2160 (cmake_language)
-  /nix/store/qx62rvc5zdmfg4dq0a9rxgmj493rh688-cmake-4.5.1/share/cmake-4.5/Modules/FetchContent.cmake:2401 (__FetchContent_Populate)
-  CMakeLists.txt:16 (FetchContent_MakeAvailable)
-  CMakeLists.txt:36 (ggml_vk_shaderc_source)
-
-
--- Configuring incomplete, errors occurred!
-[39/653] Building CXX object ggml/src/CMakeFiles/ggml-cpu-x64.dir/ggml-cpu/ops.cpp.o
-ninja: build stopped: subcommand failed.
-```
-### Additional context
-
-This has been happening since the `llama-cpp` package was updated to 1.2.0. It seems to be the result of ggml-org/llama.cpp#33639: `shaderc` now gets built into llama.cpp, so that it can compile shaders at runtime. So it tries to download the source code for `shaderc` during the build, which of course fails because of the sandbox.
-
-(Disclosure: I originally ran into this on an `x86_64-darwin` machine, attempting to backport the 1.2.0 derivation to Nixpkgs 26.05 using an overlay. But I've confirmed that it happens on unstable on supported platforms too.)
-
-I'm trying to figure out how best to fix this. [llama.cpp's own derivation](https://github.com/ggml-org/llama.cpp/blob/v1.2.0/.devops/nix/package.nix) loads [`ggml/src/ggml-vulkan/cmake/shaderc/sources.json`](https://github.com/ggml-org/llama.cpp/blob/v1.2.0/ggml/src/ggml-vulkan/cmake/shaderc/sources.json) from Nix so it can fetch the correct archives that way. It can get away with this because the Nix file is in the same tree as the JSON one. Trying to read `sources.json` out of `src` here would require (the equivalent of) import-from-derivation, which is off-limits in Nixpkgs.
-
-Option 1 would be to vendor a copy of `sources.json` here. I'm not thrilled about duplicating that information, but it's just a short list of URL/hash pairs, so it shouldn't be too bad. We'd probably want to compare the vendored copy against the one in `src` at build-time, and throw an error early if it doesn't match. (One note: The hashes are in hex rather than SRI format. Don't know if that will be an issue as `sha256 = "…";` gets deprecated in favor of `hash = "…";`.)
-
-Option 2 would be to do something similar to `npmDeps`: make a fixed-output derivation that can read `sources.json` from `src` and fetch/unpack the archives. This would avoid vendoring anything, and should simplify the changes to the update script: we could probably just add `--custom-dep shadercSources` to the `nix-update` command. But then it's doing its own `curl`s instead of using `fetchurl`, and probably won't pass all the same options - don't know if that's an issue or not. Might be overkill, too.
-
-Any thoughts on which way to go if I make a PR for this? Or any other approaches I might have missed?
-
-### System metadata
-
-Main machine where I first discovered this (unsupported):
- - system: `"x86_64-darwin"`
- - host os: `Darwin 24.6.0, macOS 15.8.2`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.34.9`
- - channels(root): `"nixpkgs-26.05-darwin"`
- - nixpkgs: `/nix/store/vk8c1na8xqsvihw0vrc4ji2zzrcm12rv-nixpkgs-26.05-darwin/nixpkgs`
-
-Linux VM (`darwin.linux-builder`) where I confirmed it still happens on supported systems:
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.47, NixOS, 25.11 (Xantusia), 25.11pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.5`
- - nixpkgs: `/nix/store/rpkm9j64qn0h6fcbfliaka183bi45abn-source`
-
-### Notify maintainers
-
-CC `llama-cpp` maintainers: @booxter @philiptaron @recutita @xddxdd @yuannan @ConnorBaker @GaetanLepage @SomeoneSerge @YorikSar @samuela @81reap @ethancedwards8
+- python314Packages.wgpu
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+python314Packages.rendercanvas
+<pre>        print(adapter_summary)
+&gt;       assert is_lavapipe
+E       assert False
 
-### I assert that this issue is relevant for Nixpkgs
+examples/tests/test_examples.py:90: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Apple M2 (IntegratedGPU) via Metal
+=============================== warnings summary ===============================
+tests/test_backend_asyncio.py::test_backend_asyncio[backend_loop_deletion2]
+tests/test_backend_raw.py::test_backend_raw[backend_loop_deletion2]
+tests/test_backend_trio.py::test_backend_trio[backend_loop_deletion2]
+  /nix/var/nix/b/0w5chsr88ydzzilxzwmwpl4m2w/source/tests/testutils_backends.py:45: RuntimeWarning: coroutine &#x27;backend_loop_deletion2.&lt;locals&gt;.foo&#x27; was never awaited
+    gc.collect()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/607336
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED examples/tests/test_examples.py::test_that_we_are_on_lavapipe - assert False
+===== 1 failed, 202 passed, 4 skipped, 2 deselected, 3 warnings in 43.67s ======</pre>
