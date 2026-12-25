@@ -1,18 +1,19 @@
-From: "larnon" <larnon@users.noreply.github.com>
+From: "telometto" <telometto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rustdesk-flutter: enable DRM capture on Linux, libdrmtap: init at 0.6.1
-Date: Thu, 24 Dec 2026 16:04:27 +0000
-Message-ID: <561724.c8038841492@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 09:52:47 +0000
+Message-ID: <561724.c8062784738@nixpkgs.nixlore.dev>
 In-Reply-To: <561724@nixpkgs.nixlore.dev>
 References: <561724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561724#issuecomment-8038841492
-X-GitHub-Login: larnon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561724#issuecomment-8062784738
+X-GitHub-Login: telometto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224160427.SGq40R-X9GPQCdnnN52RDpMFV_-Xc1QPV_TbgwRt0MI@z>
+Message-ID: <20261225095247.JztHHql-bHxncKwDglsyx-kAda3qABCng456AmsyOT0@z>
 
-Thanks for working on this. Any update on it? I'd really like to see it land, because it's the only thing keeping my two machines on 26.05.
-
-Also once it's merged, would a backport to release-26.11 be possible?
+@larnon 
+>[...] Any update on it? I'd really like to see it land, because it's the only thing keeping my two machines on 26.05.
+>
+I am kind of in the same boat as you, but, unfortunately, it doesn't depend on me. I was hoping this could be merged soon, but around the holidays I cannot see it happening anytime soon, so I am guessing tit will happen sometime next year (?)
