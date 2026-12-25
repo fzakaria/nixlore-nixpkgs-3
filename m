@@ -1,30 +1,27 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deluge: fix pname for pythonMetadataCheckPhase
-Date: Fri, 25 Dec 2026 16:08:49 +0000
-Message-ID: <607276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.rendercanvas: 2.7.2 -> 3.1.2
+Date: Fri, 25 Dec 2026 16:14:44 +0000
+Message-ID: <607278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607276
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607278
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225160849.cwr4cLLsLcK7BqMkD_X60RJ5LxX1yRqtkExEAvrqvA4@z>
 
-ref. https://hydra.nixos.org/build/358198020/log/tail
-```
-Executing pythonMetadataCheckPhase
-No package metadata was found for deluge-gtk
-This usually means that the derivation's pname does not correspond to the project name, as found on PyPI, in pyproject.toml, or in setup.{py,cfg}.
-Use the normalized name for the derivation's pname and its attribute name in python3Packages.
-See https://packaging.python.org/en/latest/specifications/name-normalization/.
-```
+
+Diff: https://github.com/pygfx/rendercanvas/compare/v2.7.2...v3.1.2
+Changelog: https://github.com/pygfx/rendercanvas/releases/tag/v3.1.2
+
+cc @bengsparks
+
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -54,5 +51,5 @@ See https://packaging.python.org/en/latest/specifications/name-normalization/.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607276
-base-commit: 1fa220d80de3cdb3893539af2e5dfa456bf2da8c
+GitHub: https://github.com/NixOS/nixpkgs/pull/607278
+base-commit: cf8bfaadf9fddec7169e41ec27151939aea7d2c5
