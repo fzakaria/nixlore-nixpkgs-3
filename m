@@ -1,25 +1,30 @@
-From: "marol75" <marol75@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gnustep (unar)
-Date: Fri, 25 Dec 2026 22:41:37 +0000
-Message-ID: <607207.c8078183526@nixpkgs.nixlore.dev>
-In-Reply-To: <607207@nixpkgs.nixlore.dev>
-References: <607207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yashiki: 0.15.2 -> 0.16.0
+Date: Fri, 25 Dec 2026 22:41:58 +0000
+Message-ID: <607263.c8078189693@nixpkgs.nixlore.dev>
+In-Reply-To: <607263@nixpkgs.nixlore.dev>
+References: <607263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607207#issuecomment-8078183526
-X-GitHub-Login: marol75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607263#issuecomment-8078189693
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry, but I didn't get about commit, changes. How can I apply it? 
-I have the same issue after I tried to update my laptop, I've got 
-```
-configure error: Your compiler does not appear to implement the -fconstant-string-class option needed for support of strings. Please check for a more recent version or consider using --enable-nxconstantstring
-error: Cannot build 'nix/store/bz8a02b8mqw29pkqzivck9hpry1m407l-gnustep-base-1.29.0.drv'
-Reason: builder failed with exit code 1.
-```
+@anntnzrb wants to merge this PR.
 
-I tried to check logs, by running nix log nix/store/blablabla-gnustep-base-1.29.0.drv, but it showed me the same issue about compiler.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: anntnzrb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: anntnzrb is a maintainer of all touched packages on the master branch.
 
-Please, help me to fix this problem, I can't update my laptop.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
