@@ -1,25 +1,28 @@
-From: "Shangshui0302" <Shangshui0302@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] strata: init at 1.5.0
-Date: Mon, 21 Dec 2026 15:48:57 +0000
-Message-ID: <570118.c7917832355@nixpkgs.nixlore.dev>
-In-Reply-To: <570118@nixpkgs.nixlore.dev>
-References: <570118@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 17:26:30 +0000
+Message-ID: <570118.rc5056284495@nixpkgs.nixlore.dev>
+In-Reply-To: <570118.patch.c0e64d9c4c04@nixpkgs.nixlore.dev>
+References: <570118@nixpkgs.nixlore.dev> <570118.patch.c0e64d9c4c04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-7917832355
-X-GitHub-Login: Shangshui0302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#discussion_r5056284495
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221154857.OiPQZVqX_5iIUPJXZGSZaQcY-K1B0PhVbZtoWrXgBiM@z>
+Message-ID: <20261225172630.RSlab6oaRiBpP7cWbqHFDMwSSrulXVzDHAqTuvIEtlY@z>
 
-> > The PR now has the two commits you requested, and the changelog URL uses `finalAttrs.src.tag`. Is there anything else you’d like me to address before this can be merged? If the earlier requests are resolved, could you update your review on the current commit?
-> 
-> > Hi @sheeeng, sorry to bother you — I noticed CI on this PR is still stuck waiting for approval, and I'm guessing it might be because the old "Changes requested" review on `328e731` is still active. Both points are already addressed in `48e7d6d`, and your `nixpkgs-review` passed on both Linux arches. When you get a chance, could you dismiss or update that review (and approve CI to run)? Thanks!
-> 
-> Sorry for the delayed response, @Shangshui0302! 🙇
-> 
-> Thank you! I see that it is resolved now. I don't know how to clear an obsolete "Changes requested" review after a force push. It shows resolved on that file now. Approving due to successful run of [nixpkgs-review](https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-7911629572).
-> 
+> diff --git a/pkgs/by-name/st/strata/package.nix b/pkgs/by-name/st/strata/package.nix
+> @@ -0,0 +1,249 @@
+> [...]
+> +    )
+> +  '';
+> +
+> +  postInstall = ''
+> +    install -Dm644 data/io.github.lgse.Strata.desktop \
+> +      "$out/share/applications/io.github.lgse.Strata.desktop"
+> +    substituteInPlace "$out/share/applications/io.github.lgse.Strata.desktop" \
+> +      --replace-fail 'Exec=strata %U' "Exec=$out/bin/strata %U"
 
-It's done right way! Thanks for your approval and helpful suggestions again!
+Please don't put absolute store paths in `Exec` and `Icon` in [xdg desktop entries](https://specifications.freedesktop.org/desktop-entry-spec/latest/). Desktop environments like GNOME tend to _copy_ such files to `~/.config/autostart` when they are marked for automatic startup. Since these copies don't get their own gcroot their store path references will go inevitably go stale. Please use the basename of executables (assuming its available in `$out/bin/` and `$PATH`) and icons (`$out/share/{pixmap,icons}`) instead.
