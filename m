@@ -1,65 +1,78 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/network-interfaces: don't warn about per-interface sysctls at boot
-Date: Fri, 25 Dec 2026 20:41:52 +0000
-Message-ID: <607374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mistral-vibe: 3.2.7 -> 3.2.9
+Date: Fri, 25 Dec 2026 20:43:44 +0000
+Message-ID: <607375.patch.480be6115d96@nixpkgs.nixlore.dev>
+In-Reply-To: <607375@nixpkgs.nixlore.dev>
+References: <607375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607374
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607375/commits/480be6115d964045baac3e29b954de147c787ce9
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225204152.cVkwFcf6mKFUIcBMVub8k1Ov6I5cRqc5EMBGvx5dFwM@z>
 
-Closes #573091.
+Diff: https://github.com/mistralai/mistral-vibe/compare/v3.2.7...v3.2.9
 
-Each entry in `networking.interfaces` adds `net.ipv4.conf.<name>.proxy_arp` and `net.ipv6.conf.<name>.use_tempaddr` to sysctl.d. At boot, `systemd-sysctl.service` usually runs before the interface exists. It then logs a warning for each key, for example:
-```
-Couldn't write '0' to 'net/ipv4/conf/enp0s31f6/proxy_arp', ignoring: No such file or directory
-```
-The failed write is harmless, because systemd's `99-systemd.rules` reruns systemd-sysctl for each network interface that appears, limited to that interface's keys.
-
-This PR prefixes the two keys with `-`, so the early failure is logged at debug level only.
-
-There are two behaviour changes:
-
-- A misspelled interface name no longer produces this warning at boot. The warning also appeared for correctly named interfaces, so it was a poor signal for typos.
-- Defining a key without the prefix, such as `boot.kernel.sysctl."net.ipv4.conf.eth0.proxy_arp"`, now overrides the value from `networking.interfaces` instead of failing evaluation.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/mistralai/mistral-vibe/blob/refs/tags/v3.2.9/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607374
-base-commit: edab817dd192039e555fcff47fb34ed2cfece6d6
+ pkgs/by-name/mi/mistral-vibe/package.nix                      | 4 ++--
+ pkgs/by-name/mi/mistral-vibe/vibe-rs.nix                      | 2 +-
+ .../python-modules/mistralai-vibe-harness/default.nix         | 4 ++--
+ 3 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
+index 6f997c80ce96..1b20c2e8928a 100644
+--- a/pkgs/by-name/mi/mistral-vibe/package.nix
++++ b/pkgs/by-name/mi/mistral-vibe/package.nix
+@@ -15,14 +15,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "mistral-vibe";
+-  version = "3.2.7";
++  version = "3.2.9";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mistralai";
+     repo = "mistral-vibe";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rraFrAqBwbtKldgseTV3F/VSdCgjoGI8NeGIPeqNYhU=";
++    hash = "sha256-Jr0jh87Kdso+/gOH7TAIJZElKSw5OrUPnJ7IzuLpKIM=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/by-name/mi/mistral-vibe/vibe-rs.nix b/pkgs/by-name/mi/mistral-vibe/vibe-rs.nix
+index bd22c2fbadf5..1e899baee962 100644
+--- a/pkgs/by-name/mi/mistral-vibe/vibe-rs.nix
++++ b/pkgs/by-name/mi/mistral-vibe/vibe-rs.nix
+@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   sourceRoot = "${finalAttrs.src.name}/vibe/cli-rust";
+ 
+-  cargoHash = "sha256-pfmkeQnKLT1oNUpX3vuro0Q8ONPMzFVS5FNspbnl7V8=";
++  cargoHash = "sha256-Yfvq74Xeda08jp0lTEZfbfipb3YXAJQPI5pisFSuQCg=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+diff --git a/pkgs/development/python-modules/mistralai-vibe-harness/default.nix b/pkgs/development/python-modules/mistralai-vibe-harness/default.nix
+index 4c29e95556c4..f8b6dcb64166 100644
+--- a/pkgs/development/python-modules/mistralai-vibe-harness/default.nix
++++ b/pkgs/development/python-modules/mistralai-vibe-harness/default.nix
+@@ -18,14 +18,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "mistralai-vibe-harness";
+-  version = "0.1.49";
++  version = "0.1.53";
+   pyproject = true;
+ 
+   # The source lives in a private monorepo, only the sdist is published
+   src = fetchPypi {
+     pname = "mistralai_vibe_harness";
+     inherit (finalAttrs) version;
+-    hash = "sha256-KyEOjp0iOdSNENaJbXGCLtZO63QZ73kUHFBZNEoIkk0=";
++    hash = "sha256-UPwYr5eSTfjjfyJpUWfFabW1w40lT25dkWag9T/dza0=";
+   };
+ 
+   cargoRoot = "harness/core";
