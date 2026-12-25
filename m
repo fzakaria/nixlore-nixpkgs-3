@@ -1,41 +1,53 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-face-tracker: fix build on darwin
+Subject: [PATCH 0/1] handbrake: fix ffmpeg build
 Date: Fri, 25 Dec 2026 23:33:58 +0000
-Message-ID: <607441.patch.a5d67dcc2503@nixpkgs.nixlore.dev>
-In-Reply-To: <607441@nixpkgs.nixlore.dev>
-References: <607441@nixpkgs.nixlore.dev>
+Message-ID: <607442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607441/commits/a5d67dcc2503c7e1ef52862ffeb9c0d0b70acf6a
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607442
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- .../plugins/obs-face-tracker/package.nix                      | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+This patch is upstream in ffmpeg 8.1.4.
 
-diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-face-tracker/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-face-tracker/package.nix
-index 8c847a528ff9..917ad53661ef 100644
---- a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-face-tracker/package.nix
-+++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-face-tracker/package.nix
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # The dock uses Qt private headers, which need an explicit find_package since Qt 6.10
-     substituteInPlace CMakeLists.txt \
--      --replace-fail 'COMPONENTS Widgets Core Gui)' 'COMPONENTS Widgets Core Gui COMPONENTS_LINUX GuiPrivate)'
-+      --replace-fail 'COMPONENTS Widgets Core Gui)' 'COMPONENTS Widgets Core Gui GuiPrivate)'
- 
-     # Mirrors upstream's ci/download-dlib-models.sh; CMake installs everything in data/
-   ''
-@@ -81,6 +81,8 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "WITH_DLIB_SUBMODULE" false)
-     # Defaults to ON, which installs to a portable obs-plugins/64bit layout
-     (lib.cmakeBool "LINUX_PORTABLE" false)
-+    # Install a .plugin bundle on darwin, the only layout wrapOBS takes there
-+    (lib.cmakeFeature "MACOSX_PLUGIN_BUNDLE_TYPE" "BNDL")
-   ];
- 
-   passthru = {
+Fixes https://github.com/NixOS/nixpkgs/issues/607318
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607442
+base-commit: a744174f99cce577744fa4629dff04dc862ff9f0
