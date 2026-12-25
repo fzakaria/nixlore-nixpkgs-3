@@ -1,20 +1,18 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] omnircm: init at 1.1.1
-Date: Fri, 25 Dec 2026 03:16:44 +0000
-Message-ID: <607113.rc5052170249@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 03:17:17 +0000
+Message-ID: <607113.rc5052172754@nixpkgs.nixlore.dev>
 In-Reply-To: <607113.patch.9eccbb90f5b1@nixpkgs.nixlore.dev>
 References: <607113@nixpkgs.nixlore.dev> <607113.patch.9eccbb90f5b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607113#discussion_r5052170249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607113#discussion_r5052172754
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225031644.1_l4wADQNwGfdMF0en3nW_WVjac3e7h3yO0NuU-B48o@z>
+Message-ID: <20261225031717.PnHh27VT9cIKb8jTaQNnj5aQSX3vU89ysSJwzQo7i8Y@z>
 
 > diff --git a/pkgs/by-name/om/omnircm/package.nix b/pkgs/by-name/om/omnircm/package.nix
 
-```suggestion
-    description = "Payload injector for the Nintendo Switch that aims to cover all user platforms.";
-```
+This should probably be in the `postInstall` phase
