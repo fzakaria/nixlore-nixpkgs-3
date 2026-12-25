@@ -1,15 +1,17 @@
 From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zennotes-desktop: 2.88.0 -> 2.102.1
-Date: Fri, 25 Dec 2026 15:27:44 +0000
-Message-ID: <606538.closed.1798212464@nixpkgs.nixlore.dev>
-In-Reply-To: <606538@nixpkgs.nixlore.dev>
-References: <606538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aver: 0.39.0 -> 0.40.0
+Date: Fri, 25 Dec 2026 15:28:17 +0000
+Message-ID: <605846.r6508734743@nixpkgs.nixlore.dev>
+In-Reply-To: <605846@nixpkgs.nixlore.dev>
+References: <605846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605846#pullrequestreview-6508734743
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
