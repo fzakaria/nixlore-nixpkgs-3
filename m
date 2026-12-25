@@ -1,31 +1,21 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xrandr: enable structuredAttrs
-Date: Fri, 25 Dec 2026 20:48:15 +0000
-Message-ID: <607379.patch.0b6d008e2779@nixpkgs.nixlore.dev>
-In-Reply-To: <607379@nixpkgs.nixlore.dev>
-References: <607379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniflux: 2.3.6 -> 2.3.7
+Date: Fri, 25 Dec 2026 20:48:17 +0000
+Message-ID: <606975.r6510278266@nixpkgs.nixlore.dev>
+In-Reply-To: <606975@nixpkgs.nixlore.dev>
+References: <606975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607379/commits/0b6d008e2779a2f1071d219b49ad5e58a32adcc8
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606975#pullrequestreview-6510278266
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xr/xrandr/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/xr/xrandr/package.nix b/pkgs/by-name/xr/xrandr/package.nix
-index 26727f1e0953..a1366a10713a 100644
---- a/pkgs/by-name/xr/xrandr/package.nix
-+++ b/pkgs/by-name/xr/xrandr/package.nix
-@@ -52,6 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Command line interface to X11 Resize, Rotate, and Reflect (RandR) extension";
-     homepage = "https://gitlab.freedesktop.org/xorg/app/xrandr";
+Our systemd service hardening is still overall better than the upstream unit even after the changes made in https://github.com/miniflux/v2/pull/4747, so I think we are good as is. Thanks!
+
+Will handle the backports.
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
