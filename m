@@ -1,42 +1,105 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "beviu" <contact@beviu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rendercanvas: 2.7.2 -> 3.1.2
-Date: Fri, 25 Dec 2026 16:14:45 +0000
-Message-ID: <607278.patch.631efd226a36@nixpkgs.nixlore.dev>
-In-Reply-To: <607278@nixpkgs.nixlore.dev>
-References: <607278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sphinx: add patch for relative html_search_scorer
+Date: Fri, 25 Dec 2026 15:45:52 +0000
+Message-ID: <607264.patch.a8f9b867c694@nixpkgs.nixlore.dev>
+In-Reply-To: <607264@nixpkgs.nixlore.dev>
+References: <607264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607278/commits/631efd226a362d55f3f2d949a6ffb51b6ffb249c
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607264/commits/a8f9b867c6943a9988cefe4159bf2aa3f5f51f78
+X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pygfx/rendercanvas/compare/v2.7.2...v3.1.2
+Python 3.14.11 started setting html_search_scorer in Doc/conf.py.
 
-Changelog: https://github.com/pygfx/rendercanvas/releases/tag/v3.1.2
+Sphinx's documentation says it's a path relative to the configuration
+directory but the code doesn't actually do that.
+
+Nixpkgs' sphinxHook executes sphinx-build in the current directory,
+passing the sphinxRoot to it as an argument instead of cd-ing into the
+sphinxRoot so Python's documentation was failing to build [1].
+
+[1]: https://github.com/NixOS/nixpkgs/issues/607229
 ---
- pkgs/development/python-modules/rendercanvas/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/sphinx/default.nix         |  2 +
+ .../sphinx/relative-html_search_scorer.patch  | 56 +++++++++++++++++++
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinx/relative-html_search_scorer.patch
 
-diff --git a/pkgs/development/python-modules/rendercanvas/default.nix b/pkgs/development/python-modules/rendercanvas/default.nix
-index d048419cbee9..0c079d252a7e 100644
---- a/pkgs/development/python-modules/rendercanvas/default.nix
-+++ b/pkgs/development/python-modules/rendercanvas/default.nix
-@@ -18,14 +18,14 @@
- }:
- buildPythonPackage rec {
-   pname = "rendercanvas";
--  version = "2.7.2";
-+  version = "3.1.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pygfx";
-     repo = "rendercanvas";
-     tag = "v${version}";
--    hash = "sha256-ht9oFB1pQu+NGQ7CIE+5iWM6NSd8gpgrSgeclGDZJDs=";
-+    hash = "sha256-HebP5V5wXQK3laWOQtdgatRA+JJH3XlDOBBgJhTZSL0=";
+diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
+index aa484e77cdfb..8eaec7408cfb 100644
+--- a/pkgs/development/python-modules/sphinx/default.nix
++++ b/pkgs/development/python-modules/sphinx/default.nix
+@@ -60,6 +60,8 @@ buildPythonPackage rec {
+     hash = "sha256-+rtGXOc8U2hd0Z1N8Y+ZucdgYFpppequSZ8ph6jB8dA=";
    };
  
-   postPatch = ''
++  patches = [ ./relative-html_search_scorer.patch ];
++
+   build-system = [ flit-core ];
+ 
+   dependencies = [
+diff --git a/pkgs/development/python-modules/sphinx/relative-html_search_scorer.patch b/pkgs/development/python-modules/sphinx/relative-html_search_scorer.patch
+new file mode 100644
+index 000000000000..8800695e68c0
+--- /dev/null
++++ b/pkgs/development/python-modules/sphinx/relative-html_search_scorer.patch
+@@ -0,0 +1,56 @@
++From 34066082bedce992c09400f4fd93a576696c8921 Mon Sep 17 00:00:00 2001
++From: beviu <contact@beviu.com>
++Date: Fri, 25 Dec 2026 16:23:02 +0100
++Subject: [PATCH] Make IndexBuilder take the scoring code directly
++
++Fix a bug where the html_search_scorer option is not read relative to
++confdir and move the reading to StandaloneHTMLBuilder.
++---
++ sphinx/builders/html/__init__.py | 9 ++++++++-
++ sphinx/search/__init__.py        | 6 +-----
++ 2 files changed, 9 insertions(+), 6 deletions(-)
++
++diff --git a/sphinx/builders/html/__init__.py b/sphinx/builders/html/__init__.py
++index 953d8f04f..bd017bb23 100644
++--- a/sphinx/builders/html/__init__.py
+++++ b/sphinx/builders/html/__init__.py
++@@ -431,11 +431,18 @@ def prepare_writing(self, docnames: Set[str]) -> None:
++             from sphinx.search import IndexBuilder
++ 
++             lang = self.config.html_search_language or self.config.language
+++
+++            if self.config.html_search_scorer:
+++                with open(self.confdir / self.config.html_search_scorer, 'rb') as fp:
+++                    scoring = fp.read().decode()
+++            else:
+++                scoring = ''
+++
++             self.indexer = IndexBuilder(
++                 self.env,
++                 lang,
++                 self.config.html_search_options,
++-                self.config.html_search_scorer,
+++                scoring,
++             )
++             self.load_indexer(docnames)
++ 
++diff --git a/sphinx/search/__init__.py b/sphinx/search/__init__.py
++index 3d603c248..a12bc1383 100644
++--- a/sphinx/search/__init__.py
+++++ b/sphinx/search/__init__.py
++@@ -311,11 +311,7 @@ def __init__(
++             # it's directly a class (e.g. added by app.add_search_language)
++             self.lang = lang_class(options)
++ 
++-        if scoring:
++-            with open(scoring, 'rb') as fp:
++-                self.js_scorer_code = fp.read().decode()
++-        else:
++-            self.js_scorer_code = ''
+++        self.js_scorer_code = scoring
++         self.js_splitter_code = ''
++ 
++     def load(self, stream: _ReadableStream[str | bytes], format: Any) -> None:
++-- 
++2.56.1
++
