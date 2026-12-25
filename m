@@ -1,40 +1,40 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] xfce4-panel-profiles: 1.1.1 -> 1.1.2
-Date: Fri, 25 Dec 2026 14:33:03 +0000
-Message-ID: <607239.patch.7fb8820eb801@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] xfce4-screensaver: 4.20.2 -> 4.20.3
+Date: Fri, 25 Dec 2026 14:33:04 +0000
+Message-ID: <607239.patch.673a482198aa@nixpkgs.nixlore.dev>
 In-Reply-To: <607239@nixpkgs.nixlore.dev>
 References: <607239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607239/commits/7fb8820eb80175ec1f05726fcad1b6aacf7ef9aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607239/commits/673a482198aad19fbe0d2fe384bbbee2b773d969
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/apps/xfce4-panel-profiles/-/compare/xfce4-panel-profiles-1.1.1...xfce4-panel-profiles-1.1.2
+https://gitlab.xfce.org/apps/xfce4-screensaver/-/compare/xfce4-screensaver-4.20.2...xfce4-screensaver-4.20.3
 ---
- pkgs/by-name/xf/xfce4-panel-profiles/package.nix | 4 ++--
+ pkgs/by-name/xf/xfce4-screensaver/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xf/xfce4-panel-profiles/package.nix b/pkgs/by-name/xf/xfce4-panel-profiles/package.nix
-index 2cb7dea4c316..8b1deb775440 100644
---- a/pkgs/by-name/xf/xfce4-panel-profiles/package.nix
-+++ b/pkgs/by-name/xf/xfce4-panel-profiles/package.nix
-@@ -24,14 +24,14 @@ let
+diff --git a/pkgs/by-name/xf/xfce4-screensaver/package.nix b/pkgs/by-name/xf/xfce4-screensaver/package.nix
+index fbf9e4485586..9c8cc387dde5 100644
+--- a/pkgs/by-name/xf/xfce4-screensaver/package.nix
++++ b/pkgs/by-name/xf/xfce4-screensaver/package.nix
+@@ -35,14 +35,14 @@ let
  in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "xfce4-panel-profiles";
--  version = "1.1.1";
-+  version = "1.1.2";
+   pname = "xfce4-screensaver";
+-  version = "4.20.2";
++  version = "4.20.3";
  
    src = fetchFromGitLab {
      domain = "gitlab.xfce.org";
      owner = "apps";
-     repo = "xfce4-panel-profiles";
-     rev = "xfce4-panel-profiles-${finalAttrs.version}";
--    hash = "sha256-4sUNlabWp6WpBlePVFHejq/+TXiJYSQTnZFp5B258Wc=";
-+    hash = "sha256-xHBjzgYkJIYaVmz2QzRK4Pk3Qsb/n6OInDc+fmU6tgY=";
+     repo = "xfce4-screensaver";
+     tag = "xfce4-screensaver-${finalAttrs.version}";
+-    hash = "sha256-zNA43ZrREZB5D0fNa+mmvtA9tDPxIMVpQsHzx/r+hzk=";
++    hash = "sha256-Al89IKdc0OzXzbqsgtI3APwfAo2bJ2eQtHN5tNgR2bY=";
    };
  
-   nativeBuildInputs = [
+   strictDeps = true;
