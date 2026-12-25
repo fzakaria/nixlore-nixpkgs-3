@@ -1,39 +1,51 @@
-From: "Agent" <max.blomstervall@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanban: allow local networking in the darwin sandbox
-Date: Fri, 25 Dec 2026 14:32:42 +0000
-Message-ID: <607238.patch.ed4453ec75c7@nixpkgs.nixlore.dev>
-In-Reply-To: <607238@nixpkgs.nixlore.dev>
-References: <607238@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] Xfce updates 2026-12-25
+Date: Fri, 25 Dec 2026 14:32:56 +0000
+Message-ID: <607239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607238/commits/ed4453ec75c772a408949de08f233fa6f65792f8
-X-GitHub-Login: fulsomenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607239
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test suite binds loopback sockets (kanban-server TestServer,
-kanban-backend-http stub servers), which sandbox-exec denies with
-EPERM, failing checkPhase on sandboxed aarch64-darwin builders
-(nixpkgs-review runners). __darwinAllowLocalNetworking permits
-loopback under the darwin sandbox, the same escape hatch hundreds
-of other packages use.
----
- pkgs/by-name/ka/kanban/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+I will do the panel plugin updates this weekend in the next PR (hopefully).
 
-diff --git a/pkgs/by-name/ka/kanban/package.nix b/pkgs/by-name/ka/kanban/package.nix
-index 715479eac2c5..bf421c8a5b3a 100644
---- a/pkgs/by-name/ka/kanban/package.nix
-+++ b/pkgs/by-name/ka/kanban/package.nix
-@@ -26,6 +26,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-hiVIgX/GNGsXoCrDECnML0EDCTHu9zKaGFduwT/20uY=";
- 
-+  # The test suite binds loopback sockets (TestServer, HTTP-backend stubs);
-+  # allow that under the darwin sandbox so checkPhase passes there.
-+  __darwinAllowLocalNetworking = true;
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607239
+base-commit: de31a3e615f43ac2c018b16c15187dd2306f27bc
