@@ -1,58 +1,63 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "curoky" <curoky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iso-flags-png-320x240: migrate override wrapper to by-name
-Date: Fri, 25 Dec 2026 15:54:30 +0000
-Message-ID: <607272.patch.ac450a7d02ed@nixpkgs.nixlore.dev>
-In-Reply-To: <607272@nixpkgs.nixlore.dev>
-References: <607272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-lfs: fix static build code generation
+Date: Fri, 25 Dec 2026 15:54:31 +0000
+Message-ID: <607273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607272/commits/ac450a7d02ed6511e5dfa583e77d166a5b0990aa
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607273
+X-GitHub-Login: curoky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/iso-flags-png-320x240/package.nix | 12 ++++++++++++
- pkgs/top-level/all-packages.nix                   |  9 ---------
- 2 files changed, 12 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/by-name/is/iso-flags-png-320x240/package.nix
+Building `pkgsCross.musl64.pkgsStatic.git-lfs` fails in `preBuild` when running `CC= GOOS= GOARCH= go generate ./commands`:
 
-diff --git a/pkgs/by-name/is/iso-flags-png-320x240/package.nix b/pkgs/by-name/is/iso-flags-png-320x240/package.nix
-new file mode 100644
-index 000000000000..301cb5cd225b
---- /dev/null
-+++ b/pkgs/by-name/is/iso-flags-png-320x240/package.nix
-@@ -0,0 +1,12 @@
-+{
-+  iso-flags,
-+}:
-+
-+iso-flags.overrideAttrs (oldAttrs: {
-+  buildFlags = [ "png-country-320x240-fancy" ];
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share && mv build/png-country-4x2-fancy/res-320x240 $out/share/iso-flags-png
-+    runHook postInstall
-+  '';
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cb15c69780ec..552328222431 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5345,15 +5345,6 @@ with pkgs;
- 
-   ios-cross-compile = callPackage ../development/compilers/ios-cross-compile/9.2.nix { };
- 
--  iso-flags-png-320x240 = iso-flags.overrideAttrs (oldAttrs: {
--    buildFlags = [ "png-country-320x240-fancy" ];
--    installPhase = ''
--      runHook preInstall
--      mkdir -p $out/share && mv build/png-country-4x2-fancy/res-320x240 $out/share/iso-flags-png
--      runHook postInstall
--    '';
--  });
--
-   itgmaniaPackages = recurseIntoAttrs (callPackage ../by-name/it/itgmania/packages.nix { });
- 
-   itk_5_2 = callPackage ../development/libraries/itk/5.2.x.nix {
+```
+loadinternal: cannot find runtime/cgo
+exec: "gcc": executable file not found in $PATH
+```
+
+Under `pkgsStatic`, Go still defaults to external linking even when `CC=` is cleared for the build-time generator. Setting `CGO_ENABLED=0` and `GOFLAGS=-ldflags=-linkmode=internal` for `go generate ./commands` allows the generator to build and run with Go's internal linker without requiring a C compiler.
+
+Verification:
+- Built `pkgsCross.musl64.pkgsStatic.git-lfs` from source; Go unit tests and `versionCheckPhase` (`git-lfs/3.8.1`) passed.
+- Built `pkgsCross.aarch64-multiplatform-musl.pkgsStatic.git-lfs` from source.
+- Built native `git-lfs` from source; Go unit tests and `versionCheckPhase` passed.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607273
+base-commit: 7c2ec3fc1cf8dfb448e43b741dd8cfec308936c0
