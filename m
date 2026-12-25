@@ -1,71 +1,42 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/53] xen: use meta.pkgConfigModules
-Date: Fri, 25 Dec 2026 13:44:44 +0000
-Message-ID: <607221.patch.02c884e4667e@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/53] xgboost: use meta.cmakeConfigModules
+Date: Fri, 25 Dec 2026 13:44:45 +0000
+Message-ID: <607221.patch.f9c8b3b8dc89@nixpkgs.nixlore.dev>
 In-Reply-To: <607221@nixpkgs.nixlore.dev>
 References: <607221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/02c884e4667e026b32d5d5ed605fd2a55bb7c12a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/f9c8b3b8dc895e6d8272825428c4037c86602199
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xe/xen/package.nix | 36 ++++++++++++++++-----------------
- 1 file changed, 18 insertions(+), 18 deletions(-)
+ pkgs/by-name/xg/xgboost/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index 4234be87df38..4bdd3ad65da4 100644
---- a/pkgs/by-name/xe/xen/package.nix
-+++ b/pkgs/by-name/xe/xen/package.nix
-@@ -446,24 +446,6 @@ stdenv.mkDerivation (finalAttrs: {
-     tests = {
-       pkg-config = testers.hasPkgConfigModules {
-         package = finalAttrs.finalPackage;
--        moduleNames = [
--          "xencall"
--          "xencontrol"
--          "xendevicemodel"
--          "xenevtchn"
--          "xenforeignmemory"
--          "xengnttab"
--          "xenguest"
--          "xenhypfs"
--          "xenlight"
--          "xenmanage"
--          "xenstat"
--          "xenstore"
--          "xentoolcore"
--          "xentoollog"
--          "xenvchan"
--          "xlutil"
--        ];
-       };
-     };
-   };
-@@ -513,5 +495,23 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/xg/xgboost/package.nix b/pkgs/by-name/xg/xgboost/package.nix
+index a7ad4b644c32..880aee520af8 100644
+--- a/pkgs/by-name/xg/xgboost/package.nix
++++ b/pkgs/by-name/xg/xgboost/package.nix
+@@ -205,10 +205,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
  
-     platforms = [ isLinux ];
-     badPlatforms = [ isAarch64 ];
-+    pkgConfigModules = [
-+      "xencall"
-+      "xencontrol"
-+      "xendevicemodel"
-+      "xenevtchn"
-+      "xenforeignmemory"
-+      "xengnttab"
-+      "xenguest"
-+      "xenhypfs"
-+      "xenlight"
-+      "xenmanage"
-+      "xenstat"
-+      "xenstore"
-+      "xentoolcore"
-+      "xentoollog"
-+      "xenvchan"
-+      "xlutil"
-+    ];
+   passthru.tests = {
+     pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
+-    cmake-config = testers.hasCmakeConfigModules {
+-      moduleNames = [ "xgboost" ];
+-      package = finalAttrs.finalPackage;
+-    };
++    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
    };
- })
+ 
+   meta = {
+@@ -218,6 +215,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.asl20;
+     mainProgram = "xgboost";
+     pkgConfigModules = [ "xgboost" ];
++    cmakeConfigModules = [ "xgboost" ];
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [
+       nviets
