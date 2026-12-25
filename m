@@ -1,53 +1,31 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "max06" <max06@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] frigate: fix compatibility with tokenizers 1.x
-Date: Fri, 25 Dec 2026 17:39:19 +0000
-Message-ID: <607317.patch.786d0291cc00@nixpkgs.nixlore.dev>
-In-Reply-To: <607317@nixpkgs.nixlore.dev>
-References: <607317@nixpkgs.nixlore.dev>
+Subject: Re: vivaldi: gpu process crashing on startup with amdgpu
+Date: Fri, 25 Dec 2026 17:40:10 +0000
+Message-ID: <605771.c8072516988@nixpkgs.nixlore.dev>
+In-Reply-To: <605771@nixpkgs.nixlore.dev>
+References: <605771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607317/commits/786d0291cc00eeba39a6529ce9d6168c998950f1
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/605771#issuecomment-8072516988
+X-GitHub-Login: max06
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Keep the private legacy Tokenizers override aligned with tokenizers_0.
+Surprises everywhere! 😆 
 
-Assisted-by: OpenCode (mistral-5-flash)
----
- pkgs/by-name/fr/frigate/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+I'd say it's less of a package issue and more related to your environment. As you said, launching via terminal is fine, launching via kde/krunner breaks. 
 
-diff --git a/pkgs/by-name/fr/frigate/package.nix b/pkgs/by-name/fr/frigate/package.nix
-index f11eeba44097..f4866be8d199 100644
---- a/pkgs/by-name/fr/frigate/package.nix
-+++ b/pkgs/by-name/fr/frigate/package.nix
-@@ -16,8 +16,8 @@
- let
-   python3Packages = python313Packages.overrideScope (
-     self: super: {
--      # transformers 4.* is not compatible with the latest tokenizers
--      tokenizers = super.tokenizers.overridePythonAttrs (
-+      # Legacy consumers are not compatible with tokenizers 1.x
-+      tokenizers_0 = super.tokenizers_0.overridePythonAttrs (
-         oldAttrs:
-         let
-           version = "0.22.1";
-@@ -32,7 +32,7 @@ let
-         {
-           inherit version src sourceRoot;
- 
--          # Account for divergences with the main `tokenizers` derivation:
-+          # Account for divergences with the legacy `tokenizers_0` derivation:
-           postPatch = "";
-           # datasets>=5 is incompatible with huggingface-hub_0
-           nativeCheckInputs = builtins.filter (p: p.pname or "" != "datasets") oldAttrs.nativeCheckInputs;
-@@ -60,6 +60,7 @@ let
-           };
-         }
-       );
-+      tokenizers = self.tokenizers_0;
- 
-       huggingface-hub = super.huggingface-hub_0;
-       transformers = super.transformers_4;
+Let's try this: On `vivaldi://about` on the left box, under the show more link, are executable path and command line. I'd compare these with the values from vivaldi started via terminal. And starting vivaldi via terminal with the command line options from the kde run. 
+
+And while you're on it:
+
+```
+systemctl --user show-environment | sort > ~/env-kde.txt
+env | sort > ~/env-term.txt
+diff ~/env-kde.txt ~/env-term.txt
+```
+
+Suspects in the diff: LIBVA_DRIVER_NAME, __EGL_VENDOR_LIBRARY_FILENAMES, LD_LIBRARY_PATH, XDG_DATA_DIRS, WAYLAND_DISPLAY / XDG_SESSION_TYPE, /run/opengl-driver.
+
+And merry christmas!
