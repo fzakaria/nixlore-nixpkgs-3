@@ -1,93 +1,83 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python3Packages.tuya-iot-py-sdk: drop
-Date: Fri, 25 Dec 2026 01:12:03 +0000
-Message-ID: <607097.patch.ac968be05730@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python3Packages.twinkly-client: drop
+Date: Fri, 25 Dec 2026 01:12:04 +0000
+Message-ID: <607097.patch.c8c1667e4a20@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/ac968be05730b998dc4b7f51b093fccb7b452ac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/c8c1667e4a20c375faedeb4a3853bb0fb66ae1ee
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tuya-iot-py-sdk/default.nix               | 41 -------------------
+ .../python-modules/twinkly-client/default.nix | 31 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 43 deletions(-)
- delete mode 100644 pkgs/development/python-modules/tuya-iot-py-sdk/default.nix
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 33 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/twinkly-client/default.nix
 
-diff --git a/pkgs/development/python-modules/tuya-iot-py-sdk/default.nix b/pkgs/development/python-modules/tuya-iot-py-sdk/default.nix
+diff --git a/pkgs/development/python-modules/twinkly-client/default.nix b/pkgs/development/python-modules/twinkly-client/default.nix
 deleted file mode 100644
-index eb49efb6a5dd..000000000000
---- a/pkgs/development/python-modules/tuya-iot-py-sdk/default.nix
+index a2c38ebf2106..000000000000
+--- a/pkgs/development/python-modules/twinkly-client/default.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
+@@ -1,31 +0,0 @@
 -{
 -  lib,
+-  aiohttp,
 -  buildPythonPackage,
--  fetchFromGitHub,
--  paho-mqtt,
--  pycryptodome,
--  requests,
--  websocket-client,
+-  fetchPypi,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "tuya-iot-py-sdk";
--  version = "0.6.6";
+-  pname = "twinkly-client";
+-  version = "0.0.3";
 -  format = "setuptools";
 -
--  src = fetchFromGitHub {
--    owner = "tuya";
--    repo = "tuya-iot-python-sdk";
--    rev = "v${version}";
--    hash = "sha256-KmSVa71CM/kNhzE4GznaxISGmIaV+UcTSn3v+fmxmrQ=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-F/N6yMOvLHIfXvPyR7z3P/Rlh79OvCbvEiNwClLSLl8=";
 -  };
 -
--  propagatedBuildInputs = [
--    paho-mqtt
--    pycryptodome
--    requests
--    websocket-client
--  ];
+-  propagatedBuildInputs = [ aiohttp ];
 -
 -  # Project has no tests
 -  doCheck = false;
 -
--  pythonImportsCheck = [ "tuya_iot" ];
+-  pythonImportsCheck = [ "twinkly_client" ];
 -
 -  meta = {
--    description = "Tuya IoT Python SDK for Tuya Open API";
--    homepage = "https://github.com/tuya/tuya-iot-python-sdk";
--    license = lib.licenses.mit;
+-    description = "Python module to communicate with Twinkly LED strings";
+-    homepage = "https://github.com/dr1rrb/py-twinkly-client";
+-    license = lib.licenses.asl20;
 -    maintainers = with lib.maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 427853368742..b08616807a00 100644
+index b08616807a00..d3481c876789 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -957,6 +957,7 @@ mapAliases {
-   trino-python-client = trino; # added 2026-11-25
-   ts1-signatures = warnAlias "'ts1-signatures' has been renamed to 'th1'" th1; # Added 2026-11-07
-   tunigo = throw "'tunigo' has been removed because the Tunigo service is no longer operational. For similar functionality, consider the Spotify Web API."; # Added 2026-11-20
-+  tuya-iot-py-sdk = throw "'tuya-iot-py-sdk' was removed because Home Assistant now uses 'tuya-device-sharing-sdk'"; # added 2026-12-24
+@@ -961,6 +961,7 @@ mapAliases {
    tuyaha = throw "'tuyaha' has been removed because it is unmaintained upstream. Use 'tuya-iot-py-sdk' instead."; # Added 2026-11-22
    tvdb_api = throw "'tvdb_api' has been renamed to/replaced by 'tvdb-api'"; # Converted to throw 2025-10-29
    tweedledum = throw "'tweedledum' has been removed due to lack of upstream maintenance."; # Added 2025-11-22
++  twinkly-client = throw "'twinkly-client' was removed because Home Assistant now uses 'ttls'"; # added 2026-12-24
+   twitter = throw "'twitter' has been removed because it was archived upstream"; # Added 2026-09-06
+   type-infer = throw "'type-infer' has been removed because it was unmaintained upstream"; # Added 2026-11-02
+   typed-ast = throw "typed-ast was removed because it went end of life in July 2023"; # added 2025-05-24
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8646678289ea..5a7ca0bd5cc0 100644
+index 5a7ca0bd5cc0..19bed5567fa8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21662,8 +21662,6 @@ self: super: with self; {
+@@ -21676,8 +21676,6 @@ self: super: with self; {
  
-   tuya-device-sharing-sdk = callPackage ../development/python-modules/tuya-device-sharing-sdk { };
+   twine = callPackage ../development/python-modules/twine { };
  
--  tuya-iot-py-sdk = callPackage ../development/python-modules/tuya-iot-py-sdk { };
+-  twinkly-client = callPackage ../development/python-modules/twinkly-client { };
 -
-   tvdb-api = callPackage ../development/python-modules/tvdb-api { };
+   twisted = callPackage ../development/python-modules/twisted { };
  
-   tweepy = callPackage ../development/python-modules/tweepy { };
+   twitch-python = callPackage ../development/python-modules/twitch-python { };
