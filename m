@@ -1,52 +1,54 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.ytmusicapi: use finalAttrs
-Date: Fri, 25 Dec 2026 21:22:45 +0000
-Message-ID: <607402.patch.867b08a20612@nixpkgs.nixlore.dev>
-In-Reply-To: <607402@nixpkgs.nixlore.dev>
-References: <607402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] n8n: 2.39.6 -> 3.6.8
+Date: Fri, 25 Dec 2026 14:00:11 +0000
+Message-ID: <607226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607402/commits/867b08a206120fd68284464fdfb7ff281597e051
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607226
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225140011.SSZvmGucHTCi71YX_Mz5YRmkTS7RT2lwrv5zgMkk7mA@z>
+
+Do you want me to split the PR in two? I figured, the extra changes are warranted here as we're upgrading to a new major version anyway. The extra changes are mostly removing code that is not useful anymore.
+
+Assisted by Claude Opus 5.6
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/ytmusicapi/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ytmusicapi/default.nix b/pkgs/development/python-modules/ytmusicapi/default.nix
-index 56cd68b20e17..87d82b338f09 100644
---- a/pkgs/development/python-modules/ytmusicapi/default.nix
-+++ b/pkgs/development/python-modules/ytmusicapi/default.nix
-@@ -6,7 +6,7 @@
-   setuptools-scm,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "ytmusicapi";
-   version = "1.12.5";
-   pyproject = true;
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "sigma67";
-     repo = "ytmusicapi";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-pygSoSJ5rN/P+qzF5CA0d6oDhZO1vScSfNd7OqfsB6k=";
-   };
- 
-@@ -29,9 +29,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python API for YouTube Music";
-     homepage = "https://github.com/sigma67/ytmusicapi";
--    changelog = "https://github.com/sigma67/ytmusicapi/releases/tag/${src.tag}";
-+    changelog = "https://github.com/sigma67/ytmusicapi/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-     mainProgram = "ytmusicapi";
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/607226
+base-commit: 7cf20a08eeb37d16b8ea39f9725579c0e09a76be
