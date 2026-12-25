@@ -1,10 +1,10 @@
 From: "jay-mtl" <jay-mtl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: proton-vpn 4.22.0 (pythonMetadataCheckPhase: no package metadata found for pname "proton-vpn")
-Date: Fri, 25 Dec 2026 14:03:48 +0000
-Message-ID: <607228@nixpkgs.nixlore.dev>
+Subject: Build failure: python3.14-3.14.11-doc (html_search_scorer path resolved against CWD, not Doc/)
+Date: Fri, 25 Dec 2026 14:03:50 +0000
+Message-ID: <607229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607229
 X-GitHub-Login: jay-mtl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,42 +13,55 @@ Content-Transfer-Encoding: 8bit
 ### Nixpkgs version
 
 - Unstable (26.05pre) — reproduced at `cdaea047fcab9e534ffff5011e32872ec500665d` (2026-12-24); still broken on master as of 2026-12-25.
-- The bump that introduced it: PR #604978 "proton-vpn-cli: 1.1.2 -> 1.2.0, proton-vpn: 4.20.0 -> 4.22.0, python3Packages.proton-vpn-api-core: 6.3.0 -> 7.0.0" (merged 2026-12-21, commit `194b899eff`).
+- Introduced by `d6382c476c` "python314: 3.14.10 -> 3.14.11" (2026-12-08).
 
 ### Steps to reproduce
-
 ```bash
-nix build nixpkgs#proton-vpn
+nix build nixpkgs#python3.doc
 ```
-
-(or any system configuration with `proton-vpn` in `environment.systemPackages`)
+Note: the doc output is pulled into NixOS system closures automatically — the `system-path` buildEnv includes python3's `out` and `doc` outputs as one profile entry — so any system with `python3` in `environment.systemPackages` fails to build with this error.
 
 ### Can Hydra reproduce this build failure?
 
 Not verified — reproduces locally on x86_64-linux.
 
 ### Relevant log output
-
-The build fails in `pythonMetadataCheckPhase` (from `pkgs/development/interpreters/python/hooks/python-metadata-check-hook.sh`):
-
 ```
-Running phase: pythonMetadataCheckPhase
-Executing pythonMetadataCheckPhase
-No package metadata was found for proton-vpn
-This usually means that the derivation's pname does not correspond to the project name, as found on PyPI, in pyproject.toml, or in setup.{py,cfg}.
-Use the normalized name for the derivation's pname and its attribute name in python3Packages.
-See https://packaging.python.org/en/latest/specifications/name-normalization/.
+FileNotFoundError: [Errno 2] No such file or directory: 'tools/static/search_scorer.js'
 ```
+(during `sphinx-build -M html Doc .sphinx/html -v`)
 
 ### Analysis
 
-- `pkgs/by-name/pr/proton-vpn/linux.nix` uses `pname = "proton-vpn"`, but the upstream project (ProtonVPN/proton-vpn-gtk-app) ships its package metadata under `proton_vpn_gtk_app`. The hook's metadata lookup for the derivation pname (`proton-vpn`) finds no matching distribution and fails.
-- 4.20.0 built fine with the same metadata-check hook, so something changed in the 4.22.0 upstream packaging — the dist-info/egg-info name no longer matches the derivation pname.
-- The hook provides an escape hatch — `dontCheckPythonMetadata = true` skips the phase (`if [ -z "${dontCheckPythonMetadata-}" ]`) — and works as a stopgap, but it disables the check rather than fixing the mismatch. A proper fix would align the derivation pname with the upstream normalized name (possibly an attribute rename) or have the package produce matching metadata.
-- Note: PR #604978 also bumped `proton-vpn-cli` (1.1.2 → 1.2.0) and `proton-vpn-api-core` (6.3.0 → 7.0.0) — worth checking whether those have the same pname/metadata mismatch.
-- More generally: since the metadata-check hook applies broadly to python packages, any package whose derivation pname diverges from the upstream distribution name will fail the same way.
+1. CPython 3.14.11 added this to `Doc/conf.py`:
 
-cc package maintainers: @anthonyroussel @delafthi @Steinhagen @schembriaiden
+   ```python
+   html_search_scorer = "tools/static/search_scorer.js"
+   ```
+   — a path relative to `Doc/`. The file `Doc/tools/static/search_scorer.js` is new in 3.14.11; 3.14.10's conf.py has no `html_search_scorer` line at all, which is why `python3.14-3.14.10-doc` built fine.
+2. nixpkgs' sphinx hook (`pkgs/development/interpreters/python/hooks/sphinx-hook.sh`, `buildSphinxPhase`) invokes
+
+   ```
+   @sphinxBuild@ -M "${__builder}" "${__sphinxRoot}" ".sphinx/${__builder}" -v
+   ```
+   with CWD = the source root — it never cd's into the doc root.
+3. Sphinx reads `html_search_scorer` with a plain `open()` resolved against the CWD (`sphinx/search/__init__.py`, `IndexBuilder.__init__`; the code is identical in Sphinx 9.1.0 and 9.2.0, so the sphinx 9.1 → 9.2 bump in the same snapshot is *not* the cause). From the source root it looks for `<root>/tools/static/search_scorer.js`, which does not exist — the real file is `<root>/Doc/tools/static/search_scorer.js`.
+4. CPython's own docs build (`make -C Doc html`) runs with CWD = `Doc/`, where the relative path resolves — the conf.py value only works from inside `Doc/`.
+
+### Local workaround
+```nix
+# overlay
+python3 = prev.python3 // {
+  doc = prev.python3.doc.overrideAttrs (old: {
+    preBuildSphinx = ''
+      [ -e tools ] || ln -s Doc/tools tools
+    '';
+  });
+};
+```
+### Suggested fix
+
+Run sphinx-build with CWD = the doc root in `buildSphinxPhase` (cd into `$__sphinxRoot` and adjust the output dir paths), so conf.py-relative paths resolve the way upstream projects (and CPython's own Makefile) expect. Additionally worth reporting to CPython: path-valued Sphinx options (e.g. `html_static_path`) are resolved relative to confdir, so a CWD-relative `html_search_scorer` is surprising and fragile for downstream packagers.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/607228
+GitHub: https://github.com/NixOS/nixpkgs/issues/607229
