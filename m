@@ -1,53 +1,55 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "repparw" <ubritos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dlib: honor cudaCapabilities in C++ and Python builds
-Date: Fri, 25 Dec 2026 20:45:49 +0000
-Message-ID: <607378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dlib: honor cudaCapabilities in C++ and Python builds
+Date: Fri, 25 Dec 2026 20:45:50 +0000
+Message-ID: <607378.patch.3e6c0a913d48@nixpkgs.nixlore.dev>
+In-Reply-To: <607378@nixpkgs.nixlore.dev>
+References: <607378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607378/commits/3e6c0a913d48907fbb5a6f8635f1584080001a38
 X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #601856
-
-Assisted-by: OpenAI Codex (GPT-6.3-astra) · Nix · cuobjdump · C++ · Python · Google Colab CLI
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Fixes: https://github.com/NixOS/nixpkgs/issues/601856
+Assisted-by: OpenAI Codex (GPT-6.3-astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607378
-base-commit: f55bdba5da37c5619065d80d7e4edc57f84698a9
+ pkgs/by-name/dl/dlib/package.nix                 | 9 ++++-----
+ pkgs/development/python-modules/dlib/default.nix | 1 +
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/dl/dlib/package.nix b/pkgs/by-name/dl/dlib/package.nix
+index bd8a63cb6f50..dfc12959548b 100644
+--- a/pkgs/by-name/dl/dlib/package.nix
++++ b/pkgs/by-name/dl/dlib/package.nix
+@@ -46,13 +46,12 @@
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     (lib.cmakeBool "USE_NEON_INSTRUCTIONS" false)
+-  ]
+-  ++ lib.optionals cudaSupport [
+-    (lib.cmakeFeature "DLIB_USE_CUDA_COMPUTE_CAPABILITIES" (
+-      builtins.concatStringsSep "," (with cudaPackages.flags; map dropDots cudaCapabilities)
+-    ))
+   ];
+ 
++  env = lib.optionalAttrs cudaSupport {
++    CUDAARCHS = cudaPackages.flags.cmakeCudaArchitecturesString;
++  };
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+diff --git a/pkgs/development/python-modules/dlib/default.nix b/pkgs/development/python-modules/dlib/default.nix
+index c71bda7617fe..56a578089382 100644
+--- a/pkgs/development/python-modules/dlib/default.nix
++++ b/pkgs/development/python-modules/dlib/default.nix
+@@ -14,6 +14,7 @@ buildPythonPackage.override { inherit (dlib) stdenv; } {
+     nativeBuildInputs
+     buildInputs
+     cmakeFlags
++    env
+     passthru
+     meta
+     ;
