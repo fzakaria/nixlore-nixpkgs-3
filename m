@@ -1,51 +1,80 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "curoky" <cccuroky@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iso-flags-png-320x240: migrate override wrapper to by-name
-Date: Fri, 25 Dec 2026 15:54:29 +0000
-Message-ID: <607272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghostscript: fix static builds
+Date: Fri, 25 Dec 2026 15:54:30 +0000
+Message-ID: <607271.patch.a89f602e92d8@nixpkgs.nixlore.dev>
+In-Reply-To: <607271@nixpkgs.nixlore.dev>
+References: <607271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607272
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607271/commits/a89f602e92d8bd79aff2cb40044040ccef5972c5
+X-GitHub-Login: curoky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrate `iso-flags-png-320x240` override wrapper to by-name
+Static builds failed when building the shared library target (`so` /
+`soinstall`) and dynamic drivers with static toolchains.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Default `dynamicDrivers` to `!stdenv.hostPlatform.isStatic`, omit the `so`
+build target and use `install` instead of `soinstall` on static hosts, and
+skip the `gsc -> gs` symlink and `gsx` check that only exist for shared
+builds. Native non-static derivations are unchanged.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607272
-base-commit: 7c2ec3fc1cf8dfb448e43b741dd8cfec308936c0
+ pkgs/by-name/gh/ghostscript/package.nix | 23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/gh/ghostscript/package.nix b/pkgs/by-name/gh/ghostscript/package.nix
+index d2aa38476ec9..a2e775e0752e 100644
+--- a/pkgs/by-name/gh/ghostscript/package.nix
++++ b/pkgs/by-name/gh/ghostscript/package.nix
+@@ -31,7 +31,7 @@
+   libx11,
+   libxext,
+   libxt,
+-  dynamicDrivers ? true,
++  dynamicDrivers ? !stdenv.hostPlatform.isStatic,
+ 
+   # for passthru.tests
+   graphicsmagick,
+@@ -176,17 +176,16 @@ stdenv.mkDerivation (finalAttrs: {
+   # make check does nothing useful
+   doCheck = false;
+ 
+-  # don't build/install statically linked bin/gs
+-  buildFlags = [
+-    "so"
+-  ]
+-  # without -headerpad, the following error occurs on Darwin when compiling with X11 support (as of 10.02.0)
+-  # error: install_name_tool: changing install names or rpaths can't be redone for: [...]libgs.dylib.10 (the program must be relinked, and you may need to use -headerpad or -headerpad_max_install_names)
+-  ++ lib.optional (x11Support && stdenv.hostPlatform.isDarwin) "LDFLAGS=-headerpad_max_install_names";
+-  installTargets = [ "soinstall" ];
++  # don't build/install statically linked bin/gs unless targeting a static host
++  buildFlags =
++    lib.optional (!stdenv.hostPlatform.isStatic) "so"
++    # without -headerpad, the following error occurs on Darwin when compiling with X11 support (as of 10.02.0)
++    # error: install_name_tool: changing install names or rpaths can't be redone for: [...]libgs.dylib.10 (the program must be relinked, and you may need to use -headerpad or -headerpad_max_install_names)
++    ++ lib.optional (x11Support && stdenv.hostPlatform.isDarwin) "LDFLAGS=-headerpad_max_install_names";
++  installTargets = [ (if stdenv.hostPlatform.isStatic then "install" else "soinstall") ];
+ 
+   postInstall = ''
+-    ln -s gsc "$out"/bin/gs
++    ${lib.optionalString (!stdenv.hostPlatform.isStatic) ''ln -s gsc "$out"/bin/gs''}
+ 
+     cp -r Resource "$out/share/ghostscript/${finalAttrs.version}"
+ 
+@@ -195,13 +194,13 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -s "$fonts/share/fonts" "$out/share/ghostscript/fonts"
+   '';
+ 
+-  # validate dynamic linkage
++  # validate linkage
+   doInstallCheck = true;
+   installCheckPhase = ''
+     runHook preInstallCheck
+ 
+     $out/bin/gs --version
+-    $out/bin/gsx --version
++    ${lib.optionalString (!stdenv.hostPlatform.isStatic) "$out/bin/gsx --version"}
+     pushd examples
+     for f in *.{ps,eps,pdf}; do
+       echo "Rendering $f"
