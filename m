@@ -1,40 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/37] mate-panel: 1.28.7 -> 1.28.8
-Date: Fri, 25 Dec 2026 15:54:32 +0000
-Message-ID: <607269.patch.961ea9983af6@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/37] twitch-tui: 3.0.3 -> 3.0.4
+Date: Fri, 25 Dec 2026 15:54:33 +0000
+Message-ID: <607269.patch.5f13c2df4f8c@nixpkgs.nixlore.dev>
 In-Reply-To: <607269@nixpkgs.nixlore.dev>
 References: <607269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607269/commits/961ea9983af664fb972a0055ec64ef1f9bab1569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607269/commits/5f13c2df4f8cda8432058e1d9086c746757af081
 X-GitHub-Login: curoky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mate-panel/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/tw/twitch-tui/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mate-panel/package.nix b/pkgs/by-name/ma/mate-panel/package.nix
-index bfa6c886474e..9fe929958f9c 100644
---- a/pkgs/by-name/ma/mate-panel/package.nix
-+++ b/pkgs/by-name/ma/mate-panel/package.nix
-@@ -31,7 +31,7 @@
+diff --git a/pkgs/by-name/tw/twitch-tui/package.nix b/pkgs/by-name/tw/twitch-tui/package.nix
+index 3754c7919423..c8376bf125c0 100644
+--- a/pkgs/by-name/tw/twitch-tui/package.nix
++++ b/pkgs/by-name/tw/twitch-tui/package.nix
+@@ -9,16 +9,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mate-panel";
--  version = "1.28.7";
-+  version = "1.28.8";
-   outputs = [
-     "out"
-     "man"
-@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-     repo = "mate-panel";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "twitch-tui";
+-  version = "3.0.3";
++  version = "3.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "Xithrius";
+     repo = "twitch-tui";
      tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-8GS6JY5kS2YKscItAo8dzudgkZeG51JsSBUj0EfLiZQ=";
-+    hash = "sha256-ZakAtXvrlFGx0RDN/jJEknmfiq9/jedM5w+55Ae6V5c=";
+-    hash = "sha256-+wejhvBvuBwaxnOqy6Bk9E37L894UmoHHnUBplg74AQ=";
++    hash = "sha256-BlX9vTstfJmTJBQkQUkcXb3sht5qodv9d/sCTV+KW88=";
    };
  
-   strictDeps = true;
+-  cargoHash = "sha256-xVcySDXVdXSffysVJr5e+7bm3uaeWM/rKYRQSF+eg2g=";
++  cargoHash = "sha256-fFCsTkHu2qbOIB1m9fS71/M+VcaDMPR2ie/T7oMf6uU=";
+ 
+   nativeBuildInputs = [
+     pkg-config
