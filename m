@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.57 -> 0.3.58
-Date: Fri, 25 Dec 2026 09:48:25 +0000
-Message-ID: <607152.merged.1798192105@nixpkgs.nixlore.dev>
-In-Reply-To: <607152@nixpkgs.nixlore.dev>
-References: <607152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hid-parser: pin to flit-core_3, adopt
+Date: Fri, 25 Dec 2026 09:50:25 +0000
+Message-ID: <607160.c8062737009@nixpkgs.nixlore.dev>
+In-Reply-To: <607160@nixpkgs.nixlore.dev>
+References: <607160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607152
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607160#issuecomment-8062737009
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d174a1eaba8b1931ffe45a3171d05a3cc8c6042.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607160 --tests`
+Commit: `1e046b122d4d89aefa8a06cb4994abad45e7a303`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.hid-parser
+- python315Packages.hid-parser
+- solaar (logitech-udev-rules)
