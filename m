@@ -1,17 +1,15 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd: 0.24.20 -> 0.25.3
-Date: Fri, 25 Dec 2026 23:25:07 +0000
-Message-ID: <607337.r6510950601@nixpkgs.nixlore.dev>
-In-Reply-To: <607337@nixpkgs.nixlore.dev>
-References: <607337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scorecard: enable structuredAttrs
+Date: Fri, 25 Dec 2026 23:25:11 +0000
+Message-ID: <606564.merged.1798241111@nixpkgs.nixlore.dev>
+In-Reply-To: <606564@nixpkgs.nixlore.dev>
+References: <606564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607337#pullrequestreview-6510950601
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606564
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fk29g <fk29g@users.noreply.github.com>
+Merged into master as b8956a0a2daa7cd651bf8ebb4eed39e1e63857a1.
