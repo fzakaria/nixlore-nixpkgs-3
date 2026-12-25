@@ -1,29 +1,19 @@
-From: "Shrub24" <Shrub24@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] bifrost: 2.8.0 -> 2.9.2, add passthru.buildPlugin
-Date: Fri, 25 Dec 2026 16:22:08 +0000
-Message-ID: <607281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tauon: use finalAttrs
+Date: Fri, 25 Dec 2026 17:01:49 +0000
+Message-ID: <607298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607281
-X-GitHub-Login: Shrub24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607298
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225162208.15EpAWSwX3y354vUZh2G4dynu3Zcls_vga-UJLhNOmU@z>
+Message-ID: <20261225170149.Ash85VDcGaX0IiWsxyuAgcF4NN1V0do9AR6NhkfTgJ4@z>
 
-Update `bifrost` from 2.8.0 to 2.9.2. Fixed update script failure and cleaned up derivation. Added passthru.buildPlugin for compiled in go plugins.
+Fixes a [build failure](https://hydra.nixos.org/build/358672429) in latest unstable caused by a discrepancy between pname and the name in pyproject.toml.
 
-- Changelog: https://github.com/maximhq/bifrost/releases/tag/transports/v2.9.2
-- Diff: https://github.com/maximhq/bifrost/compare/transports/v2.8.0...transports/v2.9.2
-
-## Changes
-
-- **Version bump:** 2.8.0 → 2.9.2
-- **Published module graph:** removed `postPatch` appending workspace `replace` directives for the sibling modules - not needed as  `transports/go.mod` already requires published versions, which the vendor fetcher resolves. Removed unused `pkg-config` and `sqlite` inputs (the `mattn/go-sqlite3` driver compiles its own vendored copy of SQLite). Added `v` prefix to `main.Version` ldflag to match upstream versioning
-- **Update script:** refreshes the `ui` subpackage `npmDepsHash` (`--subpackage ui`), so automatic version bumps no longer fail.
-- **`passthru.buildPlugin`:** builds a plugin inside the host module against the host's vendored dependencies (its own `go.mod`/`go.sum` are dropped) and installs to `lib/bifrost/<pname>.so`.
-- **Test:** `nixosTests.bifrost` builds upstream's hello-world example plugin via `buildPlugin`, loads it through `settings.plugins`, and asserts that its hook runs.
-- **Maintainers:** added `Shrub24`.
+Additionally modifies the derivation to support the finalAttrs pattern.
 
 ## Things done
 
@@ -35,8 +25,8 @@ Update `bifrost` from 2.8.0 to 2.9.2. Fixed update script failure and cleaned up
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -60,5 +50,5 @@ Update `bifrost` from 2.8.0 to 2.9.2. Fixed update script failure and cleaned up
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607281
-base-commit: e4310ee9a3148ab9ee2f0aa2442cf1c558ac5e09
+GitHub: https://github.com/NixOS/nixpkgs/pull/607298
+base-commit: 03de14c4cb809c9e5851b3cfcc553308da0bae28
