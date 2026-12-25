@@ -1,42 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] litehtml: 0.9 -> 0.10
-Date: Fri, 25 Dec 2026 19:01:33 +0000
-Message-ID: <531527.c8074082229@nixpkgs.nixlore.dev>
-In-Reply-To: <531527@nixpkgs.nixlore.dev>
-References: <531527@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpd: 0.24.20 -> 0.25.3
+Date: Fri, 25 Dec 2026 19:02:21 +0000
+Message-ID: <607337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531527#issuecomment-8074082229
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607337
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+changelog: https://raw.githubusercontent.com/MusicPlayerDaemon/MPD/v0.25.3/NEWS
+diff: https://github.com/MusicPlayerDaemon/MPD/compare/v0.24.20...v0.25.3
 
-Command: `nixpkgs-review pr 531527`
-Commit: [`43f84db4dc9b246993b05b6ba774c2a1f79f47cf`](https://github.com/NixOS/nixpkgs/commit/43f84db4dc9b246993b05b6ba774c2a1f79f47cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43f84db4dc9b246993b05b6ba774c2a1f79f47cf..pull/531527/head))
-Merge: [`8b52bed89d2ccbc6955749f7b579cd7b89dff20b`](https://github.com/NixOS/nixpkgs/commit/8b52bed89d2ccbc6955749f7b579cd7b89dff20b)
+mms plugin was dropped, so remove.
 
-Triggered by @fgaz (8182846)
-Logs: https://github.com/fgaz/nixpkgs-review-gha/actions/runs/51545319873/attempts/2
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 5 packages built:
-
-- litehtml
-- qtcreator
-- kdePackages.qodeassist-plugin (qt6Packages.qodeassist-plugin)
-- rocmPackages.mivisionx-cpu (rocmPackages_7.mivisionx-cpu)
-- rocmPackages.mivisionx (rocmPackages_7.mivisionx, rocmPackages_7.mivisionx-hip)
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- litehtml
-- qtcreator
-- qt6Packages.qodeassist-plugin (kdePackages.qodeassist-plugin)
+GitHub: https://github.com/NixOS/nixpkgs/pull/607337
+base-commit: 4a1e218e9659b2d5846b0e5cf29f81a202d23b4b
