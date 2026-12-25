@@ -1,18 +1,35 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "cwelik67" <cwelik67@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [feat] NixOS virtual machines asynchrounous test library
-Date: Fri, 25 Dec 2026 01:25:23 +0000
-Message-ID: <604045.c8052094167@nixpkgs.nixlore.dev>
-In-Reply-To: <604045@nixpkgs.nixlore.dev>
-References: <604045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pelikan-na-rowerze: init at 0.1.0
+Date: Fri, 25 Dec 2026 01:14:38 +0000
+Message-ID: <607098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/604045#issuecomment-8052094167
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607098
+X-GitHub-Login: cwelik67
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225012523.aerlLHZEjppTi-ZBdcL7ggLcXYumPheldIp7dBMx7z4@z>
+Message-ID: <20261225011438.7Ejg-erh2MuzhbOezxxjJrS0Zkv_MSBWBgA1wzg9tR8@z>
 
-I mean.. you can run async functions just fine. `testScript` is a normal Python script, you can write async functions and use `asyncio` to run them. I'm thinking you're referring to the test routines as well, which could be possible but I really wonder what is the usecase?
+## Description
 
-Moving to Rust, as your post also seems to be implying, would be much harder and honestly I don't think it's useful at all.
+Adds `pelikan-na-rowerze`, a small SDL3 program that renders a hand-written SVG illustration of a pelican riding a bicycle.
+
+The renderer is implemented from scratch in C on top of SDL3 (no SVG library): it parses the `rect`, `circle`, `ellipse`, `polygon`, `line` and `path` (M/L/Z) elements used by the bundled artwork and draws them with SDL3 primitives. It also supports a headless `--screenshot` mode, which was used to verify rendering.
+
+## Changes
+
+- `pkgs/by-name/pe/pelikan-na-rowerze/package.nix`: new package, version 0.1.0 from the upstream `v0.1.0` tag
+- Installs the binary, the bundled SVG artwork, a scalable icon and a desktop entry
+
+## Testing
+
+- Built successfully with the upstream flake (`nix build .#pelikan-na-rowerze`, x86_64-linux)
+- Ran headless: `pelikan-na-rowerze assets/pelikan.svg --screenshot pelikan.bmp` and verified the rendered output
+- `--help` output verified
+
+Upstream: https://github.com/cwelik67/pelikan-na-rowerze
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607098
+base-commit: 9e4891880d2370e659509e32c8e5c2295bc96e22
