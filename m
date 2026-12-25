@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaction: fix build
-Date: Fri, 25 Dec 2026 21:58:32 +0000
-Message-ID: <607329.merged.1798235912@nixpkgs.nixlore.dev>
-In-Reply-To: <607329@nixpkgs.nixlore.dev>
-References: <607329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redumper: 779 -> 790
+Date: Fri, 25 Dec 2026 21:58:36 +0000
+Message-ID: <607156.r6510582596@nixpkgs.nixlore.dev>
+In-Reply-To: <607156@nixpkgs.nixlore.dev>
+References: <607156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607329
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607156#pullrequestreview-6510582596
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77c718b28b149f353baf5230f8a4e45455944738.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
