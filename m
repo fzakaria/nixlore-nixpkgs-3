@@ -1,59 +1,36 @@
 From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.lrcalc: set format = "pyproject"
-Date: Fri, 25 Dec 2026 20:31:51 +0000
-Message-ID: <607369.patch.277fd41e85dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sage: fix build with networkx 3.7
+Date: Fri, 25 Dec 2026 20:31:52 +0000
+Message-ID: <607369.patch.7c7bef491304@nixpkgs.nixlore.dev>
 In-Reply-To: <607369@nixpkgs.nixlore.dev>
 References: <607369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607369/commits/277fd41e85dc627d1118a7e9d29b62e7a8091d23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607369/commits/7c7bef4913048abc59c7e207da1d0fb417c4a37c
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pyproject.toml exists:
-https://bitbucket.org/asbuch/lrcalc/src/48795f85b14e1948bcb2c0d88023263b5bcc81b9/python/pyproject.toml
 ---
- pkgs/development/python-modules/lrcalc/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/by-name/sa/sage/sage-src.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/lrcalc/default.nix b/pkgs/development/python-modules/lrcalc/default.nix
-index 9c916f3994ad..51b8c88262c1 100644
---- a/pkgs/development/python-modules/lrcalc/default.nix
-+++ b/pkgs/development/python-modules/lrcalc/default.nix
-@@ -2,23 +2,25 @@
-   lib,
-   fetchPypi,
-   buildPythonPackage,
-+  setuptools,
-   cython,
-   pkg-config,
-   lrcalc,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "lrcalc";
-   version = "2.1";
--  format = "setuptools";
-+  format = "pyproject";
- 
-   src = fetchPypi {
--    inherit version;
-+    inherit (finalAttrs) version;
-     pname = "lrcalc";
-     hash = "sha256-46BQmu2kh7QSs5GlLoF8o2tcBjqDBeCf1U1TJZ3Wqqk=";
-   };
- 
-   nativeBuildInputs = [
-+    setuptools
-     cython
-     pkg-config
+diff --git a/pkgs/by-name/sa/sage/sage-src.nix b/pkgs/by-name/sa/sage/sage-src.nix
+index 267d87e89ace..8afdbaa14468 100644
+--- a/pkgs/by-name/sa/sage/sage-src.nix
++++ b/pkgs/by-name/sa/sage/sage-src.nix
+@@ -183,6 +183,13 @@ stdenv.mkDerivation (finalAttrs: {
+     # work around https://github.com/scipy/scipy/issues/25471, which is
+     # fixed as part of SciPy 1.18.1.
+     ./patches/scipy-1_18-workaround.patch
++
++    # https://github.com/sagemath/sage/pull/42835, landed in 11.0.beta0
++    (fetchpatch2 {
++      name = "networkx-3.7-update.patch";
++      url = "https://github.com/sagemath/sage/commit/64641e6336635af61bc3216c747c70506817436a.patch?full_index=1";
++      hash = "sha256-qJoNqUKFWGjP6OkMlySjUIo2I3xEsT2n8B4mz7XkFqY=";
++    })
    ];
-@@ -33,4 +35,4 @@ buildPythonPackage rec {
-     teams = [ lib.teams.sage ];
-     license = lib.licenses.gpl3;
-   };
--}
-+})
+ 
+   patches = finalAttrs.nixPatches ++ finalAttrs.bugfixPatches ++ finalAttrs.packageUpgradePatches;
