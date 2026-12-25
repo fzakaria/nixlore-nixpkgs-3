@@ -1,99 +1,87 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python3Packages.pymfy: drop
-Date: Fri, 25 Dec 2026 01:11:30 +0000
-Message-ID: <607097.patch.64468efb9e9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.pynanoleaf: drop
+Date: Fri, 25 Dec 2026 01:11:31 +0000
+Message-ID: <607097.patch.3f34ccfb3506@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/64468efb9e9b6cbd01bb22a3ef7f6bfd2162cd44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/3f34ccfb35069edc82f893dcf29bf302ce7b094a
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pymfy/default.nix          | 47 -------------------
+ .../python-modules/pynanoleaf/default.nix     | 35 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 49 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pymfy/default.nix
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 37 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pynanoleaf/default.nix
 
-diff --git a/pkgs/development/python-modules/pymfy/default.nix b/pkgs/development/python-modules/pymfy/default.nix
+diff --git a/pkgs/development/python-modules/pynanoleaf/default.nix b/pkgs/development/python-modules/pynanoleaf/default.nix
 deleted file mode 100644
-index 556b2ded1967..000000000000
---- a/pkgs/development/python-modules/pymfy/default.nix
+index 0c22beb5cffe..000000000000
+--- a/pkgs/development/python-modules/pynanoleaf/default.nix
 +++ /dev/null
-@@ -1,47 +0,0 @@
+@@ -1,35 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchFromGitHub,
--  httpretty,
--  poetry-core,
--  pytestCheckHook,
+-  fetchPypi,
 -  requests,
--  requests-oauthlib,
+-  setuptools,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "pymfy";
--  version = "0.11.0";
+-  pname = "pynanoleaf";
+-  version = "0.1.1";
 -  pyproject = true;
 -
--  src = fetchFromGitHub {
--    owner = "tetienne";
--    repo = "somfy-open-api";
--    tag = "v${version}";
--    hash = "sha256-G/4aBtsN20QtQnMiBBQWg0mqrmR8FuU2f9g77qvk8nI=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-MqCDdZxPmeAZ4AE2cEh4Qfjt+AfHoHdCqXH6GHBwcqc=";
 -  };
 -
--  pythonRelaxDeps = [ "requests-oauthlib" ];
+-  build-system = [ setuptools ];
 -
--  build-system = [ poetry-core ];
+-  dependencies = [ requests ];
 -
--  dependencies = [
--    requests
--    requests-oauthlib
--  ];
+-  # pynanoleaf does not contain tests
+-  doCheck = false;
 -
--  nativeCheckInputs = [
--    httpretty
--    pytestCheckHook
--  ];
--
--  pythonImportsCheck = [ "pymfy" ];
+-  pythonImportsCheck = [ "pynanoleaf" ];
 -
 -  meta = {
--    description = "Python client for the Somfy Open API";
--    homepage = "https://github.com/tetienne/somfy-open-api";
--    changelog = "https://github.com/tetienne/somfy-open-api/releases/tag/v${version}";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ fab ];
+-    description = "Python3 wrapper for the Nanoleaf API, capable of controlling both Nanoleaf Aurora and Nanoleaf Canvas";
+-    homepage = "https://github.com/Oro/pynanoleaf";
+-    changelog = "https://github.com/Oro/pynanoleaf/releases/tag/${version}";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ oro ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 9127b647ddbb..4d0b59d15aa4 100644
+index 4d0b59d15aa4..1fe4410093da 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -682,6 +682,7 @@ mapAliases {
-   pymc3 = throw "'pymc3' has been renamed to/replaced by 'pymc'"; # Converted to throw 2025-10-29
-   pymedio = throw "pymedio was removed, as it is archived since 2025 in upstream. The modules 'dicom-numpy' and 'simpleitk' can be used as alternatives."; # added 2026-09-11
-   pymelcloud = throw "'pymelcloud' has been renamed to/replaced by 'python-melcloud'"; # Converted to throw 2025-10-29
-+  pymfy = throw "'pymfy' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-   pymsteams = throw "'pymsteams' was removed because API used was discontinued"; # Added 2026-06-04
-   pymvglive = throw "'pymvglive' has been removed because it was unmaintained upstream and non-functional due to API changes"; # added 2026-06-10
+@@ -688,6 +688,7 @@ mapAliases {
    PyMVGLive = throw "'PyMVGLive' has been renamed to/replaced by 'pymvglive'"; # Converted to throw 2025-10-29
+   pymyq = throw "'pymyq' has been renamed to/replaced by 'python-myq'"; # Converted to throw 2025-10-29
+   pymystem3 = throw "'pymystem3' has been removed because it is broken and unmaintained"; # Added 2026-04-19
++  pynanoleaf = throw "'pynanoleaf' was removed because Home Assistant now uses 'aionanoleaf2'"; # added 2026-12-24
+   pynotifier = py-notifier; # Added 2026-07-27
+   pynslookup = throw "'pynslookup' has been renamed to 'nslookup'"; # Added 2026-08-10
+   pyobject = throw "'pyobject' has been removed because it was only supporting python 2"; # Added 2026-01-24
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9515a7138f76..cf4b7587d24a 100644
+index cf4b7587d24a..479f026016ee 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15826,8 +15826,6 @@ self: super: with self; {
+@@ -15906,8 +15906,6 @@ self: super: with self; {
  
-   pymetno = callPackage ../development/python-modules/pymetno { };
+   pynamodb = callPackage ../development/python-modules/pynamodb { };
  
--  pymfy = callPackage ../development/python-modules/pymfy { };
+-  pynanoleaf = callPackage ../development/python-modules/pynanoleaf { };
 -
-   pymicro-vad = callPackage ../development/python-modules/pymicro-vad { };
+   pynauty = callPackage ../development/python-modules/pynauty { };
  
-   pymicrobot = callPackage ../development/python-modules/pymicrobot { };
+   pync = callPackage ../development/python-modules/pync { inherit (pkgs) which; };
