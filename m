@@ -1,15 +1,15 @@
-From: "TilCreator" <TilCreator@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: octodns (with providers)
-Date: Fri, 25 Dec 2026 17:47:50 +0000
-Message-ID: <585179.c8072666353@nixpkgs.nixlore.dev>
-In-Reply-To: <585179@nixpkgs.nixlore.dev>
-References: <585179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octoprint.plugins.*: do not check Python metadata
+Date: Fri, 25 Dec 2026 17:48:37 +0000
+Message-ID: <606970.merged.1798220917@nixpkgs.nixlore.dev>
+In-Reply-To: <606970@nixpkgs.nixlore.dev>
+References: <606970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585179#issuecomment-8072666353
-X-GitHub-Login: TilCreator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606970
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seams fixed on 278fc0985ac9e8660f513971a9192699f0b63dd1 (stable 26.11)
+Merged into master as 037edaa465ea7dd5cd503368f65797edfbe3cfb1.
