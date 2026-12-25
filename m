@@ -1,15 +1,33 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Shrub24" <Shrub24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fnox: 1.42.1 -> 1.51.0
-Date: Fri, 25 Dec 2026 15:37:26 +0000
-Message-ID: <598577.merged.1798213046@nixpkgs.nixlore.dev>
-In-Reply-To: <598577@nixpkgs.nixlore.dev>
-References: <598577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opentodo: init at 1.25.1
+Date: Fri, 25 Dec 2026 15:37:43 +0000
+Message-ID: <603465.c8070087554@nixpkgs.nixlore.dev>
+In-Reply-To: <603465@nixpkgs.nixlore.dev>
+References: <603465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598577
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603465#issuecomment-8070087554
+X-GitHub-Login: Shrub24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c2ec3fc1cf8dfb448e43b741dd8cfec308936c0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603465`
+Commit: `abc1a21c289628761dd29094ced2a421c2088205`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 2 packages built:
+
+- opentodo
+- opentodo-cli
