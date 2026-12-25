@@ -1,38 +1,41 @@
 From: "Gabriel Santos" <git@gs-101.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] any2nix-cli: init at 0.1.4
-Date: Fri, 25 Dec 2026 20:02:32 +0000
-Message-ID: <607358.patch.fcc8f61e414d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] any2nix-gui: init at 0.1.4
+Date: Fri, 25 Dec 2026 20:02:33 +0000
+Message-ID: <607358.patch.80077a161033@nixpkgs.nixlore.dev>
 In-Reply-To: <607358@nixpkgs.nixlore.dev>
 References: <607358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358/commits/fcc8f61e414dc871e06e78dd478088d8f3777aea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358/commits/80077a16103320e70135a5e6c47596ae98a7371e
 X-GitHub-Login: gs-101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/any2nix-cli/package.nix | 47 +++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/an/any2nix-cli/package.nix
+ pkgs/by-name/an/any2nix-gui/package.nix | 48 +++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/an/any2nix-gui/package.nix
 
-diff --git a/pkgs/by-name/an/any2nix-cli/package.nix b/pkgs/by-name/an/any2nix-cli/package.nix
+diff --git a/pkgs/by-name/an/any2nix-gui/package.nix b/pkgs/by-name/an/any2nix-gui/package.nix
 new file mode 100644
-index 000000000000..7da1fa11de1d
+index 000000000000..0d9a3dc6041e
 --- /dev/null
-+++ b/pkgs/by-name/an/any2nix-cli/package.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/an/any2nix-gui/package.nix
+@@ -0,0 +1,48 @@
 +{
 +  fetchFromTangled,
-+  installShellFiles,
++  gtk4,
++  gtksourceview5,
 +  lib,
++  libadwaita,
 +  nix-update-script,
++  pkg-config,
 +  rustPlatform,
-+  versionCheckHook,
++  wrapGAppsHook4,
 +}:
 +rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "any2nix-cli";
++  pname = "any2nix-gui";
 +  version = "0.1.4";
 +  __structuredAttrs = true;
 +  src = fetchFromTangled {
@@ -41,30 +44,28 @@ index 000000000000..7da1fa11de1d
 +    hash = "sha256-nL07U3D3TS6gz1/yRVrk7Zb7hHdDEB4vVBuRHLlA2xo=";
 +  };
 +  cargoHash = "sha256-hkk5gnRl+H/RxrbTAouqDqZhv8yttbWXwFD/F01JdIg=";
-+  buildAndTestSubdir = "any2nix-cli";
++  buildAndTestSubdir = "any2nix-gui";
 +  nativeBuildInputs = [
-+    installShellFiles
++    pkg-config
++    wrapGAppsHook4
 +  ];
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
++  buildInputs = [
++    gtk4
++    gtksourceview5
++    libadwaita
 +  ];
-+  doInstallCheck = true;
 +  postInstall = ''
-+    $out/bin/any2nix --man > any2nix.1
-+    installManPage any2nix.1
-+    installShellCompletion --cmd any2nix \
-+      --bash <($out/bin/any2nix --completions bash) \
-+      --zsh <($out/bin/any2nix --completions zsh) \
-+      --fish <($out/bin/any2nix --completions fish)
++    install -Dm644 any2nix-gui/data/dev.gs-101.any2nix.desktop $out/share/applications/dev.gs-101.any2nix.desktop
++    install -Dm644 any2nix-gui/assets/img/any2nix.svg $out/share/icons/hicolor/scalable/apps/dev.gs-101.any2nix.svg
 +  '';
 +  passthru.updateScript = nix-update-script { };
 +  meta = {
-+    description = "Command-line interface for translating from various formats to Nix.";
++    description = "Graphical interface for translating from various formats to Nix.";
 +    homepage = "https://tangled.org/gs-101.dev/any2nix";
 +    license = with lib.licenses; [
 +      gpl3Plus
 +    ];
-+    mainProgram = "any2nix";
++    mainProgram = "any2nix-gui";
 +    maintainers = with lib.maintainers; [
 +      gs-101
 +    ];
