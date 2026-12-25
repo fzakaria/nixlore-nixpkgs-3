@@ -1,165 +1,17 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "raj-magesh" <raj-magesh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clipcat: 0.28.0 -> 0.32.0
-Date: Fri, 25 Dec 2026 03:46:23 +0000
-Message-ID: <607121.patch.13916840579d@nixpkgs.nixlore.dev>
-In-Reply-To: <607121@nixpkgs.nixlore.dev>
-References: <607121@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_zotero_10.0.10_=E2=86=92_11.0?=
+Date: Fri, 25 Dec 2026 03:46:48 +0000
+Message-ID: <605887.c8055052791@nixpkgs.nixlore.dev>
+In-Reply-To: <605887@nixpkgs.nixlore.dev>
+References: <605887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607121/commits/13916840579d0c7ea41326f1d2ba9cf8a6d67d89
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/605887#issuecomment-8055052791
+X-GitHub-Login: raj-magesh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Set meta.platforms to lib.platforms.linux following upstream dropping macOS support in 0.31.0,
-  and drop writableTmpDirAsHomeHook.
-- Add Linux graphics/X11/Wayland buildInputs and wrapProgram LD_LIBRARY_PATH for clipcat-gui
-  (and Wayland libraries for clipcatd/clipcat-notify).
-- Install shell completions for clipcat-gui and install desktop entry and icon assets on Linux.
+> Yeah, I'm waiting for a git tag first.
 
-Diff: https://github.com/xrelkd/clipcat/compare/v0.28.0...v0.32.0
----
- pkgs/by-name/cl/clipcat/package.nix | 99 +++++++++++++++++++++++------
- 1 file changed, 79 insertions(+), 20 deletions(-)
-
-diff --git a/pkgs/by-name/cl/clipcat/package.nix b/pkgs/by-name/cl/clipcat/package.nix
-index 54ce6c24c12c..6b89f2d9d934 100644
---- a/pkgs/by-name/cl/clipcat/package.nix
-+++ b/pkgs/by-name/cl/clipcat/package.nix
-@@ -3,14 +3,24 @@
-   stdenv,
-   fetchFromGitHub,
-   rustPlatform,
--  protobuf,
-+  makeBinaryWrapper,
-   installShellFiles,
--  writableTmpDirAsHomeHook,
-+  pkg-config,
-+  protobuf,
-+  dbus,
-+  libGL,
-+  libx11,
-+  libxcb,
-+  libxcursor,
-+  libxi,
-+  libxkbcommon,
-+  libxrandr,
-+  wayland,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "clipcat";
--  version = "0.28.0";
-+  version = "0.32.0";
- 
-   __structuredAttrs = true;
- 
-@@ -18,41 +28,90 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "xrelkd";
-     repo = "clipcat";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xeaMe6bagdCazFAqkEPiYiwNXgIevawJiEccsu6e0js=";
-+    hash = "sha256-6bQuEIt5DCj7wxSPDPD71PscMF5fz5wlAe/XOajCelc=";
-   };
- 
--  cargoHash = "sha256-LW7alk356apul+H+gHxKXeLB3wNb1z4nOw0t4U53Oeg=";
-+  cargoHash = "sha256-/oGT/64FjfJlN63jbJrPhQIyQ4dyse2xwlkjo3nk8Cw=";
- 
-   nativeBuildInputs = [
-+    pkg-config
-     protobuf
-     installShellFiles
-   ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # fix following error on darwin:
--    # objc/notify.h:1:9: fatal error: could not build module 'Cocoa'
--    writableTmpDirAsHomeHook
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    makeBinaryWrapper
-   ];
- 
--  checkFlags = [
--    # Some test cases interact with X11, skip them
--    "--skip=test_x11_clipboard"
--    "--skip=test_x11_primary"
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    dbus
-+    libGL
-+    libx11
-+    libxcb
-+    libxcursor
-+    libxi
-+    libxkbcommon
-+    libxrandr
-+    wayland
-   ];
- 
--  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    for cmd in clipcatd clipcatctl clipcat-menu clipcat-notify; do
--      installShellCompletion --cmd $cmd \
--        --bash <($out/bin/$cmd completions bash) \
--        --fish <($out/bin/$cmd completions fish) \
--        --zsh  <($out/bin/$cmd completions zsh)
-+  postInstall =
-+    lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      for cmd in clipcatd clipcatctl clipcat-menu clipcat-notify clipcat-gui; do
-+        installShellCompletion --cmd $cmd \
-+          --bash <($out/bin/$cmd completions bash) \
-+          --fish <($out/bin/$cmd completions fish) \
-+          --zsh  <($out/bin/$cmd completions zsh)
-+      done
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isLinux ''
-+      if [ -f assets/desktop/clipcat-gui.desktop ]; then
-+        install -Dm644 assets/desktop/clipcat-gui.desktop \
-+          $out/share/applications/clipcat-gui.desktop
-+        substituteInPlace $out/share/applications/clipcat-gui.desktop \
-+          --replace-fail "Exec=clipcat-gui" "Exec=$out/bin/clipcat-gui"
-+      fi
-+
-+      for size in 16 22 24 32 48 64 128 256 512; do
-+        icon="assets/icons/hicolor/''${size}x''${size}/apps/clipcat.png"
-+        if [ -f "$icon" ]; then
-+          install -Dm644 "$icon" \
-+            "$out/share/icons/hicolor/''${size}x''${size}/apps/clipcat.png"
-+        fi
-+      done
-+
-+      tray_icon="assets/icons/hicolor/scalable/apps/clipcat-tray.svg"
-+      if [ -f "$tray_icon" ]; then
-+        install -Dm644 "$tray_icon" \
-+          "$out/share/icons/hicolor/scalable/apps/clipcat-tray.svg"
-+      fi
-+    '';
-+
-+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    for program in clipcatd clipcat-notify; do
-+      wrapProgram "$out/bin/$program" \
-+        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ wayland ]}"
-     done
-+
-+    wrapProgram "$out/bin/clipcat-gui" \
-+      --prefix LD_LIBRARY_PATH : "${
-+        lib.makeLibraryPath [
-+          libGL
-+          libx11
-+          libxcb
-+          libxcursor
-+          libxi
-+          libxkbcommon
-+          libxrandr
-+          wayland
-+        ]
-+      }"
-   '';
- 
-   meta = {
-     description = "Clipboard Manager written in Rust Programming Language";
-     homepage = "https://github.com/xrelkd/clipcat";
-     license = lib.licenses.gpl3Only;
--    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [
-       xrelkd
-       bot-wxt1221
+Would this not have been automatically created during the release process? If it's a manual step, could it have slipped by the maintainers? Should I ping them?
