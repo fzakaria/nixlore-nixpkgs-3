@@ -1,41 +1,27 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "eldios" <eldios@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sage: fix build with networkx 3.7
-Date: Fri, 25 Dec 2026 20:31:49 +0000
-Message-ID: <607369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ratspeak: 2.0.2 -> 2.0.3
+Date: Fri, 25 Dec 2026 20:32:07 +0000
+Message-ID: <607370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607369
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607370
+X-GitHub-Login: eldios
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225203149.uCvyG7ld7jcdqXzJW3MRXN8LtNqKjiX_Vhc1oQQhTTU@z>
+Message-ID: <20261225203207.buo6F6LvgtLdGOqDaAm9QRDpfDgPQ06IZ9xFVG2pZhQ@z>
 
-A number of sage's tests are failing because of https://github.com/networkx/networkx/pull/8499, e.g.
-```
-**********************************************************************
-File "/nix/store/9jpqa4xab857p7s4difszlgqp5xi1ha5-sage-src-10.9/src/sage/graphs/generators/trees.pyx", line 448, in sage.graphs.generators.trees.RandomLobster
-Failed example:
-    G = graphs.RandomLobster(12, 0.7, 0.3)
-Exception raised:
-    Traceback (most recent call last):
-      File "/nix/store/yax2h1pcaxfcqpgrzq3vy3cr8gggx7yl-python3-3.14.11-env/lib/python3.14/site-packages/sage/doctest/forker.py", line 724, in _run
-        self.compile_and_execute(example, compiler, test.globs)
-        ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/nix/store/yax2h1pcaxfcqpgrzq3vy3cr8gggx7yl-python3-3.14.11-env/lib/python3.14/site-packages/sage/doctest/forker.py", line 1148, in compile_and_execute
-        exec(compiled, globs)
-        ~~~~^^^^^^^^^^^^^^^^^
-      File "<doctest sage.graphs.generators.trees.RandomLobster[0]>", line 1, in <module>
-        G = graphs.RandomLobster(Integer(12), RealNumber('0.7'), RealNumber('0.3'))
-      File "sage/graphs/generators/trees.pyx", line 481, in sage.graphs.generators.trees.RandomLobster
-        return Graph(networkx.random_lobster(n, p, q, seed=seed),
-      File "/nix/store/yax2h1pcaxfcqpgrzq3vy3cr8gggx7yl-python3-3.14.11-env/lib/python3.14/site-packages/networkx/__init__.py", line 62, in __getattr__
-        raise AttributeError(f"module 'networkx' has no attribute '{name}'")
-    AttributeError: module 'networkx' has no attribute 'random_lobster'
-```
-Fixed upstream here: https://github.com/sagemath/sage/pull/42835
+Changelogs:
+- https://github.com/ratspeak/Ratspeak/releases/tag/v2.0.3
+- https://github.com/ratspeak/ratspeak-core/releases/tag/v1.0.3
 
-Sage is also blocked by `python3Packages.lrcalc-python`, so I've put this on top of https://github.com/NixOS/nixpkgs/pull/607362 's branch for now.
+Updated `ratspeak` to 2.0.3 and `ratspeak-core` to 1.0.3, including `rsReticulum` and `rsLXMF` at 1.6.2 ... these all need to be updated together or they'll break
+
+`ratspeak-core` 1.0.3 introduces crate `ratspeak-vault`, which in turn dipends on `rns-crypto` on `rsReticulum`.
+The app received the sources for `ratspeak-core`, thus the build failed.
+Now it's using `srcs` and `sourceRoot` from the host.
+
+WARNING: You can't go back to an earlier version after updating.
 
 ## Things done
 
@@ -46,8 +32,8 @@ Sage is also blocked by `python3Packages.lrcalc-python`, so I've put this on top
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -72,5 +58,5 @@ Sage is also blocked by `python3Packages.lrcalc-python`, so I've put this on top
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607369
+GitHub: https://github.com/NixOS/nixpkgs/pull/607370
 base-commit: 05767c7dbcb38389b6cc8c93eb5a08ca36d38dd6
