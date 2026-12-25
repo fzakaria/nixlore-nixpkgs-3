@@ -1,104 +1,89 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python3Packages.libpurecool: drop
-Date: Fri, 25 Dec 2026 01:11:11 +0000
-Message-ID: <607097.patch.579883479da4@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python3Packages.life360: drop
+Date: Fri, 25 Dec 2026 01:11:12 +0000
+Message-ID: <607097.patch.927e9746cdae@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/579883479da4a3e800e9788fa47f80061ccf151d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/927e9746cdaecf32f1068a40d106968636b10903
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/libpurecool/default.nix    | 52 -------------------
+ .../python-modules/life360/default.nix        | 37 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 54 deletions(-)
- delete mode 100644 pkgs/development/python-modules/libpurecool/default.nix
+ 3 files changed, 1 insertion(+), 39 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/life360/default.nix
 
-diff --git a/pkgs/development/python-modules/libpurecool/default.nix b/pkgs/development/python-modules/libpurecool/default.nix
+diff --git a/pkgs/development/python-modules/life360/default.nix b/pkgs/development/python-modules/life360/default.nix
 deleted file mode 100644
-index 2c4777d1e1d5..000000000000
---- a/pkgs/development/python-modules/libpurecool/default.nix
+index 23c65457d11c..000000000000
+--- a/pkgs/development/python-modules/life360/default.nix
 +++ /dev/null
-@@ -1,52 +0,0 @@
+@@ -1,37 +0,0 @@
 -{
 -  lib,
+-  aiohttp,
 -  buildPythonPackage,
--  fetchPypi,
+-  fetchFromGitHub,
 -  setuptools,
--  netifaces,
--  paho-mqtt,
--  pycryptodome,
--  requests,
--  six,
--  zeroconf,
 -}:
 -
--buildPythonPackage rec {
--  pname = "libpurecool";
--  version = "0.6.4";
+-buildPythonPackage (finalAttrs: {
+-  pname = "life360";
+-  version = "7.2.0";
 -  pyproject = true;
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-HU/EkmWF2noJhjIh1cHb4fDoguLS9LuCYo5E8JaNi88=";
+-  src = fetchFromGitHub {
+-    owner = "pnbruckner";
+-    repo = "life360";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-ySa84lUyx8D7Dgg/hdZ4o/+Znn3CR0O9rdeXBrj/k5U=";
 -  };
--
--  # Remove vendorized zeroconf, https://github.com/etheralm/libpurecool/issues/33
--  postPatch = ''
--    rm libpurecool/zeroconf.py
--    substituteInPlace libpurecool/dyson_pure_cool_link.py \
--      --replace-fail "from .zeroconf import ServiceBrowser, Zeroconf" "from zeroconf import ServiceBrowser, Zeroconf"
--  '';
 -
 -  build-system = [ setuptools ];
 -
--  dependencies = [
--    netifaces
--    paho-mqtt
--    pycryptodome
--    requests
--    six
--    zeroconf
--  ];
+-  dependencies = [ aiohttp ];
 -
--  # Tests are only present in repo, https://github.com/etheralm/libpurecool/issues/36
+-  # Module has no tests
 -  doCheck = false;
--  pythonImportsCheck = [ "libpurecool" ];
+-
+-  pythonImportsCheck = [ "life360" ];
 -
 -  meta = {
--    description = "Python library for Dyson devices";
--    homepage = "http://libpurecool.readthedocs.io";
--    license = lib.licenses.asl20;
+-    description = "Module to interact with Life360";
+-    homepage = "https://github.com/pnbruckner/life360";
+-    changelog = "https://github.com/pnbruckner/life360/releases/tag/${finalAttrs.src.tag}";
+-    license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ fab ];
 -  };
--}
+-})
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index e2f44f08c4ed..e7d30402d690 100644
+index e7d30402d690..80420c0c6812 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -458,6 +458,7 @@ mapAliases {
-   libgpiod = gpiod; # added 2026-03-30
-   libparse-python = lib.warnOnInstantiate "'libparse-python' has been renamed to 'lln-libparse'" lln-libparse; # Added 2026-11-01
-   libpass = passlib; # added 2026-11-23
-+  libpurecool = throw "'libpurecool' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+@@ -461,6 +461,7 @@ mapAliases {
+   libpurecool = throw "'libpurecool' was removed because Home Assistant no longer uses it"; # added 2026-12-24
    libpyfoscam = throw "libpyfoscam was removed because Home Assistant switched to libpyfoscamcgi"; # added 2025-07-03
    libvirt = libvirt-python; # added 2026-07-20
++  life360 = throw "'life360' was removed because Home Assistant no longer uses it"; # added 2026-12-24
    line_profiler = throw "'line_profiler' has been renamed to/replaced by 'line-profiler'"; # Converted to throw 2025-10-29
+   linear-garage-door = throw "'linear-garage-door' has been superseded by 'nice-go'"; # Added 2025-11-16
+   linear_operator = throw "'linear_operator' has been renamed to/replaced by 'linear-operator'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 40552a8698ff..8c83d3f0bc0c 100644
+index 8c83d3f0bc0c..241e944012f9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9893,8 +9893,6 @@ self: super: with self; {
+@@ -10072,8 +10072,6 @@ self: super: with self; {
  
-   libpulse = callPackage ../development/python-modules/libpulse { };
+   lief = (toPythonModule (pkgs.lief.override { python3 = python; })).py;
  
--  libpurecool = callPackage ../development/python-modules/libpurecool { };
+-  life360 = callPackage ../development/python-modules/life360 { };
 -
-   libpwquality = lib.pipe pkgs.libpwquality [
-     toPythonModule
-     (
+   lifelines = callPackage ../development/python-modules/lifelines { };
+ 
+   lifx-async = callPackage ../development/python-modules/lifx-async { };
