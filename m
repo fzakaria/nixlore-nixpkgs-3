@@ -1,27 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Shrub24" <Shrub24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] opentodo: init at 1.29.0
-Date: Thu, 17 Dec 2026 00:45:17 +0000
-Message-ID: <603465.r6383076468@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 15:37:43 +0000
+Message-ID: <603465.c8070087554@nixpkgs.nixlore.dev>
 In-Reply-To: <603465@nixpkgs.nixlore.dev>
 References: <603465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603465#pullrequestreview-6383076468
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603465#issuecomment-8070087554
+X-GitHub-Login: Shrub24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217004517.nA-Bip1fWHKwY51o44QWLtzPgitIjtH2tJWGTAuC_nQ@z>
+Message-ID: <20261225153743.U8omGdLfW-yCnW1Ua-PiNWHTuOGFCEFTt6DgyCsxVVU@z>
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 603465`
+Commit: `abc1a21c289628761dd29094ced2a421c2088205`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 2 packages built:
+
+- opentodo
+- opentodo-cli
