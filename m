@@ -1,96 +1,78 @@
 From: "Bad3r" <github@unsigned.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] openshell-gateway: init at 0.1.14
-Date: Fri, 25 Dec 2026 13:39:43 +0000
-Message-ID: <607220.patch.5253e259d190@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] openshell-sandbox: init at 0.1.14
+Date: Fri, 25 Dec 2026 13:39:44 +0000
+Message-ID: <607220.patch.555b5936fb38@nixpkgs.nixlore.dev>
 In-Reply-To: <607220@nixpkgs.nixlore.dev>
 References: <607220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607220/commits/5253e259d1902699d6d74457d2cf19212723418a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607220/commits/555b5936fb388904c63f8623e30f18c1d011055a
 X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Static runtime that the OpenShell compute drivers mount into workload
+containers. The drivers require its path since 0.1.14.
+
 Assisted-by: Antigravity (gemini-pro-orchestrator-neon)
 ---
- pkgs/by-name/op/openshell-gateway/package.nix | 70 +++++++++++++++++++
- 1 file changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/op/openshell-gateway/package.nix
+ pkgs/by-name/op/openshell-sandbox/package.nix | 49 +++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/op/openshell-sandbox/package.nix
 
-diff --git a/pkgs/by-name/op/openshell-gateway/package.nix b/pkgs/by-name/op/openshell-gateway/package.nix
+diff --git a/pkgs/by-name/op/openshell-sandbox/package.nix b/pkgs/by-name/op/openshell-sandbox/package.nix
 new file mode 100644
-index 000000000000..86479e52cdf1
+index 000000000000..dd8270bf46ce
 --- /dev/null
-+++ b/pkgs/by-name/op/openshell-gateway/package.nix
-@@ -0,0 +1,70 @@
++++ b/pkgs/by-name/op/openshell-sandbox/package.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
-+  rustPlatform,
-+  aws-lc,
++  pkgsStatic,
 +  openshell,
 +  versionCheckHook,
-+  writableTmpDirAsHomeHook,
-+  cacert,
-+  coreutils,
-+  gitMinimal,
-+  openssh,
-+  pkg-config,
-+  sqlite,
 +}:
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "openshell-gateway";
-+  # the gateway embeds the image tag, so it must match the CLI release
++# the drivers mount this binary into arbitrary container images
++pkgsStatic.rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "openshell-sandbox";
++  # the gateway and the sandbox must come from the same release
 +  inherit (openshell) version src cargoHash;
 +  __structuredAttrs = true;
 +
 +  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.bindgenHook
++    pkgsStatic.buildPackages.pkg-config
++    pkgsStatic.rustPlatform.bindgenHook
 +  ];
 +
-+  buildInputs = [
-+    aws-lc
-+    sqlite
-+    openshell.z3
-+  ];
-+
-+  nativeCheckInputs = [
-+    cacert
-+    gitMinimal
-+    openssh
-+    writableTmpDirAsHomeHook
-+  ];
++  buildInputs = [ pkgsStatic.aws-lc ];
 +
 +  postPatch = ''
 +    substituteInPlace Cargo.toml \
 +      --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
-+    # test fixtures exec tools at FHS paths absent from the build sandbox
-+    substituteInPlace crates/openshell-gateway/tests/config_preflight.rs \
-+      --replace-fail '/bin/sleep' '${lib.getExe' coreutils "sleep"}'
 +  '';
 +
 +  cargoBuildFlags = [
 +    "--package"
-+    "openshell-gateway"
++    "openshell-sandbox"
 +  ];
-+  cargoTestFlags = finalAttrs.cargoBuildFlags;
 +
-+  # every default feature except anonymous telemetry
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = [ "defaults-without-telemetry" ];
-+
-+  env.OPENSHELL_IMAGE_TAG = finalAttrs.version;
++  # the unit tests build libc::msghdr by literal, which does not compile on musl
++  doCheck = false;
 +
 +  nativeInstallCheckInputs = [ versionCheckHook ];
 +  doInstallCheck = true;
 +
 +  meta = {
-+    inherit (openshell.meta) homepage license maintainers;
-+    changelog = "https://github.com/ai-openshell/openshell/releases/tag/v${finalAttrs.version}";
-+    description = "Control plane that runs OpenShell sandboxes, built without telemetry";
-+    mainProgram = "openshell-gateway";
++    inherit (openshell.meta)
++      changelog
++      homepage
++      license
++      maintainers
++      ;
++    description = "Static sandbox runtime that OpenShell compute drivers mount into workloads";
++    mainProgram = "openshell-sandbox";
 +    platforms = lib.platforms.linux;
 +  };
 +})
