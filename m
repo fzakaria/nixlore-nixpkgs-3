@@ -1,17 +1,19 @@
 From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] obs-studio: package cleanup
-Date: Fri, 25 Dec 2026 11:31:02 +0000
-Message-ID: <607192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio: Add support for VST plugins
+Date: Fri, 25 Dec 2026 11:31:51 +0000
+Message-ID: <607193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607193
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225113102.3AIxktDhNNdoSmuqCbfqDJHDQjV8jH5wAZBpTgGVsyQ@z>
+Message-ID: <20261225113151.7CWwZCwRq5hDMhcZCcAUCSLuqjrNU2Jq58rlD_9fYJQ@z>
 
 Opening the PR for @keenanweaver after he used claude to find a bunch of missing flags and some extra clean up
+
+Adds VST support to OBS
 
 ## Things done
 
@@ -48,5 +50,5 @@ Opening the PR for @keenanweaver after he used claude to find a bunch of missing
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607192
+GitHub: https://github.com/NixOS/nixpkgs/pull/607193
 base-commit: f07c65899d5464a2fd22d9086711141eb79d58bf
