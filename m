@@ -1,25 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch-to-configuration-ng: handle units loaded from outside /etc
-Date: Fri, 25 Dec 2026 21:45:34 +0000
-Message-ID: <595537.rc5057285414@nixpkgs.nixlore.dev>
-In-Reply-To: <595537.rc5056969808@nixpkgs.nixlore.dev>
-References: <595537@nixpkgs.nixlore.dev> <595537.rc5056969808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] qdigidoc: 4.9.1 -> 4.11.2
+Date: Fri, 25 Dec 2026 21:46:06 +0000
+Message-ID: <607405.merged.1798235166@nixpkgs.nixlore.dev>
+In-Reply-To: <607405@nixpkgs.nixlore.dev>
+References: <607405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595537#discussion_r5057285414
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607405
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
-> @@ -818,6 +818,48 @@ in
->                systemd.user.services.migrated.restartIfChanged = false;
->              };
->  
-> +            # systemd adds the resolved path of every unit directory to its search
-> +            # path, so a profile whose share/systemd/user is a symlink adds that
-> +            # store path. A unit symlink in /etc/systemd/user that resolves to a file
-> +            # of the same name in such a directory is ignored as a self-alias.
-
-Updated the comments, ptal.
+Merged into release-26.05 as c1a845f3238296058f6d4c607cdd23d64e62ef98.
