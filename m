@@ -1,27 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "numkem" <numkem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch-to-configuration-ng: handle units loaded from outside /etc
-Date: Fri, 25 Dec 2026 22:50:23 +0000
-Message-ID: <595537.rc5057523897@nixpkgs.nixlore.dev>
-In-Reply-To: <595537.rc5056965868@nixpkgs.nixlore.dev>
-References: <595537@nixpkgs.nixlore.dev> <595537.rc5056965868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adguardhome: 1.0.2 -> 1.0.3
+Date: Fri, 25 Dec 2026 22:51:14 +0000
+Message-ID: <607391.r6510808180@nixpkgs.nixlore.dev>
+In-Reply-To: <607391@nixpkgs.nixlore.dev>
+References: <607391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595537#discussion_r5057523897
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607391#pullrequestreview-6510808180
+X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
-> @@ -1129,23 +1129,57 @@ fn unit_file_state(unit_file: impl AsRef<Path>) -> Result<UnitFileState> {
-> [...]
-> +        toplevel.join("etc").join(rest)
-> +    } else {
-> +        path.to_path_buf()
-> +    }
-> +}
-> +
-> +/// Whether systemd loaded the unit from its file in the scope's unit directory
-> +/// of `toplevel`. Usually the FragmentPath is in that directory. But when the
+Approved.
 
-Fixed.
+Reviewed-by: numkem <numkem@users.noreply.github.com>
