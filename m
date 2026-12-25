@@ -1,15 +1,15 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xrandr: enable structuredAttrs
-Date: Fri, 25 Dec 2026 20:48:14 +0000
-Message-ID: <607379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minizip: enable strictDeps, structuredAttrs, add pkgConfigModules and test
+Date: Fri, 25 Dec 2026 20:49:17 +0000
+Message-ID: <607381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607381
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225204814.IhrsaT7iulOwdao6pWwn6R-Wnh9ds7v1WlArVoPLfZ0@z>
+Message-ID: <20261225204917.YGdUDGwZXltgI2Ui3PwyGz7hPUvXYzlB2BD2pq4B9Vg@z>
 
 No change in CA hash of the output (when cherry-picked onto master).
 
@@ -48,5 +48,5 @@ No change in CA hash of the output (when cherry-picked onto master).
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607379
+GitHub: https://github.com/NixOS/nixpkgs/pull/607381
 base-commit: 3bcd1e3cc1197bea329761081098eea280737767
