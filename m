@@ -1,29 +1,15 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.hid-parser: pin to flit-core_3, adopt
-Date: Fri, 25 Dec 2026 09:50:25 +0000
-Message-ID: <607160.c8062737009@nixpkgs.nixlore.dev>
-In-Reply-To: <607160@nixpkgs.nixlore.dev>
-References: <607160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qertain: init at 0.2.0
+Date: Fri, 25 Dec 2026 09:51:20 +0000
+Message-ID: <607063.merged.1798192280@nixpkgs.nixlore.dev>
+In-Reply-To: <607063@nixpkgs.nixlore.dev>
+References: <607063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607160#issuecomment-8062737009
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607063
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607160 --tests`
-Commit: `1e046b122d4d89aefa8a06cb4994abad45e7a303`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python314Packages.hid-parser
-- python315Packages.hid-parser
-- solaar (logitech-udev-rules)
+Merged into master as 8498cd72e01e4424304248e986009addf45ffea7.
