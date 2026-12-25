@@ -1,51 +1,50 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] euphonica: add withMpd option for standalone player mode
-Date: Fri, 25 Dec 2026 19:06:32 +0000
-Message-ID: <607340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] euphonica: add withMpd option for standalone player mode
+Date: Fri, 25 Dec 2026 19:06:33 +0000
+Message-ID: <607340.patch.0fad4a5f07f4@nixpkgs.nixlore.dev>
+In-Reply-To: <607340@nixpkgs.nixlore.dev>
+References: <607340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607340/commits/0fad4a5f07f455b71e41eec8d34dcec553d7ca35
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Euphonica's standalone mode spawns `mpd` from PATH, which fails when mpd is not installed. Add an opt-in withMpd option that puts mpd on the wrapper's PATH (as a suffix, so a user-provided mpd still takes precedence).
+Euphonica's standalone mode spawns `mpd` from PATH, which fails when
+mpd is not installed. Add an opt-in withMpd option that puts mpd on the
+wrapper's PATH (as a suffix, so a user-provided mpd still takes
+precedence).
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: claude-opus-5-5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607340
-base-commit: 4f0f3d25e51ff452f0ff58825ab05b46db18b9eb
+ pkgs/by-name/eu/euphonica/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/eu/euphonica/package.nix b/pkgs/by-name/eu/euphonica/package.nix
+index 96b69a545237..aef121631e0d 100644
+--- a/pkgs/by-name/eu/euphonica/package.nix
++++ b/pkgs/by-name/eu/euphonica/package.nix
+@@ -27,6 +27,9 @@
+   gnome,
+   librsvg,
+   webp-pixbuf-loader,
++  mpd,
++  # Provide mpd on PATH for the standalone player mode
++  withMpd ? false,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -55,6 +58,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   mesonBuildType = "release";
+ 
++  # Standalone mode spawns `mpd` from PATH; suffix so a user-provided mpd wins.
++  preFixup = lib.optionalString withMpd ''
++    gappsWrapperArgs+=(--suffix PATH : ${lib.makeBinPath [ mpd ]})
++  '';
++
+   # Euphonica caches album art as WebP, and gdk-pixbuf's default loaders.cache
+   # doesn't include a WebP loader, causing covers to fail to load repeatedly.
+   # https://github.com/NixOS/nixpkgs/issues/557510
