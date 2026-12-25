@@ -1,40 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nag2548" <nag2548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svtplay-dl: 4.211 -> 4.223
-Date: Fri, 25 Dec 2026 11:14:56 +0000
-Message-ID: <607186.patch.aab918d1bd67@nixpkgs.nixlore.dev>
-In-Reply-To: <607186@nixpkgs.nixlore.dev>
-References: <607186@nixpkgs.nixlore.dev>
+Subject: eddie: eddie-ui cannot elevate: "client not in elevated directory"
+Date: Fri, 25 Dec 2026 11:16:35 +0000
+Message-ID: <607187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607186/commits/aab918d1bd677659ebac2a7493d26768f47755ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607187
+X-GitHub-Login: nag2548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svtplay-dl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sv/svtplay-dl/package.nix b/pkgs/by-name/sv/svtplay-dl/package.nix
-index 8f4e5bd5222a..47005842e470 100644
---- a/pkgs/by-name/sv/svtplay-dl/package.nix
-+++ b/pkgs/by-name/sv/svtplay-dl/package.nix
-@@ -23,7 +23,7 @@ let
-     requests-mock
-     ;
- 
--  version = "4.211";
-+  version = "4.223";
- 
- in
- 
-@@ -36,7 +36,7 @@ buildPythonApplication {
-     owner = "spaam";
-     repo = "svtplay-dl";
-     tag = version;
--    hash = "sha256-6doZQN4hXlK/TLSY0VekGwNrZ9WVFOrEYxjxbnariXc=";
-+    hash = "sha256-MEVElQqYmHUbufM+MvbTNJqV899qIMT2t8BxehlPNlo=";
-   };
- 
-   build-system = [ setuptools ];
+27.05.20261216.23bf328, rev 23bf3288d87fd6d46b0f2ef6e7050b770839f5d6, x86_64-linux
+
+### Package
+
+`eddie` 2.27.3
+
+### Steps to reproduce
+
+1. Install `eddie`.
+2. Run `eddie-ui`.
+
+### Actual behaviour
+
+    Unable to obtain elevated privileges (required): Unable to start (Client not allowed:
+    Integrity check failed (client not in elevated directory)).
+
+### Expected behaviour
+
+The GUI elevates and starts.
+
+### Cause
+
+The elevated helper only accepts a client whose executable (`/proc/<pid>/exe`) is in the helper's own directory (`IBase::IntegrityCheckFileKnown` in `src/Lib.CLI.Elevated/src/ibase.cpp`).
+
+The helper is in `$out/lib/eddie-ui`, but `bin/eddie-ui` runs `App.Forms.Linux.exe` with `${mono}/bin/mono`, so the client executable is in the mono store path.
+
+Upstream avoids this by building the GUI into a native binary with `mkbundle` (`repository/linux_portable/build.sh`) and installing it next to the helper.
+
+The same version was backported to release-26.11 (#598150); I have not tested that branch.
+
+### Workaround
+
+This override copies `mono` next to the helper, and the GUI then works:
+```nix
+eddie.overrideAttrs (old: {
+  postFixup = (old.postFixup or "") + ''
+    cp -L ${mono}/bin/mono $out/lib/eddie-ui/mono
+    substituteInPlace $out/bin/eddie-ui \
+      --replace-fail ${mono}/bin/mono $out/lib/eddie-ui/mono
+  '';
+})
+```
+A proper fix could do the same in the package, or build with `mkbundle` as upstream does.
+
+_Diagnosed and drafted with Claude Code._
+
+### Notify maintainers
+
+@ryand56
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/607187
