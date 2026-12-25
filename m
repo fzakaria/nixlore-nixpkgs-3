@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halloy: fix file dialogs on Linux
-Date: Fri, 25 Dec 2026 21:06:52 +0000
-Message-ID: <607014.r6510359243@nixpkgs.nixlore.dev>
-In-Reply-To: <607014@nixpkgs.nixlore.dev>
-References: <607014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruby_4_1: init at 4.1.0
+Date: Fri, 25 Dec 2026 21:01:58 +0000
+Message-ID: <576805.r6510337659@nixpkgs.nixlore.dev>
+In-Reply-To: <576805@nixpkgs.nixlore.dev>
+References: <576805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607014#pullrequestreview-6510359243
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576805#pullrequestreview-6510337659
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225210158.NMcyaqVtg8UiWIimB1HTWV1ULxo-onPT6hHPufyTg0s@z>
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+The PR's base branch is set to `master`, and this PR causes 570 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
