@@ -1,15 +1,41 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groonga: use meta.{pkg,cmake}ConfigModules, fix new cmake-config test
-Date: Fri, 25 Dec 2026 17:44:25 +0000
-Message-ID: <607222.merged.1798220665@nixpkgs.nixlore.dev>
-In-Reply-To: <607222@nixpkgs.nixlore.dev>
-References: <607222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.cord-nvim: add patch for upstream fix
+Date: Fri, 25 Dec 2026 17:45:15 +0000
+Message-ID: <607293.c8072616135@nixpkgs.nixlore.dev>
+In-Reply-To: <607293@nixpkgs.nixlore.dev>
+References: <607293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607222
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607293#issuecomment-8072616135
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f38c866fed25edf7a792e8c08abf8edffbabc6b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607293`
+Commit: `1862c0691513b2c676d1fd1f41f2905e400b881c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.cord-nvim
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.cord-nvim
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- vimPlugins.cord-nvim
