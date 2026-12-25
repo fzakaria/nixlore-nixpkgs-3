@@ -1,15 +1,28 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] haskell.compiler.ghc9103DebianBinary: fix loongarch64-linux build
-Date: Fri, 25 Dec 2026 14:23:56 +0000
-Message-ID: <607234.patch.3b7d68c87237@nixpkgs.nixlore.dev>
-In-Reply-To: <607234@nixpkgs.nixlore.dev>
-References: <607234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskell.compiler.ghc9103DebianBinary: init
+Date: Fri, 25 Dec 2026 14:24:59 +0000
+Message-ID: <607234.rc5055521670@nixpkgs.nixlore.dev>
+In-Reply-To: <607234.patch.861029e2db21@nixpkgs.nixlore.dev>
+References: <607234@nixpkgs.nixlore.dev> <607234.patch.861029e2db21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607234/commits/3b7d68c8723709fd1ef7bd8fd67a4790e731a280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607234#discussion_r5055521670
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225142459.hEnRAR_FLbPYW6tA7cAtFeH1whwR04bN6_g0rCeNCFU@z>
 
-[nixlore: commit 3b7d68c8723709fd1ef7bd8fd67a4790e731a280 is not available, so this message has no patch.]
+> diff --git a/pkgs/development/compilers/ghc/9.10.3-debian-binary.nix b/pkgs/development/compilers/ghc/9.10.3-debian-binary.nix
+> @@ -0,0 +1,357 @@
+> [...]
+> +      ];
+> +    };
+> +    powerpc64-linux = {
+> +      toolPrefix = "powerpc64-linux-gnu-";
+> +      src = {
+> +        urls = [
+> +          "https://deb.debian.org/debian/pool/main/g/ghc/ghc_9.10.3-4_ppc64el.deb"
+> +          "https://snapshot.debian.org/archive/debian/20261225T123334Z/pool/main/g/ghc/ghc_9.10.3-4_ppc64el.deb"
+
+I'm confused why this suddenly has an `el` suffix - is this still the same?
