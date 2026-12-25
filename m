@@ -1,41 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stalwart-vandelay: 2.0.2 -> 2.0.3
-Date: Fri, 25 Dec 2026 02:34:53 +0000
-Message-ID: <607110.patch.c76fcdb23312@nixpkgs.nixlore.dev>
-In-Reply-To: <607110@nixpkgs.nixlore.dev>
-References: <607110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] famistudio: Replace OPNA2608 maintenance with Gaming team maintenance
+Date: Fri, 25 Dec 2026 02:38:06 +0000
+Message-ID: <607092.c8053633266@nixpkgs.nixlore.dev>
+In-Reply-To: <607092@nixpkgs.nixlore.dev>
+References: <607092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607110/commits/c76fcdb233121d0076f6dc7176f157c97509f887
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607092#issuecomment-8053633266
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stalwart-vandelay/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+For context, the conversation was about adding a PR to a GitHub project board, and at no point did anyone talk about a maintainership takeover of any kind. Quite the opposite, there is a whole team (19 humans) interested in helping and sharing.
 
-diff --git a/pkgs/by-name/st/stalwart-vandelay/package.nix b/pkgs/by-name/st/stalwart-vandelay/package.nix
-index f20c5d4258a5..fbeef88c5413 100644
---- a/pkgs/by-name/st/stalwart-vandelay/package.nix
-+++ b/pkgs/by-name/st/stalwart-vandelay/package.nix
-@@ -12,15 +12,15 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "vandelay";
--  version = "2.0.2";
-+  version = "2.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "stalwartlabs";
-     repo = "vandelay";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Tf9Nop0BGAMBc3UVYEtMa8oAZ/UhL5JCm5G0h1mumCE=";
-+    hash = "sha256-xF5YXTn2ACJOWt4lA32ccFId76R+ZvhGqIYlfa/rAGs=";
-   };
--  cargoHash = "sha256-5f0F2RHhnzIYfJVdFh8i7qVA/42Cqn2jHOS3nRESxT8=";
-+  cargoHash = "sha256-OtwVbo7t5iBs6ofeB2b+gEQ2L3YBG3MYLs8cIJyCgFA=";
- 
-   __structuredAttrs = true;
-   __darwinAllowLocalNetworking = true;
+As per the [maintainers README](https://github.com/NixOS/nixpkgs/blob/de33c57163459cdc17394afc93fd13e84bc7dbb8/maintainers/README.md?plain=1#L3), "the maintainer doesn't have exclusive control over the packages and modules they maintain", so it feels weird to be asked to ignore a package without a clear reason.
+
+I merely stated our reasoning. What is your concern with having it tracked there? If you still don't want that package PR on the board, let me know and I'll bring it to the team.
