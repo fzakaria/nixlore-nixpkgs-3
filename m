@@ -1,35 +1,33 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "kinnrai" <kinnrai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aseprite: 1.3.18.6 -> 1.3.18.7
-Date: Fri, 18 Dec 2026 19:09:37 +0000
-Message-ID: <604357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] npm-lockfile-fix: fix Python metadata version mismatch
+Date: Fri, 25 Dec 2026 14:56:22 +0000
+Message-ID: <607248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604357
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607248
+X-GitHub-Login: kinnrai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218190937.iANGi6Maqb9sq94_CrpuHUsaZAXVQ991HHEQDX63D-s@z>
+Message-ID: <20261225145622.BTPxsNXQudCB5CWDiZZfghZNFlACDdQeT4levQtZ0MI@z>
 
-Bump, simplify the patches, fix desktop integration and enable install checks
+Upstream tagged v0.1.1 but forgot to bump the version in [setup.py](https://github.com/jeslie0/npm-lockfile-fix/blob/v0.1.1/setup.py#L5). This started [breaking the build](https://hydra.nixos.org/build/358267751) after #586294.
 
-Also some cleanup for `skia-aseprite`
+Patch the version to match the derivation.
 
-Building `skia-aseprite` on x86 with Clang 22 or newer requires [this upstream fix](https://skia.googlesource.com/skcms/+/135488419331644e59091ecc73e682299d3937a4), which is already included in Skia m151
-
-Changelog: https://github.com/aseprite/aseprite/releases/tag/v1.3.18.7
+Also fixes [drawio](https://hydra.nixos.org/build/358199959) and [code-server](https://hydra.nixos.org/build/358195400).
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -54,5 +52,5 @@ Changelog: https://github.com/aseprite/aseprite/releases/tag/v1.3.18.7
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604357
-base-commit: 5717fec439dc8cdce78f03b550b95739cc15651f
+GitHub: https://github.com/NixOS/nixpkgs/pull/607248
+base-commit: ee5943879b522031429710eb052600710b18638a
