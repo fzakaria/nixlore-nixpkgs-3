@@ -1,32 +1,30 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] system3-sdl2: 1.8.0 -> 1.9.0
-Date: Fri, 25 Dec 2026 15:38:56 +0000
-Message-ID: <607262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yashiki: 0.15.2 -> 0.16.0
+Date: Fri, 25 Dec 2026 15:40:14 +0000
+Message-ID: <607263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607262
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607263
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225153856.hpMKeqDvCF-stTfjsRhiI7mzIr6xKbebAT_4po8W5nQ@z>
 
-Release: https://github.com/kichikuou/system3-sdl2/releases/tag/v1.9.0
-Diff: https://github.com/kichikuou/system3-sdl2/compare/v1.8.0...v1.9.0
+Diff: https://github.com/typester/yashiki/compare/yashiki-v0.15.2...yashiki-v0.16.0
 
-Upstream added SDL3 support in this release, also removes redundant libx11
+Changelog: https://github.com/typester/yashiki/releases/tag/yashiki-v0.16.0
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -51,5 +49,5 @@ Upstream added SDL3 support in this release, also removes redundant libx11
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607262
+GitHub: https://github.com/NixOS/nixpkgs/pull/607263
 base-commit: 7c2ec3fc1cf8dfb448e43b741dd8cfec308936c0
