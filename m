@@ -1,51 +1,41 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mutt: 2.4.3 -> 2.5.0
-Date: Fri, 25 Dec 2026 21:14:35 +0000
-Message-ID: <607399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mutt: 2.4.3 -> 2.5.0
+Date: Fri, 25 Dec 2026 21:14:36 +0000
+Message-ID: <607399.patch.5468bd0a7806@nixpkgs.nixlore.dev>
+In-Reply-To: <607399@nixpkgs.nixlore.dev>
+References: <607399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607399/commits/5468bd0a7806feb1e092bb01be232b29233dfd77
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: http://www.mutt.org/relnotes/2.5/
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607399
-base-commit: ebecf04cb8e1eadac8e6c5c44a604707b9ce7d40
+ pkgs/by-name/mu/mutt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mu/mutt/package.nix b/pkgs/by-name/mu/mutt/package.nix
+index baa084601259..124f8d16a829 100644
+--- a/pkgs/by-name/mu/mutt/package.nix
++++ b/pkgs/by-name/mu/mutt/package.nix
+@@ -31,7 +31,7 @@ assert gpgmeSupport -> sslSupport;
+ 
+ stdenv.mkDerivation rec {
+   pname = "mutt";
+-  version = "2.4.3";
++  version = "2.5.0";
+   outputs = [
+     "out"
+     "doc"
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
+-    hash = "sha256-zpFU46/t5iLZi5CiLIfQbzIFHJMKmvsrfvQWVsTbyUg=";
++    hash = "sha256-efZXA1eouchTYOYMdynn3ycZFngaTz61OwG2RNxPqgk=";
+   };
+ 
+   patches = [
