@@ -1,16 +1,24 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyst: init at 0.2.2
-Date: Thu, 24 Dec 2026 01:07:14 +0000
-Message-ID: <606721.c8015535183@nixpkgs.nixlore.dev>
-In-Reply-To: <606721@nixpkgs.nixlore.dev>
-References: <606721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] docbook-xsl-{nons,ns}: migrate to by-name, convert hashes to SRI, inline suffixes
+Date: Fri, 25 Dec 2026 18:56:00 +0000
+Message-ID: <606956.r6509779355@nixpkgs.nixlore.dev>
+In-Reply-To: <606956@nixpkgs.nixlore.dev>
+References: <606956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606721#issuecomment-8015535183
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606956#pullrequestreview-6509779355
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224010714.lQloaniD-9icT1mvI9zAtzjwGGcGyPwoUOv0o7PV3AY@z>
 
-repushed to add `versionCheckHook` and `nix-update-script`
+Approved.
+
+LGTM.
+
+Verified:
+* New SRI hashes
+* No change in CA hashes of the outputs (when cherry-picked onto master)
+* Passthru scripts build
+
+Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>
