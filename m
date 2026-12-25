@@ -1,41 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "BerriJ" <BerriJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niks3: 1.19.0 -> 1.20.0
-Date: Fri, 25 Dec 2026 20:52:42 +0000
-Message-ID: <607373.c8076173658@nixpkgs.nixlore.dev>
-In-Reply-To: <607373@nixpkgs.nixlore.dev>
-References: <607373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.secretspec: init at 0.22.0
+Date: Fri, 25 Dec 2026 20:53:00 +0000
+Message-ID: <601349.rc5057087584@nixpkgs.nixlore.dev>
+In-Reply-To: <601349.rc5056918380@nixpkgs.nixlore.dev>
+References: <601349@nixpkgs.nixlore.dev> <601349.rc5056918380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607373#issuecomment-8076173658
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601349#discussion_r5057087584
+X-GitHub-Login: BerriJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/secretspec/default.nix b/pkgs/development/python-modules/secretspec/default.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +      ;
+> +    hash = "sha256-4i5JNtH/jpWtzfhp0+TkZCBkPbfLtTjmGG1mzJdy8zo=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    rustPlatform.cargoSetupHook
+> +    rustPlatform.maturinBuildHook
+> +    rustPlatform.bindgenHook
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607373`
-Commit: `e60b74bd57a186dfdfb143a9aee1d221431bfef5`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- niks3
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- niks3
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- niks3
+bindgenHook was indeed unnecessary here. Thanks :)
