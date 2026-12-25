@@ -1,18 +1,29 @@
-From: "thesn10" <thesn10@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] telepresence2: 2.33.3 -> 2.35.1; add update script
-Date: Sat, 19 Dec 2026 14:05:26 +0000
-Message-ID: <602280.r6424089042@nixpkgs.nixlore.dev>
-In-Reply-To: <602280@nixpkgs.nixlore.dev>
-References: <602280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/initrd: add PKCS#11 support for LUKS unlocking
+Date: Fri, 25 Dec 2026 20:09:50 +0000
+Message-ID: <607101.rc5056921045@nixpkgs.nixlore.dev>
+In-Reply-To: <607101.rc5054077658@nixpkgs.nixlore.dev>
+References: <607101@nixpkgs.nixlore.dev> <607101.rc5054077658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602280#pullrequestreview-6424089042
-X-GitHub-Login: thesn10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607101#discussion_r5056921045
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219140526.PcJv9HJxtvnjsuwcFH1zLaixtXzwGYFNuxevoahyK2c@z>
 
-Approved.
+> diff --git a/nixos/tests/systemd-initrd-luks-pkcs11.nix b/nixos/tests/systemd-initrd-luks-pkcs11.nix
+> @@ -0,0 +1,184 @@
+> [...]
+> +
+> +  # Allow the test node to set nixpkgs.overlays for the vmTools workaround.
+> +  node.pkgsReadOnly = false;
+> +
+> +  nodes.machine =
+> +    { pkgs, ... }:
+> +    {
+> +      # Temporary workaround: vmTools.initrdUtils omits libz.so.1. The disk
 
-Reviewed-by: thesn10 <thesn10@users.noreply.github.com>
+With https://github.com/NixOS/nixpkgs/pull/607347, the workaround became unnecessary.
+
+Can you drop it from this PR and rebase it?
