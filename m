@@ -1,49 +1,22 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdbusmenu{,-gtk3}: enable strictDeps, structuredAttrs, use --replace-fail
-Date: Tue, 29 Dec 2026 13:45:04 +0000
-Message-ID: <608934.patch.07843e4fc2b3@nixpkgs.nixlore.dev>
-In-Reply-To: <608934@nixpkgs.nixlore.dev>
-References: <608934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskell.compiler.ghc9103DebianBinary: init
+Date: Fri, 25 Dec 2026 23:32:34 +0000
+Message-ID: <607234.c8079109984@nixpkgs.nixlore.dev>
+In-Reply-To: <607234@nixpkgs.nixlore.dev>
+References: <607234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608934/commits/07843e4fc2b36cb09d52e46f49271d5d5f06dfbb
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607234#issuecomment-8079109984
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225233234.9USdoueA_LAxgqo0WGcfsP35sRv7zqqsVPoAK2EwyPQ@z>
 
----
- pkgs/by-name/li/libdbusmenu/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Looks like this needs a few updates (for example, 18 -> 21 on loongarch64-linux, at least):
 
-diff --git a/pkgs/by-name/li/libdbusmenu/package.nix b/pkgs/by-name/li/libdbusmenu/package.nix
-index 91b28c8bfb2b..0960995fdbac 100644
---- a/pkgs/by-name/li/libdbusmenu/package.nix
-+++ b/pkgs/by-name/li/libdbusmenu/package.nix
-@@ -42,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optional withGtk3 gtk3;
- 
-+  strictDeps = true;
-+
-   patches = [
-     ./requires-glib.patch
-   ];
-@@ -49,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     for f in {configure,ltmain.sh,m4/libtool.m4}; do
-       substituteInPlace $f \
--        --replace /usr/bin/file ${file}/bin/file
-+        --replace-fail /usr/bin/file ${file}/bin/file
-     done
-   '';
- 
-@@ -78,6 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Library for passing menu structures across DBus";
-     homepage = "https://launchpad.net/dbusmenu";
+https://github.com/NixOS/nixpkgs/blob/b8956a0a2daa7cd651bf8ebb4eed39e1e63857a1/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix#L273-L280
+
+However, `/nix/store/q1bz6sk1gg8g16rwrnlrphz3l1m9lv3n-ghc-debian-binary-9.10.3/bin/ghc` segfaults on my loongarch64-linux machine, and I have no idea why. I'll probably have a look when I get back from holidays...
+
+(EDIT: I've pushed a commit, and `haskell.compiler.ghc9103DebianBinary` now builds. It seems I still messed up the settings, as the clock package fails to build. Still investigating...)
