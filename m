@@ -1,64 +1,112 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "marcodm" <marcodemayda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mautrix-slack: use goolm, drop libolm support
-Date: Wed, 16 Dec 2026 18:23:37 +0000
-Message-ID: <603324.patch.86a4b0cb36c8@nixpkgs.nixlore.dev>
-In-Reply-To: <603324@nixpkgs.nixlore.dev>
-References: <603324@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sumatrapdf: init at 26.12.22
+Date: Fri, 25 Dec 2026 00:08:00 +0000
+Message-ID: <607090.patch.e34dd4a32646@nixpkgs.nixlore.dev>
+In-Reply-To: <607090@nixpkgs.nixlore.dev>
+References: <607090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603324/commits/86a4b0cb36c872116e128257d137a6b1156a55c3
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607090/commits/e34dd4a326463aa23e6cb3257f6077d6cc17e3df
+X-GitHub-Login: marcodemayda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2705.section.md      |  2 ++
- pkgs/by-name/ma/mautrix-slack/package.nix | 10 ----------
- 2 files changed, 2 insertions(+), 10 deletions(-)
+Assited-by: Gemini
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index bc2195741435..a656aef9c5bc 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -96,6 +96,8 @@
- 
- - `redshift` has been removed as it is unmaintained and archived upstream.
- 
-+- `mautrix-slack` has been updated, which now builds with goolm by default, and the `withGoolm` argument was removed.
+better match meta.description guidelines
+
+merge
+---
+ pkgs/by-name/su/sumatrapdf/package.nix | 82 ++++++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/su/sumatrapdf/package.nix
+
+diff --git a/pkgs/by-name/su/sumatrapdf/package.nix b/pkgs/by-name/su/sumatrapdf/package.nix
+new file mode 100644
+index 000000000000..2d0d11ccf636
+--- /dev/null
++++ b/pkgs/by-name/su/sumatrapdf/package.nix
+@@ -0,0 +1,82 @@
++# TODO some way to auto-update might be nice.
 +
- - `python3Packages.icalendar` 7.3.2 parses strings passed to `Component.from_ical()` as calendar data. To read a file, pass a `pathlib.Path` object.
-   See the [upstream changelog](https://github.com/PyCalendar/icalendar/blob/v7.3.2/CHANGES.rst#731-2026-11-20).
- 
-diff --git a/pkgs/by-name/ma/mautrix-slack/package.nix b/pkgs/by-name/ma/mautrix-slack/package.nix
-index 588309f54178..ceceaa56f900 100644
---- a/pkgs/by-name/ma/mautrix-slack/package.nix
-+++ b/pkgs/by-name/ma/mautrix-slack/package.nix
-@@ -2,17 +2,10 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
--  olm,
-   nix-update-script,
-   versionCheckHook,
-   testers,
-   mautrix-slack,
--  # This option enables the use of an experimental pure-Go implementation of
--  # the Olm protocol instead of libolm for end-to-end encryption. Using goolm
--  # is not recommended by the mautrix developers, but they are interested in
--  # people trying it out in non-production-critical environments and reporting
--  # any issues they run into.
--  withGoolm ? false,
- }:
- buildGoModule (finalAttrs: {
-   pname = "mautrix-slack";
-@@ -28,9 +21,6 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-0zCakzqQUvgGI4WjEz3PcgTJlhbSiQZC/+j3liwRa+s=";
- 
--  buildInputs = lib.optional (!withGoolm) olm;
--  tags = lib.optional (!withGoolm) "libolm";
--
-   # These tests call slackBlocksToMatrix with a context that has no user login,
-   # but GetMentionedMessageURL unconditionally type-asserts it from the context.
-   # Upstream's CI never runs `go test`, so the test remains broken.
++{
++  lib,
++  stdenv,
++  fetchurl,
++  autoPatchelfHook,
++
++  cairo,
++  curl,
++  fontconfig,
++  gdk-pixbuf,
++  glib,
++  libx11,
++  libxcursor,
++  libxext,
++  libxi,
++  libxrandr,
++  openssl,
++  pango,
++}:
++
++let
++  pname = "sumatrapdf";
++  version = "26.12.22";
++  url = "https://www.sumatrapdfreader.org/dlng/linux/26.12.22/sumatrapdf-${version}-linux-x86_64.tar.xz";
++  hash = "sha256-tpXL65FH0znonTl0QnFV2dLP6hZnfL8D+IecHKceSZY="; # lib.fakeHash;
++in
++stdenv.mkDerivation (finalAttrs: {
++  inherit pname version;
++
++  src = fetchurl {
++    inherit url hash;
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++  ];
++
++  buildInputs = [
++    stdenv.cc.cc.lib
++
++    cairo
++    curl
++    fontconfig
++    gdk-pixbuf
++    glib
++    libx11
++    libxcursor
++    libxext
++    libxi
++    libxrandr
++    openssl
++    pango
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    cp -r usr/. $out
++    # find $out
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Fast, small and customizable multi-format (PDF, EPUB, DjVu, etc...) reader";
++    homepage = "https://www.sumatrapdfreader.org/";
++    license = with lib.licenses; [
++      gpl3Only
++      bsd3
++    ];
++    sourceProvenancy = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ marcodemayda ];
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "sumatrapdf";
++  };
++})
