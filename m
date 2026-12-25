@@ -1,28 +1,52 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vellum: 1.0.0 -> 2.0.1, nixos/vellum: add graphics driver selection
-Date: Fri, 25 Dec 2026 11:50:29 +0000
-Message-ID: <597599.rc5054751178@nixpkgs.nixlore.dev>
-In-Reply-To: <597599.patch.4923c28c246c@nixpkgs.nixlore.dev>
-References: <597599@nixpkgs.nixlore.dev> <597599.patch.4923c28c246c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] n8n: 2.39.6 -> 3.6.8
+Date: Fri, 25 Dec 2026 14:00:11 +0000
+Message-ID: <607226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597599#discussion_r5054751178
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607226
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225115029.5qLWf1qacsfd6tgct8gLqj1vD7Jo68Jvdu06YiTsxN4@z>
+Message-ID: <20261225140011.5SVTnqjXvDHSCEubol8rgE_gtSTI6JkrOR8d_ZJxbM8@z>
 
-> diff --git a/nixos/modules/services/wayland/vellum.nix b/nixos/modules/services/wayland/vellum.nix
-> @@ -48,9 +52,30 @@ in
-> [...]
-> +    };
->    };
->  
->    config = mkIf cfg.enable {
-> +    assertions = [
-> +      {
-> +        assertion =
-> +          cfg.graphicsDriver != "nvidia" || lib.elem "nvidia" config.services.xserver.videoDrivers;
+Do you want me to split the PR in two? I figured, the extra changes are warranted here as we're upgrading to a new major version anyway. The extra changes are mostly removing code that is not useful anymore.
 
-I'm not sure if this is the best way to check if we're on nvidia?
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607226
+base-commit: 2d4b65c1c2debf13d1ce95eb60347739a8037b2d
