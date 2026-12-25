@@ -1,89 +1,89 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python3Packages.life360: drop
-Date: Fri, 25 Dec 2026 01:11:12 +0000
-Message-ID: <607097.patch.927e9746cdae@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python3Packages.lmnotify: drop
+Date: Fri, 25 Dec 2026 01:11:13 +0000
+Message-ID: <607097.patch.3b777e410f72@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/927e9746cdaecf32f1068a40d106968636b10903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/3b777e410f726d1913eba267cbc76546cdd5bfea
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/life360/default.nix        | 37 -------------------
+ .../python-modules/lmnotify/default.nix       | 37 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
  3 files changed, 1 insertion(+), 39 deletions(-)
- delete mode 100644 pkgs/development/python-modules/life360/default.nix
+ delete mode 100644 pkgs/development/python-modules/lmnotify/default.nix
 
-diff --git a/pkgs/development/python-modules/life360/default.nix b/pkgs/development/python-modules/life360/default.nix
+diff --git a/pkgs/development/python-modules/lmnotify/default.nix b/pkgs/development/python-modules/lmnotify/default.nix
 deleted file mode 100644
-index 23c65457d11c..000000000000
---- a/pkgs/development/python-modules/life360/default.nix
+index 8a1211c5425c..000000000000
+--- a/pkgs/development/python-modules/lmnotify/default.nix
 +++ /dev/null
 @@ -1,37 +0,0 @@
 -{
 -  lib,
--  aiohttp,
 -  buildPythonPackage,
--  fetchFromGitHub,
--  setuptools,
+-  fetchPypi,
+-  oauthlib,
+-  requests,
+-  requests-oauthlib,
 -}:
 -
--buildPythonPackage (finalAttrs: {
--  pname = "life360";
--  version = "7.2.0";
--  pyproject = true;
+-buildPythonPackage rec {
+-  pname = "lmnotify";
+-  version = "0.0.6";
+-  format = "setuptools";
 -
--  src = fetchFromGitHub {
--    owner = "pnbruckner";
--    repo = "life360";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-ySa84lUyx8D7Dgg/hdZ4o/+Znn3CR0O9rdeXBrj/k5U=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-cCP7BU2f7QJe9gAI298cvkp3OGijvBv8G1RN7qfZ5PE=";
 -  };
 -
--  build-system = [ setuptools ];
--
--  dependencies = [ aiohttp ];
+-  propagatedBuildInputs = [
+-    oauthlib
+-    requests
+-    requests-oauthlib
+-  ];
 -
 -  # Module has no tests
 -  doCheck = false;
 -
--  pythonImportsCheck = [ "life360" ];
+-  pythonImportsCheck = [ "lmnotify" ];
 -
 -  meta = {
--    description = "Module to interact with Life360";
--    homepage = "https://github.com/pnbruckner/life360";
--    changelog = "https://github.com/pnbruckner/life360/releases/tag/${finalAttrs.src.tag}";
+-    description = "Python package for sending notifications to LaMetric Time";
+-    homepage = "https://github.com/keans/lmnotify";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ fab ];
+-    maintainers = with lib.maintainers; [ rhoriguchi ];
 -  };
--})
+-}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index e7d30402d690..80420c0c6812 100644
+index 80420c0c6812..47a49ddb77f8 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -461,6 +461,7 @@ mapAliases {
-   libpurecool = throw "'libpurecool' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-   libpyfoscam = throw "libpyfoscam was removed because Home Assistant switched to libpyfoscamcgi"; # added 2025-07-03
-   libvirt = libvirt-python; # added 2026-07-20
-+  life360 = throw "'life360' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-   line_profiler = throw "'line_profiler' has been renamed to/replaced by 'line-profiler'"; # Converted to throw 2025-10-29
-   linear-garage-door = throw "'linear-garage-door' has been superseded by 'nice-go'"; # Added 2025-11-16
-   linear_operator = throw "'linear_operator' has been renamed to/replaced by 'linear-operator'"; # Converted to throw 2025-10-29
+@@ -475,6 +475,7 @@ mapAliases {
+   llamaindex-py-client = throw "'llamaindex-pyclient' has been removed as it was removed from upstream"; # Added 2026-04-03
+   llfuse = throw "'llfuse' hase been removed, as it depends on fuse2, and is no longer developed. Please use 'mfusepy' instead"; # Added 2026-05-20
+   lmcloud = throw "'lmcloud' has been renamed to/replaced by 'pylamarzocco'"; # Converted to throw 2025-10-29
++  lmnotify = throw "'lmnotify' was removed because Home Assistant now uses 'demetriek'"; # added 2026-12-24
+   logilab_common = throw "'logilab_common' has been renamed to/replaced by 'logilab-common'"; # Converted to throw 2025-10-29
+   loo-py = throw "'loo-py' has been renamed to/replaced by 'loopy'"; # Converted to throw 2025-10-29
+   lsprotocol_2025 = lsprotocol; # added 2026-01-05
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8c83d3f0bc0c..241e944012f9 100644
+index 241e944012f9..a460a40a253a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10072,8 +10072,6 @@ self: super: with self; {
+@@ -10410,8 +10410,6 @@ self: super: with self; {
  
-   lief = (toPythonModule (pkgs.lief.override { python3 = python; })).py;
+   lml = callPackage ../development/python-modules/lml { };
  
--  life360 = callPackage ../development/python-modules/life360 { };
+-  lmnotify = callPackage ../development/python-modules/lmnotify { };
 -
-   lifelines = callPackage ../development/python-modules/lifelines { };
+   lmstudio = callPackage ../development/python-modules/lmstudio { };
  
-   lifx-async = callPackage ../development/python-modules/lifx-async { };
+   lmtpd = callPackage ../development/python-modules/lmtpd { };
