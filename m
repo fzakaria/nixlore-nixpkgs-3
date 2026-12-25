@@ -1,259 +1,352 @@
 From: "Raymond Gauthier" <jraygauthier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/initrd: add PC/SC smart card support
-Date: Fri, 25 Dec 2026 01:23:17 +0000
-Message-ID: <607101.patch.4350c8fc48fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/initrd: add PKCS#11 support for LUKS unlocking
+Date: Fri, 25 Dec 2026 01:23:18 +0000
+Message-ID: <607101.patch.da2c332a3125@nixpkgs.nixlore.dev>
 In-Reply-To: <607101@nixpkgs.nixlore.dev>
 References: <607101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607101/commits/4350c8fc48fedfe92d5d3680ff1af4d61ab4a3f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607101/commits/da2c332a3125c19d8a2d6e70c7dcda6f67f023a6
 X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refs: https://github.com/NixOS/nixpkgs/issues/568766
+Refs: https://github.com/NixOS/nixpkgs/issues/265366
 Assisted-by: opencode:openai/gpt-6.3-astra
 ---
  .../manual/release-notes/rl-2705.section.md   |   4 +
  nixos/modules/module-list.nix                 |   1 +
- nixos/modules/system/boot/systemd/pcscd.nix   | 127 ++++++++++++++++++
+ nixos/modules/system/boot/systemd/pkcs11.nix  |  78 ++++++++
  nixos/tests/all-tests.nix                     |   1 +
- nixos/tests/systemd-initrd-pcscd.nix          |  42 ++++++
- pkgs/by-name/pc/pcsclite/package.nix          |   1 +
- 6 files changed, 176 insertions(+)
- create mode 100644 nixos/modules/system/boot/systemd/pcscd.nix
- create mode 100644 nixos/tests/systemd-initrd-pcscd.nix
+ nixos/tests/systemd-initrd-luks-pkcs11.nix    | 184 ++++++++++++++++++
+ pkgs/os-specific/linux/systemd/default.nix    |   1 +
+ 6 files changed, 269 insertions(+)
+ create mode 100644 nixos/modules/system/boot/systemd/pkcs11.nix
+ create mode 100644 nixos/tests/systemd-initrd-luks-pkcs11.nix
 
 diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 42ffe6d026bf..2fdf5fe7ecbd 100644
+index 2fdf5fe7ecbd..88fb57db928e 100644
 --- a/nixos/doc/manual/release-notes/rl-2705.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -16,6 +16,10 @@
+@@ -20,6 +20,10 @@
+   activation and configurable reader drivers. Available as
+   [boot.initrd.systemd.pcscd](#opt-boot.initrd.systemd.pcscd.enable).
  
- - [w3m](https://git.sr.ht/~rkta/w3m), a text-mode web browser. Available as [programs.w3m](#opt-programs.w3m.enable).
- 
-+- PC/SC smart card support in the systemd initrd, including socket
-+  activation and configurable reader drivers. Available as
-+  [boot.initrd.systemd.pcscd](#opt-boot.initrd.systemd.pcscd.enable).
++- PKCS#11 support for unlocking LUKS devices in the systemd initrd
++  using OpenSC. Automatically enables PC/SC support. Available as
++  [boot.initrd.systemd.pkcs11](#opt-boot.initrd.systemd.pkcs11.enable).
 +
  - [Edgepad](https://github.com/assembledev/edgepad), a touchpad edge gesture daemon. Available as [services.edgepad](#opt-services.edgepad.enable).
  
  - [LiberaForms](https://liberaforms.org), a libre software tool for creating online forms. Available as [services.liberaforms](#opt-services.liberaforms.enable).
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 54b7958a3f45..f34e7fe7f9b0 100644
+index f34e7fe7f9b0..61ba30866b04 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -2060,6 +2060,7 @@
-   ./system/boot/systemd/logind.nix
+@@ -2061,6 +2061,7 @@
    ./system/boot/systemd/nspawn.nix
    ./system/boot/systemd/oomd.nix
-+  ./system/boot/systemd/pcscd.nix
+   ./system/boot/systemd/pcscd.nix
++  ./system/boot/systemd/pkcs11.nix
    ./system/boot/systemd/repart.nix
    ./system/boot/systemd/shutdown.nix
    ./system/boot/systemd/sysupdate.nix
-diff --git a/nixos/modules/system/boot/systemd/pcscd.nix b/nixos/modules/system/boot/systemd/pcscd.nix
+diff --git a/nixos/modules/system/boot/systemd/pkcs11.nix b/nixos/modules/system/boot/systemd/pkcs11.nix
 new file mode 100644
-index 000000000000..e721253affde
+index 000000000000..07b3b2b87659
 --- /dev/null
-+++ b/nixos/modules/system/boot/systemd/pcscd.nix
-@@ -0,0 +1,127 @@
++++ b/nixos/modules/system/boot/systemd/pkcs11.nix
+@@ -0,0 +1,78 @@
 +{
 +  config,
 +  lib,
 +  pkgs,
++  utils,
 +  ...
 +}:
 +let
-+  cfg = config.boot.initrd.systemd.pcscd;
++  cfg = config.boot.initrd.systemd.pkcs11;
++  systemd = config.boot.initrd.systemd.package;
++  openscModule = "${pkgs.opensc}/lib/opensc-pkcs11.so";
 +
-+  # Avoid requiring polkit and D-Bus during early boot.
-+  pcscdPackage = pkgs.pcsclite;
++  # Only configure cryptsetup services that use PKCS#11.
++  pkcs11Devices = lib.filterAttrs (
++    _: device: lib.any (lib.hasPrefix "pkcs11-uri=") device.crypttabExtraOpts
++  ) config.boot.initrd.luks.devices;
 +
-+  # Use the same driver layout as services.pcscd.
-+  pluginEnv = pkgs.buildEnv {
-+    name = "initrd-pcscd-plugins";
-+    paths = map (p: "${p}/pcsc/drivers") cfg.plugins;
-+  };
++  cryptsetupServices = lib.mapAttrs' (
++    name: _:
++    lib.nameValuePair "systemd-cryptsetup@${utils.escapeSystemdPath name}" {
++      overrideStrategy = "asDropin";
 +
-+  # Explicitly provide a reader configuration file to prevent
-+  # pcscd from attempting to parse the entire /etc directory.
-+  #
-+  # https://github.com/NixOS/nixpkgs/issues/121088
-+  readerConf = pkgs.writeText "initrd-reader.conf" "";
++      # Use Wants rather than Requires to avoid coupling the lifetime
++      # of encrypted mappings to that of the PC/SC socket.
++      #
++      # The socket is stopped during initrd cleanup. A Requires
++      # dependency would propagate the stop operation to cryptsetup
++      # services, prematurely detaching their encrypted mappings.
++      #
++      # A weak dependency also allows password-based unlocking if
++      # the PC/SC infrastructure fails to start.
++      wants = [ "pcscd.socket" ];
++      after = [ "pcscd.socket" ];
++
++      environment = lib.optionalAttrs cfg.debug {
++        P11_KIT_DEBUG = "all";
++      };
++    }
++  ) pkcs11Devices;
 +in
 +{
-+  options.boot.initrd.systemd.pcscd = {
-+    enable = lib.mkEnableOption "PC/SC smart card support in the systemd initrd";
++  options.boot.initrd.systemd.pkcs11 = {
++    enable = lib.mkEnableOption ''
++      OpenSC-backed PKCS#11 support for unlocking LUKS devices in the
++      systemd initrd. This also enables {option}`boot.initrd.systemd.pcscd.enable`.
 +
-+    gid = lib.mkOption {
-+      type = lib.types.ints.unsigned;
-+      default = 978;
-+      example = 977;
-+      description = ''
-+        GID of the PC/SC group in the initrd, required by the
-+        CCID udev rules. Independent of the stage-2 PC/SC group.
-+      '';
-+    };
++      Enroll the token on each LUKS2 device with {manpage}`systemd-cryptenroll(1)`
++      and add `pkcs11-uri=auto` to
++      {option}`boot.initrd.luks.devices.<name>.crypttabExtraOpts` for that device.
++      See {manpage}`crypttab(5)` for other `pkcs11-uri=` values'';
 +
-+    plugins = lib.mkOption {
-+      type = lib.types.listOf lib.types.package;
-+      default = [ pkgs.ccid ];
-+      defaultText = lib.literalExpression "[ pkgs.ccid ]";
-+      example = lib.literalExpression "[ pkgs.pcsc-cyberjack ]";
-+      description = ''
-+        PC/SC reader driver packages available during early boot.
-+      '';
-+    };
++    debug = lib.mkEnableOption "PKCS#11 diagnostic utilities and verbose p11-kit logging in the initrd";
 +  };
 +
 +  config = lib.mkIf cfg.enable {
-+    boot.initrd.services.udev.packages = cfg.plugins;
-+
 +    boot.initrd.systemd = {
-+      # Required by the upstream CCID udev rules.
-+      #
-+      # Initrd GIDs must be known at build time, unlike dynamically
-+      # allocated stage-2 GIDs.
-+      groups.pcscd.gid = cfg.gid;
++      pcscd.enable = true;
 +
 +      storePaths = [
-+        (lib.getExe pcscdPackage)
-+
-+        # Some clients dlopen libpcsclite.so by its absolute path. Dependency
-+        # discovery can omit that unversioned symlink, and the client library
-+        # itself loads libpcsclite_real.so.1 dynamically.
-+        (lib.getLib pcscdPackage)
-+
-+        # Required by glibc for thread unwinding.
-+        "${lib.getLib pkgs.stdenv.cc.cc}/lib/libgcc_s.so.1"
-+
-+        pluginEnv
-+        readerConf
++        "${systemd}/lib/cryptsetup/libcryptsetup-token-systemd-pkcs11.so"
++        openscModule
++        "${lib.getLib pkgs.p11-kit}/lib/libp11-kit.so.0"
 +      ]
-+      ++ cfg.plugins;
++      ++ lib.optionals cfg.debug [
++        "${lib.getBin pkgs.p11-kit}/bin/p11-kit"
++        "${lib.getBin pkgs.opensc}/bin/opensc-tool"
++      ];
 +
-+      # Reproduce the upstream smartcard.target, shipped by systemd
-+      # as an example unit rather than an installed system unit.
-+      #
-+      # Activated by systemd's smart card reader udev rules.
-+      targets.smartcard = {
-+        description = "Smart Card";
-+        documentation = [ "man:systemd.special(7)" ];
-+        unitConfig.StopWhenUnneeded = true;
-+      };
++      contents."/etc/pkcs11/modules/opensc.module".text = ''
++        module: ${openscModule}
++      '';
 +
-+      sockets.pcscd = {
-+        description = "PC/SC Smart Card Daemon Activation Socket";
-+
-+        wantedBy = [ "sockets.target" ];
-+
-+        unitConfig.DefaultDependencies = false;
-+
-+        socketConfig = {
-+          ListenStream = "/run/pcscd/pcscd.comm";
-+          SocketMode = "0600";
-+          DirectoryMode = "0755";
-+        };
-+      };
-+
-+      services.pcscd = {
-+        description = "PC/SC Smart Card Daemon";
-+
-+        requires = [ "pcscd.socket" ];
-+        after = [ "pcscd.socket" ];
-+
-+        unitConfig.DefaultDependencies = false;
-+
-+        environment = {
-+          PCSCLITE_HP_DROPDIR = pluginEnv;
-+
-+          # glibc dynamically loads libgcc_s.so.1 for thread unwinding.
-+          # Including the library alone does not ensure its resolution.
-+          LD_LIBRARY_PATH = lib.makeLibraryPath [ pkgs.stdenv.cc.cc ];
-+        };
-+
-+        serviceConfig = {
-+          Type = "simple";
-+          ExecStart = "${lib.getExe pcscdPackage} -f -c ${readerConf}";
-+          RuntimeDirectory = "pcscd";
-+          RuntimeDirectoryPreserve = "yes";
-+        };
-+      };
++      services = cryptsetupServices;
 +    };
 +  };
 +
 +  meta.maintainers = [ lib.maintainers.jraygauthier ];
 +}
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index f344c606043a..73b5218e8348 100644
+index 73b5218e8348..606c809799af 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -1859,6 +1859,7 @@ in
-   systemd-initrd-networkd = import ./systemd-initrd-networkd.nix { inherit runTest; };
-   systemd-initrd-networkd-ssh = runTest ./systemd-initrd-networkd-ssh.nix;
-   systemd-initrd-non-nixos = runTest ./systemd-initrd-non-nixos.nix;
-+  systemd-initrd-pcscd = runTest ./systemd-initrd-pcscd.nix;
-   systemd-initrd-simple = runTest ./systemd-initrd-simple.nix;
-   systemd-initrd-swraid = runTest ./systemd-initrd-swraid.nix;
-   systemd-initrd-terminfo = runTest ./systemd-initrd-terminfo.nix;
-diff --git a/nixos/tests/systemd-initrd-pcscd.nix b/nixos/tests/systemd-initrd-pcscd.nix
+@@ -1853,6 +1853,7 @@ in
+   systemd-initrd-luks-fido2 = runTest ./systemd-initrd-luks-fido2.nix;
+   systemd-initrd-luks-keyfile = runTest ./systemd-initrd-luks-keyfile.nix;
+   systemd-initrd-luks-password = runTest ./systemd-initrd-luks-password.nix;
++  systemd-initrd-luks-pkcs11 = runTest ./systemd-initrd-luks-pkcs11.nix;
+   systemd-initrd-luks-tpm2 = runTest ./systemd-initrd-luks-tpm2.nix;
+   systemd-initrd-luks-unl0kr = runTest ./systemd-initrd-luks-unl0kr.nix;
+   systemd-initrd-modprobe = runTest ./systemd-initrd-modprobe.nix;
+diff --git a/nixos/tests/systemd-initrd-luks-pkcs11.nix b/nixos/tests/systemd-initrd-luks-pkcs11.nix
 new file mode 100644
-index 000000000000..f125f9800708
+index 000000000000..653135bc3f67
 --- /dev/null
-+++ b/nixos/tests/systemd-initrd-pcscd.nix
-@@ -0,0 +1,42 @@
-+{ lib, hostPkgs, ... }:
++++ b/nixos/tests/systemd-initrd-luks-pkcs11.nix
+@@ -0,0 +1,184 @@
 +{
-+  name = "systemd-initrd-pcscd";
++  lib,
++  config,
++  hostPkgs,
++  ...
++}:
++{
++  name = "systemd-initrd-luks-pkcs11";
 +  meta.maintainers = [ lib.maintainers.jraygauthier ];
 +
 +  qemu.package = hostPkgs.qemu_test.override { canokeySupport = true; };
 +
++  # Allow the test node to set nixpkgs.overlays for the vmTools workaround.
++  node.pkgsReadOnly = false;
++
 +  nodes.machine =
 +    { pkgs, ... }:
 +    {
-+      testing.initrdBackdoor = true;
-+      virtualisation.qemu.options = [
-+        "-device qemu-xhci,id=usb-bus"
-+        "-device canokey,bus=usb-bus.0,file=canokey-file"
++      # Temporary workaround: vmTools.initrdUtils omits libz.so.1. The disk
++      # image builder only needs XZ support for its kernel modules.
++      nixpkgs.overlays = [
++        (_: prev: {
++          vmTools = prev.vmTools.override {
++            kmod = prev.kmod.overrideAttrs (old: {
++              mesonFlags = old.mesonFlags ++ [ (lib.mesonEnable "zlib" false) ];
++            });
++          };
++        })
 +      ];
 +
-+      boot.initrd.systemd = {
-+        pcscd.enable = true;
-+        # Avoid the extra GApps wrapper, which make-initrd-ng misses.
-+        extraBin.pcsc_scan = lib.getExe (pkgs.pcsc-tools.override { withGui = false; });
++      virtualisation = {
++        emptyDiskImages = [ 128 ];
++        useBootLoader = true;
++        useEFIBoot = true;
++        # With OHCI the CanoKey enumerates, but selecting the PIV applet
++        # returns an empty CCID response.
++        qemu.options = [ "-device qemu-xhci,id=usb-bus" ];
++      };
++      boot.loader.systemd-boot.enable = true;
++
++      # Provision and enroll the card in stage 2 on the first boot.
++      services.pcscd.enable = true;
++      environment.etc."pkcs11/modules/opensc.module".text = ''
++        module: ${pkgs.opensc}/lib/opensc-pkcs11.so
++      '';
++      environment.systemPackages = [
++        pkgs.cryptsetup
++        (pkgs.pcsc-tools.override { withGui = false; })
++        pkgs.yubico-piv-tool
++      ];
++
++      specialisation.boot-luks.configuration = {
++        testing.initrdBackdoor = true;
++        boot.initrd.systemd.extraBin.systemd-reply-password =
++          "${pkgs.systemd}/lib/systemd/systemd-reply-password";
++        boot.initrd.systemd.pkcs11 = {
++          enable = true;
++          debug = true;
++        };
++        boot.initrd.luks.devices = lib.mkVMOverride {
++          crypt-keys = {
++            device = "/dev/vdb";
++            crypttabExtraOpts = [
++              "pkcs11-uri=auto"
++              "token-timeout=10s"
++            ];
++          };
++        };
 +      };
 +    };
 +
-+  testScript = ''
-+    from datetime import timedelta
++  testScript =
++    { nodes, ... }:
++    let
++      boot-luks = nodes.machine.specialisation.boot-luks.configuration.system.build.toplevel;
++      p11-kit = lib.getExe config.node.pkgs.p11-kit;
++    in
++    # python
++    ''
++      import os
++      from configparser import ConfigParser
++      from datetime import timedelta
++      from shlex import quote
++      from unittest.mock import patch
 +
-+    machine.wait_for_unit("initrd.target")
-+    machine.wait_for_unit("pcscd.socket")
-+    machine.require_unit_state("pcscd.service", "inactive")
-+    assert machine.succeed("stat -c %a /run/pcscd/pcscd.comm").strip() == "600"
++      unit = r"systemd-cryptsetup@crypt\x2dkeys.service"
++      pin = "123456"  # Factory PIV PIN on the emulated card.
++      timeout = timedelta(minutes=2)
 +
-+    with subtest("A PC/SC client activates pcscd and finds the CCID reader"):
-+        retry(
-+            lambda _: "canokey" in machine.succeed("pcsc_scan -r").lower(),
-+            timeout=timedelta(seconds=30),
-+        )
-+        machine.require_unit_state("pcscd.service")
 +
-+    machine.switch_root()
-+    machine.wait_for_unit("multi-user.target")
-+  '';
++      def start_with_canokey() -> None:
++          # QEMU runs in the machine's state directory. Reuse the same card
++          # image across boots, but only attach it for the first two.
++          card = "-device canokey,bus=usb-bus.0,file=canokey-file"
++          with patch.dict(os.environ, QEMU_OPTS=card):
++              machine.start()
++
++
++      def answer_request(prompt: str, answer: str) -> None:
++          # Serial prompts have no trailing newline, so the line-oriented
++          # test driver may never see them. Answer systemd's request directly.
++          request = ConfigParser(interpolation=None)
++          request.read_string(machine.wait_until_succeeds(
++              "cat /run/systemd/ask-password/ask.* 2>/dev/null", timeout=timeout
++          ))
++          ask = request["Ask"]
++          assert ask["Message"].startswith(prompt), ask["Message"]
++          machine.succeed(
++              f"echo {quote(answer)} | systemd-reply-password 1 {quote(ask['Socket'])}"
++          )
++
++
++      with subtest("Provision the CanoKey and enroll its PIV key in LUKS2"):
++          start_with_canokey()
++          machine.wait_for_unit("multi-user.target")
++          machine.wait_for_unit("pcscd.socket")
++          # yubico-piv-tool opens the card even for list-readers.
++          machine.wait_until_succeeds(
++              "pcsc_scan -r | grep -i canokey", timeout=timedelta(seconds=30)
++          )
++
++          piv = "yubico-piv-tool -r canokey -s 9d"
++          machine.succeed(
++              f"{piv} -a generate -A RSA2048 -o /tmp/public.pem",
++              f"{piv} -a verify-pin -P {pin} -a selfsign-certificate "
++              "-S /CN=crypt-keys/ -i /tmp/public.pem -o /tmp/cert.pem",
++              f"{piv} -a import-certificate -i /tmp/cert.pem",
++              "echo -n secret | "
++              "cryptsetup luksFormat -q --type luks2 --iter-time=1 /dev/vdb -",
++              # Select the only hardware token. An object ID alone can also
++              # match the system trust store during enrollment.
++              f"PASSWORD=secret PIN={pin} systemd-cryptenroll "
++              "--pkcs11-token-uri=auto /dev/vdb",
++              timeout=timeout,
++          )
++          header = machine.succeed("cryptsetup luksDump /dev/vdb")
++          assert "systemd-pkcs11" in header, header
++          machine.succeed("${boot-luks}/bin/switch-to-configuration boot", "sync")
++          machine.crash()
++
++      with subtest("Unlock with the PIV PIN alone"):
++          start_with_canokey()
++          answer_request("Please enter PIN for security token", pin)
++          machine.wait_for_unit(unit, timeout=timeout)
++          machine.wait_for_unit("initrd.target")
++          machine.require_unit_state("pcscd.service")
++          info = machine.get_unit_info(unit)
++          assert "pcscd.socket" in info["Wants"].split()
++          assert "pcscd.socket" in info["After"].split()
++          assert "P11_KIT_DEBUG=all" in info["Environment"].split()
++
++      with subtest("The idle mapping survives socket shutdown and switch-root"):
++          # An encrypted root would be busy and could mask a premature detach.
++          machine.wait_until_succeeds(
++              "test -b /dev/mapper/crypt-keys", timeout=timeout
++          )
++          machine.succeed("systemctl stop pcscd.socket")
++          machine.require_unit_state("pcscd.service", "inactive")
++          machine.require_unit_state(unit)
++          machine.switch_root()
++          machine.wait_for_unit("multi-user.target")
++          machine.succeed("cryptsetup status crypt-keys")
++          machine.shutdown()
++
++      with subtest("Cryptsetup falls back to a password without the token"):
++          machine.start()
++          answer_request("Please enter passphrase for disk crypt-keys", "secret")
++          machine.wait_for_unit(unit, timeout=timeout)
++          machine.wait_for_unit("initrd.target")
++
++          # Check before p11-kit can activate pcscd itself.
++          machine.require_unit_state("pcscd.service")
++
++      with subtest("p11-kit initializes OpenSC even without a token"):
++          modules = machine.succeed("${p11-kit} list-modules")
++          assert "opensc-pkcs11.so" in modules, modules
++
++      with subtest("The idle mapping survives normal initrd cleanup"):
++          machine.succeed("test -b /dev/mapper/crypt-keys")
++          machine.switch_root()
++          machine.wait_for_unit("multi-user.target")
++          machine.succeed("cryptsetup status crypt-keys")
++    '';
 +}
-diff --git a/pkgs/by-name/pc/pcsclite/package.nix b/pkgs/by-name/pc/pcsclite/package.nix
-index ef25e41e42d8..ed7e5d739032 100644
---- a/pkgs/by-name/pc/pcsclite/package.nix
-+++ b/pkgs/by-name/pc/pcsclite/package.nix
-@@ -114,6 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru = {
-     tests = {
-       nixos = nixosTests.pcsclite;
-+      initrd = nixosTests.systemd-initrd-pcscd;
-       pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-       version = testers.testVersion {
-         package = finalAttrs.finalPackage;
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index e42f89ad8e95..41afd6b81c62 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -831,6 +831,7 @@ stdenv.mkDerivation (finalAttrs: {
+           systemd-initrd-luks-keyfile
+           initrd-luks-empty-passphrase
+           systemd-initrd-luks-password
++          systemd-initrd-luks-pkcs11
+           systemd-initrd-luks-tpm2
+           systemd-initrd-modprobe
+           systemd-initrd-simple
