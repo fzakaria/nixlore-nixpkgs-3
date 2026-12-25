@@ -1,24 +1,32 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Shrub24" <Shrub24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dnsmasq: enable strictDeps, structuredAttrs
-Date: Fri, 25 Dec 2026 19:14:20 +0000
-Message-ID: <607343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] isd: skip python metadata check
+Date: Fri, 25 Dec 2026 19:25:57 +0000
+Message-ID: <607351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607343
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607351
+X-GitHub-Login: Shrub24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225191420.fkCGlOyyMsfTNA1WewNIm6zDyj9nNtamgH9qp96ahIs@z>
 
-No change in CA hash of the output (when cherry-picked onto master).
+isd's Python project is `isd-tui`, so `pythonMetadataCheckHook`, which also checks applications since 657d4d59f3, finds no metadata for the `isd` pname and fails the build:
+
+```
+No package metadata was found for isd
+This usually means that the derivation's pname does not correspond to the project name, as found on PyPI, in pyproject.toml, or in setup.{py,cfg}.
+```
+
+This sets `dontCheckPythonMetadata`, as epy, gixy and others already do. Renaming the pname would rename the package, so I left it alone.
+
+Prepared with LLM assistance (Pi-Bolt); the commit carries an `Assisted-by:` trailer.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -48,5 +56,5 @@ No change in CA hash of the output (when cherry-picked onto master).
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607343
-base-commit: 3bcd1e3cc1197bea329761081098eea280737767
+GitHub: https://github.com/NixOS/nixpkgs/pull/607351
+base-commit: 0d29900d8b3db967dd54b1b7f41bdf26b812030c
