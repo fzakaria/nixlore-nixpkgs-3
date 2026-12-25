@@ -1,18 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "LRFLEW" <LRFLEW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnircm: init at 1.1.1
-Date: Fri, 25 Dec 2026 03:20:36 +0000
-Message-ID: <607113.rc5052189304@nixpkgs.nixlore.dev>
-In-Reply-To: <607113.patch.c490652da96e@nixpkgs.nixlore.dev>
-References: <607113@nixpkgs.nixlore.dev> <607113.patch.c490652da96e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] framework-settings: add LRFLEW and nolith as maintainers
+Date: Fri, 25 Dec 2026 04:22:09 +0000
+Message-ID: <588455.c8055778003@nixpkgs.nixlore.dev>
+In-Reply-To: <588455@nixpkgs.nixlore.dev>
+References: <588455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607113#discussion_r5052189304
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588455#issuecomment-8055778003
+X-GitHub-Login: LRFLEW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225032036.qlcG_gLI-0y0pU6Jm_mKp_93r-AP1897lK9x0LeXL9w@z>
 
-> diff --git a/pkgs/by-name/om/omnircm/70-switch.rules b/pkgs/by-name/om/omnircm/70-switch.rules
-
-Is this necessary? I see it installs one [here](https://github.com/DefenderOfHyrule/OmniRCM/blob/bd00465db7114260bf075a24a043d5244ce2dd0e/rcm/UdevInstaller.cs#L34), so I'd assume the installPhase handles it. We might need to patch that with `substituteInPlace`
+@pbsds Done. I wasn't entirely confident on what counted as a "single unit" in this case, and I guess I chose wrong.
