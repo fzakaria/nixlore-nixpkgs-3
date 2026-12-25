@@ -1,16 +1,24 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.26.4, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Fri, 25 Dec 2026 09:34:50 +0000
-Message-ID: <574920.c8062417531@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 20:49:35 +0000
+Message-ID: <574920.c8076115584@nixpkgs.nixlore.dev>
 In-Reply-To: <574920@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-8062417531
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-8076115584
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225093450.kJIKEU9-XKUluH-GyOq-AmZEDU2dqDFTtkh7sVv25bs@z>
+Message-ID: <20261225204935.As1yZFDw91wdfgXrNZbRwRlAL7v4gQZ-FI3xC7QyJHc@z>
 
-As a rule of thumb unmaintained upstream packages are dropped with an alias that explains the reason for dropping, I believe the same principle can be applied here.
+> As a rule of thumb unmaintained upstream packages are dropped with an alias that explains the reason for dropping, I believe the same principle can be applied here.
+
+I tried to add it to the `mapAliases` in `aliases.nix` like this
+
+```nix
+bulwark-plugins.openpgp = throw "'bulwark-plugins-openpgp' has been removed as it has been archived upstream.";
+```
+
+but I get told that `bulwark-plugins` is still in `all-packages.nix`.
