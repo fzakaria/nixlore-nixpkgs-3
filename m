@@ -1,51 +1,39 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] obs-studio: use system rnnoise on Linux
-Date: Fri, 25 Dec 2026 11:31:02 +0000
-Message-ID: <607192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] obs-studio: use system rnnoise on Linux
+Date: Fri, 25 Dec 2026 11:31:03 +0000
+Message-ID: <607192.patch.fbcd028cbb5d@nixpkgs.nixlore.dev>
+In-Reply-To: <607192@nixpkgs.nixlore.dev>
+References: <607192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607192/commits/fbcd028cbb5dd1740f87d2c143780e9b7d4a6b72
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opening the PR for @keenanweaver after he used claude to find a bunch of missing flags and some extra clean up
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607192
-base-commit: f07c65899d5464a2fd22d9086711141eb79d58bf
+ pkgs/by-name/ob/obs-studio/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ob/obs-studio/package.nix b/pkgs/by-name/ob/obs-studio/package.nix
+index 2731e7b00af9..f411df75a00c 100644
+--- a/pkgs/by-name/ob/obs-studio/package.nix
++++ b/pkgs/by-name/ob/obs-studio/package.nix
+@@ -175,6 +175,7 @@ stdenv.mkDerivation (finalAttrs: {
+     asio
+     libdatachannel
+     qrcodegencpp
++    rnnoise
+     uthash
+   ]
+   ++ optionals isLinux [
+@@ -191,7 +192,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # OBS wants at least the macOS 26.5 SDK, and runs on macOS 13 and later.
+     apple-sdk_26
+     (darwinMinVersionHook "13.0")
+-    rnnoise
+     freetype
+     libiconv
+   ]
