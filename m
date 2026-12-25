@@ -1,27 +1,19 @@
-From: "gs-101" <gs-101@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] any2nix-{api, website}: init
-Date: Fri, 25 Dec 2026 21:19:35 +0000
-Message-ID: <607358.rc5057187190@nixpkgs.nixlore.dev>
-In-Reply-To: <607358.rc5057014204@nixpkgs.nixlore.dev>
-References: <607358@nixpkgs.nixlore.dev> <607358.rc5057014204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ratspeak: 2.0.2 -> 2.0.3
+Date: Fri, 25 Dec 2026 21:19:38 +0000
+Message-ID: <607370.r6510415168@nixpkgs.nixlore.dev>
+In-Reply-To: <607370@nixpkgs.nixlore.dev>
+References: <607370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358#discussion_r5057187190
-X-GitHub-Login: gs-101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607370#pullrequestreview-6510415168
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/any2nix-cli/package.nix b/pkgs/by-name/an/any2nix-cli/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  postInstall = ''
-> +    $out/bin/any2nix --man > any2nix.1
-> +    installManPage any2nix.1
-> +    installShellCompletion --cmd any2nix \
-> +      --bash <($out/bin/any2nix --completions bash) \
-> +      --zsh <($out/bin/any2nix --completions zsh) \
-> +      --fish <($out/bin/any2nix --completions fish)
-> +  '';
+Approved.
 
-Thanks, I actually just learned about this from a different PR, but didn't apply here because I wanted quickly migrate this project to this account.
+LGTM, let's wait for the end of https://github.com/drupol/nixpkgs-review-gha/actions/runs/51848343450
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
