@@ -1,48 +1,47 @@
-From: "Dennis Wuitz" <dennish@wuitz.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradient: fix build by removing git-url-parse
-Date: Fri, 25 Dec 2026 11:42:51 +0000
-Message-ID: <607198.patch.730adc5248e9@nixpkgs.nixlore.dev>
-In-Reply-To: <607198@nixpkgs.nixlore.dev>
-References: <607198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gspread: fix build
+Date: Fri, 25 Dec 2026 11:44:48 +0000
+Message-ID: <607197.c8065027905@nixpkgs.nixlore.dev>
+In-Reply-To: <607197@nixpkgs.nixlore.dev>
+References: <607197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607198/commits/730adc5248e940b5e42dd8b2ae9e920f1deacad2
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607197#issuecomment-8065027905
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gradient/package.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/gradient/package.nix b/pkgs/by-name/gr/gradient/package.nix
-index 979120dfee80..addf4bd5d162 100644
---- a/pkgs/by-name/gr/gradient/package.nix
-+++ b/pkgs/by-name/gr/gradient/package.nix
-@@ -4,6 +4,7 @@
-   callPackage,
-   e2fsprogs,
-   fetchFromGitHub,
-+  fetchpatch2,
-   gitMinimal,
-   libgit2,
-   libssh2,
-@@ -32,7 +33,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   sourceRoot = "${finalAttrs.src.name}/backend";
- 
--  cargoHash = "sha256-S2NIBmoNwrq1abBzhuNyOjWcsURTKrhXEjni8bNg3V0=";
-+  # Remove with the next release.
-+  cargoPatches = [
-+    (fetchpatch2 {
-+      url = "https://github.com/wavelens/gradient/commit/f76d4792a52b16bb868e05d2b56f8d17332c45ea.patch?full_index=1";
-+      relative = "backend";
-+      hash = "sha256-IczbqgOi80HVgY3zjfJFu/mN4die4yvY/Y5oyewLRwY=";
-+    })
-+  ];
-+
-+  cargoHash = "sha256-p0Xlfy/tdpNtN3Rdduc8Q8BL1z6Vhs5sqU/wxjbNxzk=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 607197`
+Commit: [`f97de4404819a2a95a376df0b50c84daa2a9a151`](https://github.com/NixOS/nixpkgs/commit/f97de4404819a2a95a376df0b50c84daa2a9a151) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f97de4404819a2a95a376df0b50c84daa2a9a151..pull/607197/head))
+Merge: [`7e01d400c94013f278e9e3eeca1ed0007c7f3431`](https://github.com/NixOS/nixpkgs/commit/7e01d400c94013f278e9e3eeca1ed0007c7f3431)
+
+Triggered by @HHR2020 (76608828)
+Logs: https://github.com/HHR2020/nixpkgs-review-gha/actions/runs/51779017543/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.gspread
+- tests.home-assistant-components.google_sheets
+- python314Packages.otter-grader
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.gspread
+- tests.home-assistant-components.google_sheets
+- python314Packages.otter-grader
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- python314Packages.gspread
+- python314Packages.otter-grader
