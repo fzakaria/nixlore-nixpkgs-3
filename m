@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dnsmasq: enable strictDeps, structuredAttrs
-Date: Fri, 25 Dec 2026 19:26:05 +0000
-Message-ID: <607343.closed.1798226765@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 19:26:06 +0000
+Message-ID: <607343.reopened.1798226766@nixpkgs.nixlore.dev>
 In-Reply-To: <607343@nixpkgs.nixlore.dev>
 References: <607343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
