@@ -1,15 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "gs-101" <gs-101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/initrd: add PKCS#11 support for LUKS unlocking
-Date: Fri, 25 Dec 2026 21:18:46 +0000
-Message-ID: <607101.r6510397409@nixpkgs.nixlore.dev>
-In-Reply-To: <607101@nixpkgs.nixlore.dev>
-References: <607101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] any2nix-{api, website}: init
+Date: Fri, 25 Dec 2026 21:18:47 +0000
+Message-ID: <607358.rc5057184156@nixpkgs.nixlore.dev>
+In-Reply-To: <607358.rc5057005869@nixpkgs.nixlore.dev>
+References: <607358@nixpkgs.nixlore.dev> <607358.rc5057005869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607101#pullrequestreview-6510397409
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358#discussion_r5057184156
+X-GitHub-Login: gs-101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't we just try to reuse the same module code in stage 1 and stage 2, rather than reimplement largely the same thing again?
+> diff --git a/pkgs/by-name/an/any2nix-website/package.nix b/pkgs/by-name/an/any2nix-website/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    cp -r --no-preserve=mode ${node_modules}/node_modules any2nix-website/
+> +    cd any2nix-website
+> +    bun build assets/js/index.js --outdir dist --minify
+> +    bun build assets/css/index.css --outdir dist --minify
+> +    rm -rf node_modules
+> +    cd ..
+> +  '';
+> +  passthru.updateScript = nix-update-script { };
+
+It seems I forgot to do this in the commit for the `any2nix-website` module, thanks.
