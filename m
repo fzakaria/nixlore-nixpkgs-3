@@ -1,21 +1,17 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-conduit: 0.10.17 -> 0.10.18
-Date: Sat, 26 Dec 2026 07:36:04 +0000
-Message-ID: <607546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.hid-parser: pin to flit-core_3, adopt
+Date: Fri, 25 Dec 2026 09:42:17 +0000
+Message-ID: <607160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607546
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607160
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226073604.k_imPxCTtjac352b3eIXk1IOLSXjub594t6DuERMAfM@z>
+Message-ID: <20261225094217.ardoOi19auHNKit-K4liBPJognBFP2b_2VmYJ10ZmKM@z>
 
-[release](https://gitlab.com/famedly/conduit/-/tags/v0.10.18)
-
-> Fixes a vulnerability where a local user could join a restricted room without being in any of the
-rooms required to join.
-
+Closes: #607147
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
@@ -26,9 +22,9 @@ rooms required to join.
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -51,5 +47,5 @@ rooms required to join.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607546
-base-commit: 033feeb8270d3805925841aa23d9ff875475c1a3
+GitHub: https://github.com/NixOS/nixpkgs/pull/607160
+base-commit: a0be47a3a2cc692f58a653e18ff5562a7304fede
