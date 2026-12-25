@@ -1,94 +1,103 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python3Packages.aiooncue: drop
-Date: Fri, 25 Dec 2026 01:10:39 +0000
-Message-ID: <607097.patch.a7fb749e2e87@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python3Packages.aiopvpc: drop
+Date: Fri, 25 Dec 2026 01:10:40 +0000
+Message-ID: <607097.patch.1c4a51994f4e@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/a7fb749e2e87ff8c0d98e0518548bb6180d45011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/1c4a51994f4e4dc43ecb53ed1127cfaf655f02ed
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiooncue/default.nix       | 42 -------------------
+ .../python-modules/aiopvpc/default.nix        | 51 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 44 deletions(-)
- delete mode 100644 pkgs/development/python-modules/aiooncue/default.nix
+ 3 files changed, 1 insertion(+), 53 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/aiopvpc/default.nix
 
-diff --git a/pkgs/development/python-modules/aiooncue/default.nix b/pkgs/development/python-modules/aiooncue/default.nix
+diff --git a/pkgs/development/python-modules/aiopvpc/default.nix b/pkgs/development/python-modules/aiopvpc/default.nix
 deleted file mode 100644
-index 02f32768d0c6..000000000000
---- a/pkgs/development/python-modules/aiooncue/default.nix
+index 9c161f46dbcb..000000000000
+--- a/pkgs/development/python-modules/aiopvpc/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
+@@ -1,51 +0,0 @@
 -{
 -  lib,
 -  aiohttp,
+-  async-timeout,
 -  buildPythonPackage,
 -  fetchFromGitHub,
--  setuptools,
+-  poetry-core,
+-  pytest-asyncio,
+-  pytest-timeout,
+-  pytest-cov-stub,
+-  pytestCheckHook,
+-  python-dotenv,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "aiooncue";
--  version = "0.3.9";
+-  pname = "aiopvpc";
+-  version = "4.3.1";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "bdraco";
--    repo = "aiooncue";
--    tag = version;
--    hash = "sha256-0Cdt/rUsl4OMLUTSC8WJXEiwzrhyn7JJIcVE/55LlgU=";
+-    owner = "azogue";
+-    repo = "aiopvpc";
+-    tag = "v${version}";
+-    hash = "sha256-1xeXfhoXRfJ7vrpRPeYmwcAGjL09iNCOm/f4pPvuZLU=";
 -  };
 -
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace '"setuptools>=75.8.0"' ""
--  '';
+-  build-system = [ poetry-core ];
 -
--  build-system = [ setuptools ];
+-  dependencies = [
+-    aiohttp
+-    async-timeout
+-  ];
 -
--  dependencies = [ aiohttp ];
+-  nativeCheckInputs = [
+-    pytest-asyncio
+-    pytest-timeout
+-    pytest-cov-stub
+-    pytestCheckHook
+-    python-dotenv
+-  ];
 -
--  # Tests are out-dated
--  doCheck = false;
--
--  pythonImportsCheck = [ "aiooncue" ];
+-  pythonImportsCheck = [ "aiopvpc" ];
 -
 -  meta = {
--    description = "Module to interact with the Kohler Oncue API";
--    homepage = "https://github.com/bdraco/aiooncue";
--    changelog = "https://github.com/bdraco/aiooncue/releases/tag/${version}";
--    license = lib.licenses.asl20;
+-    description = "Python module to download Spanish electricity hourly prices (PVPC)";
+-    homepage = "https://github.com/azogue/aiopvpc";
+-    changelog = "https://github.com/azogue/aiopvpc/blob/v${version}/CHANGELOG.md";
+-    license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 82ee792d991b..11fcaddbd4f5 100644
+index 11fcaddbd4f5..2cb723465468 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -90,6 +90,7 @@ mapAliases {
-   aiolifx-effects = throw "'aiolifx-effects' was removed because Home Assistant now uses 'lifx-async'"; # added 2026-12-24
-   aiolifx-themes = throw "'aiolifx-themes' was removed because Home Assistant now uses 'lifx-async'"; # added 2026-12-24
+@@ -92,6 +92,7 @@ mapAliases {
    aionanoleaf = throw "'aionanoleaf' was removed because Home Assistant now uses 'aionanoleaf2'"; # added 2026-12-24
-+  aiooncue = throw "'aiooncue' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+   aiooncue = throw "'aiooncue' was removed because Home Assistant no longer uses it"; # added 2026-12-24
    aiopowerwall = throw "'aiopowerwall' was removed because Home Assistant no longer uses it"; # added 2026-12-07
++  aiopvpc = throw "'aiopvpc' was removed because Home Assistant now uses 'esios-api'"; # added 2026-12-24
    aioquic_1_2 = throw "'aioquic_1_2' has been removed because mitmproxy upgraded to a newer version."; # Added 2026-12-18
    aiosasl = throw "'aiosasl' was removed because it is abandoned upstream and does not work on modern Python versions."; # Added 2026-06-28
+   aiosenz = throw "aiosenz was removed because Home Assistant switched to pysenz"; # added 2025-12-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 59efc760ff80..7d5b1b21f847 100644
+index 7d5b1b21f847..788449acf385 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -470,8 +470,6 @@ self: super: with self; {
+@@ -504,8 +504,6 @@ self: super: with self; {
  
-   aionut = callPackage ../development/python-modules/aionut { };
+   aiopvapi = callPackage ../development/python-modules/aiopvapi { };
  
--  aiooncue = callPackage ../development/python-modules/aiooncue { };
+-  aiopvpc = callPackage ../development/python-modules/aiopvpc { };
 -
-   aioonkyo = callPackage ../development/python-modules/aioonkyo { };
+   aiopyarr = callPackage ../development/python-modules/aiopyarr { };
  
-   aioopenexchangerates = callPackage ../development/python-modules/aioopenexchangerates { };
+   aiopylgtv = callPackage ../development/python-modules/aiopylgtv { };
