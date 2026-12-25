@@ -1,31 +1,39 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "eldios" <eldios@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulumi: 3.273.0 -> 3.283.0
-Date: Mon, 23 Nov 2026 12:51:15 +0000
-Message-ID: <592110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ratspeak: 2.0.2 -> 2.0.3
+Date: Fri, 25 Dec 2026 20:32:07 +0000
+Message-ID: <607370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592110
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607370
+X-GitHub-Login: eldios
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261123125115.C4-EVgbCIgT6ueFcAhTvFCsOTxT3bBv39pbAW9k_VlI@z>
+Message-ID: <20261225203207.dIdMfYPRrGtpLblz97QcFjww52xiXDaZ9qmDhNs0akc@z>
 
-https://github.com/pulumi/pulumi/compare/v3.273.0...v3.283.0
+Changelogs:
+- https://github.com/ratspeak/Ratspeak/releases/tag/v2.0.3
+- https://github.com/ratspeak/ratspeak-core/releases/tag/v1.0.3
+
+Updated `ratspeak` to 2.0.3 and `ratspeak-core` to 1.0.3, including `rsReticulum` and `rsLXMF` at 1.6.2 ... these all need to be updated together or they'll break
+
+`ratspeak-core` 1.0.3 introduces crate `ratspeak-vault`, which in turn dipends on `rns-crypto` on `rsReticulum`.
+The app received the sources for `ratspeak-core`, thus the build failed.
+Now it's using `srcs` and `sourceRoot` from the host.
+
+WARNING: You can't go back to an earlier version after updating.
 
 ## Things done
-
-To ease the detection of all failing tests and to add python as an input required for the TestSetupPyQuotesSchemaMetadata Claude Code (Claude Opus 5.5) was used.
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +58,5 @@ To ease the detection of all failing tests and to add python as an input require
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592110
-base-commit: 5a58e4223f2b67e5e227577aa1f10e51b9e71104
+GitHub: https://github.com/NixOS/nixpkgs/pull/607370
+base-commit: 05767c7dbcb38389b6cc8c93eb5a08ca36d38dd6
