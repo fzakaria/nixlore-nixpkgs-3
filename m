@@ -1,41 +1,42 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/53] libopus: use meta.pkgConfigModules
-Date: Fri, 25 Dec 2026 13:44:18 +0000
-Message-ID: <607221.patch.b342b336c30f@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/53] librealsense: use meta.cmakeConfigModules
+Date: Fri, 25 Dec 2026 13:44:19 +0000
+Message-ID: <607221.patch.0f51f063fe7d@nixpkgs.nixlore.dev>
 In-Reply-To: <607221@nixpkgs.nixlore.dev>
 References: <607221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/b342b336c30f0e6b64508497c4f5bdd12b0cd79e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/0f51f063fe7d5c236432abc525a9601fef42138b
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libopus/package.nix | 6 ++----
+ pkgs/by-name/li/librealsense/package.nix | 6 ++----
  1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/li/libopus/package.nix b/pkgs/by-name/li/libopus/package.nix
-index 2f96cb8ca9da..2566d6dca935 100644
---- a/pkgs/by-name/li/libopus/package.nix
-+++ b/pkgs/by-name/li/libopus/package.nix
-@@ -85,10 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
-     tests = {
-       inherit ffmpeg-headless;
+diff --git a/pkgs/by-name/li/librealsense/package.nix b/pkgs/by-name/li/librealsense/package.nix
+index 33d62a7e5008..2f904efb0413 100644
+--- a/pkgs/by-name/li/librealsense/package.nix
++++ b/pkgs/by-name/li/librealsense/package.nix
+@@ -191,10 +191,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
  
--      pkg-config = testers.hasPkgConfigModules {
--        package = finalAttrs.finalPackage;
--        moduleNames = [ "opus" ];
--      };
-+      pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
-     };
+   passthru.tests = {
+     pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
+-    cmake-config = testers.hasCmakeConfigModules {
+-      moduleNames = [ "realsense2" ];
+-      package = finalAttrs.finalPackage;
+-    };
++    cmake-config = testers.hasCmakeConfigModules {  package = finalAttrs.finalPackage; };
    };
  
-@@ -102,5 +99,6 @@ stdenv.mkDerivation (finalAttrs: {
-       getchoo
-       jopejoe1
+   meta = {
+@@ -207,6 +204,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+       pbsds
      ];
-+    pkgConfigModules = [ "opus" ];
+     pkgConfigModules = [ "realsense2" ];
++    cmakeConfigModules = [ "realsense2" ];
+     platforms = lib.platforms.unix;
+     mainProgram = if enableGUI then "realsense-viewer" else "rs-enumerate-devices";
    };
- })
