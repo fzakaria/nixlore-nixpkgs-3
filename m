@@ -1,89 +1,89 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python3Packages.russound: drop
-Date: Fri, 25 Dec 2026 01:11:51 +0000
-Message-ID: <607097.patch.05b3e96a286b@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python3Packages.samsungctl: drop
+Date: Fri, 25 Dec 2026 01:11:52 +0000
+Message-ID: <607097.patch.38280230a405@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/05b3e96a286bfcab7bc8a6758564b32701a1e491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/38280230a40532d5a0bd5ed02c85bcf587cbdfec
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/russound/default.nix       | 37 -------------------
+ .../python-modules/samsungctl/default.nix     | 37 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
  3 files changed, 1 insertion(+), 39 deletions(-)
- delete mode 100644 pkgs/development/python-modules/russound/default.nix
+ delete mode 100644 pkgs/development/python-modules/samsungctl/default.nix
 
-diff --git a/pkgs/development/python-modules/russound/default.nix b/pkgs/development/python-modules/russound/default.nix
+diff --git a/pkgs/development/python-modules/samsungctl/default.nix b/pkgs/development/python-modules/samsungctl/default.nix
 deleted file mode 100644
-index 1154fbcc19fa..000000000000
---- a/pkgs/development/python-modules/russound/default.nix
+index 801375b5f339..000000000000
+--- a/pkgs/development/python-modules/samsungctl/default.nix
 +++ /dev/null
 @@ -1,37 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchFromGitHub,
--  setuptools,
--  requests,
+-  fetchPypi,
+-
+-  # extra: websocket
+-  websocket-client,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "russound";
--  version = "0.1.8";
--  pyproject = true;
+-  pname = "samsungctl";
+-  version = "0.7.1";
+-  format = "setuptools";
 -
--  src = fetchFromGitHub {
--    owner = "laf";
--    repo = "russound";
--    tag = version;
--    hash = "sha256-iAhHOZwgaLhgkN/oW3Oz9bazyoqlP8GIsaXpqyXs3/Y=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-L8F1+3MLOeuu1dldsXim2u7BuAIUawEW7RPnYpob/0Y=";
 -  };
 -
--  build-system = [ setuptools ];
+-  optional-dependencies = {
+-    websocket = [ websocket-client ];
+-    # interactive_ui requires curses package
+-  };
 -
--  dependencies = [ requests ];
--
--  # Tests require actual hardware to connect to
+-  # no tests
 -  doCheck = false;
 -
--  pythonImportsCheck = [ "russound" ];
+-  pythonImportsCheck = [ "samsungctl" ];
 -
 -  meta = {
--    description = "Python API for select Russound RNET commands to provide Russound support within home-assistant.io";
--    homepage = "https://github.com/laf/russound";
--    changelog = "https://github.com/laf/russound/releases/tag/${version}";
--    license = lib.licenses.gpl3Only;
--    maintainers = [ lib.maintainers.jamiemagee ];
+-    description = "Remote control Samsung televisions via a TCP/IP connection";
+-    mainProgram = "samsungctl";
+-    homepage = "https://github.com/Ape/samsungctl";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ hexa ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 83c987c58adf..c0ec0b508152 100644
+index c0ec0b508152..5eb4c6158dae 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -846,6 +846,7 @@ mapAliases {
-   ruamel_yaml = throw "'ruamel_yaml' has been renamed to/replaced by 'ruamel-yaml'"; # Converted to throw 2025-10-29
-   ruamel_yaml_clib = throw "'ruamel_yaml_clib' has been renamed to/replaced by 'ruamel-yaml-clib'"; # Converted to throw 2025-10-29
+@@ -848,6 +848,7 @@ mapAliases {
    ruffus = throw "'ruffus' has been removed as it was unmaintained and abandoned upstream"; # Added 2026-03-21
-+  russound = throw "'russound' was removed because Home Assistant now uses 'aiorussound'"; # added 2026-12-24
+   russound = throw "'russound' was removed because Home Assistant now uses 'aiorussound'"; # added 2026-12-24
    sabyenc3 = throw "'sabyenc3' was removed because its only consumer, SABnzbd, now uses 'sabctools'"; # added 2026-12-21
++  samsungctl = throw "'samsungctl' was removed because Home Assistant now uses 'samsungtvws'"; # added 2026-12-24
    sane = python-sane; # added 2026-12-16
    sapi-python-client = throw "'sapi-python-client' has been renamed to/replaced by 'kbcstorage'"; # Converted to throw 2025-10-29
+   schemainspect = throw "schemainspect has been removed because it has transitively been marked broken since May 2024, and is unmaintained upstream."; # Added 2025-10-11
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 181149c58bcc..c39a9f6a10f9 100644
+index c39a9f6a10f9..f1ae8fe6860d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18842,8 +18842,6 @@ self: super: with self; {
+@@ -18912,8 +18912,6 @@ self: super: with self; {
  
-   runtype = callPackage ../development/python-modules/runtype { };
+   samsung-exlink = callPackage ../development/python-modules/samsung-exlink { };
  
--  russound = callPackage ../development/python-modules/russound { };
+-  samsungctl = callPackage ../development/python-modules/samsungctl { };
 -
-   rustworkx = callPackage ../development/python-modules/rustworkx { };
+   samsungtvws = callPackage ../development/python-modules/samsungtvws { };
  
-   ruuvitag-ble = callPackage ../development/python-modules/ruuvitag-ble { };
+   saneyaml = callPackage ../development/python-modules/saneyaml { };
