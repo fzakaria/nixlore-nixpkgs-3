@@ -1,22 +1,18 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pytaglib: 3.2.0 -> 4.0.1
-Date: Fri, 25 Dec 2026 14:29:40 +0000
-Message-ID: <607237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.redis: 8.2.0 -> 8.2.1
+Date: Fri, 25 Dec 2026 20:58:30 +0000
+Message-ID: <607393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607237
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607393
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225142940.m6LgaD_2Bn3JIIKMhRjvbsYsmBFCqrqJMLhUmevrYUs@z>
 
-changelog: https://github.com/supermihi/pytaglib/blob/v4.0.1/CHANGELOG.md
-diff: https://github.com/supermihi/pytaglib/compare/v3.2.0...v4.0.1
+Diff: https://github.com/redis/redis-py/compare/v8.2.0...v8.2.1
 
-Also fixes the [build (test) failure](https://hydra.nixos.org/build/358321990) that was caused by #519041.
-
-CC @aanderse
+Changelog: https://github.com/redis/redis-py/releases/tag/v8.2.1
 
 ## Things done
 
@@ -27,7 +23,7 @@ CC @aanderse
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -53,5 +49,5 @@ CC @aanderse
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607237
-base-commit: 2d72c13a15e35591cb88c1d21178f9c9ed0e2e57
+GitHub: https://github.com/NixOS/nixpkgs/pull/607393
+base-commit: 3bcd1e3cc1197bea329761081098eea280737767
