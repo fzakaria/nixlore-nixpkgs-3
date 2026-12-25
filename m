@@ -1,55 +1,63 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "madashti23" <madashti23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.redis: 8.2.0 -> 8.2.1
-Date: Fri, 25 Dec 2026 20:58:31 +0000
-Message-ID: <607393.patch.357271fd6780@nixpkgs.nixlore.dev>
-In-Reply-To: <607393@nixpkgs.nixlore.dev>
-References: <607393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rewuu-cli: init at 1.0.0
+Date: Fri, 25 Dec 2026 21:00:47 +0000
+Message-ID: <607395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607393/commits/357271fd67809c7c2bc69fde5c03fbf3dd617696
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607395
+X-GitHub-Login: madashti23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225205831.m_DwLtOW4lhpFA-RVoV2bqrSa6UP6vC8pmb_VnWtAM4@z>
+Message-ID: <20261225210047.FVykyD5S61DbOUloZTLeKqORHrr43VSW-kjnP87VO04@z>
 
-Diff: https://github.com/redis/redis-py/compare/v8.2.0...v8.2.1
+## Summary
 
-Changelog: https://github.com/redis/redis-py/releases/tag/v8.2.1
+Adds `rewuu-cli` 1.0.0 at `pkgs/by-name/re/rewuu-cli/package.nix` — a small CLI for the Rewuu Feedback Forms API, installed from upstream's shell script and wrapped so `curl` and `jq` are on `PATH`.
+
+A separate commit, `maintainers: add madashti23`, adds the maintainer entry to `maintainers/maintainer-list.nix` (inserted alphabetically after `macronova`).
+
+- Upstream: https://github.com/madashti23/rewuu-cli-docker (MIT), commit `ecbe00ccd93b3acc4619a4031e7a800289110d68`
+- Homepage: https://rewuu.com
+
+## Disclosure
+
+This derivation and PR were drafted with AI assistance (OpenClaw) and submitted on behalf of the upstream maintainer, `madashti23`. The two commits carry an `Assisted-by:` trailer naming the tool and model. `madashti23` is the accountable submitter and reviews the diff before marking this draft ready for review.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/redis/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/redis/default.nix b/pkgs/development/python-modules/redis/default.nix
-index 969e8cb87ef1..d73a4e2356cd 100644
---- a/pkgs/development/python-modules/redis/default.nix
-+++ b/pkgs/development/python-modules/redis/default.nix
-@@ -42,14 +42,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "redis";
--  version = "8.2.0";
-+  version = "8.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "redis";
-     repo = "redis-py";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ewB5lI8Db6voz4AQmatsYRtUcdba4q27MBNU9uEFeXg=";
-+    hash = "sha256-HbKw9KUdzarUxTt+YMYxNuYB2h6flz3Pa1jWhqmMi7w=";
-   };
- 
-   build-system = [ hatchling ];
-@@ -113,7 +113,11 @@ buildPythonPackage (finalAttrs: {
-     "tests/test_credentials.py"
-     # connect to the internet
-     "tests/test_asyncio/test_scenario/test_maint_notifications.py"
-+    "tests/test_asyncio/test_scenario/test_maint_notifications_cmd_execution.py"
-+    "tests/test_asyncio/test_scenario/test_maint_operations_sch_off.py"
-     "tests/test_scenario/test_maint_notifications.py"
-+    "tests/test_scenario/test_maint_notifications_cmd_execution.py"
-+    "tests/test_scenario/test_maint_operations_sch_off.py"
-     "tests/test_scenario/test_pubsub.py"
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/607395
+base-commit: 2d72c13a15e35591cb88c1d21178f9c9ed0e2e57
