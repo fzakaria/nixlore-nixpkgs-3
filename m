@@ -1,21 +1,16 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.opentelemetry-instrumentation-fastapi: disable broken tests
-Date: Fri, 25 Dec 2026 01:09:05 +0000
-Message-ID: <607096@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] python3Packages: drop 100 unused Home Assistant dependencies
+Date: Fri, 25 Dec 2026 01:10:31 +0000
+Message-ID: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607096
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225010905.Pu9wkP-4NftLouIxIVv_E9ONLgqrzH_IysrtShs1Rgk@z>
 
-Some tests count the number of spans after a call, but fastapi 0.162 also emits spans causing the actual count to exceed the expected.
-
-Unbreaks chromadb.
-
-Found in #606194
+Home Assistant no longer uses these 100 Python packages, and I found no other dependents in nixpkgs.
 
 ## Things done
 
@@ -27,7 +22,7 @@ Found in #606194
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +47,5 @@ Found in #606194
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607096
+GitHub: https://github.com/NixOS/nixpkgs/pull/607097
 base-commit: 9bc8f26ab8b21aa1d8df8a50f252f0b334cec35f
