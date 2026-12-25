@@ -1,15 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stardust-xr-server: remove upstreamed patch fix-seat-unwrap-panic.patch
-Date: Fri, 25 Dec 2026 01:12:24 +0000
-Message-ID: <606761.merged.1798161144@nixpkgs.nixlore.dev>
-In-Reply-To: <606761@nixpkgs.nixlore.dev>
-References: <606761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.25.1, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
+Date: Fri, 25 Dec 2026 01:12:38 +0000
+Message-ID: <574920.c8051819710@nixpkgs.nixlore.dev>
+In-Reply-To: <574920@nixpkgs.nixlore.dev>
+References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606761
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-8051819710
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e4891880d2370e659509e32c8e5c2295bc96e22.
+How do we deal with plugin removals? Is it necessary to set an alias like for normal [package removals](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#deprecatingremoving-packages)? I assume this is also not done for e.g. Nextcloud plugins.
+
+Because https://github.com/samuelmiller36/bulwark-gpg is archived and I am not sure how sustainable https://github.com/shukiv/plugins (libravatar plugin) is, which is just a fork of the example plugin repo with a single commit from 6 months ago, done by AI.
