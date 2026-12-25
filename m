@@ -1,21 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] proton-vpn: disable Python metadata check
-Date: Fri, 25 Dec 2026 13:17:41 +0000
-Message-ID: <607213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] metallb-controller, metallb-speaker: init at 0.16.2
+Date: Fri, 25 Dec 2026 15:07:42 +0000
+Message-ID: <607251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607213
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607251
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225131741.lMY2gUot0Fk_ucZF73nyA2hVRDkYjgu_zSLwoGa20KA@z>
+Message-ID: <20261225150742.D2ny095Onf6vrfAIQzQJdoqzhStejFcvM7gA-mrnUxI@z>
 
-closes #607228
-
-Failing Hydra build: https://hydra.nixos.org/build/358297919
-
-It seems for applications it is more common to disable the check, if renaming pname is preferred it is a quick change
+Add packages `metallb-controller` and `metallb-speaker` from [MetalLB](https://github.com/metallb/metallb), a load-balancer implementation for bare-metal Kubernetes clusters
 
 ## Things done
 
@@ -23,11 +19,11 @@ It seems for applications it is more common to disable the check, if renaming pn
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -51,6 +47,8 @@ It seems for applications it is more common to disable the check, if renaming pn
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
+Assisted-by: Claude:claude-opus-5-6
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607213
-base-commit: c96a1b6bfda45855e33fd9422b9220a9a7af3ba6
+GitHub: https://github.com/NixOS/nixpkgs/pull/607251
+base-commit: aeef614cb43c12eb86ecef3b4fdedb14fc25d32e
