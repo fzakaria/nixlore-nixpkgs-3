@@ -1,18 +1,23 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/testing: add Rewind VM as a test driver
-Date: Fri, 25 Dec 2026 22:39:21 +0000
-Message-ID: <606353.c8078142622@nixpkgs.nixlore.dev>
-In-Reply-To: <606353@nixpkgs.nixlore.dev>
-References: <606353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlykey-cli: disable pythonMetadataCheckPhase to fix build
+Date: Fri, 25 Dec 2026 22:40:59 +0000
+Message-ID: <607423.c8078172000@nixpkgs.nixlore.dev>
+In-Reply-To: <607423@nixpkgs.nixlore.dev>
+References: <607423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606353#issuecomment-8078142622
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607423#issuecomment-8078172000
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 i've published [a flake](https://github.com/KiaraGrouwstra/nixos-test-rewind) to get people going, prior to availability in nixpkgs, tho it involves a patch for the python changes.
+## `nixpkgs-review` result
 
-now, the commits may be reviewable in isolation as well, if one part is deemed more suited already than another.
-(while i'm not sure what raito did on the refactor, the second commit here does some of that for parts relevant here as well, if that helps.)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607423 --extra-nixpkgs-config '{ allowBroken = true; }'`
+Commit: `d15fa1e297de2e5468ab0b9d78c805f95333cc6f`
+
+---
+### `x86_64-linux`
