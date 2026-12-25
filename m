@@ -1,32 +1,61 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Shrub24" <Shrub24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protobufc: enableParallelBuilding = true
-Date: Sun, 27 Dec 2026 00:01:01 +0000
-Message-ID: <607820.patch.3d7cb670063f@nixpkgs.nixlore.dev>
-In-Reply-To: <607820@nixpkgs.nixlore.dev>
-References: <607820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] isd: skip python metadata check
+Date: Fri, 25 Dec 2026 19:25:57 +0000
+Message-ID: <607351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607820/commits/3d7cb670063fb62a8ffbd28f4743a73df9fa7824
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607351
+X-GitHub-Login: Shrub24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225192557.QoIyaxPlH_nKIbNJ5dMItmPCI8O0j9FvoP_kjtEKC9k@z>
 
-Built fine with 2 threads on an old 2-core machine, and with 40+ threads on a more modern one. Shaves off ~ 3 minutes on the former, ~ 1.75 minutes on the latter.
+isd's Python project is `isd-tui`, so `pythonMetadataCheckHook`, which also checks applications since 657d4d59f3, finds no metadata for the `isd` pname and fails the build:
+
+```
+No package metadata was found for isd
+This usually means that the derivation's pname does not correspond to the project name, as found on PyPI, in pyproject.toml, or in setup.{py,cfg}.
+```
+
+This sets `dontCheckPythonMetadata`, as epy, gixy and others already do. Renaming the pname would rename the package, so I left it alone.
+
+Prepared with LLM assistance (Pi-Bolt); the commit carries an `Assisted-by:` trailer.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/pr/protobufc/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/pr/protobufc/package.nix b/pkgs/by-name/pr/protobufc/package.nix
-index 2865664b85de..bf1c995d9173 100644
---- a/pkgs/by-name/pr/protobufc/package.nix
-+++ b/pkgs/by-name/pr/protobufc/package.nix
-@@ -57,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
-   __structuredAttrs = true;
- 
-+  enableParallelBuilding = true;
-+
-   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/607351
+base-commit: 0d29900d8b3db967dd54b1b7f41bdf26b812030c
