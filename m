@@ -1,34 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "rozoandmc" <rozoandmc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadow: 4.20.5 -> 4.21.1
-Date: Fri, 25 Dec 2026 17:06:11 +0000
-Message-ID: <607125.c8071852719@nixpkgs.nixlore.dev>
-In-Reply-To: <607125@nixpkgs.nixlore.dev>
-References: <607125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mango: 0.19.18 -> 0.19.21
+Date: Fri, 25 Dec 2026 17:06:30 +0000
+Message-ID: <606976.r6509278832@nixpkgs.nixlore.dev>
+In-Reply-To: <606976@nixpkgs.nixlore.dev>
+References: <606976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607125#issuecomment-8071852719
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606976#pullrequestreview-6509278832
+X-GitHub-Login: rozoandmc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 2c9e580ebd1a95beff231a09d789d4db531f66a7 → 5662ee2ee7111395d63b5ee6ce98e20407a4e206
-```sh
-npb -p shadow -s x86_64-linux --base 2c9e580ebd1a95beff231a09d789d4db531f66a7 --head 5662ee2ee7111395d63b5ee6ce98e20407a4e206
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Approved.
 
-### `x86_64-linux`
+built fine, tested in wayland environment, no issues. build version is correct (0.19.21
 
-🚫 → 🚫 · 1 package
-- `shadow.tests.shadow.system`
-
-✅ → ✅ · 2 packages
-- `shadow.tests.shadow.login`
-- `shadow`
+Reviewed-by: rozoandmc <rozoandmc@users.noreply.github.com>
