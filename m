@@ -1,59 +1,27 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libasyncns: enable strictDeps, structuredAttrs, modernize
-Date: Fri, 25 Dec 2026 20:53:37 +0000
-Message-ID: <607386.patch.79d7eaf761e5@nixpkgs.nixlore.dev>
-In-Reply-To: <607386@nixpkgs.nixlore.dev>
-References: <607386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/initrd: add PKCS#11 support for LUKS unlocking
+Date: Fri, 25 Dec 2026 20:53:57 +0000
+Message-ID: <607101.rc5057091324@nixpkgs.nixlore.dev>
+In-Reply-To: <607101.patch.da2c332a3125@nixpkgs.nixlore.dev>
+References: <607101@nixpkgs.nixlore.dev> <607101.patch.da2c332a3125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607386/commits/79d7eaf761e58f89a8b3e213459780e59927bfd5
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607101#discussion_r5057091324
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libasyncns/package.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/system/boot/systemd/pkcs11.nix b/nixos/modules/system/boot/systemd/pkcs11.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +  openscModule = "${pkgs.opensc}/lib/opensc-pkcs11.so";
+> +
+> +  # Only configure cryptsetup services that use PKCS#11.
+> +  pkcs11Devices = lib.filterAttrs (
+> +    _: device: lib.any (lib.hasPrefix "pkcs11-uri=") device.crypttabExtraOpts
+> +  ) config.boot.initrd.luks.devices;
+> +
+> +  cryptsetupServices = lib.mapAttrs' (
 
-diff --git a/pkgs/by-name/li/libasyncns/package.nix b/pkgs/by-name/li/libasyncns/package.nix
-index 54d317d1c7d1..3d583857e905 100644
---- a/pkgs/by-name/li/libasyncns/package.nix
-+++ b/pkgs/by-name/li/libasyncns/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -15,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     substituteInPlace libasyncns/asyncns.c \
--      --replace '<arpa/nameser.h>' '<arpa/nameser_compat.h>'
-+      --replace-fail '<arpa/nameser.h>' '<arpa/nameser_compat.h>'
-   '';
- 
-   configureFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-@@ -23,10 +24,19 @@ stdenv.mkDerivation (finalAttrs: {
-     "ac_cv_func_realloc_0_nonnull=yes"
-   ];
- 
-+  strictDeps = true;
-+
-+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
-+    package = finalAttrs.finalPackage;
-+  };
-+
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "http://0pointer.de/lennart/projects/libasyncns/";
-     description = "C library for Linux/Unix for executing name service queries asynchronously";
-     license = lib.licenses.lgpl21;
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "libasyncns" ];
-   };
- })
+Why is this needed all? Is this an upstream bug? I would expect the upstream generator to produce the necessary dependencies itself. If not, that seems like a bug; and if upstream doesn't consider that a bug, then we should understand why, because we may not need it either.
