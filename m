@@ -1,127 +1,55 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.wgpu: 0.32.0 -> 0.33.0
-Date: Fri, 25 Dec 2026 16:14:46 +0000
-Message-ID: <607278.patch.6b33b1080141@nixpkgs.nixlore.dev>
-In-Reply-To: <607278@nixpkgs.nixlore.dev>
-References: <607278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asahi-fwextract: fix build
+Date: Fri, 25 Dec 2026 16:59:10 +0000
+Message-ID: <607297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607278/commits/6b33b1080141e721fc0884b315c06f1c62a3c512
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607297
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225165910.Hj8Rv9dY8xCZbuk_FC_zy08uynwnYV4suve3oKwN4UE@z>
 
-Diff: https://github.com/pygfx/wgpu-py/compare/v0.32.0...v0.33.0
+The python library is called asahi_firmware, but it currently only exposes a single entrypoint, asahi-fwextract, under which it is exposed in nixpkgs.
 
-Changelog: https://github.com/pygfx/wgpu-py/blob/v0.33.0/CHANGELOG.md
+A new hook complains about this, so update pname to asahi_firmware, but keep asahi-fwextract as the nixpkgs attribute to avoid unnecessary churn for end-users.
+Also patch the version string to match the tag we fetch, to avoid yet another hook failing the build.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../python-modules/wgpu/default.nix           | 51 +++++++++++--------
- 1 file changed, 30 insertions(+), 21 deletions(-)
-
-diff --git a/pkgs/development/python-modules/wgpu/default.nix b/pkgs/development/python-modules/wgpu/default.nix
-index cf1bb998a6c5..72fdd1a57c09 100644
---- a/pkgs/development/python-modules/wgpu/default.nix
-+++ b/pkgs/development/python-modules/wgpu/default.nix
-@@ -39,14 +39,14 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "wgpu";
--  version = "0.32.0";
-+  version = "0.33.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pygfx";
-     repo = "wgpu-py";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YkzZ0ZTq+zJfCctRn9WtoBI6l36uPnMlc/wc+OSJ8jQ=";
-+    hash = "sha256-IP4PBv1r+oIydZUuW+Nkhka8eq+NVhk7xyECZM5FpZE=";
-   };
- 
-   postPatch =
-@@ -55,9 +55,15 @@ buildPythonPackage (finalAttrs: {
-     # remove an extra dependency.
-     ''
-       substituteInPlace pyproject.toml \
--        --replace-fail 'requires = ["requests", "hatchling"]' 'requires = ["hatchling"]' \
--        --replace-fail '[tool.hatch.build.targets.wheel.hooks.custom]' "" \
--        --replace-fail 'path = "tools/hatch_build.py"' ""
-+        --replace-fail \
-+          'requires = ["requests", "hatchling"]' \
-+          'requires = ["hatchling"]' \
-+        --replace-fail \
-+          '[tool.hatch.build.targets.wheel.hooks.custom]' \
-+          "" \
-+        --replace-fail \
-+          'path = "tools/hatch_build.py"' \
-+          ""
-     ''
-     # Skip the compute_textures example during testing, as it uses `imageio` to
-     # retrieve an image of an astronaut, which touches the network.
-@@ -65,7 +71,9 @@ buildPythonPackage (finalAttrs: {
-     # as they depend on imgui_bundle which has not been packaged for nixpkgs.
-     + ''
-       substituteInPlace examples/{compute_textures.py,imgui_backend_sea.py,imgui_basic_example.py} \
--        --replace-fail 'import wgpu' 'import wgpu # run_example = false'
-+        --replace-fail \
-+          'import wgpu' \
-+          'import wgpu # run_example = false'
-     '';
- 
-   # wgpu-py expects to have an appropriately named wgpu-native library in wgpu/resources
-@@ -76,6 +84,9 @@ buildPythonPackage (finalAttrs: {
- 
-   build-system = [ hatchling ];
- 
-+  pythonRemoveDeps = [
-+    "requests"
-+  ];
-   dependencies =
-     # Runtime dependencies
-     [
-@@ -100,8 +111,6 @@ buildPythonPackage (finalAttrs: {
-     ];
-   };
- 
--  pythonRemoveDeps = [ "requests" ];
--
-   pythonImportsCheck = [ "wgpu" ];
- 
-   nativeCheckInputs = [
-@@ -117,22 +126,22 @@ buildPythonPackage (finalAttrs: {
-     trio
-   ];
- 
--  # Tests break in Linux CI due to wgpu being unable to find any adapters.
--  # Ordinarily, this would be fixed in an approach similar to `pkgs/by-name/wg/wgpu-native/examples.nix`'s
--  # usage of `runtimeInputs` and `makeWrapperArgs`.
--  # Unfortunately, as this is a Python module without a `mainProgram`, `makeWrapperArgs` will not apply here,
--  # as there is no "script" to wrap.
--  doCheck = stdenv.hostPlatform.isDarwin;
-+  doCheck = true;
- 
--  installCheckPhase = ''
--    runHook preInstallCheck
-+  installCheckPhase =
-+    # The remaining tests and examples require a graphics adapter, unavailable on CI builders.
-+    ''
-+      runHook preInstallCheck
- 
--    pytest tests -k "not test_render_timestamps_inside_encoder"
--    pytest examples
--    pytest tests_mem
-+      pytest \
-+        tests/test_api.py \
-+        tests/test_async.py \
-+        tests/test_diagnostics.py \
-+        tests/test_util_core.py \
-+        tests/test_wgpu_native_poller.py
- 
--    runHook postInstallCheck
--  '';
-+      runHook postInstallCheck
-+    '';
- 
-   passthru.tests.version = testers.testVersion {
-     package = wgpu;
+GitHub: https://github.com/NixOS/nixpkgs/pull/607297
+base-commit: fe26bfef8c0855b6797f103d4354c25645fef303
