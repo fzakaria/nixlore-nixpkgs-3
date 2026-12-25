@@ -1,13 +1,13 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-7_0: 7.0.48 -> 7.0.50
-Date: Fri, 25 Dec 2026 00:26:17 +0000
-Message-ID: <601533.c8050782455@nixpkgs.nixlore.dev>
-In-Reply-To: <601533@nixpkgs.nixlore.dev>
-References: <601533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.11] mautrix-meta: 26.11 -> 26.12
+Date: Fri, 25 Dec 2026 00:26:36 +0000
+Message-ID: <603333.c8050789659@nixpkgs.nixlore.dev>
+In-Reply-To: <603333@nixpkgs.nixlore.dev>
+References: <603333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601533#issuecomment-8050782455
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603333#issuecomment-8050789659
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 601533 --additional-package nixosTests.mongodb`
-Commit: `bc2d75c76ebf47be759690de94a8cfaa43b6860c`
+Command: `nixpkgs-review pr 603333 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
+Commit: `725aad1a9c208419620376ce8ae7103f44985c2c`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 test built:
-
-- nixosTests.mongodb
-
   ✅ 1 package built:
 
-- mongodb (mongodb-7_0)
+- mautrix-meta
