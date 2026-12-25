@@ -1,55 +1,52 @@
-From: "assembledev" <assembledev@users.noreply.github.com>
+From: "assembledev" <299203145+assembledev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] karakeep: fix evaluation with pnpm_11
-Date: Fri, 25 Dec 2026 16:34:50 +0000
-Message-ID: <607287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] karakeep: fix evaluation with pnpm_11
+Date: Fri, 25 Dec 2026 16:34:51 +0000
+Message-ID: <607287.patch.0805e591dce0@nixpkgs.nixlore.dev>
+In-Reply-To: <607287@nixpkgs.nixlore.dev>
+References: <607287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607287/commits/0805e591dce043f5967781f882e7b30bb22160b4
 X-GitHub-Login: assembledev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #607252
-
-## Things done
-
-Switch Karakeep back to `pnpm_11` and regenerate the dependency hash.
-The previous pin to `pnpm_11_27_0` introduced in #604673 prevents
-evaluation under the default Nixpkgs security policy.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607287
-base-commit: b1dc1f388c5991542b011bbebb8874ac4c545d32
+ pkgs/by-name/ka/karakeep/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ka/karakeep/package.nix b/pkgs/by-name/ka/karakeep/package.nix
+index 5a67bf181669..7250085ef4d8 100644
+--- a/pkgs/by-name/ka/karakeep/package.nix
++++ b/pkgs/by-name/ka/karakeep/package.nix
+@@ -12,7 +12,7 @@
+   python3,
+   srcOnly,
+   removeReferencesTo,
+-  pnpm_11_27_0,
++  pnpm_11,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   versionCheckHook,
+@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+     nodejs
+     node-gyp
+     pnpmConfigHook
+-    pnpm_11_27_0
++    pnpm_11
+   ];
+ 
+   buildInputs = [
+@@ -64,9 +64,9 @@ stdenv.mkDerivation (finalAttrs: {
+       src
+       patches
+       ;
+-    pnpm = pnpm_11_27_0;
++    pnpm = pnpm_11;
+     fetcherVersion = 4;
+-    hash = "sha256-NdJtw0RoGVlXaxGnpPF09P2H+xhfH1antgmUJz0kzFE=";
++    hash = "sha256-B66ta91nInnrmR9OIzdx2gPsb0gMvaMkKtXa9PcDWWw=";
+   };
+   buildPhase = ''
+     runHook preBuild
