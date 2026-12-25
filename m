@@ -1,18 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnircm: init at 1.1.1
-Date: Fri, 25 Dec 2026 03:20:36 +0000
-Message-ID: <607113.rc5052189304@nixpkgs.nixlore.dev>
-In-Reply-To: <607113.patch.7a1ba65b4911@nixpkgs.nixlore.dev>
-References: <607113@nixpkgs.nixlore.dev> <607113.patch.7a1ba65b4911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limusic: init at 1.5.0
+Date: Fri, 25 Dec 2026 04:20:33 +0000
+Message-ID: <602861.rc5052482664@nixpkgs.nixlore.dev>
+In-Reply-To: <602861.rc5047529848@nixpkgs.nixlore.dev>
+References: <602861@nixpkgs.nixlore.dev> <602861.rc5047529848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607113#discussion_r5052189304
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602861#discussion_r5052482664
+X-GitHub-Login: sachin-sankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225032036.xHgDfOqTKtS28-LG_QxqwJqCgpXN9I_B8LK-GqypOSA@z>
 
-> diff --git a/pkgs/by-name/om/omnircm/70-switch.rules b/pkgs/by-name/om/omnircm/70-switch.rules
+> diff --git a/pkgs/by-name/li/limusic/package.nix b/pkgs/by-name/li/limusic/package.nix
 
-Is this necessary? I see it installs one [here](https://github.com/DefenderOfHyrule/OmniRCM/blob/bd00465db7114260bf075a24a043d5244ce2dd0e/rcm/UdevInstaller.cs#L34), so I'd assume the installPhase handles it. We might need to patch that with `substituteInPlace`
+Will change it point to the release page instead
