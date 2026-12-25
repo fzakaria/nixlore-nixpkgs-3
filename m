@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffado: enable structuredAttrs, modernize
-Date: Fri, 25 Dec 2026 21:18:35 +0000
-Message-ID: <600305.r6510410739@nixpkgs.nixlore.dev>
-In-Reply-To: <600305@nixpkgs.nixlore.dev>
-References: <600305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/initrd: add PKCS#11 support for LUKS unlocking
+Date: Fri, 25 Dec 2026 21:18:46 +0000
+Message-ID: <607101.r6510397409@nixpkgs.nixlore.dev>
+In-Reply-To: <607101@nixpkgs.nixlore.dev>
+References: <607101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600305#pullrequestreview-6510410739
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607101#pullrequestreview-6510397409
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Shouldn't we just try to reuse the same module code in stage 1 and stage 2, rather than reimplement largely the same thing again?
