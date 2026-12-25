@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-next-26.11] [staging-next] python3Packages.meteorjson: disable `test_deep_loads_with_small_stack`
-Date: Fri, 25 Dec 2026 12:50:16 +0000
-Message-ID: <607205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.meteorjson: disable `test_deep_loads_with_small_stack`
+Date: Fri, 25 Dec 2026 12:50:17 +0000
+Message-ID: <607205.patch.e023fcf609f5@nixpkgs.nixlore.dev>
+In-Reply-To: <607205@nixpkgs.nixlore.dev>
+References: <607205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607205/commits/e023fcf609f5c64aa3e244577955766b1fd881c9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-next-26.11`, triggered by a label in #601828.
+https://hydra.nixos.org/build/357381475/step/2/log
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Locally reproducing the test failure shows that the segfault already
+happens at import time. A stack size limit of 96K seems very low for
+running Python in general, and the actual stack usage can vary depending
+on various factors, so I don't think this test is very useful for us.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit edb5a13685283ad36722348f91f0903e67d493e6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607205
-base-commit: 52299393bfdd61dfaf3bdf0892c8bca9427006b8
+ pkgs/development/python-modules/meteorjson/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/meteorjson/default.nix b/pkgs/development/python-modules/meteorjson/default.nix
+index 8ad10adb676e..0917b582b3a0 100644
+--- a/pkgs/development/python-modules/meteorjson/default.nix
++++ b/pkgs/development/python-modules/meteorjson/default.nix
+@@ -55,6 +55,13 @@ buildPythonPackage (finalAttrs: {
+     pytz
+   ];
+ 
++  disabledTestPaths = [
++    # Segfaults at import time. A stack size limit of 96K seems very low for
++    # running Python in general, and the actual stack usage can vary depending
++    # on various factors.
++    "test/test_issue19.py::test_deep_loads_with_small_stack"
++  ];
++
+   meta = {
+     changelog = "https://github.com/trailofbits/meteorjson/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Fast Python JSON library";
