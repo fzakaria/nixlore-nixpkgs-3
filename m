@@ -1,71 +1,70 @@
 From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] mautrix-gmessages: fix update script
-Date: Fri, 25 Dec 2026 01:02:55 +0000
-Message-ID: <607095.patch.b89286649e02@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] mautrix-gvoice: fix update script
+Date: Fri, 25 Dec 2026 01:02:56 +0000
+Message-ID: <607095.patch.9cd9c4d71dd1@nixpkgs.nixlore.dev>
 In-Reply-To: <607095@nixpkgs.nixlore.dev>
 References: <607095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607095/commits/b89286649e0210c48e255740d74d01e0935cb20d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607095/commits/9cd9c4d71dd1bf1c9e5527257ba2d046487c8558
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mautrix-gmessages/package.nix | 11 ++++++++---
- pkgs/by-name/ma/mautrix-gmessages/update.sh   | 16 ++++++++++++++++
+ pkgs/by-name/ma/mautrix-gvoice/package.nix | 11 ++++++++---
+ pkgs/by-name/ma/mautrix-gvoice/update.sh   | 16 ++++++++++++++++
  2 files changed, 24 insertions(+), 3 deletions(-)
- create mode 100755 pkgs/by-name/ma/mautrix-gmessages/update.sh
+ create mode 100755 pkgs/by-name/ma/mautrix-gvoice/update.sh
 
-diff --git a/pkgs/by-name/ma/mautrix-gmessages/package.nix b/pkgs/by-name/ma/mautrix-gmessages/package.nix
-index 3ba6f8296b5c..fa6011f81fa9 100644
---- a/pkgs/by-name/ma/mautrix-gmessages/package.nix
-+++ b/pkgs/by-name/ma/mautrix-gmessages/package.nix
-@@ -2,7 +2,6 @@
+diff --git a/pkgs/by-name/ma/mautrix-gvoice/package.nix b/pkgs/by-name/ma/mautrix-gvoice/package.nix
+index 241bf3917805..629327c9f0f9 100644
+--- a/pkgs/by-name/ma/mautrix-gvoice/package.nix
++++ b/pkgs/by-name/ma/mautrix-gvoice/package.nix
+@@ -2,14 +2,19 @@
    lib,
    buildGoModule,
    fetchFromGitHub,
 -  nix-update-script,
-   testers,
-   mautrix-gmessages,
+   versionCheckHook,
  }:
-@@ -10,7 +9,13 @@
+ 
  buildGoModule (finalAttrs: {
-   pname = "mautrix-gmessages";
-   version = "26.12";
+   pname = "mautrix-gvoice";
 -  tag = "v0.2612.0";
+   version = "26.12";
 +  tag =
-+    let
-+      parts = lib.splitString "." finalAttrs.version;
-+    in
-+    "v0.${builtins.elemAt parts 0}${builtins.elemAt parts 1}.${
-+      if builtins.length parts == 2 then "0" else builtins.elemAt parts 2
-+    }";
++  let
++    parts = lib.splitString "." finalAttrs.version;
++  in
++  "v0.${builtins.elemAt parts 0}${builtins.elemAt parts 1}.${
++    if builtins.length parts == 2 then "0" else builtins.elemAt parts 2
++  }";
  
-   src = fetchFromGitHub {
-     owner = "mautrix";
-@@ -31,7 +36,7 @@ buildGoModule (finalAttrs: {
-   doCheck = true;
+   __structuredAttrs = true;
  
-   passthru = {
--    updateScript = nix-update-script { };
-+    updateScript = ./update.sh;
-     tests.version = testers.testVersion {
-       package = mautrix-gmessages;
-       version = "v${finalAttrs.version}";
-diff --git a/pkgs/by-name/ma/mautrix-gmessages/update.sh b/pkgs/by-name/ma/mautrix-gmessages/update.sh
+@@ -32,7 +37,7 @@ buildGoModule (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = ./update.sh;
+ 
+   meta = {
+     homepage = "https://github.com/mautrix/gvoice";
+diff --git a/pkgs/by-name/ma/mautrix-gvoice/update.sh b/pkgs/by-name/ma/mautrix-gvoice/update.sh
 new file mode 100755
-index 000000000000..9a816501c6c4
+index 000000000000..dac6d7575b14
 --- /dev/null
-+++ b/pkgs/by-name/ma/mautrix-gmessages/update.sh
++++ b/pkgs/by-name/ma/mautrix-gvoice/update.sh
 @@ -0,0 +1,16 @@
 +#!/usr/bin/env nix-shell
 +#!nix-shell -i bash -p curl jq nix-update
 +
 +set -euo pipefail
 +
-+RELEASE=$(curl -sSL https://api.github.com/repos/mautrix/gmessages/releases/latest | jq -r .name)
++RELEASE=$(curl -sSL https://api.github.com/repos/mautrix/gvoice/releases/latest | jq -r .name)
 +
 +if [ -z "$RELEASE" ]; then
 +    echo "Failed to fetch latest release"
@@ -75,4 +74,4 @@ index 000000000000..9a816501c6c4
 +# Strip leading v from version
 +VERSION="${RELEASE#v}"
 +
-+nix-update --commit --version "${VERSION}" mautrix-gmessages
++nix-update --commit --version "${VERSION}" mautrix-gvoice
