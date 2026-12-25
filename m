@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: fix build
-Date: Fri, 25 Dec 2026 19:43:01 +0000
-Message-ID: <607305.c8074869137@nixpkgs.nixlore.dev>
-In-Reply-To: <607305@nixpkgs.nixlore.dev>
-References: <607305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccls: 0.20250815.1 -> 0.20261004
+Date: Fri, 25 Dec 2026 19:43:57 +0000
+Message-ID: <571624.c8074886809@nixpkgs.nixlore.dev>
+In-Reply-To: <571624@nixpkgs.nixlore.dev>
+References: <571624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607305#issuecomment-8074869137
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571624#issuecomment-8074886809
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is still ongoing at https://github.com/drupol/nixpkgs-review-gha/actions/runs/51832667734
+This is a trivial version bump, and it also fixes the current build breakage on master.
