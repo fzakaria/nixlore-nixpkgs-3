@@ -1,27 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/initrd: add PKCS#11 support for LUKS unlocking
-Date: Fri, 25 Dec 2026 21:15:41 +0000
-Message-ID: <607101.rc5057171908@nixpkgs.nixlore.dev>
-In-Reply-To: <607101.patch.4350c8fc48fe@nixpkgs.nixlore.dev>
-References: <607101@nixpkgs.nixlore.dev> <607101.patch.4350c8fc48fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openloco: fix build on darwin
+Date: Fri, 25 Dec 2026 21:18:21 +0000
+Message-ID: <607356.r6510409732@nixpkgs.nixlore.dev>
+In-Reply-To: <607356@nixpkgs.nixlore.dev>
+References: <607356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607101#discussion_r5057171908
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607356#pullrequestreview-6510409732
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/pcscd.nix b/nixos/modules/system/boot/systemd/pcscd.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +      ]
-> +      ++ cfg.plugins;
-> +
-> +      # Reproduce the upstream smartcard.target, shipped by systemd
-> +      # as an example unit rather than an installed system unit.
-> +      #
-> +      # Activated by systemd's smart card reader udev rules.
-> +      targets.smartcard = {
+Approved.
 
-This can just be in `additionalUpstreamUnits`, no?
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
