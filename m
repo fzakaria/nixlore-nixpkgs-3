@@ -1,24 +1,33 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.9.8 -> 2.9.9; rusty-v8: 150.4.0 -> 158.0.0
+Subject: [PATCH 1/1] python3Packages.finufft: fix build
 Date: Fri, 25 Dec 2026 18:05:00 +0000
-Message-ID: <600794.rc5056437452@nixpkgs.nixlore.dev>
-In-Reply-To: <600794.patch.7bcf6c502001@nixpkgs.nixlore.dev>
-References: <600794@nixpkgs.nixlore.dev> <600794.patch.7bcf6c502001@nixpkgs.nixlore.dev>
+Message-ID: <607325.patch.9f7aedda1012@nixpkgs.nixlore.dev>
+In-Reply-To: <607325@nixpkgs.nixlore.dev>
+References: <607325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600794#discussion_r5056437452
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607325/commits/9f7aedda10123784b55abcef579cb784b36049b4
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deno/rusty-v8/default.nix b/pkgs/by-name/de/deno/rusty-v8/default.nix
-> @@ -132,11 +132,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
->          "rustc_version=\"${rustc.version}\""
->          "rust_sysroot_absolute=\"${rustToolchain}\""
->          "rust_bindgen_root=\"${rustToolchain}\""
-> +        "v8_metagen_libclang_so=\"${lib.getLib llvmPackages.libclang}/lib/libclang${stdenv.hostPlatform.extensions.sharedLibrary}\""
-> +        "v8_metagen_libclang_bindings_dir=\"${llvmPackages.libclang.src}/clang/bindings/python\""
-> +        # nixpkgs' rustc stdlib 1.99 still depends on these, unlike upstream's 1.100.
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+---
+ pkgs/development/python-modules/finufft/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-I think latest master is on 1.100 now
+diff --git a/pkgs/development/python-modules/finufft/default.nix b/pkgs/development/python-modules/finufft/default.nix
+index 2a963429d758..7b07bc145778 100644
+--- a/pkgs/development/python-modules/finufft/default.nix
++++ b/pkgs/development/python-modules/finufft/default.nix
+@@ -44,6 +44,9 @@ buildPythonPackage (finalAttrs: {
+ 
+   pythonImportsCheck = [ "finufft" ];
+ 
++  # Pure ctypes wrapper installed without .dist-info metadata
++  dontCheckPythonMetadata = true;
++
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];
