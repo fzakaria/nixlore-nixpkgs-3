@@ -1,108 +1,93 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python3Packages.travispy: drop
-Date: Fri, 25 Dec 2026 01:12:02 +0000
-Message-ID: <607097.patch.bed9552f8cb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python3Packages.tuya-iot-py-sdk: drop
+Date: Fri, 25 Dec 2026 01:12:03 +0000
+Message-ID: <607097.patch.ac968be05730@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/bed9552f8cb8729dbd7712b8f72587f94b954655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/ac968be05730b998dc4b7f51b093fccb7b452ac1
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/travispy/default.nix       | 56 -------------------
+ .../tuya-iot-py-sdk/default.nix               | 41 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 58 deletions(-)
- delete mode 100644 pkgs/development/python-modules/travispy/default.nix
+ 3 files changed, 1 insertion(+), 43 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/tuya-iot-py-sdk/default.nix
 
-diff --git a/pkgs/development/python-modules/travispy/default.nix b/pkgs/development/python-modules/travispy/default.nix
+diff --git a/pkgs/development/python-modules/tuya-iot-py-sdk/default.nix b/pkgs/development/python-modules/tuya-iot-py-sdk/default.nix
 deleted file mode 100644
-index d8d6cbe96baa..000000000000
---- a/pkgs/development/python-modules/travispy/default.nix
+index eb49efb6a5dd..000000000000
+--- a/pkgs/development/python-modules/tuya-iot-py-sdk/default.nix
 +++ /dev/null
-@@ -1,56 +0,0 @@
+@@ -1,41 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchFromGitHub,
--  setuptools,
+-  paho-mqtt,
+-  pycryptodome,
 -  requests,
--  pytestCheckHook,
--  pytest-rerunfailures,
+-  websocket-client,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "travispy";
--  version = "0.3.5";
--  pyproject = true;
+-  pname = "tuya-iot-py-sdk";
+-  version = "0.6.6";
+-  format = "setuptools";
 -
 -  src = fetchFromGitHub {
--    owner = "menegazzo";
--    repo = "travispy";
--    tag = "v${version}";
--    hash = "sha256-jYuRaKtoWaWq6QWinXnuBfqanTCMibouwwWHfcmioGo=";
+-    owner = "tuya";
+-    repo = "tuya-iot-python-sdk";
+-    rev = "v${version}";
+-    hash = "sha256-KmSVa71CM/kNhzE4GznaxISGmIaV+UcTSn3v+fmxmrQ=";
 -  };
 -
--  postPatch = ''
--    # Fix deprecated pytest configuration
--    substituteInPlace setup.cfg \
--      --replace-fail "[pytest]" "[tool:pytest]"
--  '';
--
--  build-system = [ setuptools ];
--
--  dependencies = [ requests ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--    pytest-rerunfailures
+-  propagatedBuildInputs = [
+-    paho-mqtt
+-    pycryptodome
+-    requests
+-    websocket-client
 -  ];
 -
--  tests = [
--    "travispy/_tests/"
--  ];
+-  # Project has no tests
+-  doCheck = false;
 -
--  # Skip tests that require network access
--  disabledTests = [
--    "test_not_authenticated"
--  ];
--
--  pythonImportsCheck = [ "travispy" ];
+-  pythonImportsCheck = [ "tuya_iot" ];
 -
 -  meta = {
--    description = "Python API for Travis CI";
--    homepage = "https://github.com/menegazzo/travispy";
--    changelog = "https://github.com/menegazzo/travispy/releases/tag/v${version}";
--    license = lib.licenses.gpl3Only;
--    maintainers = [ lib.maintainers.jamiemagee ];
+-    description = "Tuya IoT Python SDK for Tuya Open API";
+-    homepage = "https://github.com/tuya/tuya-iot-python-sdk";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 28331261d376..427853368742 100644
+index 427853368742..b08616807a00 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -950,6 +950,7 @@ mapAliases {
-   torrent_parser = throw "'torrent_parser' has been renamed to/replaced by 'torrent-parser'"; # Converted to throw 2025-10-29
-   tqdm-multiprocess = throw "'tqdm-multiprocess' has been removed because it was unused"; # Added 2026-10-08
-   tracing = throw "'tracing' has been removed because its source code has been removed"; # Added 2025-12-17
-+  travispy = throw "'travispy' was removed because Home Assistant no longer uses it"; # added 2026-12-24
-   treeo = throw "treeo has been removed because it has been marked as broken since 2023."; # Added 2025-10-11
-   treex = throw "treex has been removed because it has transitively been marked as broken since 2023."; # Added 2025-10-11
-   trezor_agent = throw "'trezor_agent' has been renamed to/replaced by 'trezor-agent'"; # Converted to throw 2025-10-29
+@@ -957,6 +957,7 @@ mapAliases {
+   trino-python-client = trino; # added 2026-11-25
+   ts1-signatures = warnAlias "'ts1-signatures' has been renamed to 'th1'" th1; # Added 2026-11-07
+   tunigo = throw "'tunigo' has been removed because the Tunigo service is no longer operational. For similar functionality, consider the Spotify Web API."; # Added 2026-11-20
++  tuya-iot-py-sdk = throw "'tuya-iot-py-sdk' was removed because Home Assistant now uses 'tuya-device-sharing-sdk'"; # added 2026-12-24
+   tuyaha = throw "'tuyaha' has been removed because it is unmaintained upstream. Use 'tuya-iot-py-sdk' instead."; # Added 2026-11-22
+   tvdb_api = throw "'tvdb_api' has been renamed to/replaced by 'tvdb-api'"; # Converted to throw 2025-10-29
+   tweedledum = throw "'tweedledum' has been removed due to lack of upstream maintenance."; # Added 2025-11-22
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 68419485a438..8646678289ea 100644
+index 8646678289ea..5a7ca0bd5cc0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21462,8 +21462,6 @@ self: super: with self; {
+@@ -21662,8 +21662,6 @@ self: super: with self; {
  
-   transmission-rpc = callPackage ../development/python-modules/transmission-rpc { };
+   tuya-device-sharing-sdk = callPackage ../development/python-modules/tuya-device-sharing-sdk { };
  
--  travispy = callPackage ../development/python-modules/travispy { };
+-  tuya-iot-py-sdk = callPackage ../development/python-modules/tuya-iot-py-sdk { };
 -
-   trayer = callPackage ../development/python-modules/trayer { };
+   tvdb-api = callPackage ../development/python-modules/tvdb-api { };
  
-   trectools = callPackage ../development/python-modules/trectools { };
+   tweepy = callPackage ../development/python-modules/tweepy { };
