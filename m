@@ -1,39 +1,15 @@
-From: "9R" <git@9-r.net>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-component.hochwasserportal: 1.0.11 -> 2.0.0
-Date: Fri, 25 Dec 2026 08:03:30 +0000
-Message-ID: <607143.patch.d959ad9904c1@nixpkgs.nixlore.dev>
-In-Reply-To: <607143@nixpkgs.nixlore.dev>
-References: <607143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql.withPackages: Fix meta
+Date: Fri, 25 Dec 2026 08:06:12 +0000
+Message-ID: <606511.c8060536402@nixpkgs.nixlore.dev>
+In-Reply-To: <606511@nixpkgs.nixlore.dev>
+References: <606511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607143/commits/d959ad9904c156a0fa6ca4afb91415da92d3c761
-X-GitHub-Login: 9R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511#issuecomment-8060536402
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-release notes: https://github.com/stephan192/hochwasserportal/releases/tag/v2.0.0
----
- .../custom-components/hochwasserportal/package.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/hochwasserportal/package.nix b/pkgs/servers/home-assistant/custom-components/hochwasserportal/package.nix
-index d039c0af59b5..5b2a7ace8895 100644
---- a/pkgs/servers/home-assistant/custom-components/hochwasserportal/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/hochwasserportal/package.nix
-@@ -11,13 +11,13 @@
- buildHomeAssistantComponent rec {
-   owner = "stephan192";
-   domain = "hochwasserportal";
--  version = "1.0.11";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "stephan192";
-     repo = "hochwasserportal";
-     tag = "v${version}";
--    hash = "sha256-WNWNYnlTPPljccol1/rsU5YTSZtO/v16yUN6a9kE6RU=";
-+    hash = "sha256-696LnQ9GkBAV+WV0AqCW/lqSD1M95gwJZV+sEQK8JWM=";
-   };
- 
-   dependencies = [
+I'm not sure why CI is failing with `error: attribute 'teams' missing`.
