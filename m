@@ -1,15 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rewaita: 1.1.1 -> 1.1.7
-Date: Fri, 25 Dec 2026 02:26:00 +0000
-Message-ID: <511718.closed.1798165560@nixpkgs.nixlore.dev>
-In-Reply-To: <511718@nixpkgs.nixlore.dev>
-References: <511718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerospace: 0.21.3-Beta -> 0.22.2-Beta
+Date: Fri, 25 Dec 2026 02:29:42 +0000
+Message-ID: <601806.c8053455513@nixpkgs.nixlore.dev>
+In-Reply-To: <601806@nixpkgs.nixlore.dev>
+References: <601806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511718
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601806#issuecomment-8053455513
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Could you upgrade to v0.23.0? thanks
+
+https://github.com/nikitabobko/AeroSpace/releases/tag/v0.23.0-Beta
