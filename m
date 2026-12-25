@@ -1,30 +1,30 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "nixos/release-combined: disable amazonImage"
-Date: Fri, 25 Dec 2026 20:31:22 +0000
-Message-ID: <607368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] turbo-unwrapped: 2.11.14 -> 2.11.17
+Date: Fri, 25 Dec 2026 21:00:23 +0000
+Message-ID: <607394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607368
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607394
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225203122.wa0Oqi3fh_XvmFOL2AdoiFSkrBDR8FlN0CpPc7J6dEA@z>
 
-This reverts commit 887fc131421819c77050d2886b01e97f47b85dd4.
+changelog: https://github.com/vercel/turborepo/releases/tag/v2.11.17
+diff: https://github.com/vercel/turborepo/compare/v2.11.14...v2.11.17
 
-This got fixed by https://github.com/NixOS/nixpkgs/pull/607347.
+Also [fixes the build](https://hydra.nixos.org/build/358377394).
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -50,5 +50,5 @@ This got fixed by https://github.com/NixOS/nixpkgs/pull/607347.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607368
-base-commit: 05767c7dbcb38389b6cc8c93eb5a08ca36d38dd6
+GitHub: https://github.com/NixOS/nixpkgs/pull/607394
+base-commit: 2d72c13a15e35591cb88c1d21178f9c9ed0e2e57
