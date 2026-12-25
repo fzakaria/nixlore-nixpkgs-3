@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry: relax findpython dependency
-Date: Fri, 25 Dec 2026 17:17:17 +0000
-Message-ID: <607300.merged.1798219037@nixpkgs.nixlore.dev>
-In-Reply-To: <607300@nixpkgs.nixlore.dev>
-References: <607300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tauon: fix pname and use finalAttrs
+Date: Fri, 25 Dec 2026 17:17:24 +0000
+Message-ID: <607298.c8072074353@nixpkgs.nixlore.dev>
+In-Reply-To: <607298@nixpkgs.nixlore.dev>
+References: <607298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607300
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607298#issuecomment-8072074353
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79c9e9b7a3f34c1c6cea53f76e625b5c5eb0c881.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607298`
+Commit: `b5aefb0149389f6e25285b37d468b3fee1131035`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- tauon
