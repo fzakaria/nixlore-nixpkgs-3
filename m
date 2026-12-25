@@ -1,34 +1,35 @@
-From: "Michael Fairley" <4374785+mfairley@users.noreply.github.com>
+From: "cwelik67" <cwelik67@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] doc/release-notes: add fleet 5.x breaking changes
-Date: Mon, 21 Dec 2026 00:56:47 +0000
-Message-ID: <605289.patch.1fb86c666c23@nixpkgs.nixlore.dev>
-In-Reply-To: <605289@nixpkgs.nixlore.dev>
-References: <605289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pelikan-na-rowerze: init at 0.1.0
+Date: Fri, 25 Dec 2026 01:14:38 +0000
+Message-ID: <607098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605289/commits/1fb86c666c23fc6cac921f7ec02ec5c83425aa13
-X-GitHub-Login: mfairley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607098
+X-GitHub-Login: cwelik67
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225011438.xpI3ziBSTd7eOsJJYQG1nhhY6-B1dxdVvyPEOqYCREY@z>
 
-Assisted-by: Antigravity (Gemini)
+## Description
+
+Adds `pelikan-na-rowerze`, a small SDL3 program that renders a hand-written SVG illustration of a pelican riding a bicycle.
+
+The renderer is implemented from scratch in C on top of SDL3 (no SVG library): it parses the `rect`, `circle`, `ellipse`, `polygon`, `line` and `path` (M/L/Z) elements used by the bundled artwork and draws them with SDL3 primitives. It also supports a headless `--screenshot` mode, which was used to verify rendering.
+
+## Changes
+
+- `pkgs/by-name/pe/pelikan-na-rowerze/package.nix`: new package, version 0.1.0 from the upstream `v0.1.0` tag
+- Installs the binary, the bundled SVG artwork, a scalable icon and a desktop entry
+
+## Testing
+
+- Built successfully with the upstream flake (`nix build .#pelikan-na-rowerze`, x86_64-linux)
+- Ran headless: `pelikan-na-rowerze assets/pelikan.svg --screenshot pelikan.bmp` and verified the rendered output
+- `--help` output verified
+
+Upstream: https://github.com/cwelik67/pelikan-na-rowerze
+
 ---
- doc/release-notes/rl-2705.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index bc2195741435..f90172e817c2 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -99,6 +99,10 @@
- - `python3Packages.icalendar` 7.3.2 parses strings passed to `Component.from_ical()` as calendar data. To read a file, pass a `pathlib.Path` object.
-   See the [upstream changelog](https://github.com/PyCalendar/icalendar/blob/v7.3.2/CHANGES.rst#731-2026-11-20).
- 
-+- `fleet` and `fleetctl` have been updated to version 5, which contains breaking changes.
-+  Upgrade existing servers to Fleet 4.95.0 or later before upgrading to 5.x.
-+  See the [upstream upgrade guide](https://fleetdm.com/guides/upgrade-to-fleet-5) and [5.0.0 release notes](https://fleetdm.com/releases/fleet-5-0-0#before-you-upgrade) for details.
-+
- - `python3Packages.dmgbuild` has been updated from 1.6.7 to 2.0.0 and replaces `hdiutil` with `diskutil`, requiring macOS 14 or later.
-   The default format changed from `UDBZ` to `ULFO`, `UDRW` is replaced by `RAW`, `compression_level` is ignored, and `license` is deprecated.
-   See the [upstream release notes](https://github.com/dmgbuild/dmgbuild/releases/tag/v2.0.0) for all breaking changes.
+GitHub: https://github.com/NixOS/nixpkgs/pull/607098
+base-commit: 9e4891880d2370e659509e32c8e5c2295bc96e22
