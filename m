@@ -1,79 +1,67 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.chromadb: fix tests with pytest 9
-Date: Fri, 25 Dec 2026 01:09:08 +0000
-Message-ID: <607096.patch.8573b33b29ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.opentelemetry-instrumentation-fastapi: disable broken tests
+Date: Fri, 25 Dec 2026 01:38:37 +0000
+Message-ID: <607096.c8052378269@nixpkgs.nixlore.dev>
 In-Reply-To: <607096@nixpkgs.nixlore.dev>
 References: <607096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607096/commits/8573b33b29cad077d76641247756a8cf854afd6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607096#issuecomment-8052378269
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225013837.Oo261H2pkWoV0loDTUk3r6UsVYyDY4_6zDgDMpq7Ry4@z>
 
-Drop unsupported pytest 9 nodeid mutation.
+## `nixpkgs-review` result
 
-Assisted-by: Devin SWE-2.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607096`
+Commit: `7008d8fd58a316723bf277d9af55977cd8f4fc64`
+
 ---
- .../python-modules/chromadb/default.nix       | 10 ++++++---
- .../chromadb/pytest-9-nodeid.patch            | 22 +++++++++++++++++++
- 2 files changed, 29 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/python-modules/chromadb/pytest-9-nodeid.patch
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
-index 3597186ad0b4..61ec40bbd168 100644
---- a/pkgs/development/python-modules/chromadb/default.nix
-+++ b/pkgs/development/python-modules/chromadb/default.nix
-@@ -82,6 +82,10 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-b7YwZGsqPT58b8aArZMwJs1r7CRttjvn2wF/+yL6Ytg=";
-   };
- 
-+  patches = [
-+    ./pytest-9-nodeid.patch
-+  ];
-+
-   # Can't use fetchFromGitHub as the build expects a zipfile
-   swagger-ui = fetchurl {
-     url = "https://github.com/swagger-api/swagger-ui/archive/refs/tags/v5.22.0.zip";
-@@ -267,9 +271,9 @@ buildPythonPackage (finalAttrs: {
-     "chromadb/test/test_client.py::test_http_client[async_client]"
- 
-     # ValueError: Could not connect to a Chroma server.
--    "chromadb/test/property/test_add_mcmr.py::test_add_small[single-region]"
--    "chromadb/test/property/test_add_mcmr.py::test_add_medium[single-region]"
--    "chromadb/test/property/test_add_mcmr.py::test_add_large[single-region]"
-+    "chromadb/test/property/test_add_mcmr.py::test_add_small"
-+    "chromadb/test/property/test_add_mcmr.py::test_add_medium"
-+    "chromadb/test/property/test_add_mcmr.py::test_add_large"
-   ];
- 
-   __darwinAllowLocalNetworking = true;
-diff --git a/pkgs/development/python-modules/chromadb/pytest-9-nodeid.patch b/pkgs/development/python-modules/chromadb/pytest-9-nodeid.patch
-new file mode 100644
-index 000000000000..d00c6cad715a
---- /dev/null
-+++ b/pkgs/development/python-modules/chromadb/pytest-9-nodeid.patch
-@@ -0,0 +1,22 @@
-+--- a/chromadb/test/conftest.py
-++++ b/chromadb/test/conftest.py
-+@@ -1033,19 +1033,6 @@
-+ test_with_multi_region = multi_region_test
-+ 
-+ 
-+-def pytest_itemcollected(item: pytest.Item) -> None:
-+-    """Modify test names to show database type"""
-+-    if hasattr(item, "iter_markers"):
-+-        for marker in item.iter_markers():
-+-            if marker.name == "test_with_multi_region":
-+-                # Add multi-region suffix to test node ID
-+-                suffix = "[multi-region]" if MULTI_REGION_ENABLED else "[single-region]"
-+-                item._nodeid = f"{item._nodeid}{suffix}"
-+-                break
-+-        else:
-+-            # No multi-region marker, show single-region
-+-            item._nodeid = f"{item._nodeid}[single-region]"
-+-
-+ 
-+ @pytest.fixture(scope="function")
-+ def http_client(
+  ❌ 9 packages failed to build:
+
+- python314Packages.chromadb
+- python314Packages.langchain-chroma
+- python314Packages.llama-index-vector-stores-chroma
+- seagoat
+- litellm
+- romm
+- hindsight-api-slim
+- crewai (python314Packages.crewai)
+- open-webui
+
+  ✅ 4 packages built:
+
+- python314Packages.opentelemetry-instrumentation-fastapi
+- vectorcode
+- vimPlugins.vectorcode-nvim
+- docling-serve (python314Packages.docling-serve)
+
+---
+
+python314Packages.chromadb
+<pre>
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/nix/store/x9fiih63kvvqszhml7am9xf29calsgav-python3.14-pytest-asyncio-1.5.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option &quot;asyncio_default_fixture_loop_scope&quot; is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to &quot;function&quot; scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: &quot;function&quot;, &quot;class&quot;, &quot;module&quot;, &quot;package&quot;, &quot;session&quot;. Set it to &quot;fixture-scope&quot; to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/nix/store/x9fiih63kvvqszhml7am9xf29calsgav-python3.14-pytest-asyncio-1.5.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option &quot;asyncio_default_fixture_loop_scope&quot; is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to &quot;function&quot; scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: &quot;function&quot;, &quot;class&quot;, &quot;module&quot;, &quot;package&quot;, &quot;session&quot;. Set it to &quot;fixture-scope&quot; to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/nix/store/x9fiih63kvvqszhml7am9xf29calsgav-python3.14-pytest-asyncio-1.5.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option &quot;asyncio_default_fixture_loop_scope&quot; is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to &quot;function&quot; scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: &quot;function&quot;, &quot;class&quot;, &quot;module&quot;, &quot;package&quot;, &quot;session&quot;. Set it to &quot;fixture-scope&quot; to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/nix/store/x9fiih63kvvqszhml7am9xf29calsgav-python3.14-pytest-asyncio-1.5.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option &quot;asyncio_default_fixture_loop_scope&quot; is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to &quot;function&quot; scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: &quot;function&quot;, &quot;class&quot;, &quot;module&quot;, &quot;package&quot;, &quot;session&quot;. Set it to &quot;fixture-scope&quot; to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+============================ 234 warnings in 4.63s =============================</pre>
