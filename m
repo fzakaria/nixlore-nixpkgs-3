@@ -1,60 +1,55 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] python3Packages.diffusers: 0.42.1 -> 0.43.0
-Date: Fri, 25 Dec 2026 17:39:09 +0000
-Message-ID: <607317.patch.a8f10bbdd4ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] python3Packages.accelerate: 1.14.0 -> 1.16.0
+Date: Fri, 25 Dec 2026 17:39:10 +0000
+Message-ID: <607317.patch.6046527c87fc@nixpkgs.nixlore.dev>
 In-Reply-To: <607317@nixpkgs.nixlore.dev>
 References: <607317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607317/commits/a8f10bbdd4ac3b2593f1f6164ee09e131d1990fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607317/commits/6046527c87fc49e4940d2103078e8826c09656a8
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/diffusers/compare/v0.42.1...v0.43.0
+Diff: https://github.com/huggingface/accelerate/compare/v1.14.0...v1.16.0
 
-Changelog: https://github.com/huggingface/diffusers/releases/tag/v0.43.0
+Changelog: https://github.com/huggingface/accelerate/releases/tag/v1.16.0
 
 Assisted-by: OpenCode (mistral-5-flash)
 ---
- pkgs/development/python-modules/diffusers/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/accelerate/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/diffusers/default.nix b/pkgs/development/python-modules/diffusers/default.nix
-index 5a8a9a700ec9..1836e43db40e 100644
---- a/pkgs/development/python-modules/diffusers/default.nix
-+++ b/pkgs/development/python-modules/diffusers/default.nix
-@@ -23,6 +23,7 @@
-   peft,
-   protobuf,
-   tensorboard,
-+  timm,
-   torch,
- 
-   # tests
-@@ -42,14 +43,14 @@
+diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
+index d24bb53c7297..4701a44e2fbb 100644
+--- a/pkgs/development/python-modules/accelerate/default.nix
++++ b/pkgs/development/python-modules/accelerate/default.nix
+@@ -31,14 +31,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "diffusers";
--  version = "0.42.1";
-+  version = "0.43.0";
+   pname = "accelerate";
+-  version = "1.14.0";
++  version = "1.16.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "huggingface";
-     repo = "diffusers";
+     repo = "accelerate";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-IVenXKmO+vOkYjkKnkHbm6LQ+4+ywqaCzzAAbdnmdyk=";
-+    hash = "sha256-T2z00R1JEFa2y9f90DbXUqoCyh0YhqMHHuNNC2EX/oM=";
+-    hash = "sha256-dvixYS/j+ZiTpRjuo5q3jY6x9MrWWnpMJz3fuJoAYh0=";
++    hash = "sha256-N7TbEZviMYCqUd52hea0SzNQeSML58oazZlqt9XvdeU=";
    };
  
    build-system = [ setuptools ];
-@@ -77,6 +78,7 @@ buildPythonPackage (finalAttrs: {
-       peft
-       protobuf
-       tensorboard
-+      timm
-     ];
-   };
+@@ -129,10 +129,6 @@ buildPythonPackage (finalAttrs: {
+     # RuntimeError: 'accelerate-launch /nix/store/a7vhm7b74a7bmxc35j26s9iy1zfaqjs...
+     "test_accelerate_test"
  
+-    # torch.mps does not expose a module-level set_device; keep skipped until
+-    # the upstream fix lands: https://github.com/huggingface/accelerate/pull/4028
+-    "test_env_var_device"
+-
+     "test_init_trackers"
+     "test_init_trackers"
+     "test_log"
