@@ -1,15 +1,19 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] mango: 0.19.4 -> 0.19.18
-Date: Fri, 25 Dec 2026 10:52:09 +0000
-Message-ID: <606851.c8063979661@nixpkgs.nixlore.dev>
-In-Reply-To: <606851@nixpkgs.nixlore.dev>
-References: <606851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ranger: change pname to ranger-fm to fix build
+Date: Fri, 25 Dec 2026 10:52:48 +0000
+Message-ID: <607165.r6506826041@nixpkgs.nixlore.dev>
+In-Reply-To: <607165@nixpkgs.nixlore.dev>
+References: <607165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606851#issuecomment-8063979661
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607165#pullrequestreview-6506826041
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+This fixed the build of my config
+
+Reviewed-by: chvp <chvp@users.noreply.github.com>
