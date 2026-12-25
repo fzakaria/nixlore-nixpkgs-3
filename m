@@ -1,40 +1,96 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Bad3r" <github@unsigned.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/53] vtk: use meta.cmakeConfigModules
-Date: Fri, 25 Dec 2026 13:44:52 +0000
-Message-ID: <607221.patch.ec36da517504@nixpkgs.nixlore.dev>
-In-Reply-To: <607221@nixpkgs.nixlore.dev>
-References: <607221@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openshell-gateway: init at 0.1.14
+Date: Fri, 25 Dec 2026 13:39:43 +0000
+Message-ID: <607220.patch.c1ea784e83d1@nixpkgs.nixlore.dev>
+In-Reply-To: <607220@nixpkgs.nixlore.dev>
+References: <607220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/ec36da517504c81854e7f9f84507c34730c0ee77
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607220/commits/c1ea784e83d1f6134ba80235a4d31e8dbed8f38e
+X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Antigravity (gemini-pro-orchestrator-neon)
 ---
- pkgs/development/libraries/vtk/generic.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/by-name/op/openshell-gateway/package.nix | 70 +++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/op/openshell-gateway/package.nix
 
-diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
-index 6d1c19664819..8e8cf4acbb2a 100644
---- a/pkgs/development/libraries/vtk/generic.nix
-+++ b/pkgs/development/libraries/vtk/generic.nix
-@@ -337,10 +337,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     tests = {
-       cmake-config = testers.hasCmakeConfigModules {
--        moduleNames = [ "VTK" ];
--
-         package = finalAttrs.finalPackage;
--
-         nativeBuildInputs = lib.optionals withQt6 [
-           qt6.wrapQtAppsHook
-         ];
-@@ -357,5 +354,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ qbisi ];
-     platforms = lib.platforms.unix;
-+    cmakeConfigModules = [ "VTK" ];
-   };
- })
+diff --git a/pkgs/by-name/op/openshell-gateway/package.nix b/pkgs/by-name/op/openshell-gateway/package.nix
+new file mode 100644
+index 000000000000..86479e52cdf1
+--- /dev/null
++++ b/pkgs/by-name/op/openshell-gateway/package.nix
+@@ -0,0 +1,70 @@
++{
++  lib,
++  rustPlatform,
++  aws-lc,
++  openshell,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
++  cacert,
++  coreutils,
++  gitMinimal,
++  openssh,
++  pkg-config,
++  sqlite,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "openshell-gateway";
++  # the gateway embeds the image tag, so it must match the CLI release
++  inherit (openshell) version src cargoHash;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = [
++    aws-lc
++    sqlite
++    openshell.z3
++  ];
++
++  nativeCheckInputs = [
++    cacert
++    gitMinimal
++    openssh
++    writableTmpDirAsHomeHook
++  ];
++
++  postPatch = ''
++    substituteInPlace Cargo.toml \
++      --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
++    # test fixtures exec tools at FHS paths absent from the build sandbox
++    substituteInPlace crates/openshell-gateway/tests/config_preflight.rs \
++      --replace-fail '/bin/sleep' '${lib.getExe' coreutils "sleep"}'
++  '';
++
++  cargoBuildFlags = [
++    "--package"
++    "openshell-gateway"
++  ];
++  cargoTestFlags = finalAttrs.cargoBuildFlags;
++
++  # every default feature except anonymous telemetry
++  buildNoDefaultFeatures = true;
++  buildFeatures = [ "defaults-without-telemetry" ];
++
++  env.OPENSHELL_IMAGE_TAG = finalAttrs.version;
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  meta = {
++    inherit (openshell.meta) homepage license maintainers;
++    changelog = "https://github.com/ai-openshell/openshell/releases/tag/v${finalAttrs.version}";
++    description = "Control plane that runs OpenShell sandboxes, built without telemetry";
++    mainProgram = "openshell-gateway";
++    platforms = lib.platforms.linux;
++  };
++})
