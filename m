@@ -1,28 +1,23 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/jay: init modules and add myself as maintainers list
-Date: Tue, 22 Dec 2026 09:43:15 +0000
-Message-ID: <600167.rc5014914283@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 17:06:56 +0000
+Message-ID: <600167.rc5056205464@nixpkgs.nixlore.dev>
 In-Reply-To: <600167.patch.90e454e84b16@nixpkgs.nixlore.dev>
 References: <600167@nixpkgs.nixlore.dev> <600167.patch.90e454e84b16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600167#discussion_r5014914283
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600167#discussion_r5056205464
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222094315.70mxHTPTPk5P1CTo049_cFmW1reHksqUksdNPiypL8I@z>
+Message-ID: <20261225170656.nNfYJUp6FkS8BK7sEj3_C9q-iBtWxlTfvUzMt6L5JLU@z>
 
-> diff --git a/nixos/modules/programs/wayland/jay.nix b/nixos/modules/programs/wayland/jay.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +          configPackages = [ cfg.package ];
-> +        };
-> +      }
-> +
-> +      (import ./wayland-session.nix {
-> +        inherit lib pkgs;
-> +        enableWlrPortal = false;
-> +        enableXWayland = true;
+> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+> @@ -24,6 +24,14 @@
+>  
+>  - [makima](https://github.com/cyber-sushi/makima), a daemon to remap keyboards, mice, controllers and tablets. Available as [services.makima](#opt-services.makima.enable).
+>  
+> +- [Cloud Foundry CLI](https://github.com/cloudfoundry/cli), the command line client for Cloud Foundry, with declarative plugin management. Available as [programs.cloudfoundry-cli](#opt-programs.cloudfoundry-cli.enable).
 
-(non-blocking) according to the [source](https://github.com/mahkoh/jay) jay is a native wayland compositor. Additionally, Most apps nowadays don't need xwayland anymore. Therefore, this should be removed, because [`programs.xwayland.enable`](https://search.nixos.org/options?channel=unstable&query=xwayland&type=options) has it's own option
+You seem to have accidentally pulled in extra release notes, please remove them
