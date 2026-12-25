@@ -1,91 +1,82 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python3Packages.solaredge-local: drop
-Date: Fri, 25 Dec 2026 01:11:58 +0000
-Message-ID: <607097.patch.65aac2903f60@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python3Packages.somfy-mylink-synergy: drop
+Date: Fri, 25 Dec 2026 01:11:59 +0000
+Message-ID: <607097.patch.f7c8cc0d4f90@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/65aac2903f60e2862bfa46d1601965e59151503f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/f7c8cc0d4f90f65539fa29e5c7da911b48a94f2c
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../solaredge-local/default.nix               | 39 -------------------
+ .../somfy-mylink-synergy/default.nix          | 30 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 41 deletions(-)
- delete mode 100644 pkgs/development/python-modules/solaredge-local/default.nix
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 32 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/somfy-mylink-synergy/default.nix
 
-diff --git a/pkgs/development/python-modules/solaredge-local/default.nix b/pkgs/development/python-modules/solaredge-local/default.nix
+diff --git a/pkgs/development/python-modules/somfy-mylink-synergy/default.nix b/pkgs/development/python-modules/somfy-mylink-synergy/default.nix
 deleted file mode 100644
-index b778482ae5ad..000000000000
---- a/pkgs/development/python-modules/solaredge-local/default.nix
+index 665623f45df2..000000000000
+--- a/pkgs/development/python-modules/somfy-mylink-synergy/default.nix
 +++ /dev/null
-@@ -1,39 +0,0 @@
+@@ -1,30 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchPypi,
--  setuptools,
--  uplink,
--  uplink-protobuf,
+-  fetchFromGitHub,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "solaredge-local";
--  version = "0.2.3";
--  pyproject = true;
+-  pname = "somfy-mylink-synergy";
+-  version = "1.0.6";
+-  format = "setuptools";
 -
--  src = fetchPypi {
--    pname = "solaredge_local";
--    inherit version;
--    hash = "sha256-tGUr4zlMdyJqRyFAs7INiH5rJYPmu7qoaImg4dzW5rk=";
+-  src = fetchFromGitHub {
+-    owner = "bendews";
+-    repo = "somfy-mylink-synergy";
+-    rev = "v${version}";
+-    hash = "sha256-+dWHtfDqi48Obknjdu5XbrY0/DRc6vOJcr91WhY6Qak=";
 -  };
 -
--  build-system = [ setuptools ];
--
--  dependencies = [
--    uplink
--    uplink-protobuf
--  ];
--
--  # Package has no tests
+-  # no tests implemented
 -  doCheck = false;
 -
--  pythonImportsCheck = [ "solaredge_local" ];
+-  pythonImportsCheck = [ "somfy_mylink_synergy" ];
 -
 -  meta = {
--    description = "API wrapper to communicate locally with SolarEdge Inverters";
--    homepage = "https://github.com/drobtravels/solaredge-local";
+-    description = "Python API to utilise the Somfy Synergy JsonRPC API";
+-    homepage = "https://github.com/bendews/somfy-mylink-synergy";
 -    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.jamiemagee ];
+-    maintainers = with lib.maintainers; [ dotlambda ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index b8dc7f6fd7e5..619669c25fb0 100644
+index 619669c25fb0..f42dde2ca6a9 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -880,6 +880,7 @@ mapAliases {
-   smarthab = throw "'smarthab' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+@@ -881,6 +881,7 @@ mapAliases {
    smhi-pkg = throw "'smhi-pkg' was removed because Home Assistant now uses 'pysmhi'"; # added 2026-12-24
    smpp_pdu = throw "'smpp_pdu' has been renamed to/replaced by 'smpp-pdu'"; # Converted to throw 2025-10-29
-+  solaredge-local = throw "'solaredge-local' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+   solaredge-local = throw "'solaredge-local' was removed because Home Assistant no longer uses it"; # added 2026-12-24
++  somfy-mylink-synergy = throw "'somfy-mylink-synergy' was removed because Home Assistant now uses 'pysomfymylink'"; # added 2026-12-24
    sorl_thumbnail = throw "'sorl_thumbnail' has been renamed to/replaced by 'sorl-thumbnail'"; # Converted to throw 2025-10-29
    spacy_models = throw "'spacy_models' has been renamed to/replaced by 'spacy-models'"; # Converted to throw 2025-10-29
    spark_parser = throw "'spark_parser' has been renamed to/replaced by 'spark-parser'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0567ac103405..fe8d64936939 100644
+index fe8d64936939..8b417f9dd0d9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19777,8 +19777,6 @@ self: super: with self; {
+@@ -19799,8 +19799,6 @@ self: super: with self; {
  
-   softlayer = callPackage ../development/python-modules/softlayer { };
+   somajo = callPackage ../development/python-modules/somajo { };
  
--  solaredge-local = callPackage ../development/python-modules/solaredge-local { };
+-  somfy-mylink-synergy = callPackage ../development/python-modules/somfy-mylink-synergy { };
 -
-   solaredge-web = callPackage ../development/python-modules/solaredge-web { };
+   somweb = callPackage ../development/python-modules/somweb { };
  
-   solaredged = callPackage ../development/python-modules/solaredged { };
+   sonos-websocket = callPackage ../development/python-modules/sonos-websocket { };
