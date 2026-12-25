@@ -1,43 +1,15 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluidsynth: 2.6.3 -> 2.6.4
-Date: Fri, 25 Dec 2026 16:20:10 +0000
-Message-ID: <607280.patch.05d751045c76@nixpkgs.nixlore.dev>
-In-Reply-To: <607280@nixpkgs.nixlore.dev>
-References: <607280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opendal: 0.47.12 -> 0.48.0
+Date: Fri, 25 Dec 2026 16:20:27 +0000
+Message-ID: <604929.merged.1798215627@nixpkgs.nixlore.dev>
+In-Reply-To: <604929@nixpkgs.nixlore.dev>
+References: <604929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607280/commits/05d751045c76eb3183b9a9041df9f7d4c2263291
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604929
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/FluidSynth/fluidsynth/releases/tag/v2.6.4
-
-Diff: https://github.com/FluidSynth/fluidsynth/compare/v2.6.3...v2.6.4
----
- pkgs/by-name/fl/fluidsynth/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fl/fluidsynth/package.nix b/pkgs/by-name/fl/fluidsynth/package.nix
-index f1e0cbede521..0e666cc85777 100644
---- a/pkgs/by-name/fl/fluidsynth/package.nix
-+++ b/pkgs/by-name/fl/fluidsynth/package.nix
-@@ -33,7 +33,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fluidsynth";
--  version = "2.6.3";
-+  version = "2.6.4";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "FluidSynth";
-     repo = "fluidsynth";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-k2KY7BWOX4b1agVfINmbbj5ENnH+KJ1U/gN8kYYPX5U=";
-+    hash = "sha256-a9nWKUNjiODvzNpJEhz8isZSZcaCItJq/luj9CcjEso=";
-     fetchSubmodules = true;
-     postFetch = "rm -rf $out/test/manual"; # ~450 MB of manual test data
-   };
+Merged into master as de4c2f536a9fa8e7afc2733778ed74ca850fb74e.
