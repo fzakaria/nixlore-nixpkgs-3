@@ -1,69 +1,50 @@
-From: "Nana Abeka Otoo" <82911284+naotoo1@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python3Packages.prosemble: 2.5.0 -> 2.5.1
-Date: Sat, 16 May 2026 12:53:22 +0000
-Message-ID: <520903.patch.dae30442954e@nixpkgs.nixlore.dev>
-In-Reply-To: <520903@nixpkgs.nixlore.dev>
-References: <520903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pwdsphinx: fix build
+Date: Fri, 25 Dec 2026 18:13:30 +0000
+Message-ID: <607328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520903/commits/dae30442954e0f1a64008d8cbf015628ee079dc9
-X-GitHub-Login: naotoo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607328
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225181330.jsfxmgw35hwUgiZbTBc_qPOtO1kGDIAZozuDL90_6FQ@z>
 
-Changelog: https://github.com/naotoo1/prosemble/releases/tag/v2.5.1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../development/python-modules/prosemble/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/prosemble/default.nix b/pkgs/development/python-modules/prosemble/default.nix
-index 96a8515aa1a5..03e4a1ccc059 100644
---- a/pkgs/development/python-modules/prosemble/default.nix
-+++ b/pkgs/development/python-modules/prosemble/default.nix
-@@ -7,6 +7,7 @@
-   setuptools-scm,
-   # Runtime
-   numpy,
-+  scipy,
-   scikit-learn,
-   matplotlib,
-   jax,
-@@ -19,14 +20,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "prosemble";
--  version = "2.5.0";
-+  version = "2.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "naotoo1";
-     repo = "prosemble";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Y/poU2k89Qkw3G1CyGpX1D+O8MeBrs8Afp2J/3ym9y8=";
-+    hash = "sha256-a54qpQPiOquwwDXryMZfD+TCT3sTUe2ODw95xoAFSFA=";
-   };
- 
-   build-system = [
-@@ -36,6 +37,7 @@ buildPythonPackage (finalAttrs: {
- 
-   dependencies = [
-     numpy
-+    scipy
-     scikit-learn
-     matplotlib
-     jax
-@@ -55,6 +57,12 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  disabledTestPaths = [
-+    # Compares the losses of two separately compiled programs bit by bit;
-+    # they can differ in the last digits of float32
-+    "tests/test_stopping.py::test_training_ends_where_the_rule_says[compiled]"
-+  ];
-+
-   pythonImportsCheck = [
-     "prosemble"
-     "prosemble.models"
+GitHub: https://github.com/NixOS/nixpkgs/pull/607328
+base-commit: 892ea82249e8ab64d595c0725710288546de93cb
