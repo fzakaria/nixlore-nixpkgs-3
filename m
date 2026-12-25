@@ -1,31 +1,34 @@
 From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] any2nix-{api, website}: init
-Date: Fri, 25 Dec 2026 20:24:44 +0000
-Message-ID: <607358.rc5056977833@nixpkgs.nixlore.dev>
-In-Reply-To: <607358.patch.2b7712f15e9b@nixpkgs.nixlore.dev>
-References: <607358@nixpkgs.nixlore.dev> <607358.patch.2b7712f15e9b@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 20:31:05 +0000
+Message-ID: <607358.rc5057002490@nixpkgs.nixlore.dev>
+In-Reply-To: <607358.patch.2b0f8c040c55@nixpkgs.nixlore.dev>
+References: <607358@nixpkgs.nixlore.dev> <607358.patch.2b0f8c040c55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358#discussion_r5056977833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358#discussion_r5057002490
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225202444.3d4845938B-BjBOVzqhLX9BEnS1zpNJnFMs0s3-wrek@z>
+Message-ID: <20261225203105.dUyJyNPwWu4QukQqmSkL1B7A2bK_LfCL1aeAs52JXYg@z>
 
-> diff --git a/pkgs/by-name/an/any2nix-api/package.nix b/pkgs/by-name/an/any2nix-api/package.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/by-name/an/any2nix-cli/package.nix b/pkgs/by-name/an/any2nix-cli/package.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +  passthru = {
-> +    tests = {
-> +      inherit (nixosTests) any2nix-api;
-> +    };
-> +    updateScript = nix-update-script { };
-> +  };
-> +  meta = {
-> +    description = "JSON-based API for translating from different formats to Nix.";
+> +    $out/bin/any2nix --man > any2nix.1
+> +    installManPage any2nix.1
+> +    installShellCompletion --cmd any2nix \
+> +      --bash <($out/bin/any2nix --completions bash) \
+> +      --zsh <($out/bin/any2nix --completions zsh) \
+> +      --fish <($out/bin/any2nix --completions fish)
+> +  '';
+> +  passthru.updateScript = nix-update-script { };
 
-applies to the files added under `pkgs/by-name/an`:
-* description should not end with a period
-* missing changelog?
-* i think the newlines in these files might've gotten dropped, I see the other files have them
+same for all of the `updateScript`s, I think they're going to end up picking the wrong crate's tags. You might have to do something like
+```suggestion
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version-regex=any2nix-cli-v(.*)" ];
+  };
+```
+specifying the specific crate for each package
