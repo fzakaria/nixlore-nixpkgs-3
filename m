@@ -1,79 +1,97 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.pytankerkoenig: drop
-Date: Fri, 25 Dec 2026 01:11:37 +0000
-Message-ID: <607097.patch.21cb0e2216b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.python-duco-client: drop
+Date: Fri, 25 Dec 2026 01:11:38 +0000
+Message-ID: <607097.patch.408cbaafec7b@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/21cb0e2216b5e751086d21271613123bdb1bda5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/408cbaafec7b37dac9b594fee0da40d3a7f19942
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytankerkoenig/default.nix | 27 -------------------
+ .../python-duco-client/default.nix            | 45 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 29 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pytankerkoenig/default.nix
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 47 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/python-duco-client/default.nix
 
-diff --git a/pkgs/development/python-modules/pytankerkoenig/default.nix b/pkgs/development/python-modules/pytankerkoenig/default.nix
+diff --git a/pkgs/development/python-modules/python-duco-client/default.nix b/pkgs/development/python-modules/python-duco-client/default.nix
 deleted file mode 100644
-index 74446f524768..000000000000
---- a/pkgs/development/python-modules/pytankerkoenig/default.nix
+index 32dd82c536d0..000000000000
+--- a/pkgs/development/python-modules/python-duco-client/default.nix
 +++ /dev/null
-@@ -1,27 +0,0 @@
+@@ -1,45 +0,0 @@
 -{
 -  lib,
+-  aiohttp,
+-  aioresponses,
 -  buildPythonPackage,
--  fetchPypi,
+-  fetchFromGitHub,
+-  pytest-asyncio,
+-  pytest-cov-stub,
+-  pytestCheckHook,
+-  setuptools,
 -}:
 -
--buildPythonPackage rec {
--  pname = "pytankerkoenig";
--  version = "0.0.7";
--  format = "setuptools";
+-buildPythonPackage (finalAttrs: {
+-  pname = "python-duco-client";
+-  version = "0.6.2";
+-  pyproject = true;
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-IBydKTLqF8ihwSL5EJVtYGYJol6uf4O+O6IMS1R4Lgg=";
+-  src = fetchFromGitHub {
+-    owner = "ronaldvdmeer";
+-    repo = "python-duco-client";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-259aAdOltH/Yr+acIhFCe6M/JXCUQS80e8b15wlnVQM=";
 -  };
 -
--  # Tests require an API key and network access
--  doCheck = false;
--  pythonImportsCheck = [ "pytankerkoenig" ];
+-  build-system = [ setuptools ];
+-
+-  dependencies = [ aiohttp ];
+-
+-  nativeCheckInputs = [
+-    aioresponses
+-    pytest-asyncio
+-    pytest-cov-stub
+-    pytestCheckHook
+-  ];
+-
+-  pythonImportsCheck = [ "duco" ];
 -
 -  meta = {
--    description = "Python module to get fuel data from tankerkoenig.de";
--    homepage = "https://github.com/ultrara1n/pytankerkoenig";
+-    description = "Async Python client for the Duco ventilation API";
+-    homepage = "https://github.com/ronaldvdmeer/python-duco-client";
+-    changelog = "https://github.com/ronaldvdmeer/python-duco-client/releases/tag/${finalAttrs.src.tag}";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ fab ];
+-    maintainers = [ lib.maintainers.jamiemagee ];
 -  };
--}
+-})
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 2e3d5b55e2be..5abba98deb5b 100644
+index 5abba98deb5b..484287f02149 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -738,6 +738,7 @@ mapAliases {
-   PyStemmer = throw "'PyStemmer' has been renamed to/replaced by 'pystemmer'"; # Converted to throw 2025-10-29
-   pysuez = throw "'pysuez' has been renamed to/replaced by 'pysuezv2'"; # Converted to throw 2025-10-29
-   pytado = throw "'pytado' has been renamed to/replaced by 'python-tado'"; # Converted to throw 2025-10-29
-+  pytankerkoenig = throw "'pytankerkoenig' was removed because Home Assistant now uses 'aiotankerkoenig'"; # added 2026-12-24
-   pytedee-async = aiotedee; # added 2025-07-06
-   pytest-cram = throw "'pytest-cram' was removed because it was unmaintained"; # added 2026-07-14
-   pytest-kafka = throw "'pytest-kafka' was removed because it is no longer used"; # added 2026-06-17
+@@ -755,6 +755,7 @@ mapAliases {
+   python-clementine-remote = throw "'python-clementine-remote' was removed because Home Assistant dropped the integration"; # Added 2026-06-04
+   python-constraint = python-constraint2; # added 2026-10-20
+   python-djvulibre = djvulibre-python; # Added 2026-08-07
++  python-duco-client = throw "'python-duco-client' was removed because Home Assistant now uses 'python-duco-connectivity'"; # added 2026-12-24
+   python-etherscan-api = warnAlias "'python-etherscan-api' has been renamed to 'etherscan-python'" etherscan-python; # Added 2026-10-31
+   python-ethtool = throw "'python-ethtool' has been renamed to/replaced by 'ethtool'"; # Converted to throw 2025-10-29
+   python-igraph = throw "'python-igraph' has been renamed to/replaced by 'igraph'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7a4ee4f35fd5..2c8e8390af27 100644
+index 2c8e8390af27..40960a6beb47 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16749,8 +16749,6 @@ self: super: with self; {
+@@ -17217,8 +17217,6 @@ self: super: with self; {
  
-   pytango = callPackage ../development/python-modules/pytango { };
+   python-dropbox-api = callPackage ../development/python-modules/python-dropbox-api { };
  
--  pytankerkoenig = callPackage ../development/python-modules/pytankerkoenig { };
+-  python-duco-client = callPackage ../development/python-modules/python-duco-client { };
 -
-   pytap2 = callPackage ../development/python-modules/pytap2 { };
+   python-duco-connectivity = callPackage ../development/python-modules/python-duco-connectivity { };
  
-   pytapo = callPackage ../development/python-modules/pytapo { };
+   python-ecobee-api = callPackage ../development/python-modules/python-ecobee-api { };
