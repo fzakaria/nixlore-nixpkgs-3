@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redumper: 779 -> 790
-Date: Fri, 25 Dec 2026 09:14:30 +0000
-Message-ID: <607156.patch.72c2f5c013fa@nixpkgs.nixlore.dev>
-In-Reply-To: <607156@nixpkgs.nixlore.dev>
-References: <607156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] famistudio: Replace OPNA2608 maintenance with Gaming team maintenance
+Date: Fri, 25 Dec 2026 09:14:52 +0000
+Message-ID: <607092.c8061996723@nixpkgs.nixlore.dev>
+In-Reply-To: <607092@nixpkgs.nixlore.dev>
+References: <607092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607156/commits/72c2f5c013fac5b7772810110376bacd3b166ce2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607092#issuecomment-8061996723
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/redumper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> there is a whole team (19 humans) interested in helping and sharing.
 
-diff --git a/pkgs/by-name/re/redumper/package.nix b/pkgs/by-name/re/redumper/package.nix
-index 18392c97a436..16d107e44302 100644
---- a/pkgs/by-name/re/redumper/package.nix
-+++ b/pkgs/by-name/re/redumper/package.nix
-@@ -12,7 +12,7 @@
- 
- llvmPackages.stdenv.mkDerivation (finalAttrs: {
-   pname = "redumper";
--  version = "779";
-+  version = "790";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -21,7 +21,7 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
-     owner = "superg";
-     repo = "redumper";
-     tag = "b${finalAttrs.version}";
--    hash = "sha256-ogSIs+QDVVuRec5lrYivwOrdWUFEYO24EIM2k2s19sM=";
-+    hash = "sha256-Ow1PAANXCty1EtcFIRcoGAJXCcx0OmU60Vj3kyeTkzY=";
-   };
- 
-   nativeBuildInputs = [
+If your team is interested in helping with packages, then they should be entered as maintainers to the packages that they want to help with. At which point, the existing maintainers would have to consent to the co-maintainership. I take offense with this very one-sided choice of "we have decided for you that you'll benefit from this", without consulting me.
+
+> it feels weird to be asked to ignore a package without a clear reason.
+
+> What is your concern with having it tracked there?
+
+1. As stated multiple times, this is not gaming or gaming-related software. I'm bothered by this classification. It does not feel within the scope of the team.
+2. I don't want the noise of this project board nonsense polluting the timeline of issues & PRs, especially if it doesn't result in anything actually happening. I'm seeing this enough with other teams' boards. It's depressing.
+
+---
+
+> As per the [maintainers README](https://github.com/NixOS/nixpkgs/blob/de33c57163459cdc17394afc93fd13e84bc7dbb8/maintainers/README.md?plain=1#L3), "the maintainer doesn't have exclusive control over the packages and modules they maintain"
+
+my love for nix things is getting ever-closer to swinging into disgust :melting_face:
