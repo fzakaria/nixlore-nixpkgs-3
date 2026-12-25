@@ -1,38 +1,15 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flask-principal: fix build with flask4.2
-Date: Fri, 25 Dec 2026 10:29:42 +0000
-Message-ID: <607175.patch.99d97b56c398@nixpkgs.nixlore.dev>
-In-Reply-To: <607175@nixpkgs.nixlore.dev>
-References: <607175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-server-git: fix build with `pyprojectVersionPatchHook`
+Date: Fri, 25 Dec 2026 10:34:04 +0000
+Message-ID: <607172.merged.1798194844@nixpkgs.nixlore.dev>
+In-Reply-To: <607172@nixpkgs.nixlore.dev>
+References: <607172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607175/commits/99d97b56c3983f97dbe6e5344726f3ea190f21b6
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607172
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://hydra.nixos.org/build/358307623
-
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- pkgs/development/python-modules/flask-principal/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/python-modules/flask-principal/default.nix b/pkgs/development/python-modules/flask-principal/default.nix
-index 6812359b1c43..47aee3f4daf5 100644
---- a/pkgs/development/python-modules/flask-principal/default.nix
-+++ b/pkgs/development/python-modules/flask-principal/default.nix
-@@ -19,6 +19,12 @@ buildPythonPackage rec {
-     hash = "sha256-macg0+NJSJlhvWA3T7eYF/xXDA4VgzHL7/4IONWLej8=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+    --replace-fail 'author = [{ name = "Ali Afshar" }]' 'authors = [{ name = "Ali Afshar" }]' \
-+    --replace-fail 'requires = ["flit_core<4"]' 'requires = ["flit_core"]'
-+  '';
-+
-   build-system = [ flit-core ];
- 
-   dependencies = [
+Merged into master as a128f02398084de9d2e7f0e860d0373cee47d6d9.
