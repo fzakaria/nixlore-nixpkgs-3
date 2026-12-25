@@ -1,15 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atkinson-hyperlegible: use installFonts
-Date: Fri, 25 Dec 2026 18:46:19 +0000
-Message-ID: <606059.merged.1798224379@nixpkgs.nixlore.dev>
-In-Reply-To: <606059@nixpkgs.nixlore.dev>
-References: <606059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vellum: 1.0.0 -> 2.0.1, nixos/vellum: add graphics driver selection
+Date: Fri, 25 Dec 2026 18:47:10 +0000
+Message-ID: <597599.rc5056602920@nixpkgs.nixlore.dev>
+In-Reply-To: <597599.rc5054751178@nixpkgs.nixlore.dev>
+References: <597599@nixpkgs.nixlore.dev> <597599.rc5054751178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606059
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597599#discussion_r5056602920
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b14c150ef520b3e51db942b26951eed77cbe819.
+> diff --git a/nixos/modules/services/wayland/vellum.nix b/nixos/modules/services/wayland/vellum.nix
+> @@ -48,9 +52,30 @@ in
+> [...]
+> +    };
+>    };
+>  
+>    config = mkIf cfg.enable {
+> +    assertions = [
+> +      {
+> +        assertion =
+> +          cfg.graphicsDriver != "nvidia" || lib.elem "nvidia" config.services.xserver.videoDrivers;
+
+that looks like something more proper, thank you
