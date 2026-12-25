@@ -1,31 +1,45 @@
 From: "Philippe Loctaux" <p@philippeloctaux.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] dart.flutter_vodozemac: add 0.10.0 version
-Date: Fri, 25 Dec 2026 23:00:48 +0000
-Message-ID: <607431.patch.42d3e9525b42@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] dart.flutter_webrtc: url: libwebrtc -> webrtc-build
+Date: Fri, 25 Dec 2026 23:00:49 +0000
+Message-ID: <607431.patch.717c3041a2d9@nixpkgs.nixlore.dev>
 In-Reply-To: <607431@nixpkgs.nixlore.dev>
 References: <607431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607431/commits/42d3e9525b42e043f92f93bfade37bdac118a2cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607431/commits/717c3041a2d907c283e5479bba1ed28812ce4f8e
 X-GitHub-Login: deadbaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/famedly/dart-vodozemac/compare/0.8.1..v0.10.0
 ---
- .../dart/package-source-builders/flutter_vodozemac/default.nix   | 1 +
- 1 file changed, 1 insertion(+)
+ .../dart/package-source-builders/flutter_webrtc/default.nix     | 2 +-
+ .../flutter_webrtc/fetch-webrtc-version.sh                      | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/default.nix b/pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/default.nix
-index 01215c77888b..250c24be9030 100644
---- a/pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/default.nix
-+++ b/pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/default.nix
-@@ -22,6 +22,7 @@ let
-         _0_5_0 = "sha256-eKKrcroV2yl/FV2WmgZWFPO5MPAGz0xCvpr0fgIuGZ4=";
-         _0_7_1 = "sha256-KsOyQyz9TqcmkHwuf3iA0NQU+pOOtoBVKv1AxZCjxnw=";
-         _0_8_1 = "sha256-F2p3kD0MbBaT3Mc/aKoIYP1tfX/DxHuZSY3Z8EPco0k=";
-+        _0_10_0 = "sha256-34u7EA8cavlYHGCWUm62ElupeI/xZWBsks5pUOmZr78=";
-       }
-       .${"_" + (lib.replaceStrings [ "." ] [ "_" ] version)} or (throw ''
-         Unsupported version of pub 'flutter_vodozemac': '${version}'
+diff --git a/pkgs/development/compilers/dart/package-source-builders/flutter_webrtc/default.nix b/pkgs/development/compilers/dart/package-source-builders/flutter_webrtc/default.nix
+index 1ece43519684..9cd8aad854c6 100644
+--- a/pkgs/development/compilers/dart/package-source-builders/flutter_webrtc/default.nix
++++ b/pkgs/development/compilers/dart/package-source-builders/flutter_webrtc/default.nix
+@@ -42,7 +42,7 @@ let
+           Package 'flutter_webrtc' is not supported on ${stdenvNoCC.hostPlatform} platforms.
+         '');
+ 
+-      url = "https://github.com/webrtc-sdk/libwebrtc/releases/download/${info.version}/libwebrtc-${arch}-release.zip";
++      url = "https://github.com/webrtc-sdk/webrtc-build/releases/download/${info.version}/libwebrtc-${arch}-release.zip";
+       hash = info.hashes.${arch};
+     in
+     applyPatches {
+diff --git a/pkgs/development/compilers/dart/package-source-builders/flutter_webrtc/fetch-webrtc-version.sh b/pkgs/development/compilers/dart/package-source-builders/flutter_webrtc/fetch-webrtc-version.sh
+index 15c1792434f8..9d104c892828 100755
+--- a/pkgs/development/compilers/dart/package-source-builders/flutter_webrtc/fetch-webrtc-version.sh
++++ b/pkgs/development/compilers/dart/package-source-builders/flutter_webrtc/fetch-webrtc-version.sh
+@@ -53,7 +53,7 @@ get_libwebrtc_version() {
+ get_libwebrtc_hash() {
+   local platform="$1"
+   local version="$2"
+-  local url="https://github.com/webrtc-sdk/libwebrtc/releases/download/${version}/libwebrtc-${platform}-release.zip"
++  local url="https://github.com/webrtc-sdk/webrtc-build/releases/download/${version}/libwebrtc-${platform}-release.zip"
+ 
+   local hash
+   hash=$(nix-prefetch-url --unpack --name "$(basename "$url")" "$url")
