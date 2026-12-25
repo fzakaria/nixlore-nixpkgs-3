@@ -1,55 +1,51 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] platformio: remove marshmallow override
-Date: Fri, 25 Dec 2026 10:10:58 +0000
-Message-ID: <607168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] platformio: remove marshmallow override
+Date: Fri, 25 Dec 2026 10:10:59 +0000
+Message-ID: <607168.patch.085a0d222003@nixpkgs.nixlore.dev>
+In-Reply-To: <607168@nixpkgs.nixlore.dev>
+References: <607168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607168/commits/085a0d222003cf0adb420f7db7cdb42c356f5910
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't need lower version anymore. Fixes current build failure
-
-https://hydra.nixos.org/build/358295101
-
 https://github.com/platformio/platformio-core/blob/41055c1c52cfe3f201561cbad69f1ac00f6005c3/pyproject.toml#L38
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607168
-base-commit: 9a1fb54ce7fc506cbc9e15ab64c122bc09354849
+ pkgs/by-name/pl/platformio-core/package.nix | 19 +------------------
+ 1 file changed, 1 insertion(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/pl/platformio-core/package.nix b/pkgs/by-name/pl/platformio-core/package.nix
+index 1e6b0ef18495..fffccba8837e 100644
+--- a/pkgs/by-name/pl/platformio-core/package.nix
++++ b/pkgs/by-name/pl/platformio-core/package.nix
+@@ -14,24 +14,7 @@
+ let
+   python = python3.override {
+     self = python;
+-    packageOverrides = self: super: {
+-      marshmallow = super.marshmallow.overridePythonAttrs (oldAttrs: rec {
+-        version = "3.26.1";
+-        src = fetchFromGitHub {
+-          owner = "marshmallow-code";
+-          repo = "marshmallow";
+-          tag = version;
+-          hash = "sha256-l5pEhv8D6jRlU24SlsGQEkXda/b7KUdP9mAqrZCbl38=";
+-        };
+-
+-        dependencies = with python3.pkgs; [ packaging ];
+-
+-        disabledTests = [
+-          # 'year must be in 1..9999, not 292278994' instead of 'out of range'
+-          "test_from_timestamp_with_overflow_value"
+-        ];
+-      });
+-    };
++    packageOverrides = self: super: { };
+   };
+   python3Packages = python.pkgs;
+ in
