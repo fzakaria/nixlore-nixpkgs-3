@@ -1,30 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddgr: 2.2 -> 2.3
-Date: Fri, 25 Dec 2026 08:30:21 +0000
-Message-ID: <607136.c8061055040@nixpkgs.nixlore.dev>
-In-Reply-To: <607136@nixpkgs.nixlore.dev>
-References: <607136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glances: skip tests on aarch64 and fix build
+Date: Fri, 25 Dec 2026 08:31:29 +0000
+Message-ID: <607134.rc5053798341@nixpkgs.nixlore.dev>
+In-Reply-To: <607134.rc5053557661@nixpkgs.nixlore.dev>
+References: <607134@nixpkgs.nixlore.dev> <607134.rc5053557661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607136#issuecomment-8061055040
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607134#discussion_r5053798341
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@markus1189 wants to merge this PR.
+> diff --git a/pkgs/by-name/gl/glances/package.nix b/pkgs/by-name/gl/glances/package.nix
+> @@ -93,6 +93,20 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>      "test_quitting_does_not_wait_for_the_llm_call"
+>      # Upstream pipe handling currently fails under the new 4.5.2 sanitization coverage
+>      "test_pipe"
+> +  ]
+> +  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+> +    "test_a_collection_view_is_keyed_by_primary_key"
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: markus1189 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: markus1189 is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+NixOS VM is aarch64-linux,what hardware did you build this on ?
