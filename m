@@ -1,18 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces: don't warn about per-interface sysctls at boot
-Date: Fri, 25 Dec 2026 20:47:16 +0000
-Message-ID: <607374.r6510273820@nixpkgs.nixlore.dev>
-In-Reply-To: <607374@nixpkgs.nixlore.dev>
-References: <607374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.redis: 8.2.0 -> 8.2.1
+Date: Fri, 25 Dec 2026 20:58:31 +0000
+Message-ID: <607393.patch.357271fd6780@nixpkgs.nixlore.dev>
+In-Reply-To: <607393@nixpkgs.nixlore.dev>
+References: <607393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607374#pullrequestreview-6510273820
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607393/commits/357271fd67809c7c2bc69fde5c03fbf3dd617696
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225204716.u9g4I2jmRiG3sz-wvygaHB8XnOErBxqep2LqnhFIHTQ@z>
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+[nixlore: commit 357271fd67809c7c2bc69fde5c03fbf3dd617696 is not available, so this message has no patch.]
