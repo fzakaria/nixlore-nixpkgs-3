@@ -1,37 +1,28 @@
-From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] binance: init at 2.6.1
-Date: Fri, 18 Dec 2026 16:32:01 +0000
-Message-ID: <604289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify: (darwin) 1.2.98.301 -> 1.3.14.3042
+Date: Fri, 25 Dec 2026 03:27:41 +0000
+Message-ID: <607116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604289
-X-GitHub-Login: Ruixi-rebirth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607116
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218163201.kAciYogS2p4q0Div_vd_DTFjLEpPzLyJTEfCB9vCcwo@z>
+Message-ID: <20261225032741.vpRP8cG4W1Qmg5hlr7_tkijqyCtSKEoBpFUednrgOkc@z>
 
-Add the Binance desktop client (`2.6.1`) packaged from the upstream Linux `.deb` release.
-
-Homepage: https://www.binance.com
-
-- Uses `nixpkgs`'s `electron` instead of the bundled EOL Electron (`42.3.3`), with `ELECTRON_FORCE_IS_PACKAGED=1` and `autoPatchelfHook` for native `.node` bindings
-- Disables built-in auto-update by only installing `app.asar` and `app.asar.unpacked`
-- Supports Wayland/Ozone (`NIXOS_OZONE_WL`), `commandLineArgs`, and `passthru.updateScript`
-
-Related to #302179
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -56,5 +47,5 @@ Related to #302179
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604289
-base-commit: 63eac685f2beb6e28e96bc91d3ae71005c374ffb
+GitHub: https://github.com/NixOS/nixpkgs/pull/607116
+base-commit: 068b83c6f326251b78937a823fc438e0da81ede9
