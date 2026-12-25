@@ -2,14 +2,14 @@ From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] waypaper: 2.8 -> 2.9
 Date: Fri, 25 Dec 2026 21:28:27 +0000
-Message-ID: <559028.c8076842795@nixpkgs.nixlore.dev>
+Message-ID: <559028.closed.1798234107@nixpkgs.nixlore.dev>
 In-Reply-To: <559028@nixpkgs.nixlore.dev>
 References: <559028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559028#issuecomment-8076842795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559028
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR does not update the `rev` or `hash`. To be implemented in https://github.com/NixOS/nixpkgs/pull/607323.
+Closed without merging.
