@@ -1,58 +1,50 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ameba-ls: 0.2.0 -> 0.2.1
-Date: Fri, 25 Dec 2026 11:46:52 +0000
-Message-ID: <607180.r6507205878@nixpkgs.nixlore.dev>
-In-Reply-To: <607180@nixpkgs.nixlore.dev>
-References: <607180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.gspread: fix build
+Date: Fri, 25 Dec 2026 11:36:55 +0000
+Message-ID: <607197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607180#pullrequestreview-6507205878
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607197
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261225113655.xz7YUJVtsrsmi3lh9fGUa18To6xo7iissKwmwJZ8dtk@z>
 
-Approved.
+## Things done
 
-Added updateScript in https://github.com/NixOS/nixpkgs/pull/556801 seems working
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-## `nixpkgs-review` result
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607180`
-Commit: `d1732f6314d2c6ba0a7915fb215b12151588a8c4`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- ameba-ls
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- ameba-ls
-
----
-### `aarch64-darwin` (sandbox=true)
-
-  ✅ 1 package built:
-
-- ameba-ls
-
----
-### `aarch64-darwin` (sandbox=false)
-
-  ✅ 1 package built:
-
-- ameba-ls
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-[Built in this run](https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/51772528892) (nixpkgs-review 4.0.0)
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/607197
+base-commit: f07c65899d5464a2fd22d9086711141eb79d58bf
