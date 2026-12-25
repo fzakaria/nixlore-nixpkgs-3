@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloakPlugins.keycloak-magic-link: 0.94 -> 0.100
-Date: Fri, 25 Dec 2026 18:24:36 +0000
-Message-ID: <597176.merged.1798223076@nixpkgs.nixlore.dev>
-In-Reply-To: <597176@nixpkgs.nixlore.dev>
-References: <597176@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: haskellPackages.sbv (already marked as broken)
+Date: Fri, 25 Dec 2026 18:25:01 +0000
+Message-ID: <282532.closed.1798223101@nixpkgs.nixlore.dev>
+In-Reply-To: <282532@nixpkgs.nixlore.dev>
+References: <282532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597176
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282532
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba3b9bd858f49111c68c89a428f63f1882a33330.
+Closed.
