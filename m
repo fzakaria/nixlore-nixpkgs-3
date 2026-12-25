@@ -1,44 +1,51 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "JakeHPark" <JakeHPark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riven: init at 1.4.0
-Date: Thu, 22 Oct 2026 14:05:29 +0000
-Message-ID: <574363.rc4349304380@nixpkgs.nixlore.dev>
-In-Reply-To: <574363.patch.f2e2c82943b9@nixpkgs.nixlore.dev>
-References: <574363@nixpkgs.nixlore.dev> <574363.patch.f2e2c82943b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] md-viewer: init at 0.3.22
+Date: Fri, 25 Dec 2026 13:37:06 +0000
+Message-ID: <607218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574363#discussion_r4349304380
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607218
+X-GitHub-Login: JakeHPark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261022140529.Lhx3sCY5ePPlsLM7As7HWmQBJ3VcFFVpf3vC2bli2do@z>
 
-> diff --git a/pkgs/by-name/ri/riven/package.nix b/pkgs/by-name/ri/riven/package.nix
-> @@ -0,0 +1,164 @@
-> [...]
-> +    description = "Minecraft launcher and modpack toolkit";
-> +    longDescription = ''
-> +      Riven Launcher is a Minecraft launcher with its own modpack format:
-> +      install and update packs by link, author them from the CLI or the
-> +      launcher's developer section.
-> +    '';
-> +    homepage = "https://github.com/BX-Team/Riven";
-> +    changelog = "https://github.com/BX-Team/Riven/releases/tag/v${finalAttrs.version}";
+md-viewer is a desktop Markdown viewer with live reload, LaTeX math, and Mermaid diagrams.
 
-```suggestion
-    changelog = "https://github.com/BX-Team/Riven/releases/tag/${finalAttrs.src.tag}";
-```
-It uses `finalAttrs.src.tag` in the changelog URL.
-This value is the same value that defines the source tag.
+## Things done
 
-The old line built the tag from `finalAttrs.version`.
-That method assumes the tag format is always `v<version>`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-The new line removes that assumption.
-It uses one source of truth for both source and changelog.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-This gives these benefits:
-- It reduces maintenance work.
-- It prevents mismatch between source and changelog.
-- It keeps the URL correct if the upstream tag format changes.
-- It makes the intent clear in the code.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607218
+base-commit: 8d8a7d3b8f6298758e3b752511ebc62f16a9f433
