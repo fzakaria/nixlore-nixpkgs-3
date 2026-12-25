@@ -1,28 +1,30 @@
-From: "gbr-ufs" <gbr-ufs@users.noreply.github.com>
+From: "gs-101" <gs-101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] any2nix-{api, website}: init
-Date: Fri, 25 Dec 2026 20:46:10 +0000
-Message-ID: <607358.rc5057061989@nixpkgs.nixlore.dev>
-In-Reply-To: <607358.rc5057005869@nixpkgs.nixlore.dev>
-References: <607358@nixpkgs.nixlore.dev> <607358.rc5057005869@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 20:54:48 +0000
+Message-ID: <607358.rc5057094788@nixpkgs.nixlore.dev>
+In-Reply-To: <607358.rc5056977833@nixpkgs.nixlore.dev>
+References: <607358@nixpkgs.nixlore.dev> <607358.rc5056977833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358#discussion_r5057061989
-X-GitHub-Login: gbr-ufs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607358#discussion_r5057094788
+X-GitHub-Login: gs-101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225204610.2rR5_3QFYWm1PbNq6Q8OiHnBTqWsoPxBnc6xA4PrTb0@z>
+Message-ID: <20261225205448.Qv3ftBADGjtVJqWyhdWH7OEf-V7Ufsz6KGvzKWw4ZoE@z>
 
-> diff --git a/pkgs/by-name/an/any2nix-website/package.nix b/pkgs/by-name/an/any2nix-website/package.nix
-> @@ -0,0 +1,71 @@
+> diff --git a/pkgs/by-name/an/any2nix-api/package.nix b/pkgs/by-name/an/any2nix-api/package.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +    cp -r --no-preserve=mode ${node_modules}/node_modules any2nix-website/
-> +    cd any2nix-website
-> +    bun build assets/js/index.js --outdir dist --minify
-> +    bun build assets/css/index.css --outdir dist --minify
-> +    rm -rf node_modules
-> +    cd ..
-> +  '';
-> +  passthru.updateScript = nix-update-script { };
+> +  passthru = {
+> +    tests = {
+> +      inherit (nixosTests) any2nix-api;
+> +    };
+> +    updateScript = nix-update-script { };
+> +  };
+> +  meta = {
+> +    description = "JSON-based API for translating from different formats to Nix.";
 
-It seems I forgot to do this in the commit for the `any2nix-website` module, thanks.
+- Ok.
+- There actually used to be changelogs. In #575331 you can see that I had changelogs set up. I read somewhere that Tangled didn't have changelogs for releases, but looking at https://tangled.org/tangled.org/core/tags/knot-v1.21.0 you can see that it actually uses Git tag messages for that. I need to update my setup.
+- I recently decided to not separate things with newlines on Nix. I forgot to update these other files.
