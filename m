@@ -1,15 +1,15 @@
-From: "zibaone" <zibaone@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kodiPackages.sendtokodi: 0.9.924 -> 0.11.3
-Date: Fri, 25 Dec 2026 23:23:09 +0000
-Message-ID: <570970.c8078938757@nixpkgs.nixlore.dev>
-In-Reply-To: <570970@nixpkgs.nixlore.dev>
-References: <570970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] n8n: 2.39.6 -> 3.6.8
+Date: Fri, 25 Dec 2026 23:24:26 +0000
+Message-ID: <607226.c8078962502@nixpkgs.nixlore.dev>
+In-Reply-To: <607226@nixpkgs.nixlore.dev>
+References: <607226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570970#issuecomment-8078938757
-X-GitHub-Login: zibaone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607226#issuecomment-8078962502
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- @GetPsyched Thanks for the clarification. I hadn't noticed that the policy had changed since I opened this PR. English isn't my native language so without LLM assistance, I'm harder for you to understand; that was my only intent.
+Splitting the PR would be nice if we can backport the latest 2.xx.x to the stable branch.
