@@ -1,28 +1,18 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tauon: use finalAttrs
-Date: Fri, 25 Dec 2026 17:17:24 +0000
-Message-ID: <607298.c8072074353@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2026 17:18:40 +0000
+Message-ID: <607298.r6509336319@nixpkgs.nixlore.dev>
 In-Reply-To: <607298@nixpkgs.nixlore.dev>
 References: <607298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607298#issuecomment-8072074353
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607298#pullrequestreview-6509336319
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225171724.l-DI53EAqiY9WoIIsCiIWK_-vrXm2aRPKdhYtCz1-Vc@z>
+Message-ID: <20261225171840.y7Rlp5LFKS-Epn_vkXwa2DntHXfNeAVEGd6q7v9k5q0@z>
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607298`
-Commit: `b5aefb0149389f6e25285b37d468b3fee1131035`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- tauon
+See earlier comment.
