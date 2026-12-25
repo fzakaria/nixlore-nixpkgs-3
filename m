@@ -1,41 +1,37 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/53] lz4: use meta.{pkg,cmake}ConfigModules, add test
-Date: Fri, 25 Dec 2026 13:44:24 +0000
-Message-ID: <607221.patch.f280dd24afc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/53] materialx: use meta.cmakeConfigModules
+Date: Fri, 25 Dec 2026 13:44:25 +0000
+Message-ID: <607221.patch.18f0f41c77ef@nixpkgs.nixlore.dev>
 In-Reply-To: <607221@nixpkgs.nixlore.dev>
 References: <607221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/f280dd24afc0752e81814661dc9e90d7b74bb717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221/commits/18f0f41c77ef6adc0ca4cf25cbef5e6cc1471e17
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lz/lz4/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/ma/materialx/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/lz/lz4/package.nix b/pkgs/by-name/lz/lz4/package.nix
-index cd80e9302417..d026cfed3c5b 100644
---- a/pkgs/by-name/lz/lz4/package.nix
-+++ b/pkgs/by-name/lz/lz4/package.nix
-@@ -50,7 +50,9 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/ma/materialx/package.nix b/pkgs/by-name/ma/materialx/package.nix
+index dbb9473444bc..e4292efec557 100644
+--- a/pkgs/by-name/ma/materialx/package.nix
++++ b/pkgs/by-name/ma/materialx/package.nix
+@@ -72,7 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     tests = {
+       cmake-config = testers.hasCmakeConfigModules {
+-        moduleNames = [ "MaterialX" ];
+         package = finalAttrs.finalPackage;
+       };
      };
-     pkg-config = testers.hasPkgConfigModules {
-       package = finalAttrs.finalPackage;
--      moduleNames = [ "liblz4" ];
-+    };
-+    cmake-config = testers.hasCmakeConfigModules {
-+      package = finalAttrs.finalPackage;
-     };
-   };
- 
-@@ -74,5 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "lz4";
-     maintainers = [ lib.maintainers.tobim ];
-     identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "lz4_project" finalAttrs.version;
-+    pkgConfigModules = [ "liblz4" ];
-+    cmakeConfigModules = [ "lz4" ];
+@@ -85,5 +84,6 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [ gador ];
+     platforms = lib.platforms.unix;
+     license = lib.licenses.asl20;
++    cmakeConfigModules = [ "MaterialX" ];
    };
  })
