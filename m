@@ -1,86 +1,109 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python3Packages.sunwatcher: drop
-Date: Fri, 25 Dec 2026 01:12:00 +0000
-Message-ID: <607097.patch.7cef661bd7fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python3Packages.teslajsonpy: drop
+Date: Fri, 25 Dec 2026 01:12:01 +0000
+Message-ID: <607097.patch.a33d88d245d8@nixpkgs.nixlore.dev>
 In-Reply-To: <607097@nixpkgs.nixlore.dev>
 References: <607097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/7cef661bd7fc0dc8d508d8315c6c63cb85ddf310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607097/commits/a33d88d245d85dec21c52a4d60bca6e5dc59e6c4
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sunwatcher/default.nix     | 34 -------------------
+ .../python-modules/teslajsonpy/default.nix    | 57 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 36 deletions(-)
- delete mode 100644 pkgs/development/python-modules/sunwatcher/default.nix
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 59 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/teslajsonpy/default.nix
 
-diff --git a/pkgs/development/python-modules/sunwatcher/default.nix b/pkgs/development/python-modules/sunwatcher/default.nix
+diff --git a/pkgs/development/python-modules/teslajsonpy/default.nix b/pkgs/development/python-modules/teslajsonpy/default.nix
 deleted file mode 100644
-index b0d11070116a..000000000000
---- a/pkgs/development/python-modules/sunwatcher/default.nix
+index b877e45c7e40..000000000000
+--- a/pkgs/development/python-modules/teslajsonpy/default.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
+@@ -1,57 +0,0 @@
 -{
 -  lib,
+-  aiohttp,
+-  authcaptureproxy,
+-  backoff,
+-  beautifulsoup4,
 -  buildPythonPackage,
--  fetchPypi,
--  requests,
--  setuptools,
+-  fetchFromGitHub,
+-  httpx,
+-  orjson,
+-  poetry-core,
+-  pytest-asyncio,
+-  pytestCheckHook,
+-  tenacity,
+-  wrapt,
 -}:
 -
--buildPythonPackage rec {
--  pname = "sunwatcher";
--  version = "0.2.1";
+-buildPythonPackage (finalAttrs: {
+-  pname = "teslajsonpy";
+-  version = "3.15.0";
 -  pyproject = true;
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-u0vHCw0h0h6pgadBLPBSwv/4CXNj+3HIJCEtt2rdlWs=";
+-  src = fetchFromGitHub {
+-    owner = "zabuldon";
+-    repo = "teslajsonpy";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-hPb39qaFUZbUmUfyDvsIagu7WxKZaL138uDj1S6eWGw=";
 -  };
 -
--  build-system = [ setuptools ];
+-  build-system = [ poetry-core ];
 -
--  dependencies = [ requests ];
+-  dependencies = [
+-    authcaptureproxy
+-    aiohttp
+-    backoff
+-    beautifulsoup4
+-    httpx
+-    orjson
+-    tenacity
+-    wrapt
+-  ];
 -
--  # Project has no tests
--  doCheck = false;
+-  nativeCheckInputs = [
+-    pytest-asyncio
+-    pytestCheckHook
+-  ];
 -
--  pythonImportsCheck = [ "sunwatcher" ];
+-  pythonImportsCheck = [ "teslajsonpy" ];
 -
 -  meta = {
--    description = "Python module for the SolarLog HTTP API";
--    homepage = "https://bitbucket.org/Lavode/sunwatcher/src/master/";
+-    description = "Python library to work with Tesla API";
+-    homepage = "https://github.com/zabuldon/teslajsonpy";
+-    changelog = "https://github.com/zabuldon/teslajsonpy/releases/tag/${finalAttrs.src.tag}";
 -    license = lib.licenses.asl20;
 -    maintainers = with lib.maintainers; [ fab ];
 -  };
--}
+-})
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index f42dde2ca6a9..f482a1bcda2a 100644
+index f482a1bcda2a..28331261d376 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -912,6 +912,7 @@ mapAliases {
-   strawberry-django = strawberry-graphql-django; # Added 2026-07-14
-   subunit2sql = throw "subunit2sql has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-04
-   subunit = python-subunit; # added 2026-06-21
-+  sunwatcher = throw "'sunwatcher' was removed because Home Assistant now uses 'solarlog-cli'"; # added 2026-12-24
-   supafunc = throw "'supafunc' has been replaced by 'supabase-functions'"; # Added 2026-03-08
-   supervise_api = throw "'supervise_api' has been renamed to/replaced by 'supervise-api'"; # Converted to throw 2025-10-29
-   swh-perfecthash = throw "'swh-perfecthash' has been renamed to/replaced by 'swh-shard'"; # added 2025-11-13
+@@ -934,6 +934,7 @@ mapAliases {
+   tensorflow-tensorboard = throw "'tensorflow-tensorboard' has been renamed to/replaced by 'tensorboard'"; # Converted to throw 2025-10-29
+   tensorflow-tensorboard_2 = throw "'tensorflow-tensorboard_2' has been renamed to/replaced by 'tensorflow-tensorboard'"; # Converted to throw 2025-10-29
+   termstyle = throw "'termstyle' has been removed, since it is unmaintained upstream"; # Added 2026-07-24
++  teslajsonpy = throw "'teslajsonpy' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+   testing-postgresql = throw "testing-postgresql has been removed, since it is unmaintained since 2017"; # added 2025-05-25
+   textwrap3 = throw "'textwrap3' has been removed, since it had no consumers in nixpkgs"; # Added 2026-07-24
+   tgcrypto = throw "'tgcrypto' has been removed as it was archived upstream"; # Added 2026-03-21
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8b417f9dd0d9..584ac3aaaf9b 100644
+index 584ac3aaaf9b..68419485a438 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20574,8 +20574,6 @@ self: super: with self; {
+@@ -20926,8 +20926,6 @@ self: super: with self; {
  
-   suntime = callPackage ../development/python-modules/suntime { };
+   tesla-wall-connector = callPackage ../development/python-modules/tesla-wall-connector { };
  
--  sunwatcher = callPackage ../development/python-modules/sunwatcher { };
+-  teslajsonpy = callPackage ../development/python-modules/teslajsonpy { };
 -
-   sunweg = callPackage ../development/python-modules/sunweg { };
+   teslemetry-stream = callPackage ../development/python-modules/teslemetry-stream { };
  
-   supabase = callPackage ../development/python-modules/supabase { };
+   tess = callPackage ../development/python-modules/tess { };
