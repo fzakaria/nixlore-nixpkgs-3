@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequoia-chameleon-gnupg: 0.13.1 -> 0.13.2
-Date: Sat, 26 Dec 2026 02:50:40 +0000
-Message-ID: <607479.c8082849735@nixpkgs.nixlore.dev>
-In-Reply-To: <607479@nixpkgs.nixlore.dev>
-References: <607479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] treewide: enable structuredAttrs for go packages requiring ldflags changes
+Date: Sat, 26 Dec 2026 02:50:52 +0000
+Message-ID: <606552.c8082853173@nixpkgs.nixlore.dev>
+In-Reply-To: <606552@nixpkgs.nixlore.dev>
+References: <606552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607479#issuecomment-8082849735
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552#issuecomment-8082853173
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/607215
+these are also broken on master when i do `--check` it seems. going to merge. thanks for your work.
