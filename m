@@ -1,43 +1,41 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] opencl-clhpp: use meta.{pkg,cmake}ConfigModules, add test
-Date: Sat, 26 Dec 2026 20:33:03 +0000
-Message-ID: <607759.patch.273c63a33ca1@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] openimagedenoise: use meta.cmakeConfigModules
+Date: Sat, 26 Dec 2026 20:33:04 +0000
+Message-ID: <607759.patch.8bd53c1ad667@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/273c63a33ca1ba4cab97243eb9e1b54e567cc254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/8bd53c1ad667b58d543af95368cd7d5cefcc53a1
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/opencl-clhpp/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/op/openimagedenoise/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/op/opencl-clhpp/package.nix b/pkgs/by-name/op/opencl-clhpp/package.nix
-index 0ef6776ff350..2e1459f9125f 100644
---- a/pkgs/by-name/op/opencl-clhpp/package.nix
-+++ b/pkgs/by-name/op/opencl-clhpp/package.nix
-@@ -43,8 +43,11 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru.tests = {
-     pkg-config = testers.hasPkgConfigModules {
-       package = finalAttrs.finalPackage;
--      moduleNames = [ "OpenCL-CLHPP" ];
-       # Package version does not match the pkg-config module version.
-+      versionCheck = false;
-+    };
-+    cmake-config = testers.hasCmakeConfigModules {
-+      package = finalAttrs.finalPackage;
-     };
-   };
+diff --git a/pkgs/by-name/op/openimagedenoise/package.nix b/pkgs/by-name/op/openimagedenoise/package.nix
+index 3bc65519c959..09367bacc328 100644
+--- a/pkgs/by-name/op/openimagedenoise/package.nix
++++ b/pkgs/by-name/op/openimagedenoise/package.nix
+@@ -59,10 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeFeature "TBB_ROOT" "${onetbb}")
+   ];
  
-@@ -54,5 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.asl20;
-     maintainers = [ lib.maintainers.xokdvium ];
+-  passthru.tests.cmake-config = testers.hasCmakeConfigModules {
+-    moduleNames = [ "OpenImageDenoise" ];
+-    package = finalAttrs.finalPackage;
+-  };
++  passthru.tests.cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
+ 
+   meta = {
+     homepage = "https://www.openimagedenoise.org";
+@@ -71,5 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = [ lib.maintainers.leshainc ];
      platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "OpenCL-CLHPP" ];
-+    cmakeConfigModules = [ "OpenCLHeadersCpp" ];
+     changelog = "https://github.com/RenderKit/oidn/blob/v${finalAttrs.version}/CHANGELOG.md";
++    cmakeConfigModules = [ "OpenImageDenoise" ];
    };
  })
