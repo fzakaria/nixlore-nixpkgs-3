@@ -1,37 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notify-client: 0.1.5 -> 0.1.6, Fix build with rust 1.100
-Date: Sat, 26 Dec 2026 04:57:39 +0000
-Message-ID: <607514.c8085022833@nixpkgs.nixlore.dev>
-In-Reply-To: <607514@nixpkgs.nixlore.dev>
-References: <607514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antiword: 0.37-unstable-2026-06-03 -> 0.38.2 (#603678)
+Date: Sat, 26 Dec 2026 04:57:51 +0000
+Message-ID: <604817.merged.1798261071@nixpkgs.nixlore.dev>
+In-Reply-To: <604817@nixpkgs.nixlore.dev>
+References: <604817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607514#issuecomment-8085022833
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604817
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607514`
-Commit: `f917096529e10e7724be1da55c0b1d5f68690621`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- notify-client
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- notify-client
-
----
-### `aarch64-darwin`
+Merged into master as 87f25cf063c3053ba3fab7e3821a54b3f888c428.
