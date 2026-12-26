@@ -1,84 +1,43 @@
-From: "Ashley Nelson" <amn@fantashley.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/81] barman: 3.20.1 -> 3.21.0
-Date: Sat, 26 Dec 2026 17:02:35 +0000
-Message-ID: <607698.patch.12818b8e580c@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/81] gickup: 0.10.47 -> 0.10.48
+Date: Sat, 26 Dec 2026 17:02:36 +0000
+Message-ID: <607698.patch.6a223649dee2@nixpkgs.nixlore.dev>
 In-Reply-To: <607698@nixpkgs.nixlore.dev>
 References: <607698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/12818b8e580c9427504974832df6e09cd7660da1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/6a223649dee21e744e1beb4d2488d9792a51b41e
 X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/EnterpriseDB/barman/blob/release/3.21.0/RELNOTES.md
-Assisted-by: Claude Code (Claude Opus 5.6)
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
- pkgs/by-name/ba/barman/02-py-stdlib-stat.patch | 14 +++-----------
- pkgs/by-name/ba/barman/package.nix             |  6 ++----
- 2 files changed, 5 insertions(+), 15 deletions(-)
+ pkgs/by-name/gi/gickup/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ba/barman/02-py-stdlib-stat.patch b/pkgs/by-name/ba/barman/02-py-stdlib-stat.patch
-index 6a7133ef88a8..e9b83577d954 100644
---- a/pkgs/by-name/ba/barman/02-py-stdlib-stat.patch
-+++ b/pkgs/by-name/ba/barman/02-py-stdlib-stat.patch
-@@ -1,16 +1,8 @@
- diff --git a/src/barman/fs.py b/src/barman/fs.py
--index 3870a342..955d6eae 100644
-+index 859164f..960de5e 100644
- --- a/src/barman/fs.py
- +++ b/src/barman/fs.py
--@@ -17,6 +17,7 @@
-- # along with Barman.  If not, see <http://www.gnu.org/licenses/>.
-- 
-- import logging
--+import os
-- import re
-- import shutil
-- import sys
--@@ -163,26 +164,7 @@ class UnixLocalCommand(object):
-+@@ -164,26 +164,7 @@ class UnixLocalCommand(object):
-          """
-          if not self.exists(path):
-              raise FsOperationFailed("Following path does not exist: %s" % path)
-@@ -38,7 +30,7 @@ index 3870a342..955d6eae 100644
-  
-      def validate_file_mode(self, path, mode):
-          """
--@@ -434,15 +416,7 @@ class UnixLocalCommand(object):
-+@@ -443,15 +424,7 @@ class UnixLocalCommand(object):
-          """
-          if not self.exists(path):
-              raise FsOperationFailed("Following path does not exist: %s" % path)
-diff --git a/pkgs/by-name/ba/barman/package.nix b/pkgs/by-name/ba/barman/package.nix
-index d66f4b413cab..9a59fa59f2b9 100644
---- a/pkgs/by-name/ba/barman/package.nix
-+++ b/pkgs/by-name/ba/barman/package.nix
-@@ -9,14 +9,14 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "barman";
--  version = "3.20.1";
-+  version = "3.21.0";
-   pyproject = true;
+diff --git a/pkgs/by-name/gi/gickup/package.nix b/pkgs/by-name/gi/gickup/package.nix
+index 99cf2a9cbf94..95a2a20bcca1 100644
+--- a/pkgs/by-name/gi/gickup/package.nix
++++ b/pkgs/by-name/gi/gickup/package.nix
+@@ -8,17 +8,17 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "gickup";
+-  version = "0.10.47";
++  version = "0.10.48";
+   __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "EnterpriseDB";
-     repo = "barman";
-     tag = "release/${finalAttrs.version}";
--    hash = "sha256-wNagSqTuDHGnqUW/DWQ42juse5F+WPsvevB0OLhH06U=";
-+    hash = "sha256-Qr1z+yqgXeDUs0f5ThROnhwYx/ngOVryGHIym0CWNNc=";
+     owner = "cooperspencer";
+     repo = "gickup";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Wa5G7As/eoRytyojsUSciKkVtJ3SoamyZy5t1vd/WBE=";
++    hash = "sha256-xIr9rRleFBcd++2AW64hmkJ+pIEKP6OBzs1EpLB6uVg=";
    };
  
-   patches = [
-@@ -29,8 +29,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   postPatch = ''
-     substituteInPlace src/barman/encryption.py \
-       --replace-fail '"file"' '"${lib.getExe file}"'
--    substituteInPlace pyproject.toml \
--      --replace-fail 'uv_build>=0.11.17,<0.13' 'uv_build>=0.11.17'
-   '';
+-  vendorHash = "sha256-MF5nvbtJBJSZ7y1o3dH2F8dcdNJP+cogV1q5b0o9NcM=";
++  vendorHash = "sha256-kgXHjW1wDaueMSo3KnCn45sHp+BbVjyjmeBzoFZLTbI=";
  
-   build-system = with python3Packages; [
+   ldflags = [ "-X main.version=${finalAttrs.version}" ];
+ 
