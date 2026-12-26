@@ -1,54 +1,28 @@
-From: "curoky" <cccuroky@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] temporal_capi: fix installCheckPhase for cross and static builds
-Date: Sat, 26 Dec 2026 05:27:37 +0000
-Message-ID: <607525.patch.1b614e8ff03f@nixpkgs.nixlore.dev>
-In-Reply-To: <607525@nixpkgs.nixlore.dev>
-References: <607525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.httpx2: 2.18.1 -> 2.18.3
+Date: Sat, 26 Dec 2026 05:28:06 +0000
+Message-ID: <607487.c8085542247@nixpkgs.nixlore.dev>
+In-Reply-To: <607487@nixpkgs.nixlore.dev>
+References: <607487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607525/commits/1b614e8ff03f23cb3fb4b1bba0460309ddb7d8d7
-X-GitHub-Login: curoky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607487#issuecomment-8085542247
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`installCheckPhase` invoked bare `pkg-config`, `cc`, and `c++` and passed
-the combined `--cflags --libs` flags before the source file, which broke
-both cross-compilation (where tools are target-prefixed) and static
-linking (where `-ltemporal_capi` must follow the source file).
+## `nixpkgs-review` result
 
-Use `$PKG_CONFIG`, `$CC`, and `$CXX`, split `CFLAGS` and `LIBS` so
-`$LIBS` comes after the source file, and guard `doInstallCheck` with
-`stdenv.buildPlatform.canExecute stdenv.hostPlatform`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607487 --package python3Packages.httpx2 --package python3Packages.httpcore2`
+Commit: `663b44697849b2841def5afb24210b99990e49ff`
+
 ---
- pkgs/by-name/te/temporal_capi/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/te/temporal_capi/package.nix b/pkgs/by-name/te/temporal_capi/package.nix
-index 9442a6953ac7..fe6edbf39318 100644
---- a/pkgs/by-name/te/temporal_capi/package.nix
-+++ b/pkgs/by-name/te/temporal_capi/package.nix
-@@ -77,7 +77,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   # We don't want to run Rust checks, we only check the resulting lib using C/C++ in the installCheckPhase.
-   doCheck = false;
--  doInstallCheck = true;
-+  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-   nativeInstallCheckInputs = [
-     stdenv.cc
-     pkg-config
-@@ -85,10 +85,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   installCheckPhase = ''
-     runHook preInstallCheck
- 
--    FLAGS=$(PKG_CONFIG_PATH="$dev/lib/pkgconfig" pkg-config --cflags --libs temporal_capi)
--    cc $FLAGS temporal_capi/tests/c/simple.c -o c_test
-+    CFLAGS=$(PKG_CONFIG_PATH="$dev/lib/pkgconfig" "$PKG_CONFIG" --cflags temporal_capi)
-+    LIBS=$(PKG_CONFIG_PATH="$dev/lib/pkgconfig" "$PKG_CONFIG" --libs temporal_capi)
-+    "$CC" $CFLAGS temporal_capi/tests/c/simple.c -o c_test $LIBS
-     ./c_test
--    c++ $FLAGS temporal_capi/tests/cpp/simple.cpp -o cpp_test
-+    "$CXX" $CFLAGS temporal_capi/tests/cpp/simple.cpp -o cpp_test $LIBS
-     ./cpp_test
- 
-     runHook postInstallCheck
+  ✅ 2 packages built:
+
+- python3Packages.httpx2
+- python3Packages.httpcore2
