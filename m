@@ -1,42 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/81] python3Packages.validate-pyproject-schema-store: 2026.12.15 -> 2026.12.24
-Date: Sat, 26 Dec 2026 17:02:44 +0000
-Message-ID: <607698.patch.bbac13f3bed2@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/81] mill: 1.4.1 -> 1.4.2
+Date: Sat, 26 Dec 2026 17:02:45 +0000
+Message-ID: <607698.patch.46c90d511219@nixpkgs.nixlore.dev>
 In-Reply-To: <607698@nixpkgs.nixlore.dev>
 References: <607698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/bbac13f3bed2ecfd403cabb59e52368269523145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/46c90d51121911ef03461126019c93c7c737f623
 X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/henryiii/validate-pyproject-schema-store/compare/2026.12.15...2026.12.24
-
-Changelog: https://github.com/henryiii/validate-pyproject-schema-store/releases/tag/2026.12.24
 ---
- .../validate-pyproject-schema-store/default.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mi/mill/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/validate-pyproject-schema-store/default.nix b/pkgs/development/python-modules/validate-pyproject-schema-store/default.nix
-index 5806ecd7593c..ee2f0de66846 100644
---- a/pkgs/development/python-modules/validate-pyproject-schema-store/default.nix
-+++ b/pkgs/development/python-modules/validate-pyproject-schema-store/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "validate-pyproject-schema-store";
--  version = "2026.12.15";
-+  version = "2026.12.24";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "henryiii";
-     repo = "validate-pyproject-schema-store";
-     tag = finalAttrs.version;
--    hash = "sha256-5EE6JtoBejGtpxCSoaM2RAPJo6XnwQX5gwCQuaSKxvU=";
-+    hash = "sha256-j+W93xI3bMZmoMm7c2RGDRn/NcW70L63vCLURmEt2uE=";
+diff --git a/pkgs/by-name/mi/mill/package.nix b/pkgs/by-name/mi/mill/package.nix
+index c670c2308237..43187d8ce2ae 100644
+--- a/pkgs/by-name/mi/mill/package.nix
++++ b/pkgs/by-name/mi/mill/package.nix
+@@ -24,15 +24,15 @@ let
+   sources = {
+     aarch64-darwin = {
+       suffix = "native-mac-aarch64";
+-      hash = "sha256-l9XxJYC0gEyDgbi4WbaAZ8246bSkhyAI+XS1YmQAl2I=";
++      hash = "sha256-V06vg9/wIVvI9X4ECtd85L+3rW8PI1Mc0N7Q0HN0zek=";
+     };
+     aarch64-linux = {
+       suffix = "native-linux-aarch64";
+-      hash = "sha256-PwaJAzW+SoiNg3zKLJPl52mZ+zEnLsu8VRt7YZV9sFI=";
++      hash = "sha256-Gt0RC1Rq/YeLSbH6ltmQCGCy4ymsZvOUC4ocznXEuNQ=";
+     };
+     x86_64-linux = {
+       suffix = "native-linux-amd64";
+-      hash = "sha256-Kya1PhMeFIPhbie3e5riZxlT0r2vc2WnDCbCcmmSbW4=";
++      hash = "sha256-hyX9vuj7M/ujCCKiCBk6sxzA/lAwt3ojxMVfuX13F54=";
+     };
    };
  
-   build-system = [ hatchling ];
+@@ -42,7 +42,7 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "mill";
+-  version = "1.4.1";
++  version = "1.4.2";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
