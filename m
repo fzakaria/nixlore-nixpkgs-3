@@ -1,54 +1,35 @@
-From: "jdannenberg" <jdannenberg@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] peergos: 1.46.0 -> 1.50.0
-Date: Mon, 21 Dec 2026 08:45:32 +0000
-Message-ID: <605389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mp4v2: 2.1.3 -> 2.1.4
+Date: Sat, 26 Dec 2026 14:51:00 +0000
+Message-ID: <606793.c8095804212@nixpkgs.nixlore.dev>
+In-Reply-To: <606793@nixpkgs.nixlore.dev>
+References: <606793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605389
-X-GitHub-Login: jdannenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606793#issuecomment-8095804212
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221084532.eBPsxyZCOOxKRhyGCpq-0tlIyVL9SaDcOLxAMTr0cN4@z>
 
-pqc https://github.com/Peergos/web-ui/releases/tag/v1.48.0
+## `nixpkgs-review` result
 
-and trashbin, improved pqc speeds, security fixes and more in https://github.com/Peergos/web-ui/releases/tag/v1.49.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 606793`
+Commit: `780e6baed48182effbd96e8614d20e0cc5d6a386`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605389
-base-commit: 743573ec5ce53769232928e472cedb8c3910a6d5
+### `x86_64-linux`
+
+  ✅ 9 packages built:
+
+- aaxtomp3
+- mp4v2
+- tageditor
+- kid3-cli
+- zoneminder
+- kid3-qt
+- mixxx
+- kid3 (kid3-kde)
+- lollypop
