@@ -1,25 +1,17 @@
-From: "giorgiga" <giorgiga@users.noreply.github.com>
+From: "rrittste" <rrittste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snapper: create subvols automatically
-Date: Sat, 26 Dec 2026 15:19:46 +0000
-Message-ID: <368449.c8096402008@nixpkgs.nixlore.dev>
-In-Reply-To: <368449@nixpkgs.nixlore.dev>
-References: <368449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/versitygw: init module
+Date: Sat, 26 Dec 2026 15:20:59 +0000
+Message-ID: <593874.rc5061308465@nixpkgs.nixlore.dev>
+In-Reply-To: <593874.rc4778331819@nixpkgs.nixlore.dev>
+References: <593874@nixpkgs.nixlore.dev> <593874.rc4778331819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368449#issuecomment-8096402008
-X-GitHub-Login: giorgiga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593874#discussion_r5061308465
+X-GitHub-Login: rrittste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PlutoniumByte
+> diff --git a/nixos/modules/services/web-servers/versitygw.md b/nixos/modules/services/web-servers/versitygw.md
 
-`RequireMount` doesn't replace a check in the script: `RequireMount` adds `Wants~ and `After` for any mounts in the required path (ie. it starts any such mounts before the service) - it doesn't fail the service if a path isn't a subvolume.
-
-Still, it could make sense to add it... I'm not saying it doesn't :)
-
-In general, nixpkgs' services don't use `RequireMount` (or `AssertPathIs*`): `grep -r RequireMount <nixpkgs-worktree>` returns zero matches... IDK if it's a deliberate choice or an accident.
-
----
-
-As for the "Inode 256" thing, I'm not sure to follow: `btrfs subvolume show <somepath>` does error out if `somepath` isn't a subvolume (maybe the behavior changed at some point? I'm on btrfs-progs v7.1)
+- Hopefully the rewrite is more focused on the relevant stuff.
