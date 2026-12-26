@@ -1,29 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc912: fix cross build picking up target libffi
-Date: Sat, 26 Dec 2026 21:39:07 +0000
-Message-ID: <607766.rc5062931811@nixpkgs.nixlore.dev>
-In-Reply-To: <607766.patch.f5c3cccf5d00@nixpkgs.nixlore.dev>
-References: <607766@nixpkgs.nixlore.dev> <607766.patch.f5c3cccf5d00@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass: enable Wayland support by default on Linux
+Date: Sat, 26 Dec 2026 21:39:36 +0000
+Message-ID: <607695.rc5062933680@nixpkgs.nixlore.dev>
+In-Reply-To: <607695.patch.8be285e564e4@nixpkgs.nixlore.dev>
+References: <607695@nixpkgs.nixlore.dev> <607695.patch.8be285e564e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607766#discussion_r5062931811
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607695#discussion_r5062933680
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -328,6 +328,24 @@
-> [...]
->        ]
->  
-> +      # Fixes cross-compilation, 9.12 won't get this fix
-> +      # https://gitlab.haskell.org/ghc/ghc/-/issues/28053 krank:ignore-line
-> +      ++
-> +        lib.optionals
-> +          (
-> +            stdenv.hostPlatform != stdenv.targetPlatform
+> diff --git a/pkgs/by-name/pa/pass/package.nix b/pkgs/by-name/pa/pass/package.nix
+> @@ -26,7 +26,7 @@
+>    dmenu ? null,
+>    x11Support ? !stdenv.hostPlatform.isDarwin,
+>    dmenuSupport ? (x11Support || waylandSupport),
+> -  waylandSupport ? false,
+> +  waylandSupport ? stdenv.hostPlatform.isLinux,
 
-If we do this comparison at all, it should use `lib.systems.equals`.
-
-However, I think we should just unconditionally apply the patch. There is no harm to it, right?
+Use `lib.meta.availableOn stdenv.hostPlatform wayland`
