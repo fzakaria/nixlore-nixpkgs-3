@@ -1,76 +1,55 @@
 From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-conduit: 0.10.17 -> 0.10.18
-Date: Sat, 26 Dec 2026 08:12:33 +0000
-Message-ID: <607546.c8088393676@nixpkgs.nixlore.dev>
-In-Reply-To: <607546@nixpkgs.nixlore.dev>
-References: <607546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-conduit: 0.10.17 -> 0.10.18
+Date: Sat, 26 Dec 2026 07:36:04 +0000
+Message-ID: <607546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607546#issuecomment-8088393676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607546
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226073604.k_imPxCTtjac352b3eIXk1IOLSXjub594t6DuERMAfM@z>
 
-## :white_check_mark: `nixpkgs-review` result
+[release](https://gitlab.com/famedly/conduit/-/tags/v0.10.18)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+> Fixes a vulnerability where a local user could join a restricted room without being in any of the
+rooms required to join.
 
-Command: `nixpkgs-review pr 607546`
-Commit: [`f129a696a8575507a96e0a4c74635f6a33338e70`](https://github.com/NixOS/nixpkgs/commit/f129a696a8575507a96e0a4c74635f6a33338e70) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f129a696a8575507a96e0a4c74635f6a33338e70..pull/607546/head))
-Merge: [`a803735909c32b2d241e660e6f634621c7ee378f`](https://github.com/NixOS/nixpkgs/commit/a803735909c32b2d241e660e6f634621c7ee378f)
+## Things done
 
-Logs: https://github.com/Vonfry/nixpkgs-review-gha/actions/runs/51916433575/attempts/2
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Download packages from cache:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://vonfry-nixpkgs-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    vonfry-nixpkgs-review.cachix.org-1:uFeNq5O9aboWs5/u62APA8ODSuYMUiUFI8iAzh2wYjs=
-  ' \
-  /nix/store/170fqmgkzbchdp6mldnc1ng5720qzncx-matrix-conduit-0.10.18
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://vonfry-nixpkgs-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    vonfry-nixpkgs-review.cachix.org-1:uFeNq5O9aboWs5/u62APA8ODSuYMUiUFI8iAzh2wYjs=
-  ' \
-  /nix/store/v5fkf8gwf5n5mj7vgcrx92iyiicflb4n-matrix-conduit-0.10.18
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://vonfry-nixpkgs-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    vonfry-nixpkgs-review.cachix.org-1:uFeNq5O9aboWs5/u62APA8ODSuYMUiUFI8iAzh2wYjs=
-  ' \
-  /nix/store/fwpvqlh5jfps207x364gyrx6dxzgi6n2-matrix-conduit-0.10.18
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- matrix-conduit
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- matrix-conduit
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- matrix-conduit
+GitHub: https://github.com/NixOS/nixpkgs/pull/607546
+base-commit: 033feeb8270d3805925841aa23d9ff875475c1a3
