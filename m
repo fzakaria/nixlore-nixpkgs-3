@@ -1,50 +1,114 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.skytemple-files: fix build
-Date: Sat, 26 Dec 2026 22:25:13 +0000
-Message-ID: <607796.patch.f3cb7fcbe79d@nixpkgs.nixlore.dev>
-In-Reply-To: <607796@nixpkgs.nixlore.dev>
-References: <607796@nixpkgs.nixlore.dev>
+Subject: Tracking: flit-core 4 related build failures
+Date: Sat, 26 Dec 2026 20:33:24 +0000
+Message-ID: <607761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607796/commits/f3cb7fcbe79d31b4ac29d719ef7d563598b52f47
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607761
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226203324.hYGDFgSUht0CTkHS3CV4T8NcxiOElavT20qnStx3mM0@z>
+
+Most of the failure can be dealt with `pythonRelaxBuildSystem = [ "flit-core" ];`
+
+- [ ] `apio`
+- [ ] `cambrinary`
+- [ ] `circus` #607744
+- [ ] `doitlive` #607507
+- [ ] `h5glance` #607749
+- [ ] `pip-audit`
+- [ ] `pybugz` #607752
+- [ ] `python3Packages.aiohttp-remotes`
+- [ ] `python3Packages.aioprocessing`
+- [ ] `python3Packages.apeye`
+- [ ] `python3Packages.apispec-webframeworks`
+- [ ] `python3Packages.arviz-plots`
+- [ ] `python3Packages.asgineer`
+- [ ] `python3Packages.bash-kernel`
+- [ ] `python3Packages.bottombar`
+- [ ] `python3Packages.castepxbin`
+- [ ] `python3Packages.conda-package-streaming`
+- [ ] `python3Packages.construct-classes` #607741
+- [ ] `python3Packages.deep-chainmap`
+- [ ] `python3Packages.distrax`
+- [ ] `python3Packages.django-health-check`
+- [ ] `python3Packages.drf-standardized-errors`
+- [ ] `python3Packages.esper`
+- [ ] `python3Packages.fhirpy`
+- [ ] `python3Packages.flake8-length`
+- [ ] `python3Packages.flask-admin`
+- [ ] `python3Packages.flask-dance`
+- [ ] `python3Packages.flask-principal`
+- [ ] `python3Packages.flask-session`
+- [ ] `python3Packages.formbox`
+- [ ] `python3Packages.gidgethub`
+- [ ] `python3Packages.gspread`
+- [ ] `python3Packages.hid-parser`
+- [ ] `python3Packages.ipfshttpclient`
+- [ ] `python3Packages.ipwhl`
+- [ ] `python3Packages.itemdb`
+- [ ] `python3Packages.jupyter-cache`
+- [ ] `python3Packages.kantoku`
+- [ ] `python3Packages.loca`
+- [ ] `python3Packages.marshmallow`
+- [ ] `python3Packages.marshmallow-oneofschema`
+- [ ] `python3Packages.mdformat-admon`
+- [ ] `python3Packages.mdformat-footnote`
+- [ ] `python3Packages.mdformat-frontmatter`
+- [ ] `python3Packages.mdformat-gfm-alerts`
+- [ ] `python3Packages.mdformat-simple-breaks`
+- [ ] `python3Packages.measurement`
+- [ ] `python3Packages.mkdocs-awesome-nav`
+- [ ] `python3Packages.mopidyapi`
+- [ ] `python3Packages.orbax-export`
+- [ ] `python3Packages.pallets-sphinx-themes`
+- [ ] `python3Packages.perfplot` #607755
+- [ ] `python3Packages.pkgutil-resolve-name`
+- [ ] `python3Packages.pynetdicom`
+- [ ] `python3Packages.pypdf2`
+- [ ] `python3Packages.pysmarlaapi`
+- [ ] `python3Packages.pytest-cid`
+- [ ] `python3Packages.pytest-notebook`
+- [ ] `python3Packages.qpsolvers`
+- [ ] `python3Packages.rendercanvas`
+- [ ] `python3Packages.requests-download`
+- [ ] `python3Packages.rich-argparse-plus`
+- [ ] `python3Packages.robot-descriptions`
+- [ ] `python3Packages.seekpath`
+- [ ] `python3Packages.sigstore-protobuf-specs`
+- [ ] `python3Packages.skyboxremote`
+- [ ] `python3Packages.sphinx-jupyterbook-latex`
+- [ ] `python3Packages.sphinx-mdinclude`
+- [ ] `python3Packages.sphinx-tippy`
+- [ ] `python3Packages.sphinxcontrib-confluencebuilder`
+- [ ] `python3Packages.ssdp`
+- [ ] `python3Packages.stm32loader`
+- [ ] `python3Packages.stringly`
+- [ ] `python3Packages.svg-py`
+- [ ] `python3Packages.taxi`
+- [ ] `python3Packages.textblob`
+- [ ] `python3Packages.turnt`
+- [ ] `python3Packages.tweepy`
+- [ ] `python3Packages.ufmt`
+- [ ] `python3Packages.undefined`
+- [ ] `python3Packages.unique-log-filter`
+- [ ] `python3Packages.utitools`
+- [ ] `python3Packages.vaa`
+- [ ] `python3Packages.validobj`
+- [ ] `python3Packages.virtual-glob`
+- [ ] `python3Packages.webargs` #607756
+- [ ] `python3Packages.wikitextparser`
+- [ ] `python3Packages.xclim`
+- [ ] `python3Packages.yeelight`
+- [ ] `rivalcfg`
+- [ ] `spf-engine`
+- [ ] `theharvester`
+- [ ] `trueseeing`
+- [ ] `typstwriter`
+- [ ] `user-scanner`
+- [ ] `yle-dl`
 
 ---
- .../python-modules/skytemple-files/default.nix     | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/pkgs/development/python-modules/skytemple-files/default.nix b/pkgs/development/python-modules/skytemple-files/default.nix
-index da4073032608..7802f347fe6f 100644
---- a/pkgs/development/python-modules/skytemple-files/default.nix
-+++ b/pkgs/development/python-modules/skytemple-files/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
- 
-   # build-system
-   setuptools,
-@@ -46,6 +47,19 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-s7r6wS7H19+is3CFr+dLaTiq0N/gaO/8IFknmr+OAJk=";
-   };
- 
-+  patches = [
-+    # Fix compatibility with Pillow 13, pending upstream inclusion:
-+    # https://github.com/SkyTemple/skytemple-files/pull/593
-+    (fetchpatch {
-+      url = "https://github.com/SkyTemple/skytemple-files/commit/b9ef40dc9e080b762e7e7332cfd922d893868e31.patch";
-+      includes = [
-+        "skytemple_files/common/tiled_image.py"
-+        "skytemple_files/common/util.py"
-+      ];
-+      hash = "sha256-7R1C/F5rhFjk8cC4CZ8hohx6Rlh9VqLttyFreIeMd2Y=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace \
-       skytemple_files/patch/arm_patcher.py \
+GitHub: https://github.com/NixOS/nixpkgs/issues/607761
