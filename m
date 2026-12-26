@@ -1,21 +1,41 @@
-From: "sojuo" <sojuo@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Feature Request: OpenCode with Web UI
-Date: Sat, 26 Dec 2026 04:25:27 +0000
-Message-ID: <607511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cmake: reserve space for Swift install names on Darwin
+Date: Sat, 26 Dec 2026 04:27:02 +0000
+Message-ID: <606039.c8084506009@nixpkgs.nixlore.dev>
+In-Reply-To: <606039@nixpkgs.nixlore.dev>
+References: <606039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607511
-X-GitHub-Login: sojuo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606039#issuecomment-8084506009
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/c6886d43ba48ee635b6fdd0959ce725b4d72efd2/pkgs/by-name/op/opencode/package.nix#L151
+## `nixpkgs-review` result
 
-The Nixpkgs opencode package currently builds with `--skip-web-ui`, the
-Web UI assets are omitted from the package.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I would like to be able to use Web UI when using OpenCode; I hope that the OpenCode in this package can support Web UI, or that a separate package supporting Web UI can be created.
+Command: `nixpkgs-review pr 606039 --package cmake`
+Commit: `12d1e303bc9f39c920d9808c0d881713c7899ef5`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/607511
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- cmake
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- cmake
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- cmake
