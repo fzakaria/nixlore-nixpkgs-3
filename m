@@ -1,23 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doitlive: pin to flit-core 3
-Date: Sat, 26 Dec 2026 20:07:59 +0000
-Message-ID: <607507.rc5062567657@nixpkgs.nixlore.dev>
-In-Reply-To: <607507.patch.4543767419ad@nixpkgs.nixlore.dev>
-References: <607507@nixpkgs.nixlore.dev> <607507.patch.4543767419ad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alejandra: 5.0.0 -> 6.1.0
+Date: Sat, 26 Dec 2026 20:08:14 +0000
+Message-ID: <605762.c8102154408@nixpkgs.nixlore.dev>
+In-Reply-To: <605762@nixpkgs.nixlore.dev>
+References: <605762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607507#discussion_r5062567657
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605762#issuecomment-8102154408
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/doitlive/package.nix b/pkgs/by-name/do/doitlive/package.nix
-> @@ -26,7 +26,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
->        --replace-fail /bin/bash ${lib.getExe bash}
->    '';
->  
-> -  build-system = with python3Packages; [ flit-core ];
-> +  build-system = with python3Packages; [ flit-core_3 ];
-
-I think is is safe to be replaced by `pythonRelaxBuildSystem = [ "setuptools" ];`
+@NixOS/nixpkgs-merge-bot merge
