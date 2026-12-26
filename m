@@ -1,31 +1,56 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] drbd: enable structuredAttrs
-Date: Sat, 26 Dec 2026 21:28:03 +0000
-Message-ID: <607777.patch.ac8680c15596@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] drbd: patch unpatched python script in passthru
+Date: Sat, 26 Dec 2026 21:28:04 +0000
+Message-ID: <607777.patch.fbeed8e6b9db@nixpkgs.nixlore.dev>
 In-Reply-To: <607777@nixpkgs.nixlore.dev>
 References: <607777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607777/commits/ac8680c15596a88c22b6cbcb53ba6d17e7365df6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607777/commits/fbeed8e6b9db5e04dae9c287f443235b8420dd88
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dr/drbd/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/dr/drbd/package.nix | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/dr/drbd/package.nix b/pkgs/by-name/dr/drbd/package.nix
-index d1b6a355d8e6..7bdba27411d8 100644
+index 7bdba27411d8..fce3658e7f41 100644
 --- a/pkgs/by-name/dr/drbd/package.nix
 +++ b/pkgs/by-name/dr/drbd/package.nix
-@@ -119,6 +119,8 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -17,6 +17,8 @@
+   udevCheckHook,
+   gettext,
+   versionCheckHook,
++  writeShellScriptBin,
++  python3,
  
-   passthru.tests.drbd = nixosTests.drbd;
+   # drbd-utils are compiled twice, once with forOCF = true to extract
+   # its OCF definitions for use in the ocf-resource-agents derivation,
+@@ -117,7 +119,23 @@ stdenv.mkDerivation (finalAttrs: {
+   versionCheckProgram = [ "${placeholder "out"}/bin/drbdadm" ];
+   versionCheckProgramArg = "--version";
  
-+  __structuredAttrs = true;
+-  passthru.tests.drbd = nixosTests.drbd;
++  preFixup = ''
++    # Don't pull in large dependencies for scripts, but also don't leave them impurely executable
++    # Requires python, included in passthru instead
++    chmod a-x $out/lib/drbd/tnf-drbd-fence.py
++  '';
 +
-   meta = {
-     homepage = "https://linbit.com/drbd/";
-     description = "Distributed Replicated Block Device, a distributed storage system for Linux (userspace utilities)";
++  passthru = {
++    tests.drbd = nixosTests.drbd;
++
++    tnf-drbd-fence =
++      let
++        python = python3.withPackages (ps: [ ps.lxml ps.python-dateutil ]);
++      in
++      writeShellScriptBin "tnf-drbd-fence.py" ''
++        exec ${python.interpreter} ${finalAttrs.finalPackage}/lib/drbd/tnf-drbd-fence.py "$@"
++      '';
++  };
+ 
+   __structuredAttrs = true;
+ 
