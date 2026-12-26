@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] libcerf: 3.9 -> 3.10
-Date: Sat, 26 Dec 2026 16:07:21 +0000
-Message-ID: <607687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcerf: 3.9 -> 3.10
+Date: Sat, 26 Dec 2026 16:07:22 +0000
+Message-ID: <607687.patch.b41b257899ab@nixpkgs.nixlore.dev>
+In-Reply-To: <607687@nixpkgs.nixlore.dev>
+References: <607687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607687/commits/b41b257899ab42b58df7d30705c397509b2699c2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #606997.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cc4093eae24176048314ced9362c5961f85eb8a7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607687
-base-commit: ebcc8414c4d5a15b5ecf7adbd537892744892b6c
+ pkgs/by-name/li/libcerf/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libcerf/package.nix b/pkgs/by-name/li/libcerf/package.nix
+index 659e681b161f..8f7af8908e49 100644
+--- a/pkgs/by-name/li/libcerf/package.nix
++++ b/pkgs/by-name/li/libcerf/package.nix
+@@ -10,7 +10,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libcerf";
+-  version = "3.9";
++  version = "3.10";
+ 
+   src = fetchFromGitLab {
+     domain = "jugit.fz-juelich.de";
+@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "lib";
+     repo = "cerf";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MAndsyAZNmSXCJyL6gk/lI/iXxh9bSdpiBVbjA+39K8=";
++    hash = "sha256-ayD8fstuxO04QtqJ57/P3IDn6SQUbaC1Om/4I/RuKrs=";
+   };
+ 
+   nativeBuildInputs = [
