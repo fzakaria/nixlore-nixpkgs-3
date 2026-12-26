@@ -1,175 +1,28 @@
-From: "poz" <poz@poz.pet>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vault-tasks: 0.13.0 -> 2.0.4, rename to vault-tasks-tui
-Date: Sat, 12 Dec 2026 14:57:09 +0000
-Message-ID: <601388.patch.0b82b53b8bf5@nixpkgs.nixlore.dev>
-In-Reply-To: <601388@nixpkgs.nixlore.dev>
-References: <601388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiohttp-remotes: 1.3.0 -> 1.4.0
+Date: Sat, 26 Dec 2026 16:46:30 +0000
+Message-ID: <591462.rc5061685438@nixpkgs.nixlore.dev>
+In-Reply-To: <591462.patch.9f2bfa7ec76d@nixpkgs.nixlore.dev>
+References: <591462@nixpkgs.nixlore.dev> <591462.patch.9f2bfa7ec76d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601388/commits/0b82b53b8bf50a1227f3767cafba56c7c7b64a59
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591462#discussion_r5061685438
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226164630.A4I7iLKZYYFDeZM1MhlhnTN9lIeZenACom8hFyBEs58@z>
 
----
- pkgs/by-name/va/vault-tasks-tui/package.nix | 65 +++++++++++++++++++++
- pkgs/by-name/va/vault-tasks/package.nix     | 64 --------------------
- pkgs/top-level/aliases.nix                  |  1 +
- 3 files changed, 66 insertions(+), 64 deletions(-)
- create mode 100644 pkgs/by-name/va/vault-tasks-tui/package.nix
- delete mode 100644 pkgs/by-name/va/vault-tasks/package.nix
+> diff --git a/pkgs/development/python-modules/aiohttp-remotes/default.nix b/pkgs/development/python-modules/aiohttp-remotes/default.nix
+> @@ -7,28 +7,32 @@
+> [...]
+>      owner = "aio-libs";
+>      repo = "aiohttp-remotes";
+>      tag = "v${version}";
+> -    hash = "sha256-/bcYrpZfO/sXc0Tcpr67GBqCu4ZSAVmUj9kzupIHHnM=";
+> +    hash = "sha256-eFDUc18zGGLkc5Ip87r+UAX6+yzbFGhHo9g8m20hFk0=";
+>    };
+>  
+> +  # flit-core 4 is not packaged yet, 3.x builds this package fine
 
-diff --git a/pkgs/by-name/va/vault-tasks-tui/package.nix b/pkgs/by-name/va/vault-tasks-tui/package.nix
-new file mode 100644
-index 000000000000..829c78516404
---- /dev/null
-+++ b/pkgs/by-name/va/vault-tasks-tui/package.nix
-@@ -0,0 +1,65 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  stdenv,
-+  buildPackages,
-+  installShellFiles,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "vault-tasks-tui";
-+  version = "2.0.4";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "louis-thevenet";
-+    repo = "vault-tasks";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-pDDhrF3HXr+jaC8+ZutXYtY4wDbZv2i400Y54mKhXCs=";
-+  };
-+
-+  cargoHash = "sha256-DpSFP5tt3dWpGK0Cdz3Xy9QcQU258RieDXb0DNGrqTI=";
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  postInstall = ''
-+    install -Dm444 desktop/vault-tasks-tui.desktop -t $out/share/applications
-+  ''
-+  + (
-+    let
-+      vault-tasks-tui =
-+        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
-+          placeholder "out"
-+        else
-+          buildPackages.vault-tasks-tui;
-+    in
-+    ''
-+      # vault-tasks-tui tries to load a config file from ~/.config/ before generating completions
-+      export HOME="$(mktemp -d)"
-+
-+      installShellCompletion --cmd vault-tasks-tui \
-+        --bash <(${vault-tasks-tui}/bin/vault-tasks-tui generate-completions bash) \
-+        --fish <(${vault-tasks-tui}/bin/vault-tasks-tui generate-completions fish) \
-+        --zsh <(${vault-tasks-tui}/bin/vault-tasks-tui generate-completions zsh)
-+    ''
-+  );
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "TUI Markdown Task Manager";
-+    longDescription = ''
-+      vault-tasks-tui is a TUI Markdown task manager.
-+      It will parse any Markdown file or vault and display the tasks it contains.
-+    '';
-+    homepage = "https://github.com/louis-thevenet/vault-tasks";
-+    license = lib.licenses.mit;
-+    mainProgram = "vault-tasks-tui";
-+    maintainers = with lib.maintainers; [ louis-thevenet ];
-+  };
-+})
-diff --git a/pkgs/by-name/va/vault-tasks/package.nix b/pkgs/by-name/va/vault-tasks/package.nix
-deleted file mode 100644
-index 3fbe4a5a4533..000000000000
---- a/pkgs/by-name/va/vault-tasks/package.nix
-+++ /dev/null
-@@ -1,64 +0,0 @@
--{
--  lib,
--  fetchFromGitHub,
--  rustPlatform,
--  stdenv,
--  buildPackages,
--  installShellFiles,
--  nix-update-script,
--}:
--let
--  version = "0.13.0";
--in
--rustPlatform.buildRustPackage {
--  pname = "vault-tasks";
--  inherit version;
--  src = fetchFromGitHub {
--    owner = "louis-thevenet";
--    repo = "vault-tasks";
--    rev = "v${version}";
--    hash = "sha256-XWeY2l82n51O4/LKPOJZOXf7PCRPOUshFg832iDvmuA=";
--  };
--
--  cargoHash = "sha256-znc2oKpovsXyrUhKvBVMorv7yWM39xNgaNDiq/5I6Dg=";
--
--  nativeBuildInputs = [
--    installShellFiles
--  ];
--
--  postInstall = ''
--    install -Dm444 desktop/vault-tasks.desktop -t $out/share/applications
--  ''
--  + (
--    let
--      vault-tasks =
--        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
--          placeholder "out"
--        else
--          buildPackages.vault-tasks;
--    in
--    ''
--      # vault-tasks tries to load a config file from ~/.config/ before generating completions
--      export HOME="$(mktemp -d)"
--
--      installShellCompletion --cmd vault-tasks \
--        --bash <(${vault-tasks}/bin/vault-tasks generate-completions bash) \
--        --fish <(${vault-tasks}/bin/vault-tasks generate-completions fish) \
--        --zsh <(${vault-tasks}/bin/vault-tasks generate-completions zsh)
--    ''
--  );
--
--  passthru.updateScript = nix-update-script { };
--
--  meta = {
--    description = "TUI Markdown Task Manager";
--    longDescription = ''
--      vault-tasks is a TUI Markdown task manager.
--      It will parse any Markdown file or vault and display the tasks it contains.
--    '';
--    homepage = "https://github.com/louis-thevenet/vault-tasks";
--    license = lib.licenses.mit;
--    mainProgram = "vault-tasks";
--    maintainers = with lib.maintainers; [ louis-thevenet ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 0bf5f0d06879..a9accc82856f 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2942,6 +2942,7 @@ mapAliases {
-   varnish80Packages = throw "varnish 8.0 is EOL. Please upgrade to 'vinyl-cache_9'."; # Added 2026-10-13
-   varnish = throw "varnish 8.0 is EOL. Please upgrade to 'vinyl-cache_9'."; # Added 2026-10-13
-   varnishPackages = throw "varnish 8.0 is EOL. Please upgrade to 'vinyl-cache_9'."; # Added 2026-10-13
-+  vault-tasks = warnAlias "'vault-tasks' has been renamed to 'vault-tasks-tui'" vault-tasks-tui; # Added 2026-12-26
-   vaults = throw "'vaults' has been removed as it depends on 'fuse2', which is deprecated and no longer available in Nixpkgs."; # Added 2026-07-12
-   vaultwarden-vault = throw "'vaultwarden-vault' has been renamed to/replaced by 'vaultwarden.webvault'"; # Converted to throw 2025-10-27
-   vazir-fonts = throw "'vazir-fonts' has been renamed to 'vazirmatn'"; # Added 2026-06-15
+Doesn't seem to be the case any longer. Is this change still needed?
