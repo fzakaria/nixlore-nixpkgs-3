@@ -1,29 +1,40 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.httpx2: 2.18.1 -> 2.18.3
-Date: Sat, 26 Dec 2026 05:28:06 +0000
-Message-ID: <607487.c8085542247@nixpkgs.nixlore.dev>
-In-Reply-To: <607487@nixpkgs.nixlore.dev>
-References: <607487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.keras: 3.16.0 -> 3.16.0.dev0
+Date: Sat, 26 Dec 2026 10:02:14 +0000
+Message-ID: <607578.patch.6aef8fd517bd@nixpkgs.nixlore.dev>
+In-Reply-To: <607578@nixpkgs.nixlore.dev>
+References: <607578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607487#issuecomment-8085542247
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607578/commits/6aef8fd517bd4cd9fa6d8b7ab2758c3b09c0388a
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226052806.iOkv4pYM6Zsu7XVhp1XULEcM8maLGnB2EHN6sJUGGdc@z>
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607487 --package python3Packages.httpx2 --package python3Packages.httpcore2`
-Commit: `663b44697849b2841def5afb24210b99990e49ff`
+Message-ID: <20261226100214.faXNvJM_qQQ7OoaITYR05cYBOh5MZZk80EBVk7DJtq0@z>
 
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/keras/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  ✅ 2 packages built:
-
-- python3Packages.httpx2
-- python3Packages.httpcore2
+diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
+index 1072a65e0f1e..5b6531c8749e 100644
+--- a/pkgs/development/python-modules/keras/default.nix
++++ b/pkgs/development/python-modules/keras/default.nix
+@@ -39,14 +39,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "keras";
+-  version = "3.16.0";
++  version = "3.16.0.dev0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "keras-team";
+     repo = "keras";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-63coSP3vDiqqhKabsgpA1BkiyApVulqUuouRwkRj0ew=";
++    hash = "sha256-Psgi+JM1/PWtBn9xIzklr53xhXEPf+XZF/2O2qGYR8A=";
+   };
+ 
+   build-system = [
