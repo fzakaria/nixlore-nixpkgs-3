@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.comicapi: relax deps
+Subject: Re: [PATCH 0/1] python3Packages.flask-dance: remove flit_core version
 Date: Sat, 26 Dec 2026 20:40:02 +0000
-Message-ID: <607216.merged.1798317602@nixpkgs.nixlore.dev>
-In-Reply-To: <607216@nixpkgs.nixlore.dev>
-References: <607216@nixpkgs.nixlore.dev>
+Message-ID: <607230.merged.1798317602@nixpkgs.nixlore.dev>
+In-Reply-To: <607230@nixpkgs.nixlore.dev>
+References: <607230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607230
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cb9eda4b9c84e9d0ebe8419806f9120a301668a.
+Merged into master as 9ec0b993bf748de9bc378fc35181c4a263e67109.
