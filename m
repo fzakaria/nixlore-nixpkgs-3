@@ -1,57 +1,74 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "zeno" <65364211+telometto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [26.11] qmk-udev-rules: 0.27.13 -> 0.1.23
-Date: Sat, 26 Dec 2026 17:53:36 +0000
-Message-ID: <607710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qmk-udev-rules: 0.27.13 -> 0.1.23, migrate source to qmk/qmk_udev
+Date: Sat, 26 Dec 2026 17:53:37 +0000
+Message-ID: <607710.patch.7d544b8745f0@nixpkgs.nixlore.dev>
+In-Reply-To: <607710@nixpkgs.nixlore.dev>
+References: <607710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607710/commits/7d544b8745f0572a2c4c0cb3a49f3d5e334a884f
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of the `qmk-udev-rules` update from #517243.
+(cherry picked from commit 774adc9d13089aa1933c6cb4879589bc9f719812)
 
-On 26.11, `hardware.keyboard.qmk.enable` gives the user of the active session access to every raw HID device of every manufacturer. On keyboards, some of these devices carry key presses, so any process of that user can record what is typed, including passwords. The update opens only QMK-specific interfaces instead. On a Keychron Q6 Max connected over USB, the configuration interface stays accessible and the interfaces that carry key presses do not.
-
-This is a breaking change for anyone whose configuration tool for another device relied on the broad access. That access is the security problem, so the breakage cannot be avoided.
-
-With `hardware.keyboard.qmk.keychronSupport` enabled, `keychron-udev-rules` still exposes key presses of Keychron keyboards. #607658 fixes that on master and I plan to backport it separately.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Reason: 0.27.13 gives the user of the active session access to every raw
+HID device. Some of these devices carry key presses, so any process of
+that user can record what is typed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607710
-base-commit: f7caf859004d392f1448b7e6dbd3ef435fc1cc61
+ pkgs/by-name/qm/qmk-udev-rules/package.nix | 27 ++++++++++------------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/qm/qmk-udev-rules/package.nix b/pkgs/by-name/qm/qmk-udev-rules/package.nix
+index 4a38d91b65ea..6a8ffff4bc5c 100644
+--- a/pkgs/by-name/qm/qmk-udev-rules/package.nix
++++ b/pkgs/by-name/qm/qmk-udev-rules/package.nix
+@@ -10,34 +10,31 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "qmk-udev-rules";
+-  version = "0.27.13";
++  version = "0.1.23";
+ 
+   src = fetchFromGitHub {
+     owner = "qmk";
+-    repo = "qmk_firmware";
+-    tag = finalAttrs.version;
+-    hash = "sha256-Zs508OQ0RYCg0f9wqR+VXUmVvhP/jCA3piwRq2ZpR84=";
++    repo = "qmk_udev";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-LpyYjngahl4ws0e8l3cSYiPc23Okiq1uhff/oAj9uMo=";
+   };
+ 
+-  dontBuild = true;
+-
+   nativeBuildInputs = [
+     udevCheckHook
+   ];
+ 
+-  doInstallCheck = true;
+-
+-  installPhase = ''
+-    runHook preInstall
++  makeFlags = [ "PREFIX=${placeholder "out"}" ];
+ 
+-    install -D util/udev/50-qmk.rules $out/lib/udev/rules.d/50-qmk.rules
+-
+-    runHook postInstall
++  postInstall = ''
++    substituteInPlace $out/lib/udev/rules.d/50-qmk.rules \
++    --replace-fail 'qmk_id %S%p' "$out/lib/udev/qmk_id %S%p"
+   '';
+ 
++  doInstallCheck = true;
++
+   meta = {
+-    homepage = "https://github.com/qmk/qmk_firmware";
+-    description = "Official QMK udev rules list";
++    homepage = "https://github.com/qmk/qmk_udev";
++    description = "Official QMK udev rules and udev helper program";
+     platforms = lib.platforms.linux;
+     license = lib.licenses.gpl2Only;
+     maintainers = with lib.maintainers; [ miniharinn ];
