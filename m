@@ -1,27 +1,15 @@
-From: "lemonilemon" <lemonilemon@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcitx5-0c: init at 0.9.8-1
-Date: Sat, 26 Dec 2026 16:16:33 +0000
-Message-ID: <607622.c8097552397@nixpkgs.nixlore.dev>
-In-Reply-To: <607622@nixpkgs.nixlore.dev>
-References: <607622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/xidlehook: new service
+Date: Sat, 26 Dec 2026 16:16:55 +0000
+Message-ID: <103857.c8097560215@nixpkgs.nixlore.dev>
+In-Reply-To: <103857@nixpkgs.nixlore.dev>
+References: <103857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607622#issuecomment-8097552397
-X-GitHub-Login: lemonilemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103857#issuecomment-8097560215
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607622 --package fcitx5-0c`
-Commit: `23c0b84fd3ba67c6bb8784c030eacb50ac49659e`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- fcitx5-0c
+Closing: no activity in years and xidlehook hasn't seen an update in 5 years, so I'm not convinced it makes sense to advertise its use these days.
