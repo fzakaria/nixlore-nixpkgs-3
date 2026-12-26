@@ -1,19 +1,15 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.2-38 -> 7.1.2-39
-Date: Sat, 26 Dec 2026 17:38:13 +0000
-Message-ID: <607398.r6516081904@nixpkgs.nixlore.dev>
-In-Reply-To: <607398@nixpkgs.nixlore.dev>
-References: <607398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mupdf: 1.28.5 -> 1.28.7, fix libclang 22+ compatibility
+Date: Sat, 26 Dec 2026 17:39:23 +0000
+Message-ID: <607703.c8099218691@nixpkgs.nixlore.dev>
+In-Reply-To: <607703@nixpkgs.nixlore.dev>
+References: <607703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607398#pullrequestreview-6516081904
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607703#issuecomment-8099218691
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-rebased onto `master`, built `nix-build -A imagemagick -A imagemagick.tests` and made sure all binaries work. lgtm 👍
-
-Reviewed-by: faukah <faukah@users.noreply.github.com>
+Yep, it is. Though I wanted to run `nixpkgs-review` beforehand, it should be fine tho.
