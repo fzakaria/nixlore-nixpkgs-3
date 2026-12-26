@@ -1,53 +1,86 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mupdf: 1.28.5 -> 1.28.7, fix libclang 22+ compatibility
-Date: Sat, 26 Dec 2026 17:07:54 +0000
-Message-ID: <607703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mupdf: 1.28.5 -> 1.28.7
+Date: Sat, 26 Dec 2026 17:07:55 +0000
+Message-ID: <607703.patch.807cc8327410@nixpkgs.nixlore.dev>
+In-Reply-To: <607703@nixpkgs.nixlore.dev>
+References: <607703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607703/commits/807cc8327410043e20eea930f0f6dc73dbb52bad
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **mupdf: 1.28.5 -> 1.28.7**
-- **mupdf: fix libclang 22+ compatibility**
-
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607703
-base-commit: 5b119d709394d99f3fee1adb2b1e6e5ce77174d4
+ pkgs/by-name/mu/mupdf/package.nix | 23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/mu/mupdf/package.nix b/pkgs/by-name/mu/mupdf/package.nix
+index 3fa91223ddb6..e5888bc8d2b0 100644
+--- a/pkgs/by-name/mu/mupdf/package.nix
++++ b/pkgs/by-name/mu/mupdf/package.nix
+@@ -3,7 +3,6 @@
+   lib,
+   fetchurl,
+   fetchFromGitHub,
+-  fetchpatch,
+   copyDesktopItems,
+   makeDesktopItem,
+   desktopToDarwinBundle,
+@@ -68,13 +67,13 @@ let
+     ]
+   );
+ in
+-stdenv.mkDerivation rec {
+-  version = "1.28.5";
++stdenv.mkDerivation (finalAttrs: {
++  version = "1.28.7";
+   pname = "mupdf";
+ 
+   src = fetchurl {
+-    url = "https://mupdf.com/downloads/archive/${pname}-${version}-source.tar.gz";
+-    hash = "sha256-mKXBDNogw5ks33b/ayoRScMr15zHltP3AyMLEYW36TQ=";
++    url = "https://mupdf.com/downloads/archive/${finalAttrs.pname}-${finalAttrs.version}-source.tar.gz";
++    hash = "sha256-QFJSfFBk3BUDP4wthCZlr9QJvlIMn1KUXvcD5d7J0+o=";
+   };
+ 
+   patches = [
+@@ -184,11 +183,11 @@ stdenv.mkDerivation rec {
+ 
+   desktopItems = lib.optionals (enableGL || enableX11) [
+     (makeDesktopItem {
+-      name = pname;
+-      desktopName = pname;
+-      comment = meta.description;
++      name = finalAttrs.pname;
++      desktopName = finalAttrs.pname;
++      comment = finalAttrs.meta.description;
+       icon = "mupdf";
+-      exec = "${pname} %f";
++      exec = "${finalAttrs.pname} %f";
+       terminal = false;
+       mimeTypes = [
+         "application/epub+zip"
+@@ -226,7 +225,7 @@ stdenv.mkDerivation rec {
+ 
+     Name: mupdf
+     Description: Library for rendering PDF documents
+-    Version: ${version}
++    Version: ${finalAttrs.version}
+     Libs: -L\''${libdir} -lmupdf
+     Cflags: -I\''${includedir}
+     EOF
+@@ -293,10 +292,10 @@ stdenv.mkDerivation rec {
+   meta = {
+     homepage = "https://mupdf.com";
+     description = "Lightweight PDF, XPS, and E-book viewer and toolkit written in portable C";
+-    changelog = "https://cgit.ghostscript.com/cgi-bin/cgit.cgi/mupdf.git/plain/CHANGES?h=refs/tags/${version}";
++    changelog = "https://cgit.ghostscript.com/cgi-bin/cgit.cgi/mupdf.git/plain/CHANGES?h=refs/tags/${finalAttrs.version}";
+     license = lib.licenses.agpl3Plus;
+     maintainers = with lib.maintainers; [ fpletz ];
+     platforms = lib.platforms.unix;
+     mainProgram = "mupdf";
+   };
+-}
++})
