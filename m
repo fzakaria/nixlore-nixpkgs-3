@@ -1,31 +1,17 @@
-From: "Tom Vincent" <git@tlvince.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minuspod: disable python metadata check
-Date: Sat, 26 Dec 2026 09:28:56 +0000
-Message-ID: <607562.patch.ecf22bd0e4d0@nixpkgs.nixlore.dev>
-In-Reply-To: <607562@nixpkgs.nixlore.dev>
-References: <607562@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: renpy and renpyMinimal don't evaluate
+Date: Sat, 26 Dec 2026 09:29:19 +0000
+Message-ID: <607240.c8089740608@nixpkgs.nixlore.dev>
+In-Reply-To: <607240@nixpkgs.nixlore.dev>
+References: <607240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607562/commits/ecf22bd0e4d0358abdffda313872053b3bf04eb4
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607240#issuecomment-8089740608
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minuspod/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@LRFLEW I think what happening here is due to this chain:
 
-diff --git a/pkgs/by-name/mi/minuspod/package.nix b/pkgs/by-name/mi/minuspod/package.nix
-index 3f44c5403e64..fe9f8eef0394 100644
---- a/pkgs/by-name/mi/minuspod/package.nix
-+++ b/pkgs/by-name/mi/minuspod/package.nix
-@@ -111,6 +111,8 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-   # Upstream tests require network access and LLM API keys.
-   doCheck = false;
- 
-+  dontCheckPythonMetadata = true;
-+
-   passthru = {
-     inherit frontend;
-     tests.basic = nixosTests.minuspod;
+`renpyMinimal` -> `python312Packages.truststore` -> `python312Packages.aiohttp` -> `python312Packages.aiohappyeyeballs` -> `python312Packages.furo`, `python312Packages.sphinx` (`optional-dependencies` for docs)
