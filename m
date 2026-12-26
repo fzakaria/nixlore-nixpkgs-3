@@ -1,30 +1,21 @@
-From: "BUGL Benjamin / EVVA Wien" <b.bugl@evva.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] segger-jlink: deactivate resumable downloads
-Date: Tue, 17 Nov 2026 13:01:47 +0000
-Message-ID: <589505.patch.68704c8c6aaf@nixpkgs.nixlore.dev>
-In-Reply-To: <589505@nixpkgs.nixlore.dev>
-References: <589505@nixpkgs.nixlore.dev>
+Subject: Re: amberol: background playback fails
+Date: Sat, 26 Dec 2026 13:07:48 +0000
+Message-ID: <607132.c8093782738@nixpkgs.nixlore.dev>
+In-Reply-To: <607132@nixpkgs.nixlore.dev>
+References: <607132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589505/commits/68704c8c6aaf6b01521b3e8d90ecdcf0b2aae3aa
-X-GitHub-Login: benjaminbugl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607132#issuecomment-8093782738
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/segger-jlink/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+(Speculation, I haven't looked much into this) IIRC there were some issues with the `cgroup` of applications. This could be related to NixOS doing some funky stuff with the `cgroup`. I just tested the flatpak version against the one we ship in nixpkgs. Background play with the Flatpak version (on the top) works perfectly fine but doesn't work with the one we ship (it uses the cgroup from the terminal since it was launched there).
 
-diff --git a/pkgs/by-name/se/segger-jlink/package.nix b/pkgs/by-name/se/segger-jlink/package.nix
-index deb4fd651e2a..92968ba40543 100644
---- a/pkgs/by-name/se/segger-jlink/package.nix
-+++ b/pkgs/by-name/se/segger-jlink/package.nix
-@@ -56,6 +56,7 @@ let
-       inherit url;
-       inherit (platform) hash;
-       curlOpts = "--data accept_license_agreement=accepted";
-+      resumable = false;
-     };
- 
-   qt4-bundled = callPackage ./qt4-bundled.nix { inherit src version; };
+https://github.com/user-attachments/assets/24340f00-5308-4643-a8e4-e9271468ce46
+
+But even when launching it as an app, it still fails.
+
+https://github.com/user-attachments/assets/9d79ce84-61d4-462e-87ac-a49feca8a8ed
