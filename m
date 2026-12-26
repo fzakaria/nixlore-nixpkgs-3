@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.corefreq: 2.1.2 -> 2.1.7
-Date: Sat, 26 Dec 2026 20:20:05 +0000
-Message-ID: <553538.c8102383605@nixpkgs.nixlore.dev>
-In-Reply-To: <553538@nixpkgs.nixlore.dev>
-References: <553538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alejandra: 5.0.0 -> 6.1.0
+Date: Sat, 26 Dec 2026 20:20:22 +0000
+Message-ID: <605762.merged.1798316422@nixpkgs.nixlore.dev>
+In-Reply-To: <605762@nixpkgs.nixlore.dev>
+References: <605762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553538#issuecomment-8102383605
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605762
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is good to merge. Any thoughts @mrene? I see https://github.com/NixOS/nixpkgs/pull/604737 has issues as well.
+Merged into master as 23aa3c2799d0fd62b90f78f6cde811d03aaaf0d7.
