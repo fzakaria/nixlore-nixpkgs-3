@@ -1,48 +1,30 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python3Packages.podman: fix URL comparison in tests
-Date: Sat, 26 Dec 2026 20:32:11 +0000
-Message-ID: <607759.patch.31234f6ea118@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python3Packages.redis-om: relax python-ulid
+Date: Sat, 26 Dec 2026 20:32:12 +0000
+Message-ID: <607759.patch.3fa42da5d652@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/31234f6ea118821fcbf19f083a0c39a2143194cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/3fa42da5d6523732c3a5f85129a5353d54fc4726
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply upstream URL normalization fix for tests.
-
-Assisted-by: Devin SWE-2.1
 ---
- pkgs/development/python-modules/podman/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/python-modules/redis-om/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/podman/default.nix b/pkgs/development/python-modules/podman/default.nix
-index 6a7a0319c444..82b3ce2bfb86 100644
---- a/pkgs/development/python-modules/podman/default.nix
-+++ b/pkgs/development/python-modules/podman/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   fixtures,
-   pytestCheckHook,
-   requests,
-@@ -24,6 +25,14 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-i4eWC1MyBdc+en3W3+4fdeDP79Z2hsk9SIg3PfG0mI0=";
-   };
+diff --git a/pkgs/development/python-modules/redis-om/default.nix b/pkgs/development/python-modules/redis-om/default.nix
+index dd923a48d3d0..9d8aa8a92c84 100644
+--- a/pkgs/development/python-modules/redis-om/default.nix
++++ b/pkgs/development/python-modules/redis-om/default.nix
+@@ -34,6 +34,7 @@ buildPythonPackage rec {
  
-+  patches = [
-+    # Compare URLs case-insensitively in tests: percent-encoded octets may use either case.
-+    (fetchpatch {
-+      url = "https://github.com/containers/podman-py/commit/649e91b8fd462d2c1fce54c1d905d3b11c41f7af.patch";
-+      hash = "sha256-YC8hOE7z1SX7dqh71DkOk385H274Ws5trEyu6HofFGE=";
-+    })
-+  ];
-+
-   build-system = [ setuptools ];
+   pythonRelaxDeps = [
+     "more-itertools"
++    "python-ulid"
+     "redis"
+   ];
  
-   dependencies = [
