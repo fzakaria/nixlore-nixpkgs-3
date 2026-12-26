@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/81] libcerf: 3.9 -> 3.10
-Date: Sat, 26 Dec 2026 17:02:25 +0000
-Message-ID: <607698.patch.cc4093eae241@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/81] mautrix-slack: 26.11 -> 26.12
+Date: Sat, 26 Dec 2026 17:02:26 +0000
+Message-ID: <607698.patch.0255287668f0@nixpkgs.nixlore.dev>
 In-Reply-To: <607698@nixpkgs.nixlore.dev>
 References: <607698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/cc4093eae24176048314ced9362c5961f85eb8a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/0255287668f0ef1f3c09481bfc6559471ee11423
 X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libcerf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ma/mautrix-slack/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/li/libcerf/package.nix b/pkgs/by-name/li/libcerf/package.nix
-index 659e681b161f..8f7af8908e49 100644
---- a/pkgs/by-name/li/libcerf/package.nix
-+++ b/pkgs/by-name/li/libcerf/package.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/by-name/ma/mautrix-slack/package.nix b/pkgs/by-name/ma/mautrix-slack/package.nix
+index 05655aed0ecc..588309f54178 100644
+--- a/pkgs/by-name/ma/mautrix-slack/package.nix
++++ b/pkgs/by-name/ma/mautrix-slack/package.nix
+@@ -16,20 +16,20 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "mautrix-slack";
+-  version = "26.11";
+-  tag = "v0.2611.0";
++  version = "26.12";
++  tag = "v0.2612.0";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libcerf";
--  version = "3.9";
-+  version = "3.10";
- 
-   src = fetchFromGitLab {
-     domain = "jugit.fz-juelich.de";
-@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "lib";
-     repo = "cerf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MAndsyAZNmSXCJyL6gk/lI/iXxh9bSdpiBVbjA+39K8=";
-+    hash = "sha256-ayD8fstuxO04QtqJ57/P3IDn6SQUbaC1Om/4I/RuKrs=";
+   src = fetchFromGitHub {
+     owner = "mautrix";
+     repo = "slack";
+     inherit (finalAttrs) tag;
+-    hash = "sha256-g8Tx+dkK+OWqchw1laJC8lInhOQk0d17dr4hwZIAqVQ";
++    hash = "sha256-NCec07xOLcm8CP2N8lHDhskdFWO0hYVrUY+csRZ+uMc=";
    };
  
-   nativeBuildInputs = [
+-  vendorHash = "sha256-1B4e4Ka+IYO1/d0GpGhR85hth3tnPCN7LVuWzyk/x9s=";
++  vendorHash = "sha256-0zCakzqQUvgGI4WjEz3PcgTJlhbSiQZC/+j3liwRa+s=";
+ 
+   buildInputs = lib.optional (!withGoolm) olm;
+-  tags = lib.optional withGoolm "goolm";
++  tags = lib.optional (!withGoolm) "libolm";
+ 
+   # These tests call slackBlocksToMatrix with a context that has no user login,
+   # but GetMentionedMessageURL unconditionally type-asserts it from the context.
