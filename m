@@ -1,41 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rivalcfg: fix build by pinning flit-core to 3.x, enable tests
-Date: Sat, 26 Dec 2026 00:01:29 +0000
-Message-ID: <607451.c8079627512@nixpkgs.nixlore.dev>
-In-Reply-To: <607451@nixpkgs.nixlore.dev>
-References: <607451@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mistral-vibe (sphinx python3.14-3.14.11-doc)
+Date: Sat, 26 Dec 2026 00:04:59 +0000
+Message-ID: <607224.c8079694558@nixpkgs.nixlore.dev>
+In-Reply-To: <607224@nixpkgs.nixlore.dev>
+References: <607224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607451#issuecomment-8079627512
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607224#issuecomment-8079694558
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607451`
-Commit: `62d086e07a414736ee611395e632bd69aa85956b`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- rivalcfg
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- rivalcfg
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- rivalcfg
+Yeah, this is the failing build log of python3.pkgs.python.doc, not mistral-vibe.
