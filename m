@@ -1,42 +1,37 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] xgboost: use meta.cmakeConfigModules
-Date: Sat, 26 Dec 2026 20:33:17 +0000
-Message-ID: <607759.patch.43a954ab1ec5@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] zfp: use meta.cmakeConfigModules
+Date: Sat, 26 Dec 2026 20:33:18 +0000
+Message-ID: <607759.patch.038868146ac9@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/43a954ab1ec51c49f9c19a14363b3eeaa2afb3b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/038868146ac9a9defef4946ef50d684a1855cf43
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xg/xgboost/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/zf/zfp/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/xg/xgboost/package.nix b/pkgs/by-name/xg/xgboost/package.nix
-index a7ad4b644c32..880aee520af8 100644
---- a/pkgs/by-name/xg/xgboost/package.nix
-+++ b/pkgs/by-name/xg/xgboost/package.nix
-@@ -205,10 +205,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
- 
-   passthru.tests = {
-     pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
--    cmake-config = testers.hasCmakeConfigModules {
--      moduleNames = [ "xgboost" ];
--      package = finalAttrs.finalPackage;
--    };
-+    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
+diff --git a/pkgs/by-name/zf/zfp/package.nix b/pkgs/by-name/zf/zfp/package.nix
+index b4c8279f2c7e..9d284484b0fd 100644
+--- a/pkgs/by-name/zf/zfp/package.nix
++++ b/pkgs/by-name/zf/zfp/package.nix
+@@ -93,7 +93,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     inherit bitStreamWordSize;
+     tests = {
+       cmake-config = testers.hasCmakeConfigModules {
+-        moduleNames = [ "zfp" ];
+         package = finalAttrs.finalPackage;
+       };
+     };
+@@ -107,5 +106,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     # 64-bit only
+     platforms = [ lib.systems.inspect.patterns.is64bit ];
+     mainProgram = "zfp";
++    cmakeConfigModules = [ "zfp" ];
    };
- 
-   meta = {
-@@ -218,6 +215,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.asl20;
-     mainProgram = "xgboost";
-     pkgConfigModules = [ "xgboost" ];
-+    cmakeConfigModules = [ "xgboost" ];
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [
-       nviets
+ })
