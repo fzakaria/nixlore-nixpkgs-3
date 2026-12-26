@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lichess-bot: 2026.12.11.1 -> 2026.12.22.1
-Date: Sat, 26 Dec 2026 21:48:24 +0000
-Message-ID: <607661.merged.1798321704@nixpkgs.nixlore.dev>
-In-Reply-To: <607661@nixpkgs.nixlore.dev>
-References: <607661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc912: fix cross build picking up target libffi
+Date: Sat, 26 Dec 2026 21:48:29 +0000
+Message-ID: <607766.rc5062967181@nixpkgs.nixlore.dev>
+In-Reply-To: <607766.rc5062931811@nixpkgs.nixlore.dev>
+References: <607766@nixpkgs.nixlore.dev> <607766.rc5062931811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607661
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607766#discussion_r5062967181
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a574db78525ea1a50a31d18f3621cc81c2511b9.
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -328,6 +328,24 @@
+> [...]
+>        ]
+>  
+> +      # Fixes cross-compilation, 9.12 won't get this fix
+> +      # https://gitlab.haskell.org/ghc/ghc/-/issues/28053 krank:ignore-line
+> +      ++
+> +        lib.optionals
+> +          (
+> +            stdenv.hostPlatform != stdenv.targetPlatform
+
+> There is no harm to it, right?
+
+Besides having it to go through staging, not really
