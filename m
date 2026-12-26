@@ -1,18 +1,17 @@
-From: "rozoandmc" <rozoandmc@users.noreply.github.com>
+From: "PatrickShaw" <PatrickShaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Tetrio desktop 11
-Date: Sat, 26 Dec 2026 14:22:29 +0000
-Message-ID: <600374.c8095226492@nixpkgs.nixlore.dev>
-In-Reply-To: <600374@nixpkgs.nixlore.dev>
-References: <600374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etc: Deterministic NixOS rw-etc mount ordering
+Date: Sat, 26 Dec 2026 14:27:05 +0000
+Message-ID: <570131.c8095316684@nixpkgs.nixlore.dev>
+In-Reply-To: <570131@nixpkgs.nixlore.dev>
+References: <570131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600374#issuecomment-8095226492
-X-GitHub-Login: rozoandmc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#issuecomment-8095316684
+X-GitHub-Login: PatrickShaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226142229.w2ih4kXrOL-Vnu_osXLTpOSQX7XNVrkPW2dgF5xholg@z>
 
-> [@rozoandmc](https://github.com/rozoandmc) did you also want to add yourself to the maintainer list for the derivation? I saw you added yourself to the full list :)
+Sorry for the ping @player131007 but I'm fairly new to nixpkgs contributions. Do you know what needs to be done in order to move this PR forward?
 
-Yes, I meant to. I've added myself to the package maintainers and pushed the change.
+I believe I need approval from someone specific in order to merge this?
