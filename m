@@ -1,53 +1,50 @@
-From: "SibaldH" <SibaldH@users.noreply.github.com>
+From: "Mr-Stoneman" <Mr-Stoneman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freecad: 1.1.4 -> 26.3
-Date: Sat, 26 Dec 2026 09:29:19 +0000
-Message-ID: <607563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapp: 1.0.2 -> 1.2.1
+Date: Sat, 26 Dec 2026 12:47:59 +0000
+Message-ID: <606243.c8093350368@nixpkgs.nixlore.dev>
+In-Reply-To: <606243@nixpkgs.nixlore.dev>
+References: <606243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607563
-X-GitHub-Login: SibaldH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606243#issuecomment-8093350368
+X-GitHub-Login: Mr-Stoneman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226092919.5MahVWZUxt6Uf9DTHVuz7Kr5oSMQDB6LgvKHeK9quYQ@z>
 
-Supersedes #597281
-Updated FreeCAD to version 26.3
+## `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 606243`
+Commit: `0023f2335b65ba9716f5feb319e5a1db390eabc9`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607563
-base-commit: d63faf23a5d965d034d614576016cebc8510737e
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- zapp
+
+---
+
+zapp
+<pre>
+---- tests::latest_resolves_against_the_given_base stdout ----
+
+thread &#x27;tests::latest_resolves_against_the_given_base&#x27; (6190) panicked at zapp-oryx/src/lib.rs:296:75:
+called `Result::unwrap()` on an `Err` value: Network(reqwest::Error { kind: Builder, source: General(&quot;No CA certificates were loaded from the system&quot;) })
+
+---- tests::a_note_is_read_from_the_given_base stdout ----
+
+thread &#x27;tests::a_note_is_read_from_the_given_base&#x27; (6188) panicked at /build/zapp-1.2.1-vendor/source-registry-0/reqwest-0.13.2/src/blocking/client.rs:1218:38:
+Client::new(): reqwest::Error { kind: Builder, source: General(&quot;No CA certificates were loaded from the system&quot;) }
+
+failures:
+    tests::a_404_is_not_found
+    tests::a_note_is_read_from_the_given_base
+    tests::latest_resolves_against_the_given_base
+
+test result: FAILED. 11 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p zapp-oryx --lib`</pre>
