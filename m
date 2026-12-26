@@ -1,17 +1,42 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-principal: fix build with flask4.2
-Date: Sat, 26 Dec 2026 07:01:37 +0000
-Message-ID: <607175.c8087156229@nixpkgs.nixlore.dev>
-In-Reply-To: <607175@nixpkgs.nixlore.dev>
-References: <607175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_{4,6,7,8,9,}{,-headless,-full}: fix compat with vulkan-headers 1.4.370
+Date: Sat, 26 Dec 2026 07:02:05 +0000
+Message-ID: <607467.c8087164431@nixpkgs.nixlore.dev>
+In-Reply-To: <607467@nixpkgs.nixlore.dev>
+References: <607467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607175#issuecomment-8087156229
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607467#issuecomment-8087164431
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the commit and PR title are incorrect. It fixes the build with flit-core instead of flask, right?
+## `nixpkgs-review` result
 
-I'd suggest: "python3Packages.flask-principal: fix build with flit-core 4.2"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607467 --package ffmpeg_7-headless --package ffmpeg_9-headless --package ffmpeg_4-full --package ffmpeg_6 --package ffmpeg_7-full --package ffmpeg_6-full --package ffmpeg_4-headless --package ffmpeg_7 --package ffmpeg_8 --package ffmpeg_8-headless --package ffmpeg_4 --package ffmpeg_9-full --package ffmpeg_9 --package ffmpeg_6-headless --package jellyfin-ffmpeg --package ffmpeg_8-full`
+Commit: `81b72d52b429e602583c6f41f1ea70a284006094`
+
+---
+### `x86_64-linux`
+
+  ✅ 16 packages built:
+
+- ffmpeg_8-headless
+- ffmpeg_6-headless
+- ffmpeg_7-headless
+- ffmpeg_4-headless
+- ffmpeg_9-headless
+- ffmpeg_4
+- ffmpeg_8
+- jellyfin-ffmpeg
+- ffmpeg_9
+- ffmpeg_6
+- ffmpeg_7
+- ffmpeg_7-full
+- ffmpeg_4-full
+- ffmpeg_6-full
+- ffmpeg_9-full
+- ffmpeg_8-full
