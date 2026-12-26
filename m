@@ -1,34 +1,34 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python3Packages.marantz-rs232: substituteInPlace -> pythonRelaxBuildSystem for uv_build
-Date: Sat, 26 Dec 2026 19:34:43 +0000
-Message-ID: <607736.patch.04783f08d8f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python3Packages.marimo: substituteInPlace -> pythonRelaxBuildSystem for uv_build
+Date: Sat, 26 Dec 2026 19:34:44 +0000
+Message-ID: <607736.patch.ce17eef3a579@nixpkgs.nixlore.dev>
 In-Reply-To: <607736@nixpkgs.nixlore.dev>
 References: <607736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607736/commits/04783f08d8f77a23a3b0acede6303fef6696492e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607736/commits/ce17eef3a5794c5432cfa7a95e3a2332b4594a9c
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/marantz-rs232/default.nix | 5 +----
+ pkgs/development/python-modules/marimo/default.nix | 5 +----
  1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/marantz-rs232/default.nix b/pkgs/development/python-modules/marantz-rs232/default.nix
-index ed7c7a31dcac..4b508eb02be3 100644
---- a/pkgs/development/python-modules/marantz-rs232/default.nix
-+++ b/pkgs/development/python-modules/marantz-rs232/default.nix
-@@ -22,10 +22,7 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-DZywA/cbPXpdARJ3c2umy1Kmhu8g5Uq1aSumMGlZxSA=";
+diff --git a/pkgs/development/python-modules/marimo/default.nix b/pkgs/development/python-modules/marimo/default.nix
+index 216997cb32a6..958e55e368a9 100644
+--- a/pkgs/development/python-modules/marimo/default.nix
++++ b/pkgs/development/python-modules/marimo/default.nix
+@@ -41,10 +41,7 @@ buildPythonPackage rec {
+     hash = "sha256-k02yzrbCuMmuNRSnoi5rIuz1T6vqC2E4rtGYD48VNv8=";
    };
  
 -  postPatch = ''
 -    substituteInPlace pyproject.toml \
--      --replace-fail "uv_build>=0.8.4,<0.9.0" "uv_build>=0.8.4"
+-      --replace-fail 'uv_build>=0.8.3,<0.13.0' 'uv_build>=0.8.3'
 -  '';
 +  pythonRelaxBuildSystem = [ "uv_build" ];
  
-   nativeBuildInputs = [ pyprojectVersionPatchHook ];
+   build-system = [ uv-build ];
  
