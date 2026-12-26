@@ -1,36 +1,53 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] the-legend-of-edgar: fix darwin build
-Date: Sat, 26 Dec 2026 03:14:57 +0000
-Message-ID: <607486.patch.3e4ef48f5305@nixpkgs.nixlore.dev>
-In-Reply-To: <607486@nixpkgs.nixlore.dev>
-References: <607486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.httpx2: 2.18.1 -> 2.18.3
+Date: Sat, 26 Dec 2026 03:15:10 +0000
+Message-ID: <607487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607486/commits/3e4ef48f53052c2b89b38a717152efed8229c21f
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607487
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- pkgs/by-name/th/the-legend-of-edgar/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Diff: https://github.com/pydantic/httpx2/compare/v2.18.1...v2.18.3
 
-diff --git a/pkgs/by-name/th/the-legend-of-edgar/package.nix b/pkgs/by-name/th/the-legend-of-edgar/package.nix
-index 3c06700e07f6..430ba9bf5a99 100644
---- a/pkgs/by-name/th/the-legend-of-edgar/package.nix
-+++ b/pkgs/by-name/th/the-legend-of-edgar/package.nix
-@@ -23,6 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-8Q2R6DrDb8ajWeewp10NlDYPPOu7HOl4LxO6DluitWQ=";
-   };
- 
-+  # clang ≥23 lists SDKSettings.json as the first dependency on darwin
-+  postPatch = ''
-+    substituteInPlace makefile \
-+      --replace-fail '$(DEFINES) -c -o $@ $<' '$(DEFINES) -c -o $@ $(filter %.c,$^)'
-+  '';
-+
-   strictDeps = true;
-   enableParallelBuilding = true;
-   __structuredAttrs = true;
+Changelog: https://github.com/pydantic/httpx2/blob/v2.18.3/src/httpx2/CHANGELOG.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607487
+base-commit: 2e3d77c2496c65d81aafbd2690a41c1da2ad66f4
