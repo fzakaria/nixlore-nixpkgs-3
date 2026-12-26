@@ -1,24 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] sccache: 0.21.0 -> 0.23.0
-Date: Sat, 26 Dec 2026 16:36:58 +0000
-Message-ID: <607693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sccache: 0.21.0 -> 0.23.0
+Date: Sat, 26 Dec 2026 16:36:59 +0000
+Message-ID: <607693.patch.339205ce0b5a@nixpkgs.nixlore.dev>
+In-Reply-To: <607693@nixpkgs.nixlore.dev>
+References: <607693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607693/commits/339205ce0b5a3ab829c45ca67025ccd71fbe13ba
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #607139.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit db4b9b526c13ecaed0d03c0f419c4632e96e9ac5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607693
-base-commit: 83b5d1997f505fb5e0fe36aee1cee34be47a3476
+ pkgs/by-name/sc/sccache/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/sc/sccache/package.nix b/pkgs/by-name/sc/sccache/package.nix
+index 58dd38cb9150..18fcafac44be 100644
+--- a/pkgs/by-name/sc/sccache/package.nix
++++ b/pkgs/by-name/sc/sccache/package.nix
+@@ -15,17 +15,17 @@
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+-  version = "0.21.0";
++  version = "0.23.0";
+   pname = "sccache";
+ 
+   src = fetchFromGitHub {
+     owner = "mozilla";
+     repo = "sccache";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WkR7oVSVpr2RAiRULr0EEHZwb4zuZEvNVJthgxThmoI=";
++    hash = "sha256-T70qktUXoame/FWE8VpchY/+rOK6OrfbPZq0BSoh54o=";
+   };
+ 
+-  cargoHash = "sha256-sFEYobNmhdfTQt+uXHQQx4RnQmmc0nB2bJToqauV1es=";
++  cargoHash = "sha256-a8+9zqhgpiszwXqTUI0/I3DlxL6IN/ZhPuFPWWVM5lg=";
+ 
+   __structuredAttrs = true;
+ 
+@@ -89,7 +89,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   }
+   // lib.optionalAttrs distributed {
+     # sccache-dist only builds on these platforms
+-    # https://github.com/mozilla/sccache/blob/v0.21.0/src/bin/sccache-dist/main.rs#L38-L53
++    # https://github.com/mozilla/sccache/blob/v0.23.0/src/bin/sccache-dist/main.rs#L38-L53
+     platforms =
+       lib.intersectLists lib.platforms.linux (lib.platforms.x86_64 ++ lib.platforms.aarch64)
+       ++ lib.platforms.freebsd;
