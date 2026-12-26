@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spicedb: 1.57.2 -> 1.58.0
-Date: Sat, 26 Dec 2026 20:07:50 +0000
-Message-ID: <607746.patch.49d199b861e0@nixpkgs.nixlore.dev>
-In-Reply-To: <607746@nixpkgs.nixlore.dev>
-References: <607746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doitlive: pin to flit-core 3
+Date: Sat, 26 Dec 2026 20:07:59 +0000
+Message-ID: <607507.rc5062567657@nixpkgs.nixlore.dev>
+In-Reply-To: <607507.patch.4543767419ad@nixpkgs.nixlore.dev>
+References: <607507@nixpkgs.nixlore.dev> <607507.patch.4543767419ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607746/commits/49d199b861e0871c5cf617b67924bfd85a27e405
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607507#discussion_r5062567657
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spicedb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/do/doitlive/package.nix b/pkgs/by-name/do/doitlive/package.nix
+> @@ -26,7 +26,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>        --replace-fail /bin/bash ${lib.getExe bash}
+>    '';
+>  
+> -  build-system = with python3Packages; [ flit-core ];
+> +  build-system = with python3Packages; [ flit-core_3 ];
 
-diff --git a/pkgs/by-name/sp/spicedb/package.nix b/pkgs/by-name/sp/spicedb/package.nix
-index 9b6b653371bd..7be21497b137 100644
---- a/pkgs/by-name/sp/spicedb/package.nix
-+++ b/pkgs/by-name/sp/spicedb/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "spicedb";
--  version = "1.57.2";
-+  version = "1.58.0";
- 
-   src = fetchFromGitHub {
-     owner = "authzed";
-     repo = "spicedb";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gro752Xa1T8TMO45Oy4ZOSY+tmSr+Atrgbq6ESB2dvE=";
-+    hash = "sha256-KdE34Ul9tayvtTniIbnYZlWcscDFgXudE9WZ/jneeog=";
-   };
- 
--  vendorHash = "sha256-Ok1qWn6yRPNsSbitr4I6AECYAgibGAdcTBxcw1F6MUo=";
-+  vendorHash = "sha256-9oisP6YHU6uiaJStnJE0Lmq9ASxeFE7ymXMCr4IAS8o=";
- 
-   ldflags = [
-     "-X 'github.com/jzelinskie/cobrautil/v2.Version=${finalAttrs.src.tag}'"
+I think is is safe to be replaced by `pythonRelaxBuildSystem = [ "setuptools" ];`
