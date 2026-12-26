@@ -1,65 +1,55 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "sarunint" <sarunint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngadmin: fix version
-Date: Sat, 26 Dec 2026 20:02:39 +0000
-Message-ID: <604474.c8102045206@nixpkgs.nixlore.dev>
-In-Reply-To: <604474@nixpkgs.nixlore.dev>
-References: <604474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rquickshare: fix broken build due to outdated `bluer`
+Date: Sat, 26 Dec 2026 20:04:11 +0000
+Message-ID: <607743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604474#issuecomment-8102045206
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607743
+X-GitHub-Login: sarunint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Rust 1.100 changes the "never type fallback" from `()` to `!`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+See https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/#never-type for more information.
 
-Command: `nixpkgs-review pr 604474`
-Commit: `92360b798d0547ef5d8e4d52adab95f32545b969`
+Bluer 0.17.3 failed when compiling with Rust 1.100, and it's fixed in Bluer 0.17.4. This commit update Bluer version in `Cargo.lock` to 0.17.4.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- ngadmin
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- ngadmin
-
----
-### `aarch64-darwin`
-
-  ❌ 1 package failed to build:
-
-- ngadmin
-
----
-
-ngadmin
-<pre>make[3]: Leaving directory &#x27;/nix/var/nix/builds/nix-43435-3020105578/source/raw/include&#x27;
-Making all in src
-make[3]: Entering directory &#x27;/nix/var/nix/builds/nix-43435-3020105578/source/raw/src&#x27;
-/nix/store/xqc34cbrl0n9cs00cpk2yszdnh2ivkc6-bash-5.3p20/bin/bash ../../libtool  --tag=CC   --mode=compile clang -std=gnu23 -DHAVE_CONFIG_H -I. -I../..  -I../../raw/include/ -I../../lib/include/  -fno-strict-aliasing -Wall -Wextra -Os -fomit-frame-pointer -c -o librawnsdp_la-attr.lo `test -f &#x27;attr.c&#x27; || echo &#x27;./&#x27;`attr.c
-/nix/store/xqc34cbrl0n9cs00cpk2yszdnh2ivkc6-bash-5.3p20/bin/bash ../../libtool  --tag=CC   --mode=compile clang -std=gnu23 -DHAVE_CONFIG_H -I. -I../..  -I../../raw/include/ -I../../lib/include/  -fno-strict-aliasing -Wall -Wextra -Os -fomit-frame-pointer -c -o librawnsdp_la-list.lo `test -f &#x27;list.c&#x27; || echo &#x27;./&#x27;`list.c
-libtool: compile:  clang -std=gnu23 -DHAVE_CONFIG_H -I. -I../.. -I../../raw/include/ -I../../lib/include/ -fno-strict-aliasing -Wall -Wextra -Os -fomit-frame-pointer -c attr.c  -fno-common -DPIC -o .libs/librawnsdp_la-attr.o
-libtool: compile:  clang -std=gnu23 -DHAVE_CONFIG_H -I. -I../.. -I../../raw/include/ -I../../lib/include/ -fno-strict-aliasing -Wall -Wextra -Os -fomit-frame-pointer -c list.c  -fno-common -DPIC -o .libs/librawnsdp_la-list.o
-In file included from attr.c:5:
-../../lib/include/ngadmin.h:16:10: fatal error: &#x27;netinet/ether.h&#x27; file not found
-   16 | #include &lt;netinet/ether.h&gt;
-      |          ^~~~~~~~~~~~~~~~~
-1 error generated.
-make[3]: *** [Makefile:409: librawnsdp_la-attr.lo] Error 1
-make[3]: *** Waiting for unfinished jobs....
-make[3]: Leaving directory &#x27;/nix/var/nix/builds/nix-43435-3020105578/source/raw/src&#x27;
-make[2]: *** [Makefile:360: all-recursive] Error 1
-make[2]: Leaving directory &#x27;/nix/var/nix/builds/nix-43435-3020105578/source/raw&#x27;
-make[1]: *** [Makefile:427: all-recursive] Error 1
-make[1]: Leaving directory &#x27;/nix/var/nix/builds/nix-43435-3020105578/source&#x27;
-make: *** [Makefile:359: all] Error 2</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/607743
+base-commit: 274c7cf73c55fb4710e3e49d19d8b75cd2a936ee
