@@ -1,15 +1,22 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fstrim: disable by default in containers
-Date: Sat, 26 Dec 2026 07:21:27 +0000
-Message-ID: <556531.merged.1798269687@nixpkgs.nixlore.dev>
-In-Reply-To: <556531@nixpkgs.nixlore.dev>
-References: <556531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bgrep: init at 0.1.7
+Date: Sat, 26 Dec 2026 07:23:34 +0000
+Message-ID: <601663.c8087536555@nixpkgs.nixlore.dev>
+In-Reply-To: <601663@nixpkgs.nixlore.dev>
+References: <601663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556531
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601663#issuecomment-8087536555
+X-GitHub-Login: adrian-gierakowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as d72c313d7b79efee64d30c1544013ec0577b393b.
+> Why not compiling this from the source ? With a proper blood builder ? Eg:https://github.com/polyvariant/blood-nix/
+
+cause blood compiler is not in nixpkgs
+
+it [was](https://github.com/NixOS/nixpkgs/pull/606197) for a brief moment, but it got [reverted](https://github.com/NixOS/nixpkgs/pull/606380) due to a few maintainer complains:
+- https://github.com/NixOS/nixpkgs/pull/606197#issuecomment-7990653649
+- https://github.com/NixOS/nixpkgs/pull/606197#issuecomment-7991422650
+- https://github.com/NixOS/nixpkgs/pull/606197#issuecomment-8022316408
