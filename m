@@ -1,45 +1,49 @@
-From: "caverav" <caverav@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep: 1.180.0 -> 1.190.0
-Date: Sat, 26 Dec 2026 00:58:55 +0000
-Message-ID: <607363.c8080729772@nixpkgs.nixlore.dev>
-In-Reply-To: <607363@nixpkgs.nixlore.dev>
-References: <607363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.utitools: fix build
+Date: Sat, 26 Dec 2026 01:00:11 +0000
+Message-ID: <607462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607363#issuecomment-8080729772
-X-GitHub-Login: caverav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607462
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e4ebe7d`](https://github.com/Defelo/nixpkgs-review-gha/commit/e4ebe7db59ee3e7a08e472dac159e4f29e7ea7ed))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 607363`
-Commit: [`15fd952a4e982decdf76065890a406df739df5f5`](https://github.com/NixOS/nixpkgs/commit/15fd952a4e982decdf76065890a406df739df5f5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/15fd952a4e982decdf76065890a406df739df5f5..pull/607363/head))
-Merge: [`3aed67f1ba6672dfa3c8eca6a0e08227c1917847`](https://github.com/NixOS/nixpkgs/commit/3aed67f1ba6672dfa3c8eca6a0e08227c1917847)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/caverav/nixpkgs-review-gha/actions/runs/51872541554/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- semgrep-core
-- semgrep
-- route-detect
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- semgrep-core
-- semgrep
-- route-detect
-
----
-### `aarch64-darwin`
-:warning: *Not run: the job did not produce a report (cancelled or failed before it started).*
+GitHub: https://github.com/NixOS/nixpkgs/pull/607462
+base-commit: 7a7839c6ee0d866f57b86fbeb0b231a28187da2e
