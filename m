@@ -1,20 +1,20 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pthon3Packages.perfplot: fix build
-Date: Sat, 26 Dec 2026 20:23:53 +0000
-Message-ID: <607755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.webargs: fix build
+Date: Sat, 26 Dec 2026 20:27:19 +0000
+Message-ID: <607756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607756
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226202353.g4NnFHLCaYcf0-mW4f4CYdG7U3CKFPX86g67pzBjC7Y@z>
+Message-ID: <20261226202719.t7VzTLr3gIswLzg3A8nl-upS__Rpf9h3OUVMfGSHxg0@z>
 
 ## Things done
 
 - https://github.com/NixOS/nixpkgs/issues/607761
-- fix build: https://nfd.1l.is/?selected=python315Packages.perfplot
+- fix build: https://nfd.1l.is/?selected=python314Packages.webargs
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -49,5 +49,5 @@ Message-ID: <20261226202353.g4NnFHLCaYcf0-mW4f4CYdG7U3CKFPX86g67pzBjC7Y@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607755
-base-commit: b64493eb179256922aaac98b08d644ad31024169
+GitHub: https://github.com/NixOS/nixpkgs/pull/607756
+base-commit: 4d0b6fe34d37bbdb425a79bab30899602de0f3f3
