@@ -1,12 +1,12 @@
 From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] sqlite: add patches for CVE-2026-119586
-Date: Sat, 26 Dec 2026 00:45:34 +0000
-Message-ID: <592796.c8080471791@nixpkgs.nixlore.dev>
-In-Reply-To: <592796@nixpkgs.nixlore.dev>
-References: <592796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.05] python3Packages.requests-futures: fix test shutdown hang
+Date: Sat, 26 Dec 2026 00:47:35 +0000
+Message-ID: <582994.c8080510151@nixpkgs.nixlore.dev>
+In-Reply-To: <582994@nixpkgs.nixlore.dev>
+References: <582994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592796#issuecomment-8080471791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582994#issuecomment-8080510151
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
