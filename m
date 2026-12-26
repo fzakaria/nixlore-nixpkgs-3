@@ -1,34 +1,23 @@
-From: "Gabriel Matozo" <gabrielmatozoo@gmail.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] chore: treefmt gronx derivation
-Date: Sun, 20 Dec 2026 13:43:57 +0000
-Message-ID: <605067.patch.ecb49b23e395@nixpkgs.nixlore.dev>
-In-Reply-To: <605067@nixpkgs.nixlore.dev>
-References: <605067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handbrake: fix ffmpeg build
+Date: Sat, 26 Dec 2026 13:23:48 +0000
+Message-ID: <607442.rc5060724008@nixpkgs.nixlore.dev>
+In-Reply-To: <607442.patch.e818e2ac1590@nixpkgs.nixlore.dev>
+References: <607442@nixpkgs.nixlore.dev> <607442.patch.e818e2ac1590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605067/commits/ecb49b23e395494415f2f339defbb7df0486d8b7
-X-GitHub-Login: GabrielMatozo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607442#discussion_r5060724008
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gronx/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ha/handbrake/package.nix b/pkgs/by-name/ha/handbrake/package.nix
+> @@ -152,7 +152,7 @@ let
+>        "${src}/contrib/ffmpeg/A22-fix-d3d11-static-pool-size-error.patch"
+>        "${src}/contrib/ffmpeg/A23-movenc-set-the-chapters-track-language-to-the-same-a.patch"
+>        "${src}/contrib/ffmpeg/A24-movenc-use-version-2-audio-descriptor-for-2-channels.patch"
+> -      "${src}/contrib/ffmpeg/A26-avformat-movenc-fix-mov_create_dvd_sub_decoder_speci.patch"
+> +      # "${src}/contrib/ffmpeg/A26-avformat-movenc-fix-mov_create_dvd_sub_decoder_speci.patch" # included in ffmpeg 8.1.4
 
-diff --git a/pkgs/by-name/gr/gronx/package.nix b/pkgs/by-name/gr/gronx/package.nix
-index 34ca12295a39..4751380b02d5 100644
---- a/pkgs/by-name/gr/gronx/package.nix
-+++ b/pkgs/by-name/gr/gronx/package.nix
-@@ -20,7 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoLock.lockFile = ./Cargo.lock;
- 
--  buildFeatures = [ "completions" "man" ];
-+  buildFeatures = [
-+    "completions"
-+    "man"
-+  ];
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Just remove the line. No need to accumulate old cruft. Comment in the commit message is sufficient.
