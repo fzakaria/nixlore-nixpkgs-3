@@ -1,51 +1,62 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] llvmPackages.compiler-rt: add missing lua dependency on NetBSD
-Date: Sat, 26 Dec 2026 17:32:08 +0000
-Message-ID: <607708.patch.8b3e3f7b37ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] netbsd.sys-headers: fix conflicting declaration of max_align_t in stddef.h
+Date: Sat, 26 Dec 2026 17:32:09 +0000
+Message-ID: <607708.patch.a534c2dccc83@nixpkgs.nixlore.dev>
 In-Reply-To: <607708@nixpkgs.nixlore.dev>
 References: <607708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607708/commits/8b3e3f7b37ae1a4a25a4c80d474958af7e714953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607708/commits/a534c2dccc83f3e2d48cdea5fe09ba8225c617a1
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NetBSD headers have a dependency on lua, including it in
-`include/sys/lua.h`.
+This can be observed when building `llvmPackages.compiler-rt`.
 
-Error can be seen when building `llvmPackages.compiler-rt` as:
+There is already an upstream bug report, but no discussion round it,
+yet: https://mail-index.netbsd.org/netbsd-bugs/2026/08/18/msg094514.html
 
-  include/sys/lua.h:40:10: fatal error: lua.h: No such file or directory
-     40 | #include <lua.h>                /* for lua_State */
-        |          ^~~~~~~
-
-This can't be added as a dependency in `netbsd.sys-headers`, because it
-would create a cycle.
+The approach taken here is the same that is taken in FreeBSD, see:
+https://github.com/freebsd/freebsd-src/blob/fc71b89d21ee2ef577faf1854315ed46e490c81a/include/stddef.h#L64-L70
 ---
- .../development/compilers/llvm/common/compiler-rt/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/os-specific/bsd/netbsd/pkgs/sys/base.nix    |  2 ++
+ .../bsd/netbsd/pkgs/sys/max_align_t.patch        | 16 ++++++++++++++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/os-specific/bsd/netbsd/pkgs/sys/max_align_t.patch
 
-diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-index ee2a2e8fb9ff..cc9ae9efbefc 100644
---- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-@@ -16,6 +16,7 @@
-   bionic,
-   freebsd,
-   openbsd,
-+  lua,
+diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/sys/base.nix b/pkgs/os-specific/bsd/netbsd/pkgs/sys/base.nix
+index 1756c21b422b..201ad9e37ea0 100644
+--- a/pkgs/os-specific/bsd/netbsd/pkgs/sys/base.nix
++++ b/pkgs/os-specific/bsd/netbsd/pkgs/sys/base.nix
+@@ -24,6 +24,8 @@
+   '';
  
-   # Some platforms have switched to using compiler-rt, but still want a
-   # libgcc.a for ABI compat purposes. The use case would be old code that
-@@ -148,7 +149,8 @@ stdenv.mkDerivation (finalAttrs: {
-         python3
-       ]
-     ++ lib.optional (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isRiscV) linuxHeaders
--    ++ lib.optional (stdenv.hostPlatform.isFreeBSD) freebsd.include;
-+    ++ lib.optional (stdenv.hostPlatform.isFreeBSD) freebsd.include
-+    ++ lib.optional (stdenv.hostPlatform.isNetBSD) lua;
- 
-   strictDeps = true;
- 
+   patches = [
++    # https://mail-index.netbsd.org/netbsd-bugs/2026/08/18/msg094514.html
++    ./max_align_t.patch
+     # multiple header dirs, see above
+     ./sys-headers-incsdir.patch
+   ];
+diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/sys/max_align_t.patch b/pkgs/os-specific/bsd/netbsd/pkgs/sys/max_align_t.patch
+new file mode 100644
+index 000000000000..3e82eebc884f
+--- /dev/null
++++ b/pkgs/os-specific/bsd/netbsd/pkgs/sys/max_align_t.patch
+@@ -0,0 +1,16 @@
++max_align_t is defined by GCC's stddef.h as well, but differently, which leads
++to a "conflicting declaration" error. Avoid defining it in GCC, falling back to
++the NetBSD-provided definition.
++
++--- a/sys/sys/stddef.h
+++++ b/sys/sys/stddef.h
++@@ -103,6 +103,8 @@ typedef union {
++ 	long double _ld;
++ 	long long int _ll;
++ } max_align_t;
+++#define __CLANG_MAX_ALIGN_T_DEFINED
+++#define _GCC_MAX_ALIGN_T
++ #endif
++ 
++ #if defined(_BSD_WCHAR_T_) && !defined(__cplusplus)
++
