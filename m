@@ -1,21 +1,26 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottom: 0.15.0 -> 0.16.0
-Date: Sat, 26 Dec 2026 14:40:18 +0000
-Message-ID: <607202.r6515117138@nixpkgs.nixlore.dev>
-In-Reply-To: <607202@nixpkgs.nixlore.dev>
-References: <607202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] keychron-udev-rules: stop exposing key presses through hidraw
+Date: Sat, 26 Dec 2026 14:40:44 +0000
+Message-ID: <607658.r6515119325@nixpkgs.nixlore.dev>
+In-Reply-To: <607658@nixpkgs.nixlore.dev>
+References: <607658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607202#pullrequestreview-6515117138
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607658#pullrequestreview-6515119325
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for contributing to the documentation.
 
-Thanks, I tested a few new features and it looks good.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Also there's 0.16.1 with a fix for older macOS, sounds like it's for x86_64-darwin which is no longer supported, so not important to us.
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
