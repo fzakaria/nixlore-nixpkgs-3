@@ -1,37 +1,71 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] vtk-dicom: use meta.cmakeConfigModules
-Date: Sat, 26 Dec 2026 20:33:15 +0000
-Message-ID: <607759.patch.30c252bdf0e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] xen: use meta.pkgConfigModules
+Date: Sat, 26 Dec 2026 20:33:16 +0000
+Message-ID: <607759.patch.0021e0ae4d5b@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/30c252bdf0e352a4b175cb853e4de6b227867aee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/0021e0ae4d5b2131d17bb12c6e54f4f54debf595
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vt/vtk-dicom/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/xe/xen/package.nix | 36 ++++++++++++++++-----------------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/by-name/vt/vtk-dicom/package.nix b/pkgs/by-name/vt/vtk-dicom/package.nix
-index dd49a48acc8b..bee58c198de6 100644
---- a/pkgs/by-name/vt/vtk-dicom/package.nix
-+++ b/pkgs/by-name/vt/vtk-dicom/package.nix
-@@ -48,7 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
-     };
- 
-     cmake-config = testers.hasCmakeConfigModules {
--      moduleNames = [ "DICOM" ];
-       package = finalAttrs.finalPackage;
+diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
+index 4234be87df38..4bdd3ad65da4 100644
+--- a/pkgs/by-name/xe/xen/package.nix
++++ b/pkgs/by-name/xe/xen/package.nix
+@@ -446,24 +446,6 @@ stdenv.mkDerivation (finalAttrs: {
+     tests = {
+       pkg-config = testers.hasPkgConfigModules {
+         package = finalAttrs.finalPackage;
+-        moduleNames = [
+-          "xencall"
+-          "xencontrol"
+-          "xendevicemodel"
+-          "xenevtchn"
+-          "xenforeignmemory"
+-          "xengnttab"
+-          "xenguest"
+-          "xenhypfs"
+-          "xenlight"
+-          "xenmanage"
+-          "xenstat"
+-          "xenstore"
+-          "xentoolcore"
+-          "xentoollog"
+-          "xenvchan"
+-          "xlutil"
+-        ];
+       };
      };
    };
-@@ -63,5 +62,6 @@ stdenv.mkDerivation (finalAttrs: {
-       bcdarwin
-     ];
-     platforms = lib.platforms.unix;
-+    cmakeConfigModules = [ "DICOM" ];
+@@ -513,5 +495,23 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     platforms = [ isLinux ];
+     badPlatforms = [ isAarch64 ];
++    pkgConfigModules = [
++      "xencall"
++      "xencontrol"
++      "xendevicemodel"
++      "xenevtchn"
++      "xenforeignmemory"
++      "xengnttab"
++      "xenguest"
++      "xenhypfs"
++      "xenlight"
++      "xenmanage"
++      "xenstat"
++      "xenstore"
++      "xentoolcore"
++      "xentoollog"
++      "xenvchan"
++      "xlutil"
++    ];
    };
  })
