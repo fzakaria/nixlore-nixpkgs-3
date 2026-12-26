@@ -1,21 +1,24 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update realhackcraft's Matrix ID
-Date: Fri, 25 Dec 2026 19:39:54 +0000
-Message-ID: <607320.r6509976952@nixpkgs.nixlore.dev>
-In-Reply-To: <607320@nixpkgs.nixlore.dev>
-References: <607320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc912: fix cross build picking up target libffi
+Date: Sat, 26 Dec 2026 21:59:03 +0000
+Message-ID: <607766.rc5063006611@nixpkgs.nixlore.dev>
+In-Reply-To: <607766.rc5062928052@nixpkgs.nixlore.dev>
+References: <607766@nixpkgs.nixlore.dev> <607766.rc5062928052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607320#pullrequestreview-6509976952
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607766#discussion_r5063006611
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225193954.xogTClJdq02zP4I9Hz4dY5zdwS1LjeF60QQ7nw-Ssac@z>
 
-> Commit c5e781882ccbfae9190737444ae773ba3c3ebf11's message's subject ("Change my Matrix ID") was detected as not meeting our guidelines because it does not contain a colon followed by a whitespace. There are likely other issues as well.
-> Error: Please review the guidelines at <https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions>, as well as the applicable area-specific guidelines linked there.
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -328,6 +328,24 @@
+>          ./ghc-define-undefined-elf-st-visibility.patch
+>        ]
+>  
+> +      # Fixes cross-compilation, 9.12 won't get this fix
 
-Please use a commit message along the lines of:
+> It doesn't apply, we'll have to fetch another patch for 9.10
 
-`maintainers: update realhackcraft Matrix user ID`
+No worries, I was more concerned about 9.14 - but if that is already in 9.14.2, no problem.
