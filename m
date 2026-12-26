@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/90] nixos/wrappers: adopt, add more tests
-Date: Sat, 26 Dec 2026 20:41:06 +0000
-Message-ID: <605470.rc5062700227@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2026 21:15:49 +0000
+Message-ID: <605470.rc5062840184@nixpkgs.nixlore.dev>
 In-Reply-To: <605470.rc5062128951@nixpkgs.nixlore.dev>
 References: <605470@nixpkgs.nixlore.dev> <605470.rc5062128951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470#discussion_r5062700227
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470#discussion_r5062840184
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226204106.f6TBSkuCw-jwmFEwXl-ku6E9w-b5YndGu_bUREP-LZI@z>
+Message-ID: <20261226211549.D4DAiLg3FbLUFh2T1fGMKO7dUqEn2-vJTVNBuFZ3ugU@z>
 
 > diff --git a/nixos/tests/wrappers.nix b/nixos/tests/wrappers.nix
 > @@ -121,6 +123,13 @@ in
@@ -25,4 +25,4 @@ Message-ID: <20261226204106.f6TBSkuCw-jwmFEwXl-ku6E9w-b5YndGu_bUREP-LZI@z>
 > +      program_header = machine.succeed('readelf -l /run/wrappers/bin/suid_root_busybox')
 > +      t.assertNotIn("INTERP", program_header)
 
-Mainly due to the merge conflicts. My PR should be simpler I think, and the rebase of this PR on top of mine won't be trivial, and the `nixosTests` of the wrappers above won't be needed IMO.
+if it is problematic, why *wouldn't* we want to test for pie?
