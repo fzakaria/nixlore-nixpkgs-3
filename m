@@ -1,28 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd: 0.24.20 -> 0.25.3
-Date: Sat, 26 Dec 2026 15:43:26 +0000
-Message-ID: <607337.rc5061415299@nixpkgs.nixlore.dev>
-In-Reply-To: <607337.patch.a6b068cf0e59@nixpkgs.nixlore.dev>
-References: <607337@nixpkgs.nixlore.dev> <607337.patch.a6b068cf0e59@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kavita: fix ShellCheck warning in preStart
+Date: Sat, 26 Dec 2026 15:45:25 +0000
+Message-ID: <599422.c8096920563@nixpkgs.nixlore.dev>
+In-Reply-To: <599422@nixpkgs.nixlore.dev>
+References: <599422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607337#discussion_r5061415299
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599422#issuecomment-8096920563
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226154326.I_6YE64ww_AziWPyqywyFdoUKCN9QPNvcKuQMTpJm1E@z>
 
-> diff --git a/pkgs/by-name/mp/mpd/package.nix b/pkgs/by-name/mp/mpd/package.nix
-> @@ -197,13 +195,13 @@ let
-> [...]
-> +  version = "0.25.3";
->  
->    src = fetchFromGitHub {
->      owner = "MusicPlayerDaemon";
->      repo = "MPD";
->      rev = "v${finalAttrs.version}";
-> -    sha256 = "sha256-+Beui0eOdXrtdK4uCO34Kat/YCZlArgMHB7FxxLNC9g=";
-> +    sha256 = "sha256-EFybEhmYS4olM5Mmy5QQztdAQxjecrZ5uJDUbrKA3GE=";
+## `nixpkgs-review` result
 
-While at it, let's switch to `hash`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599422 --package nixosTests.kavita`
+Commit: `af2ca520d10b71b71896c2e143b0cc87edbb6131`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- nixosTests.kavita
