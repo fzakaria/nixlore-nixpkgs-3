@@ -1,15 +1,15 @@
-From: "RealHypnoticOcelot" <RealHypnoticOcelot@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] universal-pokemon-randomizer-fvx: init at 1.6.3
-Date: Sat, 26 Dec 2026 21:43:52 +0000
-Message-ID: <598441.reopened.1798321432@nixpkgs.nixlore.dev>
-In-Reply-To: <598441@nixpkgs.nixlore.dev>
-References: <598441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croaring: 5.6.1 -> 5.7.1
+Date: Sat, 26 Dec 2026 21:44:11 +0000
+Message-ID: <606991.c8103996855@nixpkgs.nixlore.dev>
+In-Reply-To: <606991@nixpkgs.nixlore.dev>
+References: <606991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598441
-X-GitHub-Login: RealHypnoticOcelot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606991#issuecomment-8103996855
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@NixOS/nixpkgs-merge-bot merge
