@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-geosite: enable structuredAttrs
-Date: Sat, 26 Dec 2026 00:06:15 +0000
-Message-ID: <606170.merged.1798243575@nixpkgs.nixlore.dev>
-In-Reply-To: <606170@nixpkgs.nixlore.dev>
-References: <606170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.18.1 -> 0.18.2
+Date: Sat, 26 Dec 2026 00:07:20 +0000
+Message-ID: <606703.merged.1798243640@nixpkgs.nixlore.dev>
+In-Reply-To: <606703@nixpkgs.nixlore.dev>
+References: <606703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606170
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606703
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7046b1e2789482c0d706a99ebe8bc775313c790.
+Merged into master as 79c98f9cdb8a6c0d524a09cbb228a418a4ccdfe6.
