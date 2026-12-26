@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pokonski" <pokonski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qingping-ble: 1.3.0 -> 1.3.1
-Date: Sat, 26 Dec 2026 21:37:16 +0000
-Message-ID: <607642.merged.1798321036@nixpkgs.nixlore.dev>
-In-Reply-To: <607642@nixpkgs.nixlore.dev>
-References: <607642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ruby_4_1: init at 4.1.0
+Date: Sat, 26 Dec 2026 21:37:20 +0000
+Message-ID: <576805.c8103867306@nixpkgs.nixlore.dev>
+In-Reply-To: <576805@nixpkgs.nixlore.dev>
+References: <576805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607642
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576805#issuecomment-8103867306
+X-GitHub-Login: pokonski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fbb8ada89221c1df94022ea0d44b8eca72be167.
+Ruby 4.1 was officially released on the 24th
