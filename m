@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jrnl: fix build
-Date: Sat, 26 Dec 2026 02:01:36 +0000
-Message-ID: <607181.merged.1798250496@nixpkgs.nixlore.dev>
-In-Reply-To: <607181@nixpkgs.nixlore.dev>
-References: <607181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Tetrio desktop 11
+Date: Sat, 26 Dec 2026 02:02:14 +0000
+Message-ID: <600374.r6511740204@nixpkgs.nixlore.dev>
+In-Reply-To: <600374@nixpkgs.nixlore.dev>
+References: <600374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607181
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600374#pullrequestreview-6511740204
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31c56c4a3e5f4c6d53c3a68b8d5f5e50c8e4b294.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
