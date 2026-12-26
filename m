@@ -1,19 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adno: fix build
-Date: Sat, 26 Dec 2026 20:57:11 +0000
-Message-ID: <607559.r6517031244@nixpkgs.nixlore.dev>
-In-Reply-To: <607559@nixpkgs.nixlore.dev>
-References: <607559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgsrip: 0.3.1 -> 0.4.0
+Date: Sat, 26 Dec 2026 20:58:00 +0000
+Message-ID: <607481.r6517034998@nixpkgs.nixlore.dev>
+In-Reply-To: <607481@nixpkgs.nixlore.dev>
+References: <607481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607559#pullrequestreview-6517031244
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607481#pullrequestreview-6517034998
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
