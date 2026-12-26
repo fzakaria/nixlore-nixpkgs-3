@@ -1,23 +1,58 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "kinnrai" <kinnrai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: enable structuredAttrs
-Date: Sat, 26 Dec 2026 14:46:24 +0000
-Message-ID: <592610.rc5061097611@nixpkgs.nixlore.dev>
-In-Reply-To: <592610.rc4687472796@nixpkgs.nixlore.dev>
-References: <592610@nixpkgs.nixlore.dev> <592610.rc4687472796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pandoc-drawio-filter: fix Python metadata version mismatch
+Date: Sat, 26 Dec 2026 12:19:17 +0000
+Message-ID: <607618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592610#discussion_r5061097611
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607618
+X-GitHub-Login: kinnrai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226121917.cYzr4V1EeRntXRrQq710Gwi_EGOkvGQphKaSCscM6XI@z>
 
-> diff --git a/pkgs/by-name/bu/busybox/package.nix b/pkgs/by-name/bu/busybox/package.nix
-> @@ -197,7 +197,7 @@ stdenv'.mkDerivation (finalAttrs: {
->    '';
->  
->    postConfigure = lib.optionalString (useMusl && stdenv.hostPlatform.libc != "musl") ''
-> -    makeFlagsArray+=("CC=${stdenv'.cc.targetPrefix}cc -isystem ${musl.dev}/include -B${musl}/lib -L${musl}/lib")
-> +    makeFlags+=("CC=${stdenv'.cc.targetPrefix}cc -isystem ${musl.dev}/include -B${musl}/lib -L${musl}/lib")
+Depends on #607248.
 
-Ah, found the comment, now tested with `nix build -f pkgs/top-level/release.nix stdenvBootstrapTools.x86_64-unknown-linux-gnu` - verified that the CA hash doesn't change (with separateDebugInfo disabled since that breaks CA).
+Upstream tagged 1.1 but forgot to bump the version in [setup.py](https://github.com/tfc/pandoc-drawio-filter/blob/1.1/setup.py#L5). This started breaking the build after #586294.
+
+Patch the version to match the derivation.
+
+Found and tested with #607248 applied locally.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607618
+base-commit: 743573ec5ce53769232928e472cedb8c3910a6d5
