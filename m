@@ -1,40 +1,41 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] libghostty-vt: use meta.cmakeConfigModules
-Date: Sat, 26 Dec 2026 20:32:47 +0000
-Message-ID: <607759.patch.7fb1784c52b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] libimagequant: use meta.pkgConfigModules
+Date: Sat, 26 Dec 2026 20:32:48 +0000
+Message-ID: <607759.patch.8a82c3501e0e@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/7fb1784c52b55308d5bb744afb5ac1ff4a0e6dd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/8a82c3501e0e601ee08e55953bfbdb8b546e218d
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libghostty-vt/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/li/libimagequant/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/li/libghostty-vt/package.nix b/pkgs/by-name/li/libghostty-vt/package.nix
-index fe6d9d2acbf4..89bc7c237ccd 100644
---- a/pkgs/by-name/li/libghostty-vt/package.nix
-+++ b/pkgs/by-name/li/libghostty-vt/package.nix
-@@ -119,7 +119,6 @@ stdenv.mkDerivation (finalAttrs: {
-       };
-       cmake-config = testers.hasCmakeConfigModules {
-         package = finalAttrs.finalPackage.dev;
--        moduleNames = [ "ghostty-vt" ];
-         versionCheck = true;
-       };
-     };
-@@ -133,6 +132,9 @@ stdenv.mkDerivation (finalAttrs: {
-       "libghostty-vt"
-       "libghostty-vt-static"
-     ];
-+    cmakeConfigModules = [
-+      "ghostty-vt"
-+    ];
-     maintainers = with lib.maintainers; [
-       domenkozar
-       stepbrobd
+diff --git a/pkgs/by-name/li/libimagequant/package.nix b/pkgs/by-name/li/libimagequant/package.nix
+index 5d56c4c2266d..901c77709123 100644
+--- a/pkgs/by-name/li/libimagequant/package.nix
++++ b/pkgs/by-name/li/libimagequant/package.nix
+@@ -53,10 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     inherit vips;
+     inherit (python3.pkgs) pillow;
+ 
+-    pkg-config = testers.hasPkgConfigModules {
+-      package = libimagequant;
+-      moduleNames = [ "imagequant" ];
+-    };
++    pkg-config = testers.hasPkgConfigModules { package = libimagequant; };
+   };
+ 
+   meta = {
+@@ -66,5 +63,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ ma9e ];
++    pkgConfigModules = [ "imagequant" ];
+   };
+ })
