@@ -1,52 +1,16 @@
-From: "Connor Grady" <connor.grady@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mp4v2: bind canExecute once
-Date: Sat, 26 Dec 2026 14:58:22 +0000
-Message-ID: <607664.patch.7a6a1f366c80@nixpkgs.nixlore.dev>
-In-Reply-To: <607664@nixpkgs.nixlore.dev>
-References: <607664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mp4v2: 2.1.3 -> 2.1.4
+Date: Sat, 26 Dec 2026 14:58:23 +0000
+Message-ID: <606793.c8095949521@nixpkgs.nixlore.dev>
+In-Reply-To: <606793@nixpkgs.nixlore.dev>
+References: <606793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607664/commits/7a6a1f366c80ceb06913ec497114315c12204c9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606793#issuecomment-8095949521
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c6eacc97c85f7d70c3a1c938ce225e14cd0bb6c9)
----
- pkgs/by-name/mp/mp4v2/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/mp/mp4v2/package.nix b/pkgs/by-name/mp/mp4v2/package.nix
-index 0818819a6d06..bff5ba71fe7a 100644
---- a/pkgs/by-name/mp/mp4v2/package.nix
-+++ b/pkgs/by-name/mp/mp4v2/package.nix
-@@ -13,6 +13,7 @@
- }:
- let
-   inherit (lib.lists) optional;
-+  canExecute = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mp4v2";
-@@ -43,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
-     "lib"
-   ]
--  ++ optional (stdenv.buildPlatform.canExecute stdenv.hostPlatform) "man";
-+  ++ optional canExecute "man";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -52,9 +53,9 @@ stdenv.mkDerivation (finalAttrs: {
-     autoreconfHook
-     pkg-config
-   ]
--  ++ optional (stdenv.buildPlatform.canExecute stdenv.hostPlatform) help2man;
-+  ++ optional canExecute help2man;
- 
--  makeFlags = optional (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) "man1_MANS=";
-+  makeFlags = optional (!canExecute) "man1_MANS=";
- 
-   enableParallelBuilding = true;
- 
+Successfully created backport PR for `release-26.11`:
+- #607664
