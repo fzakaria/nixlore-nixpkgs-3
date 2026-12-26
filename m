@@ -1,19 +1,24 @@
-From: "ksio2124" <ksio2124@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.ixgbe: init at 6.4.5
-Date: Sat, 26 Dec 2026 20:24:08 +0000
-Message-ID: <583326.c8102462715@nixpkgs.nixlore.dev>
-In-Reply-To: <583326@nixpkgs.nixlore.dev>
-References: <583326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpdf: 12.4.3 -> 12.4.4
+Date: Sat, 26 Dec 2026 20:24:19 +0000
+Message-ID: <607392.c8102466339@nixpkgs.nixlore.dev>
+In-Reply-To: <607392@nixpkgs.nixlore.dev>
+References: <607392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583326#issuecomment-8102462715
-X-GitHub-Login: ksio2124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607392#issuecomment-8102466339
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gentle ping @GaetanLepage @SuperSandro2000 — this PR is ready for review whenever you have a spare moment.
+Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
 
-I've squashed it back to a single commit, cleaned up the stale draft wording, and CI checks (`Check`, `Lint`, `Eval`, `Build`) are green. It adds Intel's out-of-tree `ixgbe` 6.4.5 driver alongside `ixgbevf` without changing the default in-tree driver.
-
-Also, I'm happy to be listed as maintainer for `linuxPackages.ixgbe` if that would help get it merged—just let me know and I'll add the entry back cleanly. Thanks!
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-26.05
+git worktree add -d .worktree/backport-607392-to-staging-26.05 origin/staging-26.05
+cd .worktree/backport-607392-to-staging-26.05
+git switch --create backport-607392-to-staging-26.05
+git cherry-pick -x 63ca2faeaa6b9ba3f88b4aec9a8f0a23670375b4
+```
