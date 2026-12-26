@@ -1,42 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tinygrad: 0.14.0 -> 0.15.0
-Date: Sat, 26 Dec 2026 09:53:59 +0000
-Message-ID: <607577.patch.f8e7f4425169@nixpkgs.nixlore.dev>
-In-Reply-To: <607577@nixpkgs.nixlore.dev>
-References: <607577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veloren: fix build with rust 1.100
+Date: Sat, 26 Dec 2026 08:57:15 +0000
+Message-ID: <607488.rc5059737139@nixpkgs.nixlore.dev>
+In-Reply-To: <607488.patch.3ca04cc28c51@nixpkgs.nixlore.dev>
+References: <607488@nixpkgs.nixlore.dev> <607488.patch.3ca04cc28c51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607577/commits/f8e7f44251695b87b2f24b9665fe37bb262f4095
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607488#discussion_r5059737139
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226085715.0VwDi_hlvkkwf8WfLmwIlSl2-FxXC3GoZzd6zDlGB7A@z>
 
-Diff: https://github.com/tinygrad/tinygrad/compare/v0.14.0...v0.15.0
+> diff --git a/pkgs/by-name/ve/veloren/package.nix b/pkgs/by-name/ve/veloren/package.nix
+> @@ -52,6 +52,11 @@ rustPlatform.buildRustPackage {
+>  
+>    cargoHash = "sha256-1qLE1UeP2i0xaOGLniZzdjIkBbme6rctGfcO9Kfoh5E=";
+>  
+> +  patches = [
+> +    # Fix build with rust ≥1.100: https://gitlab.com/veloren/veloren/-/merge_requests/5492
 
-Changelog: https://github.com/tinygrad/tinygrad/releases/tag/v0.15.0
----
- pkgs/development/python-modules/tinygrad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tinygrad/default.nix b/pkgs/development/python-modules/tinygrad/default.nix
-index 7d5916bdff47..f34ac5842997 100644
---- a/pkgs/development/python-modules/tinygrad/default.nix
-+++ b/pkgs/development/python-modules/tinygrad/default.nix
-@@ -60,14 +60,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tinygrad";
--  version = "0.14.0";
-+  version = "0.15.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tinygrad";
-     repo = "tinygrad";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oiLzxSc+gpECQMjteI9q/CBI+fRopsm67tqR2pwz18U=";
-+    hash = "sha256-ZQzJ/B/1JZYT1bdFP6GYSSLbsDwvgJ0YHUzsAEfkLL4=";
-   };
- 
-   patches =
+Please, use `fetchpatch` to backport upstream changes.
