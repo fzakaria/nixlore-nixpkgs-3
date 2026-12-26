@@ -1,45 +1,52 @@
-From: "2kybe3" <kybe@kybe.xyz>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mupdf: fix libclang 22+ compatibility
-Date: Sat, 26 Dec 2026 17:07:56 +0000
-Message-ID: <607703.patch.045dd602f650@nixpkgs.nixlore.dev>
-In-Reply-To: <607703@nixpkgs.nixlore.dev>
-References: <607703@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/81] python3Packages.truststore: don't propagate the test dependencies
+Date: Sat, 26 Dec 2026 17:02:11 +0000
+Message-ID: <607698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607703/commits/045dd602f650ad47043d86b6b0920cc5302c2f22
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226170211.QaUsz9UKvaG9hBNP5Phm5HweS1AzrsNE2XjSRTMhwy8@z>
+
+The tests are already disabled with `doCheck = false`, so moving these dependencies to test-only dependencies means that truststore can be built with fewer dependencies in the derivation. This is helpful when building for non-standard Python interpreter configurations like free-threading, where some of the test dependencies can't be built yet.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/mu/mupdf/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/by-name/mu/mupdf/package.nix b/pkgs/by-name/mu/mupdf/package.nix
-index e5888bc8d2b0..f9218e120690 100644
---- a/pkgs/by-name/mu/mupdf/package.nix
-+++ b/pkgs/by-name/mu/mupdf/package.nix
-@@ -3,6 +3,7 @@
-   lib,
-   fetchurl,
-   fetchFromGitHub,
-+  fetchDebianPatch,
-   copyDesktopItems,
-   makeDesktopItem,
-   desktopToDarwinBundle,
-@@ -85,6 +86,14 @@ stdenv.mkDerivation (finalAttrs: {
-     ./fix-cpp-build.patch
-     # 1.28.5 dropped pipcl.py and now tries to install it with pip.
-     ./disable-autovenv.patch
-+    # Fix libclang 22+ compatibility. See https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1154048
-+    (fetchDebianPatch {
-+      pname = "mupdf";
-+      version = "1.28.2+ds1";
-+      debianRevision = "4";
-+      patch = "0023-fix-ftbfs-with-llvm23.diff";
-+      hash = "sha256-sfWf+eBbJgaQBxv8AlulaMR6EOqVO4SNCx+odUTVT84=";
-+    })
-   ];
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/607698
+base-commit: c3d95c4a68ff7c23b1bcd13f80e4189bad9066d5
