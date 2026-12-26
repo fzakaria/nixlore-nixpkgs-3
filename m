@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdf5-mpi: 2.3.0 -> 2.3.1
+Subject: [PATCH 1/1] hdf5-fortran-mpi: 2.3.0 -> 2.3.1
 Date: Sat, 26 Dec 2026 12:18:27 +0000
-Message-ID: <607615.patch.d53d7a1467b6@nixpkgs.nixlore.dev>
-In-Reply-To: <607615@nixpkgs.nixlore.dev>
-References: <607615@nixpkgs.nixlore.dev>
+Message-ID: <607616.patch.b806972766e5@nixpkgs.nixlore.dev>
+In-Reply-To: <607616@nixpkgs.nixlore.dev>
+References: <607616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607615/commits/d53d7a1467b6d4f6d06041546b4addeb707adc7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607616/commits/b806972766e50886c624056b8cbba12f992d2698
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
