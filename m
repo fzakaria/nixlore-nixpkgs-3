@@ -1,16 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.numcodecs: 0.16.5 -> 0.17.1
-Date: Sun, 13 Dec 2026 12:22:37 +0000
-Message-ID: <601825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] drbd: enable structuredAttrs, use --replace-fail, patch python shebang
+Date: Sat, 26 Dec 2026 21:28:01 +0000
+Message-ID: <607777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601825
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607777
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213122237.kaHzCKDygY0jv-XWwDF_8g0-j9YLqWHN2Z0I2IP3jPQ@z>
+Message-ID: <20261226212801.cDxxcED_FAxQPS-npHIUbI6d5dSiWNG1kfTC09iFvbY@z>
 
+No change in CA hash of the output for the first two commits. The third obviously changes the executable flag of the script.
+
+I don't know if this package cares about pulling in a Python dependency - I put the patched script in passthru for now, but we can also just move python into `buildInputs` and patch it in the package itself.
+
+This is in the closure of `libvirt` which I would like to convert to strictDeps/structuredAttrs in its entirety.
 
 ## Things done
 
@@ -47,5 +52,5 @@ Message-ID: <20261213122237.kaHzCKDygY0jv-XWwDF_8g0-j9YLqWHN2Z0I2IP3jPQ@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601825
-base-commit: 981927182dd1843fd47ebbca8325fee919a9c83e
+GitHub: https://github.com/NixOS/nixpkgs/pull/607777
+base-commit: a96314d2195b90fc2a4b01a8aad4404707af2be9
