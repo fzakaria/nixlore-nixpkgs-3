@@ -1,28 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequoia-sq: disable tests (always fail on rust-1.100)
-Date: Sat, 26 Dec 2026 16:53:41 +0000
-Message-ID: <606973.rc5061719570@nixpkgs.nixlore.dev>
-In-Reply-To: <606973.patch.37876ef7438c@nixpkgs.nixlore.dev>
-References: <606973@nixpkgs.nixlore.dev> <606973.patch.37876ef7438c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kraft-invoicing: init at 2.1.0
+Date: Sat, 26 Dec 2026 17:51:54 +0000
+Message-ID: <492567.rc5061997788@nixpkgs.nixlore.dev>
+In-Reply-To: <492567.patch.6ecfb7613f3a@nixpkgs.nixlore.dev>
+References: <492567@nixpkgs.nixlore.dev> <492567.patch.6ecfb7613f3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606973#discussion_r5061719570
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#discussion_r5061997788
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226165341.dpEbyohIFtCqyA8YjJeE6y1eXSE2aWt0l8_iRFYwSPA@z>
 
-> diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
-> @@ -55,9 +55,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
->  
-> -  doCheck = true;
-> +  # Had to disable checks and installchecks on rust 1.100 untils fixed upstream:
-> +  #   https://gitlab.com/sequoia-pgp/sequoia-sq/-/work_items/677
-> +  doCheck = false;
->    nativeInstallCheckInputs = [ versionCheckHook ];
-> -  doInstallCheck = true;
-> +  doInstallCheck = false;
+> diff --git a/pkgs/by-name/kr/kraft-invoicing/package.nix b/pkgs/by-name/kr/kraft-invoicing/package.nix
 
-This still works.
+Is there a `mainProgram` to add here ?
