@@ -1,51 +1,59 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flask-session: fix build with flit_core 4.2.0
-Date: Sat, 26 Dec 2026 18:00:44 +0000
-Message-ID: <607713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flask-session: fix build with flit_core 4.2.0, finalAttrs
+Date: Sat, 26 Dec 2026 18:00:45 +0000
+Message-ID: <607713.patch.df89adad2175@nixpkgs.nixlore.dev>
+In-Reply-To: <607713@nixpkgs.nixlore.dev>
+References: <607713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607713/commits/df89adad21753f309fda851576617115ee152190
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226180044.VGPtx4kxMqVhhgv0M456YnXHAWCNjTpacnRLvHIVId8@z>
-
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607713
-base-commit: 35ab31de27148e3f199727f83b091cb9babffd5f
+ .../python-modules/flask-session/default.nix        | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flask-session/default.nix b/pkgs/development/python-modules/flask-session/default.nix
+index c2e7fcd81481..b33284ebcd43 100644
+--- a/pkgs/development/python-modules/flask-session/default.nix
++++ b/pkgs/development/python-modules/flask-session/default.nix
+@@ -23,7 +23,7 @@
+   python-memcached,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "flask-session";
+   version = "0.8.0";
+   pyproject = true;
+@@ -31,10 +31,15 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "pallets-eco";
+     repo = "flask-session";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-QLtsM0MFgZbuLJPLc5/mUwyYc3bYxildNKNxOF8Z/3Y=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'flit_core<4' 'flit_core'
++  '';
++
+   build-system = [ flit-core ];
+ 
+   dependencies = [
+@@ -71,8 +76,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Flask extension that adds support for server-side sessions";
+     homepage = "https://github.com/pallets-eco/flask-session";
+-    changelog = "https://github.com/pallets-eco/flask-session/releases/tag/${version}";
++    changelog = "https://github.com/pallets-eco/flask-session/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ zhaofengli ];
+   };
+-}
++})
