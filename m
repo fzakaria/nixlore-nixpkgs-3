@@ -1,51 +1,52 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matterhorn: migrate wrapper to by-name
-Date: Sat, 26 Dec 2026 15:15:48 +0000
-Message-ID: <607670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matterhorn: migrate wrapper to by-name
+Date: Sat, 26 Dec 2026 15:15:49 +0000
+Message-ID: <607670.patch.3b4a785149ac@nixpkgs.nixlore.dev>
+In-Reply-To: <607670@nixpkgs.nixlore.dev>
+References: <607670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607670/commits/3b4a785149ac0ec53a14d419521320ee90a79fa0
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrate `matterhorn` wrapper to by-name
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607670
-base-commit: 9b01fd7ae0eb2c2779582e490b708112f3407a8c
+ pkgs/by-name/ma/matterhorn/package.nix | 10 ++++++++++
+ pkgs/top-level/all-packages.nix        |  5 -----
+ 2 files changed, 10 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/by-name/ma/matterhorn/package.nix
+
+diff --git a/pkgs/by-name/ma/matterhorn/package.nix b/pkgs/by-name/ma/matterhorn/package.nix
+new file mode 100644
+index 000000000000..9a25d80105a2
+--- /dev/null
++++ b/pkgs/by-name/ma/matterhorn/package.nix
+@@ -0,0 +1,10 @@
++{
++  stdenv,
++  lib,
++  haskell,
++  haskellPackages,
++}:
++
++# TODO: Erroneous references to GHC on aarch64-darwin: https://github.com/NixOS/nixpkgs/issues/318013
++(if stdenv.hostPlatform.isDarwin then lib.id else haskell.lib.compose.justStaticExecutables)
++  haskellPackages.matterhorn
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2513ea78bce9..171f53204a5d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5570,11 +5570,6 @@ with pkgs;
+     asciidoc = asciidoc-full;
+   };
+ 
+-  matterhorn =
+-    # TODO: Erroneous references to GHC on aarch64-darwin: https://github.com/NixOS/nixpkgs/issues/318013
+-    (if stdenv.hostPlatform.isDarwin then lib.id else haskell.lib.compose.justStaticExecutables)
+-      haskellPackages.matterhorn;
+-
+   inherit
+     ({
+       mbedtls_4 = callPackage ../by-name/mb/mbedtls/4.nix { };
