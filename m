@@ -1,38 +1,41 @@
-From: "WitteShadovv" <contact@witteshadovv.dev>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/24] portmaster: fix build with Rust 1.100
-Date: Sat, 26 Dec 2026 13:39:22 +0000
-Message-ID: <607638.patch.90d3bd69ea0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/24] xrdp: 0.10.7 -> 0.10.8
+Date: Sat, 26 Dec 2026 13:39:23 +0000
+Message-ID: <607638.patch.a0330ef96d8d@nixpkgs.nixlore.dev>
 In-Reply-To: <607638@nixpkgs.nixlore.dev>
 References: <607638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638/commits/90d3bd69ea0f43144f3a38bb2dfb7e413b03cb6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638/commits/a0330ef96d8d44f4704b81972e8edd2355a00e20
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-error[E0277]: a value of type `!` cannot be built from an iterator over elements of type `()`
-
-Assisted-by: Claude Code (Claude Opus 5.6)
+https://github.com/neutrinolabs/xrdp/releases/tag/v0.10.8
 ---
- pkgs/by-name/po/portmaster/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/xr/xrdp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/po/portmaster/package.nix b/pkgs/by-name/po/portmaster/package.nix
-index 5a4743aabab2..d41a9718508b 100644
---- a/pkgs/by-name/po/portmaster/package.nix
-+++ b/pkgs/by-name/po/portmaster/package.nix
-@@ -96,6 +96,12 @@ let
-         --replace-fail \
-           "libayatana-appindicator3.so.1" \
-           "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
-+
-+      # Fixes the build with Rust 1.100, as wl-clipboard-rs 0.8.2 does.
-+      substituteInPlace $cargoDepsCopy/*/wl-clipboard-rs-0.8.1/src/copy.rs \
-+        --replace-fail \
-+          "let result: Result<_, _> = results" \
-+          "let result: Result<(), _> = results"
-     '';
+diff --git a/pkgs/by-name/xr/xrdp/package.nix b/pkgs/by-name/xr/xrdp/package.nix
+index d4359b519521..9c4821b23f4d 100644
+--- a/pkgs/by-name/xr/xrdp/package.nix
++++ b/pkgs/by-name/xr/xrdp/package.nix
+@@ -78,7 +78,7 @@ let
  
-     nativeBuildInputs = [
+   xrdp = stdenv.mkDerivation rec {
+     pname = "xrdp";
+-    version = "0.10.7";
++    version = "0.10.8";
+ 
+     src = applyPatches {
+       inherit version;
+@@ -89,7 +89,7 @@ let
+         repo = "xrdp";
+         rev = "v${version}";
+         fetchSubmodules = true;
+-        hash = "sha256-VL+Ds/wnBRtN/EoQ7mvFc6sAM1qEuRPVIQHWTNCeXA4=";
++        hash = "sha256-kjOqCTj4xmoR7K28F6tTe6zxw8J0Kulb2NjY+SVNwDY=";
+       };
+     };
+ 
