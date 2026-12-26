@@ -1,38 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/24] cyclone: 0.9.4 -> 0.9.6
-Date: Sat, 26 Dec 2026 13:39:17 +0000
-Message-ID: <607638.patch.90b90fb3210b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/24] wakapi: 2.19.1 -> 2.20.0
+Date: Sat, 26 Dec 2026 13:39:18 +0000
+Message-ID: <607638.patch.b0799505beec@nixpkgs.nixlore.dev>
 In-Reply-To: <607638@nixpkgs.nixlore.dev>
 References: <607638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638/commits/90b90fb3210b5a76828fffaa924544ae654cd861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638/commits/b0799505beeca49fcfaf2f6873b1f149ebfe7e90
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cy/cyclone/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/wa/wakapi/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/cy/cyclone/package.nix b/pkgs/by-name/cy/cyclone/package.nix
-index 05031e506d3d..10f2b5c08f41 100644
---- a/pkgs/by-name/cy/cyclone/package.nix
-+++ b/pkgs/by-name/cy/cyclone/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cyclone";
--  version = "0.9.4";
-+  version = "0.9.6";
- 
-   src = fetchFromGitHub {
-     owner = "porres";
-     repo = "pd-cyclone";
-     tag = "cyclone_${finalAttrs.version}";
--    hash = "sha256-4XD7dFrY/l7En2RwQs60Glqy3j56ormJWTgCI0t8N+w=";
-+    hash = "sha256-HmUgouIMU3dmIgu7Odizvg182hKe+ReZ8/h8PAESDFc=";
+diff --git a/pkgs/by-name/wa/wakapi/package.nix b/pkgs/by-name/wa/wakapi/package.nix
+index 04a60c33ceb4..4e0e009d61c1 100644
+--- a/pkgs/by-name/wa/wakapi/package.nix
++++ b/pkgs/by-name/wa/wakapi/package.nix
+@@ -6,7 +6,7 @@
+   nix-update-script,
+ }:
+ let
+-  version = "2.19.1";
++  version = "2.20.0";
+ in
+ buildGoLatestModule {
+   pname = "wakapi";
+@@ -16,10 +16,10 @@ buildGoLatestModule {
+     owner = "muety";
+     repo = "wakapi";
+     tag = version;
+-    hash = "sha256-An2s/bwpfI7CEahkfpc3bOq+AxDICeaNOxJyc5vj1k0=";
++    hash = "sha256-RoczuWGkUXYcAW0xk6TEDl50VGEGYF1Sea1ckELMEVs=";
    };
  
-   buildInputs = [ puredata ];
+-  vendorHash = "sha256-/jOe6MqV8dUMqIUV87xuICYvx3ZzCj+OL1eVWIif1Zg=";
++  vendorHash = "sha256-AvRJFNH8E57p5JNMguU5sj8rBzTn3aRuQMoFjajux3E=";
+ 
+   # Not a go module required by the project, contains development utilities
+   excludedPackages = [ "scripts" ];
