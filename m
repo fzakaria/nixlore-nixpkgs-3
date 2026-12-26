@@ -1,33 +1,27 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devenv: fix build
-Date: Sat, 26 Dec 2026 14:02:47 +0000
-Message-ID: <607650.patch.8ce2e123397c@nixpkgs.nixlore.dev>
-In-Reply-To: <607650@nixpkgs.nixlore.dev>
-References: <607650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigwood: 1.2.0 -> 1.2.1
+Date: Sat, 26 Dec 2026 14:02:53 +0000
+Message-ID: <607594.c8094837361@nixpkgs.nixlore.dev>
+In-Reply-To: <607594@nixpkgs.nixlore.dev>
+References: <607594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607650/commits/8ce2e123397cb5ca9d260b61f2f181cfab2c07ac
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607594#issuecomment-8094837361
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's derived from 2.35, so reuse its packaging instead of _git, which
-has moved on.
----
- pkgs/by-name/de/devenv/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
-index a95f36213a29..c097cb696da1 100644
---- a/pkgs/by-name/de/devenv/package.nix
-+++ b/pkgs/by-name/de/devenv/package.nix
-@@ -53,7 +53,7 @@ let
-     ];
-   };
- 
--  nix_components = (nixVersions.nixComponents_git.overrideSource devenvNixSrc).overrideScope (
-+  nix_components = (nixVersions.nixComponents_2_35.overrideSource devenvNixSrc).overrideScope (
-     finalScope: prevScope: {
-       version = devenvNixVersion;
-     }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607594`
+Commit: `5a869d4ce3b01e383f18509aa38724b9c1ee95c7`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- sigwood
