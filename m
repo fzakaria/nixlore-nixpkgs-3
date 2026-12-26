@@ -1,34 +1,51 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.unittestCheckHook: add some structural flag support
-Date: Sat, 26 Dec 2026 23:54:04 +0000
-Message-ID: <525430.rc5063546467@nixpkgs.nixlore.dev>
-In-Reply-To: <525430.patch.c2cce2cd57fd@nixpkgs.nixlore.dev>
-References: <525430@nixpkgs.nixlore.dev> <525430.patch.c2cce2cd57fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: disable gnutls usage for user-only builds
+Date: Sat, 26 Dec 2026 23:54:32 +0000
+Message-ID: <607815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525430#discussion_r5063546467
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607815
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-> @@ -126,6 +126,17 @@
-> [...]
->  - `godot-mono` now supports using a dotnet version other than the one it was built with. To do so, override `useDotnetFromEnv` to `true` in the package and add your desired dotnet version (or versions using `dotnetCorePackages.combinePackages`) to your build time environment, e.g. in `stdenv.mkDerivation`'s `nativeBuildInputs`.
->  
-> +- `python3Packages.unittestCheckHook` recognises the following new attributes for structural flags specification:
-> +  - Common:
-> +    - `enabledTests` maps to `-k`.
-> +    - `disabledTests` is implemented with a custom test loader.
-> +  - When `dontUseUnittestDiscover == true`:
-> +    - `enabledTestPaths` (required) maps to the positional arguments.
+User emulators only use it for random number generation and fall back to getrandom. This significantly reduces the file size for static emulators.
 
-Do we want this actually? Why not allow:
-```nix
-  dontUseUnittestDiscover = true;
-  unittestFlags = [
-    "-v"
-    "test_selection.TestSelection.test_good"
-  ];
-```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607815
+base-commit: 925ad3e059abe828174f0bd12c0c90580dc18904
