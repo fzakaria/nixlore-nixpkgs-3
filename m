@@ -1,107 +1,113 @@
-From: "teto" <886074+teto@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.open-webui: test opentelemetry as well
-Date: Tue, 29 Dec 2026 14:32:58 +0000
-Message-ID: <608950.patch.3d02b7e00b13@nixpkgs.nixlore.dev>
-In-Reply-To: <608950@nixpkgs.nixlore.dev>
-References: <608950@nixpkgs.nixlore.dev>
+Subject: Tracking: flit-core 4 related build failures
+Date: Sat, 26 Dec 2026 20:33:24 +0000
+Message-ID: <607761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608950/commits/3d02b7e00b131895415865123a521050b9235936
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607761
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226203324.k3SW3SGxfXy51_atltuXS3uxy7ShlyhelYgDhrtLl10@z>
+
+Most of the failure can be dealt with `pythonRelaxBuildSystem = [ "flit-core" ];` or using `flit-core_3`
+
+- [ ] `apio`
+- [ ] `cambrinary`
+- [ ] `circus` #607744
+- [x] `doitlive` #607507
+- [x] `h5glance` #607749
+- [ ] `pip-audit`
+- [x] `pybugz` #607752
+- [ ] `python3Packages.aiohttp-remotes`
+- [ ] `python3Packages.aioprocessing`
+- [ ] `python3Packages.apeye`
+- [ ] `python3Packages.apispec-webframeworks`
+- [x] `python3Packages.arviz-plots` #608081
+- [ ] `python3Packages.asgineer`
+- [ ] `python3Packages.bash-kernel`
+- [ ] `python3Packages.bottombar`
+- [ ] `python3Packages.castepxbin`
+- [ ] `python3Packages.conda-package-streaming`
+- [ ] `python3Packages.construct-classes` #607741
+- [ ] `python3Packages.deep-chainmap`
+- [ ] `python3Packages.distrax`
+- [ ] `python3Packages.django-health-check`
+- [ ] `python3Packages.drf-standardized-errors` https://github.com/NixOS/nixpkgs/pull/608357
+- [x] `python3Packages.esper` #607427
+- [ ] `python3Packages.fhirpy`
+- [ ] `python3Packages.flake8-length`
+- [ ] `python3Packages.flask-admin` #607917
+- [x] `python3Packages.flask-dance` #607230
+- [x] `python3Packages.flask-principal` #607175
+- [ ] `python3Packages.flask-session` #607713
+- [ ] `python3Packages.formbox`
+- [ ] `python3Packages.gidgethub`
+- [x] `python3Packages.gspread` #607197
+- [x] `python3Packages.hid-parser` #607160
+- [ ] `python3Packages.ipfshttpclient`
+- [ ] `python3Packages.ipwhl`
+- [ ] `python3Packages.itemdb`
+- [ ] `python3Packages.jupyter-cache`
+- [ ] `python3Packages.kantoku`
+- [ ] `python3Packages.loca`
+- [ ] `python3Packages.marshmallow-oneofschema`
+- [ ] `python3Packages.mdformat-admon`
+- [ ] `python3Packages.mdformat-footnote` #607625
+- [ ] `python3Packages.mdformat-frontmatter`
+- [ ] `python3Packages.mdformat-gfm-alerts`
+- [ ] `python3Packages.mdformat-myst` #608233
+- [ ] `python3Packages.mdformat-simple-breaks`
+- [ ] `python3Packages.measurement`
+- [ ] `python3Packages.mkdocs-awesome-nav`
+- [ ] `python3Packages.mopidyapi`
+- [ ] `python3Packages.orbax-export`
+- [ ] `python3Packages.pallets-sphinx-themes`
+- [ ] `python3Packages.perfplot` #607755
+- [ ] `python3Packages.pkgutil-resolve-name`
+- [ ] `python3Packages.pynetdicom`
+- [ ] `python3Packages.pypdf2`
+- [ ] `python3Packages.pysmarlaapi`
+- [ ] `python3Packages.pytest-cid`
+- [ ] `python3Packages.pytest-notebook`
+- [ ] `python3Packages.qpsolvers`
+- [ ] `python3Packages.requests-download`
+- [ ] `python3Packages.rich-argparse-plus`
+- [ ] `python3Packages.robot-descriptions`
+- [ ] `python3Packages.seekpath`
+- [ ] `python3Packages.sigstore-protobuf-specs`
+- [ ] `python3Packages.skyboxremote`
+- [ ] `python3Packages.sphinx-jupyterbook-latex`
+- [ ] `python3Packages.sphinx-mdinclude`
+- [ ] `python3Packages.sphinx-tippy`
+- [ ] `python3Packages.sphinxcontrib-confluencebuilder`
+- [ ] `python3Packages.ssdp` #607691
+- [ ] `python3Packages.stm32loader`
+- [ ] `python3Packages.stringly`
+- [x] `python3Packages.svg-py` #608561
+- [ ] `python3Packages.taxi`
+- [ ] `python3Packages.textblob`
+- [ ] `python3Packages.turnt`
+- [ ] `python3Packages.tweepy`
+- [ ] `python3Packages.ufmt`
+- [ ] `python3Packages.undefined`
+- [ ] `python3Packages.unique-log-filter`
+- [ ] `python3Packages.utitools`
+- [ ] `python3Packages.vaa`
+- [ ] `python3Packages.validobj`
+- [ ] `python3Packages.virtual-glob`
+- [x] `python3Packages.webargs` #607756
+- [ ] `python3Packages.wikitextparser`
+- [ ] `python3Packages.xclim`
+- [x] `python3Packages.yeelight` #608777
+- [x] `rivalcfg` #607451
+- [ ] `spf-engine`
+- [ ] `theharvester`
+- [ ] `trueseeing`
+- [ ] `typstwriter`
+- [ ] `user-scanner`
+- [ ] `yle-dl`
 
 ---
- nixos/tests/open-webui.nix | 51 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
-
-diff --git a/nixos/tests/open-webui.nix b/nixos/tests/open-webui.nix
-index 30af530c9f24..6331a96e5692 100644
---- a/nixos/tests/open-webui.nix
-+++ b/nixos/tests/open-webui.nix
-@@ -7,6 +7,8 @@
- let
-   mainPort = "8080";
-   webuiName = "NixOS Test";
-+  otlpEndpoint = "127.0.0.1:4317";
-+  otelServiceName = "open-webui-nixos-test";
- in
- {
-   name = "open-webui";
-@@ -28,6 +30,15 @@ in
-           environment = {
-             # Requires network connection
-             RAG_EMBEDDING_MODEL = "";
-+
-+            ENABLE_OTEL = "True";
-+            ENABLE_OTEL_TRACES = "True";
-+            ENABLE_OTEL_METRICS = "True";
-+            ENABLE_OTEL_LOGS = "True";
-+            OTEL_EXPORTER_OTLP_ENDPOINT = "http://${otlpEndpoint}";
-+            OTEL_EXPORTER_OTLP_INSECURE = "True";
-+            OTEL_METRICS_EXPORT_INTERVAL_MILLIS = "1000";
-+            OTEL_SERVICE_NAME = otelServiceName;
-           };
- 
-           # Test that environment variables can be
-@@ -36,6 +47,26 @@ in
-             WEBUI_NAME="${webuiName}"
-           '';
-         };
-+
-+        # Prints all the telemetry it receives to the journal.
-+        services.opentelemetry-collector = {
-+          enable = true;
-+          settings = {
-+            receivers.otlp.protocols.grpc.endpoint = otlpEndpoint;
-+            exporters.debug.verbosity = "detailed";
-+            service.pipelines =
-+              lib.genAttrs
-+                [
-+                  "traces"
-+                  "metrics"
-+                  "logs"
-+                ]
-+                (_: {
-+                  receivers = [ "otlp" ];
-+                  exporters = [ "debug" ];
-+                });
-+          };
-+        };
-       };
-   };
- 
-@@ -45,6 +76,7 @@ in
- 
-     machine.start()
- 
-+    machine.wait_for_unit("opentelemetry-collector.service")
-     machine.wait_for_unit("open-webui.service")
-     machine.wait_for_open_port(${mainPort})
- 
-@@ -69,5 +101,24 @@ in
-     assert (
-         webui_opensearch_url.get("template") == "http://localhost:8080/?q={searchTerms}"
-     ), "opensearch url doesn't match the configured port"
-+
-+    def wait_for_telemetry(pattern: str) -> None:
-+        machine.wait_until_succeeds(
-+            f"journalctl -u opentelemetry-collector.service -o cat | grep -E -- '{pattern}'",
-+            timeout=60,
-+        )
-+
-+    with subtest("OpenTelemetry data reaches the collector"):
-+        wait_for_telemetry(r"service\.name: Str\(${otelServiceName}\)")
-+
-+    with subtest("OpenTelemetry traces are exported"):
-+        wait_for_telemetry(r"Name +: GET /api/config")
-+
-+    with subtest("OpenTelemetry metrics are exported"):
-+        wait_for_telemetry(r"-> Name: http\.server\.requests")
-+        wait_for_telemetry(r"-> Name: webui\.users\.total")
-+
-+    with subtest("OpenTelemetry logs are exported"):
-+        wait_for_telemetry(r"LogRecord #[0-9]+")
-   '';
- }
+GitHub: https://github.com/NixOS/nixpkgs/issues/607761
