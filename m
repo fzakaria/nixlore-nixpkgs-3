@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/81] ldap-manager: 1.9.1 -> 1.11.0
-Date: Sat, 26 Dec 2026 17:02:39 +0000
-Message-ID: <607698.patch.d903d832b4e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/81] adrs: 0.13.1 -> 0.15.0
+Date: Sat, 26 Dec 2026 17:02:40 +0000
+Message-ID: <607698.patch.ce245b2a8bbf@nixpkgs.nixlore.dev>
 In-Reply-To: <607698@nixpkgs.nixlore.dev>
 References: <607698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/d903d832b4e1c3890826292a13f139a799efb4bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/ce245b2a8bbf1107c1f38f65b2c9d60b553dd313
 X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ld/ldap-manager/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ad/adrs/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ld/ldap-manager/package.nix b/pkgs/by-name/ld/ldap-manager/package.nix
-index 49f6d71b4c2d..d32235a36188 100644
---- a/pkgs/by-name/ld/ldap-manager/package.nix
-+++ b/pkgs/by-name/ld/ldap-manager/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/by-name/ad/adrs/package.nix b/pkgs/by-name/ad/adrs/package.nix
+index 457469f9fc90..5f60cd20121c 100644
+--- a/pkgs/by-name/ad/adrs/package.nix
++++ b/pkgs/by-name/ad/adrs/package.nix
+@@ -4,12 +4,13 @@
+   fetchFromGitHub,
+   pkg-config,
+   oniguruma,
++  gitMinimal,
+   versionCheckHook,
+ }:
  
- buildGoModule (finalAttrs: {
-   pname = "ldap-manager";
--  version = "1.9.1";
-+  version = "1.11.0";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "adrs";
+-  version = "0.13.1";
++  version = "0.15.0";
  
-   src = fetchFromGitHub {
-     owner = "netresearch";
-     repo = "ldap-manager";
+   __structuredAttrs = true;
+ 
+@@ -17,15 +18,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "joshrotenberg";
+     repo = "adrs";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-ptSpmvb3XwM0XmRSZ/MTAeg3kc8kZG33idv0lU9flk8=";
-+    hash = "sha256-K7ioMJpoYQNCLG2GWIt6Xh/hmGVAQ4PSZEjRSiKSCuI=";
+-    hash = "sha256-KmmDFCuWH0lqsy6NauTUMU7V68eplkAGGrH8k2TxYgg=";
++    hash = "sha256-sxNPee+u7flYqNRHEOd0JNV7+UsEeZqofXiQch0ohx8=";
    };
  
--  vendorHash = "sha256-T8OgZAEtgZSPynGdhNDiHvahALihP0QE1nGj02kx3JI=";
-+  vendorHash = "sha256-uUQE668pDouR3t0BLyxgvm/km11FRcuERjJNEzWFjns=";
+-  cargoHash = "sha256-JeIA5ACi7i2E2JX8DuskhGax5jTd57rYH8pZ5UekVgc=";
++  cargoHash = "sha256-LaojQe+6hEidCuII7irhh8iiXn2dLGtz4p6PeMputyE=";
  
-   excludedPackages = [
-     "internal/e2e"
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ oniguruma ];
+ 
++  nativeCheckInputs = [ gitMinimal ];
++
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
