@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.connectrpc: fix tests with pytest 9.2, pytest-timeout 2.5
-Date: Sat, 26 Dec 2026 22:05:34 +0000
-Message-ID: <607759.closed.1798322734@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2026 22:05:35 +0000
+Message-ID: <607759.reopened.1798322735@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
