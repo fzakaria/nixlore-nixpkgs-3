@@ -1,30 +1,37 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prusa-slicer: adopt by eclairevoyant
-Date: Sat, 26 Dec 2026 04:12:38 +0000
-Message-ID: <607502.patch.59f5793b3533@nixpkgs.nixlore.dev>
-In-Reply-To: <607502@nixpkgs.nixlore.dev>
-References: <607502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alvr: fix build with rust 1.100 and clang 23
+Date: Sat, 26 Dec 2026 04:23:17 +0000
+Message-ID: <607508.c8084442114@nixpkgs.nixlore.dev>
+In-Reply-To: <607508@nixpkgs.nixlore.dev>
+References: <607508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607502/commits/59f5793b35339adf517264724f94af4fc9fa7067
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607508#issuecomment-8084442114
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prusa-slicer/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/prusa-slicer/package.nix b/pkgs/by-name/pr/prusa-slicer/package.nix
-index d587ff52f270..17672809e046 100644
---- a/pkgs/by-name/pr/prusa-slicer/package.nix
-+++ b/pkgs/by-name/pr/prusa-slicer/package.nix
-@@ -272,6 +272,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/prusa3d/PrusaSlicer/releases/tag/version_${finalAttrs.version}";
-     license = lib.licenses.agpl3Plus;
-     maintainers = with lib.maintainers; [
-+      eclairevoyant
-       tweber
-       AAAAAASomeThingsFailToEvaluate
-       fliegendewurst
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607508`
+Commit: `8f6cb6b9e98180b617d5927f10f87aec87eb1534`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- alvr
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- alvr
+
+---
+### `aarch64-darwin`
