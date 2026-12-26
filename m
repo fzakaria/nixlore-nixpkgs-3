@@ -1,57 +1,42 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/81] adrs: 0.13.1 -> 0.15.0
-Date: Sat, 26 Dec 2026 17:02:40 +0000
-Message-ID: <607698.patch.ce245b2a8bbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/81] python3Packages.iamdata: 0.1.202612231 -> 0.1.202612261
+Date: Sat, 26 Dec 2026 17:02:41 +0000
+Message-ID: <607698.patch.385622582194@nixpkgs.nixlore.dev>
 In-Reply-To: <607698@nixpkgs.nixlore.dev>
 References: <607698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/ce245b2a8bbf1107c1f38f65b2c9d60b553dd313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/385622582194689b5fb74efc752cee2c4fa03895
 X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ad/adrs/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Diff: https://github.com/act-security-labs/iam-data-python/compare/v0.1.202612231...v0.1.202612261
 
-diff --git a/pkgs/by-name/ad/adrs/package.nix b/pkgs/by-name/ad/adrs/package.nix
-index 457469f9fc90..5f60cd20121c 100644
---- a/pkgs/by-name/ad/adrs/package.nix
-+++ b/pkgs/by-name/ad/adrs/package.nix
-@@ -4,12 +4,13 @@
-   fetchFromGitHub,
-   pkg-config,
-   oniguruma,
-+  gitMinimal,
-   versionCheckHook,
- }:
+Changelog: https://github.com/act-security-labs/iam-data-python/releases/tag/v0.1.202612261
+---
+ pkgs/development/python-modules/iamdata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
+index 0dabe3809e43..8e1c80475225 100644
+--- a/pkgs/development/python-modules/iamdata/default.nix
++++ b/pkgs/development/python-modules/iamdata/default.nix
+@@ -8,14 +8,14 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "adrs";
--  version = "0.13.1";
-+  version = "0.15.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "iamdata";
+-  version = "0.1.202612231";
++  version = "0.1.202612261";
+   pyproject = true;
  
-   __structuredAttrs = true;
- 
-@@ -17,15 +18,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "joshrotenberg";
-     repo = "adrs";
+   src = fetchFromGitHub {
+     owner = "act-security-labs";
+     repo = "iam-data-python";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-KmmDFCuWH0lqsy6NauTUMU7V68eplkAGGrH8k2TxYgg=";
-+    hash = "sha256-sxNPee+u7flYqNRHEOd0JNV7+UsEeZqofXiQch0ohx8=";
+-    hash = "sha256-ki8NDN8WcY8eePf46q/M7ubQ1P4OfmMWqKS3pSZjcV0=";
++    hash = "sha256-cXDzwuTPX09fveOHe48wnva7mzSL0/K5vVrSQlLpctM=";
    };
  
--  cargoHash = "sha256-JeIA5ACi7i2E2JX8DuskhGax5jTd57rYH8pZ5UekVgc=";
-+  cargoHash = "sha256-LaojQe+6hEidCuII7irhh8iiXn2dLGtz4p6PeMputyE=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ oniguruma ];
- 
-+  nativeCheckInputs = [ gitMinimal ];
-+
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
- 
+   __darwinAllowLocalNetworking = true;
