@@ -1,22 +1,52 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "n0rc" <n0rc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/versitygw: init module
-Date: Thu, 03 Dec 2026 00:58:53 +0000
-Message-ID: <593874.r6161764998@nixpkgs.nixlore.dev>
-In-Reply-To: <593874@nixpkgs.nixlore.dev>
-References: <593874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] necesse-server: 1.4.0-27112537 -> 1.4.1-27470417
+Date: Sat, 26 Dec 2026 14:42:50 +0000
+Message-ID: <607659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593874#pullrequestreview-6161764998
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607659
+X-GitHub-Login: n0rc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203005853.Nha1IXnirwloolTv4VX1UacaimGUOvLH_nW1TjRzPug@z>
 
-Changes requested.
+This PR updates necesse-server to the latest version.
+The automatic update script doesn't seem to not have been run for a while.
 
-PR title doesn't follow the conventions. This should probably be two commits not ten. I didn't review the module itself in detail given the rest of the issues.
+## Things done
 
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-To be up front, I'm pretty hesitant to approve or merge PRs for new maintainers. I've seen way too many contribute once and never to be seen again, and LLMs have only exacerbated this.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607659
+base-commit: 743573ec5ce53769232928e472cedb8c3910a6d5
