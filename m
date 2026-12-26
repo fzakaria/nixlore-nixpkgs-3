@@ -1,17 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dssd: fix d-bus service installation path
-Date: Sat, 26 Dec 2026 08:53:34 +0000
-Message-ID: <606546.r6513478410@nixpkgs.nixlore.dev>
-In-Reply-To: <606546@nixpkgs.nixlore.dev>
-References: <606546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: add shaderc sources for vulkan build
+Date: Sat, 26 Dec 2026 08:53:55 +0000
+Message-ID: <605331.rc5059726366@nixpkgs.nixlore.dev>
+In-Reply-To: <605331.rc5022092246@nixpkgs.nixlore.dev>
+References: <605331@nixpkgs.nixlore.dev> <605331.rc5022092246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606546#pullrequestreview-6513478410
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605331#discussion_r5059726366
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ll/llama-cpp/update.sh b/pkgs/by-name/ll/llama-cpp/update.sh
+> @@ -37,3 +37,25 @@ cd "$(git rev-parse --show-toplevel)"
+> [...]
+> +
+> +update_shaderc_dep() {
+> +  local json_name="$1" nix_name="$2"
+> +  local url rev hash
+> +  url=$(jq -r --arg n "$json_name" '.[$n].url' <<<"$sources_json")
+> +  rev=$(sed -E 's|.*/tar\.gz/||' <<<"$url")
+> +  hash=$(nix-prefetch-url --unpack --type sha256 "$url" 2>/dev/null | tail -1)
+> +  hash=$(nix hash convert --hash-algo sha256 --to sri "$hash")
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Since updating update.sh is unnecessary when using dependencies within nixpkgs, I have removed that.
