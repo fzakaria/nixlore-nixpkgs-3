@@ -1,52 +1,30 @@
-From: "Marie Ramlow" <marie@marie.cologne>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnutls: fix static build
-Date: Sat, 26 Dec 2026 21:26:01 +0000
-Message-ID: <607775.patch.618190490a8d@nixpkgs.nixlore.dev>
-In-Reply-To: <607775@nixpkgs.nixlore.dev>
-References: <607775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rift-wm: 0.8.5 -> 0.9.4
+Date: Sat, 26 Dec 2026 23:20:40 +0000
+Message-ID: <595960.c8106197234@nixpkgs.nixlore.dev>
+In-Reply-To: <595960@nixpkgs.nixlore.dev>
+References: <595960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607775/commits/618190490a8d98745b2ca637f943bc8136b5c6c7
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595960#issuecomment-8106197234
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgsStatic.gnutls.dev` references leancrypto via propagatedBuildInputs.
-`pkgsStatic.gnutls.out` references it via libgnutls.la, deleting that removes it from the runtime closure.
+@KristijanZic wants to merge this PR.
 
-Fixes: 85b7dcd898b611b371f2509f22f7e90084775423.
----
- pkgs/by-name/gn/gnutls/package.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: KristijanZic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: KristijanZic is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/gn/gnutls/package.nix b/pkgs/by-name/gn/gnutls/package.nix
-index fb503859d72e..252bd86b9080 100644
---- a/pkgs/by-name/gn/gnutls/package.nix
-+++ b/pkgs/by-name/gn/gnutls/package.nix
-@@ -184,7 +184,13 @@ stdenv.mkDerivation (finalAttrs: {
-   # We use static linking, as it leads to smaller runtime closure in a simple way.
-   # GnuTLS only pulls a small part of leancrypto functionality and only temporarily:
-   # https://gitlab.com/gnutls/gnutls/-/merge_requests/1925
--  disallowedReferences = lib.optional withLeancrypto leancrypto;
-+  disallowedReferences = lib.optional (withLeancrypto && !stdenv.hostPlatform.isStatic) leancrypto;
-+
-+  # TODO: remove static conditional on staging
-+  outputChecks = lib.optionalAttrs (withLeancrypto && stdenv.hostPlatform.isStatic) {
-+    out.disallowedReferences = [ leancrypto ];
-+    dev.disallowedReferences = lib.optional (!stdenv.hostPlatform.isStatic) leancrypto;
-+  };
- 
-   strictDeps = true;
- 
-@@ -206,6 +212,10 @@ stdenv.mkDerivation (finalAttrs: {
-       # It seems only useful for static linking but basically noone does that.
-       substituteInPlace "$out/lib/libgnutls.la" \
-         --replace "-lunistring" ""
-+    ''
-+    # TODO: make unconditional on staging
-+    + lib.optionalString stdenv.hostPlatform.isStatic ''
-+      rm $out/lib/libgnutls.la
-     '';
- 
-   passthru.updateScript = gitUpdater {
+:x: Pull Request could not be merged (#305350)
