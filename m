@@ -1,15 +1,16 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Diax170" <Diax170@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bayespy: 0.6.1 -> 0.6.6
-Date: Sat, 26 Dec 2026 17:03:35 +0000
-Message-ID: <591831.merged.1798304615@nixpkgs.nixlore.dev>
-In-Reply-To: <591831@nixpkgs.nixlore.dev>
-References: <591831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scroll: init at 1.12.22
+Date: Sat, 26 Dec 2026 15:46:53 +0000
+Message-ID: <544657.c8096959490@nixpkgs.nixlore.dev>
+In-Reply-To: <544657@nixpkgs.nixlore.dev>
+References: <544657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591831
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657#issuecomment-8096959490
+X-GitHub-Login: Diax170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226154653.y-cw_DeVtscKTT4zqgsF3QXMGq84BT3UREsjbC88xJ4@z>
 
-Merged into master as 9130e0b4c4ae424a719109e246c9da6e1b845265.
+I adapted the patches, so @PerchunPak you can review now
