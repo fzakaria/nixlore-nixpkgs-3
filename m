@@ -1,29 +1,53 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ob-xf: 1.0.3 -> 1.1.2
-Date: Wed, 23 Dec 2026 18:57:24 +0000
-Message-ID: <605904.rc5037243017@nixpkgs.nixlore.dev>
-In-Reply-To: <605904.rc5036643522@nixpkgs.nixlore.dev>
-References: <605904@nixpkgs.nixlore.dev> <605904.rc5036643522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tensordict: 0.15.7 -> 0.16.2
+Date: Sat, 26 Dec 2026 13:22:24 +0000
+Message-ID: <607634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605904#discussion_r5037243017
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607634
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223185724.uF4D_YT7I4Dh3lIvN3JP7yKCA3Ti6XuirQS2hoxoklM@z>
 
-> diff --git a/pkgs/by-name/ob/ob-xf/package.nix b/pkgs/by-name/ob/ob-xf/package.nix
-> @@ -19,26 +20,32 @@
-> [...]
-> +
-> +      cat > BUILD_VERSION <<EOF
-> +      SST_VERSION_INFO
-> +      dbce2e0e
-> +      v${finalAttrs.version}
-> +      main
-> +      EOF
->    '';
 
-I did this, and upgraded the pkg to the newest release.
-Will push when it finishes building.
+Diff: https://github.com/pytorch/tensordict/compare/v0.15.7...v0.16.2
+Changelog: https://github.com/pytorch/tensordict/releases/tag/v0.16.2
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607634
+base-commit: ec2c7280665e330f8ad7d546560ce74f7c69ee8c
