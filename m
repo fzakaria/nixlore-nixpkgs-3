@@ -1,41 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] h5glance: fix build
-Date: Sat, 26 Dec 2026 21:15:40 +0000
-Message-ID: <607749.c8103452229@nixpkgs.nixlore.dev>
-In-Reply-To: <607749@nixpkgs.nixlore.dev>
-References: <607749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/wrappers: adopt, add more tests
+Date: Sat, 26 Dec 2026 21:15:49 +0000
+Message-ID: <605470.rc5062840184@nixpkgs.nixlore.dev>
+In-Reply-To: <605470.rc5062128951@nixpkgs.nixlore.dev>
+References: <605470@nixpkgs.nixlore.dev> <605470.rc5062128951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607749#issuecomment-8103452229
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470#discussion_r5062840184
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/tests/wrappers.nix b/nixos/tests/wrappers.nix
+> @@ -121,6 +123,13 @@ in
+> [...]
+>        machine.fail(cmd_as_regular('/run/wrappers/bin/capsh_with_chown --has-p=CAP_SYS_ADMIN'))
+>  
+> +    # see https://github.com/NixOS/nixpkgs/pull/597236
+> +    with subtest("wrapper is static pie"):
+> +      elf_header = machine.succeed('readelf -h /run/wrappers/bin/suid_root_busybox')
+> +      t.assertIn("Position-Independent Executable", elf_header)
+> +      program_header = machine.succeed('readelf -l /run/wrappers/bin/suid_root_busybox')
+> +      t.assertNotIn("INTERP", program_header)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607749`
-Commit: `3e49b428b0af38320bcac58c4340d5a6e769a178`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- h5glance
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- h5glance
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- h5glance
+if it is problematic, why *wouldn't* we want to test for pie?
