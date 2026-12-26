@@ -1,47 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipsw: 3.1.758 -> 3.1.763
-Date: Mon, 14 Dec 2026 10:04:25 +0000
-Message-ID: <602261.patch.e8e9fa3f70a9@nixpkgs.nixlore.dev>
-In-Reply-To: <602261@nixpkgs.nixlore.dev>
-References: <602261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notify-client: 0.1.5 -> 0.1.6, Fix build with rust 1.100
+Date: Sat, 26 Dec 2026 04:49:16 +0000
+Message-ID: <607514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602261/commits/e8e9fa3f70a970492bf3029e71ccf8236d256807
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607514
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ip/ipsw/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hydra log: https://hydra.nixos.org/build/358267609
 
-diff --git a/pkgs/by-name/ip/ipsw/package.nix b/pkgs/by-name/ip/ipsw/package.nix
-index 242a8c519d2b..6d36474f6e99 100644
---- a/pkgs/by-name/ip/ipsw/package.nix
-+++ b/pkgs/by-name/ip/ipsw/package.nix
-@@ -6,21 +6,21 @@
- }:
- 
- buildGoModule (finalAttrs: {
--  version = "3.1.758";
-+  version = "3.1.763";
-   pname = "ipsw";
- 
-   src = fetchFromGitHub {
-     owner = "blacktop";
-     repo = "ipsw";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-z6dHuv7BgQeGDgV4YBhLfS/0ARMBmSCvxj2y90wSqiI=";
-+    hash = "sha256-1nW4jkbOC2AVlaOGzMNXUMNPXmJjenIPvOp+41wMW5w=";
-   };
- 
-   # Files behind the `sandbox` build tag import the closed-source pkg/sandbox,
-   # which is not in the repository. `go mod vendor` resolves the imports of
-   # every build tag and fails; `go mod download` does not.
-   proxyVendor = true;
--  vendorHash = "sha256-vPOqMnaavcpvJ7Qg5OYa63jXRsrrJQYg26V7MaTAvl0=";
-+  vendorHash = "sha256-2UMe20Kc0nss+SR1EHWwWN+4O4TpT8vljxo7EATdjCs=";
- 
-   ldflags = [
-     "-s"
+Release: https://github.com/ranfdev/Notify/releases/tag/v0.1.6
+Diff: https://github.com/ranfdev/Notify/compare/v0.1.5...v0.1.6
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607514
+base-commit: 4dd7292a61814603e3e6776f4ec2848cd1035576
