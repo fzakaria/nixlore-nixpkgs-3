@@ -1,49 +1,36 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/wrappers: refuse to build non-static `security-wrapper`s
-Date: Sat, 26 Dec 2026 18:21:13 +0000
-Message-ID: <607723.patch.1ed44862c3c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/wrappers: add -static-pie only for selected platforms
+Date: Sat, 26 Dec 2026 18:21:14 +0000
+Message-ID: <607723.patch.0296ec1751fb@nixpkgs.nixlore.dev>
 In-Reply-To: <607723@nixpkgs.nixlore.dev>
 References: <607723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607723/commits/1ed44862c3c1d40a077587b4c73f5dd9a7b7364d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607723/commits/0296ec1751fb4999ebdd832d80f4df3668707194
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fix https://github.com/NixOS/nixpkgs/issues/606625
 ---
- nixos/modules/security/wrappers/wrapper.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ nixos/modules/security/wrappers/wrapper.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/security/wrappers/wrapper.nix b/nixos/modules/security/wrappers/wrapper.nix
-index 0b54579dc634..a67278aab9fa 100644
+index a67278aab9fa..2361b0901437 100644
 --- a/nixos/modules/security/wrappers/wrapper.nix
 +++ b/nixos/modules/security/wrappers/wrapper.nix
-@@ -8,6 +8,9 @@
- }:
- # For testing:
- # $ nix-build -E 'with import <nixpkgs> {}; pkgs.callPackage ./wrapper.nix { sourceProg = "${pkgs.hello}/bin/hello"; debug = true; }'
-+let
-+  readelf = lib.getExe' stdenv.cc "${stdenv.cc.targetPrefix}readelf";
-+in
- stdenv.mkDerivation {
-   name = "security-wrapper-${baseNameOf sourceProg}";
-   buildInputs = [ linuxHeaders ];
-@@ -40,4 +43,16 @@ stdenv.mkDerivation {
-       mkdir -p $out/bin
-       $CC $CFLAGS ${./wrapper.c} -I${unsecvars} -o $out/bin/security-wrapper
-     '';
-+  # PAM, sudo and friends execve these wrappers by path, so a wrapper with a
-+  # PT_INTERP that does not exist on NixOS fails with ENOENT and takes all
-+  # password authentication down with it. That is silent at build time, so
-+  # check for it rather than shipping a broken setuid binary.
-+  doInstallCheckPhase = stdenv.hostPlatform.isStatic;
-+  installCheckPhase = ''
-+    if ${readelf} -l $out/bin/security-wrapper | grep -q INTERP; then
-+      echo "security-wrapper: expected a static binary, but it is dynamically linked:" >&2
-+      ${readelf} -hld $out/bin/security-wrapper >&2
-+      exit 1
-+    fi
-+  '';
- }
+@@ -35,8 +35,10 @@ stdenv.mkDerivation {
+   installPhase =
+     # Until something like https://github.com/NixOS/nixpkgs/pull/515233 is
+     # done, hack in static-pie for ASLR. -static is typically appended to in
+-    # makeStaticBinaries adapter, so override it entirely.
+-    lib.optionalString (stdenv.hostPlatform.isStatic) ''
++    # makeStaticBinaries adapter, so override it entirely. `-static-pie` is
++    # enabled only for systems we are sure support PIEs. armv7l for sure
++    # doesn't support.
++    lib.optionalString (with stdenv.hostPlatform; isStatic && (isAarch64 || isx86)) ''
+       export NIX_CFLAGS_LINK="-static-pie"
+     ''
+     + ''
