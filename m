@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlint: fix build
-Date: Sat, 26 Dec 2026 19:14:52 +0000
-Message-ID: <607565.merged.1798312492@nixpkgs.nixlore.dev>
-In-Reply-To: <607565@nixpkgs.nixlore.dev>
-References: <607565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nixos/firefly-iii: serialize boolean settings for Laravel
+Date: Sat, 26 Dec 2026 19:15:06 +0000
+Message-ID: <607683.c8101132903@nixpkgs.nixlore.dev>
+In-Reply-To: <607683@nixpkgs.nixlore.dev>
+References: <607683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607565
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607683#issuecomment-8101132903
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 492ce1372aa841f024e22de7a19b2f2c0309fd3f.
+@NixOS/nixpkgs-merge-bot merge
