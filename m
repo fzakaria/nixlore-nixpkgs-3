@@ -1,56 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aistore: 1.26.0 -> 2.2.0
-Date: Sat, 26 Dec 2026 14:49:52 +0000
-Message-ID: <607660.patch.ed5a9c9fdc11@nixpkgs.nixlore.dev>
-In-Reply-To: <607660@nixpkgs.nixlore.dev>
-References: <607660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xen: enable structuredAttrs
+Date: Sat, 26 Dec 2026 22:49:39 +0000
+Message-ID: <607807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607660/commits/ed5a9c9fdc1114ac9c016936ad926aac9a79eb94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607807
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226224939.ou5VYhwwLzphABInr9vzZvBpzX75N1FZaumFlid1qpU@z>
+
+This is in the closure of libvirt which I would like to convert to strictDeps/structuredAttrs in its entirety.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/aistore/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aistore/default.nix b/pkgs/development/python-modules/aistore/default.nix
-index c1935cce94db..b47fe054cb66 100644
---- a/pkgs/development/python-modules/aistore/default.nix
-+++ b/pkgs/development/python-modules/aistore/default.nix
-@@ -36,23 +36,20 @@
-   # pytorch:
-   alive-progress,
-   torch,
--  torchdata,
-   webdataset,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aistore";
--  version = "1.26.0";
-+  version = "2.2.0";
-   pyproject = true;
- 
-   # Tags on GitHub do not match
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-eTbWh6ItlELF57ilQ8wOJ5A1PmX8c0suV8ms2Zh73GM=";
-+    hash = "sha256-tThktvEY8CtIM7OBvS2Ksh3hAxZq6aRSZ9u27u6BfRY=";
-   };
- 
--  pythonRelaxDeps = [ "xxhash" ];
--
-   build-system = [
-     hatchling
-   ];
-@@ -91,7 +88,6 @@ buildPythonPackage (finalAttrs: {
-     pytorch = [
-       alive-progress
-       torch
--      torchdata
-       webdataset
-     ];
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/607807
+base-commit: 26294ffba17f8686c691a40adb6dc9f48e95b66a
