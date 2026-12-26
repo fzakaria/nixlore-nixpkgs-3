@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rnsd: fix AutoInterface multicast port
-Date: Sat, 26 Dec 2026 08:54:28 +0000
-Message-ID: <607529.c8089118527@nixpkgs.nixlore.dev>
-In-Reply-To: <607529@nixpkgs.nixlore.dev>
-References: <607529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bgrep: init at 0.1.7
+Date: Sat, 26 Dec 2026 08:55:53 +0000
+Message-ID: <601663.c8089142923@nixpkgs.nixlore.dev>
+In-Reply-To: <601663@nixpkgs.nixlore.dev>
+References: <601663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607529#issuecomment-8089118527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601663#issuecomment-8089142923
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perfect, thank you.
+Let's respect their decision and keep this open until it is back.
