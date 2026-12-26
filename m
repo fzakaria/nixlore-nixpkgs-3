@@ -1,18 +1,22 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnircm: init at 1.1.1
-Date: Sat, 26 Dec 2026 19:43:13 +0000
-Message-ID: <607113.rc5062468138@nixpkgs.nixlore.dev>
-In-Reply-To: <607113.patch.2e92ba3e4a1a@nixpkgs.nixlore.dev>
-References: <607113@nixpkgs.nixlore.dev> <607113.patch.2e92ba3e4a1a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handheld-daemon: rename to hhd
+Date: Sat, 26 Dec 2026 19:51:41 +0000
+Message-ID: <607314.rc5062502676@nixpkgs.nixlore.dev>
+In-Reply-To: <607314.rc5057494732@nixpkgs.nixlore.dev>
+References: <607314@nixpkgs.nixlore.dev> <607314.rc5057494732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607113#discussion_r5062468138
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607314#discussion_r5062502676
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226194313.YfoZadyX1OGacInUqfmPrlTesrHgpwSwD68-6QqE44k@z>
 
-> diff --git a/pkgs/by-name/om/omnircm/package.nix b/pkgs/by-name/om/omnircm/package.nix
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1279,6 +1278,7 @@ mapAliases {
+>    gyroflow-bin = warnAlias "'gyroflow-bin' has been replaced by 'gyroflow'" gyroflow; # Added 2026-08-02
+>    hacpack = throw "hacpack has been removed from nixpkgs, as it has been taken down upstream"; # Added 2025-09-26
+>    hamsket = throw "hamsket is no longer actively maintained by upstream"; # Added 2026-10-26
+> +  handheld-daemon = warnAlias "handheld-daemon has been renamed to 'hhd'"; # Added 2026-12-25
 
-The installPhase itself can probably be removed. I don't see any instances of `dotnetInstallPhase` after a quick grep.
+yep, there is a script to convert them
