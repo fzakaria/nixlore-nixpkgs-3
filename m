@@ -1,16 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: llvmPackages_23.compiler-rt (armv7l host)
-Date: Sat, 26 Dec 2026 20:33:36 +0000
-Message-ID: <599492.c8102646176@nixpkgs.nixlore.dev>
-In-Reply-To: <599492@nixpkgs.nixlore.dev>
-References: <599492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.strawberry-graphql-django: 0.96.3 -> 0.99.4
+Date: Sat, 26 Dec 2026 20:58:21 +0000
+Message-ID: <607106.merged.1798318701@nixpkgs.nixlore.dev>
+In-Reply-To: <607106@nixpkgs.nixlore.dev>
+References: <607106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599492#issuecomment-8102646176
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607106
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226203336.40QVnInnr0ZQzCoWH4QC6Fo5ytToKOsgJzMOvBYZiK8@z>
 
-- https://github.com/NixOS/nixpkgs/pull/607760
+Merged into master as d4fb1672c6b0c955cffc88b023cacacc034b0b4c.
