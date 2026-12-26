@@ -1,53 +1,32 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doitlive: pin to flit-core 3
-Date: Sat, 26 Dec 2026 04:14:16 +0000
-Message-ID: <607507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doitlive: pin to flit-core 3
+Date: Sat, 26 Dec 2026 04:14:17 +0000
+Message-ID: <607507.patch.4543767419ad@nixpkgs.nixlore.dev>
+In-Reply-To: <607507@nixpkgs.nixlore.dev>
+References: <607507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607507/commits/4543767419adaafaf64bca04da1fdb6c9f0c8733
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by using `flit-core_3`
-
-Fixes https://hydra.nixos.org/build/358553451
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607507
-base-commit: 22a4f714fa89dc81026c13ccb08331a1477ea593
+ pkgs/by-name/do/doitlive/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/do/doitlive/package.nix b/pkgs/by-name/do/doitlive/package.nix
+index 92ef3fc9a517..79161cc63536 100644
+--- a/pkgs/by-name/do/doitlive/package.nix
++++ b/pkgs/by-name/do/doitlive/package.nix
+@@ -26,7 +26,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       --replace-fail /bin/bash ${lib.getExe bash}
+   '';
+ 
+-  build-system = with python3Packages; [ flit-core ];
++  build-system = with python3Packages; [ flit-core_3 ];
+ 
+   dependencies = with python3Packages; [
+     click
