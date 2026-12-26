@@ -1,34 +1,22 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.pgsanity: substituteInPlace -> pythonRelaxBuildSystem for uv_build
-Date: Sat, 26 Dec 2026 19:35:07 +0000
-Message-ID: <607736.patch.f7ac474a2cd6@nixpkgs.nixlore.dev>
-In-Reply-To: <607736@nixpkgs.nixlore.dev>
-References: <607736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.qrcode: 8.2 -> 8.3.1
+Date: Sat, 26 Dec 2026 19:34:22 +0000
+Message-ID: <607676.c8101506881@nixpkgs.nixlore.dev>
+In-Reply-To: <607676@nixpkgs.nixlore.dev>
+References: <607676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607736/commits/f7ac474a2cd65f27ce66867db3a6e5f17acf4e9d
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607676#issuecomment-8101506881
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pgsanity/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+None of the remaining failures seem to be related to this update.
 
-diff --git a/pkgs/development/python-modules/pgsanity/default.nix b/pkgs/development/python-modules/pgsanity/default.nix
-index e50fe412f4d2..1be888eee4ea 100644
---- a/pkgs/development/python-modules/pgsanity/default.nix
-+++ b/pkgs/development/python-modules/pgsanity/default.nix
-@@ -19,10 +19,7 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-58AGU1wWNpARerVKXRPJoRFCbyqCT2Zeo/qEOsSle+8=";
-   };
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "uv_build>=0.8.19,<0.9.0" uv_build
--  '';
-+  pythonRelaxBuildSystem = [ "uv_build" ];
- 
-   build-system = [
-     uv-build
+- `keeper-commander`, `cai`, `lasuite-docs`, `sideband`: seems to be broken due to metadata errors or somesuch
+- `opendisplay`: existing errors I think, `tone must be a number from 0.0 to 1.0, got 'auto'`
+- `pacu` broken by `sqlalchemy` and `sqlalchemy-utils` mismatching versions
+- `inventree`, `sendspin`, `scantpaper`: import errors
+- `drf-standardized-errors`: `ImportError`, due to `flit` build dep being too new
+- `vastai`: already broken, `pycryptodome<4.0,>=3.20 not satisfied by version 4.6.0
