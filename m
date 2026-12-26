@@ -1,17 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jogger: 1.2.5 -> 2.3.0
-Date: Sat, 26 Dec 2026 16:52:17 +0000
-Message-ID: <600621.r6515845197@nixpkgs.nixlore.dev>
-In-Reply-To: <600621@nixpkgs.nixlore.dev>
-References: <600621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia-sq: disable tests (always fail on rust-1.100)
+Date: Sat, 26 Dec 2026 16:53:41 +0000
+Message-ID: <606973.rc5061719570@nixpkgs.nixlore.dev>
+In-Reply-To: <606973.patch.45e0e8516d1a@nixpkgs.nixlore.dev>
+References: <606973@nixpkgs.nixlore.dev> <606973.patch.45e0e8516d1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600621#pullrequestreview-6515845197
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606973#discussion_r5061719570
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
+> @@ -55,9 +55,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>  
+> -  doCheck = true;
+> +  # Had to disable checks and installchecks on rust 1.100 untils fixed upstream:
+> +  #   https://gitlab.com/sequoia-pgp/sequoia-sq/-/work_items/677
+> +  doCheck = false;
+>    nativeInstallCheckInputs = [ versionCheckHook ];
+> -  doInstallCheck = true;
+> +  doInstallCheck = false;
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+This still works.
