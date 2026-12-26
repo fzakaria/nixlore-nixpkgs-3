@@ -1,19 +1,19 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] h5glance: fix build
-Date: Sat, 26 Dec 2026 20:12:03 +0000
-Message-ID: <607749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pybugz: fix build
+Date: Sat, 26 Dec 2026 20:18:10 +0000
+Message-ID: <607752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607752
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226201203.lafYZm1IGvdr0iQIt6ss0Kt63snfnFeP0vQqd9XPJCQ@z>
+Message-ID: <20261226201810.EZ4EXbhImWxyYWH0lBQ8RK58Fugw0oJBHNuEnc-HWDg@z>
 
 ## Things done
 
-- fix build: https://nfd.1l.is/?selected=h5glance
+- fix build: https://nfd.1l.is/?selected=pybugz
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -48,5 +48,5 @@ Message-ID: <20261226201203.lafYZm1IGvdr0iQIt6ss0Kt63snfnFeP0vQqd9XPJCQ@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607749
-base-commit: 8c262db27d75405fa35f344d7142d1cd13a4a7cd
+GitHub: https://github.com/NixOS/nixpkgs/pull/607752
+base-commit: 3ac22f703a2642f74e4101daba32314ddac230ed
