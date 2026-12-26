@@ -1,33 +1,54 @@
-From: "Aviral Agarwal" <42838937+Avr8@users.noreply.github.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-llvm-cov: skip issue520 test
-Date: Sat, 26 Dec 2026 11:27:04 +0000
-Message-ID: <607606.patch.1884442da1a1@nixpkgs.nixlore.dev>
-In-Reply-To: <607606@nixpkgs.nixlore.dev>
-References: <607606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postfix-tlspol: 1.16.0 -> 1.17.1
+Date: Sat, 26 Dec 2026 10:27:17 +0000
+Message-ID: <607583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607606/commits/1884442da1a100d65dcbc24e6affbcb9df779f9e
-X-GitHub-Login: Avr8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607583
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226102717.NiifBCrzPbiwHby2qmYEWm7OBOp71vK123StWrTzUdU@z>
 
-Assisted-by: Claude Code (claude-opus-5-5)
+Diff: https://github.com/Zuplu/postfix-tlspol/compare/v1.16.0...v1.17.1
+
+Changelog: https://github.com/Zuplu/postfix-tlspol/releases/tag/v1.17.1
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ca/cargo-llvm-cov/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/ca/cargo-llvm-cov/package.nix b/pkgs/by-name/ca/cargo-llvm-cov/package.nix
-index ab42a5e532f5..648aa2ac02ec 100644
---- a/pkgs/by-name/ca/cargo-llvm-cov/package.nix
-+++ b/pkgs/by-name/ca/cargo-llvm-cov/package.nix
-@@ -68,6 +68,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=trybuild"
-     "--skip=ui_test"
-     "--skip=dep_coverage"
-+    # expects cargo's pre-1.100 build-dir layout
-+    # https://github.com/NixOS/nixpkgs/issues/607195
-+    "--skip=issue520"
-   ];
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/607583
+base-commit: 406cce38bdf377844b6e98518009c2282c8db539
