@@ -1,31 +1,60 @@
-From: "eyjhb" <eyjhbb@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] televsion: fixes path to manpage
-Date: Sat, 26 Dec 2026 11:31:08 +0000
-Message-ID: <607607.patch.269d1c39de16@nixpkgs.nixlore.dev>
-In-Reply-To: <607607@nixpkgs.nixlore.dev>
-References: <607607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] allegro5: fix build with clang 23, fix useSDL option
+Date: Sat, 26 Dec 2026 11:31:15 +0000
+Message-ID: <607602.c8091898715@nixpkgs.nixlore.dev>
+In-Reply-To: <607602@nixpkgs.nixlore.dev>
+References: <607602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607607/commits/269d1c39de16af0603baae3c5d415ec93883a1c3
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607602#issuecomment-8091898715
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/television/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
-index 18f26378ceb2..82bedd047282 100644
---- a/pkgs/by-name/te/television/package.nix
-+++ b/pkgs/by-name/te/television/package.nix
-@@ -43,7 +43,7 @@ let
-     doCheck = false;
- 
-     postInstall = ''
--      installManPage target/${stdenv.hostPlatform.rust.cargoShortTarget}/assets/tv.1
-+      installManPage target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/assets/tv.1
- 
-       mkdir -p $out/share
-       cp -r cable $out/share/cable
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607602`
+Commit: `14f2bcad23d42c3f2b2e39f81e470d2c17a39332`
+
+---
+### `x86_64-linux`
+
+  ✅ 8 packages built:
+
+- allegro5
+- animatch
+- sbclPackages.cl-liballegro
+- sbclPackages.cl-liballegro-nuklear
+- liberation-circuit
+- dwarf-therapist (dwarf-fortress-packages.dwarf-therapist)
+- opensurge
+- dfhack (dwarf-fortress-packages.dwarf-fortress-full, dwarf-fortress-full)
+
+---
+### `aarch64-linux`
+
+  ✅ 6 packages built:
+
+- allegro5
+- opensurge
+- animatch
+- sbclPackages.cl-liballegro
+- sbclPackages.cl-liballegro-nuklear
+- liberation-circuit
+
+---
+### `aarch64-darwin`
+
+  ❌ 1 package failed to build:
+
+- sbclPackages.cl-liballegro-nuklear
+
+  ✅ 4 packages built:
+
+- allegro5
+- animatch
+- opensurge
+- sbclPackages.cl-liballegro
