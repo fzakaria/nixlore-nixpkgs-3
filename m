@@ -1,27 +1,15 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vue-language-server: 3.3.14 -> 3.4.4, remove pnpm_11.27.0 pin, fix build
-Date: Sat, 26 Dec 2026 00:43:34 +0000
-Message-ID: <607459.c8080434071@nixpkgs.nixlore.dev>
-In-Reply-To: <607459@nixpkgs.nixlore.dev>
-References: <607459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] glib: 2.88.3 -> 2.88.4
+Date: Sat, 26 Dec 2026 00:44:05 +0000
+Message-ID: <575749.c8080444076@nixpkgs.nixlore.dev>
+In-Reply-To: <575749@nixpkgs.nixlore.dev>
+References: <575749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607459#issuecomment-8080434071
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575749#issuecomment-8080444076
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607459`
-Commit: `cbf6bceaee744d757a1315cc245691a3b9a48201`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- vue-language-server
+staging-26.05 is a dead branch. there will not be another staging-next-26.05 for this to reach release-26.05 and thus most users. feel free to get this merged if you would like, but we're afraid there is not much point :/
