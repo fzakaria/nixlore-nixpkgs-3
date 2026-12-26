@@ -1,23 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.nox: fix build
-Date: Sat, 26 Dec 2026 15:50:45 +0000
-Message-ID: <606980.rc5061455692@nixpkgs.nixlore.dev>
-In-Reply-To: <606980.patch.44af7f131dfc@nixpkgs.nixlore.dev>
-References: <606980@nixpkgs.nixlore.dev> <606980.patch.44af7f131dfc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcerf: 3.9 -> 3.10
+Date: Sat, 26 Dec 2026 15:50:49 +0000
+Message-ID: <606997.c8097041034@nixpkgs.nixlore.dev>
+In-Reply-To: <606997@nixpkgs.nixlore.dev>
+References: <606997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606980#discussion_r5061455692
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606997#issuecomment-8097041034
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nox/default.nix b/pkgs/development/python-modules/nox/default.nix
-> @@ -38,6 +39,13 @@ buildPythonPackage (finalAttrs: {
->      hash = "sha256-c845eFRmSLvkQet6sUM9fsRUdr+LoGkMj25LFAWeIuw=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch2 {
+diff: https://jugit.fz-juelich.de/mlz/lib/cerf/-/compare/v3.9...v3.10?from_project_id=269
 
-A comment would have been nice.
+Seems fine.
+
+@NixOS/nixpkgs-merge-bot merge
