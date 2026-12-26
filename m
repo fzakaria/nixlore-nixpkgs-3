@@ -1,17 +1,17 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] t3code: split into t3code-cli and t3code-desktop
-Date: Tue, 22 Dec 2026 17:22:44 +0000
-Message-ID: <605884.rc5021136774@nixpkgs.nixlore.dev>
-In-Reply-To: <605884.patch.8c1520402806@nixpkgs.nixlore.dev>
-References: <605884@nixpkgs.nixlore.dev> <605884.patch.8c1520402806@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2026 01:55:41 +0000
+Message-ID: <605884.rc5058252367@nixpkgs.nixlore.dev>
+In-Reply-To: <605884.rc5021136774@nixpkgs.nixlore.dev>
+References: <605884@nixpkgs.nixlore.dev> <605884.rc5021136774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605884#discussion_r5021136774
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605884#discussion_r5058252367
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222172244.8WBa3_kS8Qbm2_WyPw2hv4QDaBBUi2JKGFKqYrLxrJ0@z>
+Message-ID: <20261226015541.JIy1dZUtB-ta9cz6Dk4EZmnCzDKaJt3Qvv1PXyGFlCQ@z>
 
 > diff --git a/pkgs/by-name/t3/t3code-desktop/package.nix b/pkgs/by-name/t3/t3code-desktop/package.nix
 > @@ -0,0 +1,69 @@
@@ -25,4 +25,4 @@ Message-ID: <20261222172244.8WBa3_kS8Qbm2_WyPw2hv4QDaBBUi2JKGFKqYrLxrJ0@z>
 > +  passthru =
 > +    removeAttrs cli.passthru [
 
-Could we add a small smoke test for the desktop wrapper? I confirmed that `t3code-desktop.tests.browser` and `t3code-cli.tests.browser` evaluate to the same derivation. That test installs only the CLI, so it would still pass if the desktop wrapper stopped forwarding `T3CODE_BROWSER_PATH`. A check that launches the wrapper with a test executable in place of Electron and verifies the configured browser path would catch that regression.
+good catch, added a smoke test using Electron's Node mode to check both the browser and launcher paths
