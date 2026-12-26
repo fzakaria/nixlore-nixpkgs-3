@@ -1,31 +1,17 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ghp-import: set structuredAttrs
-Date: Sun, 02 Aug 2026 00:25:06 +0000
-Message-ID: <548271.patch.cb48137c5e50@nixpkgs.nixlore.dev>
-In-Reply-To: <548271@nixpkgs.nixlore.dev>
-References: <548271@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxPackages_7_4.nvidiaPackages.legacy_580.mod
+Date: Sat, 26 Dec 2026 19:31:44 +0000
+Message-ID: <607411.c8101454960@nixpkgs.nixlore.dev>
+In-Reply-To: <607411@nixpkgs.nixlore.dev>
+References: <607411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548271/commits/cb48137c5e501525cb1fc49dd955813e7fe2c807
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607411#issuecomment-8101454960
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ghp-import/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+The cachyOS patch corresponds to this commit: https://github.com/NVIDIA/open-gpu-kernel-modules/commit/eeb7ac9945eecec32e048773bdad4763c22b71ad
 
-diff --git a/pkgs/development/python-modules/ghp-import/default.nix b/pkgs/development/python-modules/ghp-import/default.nix
-index b53dc1822dc8..7ca3cf666cc6 100644
---- a/pkgs/development/python-modules/ghp-import/default.nix
-+++ b/pkgs/development/python-modules/ghp-import/default.nix
-@@ -11,6 +11,8 @@ buildPythonPackage (finalAttrs: {
-   version = "2.1.0";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
-     hash = "sha256-nFNcTGEZPC34hxIiVn1/1+UBTYNfl9x7dDkGniQT00M=";
+I might need to selectively apply this patch for the closed driver, while overriding the open driver to use the actual full branch.
