@@ -1,15 +1,15 @@
-From: "mtul0729" <mtul0729@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siyuan: 3.8.2 -> 3.8.12
-Date: Sat, 26 Dec 2026 03:05:25 +0000
-Message-ID: <576868.closed.1798254325@nixpkgs.nixlore.dev>
-In-Reply-To: <576868@nixpkgs.nixlore.dev>
-References: <576868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanban: 0.9.0 -> 0.14.0
+Date: Sat, 26 Dec 2026 03:05:43 +0000
+Message-ID: <607366.merged.1798254343@nixpkgs.nixlore.dev>
+In-Reply-To: <607366@nixpkgs.nixlore.dev>
+References: <607366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576868
-X-GitHub-Login: mtul0729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607366
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 8f81ff2a36af2bf2e8e21b7f3d234e37c153c7b6.
