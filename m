@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dep-scan: fix build
-Date: Sat, 26 Dec 2026 06:51:20 +0000
-Message-ID: <607483.c8086984470@nixpkgs.nixlore.dev>
-In-Reply-To: <607483@nixpkgs.nixlore.dev>
-References: <607483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blink-qt: fix build
+Date: Sat, 26 Dec 2026 06:51:21 +0000
+Message-ID: <607484.c8086984712@nixpkgs.nixlore.dev>
+In-Reply-To: <607484@nixpkgs.nixlore.dev>
+References: <607484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607483#issuecomment-8086984470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607484#issuecomment-8086984712
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
