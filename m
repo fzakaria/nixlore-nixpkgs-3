@@ -1,10 +1,12 @@
-From: "sarunint" <sarunint@users.noreply.github.com>
+From: "Sarun Intaralawan" <sarunint@sarunint.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rquickshare: fix broken build due to outdated `bluer`
-Date: Sat, 26 Dec 2026 20:04:11 +0000
-Message-ID: <607743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rquickshare: fix broken build due to outdated `bluer`
+Date: Sat, 26 Dec 2026 20:04:12 +0000
+Message-ID: <607743.patch.6095870b878e@nixpkgs.nixlore.dev>
+In-Reply-To: <607743@nixpkgs.nixlore.dev>
+References: <607743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607743/commits/6095870b878ed726ea1c85caf704f15c532d6c38
 X-GitHub-Login: sarunint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,41 +17,88 @@ Rust 1.100 changes the "never type fallback" from `()` to `!`.
 See https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/#never-type for more information.
 
 Bluer 0.17.3 failed when compiling with Rust 1.100, and it's fixed in Bluer 0.17.4. This commit update Bluer version in `Cargo.lock` to 0.17.4.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607743
-base-commit: 274c7cf73c55fb4710e3e49d19d8b75cd2a936ee
+ pkgs/by-name/rq/rquickshare/package.nix       |  3 +-
+ .../by-name/rq/rquickshare/update-bluer.patch | 58 +++++++++++++++++++
+ 2 files changed, 60 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/rq/rquickshare/update-bluer.patch
+
+diff --git a/pkgs/by-name/rq/rquickshare/package.nix b/pkgs/by-name/rq/rquickshare/package.nix
+index ecd596f9bb66..90a673883008 100644
+--- a/pkgs/by-name/rq/rquickshare/package.nix
++++ b/pkgs/by-name/rq/rquickshare/package.nix
+@@ -62,8 +62,9 @@ rustPlatform.buildRustPackage rec {
+   buildAndTestSubdir = cargoRoot;
+   cargoPatches = [
+     ./remove-code-signing-darwin.patch
++    ./update-bluer.patch
+   ];
+-  cargoHash = "sha256-9LFMWr/TQZ0nolQykrsGR2aqrSWIXoPZRLYO4mjTmpg=";
++  cargoHash = "sha256-eUi86FgqONXwsx5A5qJlDcGtsJg80tSUjMJJ1FYONTg=";
+ 
+   nativeBuildInputs = [
+     cargo-tauri.hook
+diff --git a/pkgs/by-name/rq/rquickshare/update-bluer.patch b/pkgs/by-name/rq/rquickshare/update-bluer.patch
+new file mode 100644
+index 000000000000..1e73a3fec7ce
+--- /dev/null
++++ b/pkgs/by-name/rq/rquickshare/update-bluer.patch
+@@ -0,0 +1,58 @@
++diff --git a/app/main/src-tauri/Cargo.lock b/app/main/src-tauri/Cargo.lock
++index 5580ef5..1656053 100644
++--- a/app/main/src-tauri/Cargo.lock
+++++ b/app/main/src-tauri/Cargo.lock
++@@ -383,9 +383,9 @@ dependencies = [
++ 
++ [[package]]
++ name = "bluer"
++-version = "0.17.3"
+++version = "0.17.4"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "e9ef6a5cd82c14b67cb3ac18d6dc6d76e1a48e40afe7e4263a9e3a19a7ed4ffb"
+++checksum = "af68112f5c60196495c8b0eea68349817855f565df5b04b2477916d09fb1a901"
++ dependencies = [
++  "custom_debug",
++  "dbus",
++@@ -2663,7 +2663,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
++ checksum = "fc2f4eb4bc735547cfed7c0a4922cbd04a4655978c09b54f1f7b228750664c34"
++ dependencies = [
++  "cfg-if",
++- "windows-targets 0.52.6",
+++ "windows-targets 0.48.5",
++ ]
++ 
++ [[package]]
++@@ -3878,7 +3878,7 @@ version = "0.13.4"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++ checksum = "d0f3e5beed80eb580c68e2c600937ac2c4eedabdfd5ef1e5b7ea4f3fba84497b"
++ dependencies = [
++- "heck 0.5.0",
+++ "heck 0.4.1",
++  "itertools",
++  "log",
++  "multimap",
++diff --git a/core_lib/Cargo.lock b/core_lib/Cargo.lock
++index 7c4d1fa..bb42fc2 100644
++--- a/core_lib/Cargo.lock
+++++ b/core_lib/Cargo.lock
++@@ -1,6 +1,6 @@
++ # This file is automatically @generated by Cargo.
++ # It is not intended for manual editing.
++-version = 3
+++version = 4
++ 
++ [[package]]
++ name = "addr2line"
++@@ -129,9 +129,9 @@ dependencies = [
++ 
++ [[package]]
++ name = "bluer"
++-version = "0.17.3"
+++version = "0.17.4"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "e9ef6a5cd82c14b67cb3ac18d6dc6d76e1a48e40afe7e4263a9e3a19a7ed4ffb"
+++checksum = "af68112f5c60196495c8b0eea68349817855f565df5b04b2477916d09fb1a901"
++ dependencies = [
++  "custom_debug",
++  "dbus",
