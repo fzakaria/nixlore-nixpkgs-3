@@ -1,15 +1,17 @@
-From: "LRFLEW" <LRFLEW@users.noreply.github.com>
+From: "clementgallois" <clementgallois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: renpy and renpyMinimal don't evaluate
-Date: Sat, 26 Dec 2026 11:56:31 +0000
-Message-ID: <607240.c8092355038@nixpkgs.nixlore.dev>
-In-Reply-To: <607240@nixpkgs.nixlore.dev>
-References: <607240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-vpn: disable Python metadata check
+Date: Sat, 26 Dec 2026 11:57:53 +0000
+Message-ID: <607213.rc5060361738@nixpkgs.nixlore.dev>
+In-Reply-To: <607213.rc5060180058@nixpkgs.nixlore.dev>
+References: <607213@nixpkgs.nixlore.dev> <607213.rc5060180058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607240#issuecomment-8092355038
-X-GitHub-Login: LRFLEW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607213#discussion_r5060361738
+X-GitHub-Login: clementgallois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That could be a reasonable solution. It would be nice to include that change for all versions of Python that are currently supported / included in nixpkgs. I went back to an old project I remembered having issues using `python311` with `tqdm`, and realized it was actually the same issue with `sphinx` being unsupported (back when sphinx was still on 9.1.0).
+> diff --git a/pkgs/by-name/pr/proton-vpn/linux.nix b/pkgs/by-name/pr/proton-vpn/linux.nix
+
+I don't think we should rename the proton-vpn attribute here, since package.nix also dispatches to darwin.nix (which isn't a GTK app and whose updateScript expects proton-vpn). Changing only pname in linux.nix avoids breaking the unified attribute.
