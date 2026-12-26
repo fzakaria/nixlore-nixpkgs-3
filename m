@@ -1,40 +1,42 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] victorialogs: 1.54.0 -> 1.55.0
-Date: Sat, 26 Dec 2026 12:37:52 +0000
-Message-ID: <607624.patch.20c45b5fd3ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] victorialogs: 1.55.0 -> 1.56.0
+Date: Sat, 26 Dec 2026 12:37:53 +0000
+Message-ID: <607624.patch.79f4bd7b22b0@nixpkgs.nixlore.dev>
 In-Reply-To: <607624@nixpkgs.nixlore.dev>
 References: <607624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607624/commits/20c45b5fd3eeea839c0dc7be9371080fdad21e42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607624/commits/79f4bd7b22b0012a3633abc749874ac9cece5f1c
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/VictoriaMetrics/VictoriaLogs/releases/tag/v1.55.0
-(cherry picked from commit e91d8f25fd22ba9c2192aee1217da6525ea09329)
+Diff: https://github.com/VictoriaMetrics/VictoriaLogs/compare/v1.55.0...v1.56.0
+
+Changelog: https://github.com/VictoriaMetrics/VictoriaLogs/releases/tag/v1.56.0
+(cherry picked from commit e2e06e56ccbf49b85fda920e9db558b78e2caed0)
 ---
  pkgs/by-name/vi/victorialogs/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
-index 2795d9084644..9149d96357fe 100644
+index 9149d96357fe..f01c2fa9f010 100644
 --- a/pkgs/by-name/vi/victorialogs/package.nix
 +++ b/pkgs/by-name/vi/victorialogs/package.nix
 @@ -10,13 +10,13 @@
  
  buildGo127Module (finalAttrs: {
    pname = "VictoriaLogs";
--  version = "1.54.0";
-+  version = "1.55.0";
+-  version = "1.55.0";
++  version = "1.56.0";
  
    src = fetchFromGitHub {
      owner = "VictoriaMetrics";
      repo = "VictoriaLogs";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-GyMbmWKBYdTSKdjvTLVI+YbPu/aFcwS1sMFZQ5p3Mec=";
-+    hash = "sha256-+QqlOkAa9/IXzISK3iYj37FgWZgqZu7hH7CD+qYqmS8=";
+-    hash = "sha256-+QqlOkAa9/IXzISK3iYj37FgWZgqZu7hH7CD+qYqmS8=";
++    hash = "sha256-4yBhcs7WHhTcRWJwmtVpTdCLAEnoaXpdFKNal783xxo=";
    };
  
    vendorHash = null;
