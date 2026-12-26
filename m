@@ -1,34 +1,52 @@
-From: "nicknb" <nicknb@posteo.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fsharp: fix license
-Date: Sun, 27 Dec 2026 23:58:11 +0000
-Message-ID: <608278.patch.390e308547a7@nixpkgs.nixlore.dev>
-In-Reply-To: <608278@nixpkgs.nixlore.dev>
-References: <608278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xen: enable structuredAttrs
+Date: Sat, 26 Dec 2026 22:49:39 +0000
+Message-ID: <607807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608278/commits/390e308547a77e8ed61ccf7cdb42a4ccf08535ec
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607807
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226224939.kvSw5oJKGHf4LUtqbyDZZ9W_P147KBlL4LO3uMgCoe4@z>
 
-License was changed from ASL -> MIT in 2017 in 8c7d7905c [0].
+This is in the closure of libvirt which I would like to convert to strictDeps/structuredAttrs in its entirety.
 
-[0]: https://github.com/dotnet/fsharp/commit/8c7d7905c
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/fs/fsharp/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/fs/fsharp/package.nix b/pkgs/by-name/fs/fsharp/package.nix
-index ead61ec12c19..be8eec6184b9 100644
---- a/pkgs/by-name/fs/fsharp/package.nix
-+++ b/pkgs/by-name/fs/fsharp/package.nix
-@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Functional CLI language";
-     homepage = "https://fsharp.org/";
--    license = lib.licenses.asl20;
-+    license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       thoughtpolice
-       raskin
+GitHub: https://github.com/NixOS/nixpkgs/pull/607807
+base-commit: 9fd42b102a11ac7697f4d375e9b1fd7b8066e64e
