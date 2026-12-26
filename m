@@ -1,29 +1,54 @@
-From: "Shangshui0302" <Shangshui0302@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strata: init at 1.5.0
-Date: Sat, 26 Dec 2026 10:10:41 +0000
-Message-ID: <570118.rc5059989052@nixpkgs.nixlore.dev>
-In-Reply-To: <570118.rc5056284964@nixpkgs.nixlore.dev>
-References: <570118@nixpkgs.nixlore.dev> <570118.rc5056284964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.httpx2: 2.18.1 -> 2.18.3
+Date: Sat, 26 Dec 2026 03:15:10 +0000
+Message-ID: <607487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#discussion_r5059989052
-X-GitHub-Login: Shangshui0302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607487
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226031510.45tGzMiTMTWsf_DqHkNYpm0O5bRsv9MSobUTJfW_Z54@z>
 
-> diff --git a/pkgs/by-name/st/strata/package.nix b/pkgs/by-name/st/strata/package.nix
-> @@ -0,0 +1,249 @@
-> [...]
-> +    install -Dm644 data/icons/scalable/apps/io.github.lgse.Strata.svg \
-> +      "$out/share/icons/hicolor/scalable/apps/io.github.lgse.Strata.svg"
-> +
-> +    # FileManager1 is a shared bus name: retain an opt-in template only.
-> +    install -Dm644 data/io.github.lgse.Strata.FileManager1.service \
-> +      "$out/share/strata/io.github.lgse.Strata.FileManager1.service"
-> +    substituteInPlace "$out/share/strata/io.github.lgse.Strata.FileManager1.service" \
-> +      --replace-fail /usr/bin/strata "$out/bin/strata"
+Diff: https://github.com/pydantic/httpx2/compare/v2.18.1...v2.18.3
 
-Thanks for the review. I originally included `$out/share/strata/io.github.lgse.Strata.FileManager1.service` just to stay aligned with upstream's `package.nix`, but it isn't actually used at runtime or scanned by D-Bus, so I removed it from `postInstall` along with its two `installCheckPhase` checks.
+Changelog: https://github.com/pydantic/httpx2/blob/v2.18.3/src/httpx2/CHANGELOG.md
 
-D-Bus `.service` files require an absolute path in `Exec=` (they cannot use a bare basename), and on Nix/NixOS this service is normally managed declaratively via `passthru.fileManagerService`, which places the file under `share/dbus-1/services/` and stays GC-rooted when referenced by the configuration. The check ensuring the main package does not install into `share/dbus-1/services/` unconditionally is kept.
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607487
+base-commit: 2e3d77c2496c65d81aafbd2690a41c1da2ad66f4
