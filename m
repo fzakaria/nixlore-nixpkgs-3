@@ -1,31 +1,58 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Linus Karl" <linus@lotz.li>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202612231 -> 0.1.202612261
-Date: Sat, 26 Dec 2026 13:42:37 +0000
-Message-ID: <607581.c8094449104@nixpkgs.nixlore.dev>
-In-Reply-To: <607581@nixpkgs.nixlore.dev>
-References: <607581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cfitsio: 4.7.0 -> 4.8.0
+Date: Sat, 26 Dec 2026 13:24:51 +0000
+Message-ID: <607635.patch.c27111228dd8@nixpkgs.nixlore.dev>
+In-Reply-To: <607635@nixpkgs.nixlore.dev>
+References: <607635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607581#issuecomment-8094449104
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607635/commits/c27111228dd897078eff9006ee520b4b4914c58f
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226132451.peFqrrM_s_MH5XA3QzC4dkPXFYEAyboyR-jO2E4cZqs@z>
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607581`
-Commit: `385622582194689b5fb74efc752cee2c4fa03895`
-
+Changelog: https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/docs/changes.txt
 ---
-### `x86_64-linux`
+ pkgs/by-name/cf/cfitsio/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-  ✅ 5 packages built:
-
-- python314Packages.py-iam-expand
-- python314Packages.iamdata
-- python315Packages.iamdata
-- python315Packages.py-iam-expand
-- prowler
+diff --git a/pkgs/by-name/cf/cfitsio/package.nix b/pkgs/by-name/cf/cfitsio/package.nix
+index 2159a261404b..6e0643d78e49 100644
+--- a/pkgs/by-name/cf/cfitsio/package.nix
++++ b/pkgs/by-name/cf/cfitsio/package.nix
+@@ -2,7 +2,6 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
+-  fetchpatch,
+   gitUpdater,
+   cmake,
+   bzip2,
+@@ -12,23 +11,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cfitsio";
+-  version = "4.7.0";
++  version = "4.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "HEASARC";
+     repo = "cfitsio";
+     tag = "cfitsio-${finalAttrs.version}";
+-    hash = "sha256-k05ylMYf+hsYur3BgNAweMeDc89rsBBtie+P7bd+7qg=";
++    hash = "sha256-hErxE8c1+GVEVS1CUVESGYw5sw5ctl/N2+DR8ZDDehU=";
+   };
+ 
+-  patches = [
+-    # fix for CVE-2026-115504 can be removed with next release
+-    (fetchpatch {
+-      url = "https://github.com/heasarc/cfitsio/commit/113781d8aa442cf8d3c27295d9084674b8b039f2.patch";
+-      hash = "sha256-Je+z9a0ySQ93vfgGSr/PuqtxY3qPsmuOwVwsTQ3nfyY=";
+-    })
+-  ];
+-
+   outputs = [
+     "bin"
+     "dev"
