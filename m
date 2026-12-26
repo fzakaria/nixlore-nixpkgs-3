@@ -1,41 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regbot: 0.12.0 -> 0.12.1
-Date: Sat, 26 Dec 2026 22:39:30 +0000
-Message-ID: <607806.patch.f58a0ee2e9aa@nixpkgs.nixlore.dev>
-In-Reply-To: <607806@nixpkgs.nixlore.dev>
-References: <607806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libpq: fix cross-compilation
+Date: Sat, 26 Dec 2026 22:32:39 +0000
+Message-ID: <607801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607806/commits/f58a0ee2e9aad23c355d30224d8cb7998f760344
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607801
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226223239.i7DJ-e-Lp2ITSCjmv0q2nZ4o-i6KrcQg-0pPKeiaaxY@z>
+
+We already have this same flag in [generic.nix with a condition on PG 19](https://github.com/NixOS/nixpkgs/blob/7f32a2e2eb87a9c5f42d2a18504006590a99f5e8/pkgs/servers/sql/postgresql/generic.nix#L353-L354). Now that we have bumped libpq to v19 as well, we need the flag there to keep cross compilation working.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-netbsd (cross from linux)
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/re/regclient/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/re/regclient/package.nix b/pkgs/by-name/re/regclient/package.nix
-index 22057b941ab1..a1314a728b4d 100644
---- a/pkgs/by-name/re/regclient/package.nix
-+++ b/pkgs/by-name/re/regclient/package.nix
-@@ -19,15 +19,15 @@ in
- 
- buildGoModule (finalAttrs: {
-   pname = "regclient";
--  version = "0.12.0";
-+  version = "0.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "regclient";
-     repo = "regclient";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-okj9qlKZhd400RXM1S7JhwOgwYhTTw/30iAMgUupbig=";
-+    sha256 = "sha256-2H4YEl8fztZZohr5XpgwO3o4jmm5s7/mHN5Q5db4+iQ=";
-   };
--  vendorHash = "sha256-ZpC3qmPc5FqzwZakaM2I89wjqa5pfKKGRQ53bGi+5fg=";
-+  vendorHash = "sha256-qstaL4OYDZZWG0RjhzoNUEqqkS30TuHdYpuOtBcNJe8=";
- 
-   outputs = [ "out" ] ++ bins;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/607801
+base-commit: a37755c50592d84c8e8fcb2cc370bda694a8aaa3
