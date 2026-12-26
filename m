@@ -1,16 +1,31 @@
-From: "sini" <sini@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lib.types, nixos/autorandr: fix merging of matrixOf types
-Date: Mon, 23 Nov 2026 20:06:26 +0000
-Message-ID: <589721.c7112568065@nixpkgs.nixlore.dev>
-In-Reply-To: <589721@nixpkgs.nixlore.dev>
-References: <589721@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2026 09:58:34 +0000
+Message-ID: <589721.rc5059947948@nixpkgs.nixlore.dev>
+In-Reply-To: <589721.patch.5c47a9d31f48@nixpkgs.nixlore.dev>
+References: <589721@nixpkgs.nixlore.dev> <589721.patch.5c47a9d31f48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721#issuecomment-7112568065
-X-GitHub-Login: sini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721#discussion_r5059947948
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261123200626.1MocN2cYOvcYA_e0XQDB_nm6svze1jfa-7eieu8kWvQ@z>
+Message-ID: <20261226095834.Iwgp-pm2Xtx-Pk8C4i9Etqs01Gc-NgVsT4N8NUZcjXQ@z>
 
-Tagging @hsjobeki for another set of eyes on this
+> diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
+> @@ -32,14 +32,16 @@ let
+> [...]
+> -      );
+> +      functor = lib.types.defaultFunctor name // {
+> +        payload = { inherit elemType; };
+> +        type = payload: matrixOf n m payload.elemType;
+> +        binOp =
+> +          a: b:
+> +          let
+> +            merged = a.elemType.typeMerge b.elemType.functor;
+
+Could probably fix a bug along the way that n and m are equal.
+`if a.n != b.n || a.m != b.m then null else ...`
+
+unfortunately `null` is the only way to return a type merge error right now.
