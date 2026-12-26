@@ -1,16 +1,23 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.nvidiaPackages.legacy_580: 580.196.07 -> 580.196.11.v01
-Date: Fri, 25 Dec 2026 22:56:36 +0000
-Message-ID: <607425.c8078449664@nixpkgs.nixlore.dev>
-In-Reply-To: <607425@nixpkgs.nixlore.dev>
-References: <607425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.nox: fix build
+Date: Sat, 26 Dec 2026 15:50:45 +0000
+Message-ID: <606980.rc5061455692@nixpkgs.nixlore.dev>
+In-Reply-To: <606980.patch.44af7f131dfc@nixpkgs.nixlore.dev>
+References: <606980@nixpkgs.nixlore.dev> <606980.patch.44af7f131dfc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607425#issuecomment-8078449664
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606980#discussion_r5061455692
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225225636.m1WtbRxN38JqSXsrLNy3mSrYjOvDftMrNV7rAVo2vCk@z>
 
-Its definitely still broken on linux 7.4; will follow up tomorrow
+> diff --git a/pkgs/development/python-modules/nox/default.nix b/pkgs/development/python-modules/nox/default.nix
+> @@ -38,6 +39,13 @@ buildPythonPackage (finalAttrs: {
+>      hash = "sha256-c845eFRmSLvkQet6sUM9fsRUdr+LoGkMj25LFAWeIuw=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch2 {
+
+A comment would have been nice.
