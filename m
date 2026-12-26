@@ -1,51 +1,36 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stellar-core: fix build with Cargo 1.100 and simplify vendoring
-Date: Sat, 26 Dec 2026 05:23:40 +0000
-Message-ID: <607523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stellar-core: fix build with Cargo 1.100
+Date: Sat, 26 Dec 2026 05:23:41 +0000
+Message-ID: <607523.patch.def2f1b26b32@nixpkgs.nixlore.dev>
+In-Reply-To: <607523@nixpkgs.nixlore.dev>
+References: <607523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607523/commits/def2f1b26b3207e877fd906408607792159bb991
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build with Cargo 1.100 and simplify how Cargo dependencies are merged
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607523
-base-commit: 2571f130de6c5df87b2a3e2c6e71583580577815
+ pkgs/by-name/st/stellar-core/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/st/stellar-core/package.nix b/pkgs/by-name/st/stellar-core/package.nix
+index 8967c6e994d3..b9f9ad1821a2 100644
+--- a/pkgs/by-name/st/stellar-core/package.nix
++++ b/pkgs/by-name/st/stellar-core/package.nix
+@@ -213,6 +213,12 @@ stdenv.mkDerivation (finalAttrs: {
+     # Due to https://github.com/NixOS/nixpkgs/issues/8567 we cannot rely on
+     # having the .git directory present, so directly provide the version
+     substituteInPlace src/Makefile.am --replace '$$vers' 'stellar-core ${finalAttrs.version}';
++
++    # Cargo 1.100 moved each Soroban dependency from deps/ to its own output directory.
++    substituteInPlace src/Makefile.am \
++      --replace-fail '$(call soroban_depend_flag,$(proto))' \
++        '$$(printf -- "-Ldependency=%s " $(call soroban_lib_dir,$(proto))/build/*/*/out)'
++
+     substituteInPlace src/Makefile.am \
+       --replace-fail 'CARGO=cargo +$(RUST_TOOLCHAIN_CHANNEL)' 'CARGO=cargo' \
+       --replace-fail \
