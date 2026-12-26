@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hardinfo2: give the root helper the tools it needs
+Subject: Re: [PATCH 0/1] qlever-control: fix build
 Date: Sat, 26 Dec 2026 19:23:36 +0000
-Message-ID: <560671.merged.1798313016@nixpkgs.nixlore.dev>
-In-Reply-To: <560671@nixpkgs.nixlore.dev>
-References: <560671@nixpkgs.nixlore.dev>
+Message-ID: <607569.merged.1798313016@nixpkgs.nixlore.dev>
+In-Reply-To: <607569@nixpkgs.nixlore.dev>
+References: <607569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560671
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607569
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21556b37a742318ea8396b424f0f65ced67c07a4.
+Merged into master as 1a1064b3ac3b0b116ed62ca6b1e62e09533560af.
