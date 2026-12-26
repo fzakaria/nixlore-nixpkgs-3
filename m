@@ -1,17 +1,15 @@
-From: "dshatz" <dshatz@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.connectrpc: fix tests with pytest 9.2, pytest-timeout 2.5
-Date: Sat, 26 Dec 2026 22:11:55 +0000
-Message-ID: <607759.c8104517215@nixpkgs.nixlore.dev>
-In-Reply-To: <607759@nixpkgs.nixlore.dev>
-References: <607759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.supabase_supabase: 1.12.1 -> 1.13.0
+Date: Sat, 26 Dec 2026 22:12:03 +0000
+Message-ID: <607717.merged.1798323123@nixpkgs.nixlore.dev>
+In-Reply-To: <607717@nixpkgs.nixlore.dev>
+References: <607717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759#issuecomment-8104517215
-X-GitHub-Login: dshatz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607717
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> any reason this targets staging instead of master? this should be perfectly fine for master.
-
-Fair, changed.
+Merged into master as b4f0962972d965253fb1963ea991bb931f651538.
