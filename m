@@ -1,36 +1,54 @@
-From: "quantenzitrone" <general@dev.quantenzitrone.eu>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gprojector: 3.4.8 -> 3.4.9
-Date: Sat, 16 May 2026 13:24:40 +0000
-Message-ID: <520914.patch.c8383bfaa3b9@nixpkgs.nixlore.dev>
-In-Reply-To: <520914@nixpkgs.nixlore.dev>
-References: <520914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ublksrv: init at 1.10
+Date: Sat, 26 Dec 2026 09:36:38 +0000
+Message-ID: <607570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520914/commits/c8383bfaa3b9a9d9ec0a19bdddde3f6e68619bcc
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607570
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226093638.9H9FHUHL7tRBoVzW0WdwwbFF5Kvya4nGJ9xQAD7Nj4o@z>
+
+Adds [ublksrv](https://github.com/ublk-org/ublksrv), the userspace component of Linux's [ublk](https://docs.kernel.org/block/ublk.html) driver. This is related to the [`rublk`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ru/rublk/package.nix) package I added to nixpkgs.
+
+I plan to eventually add a `nixos/ublk` module which would enable unprivileged ublk, however I'm putting that on hold because I don't have a personal use for it and unprivileged ublk is *wildly* unsafe. Anyone looking for that feature can find an implementation in my NUR repo.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/gp/gprojector/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gp/gprojector/package.nix b/pkgs/by-name/gp/gprojector/package.nix
-index 1357613e412b..2d2625ce5806 100644
---- a/pkgs/by-name/gp/gprojector/package.nix
-+++ b/pkgs/by-name/gp/gprojector/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gprojector";
--  version = "3.4.8";
-+  version = "3.4.9";
- 
-   src = fetchzip {
-     url = "https://www.giss.nasa.gov/tools/gprojector/download/G.ProjectorJ-${finalAttrs.version}.tgz";
--    hash = "sha256-56CWuPp9Nu63yGn13AAZrvwE1xvKDZ7Idjbn2hbk0sI=";
-+    hash = "sha256-F4sL5PFwCCUHJWPmO7/9yqMjcudxYOPMbqxE2pCNI8Q=";
-   };
- 
-   desktopItems = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/607570
+base-commit: fe7408fabc6ee5c880fbab28b63a881119d122fc
