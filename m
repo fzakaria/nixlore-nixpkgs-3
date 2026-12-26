@@ -1,27 +1,44 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-grotesk: init at 2.0.0
-Date: Sat, 26 Dec 2026 10:35:44 +0000
-Message-ID: <382019.rc5060074809@nixpkgs.nixlore.dev>
-In-Reply-To: <382019.rc2264985705@nixpkgs.nixlore.dev>
-References: <382019@nixpkgs.nixlore.dev> <382019.rc2264985705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake-format: cleanup, fix
+Date: Sat, 26 Dec 2026 10:35:46 +0000
+Message-ID: <607566.c8090921820@nixpkgs.nixlore.dev>
+In-Reply-To: <607566@nixpkgs.nixlore.dev>
+References: <607566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382019#discussion_r5060074809
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607566#issuecomment-8090921820
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/space-grotesk/package.nix b/pkgs/by-name/sp/space-grotesk/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    install -Dm644 SpaceGrotesk-${version}/ttf/static/*.ttf $out/share/fonts/truetype/
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://floriankarsten.github.io/space-grotesk";
-> +    description = "A proportional sans-serif typeface retaining monospace's idiosyncratic details while optimizing for improved readability";
+## `nixpkgs-review` result
 
-@lavafroth Probably unnecessary to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607566`
+Commit: `013bd745ce6bf80e734302f3d17eb7635f68bb9a`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- cmake-format
+- cmake-language-server
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- cmake-format
+- cmake-language-server
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- cmake-format
+- cmake-language-server
