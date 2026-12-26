@@ -1,38 +1,38 @@
 From: "gothpony" <373143378+ihatemicroslop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] hyprgraphics: 0.8.0 -> 0.9.0
-Date: Sat, 26 Dec 2026 15:26:02 +0000
-Message-ID: <607674.patch.13306e8ead0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] hyprtoolkit: 0.8.0 -> 0.9.0
+Date: Sat, 26 Dec 2026 15:26:03 +0000
+Message-ID: <607674.patch.b355ff2f89df@nixpkgs.nixlore.dev>
 In-Reply-To: <607674@nixpkgs.nixlore.dev>
 References: <607674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607674/commits/13306e8ead0d39bdf5178e0d361fbdff0e91c002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607674/commits/b355ff2f89df3619796ce05b1cbb8d9308651a60
 X-GitHub-Login: ihatemicroslop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hy/hyprgraphics/package.nix | 4 ++--
+ pkgs/by-name/hy/hyprtoolkit/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/hy/hyprgraphics/package.nix b/pkgs/by-name/hy/hyprgraphics/package.nix
-index b17b8ad370bb..aa0d5b92c42e 100644
---- a/pkgs/by-name/hy/hyprgraphics/package.nix
-+++ b/pkgs/by-name/hy/hyprgraphics/package.nix
-@@ -23,13 +23,13 @@
+diff --git a/pkgs/by-name/hy/hyprtoolkit/package.nix b/pkgs/by-name/hy/hyprtoolkit/package.nix
+index 5564e51e88a2..b011aa77844f 100644
+--- a/pkgs/by-name/hy/hyprtoolkit/package.nix
++++ b/pkgs/by-name/hy/hyprtoolkit/package.nix
+@@ -20,13 +20,13 @@
  
  gcc16Stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprgraphics";
+   pname = "hyprtoolkit";
 -  version = "0.8.0";
 +  version = "0.9.0";
  
    src = fetchFromGitHub {
      owner = "hyprwm";
-     repo = "hyprgraphics";
+     repo = "hyprtoolkit";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-AbJVB88enocK6i0rtpWI/qodiyurre5bal710sAFj+A=";
-+    hash = "sha256-K3WFTR5hacIUCPsOskmv60CYUO7yzChZ9zZuozNYCJ0=";
+-    hash = "sha256-lz0FiUWYaguQrIT2R3MKNiT5uQ+l8eclz9SRDWFMp9k=";
++    hash = "sha256-KqnPj15adIUNtD7LwJlPkgAt4LogIV5TPc2EjbbGdG0=";
    };
  
    nativeBuildInputs = [
