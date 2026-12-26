@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Antonio Spadaro" <9268789+ilovelinux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] python3Packages.datamodel-code-generator: 0.71.0 -> 0.116.0
-Date: Sat, 26 Dec 2026 06:34:50 +0000
-Message-ID: <607536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.datamodel-code-generator: add ilovelinux as maintainer
+Date: Sat, 26 Dec 2026 06:34:51 +0000
+Message-ID: <607536.patch.704e435da412@nixpkgs.nixlore.dev>
+In-Reply-To: <607536@nixpkgs.nixlore.dev>
+References: <607536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607536/commits/704e435da412020edb3364972e7575b461f58f8b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #567856.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f9c49a6aa60efa1750fe5529b9e9a1a62b1781a4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607536
-base-commit: 91b1927140d224c4979590510998f3f2b144ba91
+ .../python-modules/datamodel-code-generator/default.nix      | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/datamodel-code-generator/default.nix b/pkgs/development/python-modules/datamodel-code-generator/default.nix
+index cfaf09c260ba..beea7dc6ae09 100644
+--- a/pkgs/development/python-modules/datamodel-code-generator/default.nix
++++ b/pkgs/development/python-modules/datamodel-code-generator/default.nix
+@@ -132,7 +132,10 @@ buildPythonPackage (finalAttrs: {
+     homepage = "https://github.com/datamodel-code-generator/datamodel-code-generator";
+     changelog = "https://github.com/datamodel-code-generator/datamodel-code-generator/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ tochiaha ];
++    maintainers = with lib.maintainers; [
++      ilovelinux
++      tochiaha
++    ];
+     mainProgram = "datamodel-codegen";
+   };
+ })
