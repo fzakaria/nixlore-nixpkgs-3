@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numad: enable strictDeps, structuredAttrs
-Date: Sat, 26 Dec 2026 00:54:48 +0000
-Message-ID: <607346.r6511385697@nixpkgs.nixlore.dev>
-In-Reply-To: <607346@nixpkgs.nixlore.dev>
-References: <607346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] melonloader-installer: 4.4.0 -> 4.4.1, modernize, dotnet 9 -> 10
+Date: Sat, 26 Dec 2026 00:55:24 +0000
+Message-ID: <607034.c8080663170@nixpkgs.nixlore.dev>
+In-Reply-To: <607034@nixpkgs.nixlore.dev>
+References: <607034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607346#pullrequestreview-6511385697
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607034#issuecomment-8080663170
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+`patches` is fine to use, but since this patch was so small I thought it'd be cleaner to have it inline as a `substituteInPlace`
