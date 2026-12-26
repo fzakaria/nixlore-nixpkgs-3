@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] umap: fix build
-Date: Sat, 26 Dec 2026 20:32:09 +0000
-Message-ID: <607759.patch.8fe9766395e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] pwdsphinx: fix build
+Date: Sat, 26 Dec 2026 20:32:10 +0000
+Message-ID: <607759.patch.a7c605089e82@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/8fe9766395e715c6df2d832b1d94ae190fb34957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/a7c605089e8216399df8261449a43d7941b3259f
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/um/umap/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/pw/pwdsphinx/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/um/umap/package.nix b/pkgs/by-name/um/umap/package.nix
-index 31d7fc52aa0e..95bbb65bada8 100644
---- a/pkgs/by-name/um/umap/package.nix
-+++ b/pkgs/by-name/um/umap/package.nix
-@@ -18,7 +18,7 @@ let
+diff --git a/pkgs/by-name/pw/pwdsphinx/package.nix b/pkgs/by-name/pw/pwdsphinx/package.nix
+index d3d9bc1dfac3..4e60c277df7f 100644
+--- a/pkgs/by-name/pw/pwdsphinx/package.nix
++++ b/pkgs/by-name/pw/pwdsphinx/package.nix
+@@ -21,7 +21,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
  
- in
- python.pkgs.buildPythonApplication (finalAttrs: {
--  pname = "umap";
-+  pname = "umap-project";
-   version = "3.8.1";
-   pyproject = true;
+   postPatch = ''
+     substituteInPlace ./setup.py \
+-      --replace-fail 'zxcvbn-python' 'zxcvbn'
++      --replace-fail 'zxcvbn-python' 'zxcvbn' \
++      --replace-fail "version = '2.0.3'" "version = '${finalAttrs.version}'"
+   '';
  
+   build-system = [ python3Packages.setuptools ];
