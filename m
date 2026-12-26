@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] nominatim: fix build
-Date: Sat, 26 Dec 2026 20:32:31 +0000
-Message-ID: <607759.patch.ec1ad2801497@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] qlever-control: fix build
+Date: Sat, 26 Dec 2026 20:32:32 +0000
+Message-ID: <607759.patch.cbe7d1284885@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/ec1ad2801497abfa6e3ed422dda8fb6ef376446b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/cbe7d12848853042f159cbee2b2fd09c5b0201c2
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/no/nominatim/package.nix | 2 +-
+ pkgs/by-name/ql/qlever-control/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/no/nominatim/package.nix b/pkgs/by-name/no/nominatim/package.nix
-index d6e28a71a8fd..bd7f169ba271 100644
---- a/pkgs/by-name/no/nominatim/package.nix
-+++ b/pkgs/by-name/no/nominatim/package.nix
-@@ -20,7 +20,7 @@ let
-   };
- in
+diff --git a/pkgs/by-name/ql/qlever-control/package.nix b/pkgs/by-name/ql/qlever-control/package.nix
+index 6ee92e68d7a2..6f23f0c9b84c 100644
+--- a/pkgs/by-name/ql/qlever-control/package.nix
++++ b/pkgs/by-name/ql/qlever-control/package.nix
+@@ -5,7 +5,7 @@
+   nixosTests,
+ }:
  python3Packages.buildPythonApplication (finalAttrs: {
--  pname = "nominatim";
-+  pname = "nominatim-db";
-   version = "5.3.3";
+-  pname = "qlever-control";
++  pname = "qlever";
+   version = "0.6.0";
    pyproject = true;
  
