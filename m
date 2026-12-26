@@ -1,31 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] closureInfo: enable strictDeps
-Date: Sat, 26 Dec 2026 22:34:49 +0000
-Message-ID: <607804.patch.7b65d619d119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] closureInfo: enable strictDeps
+Date: Sat, 26 Dec 2026 22:41:56 +0000
+Message-ID: <607804.closed.1798324916@nixpkgs.nixlore.dev>
 In-Reply-To: <607804@nixpkgs.nixlore.dev>
 References: <607804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607804/commits/7b65d619d119e8517e5703df7b3e432de50a0334
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607804
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/closure-info.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/build-support/closure-info.nix b/pkgs/build-support/closure-info.nix
-index c255d2feaf13..2c676ba14ccb 100644
---- a/pkgs/build-support/closure-info.nix
-+++ b/pkgs/build-support/closure-info.nix
-@@ -55,6 +55,8 @@ stdenvNoCC.mkDerivation {
-     jq
-   ];
- 
-+  strictDeps = true;
-+
-   empty = rootPaths == [ ];
- 
-   buildCommand = ''
+Closed without merging.
