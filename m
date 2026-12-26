@@ -1,16 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] sccache: 0.19.0 -> 0.21.0, enable tests, modernize
+Subject: [PATCH 02/10] sccache: use tag and hash
 Date: Sat, 26 Dec 2026 16:24:13 +0000
-Message-ID: <601084.c8097706483@nixpkgs.nixlore.dev>
-In-Reply-To: <601084@nixpkgs.nixlore.dev>
-References: <601084@nixpkgs.nixlore.dev>
+Message-ID: <607692.patch.8ffb97664773@nixpkgs.nixlore.dev>
+In-Reply-To: <607692@nixpkgs.nixlore.dev>
+References: <607692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601084#issuecomment-8097706483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607692/commits/8ffb97664773a29e0c30a097ec3a1c432db8d189
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #607692
+Signed-off-by: Anish Pallati <i@anish.land>
+(cherry picked from commit 60a64a15f45c053fd63d05128af3f96a0dbaea3c)
+---
+ pkgs/by-name/sc/sccache/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sc/sccache/package.nix b/pkgs/by-name/sc/sccache/package.nix
+index efa286abee44..f3d14d11048c 100644
+--- a/pkgs/by-name/sc/sccache/package.nix
++++ b/pkgs/by-name/sc/sccache/package.nix
+@@ -16,8 +16,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "mozilla";
+     repo = "sccache";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-WkR7oVSVpr2RAiRULr0EEHZwb4zuZEvNVJthgxThmoI=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-WkR7oVSVpr2RAiRULr0EEHZwb4zuZEvNVJthgxThmoI=";
+   };
+ 
+   cargoHash = "sha256-sFEYobNmhdfTQt+uXHQQx4RnQmmc0nB2bJToqauV1es=";
+@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     description = "Ccache with Cloud Storage";
+     mainProgram = "sccache";
+     homepage = "https://github.com/mozilla/sccache";
+-    changelog = "https://github.com/mozilla/sccache/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/mozilla/sccache/releases/tag/${finalAttrs.src.tag}";
+     maintainers = with lib.maintainers; [
+       doronbehar
+     ];
