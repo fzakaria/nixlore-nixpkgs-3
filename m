@@ -1,21 +1,34 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd: enable storage units when available
-Date: Sat, 26 Dec 2026 17:04:06 +0000
-Message-ID: <607700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kavita: 0.9.1.4 -> 0.9.2
+Date: Sat, 26 Dec 2026 17:21:28 +0000
+Message-ID: <607706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607700
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607706
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226170406._8cDFajW1Juap4bu9nB66JF7UTjefhYch7I1XukfmoE@z>
+Message-ID: <20261226172128.NI4-t2lMw9H18Ng-imspEiwvoDObm9x1nCE5WTiGi20@z>
 
-systemd-storage-fs and systemd-storage-block implement the io.systemd.StorageProvider interface, which is used by [storagectl, mount.storage](https://www.freedesktop.org/software/systemd/man/latest/storagectl.html), systemd-nspawn, and systemd-vmspawn.
+- Diff: https://github.com/kareadita/kavita/compare/v0.9.1.4...v0.9.2
+- Changelog: https://github.com/kareadita/kavita/releases/tag/v0.9.2
+- Update patches to apply cleanly
+- Closes #603672
 
-Upstream docs:
-https://www.freedesktop.org/software/systemd/man/latest/systemd-storage-block@.service.html
-https://www.freedesktop.org/software/systemd/man/latest/systemd-storage-fs@.service.html
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `f21c0bf961c9cc86891ce4de45e7561ab4466167`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- kavita
 
 ## Things done
 
@@ -27,9 +40,9 @@ https://www.freedesktop.org/software/systemd/man/latest/systemd-storage-fs@.serv
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -52,5 +65,5 @@ https://www.freedesktop.org/software/systemd/man/latest/systemd-storage-fs@.serv
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607700
-base-commit: fa07c2cb5f55ca1e87c77ad02f89b9d789ac39a4
+GitHub: https://github.com/NixOS/nixpkgs/pull/607706
+base-commit: 7cc01031e53eabc7ddc44cde949fd582f4486208
