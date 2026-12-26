@@ -1,52 +1,137 @@
-From: "guitargeek" <guitargeek@users.noreply.github.com>
+From: "VykosMolt" <illjaesterhazy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/81] python3Packages.truststore: don't propagate the test dependencies
-Date: Sat, 26 Dec 2026 17:02:11 +0000
-Message-ID: <607698@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/81] nixos/firefly-iii: serialize boolean settings for Laravel
+Date: Sat, 26 Dec 2026 17:02:12 +0000
+Message-ID: <607698.patch.bd4bd53070a0@nixpkgs.nixlore.dev>
+In-Reply-To: <607698@nixpkgs.nixlore.dev>
+References: <607698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/bd4bd53070a0090b13664c6172b60f8dd2e44964
 X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226170211.QaUsz9UKvaG9hBNP5Phm5HweS1AzrsNE2XjSRTMhwy8@z>
 
-The tests are already disabled with `doCheck = false`, so moving these dependencies to test-only dependencies means that truststore can be built with fewer dependencies in the derivation. This is helpful when building for non-standard Python interpreter configurations like free-threading, where some of the test dependencies can't be built yet.
+Nix booleans otherwise become "1" and "" when constructing shell variables.
+Serialize them as "true" and "false" in Firefly III and its data importer
+so Laravel preserves their boolean types. In particular, the importer must
+not interpret VERIFY_TLS_SECURITY = true as a certificate path.
 
-## Things done
+Check both boolean values in each application's cached PHP configuration
+in the existing VM tests.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Fixes #559385
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6 Astra)
+Assisted-by: Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607698
-base-commit: c3d95c4a68ff7c23b1bcd13f80e4189bad9066d5
+ .../web-apps/firefly-iii-data-importer.nix    |  4 +++-
+ .../modules/services/web-apps/firefly-iii.nix |  4 +++-
+ nixos/tests/firefly-iii-data-importer.nix     | 24 +++++++++++++++----
+ nixos/tests/firefly-iii.nix                   | 11 +++++++++
+ 4 files changed, 36 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/firefly-iii-data-importer.nix b/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
+index 5aca08767930..e829d0b580d1 100644
+--- a/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
++++ b/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
+@@ -19,7 +19,9 @@ let
+   env-file-values = lib.attrsets.mapAttrs' (
+     n: v: lib.attrsets.nameValuePair (lib.strings.removeSuffix "_FILE" n) v
+   ) (lib.attrsets.filterAttrs (n: v: lib.strings.hasSuffix "_FILE" n) cfg.settings);
+-  env-nonfile-values = lib.attrsets.filterAttrs (n: v: !lib.strings.hasSuffix "_FILE" n) cfg.settings;
++  env-nonfile-values = lib.attrsets.mapAttrs (
++    _: v: if builtins.isBool v then lib.boolToString v else v
++  ) (lib.attrsets.filterAttrs (n: v: !lib.strings.hasSuffix "_FILE" n) cfg.settings);
+ 
+   data-importer-maintenance = pkgs.writeShellScript "data-importer-maintenance.sh" ''
+     set -a
+diff --git a/nixos/modules/services/web-apps/firefly-iii.nix b/nixos/modules/services/web-apps/firefly-iii.nix
+index 8348baec6279..80cfc05222da 100644
+--- a/nixos/modules/services/web-apps/firefly-iii.nix
++++ b/nixos/modules/services/web-apps/firefly-iii.nix
+@@ -19,7 +19,9 @@ let
+   env-file-values = lib.attrsets.mapAttrs' (
+     n: v: lib.attrsets.nameValuePair (lib.strings.removeSuffix "_FILE" n) v
+   ) (lib.attrsets.filterAttrs (n: v: lib.strings.hasSuffix "_FILE" n) cfg.settings);
+-  env-nonfile-values = lib.attrsets.filterAttrs (n: v: !lib.strings.hasSuffix "_FILE" n) cfg.settings;
++  env-nonfile-values = lib.attrsets.mapAttrs (
++    _: v: if builtins.isBool v then lib.boolToString v else v
++  ) (lib.attrsets.filterAttrs (n: v: !lib.strings.hasSuffix "_FILE" n) cfg.settings);
+ 
+   firefly-iii-maintenance = pkgs.writeShellScript "firefly-iii-maintenance.sh" ''
+     set -a
+diff --git a/nixos/tests/firefly-iii-data-importer.nix b/nixos/tests/firefly-iii-data-importer.nix
+index a068ff2d025e..043b555e80c9 100644
+--- a/nixos/tests/firefly-iii-data-importer.nix
++++ b/nixos/tests/firefly-iii-data-importer.nix
+@@ -15,13 +15,27 @@
+         settings = {
+           LOG_CHANNEL = "stdout";
+           USE_CACHE = true;
++          VERIFY_TLS_SECURITY = true;
++          IGNORE_DUPLICATE_ERRORS = false;
+         };
+       };
+     };
+ 
+-  testScript = ''
+-    dataImporter.wait_for_unit("phpfpm-firefly-iii-data-importer.service")
+-    dataImporter.wait_for_unit("nginx.service")
+-    dataImporter.succeed("curl -fvvv -Ls http://localhost/token | grep 'Firefly III Data Import Tool'")
+-  '';
++  testScript =
++    { nodes, ... }:
++    let
++      cfg = nodes.dataImporter.services.firefly-iii-data-importer;
++    in
++    ''
++      dataImporter.wait_for_unit("phpfpm-firefly-iii-data-importer.service")
++      dataImporter.wait_for_unit("nginx.service")
++      dataImporter.succeed("""
++        ${cfg.package.phpPackage}/bin/php -r '
++          $config = require "${cfg.dataDir}/cache/config.php";
++          exit($config["importer"]["connection"]["verify"] === true
++            && $config["importer"]["ignore_duplicate_errors"] === false ? 0 : 1);
++        '
++      """)
++      dataImporter.succeed("curl -fvvv -Ls http://localhost/token | grep 'Firefly III Data Import Tool'")
++    '';
+ }
+diff --git a/nixos/tests/firefly-iii.nix b/nixos/tests/firefly-iii.nix
+index 679ca304b617..a9efd55ad05f 100644
+--- a/nixos/tests/firefly-iii.nix
++++ b/nixos/tests/firefly-iii.nix
+@@ -24,6 +24,8 @@ in
+           APP_KEY_FILE = "/etc/firefly-iii-appkey";
+           LOG_CHANNEL = "stdout";
+           SITE_OWNER = "mail@example.com";
++          APP_DEBUG = false;
++          SEND_ERROR_MESSAGE = true;
+         };
+       };
+     };
+@@ -101,7 +103,9 @@ in
+     };
+ 
+   testScript =
++    { nodes, ... }:
+     let
++      cfg = nodes.fireflySqlite.services.firefly-iii;
+       checkCron = node: ''
+         ${node}.succeed(
+             "curl -fsS -c /tmp/jar -b /tmp/jar -o /tmp/register.html http://localhost/register",
+@@ -122,6 +126,13 @@ in
+     ''
+       fireflySqlite.wait_for_unit("phpfpm-firefly-iii.service")
+       fireflySqlite.wait_for_unit("nginx.service")
++      fireflySqlite.succeed("""
++        ${cfg.package.phpPackage}/bin/php -r '
++          $config = require "${cfg.dataDir}/cache/config.php";
++          exit($config["app"]["debug"] === false
++            && $config["firefly"]["send_error_message"] === true ? 0 : 1);
++        '
++      """)
+       fireflySqlite.succeed("curl -fvvv -Ls http://localhost/ | grep 'Firefly III'")
+       fireflySqlite.succeed("curl -fvvv -Ls http://localhost/build/manifest.json")
+       ${checkCron "fireflySqlite"}
