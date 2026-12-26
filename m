@@ -1,53 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aurralPlugins.road-trip: 0.2.1 -> 0.2.3
-Date: Sat, 26 Dec 2026 05:52:17 +0000
-Message-ID: <607530.patch.8226207bb7c0@nixpkgs.nixlore.dev>
-In-Reply-To: <607530@nixpkgs.nixlore.dev>
-References: <607530@nixpkgs.nixlore.dev>
+Subject: Re: cataclysm-dda-git: Either remove or update
+Date: Sat, 26 Dec 2026 05:55:28 +0000
+Message-ID: <579261.c8086004633@nixpkgs.nixlore.dev>
+In-Reply-To: <579261@nixpkgs.nixlore.dev>
+References: <579261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607530/commits/8226207bb7c0dfcefe6d2ed34b0334e822fe66e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579261#issuecomment-8086004633
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/aurral/plugins.json | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+I'm interested in picking this up to update the git version and apply Ross's ideas where it still makes sense.
 
-diff --git a/pkgs/by-name/au/aurral/plugins.json b/pkgs/by-name/au/aurral/plugins.json
-index ef31a9629cc4..aa0f4d6cd489 100644
---- a/pkgs/by-name/au/aurral/plugins.json
-+++ b/pkgs/by-name/au/aurral/plugins.json
-@@ -1,7 +1,12 @@
- {
--  "tag": "2026-12-13",
--  "hash": "sha256-2tpyqTwKv1HHP90LDJc+Bhpvmtp4kxsGpCRkBWVDeIo=",
-+  "tag": "2026-12-21",
-+  "hash": "sha256-sWP4zHqd3fY50SF5GO0Qb1Uwp98n34hmFQXfDjvEBRk=",
-   "plugins": {
-+    "critiquebrainz": {
-+      "name": "CritiqueBrainz",
-+      "version": "0.1.0",
-+      "description": "Reads community reviews from CritiqueBrainz for albums and artists, with a direct link to write your own."
-+    },
-     "deezer": {
-       "name": "Deezer playlists",
-       "version": "0.1.0",
-@@ -27,9 +32,14 @@
-       "version": "0.1.0",
-       "description": "Moves finished downloads out of the Library folder into a folder of your own, named the way you name your music."
-     },
-+    "picard": {
-+      "name": "MusicBrainz Picard",
-+      "version": "0.1.0",
-+      "description": "Sends albums and tracks straight to a running MusicBrainz Picard instance for manual tagging, or opens them on MusicBrainz with Picard's tagger button enabled."
-+    },
-     "road-trip": {
-       "name": "Road Trip",
--      "version": "0.2.1",
-+      "version": "0.2.3",
-       "description": "Turns Google Maps directions into a playlist as long as the drive, with songs named after the towns you pass and artists from those towns, in the order you reach them."
-     },
-     "setlists": {
+The package is now in by-name, and the unstable release needs SDL3 and a few other things. I will do the changes over multiple PRs though, and add myself as a maintainer too.
+
+IMO making sure the unstable variant uses the update bot should make it much easier to maintain.
+
+For now, I'm fixing the latest darwin build failure, caused by the clang 23 update.
+
+@DeeUnderscore @philocalyst are you OK with keeping it in that case? We will need the SDL3 and other changes for the stable variant as soon as upstream cuts the next release, so the work wouldn't be lost even if it is decided to drop it later.
+
+@skyethepinkcat have you started on Ross's PR already? I don't want to duplicate your work.
