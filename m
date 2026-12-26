@@ -1,44 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.workos: 11.0.0 -> 11.1.1
-Date: Sat, 26 Dec 2026 10:40:16 +0000
-Message-ID: <607593.patch.29d940659ff3@nixpkgs.nixlore.dev>
-In-Reply-To: <607593@nixpkgs.nixlore.dev>
-References: <607593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdctl: 2.4.4 -> 2.4.5
+Date: Sat, 26 Dec 2026 10:40:13 +0000
+Message-ID: <606711.r6513913409@nixpkgs.nixlore.dev>
+In-Reply-To: <606711@nixpkgs.nixlore.dev>
+References: <606711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607593/commits/29d940659ff349a38d2b8d2caf88c1a83f6469f1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606711#pullrequestreview-6513913409
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/workos/workos-python/blob/refs/tags/v11.1.1/CHANGELOG.md
----
- pkgs/development/python-modules/workos/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/workos/default.nix b/pkgs/development/python-modules/workos/default.nix
-index 8dfda7193821..b11f677f26ee 100644
---- a/pkgs/development/python-modules/workos/default.nix
-+++ b/pkgs/development/python-modules/workos/default.nix
-@@ -14,16 +14,18 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "workos";
--  version = "11.0.0";
-+  version = "11.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "workos";
-     repo = "workos-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rJb/faj38HNA1tzqZ0MJsl04Ke/L1P+zjLAduCx1njc=";
-+    hash = "sha256-Nxgg4BGx678gyqU9k5UNQV4L7UMKX2SFWpLS/Cn9UUk=";
-   };
- 
-+  pythonRelaxDeps = [ "cryptography" ];
-+
-   build-system = [ uv-build ];
- 
-   dependencies = [
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
