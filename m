@@ -1,68 +1,54 @@
-From: "Rvfg" <i@rvf6.com>
+From: "zz0-0" <zz0-0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.networking: add nftables support
-Date: Sat, 26 Dec 2026 18:57:40 +0000
-Message-ID: <607732.patch.66cc2e677ccc@nixpkgs.nixlore.dev>
-In-Reply-To: <607732@nixpkgs.nixlore.dev>
-References: <607732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deepseek-harness: 0.3.0-rc.4 -> 0.4.0-rc.1
+Date: Sat, 26 Dec 2026 18:56:39 +0000
+Message-ID: <607731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607732/commits/66cc2e677ccc69eb97d1c0e733a6167e6541b5cf
-X-GitHub-Login: duament
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607731
+X-GitHub-Login: zz0-0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226185639.3IXpefI4TPe0FJACRIeV1ihhUWV2ZXye1gGjUaJn_rI@z>
 
-Prepare for #477049.
+Changelog: https://github.com/deepseek-ai/deepseek-harness/compare/dsh-v0.3.0-rc.4...dsh-v0.4.0-rc.1
 
-iptables/nftables package is already included in systemPackages
-from the firewall module.
+AI-assistance disclosure: this PR and its commit were prepared with DeepSeek Harness 0.4.0-rc.1(model: deepseek-flash); the submitter reviewed the change and the test results. The commit includes an Assisted-by: trailer.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/tests/networking/networkd-and-scripted.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
-
-diff --git a/nixos/tests/networking/networkd-and-scripted.nix b/nixos/tests/networking/networkd-and-scripted.nix
-index ac0970728701..9bd49f13c521 100644
---- a/nixos/tests/networking/networkd-and-scripted.nix
-+++ b/nixos/tests/networking/networkd-and-scripted.nix
-@@ -447,7 +447,6 @@ let
-       nodes.client =
-         { pkgs, ... }:
-         {
--          environment.systemPackages = [ pkgs.iptables ]; # to debug firewall rules
-           virtualisation.interfaces.enp1s0.vlan = 1;
-           networking = {
-             useNetworkd = networkd;
-@@ -476,11 +475,11 @@ let
-             router.log("**********************************************")
-             router.succeed("ip addr >&2")
-             router.succeed("ip route >&2")
--            router.execute("iptables-save >&2")
-+            router.execute("nixos-firewall-tool show >&2")
-             client.log("==============================================")
-             client.succeed("ip addr >&2")
-             client.succeed("ip route >&2")
--            client.execute("iptables-save >&2")
-+            client.execute("nixos-firewall-tool show >&2")
-             client.log("##############################################")
- 
-         with subtest("Test macvlan creates routable ips"):
-@@ -884,12 +883,17 @@ let
-     gre =
-       let
-         node =
--          { ... }:
-+          { config, ... }:
-           {
-             networking = {
-               useNetworkd = networkd;
-               useDHCP = false;
--              firewall.extraCommands = "ip6tables -A nixos-fw -p gre -j nixos-fw-accept";
-+              firewall.extraCommands = lib.optionalString (
-+                config.networking.firewall.backend == "iptables"
-+              ) "ip6tables -A nixos-fw -p gre -j nixos-fw-accept";
-+              firewall.extraInputRules = lib.optionalString (
-+                config.networking.firewall.backend == "nftables"
-+              ) "meta l4proto gre accept";
-             };
-           };
-       in
+GitHub: https://github.com/NixOS/nixpkgs/pull/607731
+base-commit: 899b03920681abd78888ee06a99db38c334d826d
