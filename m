@@ -1,51 +1,55 @@
-From: "friedow" <friedow@users.noreply.github.com>
+From: "Christian Friedow" <christian@friedow.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.incline-nvim: 0.1.0 -> 0.1.0-unstable-2026-05-07
-Date: Sat, 26 Dec 2026 12:52:41 +0000
-Message-ID: <607630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.incline-nvim: 0.1.0 -> 0.1.0-unstable-2026-05-07
+Date: Sat, 26 Dec 2026 12:52:42 +0000
+Message-ID: <607630.patch.18255f6fa09b@nixpkgs.nixlore.dev>
+In-Reply-To: <607630@nixpkgs.nixlore.dev>
+References: <607630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607630/commits/18255f6fa09b1bf0858ee50bb3aa92acde8904a1
 X-GitHub-Login: friedow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-incline-nvim seems to no longer publish versioned releases. v0.1.0 is the latest tag. Track the main branch instead so the vimPluginsUpdater follows upstream development.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+incline-nvim seems to no longer publish versioned releases.
+v0.1.0 is the latest tag. Track the main branch instead so
+the vimPluginUpdater follows upstream development.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607630
-base-commit: f81f14d4b8f95a4aa33495aa231994f722564e57
+ pkgs/applications/editors/vim/plugins/generated.nix    | 6 +++---
+ pkgs/applications/editors/vim/plugins/vim-plugin-names | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 5c2d09aa47d6..389a21dfe7c2 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -7999,12 +7999,12 @@ final: prev: {
+ 
+   incline-nvim = buildVimPlugin {
+     pname = "incline.nvim";
+-    version = "0.1.0";
++    version = "0.1.0-unstable-2026-05-07";
+     src = fetchFromGitHub {
+       owner = "b0o";
+       repo = "incline.nvim";
+-      tag = "v0.1.0";
+-      hash = "sha256-2qXhaaTpw8HTAGoD+Fe/ZQkDqRHQK0IMANDop+fwAY8=";
++      rev = "debd628e9395f7a9da57bdc31ce75ca6b40a880b";
++      hash = "sha256-UIlrWiym/wO7olXX3W3HQBAuISzzKS4qp2/gprXnb0g=";
+     };
+     meta.homepage = "https://github.com/b0o/incline.nvim/";
+     meta.license = getLicenseFromSpdxId "MIT";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 3022bcca37e6..8be43ea22367 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -570,7 +570,7 @@ https://github.com/HakonHarnes/img-clip.nvim/,,
+ https://github.com/lewis6991/impatient.nvim/,,
+ https://github.com/backdround/improved-search.nvim/,,
+ https://github.com/smjonas/inc-rename.nvim/,,
+-https://github.com/b0o/incline.nvim/,,
++https://github.com/b0o/incline.nvim/,main,
+ https://github.com/nishigori/increment-activator/,,
+ https://github.com/haya14busa/incsearch-easymotion.vim/,,
+ https://github.com/haya14busa/incsearch.vim/,,
