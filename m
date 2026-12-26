@@ -1,189 +1,112 @@
-From: "HypnoticOcelot" <57046530+RealHypnoticOcelot@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cc3dsfs: init at 1.3.0.1
-Date: Mon, 07 Dec 2026 06:15:07 +0000
-Message-ID: <598623.patch.df1a01f501dd@nixpkgs.nixlore.dev>
-In-Reply-To: <598623@nixpkgs.nixlore.dev>
-References: <598623@nixpkgs.nixlore.dev>
+Subject: Tracking: flit-core 4 related build failures
+Date: Sat, 26 Dec 2026 20:33:24 +0000
+Message-ID: <607761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598623/commits/df1a01f501ddaf84c3fcf11e7f9da85115d96863
-X-GitHub-Login: RealHypnoticOcelot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607761
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226203324.V7JVNgdCNfkoCQ1NYlSApnt9PgmvFZfODr5VOH6ab4Y@z>
+
+Most of the failure can be dealt with `pythonRelaxBuildSystem = [ "flit-core" ];`
+
+- [ ] `apio`
+- [ ] `cambrinary`
+- [ ] `pip-audit`
+- [ ] `pybugz`
+- [ ] `python3Packages.aiohttp-remotes`
+- [ ] `python3Packages.aioprocessing`
+- [ ] `python3Packages.apeye`
+- [ ] `python3Packages.apispec-webframeworks`
+- [ ] `python3Packages.arviz-plots`
+- [ ] `python3Packages.asgineer`
+- [ ] `python3Packages.bash-kernel`
+- [ ] `python3Packages.bottombar`
+- [ ] `python3Packages.castepxbin`
+- [ ] `python3Packages.circus`
+- [ ] `python3Packages.conda-package-streaming`
+- [ ] `python3Packages.construct-classes`
+- [ ] `python3Packages.deep-chainmap`
+- [ ] `python3Packages.distrax`
+- [ ] `python3Packages.django-health-check`
+- [ ] `python3Packages.drf-standardized-errors`
+- [ ] `python3Packages.esper`
+- [ ] `python3Packages.fhirpy`
+- [ ] `python3Packages.flake8-length`
+- [ ] `python3Packages.flask-admin`
+- [ ] `python3Packages.flask-dance`
+- [ ] `python3Packages.flask-principal`
+- [ ] `python3Packages.flask-session`
+- [ ] `python3Packages.formbox`
+- [ ] `python3Packages.gidgethub`
+- [ ] `python3Packages.gspread`
+- [ ] `python3Packages.hid-parser`
+- [ ] `python3Packages.ipfshttpclient`
+- [ ] `python3Packages.ipwhl`
+- [ ] `python3Packages.itemdb`
+- [ ] `python3Packages.jupyter-cache`
+- [ ] `python3Packages.kantoku`
+- [ ] `python3Packages.loca`
+- [ ] `python3Packages.marshmallow`
+- [ ] `python3Packages.marshmallow-oneofschema`
+- [ ] `python3Packages.mdformat-admon`
+- [ ] `python3Packages.mdformat-footnote`
+- [ ] `python3Packages.mdformat-frontmatter`
+- [ ] `python3Packages.mdformat-gfm-alerts`
+- [ ] `python3Packages.mdformat-simple-breaks`
+- [ ] `python3Packages.measurement`
+- [ ] `python3Packages.mkdocs-awesome-nav`
+- [ ] `python3Packages.mopidyapi`
+- [ ] `python3Packages.orbax-export`
+- [ ] `python3Packages.pallets-sphinx-themes`
+- [ ] `python3Packages.perfplot`
+- [ ] `python3Packages.pkgutil-resolve-name`
+- [ ] `python3Packages.pynetdicom`
+- [ ] `python3Packages.pypdf2`
+- [ ] `python3Packages.pysmarlaapi`
+- [ ] `python3Packages.pytest-cid`
+- [ ] `python3Packages.pytest-notebook`
+- [ ] `python3Packages.qpsolvers`
+- [ ] `python3Packages.rendercanvas`
+- [ ] `python3Packages.requests-download`
+- [ ] `python3Packages.rich-argparse-plus`
+- [ ] `python3Packages.robot-descriptions`
+- [ ] `python3Packages.seekpath`
+- [ ] `python3Packages.sigstore-protobuf-specs`
+- [ ] `python3Packages.skyboxremote`
+- [ ] `python3Packages.sphinx-jupyterbook-latex`
+- [ ] `python3Packages.sphinx-mdinclude`
+- [ ] `python3Packages.sphinx-tippy`
+- [ ] `python3Packages.sphinxcontrib-confluencebuilder`
+- [ ] `python3Packages.ssdp`
+- [ ] `python3Packages.stm32loader`
+- [ ] `python3Packages.stringly`
+- [ ] `python3Packages.svg-py`
+- [ ] `python3Packages.taxi`
+- [ ] `python3Packages.textblob`
+- [ ] `python3Packages.turnt`
+- [ ] `python3Packages.tweepy`
+- [ ] `python3Packages.ufmt`
+- [ ] `python3Packages.undefined`
+- [ ] `python3Packages.unique-log-filter`
+- [ ] `python3Packages.utitools`
+- [ ] `python3Packages.vaa`
+- [ ] `python3Packages.validobj`
+- [ ] `python3Packages.virtual-glob`
+- [ ] `python3Packages.webargs`
+- [ ] `python3Packages.wikitextparser`
+- [ ] `python3Packages.xclim`
+- [ ] `python3Packages.yeelight`
+- [ ] `rivalcfg`
+- [ ] `spf-engine`
+- [ ] `theharvester`
+- [ ] `trueseeing`
+- [ ] `typstwriter`
+- [ ] `user-scanner`
+- [ ] `yle-dl`
 
 ---
- pkgs/by-name/cc/cc3dsfs/package.nix | 164 ++++++++++++++++++++++++++++
- 1 file changed, 164 insertions(+)
- create mode 100644 pkgs/by-name/cc/cc3dsfs/package.nix
-
-diff --git a/pkgs/by-name/cc/cc3dsfs/package.nix b/pkgs/by-name/cc/cc3dsfs/package.nix
-new file mode 100644
-index 000000000000..e49a8ccf8920
---- /dev/null
-+++ b/pkgs/by-name/cc/cc3dsfs/package.nix
-@@ -0,0 +1,164 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  makeWrapper,
-+  libpulseaudio,
-+  cmake,
-+  libgcc,
-+  git,
-+  libxrandr,
-+  libxcursor,
-+  libgudev,
-+  flac,
-+  libvorbis,
-+  mesa-gl-headers,
-+  libdrm,
-+  libgbm,
-+  libxft,
-+  harfbuzz,
-+  xorg-server,
-+  libxi,
-+  writeScript,
-+  udevCheckHook,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "cc3dsfs";
-+  version = "1.3.0.1";
-+  sfmlVersion = "3.1.0";
-+  libusb-cmakeVersion = "v1.0.30-0";
-+  sheenbidiVersion = "v3.1.0";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Lorenzooone";
-+    repo = "cc3dsfs";
-+    tag = finalAttrs.version;
-+    hash = "sha256-9oSliq5QORrFR+OC082yAUOHUadUZIwDqHMGygaHQKQ=";
-+  };
-+
-+  # The following three sources can't be added from Nixpkgs, because they're used during the build process
-+  # If someone wants to patch CMakeLists.txt, feel free
-+  sfml-src = fetchFromGitHub {
-+    owner = "SFML";
-+    repo = "SFML";
-+    tag = finalAttrs.sfmlVersion;
-+    sha256 = "sha256-DNtOFeabU3yY1AoNS2kKZZAKdYNgPNkqG32PhY6YBDY=";
-+  };
-+
-+  libusb-cmake-src = fetchFromGitHub {
-+    owner = "libusb";
-+    repo = "libusb-cmake";
-+    tag = finalAttrs.libusb-cmakeVersion;
-+    sha256 = "sha256-okywuaQGmVbMu1u/9fwX1UrhiT/6maPYOB/1HypjimY=";
-+  };
-+
-+  sheenbidi-src = fetchFromGitHub {
-+    # Required for SFML
-+    owner = "Tehreer";
-+    repo = "SheenBidi";
-+    tag = finalAttrs.sheenbidiVersion;
-+    sha256 = "sha256-5f4T7e37TJkedm5+y3xPHAymbVXcEsWa7Me34AE1o7E=";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    cmake
-+    libgcc
-+    git
-+    copyDesktopItems
-+  ];
-+
-+  buildInputs = [
-+    libxrandr.dev
-+    libxcursor.dev
-+    libgudev.dev
-+    flac.dev
-+    libvorbis.dev
-+    mesa-gl-headers
-+    libdrm.dev
-+    libgbm
-+    libxft.dev
-+    harfbuzz.dev
-+    xorg-server.dev
-+    libxi.dev
-+  ];
-+
-+  cmakeFlags = [
-+    "-DCMAKE_BUILD_TYPE=Release"
-+    "-DFETCHCONTENT_SOURCE_DIR_SFML=${finalAttrs.sfml-src}"
-+    "-DFETCHCONTENT_SOURCE_DIR_LIBUSB=${finalAttrs.libusb-cmake-src}"
-+    "-DFETCHCONTENT_SOURCE_DIR_SHEENBIDI=${finalAttrs.sheenbidi-src}"
-+  ];
-+
-+  passthru.updateScript = writeScript "update-${finalAttrs.pname}" ''
-+    #!/usr/bin/env nix-shell
-+    #!nix-shell -i bash -p common-updater-scripts curl jq
-+    version="$(curl -fsSL 'https://api.github.com/repos/Lorenzooone/cc3dsfs/releases/latest' | jq -r '.tag_name')"
-+    sfmlversion="$(curl -fsSL 'https://api.github.com/repos/SFML/SFML/releases/latest' | jq -r '.tag_name')"
-+    libusbversion="$(curl -fsSL 'https://api.github.com/repos/libusb/libusb-cmake/tags' | jq -r '.[0].name')"
-+    sheenbidiversion="$(curl -fsSL 'https://api.github.com/repos/Tehreer/SheenBidi/releases/latest' | jq -r '.tag_name')"
-+
-+    update-source-version ${finalAttrs.pname} "$version"
-+    update-source-version ${finalAttrs.pname} "$sfmlversion" --version-key=sfmlVersion --source-key=sfml-src
-+    update-source-version ${finalAttrs.pname} "$libusbversion" --version-key=libusb-cmakeVersion --source-key=libusb-cmake-src
-+    update-source-version ${finalAttrs.pname} "$sheenbidiversion" --version-key=sheenbidiVersion --source-key=sheenbidi-src
-+  '';
-+
-+  configPhase = ''
-+    cmake -B build
-+  '';
-+
-+  buildPhase = ''
-+    cmake --build . --config Release
-+  '';
-+
-+  # Package with libpulseaudio, because SFML uses miniaudio (https://www.sfml-dev.org/license/#external-libraries-used-by-sfml),
-+  # which has no PipeWire backend (https://miniaud.io/docs/manual/index.html#Backends), and so PipeWire environments will encounter
-+  # a null audio error "Using NULL audio playback device, even though it wasn't requested"
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    ls
-+    cp bin/cc3dsfs $out/bin/cc3dsfs-unwrapped
-+    makeWrapper $out/bin/cc3dsfs-unwrapped $out/bin/${finalAttrs.pname} \
-+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpulseaudio ]}
-+
-+    mkdir -p $out/lib/udev/rules.d
-+    cp ../usb_rules/*.rules $out/lib/udev/rules.d/
-+
-+    runHook postInstall
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ udevCheckHook ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "cc3dsfs";
-+      exec = "cc3dsfs";
-+      desktopName = "cc3dsfs";
-+      comment = "Video capture software for (3)DS(i) capture cards";
-+      categories = [ "Utility" ];
-+    })
-+  ];
-+
-+  meta = {
-+    description = "Video capture software for (3)DS(i) capture cards";
-+    homepage = "https://github.com/Lorenzooone/cc3dsfs/";
-+    changelog = "https://github.com/Lorenzooone/cc3dsfs/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ hypnoticocelot ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-+    mainProgram = finalAttrs.pname;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/issues/607761
