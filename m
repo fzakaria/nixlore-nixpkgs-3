@@ -1,31 +1,32 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio-plugins.obs-image-reaction: init at 1.4.1
-Date: Sat, 26 Dec 2026 04:12:56 +0000
-Message-ID: <607504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alvr: fix build with rust 1.100 and clang 23
+Date: Sat, 26 Dec 2026 04:17:00 +0000
+Message-ID: <607508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607504
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607508
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226041256.Yys2G9yxa96FFQCzSnf4uSUY9wlo_5w2CuCTwk-EviE@z>
+Message-ID: <20261226041700.moymICKzOo48qIfdMaqfIyadh__wCpq9JhifKFydo5k@z>
 
-OBS Studio plugin providing an image source that reacts to a sound source
+Hydra failure: https://hydra.nixos.org/build/358183528
 
-supersedes #471024
+Three separate failure causes, patched. Hopefully all can go with the next release.
+only tested that the dashboard opens, no headset
 
 ## Things done
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] x86_64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +51,5 @@ supersedes #471024
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607504
+GitHub: https://github.com/NixOS/nixpkgs/pull/607508
 base-commit: 22a4f714fa89dc81026c13ccb08331a1477ea593
