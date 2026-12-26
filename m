@@ -1,27 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc912: fix cross build picking up target libffi
-Date: Sat, 26 Dec 2026 22:00:24 +0000
-Message-ID: <607766.rc5063011826@nixpkgs.nixlore.dev>
-In-Reply-To: <607766.rc5062931811@nixpkgs.nixlore.dev>
-References: <607766@nixpkgs.nixlore.dev> <607766.rc5062931811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-du: 1.2.4 -> 1.2.6
+Date: Sat, 26 Dec 2026 22:00:40 +0000
+Message-ID: <607596.merged.1798322440@nixpkgs.nixlore.dev>
+In-Reply-To: <607596@nixpkgs.nixlore.dev>
+References: <607596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607766#discussion_r5063011826
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607596
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -328,6 +328,24 @@
-> [...]
->        ]
->  
-> +      # Fixes cross-compilation, 9.12 won't get this fix
-> +      # https://gitlab.haskell.org/ghc/ghc/-/issues/28053 krank:ignore-line
-> +      ++
-> +        lib.optionals
-> +          (
-> +            stdenv.hostPlatform != stdenv.targetPlatform
-
-How much of a difference does master vs staging make for cross-compilation? You're going to (almost) rebuild the world anyway, right?
+Merged into master as 10575b8c71a38168701263dd8377d43a2b162d06.
