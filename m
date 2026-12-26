@@ -1,15 +1,15 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rainloop{,-community}: migrate to by-name
-Date: Sat, 26 Dec 2026 17:03:21 +0000
-Message-ID: <524481.closed.1798304601@nixpkgs.nixlore.dev>
-In-Reply-To: <524481@nixpkgs.nixlore.dev>
-References: <524481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bayespy: 0.6.1 -> 0.6.6
+Date: Sat, 26 Dec 2026 17:03:35 +0000
+Message-ID: <591831.merged.1798304615@nixpkgs.nixlore.dev>
+In-Reply-To: <591831@nixpkgs.nixlore.dev>
+References: <591831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524481
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591831
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 9130e0b4c4ae424a719109e246c9da6e1b845265.
