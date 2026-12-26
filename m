@@ -1,24 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] [Backport release-26.11] sccache: 0.19.0 -> 0.21.0, enable tests, modernize
-Date: Sat, 26 Dec 2026 16:24:11 +0000
-Message-ID: <607692@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] sccache: 0.19.0 -> 0.21.0
+Date: Sat, 26 Dec 2026 16:24:12 +0000
+Message-ID: <607692.patch.f9273e528127@nixpkgs.nixlore.dev>
+In-Reply-To: <607692@nixpkgs.nixlore.dev>
+References: <607692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607692/commits/f9273e528127274c1bd7365cf55402fd32165932
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #601084.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Anish Pallati <i@anish.land>
+(cherry picked from commit d2693f7cc408110486a40226cfbeedfe948fcc51)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607692
-base-commit: c051872b84528c653d36ec805fe77e7d710d8cc8
+ pkgs/by-name/sc/sccache/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sc/sccache/package.nix b/pkgs/by-name/sc/sccache/package.nix
+index 7ddd09c82d7a..efa286abee44 100644
+--- a/pkgs/by-name/sc/sccache/package.nix
++++ b/pkgs/by-name/sc/sccache/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   rustPlatform,
++  aws-lc,
+   pkg-config,
+   openssl,
+   zstd,
+@@ -9,17 +10,17 @@
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+-  version = "0.19.0";
++  version = "0.21.0";
+   pname = "sccache";
+ 
+   src = fetchFromGitHub {
+     owner = "mozilla";
+     repo = "sccache";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-iq9/SOS13z8hyt4x03azms+J19jtfYEr7ly4VIENi9s=";
++    sha256 = "sha256-WkR7oVSVpr2RAiRULr0EEHZwb4zuZEvNVJthgxThmoI=";
+   };
+ 
+-  cargoHash = "sha256-V8WH8QFBpOOP3QV/B+mvqBuSt12VD4sB89gJw86igAE=";
++  cargoHash = "sha256-sFEYobNmhdfTQt+uXHQQx4RnQmmc0nB2bJToqauV1es=";
+ 
+   buildFeatures = lib.optionals distributed [
+     "dist-client"
+@@ -30,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     pkg-config
+   ];
+   buildInputs = [
++    aws-lc
+     openssl
+     zstd
+   ];
