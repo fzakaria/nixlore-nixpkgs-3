@@ -1,42 +1,30 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pq-cli: fix build by disabling the Python metadata check, remove unused deps
-Date: Sat, 26 Dec 2026 03:07:21 +0000
-Message-ID: <607478.c8083139586@nixpkgs.nixlore.dev>
-In-Reply-To: <607478@nixpkgs.nixlore.dev>
-References: <607478@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2026 04:13:25 +0000
+Message-ID: <607478.rc5058737703@nixpkgs.nixlore.dev>
+In-Reply-To: <607478.patch.db7b288764b3@nixpkgs.nixlore.dev>
+References: <607478@nixpkgs.nixlore.dev> <607478.patch.db7b288764b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607478#issuecomment-8083139586
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607478#discussion_r5058737703
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226030721.R2gsnkB5KP8wZ-Uhlk9MXWy_xBJjP_zQG3HS1ZM2Xo0@z>
+Message-ID: <20261226041325.2W1XkjrDRZzpCHqc4f94-YdRd3Ju0mnqBIYmhG6r2bA@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pq/pq-cli/package.nix b/pkgs/by-name/pq/pq-cli/package.nix
+> @@ -19,19 +19,19 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+>    ];
+>  
+>    nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
+>  
+> +  # Python project is called pqcli
+> +  dontCheckPythonMetadata = true;
+> +
+>    passthru.updateScript = nix-update-script { };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607478`
-Commit: `ddba5b9d87a28df4aa4a9bd8cb83b68b24a879f9`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- pq-cli
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- pq-cli
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- pq-cli
+That's the default for Python packages.
+```suggestion
+```
