@@ -1,19 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-sdk-for-cpp.c-shared-utility: fix version
-Date: Sat, 26 Dec 2026 20:10:44 +0000
-Message-ID: <546852.r6516820659@nixpkgs.nixlore.dev>
-In-Reply-To: <546852@nixpkgs.nixlore.dev>
-References: <546852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.looptime: 0.9 -> 0.10
+Date: Sat, 26 Dec 2026 20:10:54 +0000
+Message-ID: <607587.r6516821328@nixpkgs.nixlore.dev>
+In-Reply-To: <607587@nixpkgs.nixlore.dev>
+References: <607587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546852#pullrequestreview-6516820659
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607587#pullrequestreview-6516821328
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+`python314Packages.disnake` also fails to build on master
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
