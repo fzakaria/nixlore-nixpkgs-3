@@ -1,49 +1,33 @@
-From: "Victor Payno" <vpayno.oss@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/cgit: fix unanchored nginx location regex
-Date: Sat, 26 Dec 2026 18:23:19 +0000
-Message-ID: <607724.patch.b4be92453af6@nixpkgs.nixlore.dev>
-In-Reply-To: <607724@nixpkgs.nixlore.dev>
-References: <607724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/wrappers: adopt, add more tests
+Date: Sat, 26 Dec 2026 18:23:15 +0000
+Message-ID: <605470.rc5062128951@nixpkgs.nixlore.dev>
+In-Reply-To: <605470.patch.d906aef48f47@nixpkgs.nixlore.dev>
+References: <605470@nixpkgs.nixlore.dev> <605470.patch.d906aef48f47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607724/commits/b4be92453af66e600af039ff7aa76bb1144e6981
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470#discussion_r5062128951
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```text
-==================== Results ===================
+> diff --git a/nixos/tests/wrappers.nix b/nixos/tests/wrappers.nix
+> @@ -121,6 +123,13 @@ in
+> [...]
+>        machine.fail(cmd_as_regular('/run/wrappers/bin/capsh_with_chown --has-p=CAP_SYS_ADMIN'))
+>  
+> +    # see https://github.com/NixOS/nixpkgs/pull/597236
+> +    with subtest("wrapper is static pie"):
+> +      elf_header = machine.succeed('readelf -h /run/wrappers/bin/suid_root_busybox')
+> +      t.assertIn("Position-Independent Executable", elf_header)
+> +      program_header = machine.succeed('readelf -l /run/wrappers/bin/suid_root_busybox')
+> +      t.assertNotIn("INTERP", program_header)
 
->> Problem: [unanchored_regex] Regular expression without anchors matches anywhere in the input.
-Description: A regular expression without anchors matches its pattern anywhere in the request URI or host name, so it also applies to requests it was not written for.
-Additional info: https://gixy.io/plugins/unanchored_regex/
-Reason: This regular expression, or one of its alternatives, is not anchored with `^` or `$`, so it can match anywhere in the input.
-Pseudo config:
+Static PIEs are not supported on all platforms out there. See:
 
-server {
-        server_name cloud1.homelab.local;
+- https://github.com/NixOS/nixpkgs/issues/606625
 
-        location ~ /cgit/.+/(info/refs|git-upload-pack) {
-        }
-}
+Hence, I'd strongly suggest to draft this PR, and merge quickly this PR first (will introduce merge conflicts with this one):
 
-==================== Summary ===================
-```
----
- nixos/modules/services/networking/cgit.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/networking/cgit.nix b/nixos/modules/services/networking/cgit.nix
-index af5c28d3872c..ef16af221659 100644
---- a/nixos/modules/services/networking/cgit.nix
-+++ b/nixos/modules/services/networking/cgit.nix
-@@ -305,7 +305,7 @@ in
-               }
-             ))
-             // lib.optionalAttrs cfg.gitHttpBackend.enable {
--              "~ ${regexLocation cfg}/.+/(info/refs|git-upload-pack)" = {
-+              "~ ^${regexLocation cfg}/.+/(info/refs|git-upload-pack)" = {
-                 fastcgiParams = rec {
-                   SCRIPT_FILENAME = "${pkgs.git}/libexec/git-core/git-http-backend";
-                   GIT_PROJECT_ROOT = gitProjectRoot name cfg;
+- https://github.com/NixOS/nixpkgs/pull/607723
