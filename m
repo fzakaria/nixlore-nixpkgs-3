@@ -1,77 +1,77 @@
 From: "nwevlt" <envie.rose@tutamail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cosmic-ext-tweaks: 0.2.2 -> 0.2.7
-Date: Sat, 26 Dec 2026 23:21:39 +0000
-Message-ID: <607809.patch.5461c07cefbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cosmic-ext-applet-minimon: 1.2.0 -> 1.3.0
+Date: Sat, 26 Dec 2026 23:21:40 +0000
+Message-ID: <607809.patch.24b8fb9d4e51@nixpkgs.nixlore.dev>
 In-Reply-To: <607809@nixpkgs.nixlore.dev>
 References: <607809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607809/commits/5461c07cefbf4ef82927172e1b2419449c280e7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607809/commits/24b8fb9d4e519cd9a97163f75a3f608e31c25548
 X-GitHub-Login: nwevlt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add aws-lc to buildinputs, as it is a required package
-https://github.com/cosmic-ext-orbit/cosmic-ext-tweaks/releases/tag/0.2.7
+Add fontconfig and open-sans to buildInputs to fix a failing UI layout
+test during build process (preview was 136px instead of 144px).
+
+https://github.com/cosmic-ext-orbit/cosmic-ext-applet-minimon/releases/tag/v1.3.0
 
 Signed-off-by: nwevlt <envie.rose@tutamail.com>
 ---
- pkgs/by-name/co/cosmic-ext-tweaks/package.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ .../co/cosmic-ext-applet-minimon/package.nix   | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-ext-tweaks/package.nix b/pkgs/by-name/co/cosmic-ext-tweaks/package.nix
-index 9252a6b60566..0b922a15f22c 100644
---- a/pkgs/by-name/co/cosmic-ext-tweaks/package.nix
-+++ b/pkgs/by-name/co/cosmic-ext-tweaks/package.nix
-@@ -9,21 +9,22 @@
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/co/cosmic-ext-applet-minimon/package.nix b/pkgs/by-name/co/cosmic-ext-applet-minimon/package.nix
+index 7d6c0412758a..fb6b0ee47ed5 100644
+--- a/pkgs/by-name/co/cosmic-ext-applet-minimon/package.nix
++++ b/pkgs/by-name/co/cosmic-ext-applet-minimon/package.nix
+@@ -7,19 +7,21 @@
    libcosmicAppHook,
-   just,
-+  aws-lc,
-   openssl,
+   autoAddDriverRunpath,
    nix-update-script,
++  makeFontsConf,
++  open-sans,
  }:
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-ext-tweaks";
--  version = "0.2.2";
-+  version = "0.2.7";
+   pname = "cosmic-ext-applet-minimon";
+-  version = "1.2.0";
++  version = "1.3.0";
  
    src = fetchFromGitHub {
 -    owner = "cosmic-utils";
 +    owner = "cosmic-ext-orbit";
-     repo = "cosmic-ext-tweaks";
-     tag = finalAttrs.version;
--    hash = "sha256-kREYDT42Xh/APrZAs3uho6Mw2MNEGeG0jc00I2yQemI=";
-+    hash = "sha256-YPXrPNAjkH0q/NeelUPPq+mc7bv63RCXfM5AYYUks64=";
+     repo = "cosmic-ext-applet-minimon";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-0ZLyjcn+h/IUXEMbTvbyKI7Qt5YRNBxUXV/7OHRsHLU=";
++    hash = "sha256-gujXyzoaCv6BhyhxNTog+b32jkm/E05rSmvBkGg+zxM=";
    };
  
--  cargoHash = "sha256-mC19GLLHrjqYXl052HoNFscz9zzQWVBBm0OxzXoUd8U=";
-+  cargoHash = "sha256-klGWxH4bKjFOwYVr15+aWHdw575dPwOObVTJUx725Es=";
+-  cargoHash = "sha256-MF5XK9U1Dj5IdC8Pd6W+8GPWvEhusO+MacMutEnaymk=";
++  cargoHash = "sha256-xQwNOjB6nL4dmcsEDsXliMhnhAa2Bv1ZUInhiOINE3g=";
  
-   separateDebugInfo = true;
-   __structuredAttrs = true;
-@@ -35,7 +36,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeBuildInputs = [
      just
-   ];
- 
--  buildInputs = [ openssl ];
-+  buildInputs = [
-+    openssl
-+    aws-lc
-+  ];
- 
+@@ -30,6 +32,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
    dontUseJustBuild = true;
    dontUseJustCheck = true;
-@@ -52,9 +56,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
++  preCheck = ''
++    export FONTCONFIG_FILE=${makeFontsConf { fontDirectories = [ open-sans ]; }}
++  ''; # Layout test gets 136px instead of 144px in the sandbox (fonts?)
++
+   justFlags = [
+     "--set"
+     "prefix"
+@@ -42,9 +48,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
    passthru.updateScript = nix-update-script { };
  
    meta = {
--    changelog = "https://github.com/cosmic-utils/cosmic-ext-tweaks/releases/tag/${finalAttrs.version}";
-+    changelog = "https://github.com/cosmic-ext-orbit/cosmic-ext-tweaks/releases/tag/${finalAttrs.version}";
-     description = "Tweaking tool for the COSMIC Desktop Environment";
--    homepage = "https://github.com/cosmic-utils/cosmic-ext-tweaks";
-+    homepage = "https://github.com/cosmic-ext-orbit/cosmic-ext-tweaks";
+-    changelog = "https://github.com/cosmic-utils/cosmic-ext-applet-minimon/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/cosmic-ext-orbit/cosmic-ext-applet-minimon/releases/tag/v${finalAttrs.version}";
+     description = "COSMIC applet for displaying CPU/Memory/Network/Disk/GPU usage in the Panel or Dock";
+-    homepage = "https://github.com/cosmic-utils/cosmic-ext-applet-minimon";
++    homepage = "https://github.com/cosmic-ext-orbit/cosmic-ext-applet-minimon";
      license = lib.licenses.gpl3Only;
-     mainProgram = "cosmic-ext-tweaks";
+     mainProgram = "cosmic-ext-applet-minimon";
      maintainers = with lib.maintainers; [ HeitorAugustoLN ];
