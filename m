@@ -1,108 +1,180 @@
-From: "steelman" <steelman@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zigbee2mqtt: is it necessary to include biome
-Date: Thu, 24 Dec 2026 15:30:48 +0000
-Message-ID: <606954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] treewide: enable structuredAttrs for go packages requiring ldflags changes
+Date: Sat, 26 Dec 2026 02:14:36 +0000
+Message-ID: <606552.c8082205972@nixpkgs.nixlore.dev>
+In-Reply-To: <606552@nixpkgs.nixlore.dev>
+References: <606552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606954
-X-GitHub-Login: steelman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552#issuecomment-8082205972
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224153048.lhTHEO788scHs7kG2lwSpJ7ireKWfreXgRYpN__UCl4@z>
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Previous Stable (26.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
+Command: `nixpkgs-review pr 606552`
+Commit: `b5e978efb180326376a453b64343f0978ae46748`
 
-Upgrading zigbee2mqtt from 2.14.2 to 2.14.4 takes up additional 32 MiB of space.
+---
+### `x86_64-linux`
 
-```
-nix store diff-closures /nix/store/p7jsgi083l49b2x77643lqjf3a84m1p5-zigbee2mqtt-2.14.2 /nix/store/mcn388k2ybsb9r22m9q66b6mrlwabkan-zigbee2mqtt-2.14.4/
-nodejs: 24.22.1 → 24.22.3
-nodejs-slim: 24.22.1 → 24.22.3, +11.1 KiB
-zigbee2mqtt: 2.14.2 → 2.14.4, +33405.3 KiB
-```
+  ❌ 4 packages failed to build:
 
-Apparently nearly all of it is because of biome
+- apko
+- llama-swap-minimal
+- pint
+- llama-swap
 
-```
-ll -h /nix/store/mcn388k2ybsb9r22m9q66b6mrlwabkan-zigbee2mqtt-2.14.4/lib/node_modules/zigbee2mqtt/node_modules/.pnpm/@biomejs+cli-linux-x64@2.6.9/node_modules/@biomejs/cli-linux-x64/biome   /nix/store/p7jsgi083l49b2x77643lqjf3a84m1p5-zigbee2mqtt-2.14.2/lib/node_modules/zigbee2mqtt/node_modules/.pnpm/@biomejs+cli-linux-x64@2.5.11/node_modules/@biomejs/cli-linux-x64/biome 
--r-xr-xr-x 1 root root 96M sty  1  1970 /nix/store/mcn388k2ybsb9r22m9q66b6mrlwabkan-zigbee2mqtt-2.14.4/lib/node_modules/zigbee2mqtt/node_modules/.pnpm/@biomejs+cli-linux-x64@2.6.9/node_modules/@biomejs/cli-linux-x64/biome
--r-xr-xr-x 1 root root 66M sty  1  1970 /nix/store/p7jsgi083l49b2x77643lqjf3a84m1p5-zigbee2mqtt-2.14.2/lib/node_modules/zigbee2mqtt/node_modules/.pnpm/@biomejs+cli-linux-x64@2.5.11/node_modules/@biomejs/cli-linux-x64/biome
-```
+  ✅ 55 packages built:
 
-### Steps to reproduce
-
-Get zigbee2mqtt-2.14.4.
-
-### Minimal reproducer
-
-```nix
-nix-build -E 'let nixpkgs = builtins.fetchTarball "https://releases.nixos.org/nixos/26.05/nixos-26.05.16219.d2459b10f99a/nixexprs.tar.zst"; pkgs = import nixpkgs { config = {}; overlays = []; }; in pkgs.zigbee2mqtt'
-```
-
-### Expected behaviour
-
-Biome is not included in zigbee2mqtt. (Is it necessary during runtime?)
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.60, NixOS, 26.05 (Yarara), 26.05.16219.d2459b10f99a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.94.3
-System type: x86_64-linux
-Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/steelman/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/steelman/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/steelman/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/steelman/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/6n4axnhcm8wdc3y2wxarz3i17lba530r-lix-2.94.3/share`
- - channels(root): `"nixos-26.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-### Notify maintainers
-
-@mweinelt 
+- alist
+- bomly
+- codecrafters-cli
+- codegrab
+- corerad
+- fastly
+- fluvio
+- bark-server
+- fulcio
+- git-get
+- gomi
+- bom
+- betteralign
+- gotmplfmt-hugo
+- holos
+- immich-go
+- kdigger
+- krew
+- airlift
+- kubernetes-helm
+- lazyhetzner
+- chart-testing
+- grype
+- manifest-tool
+- melange
+- openhue-cli
+- forgejo
+- orchard
+- payme
+- pingu
+- process-compose
+- prometheus-chrony-exporter
+- prometheus-tibber-exporter
+- lightning-terminal
+- rekor-cli
+- rekor-server
+- seaweedfs
+- spiffe-vault
+- starboard
+- syft
+- symfony-cli
+- tcld
+- telepresence2
+- traefik
+- vexctl
+- witr
+- yamlfmt
+- argocd
+- forgejo-lts
+- openlist
+- backrest
+- grummage
+- sbomnix
+- kube-diagrams
+- aptakube
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `x86_64-linux`
 
+apko
+<pre>2026/12/26 00:02:34 INFO installing b (1)
+2026/12/26 00:02:34 INFO installing b-dev (1)
+2026/12/26 00:02:34 INFO Building 2 layers with budget 2
+2026/12/26 00:02:34 INFO   layer[0]:
+2026/12/26 00:02:34 INFO     - a=1
+2026/12/26 00:02:34 INFO   layer[1]:
+2026/12/26 00:02:34 INFO     - b=1
+2026/12/26 00:02:34 INFO     - b-dev=1
+2026/12/26 00:02:34 INFO installing a (1)
+2026/12/26 00:02:34 INFO installing b (1)
+2026/12/26 00:02:34 INFO installing b-dev (1)
+2026/12/26 00:02:34 INFO Building 2 layers with budget 2
+2026/12/26 00:02:34 INFO   layer[0]:
+2026/12/26 00:02:34 INFO     - a=1
+2026/12/26 00:02:34 INFO   layer[1]:
+2026/12/26 00:02:34 INFO     - b=1
+2026/12/26 00:02:34 INFO     - b-dev=1
+FAIL
+FAIL	chainguard.dev/apko/pkg/build	37.016s
+FAIL</pre>
 
-### I assert that this issue is relevant for Nixpkgs
+llama-swap-minimal
+<pre>ok  	github.com/mostlygeek/llama-swap/internal/capcompat	0.050s
+ok  	github.com/mostlygeek/llama-swap/internal/chain	0.018s
+ok  	github.com/mostlygeek/llama-swap/internal/config	1.224s
+ok  	github.com/mostlygeek/llama-swap/internal/docagent	0.365s
+ok  	github.com/mostlygeek/llama-swap/internal/event	0.771s
+ok  	github.com/mostlygeek/llama-swap/internal/hint	0.128s
+ok  	github.com/mostlygeek/llama-swap/internal/hw	0.010s
+ok  	github.com/mostlygeek/llama-swap/internal/logmon	0.021s
+ok  	github.com/mostlygeek/llama-swap/internal/matrix	0.015s
+ok  	github.com/mostlygeek/llama-swap/internal/mcptools	0.058s
+ok  	github.com/mostlygeek/llama-swap/internal/mcptools/sourcecode	0.040s
+ok  	github.com/mostlygeek/llama-swap/internal/perf	0.130s
+--- FAIL: TestSysfs_PowerAndUtilFromDeltas (0.41s)
+    sysfs_linux_test.go:172:
+        	Error Trace:	/build/source/internal/perf/monitor/sysfs_linux_test.go:172
+        	Error:      	Max difference between 150 and 144.23889922858598 allowed is 1, but difference was 5.761100771414021
+        	Test:       	TestSysfs_PowerAndUtilFromDeltas
+FAIL
+FAIL	github.com/mostlygeek/llama-swap/internal/perf/monitor	2.218s
+FAIL</pre>
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+pint
+<pre>            +pint_problems
+             # HELP pint_prometheus_cache_capacity The capacity of Prometheus query cache.
+             # TYPE pint_prometheus_cache_capacity gauge
+             pint_prometheus_cache_capacity{name=&quot;prom1&quot;}
 
-### Is this issue important to you?
+            FAIL: tests/0057_watch_metrics_prometheus_ignore.txt:9: curl.txt and metrics.txt differ
+            http server prometheus shutting down
+            [background] bash -x ./test.sh: exit status 0
+            [stderr]
+            + sleep 3
+            + curl -s http://127.0.0.1:6057/metrics
+            + grep pint_
+            + perl -pe &#x27;s/^([a-zA-Z].+)[ ]([0-9\.\-\+eE]+)$/\1/g&#x27;
+            + cat pint.pid
+            + xargs kill
 
-Add a :+1: [reaction] to [issues you find important].
+2026/12/26 00:13:12 WARN Bug: unknown rule state path=&quot;test.yaml ~&gt; &quot; line=0 name=&quot;&quot;
+FAIL
+FAIL	github.com/cloudflare/pint/cmd/pint	226.633s
+FAIL</pre>
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/606954
+llama-swap
+<pre>ok  	github.com/mostlygeek/llama-swap/internal/capcompat	0.120s
+ok  	github.com/mostlygeek/llama-swap/internal/chain	0.004s
+ok  	github.com/mostlygeek/llama-swap/internal/config	2.356s
+ok  	github.com/mostlygeek/llama-swap/internal/docagent	0.121s
+ok  	github.com/mostlygeek/llama-swap/internal/event	0.375s
+ok  	github.com/mostlygeek/llama-swap/internal/hint	0.002s
+ok  	github.com/mostlygeek/llama-swap/internal/hw	0.008s
+ok  	github.com/mostlygeek/llama-swap/internal/logmon	0.021s
+ok  	github.com/mostlygeek/llama-swap/internal/matrix	0.008s
+ok  	github.com/mostlygeek/llama-swap/internal/mcptools	0.004s
+ok  	github.com/mostlygeek/llama-swap/internal/mcptools/sourcecode	0.011s
+ok  	github.com/mostlygeek/llama-swap/internal/perf	0.290s
+--- FAIL: TestSysfs_PowerAndUtilFromDeltas (0.12s)
+    sysfs_linux_test.go:172:
+        	Error Trace:	/build/source/internal/perf/monitor/sysfs_linux_test.go:172
+        	Error:      	Max difference between 150 and 148.62817131263358 allowed is 1, but difference was 1.371828687366417
+        	Test:       	TestSysfs_PowerAndUtilFromDeltas
+FAIL
+FAIL	github.com/mostlygeek/llama-swap/internal/perf/monitor	2.241s
+FAIL</pre>
