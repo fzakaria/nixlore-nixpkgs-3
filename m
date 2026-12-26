@@ -1,57 +1,49 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bash: fix printf detection on NetBSD and restore NLS
-Date: Sat, 26 Dec 2026 01:08:25 +0000
-Message-ID: <607464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bash: fix printf detection on NetBSD and restore NLS
+Date: Sat, 26 Dec 2026 01:08:26 +0000
+Message-ID: <607464.patch.b1e0c162ac26@nixpkgs.nixlore.dev>
+In-Reply-To: <607464@nixpkgs.nixlore.dev>
+References: <607464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607464/commits/b1e0c162ac26750ecb42a705465cd4e8c3bb6c60
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#602357 fixed the NetBSD build by disabling NLS
+Bundled gettext incorrectly assumes NetBSD lacks positional printf
+arguments when cross-compiling, causing an unnecessary fallback to
+fail on _GL_INLINE.
 
-The issue is that bundled gettext incorrectly assumes NetBSD doesn't support positional printf arguments when cross-compiling, causing it to build a fallback that fails on `_GL_INLINE`
-
-NetBSD supports them, so we can override the configure check and keep translations enabled
-
-Cross-built and tested on NetBSD, including static builds and UTF-8 translations
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607464
-base-commit: 3912925e09306ea26a09b33f9c5972b32a11ddad
+ pkgs/shells/bash/5.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
+index ced1506ed373..2b7a19a49192 100644
+--- a/pkgs/shells/bash/5.nix
++++ b/pkgs/shells/bash/5.nix
+@@ -123,18 +123,10 @@ lib.warnIf (withDocs != null)
+     ++ lib.optionals stdenv.hostPlatform.isCygwin [
+       "bash_cv_dev_stdin=present"
+       "bash_cv_dev_fd=standard"
+-      "gt_cv_func_printf_posix=yes"
+     ]
+-    ++
+-      lib.optionals
+-        (
+-          stdenv.hostPlatform.libc == "musl"
+-          # xsize.h:38:23: error: unknown type name '_GL_INLINE'
+-          || stdenv.hostPlatform.isNetBSD
+-        )
+-        [
+-          "--disable-nls"
+-        ]
++    # Bundled gettext assumes these targets lack positional printf arguments.
++    ++ lib.optional (with stdenv.hostPlatform; isCygwin || isNetBSD) "gt_cv_func_printf_posix=yes"
++    ++ lib.optional (stdenv.hostPlatform.libc == "musl") "--disable-nls"
+     ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
+       # /dev/fd is optional on FreeBSD. we need it to work when built on a system
+       # with it and transferred to a system without it! This includes linux cross.
