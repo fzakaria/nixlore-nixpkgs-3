@@ -1,15 +1,27 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "NikoPit" <NikoPit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dispatcharr: init at 0.28.2
-Date: Sat, 26 Dec 2026 02:40:50 +0000
-Message-ID: <548530.c8082679378@nixpkgs.nixlore.dev>
-In-Reply-To: <548530@nixpkgs.nixlore.dev>
-References: <548530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rxtop: init at 0.2.0
+Date: Sat, 26 Dec 2026 02:40:55 +0000
+Message-ID: <591675.c8082680821@nixpkgs.nixlore.dev>
+In-Reply-To: <591675@nixpkgs.nixlore.dev>
+References: <591675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548530#issuecomment-8082679378
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591675#issuecomment-8082680821
+X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hiya, the package itself has already been added to nixpkgs, if you still want to work on this you could convert it to just a module addition pr. otherwise I can work on a module addition as well :)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591675`
+Commit: `c2fb2f23920eec7a6187e9eecbf914e1ebf126c6`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- rxtop
