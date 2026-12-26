@@ -1,35 +1,25 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.emmiai-noether: skip failing tests
-Date: Sat, 26 Dec 2026 22:25:15 +0000
-Message-ID: <607796.patch.59c3f076ca73@nixpkgs.nixlore.dev>
-In-Reply-To: <607796@nixpkgs.nixlore.dev>
-References: <607796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.skytemple-files: fix build
+Date: Sat, 26 Dec 2026 23:22:27 +0000
+Message-ID: <607796.rc5063424193@nixpkgs.nixlore.dev>
+In-Reply-To: <607796.patch.db36362f193f@nixpkgs.nixlore.dev>
+References: <607796@nixpkgs.nixlore.dev> <607796.patch.db36362f193f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607796/commits/59c3f076ca73a1dc4a86d211bdab2541b961cb1f
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607796#discussion_r5063424193
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226232227.TtEt1dZOf0PdbLwiWXKMKrLMDj8EtMKECdeGzXSWXg8@z>
 
----
- pkgs/development/python-modules/emmiai-noether/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/development/python-modules/skytemple-files/default.nix b/pkgs/development/python-modules/skytemple-files/default.nix
+> @@ -46,6 +47,19 @@ buildPythonPackage (finalAttrs: {
+>      hash = "sha256-s7r6wS7H19+is3CFr+dLaTiq0N/gaO/8IFknmr+OAJk=";
+>    };
+>  
+> +  patches = [
+> +    # Fix compatibility with Pillow 13, pending upstream inclusion:
+> +    # https://github.com/SkyTemple/skytemple-files/pull/593
 
-diff --git a/pkgs/development/python-modules/emmiai-noether/default.nix b/pkgs/development/python-modules/emmiai-noether/default.nix
-index 9f8649dddf01..3222d8c3fdfe 100644
---- a/pkgs/development/python-modules/emmiai-noether/default.nix
-+++ b/pkgs/development/python-modules/emmiai-noether/default.nix
-@@ -100,6 +100,12 @@ buildPythonPackage (finalAttrs: {
-     "test_total_cpu_count_mac"
-     "test_total_cpu_count_windows"
- 
-+    # pytest 9.2.0 tries to iterate over 0-d tensors in pytest.approx
-+    "test_get_model_state_dict"
-+
-+    # pydantic 2.14 preserves OrderedDict, so yaml.dump emits tags that yaml.safe_load cannot parse
-+    "test_save_resolved"
-+
-     # Numerical precision assertion errors since torch was updated to 2.12.0
-     # AssertionError: Output is not as expected
-     "test_ab_upt_determinism_regression_check"
+PR is in draft, and unmerged, looking at it, maybe we can do smaller patch and vendor it, or a bunch of substituteInPlace
