@@ -1,24 +1,23 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/fstrim: disable by default in containers
-Date: Wed, 02 Sep 2026 17:51:38 +0000
-Message-ID: <556531.rc3917046443@nixpkgs.nixlore.dev>
-In-Reply-To: <556531.patch.394f9ff1bf98@nixpkgs.nixlore.dev>
-References: <556531@nixpkgs.nixlore.dev> <556531.patch.394f9ff1bf98@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2026 06:58:48 +0000
+Message-ID: <556531.r6513006557@nixpkgs.nixlore.dev>
+In-Reply-To: <556531@nixpkgs.nixlore.dev>
+References: <556531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556531#discussion_r3917046443
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556531#pullrequestreview-6513006557
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260902175138.cNPxXYlxOTkH3FvVVAgaiszwC-RoAX2rwckf8D-Guic@z>
+Message-ID: <20261226065848.RU7Ipm4mvUcMkXEy32YFJ_Hnex7ULM4yd-Hg_Zmjhms@z>
 
-> diff --git a/nixos/modules/services/misc/fstrim.nix b/nixos/modules/services/misc/fstrim.nix
-> @@ -17,7 +17,8 @@ in
->        enable = (
->          lib.mkEnableOption "periodic SSD TRIM of mounted partitions in background"
->          // {
-> -          default = true;
-> +          default = !config.boot.isContainer;
-
-Maybe this would warrant a release note, just in case someone is depending on this with passthroughed SSDs?
+The PR's base branch is set to `staging-nixos`, but 5 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0 4985d5cb18c4280ae89f4a3212c6db865c7a87f0
+  git push --force-with-lease
+  ```
