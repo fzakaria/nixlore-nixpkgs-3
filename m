@@ -9,6 +9,7 @@ X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226054702.dvF7YpAYJY0rGZOYf5iFSwbrvBjh-XwYPd56MWDIXrw@z>
 
 ### Nixpkgs version
 
@@ -65,11 +66,14 @@ _No response_
 
 ### System metadata
 
-❯ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
  - host os: `Linux 7.1.4, NixOS, 26.11 (Zokor), 26.11pre1037713.241313f4e8e5`
  - multi-user?: `yes`
-
+ -  sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(wzy): `"json-c-0.16, librime-1.8.5"`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/shi3hd2lfr3ami7d32grdfcki6k2d595-nixos/nixos`
 
 ### Notify maintainers
 
