@@ -1,58 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gettext, gnugrep, coreutils: fix static builds on FreeBSD
-Date: Mon, 21 Dec 2026 23:32:11 +0000
-Message-ID: <605764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/oo7: module improvements
+Date: Sat, 26 Dec 2026 05:33:30 +0000
+Message-ID: <544377.c8085635329@nixpkgs.nixlore.dev>
+In-Reply-To: <544377@nixpkgs.nixlore.dev>
+References: <544377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605764
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544377#issuecomment-8085635329
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221233211.PJm7WFIzt63R1zoaQ-ihubLPSU3_BfH7wtIBsBNJimE@z>
 
-FreeBSD's static libc exposes a private `random_r` symbol, causing gnulib to detect it as available even though the public headers don't declare it
-
-This uses gnulib's replacement until the packages pick up the upstream fix
-https://git.savannah.gnu.org/cgit/gnulib.git/commit/?id=8682727b796eb810e023bcdbe9a92f3ae6089952
-
-Cross-built all three packages and tested them on FreeBSD
-`coreutils` also needs https://github.com/NixOS/nixpkgs/pull/605761 to build its GMP dependency
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/605764
-base-commit: 8282eef7503538b98123cdb4ce8039e261d340c8
+Yes, ly didn't need this change as it inherits login PAM config already.
