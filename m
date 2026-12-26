@@ -1,29 +1,27 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owncloud-client6: init at 6.0.3
-Date: Sat, 26 Dec 2026 19:46:29 +0000
-Message-ID: <605954.rc5062481850@nixpkgs.nixlore.dev>
-In-Reply-To: <605954.rc5021857106@nixpkgs.nixlore.dev>
-References: <605954@nixpkgs.nixlore.dev> <605954.rc5021857106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/wrappers: adopt, add more tests
+Date: Sat, 26 Dec 2026 19:46:33 +0000
+Message-ID: <605470.rc5062482096@nixpkgs.nixlore.dev>
+In-Reply-To: <605470.rc5062128951@nixpkgs.nixlore.dev>
+References: <605470@nixpkgs.nixlore.dev> <605470.rc5062128951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605954#discussion_r5062481850
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470#discussion_r5062482096
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ow/owncloud-client6/package.nix b/pkgs/by-name/ow/owncloud-client6/package.nix
-> @@ -0,0 +1,79 @@
+> diff --git a/nixos/tests/wrappers.nix b/nixos/tests/wrappers.nix
+> @@ -121,6 +123,13 @@ in
 > [...]
-> +  kdePackages,
-> +  # buildInputs
-> +  sqlite,
-> +  libsecret,
-> +  libre-graph-api-cpp-qt-client,
-> +  kdsingleapplication,
-> +  ## darwin only
-> +  libinotify-kqueue,
+>        machine.fail(cmd_as_regular('/run/wrappers/bin/capsh_with_chown --has-p=CAP_SYS_ADMIN'))
+>  
+> +    # see https://github.com/NixOS/nixpkgs/pull/597236
+> +    with subtest("wrapper is static pie"):
+> +      elf_header = machine.succeed('readelf -h /run/wrappers/bin/suid_root_busybox')
+> +      t.assertIn("Position-Independent Executable", elf_header)
+> +      program_header = machine.succeed('readelf -l /run/wrappers/bin/suid_root_busybox')
+> +      t.assertNotIn("INTERP", program_header)
 
-Thanks for all the suggestions! I have taken most of them.
-
-For this one, you are right that the code makes them obvious. But I often find that a big list can get unwieldy, and I prefer to add extra notes to keep things tidy. As long as I am the maintainer of this package, I'd prefer some extra notes just for myself, within the contributors' guidelines.
+Not sure I understand how this is a blocker for this PR though?
