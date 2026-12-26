@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] wpa_supplicant: 2.12 -> 2.12.2
-Date: Sat, 26 Dec 2026 00:31:02 +0000
-Message-ID: <607458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wpa_supplicant: 2.12 -> 2.12.2
+Date: Sat, 26 Dec 2026 00:31:03 +0000
+Message-ID: <607458.patch.555a35b6bcd2@nixpkgs.nixlore.dev>
+In-Reply-To: <607458@nixpkgs.nixlore.dev>
+References: <607458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607458/commits/555a35b6bcd23dbc49755070d303896f40ffa1ce
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #601671.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 24a7f527182f6c265231923ddb54ec88a342e3ec)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607458
-base-commit: 1d6e5f131a31b76bd25443ead240e9e407cc8a1f
+ pkgs/by-name/wp/wpa_supplicant/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wp/wpa_supplicant/package.nix b/pkgs/by-name/wp/wpa_supplicant/package.nix
+index e02b75267c4a..3cb167cbac3d 100644
+--- a/pkgs/by-name/wp/wpa_supplicant/package.nix
++++ b/pkgs/by-name/wp/wpa_supplicant/package.nix
+@@ -18,13 +18,13 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "2.12";
++  version = "2.12.2";
+ 
+   pname = "wpa_supplicant";
+ 
+   src = fetchurl {
+     url = "https://w1.fi/releases/wpa_supplicant-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-COI5N+FtAVXlXKsrUfUfvhDYChqpHE4VRCZFBZtzfvY=";
++    hash = "sha256-aTVculQYsb7vuwqx3uhRathjsZq6uUKyJTW2zREwEsU=";
+   };
+ 
+   patches = [
