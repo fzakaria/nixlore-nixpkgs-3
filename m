@@ -1,30 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clouddrive2: 1.2.3 -> 1.2.5
-Date: Sat, 26 Dec 2026 17:30:07 +0000
-Message-ID: <606685.c8099031367@nixpkgs.nixlore.dev>
-In-Reply-To: <606685@nixpkgs.nixlore.dev>
-References: <606685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.podman: fix URL comparison in tests
+Date: Sat, 26 Dec 2026 17:30:16 +0000
+Message-ID: <607418.c8099034709@nixpkgs.nixlore.dev>
+In-Reply-To: <607418@nixpkgs.nixlore.dev>
+References: <607418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606685#issuecomment-8099031367
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607418#issuecomment-8099034709
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@L-Trump wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: L-Trump is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: L-Trump is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 607418`
+Commit: `31234f6ea118821fcbf19f083a0c39a2143194cd`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- litellm
+
+  ✅ 4 packages built:
+
+- python314Packages.podman
+- kolla
+- apx-gui
+- python314Packages.llm-sandbox
