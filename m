@@ -1,61 +1,54 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alvr: fix build with rust 1.100 and clang 23
-Date: Sat, 26 Dec 2026 04:17:01 +0000
-Message-ID: <607508.patch.8f6cb6b9e981@nixpkgs.nixlore.dev>
-In-Reply-To: <607508@nixpkgs.nixlore.dev>
-References: <607508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio-plugins.obs-image-reaction: init at 1.4.1
+Date: Sat, 26 Dec 2026 04:12:56 +0000
+Message-ID: <607504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607508/commits/8f6cb6b9e98180b617d5927f10f87aec87eb1534
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607504
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226041256.Yys2G9yxa96FFQCzSnf4uSUY9wlo_5w2CuCTwk-EviE@z>
 
-Assisted-by: Claude Code (claude-opus-5-6)
+OBS Studio plugin providing an image source that reacts to a sound source
+
+supersedes #471024
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/al/alvr/package.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
-
-diff --git a/pkgs/by-name/al/alvr/package.nix b/pkgs/by-name/al/alvr/package.nix
-index c120e7a17394..7d5c673b7ae6 100644
---- a/pkgs/by-name/al/alvr/package.nix
-+++ b/pkgs/by-name/al/alvr/package.nix
-@@ -43,6 +43,13 @@
-   xvidcore,
-   zstd,
- }:
-+let
-+  bindgenClang22Patch = fetchpatch {
-+    url = "https://github.com/rust-lang/rust-bindgen/commit/2426dd68cd12e0ac022bca18efb9c7d0acd27e12.patch";
-+    includes = [ "bindgen/clang.rs" ];
-+    hash = "sha256-PGESxnE2UrnQT8byYxU83+FlghsZJMUz4aOpCuEG+IE=";
-+  };
-+in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "alvr";
- 
-@@ -69,6 +76,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     })
-   ];
- 
-+  postPatch = ''
-+    # Fix build with rust ≥1.100, fixed in ashpd 0.8.2
-+    substituteInPlace $cargoDepsCopy/*/ashpd-0.8.1/src/desktop/clipboard.rs \
-+      --replace-fail 'self.0.call("SetSelection"' 'self.0.call::<()>("SetSelection"'
-+
-+    # Fix bindgen <0.72.1 with clang ≥22
-+    for dir in $cargoDepsCopy/*/bindgen-*; do
-+      patch -p2 -d "$dir" < ${bindgenClang22Patch}
-+    done
-+
-+    # Cargo ≥1.100 nests the build directories one level deeper
-+    substituteInPlace alvr/filesystem/src/lib.rs \
-+      --replace-fail 'Path::new(env!("OUT_DIR"))' 'Path::new(env!("OUT_DIR")).parent().unwrap()'
-+    substituteInPlace alvr/vrcompositor_wrapper/build.rs \
-+      --replace-fail '../../..' '../../../..'
-+  '';
-+
-   env = {
-     NIX_CFLAGS_COMPILE = toString [
-       "-lbrotlicommon"
+GitHub: https://github.com/NixOS/nixpkgs/pull/607504
+base-commit: 22a4f714fa89dc81026c13ccb08331a1477ea593
