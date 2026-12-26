@@ -1,42 +1,38 @@
-From: "Patka" <patka@patka.dev>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/81] phpunit: 13.5.1 -> 13.5.4
-Date: Sat, 26 Dec 2026 17:02:19 +0000
-Message-ID: <607698.patch.2842136dd5c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/81] mo: 3.0.5 -> 4.1.1
+Date: Sat, 26 Dec 2026 17:02:20 +0000
+Message-ID: <607698.patch.670b130772ee@nixpkgs.nixlore.dev>
 In-Reply-To: <607698@nixpkgs.nixlore.dev>
 References: <607698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/2842136dd5c70e82bbc8257aa26f5f77ccaf95be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/670b130772ee7a41a1cdc5b261940bc31fbf35ff
 X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ph/phpunit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/mo/mo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
-index b1af935c0d1e..67d1d730a986 100644
---- a/pkgs/by-name/ph/phpunit/package.nix
-+++ b/pkgs/by-name/ph/phpunit/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/by-name/mo/mo/package.nix b/pkgs/by-name/mo/mo/package.nix
+index f8abc2bebb5c..5b65510f000c 100644
+--- a/pkgs/by-name/mo/mo/package.nix
++++ b/pkgs/by-name/mo/mo/package.nix
+@@ -6,13 +6,13 @@
  
- php.buildComposerProject2 (finalAttrs: {
-   pname = "phpunit";
--  version = "13.5.1";
-+  version = "13.5.4";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mo";
+-  version = "3.0.5";
++  version = "4.1.1";
  
    src = fetchFromGitHub {
-     owner = "sebastianbergmann";
-     repo = "phpunit";
-     tag = finalAttrs.version;
--    hash = "sha256-Ehm8dl76b74kycG2CqhknNpfuv0jvcQs0Nca3B3ehzc=";
-+    hash = "sha256-IVAhCY6FRicFWMGPpGQvwihe8pjSa8lLBnKAb9muqmQ=";
+     owner = "tests-always-included";
+     repo = "mo";
+     rev = finalAttrs.version;
+-    hash = "sha256-CFAvTpziKzSkdomvCf8PPXYbYcJxjB4EValz2RdD2b0=";
++    hash = "sha256-Bp5ssRSvd0RNpXHlAAvgYT111cJSeb21Kxm5KiRk3S4=";
    };
  
--  vendorHash = "sha256-QBFP8yYCyDM6fLo1q3/y7+IOy/tYIKSVVF+veOzsQhE=";
-+  vendorHash = "sha256-d5El6hojIQiz7Gs5c+JbLrbqNH4CoBsSSUIbvIMRzrk=";
- 
-   passthru = {
-     updateScript = nix-update-script { };
+   dontConfigure = true;
