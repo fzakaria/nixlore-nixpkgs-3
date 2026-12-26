@@ -1,48 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atproto-goat: 0.2.10 -> 0.2.11
-Date: Sat, 26 Dec 2026 21:25:54 +0000
-Message-ID: <607774.patch.bfdbe9376d43@nixpkgs.nixlore.dev>
-In-Reply-To: <607774@nixpkgs.nixlore.dev>
-References: <607774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] drbd: enable structuredAttrs, use --replace-fail, patch python shebang
+Date: Sat, 26 Dec 2026 21:28:01 +0000
+Message-ID: <607777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607774/commits/bfdbe9376d430f8395d41ddc316a4cfbd1e65206
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607777
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226212554.z1vzzjU9mhCh4_QXsrGG4ShQNuDKYEU_n0vk2KWCjKk@z>
+Message-ID: <20261226212801.3Errwi0BNXQUCZWeBsxfoFzzCMw0sofOPW8vUIRyKuk@z>
+
+No change in CA hash of the output for the first two commits. The third obviously changes the executable flag of the script.
+
+I don't know if this package cares about pulling in a Python dependency - I put the patched script in passthru for now, but we can also just move python into `buildInputs` and patch it in the package itself.
+
+This is in the closure of `libvirt` which I would like to convert to strictDeps/structuredAttrs in its entirety.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/at/atproto-goat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/at/atproto-goat/package.nix b/pkgs/by-name/at/atproto-goat/package.nix
-index 430b2ce5ff0c..578d141227bf 100644
---- a/pkgs/by-name/at/atproto-goat/package.nix
-+++ b/pkgs/by-name/at/atproto-goat/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "atproto-goat";
--  version = "0.2.10";
-+  version = "0.2.11";
- 
-   src = fetchFromGitHub {
-     owner = "bluesky-social";
-     repo = "goat";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ImyuuUEI6MLLXgXcgJKuVXZCQZmL1Nwf/R+fRt+D7G4=";
-+    hash = "sha256-AtYKxW2FVtYEKuDozQ702rOE2IhabdAg4LBpyff1H0k=";
-   };
- 
-   postPatch = ''
-@@ -22,7 +22,7 @@ buildGoModule (finalAttrs: {
-       --replace-fail '"github.com/earthboundkid/versioninfo/v2"' ""
-   '';
- 
--  vendorHash = "sha256-/t+AdUEAEB+ts24bpB5tw3knFd1rCTjgiyL47V9FHGM=";
-+  vendorHash = "sha256-nRO1ZGGhK+prK8xGtZ9TGI7sjmW/GZFZGNQL7cSFMa0=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/607777
+base-commit: 78827255bb9b12bd51a13189eb7483aa1cd01727
