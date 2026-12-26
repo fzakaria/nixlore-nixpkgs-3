@@ -1,93 +1,46 @@
-From: "VykosMolt" <270193506+VykosMolt@users.noreply.github.com>
+From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] nixosTests.hardinfo2: init
-Date: Sat, 26 Dec 2026 20:32:33 +0000
-Message-ID: <607759.patch.b5cc49ca55f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] stalwart_1: 1.3.1 -> 1.3.2
+Date: Sat, 26 Dec 2026 20:32:34 +0000
+Message-ID: <607759.patch.3b2b0efad420@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/b5cc49ca55f902687cf73a3f1309e0f487bce1f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/3b2b0efad420ee6559df7a77db665fa8b08cfe14
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Starts the root helper service and checks that it finds its tools.
-
-Assisted-by: Claude Code (Claude Opus 5.6)
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+* diff: https://github.com/stalwartlabs/stalwart/compare/v1.3.1...v1.3.2
+* changelog: https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.2
 ---
- nixos/tests/all-tests.nix             |  1 +
- nixos/tests/hardinfo2.nix             | 24 ++++++++++++++++++++++++
- pkgs/by-name/ha/hardinfo2/package.nix |  8 ++++++--
- 3 files changed, 31 insertions(+), 2 deletions(-)
- create mode 100644 nixos/tests/hardinfo2.nix
+ pkgs/by-name/st/stalwart_1/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index a3a85aa344dc..d0c0ba0491d5 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -773,6 +773,7 @@ in
-     package = pkgs.hadoop_3_3;
+diff --git a/pkgs/by-name/st/stalwart_1/package.nix b/pkgs/by-name/st/stalwart_1/package.nix
+index 5d157ec22402..0b2438dcb834 100644
+--- a/pkgs/by-name/st/stalwart_1/package.nix
++++ b/pkgs/by-name/st/stalwart_1/package.nix
+@@ -22,7 +22,7 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "stalwart" + (lib.optionalString stalwartEnterprise "-enterprise");
+-  version = "1.3.1";
++  version = "1.3.2";
+ 
+   __structuredAttrs = true;
+ 
+@@ -30,10 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "stalwartlabs";
+     repo = "stalwart";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-FTjwADmT/qzSVoCoWCrRk7vMAxudMrtwxrmqyjivQO4=";
++    hash = "sha256-I0pgDsywRipQsQflgDFnrd2cufIjnz9xFzsXekc9Hw4=";
    };
-   haproxy = runTest ./haproxy.nix;
-+  hardinfo2 = runTest ./hardinfo2.nix;
-   harmonia = runTest ./harmonia.nix;
-   haste-server = runTest ./haste-server.nix;
-   hbase2 = runTest {
-diff --git a/nixos/tests/hardinfo2.nix b/nixos/tests/hardinfo2.nix
-new file mode 100644
-index 000000000000..c41ec8721ec0
---- /dev/null
-+++ b/nixos/tests/hardinfo2.nix
-@@ -0,0 +1,24 @@
-+{ lib, ... }:
-+{
-+  name = "hardinfo2";
-+  meta.maintainers = with lib.maintainers; [
-+    sigmanificient
-+    jk
-+  ];
-+
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      systemd.packages = [ pkgs.hardinfo2 ];
-+    };
-+
-+  testScript = ''
-+    machine.succeed("systemctl start hardinfo2.service")
-+    machine.wait_until_succeeds("systemctl show -p SubState hardinfo2.service | grep exited")
-+
-+    machine.succeed("grep System /run/hardinfo2/systype")
-+    # QEMU makes up its DIMMs, but it does fill in the DMI table for them.
-+    machine.succeed("grep 'Memory Device' /run/hardinfo2/dmi_memory")
-+    machine.fail("journalctl -u hardinfo2.service | grep 'not found'")
-+  '';
-+}
-diff --git a/pkgs/by-name/ha/hardinfo2/package.nix b/pkgs/by-name/ha/hardinfo2/package.nix
-index 65b967c23eb0..b6ec47a69743 100644
---- a/pkgs/by-name/ha/hardinfo2/package.nix
-+++ b/pkgs/by-name/ha/hardinfo2/package.nix
-@@ -49,6 +49,7 @@
-   xrandr,
  
-   nix-update-script,
-+  nixosTests,
+-  cargoHash = "sha256-3iakyzAJCv0u/iBrS28kM95noTV7mX/faURMgWONx90=";
++  cargoHash = "sha256-oB0a2PwZ/IAqTpufvgXq+LwufT9enZt/QcYQ3OvcZs8=";
  
-   printingSupport ? true,
- }:
-@@ -161,8 +162,11 @@ stdenv.mkDerivation (finalAttrs: {
-         --replace-fail "ExecStart=/usr/bin/hwinfo2_fetch_sysdata" "ExecStart=$out/bin/hwinfo2_fetch_sysdata"
-   '';
- 
--  # account for tags having a release- prefix
--  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=release-(.*)" ]; };
-+  passthru = {
-+    # account for tags having a release- prefix
-+    updateScript = nix-update-script { extraArgs = [ "--version-regex=release-(.*)" ]; };
-+    tests = { inherit (nixosTests) hardinfo2; };
-+  };
- 
-   meta = {
-     description = "System information and benchmarks for Linux systems";
+   env = {
+     ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
