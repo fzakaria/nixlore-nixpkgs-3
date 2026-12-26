@@ -1,36 +1,34 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python3Packages.peewee-migrate: substituteInPlace -> pythonRelaxBuildSystem for uv_build
-Date: Sat, 26 Dec 2026 19:35:05 +0000
-Message-ID: <607736.patch.4d9709adce47@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python3Packages.periodiq: substituteInPlace -> pythonRelaxBuildSystem for uv_build
+Date: Sat, 26 Dec 2026 19:35:06 +0000
+Message-ID: <607736.patch.0acf4a649bdd@nixpkgs.nixlore.dev>
 In-Reply-To: <607736@nixpkgs.nixlore.dev>
 References: <607736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607736/commits/4d9709adce47ba0fa3587f23ff66e2ac10235755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607736/commits/0acf4a649bdd2235f0644d18c72acc84ed2854d7
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/peewee-migrate/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/periodiq/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/peewee-migrate/default.nix b/pkgs/development/python-modules/peewee-migrate/default.nix
-index 043cb886666d..38c90671ab29 100644
---- a/pkgs/development/python-modules/peewee-migrate/default.nix
-+++ b/pkgs/development/python-modules/peewee-migrate/default.nix
-@@ -29,11 +29,10 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/periodiq/default.nix b/pkgs/development/python-modules/periodiq/default.nix
+index d54b83321942..d80ad8578d6a 100644
+--- a/pkgs/development/python-modules/periodiq/default.nix
++++ b/pkgs/development/python-modules/periodiq/default.nix
+@@ -22,10 +22,7 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-XYQ0cR0gdiX7GePqpMDG/Ml0CK+SBcNbsNB99FZ/D3I=";
+   };
  
-   postPatch = ''
-     sed -i '/addopts/d' pyproject.toml
--
+-  postPatch = ''
 -    substituteInPlace pyproject.toml \
--      --replace-fail "uv_build>=0.10.2,<0.11.0" uv_build
-   '';
- 
+-      --replace-fail "uv_build>=0.11,<0.12" "uv_build"
+-  '';
 +  pythonRelaxBuildSystem = [ "uv_build" ];
-+
+ 
    build-system = [ uv-build ];
  
-   dependencies = [
