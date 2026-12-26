@@ -1,15 +1,28 @@
-From: "Ar4m1s" <Ar4m1s@users.noreply.github.com>
+From: "pradyuman" <pradyuman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calibre: 9.17.0 -> 9.19.0
-Date: Sat, 26 Dec 2026 22:19:45 +0000
-Message-ID: <599705.c8104679753@nixpkgs.nixlore.dev>
-In-Reply-To: <599705@nixpkgs.nixlore.dev>
-References: <599705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.options.optionAttrSetToDocList: expose declarationPositions
+Date: Sat, 26 Dec 2026 22:20:16 +0000
+Message-ID: <607575.rc5063087802@nixpkgs.nixlore.dev>
+In-Reply-To: <607575.rc5061129635@nixpkgs.nixlore.dev>
+References: <607575@nixpkgs.nixlore.dev> <607575.rc5061129635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599705#issuecomment-8104679753
-X-GitHub-Login: Ar4m1s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607575#discussion_r5063087802
+X-GitHub-Login: pradyuman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The debian repo now has patches up to and including version `9.21.0`.
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -580,6 +580,7 @@ rec {
+>            inherit name;
+>            description = opt.description or null;
+>            declarations = filter (x: x != unknownModule) opt.declarations;
+> +          declarationPositions = filter (pos: pos.file != unknownModule) (opt.declarationPositions or [ ]);
+
+Ah yeah, so I actually decided to include this filter to mimic the filter for `declarations` and try to keep the indexes aligned:
+```nix
+declarations = filter (x: x != unknownModule) opt.declarations; # existing
+declarationPositions = filter (pos: pos.file != unknownModule) (opt.declarationPositions or [ ]); # my change
+```
+
+That said, there isn't a guarantee that they match anyway, so my preference would be to let the consumer do any filtering on their end if we're comfortable with it. Just pushed up an update that removes this filter!
