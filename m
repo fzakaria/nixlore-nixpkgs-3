@@ -1,40 +1,56 @@
-From: "gothpony" <373143378+ihatemicroslop@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rustplayer: fix trailing whitespace
-Date: Sat, 26 Dec 2026 13:29:39 +0000
-Message-ID: <607637.patch.06646eda3810@nixpkgs.nixlore.dev>
-In-Reply-To: <607637@nixpkgs.nixlore.dev>
-References: <607637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiowaqi: 3.1.0 -> 3.1.0-unstable-2026-12-11
+Date: Sat, 26 Dec 2026 14:16:58 +0000
+Message-ID: <607653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607637/commits/06646eda3810799614fec70ace97b246a9f1e0e0
-X-GitHub-Login: ihatemicroslop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607653
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226141658.n8K5aMcYloLZjP1ZScd5_pwL71n-gUO8GVDv-7W_Dq4@z>
+
+Track latest commit on the main branch. Upstream changes are mostly dependency updates and a build system change from poetry to hatchling (and uv for development environments).
+
+Additionally, the test dependency aresponses has been removed and aiointercept has been added. The [recent build failures](https://hydra.nixos.org/build/358626108/step/1/log) have been caused by aresponses including pytest-asyncio_0 which shadowed pytest-asyncio required by aiowaqi. Due to an incompatibility with pytest 9.2 pytest-asyncio_0 prevented tests to pass.
+
+Code diff: https://github.com/joostlek/python-waqi/compare/v3.1.0...5701884326b51e7c1796255cf5d32e3fbeacbd8c
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ru/rustplayer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ru/rustplayer/package.nix b/pkgs/by-name/ru/rustplayer/package.nix
-index 9058097104cd..0d2cecebe653 100644
---- a/pkgs/by-name/ru/rustplayer/package.nix
-+++ b/pkgs/by-name/ru/rustplayer/package.nix
-@@ -10,7 +10,7 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "rustplayer";
--  version = "1.1.2-unstable-2026-06-02";
-+  version = "1.1.4-unstable-2026-06-02";
- 
-   src = fetchFromGitHub {
-     fetchSubmodules = true;
-@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage {
-   postPatch = ''
-     substituteInPlace thirdparty/ffmpeg-decoder-rs/Cargo.toml \
-       --replace-fail ', "static", "build"]' ']'
--  ''; 
-+  '';
-   cargoHash = "sha256-Z/bIPcsy97PvabSckNHfJcY96ZlLxi72OMTtFctF/eE=";
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/607653
+base-commit: 0a948cf8962b47dca4e777971d22a97d44b9a947
