@@ -1,17 +1,31 @@
-From: "Mr-Stoneman" <Mr-Stoneman@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapp: 1.0.2 -> 1.2.1
-Date: Sat, 26 Dec 2026 13:05:08 +0000
-Message-ID: <606243.c8093717071@nixpkgs.nixlore.dev>
-In-Reply-To: <606243@nixpkgs.nixlore.dev>
-References: <606243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libvirt: enable structuredAttrs, modernize
+Date: Sat, 26 Dec 2026 13:05:15 +0000
+Message-ID: <600058.c8093720080@nixpkgs.nixlore.dev>
+In-Reply-To: <600058@nixpkgs.nixlore.dev>
+References: <600058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606243#issuecomment-8093717071
-X-GitHub-Login: Mr-Stoneman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600058#issuecomment-8093720080
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like some test cant find CA certificates and fail because of that.
-I am a bit confused why this is only happening to me.
-Did you run `nixpkgs-review` on `aarch64-darwin`, `x86_64-linux` or both?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600058 --package libvirt --package libvirt.tests`
+Commit: `03510a0294b15e6a51a669a92229b852e4d06aaf`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- libvirt.tests.libvirtd
+
+  ✅ 1 package built:
+
+- libvirt
