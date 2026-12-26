@@ -1,50 +1,31 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] termcourse: init at 0.10.0
-Date: Sat, 26 Dec 2026 10:30:11 +0000
-Message-ID: <607584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.starlette: 1.10.0 -> 1.11.2
+Date: Sat, 26 Dec 2026 10:31:28 +0000
+Message-ID: <606722.c8090844019@nixpkgs.nixlore.dev>
+In-Reply-To: <606722@nixpkgs.nixlore.dev>
+References: <606722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607584
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606722#issuecomment-8090844019
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226103011.3zaibakec5LEcRtLkoxS5qN8EJHhMw2NccprbxXCZww@z>
 
-## Things done
+## `nixpkgs-review` result
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 606722 --package python3Packages.starlette.tests --package python3Packages.starlette`
+Commit: `47a3b87ba15480d0c8223ea2cb8acb5f7900ea03`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607584
-base-commit: 406cce38bdf377844b6e98518009c2282c8db539
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- python3Packages.starlette.tests.fastapi
+
+  ✅ 1 package built:
+
+- python3Packages.starlette
