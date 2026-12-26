@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "d0s1s" <d0s1s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake-format: cleanup, fix
-Date: Sat, 26 Dec 2026 20:25:04 +0000
-Message-ID: <607566.rc5062635387@nixpkgs.nixlore.dev>
-In-Reply-To: <607566.rc5062325124@nixpkgs.nixlore.dev>
-References: <607566@nixpkgs.nixlore.dev> <607566.rc5062325124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-pam: fix selinux-lockdir.patch for 1.7.4
+Date: Sat, 26 Dec 2026 20:25:38 +0000
+Message-ID: <607748.c8102491962@nixpkgs.nixlore.dev>
+In-Reply-To: <607748@nixpkgs.nixlore.dev>
+References: <607748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607566#discussion_r5062635387
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607748#issuecomment-8102491962
+X-GitHub-Login: d0s1s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cm/cmake-format/package.nix b/pkgs/by-name/cm/cmake-format/package.nix
-> @@ -1,32 +1,57 @@
-> [...]
-> +      awk '/^setup\(/ { count++; if (count == 2) exit } { print }' setup.py > setup.py.tmp
-> +      mv setup.py.tmp setup.py
-> +    ''
-> +    # Otherwise, pythonMetadataCheckPhase fails with:
-> +    #   No package metadata was found for cmake-format
-> +    + ''
-> +      substituteInPlace setup.py \
-> +        --replace \
-
-Good catch, I switched to `--replace-fail`.
+The failing CI jobs timed out during Set up job while downloading NixOS/nixpkgs (transient GitHub network issue).
