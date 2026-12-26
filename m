@@ -1,15 +1,17 @@
-From: "LoricAndre" <LoricAndre@users.noreply.github.com>
+From: "AlexNabokikh" <AlexNabokikh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nixd
+Subject: Re: [PATCH 0/1] tfsort: 0.8.1 -> 0.9.1
 Date: Sat, 26 Dec 2026 11:28:14 +0000
-Message-ID: <607435.reopened.1798284494@nixpkgs.nixlore.dev>
-In-Reply-To: <607435@nixpkgs.nixlore.dev>
-References: <607435@nixpkgs.nixlore.dev>
+Message-ID: <607600.r6514105063@nixpkgs.nixlore.dev>
+In-Reply-To: <607600@nixpkgs.nixlore.dev>
+References: <607600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607435
-X-GitHub-Login: LoricAndre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607600#pullrequestreview-6514105063
+X-GitHub-Login: AlexNabokikh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: AlexNabokikh <AlexNabokikh@users.noreply.github.com>
