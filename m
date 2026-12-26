@@ -1,37 +1,37 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] adios2: use meta.cmakeConfigModules
-Date: Sat, 26 Dec 2026 20:32:21 +0000
-Message-ID: <607759.patch.59d179536070@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] ale: use meta.cmakeConfigModules
+Date: Sat, 26 Dec 2026 20:32:22 +0000
+Message-ID: <607759.patch.75cd8727807e@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/59d1795360708a7c4f58d48e3032ca2343cff04f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/75cd8727807e3227a63416f63016d00a99c5cad0
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ad/adios2/package.nix | 2 +-
+ pkgs/by-name/al/ale/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ad/adios2/package.nix b/pkgs/by-name/ad/adios2/package.nix
-index d9560bb358eb..5f65dde8131c 100644
---- a/pkgs/by-name/ad/adios2/package.nix
-+++ b/pkgs/by-name/ad/adios2/package.nix
-@@ -199,7 +199,6 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/al/ale/package.nix b/pkgs/by-name/al/ale/package.nix
+index fa171c5b559c..4acf0a5003dd 100644
+--- a/pkgs/by-name/al/ale/package.nix
++++ b/pkgs/by-name/al/ale/package.nix
+@@ -56,7 +56,6 @@ stdenv.mkDerivation (finalAttrs: {
  
-   passthru.tests = {
-     cmake-config = testers.hasCmakeConfigModules {
--      moduleNames = [ "adios2" ];
+   passthru = {
+     tests.cmake-config = testers.hasCmakeConfigModules {
+-      moduleNames = [ "ale" ];
        package = finalAttrs.finalPackage;
      };
-   }
-@@ -215,5 +214,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.asl20;
+     updateScript = nix-update-script { };
+@@ -69,5 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.cc0;
+     maintainers = with lib.maintainers; [ arunoruto ];
      platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ qbisi ];
-+    cmakeConfigModules = [ "adios2" ];
++    cmakeConfigModules = [ "ale" ];
    };
  })
