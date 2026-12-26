@@ -1,31 +1,31 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] rose-pine-icon-theme: fix version
-Date: Sat, 26 Dec 2026 20:32:15 +0000
-Message-ID: <607759.patch.556c967d7719@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] selectdefaultapplication: fix version
+Date: Sat, 26 Dec 2026 20:32:16 +0000
+Message-ID: <607759.patch.79feed409e61@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/556c967d77198556e53eef8b91c98da04710bbdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/79feed409e61d4ee96370b82dd4b6ae456fbf21e
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ro/rose-pine-icon-theme/package.nix | 2 +-
+ pkgs/by-name/se/selectdefaultapplication/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ro/rose-pine-icon-theme/package.nix b/pkgs/by-name/ro/rose-pine-icon-theme/package.nix
-index 1319ad938193..960c3d219dba 100644
---- a/pkgs/by-name/ro/rose-pine-icon-theme/package.nix
-+++ b/pkgs/by-name/ro/rose-pine-icon-theme/package.nix
+diff --git a/pkgs/by-name/se/selectdefaultapplication/package.nix b/pkgs/by-name/se/selectdefaultapplication/package.nix
+index 1e813fde9264..108a4f5f21e4 100644
+--- a/pkgs/by-name/se/selectdefaultapplication/package.nix
++++ b/pkgs/by-name/se/selectdefaultapplication/package.nix
 @@ -7,7 +7,7 @@
  
- stdenvNoCC.mkDerivation {
-   pname = "rose-pine-icon-theme";
--  version = "unstable-2022-09-01";
-+  version = "2.2.0-unstable-2022-09-01";
+ stdenv.mkDerivation {
+   pname = "selectdefaultapplication";
+-  version = "unstable-2021-08-12";
++  version = "0-unstable-2021-08-12";
  
    src = fetchFromGitHub {
-     owner = "rose-pine";
+     owner = "sandsmark";
