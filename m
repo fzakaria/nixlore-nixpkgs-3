@@ -1,24 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport staging-26.11] python3Packages.numcodecs: 0.16.5 -> 0.17.1
-Date: Sat, 26 Dec 2026 21:45:26 +0000
-Message-ID: <607784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.numcodecs: use finalAttrs
+Date: Sat, 26 Dec 2026 21:45:27 +0000
+Message-ID: <607784.patch.05b0b3214270@nixpkgs.nixlore.dev>
+In-Reply-To: <607784@nixpkgs.nixlore.dev>
+References: <607784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607784/commits/05b0b32142708b28cf72bc62cd897c40771bcdb9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #601825.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 79e99aa691a0adcb2554aad8cd22418c7d798e81)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607784
-base-commit: c97ef36c346a4a0548f3f1faf51af6bb823d522f
+ pkgs/development/python-modules/numcodecs/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
+index ef6f77ba48fe..97b26ed5f709 100644
+--- a/pkgs/development/python-modules/numcodecs/default.nix
++++ b/pkgs/development/python-modules/numcodecs/default.nix
+@@ -28,13 +28,13 @@
+   zstd,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "numcodecs";
+   version = "0.16.5";
+   pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-DQ+2CFL4TAvZVDzE0que79N/yO/MQQrNR3fmKh0wAxg=";
+   };
+ 
+@@ -68,7 +68,7 @@ buildPythonPackage rec {
+     pyzstd
+     zstd
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+   disabledTestPaths = [
+     # https://github.com/zarr-developers/numcodecs/issues/815
+@@ -85,4 +85,4 @@ buildPythonPackage rec {
+     description = "Buffer compression and transformation codecs for use in data storage and communication applications";
+     maintainers = with lib.maintainers; [ doronbehar ];
+   };
+-}
++})
