@@ -1,17 +1,23 @@
-From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] keychron-udev-rules: stop exposing key presses through hidraw
-Date: Sat, 26 Dec 2026 22:12:19 +0000
-Message-ID: <607658.r6517357519@nixpkgs.nixlore.dev>
-In-Reply-To: <607658@nixpkgs.nixlore.dev>
-References: <607658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waypaper: 2.8 -> 2.9
+Date: Sat, 26 Dec 2026 22:12:49 +0000
+Message-ID: <607469.r6517349439@nixpkgs.nixlore.dev>
+In-Reply-To: <607469@nixpkgs.nixlore.dev>
+References: <607469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607658#pullrequestreview-6517357519
-X-GitHub-Login: Kruziikrel13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607469#pullrequestreview-6517349439
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Kruziikrel13 <Kruziikrel13@users.noreply.github.com>
+Built locally on `x86_64-linux` successfully.
+
+Tested the new slideshow functionality and it works.
+
+LGTM.
+
+Reviewed-by: magicquark <magicquark@users.noreply.github.com>
