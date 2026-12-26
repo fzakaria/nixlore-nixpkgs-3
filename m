@@ -1,28 +1,28 @@
-From: "pradyuman" <pradyuman@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.options.optionAttrSetToDocList: expose declarationPositions
-Date: Sat, 26 Dec 2026 22:20:16 +0000
-Message-ID: <607575.rc5063087802@nixpkgs.nixlore.dev>
-In-Reply-To: <607575.rc5061129635@nixpkgs.nixlore.dev>
-References: <607575@nixpkgs.nixlore.dev> <607575.rc5061129635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.fakeredis: disable incompatible and flaky tests
+Date: Sat, 26 Dec 2026 22:21:16 +0000
+Message-ID: <607794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607575#discussion_r5063087802
-X-GitHub-Login: pradyuman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607794
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -580,6 +580,7 @@ rec {
->            inherit name;
->            description = opt.description or null;
->            declarations = filter (x: x != unknownModule) opt.declarations;
-> +          declarationPositions = filter (pos: pos.file != unknownModule) (opt.declarationPositions or [ ]);
+## Summary
 
-Ah yeah, so I actually decided to include this filter to mimic the filter for `declarations` and try to keep the indexes aligned:
-```nix
-declarations = filter (x: x != unknownModule) opt.declarations; # existing
-declarationPositions = filter (pos: pos.file != unknownModule) (opt.declarationPositions or [ ]); # my change
-```
+- disable the strict-server variants of `test_increx_byfloat_bounds` because Valkey 9.2 returns full floating-point precision for saturation deltas (`2.4000000000000004` rather than the exact expected `2.4`)
+- disable `test_hash_fields_expire_in_order_and_once`, which relies on 20/40ms sleeps and fails when builders are heavily loaded
 
-That said, there isn't a guarantee that they match anyway, so my preference would be to let the consumer do any filtering on their end if we're comfortable with it. Just pushed up an update that removes this filter!
+Closes #607050.
+
+#### Test plan
+
+- [x] `nix-build -A python313Packages.fakeredis --no-out-link --show-trace --option sandbox false` on aarch64-darwin
+
+Generated with [Devin](https://devin.ai)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607794
+base-commit: 7f32a2e2eb87a9c5f42d2a18504006590a99f5e8
