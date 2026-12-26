@@ -1,23 +1,21 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "Levizor" <Levizor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aw-qt, aw-watcher-afk, aw-watcher-window: dont check python metadata
-Date: Sat, 26 Dec 2026 18:29:45 +0000
-Message-ID: <607726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lsd: fix completion installation
+Date: Sat, 26 Dec 2026 18:30:26 +0000
+Message-ID: <607727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607726
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607727
+X-GitHub-Login: Levizor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226182945.FPDtqcfi8ZVXulY7UGn-0UvZdaKF_qtrwDvwUd0srxo@z>
-
-Fixes activitywatch, seen failing here: https://hydra.nixos.org/build/358700752
-
-Upstream doesn't seem to bother giving each of these python packages a meaningful version.
-
-The version numbers that *are* listed in the various `pyproject.toml`s (see e.g. https://github.com/ActivityWatch/aw-watcher-window/blame/9db0e0a6cbca1d849bf763a383711b8d6eecfe19/pyproject.toml) have nothing to do with the version of ActivityWatch itself, and have not been bumped in ~7 years.
 
 ## Things done
+Cargo 1.100 changed its build script output layout from `target/<profile>/build/<pkg>-<hash>/out/` to `target/<profile>/build/<pkg>/<unit-hash>/out/`, causing `$releaseDir/build/lsd-*/out/*` to stop matching. Because `installShellCompletion` silently skips non-matching globs, all shell completions were dropped without failing the build.
+
+Upstream `lsd`'s `build.rs` already reads `SHELL_COMPLETIONS_DIR` (falling back to `OUT_DIR`). Setting `env.SHELL_COMPLETIONS_DIR = "completions";` and installing directly from `$SHELL_COMPLETIONS_DIR/{lsd.bash,lsd.fish,_lsd}`:
+
+Resolves #607714
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -26,7 +24,7 @@ The version numbers that *are* listed in the various `pyproject.toml`s (see e.g.
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -52,5 +50,5 @@ The version numbers that *are* listed in the various `pyproject.toml`s (see e.g.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607726
+GitHub: https://github.com/NixOS/nixpkgs/pull/607727
 base-commit: e35c67fb497c0f57f4b8bd40795c2fb92b467cf7
