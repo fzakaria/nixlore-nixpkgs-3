@@ -1,43 +1,18 @@
-From: "ekzyis" <ramdip.singhgill@gmail.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aflplusplus: 5.00c -> 5.03c
-Date: Sat, 26 Dec 2026 02:43:34 +0000
-Message-ID: <607477.patch.b2bf7a9c9c34@nixpkgs.nixlore.dev>
-In-Reply-To: <607477@nixpkgs.nixlore.dev>
-References: <607477@nixpkgs.nixlore.dev>
+Subject: Re: prusa-slicer: fails to build
+Date: Sat, 26 Dec 2026 02:42:52 +0000
+Message-ID: <607155.c8082714547@nixpkgs.nixlore.dev>
+In-Reply-To: <607155@nixpkgs.nixlore.dev>
+References: <607155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607477/commits/b2bf7a9c9c345b301ed265f4f30a793ed6dce57b
-X-GitHub-Login: ekzyis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607155#issuecomment-8082714547
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226024252.GRilnTEBcUExSRibmrlRFgz5LDfs2rSD8yGMSWQTkHE@z>
 
----
- pkgs/tools/security/aflplusplus/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+failed hydra build is at https://hydra.nixos.org/build/358298028, next time you can run `hydra-check prusa-slicer` to get this link. (also this is a build failure, not a bug.)
 
-diff --git a/pkgs/tools/security/aflplusplus/default.nix b/pkgs/tools/security/aflplusplus/default.nix
-index 26c394b75fed..5b86dc7af269 100644
---- a/pkgs/tools/security/aflplusplus/default.nix
-+++ b/pkgs/tools/security/aflplusplus/default.nix
-@@ -53,7 +53,7 @@ let
- 
-   aflplusplus = stdenvNoCC.mkDerivation rec {
-     pname = "aflplusplus";
--    version = "5.00c";
-+    version = "5.03c";
- 
-     src = fetchFromGitHub {
-       owner = "AFLplusplus";
-@@ -61,9 +61,9 @@ let
-       tag = "v${version}";
-       hash =
-         if withNyx then
--          "sha256-a11ff9cxaQd7I06xHDahrysuce92M5zSGsamTaFNLYU="
-+          "sha256-bA9sIUXbgK3qhg56ttiFkSQCPjs5q+5ejPxVWyqJpnE="
-         else
--          "sha256-lox5UYCSjp4Vu6oBc5+wZDBAufGaCiVxJqp74LDrw8k=";
-+          "sha256-kQ4f/4F3nlPp0wxG7HE3QSJvQYbfRy0BfYJMVGg1o4w=";
-       fetchSubmodules = withNyx;
-     };
- 
+Seems like the issue was fixed in unstable via https://github.com/prusa3d/PrusaSlicer/commit/eb049a6fac133d827a2316de2b7bfe31bc42dc6e but they didn't backport it to the stable branch
