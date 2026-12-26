@@ -1,19 +1,44 @@
-From: "jukremer" <jukremer@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] markdown-oxide: 0.25.12 -> 0.26.0
-Date: Sat, 26 Dec 2026 06:38:32 +0000
-Message-ID: <605292.r6512898671@nixpkgs.nixlore.dev>
-In-Reply-To: <605292@nixpkgs.nixlore.dev>
-References: <605292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cataclysm-dda{,-git}: fix darwin build by disabling -Werror
+Date: Sat, 26 Dec 2026 06:38:59 +0000
+Message-ID: <607535.c8086770438@nixpkgs.nixlore.dev>
+In-Reply-To: <607535@nixpkgs.nixlore.dev>
+References: <607535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605292#pullrequestreview-6512898671
-X-GitHub-Login: jukremer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607535#issuecomment-8086770438
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: jukremer <jukremer@users.noreply.github.com>
+Command: `nixpkgs-review pr 607535`
+Commit: `07f848af5cd4126c8269703605a0a49f93886c5a`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- cataclysm-dda-git
+- cataclysm-dda
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- cataclysm-dda
+- cataclysm-dda-git
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- cataclysm-dda
+- cataclysm-dda-git
