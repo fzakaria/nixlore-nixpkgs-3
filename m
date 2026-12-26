@@ -1,22 +1,24 @@
-From: "pradyuman" <pradyuman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.options.optionAttrSetToDocList: expose declarationPositions
-Date: Sat, 26 Dec 2026 22:09:25 +0000
-Message-ID: <607575.rc5063045111@nixpkgs.nixlore.dev>
-In-Reply-To: <607575.rc5061129635@nixpkgs.nixlore.dev>
-References: <607575@nixpkgs.nixlore.dev> <607575.rc5061129635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] croaring: 5.6.1 -> 5.7.1
+Date: Sat, 26 Dec 2026 22:09:37 +0000
+Message-ID: <607790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607575#discussion_r5063045111
-X-GitHub-Login: pradyuman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607790
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -580,6 +580,7 @@ rec {
->            inherit name;
->            description = opt.description or null;
->            declarations = filter (x: x != unknownModule) opt.declarations;
-> +          declarationPositions = filter (pos: pos.file != unknownModule) (opt.declarationPositions or [ ]);
+Bot-based backport to `release-26.11`, triggered by a label in #606991.
 
-Makes sense!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607790
+base-commit: 8789496fa19d9e7a330a97e36691d738fff8d9ef
