@@ -1,27 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequoia-sq: disable tests (always fail on rust-1.100)
-Date: Sat, 26 Dec 2026 16:53:41 +0000
-Message-ID: <606973.rc5061719570@nixpkgs.nixlore.dev>
-In-Reply-To: <606973.patch.45e0e8516d1a@nixpkgs.nixlore.dev>
-References: <606973@nixpkgs.nixlore.dev> <606973.patch.45e0e8516d1a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zc-buildout: 5.1.1 -> 6.1.0
+Date: Sat, 26 Dec 2026 16:53:44 +0000
+Message-ID: <591843.r6515852170@nixpkgs.nixlore.dev>
+In-Reply-To: <591843@nixpkgs.nixlore.dev>
+References: <591843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606973#discussion_r5061719570
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591843#pullrequestreview-6515852170
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
-> @@ -55,9 +55,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
->  
-> -  doCheck = true;
-> +  # Had to disable checks and installchecks on rust 1.100 untils fixed upstream:
-> +  #   https://gitlab.com/sequoia-pgp/sequoia-sq/-/work_items/677
-> +  doCheck = false;
->    nativeInstallCheckInputs = [ versionCheckHook ];
-> -  doInstallCheck = true;
-> +  doInstallCheck = false;
+Approved.
 
-This still works.
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
