@@ -1,15 +1,28 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tsx: fix missing package.json
-Date: Sat, 26 Dec 2026 17:59:32 +0000
-Message-ID: <604914.merged.1798307972@nixpkgs.nixlore.dev>
-In-Reply-To: <604914@nixpkgs.nixlore.dev>
-References: <604914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livedl: fix version
+Date: Sat, 26 Dec 2026 17:59:34 +0000
+Message-ID: <606068.rc5062029454@nixpkgs.nixlore.dev>
+In-Reply-To: <606068.patch.7556a9707f87@nixpkgs.nixlore.dev>
+References: <606068@nixpkgs.nixlore.dev> <606068.patch.7556a9707f87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606068#discussion_r5062029454
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff703c057b1ef065fcd36242b8c6c7f6183858e5.
+> diff --git a/pkgs/by-name/li/livedl/package.nix b/pkgs/by-name/li/livedl/package.nix
+> @@ -6,7 +6,7 @@
+>  
+>  buildGoModule {
+>    pname = "livedl";
+> -  version = "unstable-2021-05-16";
+> +  version = "20181215.35-unstable-2021-05-16";
+
+Per https://github.com/NixOS/nixpkgs/blob/a325b4f5c4a70eeae28b69b26a8995dd10a862a3/pkgs/README.md?plain=1#L484:
+
+
+```suggestion
+  version = "0-unstable-2021-05-16";
+```
