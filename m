@@ -1,49 +1,31 @@
-From: "rntpts" <git@rntpts.de>
+From: "Diax170" <Diax170@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fleet: enable structuredAttrs
-Date: Tue, 22 Dec 2026 11:03:14 +0000
-Message-ID: <605951.patch.f60e6dc36051@nixpkgs.nixlore.dev>
-In-Reply-To: <605951@nixpkgs.nixlore.dev>
-References: <605951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scroll: init at 1.12.22
+Date: Sat, 26 Dec 2026 09:57:43 +0000
+Message-ID: <544657.rc5059945112@nixpkgs.nixlore.dev>
+In-Reply-To: <544657.rc5056887900@nixpkgs.nixlore.dev>
+References: <544657@nixpkgs.nixlore.dev> <544657.rc5056887900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605951/commits/f60e6dc36051bfa6faf51592b516887753fc2268
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657#discussion_r5059945112
+X-GitHub-Login: Diax170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fleet/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/sc/scroll/package.nix b/pkgs/by-name/sc/scroll/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  withBaseWrapper ? true,
+> +  extraSessionCommands ? "",
+> +  withGtkWrapper ? false,
+> +  extraOptions ? [ ], # E.g.: [ "--verbose" ]
+> +  # Used by the NixOS module:
+> +  isNixOS ? false,
+> +
+> +  enableXWayland ? true,
 
-diff --git a/pkgs/by-name/fl/fleet/package.nix b/pkgs/by-name/fl/fleet/package.nix
-index 777e7012ced6..0bb9f68ae72e 100644
---- a/pkgs/by-name/fl/fleet/package.nix
-+++ b/pkgs/by-name/fl/fleet/package.nix
-@@ -24,6 +24,8 @@ let
-     pname = "${pname}-frontend";
-     inherit version src;
- 
-+    __structuredAttrs = true;
-+
-     nativeBuildInputs = [
-       yarnConfigHook
-       yarnBuildHook
-@@ -35,7 +37,7 @@ let
-       hash = "sha256-yKTz9aGcrcgopyqF3QUMX9sdJHEWRx8UfMUoiDhGDJY=";
-     };
- 
--    NODE_ENV = "production";
-+    env.NODE_ENV = "production";
-     yarnBuildScript = "webpack";
- 
-     preBuild = ''
-@@ -58,6 +60,8 @@ in
- buildGoModule (finalAttrs: {
-   inherit pname version src;
- 
-+  __structuredAttrs = true;
-+
-   vendorHash = "sha256-FIPWgHmiqfeXhhMc4DsZed/ajQnhEuD1DMXe/88lG+I=";
- 
-   subPackages = [
+Thanks for catching that
+
+> wlroots| Message: Install "xcb-ewmh" or pass "-Dxwayland=disabled".
+
+The fix looks simple enough
