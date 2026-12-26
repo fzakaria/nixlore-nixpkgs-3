@@ -1,44 +1,25 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kraft-invoicing: init at 2.1.0
-Date: Sat, 26 Dec 2026 17:44:56 +0000
-Message-ID: <492567.c8099328151@nixpkgs.nixlore.dev>
-In-Reply-To: <492567@nixpkgs.nixlore.dev>
-References: <492567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dasbus: fix version
+Date: Sat, 26 Dec 2026 17:45:59 +0000
+Message-ID: <604879.rc5061956590@nixpkgs.nixlore.dev>
+In-Reply-To: <604879.patch.a7f252485510@nixpkgs.nixlore.dev>
+References: <604879@nixpkgs.nixlore.dev> <604879.patch.a7f252485510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#issuecomment-8099328151
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604879#discussion_r5061956590
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/dasbus/default.nix b/pkgs/development/python-modules/dasbus/default.nix
+> @@ -10,7 +10,7 @@
+>  
+>  buildPythonPackage {
+>    pname = "dasbus";
+> -  version = "unstable-11-10-2022";
+> +  version = "1.7-2022-unstable-11-10";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
-
-Command: `nixpkgs-review pr 492567`
-Commit: [`6ecfb7613f3a6359371fa1461334995ee815edba`](https://github.com/NixOS/nixpkgs/commit/6ecfb7613f3a6359371fa1461334995ee815edba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ecfb7613f3a6359371fa1461334995ee815edba..pull/492567/head))
-Merge: [`839d71c201aae72c3366c8cdad931156794d4558`](https://github.com/NixOS/nixpkgs/commit/839d71c201aae72c3366c8cdad931156794d4558)
-
-Triggered by @dshatz (23437798)
-Logs: https://github.com/dshatz/nixpkgs-review-gha/actions/runs/51819471298/attempts/4
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- kraft-invoicing
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- kraft-invoicing
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+```suggestion
+  version = "1.7-unstable-2022-11-10";
+```
