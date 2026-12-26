@@ -1,36 +1,15 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] packsquash: fix build with rust 1.100
-Date: Sat, 26 Dec 2026 03:57:41 +0000
-Message-ID: <607497.patch.267e8d422518@nixpkgs.nixlore.dev>
-In-Reply-To: <607497@nixpkgs.nixlore.dev>
-References: <607497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse-lts: 26.8.64.6-lts -> 26.8.76.5-lts
+Date: Sat, 26 Dec 2026 03:57:48 +0000
+Message-ID: <607295.merged.1798257468@nixpkgs.nixlore.dev>
+In-Reply-To: <607295@nixpkgs.nixlore.dev>
+References: <607295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607497/commits/267e8d4225180b4ca7d5fbac586a142100b3d114
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607295
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- pkgs/by-name/pa/packsquash/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/pa/packsquash/package.nix b/pkgs/by-name/pa/packsquash/package.nix
-index 9915b296aab4..3de664682b08 100644
---- a/pkgs/by-name/pa/packsquash/package.nix
-+++ b/pkgs/by-name/pa/packsquash/package.nix
-@@ -20,6 +20,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-dx2Cm2zNr9FARd1fc6ehynxrA1qHwtQQGMmEbGuc0dk=";
- 
-+  # Fix build with rust ≥1.100: https://github.com/RustAudio/dasp/pull/204
-+  postPatch = ''
-+    substituteInPlace $cargoDepsCopy/*/dasp_signal-*/src/ops.rs \
-+      --replace-fail 'core::intrinsics::sinf64(x)' 'core::intrinsics::sin(x)'
-+  '';
-+
-   env = {
-     # Requires nightly toolchain for feature(core_intrinsics)
-     RUSTC_BOOTSTRAP = 1;
+Merged into master as e5faab7beb4d27f4d938544374b0a1c2ca9e8b79.
