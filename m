@@ -1,17 +1,34 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pykeepass: fix tests with pyotp 2.12
-Date: Sat, 26 Dec 2026 18:19:37 +0000
-Message-ID: <607720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/wrappers: expose in system.build
+Date: Sat, 26 Dec 2026 18:21:10 +0000
+Message-ID: <607723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607720
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607723
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226181937.geOnRh7-JPy8fUyNkDt3rGIiaU185lNyjChLdMqopZg@z>
 
-pyotp 2.12 rejects the short secret in the test databases.
+To verify this is important, run this:
+
+```sh
+env -u NIX_PATH nix build -L -f ./nixos config.system.build.securityWrappers --arg configuration '{
+    nixpkgs.buildPlatform   = "x86_64-linux";
+    nixpkgs.hostPlatform    = "armv7l-linux";
+    fileSystems."/".device  = "/dev/sda1";
+    fileSystems."/".fsType  = "ext4";
+    boot.loader.grub.enable = false;
+  }'
+```
+
+Before and after the last commit, and you should see the failure clearly. Relevant PRs:
+
+- https://github.com/spotdemo4/trevpkgs/pull/1301
+- https://github.com/NixOS/nixpkgs/pull/515233
+- https://github.com/NixOS/nixpkgs/pull/597236
+- https://github.com/NixOS/nixpkgs/issues/606625 (fixed by this PR)
+- https://github.com/NixOS/nixpkgs/pull/605470
 
 ## Things done
 
@@ -19,6 +36,7 @@ pyotp 2.12 rejects the short secret in the test databases.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
+  - [x] x86_64-linux -> armv7l-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -48,5 +66,5 @@ pyotp 2.12 rejects the short secret in the test databases.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607720
-base-commit: 96e767c16063596ebf212ca11db6e374be5b54f5
+GitHub: https://github.com/NixOS/nixpkgs/pull/607723
+base-commit: 9d067b6d8e106bbe3c4d0e70d206da9d5dc45d98
