@@ -1,17 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnircm: init at 1.1.1
-Date: Sat, 26 Dec 2026 19:39:26 +0000
-Message-ID: <607113.rc5062452816@nixpkgs.nixlore.dev>
-In-Reply-To: <607113.rc5052189304@nixpkgs.nixlore.dev>
-References: <607113@nixpkgs.nixlore.dev> <607113.rc5052189304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livedl: fix version
+Date: Sat, 26 Dec 2026 19:40:01 +0000
+Message-ID: <606068.merged.1798314001@nixpkgs.nixlore.dev>
+In-Reply-To: <606068@nixpkgs.nixlore.dev>
+References: <606068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607113#discussion_r5062452816
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606068
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/om/omnircm/70-switch.rules b/pkgs/by-name/om/omnircm/70-switch.rules
-
-I think it would make sense to in-line the udev rule instead of vendoring a separate file since it's just one line.
+Merged into master as 90c19dda47c46776922299316c3a4c0cf7463c25.
