@@ -1,33 +1,34 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] yutto: substituteInPlace -> pythonRelaxBuildSystem for uv_build
-Date: Sat, 26 Dec 2026 19:33:47 +0000
-Message-ID: <607736.patch.352517623b7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python3Packages.aio-ownet: substituteInPlace -> pythonRelaxBuildSystem for uv_build
+Date: Sat, 26 Dec 2026 19:33:48 +0000
+Message-ID: <607736.patch.21d2f2baae8b@nixpkgs.nixlore.dev>
 In-Reply-To: <607736@nixpkgs.nixlore.dev>
 References: <607736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607736/commits/352517623b7c328cf7e62a66e06521fa2a27bb99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607736/commits/21d2f2baae8b886ab71ffb8ac55580c6869b268a
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/yu/yutto/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/python-modules/aio-ownet/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/yu/yutto/package.nix b/pkgs/by-name/yu/yutto/package.nix
-index fa4675023135..a112fc60ec62 100644
---- a/pkgs/by-name/yu/yutto/package.nix
-+++ b/pkgs/by-name/yu/yutto/package.nix
-@@ -56,9 +56,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     makeWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ ffmpeg ]})
-   '';
+diff --git a/pkgs/development/python-modules/aio-ownet/default.nix b/pkgs/development/python-modules/aio-ownet/default.nix
+index ba0fea440391..a0fdd5d81f7d 100644
+--- a/pkgs/development/python-modules/aio-ownet/default.nix
++++ b/pkgs/development/python-modules/aio-ownet/default.nix
+@@ -20,10 +20,7 @@ buildPythonPackage rec {
+     hash = "sha256-+RIfCtLQu2OBBlj5Lcd7/iiXMuSlvJq3EcXBaXw4T1I=";
+   };
  
 -  postPatch = ''
--    sed -ie 's/requires = \["uv_build[^"]*"]/requires = ["uv_build"]/' pyproject.toml
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "uv_build>=0.12.21,<0.13" "uv_build"
 -  '';
 +  pythonRelaxBuildSystem = [ "uv_build" ];
  
-   pythonImportsCheck = [ "yutto" ];
- 
+   nativeBuildInputs = [
+     pyprojectVersionPatchHook
