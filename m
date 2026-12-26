@@ -1,24 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.bayespy: 0.6.1 -> 0.6.6
-Date: Sat, 26 Dec 2026 17:03:58 +0000
-Message-ID: <607699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.bayespy: 0.6.1 -> 0.6.6
+Date: Sat, 26 Dec 2026 17:03:59 +0000
+Message-ID: <607699.patch.360bcabef9d3@nixpkgs.nixlore.dev>
+In-Reply-To: <607699@nixpkgs.nixlore.dev>
+References: <607699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607699/commits/360bcabef9d3980bdd39681902178d661352f522
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #591831.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Codex (GPT-6)
+(cherry picked from commit efdd5fd30fe6a3a2c4cf484453386b848c3aa06c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607699
-base-commit: 82321ce8dfcc85fcc3faa53ef8887658ac9d6a71
+ pkgs/development/python-modules/bayespy/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bayespy/default.nix b/pkgs/development/python-modules/bayespy/default.nix
+index 824fd0694a97..58a20e6148d8 100644
+--- a/pkgs/development/python-modules/bayespy/default.nix
++++ b/pkgs/development/python-modules/bayespy/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "bayespy";
+-  version = "0.6.1";
++  version = "0.6.6";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bayespy";
+     repo = "bayespy";
+     tag = version;
+-    hash = "sha256-kx87XY4GCL1PQIeZyovEbrPyCC/EVA6Hdvt+3P/D6VI=";
++    hash = "sha256-gxvfUaRFZASZCWcwuM57J3opKKlhaBW8u3uPl08/lXw=";
+   };
+ 
+   patches = [
+@@ -31,9 +31,9 @@ buildPythonPackage rec {
+   ];
+ 
+   postPatch = ''
+-    substituteInPlace versioneer.py \
+-      --replace-fail SafeConfigParser ConfigParser \
+-      --replace-fail readfp read_file
++    sed -i setup.cfg \
++      -e '/tag_build =/d' \
++      -e '/tag_date =/d'
+   '';
+ 
+   build-system = [ setuptools ];
