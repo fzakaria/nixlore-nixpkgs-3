@@ -1,58 +1,39 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] valgrind: fix cross compilation
-Date: Sat, 26 Dec 2026 22:37:10 +0000
-Message-ID: <607805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] valgrind: fix cross compilation
+Date: Sat, 26 Dec 2026 22:37:11 +0000
+Message-ID: <607805.patch.8e0473800e8e@nixpkgs.nixlore.dev>
+In-Reply-To: <607805@nixpkgs.nixlore.dev>
+References: <607805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607805/commits/8e0473800e8e3270d0470d3a29c798f31067bff4
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes this error:
-```
-checking if gcc supports the armv82 feature flag and assembler supports v8.2 instructions... no
-checking if armv82-a+dotprod is supported for tests... configure: error: in '/build/valgrind-3.28.0':
-configure: error: cannot run test program while cross compiling
-See 'config.log' for more details
-```
-See https://bugs.kde.org/show_bug.cgi?id=527723
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux (pkgsCross.riscv64.valgrind, pkgsCross.riscv64.alsa-utils (depends on valgrind))
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+https://bugs.kde.org/show_bug.cgi?id=527723
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607805
-base-commit: 0f8f12d4c8425b612de517e0de450f59a6f23a43
+ pkgs/by-name/va/valgrind/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/va/valgrind/package.nix b/pkgs/by-name/va/valgrind/package.nix
+index 1ff9b06ef834..e171a46ce7a6 100644
+--- a/pkgs/by-name/va/valgrind/package.nix
++++ b/pkgs/by-name/va/valgrind/package.nix
+@@ -46,6 +46,15 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://git.yoctoproject.org/poky/plain/meta/recipes-devtools/valgrind/valgrind/use-appropriate-march-mcpu-mfpu-for-ARM-test-apps.patch?id=b7a9250590a16f1bdc8c7b563da428df814d4292";
+       sha256 = "sha256-sBZzn98Sf/ETFv8ubivgA6Y6fBNcyR8beB3ICDAyAH0=";
+     })
++  ]
++  ++ lib.optionals (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) [
++    # https://bugs.kde.org/show_bug.cgi?id=527723
++    (fetchpatch {
++      name = "configure-arm64-probes-cross.patch";
++      url = "https://sourceware.org/git/?p=valgrind.git;a=patch;h=74e91f2970fc90a76f616c679a81b98e1f303257";
++      excludes = [ "NEWS" ];
++      hash = "sha256-ESIF3kvjtBKT21IY5u9P25oS18gj/Hvw3ZY+SUDWC8s=";
++    })
+   ];
+ 
+   outputs = [
