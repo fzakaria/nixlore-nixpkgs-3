@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: 0.1.68 -> 0.1.69
-Date: Sat, 26 Dec 2026 09:42:51 +0000
-Message-ID: <607540.c8089983860@nixpkgs.nixlore.dev>
-In-Reply-To: <607540@nixpkgs.nixlore.dev>
-References: <607540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bgrep: init at 0.1.7
+Date: Sat, 26 Dec 2026 09:43:14 +0000
+Message-ID: <601663.c8089990698@nixpkgs.nixlore.dev>
+In-Reply-To: <601663@nixpkgs.nixlore.dev>
+References: <601663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607540#issuecomment-8089983860
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601663#issuecomment-8089990698
+X-GitHub-Login: adrian-gierakowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@EpicEric wants to merge this PR.
+https://github.com/NixOS/nixpkgs/blob/6de8ffa7d471dd3da336362f19b5a296dee6a4bc/pkgs/by-name/uu/uutils-coreutils/package.nix#L115
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: EpicEric is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: EpicEric is a maintainer of all touched packages on the master branch.
+> > [@niklaskorz](https://github.com/niklaskorz)
+> > > I believe this PR as well does not satisfy the package relevance criteria
+> > 
+> > 
+> > as published where?
+> 
+> https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+thanks, you mean this paragraph?
+
+> How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories.
