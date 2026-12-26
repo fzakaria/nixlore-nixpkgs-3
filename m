@@ -1,31 +1,31 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xen: enable structuredAttrs
-Date: Sat, 26 Dec 2026 22:49:40 +0000
-Message-ID: <607807.patch.5909d85ca7e3@nixpkgs.nixlore.dev>
-In-Reply-To: <607807@nixpkgs.nixlore.dev>
-References: <607807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: fix cross compiling
+Date: Sat, 26 Dec 2026 22:56:18 +0000
+Message-ID: <603495.rc5063266503@nixpkgs.nixlore.dev>
+In-Reply-To: <603495.patch.4ea91c084981@nixpkgs.nixlore.dev>
+References: <603495@nixpkgs.nixlore.dev> <603495.patch.4ea91c084981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607807/commits/5909d85ca7e398ad77b606f9f976e70dda2494a4
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603495#discussion_r5063266503
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xe/xen/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/at/atuin/package.nix b/pkgs/by-name/at/atuin/package.nix
+> @@ -43,6 +43,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +    sqlite
+> +  ];
+> +
+> +  # Required when cross compiling because pkg-config-rs can't use PKG_CONFIG_PATH_FOR_BUILD directly:
+> +  # https://github.com/rust-lang/pkg-config-rs/issues/139
+> +  preConfigure = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+> +    export PKG_CONFIG_PATH_${lib.toLower stdenv.buildPlatform.rust.cargoEnvVarTarget}="$PKG_CONFIG_PATH_FOR_BUILD"
+> +  '';
 
-diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index 4bdd3ad65da4..10200f9bb794 100644
---- a/pkgs/by-name/xe/xen/package.nix
-+++ b/pkgs/by-name/xe/xen/package.nix
-@@ -450,6 +450,8 @@ stdenv.mkDerivation (finalAttrs: {
-     };
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     branch = majorMinor finalAttrs.version;
- 
+This works too and imo less hacky:
+
+```suggestion
+  env.HOST_PKG_CONFIG = "pkg-config";
+```
