@@ -1,42 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.httpx2: 2.18.1 -> 2.18.3
-Date: Sat, 26 Dec 2026 03:15:12 +0000
-Message-ID: <607487.patch.663b44697849@nixpkgs.nixlore.dev>
-In-Reply-To: <607487@nixpkgs.nixlore.dev>
-References: <607487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] charls: 2.4.5 -> 2.4.6
+Date: Sat, 26 Dec 2026 03:16:22 +0000
+Message-ID: <607466.c8083297493@nixpkgs.nixlore.dev>
+In-Reply-To: <607466@nixpkgs.nixlore.dev>
+References: <607466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607487/commits/663b44697849b2841def5afb24210b99990e49ff
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607466#issuecomment-8083297493
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pydantic/httpx2/compare/v2.18.1...v2.18.3
+@bcdarwin wants to merge this PR.
 
-Changelog: https://github.com/pydantic/httpx2/blob/v2.18.3/src/httpx2/CHANGELOG.md
----
- pkgs/development/python-modules/httpx2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: bcdarwin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: bcdarwin is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/development/python-modules/httpx2/default.nix b/pkgs/development/python-modules/httpx2/default.nix
-index 307b951e546e..811990cf3423 100644
---- a/pkgs/development/python-modules/httpx2/default.nix
-+++ b/pkgs/development/python-modules/httpx2/default.nix
-@@ -43,14 +43,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "httpx2";
--  version = "2.18.1";
-+  version = "2.18.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "httpx2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ydotOA0Sh+Me/9RHhA3xgFWVvwG1+P+h7T8lLf2ggYs=";
-+    hash = "sha256-GaZJjlQ3fRzO8gx0dDeT9yiYQI1OrSyV4kT7YfQyy0k=";
-   };
- 
-   postPatch = ''
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
