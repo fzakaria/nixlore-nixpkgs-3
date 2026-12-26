@@ -1,34 +1,15 @@
-From: "Polyfloyd" <floyd@polyfloyd.nl>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] zitadel: Drop nrabulinski as maintainer
-Date: Mon, 14 Dec 2026 23:16:06 +0000
-Message-ID: <602551.patch.98faad60701e@nixpkgs.nixlore.dev>
-In-Reply-To: <602551@nixpkgs.nixlore.dev>
-References: <602551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-town: 24.2.0 -> 24.3.0
+Date: Sat, 26 Dec 2026 20:46:58 +0000
+Message-ID: <607140.merged.1798318018@nixpkgs.nixlore.dev>
+In-Reply-To: <607140@nixpkgs.nixlore.dev>
+References: <607140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602551/commits/98faad60701ea806dbfcbf0186d164fac1d85078
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607140
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zi/zitadel/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/zi/zitadel/package.nix b/pkgs/by-name/zi/zitadel/package.nix
-index 493e2a1e7e22..e39149d28dda 100644
---- a/pkgs/by-name/zi/zitadel/package.nix
-+++ b/pkgs/by-name/zi/zitadel/package.nix
-@@ -187,7 +187,10 @@ buildGoModule rec {
-       lib.licenses.mit
-     ];
-     sourceProvenance = [ lib.sourceTypes.fromSource ];
--    maintainers = [ lib.maintainers.nrabulinski ];
-+    maintainers = [ ];
-+    knownVulnerabilities = [
-+      "Zitadel has no active maintainer in nixpkgs and is not keeping up with the many reported vulnerabilities"
-+    ];
-     mainProgram = "zitadel";
-   };
- }
+Merged into master as 81673d6f6b0f65574cd6c52c81d188f924b24095.
