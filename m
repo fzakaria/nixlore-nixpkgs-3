@@ -1,27 +1,27 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.caido-sdk-client: substituteInPlace -> pythonRelaxBuildSystem for uv_build
-Date: Sat, 26 Dec 2026 19:34:01 +0000
-Message-ID: <607736.patch.c029f0fc4a6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.caido-server-auth: substituteInPlace -> pythonRelaxBuildSystem for uv_build
+Date: Sat, 26 Dec 2026 19:34:02 +0000
+Message-ID: <607736.patch.db181a47109e@nixpkgs.nixlore.dev>
 In-Reply-To: <607736@nixpkgs.nixlore.dev>
 References: <607736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607736/commits/c029f0fc4a6ad511e558b50dbcdfb69c60ad9995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607736/commits/db181a47109ee04c9af861c392c61462c5e5555b
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/caido-sdk-client/default.nix | 5 +----
+ .../development/python-modules/caido-server-auth/default.nix | 5 +----
  1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/caido-sdk-client/default.nix b/pkgs/development/python-modules/caido-sdk-client/default.nix
-index c43ae15e741c..3cff17b36b3c 100644
---- a/pkgs/development/python-modules/caido-sdk-client/default.nix
-+++ b/pkgs/development/python-modules/caido-sdk-client/default.nix
-@@ -23,10 +23,7 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-lOeCi/FzvtoHFYBDs3mFgGwghY7pBFh72o/wy8pigIA=";
+diff --git a/pkgs/development/python-modules/caido-server-auth/default.nix b/pkgs/development/python-modules/caido-server-auth/default.nix
+index 5894b83641b7..292fda3d867d 100644
+--- a/pkgs/development/python-modules/caido-server-auth/default.nix
++++ b/pkgs/development/python-modules/caido-server-auth/default.nix
+@@ -18,10 +18,7 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-XuqlS9X4y4QMRK+jHLpiiuzMyEXJZScT7RAodHwxsHA=";
    };
  
 -  postPatch = ''
