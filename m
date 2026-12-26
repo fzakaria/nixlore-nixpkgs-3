@@ -1,19 +1,15 @@
-From: "friedow" <friedow@users.noreply.github.com>
+From: "imcvampire" <imcvampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-compass: 1.54.0 -> 1.55.0
-Date: Sat, 26 Dec 2026 11:48:14 +0000
-Message-ID: <606789.r6514192866@nixpkgs.nixlore.dev>
-In-Reply-To: <606789@nixpkgs.nixlore.dev>
-References: <606789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] orca-ide: init at 1.4.274
+Date: Sat, 26 Dec 2026 11:50:19 +0000
+Message-ID: <585502.c8092246008@nixpkgs.nixlore.dev>
+In-Reply-To: <585502@nixpkgs.nixlore.dev>
+References: <585502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606789#pullrequestreview-6514192866
-X-GitHub-Login: friedow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585502#issuecomment-8092246008
+X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested locally, works fine :)
-
-Reviewed-by: friedow <friedow@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
