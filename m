@@ -1,16 +1,26 @@
-From: "micgor32" <micgor32@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: fix vulkan build with prefetch shaderc deps
-Date: Fri, 25 Dec 2026 20:00:59 +0000
-Message-ID: <605331.c8075203626@nixpkgs.nixlore.dev>
-In-Reply-To: <605331@nixpkgs.nixlore.dev>
-References: <605331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uefitool: A77 -> A78
+Date: Sat, 26 Dec 2026 08:30:54 +0000
+Message-ID: <603488.c8088709934@nixpkgs.nixlore.dev>
+In-Reply-To: <603488@nixpkgs.nixlore.dev>
+References: <603488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605331#issuecomment-8075203626
-X-GitHub-Login: micgor32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603488#issuecomment-8088709934
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225200059.HwzqKNQFJ7lQT6hMq6yI7dacNl7MdtdFYU8doWr5PIQ@z>
 
-once https://github.com/ggml-org/llama.cpp/pull/35084 is merged, we could use the shaderc from nixpkgs again instead of the refs pinned upstream in sources.json.
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603488`
+Commit: `08eca3b9211adbcc5984e31cb3e4b16b33f109a9`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- uefitool (uefitoolPackages.new-engine)
