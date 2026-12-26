@@ -1,79 +1,30 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moonotype: init at 1.6.0
-Date: Sat, 26 Dec 2026 17:21:52 +0000
-Message-ID: <607707.patch.ecc91344e8f1@nixpkgs.nixlore.dev>
-In-Reply-To: <607707@nixpkgs.nixlore.dev>
-References: <607707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clouddrive2: 1.2.3 -> 1.2.5
+Date: Sat, 26 Dec 2026 17:30:07 +0000
+Message-ID: <606685.c8099031367@nixpkgs.nixlore.dev>
+In-Reply-To: <606685@nixpkgs.nixlore.dev>
+References: <606685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607707/commits/ecc91344e8f1264dcc57fcfff3a0b8d808152f8a
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606685#issuecomment-8099031367
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moonotype/package.nix | 54 +++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/mo/moonotype/package.nix
+@L-Trump wants to merge this PR.
 
-diff --git a/pkgs/by-name/mo/moonotype/package.nix b/pkgs/by-name/mo/moonotype/package.nix
-new file mode 100644
-index 000000000000..9eca069beb5b
---- /dev/null
-+++ b/pkgs/by-name/mo/moonotype/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  installFonts,
-+  nix-update-script,
-+}:
-+
-+buildNpmPackage (finalAttrs: {
-+  pname = "moonotype";
-+  version = "1.6.0";
-+  __structuredAttrs = true;
-+
-+  outputs = [
-+    "out"
-+    "webfont"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "Cherry";
-+    repo = "moonotype";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-8qKhACEND1Z7RawVP4UYfpCZUol8BU9m6LE12N1X73I=";
-+  };
-+
-+  npmDepsHash = "sha256-Kf1ZQYLr294+FvOEzx+uRvdUqguW2/tLjMvVXT74yFA=";
-+
-+  nativeBuildInputs = [ installFonts ];
-+
-+  dontNpmInstall = true;
-+
-+  # Remove the cache-busted duplicate generated for the website
-+  preInstall = ''
-+    cd dist
-+    rm -f moonotype.*.woff2
-+  '';
-+
-+  postInstall = ''
-+    install -Dm644 OFL.txt -t "$out/share/doc/moonotype"
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Font that runs Lua";
-+    homepage = "https://github.com/Cherry/moonotype";
-+    changelog = "https://github.com/Cherry/moonotype/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      mit
-+      ofl
-+    ];
-+    maintainers = with lib.maintainers; [ drupol ];
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: L-Trump is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: L-Trump is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
