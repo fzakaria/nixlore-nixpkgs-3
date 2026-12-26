@@ -1,43 +1,37 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] viskores: use meta.{pkg,cmake}ConfigModules, add test
-Date: Sat, 26 Dec 2026 20:33:14 +0000
-Message-ID: <607759.patch.165f4a8e1ae4@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] vtk-dicom: use meta.cmakeConfigModules
+Date: Sat, 26 Dec 2026 20:33:15 +0000
+Message-ID: <607759.patch.30c252bdf0e3@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/165f4a8e1ae41df4685bd22b153d71c48c00a5ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/30c252bdf0e352a4b175cb853e4de6b227867aee
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vi/viskores/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/vt/vtk-dicom/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/vi/viskores/package.nix b/pkgs/by-name/vi/viskores/package.nix
-index 6e48db339efb..71bbfd4b8cd3 100644
---- a/pkgs/by-name/vi/viskores/package.nix
-+++ b/pkgs/by-name/vi/viskores/package.nix
-@@ -43,9 +43,9 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "Viskores_INSTALL_SHARE_DIR" "share/viskores")
-   ];
+diff --git a/pkgs/by-name/vt/vtk-dicom/package.nix b/pkgs/by-name/vt/vtk-dicom/package.nix
+index dd49a48acc8b..bee58c198de6 100644
+--- a/pkgs/by-name/vt/vtk-dicom/package.nix
++++ b/pkgs/by-name/vt/vtk-dicom/package.nix
+@@ -48,7 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
+     };
  
--  passthru.tests.cmake-config = testers.hasCmakeConfigModules {
--    moduleNames = [ "Viskores" ];
--    package = finalAttrs.finalPackage;
-+  passthru.tests = {
-+    pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
-+    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
+     cmake-config = testers.hasCmakeConfigModules {
+-      moduleNames = [ "DICOM" ];
+       package = finalAttrs.finalPackage;
+     };
    };
- 
-   meta = {
-@@ -55,5 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.bsd3;
+@@ -63,5 +62,6 @@ stdenv.mkDerivation (finalAttrs: {
+       bcdarwin
+     ];
      platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ qbisi ];
-+    pkgConfigModules = [ "viskores" ];
-+    cmakeConfigModules = [ "Viskores" ];
++    cmakeConfigModules = [ "DICOM" ];
    };
  })
