@@ -1,50 +1,132 @@
-From: "wvhulle" <wvhulle@users.noreply.github.com>
+From: "Willem Vanhulle" <willemvanhulle@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lazaret: init at 0.5.0-unstable-2026-12-21
-Date: Sat, 26 Dec 2026 14:27:37 +0000
-Message-ID: <607655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lazaret: init at 0.5.0-unstable-2026-12-21
+Date: Sat, 26 Dec 2026 14:27:38 +0000
+Message-ID: <607655.patch.269a369f8339@nixpkgs.nixlore.dev>
+In-Reply-To: <607655@nixpkgs.nixlore.dev>
+References: <607655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607655/commits/269a369f83398164ee3b85357e185b05ddc90f90
 X-GitHub-Login: wvhulle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-fable-5-2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607655
-base-commit: 1e5cc46be732b0bc593f2f745fd7eb3796722b20
+ pkgs/by-name/la/lazaret/package.nix | 106 ++++++++++++++++++++++++++++
+ 1 file changed, 106 insertions(+)
+ create mode 100644 pkgs/by-name/la/lazaret/package.nix
+
+diff --git a/pkgs/by-name/la/lazaret/package.nix b/pkgs/by-name/la/lazaret/package.nix
+new file mode 100644
+index 000000000000..5abe08be2ee4
+--- /dev/null
++++ b/pkgs/by-name/la/lazaret/package.nix
+@@ -0,0 +1,106 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitea,
++  pkg-config,
++  glib,
++  wrapGAppsHook4,
++  gtk4,
++  libadwaita,
++  systemdLibs,
++  sqlite,
++  dconf,
++  adwaita-icon-theme,
++  hicolor-icon-theme,
++  cacert,
++  nixosTests,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "lazaret";
++  version = "0.5.0-unstable-2026-12-21";
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "wvhulle";
++    repo = "lazaret";
++    rev = "f16ca1eee9fe3e191f9a207f11aec31073b09aad";
++    hash = "sha256-LRghliODX0OOnrlDKsxO5n4YCxDmCxWnryZYixqB/pg=";
++  };
++
++  cargoHash = "sha256-7CHhPxbuIgDzK0/7o/Tn3PC+p3Ofe9u0nUvb3054czA=";
++
++  cargoBuildFlags = [
++    "--package"
++    "lazaret"
++    "--package"
++    "lazaret-clamav-admin"
++  ];
++  cargoTestFlags = finalAttrs.cargoBuildFlags;
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    pkg-config
++    glib
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    gtk4
++    libadwaita
++    systemdLibs
++    sqlite
++    adwaita-icon-theme
++    dconf
++  ];
++
++  env.LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
++
++  nativeCheckInputs = [ cacert ];
++
++  dontCargoInstall = true;
++
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++    "CARGO_TARGET_DIR=target/${stdenv.hostPlatform.rust.cargoShortTarget}"
++  ];
++
++  installTargets = [
++    "install-binary"
++    "install-data"
++    "install-clamav-admin"
++  ];
++
++  dontWrapGApps = true;
++
++  preFixup = ''
++    gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "$out/share:${
++      lib.makeSearchPath "share" [
++        adwaita-icon-theme
++        hicolor-icon-theme
++      ]
++    }")
++  '';
++
++  postFixup = ''
++    wrapGApp "$out/bin/lazaret"
++  '';
++
++  passthru = {
++    tests.nixos = nixosTests.lazaret;
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "GTK desktop front-end for the ClamAV installed on the host";
++    homepage = "https://lazaret.app";
++    changelog = "https://codeberg.org/wvhulle/lazaret/src/commit/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ wvhulle ];
++    mainProgram = "lazaret";
++    platforms = lib.platforms.linux;
++  };
++})
