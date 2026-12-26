@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.validate-pyproject-schema-store?= =?utf-8?q?:_2026.12.15_->_2026.1=E2=80=A6?=
-Date: Sat, 26 Dec 2026 14:06:21 +0000
-Message-ID: <607588.merged.1798293981@nixpkgs.nixlore.dev>
-In-Reply-To: <607588@nixpkgs.nixlore.dev>
-References: <607588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agent-browser: 0.41.1 -> 0.45.0
+Date: Sat, 26 Dec 2026 14:06:54 +0000
+Message-ID: <598260.c8094921418@nixpkgs.nixlore.dev>
+In-Reply-To: <598260@nixpkgs.nixlore.dev>
+References: <598260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607588
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598260#issuecomment-8094921418
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65acae83150d00db7ba4c6d960f6b968f37f0492.
+@NixOS/nixpkgs-merge-bot merge
