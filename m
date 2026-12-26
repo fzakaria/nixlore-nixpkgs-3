@@ -1,16 +1,15 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alvr: fix build with rust 1.100 and clang 23
-Date: Sat, 26 Dec 2026 11:44:46 +0000
-Message-ID: <607508.c8092146628@nixpkgs.nixlore.dev>
-In-Reply-To: <607508@nixpkgs.nixlore.dev>
-References: <607508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] postfix-tlspol: 1.16.0 -> 1.17.1
+Date: Sat, 26 Dec 2026 11:45:10 +0000
+Message-ID: <607608.merged.1798285510@nixpkgs.nixlore.dev>
+In-Reply-To: <607608@nixpkgs.nixlore.dev>
+References: <607608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607508#issuecomment-8092146628
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607608
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not confident enough with nixpkgs, to review if these changes are the most minimal and correct.
-But they seem to be just fine, and compiles fine on my computer as well, without any issues.
+Merged into release-26.11 as 7898180d5d39adc1ffc6f566987b4c69a3dbab97.
