@@ -1,20 +1,24 @@
 From: "bbenno" <bbenno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graylog-6_0, graylog-6_1: mark as vulnerable
-Date: Sat, 26 Dec 2026 08:33:09 +0000
-Message-ID: <607551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] graylog-7_2: init at 7.2.3
+Date: Sat, 26 Dec 2026 09:08:53 +0000
+Message-ID: <607558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607558
 X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226083309.vXZ-BozQdB5Bv6UJcWsJrMeH8FvzuZwWRZUbhhBJxkY@z>
+Message-ID: <20261226090853.MQ3vsmK_UKt1mQ-2PwFvB6roAZKPrFV-S5xTtkagPGk@z>
 
-Ref: #599290
+Ref: #499333
 
-Graylog 6.0 and 6.1 are EOL (May 2025, October 2025). So there is no patch release fixing the vulns.
-My plan is to remove them in a second PR after we [added latest version 7.2](https://github.com/NixOS/nixpkgs/pull/607558) and back-port this PR to stable releases.
+This PR adds graylog-7_2 and moves the NixOS test to it, on OpenSearch instead of Elasticsearch.
+It also accepts our OpenSearch 3.5.0, so no opensearch-2 is needed, unlike #508573.
+
+A follow-up PR removes 6.x and makes 7.2 the module default. Until then the default stays at 6.0.
+
+Side-note on  #599290: CVE-2026-142307 is still unfixed in 7.2.3, so this does not resolve the vuln issue.
 
 Assisted-by: Claude Code (claude-sonnet-5-6)
 
@@ -53,5 +57,5 @@ Assisted-by: Claude Code (claude-sonnet-5-6)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607551
-base-commit: a0be47a3a2cc692f58a653e18ff5562a7304fede
+GitHub: https://github.com/NixOS/nixpkgs/pull/607558
+base-commit: 6de8ffa7d471dd3da336362f19b5a296dee6a4bc
