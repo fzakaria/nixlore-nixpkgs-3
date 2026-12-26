@@ -1,15 +1,15 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] mkMautrixBridge: init
-Date: Sat, 26 Dec 2026 11:10:03 +0000
-Message-ID: <600133.c8091522296@nixpkgs.nixlore.dev>
-In-Reply-To: <600133@nixpkgs.nixlore.dev>
-References: <600133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karakeep: fix evaluation with pnpm_11
+Date: Sat, 26 Dec 2026 11:10:17 +0000
+Message-ID: <607287.merged.1798283417@nixpkgs.nixlore.dev>
+In-Reply-To: <607287@nixpkgs.nixlore.dev>
+References: <607287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#issuecomment-8091522296
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607287
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also for #607095 perhaps we should do that in this PR, since this is a very large consolidation of packages
+Merged into master as 088f0cbaf1c1cab3e8f6c9bc43d9ace975959692.
