@@ -1,29 +1,21 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "nwevlt" <nwevlt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnutls: fix static build
-Date: Sat, 26 Dec 2026 21:26:00 +0000
-Message-ID: <607775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cosmic-ext-applet-minimon:v1.2.0 -> v1.3.0 and cosmic-ext-tweaks: 0.2.2 -> 0.2.7
+Date: Sat, 26 Dec 2026 23:21:38 +0000
+Message-ID: <607809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607775
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607809
+X-GitHub-Login: nwevlt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226212600.2nMcISIrscc47jp5hcSAeRN7S5TE0VwYgoVKmh7lWaw@z>
-
-`pkgsStatic.gnutls.dev` references leancrypto via propagatedBuildInputs.
-`pkgsStatic.gnutls.out` references it via libgnutls.la, deleting that removes it from the runtime closure.
-
-Fixes: 85b7dcd898b611b371f2509f22f7e90084775423.
-
-I noticed this because [boot.binfmt.preferStaticEmulators](https://search.nixos.org/options?channel=unstable&query=boot.binfmt.preferStaticEmulators&type=options) broke.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -53,5 +45,5 @@ I noticed this because [boot.binfmt.preferStaticEmulators](https://search.nixos.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607775
-base-commit: 7c3f58fc26e143d17962124eb3418128c654fafd
+GitHub: https://github.com/NixOS/nixpkgs/pull/607809
+base-commit: b3fc21e49e4d3517d2b323383fdf1e3dd6876887
