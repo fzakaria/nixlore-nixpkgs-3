@@ -1,46 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samir" <samirbgno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/57] phpExtensions.datadog_trace: 2.0.0 -> 2.1.2
-Date: Sat, 26 Dec 2026 21:42:04 +0000
-Message-ID: <607782.patch.a8aeb5d05774@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/57] paxtest: fix build and mprotect tests on aarch64-linux
+Date: Sat, 26 Dec 2026 21:42:05 +0000
+Message-ID: <607782.patch.9cf65482e69d@nixpkgs.nixlore.dev>
 In-Reply-To: <607782@nixpkgs.nixlore.dev>
 References: <607782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607782/commits/a8aeb5d057743ae96b672207c6effb45210ebf8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607782/commits/9cf65482e69d1059f47e7b4af26414d121a11c98
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7289d2819540ba74374f6819331be7f1a7f9ccc1)
+(cherry picked from commit 593c76382dea5bd8c105e3b0d15bd994e1f775ae)
 ---
- pkgs/development/php-packages/datadog_trace/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/pa/paxtest/package.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/php-packages/datadog_trace/default.nix b/pkgs/development/php-packages/datadog_trace/default.nix
-index a781b001975c..6c67de2b3a93 100644
---- a/pkgs/development/php-packages/datadog_trace/default.nix
-+++ b/pkgs/development/php-packages/datadog_trace/default.nix
-@@ -18,19 +18,19 @@
+diff --git a/pkgs/by-name/pa/paxtest/package.nix b/pkgs/by-name/pa/paxtest/package.nix
+index 6b642a814f57..682e526c669c 100644
+--- a/pkgs/by-name/pa/paxtest/package.nix
++++ b/pkgs/by-name/pa/paxtest/package.nix
+@@ -20,10 +20,21 @@ stdenv.mkDerivation (finalAttrs: {
  
- buildPecl (finalAttrs: {
-   pname = "ddtrace";
--  version = "2.0.0";
-+  version = "2.1.2";
+   enableParallelBuilding = true;
  
-   src = fetchFromGitHub {
-     owner = "DataDog";
-     repo = "dd-trace-php";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-9MTIbbV/JnSTSerHpJIReeTZtW1lxIIeXCGR9RaCZG4=";
-+    hash = "sha256-x/9lAXefiCTNZNDpWv5EZekguU3Ee7YACZ6LaGcRYXc=";
-   };
+-  # https://github.com/opensrcsec/paxtest/pull/1
+   postPatch = ''
++    # https://github.com/opensrcsec/paxtest/pull/1
+     substituteInPlace src/Makefile.psm \
+       --replace-fail 'chmod 755 ../$@' 'chmod 755 $@'
++
++    # aarch64 falls back to the x86 `ret` shellcode (SIGILL)
++    # https://github.com/opensrcsec/paxtest/pull/2
++    substituteInPlace src/shellcode.h \
++      --replace-fail '#elif defined(__arm__) && !defined(__arch64__)' '#elif defined(__aarch64__)
++    #define SHELLCODE_RETURN "\xc0\x03\x5f\xd6"
++    #elif defined(__arm__) && !defined(__arch64__)'
++
++    # chpax fails on aarch64, setting PaX flags is best effort anyway
++    # https://hydra.nixos.org/build/352872657/step/2/log
++    echo 'exit 0' >> contrib/setpaxflags
+   '';
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-97PlYf9KY0C+J1HYkJM/oqAjxwz+c8cYtF53L4EvE5I=";
-+    hash = "sha256-DPeFJc9HxWrixh5n7Dy2Eh/lJt7ojltjZi1VFOvtHMc=";
-   };
- 
-   env = {
+   makefile = "Makefile.psm";
