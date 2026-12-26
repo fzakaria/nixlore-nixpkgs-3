@@ -1,19 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Ar4m1s" <Ar4m1s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nss: enable strictDeps, structuredAttrs, fix shebang, modernize
-Date: Sat, 26 Dec 2026 22:18:54 +0000
-Message-ID: <607792.r6517391304@nixpkgs.nixlore.dev>
-In-Reply-To: <607792@nixpkgs.nixlore.dev>
-References: <607792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre: 9.17.0 -> 9.19.0
+Date: Sat, 26 Dec 2026 22:19:45 +0000
+Message-ID: <599705.c8104679753@nixpkgs.nixlore.dev>
+In-Reply-To: <599705@nixpkgs.nixlore.dev>
+References: <599705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607792#pullrequestreview-6517391304
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599705#issuecomment-8104679753
+X-GitHub-Login: Ar4m1s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, but this PR causes 2689 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+The debian repo now has patches up to and including version `9.21.0`.
