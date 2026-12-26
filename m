@@ -1,16 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.nvidiaPackages.legacy_580: 580.196.07 -> 580.196.11
-Date: Fri, 25 Dec 2026 22:56:36 +0000
-Message-ID: <607425.c8078449664@nixpkgs.nixlore.dev>
-In-Reply-To: <607425@nixpkgs.nixlore.dev>
-References: <607425@nixpkgs.nixlore.dev>
+Subject: Re: Kubernetes kubectl cp path traversal on Windows allows arbitrary file writes
+Date: Sat, 26 Dec 2026 15:49:30 +0000
+Message-ID: <568133.c8097014376@nixpkgs.nixlore.dev>
+In-Reply-To: <568133@nixpkgs.nixlore.dev>
+References: <568133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607425#issuecomment-8078449664
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568133#issuecomment-8097014376
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225225636.9scot7oMsYZJA1Zip4Z_CreUUjuBWi6qDPLKhXQcKqI@z>
 
-Its definitely still broken on linux 7.4; will follow up tomorrow
+> This issue only affects kubectl clients running on Windows.
+
+Our kubectl is only being built for `platforms.unix` -> Closing.
