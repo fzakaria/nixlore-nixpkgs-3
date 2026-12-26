@@ -1,15 +1,19 @@
-From: "dshatz" <dshatz@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.google-adk: init at 2.17.1
-Date: Sat, 26 Dec 2026 22:18:24 +0000
-Message-ID: <589160.c8104647833@nixpkgs.nixlore.dev>
-In-Reply-To: <589160@nixpkgs.nixlore.dev>
-References: <589160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nss: enable strictDeps, structuredAttrs, fix shebang, modernize
+Date: Sat, 26 Dec 2026 22:18:54 +0000
+Message-ID: <607792.r6517391304@nixpkgs.nixlore.dev>
+In-Reply-To: <607792@nixpkgs.nixlore.dev>
+References: <607792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589160#issuecomment-8104647833
-X-GitHub-Login: dshatz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607792#pullrequestreview-6517391304
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed google-cloud-aiplatform as it's been already packaged and upgrade to 2.17.1
+Changes requested.
+
+The PR's base branch is set to `master`, but this PR causes 2689 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
