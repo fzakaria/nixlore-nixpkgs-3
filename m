@@ -1,31 +1,26 @@
 From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/snapper: create subvols automatically
-Date: Sat, 26 Dec 2026 14:33:40 +0000
-Message-ID: <368449.c8095453863@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2026 15:19:46 +0000
+Message-ID: <368449.c8096402008@nixpkgs.nixlore.dev>
 In-Reply-To: <368449@nixpkgs.nixlore.dev>
 References: <368449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368449#issuecomment-8095453863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368449#issuecomment-8096402008
 X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226143340.Ht227VNzLxmaN8AShIt0kYV0ZWMeXhDLfH56zMzBouI@z>
+Message-ID: <20261226151946.RPocGKoBWtLFC57fXJqm21UEA1uXLK4NoP8usKEFvSg@z>
 
-Great catch on the symlink thing! (I wouldn't have thought to test if `btrfs subvolume show <symlink>` worked).
+@PlutoniumByte
 
-IDK how nixos handles this in general, but as an end-user I'd kinda wish to have clearer error messages that what the scripts prints?
+`RequireMount` doesn't replace a check in the script: `RequireMount` adds `Wants~ and `After` for any mounts in the required path (ie. it starts any such mounts before the service) - it doesn't fail the service if a path isn't a subvolume.
 
-eg. if the first `show` fails btrfs will just print `ERROR: Not a Btrfs subvolume: Invalid argument` and I would be left wondering what it's talking about.
+Still, it could make sense to add it... I'm not saying it doesn't :)
 
-Something like
-```bash
-if ! btrfs subvolume show . >/dev/null; then
-  echo "$PWD is configured as a snapper SUBVOLUME but is not a btrfs subvolume." >&2
-  exit 1
-fi
-```
-would allow me to grasp the point immediately from the output of `journalctl -u whatever.service`.
+In general, nixpkgs' services don't use `RequireMount` (or `AssertPathIs*`): `grep -r RequireMount <nixpkgs-worktree>` returns zero matches... IDK if it's a deliberate choice or an accident.
 
-What do you think?
+---
+
+As for the "Inode 256" thing, I'm not sure to follow: `btrfs subvolume show <somepath>` does error out if `somepath` isn't a subvolume (maybe the behavior changed at some point? I'm on btrfs-progs v7.1)
