@@ -1,100 +1,42 @@
-From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arbitre: 3.1.0 -> 3.2.0
-Date: Sat, 26 Dec 2026 18:19:47 +0000
-Message-ID: <607721.patch.efeabf195d9b@nixpkgs.nixlore.dev>
-In-Reply-To: <607721@nixpkgs.nixlore.dev>
-References: <607721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] txr: 302 -> 304
+Date: Sat, 26 Dec 2026 18:19:48 +0000
+Message-ID: <598962.c8100041946@nixpkgs.nixlore.dev>
+In-Reply-To: <598962@nixpkgs.nixlore.dev>
+References: <598962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607721/commits/efeabf195d9b212cbf95f2c272955217bc87e05f
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598962#issuecomment-8100041946
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Antigravity (Gemini Helium)
----
- pkgs/by-name/ar/arbitre/package.nix | 26 +++++++++++---------------
- 1 file changed, 11 insertions(+), 15 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ar/arbitre/package.nix b/pkgs/by-name/ar/arbitre/package.nix
-index 547e1381d9bb..a83f75d6e949 100644
---- a/pkgs/by-name/ar/arbitre/package.nix
-+++ b/pkgs/by-name/ar/arbitre/package.nix
-@@ -7,8 +7,9 @@
-   pkg-config,
-   aws-lc,
-   cacert,
-+  coreutils,
-   gitMinimal,
--  nodejs,
-+  nodejs_24,
-   writableTmpDirAsHomeHook,
-   versionCheckHook,
-   nix-update-script,
-@@ -16,17 +17,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "arbitre";
--  version = "3.1.0";
-+  version = "3.2.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "jdx";
-     repo = "arbitre";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-v6kC1LjasvsMu6r2qyJrMW+Tu7pcJFD/37kKa+9OzIM=";
-+    hash = "sha256-Ub8JLkw7vcxTZ/DPKiA+nrFB3g7PQeaGWOVy+tTbWcM=";
-   };
- 
--  cargoHash = "sha256-XGywepkN3/KadbgtJvPJtHHe4sgOxEH7V/46cbZeLNY=";
-+  cargoHash = "sha256-WcpYuNxxDaFYPwqP5mx+trG6RzlDjy7FBavs74shQiY=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -38,10 +39,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   postPatch = ''
--    # Nested Landlock/seatbelt sandbox tests cannot run inside the Nix sandbox
--    rm -rf crates/arbitre-runner/tests/sandbox_escape
--    substituteInPlace crates/arbitre-runner/Cargo.toml \
--      --replace-fail $'[[test]]\nname = "sandbox_escape"\nharness = false' ""
-+    # Command::new("sleep").env_clear() clears PATH, so lookup fails outside FHS
-+    substituteInPlace crates/arbitre-runner/tests/sandbox_escape/linux.rs \
-+      --replace-fail 'Command::new("sleep")' 'Command::new("${lib.getExe' coreutils "sleep"}")'
-   '';
- 
-   cargoBuildFlags = [ "--package=arbitre" ];
-@@ -52,7 +52,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--exclude=xtask"
-   ];
- 
--  # bg::tests::a_panicking_background_step_fails_the_job asserts plain-text summary output
-+  # containers tests assert plain-text output without ANSI color escapes
-   preCheck = ''
-     export NO_COLOR=1
-   '';
-@@ -60,11 +60,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   checkFlags = [
-     # Needs network access to fetch jdx/workflows
-     "--skip=own_workflows_plan_and_dry_run"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # macOS sandbox returns EPERM on lstat of sibling test paths
--    "--skip=shims::tests::resolve_inside_refuses_links_out"
--    "--skip=shims::tests::upload_files_skips_links_hidden_and_excluded"
-   ];
- 
-   __darwinAllowLocalNetworking = true;
-@@ -72,7 +67,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeCheckInputs = [
-     cacert
-     gitMinimal
--    nodejs
-+    # node_action_pre_post_state requires Node.js 24 (`using: node24`)
-+    nodejs_24
-     writableTmpDirAsHomeHook
-   ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 598962`
+Commit: [`97ac0541a3d6c3f2865243897b1f465f4d19a262`](https://github.com/NixOS/nixpkgs/commit/97ac0541a3d6c3f2865243897b1f465f4d19a262) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/97ac0541a3d6c3f2865243897b1f465f4d19a262..pull/598962/head))
+Merge: [`46c269493bffc41ff46daff81a211267661cda0f`](https://github.com/NixOS/nixpkgs/commit/46c269493bffc41ff46daff81a211267661cda0f)
+
+Triggered by @kamadorueda (47480384)
+Logs: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/51987313556/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- txr
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- txr
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- txr
