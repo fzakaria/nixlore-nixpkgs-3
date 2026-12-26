@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dos2unix: 7.5.7 -> 7.5.8
-Date: Sat, 26 Dec 2026 20:23:29 +0000
-Message-ID: <602242.merged.1798316609@nixpkgs.nixlore.dev>
-In-Reply-To: <602242@nixpkgs.nixlore.dev>
-References: <602242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npm-lockfile-fix: fix Python metadata version mismatch
+Date: Sat, 26 Dec 2026 20:23:35 +0000
+Message-ID: <607248.r6516877611@nixpkgs.nixlore.dev>
+In-Reply-To: <607248@nixpkgs.nixlore.dev>
+References: <607248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602242
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607248#pullrequestreview-6516877611
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b64493eb179256922aaac98b08d644ad31024169.
+Approved.
+
+Reviewed-by: jadewilk <jadewilk@users.noreply.github.com>
