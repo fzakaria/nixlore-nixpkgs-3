@@ -1,27 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rapidjson: backport fix for CVE-2026-151564
-Date: Sat, 26 Dec 2026 10:26:30 +0000
-Message-ID: <604580.c8090756952@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2026 10:26:31 +0000
+Message-ID: <604580.r6513857957@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580#issuecomment-8090756952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580#pullrequestreview-6513857957
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 604580 --package rapidjson`
-Commit: `e88496ef0e263f4fb932786694a15cae4c619749`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- rapidjson
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
