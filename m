@@ -1,50 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicle-explorer: 0-unstable-2026-12-11 -> 0-unstable-2026-12-24
-Date: Sat, 26 Dec 2026 20:41:54 +0000
-Message-ID: <607763.patch.958ed4c28a10@nixpkgs.nixlore.dev>
-In-Reply-To: <607763@nixpkgs.nixlore.dev>
-References: <607763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npm-lockfile-fix: fix Python metadata version mismatch
+Date: Sat, 26 Dec 2026 20:42:06 +0000
+Message-ID: <607248.merged.1798317726@nixpkgs.nixlore.dev>
+In-Reply-To: <607248@nixpkgs.nixlore.dev>
+References: <607248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607763/commits/958ed4c28a10c729245f40f277af4a3a99b02375
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607248
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/radicle-explorer/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
-index ac0d02b2bcf7..3fe621a2eeb4 100644
---- a/pkgs/by-name/ra/radicle-explorer/package.nix
-+++ b/pkgs/by-name/ra/radicle-explorer/package.nix
-@@ -10,12 +10,12 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "radicle-explorer";
--  version = "0-unstable-2026-12-11";
-+  version = "0-unstable-2026-12-24";
- 
-   src = fetchFromRadicle {
-     seed = "seed.radicle.dev";
-     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
--    rev = "297a0192e2c56b9cd27aff0474150fb0ca6c8fa6";
-+    rev = "4b1b4b043a7089aac1fe08bc88142228fb48b7e9";
-     nonConeMode = true;
-     sparseCheckout = [
-       "/explorer"
-@@ -23,10 +23,10 @@ buildNpmPackage (finalAttrs: {
-       "/package.json"
-       "/shared"
-     ];
--    hash = "sha256-qPxQzGVahafA7v+nvmYDJ/AO6QwuXHpPjc6YE5pPcwU=";
-+    hash = "sha256-Tz4K3izNDh/04NQ32R2AognnMR5UMh7hOqGlxDINCiE=";
-   };
- 
--  npmDepsHash = "sha256-8dJYWm/UPp8YusejRzbrK4F8Fngt0J3ConNsy1Tlu5U=";
-+  npmDepsHash = "sha256-XjLqOWF+ZCOG+s7VuPXZwHyy9RYhIYo2/K64rJ8gM3o=";
- 
-   npmWorkspace = "explorer";
- 
+Merged into master as 97a04834f39de7140133437f971d8c3d4b463bd4.
