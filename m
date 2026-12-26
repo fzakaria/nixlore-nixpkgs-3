@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lazaret: init at 0.5.0-unstable-2026-12-21
-Date: Sat, 26 Dec 2026 14:28:19 +0000
-Message-ID: <607655.r6515044910@nixpkgs.nixlore.dev>
-In-Reply-To: <607655@nixpkgs.nixlore.dev>
-References: <607655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wordcraft: 0.21.0 -> 0.22.0
+Date: Sat, 26 Dec 2026 14:28:48 +0000
+Message-ID: <607656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607655#pullrequestreview-6515044910
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607656
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Changelog: https://github.com/storytold/wordcraft/releases/tag/v0.22.0
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607656
+base-commit: 1e5cc46be732b0bc593f2f745fd7eb3796722b20
