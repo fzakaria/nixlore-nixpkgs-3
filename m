@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luculent: use installFonts
+Subject: Re: [PATCH 0/1] python3Packages.dbt-common: 1.39.0-unstable-2026-08-11 -> 1.39.0-unstable-2026-12-18
 Date: Sat, 26 Dec 2026 21:15:19 +0000
-Message-ID: <607438.merged.1798319719@nixpkgs.nixlore.dev>
-In-Reply-To: <607438@nixpkgs.nixlore.dev>
-References: <607438@nixpkgs.nixlore.dev>
+Message-ID: <607512.merged.1798319719@nixpkgs.nixlore.dev>
+In-Reply-To: <607512@nixpkgs.nixlore.dev>
+References: <607512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607512
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 237243f9ec85d7912548d6419127433a1f81afc8.
+Merged into master as 988bb35813e25ab0b1b174da1bbc5672e7cddaa5.
