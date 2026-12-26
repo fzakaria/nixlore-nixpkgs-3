@@ -1,54 +1,48 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.numcodecs: use finalAttrs
-Date: Sat, 26 Dec 2026 21:45:27 +0000
-Message-ID: <607784.patch.05b0b3214270@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.numcodecs: use fetchFromGitHub
+Date: Sat, 26 Dec 2026 21:45:28 +0000
+Message-ID: <607784.patch.f48c3a100414@nixpkgs.nixlore.dev>
 In-Reply-To: <607784@nixpkgs.nixlore.dev>
 References: <607784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607784/commits/05b0b32142708b28cf72bc62cd897c40771bcdb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607784/commits/f48c3a100414e425b1e093bec207b3039e4891f6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 79e99aa691a0adcb2554aad8cd22418c7d798e81)
+(cherry picked from commit c0d2f18bd3478285cd14ed1fed68b89571e74ed9)
 ---
- pkgs/development/python-modules/numcodecs/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/numcodecs/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
-index ef6f77ba48fe..97b26ed5f709 100644
+index 97b26ed5f709..f9d1471ef291 100644
 --- a/pkgs/development/python-modules/numcodecs/default.nix
 +++ b/pkgs/development/python-modules/numcodecs/default.nix
-@@ -28,13 +28,13 @@
-   zstd,
- }:
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "numcodecs";
+   # build-system
+   setuptools,
+@@ -33,9 +33,12 @@ buildPythonPackage (finalAttrs: {
    version = "0.16.5";
    pyproject = true;
  
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-DQ+2CFL4TAvZVDzE0que79N/yO/MQQrNR3fmKh0wAxg=";
+-  src = fetchPypi {
+-    inherit (finalAttrs) pname version;
+-    hash = "sha256-DQ+2CFL4TAvZVDzE0que79N/yO/MQQrNR3fmKh0wAxg=";
++  src = fetchFromGitHub {
++    owner = "zarr-developers";
++    repo = "numcodecs";
++    tag = "v${finalAttrs.version}";
++    fetchSubmodules = true;
++    hash = "sha256-H/sds2Unnk0MSORFPY5ye2ASx4ub0w522BikCxeYbwo=";
    };
  
-@@ -68,7 +68,7 @@ buildPythonPackage rec {
-     pyzstd
-     zstd
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   disabledTestPaths = [
-     # https://github.com/zarr-developers/numcodecs/issues/815
-@@ -85,4 +85,4 @@ buildPythonPackage rec {
-     description = "Buffer compression and transformation codecs for use in data storage and communication applications";
-     maintainers = with lib.maintainers; [ doronbehar ];
-   };
--}
-+})
+   build-system = [
