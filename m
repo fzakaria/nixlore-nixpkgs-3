@@ -1,32 +1,54 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doitlive: pin to flit-core 3
-Date: Sat, 26 Dec 2026 04:14:17 +0000
-Message-ID: <607507.patch.4543767419ad@nixpkgs.nixlore.dev>
-In-Reply-To: <607507@nixpkgs.nixlore.dev>
-References: <607507@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.forecast-solar: use finalAttrs
+Date: Sat, 26 Dec 2026 04:08:29 +0000
+Message-ID: <607499.patch.d9a038b78d2f@nixpkgs.nixlore.dev>
+In-Reply-To: <607499@nixpkgs.nixlore.dev>
+References: <607499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607507/commits/4543767419adaafaf64bca04da1fdb6c9f0c8733
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607499/commits/d9a038b78d2f41068974a9184eb18537c9cacb8d
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226040829._r1rPh5Dm714eX76gbknc8JI6MGS_ZHDmghUcQXHqkI@z>
 
-Assisted-by: Codex (GPT-6.3-Astra)
 ---
- pkgs/by-name/do/doitlive/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../development/python-modules/forecast-solar/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/do/doitlive/package.nix b/pkgs/by-name/do/doitlive/package.nix
-index 92ef3fc9a517..79161cc63536 100644
---- a/pkgs/by-name/do/doitlive/package.nix
-+++ b/pkgs/by-name/do/doitlive/package.nix
-@@ -26,7 +26,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       --replace-fail /bin/bash ${lib.getExe bash}
-   '';
+diff --git a/pkgs/development/python-modules/forecast-solar/default.nix b/pkgs/development/python-modules/forecast-solar/default.nix
+index 91478d807247..3ab9af7b1c87 100644
+--- a/pkgs/development/python-modules/forecast-solar/default.nix
++++ b/pkgs/development/python-modules/forecast-solar/default.nix
+@@ -14,7 +14,7 @@
+   yarl,
+ }:
  
--  build-system = with python3Packages; [ flit-core ];
-+  build-system = with python3Packages; [ flit-core_3 ];
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "forecast-solar";
+   version = "6.1.0";
+   pyproject = true;
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "home-assistant-libs";
+     repo = "forecast_solar";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-vRISC/LoP3Lv9/DcB+Unfsy6nxSoBrFjR1ZI4AqcKzc=";
+   };
  
-   dependencies = with python3Packages; [
-     click
+@@ -62,10 +62,10 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = {
+-    changelog = "https://github.com/home-assistant-libs/forecast_solar/releases/tag/v${version}";
++    changelog = "https://github.com/home-assistant-libs/forecast_solar/releases/tag/${finalAttrs.src.tag}";
+     description = "Asynchronous Python client for getting forecast solar information";
+     homepage = "https://github.com/home-assistant-libs/forecast_solar";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-}
++})
