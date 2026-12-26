@@ -1,27 +1,100 @@
-From: "alorans" <alorans@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq2: 2.1.14 -> 2.1.16
-Date: Sat, 26 Dec 2026 05:44:44 +0000
-Message-ID: <592171.rc5059058214@nixpkgs.nixlore.dev>
-In-Reply-To: <592171.rc5051871360@nixpkgs.nixlore.dev>
-References: <592171@nixpkgs.nixlore.dev> <592171.rc5051871360@nixpkgs.nixlore.dev>
+Subject: qq: auto-patchelf could not satisfy dependency
+Date: Sat, 26 Dec 2026 05:47:02 +0000
+Message-ID: <607528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592171#discussion_r5059058214
-X-GitHub-Login: alorans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607528
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bisq2/package.nix b/pkgs/by-name/bi/bisq2/package.nix
-> @@ -9,24 +9,28 @@
-> [...]
-> +  libz,
->  }:
->  
->  let
-> -  version = "2.1.14";
-> +  version = "2.1.16";
->  
->    jdk = zulu25.override { enableJavaFX = true; };
+### Nixpkgs version
 
-Ok I made a PR to update zulu instead which is what I should have done probably anyway https://github.com/NixOS/nixpkgs/pull/607526
+- Unstable (27.05)
+
+### Describe the bug
+
+```
+auto-patchelf: 2 dependencies could not be satisfied
+error: auto-patchelf could not satisfy dependency libhogweed.so.6 wanted by /nix/store/khxjryhms5sfsx8lfqpyxh66dsasya86-qq-3.2.35-2026-11-03/opt/QQ/resources/app/avsdk/librtmp.so
+error: auto-patchelf could not satisfy dependency libnettle.so.8 wanted by /nix/store/khxjryhms5sfsx8lfqpyxh66dsasya86-qq-3.2.35-2026-11-03/opt/QQ/resources/app/avsdk/librtmp.so
+auto-patchelf failed to find all the required dependencies.
+Add the missing dependencies to --libs or use `--ignore-missing="foo.so.1 bar.so etc.so"`.
+reading sources... [ 25%] howto/instrumentation
+error: Cannot build '/nix/store/4ig5ypznpijqzrnlld1w6myhqyzf3wjc-qq-3.2.35-2026-11-03.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/khxjryhms5sfsx8lfqpyxh66dsasya86-qq-3.2.35-2026-11-03
+```
+
+### Steps to reproduce
+
+```nix
+  environment.systemPackages =
+    with pkgs;
+    [
+qq
+]
+```
+
+### Minimal reproducer
+
+```nix
+
+```
+
+### Expected behaviour
+
+can be installed
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.1.4, NixOS, 26.11 (Zokor), 26.11pre1037713.241313f4e8e5`
+ - multi-user?: `yes`
+
+
+### Notify maintainers
+
+@Bot-wxt1221
+@ryan4yin 
+@Prince213 
+@fee1-dead
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/607528
