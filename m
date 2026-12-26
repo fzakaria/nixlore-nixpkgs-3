@@ -1,17 +1,27 @@
-From: "LRFLEW" <LRFLEW@users.noreply.github.com>
+From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: renpy and renpyMinimal don't evaluate
-Date: Sat, 26 Dec 2026 06:28:02 +0000
-Message-ID: <607240.c8086575346@nixpkgs.nixlore.dev>
-In-Reply-To: <607240@nixpkgs.nixlore.dev>
-References: <607240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] binance: init at 2.6.1
+Date: Sat, 26 Dec 2026 06:29:03 +0000
+Message-ID: <604289.c8086594012@nixpkgs.nixlore.dev>
+In-Reply-To: <604289@nixpkgs.nixlore.dev>
+References: <604289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607240#issuecomment-8086575346
-X-GitHub-Login: LRFLEW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604289#issuecomment-8086594012
+X-GitHub-Login: Ruixi-rebirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For now try `renpy.override { withDoc = false; }`.
+## `nixpkgs-review` result
 
-It does not work, Notably, using `renpyMinimal` already disables docs, and I noted already that it's also affected. This seems to not be an issue just with including `sphinx` in `pythonBuildTime` (which only happens when docs are enabled), but rather the error happens earlier, where it's pulled in via an indirect dependency chain (i.e. something else that renpy depends on uses `sphinxHook` as part of its build process).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `40e5066aa5651bc28fffeb51359c658be0531739`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- binance
