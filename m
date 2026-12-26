@@ -1,27 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake-format: cleanup, fix
-Date: Sat, 26 Dec 2026 19:07:45 +0000
-Message-ID: <607566.rc5062325124@nixpkgs.nixlore.dev>
-In-Reply-To: <607566.patch.013bd745ce6b@nixpkgs.nixlore.dev>
-References: <607566@nixpkgs.nixlore.dev> <607566.patch.013bd745ce6b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psst: 0-unstable-2026-08-18 -> 0-unstable-2026-12-21
+Date: Sat, 26 Dec 2026 19:07:56 +0000
+Message-ID: <601229.merged.1798312076@nixpkgs.nixlore.dev>
+In-Reply-To: <601229@nixpkgs.nixlore.dev>
+References: <601229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607566#discussion_r5062325124
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601229
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cm/cmake-format/package.nix b/pkgs/by-name/cm/cmake-format/package.nix
-> @@ -1,32 +1,57 @@
-> [...]
-> +      awk '/^setup\(/ { count++; if (count == 2) exit } { print }' setup.py > setup.py.tmp
-> +      mv setup.py.tmp setup.py
-> +    ''
-> +    # Otherwise, pythonMetadataCheckPhase fails with:
-> +    #   No package metadata was found for cmake-format
-> +    + ''
-> +      substituteInPlace setup.py \
-> +        --replace \
-
-Lets avoid introducing new `--replace`
+Merged into master as a39fe55bcd9694bec71f5370aa6f32cbdcce3bc9.
