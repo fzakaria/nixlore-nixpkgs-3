@@ -1,37 +1,44 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] scotch: use meta.cmakeConfigModules
-Date: Sat, 26 Dec 2026 20:33:10 +0000
-Message-ID: <607759.patch.5b47c31ec53f@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] soqt: use meta.{pkg,cmake}ConfigModules, add test
+Date: Sat, 26 Dec 2026 20:33:11 +0000
+Message-ID: <607759.patch.14da3131b182@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/5b47c31ec53f48bc7435f83a185f070853a03da2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/14da3131b18277a1cd19ecc8f41d52413a858d4a
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scotch/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/so/soqt/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sc/scotch/package.nix b/pkgs/by-name/sc/scotch/package.nix
-index f43b6e8319ba..86ae29ea25a3 100644
---- a/pkgs/by-name/sc/scotch/package.nix
-+++ b/pkgs/by-name/sc/scotch/package.nix
-@@ -79,7 +79,6 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/so/soqt/package.nix b/pkgs/by-name/so/soqt/package.nix
+index 77b4d12ab091..9326b366dbc6 100644
+--- a/pkgs/by-name/so/soqt/package.nix
++++ b/pkgs/by-name/so/soqt/package.nix
+@@ -35,10 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
    passthru = {
      tests = {
        cmake-config = testers.hasCmakeConfigModules {
--        moduleNames = [ "SCOTCH" ];
+-        moduleNames = [ "soqt" ];
          package = finalAttrs.finalPackage;
+         nativeBuildInputs = [ qt6.wrapQtAppsHook ];
        };
-       musl = pkgsMusl.scotch or null;
-@@ -100,5 +99,6 @@ stdenv.mkDerivation (finalAttrs: {
-       bzizou
-       qbisi
-     ];
-+    cmakeConfigModules = [ "SCOTCH" ];
++      pkg-config = testers.hasPkgConfigModules {
++        package = finalAttrs.finalPackage;
++      };
+     };
+     updateScript = nix-update-script { };
+   };
+@@ -49,5 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Glue between Coin high-level 3D visualization library and Qt";
+     maintainers = [ ];
+     platforms = lib.platforms.unix;
++    pkgConfigModules = [ "SoQt" ];
++    cmakeConfigModules = [ "soqt" ];
    };
  })
