@@ -1,37 +1,42 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rivalcfg: enable tests
-Date: Fri, 25 Dec 2026 23:50:24 +0000
-Message-ID: <607451.patch.0fce2c822946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rivalcfg: fix build with flit-core 4, enable tests
+Date: Sat, 26 Dec 2026 00:01:29 +0000
+Message-ID: <607451.c8079627512@nixpkgs.nixlore.dev>
 In-Reply-To: <607451@nixpkgs.nixlore.dev>
 References: <607451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607451/commits/0fce2c822946f3c3a1936d1647653dd0414b789b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607451#issuecomment-8079627512
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226000129.nqbWR3kaeukxuMPhyNNf7XJHdrkU0OPYtvWgvI7Ly58@z>
 
-Assisted-by: Claude Code (claude-opus-5-6)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607451`
+Commit: `62d086e07a414736ee611395e632bd69aa85956b`
+
 ---
- pkgs/by-name/ri/rivalcfg/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ri/rivalcfg/package.nix b/pkgs/by-name/ri/rivalcfg/package.nix
-index 0cebc2430c6e..5a5439da6846 100644
---- a/pkgs/by-name/ri/rivalcfg/package.nix
-+++ b/pkgs/by-name/ri/rivalcfg/package.nix
-@@ -28,8 +28,11 @@ python3Packages.buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  # tests are broken
--  doCheck = false;
-+  # Same as upstream's noxfile.py
-+  env = {
-+    RIVALCFG_DRY = "1";
-+    RIVALCFG_DEBUG_NO_COMMAND_DELAY = "1";
-+  };
- 
-   postInstall = ''
-     mkdir -p $out/lib/udev/rules.d
+  ✅ 1 package built:
+
+- rivalcfg
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- rivalcfg
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- rivalcfg
