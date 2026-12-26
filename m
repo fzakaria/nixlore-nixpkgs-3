@@ -1,31 +1,18 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] closureInfo: enable strictDeps
-Date: Sat, 26 Dec 2026 22:34:49 +0000
-Message-ID: <607804.patch.85015e72473d@nixpkgs.nixlore.dev>
-In-Reply-To: <607804@nixpkgs.nixlore.dev>
-References: <607804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nss: enable strictDeps, structuredAttrs, fix shebang, modernize
+Date: Sat, 26 Dec 2026 22:18:54 +0000
+Message-ID: <607792.r6517391304@nixpkgs.nixlore.dev>
+In-Reply-To: <607792@nixpkgs.nixlore.dev>
+References: <607792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607804/commits/85015e72473df5440b2208f885fdfc8b998c217e
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607792#pullrequestreview-6517391304
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226221854.RDnShS2Aua0w5VfFbHqcWabU39W4p5MujlmHBvqQHyg@z>
 
----
- pkgs/build-support/closure-info.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/build-support/closure-info.nix b/pkgs/build-support/closure-info.nix
-index c255d2feaf13..2c676ba14ccb 100644
---- a/pkgs/build-support/closure-info.nix
-+++ b/pkgs/build-support/closure-info.nix
-@@ -55,6 +55,8 @@ stdenvNoCC.mkDerivation {
-     jq
-   ];
- 
-+  strictDeps = true;
-+
-   empty = rootPaths == [ ];
- 
-   buildCommand = ''
+The PR's base branch is set to `master`, but this PR causes 2689 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
