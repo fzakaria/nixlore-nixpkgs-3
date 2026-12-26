@@ -1,39 +1,54 @@
-From: "emaiax" <emaiax@users.noreply.github.com>
+From: "johman10" <johman10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iterm2: 3.7.4 -> 3.7.11
-Date: Wed, 23 Dec 2026 00:15:21 +0000
-Message-ID: <606218.patch.0c93d492f63f@nixpkgs.nixlore.dev>
-In-Reply-To: <606218@nixpkgs.nixlore.dev>
-References: <606218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] flood-for-transmission: 1.0.1 -> 2.1.0
+Date: Sat, 26 Dec 2026 09:03:12 +0000
+Message-ID: <607556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606218/commits/0c93d492f63f02618d35ce67095b538666674c64
-X-GitHub-Login: emaiax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607556
+X-GitHub-Login: johman10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226090312.o8U1ta2ei2PXbQqLhUVpes7_JV60BGQc4LSe7hlalpQ@z>
 
-https://iterm2.com/downloads.html
+This PR updates flood-for-transmission from 1.0.1 to 2.1.0 which was just released. Since the build folder was changed this PR updates where it moves data from as well.
+
+Changelog: https://github.com/johman10/flood-for-transmission/releases/tag/v2.1.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/it/iterm2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/it/iterm2/package.nix b/pkgs/by-name/it/iterm2/package.nix
-index 3bfb6c38b830..7dff6c003e36 100644
---- a/pkgs/by-name/it/iterm2/package.nix
-+++ b/pkgs/by-name/it/iterm2/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "iterm2";
--  version = "3.7.4";
-+  version = "3.7.11";
- 
-   src = fetchzip {
-     url = "https://iterm2.com/downloads/stable/iTerm2-${
-       lib.replaceStrings [ "." ] [ "_" ] version
-     }.zip";
--    hash = "sha256-H+6CTQZmQkuJRuk43DUlDxNox42j6Wj3YWOt28SAEyg=";
-+    hash = "sha256-UXifd3Q3CGw5c2H9mPUayCSG2B+/+4Y29QY0tuCKCiU=";
-   };
- 
-   dontFixup = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/607556
+base-commit: 9a6f7774273c286c2edf9ba3cd0a5dd2c198f828
