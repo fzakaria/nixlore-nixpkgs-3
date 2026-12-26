@@ -1,105 +1,52 @@
-From: "jack" <ksio2124@protonmail.ch>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.ixgbe: init at 6.4.5
-Date: Wed, 04 Nov 2026 21:25:12 +0000
-Message-ID: <583326.patch.20feee6e9786@nixpkgs.nixlore.dev>
-In-Reply-To: <583326@nixpkgs.nixlore.dev>
-References: <583326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] circus: fix build
+Date: Sat, 26 Dec 2026 20:06:28 +0000
+Message-ID: <607744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583326/commits/20feee6e97861823317683ba5e6c9bec29481fb4
-X-GitHub-Login: ksio2124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607744
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261104212512.nwFOnG6qngadGBLkAWlcfVneJQs9NlUYrW-hG5oJdw4@z>
+Message-ID: <20261226200628.O45ivhzLr1ySNQJkDlLHU3z5Sc_Bo1QLgGWy3LlRu-4@z>
 
-Package Intel’s out-of-tree physical-function driver alongside ixgbevf. Preserve split kernel output handling and leave module indexing and initramfs generation to NixOS. Mark Linux 7.3 and newer broken due to an incompatible devlink validation callback.
+## Things done
 
-Assisted-by: OpenAI Codex (GPT-6)
+- fix build: https://nfd.1l.is/?selected=circus
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/os-specific/linux/ixgbe/default.nix | 62 ++++++++++++++++++++++++
- pkgs/top-level/linux-kernels.nix         |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/os-specific/linux/ixgbe/default.nix
-
-diff --git a/pkgs/os-specific/linux/ixgbe/default.nix b/pkgs/os-specific/linux/ixgbe/default.nix
-new file mode 100644
-index 000000000000..56d6446c04f8
---- /dev/null
-+++ b/pkgs/os-specific/linux/ixgbe/default.nix
-@@ -0,0 +1,62 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  kernel,
-+  kmod,
-+  which,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ixgbe";
-+  version = "6.4.5";
-+  name = "ixgbe-${finalAttrs.version}-${kernel.version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "intel";
-+    repo = "ethernet-linux-ixgbe";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ZAPA4kdH4hDGHgMC5ohDpRylWqgUh4pWUUumVbWmUNg=";
-+  };
-+
-+  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ which ];
-+  hardeningDisable = [ "pic" ];
-+
-+  configurePhase = ''
-+    runHook preConfigure
-+    cd src
-+    # common.mk uses src for its writable module directory, not the fetched source.
-+    unset src
-+    makeFlagsArray+=(
-+      KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/source
-+      KOBJ=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build
-+      INSTALL_MOD_PATH=$out
-+      MANDIR=/share/man
-+    )
-+    substituteInPlace common.mk \
-+      --replace-fail /sbin/depmod ${kmod}/bin/depmod \
-+      --replace-fail /boot/System.map /not-exists
-+    runHook postConfigure
-+  '';
-+
-+  enableParallelBuilding = true;
-+  # Leave depmod and initramfs updates to NixOS.
-+  installTargets = [
-+    "modules_install"
-+    "mandocs_install"
-+  ];
-+
-+  # NixOS generates indexes for the combined module tree, not each package.
-+  postInstall = ''
-+    rm -f $out/lib/modules/${kernel.modDirVersion}/modules.*
-+  '';
-+
-+  meta = {
-+    description = "Intel 10 Gigabit PCI Express network driver";
-+    homepage = "https://github.com/intel/ethernet-linux-ixgbe";
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.linux;
-+    # ixgbe_devlink_minsrev_validate has an incompatible callback signature.
-+    broken = lib.versionAtLeast kernel.version "7.3";
-+  };
-+})
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index b875144364c1..5a899da936cc 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -338,6 +338,8 @@ in
- 
-         ivsc-driver = callPackage ../os-specific/linux/ivsc-driver { };
- 
-+        ixgbe = callPackage ../os-specific/linux/ixgbe { };
-+
-         ixgbevf = callPackage ../os-specific/linux/ixgbevf { };
- 
-         it87 = callPackage ../os-specific/linux/it87 { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/607744
+base-commit: 28f1bbd6f5989ae024761d7e28682b4473302fd2
