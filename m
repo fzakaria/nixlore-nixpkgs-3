@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fix broken links in comments
-Date: Sat, 26 Dec 2026 20:40:10 +0000
-Message-ID: <607745.closed.1798317610@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2026 20:40:11 +0000
+Message-ID: <607745.reopened.1798317611@nixpkgs.nixlore.dev>
 In-Reply-To: <607745@nixpkgs.nixlore.dev>
 References: <607745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
