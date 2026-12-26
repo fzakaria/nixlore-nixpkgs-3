@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cfitsio: 4.7.0 -> 4.8.0
-Date: Sat, 26 Dec 2026 13:37:57 +0000
-Message-ID: <607635.closed.1798292277@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2026 13:37:58 +0000
+Message-ID: <607635.reopened.1798292278@nixpkgs.nixlore.dev>
 In-Reply-To: <607635@nixpkgs.nixlore.dev>
 References: <607635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
