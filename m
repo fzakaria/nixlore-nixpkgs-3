@@ -1,42 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastcore: 2.3.33 -> 2.3.43
-Date: Sat, 26 Dec 2026 10:19:11 +0000
-Message-ID: <607582.patch.17b9b9250ea7@nixpkgs.nixlore.dev>
-In-Reply-To: <607582@nixpkgs.nixlore.dev>
-References: <607582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt: 2.4.3 -> 2.5.0
+Date: Sat, 26 Dec 2026 10:19:15 +0000
+Message-ID: <607399.merged.1798280355@nixpkgs.nixlore.dev>
+In-Reply-To: <607399@nixpkgs.nixlore.dev>
+References: <607399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607582/commits/17b9b9250ea7fe8d7f5c015aef65608dfd74dedb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607399
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/AnswerDotAI/fastcore/compare/2.3.33...2.3.43
-
-Changelog: https://github.com/AnswerDotAI/fastcore/blob/2.3.43/CHANGELOG.md
----
- pkgs/development/python-modules/fastcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/fastcore/default.nix b/pkgs/development/python-modules/fastcore/default.nix
-index f95f5856bce6..b11160254c86 100644
---- a/pkgs/development/python-modules/fastcore/default.nix
-+++ b/pkgs/development/python-modules/fastcore/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fastcore";
--  version = "2.3.33";
-+  version = "2.3.43";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "AnswerDotAI";
-     repo = "fastcore";
-     tag = finalAttrs.version;
--    hash = "sha256-ArwBN+bB2yAoLbAhPjvBZs0TXtHOb3e/VjzG1xwEqu8=";
-+    hash = "sha256-xYNLBu3q/oN5WI0HAE0wCNb3A92AdktbRxXXQaDJTx4=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into master as f92c9cdec927da6e4b28ecfe7798b4dc120f771b.
