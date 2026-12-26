@@ -1,15 +1,41 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Stephen Stubbs" <stubbsstephen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/24] cyclone: 0.9.4 -> 0.9.6 (#607105)
-Date: Sat, 26 Dec 2026 13:39:27 +0000
-Message-ID: <607638.patch.5f1975fbe3b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/24] rea: fix skill generation with Node.js 24
+Date: Sat, 26 Dec 2026 13:39:28 +0000
+Message-ID: <607638.patch.71e646bddc1a@nixpkgs.nixlore.dev>
 In-Reply-To: <607638@nixpkgs.nixlore.dev>
 References: <607638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638/commits/5f1975fbe3b0860b7a64c8fa0bbc42d047d82690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638/commits/71e646bddc1a670ee43589d73be1487cb7b5af74
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5f1975fbe3b0860b7a64c8fa0bbc42d047d82690 is a merge and has no patch of its own.]
+Assisted-by: OpenCode (OpenAI GPT-6.3 Astra)
+---
+ pkgs/by-name/re/rea/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/re/rea/package.nix b/pkgs/by-name/re/rea/package.nix
+index c3a4bda9392f..97f19bbd6fca 100644
+--- a/pkgs/by-name/re/rea/package.nix
++++ b/pkgs/by-name/re/rea/package.nix
+@@ -7,7 +7,7 @@
+   installAgentSkills,
+   installShellFiles,
+   nix-update-script,
+-  nodejs,
++  nodejs_24,
+   procps,
+   versionCheckHook,
+ }:
+@@ -40,7 +40,7 @@ buildNpmPackage (finalAttrs: {
+     hash = "sha256-nwvTyF9j/Hpo4H+F8xwiWxJoEsqwXTzWeMs17fr4VmU=";
+   };
+ 
+-  inherit nodejs;
++  nodejs = nodejs_24;
+   npmDepsHash = "sha256-XxeR0aO5B4ADtqOnBKIIGjxDKYliR6fbGDpkKAUGqTs=";
+ 
+   # Frida's install script downloads a native binding. Preserve the locked
