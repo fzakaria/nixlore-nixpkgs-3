@@ -1,15 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/24] adrs: 0.13.1 -> 0.15.0 (#607468)
-Date: Sat, 26 Dec 2026 13:39:32 +0000
-Message-ID: <607638.patch.f3c854fa4052@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/24] mo: 3.0.5 -> 4.1.1 (#605687)
+Date: Sat, 26 Dec 2026 13:39:33 +0000
+Message-ID: <607638.patch.f81f14d4b8f9@nixpkgs.nixlore.dev>
 In-Reply-To: <607638@nixpkgs.nixlore.dev>
 References: <607638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638/commits/f3c854fa4052557496f5098ed53e4718b414ed56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638/commits/f81f14d4b8f95a4aa33495aa231994f722564e57
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f3c854fa4052557496f5098ed53e4718b414ed56 is a merge and has no patch of its own.]
+[nixlore: commit f81f14d4b8f95a4aa33495aa231994f722564e57 is a merge and has no patch of its own.]
