@@ -1,38 +1,28 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "crosslyethan" <crosslyethan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protobufc: enableParallelBuilding = true
-Date: Sun, 27 Dec 2026 00:01:00 +0000
-Message-ID: <607820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] crossly-cli: init at 0.3.2
+Date: Sat, 26 Dec 2026 21:36:44 +0000
+Message-ID: <607781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607820
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607781
+X-GitHub-Login: crosslyethan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227000100.flBe6vo5QBv9f_tUTBuVbK0OXqSgJYOXk5zBrQxbL5c@z>
+Message-ID: <20261226213644.yo73Q735z9pu2ZFfhrzZTQNAiFIX7V-WaJA7e9eVZDU@z>
 
-Built fine with 2 threads on an old 2-core machine, and with 40+ threads on a more modern one. Shaves off ~ 3 minutes on the former, ~ 1.75 minutes on the latter.
-
----
-
-Did not see any hints of this being attempted before. If it ends up causing issues, then we should prolly explicitly set `enableParallelBuilding = false` with a comment explaining why. :)
+Adds crossly-cli, the command line tool for Crossly (https://crossly.net). It's a crosslisting platform for resellers. SRC: https://github.com/crossly-dev/crossly-cli
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
-  Everything I do is 100% Human :green_heart:.
-  Please ban LLM-assisted contributions.
-  `#NoAI`
 - Built on platform:
   - [x] x86_64-linux
-    (2m16s -> 36s)
-  - [ ] aarch64-linux
-  - [x] powerpc64-linux
-    (11m50s -> 8m51s)
-  - [ ] aarch64-darwin
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -58,5 +48,8 @@ Did not see any hints of this being attempted before. If it ends up causing issu
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607820
-base-commit: a472f50847fb3beab9b0f539be1cc447fb8058b8
+This replaces #595897 (same commits). That pull request was opened from another account of ours whose content GitHub does not show publicly, so it could not be reviewed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607781
+base-commit: aaafb16c56f147210d98fcf982409ebb4417e712
