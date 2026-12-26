@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sqlite: 3.54.1 -> 3.55.0, improve version handling
-Date: Sat, 26 Dec 2026 14:06:18 +0000
-Message-ID: <603045.c8094909517@nixpkgs.nixlore.dev>
-In-Reply-To: <603045@nixpkgs.nixlore.dev>
-References: <603045@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.validate-pyproject-schema-store?= =?utf-8?q?:_2026.12.15_->_2026.1=E2=80=A6?=
+Date: Sat, 26 Dec 2026 14:06:21 +0000
+Message-ID: <607588.merged.1798293981@nixpkgs.nixlore.dev>
+In-Reply-To: <607588@nixpkgs.nixlore.dev>
+References: <607588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603045#issuecomment-8094909517
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607588
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> happy to hear other thoughts
-
-If anything, backporting could make it easier to fix security issues that come up later. Since we're still early in the 26.11 cycle, it's probably a good idea to do it.
+Merged into master as 65acae83150d00db7ba4c6d960f6b968f37f0492.
