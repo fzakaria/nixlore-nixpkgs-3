@@ -1,16 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "friedow" <friedow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hardinfo2: give the root helper the tools it needs
-Date: Fri, 25 Dec 2026 22:51:27 +0000
-Message-ID: <560671.r6510809080@nixpkgs.nixlore.dev>
-In-Reply-To: <560671@nixpkgs.nixlore.dev>
-References: <560671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vue-language-server: 3.3.14 -> 3.4.3
+Date: Sat, 26 Dec 2026 11:39:54 +0000
+Message-ID: <599072.r6514153074@nixpkgs.nixlore.dev>
+In-Reply-To: <599072@nixpkgs.nixlore.dev>
+References: <599072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560671#pullrequestreview-6510809080
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599072#pullrequestreview-6514153074
+X-GitHub-Login: friedow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225225127.lx6LnwKdPEZl7iTpqD9phmrSJg9QFfOeBQ2i1ODzbKw@z>
 
-Could you add a passthru nixos vm test btw? Would be nice :)
+Approved.
+
+tested locally
+
+Reviewed-by: friedow <friedow@users.noreply.github.com>
