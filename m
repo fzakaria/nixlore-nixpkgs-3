@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Eleonora" <leonsch@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] markdown-oxide: 0.25.12 -> 0.26.0
-Date: Sat, 26 Dec 2026 20:31:46 +0000
-Message-ID: <607759.patch.ba1520e54d27@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] bloodhound-ce: fix update script
+Date: Sat, 26 Dec 2026 20:31:47 +0000
+Message-ID: <607759.patch.7717df302734@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/ba1520e54d276de9c5ae76f1a38edb0679199ca3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/7717df302734de1233b231f8a34a007e47420a79
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/markdown-oxide/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/bl/bloodhound-ce/update.sh | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ma/markdown-oxide/package.nix b/pkgs/by-name/ma/markdown-oxide/package.nix
-index d1d35e143b6b..c5ea1bb2d180 100644
---- a/pkgs/by-name/ma/markdown-oxide/package.nix
-+++ b/pkgs/by-name/ma/markdown-oxide/package.nix
-@@ -5,16 +5,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "markdown-oxide";
--  version = "0.25.12";
-+  version = "0.26.0";
+diff --git a/pkgs/by-name/bl/bloodhound-ce/update.sh b/pkgs/by-name/bl/bloodhound-ce/update.sh
+index d868771d51a7..89d714be8a98 100755
+--- a/pkgs/by-name/bl/bloodhound-ce/update.sh
++++ b/pkgs/by-name/bl/bloodhound-ce/update.sh
+@@ -1,20 +1,24 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl common-updater-scripts yarn-berry_4.yarn-berry-fetcher
+-set -euo pipefail
++#!nix-shell -i bash -p curl common-updater-scripts nix nix-update yarn-berry_4.yarn-berry-fetcher
++set -xeuo pipefail
++
++latestGitTag() {
++  list-git-tags --url="$1" | grep -v rc | sort --version-sort | tail -1 | sed 's|^v||'
++}
  
-   src = fetchFromGitHub {
-     owner = "Feel-ix-343";
-     repo = "markdown-oxide";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Nxsch5lLXNCnwG1hToel4xZIMnxlr40wskH+nMnFP9E=";
-+    hash = "sha256-rCXYrwHtXwqXSBWCeDp+wJKbCK3UbsrLp/merYQfCz0=";
-   };
+ # get latest version
+ url="https://github.com/SpecterOps/BloodHound"
+-bloodhoundVersion="$(list-git-tags --url="$url" | grep -v rc | sort --version-sort | tail -1)"
++bloodhoundVersion="$(latestGitTag "$url")"
  
--  cargoHash = "sha256-wJr30uwSRvXxBxPoLltaO5sTSAIvQk/2cDitusFL8f8=";
-+  cargoHash = "sha256-lbcRADzsdscW9urBAuU4zN1Qc6QpT76ff1KEEZCpHiM=";
+-if [ "v$UPDATE_NIX_OLD_VERSION" = "$bloodhoundVersion" ]; then
++if [ "$UPDATE_NIX_OLD_VERSION" = "$bloodhoundVersion" ]; then
+   echo "package is up to date!"
+   exit
+ fi
  
-   meta = {
-     description = "Markdown LSP server inspired by Obsidian";
+-# get azurehound and sharphound versions from upstream dockerfile
+-dockerfile="$(curl -fsSL "$url/raw/refs/tags/$bloodhoundVersion/dockerfiles/bloodhound.Dockerfile")"
+-azurehoundVersion="$(grep -oP 'ARG AZUREHOUND_VERSION=v\K.*' <<< "$dockerfile")"
+-sharphoundVersion="$(grep -oP 'ARG SHARPHOUND_VERSION=v\K.*' <<< "$dockerfile")"
++# get azurehound and sharphound versions from upstream dockerfile or latest tags
++dockerfile="$(curl -fsSL "$url/raw/refs/tags/v$bloodhoundVersion/dockerfiles/bloodhound.Dockerfile")"
++azurehoundVersion="$(grep -oP 'ARG AZUREHOUND_VERSION=v\K.*' <<< "$dockerfile" || latestGitTag "https://github.com/SpecterOps/AzureHound")"
++sharphoundVersion="$(grep -oP 'ARG SHARPHOUND_VERSION=v\K.*' <<< "$dockerfile" || latestGitTag "https://github.com/SpecterOps/SharpHound")"
+ 
+ # update azurehound and sharphound versions
+ nixFile="$(nix-instantiate --eval -A "$UPDATE_NIX_ATTR_PATH.meta.position" | sed -E 's|"(.*):.*|\1|')"
