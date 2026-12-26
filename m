@@ -1,32 +1,40 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ihatemicroslop" <ihatemicroslop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] hedgewars: 1.0.3 -> 1.1.0
-Date: Sat, 26 Dec 2026 13:29:25 +0000
-Message-ID: <607636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustplayer: 1.1.2-unstable-2024-07-14 -> 1.1.4-unstable-2026-06-02
+Date: Sat, 26 Dec 2026 13:29:37 +0000
+Message-ID: <607637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607636
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607637
+X-GitHub-Login: ihatemicroslop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226132925.Ftl9g7D7-WJA3EzlWd5Qx0gDYweUYc-qreG_BKj9tL4@z>
 
-My goal is to get rid of users of GHC 9.4. Hedgewars 1.1.0 has rewritten the server in Rust, so that part was easy.
+Resolves #607211
+rustplayer 1.1.2-unstable-2024-07-14 -> 1.1.4-unstable-2026-06-02
+removed dynamic-lib.patch since it targeted a git dependency that doesn't exist anymore
 
-Now, the game seems to be as much working / broken as it was before to me. I can start it up fine, but once I want to start a tutorial, I get some error about the engine failing to start up. The error message is slightly different before and after, but to me it seems like this PR does not make things worse, at least.
-
-I'd be grateful if the maintainers could look into actually fixing this, I'm not really interested in that.
-
+I used Claude sonnet (the base chat, i didn't use a harness) to figure out the build error
 ## Things done
+
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -43,5 +51,5 @@ I'd be grateful if the maintainers could look into actually fixing this, I'm not
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607636
+GitHub: https://github.com/NixOS/nixpkgs/pull/607637
 base-commit: ec2c7280665e330f8ad7d546560ce74f7c69ee8c
