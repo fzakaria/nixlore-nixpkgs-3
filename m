@@ -1,56 +1,54 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ocrmypdf: 17.15.1 -> 17.16.0
-Date: Sat, 26 Dec 2026 03:14:13 +0000
-Message-ID: <607371.c8083259521@nixpkgs.nixlore.dev>
-In-Reply-To: <607371@nixpkgs.nixlore.dev>
-References: <607371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] the-legend-of-edgar: fix darwin build
+Date: Sat, 26 Dec 2026 03:14:56 +0000
+Message-ID: <607486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607371#issuecomment-8083259521
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607486
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hydra failure: https://hydra.nixos.org/build/358374510
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+latest clang on macOS lists the SDK's `SDKSettings.json` as the first dependency of each source file ([llvm/llvm-project#178077](https://github.com/llvm/llvm-project/pull/178077)). The makefile compiles the first dependency, so it compiled that file instead of the game's source.
+This change makes the rule pick the .c file from the list.
 
-Command: `nixpkgs-review pr 607371`
-Commit: `879306cd1bac8bdd8a16eb5f5b5acbea465e48dc`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- scantpaper
-
-  ✅ 2 packages built:
-
-- ocrmypdf (python314Packages.ocrmypdf)
-- paperless-ngx
-
----
-
-scantpaper
-<pre>scantpaper/tests/test_04_page.py ......                                  [  3%]
-scantpaper/tests/test_052_dialog_save.py ..............                  [  5%]
-scantpaper/tests/test_053_dialog_multiplemessage.py .                    [  5%]
-scantpaper/tests/test_05_dialog.py ........                              [  5%]
-scantpaper/tests/test_0601_dialog_scan.py ........                       [  6%]
-scantpaper/tests/test_0608_dialog_scan.py .......                        [  7%]
-scantpaper/tests/test_06093_dialog_scan.py ...                           [  7%]
-scantpaper/tests/test_06097_dialog_scan.py .                             [  7%]
-scantpaper/tests/test_06098_dialog_scan.py .                             [  8%]
-scantpaper/tests/test_06099_dialog_scan.py ............................. [ 10%]
-.......                                                                  [ 11%]
-scantpaper/tests/test_0610_dialog_scan_sane.py ............x............ [ 14%]
-.                                                                        [ 14%]
-scantpaper/tests/test_06182_dialog_scan_sane.py .........                [ 15%]
-scantpaper/tests/test_06198_dialog_scan_sane.py .                        [ 15%]
-scantpaper/tests/test_06199_dialog_scan_sane.py ...                      [ 15%]
-scantpaper/tests/test_0621_dialog_scan_edit_save.py ...                  [ 15%]
-scantpaper/tests/test_06_crop_dialog.py ..                               [ 16%]
-scantpaper/tests/test_07_dialog_renumber.py .........                    [ 17%]
-scantpaper/tests/test_0821_frontend_image_sane.py .../nix/store/11aaqg9hc101q3r4ca9icin50h1v46ml-pytest-check-hook/nix-support/setup-hook: line 23:   524 Segmentation fault         (core dumped) /nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11/bin/python3.14 &quot;${flagsArray[@]}&quot;</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/607486
+base-commit: e1c18f85a073f1fd4ba16eb597ea741070586d36
