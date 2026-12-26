@@ -1,51 +1,38 @@
-From: "sinavir" <sinavir@users.noreply.github.com>
+From: "sinavir" <sinavir@sinavir.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qucs-s: add wrapGAppsHook3
-Date: Sat, 26 Dec 2026 15:49:33 +0000
-Message-ID: <607681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qucs-s: add wrapGAppsHook3
+Date: Sat, 26 Dec 2026 15:49:34 +0000
+Message-ID: <607681.patch.7675c598c2bc@nixpkgs.nixlore.dev>
+In-Reply-To: <607681@nixpkgs.nixlore.dev>
+References: <607681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607681/commits/7675c598c2bcec700a20826de18817e114742d77
 X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure it is the right way to do but currently a lot of Qt apps are broken on gnome when opening filepicker
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607681
-base-commit: 7b48695a89c20195ae4dfa9aa017e8d2fa4680b2
+ pkgs/by-name/qu/qucs-s/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/qu/qucs-s/package.nix b/pkgs/by-name/qu/qucs-s/package.nix
+index c53546c3ee8a..eb74a9cfa130 100644
+--- a/pkgs/by-name/qu/qucs-s/package.nix
++++ b/pkgs/by-name/qu/qucs-s/package.nix
+@@ -11,6 +11,7 @@
+   ngspice,
+   qucsator-rf,
+   qt6Packages,
++  wrapGAppsHook3,
+   kernels ? [
+     ngspice
+     qucsator-rf
+@@ -51,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+     flex
+     bison
+     qt6Packages.wrapQtAppsHook
++    wrapGAppsHook3 # required for FileChooser
+     cmake
+   ];
+   buildInputs =
