@@ -1,51 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.vsure: 2.10.2 -> 2.10.3
-Date: Sat, 26 Dec 2026 10:39:36 +0000
-Message-ID: <607592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.vsure: 2.10.2 -> 2.10.3
+Date: Sat, 26 Dec 2026 10:39:37 +0000
+Message-ID: <607592.patch.ee8311f1e935@nixpkgs.nixlore.dev>
+In-Reply-To: <607592@nixpkgs.nixlore.dev>
+References: <607592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607592/commits/ee8311f1e9352535d80a31dea9d3f0ffaec2d51d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/persandstrom/python-verisure#version-history
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607592
-base-commit: 68491f2a04fb7a8bd48dd1ce1dca95b262d56685
+ pkgs/development/python-modules/vsure/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/vsure/default.nix b/pkgs/development/python-modules/vsure/default.nix
+index 0c03057cb903..22b6f9993022 100644
+--- a/pkgs/development/python-modules/vsure/default.nix
++++ b/pkgs/development/python-modules/vsure/default.nix
+@@ -9,12 +9,12 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "vsure";
+-  version = "2.10.2";
++  version = "2.10.3";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-jBHuMA8rfV7sspHnUpWZzjIIOV5IDEG3/Wij639J9vs=";
++    hash = "sha256-syxU4aAcwpmyP5yjw4OSoBY7S8nyB64ehlMv3Lzh8Rk=";
+   };
+ 
+   build-system = [ setuptools ];
