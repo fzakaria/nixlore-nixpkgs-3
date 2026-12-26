@@ -1,38 +1,51 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] deluge: fix pname for pythonMetadataCheckPhase
-Date: Sat, 26 Dec 2026 20:32:07 +0000
-Message-ID: <607759.patch.e608ea1e9440@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] libopenshot: fix cuda build
+Date: Sat, 26 Dec 2026 20:32:08 +0000
+Message-ID: <607759.patch.144ad14c02c5@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/e608ea1e9440aed56d85d04061ba8178ee916d2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/144ad14c02c5b92627f8273e97dc716a0ab9ae19
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Executing pythonMetadataCheckPhase
-No package metadata was found for deluge-gtk
-This usually means that the derivation's pname does not correspond to the project name, as found on PyPI, i…
-Use the normalized name for the derivation's pname and its attribute name in python3Packages.
-See https://packaging.python.org/en/latest/specifications/name-normalization/.
-```
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/applications/networking/p2p/deluge/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/libopenshot/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/applications/networking/p2p/deluge/default.nix b/pkgs/applications/networking/p2p/deluge/default.nix
-index 5c196c423b4a..1ecc7e7ad429 100644
---- a/pkgs/applications/networking/p2p/deluge/default.nix
-+++ b/pkgs/applications/networking/p2p/deluge/default.nix
-@@ -125,7 +125,7 @@ let
- in
- rec {
-   deluge-gtk = generic {
--    pname = "deluge-gtk";
-+    pname = "deluge";
-     withGUI = true;
-   };
-   deluged = generic {
+diff --git a/pkgs/by-name/li/libopenshot/package.nix b/pkgs/by-name/li/libopenshot/package.nix
+index 681ac667ee60..8df0e9f846fb 100644
+--- a/pkgs/by-name/li/libopenshot/package.nix
++++ b/pkgs/by-name/li/libopenshot/package.nix
+@@ -7,6 +7,7 @@
+   cmake,
+   cppzmq,
+   ctestCheckHook,
++  cudaPackages,
+   doxygen,
+   # FIXME: unpin when libopenshot supports ffmpeg 9 (AVCodec.{pix_fmts,sample_fmts,...} removed)
+   ffmpeg_8,
+@@ -50,6 +51,9 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     protobuf
+     swig
++  ]
++  ++ lib.optionals opencv4.cudaSupport [
++    cudaPackages.cuda_nvcc
+   ];
+ 
+   buildInputs = [
+@@ -74,6 +78,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     llvmPackages.openmp
++  ]
++  ++ lib.optionals opencv4.cudaSupport [
++    cudaPackages.cuda_cudart
+   ];
+ 
+   strictDeps = true;
