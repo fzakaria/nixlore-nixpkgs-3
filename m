@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ETCaton" <ETCaton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.supabase_supabase: 1.12.1 -> 1.13.0
-Date: Sat, 26 Dec 2026 18:14:32 +0000
-Message-ID: <607717.patch.caebf4d1a566@nixpkgs.nixlore.dev>
-In-Reply-To: <607717@nixpkgs.nixlore.dev>
-References: <607717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gfxstream: fix build on Darwin
+Date: Sat, 26 Dec 2026 18:14:39 +0000
+Message-ID: <607718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607717/commits/caebf4d1a5664f0d9e5655ffa20b77d658b7de8e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607718
+X-GitHub-Login: ETCaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 91341d5c93ae..0ac4a945fc85 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1282,13 +1282,13 @@
-     "vendorHash": "sha256-fqB23TvKmpWs8i7AFT4AdQNUWNVfz1yI9toxiQcpwRo="
-   },
-   "supabase_supabase": {
--    "hash": "sha256-Xl4iKqkUe9MeV1vpjM2Brv7t/cLFspLBQQsDwJMjL5k=",
-+    "hash": "sha256-bztVRXOzzVyYJXzN2qBU1Tbza3fpg7RyOD4bHit9KOc=",
-     "homepage": "https://registry.terraform.io/providers/supabase/supabase",
-     "owner": "supabase",
-     "repo": "terraform-provider-supabase",
--    "rev": "v1.12.1",
-+    "rev": "v1.13.0",
-     "spdx": "MIT",
--    "vendorHash": "sha256-7KFKwA8m/aVa6CyWxO6A6Ld3beG7boJ846HNOLdwl9U="
-+    "vendorHash": "sha256-I+wxjR0SAwTaciBs9Mm9BXnfuCBRhlSIEP2gt61x5gk="
-   },
-   "sysdiglabs_sysdig": {
-     "hash": "sha256-HTHoMX0pK8j9Uw8K/cxHHRpkMs5vFsCBAxCa1MU1+a8=",
+Applies a type-fixing substitution from https://github.com/NixOS/nixpkgs/issues/607201#issuecomment-8093842648
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607718
+base-commit: 7e6e4e4d8a8d52d30434730098bd849c13acbb59
