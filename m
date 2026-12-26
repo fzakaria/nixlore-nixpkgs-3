@@ -1,56 +1,67 @@
-From: "dshatz" <dshatz@users.noreply.github.com>
+From: "VykosMolt" <illjaesterhazy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] python3Packages.connectrpc: fix tests with pytest 9.2, pytest-timeout 2.5
-Date: Sat, 26 Dec 2026 20:31:39 +0000
-Message-ID: <607759@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] hardinfo2: give the root helper the tools it needs
+Date: Sat, 26 Dec 2026 20:31:40 +0000
+Message-ID: <607759.patch.395d12597625@nixpkgs.nixlore.dev>
+In-Reply-To: <607759@nixpkgs.nixlore.dev>
+References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/395d125976256ceddcbb35ca87d7499b6f847dbf
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226203139.xKXeSIkqVzPfybJsBfApZTGvBZqhUYFRND0zL3IvQMA@z>
 
-1. Since pytest-timeout 2.5 `timeout` has type `float` ([commit](https://github.com/pytest-dev/pytest-timeout/commit/cece2d6e8fa0b2b1e71e7c3444357b186963b4ed))
-2. pytest 9.2.0 applies configured warning filters to `pytest_configure`
-(https://github.com/pytest-dev/pytest/pull/14760), so upstream's
-`filterwarnings = error` turns unset `asyncio_default_fixture_loop_scope` warning
-into a failure.
+hwinfo2_fetch_sysdata runs from a systemd unit without the NixOS
+PATH, so awk, coreutils, grep, modprobe and dmidecode were missing
+and the service failed.
 
-## Things done
+Fixes #541297
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Fable 5.1)
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017BRSfkVqsVtFHCs43Yo2KF
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607759
-base-commit: a37755c50592d84c8e8fcb2cc370bda694a8aaa3
+ pkgs/by-name/ha/hardinfo2/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/by-name/ha/hardinfo2/package.nix b/pkgs/by-name/ha/hardinfo2/package.nix
+index a91f768a4cfa..65b967c23eb0 100644
+--- a/pkgs/by-name/ha/hardinfo2/package.nix
++++ b/pkgs/by-name/ha/hardinfo2/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+ 
+   cmake,
++  coreutils,
+   glslang,
+   pkg-config,
+   libsForQt5,
+@@ -36,6 +37,9 @@
+   # runtime
+   dmidecode,
+   gawk,
++  gnugrep,
++  kmod,
++  shadow,
+   iperf,
+   mesa-demos,
+   sysbench,
+@@ -141,6 +145,17 @@ stdenv.mkDerivation (finalAttrs: {
+     wrapProgram $out/bin/hardinfo2 \
+       --prefix PATH : ${lib.makeBinPath finalAttrs.runtimeDeps} \
+       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.runtimeLibs}
++    wrapProgram $out/bin/hwinfo2_fetch_sysdata \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          coreutils
++          dmidecode
++          gawk
++          gnugrep
++          kmod
++          shadow
++        ]
++      }
+ 
+       substituteInPlace $out/lib/systemd/system/hardinfo2.service \
+         --replace-fail "ExecStart=/usr/bin/hwinfo2_fetch_sysdata" "ExecStart=$out/bin/hwinfo2_fetch_sysdata"
