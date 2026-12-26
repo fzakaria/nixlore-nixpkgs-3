@@ -1,133 +1,17 @@
-From: "lemonilemon" <imlemonilemon@gmail.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fcitx5-0c: init at 0.9.8-1
-Date: Sat, 26 Dec 2026 12:34:18 +0000
-Message-ID: <607622.patch.23c0b84fd3ba@nixpkgs.nixlore.dev>
-In-Reply-To: <607622@nixpkgs.nixlore.dev>
-References: <607622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] xrdp: 0.10.7 -> 0.10.8
+Date: Sat, 26 Dec 2026 12:34:38 +0000
+Message-ID: <607620.r6514427238@nixpkgs.nixlore.dev>
+In-Reply-To: <607620@nixpkgs.nixlore.dev>
+References: <607620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607622/commits/23c0b84fd3ba67c6bb8784c030eacb50ac49659e
-X-GitHub-Login: lemonilemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607620#pullrequestreview-6514427238
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.6)
----
- pkgs/by-name/fc/fcitx5-0c/package.nix | 107 ++++++++++++++++++++++++++
- 1 file changed, 107 insertions(+)
- create mode 100644 pkgs/by-name/fc/fcitx5-0c/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/fc/fcitx5-0c/package.nix b/pkgs/by-name/fc/fcitx5-0c/package.nix
-new file mode 100644
-index 000000000000..eb8788c0feae
---- /dev/null
-+++ b/pkgs/by-name/fc/fcitx5-0c/package.nix
-@@ -0,0 +1,107 @@
-+{
-+  lib,
-+  buildGoModule,
-+  coreutils,
-+  fetchurl,
-+  fcitx5,
-+  nix-update-script,
-+  pkg-config,
-+  python3,
-+  python3Packages,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "fcitx5-0c";
-+  version = "0.9.8-1";
-+
-+  # The compiled dictionaries are only shipped in the release tarball.
-+  src = fetchurl {
-+    url = "https://github.com/0c-biggo/0c-ime/releases/download/v${finalAttrs.version}/0c-ime-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-ZaXdVjLW6bGMa0HBuVHCDYIu98pbRsc4dyMKvtXkR6Q=";
-+  };
-+
-+  vendorHash = "sha256-5YgOPhb7izb9V+omeVimWZMn0XWX2DOkgrLrr6v/yKE=";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    python3
-+  ];
-+
-+  buildInputs = [ fcitx5 ];
-+
-+  nativeCheckInputs = [ python3Packages.numpy ];
-+
-+  # These paths are compiled into the binaries, so build and install must agree.
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-+    "VERSION=${finalAttrs.version}"
-+    "IBUS=0" # only the Fcitx5 frontend is packaged
-+    "SETTINGS=0" # separate Tauri application
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    make build -j$NIX_BUILD_CORES "''${makeFlags[@]}"
-+    runHook postBuild
-+  '';
-+
-+  preCheck = ''
-+    substituteInPlace internal/servercheck/main_test.go \
-+      --replace-fail /usr/bin/false ${lib.getExe' coreutils "false"}
-+    # Isolated mode ignores PYTHONPATH, which provides numpy.
-+    substituteInPlace platforms/neural/qsel/Makefile \
-+      --replace-fail '$(PY) -I' '$(PY)'
-+  '';
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    make test-native -j$NIX_BUILD_CORES
-+    make -C platforms/neural/qsel test
-+    runHook postCheck
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    make install "''${makeFlags[@]}"
-+    runHook postInstall
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    $out/libexec/0c/0c-server -check-data -data $out/share/0c/data
-+    runHook postInstallCheck
-+  '';
-+
-+  # Tags such as zigen-v0.9.8 belong to another product in the same repository.
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "^v([0-9.-]+)$"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "Zhuyin input method for Fcitx5 with on-device Transformer reranking";
-+    homepage = "https://github.com/0c-biggo/0c-ime";
-+    changelog = "https://github.com/0c-biggo/0c-ime/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license =
-+      with lib.licenses;
-+      AND [
-+        agpl3Only
-+        asl20 # OpenCC conversion tables
-+        # dictionaries and icons
-+        cc-by-40
-+        cc-by-sa-40
-+        mit
-+      ];
-+    maintainers = with lib.maintainers; [ lemonilemon ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-+  };
-+})
+Reviewed-by: chvp <chvp@users.noreply.github.com>
