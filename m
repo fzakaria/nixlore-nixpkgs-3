@@ -1,32 +1,44 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python3Packages.gherkin-official: substituteInPlace -> pythonRelaxBuildSystem for uv_build
-Date: Sat, 26 Dec 2026 19:34:28 +0000
-Message-ID: <607736.patch.9a11519205e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python3Packages.githubkit: substituteInPlace -> pythonRelaxBuildSystem for uv_build
+Date: Sat, 26 Dec 2026 19:34:29 +0000
+Message-ID: <607736.patch.1cb6bab259bd@nixpkgs.nixlore.dev>
 In-Reply-To: <607736@nixpkgs.nixlore.dev>
 References: <607736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607736/commits/9a11519205e62aa39533170d289a71962c217cb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607736/commits/1cb6bab259bd5c1c26b72205f140ac8889a7c3a8
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gherkin-official/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/development/python-modules/githubkit/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gherkin-official/default.nix b/pkgs/development/python-modules/gherkin-official/default.nix
-index e5fd28812d73..dd5229ba8243 100644
---- a/pkgs/development/python-modules/gherkin-official/default.nix
-+++ b/pkgs/development/python-modules/gherkin-official/default.nix
-@@ -21,10 +21,7 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/githubkit/default.nix b/pkgs/development/python-modules/githubkit/default.nix
+index 84f0b8762ccb..4db51ebf9947 100644
+--- a/pkgs/development/python-modules/githubkit/default.nix
++++ b/pkgs/development/python-modules/githubkit/default.nix
+@@ -32,10 +32,7 @@ let
+         "githubkit-schemas"
+       ];
  
-   sourceRoot = "${finalAttrs.src.name}/python";
+-      postPatch = ''
+-        substituteInPlace pyproject.toml \
+-          --replace-fail "uv_build >=0.8.3, <0.12.0" "uv_build"
+-      '';
++      pythonRelaxBuildSystem = [ "uv_build" ];
+ 
+       build-system = [ uv-build ];
+     };
+@@ -86,10 +83,7 @@ buildPythonPackage (finalAttrs: {
+     };
+   };
  
 -  postPatch = ''
 -    substituteInPlace pyproject.toml \
--      --replace-fail 'uv_build>=0.14.0,<0.15.0' uv_build
+-      --replace-fail "uv_build >=0.8.3, <0.12.0" "uv_build"
 -  '';
 +  pythonRelaxBuildSystem = [ "uv_build" ];
  
