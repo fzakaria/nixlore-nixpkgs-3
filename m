@@ -1,19 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archivemount: 1b -> 1c
-Date: Sat, 26 Dec 2026 16:42:30 +0000
-Message-ID: <568066.r6515793887@nixpkgs.nixlore.dev>
-In-Reply-To: <568066@nixpkgs.nixlore.dev>
-References: <568066@nixpkgs.nixlore.dev>
+Subject: Re: amberol: background playback fails
+Date: Sat, 26 Dec 2026 16:42:53 +0000
+Message-ID: <607132.c8098082049@nixpkgs.nixlore.dev>
+In-Reply-To: <607132@nixpkgs.nixlore.dev>
+References: <607132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568066#pullrequestreview-6515793887
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607132#issuecomment-8098082049
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Last built on Darwin ~7 months ago
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+I tried again and it doesn't work for me now. It still worked few days ago. So NixOS did something to break it somehow recently.
