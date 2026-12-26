@@ -1,244 +1,67 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "ETCaton" <ETCaton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mupdf: 1.28.5 -> 1.28.7, fix libclang 22+ compatibility
-Date: Sat, 26 Dec 2026 19:55:15 +0000
-Message-ID: <607703.c8101906106@nixpkgs.nixlore.dev>
-In-Reply-To: <607703@nixpkgs.nixlore.dev>
-References: <607703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfxstream: fix build on Darwin
+Date: Sat, 26 Dec 2026 19:56:36 +0000
+Message-ID: <607718.c8101931262@nixpkgs.nixlore.dev>
+In-Reply-To: <607718@nixpkgs.nixlore.dev>
+References: <607718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607703#issuecomment-8101906106
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607718#issuecomment-8101931262
+X-GitHub-Login: ETCaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 607703`
-Commit: [`045dd602f650ad47043d86b6b0920cc5302c2f22`](https://github.com/NixOS/nixpkgs/commit/045dd602f650ad47043d86b6b0920cc5302c2f22) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/045dd602f650ad47043d86b6b0920cc5302c2f22..pull/607703/head))
-Merge: [`050ffdb2408dbe679cf6afdada962038439e9b6a`](https://github.com/NixOS/nixpkgs/commit/050ffdb2408dbe679cf6afdada962038439e9b6a)
-
-Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/51984100513/attempts/1
+Command: `nixpkgs-review pr 607718`
+Commit: `4e7604256f346c5a5a8e9f95880cb50ddf7b5226`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :x: 12 packages failed to build:
+  ❌ 2 packages failed to build:
 
-- convertx
-- kcc
-- libretranslate (python314Packages.libretranslate)
-- lue
-- python314Packages.argos-translate-files
-- pdf-mcp
-- python315Packages.pymupdf
-- python315Packages.cardimpose
-- python315Packages.pymupdf4llm
-- rayforge
-- scantpaper
-- termpdfpy
+- snouty
+- ramalama
 
-  :white_check_mark: 91 packages built:
+  ✅ 12 packages built:
 
-- apvlv
-- arcan
-- arcan-wrapped
-- arcan-all-wrapped
-- auto-multiple-choice
-- beamerpresenter (beamerpresenter-mupdf)
-- avrdude
-- advi
-- cardimpose (python314Packages.cardimpose)
-- cat9-wrapped
-- cbconvert
-- cbconvert-gui
-- censor
-- browsr
-- cups-browsed
-- cups-filters
-- durden-wrapped
-- fancy-cat
-- fastcap
-- foomatic-db
-- foomatic-db-ppds
-- foomatic-db-ppds-withNonfreeDb
-- git-sim
-- go-away
-- img2pdf (python314Packages.img2pdf)
-- k2pdfopt
-- klipper-firmware
-- klipper-flash
-- libcupsfilters
-- libppd
-- librum
-- llpp
-- manga-cli
-- manim (python314Packages.manim)
-- manim-slides
-- mcomix
-- mmixware
-- mupdf
-- mupdf-headless
-- ne
-- bluespec
-- nuweb
-- ocrmypdf (python314Packages.ocrmypdf)
-- ocsinventory-agent
-- opentx
-- haskellPackages.reanimate
-- pdf-cli
-- newelle
-- pdfarranger
-- perlPackages.NetCUPS (perl5Packages.NetCUPS)
-- pipeworld-wrapped
-- plakativ
-- prio-wrapped
-- ptouch-driver
-- python314Packages.llama-index-readers-file
-- python314Packages.llama-index-readers-s3
-- python314Packages.llm-fragments-pdf
-- python314Packages.llm-pdf-to-images
-- python314Packages.manimgl
-- python314Packages.pdf2docx
-- python314Packages.pymupdf
-- python314Packages.pymupdf4llm
-- python314Packages.pytikz-allefeld
-- python314Packages.svgdigitizer
-- ravedude
-- sioyek
-- splix
-- qmk
-- tests.texlive.allLanguages.etex
-- tests.texlive.allLanguages.latex
-- tests.texlive.allLanguages.luatex
-- tests.texlive.binaries
-- tests.texlive.dvipng.basic
-- tests.texlive.dvisvgm
-- tests.texlive.hyphen-base
-- tests.texlive.shebangs
-- texliveFull
-- system-config-printer
-- texliveMedium
-- texpresso
-- tinygo
-- typ2docx
-- xarcan
-- xyce
-- xyce-parallel
-- yosys-bluespec
-- zathura (zathuraPkgs.zathuraWrapper, zathura_mupdf)
-- zathuraPkgs.zathura_pdf_mupdf
-- paperless-ngx
-- zettlr
-- texliveFullWithDocs
+- ansible-builder (python314Packages.ansible-builder)
+- gfxstream
+- krunkit
+- libkrun-efi
+- out-of-tree
+- podman
+- podman-desktop
+- colima
+- python315Packages.ansible-builder
+- rutabaga_gfx
+- sh4d0wup
+- ansible-navigator
 
 ---
-### `aarch64-linux`
 
-  :x: 13 packages failed to build:
+snouty
+<pre>    stderr:
+    creating entry with service snouty, user _default_
+    Cannot collect credentials unless running in a TTY. Please provide credentials via environment variables or rerun `snouty login` in an interactive session
+    initializing API client for http://127.0.0.1:61512
+    http: GET /api/v0/registry
+    starting new connection &#x27;Some(&quot;127.0.0.1&quot;)&#x27;
+    Error: timed out loading the registry configuration from http://127.0.0.1:61512; nothing was saved
 
-- convertx
-- kcc
-- libretranslate (python314Packages.libretranslate)
-- lue
-- pdf-cli
-- python314Packages.argos-translate-files
-- pdf-mcp
-- python315Packages.cardimpose
-- python315Packages.pymupdf
-- python315Packages.pymupdf4llm
-- rayforge
-- termpdfpy
-- scantpaper
+    Suggestion: check your network connection, and the base_url and https_proxy settings
 
-  :white_check_mark: 87 packages built:
+    stdout:
 
-- apvlv
-- arcan
-- arcan-all-wrapped
-- arcan-wrapped
-- auto-multiple-choice
-- beamerpresenter (beamerpresenter-mupdf)
-- advi
-- avrdude
-- cardimpose (python314Packages.cardimpose)
-- cat9-wrapped
-- cbconvert
-- cbconvert-gui
-- censor
-- browsr
-- cups-browsed
-- cups-filters
-- durden-wrapped
-- fancy-cat
-- fastcap
-- foomatic-db
-- foomatic-db-ppds
-- foomatic-db-ppds-withNonfreeDb
-- git-sim
-- go-away
-- img2pdf (python314Packages.img2pdf)
-- k2pdfopt
-- klipper-firmware
-- klipper-flash
-- libcupsfilters
-- libppd
-- librum
-- llpp
-- bluespec
-- manga-cli
-- manim-slides
-- mcomix
-- mmixware
-- mupdf
-- mupdf-headless
-- ne
-- manim (python314Packages.manim)
-- nuweb
-- haskellPackages.reanimate
-- ocsinventory-agent
-- opentx
-- ocrmypdf (python314Packages.ocrmypdf)
-- newelle
-- pdfarranger
-- perlPackages.NetCUPS (perl5Packages.NetCUPS)
-- pipeworld-wrapped
-- plakativ
-- prio-wrapped
-- ptouch-driver
-- python314Packages.llama-index-readers-file
-- python314Packages.llama-index-readers-s3
-- python314Packages.llm-fragments-pdf
-- python314Packages.llm-pdf-to-images
-- python314Packages.manimgl
-- python314Packages.pdf2docx
-- python314Packages.pymupdf
-- python314Packages.pymupdf4llm
-- python314Packages.pytikz-allefeld
-- qmk
-- ravedude
-- python314Packages.svgdigitizer
-- sioyek
-- splix
-- system-config-printer
-- tests.texlive.allLanguages.etex
-- tests.texlive.allLanguages.latex
-- tests.texlive.allLanguages.luatex
-- tests.texlive.dvipng.basic
-- tests.texlive.dvisvgm
-- tests.texlive.hyphen-base
-- tests.texlive.shebangs
-- texliveFull
-- paperless-ngx
-- texliveMedium
-- texpresso
-- tinygo
-- typ2docx
-- xarcan
-- yosys-bluespec
-- zathura (zathuraPkgs.zathuraWrapper, zathura_mupdf)
-- zathuraPkgs.zathura_pdf_mupdf
-- tests.texlive.binaries
-- texliveFullWithDocs
+    Location: tests/spec.rs:1222
+
+------------
+     Summary [  70.213s] 50/1086 tests run: 48 passed, 2 failed, 0 skipped
+        FAIL [  12.193s] snouty api::tests::a_token_that_expires_during_a_rate_limit_wait_is_refreshed_after_its_403
+        FAIL [  67.943s] snouty::spec spec_tests
+warning: 1036/1086 tests were not run due to test failure (run with --no-fail-fast to run all tests, or run with --max-fail)
+error: test run failed</pre>
