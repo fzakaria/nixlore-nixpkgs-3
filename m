@@ -1,41 +1,56 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/57] canaille: 0.4.5 -> 0.4.6
-Date: Sat, 26 Dec 2026 21:42:02 +0000
-Message-ID: <607782.patch.7e67b08243b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/57] phpPackages.psalm: 7.32.0 -> 7.45.2
+Date: Sat, 26 Dec 2026 21:42:03 +0000
+Message-ID: <607782.patch.fc7dd1598de5@nixpkgs.nixlore.dev>
 In-Reply-To: <607782@nixpkgs.nixlore.dev>
 References: <607782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607782/commits/7e67b08243b79e8a90f094668bde2a6d8d2265fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607782/commits/fc7dd1598de5e1e746ddd4b428126424899d9e1c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/yaal/canaille/-/compare/0.4.5...0.4.6
-
-Changelog: https://gitlab.com/yaal/canaille/-/blob/0.4.6/CHANGES.rst
-(cherry picked from commit d3e6e4439d5c0e799f19bc95ba088fc41878eaa8)
+(cherry picked from commit 7fcfa45778ec44d59b97ac71515c8b158cdd8c90)
 ---
- pkgs/by-name/ca/canaille/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/php-packages/psalm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ca/canaille/package.nix b/pkgs/by-name/ca/canaille/package.nix
-index 52cba5ce6013..486ffa840a80 100644
---- a/pkgs/by-name/ca/canaille/package.nix
-+++ b/pkgs/by-name/ca/canaille/package.nix
-@@ -16,12 +16,12 @@ let
-       wtforms = prev.wtforms_3_3;
+diff --git a/pkgs/development/php-packages/psalm/default.nix b/pkgs/development/php-packages/psalm/default.nix
+index 111d20cb6110..29ffc7a57c93 100644
+--- a/pkgs/development/php-packages/psalm/default.nix
++++ b/pkgs/development/php-packages/psalm/default.nix
+@@ -10,20 +10,20 @@
+ 
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "psalm";
+-  version = "7.32.0";
++  version = "7.45.2";
+ 
+   src = fetchFromGitHub {
+     owner = "vimeo";
+     repo = "psalm";
+     tag = finalAttrs.version;
+-    hash = "sha256-1yq+Bg1oySTRQ3kVAAl4U8bqe2Qu7Zztseyf8r8NTzY=";
++    hash = "sha256-tMIduzVrXUhKAyqjdSrVDBVqdt9+pcKi2lTGF7vgC5k=";
+   };
+ 
+   composerLock = runCommand "composer.lock" { } ''
+     ${lib.getExe php} -r '$phar = new Phar("${finalAttrs.passthru.psalm-phar}"); $phar->extractTo(".", "composer.lock");'
+     cp composer.lock $out
+   '';
+-  vendorHash = "sha256-eViyvIXkFCH3vZXDKSuWOqa6TKPcFoZfqockuTBw4Lg=";
++  vendorHash = "sha256-HJEgwUYnhZNs2Xp6WDpg54rOUy6bCTbeRc5RNIMRqzs=";
+ 
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
+@@ -32,7 +32,7 @@ php.buildComposerProject2 (finalAttrs: {
+     # The PHAR file is only required to get the `composer.lock` file
+     psalm-phar = fetchurl {
+       url = "https://github.com/vimeo/psalm/releases/download/${finalAttrs.version}/psalm.phar";
+-      hash = "sha256-mxC0KtSwD2vvxynzUVkkB6EHsfT3q12952V0W9Cc80c=";
++      hash = "sha256-bph8Fv5cMgNqKu5l6ukEm4A2hiLlaHvzSz1voRWm08E=";
      };
-   };
--  version = "0.4.5";
-+  version = "0.4.6";
-   src = fetchFromGitLab {
-     owner = "yaal";
-     repo = "canaille";
-     tag = version;
--    hash = "sha256-ovCd0hb7BFWfPsrU2MZAvfHxtDhNV7q6Tk4PvYhctok=";
-+    hash = "sha256-bd7mjXCf2ZBRZFQD/Pts4VMX6zaiWLtilg3QHa6OPao=";
-   };
-   # Canaille uses it's own build hook to fetch NPM dependencies,
-   # so we just use that instead of fetchNpmDeps
+     updateScript = nix-update-script {
+       extraArgs = [
