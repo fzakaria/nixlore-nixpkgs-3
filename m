@@ -1,12 +1,12 @@
 From: "NikoPit" <NikoPit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mihomosh: init at 2.3.2
-Date: Sat, 26 Dec 2026 02:43:06 +0000
-Message-ID: <596909.c8082718674@nixpkgs.nixlore.dev>
-In-Reply-To: <596909@nixpkgs.nixlore.dev>
-References: <596909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: fix darwin CA fallback without a shell environment
+Date: Sat, 26 Dec 2026 02:43:28 +0000
+Message-ID: <597377.c8082725117@nixpkgs.nixlore.dev>
+In-Reply-To: <597377@nixpkgs.nixlore.dev>
+References: <597377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596909#issuecomment-8082718674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597377#issuecomment-8082725117
 X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 596909`
-Commit: `a12661b42edd7c06bf567e0ba4aff324a3d082ab`
+Command: `nixpkgs-review pr 597377`
+Commit: `8c8f55ffc071a0e998c8255c8407b5def731cfe0`
 
 ---
 ### `aarch64-darwin`
 
-  ✅ 1 package built:
+  ✅ 2 packages built:
 
-- mihomosh
+- claude-code
+- claude-agent-acp
