@@ -1,16 +1,24 @@
-From: "Diax170" <Diax170@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] scroll: init at 1.12.22
-Date: Sat, 26 Dec 2026 15:46:53 +0000
-Message-ID: <544657.c8096959490@nixpkgs.nixlore.dev>
-In-Reply-To: <544657@nixpkgs.nixlore.dev>
-References: <544657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.bayespy: 0.6.1 -> 0.6.6
+Date: Sat, 26 Dec 2026 17:03:58 +0000
+Message-ID: <607699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657#issuecomment-8096959490
-X-GitHub-Login: Diax170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607699
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226154653.y-cw_DeVtscKTT4zqgsF3QXMGq84BT3UREsjbC88xJ4@z>
 
-I adapted the patches, so @PerchunPak you can review now
+Bot-based backport to `release-26.11`, triggered by a label in #591831.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607699
+base-commit: 82321ce8dfcc85fcc3faa53ef8887658ac9d6a71
