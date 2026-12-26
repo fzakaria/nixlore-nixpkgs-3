@@ -1,47 +1,53 @@
-From: "Achim Schneider" <achim.schneider@posteo.de>
+From: "socatlolmeow" <socatlolmeow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tetragon: build with -trimpath to drop runtime reference to go
-Date: Tue, 15 Sep 2026 15:50:00 +0000
-Message-ID: <563616.patch.5515e205d689@nixpkgs.nixlore.dev>
-In-Reply-To: <563616@nixpkgs.nixlore.dev>
-References: <563616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] driftmusic: 1.7.0 -> 1.8.0
+Date: Sat, 26 Dec 2026 16:05:16 +0000
+Message-ID: <607686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563616/commits/5515e205d689421e64bf3f875bc15a6423f0f6e3
-X-GitHub-Login: achimcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607686
+X-GitHub-Login: socatlolmeow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226160516.X9LOBQfAzLrWwxJ9AtdRe3m48l6oqBhHKEC-FX9y5js@z>
 
-Without -trimpath the GOROOT store path is embedded in bin/tetragon and
-bin/tetra, which pulls the whole Go toolchain (~257 MiB) into the runtime
-closure. Go is not needed at runtime; the BPF objects are shipped prebuilt.
+`Update driftmusic from 1.7.0 to 1.8.0.`
+Changelog: https://github.com/drift-hq/drift/releases/tag/v1.8.0
 
-Closure size on x86_64-linux: 506.5 MiB -> 251.8 MiB.
-disallowedReferences guards against the reference coming back.
+## Things done
 
-Fixes #562854
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Assisted-by: Claude Code (Claude Fable 5.1)
-Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/te/tetragon/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/te/tetragon/package.nix b/pkgs/by-name/te/tetragon/package.nix
-index d263e6d490fc..1067662ac7c6 100644
---- a/pkgs/by-name/te/tetragon/package.nix
-+++ b/pkgs/by-name/te/tetragon/package.nix
-@@ -47,8 +47,13 @@ stdenv.mkDerivation (finalAttrs: {
-     LOCAL_CLANG = 1;
-     LOCAL_CLANG_FORMAT = 1;
-     NIX_CFLAGS_COMPILE = "-fno-stack-protector -Qunused-arguments -Wno-default-const-init-var-unsafe";
-+    # Without -trimpath the GOROOT store path ends up in the binaries and
-+    # pulls the whole Go toolchain into the runtime closure.
-+    GOFLAGS = "-trimpath";
-   };
- 
-+  disallowedReferences = [ go ];
-+
-   buildPhase = ''
-     runHook preBuild
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/607686
+base-commit: ceba29fd7003ffc6c6d8775ed8befa8c29997cfe
