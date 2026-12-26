@@ -1,23 +1,15 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass: enable Wayland support by default on Linux
+Subject: Re: [PATCH 0/4] nixos/wrappers: Fix build for systems without PIE support (armv7l 32 bit)
 Date: Sat, 26 Dec 2026 21:53:39 +0000
-Message-ID: <607695.rc5062985894@nixpkgs.nixlore.dev>
-In-Reply-To: <607695.rc5062933680@nixpkgs.nixlore.dev>
-References: <607695@nixpkgs.nixlore.dev> <607695.rc5062933680@nixpkgs.nixlore.dev>
+Message-ID: <607723.r6517272707@nixpkgs.nixlore.dev>
+In-Reply-To: <607723@nixpkgs.nixlore.dev>
+References: <607723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607695#discussion_r5062985894
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607723#pullrequestreview-6517272707
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pass/package.nix b/pkgs/by-name/pa/pass/package.nix
-> @@ -26,7 +26,7 @@
->    dmenu ? null,
->    x11Support ? !stdenv.hostPlatform.isDarwin,
->    dmenuSupport ? (x11Support || waylandSupport),
-> -  waylandSupport ? false,
-> +  waylandSupport ? stdenv.hostPlatform.isLinux,
-
-TIL `lib.meta.availableOn`. Good suggestion. Fixed
+Changes requested.
