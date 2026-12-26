@@ -1,26 +1,21 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "wvhulle" <wvhulle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiowaqi: 3.1.0 -> 3.1.0-unstable-2026-12-11
-Date: Sat, 26 Dec 2026 14:16:58 +0000
-Message-ID: <607653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lazaret: init at 0.5.0-unstable-2026-12-21
+Date: Sat, 26 Dec 2026 14:27:37 +0000
+Message-ID: <607655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607653
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607655
+X-GitHub-Login: wvhulle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226141658.n8K5aMcYloLZjP1ZScd5_pwL71n-gUO8GVDv-7W_Dq4@z>
+Message-ID: <20261226142737.ask2-6OWorLFvIOmfxUvzlhDigPwXxKmx4ZdO2eD2H0@z>
 
-Track latest commit on the main branch. Upstream changes are mostly dependency updates and a build system change from poetry to hatchling (and uv for development environments).
-
-Additionally, the test dependency aresponses has been removed and aiointercept has been added. The [recent build failures](https://hydra.nixos.org/build/358626108/step/1/log) have been caused by aresponses including pytest-asyncio_0 which shadowed pytest-asyncio required by aiowaqi. Due to an incompatibility with pytest 9.2 pytest-asyncio_0 prevented tests to pass.
-
-Code diff: https://github.com/joostlek/python-waqi/compare/v3.1.0...5701884326b51e7c1796255cf5d32e3fbeacbd8c
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
@@ -29,12 +24,12 @@ Code diff: https://github.com/joostlek/python-waqi/compare/v3.1.0...5701884326b5
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -52,5 +47,5 @@ Code diff: https://github.com/joostlek/python-waqi/compare/v3.1.0...5701884326b5
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607653
-base-commit: 0a948cf8962b47dca4e777971d22a97d44b9a947
+GitHub: https://github.com/NixOS/nixpkgs/pull/607655
+base-commit: 47faba80d6c0fdb3ab3ec2d93e8678bb33a24803
