@@ -1,28 +1,24 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd: 0.24.20 -> 0.25.3
-Date: Sat, 26 Dec 2026 15:52:19 +0000
-Message-ID: <607337.c8097070851@nixpkgs.nixlore.dev>
-In-Reply-To: <607337@nixpkgs.nixlore.dev>
-References: <607337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nixos/firefly-iii: serialize boolean settings for Laravel
+Date: Sat, 26 Dec 2026 15:52:48 +0000
+Message-ID: <607683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607337#issuecomment-8097070851
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607683
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #560191.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 607337`
-Commit: `a6b068cf0e591fd2a61b65dcb5a184be468c541b`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- mpd-small
-- mpd
+GitHub: https://github.com/NixOS/nixpkgs/pull/607683
+base-commit: ebcc8414c4d5a15b5ecf7adbd537892744892b6c
