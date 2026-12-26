@@ -1,32 +1,32 @@
-From: "afermg" <afermg@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] kicad-mcp-server: init at 2.10.0
-Date: Mon, 21 Dec 2026 23:15:41 +0000
-Message-ID: <605735.rc5009302359@nixpkgs.nixlore.dev>
-In-Reply-To: <605735.patch.071c2a0d76c2@nixpkgs.nixlore.dev>
-References: <605735@nixpkgs.nixlore.dev> <605735.patch.071c2a0d76c2@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2026 17:36:52 +0000
+Message-ID: <605735.c8099169447@nixpkgs.nixlore.dev>
+In-Reply-To: <605735@nixpkgs.nixlore.dev>
+References: <605735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605735#discussion_r5009302359
-X-GitHub-Login: afermg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605735#issuecomment-8099169447
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221231541.ts3Cas-szE4KwuMdnst4eluQn7SmGCkf2Y3Em7kwnTo@z>
 
-> diff --git a/pkgs/by-name/ki/kicad-mcp-server/package.nix b/pkgs/by-name/ki/kicad-mcp-server/package.nix
-> @@ -0,0 +1,131 @@
-> [...]
-> +  # That backend drives pcbnew itself rather than going through KiCad's own
-> +  # wrapper, so it needs the same library path variables: the stock library
-> +  # tables are written in terms of them, and its fallbacks are FHS paths.
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/lib/kicad-mcp-server
-> +    cp -r dist python config node_modules package.json $out/lib/kicad-mcp-server/
-
-```console
-$ server=$(nix build --no-link --print-out-paths '.#kicad-mcp-server') &&
-  ls -l "$server/lib/kicad-mcp-server/gui_driver_plugin/plugins/driver.py"
-ls: cannot access '/nix/store/79izlhwxx7kj2hs6g58r2bqlfj3m5iw7-kicad-mcp-server-2.10.0/lib/kicad-mcp-server/gui_driver_plugin/plugins/driver.py': No such file or directory
+A MuPDF failure (not related to this PR) is causing these failures on Linux platforms:
 ```
+┃        > Traceback (most recent call last):
+┃        >     scripts/mupdfwrap.py:6:<module>(): wrap.__main__.main()
+┃        >     scripts/wrap/__main__.py:3143:main(): jlib.exception_info()
+┃        >     ^except raise:
+┃        >     scripts/wrap/__main__.py:3141:main(): main2()
+┃        >     scripts/wrap/__main__.py:2499:main2(): build( build_dirs, swig_command, args, vs_upgrade, make_command)
+┃        >     scripts/wrap/__main__.py:1636:build(): build_0(
+┃        >     scripts/wrap/__main__.py:1312:build_0(): cpp.cpp_source(
+┃        >     scripts/wrap/cpp.py:5796:cpp_source(): make_function_wrappers(
+┃        >     scripts/wrap/cpp.py:2369:make_function_wrappers(): function_wrapper_class_aware(
+┃        >     scripts/wrap/cpp.py:3625:function_wrapper_class_aware(): function_wrapper_class_aware_body(
+┃        >     scripts/wrap/cpp.py:3162:function_wrapper_class_aware_body(): if wrap_return in ('pointer', 'const pointer') and parse.has_refs( tu, return_cursor.type):
+┃        >     scripts/wrap/parse.py:341:has_refs(): assert ret, (
+┃        > AssertionError: fz_pixmap has fz_keep_pixmap() but have not found size/location of .refs member. type_.spelling='fz_pixmap' base_type_cursor.spelling='fz_pixmap': include/mupdf/fitz/color.h:50
+```
+Putting in draft in the meantime...
