@@ -1,46 +1,41 @@
-From: "Eamon Caton" <eamon@cy2sec.comm.eng.osaka-u.ac.jp>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gfxstream: fix build on Darwin
-Date: Sat, 26 Dec 2026 18:14:40 +0000
-Message-ID: <607718.patch.4e7604256f34@nixpkgs.nixlore.dev>
-In-Reply-To: <607718@nixpkgs.nixlore.dev>
-References: <607718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ranger: change pname to ranger-fm to fix build
+Date: Sat, 26 Dec 2026 18:15:36 +0000
+Message-ID: <607165.c8099957771@nixpkgs.nixlore.dev>
+In-Reply-To: <607165@nixpkgs.nixlore.dev>
+References: <607165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607718/commits/4e7604256f346c5a5a8e9f95880cb50ddf7b5226
-X-GitHub-Login: ETCaton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607165#issuecomment-8099957771
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gf/gfxstream/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gf/gfxstream/package.nix b/pkgs/by-name/gf/gfxstream/package.nix
-index 5ec352798319..005a128afddd 100644
---- a/pkgs/by-name/gf/gfxstream/package.nix
-+++ b/pkgs/by-name/gf/gfxstream/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitiles,
--  fetchpatch,
-   meson,
-   ninja,
-   pkg-config,
-@@ -30,10 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
-     ./gfxstream-add-include-cstdint.patch
-   ];
- 
--  # Ensure that meson can find an Objective-C compiler on Darwin.
-+  # Ensure that meson can find an Objective-C compiler on Darwin, and resolve pointer type errors
-+  # on new, stricter, LLVM default flags
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     substituteInPlace meson.build \
-       --replace-fail "project('gfxstream_backend', 'cpp', 'c'" "project('gfxstream_backend', 'cpp', 'c', 'objc'"
-+
-+    substituteInPlace host/gl/glestranslator/EGL/MacNative.m \
-+      --replace-fail 'IOSurfaceRef* surface = (IOSurfaceRef*)iosurface;' 'IOSurfaceRef surface = (IOSurfaceRef)iosurface;'
-   '';
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607165`
+Commit: `c1fe22e7caa93453e453585e355a53c615884fe5`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- ranger
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- ranger
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- ranger
