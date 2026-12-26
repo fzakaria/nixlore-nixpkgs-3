@@ -1,25 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "lucasbclarke" <lucasbclarke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] qt6: fix cross for most modules
-Date: Sat, 26 Dec 2026 19:26:03 +0000
-Message-ID: <550761.rc5062399299@nixpkgs.nixlore.dev>
-In-Reply-To: <550761.rc5018899220@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev> <550761.rc5018899220@nixpkgs.nixlore.dev>
+Subject: Re: mousam: package broken
+Date: Sat, 26 Dec 2026 19:26:16 +0000
+Message-ID: <606118.c8101349620@nixpkgs.nixlore.dev>
+In-Reply-To: <606118@nixpkgs.nixlore.dev>
+References: <606118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r5062399299
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606118#issuecomment-8101349620
+X-GitHub-Login: lucasbclarke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/qtModule.nix b/pkgs/development/libraries/qt-6/qtModule.nix
-> @@ -69,6 +117,14 @@ stdenv.mkDerivation (
->      dontWrapQtApps = args.dontWrapQtApps or true;
->  
->      __structuredAttrs = true;
-> +
-> +    # Tell everything built against this module where to find the CMake packages
-> +    # of its build tools, see the hook for details.
-> +    setupHook = ./hooks/qt-cmake-tools-hook.sh;
+Yeah I think you should open an issue in the Mousam repository, as it seems the problem is with the underlying application rather than the nixpkg.
 
-Good idea!
+When you open the issue, I'd include your NixOS version and installation method as you did here, but also your desktop environment and display server, and the fact that the buttons remain non-functional even after resetting the preferences and setting `GSETTINGS_SCHEMA_DIR`.
+
+I think you should also include screenshots of the missing icons and any relevant terminal output, even if no errors are produced.
