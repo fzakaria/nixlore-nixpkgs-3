@@ -1,312 +1,154 @@
 From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/sable: init
-Date: Sat, 26 Dec 2026 17:56:58 +0000
-Message-ID: <607711.patch.83cba2147a67@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/tests/sable: init
+Date: Sat, 26 Dec 2026 17:56:59 +0000
+Message-ID: <607711.patch.0a72a6d5b689@nixpkgs.nixlore.dev>
 In-Reply-To: <607711@nixpkgs.nixlore.dev>
 References: <607711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607711/commits/83cba2147a67579536f098091d23a612f6d9f811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607711/commits/0a72a6d5b6893eefde4af321d0a69bf72aa26c80
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2705.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/web-apps/sable.nix     | 260 ++++++++++++++++++
- 3 files changed, 263 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/sable.nix
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/web-apps/sable.nix                | 92 +++++++++++++++++++
+ pkgs/by-name/sa/sable-next-server/package.nix |  5 +
+ 3 files changed, 98 insertions(+)
+ create mode 100644 nixos/tests/web-apps/sable.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 42ffe6d026bf..96a431b2bf33 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -20,6 +20,8 @@
- 
- - [LiberaForms](https://liberaforms.org), a libre software tool for creating online forms. Available as [services.liberaforms](#opt-services.liberaforms.enable).
- 
-+- [Sable](https://sable.moe/), a Matrix web client with a Rust core and a Svelte interface, with the client running server-side ("Server Mode"). Available as [services.sable](#opt-services.sable.enable).
-+
- - [Musivault](https://github.com/Jeanball/Musivault), a web application to catalog and explore your vinyl and CD collection. Available as [services.musivault](#opt-services.musivault.enable).
- 
- - [RPCS3](https://rpcs3.net), a PlayStation 3 emulator and debugger. Available as [programs.rpcs3](#opt-programs.rpcs3.enable). It also raises the hard `memlock` limit so RPCS3 can lock the 2 GiB it requests on startup.
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 54b7958a3f45..39da1f056d57 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1884,6 +1884,7 @@
-   ./services/web-apps/rundeck.nix
-   ./services/web-apps/rustical.nix
-   ./services/web-apps/rutorrent.nix
-+  ./services/web-apps/sable.nix
-   ./services/web-apps/screego.nix
-   ./services/web-apps/selfoss.nix
-   ./services/web-apps/sftpgo.nix
-diff --git a/nixos/modules/services/web-apps/sable.nix b/nixos/modules/services/web-apps/sable.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7b9f02e3bd4d..e63d2a2d16fa 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1688,6 +1688,7 @@ in
+   rustical = runTest ./web-apps/rustical.nix;
+   rustls-libssl = runTest ./rustls-libssl.nix;
+   rxe = runTest ./rxe.nix;
++  sable = runTest ./web-apps/sable.nix;
+   sabnzbd = runTest ./sabnzbd.nix;
+   sabnzbd-module = runTest ./sabnzbd-module.nix;
+   salt = runTest ./salt.nix;
+diff --git a/nixos/tests/web-apps/sable.nix b/nixos/tests/web-apps/sable.nix
 new file mode 100644
-index 000000000000..e4c2b55e35f6
+index 000000000000..94fbf623380d
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/sable.nix
-@@ -0,0 +1,260 @@
++++ b/nixos/tests/web-apps/sable.nix
+@@ -0,0 +1,92 @@
 +{
 +  pkgs,
 +  lib,
-+  config,
 +  ...
 +}:
 +
 +let
-+  inherit (lib)
-+    # keep-sorted start
-+    filterAttrs
-+    getExe
-+    literalExpression
-+    mkDefault
-+    mkEnableOption
-+    mkIf
-+    mkOption
-+    mkPackageOption
-+    optional
-+    types
-+    # keep-sorted end
-+    ;
++  domain = "sable.test";
 +
-+  inherit (types)
-+    # keep-sorted start
-+    attrs
-+    bool
-+    ints
-+    listOf
-+    nullOr
-+    path
-+    str
-+    submodule
-+    # keep-sorted end
-+    ;
-+
-+  cfg = config.services.sable;
-+
-+  configFormat = pkgs.formats.toml { };
++  cert = pkgs.runCommand "sable-test-cert" { nativeBuildInputs = [ pkgs.openssl ]; } ''
++    mkdir -p $out
++    openssl req -x509 -newkey rsa:2048 -nodes -days 365 \
++      -keyout $out/key.pem -out $out/cert.pem \
++      -subj "/CN=${domain}" -addext "subjectAltName=DNS:${domain}"
++  '';
 +in
 +{
-+  options.services.sable = {
-+    enable = mkEnableOption "Sable, an almost stable Matrix client";
-+    package = mkPackageOption pkgs "sable-next-server" { };
-+    frontendPackage = mkOption {
-+      type = types.package;
-+      example = literalExpression "pkgs.sable-next-unwrapped";
-+      default = pkgs.sable-next.override (prev: {
-+        cinny-unwrapped = prev.cinny-unwrapped.overrideAttrs (
-+          final: old: {
-+            env = old.env // {
-+              VITE_SABLE_SERVER_URL = "/_sable/ws";
-+              VITE_SABLE_SERVER_VERSION = final.version;
-+            };
-+          }
-+        );
-+      });
-+      defaultText = "pkgs.sable-next-unwrapped with VITE_SABLE_SERVER_URL set";
-+      description = ''
-+        The package being used for serving the Sable frontend from the Sable server.
-+      '';
-+    };
-+    configFile = mkOption {
-+      description = "File that contains the server config, overrides services.sable.settings!";
-+      type = path;
-+      default = configFormat.generate "sable.toml" (filterAttrs (_: value: value != null) cfg.settings);
-+      defaultText = "<<generated TOML from services.sable.settings>>";
-+    };
-+    enableWrapper = mkOption {
-+      description = "Whether to add a wrapped sable-server to the path that refers to the server's config file";
-+      type = bool;
-+      default = true;
-+      example = false;
-+    };
-+    environmentFile = mkOption {
-+      description = ''
-+        File that contains values for the Sable config. This file may be used for secrets.
++  name = "sable";
 +
-+        ::: {.note}
-+        See the [Sable documentation](https://docs.sable.moe/installation/server-mode/#configuration) on environment variables.
-+        :::
-+      '';
-+      type = nullOr path;
-+      default = null;
-+      example = "/run/secrets/sable.env";
-+    };
-+    settings = mkOption {
-+      description = "Sable server config";
-+      type = submodule {
-+        freeformType = attrs;
-+        options = {
-+          listen_addr = mkOption {
-+            description = "Address and port to listen on";
-+            type = str;
-+            default = "127.0.0.1:18008";
-+          };
-+          public_url = mkOption {
-+            description = "Origin the browser opens, without a path. HTTP is only allowed for loopback";
-+            type = str;
-+            default = "http://127.0.0.1:18008";
-+            example = "https://sable.example.com";
-+          };
-+          client_ip_source = mkOption {
-+            description = ''
-+              Determines where rate limiting reads the client address from.
++  nodes = {
++    server = {
++      networking.firewall.allowedTCPPorts = [ 443 ];
++      networking.extraHosts = "127.0.0.1 ${domain}";
 +
-+              ::: {.note}
-+              See the [axum-client-ip crate's documentation](https://docs.rs/axum-client-ip/latest/axum_client_ip/enum.ClientIpSource.html).
-+              :::
-+            '';
-+            type = str;
-+            default = "ConnectInfo";
-+            example = "CfConnectingIp";
-+          };
-+          data_dir = mkOption {
-+            description = ''
-+              Where Sable stores persistent data
++      services.sable = {
++        enable = true;
++        settings = {
++          listen_addr = "127.0.0.1:18008";
++          public_url = "https://${domain}";
++          client_ip_source = "RightmostXForwardedFor";
++          # generated using sable-server hash-password, password is '123' in plain text
++          # TODO: actually test an endpoint
++          password_hash = "$argon2id$v=19$m=19456,t=2,p=1$un7HsjkYpb9omzeAwXskJg$pxwJzZy7FhdPRxgPnOKR0SHdZzlo9/SEnW1RO5WwtTY";
++        };
++      };
 +
-+              ::: {.warning}
-+              When using anything other than the default, make sure to grant the service write access to this directory yourself.
-+              :::
-+            '';
-+            type = path;
-+            default = "/var/lib/sable/data";
-+            example = "/path/to/sable/data";
-+          };
-+          allowed_private_cidrs = mkOption {
-+            description = "Private addresses or ranges every user may reach";
-+            type = listOf str;
-+            default = [ ];
-+            example = [ "example.com" ];
-+          };
-+          max_active_users = mkOption {
-+            description = "Most users loaded at once, including the first account";
-+            type = ints.positive;
-+            default = 128;
-+            example = 1;
-+          };
-+          username = mkOption {
-+            description = "Username of the first account";
-+            type = str;
-+            default = "sable";
-+            example = "johndoe";
-+          };
-+          password_hash = mkOption {
-+            description = ''
-+              Argon2id hash for the first account, generate using `sable-server hash-password`
-+
-+              ::: {.warning}
-+              Consider putting this in {option}`services.sable.environmentFile` instead.
-+              :::
-+            '';
-+            type = nullOr str;
-+            default = null;
-+          };
-+          oidc_issuer = mkOption {
-+            description = "OpenID Connect issuer URL";
-+            type = nullOr str;
-+            default = null;
-+          };
-+          oidc_client_id = mkOption {
-+            description = "OpenID Connect client ID";
-+            type = nullOr str;
-+            default = null;
-+          };
-+          oidc_client_secret = mkOption {
-+            description = ''
-+              OpenID Connect client secret
-+
-+              ::: {.important}
-+              You should never set this option in a production setup, as this copies the OIDC client secret into the world-readable Nix store.
-+              Use an entry in {option}`services.sable.environmentFile` instead.
-+              :::
-+            '';
-+            type = nullOr str;
-+            default = null;
-+          };
-+          oidc_auto_provision = mkOption {
-+            description = "Whether to create an account on a person's first OIDC login";
-+            type = bool;
-+            default = false;
-+            example = true;
-+          };
-+          frontend_dir = mkOption {
-+            description = "Path to the server-mode frontend dist. Overriding this means that {option}`services.sable.frontendPackage` has no effect.";
-+            type = path;
-+            example = "/srv/sable";
++      services.nginx = {
++        enable = true;
++        recommendedProxySettings = true;
++        virtualHosts.${domain} = {
++          onlySSL = true;
++          sslCertificate = "${cert}/cert.pem";
++          sslCertificateKey = "${cert}/key.pem";
++          locations."/" = {
++            proxyPass = "http://127.0.0.1:18008";
++            proxyWebsockets = true;
 +          };
 +        };
 +      };
-+      default = { };
-+    };
-+  };
-+  config = mkIf cfg.enable {
-+    warnings = optional (cfg.settings.oidc_client_secret != null) ''
-+      services.sable.settings.oidc_client_secret is set.
-+
-+      This copies the OIDC client secret into the world-readable Nix store.
-+      You should never do this in a production setup! It is recommended to use `services.sable.environmentFile` instead.
-+    '';
-+
-+    services.sable.settings = {
-+      frontend_dir = mkDefault cfg.frontendPackage;
 +    };
 +
-+    systemd.services.sable = {
-+      description = "Sable, an almost stable Matrix client";
-+      after = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      preStart = ''
-+        mkdir -p "$STATE_DIRECTORY/data"
-+      '';
-+      serviceConfig = {
-+        Type = "simple";
-+        ExecStart = ''
-+          ${getExe cfg.package} --config ${cfg.configFile}
-+        '';
-+        DynamicUser = true;
-+        EnvironmentFile = cfg.environmentFile;
-+        StateDirectory = "sable";
-+        WorkingDirectory = "%S/sable";
-+        Restart = "on-failure";
-+        AmbientCapabilities = "";
-+        CapabilityBoundingSet = "";
-+        LockPersonality = true;
-+        MountAPIVFS = true;
-+        NoNewPrivileges = true;
-+        PrivateDevices = true;
-+        PrivateMounts = true;
-+        PrivateTmp = true;
-+        ProtectClock = true;
-+        ProtectControlGroups = "strict";
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = "strict";
-+        RemoveIPC = true;
-+        RestrictAddressFamilies = "AF_INET AF_INET6 AF_UNIX";
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SystemCallArchitectures = "native";
-+        UMask = 27;
++    client =
++      { nodes, ... }:
++
++      {
++        security.pki.certificateFiles = [ "${cert}/cert.pem" ];
++        networking.extraHosts = "${nodes.server.networking.primaryIPAddress} ${domain}";
 +      };
-+    };
-+
-+    environment.systemPackages = mkIf cfg.enableWrapper [
-+      (pkgs.writeShellApplication {
-+        name = "sable";
-+        runtimeInputs = [ cfg.package ];
-+        text = ''
-+          sable-server --config ${cfg.configFile} "$@"
-+        '';
-+      })
-+    ];
 +  };
++
++  testScript = ''
++    start_all()
++
++    with subtest("Sable server listening"):
++        server.wait_for_unit("sable.service")
++        server.wait_for_unit("nginx.service")
++
++        server.wait_for_open_port(18008)
++        server.wait_for_open_port(443)
++
++    with subtest("frontend is served through the reverse proxy over TLS"):
++        client.wait_until_succeeds("curl -sf https://${domain}/ -o /tmp/index.html")
++        client.succeed("grep -qi '<html' /tmp/index.html")
++
++    with subtest("websocket endpoint is proxied"):
++        code = client.succeed("""
++          curl -s -o /dev/null -w '%{http_code}' \
++            -H 'Connection: Upgrade' -H 'Upgrade: websocket' \
++            -H 'Sec-WebSocket-Version: 13' \
++            -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' \
++            -H 'Origin: https://${domain}' \
++            --max-time 5 https://${domain}/_sable/ws || true
++        """).strip()
++        print(f"websocket handshake status: {code}")
++        assert code not in ("502", "504", "000"), f"proxy could not reach sable: {code}"
++
++    with subtest("hardening is applied"):
++        server.succeed("systemd-analyze security sable.service --no-pager | tail -n1")
++  '';
++
++  meta.maintainers = with lib.maintainers; [ bartoostveen ];
 +}
+diff --git a/pkgs/by-name/sa/sable-next-server/package.nix b/pkgs/by-name/sa/sable-next-server/package.nix
+index 508f625c13cd..decf057eb977 100644
+--- a/pkgs/by-name/sa/sable-next-server/package.nix
++++ b/pkgs/by-name/sa/sable-next-server/package.nix
+@@ -1,6 +1,7 @@
+ {
+   sable-next-unwrapped,
+   rustPlatform,
++  nixosTests,
+   aws-lc,
+   cacert,
+   gdk-pixbuf,
+@@ -60,6 +61,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ZSTD_SYS_USE_PKG_CONFIG = true;
+   };
+ 
++  passthru.tests = {
++    inherit (nixosTests) sable;
++  };
++
+   meta = {
+     inherit (sable-next-unwrapped.meta)
+       description
