@@ -1,32 +1,30 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mupdf: 1.28.5 -> 1.28.7, fix libclang 22+ compatibility
-Date: Sat, 26 Dec 2026 17:07:54 +0000
-Message-ID: <607703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.turbohtml: add typing-extensions to nativeCheckInputs
+Date: Sat, 26 Dec 2026 17:15:14 +0000
+Message-ID: <607704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607703
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607704
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226170754.g9jE1kuL8DZmeSk1luCw7COwgLv9449hPDWQP_Xlwl4@z>
 
-- **mupdf: 1.28.5 -> 1.28.7**
-- **mupdf: fix libclang 22+ compatibility**
+Before, the required test dependency `typing-extensions` entered through the chain httpx2 -> anyio -> typing-extensions. However, this is fragile, for example when httpx2 is patched by the user to avoid the anyio dependency, e.g. for Python free-threading interpreter.
 
-Fixes [pymupdf](https://hydra.nixos.org/eval/1833397?filter=pymupdf&compare=1833341&full=) builds, which fail due to MuPDF's overrides being incompatible with libclang 22+.
-
+It is better to declare `typing-extensions` explicitly, like the upstream project:
+https://github.com/tox-dev/turbohtml/blob/main/pyproject.toml
 
 ## Things done
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [X] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -52,5 +50,5 @@ Fixes [pymupdf](https://hydra.nixos.org/eval/1833397?filter=pymupdf&compare=1833
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607703
-base-commit: 5b119d709394d99f3fee1adb2b1e6e5ce77174d4
+GitHub: https://github.com/NixOS/nixpkgs/pull/607704
+base-commit: f7c8eff4d4a90b5e93e0bdd27c5efc80b2a16d93
