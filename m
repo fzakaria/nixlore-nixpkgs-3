@@ -1,59 +1,27 @@
-From: "2kybe3" <kybe@kybe.xyz>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flask-session: fix build with flit_core 4.2.0, finalAttrs
-Date: Sat, 26 Dec 2026 18:00:45 +0000
-Message-ID: <607713.patch.6a84baf1ffa1@nixpkgs.nixlore.dev>
-In-Reply-To: <607713@nixpkgs.nixlore.dev>
-References: <607713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matterbridge: 1.26.0-unstable-2024-08-27 -> unstable-2026-06-05-5000072
+Date: Sat, 26 Dec 2026 18:42:44 +0000
+Message-ID: <529989.rc5062219027@nixpkgs.nixlore.dev>
+In-Reply-To: <529989.patch.5fcc171532f3@nixpkgs.nixlore.dev>
+References: <529989@nixpkgs.nixlore.dev> <529989.patch.5fcc171532f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607713/commits/6a84baf1ffa1cd67e6ff2b66e63c0c545c1c59e9
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529989#discussion_r5062219027
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flask-session/default.nix        | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/ma/matterbridge/package.nix b/pkgs/by-name/ma/matterbridge/package.nix
+> @@ -2,28 +2,31 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+> -    owner = "42wim";
+> +    owner = "matterbridge-org";
+>      repo = "matterbridge";
+> -    rev = "c4157a4d5b49fce79c80a30730dc7c404bacd663";
+> -    hash = "sha256-ZnNVDlrkZd/I0NWmQMZzJ3RIruH0ARoVKJ4EyYVdMiw=";
+> +    rev = "50000724391eec1cf368ba615ee8973dede97a98";
 
-diff --git a/pkgs/development/python-modules/flask-session/default.nix b/pkgs/development/python-modules/flask-session/default.nix
-index c2e7fcd81481..b33284ebcd43 100644
---- a/pkgs/development/python-modules/flask-session/default.nix
-+++ b/pkgs/development/python-modules/flask-session/default.nix
-@@ -23,7 +23,7 @@
-   python-memcached,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "flask-session";
-   version = "0.8.0";
-   pyproject = true;
-@@ -31,10 +31,15 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "pallets-eco";
-     repo = "flask-session";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-QLtsM0MFgZbuLJPLc5/mUwyYc3bYxildNKNxOF8Z/3Y=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'flit_core<4' 'flit_core'
-+  '';
-+
-   build-system = [ flit-core ];
- 
-   dependencies = [
-@@ -71,8 +76,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Flask extension that adds support for server-side sessions";
-     homepage = "https://github.com/pallets-eco/flask-session";
--    changelog = "https://github.com/pallets-eco/flask-session/releases/tag/${version}";
-+    changelog = "https://github.com/pallets-eco/flask-session/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ zhaofengli ];
-   };
--}
-+})
+can you rebase and pick a more recent commit? `4441f5a737053b0dd768334afe657e838b4aa2a1` seems to be the last one that passed CI. mainly want to include the [file fix](https://github.com/matterbridge-org/matterbridge/pull/245) from july
