@@ -1,48 +1,44 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/57] [26.11] dawarich: add patch for CVE-2026-158232
-Date: Sat, 26 Dec 2026 21:42:00 +0000
-Message-ID: <607782.patch.da1d4f9fe63b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/57] nixos/acme: create a symlink from cert back to account
+Date: Sat, 26 Dec 2026 21:42:01 +0000
+Message-ID: <607782.patch.51c3961e85d6@nixpkgs.nixlore.dev>
 In-Reply-To: <607782@nixpkgs.nixlore.dev>
 References: <607782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607782/commits/da1d4f9fe63bfa9a33a95a4bf1442abf221a2b0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607782/commits/51c3961e85d65b683f5cc309e048e4af6bab3cf7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not-cherry-picked-because: master has newer version
----
- pkgs/by-name/da/dawarich/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+This allows discovering which account is used for which cert, which in
+turn allows distinguishing used from unused accounts in the upcoming
+conflict resolution scenarios around key type changes which result in the
+same (email, server) tuple.
 
-diff --git a/pkgs/by-name/da/dawarich/package.nix b/pkgs/by-name/da/dawarich/package.nix
-index 74d341e3b51b..f1cc6df3918b 100644
---- a/pkgs/by-name/da/dawarich/package.nix
-+++ b/pkgs/by-name/da/dawarich/package.nix
-@@ -7,6 +7,7 @@
-   defaultGemConfig,
-   fetchFromGitHub,
-   fetchNpmDeps,
-+  fetchpatch2,
-   nixosTests,
-   nodejs,
-   npmHooks,
-@@ -47,6 +48,16 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-   };
+(cherry picked from commit adc2eeb2bdf43cfb31f5b86bac848f99d855844b)
+---
+ nixos/modules/security/acme/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
+index 4a868b325bde..62e6df64f2ee 100644
+--- a/nixos/modules/security/acme/default.nix
++++ b/nixos/modules/security/acme/default.nix
+@@ -634,6 +634,15 @@ let
  
-+  patches = [
-+    # Fix for CVE-2026-158232
-+    # https://nvd.nist.gov/vuln/detail/cve-2026-158232
-+    (fetchpatch2 {
-+      name = "CVE-2026-158232.patch";
-+      url = "https://github.com/Freika/dawarich/commit/d9896716e324518521aa333246e6fd7df07b9c8a.patch?full_index=1";
-+      hash = "sha256-2e3AHOBYTnFnJpd2uNHunp9sAodiibkBVg9LsWPcaCQ=";
-+    })
-+  ];
+           touch out/acme-success
+ 
++          # Bind the last active account for the certificate to add an option
++          # for conflict resolution when removing key type from the account
++          # causes collisions in the (email, server) tuple that generally
++          # stem from account key type changes. That means only one of these
++          # collisions is typically active.
++          ln -sfn \
++            ${lib.escapeShellArg accountDir} \
++            ${lib.escapeShellArg "/var/lib/acme/.lego/${cert}/account"}
 +
-   postPatch = ''
-     # move import directory to a more convenient place, otherwise its behind systemd private tmp
-     substituteInPlace ./app/services/imports/watcher.rb \
+           # Copy all certs to the "real" certs directory
+           # lego has only an interesting subset of files available,
+           # construct reasonably compatible files that clients can consume
