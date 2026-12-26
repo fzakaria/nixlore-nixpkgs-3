@@ -1,43 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/81] tootik: 0.25.6 -> 0.25.9
-Date: Sat, 26 Dec 2026 17:02:48 +0000
-Message-ID: <607698.patch.4f512bc3f188@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/81] xrdp: 0.10.7 -> 0.10.8
+Date: Sat, 26 Dec 2026 17:02:49 +0000
+Message-ID: <607698.patch.a0330ef96d8d@nixpkgs.nixlore.dev>
 In-Reply-To: <607698@nixpkgs.nixlore.dev>
 References: <607698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/4f512bc3f188dc00009caffc6c6f6fe2381cb0b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/a0330ef96d8d44f4704b81972e8edd2355a00e20
 X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/neutrinolabs/xrdp/releases/tag/v0.10.8
 ---
- pkgs/by-name/to/tootik/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/xr/xrdp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/to/tootik/package.nix b/pkgs/by-name/to/tootik/package.nix
-index 214f1e70b2f9..3d856af53213 100644
---- a/pkgs/by-name/to/tootik/package.nix
-+++ b/pkgs/by-name/to/tootik/package.nix
-@@ -10,17 +10,17 @@
+diff --git a/pkgs/by-name/xr/xrdp/package.nix b/pkgs/by-name/xr/xrdp/package.nix
+index d4359b519521..9c4821b23f4d 100644
+--- a/pkgs/by-name/xr/xrdp/package.nix
++++ b/pkgs/by-name/xr/xrdp/package.nix
+@@ -78,7 +78,7 @@ let
  
- buildGo127Module (finalAttrs: {
-   pname = "tootik";
--  version = "0.25.6";
-+  version = "0.25.9";
+   xrdp = stdenv.mkDerivation rec {
+     pname = "xrdp";
+-    version = "0.10.7";
++    version = "0.10.8";
  
-   src = fetchFromGitHub {
-     owner = "dimkr";
-     repo = "tootik";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oqpAW+FGuNTS+tazslvawSDG+GrVIapw+3A+TH0yRI8=";
-+    hash = "sha256-o4goa+CX08RA/9dnVQ2vRqDhbV2n9DKblxxKMlECWQ4=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-twehiGKoLt0h2+TUzPDWbwpk5lZpgXG5SKq+xvLa3/o=";
-+  vendorHash = "sha256-IclllnAtpjOLp/HYbDUfB3cbemlM6uz4ajpSgWmeU+w=";
- 
-   subPackages = [ "cmd/tootik" ];
+     src = applyPatches {
+       inherit version;
+@@ -89,7 +89,7 @@ let
+         repo = "xrdp";
+         rev = "v${version}";
+         fetchSubmodules = true;
+-        hash = "sha256-VL+Ds/wnBRtN/EoQ7mvFc6sAM1qEuRPVIQHWTNCeXA4=";
++        hash = "sha256-kjOqCTj4xmoR7K28F6tTe6zxw8J0Kulb2NjY+SVNwDY=";
+       };
+     };
  
