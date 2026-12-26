@@ -1,45 +1,57 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "lemonilemon" <lemonilemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-du: 1.2.5 -> 1.2.6
-Date: Sat, 26 Dec 2026 10:54:18 +0000
-Message-ID: <607596.patch.04172324a330@nixpkgs.nixlore.dev>
-In-Reply-To: <607596@nixpkgs.nixlore.dev>
-References: <607596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fcitx5-0c: init at 0.9.8-1
+Date: Sat, 26 Dec 2026 12:34:16 +0000
+Message-ID: <607622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607596/commits/04172324a330ec8138a26cc3894961f28a5262fc
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607622
+X-GitHub-Login: lemonilemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/symphorien/nix-du/compare/v1.2.5...v1.2.6
+0C (靈犀注音) is a Zhuyin (Bopomofo) input method for Traditional Chinese. It uses an on-device Transformer model to read what one has just written and pick the right homophones, so one can type a whole sentence without stopping to choose characters.
 
-Changelog: https://github.com/symphorien/nix-du/blob/v1.2.6/CHANGELOG.md
+In this build, only fcitx5 is packaged (IBus and the setting app are not included). Also, the model is not included in this build and should be downloaded separately using the built-in command `0c-update models download`.
+
+For AI usage, I use Claude Code with Opus 5.6 to help the implementation while reviewing the recipe and writing this description by myself.
+
+Homepage: https://0c.biggo.com
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ni/nix-du/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ni/nix-du/package.nix b/pkgs/by-name/ni/nix-du/package.nix
-index bba9b7eacac6..684b5f809384 100644
---- a/pkgs/by-name/ni/nix-du/package.nix
-+++ b/pkgs/by-name/ni/nix-du/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nix-du";
--  version = "1.2.5";
-+  version = "1.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "symphorien";
-     repo = "nix-du";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OQj7buzGBHRLDoOfJ7/sDR+eTKnW9BCuC0LETlrzpcg=";
-+    hash = "sha256-OnWZLx7PXi9R75w/Y1uFptuqedHUI3N2vMTosDWvRo4=";
-   };
- 
--  cargoHash = "sha256-4YVP9bMie1Q3pMhb4A6d1cFeMgZZykGXLYBieUC+e8c=";
-+  cargoHash = "sha256-XEyUn8/zomFTn6uGYPLmra1rro7N4U9WgeLh1iIpWnA=";
- 
-   doCheck = true;
-   nativeCheckInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/607622
+base-commit: 5b0061e0a1d0177048886fa1a271957d774a32c0
