@@ -1,20 +1,20 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] circus: fix build
-Date: Sat, 26 Dec 2026 20:06:28 +0000
-Message-ID: <607744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] h5glance: fix build
+Date: Sat, 26 Dec 2026 20:12:03 +0000
+Message-ID: <607749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607749
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226200628.JOk_pPOtMQ-SrNfE0S-CIM2w56cnYVAGPgt2lrKBl9Y@z>
+Message-ID: <20261226201203.0G130qOMQWzXFoJJZ9jHUdD8XAmN1ABL6Qg6ChdtcZc@z>
 
 ## Things done
 
 - https://github.com/NixOS/nixpkgs/issues/607761
-- fix build: https://nfd.1l.is/?selected=circus
+- fix build: https://nfd.1l.is/?selected=h5glance
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -49,5 +49,5 @@ Message-ID: <20261226200628.JOk_pPOtMQ-SrNfE0S-CIM2w56cnYVAGPgt2lrKBl9Y@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607744
-base-commit: 28f1bbd6f5989ae024761d7e28682b4473302fd2
+GitHub: https://github.com/NixOS/nixpkgs/pull/607749
+base-commit: 8c262db27d75405fa35f344d7142d1cd13a4a7cd
