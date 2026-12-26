@@ -1,18 +1,16 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gunicorn: 26.2.2 -> 27.0.1
-Date: Sat, 26 Dec 2026 11:39:18 +0000
-Message-ID: <578075.c8092044319@nixpkgs.nixlore.dev>
-In-Reply-To: <578075@nixpkgs.nixlore.dev>
-References: <578075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alvr: fix build with rust 1.100 and clang 23
+Date: Sat, 26 Dec 2026 11:44:46 +0000
+Message-ID: <607508.c8092146628@nixpkgs.nixlore.dev>
+In-Reply-To: <607508@nixpkgs.nixlore.dev>
+References: <607508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578075#issuecomment-8092044319
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607508#issuecomment-8092146628
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226113918.Yqo6zw2fJXOeSCyza9UhVpjBOe_WivAlKaEYrIPVPEg@z>
 
-Rebased, @dotlambda, thanks for the heads-up. I forgot about this PR.
-
-We've been running this version in production for quite some time now, in a mixed http/1.1 & http/2 environment. I think it might be worth packaging `gunicorn-h1c` but as stated below, I'd leave that as a follow-up.
+I'm not confident enough with nixpkgs, to review if these changes are the most minimal and correct.
+But they seem to be just fine, and compiles fine on my computer as well, without any issues.
