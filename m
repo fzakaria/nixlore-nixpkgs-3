@@ -1,20 +1,37 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfitsio: 4.7.0 -> 4.8.0
-Date: Sat, 26 Dec 2026 13:30:05 +0000
-Message-ID: <607635.r6514737711@nixpkgs.nixlore.dev>
-In-Reply-To: <607635@nixpkgs.nixlore.dev>
-References: <607635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ob-xf: 1.0.3 -> 1.1.2
+Date: Sat, 26 Dec 2026 13:35:16 +0000
+Message-ID: <605904.c8094312783@nixpkgs.nixlore.dev>
+In-Reply-To: <605904@nixpkgs.nixlore.dev>
+References: <605904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607635#pullrequestreview-6514737711
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605904#issuecomment-8094312783
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## :white_check_mark: `nixpkgs-review` result
 
-The PR's base branch is set to `master`, and this PR causes 697 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 605904`
+Commit: [`add0907d3565ddf6c7ecaa613c02a2c867b256a7`](https://github.com/NixOS/nixpkgs/commit/add0907d3565ddf6c7ecaa613c02a2c867b256a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/add0907d3565ddf6c7ecaa613c02a2c867b256a7..pull/605904/head))
+Merge: [`3808b3f3163c5a58ba814bab5d851a290bd35edd`](https://github.com/NixOS/nixpkgs/commit/3808b3f3163c5a58ba814bab5d851a290bd35edd)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/51953776328/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ob-xf
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ob-xf
