@@ -1,56 +1,48 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cataclysm-dda{,-git}: fix darwin build by disabling -Werror
-Date: Sat, 26 Dec 2026 06:24:22 +0000
-Message-ID: <607535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cataclysm-dda{,-git}: fix darwin build by disabling -Werror
+Date: Sat, 26 Dec 2026 06:24:23 +0000
+Message-ID: <607535.patch.07f848af5cd4@nixpkgs.nixlore.dev>
+In-Reply-To: <607535@nixpkgs.nixlore.dev>
+References: <607535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607535/commits/07f848af5cd4126c8269703605a0a49f93886c5a
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra logs:
-
-- https://hydra.nixos.org/build/358190579
-- https://hydra.nixos.org/build/358190582
-
-clang 23 broke the darwin builds so let's disable -Werror, that also allow us to remove some CFLAGS.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607535
-base-commit: dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0
+ pkgs/by-name/ca/cataclysm-dda/common.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cataclysm-dda/common.nix b/pkgs/by-name/ca/cataclysm-dda/common.nix
+index 035f3c8f6fb9..0c9e0c874e2d 100644
+--- a/pkgs/by-name/ca/cataclysm-dda/common.nix
++++ b/pkgs/by-name/ca/cataclysm-dda/common.nix
+@@ -42,20 +42,15 @@ stdenv.mkDerivation (finalAttrs: {
+     patchShebangs lang/compile_mo.sh
+     substituteInPlace data/fontdata.json \
+       --replace-fail 'data/font/' 'font/'
++
++    # Don't fail on warnings added by newer compilers
++    substituteInPlace Makefile --replace-fail '-Werror ' ""
+   ''
+-  # The Makefile hardcodes a macOS deployment target older than libc++ supports, and builds
+-  # with -Werror
++  # The Makefile hardcodes a macOS deployment target older than libc++ supports
+   + optionalString stdenv.hostPlatform.isDarwin ''
+     sed -i 's/-mmacosx-version-min=[0-9.]*/-mmacosx-version-min=${stdenv.hostPlatform.darwinMinVersion}/' Makefile
+   '';
+ 
+-  env.NIX_CFLAGS_COMPILE = toString (
+-    optionals stdenv.hostPlatform.isDarwin [ "-Wno-missing-noreturn" ]
+-    # GCC 16's -Wsfinae-incomplete fires on forward-declared types used in SFINAE traits;
+-    # upstream demotes it to a warning in https://github.com/CleverRaven/Cataclysm-DDA/pull/86841
+-    ++ optionals stdenv.cc.isGNU [ "-Wno-error=sfinae-incomplete" ]
+-  );
+-
+   makeFlags = [
+     "PREFIX=$(out)"
+     "LANGUAGES=all"
