@@ -1,15 +1,28 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tauon: 14.0.0 -> 15.2.0, python3Packages.janome: init at 0.5.2
-Date: Sat, 26 Dec 2026 16:39:39 +0000
-Message-ID: <600440.merged.1798303179@nixpkgs.nixlore.dev>
-In-Reply-To: <600440@nixpkgs.nixlore.dev>
-References: <600440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maa-assistant-arknights: 6.23.4 -> 6.23.5
+Date: Sat, 26 Dec 2026 16:40:02 +0000
+Message-ID: <607357.c8098023476@nixpkgs.nixlore.dev>
+In-Reply-To: <607357@nixpkgs.nixlore.dev>
+References: <607357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600440
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607357#issuecomment-8098023476
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e4d4206c19cf146eb784791e0269cee62321e77.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607357`
+Commit: `d1c42f1c08e0fba3431d3e7d72b3ca313afeb42e`
+
+---
+### `aarch64-darwin`
+
+  ❌ 2 packages failed to build:
+
+- maa-assistant-arknights
+- maa-cli
