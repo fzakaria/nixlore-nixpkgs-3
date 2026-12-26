@@ -1,30 +1,36 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owncloud-client6: init at 6.0.3
-Date: Tue, 22 Dec 2026 18:20:01 +0000
-Message-ID: <605954.rc5021897136@nixpkgs.nixlore.dev>
-In-Reply-To: <605954.patch.bab90e2a0030@nixpkgs.nixlore.dev>
-References: <605954@nixpkgs.nixlore.dev> <605954.patch.bab90e2a0030@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python3Packages.peewee-migrate_1: substituteInPlace -> pythonRelaxBuildSystem for uv_build
+Date: Sat, 26 Dec 2026 19:35:04 +0000
+Message-ID: <607736.patch.9f33c989a2c9@nixpkgs.nixlore.dev>
+In-Reply-To: <607736@nixpkgs.nixlore.dev>
+References: <607736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605954#discussion_r5021897136
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607736/commits/9f33c989a2c9f6ce6a3a86f544ec79b74922b77d
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222182001.B2W6z5ILMWex_XDhOjrP5umyrLa1HetmjhHMB16rSOQ@z>
 
-> diff --git a/pkgs/by-name/ow/owncloud-client6/package.nix b/pkgs/by-name/ow/owncloud-client6/package.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +
-> +      This package tracks the 6.x series. From version 7, the client
-> +      only supports ownCloud Infinite Scale (oCIS); version 6 is the
-> +      last series that works with ownCloud Classic (10.x) servers.
-> +      Use pkgs.owncloud-client if you only connect to oCIS.
-> +    '';
-> +    homepage = "https://owncloud.org";
-> +    changelog = "https://github.com/owncloud/client/releases/tag/v${version}";
+---
+ pkgs/development/python-modules/peewee-migrate/1.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-```suggestion
-    changelog = "https://github.com/owncloud/client/releases/tag/v${finalAttrs.version}";
-```
+diff --git a/pkgs/development/python-modules/peewee-migrate/1.nix b/pkgs/development/python-modules/peewee-migrate/1.nix
+index 5fac20c136bc..55807dc75049 100644
+--- a/pkgs/development/python-modules/peewee-migrate/1.nix
++++ b/pkgs/development/python-modules/peewee-migrate/1.nix
+@@ -29,11 +29,10 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     sed -i '/addopts/d' pyproject.toml
+-
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "uv_build>=0.10.2,<0.11.0" uv_build
+   '';
+ 
++  pythonRelaxBuildSystem = [ "uv_build" ];
++
+   nativeBuildInputs = [ uv-build ];
+ 
+   propagatedBuildInputs = [
