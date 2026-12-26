@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasmtime: 51.0.1 -> 52.0.1
-Date: Sat, 26 Dec 2026 04:10:53 +0000
-Message-ID: <607501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasmtime: 51.0.1 -> 52.0.1
+Date: Sat, 26 Dec 2026 04:10:54 +0000
+Message-ID: <607501.patch.7c6417d3c40e@nixpkgs.nixlore.dev>
+In-Reply-To: <607501@nixpkgs.nixlore.dev>
+References: <607501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607501/commits/7c6417d3c40e5838ab2b084faa0e7ec62759a6ea
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,43 +15,24 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/bytecodealliance/wasmtime/compare/v51.0.1...v52.0.1
 
 Changelog: https://github.com/bytecodealliance/wasmtime/blob/v52.0.1/RELEASES.md
-
-closes https://github.com/NixOS/nixpkgs/pull/605392
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607501
-base-commit: 22a4f714fa89dc81026c13ccb08331a1477ea593
+ pkgs/by-name/wa/wasmtime/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wa/wasmtime/package.nix b/pkgs/by-name/wa/wasmtime/package.nix
+index 53d225ae6f25..ae5ea392e06a 100644
+--- a/pkgs/by-name/wa/wasmtime/package.nix
++++ b/pkgs/by-name/wa/wasmtime/package.nix
+@@ -29,9 +29,9 @@ let
+       cargoHash = "sha256-DPQdlPLKQjgc508viGxRdFGrdxeERlzwQs42OVBkpjU=";
+     };
+     main = {
+-      version = "51.0.1";
+-      hash = "sha256-XpOG9EkLGQ/vwUV0E52gPxneAxvITQk1SZA1shLpm60=";
+-      cargoHash = "sha256-fnC06JMO8kMBdUECAxQghMZoWt2wSquIK7/asxWYfYA=";
++      version = "52.0.1";
++      hash = "sha256-Y3qZ4e0EclQ4RSAVb4vCSmLzmRTLdIxovZt1c/P4kK4=";
++      cargoHash = "sha256-I3slbc7RhMEMhZeNnvJonhUYRo6FAaR3pwHpq3NztIo=";
+     };
+   };
+   source = sources.${variant};
