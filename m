@@ -1,40 +1,48 @@
-From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] stalwart_1.spam-filter: 3.0.7 -> 3.0.8
-Date: Sat, 26 Dec 2026 20:32:35 +0000
-Message-ID: <607759.patch.67e00321917f@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] below: fix build with LLVM 22
+Date: Sat, 26 Dec 2026 20:32:36 +0000
+Message-ID: <607759.patch.54fda16bc697@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/67e00321917f06c28bfa11d7e6d429923ebd3d34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/54fda16bc6979b659f5281554bdd4278cd516606
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* diff: https://github.com/stalwartlabs/spam-filter/compare/v3.0.7...v3.0.8
-* changelog: https://github.com/stalwartlabs/spam-filter/releases/tag/v3.0.8
+Pull in an upstream commit that fixes a compilation, as
+-Wincompatible-pointer-types is an error in LLVM 22 instead of just a
+warning.
 ---
- pkgs/by-name/st/stalwart_1/spam-filter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/be/below/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/st/stalwart_1/spam-filter.nix b/pkgs/by-name/st/stalwart_1/spam-filter.nix
-index 1025cd314fd7..a430826d53d6 100644
---- a/pkgs/by-name/st/stalwart_1/spam-filter.nix
-+++ b/pkgs/by-name/st/stalwart_1/spam-filter.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/by-name/be/below/package.nix b/pkgs/by-name/be/below/package.nix
+index 7b57b860120e..6e8c0a05fade 100644
+--- a/pkgs/by-name/be/below/package.nix
++++ b/pkgs/by-name/be/below/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   fetchFromGitHub,
++  fetchpatch2,
+   rustPlatform,
+   clang,
+   pkg-config,
+@@ -23,6 +24,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "spam-filter";
--  version = "3.0.7";
-+  version = "3.0.8";
+   cargoHash = "sha256-8+8mBbQSFPcjfBB7y+dgyno+EW82ojhPNxx836gCMik=";
  
-   src = fetchFromGitHub {
-     owner = "stalwartlabs";
-     repo = "spam-filter";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KDuAD76GLbsbhzGhuvwpkrSVoLmuzIA6afW46au0aTc=";
-+    hash = "sha256-CwidlnVMa6AsfAg/wVc+SxgsR2CfsoKUDlU+o/s8EaY=";
-   };
- 
-   __structuredAttrs = true;
++  patches = [
++    (fetchpatch2 {
++      name = "below-fix-llvm-22-build.patch";
++      url = "https://github.com/facebookincubator/below/commit/1fa6d036eb8fb9acd3a79c2eb393f1e2f5bd9448.patch?full_index=1";
++      hash = "sha256-IYvWz1Ajm+KSA+D5zZTorW2oMnp17rVBtpEu9Tsa0RU=";
++    })
++  ];
++
+   prePatch = ''
+     sed -i "s,ExecStart=.*/bin,ExecStart=$out/bin," etc/below.service
+   '';
