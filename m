@@ -1,15 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pi-coding-agent: 1.11.0 -> 1.12.0
+Subject: [PATCH 0/4] [Backport staging-26.11] sqlite: 3.54.1 -> 3.55.0, improve version handling
 Date: Sat, 26 Dec 2026 15:36:07 +0000
-Message-ID: <607365.merged.1798299367@nixpkgs.nixlore.dev>
-In-Reply-To: <607365@nixpkgs.nixlore.dev>
-References: <607365@nixpkgs.nixlore.dev>
+Message-ID: <607677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607365
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607677
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2fbfbb58c1d113e49d5e9b9758bf416878e6d5d.
+Bot-based backport to `staging-26.11`, triggered by a label in #603045.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607677
+base-commit: c97ef36c346a4a0548f3f1faf51af6bb823d522f
