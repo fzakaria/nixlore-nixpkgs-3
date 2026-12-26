@@ -1,44 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/57] nixos/acme: create a symlink from cert back to account
-Date: Sat, 26 Dec 2026 21:42:01 +0000
-Message-ID: <607782.patch.51c3961e85d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/57] canaille: 0.4.5 -> 0.4.6
+Date: Sat, 26 Dec 2026 21:42:02 +0000
+Message-ID: <607782.patch.7e67b08243b7@nixpkgs.nixlore.dev>
 In-Reply-To: <607782@nixpkgs.nixlore.dev>
 References: <607782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607782/commits/51c3961e85d65b683f5cc309e048e4af6bab3cf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607782/commits/7e67b08243b79e8a90f094668bde2a6d8d2265fe
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows discovering which account is used for which cert, which in
-turn allows distinguishing used from unused accounts in the upcoming
-conflict resolution scenarios around key type changes which result in the
-same (email, server) tuple.
+Diff: https://gitlab.com/yaal/canaille/-/compare/0.4.5...0.4.6
 
-(cherry picked from commit adc2eeb2bdf43cfb31f5b86bac848f99d855844b)
+Changelog: https://gitlab.com/yaal/canaille/-/blob/0.4.6/CHANGES.rst
+(cherry picked from commit d3e6e4439d5c0e799f19bc95ba088fc41878eaa8)
 ---
- nixos/modules/security/acme/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/ca/canaille/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
-index 4a868b325bde..62e6df64f2ee 100644
---- a/nixos/modules/security/acme/default.nix
-+++ b/nixos/modules/security/acme/default.nix
-@@ -634,6 +634,15 @@ let
- 
-           touch out/acme-success
- 
-+          # Bind the last active account for the certificate to add an option
-+          # for conflict resolution when removing key type from the account
-+          # causes collisions in the (email, server) tuple that generally
-+          # stem from account key type changes. That means only one of these
-+          # collisions is typically active.
-+          ln -sfn \
-+            ${lib.escapeShellArg accountDir} \
-+            ${lib.escapeShellArg "/var/lib/acme/.lego/${cert}/account"}
-+
-           # Copy all certs to the "real" certs directory
-           # lego has only an interesting subset of files available,
-           # construct reasonably compatible files that clients can consume
+diff --git a/pkgs/by-name/ca/canaille/package.nix b/pkgs/by-name/ca/canaille/package.nix
+index 52cba5ce6013..486ffa840a80 100644
+--- a/pkgs/by-name/ca/canaille/package.nix
++++ b/pkgs/by-name/ca/canaille/package.nix
+@@ -16,12 +16,12 @@ let
+       wtforms = prev.wtforms_3_3;
+     };
+   };
+-  version = "0.4.5";
++  version = "0.4.6";
+   src = fetchFromGitLab {
+     owner = "yaal";
+     repo = "canaille";
+     tag = version;
+-    hash = "sha256-ovCd0hb7BFWfPsrU2MZAvfHxtDhNV7q6Tk4PvYhctok=";
++    hash = "sha256-bd7mjXCf2ZBRZFQD/Pts4VMX6zaiWLtilg3QHa6OPao=";
+   };
+   # Canaille uses it's own build hook to fetch NPM dependencies,
+   # so we just use that instead of fetchNpmDeps
