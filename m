@@ -1,40 +1,40 @@
-From: "ekzyis" <ramdip.singhgill@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] aflplusplus: run install checks without strictoverflow hardening
-Date: Sat, 26 Dec 2026 02:43:37 +0000
-Message-ID: <607477.patch.557394e0785f@nixpkgs.nixlore.dev>
-In-Reply-To: <607477@nixpkgs.nixlore.dev>
-References: <607477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.copier-template-tester: 3.0.0 -> 3.0.1
+Date: Sat, 26 Dec 2026 05:12:39 +0000
+Message-ID: <607522.patch.72543d3df975@nixpkgs.nixlore.dev>
+In-Reply-To: <607522@nixpkgs.nixlore.dev>
+References: <607522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607477/commits/557394e0785f71beaa50d8dffb756bedd2dabc6d
-X-GitHub-Login: ekzyis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607522/commits/72543d3df975f66b9d3a1b991664bd6c5b3904a4
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226051239.T_YQTVkwqBvmt2xvagjWI3z74IYPgMmh0flwwfw8wik@z>
 
-The strictoverflow hardening flag makes the cc-wrapper pass
--fno-strict-overflow. With it, clang -O1 keeps signed loop exit
-compares such as `i > n + 2` instead of canonicalizing them to
-equality, so the value-profile pass places a different number of hooks
-than test-cmplog-loops.sh expects for the or-fallback and
-nested-body-break-fused cases. The flag is only dropped for the install
-check; the package itself is still built with it.
 ---
- pkgs/tools/security/aflplusplus/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../python-modules/copier-template-tester/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/aflplusplus/default.nix b/pkgs/tools/security/aflplusplus/default.nix
-index 453b17e02c66..405264779aaf 100644
---- a/pkgs/tools/security/aflplusplus/default.nix
-+++ b/pkgs/tools/security/aflplusplus/default.nix
-@@ -223,6 +223,10 @@ let
-     installCheckPhase = ''
-       runHook preInstallCheck
+diff --git a/pkgs/development/python-modules/copier-template-tester/default.nix b/pkgs/development/python-modules/copier-template-tester/default.nix
+index 8b351e140cb9..5788975fe00c 100644
+--- a/pkgs/development/python-modules/copier-template-tester/default.nix
++++ b/pkgs/development/python-modules/copier-template-tester/default.nix
+@@ -8,14 +8,14 @@
+ }:
+ buildPythonPackage rec {
+   pname = "copier-template-tester";
+-  version = "3.0.0";
++  version = "3.0.1";
+   pyproject = true;
  
-+      # -fno-strict-overflow lets clang keep loop exit conditions that
-+      # test-cmplog-loops.sh expects to be canonicalized at -O1
-+      export NIX_HARDENING_ENABLE="''${NIX_HARDENING_ENABLE//strictoverflow/}"
-+
-       # replace references to tools in build directory with references to installed locations
-       substituteInPlace test/test-qemu-mode.sh \
-         --replace-fail '../libcompcov.so' '`$out/bin/get-afl-qemu-libcompcov-so`' \
+   src = fetchFromGitHub {
+     owner = "KyleKing";
+     repo = "copier-template-tester";
+     tag = version;
+-    hash = "sha256-eWTrrvZGucHYJVZfhCZSJJQGSqhXLSf8Rp4ZPsGxsIw=";
++    hash = "sha256-p/v4RiJzNcNj25pnkW9VVK9v7YnRqlhJDUbt8M4mZEw=";
+   };
+ 
+   build-system = [
