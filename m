@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaderc: 2026.1 -> 2026.5
-Date: Sat, 26 Dec 2026 16:11:28 +0000
-Message-ID: <514263.c8097450441@nixpkgs.nixlore.dev>
-In-Reply-To: <514263@nixpkgs.nixlore.dev>
-References: <514263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mill: 1.4.1 -> 1.4.2
+Date: Sat, 26 Dec 2026 16:11:52 +0000
+Message-ID: <607597.merged.1798301512@nixpkgs.nixlore.dev>
+In-Reply-To: <607597@nixpkgs.nixlore.dev>
+References: <607597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514263#issuecomment-8097450441
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607597
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch helps build #605331 which no longer builds independently. It would be nice to see a merge since the number of things this makes rebuild is insane.
+Merged into master as e0a6d35f1548ec0e2b41aa50a9ddf8dbae32aeee.
