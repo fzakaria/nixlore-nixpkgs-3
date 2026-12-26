@@ -1,16 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "crmne" <crmne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mango: 0.19.18 -> 0.19.21
-Date: Sat, 26 Dec 2026 00:18:38 +0000
-Message-ID: <606976.c8079955429@nixpkgs.nixlore.dev>
-In-Reply-To: <606976@nixpkgs.nixlore.dev>
-References: <606976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprmoncfg: 1.22.1 -> 1.31.0
+Date: Sat, 26 Dec 2026 09:01:51 +0000
+Message-ID: <563086.c8089246606@nixpkgs.nixlore.dev>
+In-Reply-To: <563086@nixpkgs.nixlore.dev>
+References: <563086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606976#issuecomment-8079955429
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563086#issuecomment-8089246606
+X-GitHub-Login: crmne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226001838.0_Qzqk39kBAMVQJRmOFST-RC890CjXefqQGOdEiR6N0@z>
 
-Needs to be updated to 0.19.22
+@NixOS/nixpkgs-merge-bot merge
