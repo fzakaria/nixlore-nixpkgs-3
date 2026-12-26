@@ -1,56 +1,17 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cataclysm-dda{,-git}: enable tests
-Date: Sat, 26 Dec 2026 10:39:23 +0000
-Message-ID: <607591.patch.0a4a4feece18@nixpkgs.nixlore.dev>
-In-Reply-To: <607591@nixpkgs.nixlore.dev>
-References: <607591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] space-grotesk: init at 2.0.0
+Date: Sat, 26 Dec 2026 10:39:28 +0000
+Message-ID: <382019.r6513899339@nixpkgs.nixlore.dev>
+In-Reply-To: <382019@nixpkgs.nixlore.dev>
+References: <382019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607591/commits/0a4a4feece181fb2c286736b081d982ae1639721
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382019#pullrequestreview-6513899339
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- pkgs/by-name/ca/cataclysm-dda/common.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/ca/cataclysm-dda/common.nix b/pkgs/by-name/ca/cataclysm-dda/common.nix
-index 035f3c8f6fb9..f2d4c178681d 100644
---- a/pkgs/by-name/ca/cataclysm-dda/common.nix
-+++ b/pkgs/by-name/ca/cataclysm-dda/common.nix
-@@ -42,6 +42,11 @@ stdenv.mkDerivation (finalAttrs: {
-     patchShebangs lang/compile_mo.sh
-     substituteInPlace data/fontdata.json \
-       --replace-fail 'data/font/' 'font/'
-+
-+    # Use a fixed random seed and skip the slow tests
-+    substituteInPlace tests/Makefile \
-+      --replace-fail '--rng-seed time' '--rng-seed 1' \
-+      --replace-fail '"crafting_skill_gain" "[slow]\ ~crafting_skill_gain" ' ""
-   ''
-   # The Makefile hardcodes a macOS deployment target older than libc++ supports, and builds
-   # with -Werror
-@@ -72,11 +77,18 @@ stdenv.mkDerivation (finalAttrs: {
-     "NATIVE=osx"
-     "CLANG=1"
-     "OSX_MIN=${stdenv.hostPlatform.darwinMinVersion}"
--    # The tests are only built, not run or installed, and new_character_test.cpp's std::less
--    # specialization fails to compile with libc++ 22
-+    # new_character_test.cpp's std::less specialization fails to compile with libc++ 22
-     "TESTS=0"
-   ];
- 
-+  doCheck = !stdenv.hostPlatform.isDarwin;
-+
-+  checkTarget = "check";
-+
-+  preCheck = ''
-+    export LC_ALL=C.UTF-8
-+  '';
-+
-   postInstall =
-     optionalString tiles ''
-       install -Dm644 data/xdg/org.cataclysmdda.CataclysmDDA.svg \
+Use [`installFonts`](https://nixos.org/manual/nixpkgs/unstable/#installfonts) hook instead.
