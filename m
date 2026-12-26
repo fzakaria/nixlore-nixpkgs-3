@@ -1,48 +1,44 @@
-From: "Skye Soss" <skye@soss.website>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] below: fix build with LLVM 22
-Date: Sat, 26 Dec 2026 20:32:36 +0000
-Message-ID: <607759.patch.54fda16bc697@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] c-blosc2: use meta.cmakeConfigModules
+Date: Sat, 26 Dec 2026 20:32:37 +0000
+Message-ID: <607759.patch.bcb82db1ccca@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/54fda16bc6979b659f5281554bdd4278cd516606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/bcb82db1ccca9f5b2886d1ea9af07bb4573f7715
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pull in an upstream commit that fixes a compilation, as
--Wincompatible-pointer-types is an error in LLVM 22 instead of just a
-warning.
 ---
- pkgs/by-name/be/below/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/c-/c-blosc2/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/be/below/package.nix b/pkgs/by-name/be/below/package.nix
-index 7b57b860120e..6e8c0a05fade 100644
---- a/pkgs/by-name/be/below/package.nix
-+++ b/pkgs/by-name/be/below/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
-+  fetchpatch2,
-   rustPlatform,
-   clang,
-   pkg-config,
-@@ -23,6 +24,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/c-/c-blosc2/package.nix b/pkgs/by-name/c-/c-blosc2/package.nix
+index f4157e2a4390..4594f6c3fa0b 100644
+--- a/pkgs/by-name/c-/c-blosc2/package.nix
++++ b/pkgs/by-name/c-/c-blosc2/package.nix
+@@ -66,11 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-   cargoHash = "sha256-8+8mBbQSFPcjfBB7y+dgyno+EW82ojhPNxx836gCMik=";
+   passthru.tests = {
+-    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-    cmake-config = testers.hasCmakeConfigModules {
+-      moduleNames = [ "Blosc2" ];
+-      package = finalAttrs.finalPackage;
+-    };
++    pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
++    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
+   };
  
-+  patches = [
-+    (fetchpatch2 {
-+      name = "below-fix-llvm-22-build.patch";
-+      url = "https://github.com/facebookincubator/below/commit/1fa6d036eb8fb9acd3a79c2eb393f1e2f5bd9448.patch?full_index=1";
-+      hash = "sha256-IYvWz1Ajm+KSA+D5zZTorW2oMnp17rVBtpEu9Tsa0RU=";
-+    })
-+  ];
-+
-   prePatch = ''
-     sed -i "s,ExecStart=.*/bin,ExecStart=$out/bin," etc/below.service
-   '';
+   meta = {
+@@ -78,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://www.blosc.org";
+     changelog = "https://github.com/Blosc/c-blosc2/releases/tag/v${finalAttrs.version}";
+     pkgConfigModules = [ "blosc2" ];
++    cmakeConfigModules = [ "Blosc2" ];
+     license = lib.licenses.bsd3;
+     platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [ ris ];
