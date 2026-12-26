@@ -1,36 +1,18 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "rrittste" <rrittste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/release-notes: note narrower access in hardware.keyboard.qmk
-Date: Sat, 26 Dec 2026 14:40:02 +0000
-Message-ID: <607658.patch.f062f145663e@nixpkgs.nixlore.dev>
-In-Reply-To: <607658@nixpkgs.nixlore.dev>
-References: <607658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/versitygw: init module
+Date: Sat, 26 Dec 2026 14:45:36 +0000
+Message-ID: <593874.rc5061094496@nixpkgs.nixlore.dev>
+In-Reply-To: <593874.rc4778316018@nixpkgs.nixlore.dev>
+References: <593874@nixpkgs.nixlore.dev> <593874.rc4778316018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607658/commits/f062f145663e866e09f3f45b99b3f83855847547
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593874#discussion_r5061094496
+X-GitHub-Login: rrittste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qmk-udev-rules stopped opening every raw HID device in
-774adc9d13089aa1933c6cb4879589bc9f719812. Tools for other devices may
-have relied on that access.
----
- nixos/doc/manual/release-notes/rl-2705.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/by-name/ve/versitygw/test-module.nix b/pkgs/by-name/ve/versitygw/test-module.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index a137f040b4c9..d917b05cb3a4 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -64,6 +64,10 @@
-   Newly created MUC rooms will no longer be publicly listed by default unless explicitly configured.
-   Set `roomDefaultPublic = true;` on your MUC component(s) to restore the previous behavior.
- 
-+- `hardware.keyboard.qmk.enable` no longer gives users access to every raw HID device, because some of these devices carry key presses.
-+  Only QMK-specific interfaces stay accessible.
-+  If another configuration tool stops working with your device, add a rule for the device's configuration interface through [](#opt-services.udev.packages).
-+
- - `hardware.keyboard.qmk.keychronSupport` no longer gives users access to every raw HID interface of Keychron devices, because some of these interfaces carry key presses.
-   Only the configuration interfaces of known devices stay accessible through this option, currently those of the Keychron M5 8K mouse and the Ultra-Link 8K receiver.
-   `hardware.keyboard.qmk.enable` still covers keyboards with a QMK configuration interface.
+- I removed the standalone evaluation test.
+- Its configuration checks now live in the NixOS test.
