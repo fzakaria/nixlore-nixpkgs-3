@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctx7: 0.13.3 -> 0.13.9
-Date: Sat, 26 Dec 2026 16:41:07 +0000
-Message-ID: <607669.c8098045271@nixpkgs.nixlore.dev>
-In-Reply-To: <607669@nixpkgs.nixlore.dev>
-References: <607669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/54] treewide: use meta.{cmake,pkg}ConfigModules where possible
+Date: Sat, 26 Dec 2026 16:41:38 +0000
+Message-ID: <607221.c8098055592@nixpkgs.nixlore.dev>
+In-Reply-To: <607221@nixpkgs.nixlore.dev>
+References: <607221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607669#issuecomment-8098045271
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221#issuecomment-8098055592
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arunoruto wants to merge this PR.
+> This should have better discoverability than function arguments to the testers.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: arunoruto is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Could you explain this sentence please? What do you mean by function arguments? In general I don't understand the motivation for this PR , other then the Haskell related changes.
