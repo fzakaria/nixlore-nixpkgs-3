@@ -1,38 +1,37 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] libwbxml: use meta.cmakeConfigModules
-Date: Sat, 26 Dec 2026 20:32:54 +0000
-Message-ID: <607759.patch.27182b4927f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] libweaver: use meta.cmakeConfigModules
+Date: Sat, 26 Dec 2026 20:32:55 +0000
+Message-ID: <607759.patch.68f8f20ee099@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/27182b4927f075ac7acd2a90ef718ec2b623fab5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/68f8f20ee099458065f63635122abbfd55c1210d
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libwbxml/package.nix | 2 +-
+ pkgs/by-name/li/libweaver/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libwbxml/package.nix b/pkgs/by-name/li/libwbxml/package.nix
-index bd4b03479ad4..87deb850f4d4 100644
---- a/pkgs/by-name/li/libwbxml/package.nix
-+++ b/pkgs/by-name/li/libwbxml/package.nix
-@@ -39,7 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/li/libweaver/package.nix b/pkgs/by-name/li/libweaver/package.nix
+index 575cbf400b18..e0022ca0eda3 100644
+--- a/pkgs/by-name/li/libweaver/package.nix
++++ b/pkgs/by-name/li/libweaver/package.nix
+@@ -34,7 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
+     updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
+     tests.cmake-config = testers.hasCmakeConfigModules {
        package = finalAttrs.finalPackage;
-     };
-     cmake-config = testers.hasCmakeConfigModules {
--      moduleNames = [ "libwbxml2" ];
-       package = finalAttrs.finalPackage;
+-      moduleNames = [ "libweaver" ];
      };
    };
-@@ -51,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [ mh ];
-     platforms = lib.platforms.unix;
-     pkgConfigModules = [ "libwbxml2" ];
-+    cmakeConfigModules = [ "libwbxml2" ];
-     license = lib.licenses.lgpl21Plus;
+ 
+@@ -45,5 +44,6 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = [
+       lib.maintainers.RossSmyth
+     ];
++    cmakeConfigModules = [ "libweaver" ];
    };
  })
