@@ -1,40 +1,47 @@
 From: "zspher" <66728045+zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vue-language-server: remove pnpm_11_27_0 pin
-Date: Sat, 26 Dec 2026 00:31:38 +0000
-Message-ID: <607459.patch.f63203ccc11d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vue-language-server: 3.4.4 -> 3.4.4
+Date: Sat, 26 Dec 2026 00:31:39 +0000
+Message-ID: <607459.patch.d31c6b06717c@nixpkgs.nixlore.dev>
 In-Reply-To: <607459@nixpkgs.nixlore.dev>
 References: <607459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607459/commits/f63203ccc11d6c348b1c136fed550cc6e3fe0bc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607459/commits/d31c6b06717cf96a49028f00eb129fe4b893e740
 X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vu/vue-language-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/vu/vue-language-server/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/vu/vue-language-server/package.nix b/pkgs/by-name/vu/vue-language-server/package.nix
-index 96547d96fe1c..bfb2e3778718 100644
+index bfb2e3778718..143cb35389ab 100644
 --- a/pkgs/by-name/vu/vue-language-server/package.nix
 +++ b/pkgs/by-name/vu/vue-language-server/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   fetchPnpmDeps,
-   pnpmConfigHook,
--  pnpm_11_27_0,
-+  pnpm_11,
-   nodejs-slim,
-   nix-update-script,
-   makeBinaryWrapper,
-@@ -12,7 +12,7 @@
-   vue-language-server,
- }:
- let
--  pnpm = pnpm_11_27_0;
-+  pnpm = pnpm_11;
+@@ -16,13 +16,13 @@ let
  in
  stdenv.mkDerivation (finalAttrs: {
    pname = "vue-language-server";
+-  version = "3.4.3";
++  version = "3.4.4";
+ 
+   src = fetchFromGitHub {
+     owner = "vuejs";
+     repo = "language-tools";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-Tg090DbtSwQtgpMdI8zeeLZSWy9lVuLp8X4Hs0qs+WU=";
++    hash = "sha256-6B85Z10sqq7cdFg3WObweolqvWD9WRx9sI92tGXKJ/I=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-53ZjsMHpBgpDYPNYI7bM/AdLaOKGoZym8AZXOEbMsfI=";
++    hash = "sha256-Yvgu0VuZLx5jgG6DgFwPMmki2MjlWHTS5I+XFkiceVM=";
+   };
+ 
+   nativeBuildInputs = [
