@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/54] treewide: use meta.{cmake,pkg}ConfigModules where possible
-Date: Sat, 26 Dec 2026 16:41:38 +0000
-Message-ID: <607221.c8098055592@nixpkgs.nixlore.dev>
-In-Reply-To: <607221@nixpkgs.nixlore.dev>
-References: <607221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] task-master-ai: 0.25.1 -> 0.43.1
+Date: Sat, 26 Dec 2026 16:41:39 +0000
+Message-ID: <513740.r6515788491@nixpkgs.nixlore.dev>
+In-Reply-To: <513740@nixpkgs.nixlore.dev>
+References: <513740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221#issuecomment-8098055592
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513740#pullrequestreview-6515788491
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This should have better discoverability than function arguments to the testers.
+Approved.
 
-Could you explain this sentence please? What do you mean by function arguments? In general I don't understand the motivation for this PR , other then the Haskell related changes.
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
