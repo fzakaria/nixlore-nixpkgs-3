@@ -1,15 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.11] dawarich: add patch for CVE-2026-158232
-Date: Sat, 26 Dec 2026 15:35:07 +0000
-Message-ID: <606533.merged.1798299307@nixpkgs.nixlore.dev>
-In-Reply-To: <606533@nixpkgs.nixlore.dev>
-References: <606533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sqlite: 3.54.1 -> 3.55.0, improve version handling
+Date: Sat, 26 Dec 2026 15:35:22 +0000
+Message-ID: <603045.merged.1798299322@nixpkgs.nixlore.dev>
+In-Reply-To: <603045@nixpkgs.nixlore.dev>
+References: <603045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606533
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603045
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as c981011db7fb9a58427ecf8473e35fec95a0aa7c.
+Merged into staging as 70f6d335ab667a71255106292ad5f545c0778769.
