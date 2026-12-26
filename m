@@ -1,31 +1,49 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "pradyuman" <pradyuman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc912: fix cross build picking up target libffi
-Date: Sat, 26 Dec 2026 22:08:04 +0000
-Message-ID: <607766.rc5063039922@nixpkgs.nixlore.dev>
-In-Reply-To: <607766.rc5062931811@nixpkgs.nixlore.dev>
-References: <607766@nixpkgs.nixlore.dev> <607766.rc5062931811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.options.optionAttrSetToDocList: expose declarationPositions
+Date: Sat, 26 Dec 2026 09:48:29 +0000
+Message-ID: <607575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607766#discussion_r5063039922
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607575
+X-GitHub-Login: pradyuman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226094829.80Rc1DDBMFGVW4KoA2fmxkC9IdGZAOx2n4-RBxzP7w8@z>
 
-> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -328,6 +328,24 @@
-> [...]
->        ]
->  
-> +      # Fixes cross-compilation, 9.12 won't get this fix
-> +      # https://gitlab.haskell.org/ghc/ghc/-/issues/28053 krank:ignore-line
-> +      ++
-> +        lib.optionals
-> +          (
-> +            stdenv.hostPlatform != stdenv.targetPlatform
+While generating documentation for [nix-vmware-fusion](https://github.com/pradyuman/nix-vmware-fusion), I realized that `lib.optionAttrSetToDocList` drops `declarationPositions`, which meant I had to recursively traverse the options myself to retrieve that information.
 
-> How much of a difference does master vs staging make for cross-compilation? You're going to (almost) rebuild the world anyway, right?
+This change makes `declarationPositions` available to `transformOptions`, building on #174460 and #249243. I've filtered it out of `optionsNix` and `optionsJSON` to preserve the existing schema, but I'm open to including it if we don't think it will cause issues for consumers.
 
-I host [cross-compiled riscv64 cache](https://hydra.ztier.in/jobset/nixpkgs/nixos-unstable-small-cross), it's nice to have the same branch for all machines. Staging is usually where cross-compilation gets broken haha
+## Things done
 
-We can get this merged to master, and when it hits staging I can make a PR to drop the `!lib.systems.equals stdenv.hostPlatform stdenv.targetPlatform` line
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607575
+base-commit: 89f7868b9a53c57e321791781f9757538546b808
