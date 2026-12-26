@@ -1,114 +1,31 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mael-queau" <mael-queau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: flit-core 4 related build failures
-Date: Sat, 26 Dec 2026 20:33:24 +0000
-Message-ID: <607761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pumpkin: Fix misconfigured source version
+Date: Sat, 26 Dec 2026 22:17:02 +0000
+Message-ID: <604293.c8104614558@nixpkgs.nixlore.dev>
+In-Reply-To: <604293@nixpkgs.nixlore.dev>
+References: <604293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607761
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#issuecomment-8104614558
+X-GitHub-Login: mael-queau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226203324.fu8roc8TKW3fsUhiGxagCdeMMomaomJWfiY4SweclAo@z>
+Message-ID: <20261226221702.1zRe708dopAWreXhVwN65Ed2SGfVlLFKHkoh0zEW1iQ@z>
 
-Most of the failure can be dealt with `pythonRelaxBuildSystem = [ "flit-core" ];`
+I'm sorry, but your tone is coming across as excessively aggressive, and I get the feeling that you're intent on not cutting me any slack for some reason. I've been as forthcoming as I can, trying to explain my reasoning for what is my first contribution, as I mentioned from the start, and I feel like your behaviour has simply been rude from the get-go.
 
-- [ ] `apio`
-- [ ] `cambrinary`
-- [ ] `circus` #607744
-- [ ] `doitlive` #607507
-- [ ] `h5glance` #607749
-- [ ] `pip-audit`
-- [ ] `pybugz` #607752
-- [ ] `python3Packages.aiohttp-remotes`
-- [ ] `python3Packages.aioprocessing`
-- [ ] `python3Packages.apeye`
-- [ ] `python3Packages.apispec-webframeworks`
-- [ ] `python3Packages.arviz-plots`
-- [ ] `python3Packages.asgineer`
-- [ ] `python3Packages.bash-kernel`
-- [ ] `python3Packages.bottombar`
-- [ ] `python3Packages.castepxbin`
-- [ ] `python3Packages.conda-package-streaming`
-- [ ] `python3Packages.construct-classes` #607741
-- [ ] `python3Packages.deep-chainmap`
-- [ ] `python3Packages.distrax`
-- [ ] `python3Packages.django-health-check`
-- [ ] `python3Packages.drf-standardized-errors`
-- [ ] `python3Packages.esper`
-- [ ] `python3Packages.fhirpy`
-- [ ] `python3Packages.flake8-length`
-- [ ] `python3Packages.flask-admin`
-- [ ] `python3Packages.flask-dance` #607230
-- [ ] `python3Packages.flask-principal`
-- [ ] `python3Packages.flask-session` #607713
-- [ ] `python3Packages.formbox`
-- [ ] `python3Packages.gidgethub`
-- [ ] `python3Packages.gspread`
-- [ ] `python3Packages.hid-parser`
-- [ ] `python3Packages.ipfshttpclient`
-- [ ] `python3Packages.ipwhl`
-- [ ] `python3Packages.itemdb`
-- [ ] `python3Packages.jupyter-cache`
-- [ ] `python3Packages.kantoku`
-- [ ] `python3Packages.loca`
-- [ ] `python3Packages.marshmallow`
-- [ ] `python3Packages.marshmallow-oneofschema`
-- [ ] `python3Packages.mdformat-admon`
-- [ ] `python3Packages.mdformat-footnote`
-- [ ] `python3Packages.mdformat-frontmatter`
-- [ ] `python3Packages.mdformat-gfm-alerts`
-- [ ] `python3Packages.mdformat-simple-breaks`
-- [ ] `python3Packages.measurement`
-- [ ] `python3Packages.mkdocs-awesome-nav`
-- [ ] `python3Packages.mopidyapi`
-- [ ] `python3Packages.orbax-export`
-- [ ] `python3Packages.pallets-sphinx-themes`
-- [ ] `python3Packages.perfplot` #607755
-- [ ] `python3Packages.pkgutil-resolve-name`
-- [ ] `python3Packages.pynetdicom`
-- [ ] `python3Packages.pypdf2`
-- [ ] `python3Packages.pysmarlaapi`
-- [ ] `python3Packages.pytest-cid`
-- [ ] `python3Packages.pytest-notebook`
-- [ ] `python3Packages.qpsolvers`
-- [ ] `python3Packages.rendercanvas`
-- [ ] `python3Packages.requests-download`
-- [ ] `python3Packages.rich-argparse-plus`
-- [ ] `python3Packages.robot-descriptions`
-- [ ] `python3Packages.seekpath`
-- [ ] `python3Packages.sigstore-protobuf-specs`
-- [ ] `python3Packages.skyboxremote`
-- [ ] `python3Packages.sphinx-jupyterbook-latex`
-- [ ] `python3Packages.sphinx-mdinclude`
-- [ ] `python3Packages.sphinx-tippy`
-- [ ] `python3Packages.sphinxcontrib-confluencebuilder`
-- [ ] `python3Packages.ssdp`
-- [ ] `python3Packages.stm32loader`
-- [ ] `python3Packages.stringly`
-- [ ] `python3Packages.svg-py`
-- [ ] `python3Packages.taxi`
-- [ ] `python3Packages.textblob`
-- [ ] `python3Packages.turnt`
-- [ ] `python3Packages.tweepy`
-- [ ] `python3Packages.ufmt`
-- [ ] `python3Packages.undefined`
-- [ ] `python3Packages.unique-log-filter`
-- [ ] `python3Packages.utitools`
-- [ ] `python3Packages.vaa`
-- [ ] `python3Packages.validobj`
-- [ ] `python3Packages.virtual-glob`
-- [ ] `python3Packages.webargs` #607756
-- [ ] `python3Packages.wikitextparser`
-- [ ] `python3Packages.xclim`
-- [ ] `python3Packages.yeelight`
-- [ ] `rivalcfg` #607451
-- [ ] `spf-engine`
-- [ ] `theharvester`
-- [ ] `trueseeing`
-- [ ] `typstwriter`
-- [ ] `user-scanner`
-- [ ] `yle-dl`
+You mentioned not having the time to work on this, but every slight deviation in what I have done, every change that you don't view as flawless, you just seem to take personally and shut down anything I have to say in response. I never pretended my work was perfect, and I've been very open about wanting to learn from you, but I won't stand there and just receive all this pent-up aggression from you while pretending that it's all fine and respectful.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/607761
+I'll put your comments back, but I'd like you to recognise that the flags initially came from their repo, regardless of what comments you might have added along the way. I personally don't think that adding comments to a piece of code that was taken from elsewhere, instead of simply mentioning its origin, adds anything of value to the file.
+
+As for what you're calling a "revert commit", I did indeed read the contributions guideline, and it isn't a revert commit. I agree that I could have amended the previous commit and force-pushed, but simply including "revert" as a verb in the commit message doesn't make it a revert commit, so there's no need to berate me.
+
+So, all in all:
+
+- I'll add comments back in to "give the flags a reason to exist", while also including a note indicating their origin for future clarity
+- I'll hold off on adding myself as a maintainer for the module and the tests until I make a contribution to that as well
+- The source for the `fetchurl` is now linked, and I'll just assume the way I did it is acceptable
+- The commit history will be rewritten in order to keep "doing things clean around here"
+
+I would ask you whether you agree with this, but as I have mentioned, I do not appreciate the exchanges that we've had up until now, so I'd prefer we keep things brief and to the point, so that we can quickly reach something we can both agree on in order to get this package working again.
