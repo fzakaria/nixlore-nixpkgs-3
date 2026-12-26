@@ -1,8 +1,8 @@
 From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] commitizen: 4.19.4 -> 4.20.1
-Date: Sat, 26 Dec 2026 04:09:20 +0000
-Message-ID: <596739.closed.1798258160@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2026 04:09:23 +0000
+Message-ID: <596739.reopened.1798258163@nixpkgs.nixlore.dev>
 In-Reply-To: <596739@nixpkgs.nixlore.dev>
 References: <596739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
