@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] allegro5: fix build with clang 23
-Date: Sat, 26 Dec 2026 11:17:36 +0000
-Message-ID: <607602.patch.b5cbb362a613@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] allegro5: fix useSDL option
+Date: Sat, 26 Dec 2026 11:17:37 +0000
+Message-ID: <607602.patch.14f2bcad23d4@nixpkgs.nixlore.dev>
 In-Reply-To: <607602@nixpkgs.nixlore.dev>
 References: <607602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607602/commits/b5cbb362a613631f65e3b9ef48498f029799082d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607602/commits/14f2bcad23d42c3f2b2e39f81e470d2c17a39332
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-6)
 ---
- pkgs/by-name/al/allegro5/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/al/allegro5/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/al/allegro5/package.nix b/pkgs/by-name/al/allegro5/package.nix
-index 5dc0d5ac7ebd..7bbbc6328bde 100644
+index 7bbbc6328bde..0a34744f038e 100644
 --- a/pkgs/by-name/al/allegro5/package.nix
 +++ b/pkgs/by-name/al/allegro5/package.nix
-@@ -107,6 +107,9 @@ stdenv.mkDerivation rec {
-     sed -e 's@/XInput2.h@/XI2.h@g' -i CMakeLists.txt "src/"*.c
-     sed -e 's@Kernel/IOKit/hidsystem/IOHIDUsageTables.h@IOKit/hid/IOHIDUsageTables.h@g' -i include/allegro5/platform/alosx.h
-     sed -e 's@OpenAL/@AL/@g' -i addons/audio/openal.c
-+    # Fix build with clang 23
-+    substituteInPlace addons/native_dialog/osx_dialog.m \
-+      --replace-fail '(NSScrollView *)textlog->tl_textview' '(ALLEGScrollView *)textlog->tl_textview'
-   '';
+@@ -116,7 +116,7 @@ stdenv.mkDerivation rec {
+     "-DCMAKE_SKIP_RPATH=ON"
+   ]
+   ++ lib.optionals useSDL [
+-    "ALLEGRO_SDL=ON"
++    "-DALLEGRO_SDL=ON"
+   ];
  
-   cmakeFlags = [
+   outputs = [
