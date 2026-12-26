@@ -1,44 +1,42 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] soqt: use meta.{pkg,cmake}ConfigModules, add test
-Date: Sat, 26 Dec 2026 20:33:11 +0000
-Message-ID: <607759.patch.14da3131b182@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] spfft: use meta.cmakeConfigModules
+Date: Sat, 26 Dec 2026 20:33:12 +0000
+Message-ID: <607759.patch.1b07f9ae5129@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/14da3131b18277a1cd19ecc8f41d52413a858d4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/1b07f9ae51298e939515082a212b64f2fb1c5b1c
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/soqt/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/sp/spfft/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/so/soqt/package.nix b/pkgs/by-name/so/soqt/package.nix
-index 77b4d12ab091..9326b366dbc6 100644
---- a/pkgs/by-name/so/soqt/package.nix
-+++ b/pkgs/by-name/so/soqt/package.nix
-@@ -35,10 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru = {
-     tests = {
-       cmake-config = testers.hasCmakeConfigModules {
--        moduleNames = [ "soqt" ];
-         package = finalAttrs.finalPackage;
-         nativeBuildInputs = [ qt6.wrapQtAppsHook ];
-       };
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-     };
-     updateScript = nix-update-script { };
+diff --git a/pkgs/by-name/sp/spfft/package.nix b/pkgs/by-name/sp/spfft/package.nix
+index 1378f522bca6..3bba1e0e1f4f 100644
+--- a/pkgs/by-name/sp/spfft/package.nix
++++ b/pkgs/by-name/sp/spfft/package.nix
+@@ -96,10 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.tests = {
+     pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
+-    cmake-config = testers.hasCmakeConfigModules {
+-      moduleNames = [ "SpFFT" ];
+-      package = finalAttrs.finalPackage;
+-    };
++    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
    };
-@@ -49,5 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Glue between Coin high-level 3D visualization library and Qt";
-     maintainers = [ ];
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "SoQt" ];
-+    cmakeConfigModules = [ "soqt" ];
+ 
+   meta = {
+@@ -109,6 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.bsd3;
+     maintainers = [ lib.maintainers.sheepforce ];
+     pkgConfigModules = [ "SpFFT" ];
++    cmakeConfigModules = [ "SpFFT" ];
+     platforms = lib.platforms.linux;
    };
  })
