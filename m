@@ -1,15 +1,17 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atproto-goat: 0.2.10 -> 0.2.11
-Date: Sat, 26 Dec 2026 21:25:54 +0000
-Message-ID: <607774.patch.bfdbe9376d43@nixpkgs.nixlore.dev>
-In-Reply-To: <607774@nixpkgs.nixlore.dev>
-References: <607774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrutiny-collector: 0.10.0 -> 0.11.0
+Date: Sat, 26 Dec 2026 21:25:44 +0000
+Message-ID: <607657.r6517158112@nixpkgs.nixlore.dev>
+In-Reply-To: <607657@nixpkgs.nixlore.dev>
+References: <607657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607774/commits/bfdbe9376d430f8395d41ddc316a4cfbd1e65206
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607657#pullrequestreview-6517158112
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bfdbe9376d430f8395d41ddc316a4cfbd1e65206 is not available, so this message has no patch.]
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
