@@ -1,55 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tinygrad: 0.14.0 -> 0.15.0
-Date: Sat, 26 Dec 2026 09:53:58 +0000
-Message-ID: <607577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tinygrad: 0.14.0 -> 0.15.0
+Date: Sat, 26 Dec 2026 09:53:59 +0000
+Message-ID: <607577.patch.f8e7f4425169@nixpkgs.nixlore.dev>
+In-Reply-To: <607577@nixpkgs.nixlore.dev>
+References: <607577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607577/commits/f8e7f44251695b87b2f24b9665fe37bb262f4095
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
 Diff: https://github.com/tinygrad/tinygrad/compare/v0.14.0...v0.15.0
+
 Changelog: https://github.com/tinygrad/tinygrad/releases/tag/v0.15.0
-
-cc @sarahec
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607577
-base-commit: 87a5818cb70765cbd25c133916b16fb1c406d125
+ pkgs/development/python-modules/tinygrad/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tinygrad/default.nix b/pkgs/development/python-modules/tinygrad/default.nix
+index 7d5916bdff47..f34ac5842997 100644
+--- a/pkgs/development/python-modules/tinygrad/default.nix
++++ b/pkgs/development/python-modules/tinygrad/default.nix
+@@ -60,14 +60,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "tinygrad";
+-  version = "0.14.0";
++  version = "0.15.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tinygrad";
+     repo = "tinygrad";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-oiLzxSc+gpECQMjteI9q/CBI+fRopsm67tqR2pwz18U=";
++    hash = "sha256-ZQzJ/B/1JZYT1bdFP6GYSSLbsDwvgJ0YHUzsAEfkLL4=";
+   };
+ 
+   patches =
