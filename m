@@ -1,57 +1,38 @@
-From: "WitteShadovv" <WitteShadovv@users.noreply.github.com>
+From: "WitteShadovv" <contact@witteshadovv.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] portmaster: fix build with Rust 1.100
-Date: Sat, 26 Dec 2026 11:01:52 +0000
-Message-ID: <607599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] portmaster: fix build with Rust 1.100
+Date: Sat, 26 Dec 2026 11:01:53 +0000
+Message-ID: <607599.patch.90d3bd69ea0f@nixpkgs.nixlore.dev>
+In-Reply-To: <607599@nixpkgs.nixlore.dev>
+References: <607599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607599/commits/90d3bd69ea0f43144f3a38bb2dfb7e413b03cb6b
 X-GitHub-Login: WitteShadovv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes this error:
-
-```
 error[E0277]: a value of type `!` cannot be built from an iterator over elements of type `()`
-```
 
-AI disclosure: The fix was written with AI assistance (Claude Code with Opus 5.6)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607599
-base-commit: ff1c026d7ddf3edc9bbff6a5c40106dcd28d130f
+ pkgs/by-name/po/portmaster/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/po/portmaster/package.nix b/pkgs/by-name/po/portmaster/package.nix
+index 5a4743aabab2..d41a9718508b 100644
+--- a/pkgs/by-name/po/portmaster/package.nix
++++ b/pkgs/by-name/po/portmaster/package.nix
+@@ -96,6 +96,12 @@ let
+         --replace-fail \
+           "libayatana-appindicator3.so.1" \
+           "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
++
++      # Fixes the build with Rust 1.100, as wl-clipboard-rs 0.8.2 does.
++      substituteInPlace $cargoDepsCopy/*/wl-clipboard-rs-0.8.1/src/copy.rs \
++        --replace-fail \
++          "let result: Result<_, _> = results" \
++          "let result: Result<(), _> = results"
+     '';
+ 
+     nativeBuildInputs = [
