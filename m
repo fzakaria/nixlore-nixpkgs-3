@@ -1,39 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shopify-spy: 0.8.1 -> 0.8.2
-Date: Tue, 29 Dec 2026 08:54:55 +0000
-Message-ID: <608847.patch.db1c3508ad95@nixpkgs.nixlore.dev>
-In-Reply-To: <608847@nixpkgs.nixlore.dev>
-References: <608847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/wrappers: Fix build for systems without PIE support (armv7l 32 bit)
+Date: Sat, 26 Dec 2026 18:21:10 +0000
+Message-ID: <607723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608847/commits/db1c3508ad95906eb8d26c61d09c9dbcbc976f13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607723
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226182110.I34J-jAWr0Wwffd3tJpwlbvLpwkORjEgpXjk02irn0s@z>
+
+To verify this is important, run this:
+
+```sh
+env -u NIX_PATH nix build -L -f ./nixos config.system.build.securityWrappers --arg configuration '{
+    nixpkgs.buildPlatform   = "x86_64-linux";
+    nixpkgs.hostPlatform    = "armv7l-linux";
+    fileSystems."/".device  = "/dev/sda1";
+    fileSystems."/".fsType  = "ext4";
+    boot.loader.grub.enable = false;
+  }'
+```
+
+Before and after the last commit, and you should see the failure clearly. Relevant PRs:
+
+- https://github.com/spotdemo4/trevpkgs/pull/1301
+- https://github.com/NixOS/nixpkgs/pull/515233
+- https://github.com/NixOS/nixpkgs/pull/597236
+- https://github.com/NixOS/nixpkgs/issues/606625 (fixed by this PR)
+- https://github.com/NixOS/nixpkgs/pull/605470
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] x86_64-linux -> armv7l-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/shopify-spy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/shopify-spy/default.nix b/pkgs/development/python-modules/shopify-spy/default.nix
-index 7874034b5272..806bd71545ff 100644
---- a/pkgs/development/python-modules/shopify-spy/default.nix
-+++ b/pkgs/development/python-modules/shopify-spy/default.nix
-@@ -30,14 +30,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "shopify-spy";
--  version = "0.8.1";
-+  version = "0.8.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ndgigliotti";
-     repo = "shopify-spy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Y7gyV46q/Ft7TXAfam0Xrx8WOeUGwG6jHkxiDSGuEEI=";
-+    hash = "sha256-7di2rbhaAaD6MyaAdhHjRY15olsSvvdtKmjjBkfMCCM=";
-   };
- 
-   build-system = [ hatchling ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/607723
+base-commit: 6dc5a0e638e766b0b2ea05139fbb853299b8d9e0
