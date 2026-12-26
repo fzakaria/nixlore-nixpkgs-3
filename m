@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch-to-configuration-ng: handle units loaded from outside /etc
-Date: Sat, 26 Dec 2026 11:31:24 +0000
-Message-ID: <595537.merged.1798284684@nixpkgs.nixlore.dev>
-In-Reply-To: <595537@nixpkgs.nixlore.dev>
-References: <595537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] allegro5: fix build with clang 23, fix useSDL option
+Date: Sat, 26 Dec 2026 11:31:32 +0000
+Message-ID: <607602.c8091903787@nixpkgs.nixlore.dev>
+In-Reply-To: <607602@nixpkgs.nixlore.dev>
+References: <607602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595537
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607602#issuecomment-8091903787
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75cf4339a74a8f8d67109b8434293d15c3539186.
+`sbclPackages.cl-liballegro-nuklear` has never built on darwin. It was blocked by allegro5 before, and now fails with its own linker error.
