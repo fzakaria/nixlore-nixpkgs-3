@@ -1,24 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.11] mp4v2: 2.1.3 -> 2.1.4
-Date: Sat, 26 Dec 2026 14:58:21 +0000
-Message-ID: <607664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mp4v2: bind canExecute once
+Date: Sat, 26 Dec 2026 14:58:22 +0000
+Message-ID: <607664.patch.7a6a1f366c80@nixpkgs.nixlore.dev>
+In-Reply-To: <607664@nixpkgs.nixlore.dev>
+References: <607664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607664/commits/7a6a1f366c80ceb06913ec497114315c12204c9b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #606793.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c6eacc97c85f7d70c3a1c938ce225e14cd0bb6c9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607664
-base-commit: ffa571a26b2a33caf1dc7be69dff1c1865b3ce6b
+ pkgs/by-name/mp/mp4v2/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mp/mp4v2/package.nix b/pkgs/by-name/mp/mp4v2/package.nix
+index 0818819a6d06..bff5ba71fe7a 100644
+--- a/pkgs/by-name/mp/mp4v2/package.nix
++++ b/pkgs/by-name/mp/mp4v2/package.nix
+@@ -13,6 +13,7 @@
+ }:
+ let
+   inherit (lib.lists) optional;
++  canExecute = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mp4v2";
+@@ -43,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "dev"
+     "lib"
+   ]
+-  ++ optional (stdenv.buildPlatform.canExecute stdenv.hostPlatform) "man";
++  ++ optional canExecute "man";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -52,9 +53,9 @@ stdenv.mkDerivation (finalAttrs: {
+     autoreconfHook
+     pkg-config
+   ]
+-  ++ optional (stdenv.buildPlatform.canExecute stdenv.hostPlatform) help2man;
++  ++ optional canExecute help2man;
+ 
+-  makeFlags = optional (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) "man1_MANS=";
++  makeFlags = optional (!canExecute) "man1_MANS=";
+ 
+   enableParallelBuilding = true;
+ 
