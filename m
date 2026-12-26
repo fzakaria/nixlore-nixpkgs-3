@@ -1,27 +1,17 @@
-From: "NikoPit" <NikoPit@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] untcc: init at 1.1
-Date: Sat, 26 Dec 2026 02:42:42 +0000
-Message-ID: <594976.c8082711550@nixpkgs.nixlore.dev>
-In-Reply-To: <594976@nixpkgs.nixlore.dev>
-References: <594976@nixpkgs.nixlore.dev>
+Subject: Re: prusa-slicer: fails to build
+Date: Sat, 26 Dec 2026 02:42:52 +0000
+Message-ID: <607155.c8082714547@nixpkgs.nixlore.dev>
+In-Reply-To: <607155@nixpkgs.nixlore.dev>
+References: <607155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594976#issuecomment-8082711550
-X-GitHub-Login: NikoPit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607155#issuecomment-8082714547
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+failed hydra build is at https://hydra.nixos.org/build/358298028, next time you can run `hydra-check prusa-slicer` to get this link.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 594976`
-Commit: `c79a3e574f8391ae77860b0c6a62a23a179635f9`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- untcc
+Seems like the issue was fixed in unstable via https://github.com/prusa3d/PrusaSlicer/commit/eb049a6fac133d827a2316de2b7bfe31bc42dc6e but they didn't backport it to the stable branch
