@@ -1,31 +1,19 @@
-From: "Polyfloyd" <floyd@polyfloyd.nl>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pass: enable Wayland support by default on Linux
-Date: Sat, 26 Dec 2026 16:40:22 +0000
-Message-ID: <607695.patch.8be285e564e4@nixpkgs.nixlore.dev>
-In-Reply-To: <607695@nixpkgs.nixlore.dev>
-References: <607695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottom: 0.15.0 -> 0.16.0
+Date: Sat, 26 Dec 2026 16:40:51 +0000
+Message-ID: <607202.c8098039841@nixpkgs.nixlore.dev>
+In-Reply-To: <607202@nixpkgs.nixlore.dev>
+References: <607202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607695/commits/8be285e564e47be73543f78298f346ae2a31cf0b
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607202#issuecomment-8098039841
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/pass/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://github.com/ClementTsang/bottom/releases/tag/0.16.1
 
-diff --git a/pkgs/by-name/pa/pass/package.nix b/pkgs/by-name/pa/pass/package.nix
-index d7fc4bb943b7..5f25ba63f9ea 100644
---- a/pkgs/by-name/pa/pass/package.nix
-+++ b/pkgs/by-name/pa/pass/package.nix
-@@ -26,7 +26,7 @@
-   dmenu ? null,
-   x11Support ? !stdenv.hostPlatform.isDarwin,
-   dmenuSupport ? (x11Support || waylandSupport),
--  waylandSupport ? false,
-+  waylandSupport ? stdenv.hostPlatform.isLinux,
-   wl-clipboard ? null,
-   ydotool ? null,
-   dmenu-wayland ? null,
+> Also there's 0.16.1 with a fix for older macOS, sounds like it's for x86_64-darwin which is no longer supported, so not important to us.
+
+ah, nevermind, continue :)
