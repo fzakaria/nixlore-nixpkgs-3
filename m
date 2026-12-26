@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] libcerf: 3.9 -> 3.10
-Date: Sat, 26 Dec 2026 17:17:21 +0000
-Message-ID: <607687.merged.1798305441@nixpkgs.nixlore.dev>
-In-Reply-To: <607687@nixpkgs.nixlore.dev>
-References: <607687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ios-webkit-debug-proxy: 1.9.2 -> 1.9.3
+Date: Sat, 26 Dec 2026 17:17:46 +0000
+Message-ID: <581866.merged.1798305466@nixpkgs.nixlore.dev>
+In-Reply-To: <581866@nixpkgs.nixlore.dev>
+References: <581866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607687
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581866
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as f7caf859004d392f1448b7e6dbd3ef435fc1cc61.
+Merged into master as 7cc01031e53eabc7ddc44cde949fd582f4486208.
