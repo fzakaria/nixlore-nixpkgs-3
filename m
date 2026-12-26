@@ -1,38 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.boto3-stubs: 1.45.7 -> 1.45.8
-Date: Sat, 26 Dec 2026 10:41:52 +0000
-Message-ID: <607595.patch.39238b5d40b0@nixpkgs.nixlore.dev>
-In-Reply-To: <607595@nixpkgs.nixlore.dev>
-References: <607595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pflogsumm: 1.1.3 -> 1.3.0
+Date: Sat, 26 Dec 2026 10:42:07 +0000
+Message-ID: <607355.c8091031440@nixpkgs.nixlore.dev>
+In-Reply-To: <607355@nixpkgs.nixlore.dev>
+References: <607355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607595/commits/39238b5d40b017425fc57fe8d0268a13019dc88a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607355#issuecomment-8091031440
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 84d439d11be4..08ab07d87894 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "boto3-stubs";
--  version = "1.45.7";
-+  version = "1.45.8";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit (finalAttrs) version;
--    hash = "sha256-9q+zcxFQpvkZbVA/sKjdAOrGwn3+741SJp5l7lNSY6A=";
-+    hash = "sha256-tvbR7w8tXvmMvWzJ34/nJkKCkJMrwbjEctIOmwykj1I=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 607355`
+Commit: [`d81ebbb194f4e1e219be376344bb32329d2fc475`](https://github.com/NixOS/nixpkgs/commit/d81ebbb194f4e1e219be376344bb32329d2fc475) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d81ebbb194f4e1e219be376344bb32329d2fc475..pull/607355/head))
+Merge: [`73dd5c31d2434d8804c59185a7f373ef8e872c44`](https://github.com/NixOS/nixpkgs/commit/73dd5c31d2434d8804c59185a7f373ef8e872c44)
+
+Triggered by @kamadorueda (47480384)
+Logs: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/51935689111/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- pflogsumm
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- pflogsumm
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- pflogsumm
