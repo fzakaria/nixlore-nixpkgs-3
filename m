@@ -1,126 +1,92 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "toast003" <toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alps: 1.4.2 -> 1.5.5
-Date: Mon, 28 Dec 2026 00:58:53 +0000
-Message-ID: <607911.c8134951433@nixpkgs.nixlore.dev>
-In-Reply-To: <607911@nixpkgs.nixlore.dev>
-References: <607911@nixpkgs.nixlore.dev>
+Subject: Build failure: logseq_og
+Date: Sat, 26 Dec 2026 23:42:36 +0000
+Message-ID: <607814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607911#issuecomment-8134951433
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607814
+X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226234236.GMAd15IkIirq3HrJxdW8Q_n9Qd53mtsvzNezSmgnw4Y@z>
 
-## :white_check_mark: `npb` result for [#607911](https://github.com/NixOS/nixpkgs/pull/607911)
+### Nixpkgs version
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/52196647812/attempts/1
+- Unstable (27.05)
 
-#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 249a1e21bb8651b95d6ce86b56961b1294ec6dc1 → 249a1e21bb8651b95d6ce86b56961b1294ec6dc1\* (`aarch64-linux`, `x86_64-linux`)
+### Describe the bug
 
-Expand this for more info
+Package fails at the install stage
 
-To reproduce this, run:
-```sh
-npb -s aarch64-linux -s x86_64-linux --base 249a1e21bb8651b95d6ce86b56961b1294ec6dc1 --head 249a1e21bb8651b95d6ce86b56961b1294ec6dc1 --patch /dev/stdin <<'PATCH'
-diff --git a/nixos/tests/alps.nix b/nixos/tests/alps.nix
-index b33428378bc2fa8a6b87cad0f27a62d2408e69dc..a1c0a25eaa1236f62c95c7264e592c0633660ff6 100644
---- a/nixos/tests/alps.nix
-+++ b/nixos/tests/alps.nix
-@@ -103,7 +103,7 @@ in
-             req = Request(
-                 urljoin(baseurl, "session"),
-                 data=data,
--                headers={"Content-Type": "application/json"},
-+                headers={"Content-Type": "application/json", "Origin": baseurl},
-                 method="POST",
-             )
-             with opener.open(req) as ret:
-@@ -120,7 +120,11 @@ in
-                 print(ret.url)
-                 assert ret.url != urljoin(baseurl, "#/login")
- 
--            req = Request(urljoin(baseurl, "session"), method="DELETE")
-+            req = Request(
-+                urljoin(baseurl, "session"),
-+                headers={"Origin": baseurl, "X-Requested-With": "XMLHttpRequest"},
-+                method="DELETE",
-+            )
-             with opener.open(req) as ret:
-                 # Check that the alps_session cookie is now gone
-                 print(cookiejar)
-diff --git a/pkgs/by-name/al/alps/package.nix b/pkgs/by-name/al/alps/package.nix
-index 8a7fc94b0a808d2dc1684494a94d6c3250974fdd..86d8ee3ce5091ce62bec8d41f305f919207da437 100644
---- a/pkgs/by-name/al/alps/package.nix
-+++ b/pkgs/by-name/al/alps/package.nix
-@@ -6,17 +6,18 @@
-   nixosTests,
-   util-linux,
-   versionCheckHook,
-+  nix-update-script,
- }:
- buildGoModule (finalAttrs: {
-   pname = "alps";
--  version = "1.4.2";
-+  version = "1.5.5";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "migadu";
-     repo = "alps";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LQlujdU6mJA7y5wqYKX2s8KTul/PPagCWmLtuT81HbM=";
-+    hash = "sha256-5GsSy89+dpFdqhPPC739llVZoypliPCsYOkXk58wRrk=";
-   };
- 
-   postPatch = ''
-@@ -28,7 +29,7 @@ buildGoModule (finalAttrs: {
-     cp -r ${finalAttrs.passthru.frontend} frontend/dist
-   '';
- 
--  vendorHash = "sha256-vsqTMmk9ErLHa0JoiowOtKDjoGMHV3OJnVEE5FQzaAI=";
-+  vendorHash = "sha256-5YXbKhJ4JZXAdh4/RgRG+XO+iHHXQB2FWMYKZRiBlp4=";
- 
-   subPackages = [ "cmd/alps" ];
- 
-@@ -51,7 +52,7 @@ buildGoModule (finalAttrs: {
-       inherit (finalAttrs) version src;
-       sourceRoot = "${finalAttrs'.src.name}/frontend";
- 
--      npmDepsHash = "sha256-UybfjBDE0+QKwvLOclGuasSKN9ZOcpmMaCCoGfVw1dw=";
-+      npmDepsHash = "sha256-7SoaHOqs1dh6Dd4OEH2XA2qPytfY8czFJX152EljW0I=";
- 
-       postPatch = ''
-         rm -r dist
-@@ -67,6 +68,7 @@ buildGoModule (finalAttrs: {
-       '';
-     });
-     tests = { inherit (nixosTests) alps; };
-+    updateScript = nix-update-script { extraArgs = [ "--subpackage=frontend" ]; };
-   };
- 
-   meta = {
-PATCH
+### Steps to reproduce
+
+Just build the package on current nixos unstable, or on master
+
+### Minimal reproducer
+
+```nix
+`nix-build -E 'let nixpkgs = builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/d733cfb8a3e9450ba57d66f90838f9f5b2d7c527.tar.gz"; pkgs = import nixpkgs { config = {}; overlays = []; }; in pkgs.logseq'`
 ```
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+
+### Expected behaviour
+
+The package builds and runs just fine
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.3.4, NixOS, 26.11 (Zokor), 26.11.20261113.d5cc683`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+ - version: `nix-env (Lix, like Nix) 2.97.0-dev-1d33798
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux, x86_64-v4-linux
+Features: signed-caches, gc
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/toast/.config/nix/nix.conf:/nix/store/6g426l79z8iss69ajdr3f16dlh33bs9y-plasma-workspace-6.8.3/etc/xdg/nix/nix.conf:/nix/store/881z2flnpj5zy2hfvfsrscahzpm5si5w-baloo-6.31.0/etc/xdg/nix/nix.conf:/home/toast/.config/kdedefaults/nix/nix.conf:/home/toast/.config/kdedefaults/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/toast/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/toast/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/toast/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/toast/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/27sslpzxb7vhjqpzjyf2w77ykxgy3f3a-lix-2.97.0-dev-1d33798/share`
+ - nixpkgs: `/nix/store/zakqk45ps6q9s4fjnjqkvp8hdnhkgd5f-source`
+
+### Notify maintainers
+
+@TomaSajt 
 
 ---
-### `aarch64-linux`
 
-✅ → ✅ · 2 packages
-- `alps.tests.alps`
-- `alps`
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
----
-### `x86_64-linux`
-
-✅ → ✅ · 2 packages
-- `alps.tests.alps`
-- `alps`
+GitHub: https://github.com/NixOS/nixpkgs/issues/607814
