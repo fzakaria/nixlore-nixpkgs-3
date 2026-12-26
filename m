@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envsubst: enable structuredAttrs
-Date: Sat, 26 Dec 2026 03:00:39 +0000
-Message-ID: <583295.merged.1798254039@nixpkgs.nixlore.dev>
-In-Reply-To: <583295@nixpkgs.nixlore.dev>
-References: <583295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] gcc, gnat, cc-wrapper: backport various fixes
+Date: Sat, 26 Dec 2026 03:01:56 +0000
+Message-ID: <557566.c8083043197@nixpkgs.nixlore.dev>
+In-Reply-To: <557566@nixpkgs.nixlore.dev>
+References: <557566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583295
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557566#issuecomment-8083043197
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f34ba8e23c6b66dcf6854170fc1b6428b6620d6.
+Yeah, this dropped off my radar because of other things, and haven't had a chance to look at it. Think it is broken in a few ways, so better to just close it
