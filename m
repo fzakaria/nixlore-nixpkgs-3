@@ -1,17 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amule and clementine: Missing program icons
+Subject: Re: [PATCH 0/1] shadow: 4.20.5 -> 4.21.1
 Date: Sat, 26 Dec 2026 21:17:56 +0000
-Message-ID: <434169.c8103495694@nixpkgs.nixlore.dev>
-In-Reply-To: <434169@nixpkgs.nixlore.dev>
-References: <434169@nixpkgs.nixlore.dev>
+Message-ID: <607125.merged.1798319876@nixpkgs.nixlore.dev>
+In-Reply-To: <607125@nixpkgs.nixlore.dev>
+References: <607125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434169#issuecomment-8103495694
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607125
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for amule, the app has a wmclass of `org.amule.aMule.gui` but the desktop item sets `StartupWMClass=org.amule.aMule` (missing the suffix) I am a little unsure of the packaging for it so I'm not comfortable fixing it myself. 
-
-i'm not seeing this issue for clementine, at least on gnome
+Merged into staging as 981927182dd1843fd47ebbca8325fee919a9c83e.
