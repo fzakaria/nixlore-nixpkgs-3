@@ -1,15 +1,52 @@
-From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
+From: "berquist" <berquist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stash: allow running without authentication
-Date: Sat, 26 Dec 2026 00:09:16 +0000
-Message-ID: <606145.c8079774911@nixpkgs.nixlore.dev>
-In-Reply-To: <606145@nixpkgs.nixlore.dev>
-References: <606145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.jdk: fix specifying (vendor) version string
+Date: Sat, 26 Dec 2026 00:09:21 +0000
+Message-ID: <607415.c8079776519@nixpkgs.nixlore.dev>
+In-Reply-To: <607415@nixpkgs.nixlore.dev>
+References: <607415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606145#issuecomment-8079774911
-X-GitHub-Login: flyingpeakock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607415#issuecomment-8079776519
+X-GitHub-Login: berquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that this would remove existing credentials if they have been configured outside of nix. Converted it to draft now and will reopen once I have a fix in place.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `6909280c95315f08e29f275978743da007400765`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package marked as broken and skipped:
+
+- animeko
+
+  ❌ 1 package failed to build:
+
+- keyguard
+
+  ✅ 18 packages built:
+
+- jetbrains.jdk-no-jcef-21
+- jetbrains.jdk-21
+- jetbrains.jdk-no-jcef
+- jetbrains.jdk
+- phpstorm
+- rider
+- schildi-revenge
+- rust-rover
+- webstorm
+- datagrip
+- intellij-idea
+- dataspell
+- jetbrains-mps
+- ruby-mine
+- goland
+- pycharm
+- clion
+- jetbrains-gateway
