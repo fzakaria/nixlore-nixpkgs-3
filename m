@@ -1,57 +1,41 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] euro-office-desktopeditors: 9.3.8 -> 9.3.10
-Date: Sat, 26 Dec 2026 18:08:20 +0000
-Message-ID: <607715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] euro-office-desktopeditors: 9.3.8 -> 9.3.10
+Date: Sat, 26 Dec 2026 18:08:21 +0000
+Message-ID: <607715.patch.1b281684d9ee@nixpkgs.nixlore.dev>
+In-Reply-To: <607715@nixpkgs.nixlore.dev>
+References: <607715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607715/commits/1b281684d9ee226c3fff68a021d5953a5e9fd6f2
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `euro-office-desktopeditors` from 9.3.8 to 9.3.10.
+Diff: https://github.com/Euro-Office/DesktopEditors/compare/refs/tags/v9.3.8...v9.3.10
 
-Supersedes #603816 (9.3.8 -> 9.3.9).
-
-- Diff: https://github.com/Euro-Office/DesktopEditors/compare/refs/tags/v9.3.8...v9.3.10
-- Changelog: https://github.com/Euro-Office/DesktopEditors/blob/v9.3.10/CHANGELOG.md
+Changelog: https://github.com/Euro-Office/DesktopEditors/blob/v9.3.10/CHANGELOG.md
 
 Assisted-by: OpenCode (DeepSeek V4.1 Flash 1214)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#nixpkgs-review-usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607715
-base-commit: 10753ded61135b8fd5c3a8dac33d007400b46cbc
+ pkgs/by-name/eu/euro-office-desktopeditors/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/eu/euro-office-desktopeditors/package.nix b/pkgs/by-name/eu/euro-office-desktopeditors/package.nix
+index 04709cff0eee..92e4400fadc3 100644
+--- a/pkgs/by-name/eu/euro-office-desktopeditors/package.nix
++++ b/pkgs/by-name/eu/euro-office-desktopeditors/package.nix
+@@ -87,11 +87,11 @@ let
+ 
+   derivation = stdenv.mkDerivation (finalAttrs: {
+     pname = "euro-office-desktopeditors";
+-    version = "9.3.8";
++    version = "9.3.10";
+     src =
+       (fetchurl {
+         url = "https://github.com/Euro-Office/DesktopEditors/releases/download/v${finalAttrs.version}/euro-office-euro-office_${sourceVersion finalAttrs.version}_amd64.deb";
+-        hash = "sha256-GBbEzV1YBrdXRow9xX7HbCOs0eoIUtRB5Q1qVJ0hfaE=";
++        hash = "sha256-3DNddXnW1KAcK1Xpq7zxTimrSBCx+Fevjlekou5K6ys=";
+       })
+       // {
+         # Hint for nix-update, only consider stable releases
