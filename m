@@ -1,25 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/lact: fix declarative settings
-Date: Sat, 26 Dec 2026 18:39:46 +0000
-Message-ID: <606606.rc5062206754@nixpkgs.nixlore.dev>
-In-Reply-To: <606606.patch.8088019dedbf@nixpkgs.nixlore.dev>
-References: <606606@nixpkgs.nixlore.dev> <606606.patch.8088019dedbf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arbitre: 3.1.0 -> 3.2.0
+Date: Sat, 26 Dec 2026 18:39:51 +0000
+Message-ID: <607721.c8100440681@nixpkgs.nixlore.dev>
+In-Reply-To: <607721@nixpkgs.nixlore.dev>
+References: <607721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606606#discussion_r5062206754
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607721#issuecomment-8100440681
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-> @@ -122,6 +117,9 @@
->  
->  - `services.openssh` now generates an ECDSA NIST P-384 host key at {file}`/etc/ssh/ssh_host_ecdsa_nistp384_key` by default.
->  
-> +- [](#opt-services.lact.settings) now sets `daemon.admin_group` to `"wheel"` by default, so members of `wheel` can control the LACT daemon when settings are declared. Set `daemon.admin_group` to use another group.
-> +  The generated {file}`/etc/lact/config.yaml` is now writable. Changes made through the GUI apply until the next activation or reboot, when the declared settings are restored.
-
-Doesn't this violate immutablity principle that NixOS has?
-
-CC @K900
+@drupol (since you also merged https://github.com/NixOS/nixpkgs/pull/604031)
