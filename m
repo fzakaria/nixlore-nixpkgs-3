@@ -1,282 +1,60 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.torchrl: fix tensordict 0K16 compatibility
-Date: Sat, 26 Dec 2026 13:22:26 +0000
-Message-ID: <607634.patch.0f9017e77130@nixpkgs.nixlore.dev>
-In-Reply-To: <607634@nixpkgs.nixlore.dev>
-References: <607634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pykeepass: fix tests with pyotp 2.12
+Date: Sat, 26 Dec 2026 20:14:01 +0000
+Message-ID: <607720.c8102265930@nixpkgs.nixlore.dev>
+In-Reply-To: <607720@nixpkgs.nixlore.dev>
+References: <607720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607634/commits/0f9017e771309f94186df6c3687b1528e0b7a3ec
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607720#issuecomment-8102265930
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/torchrl/default.nix        |   8 +
- .../torchrl/tensordict-0.16.patch             | 230 ++++++++++++++++++
- 2 files changed, 238 insertions(+)
- create mode 100644 pkgs/development/python-modules/torchrl/tensordict-0.16.patch
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
-index 07fc880a70b8..3e5c5e7eb45c 100644
---- a/pkgs/development/python-modules/torchrl/default.nix
-+++ b/pkgs/development/python-modules/torchrl/default.nix
-@@ -89,6 +89,13 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-AxnTz+Z2aChf5d2Sh5cCfzl0hVs/HJnvorQpdkl0nQ0=";
-   };
- 
-+  patches = [
-+    # Backport Minari/OpenX allow_pickle support for tensordict 0.16:
-+    # https://github.com/pytorch/rl/pull/4841
-+    # https://github.com/pytorch/rl/pull/4851
-+    ./tensordict-0.16.patch
-+  ];
-+
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail "pybind11[global]" "pybind11"
-@@ -106,6 +113,7 @@ buildPythonPackage (finalAttrs: {
-   dontUseCmakeConfigure = true;
- 
-   pythonRelaxDeps = [
-+    # https://github.com/pytorch/rl/pull/4897
-     "tensordict"
-   ];
-   dependencies = [
-diff --git a/pkgs/development/python-modules/torchrl/tensordict-0.16.patch b/pkgs/development/python-modules/torchrl/tensordict-0.16.patch
-new file mode 100644
-index 000000000000..cbe840a62c36
---- /dev/null
-+++ b/pkgs/development/python-modules/torchrl/tensordict-0.16.patch
-@@ -0,0 +1,230 @@
-+diff --git a/test/libs/test_datasets.py b/test/libs/test_datasets.py
-+index ad8d0ff0d..8cdd43fa7 100644
-+--- a/test/libs/test_datasets.py
-++++ b/test/libs/test_datasets.py
-+@@ -7,6 +7,7 @@ from __future__ import annotations
-+ import builtins
-+ import doctest
-+ import importlib.util
-++import json
-+ import os
-+ import shutil
-+ import time
-+@@ -1503,6 +1504,119 @@ def test_preallocate_nontensor_fields_does_not_alias_next_mission():
-+     assert dest[1]["next", "observation", "mission"] == b"open the red door"
-+ 
-+ 
-++@pytest.mark.filterwarnings(
-++    "error:TensorDict.load_memmap is loading a pickled:FutureWarning"
-++)
-++@pytest.mark.parametrize("split_trajs", [False, True])
-++def test_minari_prepared_bytes_missions_load(tmp_path, split_trajs):
-++    """A prepared Minari dataset whose missions are bytes loads with allow_pickle=True.
-++
-++    The bytes missions are pickled into the memmap. By default tensordict
-++    warns about loading them, and refuses to from 0.16 on.
-++    """
-++    missions = [b"pick up a blue box", b"pick up a green key", b"open the red door"]
-++    episode = _minari_like_episode(missions, n_actions=2)
-++    data = TensorDict({}, batch_size=[2])
-++    _preallocate_nontensor_fields(data, episode, total_steps=2, name_map=_NAME_MATCH)
-++    patched = _patch_nontensor_data_to_stack(episode.clone())
-++    data.get("observation").update_(
-++        _extract_nontensor_fields(patched.get("observations")[:-1].clone())
-++    )
-++    data.get(("next", "observation")).update_(
-++        _extract_nontensor_fields(patched.get("observations")[1:].clone())
-++    )
-++    data["action"] = torch.zeros(2, 1)
-++    data["next", "done"] = torch.tensor([[False], [True]])
-++    path = tmp_path / "bytes-missions-v0"
-++    data.memmap(path)
-++    assert (path / "observation" / "mission" / "pickle.pkl").exists()
-++    with open(path / "env_metadata.json", "w") as file:
-++        json.dump({"observation_space": None, "action_space": None}, file)
-++
-++    # The default keeps tensordict's: a warning, or a refusal from 0.16 on
-++    with pytest.raises((FutureWarning, RuntimeError), match="pickle"):
-++        MinariExperienceReplay(
-++            "bytes-missions-v0",
-++            batch_size=2,
-++            root=tmp_path,
-++            download=False,
-++            split_trajs=split_trajs,
-++        )
-++    # A cache that the user does not trust is refused
-++    with pytest.raises(RuntimeError, match="allow_pickle=True"):
-++        MinariExperienceReplay(
-++            "bytes-missions-v0",
-++            batch_size=2,
-++            root=tmp_path,
-++            download=False,
-++            split_trajs=split_trajs,
-++            allow_pickle=False,
-++        )
-++    dataset = MinariExperienceReplay(
-++        "bytes-missions-v0",
-++        batch_size=2,
-++        root=tmp_path,
-++        download=False,
-++        split_trajs=split_trajs,
-++        allow_pickle=True,
-++    )
-++    first = dataset[0][0] if split_trajs else dataset[0]
-++    assert first["observation", "mission"] == b"pick up a blue box"
-++    assert first["next", "observation", "mission"] == b"pick up a green key"
-++
-++
-++@pytest.mark.filterwarnings(
-++    "error:TensorDict.load_memmap is loading a pickled:FutureWarning"
-++)
-++def test_openx_prepared_bytes_instructions_load(tmp_path):
-++    """A prepared OpenX dataset whose instructions are bytes loads with allow_pickle=True.
-++
-++    Bytes are pickled into the memmap. By default tensordict warns about
-++    loading them, and refuses to from 0.16 on.
-++    """
-++    data = TensorDict(
-++        {
-++            "action": torch.zeros(2, 7),
-++            "language_instruction": NonTensorStack(b"pick up the cup", b"put it down"),
-++            ("next", "done"): torch.tensor([[False], [True]]),
-++        },
-++        batch_size=[2],
-++    )
-++    path = tmp_path / "bytes-instructions"
-++    data.memmap(path)
-++    assert (path / "language_instruction" / "pickle.pkl").exists()
-++
-++    # The default keeps tensordict's: a warning, or a refusal from 0.16 on
-++    with pytest.raises((FutureWarning, RuntimeError), match="pickle"):
-++        OpenXExperienceReplay(
-++            "bytes-instructions",
-++            batch_size=2,
-++            root=tmp_path,
-++            download=False,
-++            streaming=False,
-++        )
-++    # A cache that the user does not trust is refused
-++    with pytest.raises(RuntimeError, match="allow_pickle=True"):
-++        OpenXExperienceReplay(
-++            "bytes-instructions",
-++            batch_size=2,
-++            root=tmp_path,
-++            download=False,
-++            streaming=False,
-++            allow_pickle=False,
-++        )
-++    dataset = OpenXExperienceReplay(
-++        "bytes-instructions",
-++        batch_size=2,
-++        root=tmp_path,
-++        download=False,
-++        streaming=False,
-++        allow_pickle=True,
-++    )
-++    assert dataset[0]["language_instruction"] == b"pick up the cup"
-++    assert dataset[1]["language_instruction"] == b"put it down"
-++
-++
-+ @pytest.mark.skipif(not _has_minari or not _has_gymnasium, reason="Minari not found")
-+ @pytest.mark.slow
-+ class TestMinari:
-+diff --git a/torchrl/data/datasets/minari_data.py b/torchrl/data/datasets/minari_data.py
-+index 1a46e46e5..60a09306d 100644
-+--- a/torchrl/data/datasets/minari_data.py
-++++ b/torchrl/data/datasets/minari_data.py
-+@@ -119,6 +119,12 @@ class MinariExperienceReplay(BaseDatasetExperienceReplay):
-+             access should be avoided. If the dataset is not found in the expected
-+             cache directory, a ``FileNotFoundError`` will be raised.
-+             Defaults to ``False``.
-++        allow_pickle (bool, optional): whether the dataset may be loaded from
-++            a cache that holds pickled entries, such as text stored as bytes.
-++            ``True`` trusts the files under ``root``, and ``False`` makes the
-++            load raise instead of unpickling. ``None`` keeps the default of
-++            :meth:`~tensordict.TensorDict.load_memmap`, which refuses pickled
-++            entries from tensordict 0.16 on. Defaults to ``None``.
-+ 
-+ 
-+     Attributes:
-+@@ -200,6 +206,7 @@ class MinariExperienceReplay(BaseDatasetExperienceReplay):
-+         transform: torchrl.envs.Transform | None = None,  # noqa-F821
-+         split_trajs: bool = False,
-+         load_from_local_minari: bool = False,
-++        allow_pickle: bool | None = None,
-+     ):
-+         self.dataset_id = dataset_id
-+         if root is None:
-+@@ -209,6 +216,7 @@ class MinariExperienceReplay(BaseDatasetExperienceReplay):
-+         self.split_trajs = split_trajs
-+         self.download = download
-+         self.load_from_local_minari = load_from_local_minari
-++        self.allow_pickle = allow_pickle
-+ 
-+         if (
-+             self.download == "force"
-+@@ -499,13 +507,15 @@ class MinariExperienceReplay(BaseDatasetExperienceReplay):
-+         from torchrl.collectors.utils import split_trajectories
-+ 
-+         self._load_and_proc_metadata()
-+-        td_data = TensorDict.load_memmap(self.data_path_root)
-++        td_data = TensorDict.load_memmap(
-++            self.data_path_root, allow_pickle=self.allow_pickle
-++        )
-+         td_data = split_trajectories(td_data).memmap_(self.data_path)
-+         return td_data
-+ 
-+     def _load(self):
-+         self._load_and_proc_metadata()
-+-        return TensorDict.load_memmap(self.data_path)
-++        return TensorDict.load_memmap(self.data_path, allow_pickle=self.allow_pickle)
-+ 
-+     def _load_and_proc_metadata(self):
-+         with open(self.metadata_path) as file:
-+diff --git a/torchrl/data/datasets/openx.py b/torchrl/data/datasets/openx.py
-+index c1e1bd4a7..44e2da9db 100644
-+--- a/torchrl/data/datasets/openx.py
-++++ b/torchrl/data/datasets/openx.py
-+@@ -168,6 +168,13 @@ class OpenXExperienceReplay(BaseDatasetExperienceReplay):
-+             Be mindful that this can result in effective `batch_size`  shorter
-+             than the one asked for! Trajectories can be split using
-+             :func:`torchrl.collectors.split_trajectories`. Defaults to ``True``.
-++        allow_pickle (bool, optional): whether a dataset that is not streamed
-++            may be loaded from a cache that holds pickled entries, such as
-++            instructions stored as bytes. ``True`` trusts the files under
-++            ``root``, and ``False`` makes the load raise instead of
-++            unpickling. ``None`` keeps the default of
-++            :meth:`~tensordict.TensorDict.load_memmap`, which refuses pickled
-++            entries from tensordict 0.16 on. Defaults to ``None``.
-+ 
-+     Examples:
-+         >>> from torchrl.data.datasets import OpenXExperienceReplay
-+@@ -316,6 +323,7 @@ class OpenXExperienceReplay(BaseDatasetExperienceReplay):
-+         transform: torchrl.envs.Transform | None = None,  # noqa-F821
-+         split_trajs: bool = False,
-+         strict_length: bool = True,
-++        allow_pickle: bool | None = None,
-+     ):
-+         if download is None and streaming is None:
-+             download = False
-+@@ -333,6 +341,7 @@ class OpenXExperienceReplay(BaseDatasetExperienceReplay):
-+         self.slice_len = slice_len
-+         self.pad = pad
-+         self.strict_length = strict_length
-++        self.allow_pickle = allow_pickle
-+         if (self.num_slices is not None) and (self.slice_len is not None):
-+             raise ValueError("num_slices or slice_len can be not None, but not both.")
-+         if split_trajs:
-+@@ -356,7 +365,11 @@ class OpenXExperienceReplay(BaseDatasetExperienceReplay):
-+ 
-+                 storage = self._download_and_preproc()
-+             else:
-+-                storage = TensorStorage(TensorDict.load_memmap(self.root / dataset_id))
-++                storage = TensorStorage(
-++                    TensorDict.load_memmap(
-++                        self.root / dataset_id, allow_pickle=self.allow_pickle
-++                    )
-++                )
-+             if num_slices is not None or slice_len is not None:
-+                 if sampler is not None:
-+                     raise ValueError(
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607720`
+Commit: `70b802b1ff357dc568a9cc57551ad83bae1e06ac`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- keepwn
+
+  ✅ 6 packages built:
+
+- python314Packages.pykeepass
+- python314Packages.bundlewrap-keepass
+- passExtensions.pass-import
+- gnome-secrets
+- keepmenu
+- qutebrowser
+
+---
+
+keepwn
+<pre>checking for references to /build/ in /nix/store/df9hg4j2p2yhqmywg0sjr3bf90l5y8wi-keepwn-0.5-dist...
+patching script interpreter paths in /nix/store/df9hg4j2p2yhqmywg0sjr3bf90l5y8wi-keepwn-0.5-dist
+shrinking RPATHs of ELF executables and libraries in /nix/store/ma912y95apn70dnm962xrs2gxjwwsk4g-keepwn-0.5
+checking for references to /build/ in /nix/store/ma912y95apn70dnm962xrs2gxjwwsk4g-keepwn-0.5...
+patching script interpreter paths in /nix/store/ma912y95apn70dnm962xrs2gxjwwsk4g-keepwn-0.5
+stripping (with command strip and flags -S -p) in /nix/store/ma912y95apn70dnm962xrs2gxjwwsk4g-keepwn-0.5/lib /nix/store/ma912y95apn70dnm962xrs2gxjwwsk4g-keepwn-0.5/bin
+Rewriting #!/nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11/bin/python3.14 to #!/nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11
+wrapping `/nix/store/ma912y95apn70dnm962xrs2gxjwwsk4g-keepwn-0.5/bin/keepwn&#x27;...
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: pythonCatchConflictsPhase
+Running phase: pythonRemoveBinBytecodePhase
+Running phase: pythonImportsCheckPhase
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: keepwn
+Running phase: pythonMetadataCheckPhase
+Executing pythonMetadataCheckPhase
+The &#x27;keepwn&#x27; derivation has version &#x27;0.5&#x27; but .dist-info/METADATA specifies version &#x27;0.4.0&#x27;.
+This usually means that the wrong version is hardcoded in pyproject.toml or setup.{py,cfg}.
+Use the pyprojectVersionPatchHook or patch the version manually so that the project metadata matches the derivation&#x27;s version.</pre>
