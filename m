@@ -1,53 +1,62 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] drbd: enable structuredAttrs, use --replace-fail, patch python shebang
-Date: Sat, 26 Dec 2026 21:28:01 +0000
-Message-ID: <607777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] drbd: use --replace-fail, remove replace that doesn't match
+Date: Sat, 26 Dec 2026 21:28:02 +0000
+Message-ID: <607777.patch.d844e32644b3@nixpkgs.nixlore.dev>
+In-Reply-To: <607777@nixpkgs.nixlore.dev>
+References: <607777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607777/commits/d844e32644b3c6c6db62d807b0b2e0e32c5a1f39
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hash of the output for the first two commits. The third obviously changes the executable flag of the script.
-
-I don't know if this package cares about pulling in a Python dependency - I put the patched script in passthru for now, but we can also just move python into `buildInputs` and patch it in the package itself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607777
-base-commit: 78827255bb9b12bd51a13189eb7483aa1cd01727
+ pkgs/by-name/dr/drbd/package.nix | 23 ++++++++++-------------
+ 1 file changed, 10 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/dr/drbd/package.nix b/pkgs/by-name/dr/drbd/package.nix
+index 0345d358bc92..d1b6a355d8e6 100644
+--- a/pkgs/by-name/dr/drbd/package.nix
++++ b/pkgs/by-name/dr/drbd/package.nix
+@@ -84,29 +84,26 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+     patchShebangs .
+     substituteInPlace user/v84/drbdadm_usage_cnt.c \
+-      --replace '"/lib/drbd");' \
+-                '"${placeholder "out"}/lib/drbd");'
++      --replace-fail '"/lib/drbd");' \
++                     '"${placeholder "out"}/lib/drbd");'
+     substituteInPlace user/v9/drbdsetup_linux.c \
+-      --replace 'ret = system("/sbin/modprobe drbd");' \
+-                'ret = system("${kmod}/bin/modprobe drbd");'
++      --replace-fail 'ret = system("/sbin/modprobe drbd");' \
++                     'ret = system("${kmod}/bin/modprobe drbd");'
+     substituteInPlace user/v84/drbdsetup.c \
+-      --replace 'system("/sbin/modprobe drbd")' \
+-                'system("${kmod}/bin/modprobe drbd")'
+-    substituteInPlace documentation/ra2refentry.xsl \
+-      --replace "http://www.oasis-open.org/docbook/xml/4.4/docbookx.dtd" \
+-                "${docbook_xml_dtd_44}/xml/dtd/docbook/docbookx.dtd"
++      --replace-fail 'system("/sbin/modprobe drbd")' \
++                     'system("${kmod}/bin/modprobe drbd")'
+     function patch_docbook45() {
+       substituteInPlace $1 \
+-        --replace "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd" \
+-                  "${docbook_xml_dtd_45}/xml/dtd/docbook/docbookx.dtd"
++        --replace-fail "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd" \
++                       "${docbook_xml_dtd_45}/xml/dtd/docbook/docbookx.dtd"
+     }
+     patch_docbook45 documentation/v9/drbd.conf.xml.in
+     patch_docbook45 documentation/v9/drbdsetup.xml.in
+     patch_docbook45 documentation/v84/drbdsetup.xml
+     patch_docbook45 documentation/v84/drbd.conf.xml
+     substituteInPlace user/v9/drbdtool_common.c \
+-      --replace 'add_component_to_path("/lib/drbd");' \
+-                'add_component_to_path("${placeholder "out"}/lib/drbd");'
++      --replace-fail 'add_component_to_path("/lib/drbd");' \
++                     'add_component_to_path("${placeholder "out"}/lib/drbd");'
+   '';
+ 
+   preConfigure = ''
