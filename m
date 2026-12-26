@@ -1,43 +1,27 @@
 From: "NikoPit" <NikoPit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tccplus: init at 0-unstable-2024-09-25
-Date: Fri, 25 Dec 2026 14:40:32 +0000
-Message-ID: <607241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pigma: init at 0.3.0
+Date: Sat, 26 Dec 2026 02:41:40 +0000
+Message-ID: <593947.c8082693682@nixpkgs.nixlore.dev>
+In-Reply-To: <593947@nixpkgs.nixlore.dev>
+References: <593947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593947#issuecomment-8082693682
 X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225144032.91nyBcdRW9cHNrNNyIAq3sfQhypAZVadyGusCkYG5lg@z>
 
-Packages [tccplus](https://github.com/jslegendre/tccplus)
+## `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-Assisted-by: DeepSeek V4.1 Flash 1214 Free (opencode)
+Command: `nixpkgs-review pr 593947`
+Commit: `2c43191d673a125d7b7667cd63b8c33ad855a89b`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607241
-base-commit: fbf417ac3463da9dce9ac913fa8cc1ac06b6746f
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- pigma
