@@ -1,15 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "Galvanizedneuron" <Galvanizedneuron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hasklig: 1.1 -> 1.2, add pradyuman as maintainer
-Date: Sat, 26 Dec 2026 02:28:34 +0000
-Message-ID: <605044.merged.1798252114@nixpkgs.nixlore.dev>
-In-Reply-To: <605044@nixpkgs.nixlore.dev>
-References: <605044@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: proton-vpn 4.22.0 (pythonMetadataCheckPhase: no package metadata found for pname "proton-vpn")
+Date: Sat, 26 Dec 2026 02:30:08 +0000
+Message-ID: <607228.c8082491428@nixpkgs.nixlore.dev>
+In-Reply-To: <607228@nixpkgs.nixlore.dev>
+References: <607228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605044
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607228#issuecomment-8082491428
+X-GitHub-Login: Galvanizedneuron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11d7107f92c6c9c8b8fd918e2577e320eaba13d9.
+I also have this issue
