@@ -1,38 +1,42 @@
-From: "WitteShadovv" <contact@witteshadovv.dev>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/81] portmaster: fix build with Rust 1.100
-Date: Sat, 26 Dec 2026 17:02:43 +0000
-Message-ID: <607698.patch.90d3bd69ea0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/81] python3Packages.validate-pyproject-schema-store: 2026.12.15 -> 2026.12.24
+Date: Sat, 26 Dec 2026 17:02:44 +0000
+Message-ID: <607698.patch.bbac13f3bed2@nixpkgs.nixlore.dev>
 In-Reply-To: <607698@nixpkgs.nixlore.dev>
 References: <607698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/90d3bd69ea0f43144f3a38bb2dfb7e413b03cb6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/bbac13f3bed2ecfd403cabb59e52368269523145
 X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-error[E0277]: a value of type `!` cannot be built from an iterator over elements of type `()`
+Diff: https://github.com/henryiii/validate-pyproject-schema-store/compare/2026.12.15...2026.12.24
 
-Assisted-by: Claude Code (Claude Opus 5.6)
+Changelog: https://github.com/henryiii/validate-pyproject-schema-store/releases/tag/2026.12.24
 ---
- pkgs/by-name/po/portmaster/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../validate-pyproject-schema-store/default.nix               | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/po/portmaster/package.nix b/pkgs/by-name/po/portmaster/package.nix
-index 5a4743aabab2..d41a9718508b 100644
---- a/pkgs/by-name/po/portmaster/package.nix
-+++ b/pkgs/by-name/po/portmaster/package.nix
-@@ -96,6 +96,12 @@ let
-         --replace-fail \
-           "libayatana-appindicator3.so.1" \
-           "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
-+
-+      # Fixes the build with Rust 1.100, as wl-clipboard-rs 0.8.2 does.
-+      substituteInPlace $cargoDepsCopy/*/wl-clipboard-rs-0.8.1/src/copy.rs \
-+        --replace-fail \
-+          "let result: Result<_, _> = results" \
-+          "let result: Result<(), _> = results"
-     '';
+diff --git a/pkgs/development/python-modules/validate-pyproject-schema-store/default.nix b/pkgs/development/python-modules/validate-pyproject-schema-store/default.nix
+index 5806ecd7593c..ee2f0de66846 100644
+--- a/pkgs/development/python-modules/validate-pyproject-schema-store/default.nix
++++ b/pkgs/development/python-modules/validate-pyproject-schema-store/default.nix
+@@ -10,14 +10,14 @@
  
-     nativeBuildInputs = [
+ buildPythonPackage (finalAttrs: {
+   pname = "validate-pyproject-schema-store";
+-  version = "2026.12.15";
++  version = "2026.12.24";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "henryiii";
+     repo = "validate-pyproject-schema-store";
+     tag = finalAttrs.version;
+-    hash = "sha256-5EE6JtoBejGtpxCSoaM2RAPJo6XnwQX5gwCQuaSKxvU=";
++    hash = "sha256-j+W93xI3bMZmoMm7c2RGDRn/NcW70L63vCLURmEt2uE=";
+   };
+ 
+   build-system = [ hatchling ];
