@@ -1,54 +1,53 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.forecast-solar: use finalAttrs
-Date: Sat, 26 Dec 2026 04:08:29 +0000
-Message-ID: <607499.patch.d9a038b78d2f@nixpkgs.nixlore.dev>
-In-Reply-To: <607499@nixpkgs.nixlore.dev>
-References: <607499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alvr: fix build with rust 1.100 and clang 23
+Date: Sat, 26 Dec 2026 04:17:00 +0000
+Message-ID: <607508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607499/commits/d9a038b78d2f41068974a9184eb18537c9cacb8d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607508
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226040829._r1rPh5Dm714eX76gbknc8JI6MGS_ZHDmghUcQXHqkI@z>
+
+Hydra failure: https://hydra.nixos.org/build/358183528
+
+Three separate failure causes, patched. Hopefully all can go with the next release.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../development/python-modules/forecast-solar/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/forecast-solar/default.nix b/pkgs/development/python-modules/forecast-solar/default.nix
-index 91478d807247..3ab9af7b1c87 100644
---- a/pkgs/development/python-modules/forecast-solar/default.nix
-+++ b/pkgs/development/python-modules/forecast-solar/default.nix
-@@ -14,7 +14,7 @@
-   yarl,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "forecast-solar";
-   version = "6.1.0";
-   pyproject = true;
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "forecast_solar";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-vRISC/LoP3Lv9/DcB+Unfsy6nxSoBrFjR1ZI4AqcKzc=";
-   };
- 
-@@ -62,10 +62,10 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/home-assistant-libs/forecast_solar/releases/tag/v${version}";
-+    changelog = "https://github.com/home-assistant-libs/forecast_solar/releases/tag/${finalAttrs.src.tag}";
-     description = "Asynchronous Python client for getting forecast solar information";
-     homepage = "https://github.com/home-assistant-libs/forecast_solar";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/607508
+base-commit: 22a4f714fa89dc81026c13ccb08331a1477ea593
