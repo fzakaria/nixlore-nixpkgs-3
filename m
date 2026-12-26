@@ -1,57 +1,38 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "WitteShadovv" <contact@witteshadovv.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/24] adrs: 0.13.1 -> 0.15.0
-Date: Sat, 26 Dec 2026 13:39:21 +0000
-Message-ID: <607638.patch.ce245b2a8bbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/24] portmaster: fix build with Rust 1.100
+Date: Sat, 26 Dec 2026 13:39:22 +0000
+Message-ID: <607638.patch.90d3bd69ea0f@nixpkgs.nixlore.dev>
 In-Reply-To: <607638@nixpkgs.nixlore.dev>
 References: <607638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638/commits/ce245b2a8bbf1107c1f38f65b2c9d60b553dd313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638/commits/90d3bd69ea0f43144f3a38bb2dfb7e413b03cb6b
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ad/adrs/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+error[E0277]: a value of type `!` cannot be built from an iterator over elements of type `()`
 
-diff --git a/pkgs/by-name/ad/adrs/package.nix b/pkgs/by-name/ad/adrs/package.nix
-index 457469f9fc90..5f60cd20121c 100644
---- a/pkgs/by-name/ad/adrs/package.nix
-+++ b/pkgs/by-name/ad/adrs/package.nix
-@@ -4,12 +4,13 @@
-   fetchFromGitHub,
-   pkg-config,
-   oniguruma,
-+  gitMinimal,
-   versionCheckHook,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "adrs";
--  version = "0.13.1";
-+  version = "0.15.0";
- 
-   __structuredAttrs = true;
- 
-@@ -17,15 +18,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "joshrotenberg";
-     repo = "adrs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KmmDFCuWH0lqsy6NauTUMU7V68eplkAGGrH8k2TxYgg=";
-+    hash = "sha256-sxNPee+u7flYqNRHEOd0JNV7+UsEeZqofXiQch0ohx8=";
-   };
- 
--  cargoHash = "sha256-JeIA5ACi7i2E2JX8DuskhGax5jTd57rYH8pZ5UekVgc=";
-+  cargoHash = "sha256-LaojQe+6hEidCuII7irhh8iiXn2dLGtz4p6PeMputyE=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ oniguruma ];
- 
-+  nativeCheckInputs = [ gitMinimal ];
+Assisted-by: Claude Code (Claude Opus 5.6)
+---
+ pkgs/by-name/po/portmaster/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/po/portmaster/package.nix b/pkgs/by-name/po/portmaster/package.nix
+index 5a4743aabab2..d41a9718508b 100644
+--- a/pkgs/by-name/po/portmaster/package.nix
++++ b/pkgs/by-name/po/portmaster/package.nix
+@@ -96,6 +96,12 @@ let
+         --replace-fail \
+           "libayatana-appindicator3.so.1" \
+           "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
 +
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
++      # Fixes the build with Rust 1.100, as wl-clipboard-rs 0.8.2 does.
++      substituteInPlace $cargoDepsCopy/*/wl-clipboard-rs-0.8.1/src/copy.rs \
++        --replace-fail \
++          "let result: Result<_, _> = results" \
++          "let result: Result<(), _> = results"
+     '';
  
+     nativeBuildInputs = [
