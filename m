@@ -1,15 +1,56 @@
-From: "1sixth" <1sixth@users.noreply.github.com>
+From: "ekzyis" <ekzyis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnustep-base: fix build for Clang 23
-Date: Sat, 26 Dec 2026 05:17:08 +0000
-Message-ID: <607236.c8085356372@nixpkgs.nixlore.dev>
-In-Reply-To: <607236@nixpkgs.nixlore.dev>
-References: <607236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] aflplusplus: 5.00c -> 5.03c
+Date: Sat, 26 Dec 2026 02:43:33 +0000
+Message-ID: <607477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607236#issuecomment-8085356372
-X-GitHub-Login: 1sixth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607477
+X-GitHub-Login: ekzyis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226024333.jn9t0qLdG4BSOjtpQdGq4nYhWWoKl0ugo1lKBvXFXt0@z>
 
-Is there any reason why we keep patching `gnustep-base` instead of updating it to the latest version?
+This updates aflplusplus to 5.03c.
+
+It's currently failing with and without nyx mode because this test didn't pass:
+
+> [-] build guards: link failure did not name __afl_vp_enabled_ptr
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607477
+base-commit: 2571f130de6c5df87b2a3e2c6e71583580577815
