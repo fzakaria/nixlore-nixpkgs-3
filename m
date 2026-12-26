@@ -11,7 +11,8 @@ X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226172114.uBDTKaMa8Wol8mhrvc_f6UbYiIPsBL7vilp4N1yUPzo@z>
 
 > With some conditioning we could avoid non-cross rebuilds and fix it on master already (relatively easily, I think). But I'm not sure how much people care about this.
 
-I care about this fix :). Thou I wouldn't have minded at all if this was not conditioned, since for cross compiling a full system, it doesn't matter if a PR merged to a local branch is on `staging` or `master.
+I care about this fix :). Thou I wouldn't have minded at all if this was not conditioned, since for cross compiling a full system, it doesn't matter if a PR merged to a local branch is on `staging` or `master`.
