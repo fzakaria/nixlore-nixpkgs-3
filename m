@@ -1,17 +1,15 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: add libstdc++ runtime dependency
-Date: Sat, 26 Dec 2026 15:53:47 +0000
-Message-ID: <581856.r6515561953@nixpkgs.nixlore.dev>
-In-Reply-To: <581856@nixpkgs.nixlore.dev>
-References: <581856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/54] treewide: use meta.{cmake,pkg}ConfigModules where possible
+Date: Sat, 26 Dec 2026 15:55:07 +0000
+Message-ID: <607221.c8097125377@nixpkgs.nixlore.dev>
+In-Reply-To: <607221@nixpkgs.nixlore.dev>
+References: <607221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581856#pullrequestreview-6515561953
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607221#issuecomment-8097125377
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
+Is there a `passthru.tests` attribute that tests these meta attributes? I think you should be able to make `nixpkgs-review` tests these with a few `--package` arguemrnts.
