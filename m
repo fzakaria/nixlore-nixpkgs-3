@@ -1,31 +1,19 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] h5glance: fix build
-Date: Sat, 26 Dec 2026 20:12:04 +0000
-Message-ID: <607749.patch.3e49b428b0af@nixpkgs.nixlore.dev>
-In-Reply-To: <607749@nixpkgs.nixlore.dev>
-References: <607749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix broken links in comments
+Date: Sat, 26 Dec 2026 20:12:20 +0000
+Message-ID: <607745.r6516827738@nixpkgs.nixlore.dev>
+In-Reply-To: <607745@nixpkgs.nixlore.dev>
+References: <607745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607749/commits/3e49b428b0af38320bcac58c4340d5a6e769a178
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607745#pullrequestreview-6516827738
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/h5/h5glance/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/by-name/h5/h5glance/package.nix b/pkgs/by-name/h5/h5glance/package.nix
-index e8d0fd906035..bb5a12110126 100644
---- a/pkgs/by-name/h5/h5glance/package.nix
-+++ b/pkgs/by-name/h5/h5glance/package.nix
-@@ -20,6 +20,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     python3.pkgs.flit-core
-   ];
- 
-+  pythonRelaxBuildSystem = [ "flit-core" ];
-+
-   dependencies = with python3.pkgs; [
-     h5py
-     htmlgen
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
