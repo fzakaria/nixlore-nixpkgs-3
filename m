@@ -1,15 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] necesse-server: 1.4.0-27112537 -> 1.4.1-27470417
-Date: Sat, 26 Dec 2026 18:04:42 +0000
-Message-ID: <607679.merged.1798308282@nixpkgs.nixlore.dev>
-In-Reply-To: <607679@nixpkgs.nixlore.dev>
-References: <607679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart_1: 1.3.1 -> 1.3.2; stalwart_1.spam-filter: 3.0.7 -> 3.0.8
+Date: Sat, 26 Dec 2026 18:05:04 +0000
+Message-ID: <607680.c8099727348@nixpkgs.nixlore.dev>
+In-Reply-To: <607680@nixpkgs.nixlore.dev>
+References: <607680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607679
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607680#issuecomment-8099727348
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 040083a382ca87f888d7b3fc582a5232af38f9b1.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607680 --additional-package stalwart_1.spam-filter`
+Commit: `67e00321917f06c28bfa11d7e6d429923ebd3d34`
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- stalwart_1.spam-filter
+- stalwart_1
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- stalwart_1.spam-filter
+- stalwart_1
