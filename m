@@ -1,74 +1,37 @@
-From: "zeno" <65364211+telometto@users.noreply.github.com>
+From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qmk-udev-rules: 0.27.13 -> 0.1.23, migrate source to qmk/qmk_udev
-Date: Sat, 26 Dec 2026 17:53:37 +0000
-Message-ID: <607710.patch.7d544b8745f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/release-notes: note narrower access in hardware.keyboard.qmk
+Date: Sat, 26 Dec 2026 17:53:38 +0000
+Message-ID: <607710.patch.86ee027f4493@nixpkgs.nixlore.dev>
 In-Reply-To: <607710@nixpkgs.nixlore.dev>
 References: <607710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607710/commits/7d544b8745f0572a2c4c0cb3a49f3d5e334a884f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607710/commits/86ee027f4493cf0133d5f12fc69baa1cd2c910c4
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 774adc9d13089aa1933c6cb4879589bc9f719812)
+The qmk-udev-rules update stops opening every raw HID device. Tools for
+other devices may have relied on that access.
 
-Reason: 0.27.13 gives the user of the active session access to every raw
-HID device. Some of these devices carry key presses, so any process of
-that user can record what is typed.
+Not-cherry-picked-because: the note goes into the 27.05 release notes on master
 ---
- pkgs/by-name/qm/qmk-udev-rules/package.nix | 27 ++++++++++------------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+ nixos/doc/manual/release-notes/rl-2611.section.md | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/qm/qmk-udev-rules/package.nix b/pkgs/by-name/qm/qmk-udev-rules/package.nix
-index 4a38d91b65ea..6a8ffff4bc5c 100644
---- a/pkgs/by-name/qm/qmk-udev-rules/package.nix
-+++ b/pkgs/by-name/qm/qmk-udev-rules/package.nix
-@@ -10,34 +10,31 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 4a449c064c90..634839a201ab 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -308,6 +308,10 @@
+   Newly created MUC rooms will no longer be publicly listed by default unless explicitly configured.
+   Set `roomDefaultPublic = true;` on your MUC component(s) to restore the previous behavior.
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qmk-udev-rules";
--  version = "0.27.13";
-+  version = "0.1.23";
- 
-   src = fetchFromGitHub {
-     owner = "qmk";
--    repo = "qmk_firmware";
--    tag = finalAttrs.version;
--    hash = "sha256-Zs508OQ0RYCg0f9wqR+VXUmVvhP/jCA3piwRq2ZpR84=";
-+    repo = "qmk_udev";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-LpyYjngahl4ws0e8l3cSYiPc23Okiq1uhff/oAj9uMo=";
-   };
- 
--  dontBuild = true;
--
-   nativeBuildInputs = [
-     udevCheckHook
-   ];
- 
--  doInstallCheck = true;
--
--  installPhase = ''
--    runHook preInstall
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
- 
--    install -D util/udev/50-qmk.rules $out/lib/udev/rules.d/50-qmk.rules
--
--    runHook postInstall
-+  postInstall = ''
-+    substituteInPlace $out/lib/udev/rules.d/50-qmk.rules \
-+    --replace-fail 'qmk_id %S%p' "$out/lib/udev/qmk_id %S%p"
-   '';
- 
-+  doInstallCheck = true;
++- `hardware.keyboard.qmk.enable` no longer gives users access to every raw HID device, because some of these devices carry key presses.
++  Only QMK-specific interfaces stay accessible.
++  If another configuration tool stops working with your device, add a rule for the device's configuration interface through [](#opt-services.udev.packages).
 +
-   meta = {
--    homepage = "https://github.com/qmk/qmk_firmware";
--    description = "Official QMK udev rules list";
-+    homepage = "https://github.com/qmk/qmk_udev";
-+    description = "Official QMK udev rules and udev helper program";
-     platforms = lib.platforms.linux;
-     license = lib.licenses.gpl2Only;
-     maintainers = with lib.maintainers; [ miniharinn ];
+ - `stirling-pdf` has been updated to 3.1.0. The default server build retains
+   built-in login and additional features, which include code under the
+   [Stirling PDF User License](https://github.com/Stirling-Tools/Stirling-PDF/blob/v3.1.0/app/proprietary/LICENSE).
