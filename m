@@ -1,18 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit: 372 -> 375
-Date: Wed, 16 Dec 2026 01:30:21 +0000
-Message-ID: <597269.r6363328791@nixpkgs.nixlore.dev>
-In-Reply-To: <597269@nixpkgs.nixlore.dev>
-References: <597269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ratspeak: 2.0.2 -> 2.0.3
+Date: Sat, 26 Dec 2026 05:50:28 +0000
+Message-ID: <607370.c8085922351@nixpkgs.nixlore.dev>
+In-Reply-To: <607370@nixpkgs.nixlore.dev>
+References: <607370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597269#pullrequestreview-6363328791
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607370#issuecomment-8085922351
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216013021.wT90AhqOROUGVgFaoHufsdjRwPIkexuGj8YnO1BtlwU@z>
 
-Approved.
-
-Reviewed-by: lucasew <lucasew@users.noreply.github.com>
+Please remove the failing test.
