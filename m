@@ -1,29 +1,15 @@
-From: "udf" <udf@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uefi-firmware-parser: fix build
-Date: Sat, 26 Dec 2026 21:55:30 +0000
-Message-ID: <607788.c8104207290@nixpkgs.nixlore.dev>
-In-Reply-To: <607788@nixpkgs.nixlore.dev>
-References: <607788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cobalt: fix build
+Date: Sat, 26 Dec 2026 21:55:31 +0000
+Message-ID: <607567.merged.1798322131@nixpkgs.nixlore.dev>
+In-Reply-To: <607567@nixpkgs.nixlore.dev>
+References: <607567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607788#issuecomment-8104207290
-X-GitHub-Login: udf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607567
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607788`
-Commit: `070b110cb460f530e5d00f4fde6920a7c85742a7`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- uefi-firmware-parser
-- binwalk
-- ghidra-extensions.ghidraninja-ghidra-scripts
+Merged into master as f4fbb4a69a1e9b31d5be9d4596d9d1f454f799e6.
