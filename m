@@ -1,23 +1,26 @@
-From: "MaddyGuthridge" <MaddyGuthridge@users.noreply.github.com>
+From: "ihatemicroslop" <ihatemicroslop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/modules/services/desktops/gvfs: add libgphoto2 as a udev package to fix DSLR mounting
-Date: Sat, 26 Dec 2026 08:06:47 +0000
-Message-ID: <607550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mango 0.19.21 -> 0.19.22
+Date: Sat, 26 Dec 2026 08:59:38 +0000
+Message-ID: <607555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607550
-X-GitHub-Login: MaddyGuthridge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607555
+X-GitHub-Login: ihatemicroslop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226080647.9_mQaF44exLI1VpVEqH3w_UT_QD4jAGoMA_ccoBsAxA@z>
+Message-ID: <20261226085938.qxVPCanheG0lXal5DM3lABAK7lTL5NT94DmbaH_Mkvs@z>
 
-Resolves #607548
-
-This PR adds libgphoto2 as a udev package so that systems using gvfs get their DSLR cameras automatically mounted on connection.
-
-This is my first PR, and I am unfamiliar with the process of testing things, so I would appreciate some patience while I figure it all out :)
+bump mango version 0.19.21 -> 0.19.22
 
 ## Things done
+
+
+
+Entries that cannot apply to your change may be left unchecked or removed if your summary reads better without them, for example NixOS tests when the change does not touch NixOS.
+You are welcome and encouraged to add new entries if they are relevant to your change, e.g. stdenv or specific subsystems testing instructions.
+Please keep the section headings and do not remove the template as a whole, even when nothing is checked.
+
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -26,7 +29,7 @@ This is my first PR, and I am unfamiliar with the process of testing things, so 
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -52,5 +55,5 @@ This is my first PR, and I am unfamiliar with the process of testing things, so 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607550
+GitHub: https://github.com/NixOS/nixpkgs/pull/607555
 base-commit: a0be47a3a2cc692f58a653e18ff5562a7304fede
