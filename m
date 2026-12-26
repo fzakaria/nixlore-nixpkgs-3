@@ -1,28 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxwidgets_3_4: init at 3.4.0
-Date: Tue, 15 Dec 2026 22:06:08 +0000
-Message-ID: <602109.rc4937560040@nixpkgs.nixlore.dev>
-In-Reply-To: <602109.patch.3f70558eed1f@nixpkgs.nixlore.dev>
-References: <602109@nixpkgs.nixlore.dev> <602109.patch.3f70558eed1f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spec-cleaner: 1.3.2 -> 1.3.3
+Date: Sat, 26 Dec 2026 10:17:53 +0000
+Message-ID: <607311.merged.1798280273@nixpkgs.nixlore.dev>
+In-Reply-To: <607311@nixpkgs.nixlore.dev>
+References: <607311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602109#discussion_r4937560040
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607311
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215220608.Orjglg9R5W-nsEc8Y7r6Gt9CBVrv6b93XKyXQotVAHA@z>
 
-> diff --git a/pkgs/by-name/wx/wxwidgets_3_4/package.nix b/pkgs/by-name/wx/wxwidgets_3_4/package.nix
-> @@ -0,0 +1,161 @@
-> [...]
-> +    libxtst
-> +    libxxf86vm
-> +    libnotify # wxNotificationMessage backend
-> +    libsecret # wxSecretStore backend
-> +    libxkbcommon # proper key codes in key events
-> +    xorgproto
-> +  ]
-> +  ++ lib.optional withMesa libGLU
-
-libGLU seems unused, does this build option still work?
+Merged into master as c6650a4a392d4371c1f791e498f4cf178ed4178f.
