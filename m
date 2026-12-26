@@ -1,54 +1,36 @@
-From: "crosslyethan" <crosslyethan@users.noreply.github.com>
+From: "alphajew420" <alphajew420@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Crossly cli init
-Date: Sat, 26 Dec 2026 21:36:44 +0000
-Message-ID: <607781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add alphajew420
+Date: Sat, 26 Dec 2026 21:36:45 +0000
+Message-ID: <607781.patch.e9c4dd5040ab@nixpkgs.nixlore.dev>
+In-Reply-To: <607781@nixpkgs.nixlore.dev>
+References: <607781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607781/commits/e9c4dd5040abed30c014b100fc6ae891fd874dd7
 X-GitHub-Login: crosslyethan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds crossly-cli, the command line tool for Crossly (https://crossly.net). It's a crosslisting platform for resellers. SRC: https://github.com/crossly-dev/crossly-cli
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
-This replaces #595897 (same commits). That pull request was opened from another account of ours whose content GitHub does not show publicly, so it could not be reviewed.
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/607781
-base-commit: a1999d61b0e4c3fa896526bf6da8952e2c5e2572
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 110ae4a64860..9571f760c619 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1682,6 +1682,11 @@
+     githubId = 89567766;
+     name = "Zynix";
+   };
++  alphajew420 = {
++    github = "alphajew420";
++    githubId = 145304696;
++    name = "alphajew420";
++  };
+   alternateved = {
+     email = "alternateved@pm.me";
+     github = "alternateved";
