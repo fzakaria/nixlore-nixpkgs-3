@@ -1,16 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: flit-core 4 related build failures
-Date: Sat, 26 Dec 2026 20:33:24 +0000
-Message-ID: <607761@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: llvmPackages_23.compiler-rt
+Date: Sat, 26 Dec 2026 20:33:36 +0000
+Message-ID: <599492.c8102646176@nixpkgs.nixlore.dev>
+In-Reply-To: <599492@nixpkgs.nixlore.dev>
+References: <599492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607761
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599492#issuecomment-8102646176
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*TODO*
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/607761
+- https://github.com/NixOS/nixpkgs/pull/607760
