@@ -1,26 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pcscd: use /etc/reader.conf.d
-Date: Sat, 26 Dec 2026 13:39:58 +0000
-Message-ID: <607638.r6514785162@nixpkgs.nixlore.dev>
-In-Reply-To: <607638@nixpkgs.nixlore.dev>
-References: <607638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sqlite: 3.54.1 -> 3.55.0, improve version handling
+Date: Sat, 26 Dec 2026 13:40:19 +0000
+Message-ID: <603045.c8094406157@nixpkgs.nixlore.dev>
+In-Reply-To: <603045@nixpkgs.nixlore.dev>
+References: <603045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638#pullrequestreview-6514785162
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603045#issuecomment-8094406157
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 603045 --package pkgsMusl.sqlite`
+Commit: `ff8aac2cb05617059ff8abfa68028ce6ab884d00`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- pkgsMusl.sqlite
+
+---
+
+Seems like the test was just flaky, re-running fixed it.
