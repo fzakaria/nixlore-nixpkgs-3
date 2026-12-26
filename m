@@ -1,36 +1,53 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "n0rc" <n0rc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/release-notes: note narrower access in hardware.keyboard.qmk
-Date: Sat, 26 Dec 2026 14:40:02 +0000
-Message-ID: <607658.patch.66e4ea5b497a@nixpkgs.nixlore.dev>
-In-Reply-To: <607658@nixpkgs.nixlore.dev>
-References: <607658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] necesse-server: 1.4.0-27112537 -> 1.4.1-27470417
+Date: Sat, 26 Dec 2026 14:42:50 +0000
+Message-ID: <607659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607658/commits/66e4ea5b497ad8eeef6f6f887e2b4c9715379c5a
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607659
+X-GitHub-Login: n0rc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226144250.tfL4XPol5Wf1RoZ2GNgrvqr90ItOUvHjLmQYMRF3Opg@z>
 
-qmk-udev-rules stopped opening every raw HID device in
-774adc9d13089aa1933c6cb4879589bc9f719812. Tools for other devices may
-have relied on that access.
+This PR updates necesse-server to the latest version.
+The automatic update script doesn't seem to have been run for a while.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/doc/manual/release-notes/rl-2705.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 860a2a61c245..b1c13d30695a 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -64,6 +64,10 @@
-   Newly created MUC rooms will no longer be publicly listed by default unless explicitly configured.
-   Set `roomDefaultPublic = true;` on your MUC component(s) to restore the previous behavior.
- 
-+- `hardware.keyboard.qmk.enable` no longer gives users access to every raw HID device, because some of these devices carry key presses.
-+  Only QMK-specific interfaces stay accessible.
-+  If another configuration tool stops working with your device, add a rule for the device's configuration interface through [](#opt-services.udev.packages).
-+
- - `hardware.keyboard.qmk.keychronSupport` no longer gives users access to every raw HID interface of Keychron devices, because some of these interfaces carry key presses.
-   Only the configuration interfaces of known devices stay accessible through this option, currently those of the Keychron M5 8K mouse and the Ultra-Link 8K receiver.
-   `hardware.keyboard.qmk.enable` still covers keyboards with a QMK configuration interface.
+GitHub: https://github.com/NixOS/nixpkgs/pull/607659
+base-commit: 743573ec5ce53769232928e472cedb8c3910a6d5
