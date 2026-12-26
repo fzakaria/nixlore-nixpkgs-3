@@ -1,15 +1,41 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnustep-base: fix build for Clang 23
-Date: Sat, 26 Dec 2026 20:56:52 +0000
-Message-ID: <607236.c8103091047@nixpkgs.nixlore.dev>
-In-Reply-To: <607236@nixpkgs.nixlore.dev>
-References: <607236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adno: fix build
+Date: Sat, 26 Dec 2026 20:57:09 +0000
+Message-ID: <607559.c8103096452@nixpkgs.nixlore.dev>
+In-Reply-To: <607559@nixpkgs.nixlore.dev>
+References: <607559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607236#issuecomment-8103091047
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607559#issuecomment-8103096452
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I hope I can get around to updating the package in the next few days.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607559`
+Commit: `848b05c427ffdab1d86352de71b72c8b2ac58637`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- adno
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- adno
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- adno
