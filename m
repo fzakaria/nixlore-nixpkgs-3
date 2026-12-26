@@ -1,15 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vintagestory: 1.22.7 -> 1.22.8
-Date: Sun, 27 Dec 2026 01:58:46 +0000
-Message-ID: <607843.merged.1798336726@nixpkgs.nixlore.dev>
-In-Reply-To: <607843@nixpkgs.nixlore.dev>
-References: <607843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: enable structuredAttrs by default
+Date: Sat, 26 Dec 2026 20:26:58 +0000
+Message-ID: <580477.rc5062642954@nixpkgs.nixlore.dev>
+In-Reply-To: <580477.patch.97b9e8746814@nixpkgs.nixlore.dev>
+References: <580477@nixpkgs.nixlore.dev> <580477.patch.97b9e8746814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607843
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580477#discussion_r5062642954
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 5aacf4da53050724c785923d5369c1c7d1aa536d.
+> diff --git a/pkgs/by-name/li/lightning-terminal/package.nix b/pkgs/by-name/li/lightning-terminal/package.nix
+> @@ -66,14 +66,14 @@ buildGoModule rec {
+>  
+>    # ldflags based on metadata from git and source
+>    preBuild = ''
+> -    ldflags+=" -X github.com/lightninglabs/loop.Commit=$(cat LOOP_COMMIT)"
+> -    ldflags+=" -X github.com/lightninglabs/pool.Commit=$(cat POOL_COMMIT)"
+
+This is included in https://github.com/NixOS/nixpkgs/pull/606552/ , right?
