@@ -1,12 +1,12 @@
 From: "Benno Bielmeier" <nix@bbenno.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] graylog-7_2: init at 7.2.3
-Date: Sat, 26 Dec 2026 09:08:54 +0000
-Message-ID: <607558.patch.555ec4ab4d25@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/graylog: test graylog-7_2 with opensearch
+Date: Sat, 26 Dec 2026 09:08:55 +0000
+Message-ID: <607558.patch.a9dc51fc558a@nixpkgs.nixlore.dev>
 In-Reply-To: <607558@nixpkgs.nixlore.dev>
 References: <607558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607558/commits/555ec4ab4d25fd9f821b11d089e3bf385a88ce05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607558/commits/a9dc51fc558a4d0ddd54f65fd157f40b82518c87
 X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,85 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-sonnet-5-6)
 ---
- pkgs/by-name/gr/graylog-7_2/package.nix | 72 +++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/gr/graylog-7_2/package.nix
+ nixos/tests/graylog.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/gr/graylog-7_2/package.nix b/pkgs/by-name/gr/graylog-7_2/package.nix
-new file mode 100644
-index 000000000000..8c4f0f9fba3f
---- /dev/null
-+++ b/pkgs/by-name/gr/graylog-7_2/package.nix
-@@ -0,0 +1,72 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  makeWrapper,
-+  bash,
-+  openjdk21_headless,
-+  systemdLibs,
-+  coreutils,
-+  procps,
-+  which,
-+  nix-update-script,
-+  nixosTests,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "graylog_7.2";
-+  version = "7.2.3";
-+
-+  src = fetchurl {
-+    url = "https://packages.graylog2.org/releases/graylog/graylog-${finalAttrs.version}.tgz";
-+    hash = "sha256-QQ/cuT0vJRHQZ5YJQQMfOenBnMxYaw8MsJFa0vq8p8c=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ bash ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    cp -r {graylog.jar,bin,plugin} $out
-+    wrapProgram $out/bin/graylogctl \
-+      --set-default JAVA_HOME ${openjdk21_headless} \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          coreutils
-+          procps
-+          which
-+        ]
-+      } \
-+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ systemdLibs ]}
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    tests = { inherit (nixosTests) graylog; };
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--url=https://github.com/Graylog2/graylog2-server"
-+        "--version-regex=^(7\\.2\\.[0-9]+)$"
-+      ];
-+    };
-+  };
-+
-+  meta = {
-+    description = "Open source log management solution";
-+    homepage = "https://www.graylog.org/";
-+    changelog = "https://github.com/Graylog2/graylog2-server/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.sspl;
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+    maintainers = with lib.maintainers; [ bbenno ];
-+    mainProgram = "graylogctl";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+diff --git a/nixos/tests/graylog.nix b/nixos/tests/graylog.nix
+index 32c419378713..e9232dbe0d52 100644
+--- a/nixos/tests/graylog.nix
++++ b/nixos/tests/graylog.nix
+@@ -1,7 +1,7 @@
+ { pkgs, lib, ... }:
+ {
+   name = "graylog";
+-  meta.maintainers = [ ];
++  meta.maintainers = with lib.maintainers; [ bbenno ];
+ 
+   nodes.machine =
+     { pkgs, ... }:
+@@ -10,14 +10,11 @@
+       virtualisation.diskSize = 1024 * 6;
+ 
+       services.mongodb.enable = true;
+-      services.elasticsearch.enable = true;
+-      services.elasticsearch.extraConf = ''
+-        network.publish_host: 127.0.0.1
+-        network.bind_host: 127.0.0.1
+-      '';
++      services.opensearch.enable = true;
+ 
+       services.graylog = {
+         enable = true;
++        package = pkgs.graylog-7_2;
+         passwordSecret = "YGhZ59wXMrYOojx5xdgEpBpDw2N6FbhM4lTtaJ1KPxxmKrUvSlDbtWArwAWMQ5LKx1ojHEVrQrBMVRdXbRyZLqffoUzHfssc";
+         elasticsearchHosts = [ "http://localhost:9200" ];
+ 
