@@ -1,22 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "kinnrai" <kinnrai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pandoc-drawio-filter: 1.1 -> 1.2
-Date: Sat, 26 Dec 2026 12:49:54 +0000
-Message-ID: <607618.r6514521892@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2026 13:02:41 +0000
+Message-ID: <607618.c8093666418@nixpkgs.nixlore.dev>
 In-Reply-To: <607618@nixpkgs.nixlore.dev>
 References: <607618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607618#pullrequestreview-6514521892
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607618#issuecomment-8093666418
+X-GitHub-Login: kinnrai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226124954.pJNXz-K5q66r5_4aaQqG90PGWK4IP5O4YAqzkb7S8Sk@z>
+Message-ID: <20261226130241.2kuvkjiYK0hUDcrhOlU9FvGA16PzaZQdjRqd953r96Q@z>
 
-Changes requested.
+@drupol Thanks for taking a look! I actually tried `pyprojectVersionPatchHook`, but upstream only has a `setup.py`, so it fails with:
 
-Why not using `pyprojectVersionPatchHook` instead ? That's precisely why that hook was created.
-
-It is also mentioned in the build log:
-
-https://github.com/user-attachments/assets/861c7c05-893c-4e32-b1d5-8ca079b83a56
+```txt
+FileNotFoundError: [Errno 2] No such file or directory: 'pyproject.toml'
+```
