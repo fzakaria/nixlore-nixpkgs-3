@@ -1,56 +1,46 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/57] phpPackages.psalm: 7.32.0 -> 7.45.2
-Date: Sat, 26 Dec 2026 21:42:03 +0000
-Message-ID: <607782.patch.fc7dd1598de5@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/57] phpExtensions.datadog_trace: 2.0.0 -> 2.1.2
+Date: Sat, 26 Dec 2026 21:42:04 +0000
+Message-ID: <607782.patch.a8aeb5d05774@nixpkgs.nixlore.dev>
 In-Reply-To: <607782@nixpkgs.nixlore.dev>
 References: <607782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607782/commits/fc7dd1598de5e1e746ddd4b428126424899d9e1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607782/commits/a8aeb5d057743ae96b672207c6effb45210ebf8f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7fcfa45778ec44d59b97ac71515c8b158cdd8c90)
+(cherry picked from commit 7289d2819540ba74374f6819331be7f1a7f9ccc1)
 ---
- pkgs/development/php-packages/psalm/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/php-packages/datadog_trace/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/php-packages/psalm/default.nix b/pkgs/development/php-packages/psalm/default.nix
-index 111d20cb6110..29ffc7a57c93 100644
---- a/pkgs/development/php-packages/psalm/default.nix
-+++ b/pkgs/development/php-packages/psalm/default.nix
-@@ -10,20 +10,20 @@
+diff --git a/pkgs/development/php-packages/datadog_trace/default.nix b/pkgs/development/php-packages/datadog_trace/default.nix
+index a781b001975c..6c67de2b3a93 100644
+--- a/pkgs/development/php-packages/datadog_trace/default.nix
++++ b/pkgs/development/php-packages/datadog_trace/default.nix
+@@ -18,19 +18,19 @@
  
- php.buildComposerProject2 (finalAttrs: {
-   pname = "psalm";
--  version = "7.32.0";
-+  version = "7.45.2";
+ buildPecl (finalAttrs: {
+   pname = "ddtrace";
+-  version = "2.0.0";
++  version = "2.1.2";
  
    src = fetchFromGitHub {
-     owner = "vimeo";
-     repo = "psalm";
+     owner = "DataDog";
+     repo = "dd-trace-php";
      tag = finalAttrs.version;
--    hash = "sha256-1yq+Bg1oySTRQ3kVAAl4U8bqe2Qu7Zztseyf8r8NTzY=";
-+    hash = "sha256-tMIduzVrXUhKAyqjdSrVDBVqdt9+pcKi2lTGF7vgC5k=";
+     fetchSubmodules = true;
+-    hash = "sha256-9MTIbbV/JnSTSerHpJIReeTZtW1lxIIeXCGR9RaCZG4=";
++    hash = "sha256-x/9lAXefiCTNZNDpWv5EZekguU3Ee7YACZ6LaGcRYXc=";
    };
  
-   composerLock = runCommand "composer.lock" { } ''
-     ${lib.getExe php} -r '$phar = new Phar("${finalAttrs.passthru.psalm-phar}"); $phar->extractTo(".", "composer.lock");'
-     cp composer.lock $out
-   '';
--  vendorHash = "sha256-eViyvIXkFCH3vZXDKSuWOqa6TKPcFoZfqockuTBw4Lg=";
-+  vendorHash = "sha256-HJEgwUYnhZNs2Xp6WDpg54rOUy6bCTbeRc5RNIMRqzs=";
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src;
+-    hash = "sha256-97PlYf9KY0C+J1HYkJM/oqAjxwz+c8cYtF53L4EvE5I=";
++    hash = "sha256-DPeFJc9HxWrixh5n7Dy2Eh/lJt7ojltjZi1VFOvtHMc=";
+   };
  
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
-@@ -32,7 +32,7 @@ php.buildComposerProject2 (finalAttrs: {
-     # The PHAR file is only required to get the `composer.lock` file
-     psalm-phar = fetchurl {
-       url = "https://github.com/vimeo/psalm/releases/download/${finalAttrs.version}/psalm.phar";
--      hash = "sha256-mxC0KtSwD2vvxynzUVkkB6EHsfT3q12952V0W9Cc80c=";
-+      hash = "sha256-bph8Fv5cMgNqKu5l6ukEm4A2hiLlaHvzSz1voRWm08E=";
-     };
-     updateScript = nix-update-script {
-       extraArgs = [
+   env = {
