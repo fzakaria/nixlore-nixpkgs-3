@@ -1,18 +1,18 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] omnircm: init at 1.1.1
-Date: Fri, 25 Dec 2026 03:20:36 +0000
-Message-ID: <607113.rc5052189304@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2026 19:43:13 +0000
+Message-ID: <607113.rc5062468138@nixpkgs.nixlore.dev>
 In-Reply-To: <607113.patch.25f56d99a58b@nixpkgs.nixlore.dev>
 References: <607113@nixpkgs.nixlore.dev> <607113.patch.25f56d99a58b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607113#discussion_r5052189304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607113#discussion_r5062468138
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225032036.zq59MHfLrcPj5D2WanmXDFCZKx5HsFtIZAlbhvKhiVc@z>
+Message-ID: <20261226194313.8F19kaFq1NAAHe5RNxI92M8BzsIgEFPTC-J86zKH05w@z>
 
-> diff --git a/pkgs/by-name/om/omnircm/70-switch.rules b/pkgs/by-name/om/omnircm/70-switch.rules
+> diff --git a/pkgs/by-name/om/omnircm/package.nix b/pkgs/by-name/om/omnircm/package.nix
 
-Is this necessary? I see it installs one [here](https://github.com/DefenderOfHyrule/OmniRCM/blob/bd00465db7114260bf075a24a043d5244ce2dd0e/rcm/UdevInstaller.cs#L34), so I'd assume the installPhase handles it. We might need to patch that with `substituteInPlace`
+The installPhase itself can probably be removed. I don't see any instances of `dotnetInstallPhase` after a quick grep.
