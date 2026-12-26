@@ -1,26 +1,15 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-grotesk: init at 2.0.0
-Date: Sat, 26 Dec 2026 10:38:57 +0000
-Message-ID: <382019.rc5060085633@nixpkgs.nixlore.dev>
-In-Reply-To: <382019.patch.58ea4ad6c5dc@nixpkgs.nixlore.dev>
-References: <382019@nixpkgs.nixlore.dev> <382019.patch.58ea4ad6c5dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandoc-drawio-filter: fix Python metadata version mismatch
+Date: Sat, 26 Dec 2026 13:55:30 +0000
+Message-ID: <607618.c8094693595@nixpkgs.nixlore.dev>
+In-Reply-To: <607618@nixpkgs.nixlore.dev>
+References: <607618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382019#discussion_r5060085633
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607618#issuecomment-8094693595
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226103857.-RMyTixqZHafCkW1I4MpAPBwOW2JKyfYffCMPXkkbqU@z>
 
-> diff --git a/pkgs/by-name/sp/space-grotesk/package.nix b/pkgs/by-name/sp/space-grotesk/package.nix
-> @@ -0,0 +1,40 @@
-> +{
-> +  lib,
-> +  stdenvNoCC,
-> +  fetchzip,
-
-```suggestion
-  fetchzip,
-  installFonts,
-```
+i just pushed a new tag `1.2` with proper linting, test and also pyproject.toml
