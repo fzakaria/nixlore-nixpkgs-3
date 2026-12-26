@@ -1,38 +1,51 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llvmPackages.compiler-rt: fix build on NetBSD
-Date: Sat, 26 Dec 2026 17:32:07 +0000
-Message-ID: <607708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages.compiler-rt: add missing lua dependency on NetBSD
+Date: Sat, 26 Dec 2026 17:32:08 +0000
+Message-ID: <607708.patch.8b3e3f7b37ae@nixpkgs.nixlore.dev>
+In-Reply-To: <607708@nixpkgs.nixlore.dev>
+References: <607708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607708/commits/8b3e3f7b37ae1a4a25a4c80d474958af7e714953
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the two commit messages for details.
+The NetBSD headers have a dependency on lua, including it in
+`include/sys/lua.h`.
 
-## Things done
+Error can be seen when building `llvmPackages.compiler-rt` as:
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-netbsd (cross from linux)
+  include/sys/lua.h:40:10: fatal error: lua.h: No such file or directory
+     40 | #include <lua.h>                /* for lua_State */
+        |          ^~~~~~~
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+This can't be added as a dependency in `netbsd.sys-headers`, because it
+would create a cycle.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607708
-base-commit: 6ad7fd0826d15383d676645c110ac221458d4e71
+ .../development/compilers/llvm/common/compiler-rt/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+index ee2a2e8fb9ff..cc9ae9efbefc 100644
+--- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+@@ -16,6 +16,7 @@
+   bionic,
+   freebsd,
+   openbsd,
++  lua,
+ 
+   # Some platforms have switched to using compiler-rt, but still want a
+   # libgcc.a for ABI compat purposes. The use case would be old code that
+@@ -148,7 +149,8 @@ stdenv.mkDerivation (finalAttrs: {
+         python3
+       ]
+     ++ lib.optional (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isRiscV) linuxHeaders
+-    ++ lib.optional (stdenv.hostPlatform.isFreeBSD) freebsd.include;
++    ++ lib.optional (stdenv.hostPlatform.isFreeBSD) freebsd.include
++    ++ lib.optional (stdenv.hostPlatform.isNetBSD) lua;
+ 
+   strictDeps = true;
+ 
