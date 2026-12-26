@@ -1,34 +1,28 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/lact: add keenanweaver to maintainers
-Date: Wed, 23 Dec 2026 20:11:24 +0000
-Message-ID: <606606.patch.b91bcf63e325@nixpkgs.nixlore.dev>
-In-Reply-To: <606606@nixpkgs.nixlore.dev>
-References: <606606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/lact: fix declarative settings
+Date: Sat, 26 Dec 2026 18:02:58 +0000
+Message-ID: <606606.rc5062044080@nixpkgs.nixlore.dev>
+In-Reply-To: <606606.patch.b91bcf63e325@nixpkgs.nixlore.dev>
+References: <606606@nixpkgs.nixlore.dev> <606606.patch.b91bcf63e325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606606/commits/b91bcf63e325402043ffb0ad94e071595444999c
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606606#discussion_r5062044080
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226180258.-2qYHLM062x7bpBOmrioJiUins1tyM6FGZBlUDu52Gc@z>
 
----
- nixos/modules/services/hardware/lact.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/hardware/lact.nix b/nixos/modules/services/hardware/lact.nix
+> @@ -7,7 +7,18 @@
+> [...]
+> +      admin_group = "wheel";
+> +      log_level = "info";
+> +    };
+> +  };
+> +  settings = lib.recursiveUpdate defaultSettings cfg.settings;
+> +  # Inspired by https://github.com/Atemu/nixos-config/blob/287eae40b569b229eebea8b89aea21030560eb64/modules/lact/module.nix#L11-L21
+> +  configFile = pkgs.runCommand "lact-config.yaml" { nativeBuildInputs = [ pkgs.yj ]; } ''
+> +    yj -jy -k < ${(pkgs.formats.json { }).generate "lact-config.json" settings} > $out
 
-diff --git a/nixos/modules/services/hardware/lact.nix b/nixos/modules/services/hardware/lact.nix
-index 6c998ffe2790..4af513868b3b 100644
---- a/nixos/modules/services/hardware/lact.nix
-+++ b/nixos/modules/services/hardware/lact.nix
-@@ -21,7 +21,10 @@ let
-   '';
- in
- {
--  meta.maintainers = [ lib.maintainers.johnrtitor ];
-+  meta.maintainers = with lib.maintainers; [
-+    johnrtitor
-+    keenanweaver
-+  ];
- 
-   options.services.lact = {
-     enable = lib.mkEnableOption null // {
+JSON is a valid YAML, well well.
