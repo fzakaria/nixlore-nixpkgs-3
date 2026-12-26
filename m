@@ -1,65 +1,54 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "SaltedFishesNG" <SaltedFishesNG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] n8n: 2.39.6 -> 2.50.20
-Date: Sat, 26 Dec 2026 08:45:52 +0000
-Message-ID: <607452.c8088969291@nixpkgs.nixlore.dev>
-In-Reply-To: <607452@nixpkgs.nixlore.dev>
-References: <607452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v2raya: 2.2.7.5 -> 2.5.18
+Date: Sat, 26 Dec 2026 08:47:44 +0000
+Message-ID: <607552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607452#issuecomment-8088969291
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607552
+X-GitHub-Login: SaltedFishesNG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Content copied exactly from https://github.com/NixOS/nixpkgs/pull/553840
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The main reason for this PR is that the current maintainer does not seem to be actively updating (even if other existing PRs can be merged immediately)
 
-Command: `nixpkgs-review pr 607452`
-Commit: `4b64606e81c8892c20b1e688e71368749765210c`
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- n8n
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- n8n
-
----
-### `aarch64-darwin`
-
-  ❌ 1 package failed to build:
-
-- n8n
-
----
-
-n8n
-<pre>@n8n/vitest-config:build: cache miss, executing 3b63aacce40be7c7
-@n8n/typeorm:build: [WARN] This project is configured to use 12.4.2 of pnpm. Your current pnpm is v12.9.0
-@n8n/vitest-config:build: [WARN] This project is configured to use 12.4.2 of pnpm. Your current pnpm is v12.9.0
-@n8n/typeorm:build: [WARN] This project is configured to use 12.4.2 of pnpm. Your current pnpm is v12.9.0
-@n8n/vitest-config:build: /nix/var/nix/builds/nix-35473-4073980828/source/packages/@n8n/vitest-config/node_modules/.bin/tsc: line 30: sed: command not found
-@n8n/vitest-config:build: /nix/var/nix/builds/nix-35473-4073980828/source/packages/@n8n/vitest-config/node_modules/.bin/tsc: line 50: cd: : No such file or directory
-@n8n/vitest-config:build: [ELIFECYCLE] Command failed with exit code 1.
-@n8n/typeorm:build: [ELIFECYCLE] Command failed with signal SIGINT.
-@n8n/typeorm:build: [ELIFECYCLE] Command failed with signal SIGINT.
-@n8n/vitest-config#build:  ERROR  command (/nix/var/nix/builds/nix-35473-4073980828/source/packages/@n8n/vitest-config) /nix/store/dmqy1d5f7134blpj1gssbw4lya2f1aaf-pnpm-12.9.0/bin/pnpm run build exited (1)
-
- Tasks:    0 successful, 2 total
-Cached:    0 cached, 2 total
-  Time:    2.448s
-Failed:    @n8n/vitest-config#build
-
-    ...Finishing writing to cache...
-&gt;   ...Finishing writing to cache...
- ERROR  run failed: command  exited (1)
-[ELIFECYCLE] Command failed with exit code 1.</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/607552
+base-commit: a0be47a3a2cc692f58a653e18ff5562a7304fede
