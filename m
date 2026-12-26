@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maintainers/scripts/haskell/exclude.nu: init
-Date: Sat, 26 Dec 2026 17:00:30 +0000
-Message-ID: <441204.closed.1798304430@nixpkgs.nixlore.dev>
-In-Reply-To: <441204@nixpkgs.nixlore.dev>
-References: <441204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netclient: 1.7.0 -> 1.8.0
+Date: Sat, 26 Dec 2026 17:00:51 +0000
+Message-ID: <589654.merged.1798304451@nixpkgs.nixlore.dev>
+In-Reply-To: <589654@nixpkgs.nixlore.dev>
+References: <589654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441204
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589654
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as d6c6cf3dbf6fa69263943420467062094f89b8e9.
