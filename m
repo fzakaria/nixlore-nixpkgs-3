@@ -1,15 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pradyuman" <pradyuman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: kphotoalbum
-Date: Sat, 26 Dec 2026 22:09:13 +0000
-Message-ID: <603161.closed.1798322953@nixpkgs.nixlore.dev>
-In-Reply-To: <603161@nixpkgs.nixlore.dev>
-References: <603161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.options.optionAttrSetToDocList: expose declarationPositions
+Date: Sat, 26 Dec 2026 22:09:25 +0000
+Message-ID: <607575.rc5063045111@nixpkgs.nixlore.dev>
+In-Reply-To: <607575.rc5061129635@nixpkgs.nixlore.dev>
+References: <607575@nixpkgs.nixlore.dev> <607575.rc5061129635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603161
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607575#discussion_r5063045111
+X-GitHub-Login: pradyuman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -580,6 +580,7 @@ rec {
+>            inherit name;
+>            description = opt.description or null;
+>            declarations = filter (x: x != unknownModule) opt.declarations;
+> +          declarationPositions = filter (pos: pos.file != unknownModule) (opt.declarationPositions or [ ]);
+
+Makes sense!
