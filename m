@@ -1,25 +1,41 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] entangled: 2.4.3 -> 2.10.0 + updated dependencies
-Date: Sat, 26 Dec 2026 15:24:04 +0000
-Message-ID: <605776.rc5061321445@nixpkgs.nixlore.dev>
-In-Reply-To: <605776.patch.1c6ceb6bfc83@nixpkgs.nixlore.dev>
-References: <605776@nixpkgs.nixlore.dev> <605776.patch.1c6ceb6bfc83@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-vandelay: 2.0.2 -> 2.0.3
+Date: Sat, 26 Dec 2026 15:24:05 +0000
+Message-ID: <607110.c8096488455@nixpkgs.nixlore.dev>
+In-Reply-To: <607110@nixpkgs.nixlore.dev>
+References: <607110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605776#discussion_r5061321445
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607110#issuecomment-8096488455
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/entangled/package.nix b/pkgs/by-name/en/entangled/package.nix
-> @@ -7,14 +7,14 @@
->  
->  python3Packages.buildPythonApplication (finalAttrs: {
->    pname = "entangled";
+## `nixpkgs-review` result
 
-```suggestion
-  pname = "entangled-cli";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-On current nixos-unstable, this change is needed due to a new check for Python packages, so that the pname matches what's in pyproject.toml.
+Command: `nixpkgs-review pr 607110`
+Commit: `c76fcdb233121d0076f6dc7176f157c97509f887`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- stalwart-vandelay
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- stalwart-vandelay
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- stalwart-vandelay
