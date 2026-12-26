@@ -1,71 +1,71 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pykeepass: fix tests with pyotp 2.12
-Date: Sat, 26 Dec 2026 18:19:38 +0000
-Message-ID: <607720.patch.70b802b1ff35@nixpkgs.nixlore.dev>
-In-Reply-To: <607720@nixpkgs.nixlore.dev>
-References: <607720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/wrappers: Fix build for systems without PIE support (armv7l 32 bit)
+Date: Sat, 26 Dec 2026 18:21:10 +0000
+Message-ID: <607723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607720/commits/70b802b1ff357dc568a9cc57551ad83bae1e06ac
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607723
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226182110.fIibv8MN3i-Iy36LFkQ6DWnAiZsm79vgynobHbRQ4Pw@z>
 
-pyotp 2.12 rejects the short secret in the test databases.
+To verify this is important, run this:
+
+```sh
+env -u NIX_PATH nix build -L -f ./nixos config.system.build.securityWrappers --arg configuration '{
+    nixpkgs.buildPlatform   = "x86_64-linux";
+    nixpkgs.hostPlatform    = "armv7l-linux";
+    fileSystems."/".device  = "/dev/sda1";
+    fileSystems."/".fsType  = "ext4";
+    boot.loader.grub.enable = false;
+  }'
+```
+
+Before and after the last commit, and you should see the failure clearly. Relevant PRs:
+
+- https://github.com/spotdemo4/trevpkgs/pull/1301
+- https://github.com/NixOS/nixpkgs/pull/515233
+- https://github.com/NixOS/nixpkgs/pull/597236
+- https://github.com/NixOS/nixpkgs/issues/606625 (fixed by this PR)
+- https://github.com/NixOS/nixpkgs/pull/605470
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] x86_64-linux -> armv7l-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../python-modules/pykeepass/default.nix      |  5 ++++
- .../pykeepass/fix-tests-with-pyotp-2.12.patch | 28 +++++++++++++++++++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/pykeepass/fix-tests-with-pyotp-2.12.patch
-
-diff --git a/pkgs/development/python-modules/pykeepass/default.nix b/pkgs/development/python-modules/pykeepass/default.nix
-index a8986739b374..952c4ae68a89 100644
---- a/pkgs/development/python-modules/pykeepass/default.nix
-+++ b/pkgs/development/python-modules/pykeepass/default.nix
-@@ -24,6 +24,11 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-MGlkpnWTBO7m3u1v8yZiKMtXnEv+rsy6+J1mJILdx0I=";
-   };
- 
-+  patches = [
-+    # https://github.com/libkeepass/pykeepass/pull/438
-+    ./fix-tests-with-pyotp-2.12.patch
-+  ];
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
-diff --git a/pkgs/development/python-modules/pykeepass/fix-tests-with-pyotp-2.12.patch b/pkgs/development/python-modules/pykeepass/fix-tests-with-pyotp-2.12.patch
-new file mode 100644
-index 000000000000..50d9022e389a
---- /dev/null
-+++ b/pkgs/development/python-modules/pykeepass/fix-tests-with-pyotp-2.12.patch
-@@ -0,0 +1,28 @@
-+From 1a544586770be1d6359505472d32e7826566a55a Mon Sep 17 00:00:00 2001
-+From: Noah765 <noah.landgraf@gmx.de>
-+Date: Sat, 26 Dec 2026 12:22:37 +0100
-+Subject: [PATCH] tests: compare OTP URI instead of parsing it with pyotp
-+
-+pyotp 2.12 rejects secrets shorter than 80 bits, such as the one in the
-+test databases.
-+---
-+ tests/tests.py | 6 ++++--
-+ 1 file changed, 4 insertions(+), 2 deletions(-)
-+
-+diff --git a/tests/tests.py b/tests/tests.py
-+index d36a26ae..53950cd3 100644
-+--- a/tests/tests.py
-++++ b/tests/tests.py
-+@@ -152,8 +152,10 @@ def test_find_entries_by_otp(self):
-+         results = self.kp.find_entries(otp='OTPSECRETT', regex=True)
-+         self.assertEqual(len(results), 1)
-+         self.assertEqual('foobar_entry', results[0].title)
-+-        import pyotp
-+-        self.assertEqual(len(pyotp.parse_uri(results[0].otp).now()), 6)
-++        self.assertEqual(
-++            results[0].otp,
-++            'otpauth://totp/foobar_entry:foobar?secret=OTPSECRETT&period=30&digits=6&issuer=foobar_entry'
-++        )
-+ 
-+     def test_find_entries(self):
-+         results = self.kp.find_entries(title='Root_entry', regex=True)
+GitHub: https://github.com/NixOS/nixpkgs/pull/607723
+base-commit: 644c9fba79ebb1e0decbe24cc9852ed94032f3e7
