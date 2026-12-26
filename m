@@ -1,49 +1,26 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-slack: 26.11 -> 26.12
-Date: Wed, 16 Dec 2026 18:25:42 +0000
-Message-ID: <603326.patch.3b6ff5aaf360@nixpkgs.nixlore.dev>
-In-Reply-To: <603326@nixpkgs.nixlore.dev>
-References: <603326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/sable: init
+Date: Sat, 26 Dec 2026 17:57:40 +0000
+Message-ID: <607711.r6516189917@nixpkgs.nixlore.dev>
+In-Reply-To: <607711@nixpkgs.nixlore.dev>
+References: <607711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603326/commits/3b6ff5aaf36078e44cc4989e635f69b82ae192d6
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607711#pullrequestreview-6516189917
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0255287668f0ef1f3c09481bfc6559471ee11423)
----
- pkgs/by-name/ma/mautrix-slack/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/ma/mautrix-slack/package.nix b/pkgs/by-name/ma/mautrix-slack/package.nix
-index 05655aed0ecc..588309f54178 100644
---- a/pkgs/by-name/ma/mautrix-slack/package.nix
-+++ b/pkgs/by-name/ma/mautrix-slack/package.nix
-@@ -16,20 +16,20 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "mautrix-slack";
--  version = "26.11";
--  tag = "v0.2611.0";
-+  version = "26.12";
-+  tag = "v0.2612.0";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "slack";
-     inherit (finalAttrs) tag;
--    hash = "sha256-g8Tx+dkK+OWqchw1laJC8lInhOQk0d17dr4hwZIAqVQ";
-+    hash = "sha256-NCec07xOLcm8CP2N8lHDhskdFWO0hYVrUY+csRZ+uMc=";
-   };
- 
--  vendorHash = "sha256-1B4e4Ka+IYO1/d0GpGhR85hth3tnPCN7LVuWzyk/x9s=";
-+  vendorHash = "sha256-0zCakzqQUvgGI4WjEz3PcgTJlhbSiQZC/+j3liwRa+s=";
- 
-   buildInputs = lib.optional (!withGoolm) olm;
--  tags = lib.optional withGoolm "goolm";
-+  tags = lib.optional (!withGoolm) "libolm";
- 
-   # These tests call slackBlocksToMatrix with a context that has no user login,
-   # but GetMentionedMessageURL unconditionally type-asserts it from the context.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
