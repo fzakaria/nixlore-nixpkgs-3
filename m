@@ -1,18 +1,26 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "r1w1s1" <r1w1s1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnircm: init at 1.1.1
-Date: Sat, 26 Dec 2026 19:43:13 +0000
-Message-ID: <607113.rc5062468138@nixpkgs.nixlore.dev>
-In-Reply-To: <607113.patch.25f56d99a58b@nixpkgs.nixlore.dev>
-References: <607113@nixpkgs.nixlore.dev> <607113.patch.25f56d99a58b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hyprscreenshot 0.1.1
+Date: Sat, 26 Dec 2026 19:48:52 +0000
+Message-ID: <607674.r6516721903@nixpkgs.nixlore.dev>
+In-Reply-To: <607674@nixpkgs.nixlore.dev>
+References: <607674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607113#discussion_r5062468138
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607674#pullrequestreview-6516721903
+X-GitHub-Login: r1w1s1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226194313.8F19kaFq1NAAHe5RNxI92M8BzsIgEFPTC-J86zKH05w@z>
 
-> diff --git a/pkgs/by-name/om/omnircm/package.nix b/pkgs/by-name/om/omnircm/package.nix
+Ran `nixpkgs-review pr 607674` on `x86_64-linux`.
 
-The installPhase itself can probably be removed. I don't see any instances of `dotnetInstallPhase` after a quick grep.
+- 30 packages built successfully.
+- 4 packages failed to build:
+  - `hyprlandPlugins.hyprgrass`
+  - `hyprlandPlugins.hyprsplit`
+  - `hyprlandPlugins.hyprtasking`
+  - `hyprlandPlugins.imgborders`
+
+I independently reproduced all four build failures on the PR's base commit (`1afc0540e7a9`).
+
+All three directly updated packages built successfully. No new build failures were identified.
