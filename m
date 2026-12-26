@@ -1,25 +1,17 @@
-From: "esteve" <esteve@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Mon, 21 Dec 2026 22:08:43 +0000
-Message-ID: <605737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pykeepass: fix tests with pyotp 2.12
+Date: Sat, 26 Dec 2026 18:19:37 +0000
+Message-ID: <607720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737
-X-GitHub-Login: esteve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607720
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221220843.O7Ae5QrlU9CGBBDnVaX2bEDt_x4Cl9Gm3j_7urk8tH8@z>
+Message-ID: <20261226181937.EMCENXHJigPbWI4qmv2EH-Y3fNNomnf4r-MclNnnc0E@z>
 
-This PR adds packages and NixOS modules for the self-hostable services of [Tangled](https://tangled.org), the code hosting platform based on ATProto. `tangled-knot` and `tangled-bobbin` are built from [tangled.org/core](https://tangled.org/tangled.org/core) at `knot-v1.21.0` and `tangled-spindle` from `v.1.20.2`:
-
-  - `tangled-knot`: the git server that stores repositories (`knot-server`), plus `knot-migrate` for moving from the old Go knot. Module: `services.tangled-knot`.
-  - `tangled-bobbin`: the network index behind the Tangled API. It reuses knot's source and vendored crates, since both come from the same Cargo workspace and release. Module: `services.tangled-bobbin`.
-  - `tangled-spindle`: the CI runner, with the Docker/Nixery engine. Module: `services.tangled-spindle`.
-
-The modules are adapted from upstream's own modules to follow nixpkgs conventions: `mkPackageOption`, `openFirewall` off by default, freeform `settings`, secrets through `environmentFile`, and systemd hardening.
-
-The `tangled-spindle` commit was prepared with AI assistance (Claude Code) and reviewed by me. Tested on x86_64-linux only.
+pyotp 2.12 rejects the short secret in the test databases.
 
 ## Things done
 
@@ -30,15 +22,15 @@ The `tangled-spindle` commit was prepared with AI assistance (Claude Code) and r
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -56,5 +48,5 @@ The `tangled-spindle` commit was prepared with AI assistance (Claude Code) and r
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605737
+GitHub: https://github.com/NixOS/nixpkgs/pull/607720
 base-commit: a39fe55bcd9694bec71f5370aa6f32cbdcce3bc9
