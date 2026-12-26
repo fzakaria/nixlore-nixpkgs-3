@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: beets
-Date: Sat, 26 Dec 2026 16:19:56 +0000
-Message-ID: <607333.closed.1798301996@nixpkgs.nixlore.dev>
-In-Reply-To: <607333@nixpkgs.nixlore.dev>
-References: <607333@nixpkgs.nixlore.dev>
+Subject: Re: MP4v2 through 2.1.0 NULL Pointer Dereference via MP4RtpHintTrack::GetPayload
+Date: Sat, 26 Dec 2026 16:19:57 +0000
+Message-ID: <590417.closed.1798301997@nixpkgs.nixlore.dev>
+In-Reply-To: <590417@nixpkgs.nixlore.dev>
+References: <590417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607333
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590417
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
