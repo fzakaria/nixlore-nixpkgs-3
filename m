@@ -1,26 +1,22 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd: enable storage units when available
-Date: Sat, 26 Dec 2026 17:04:06 +0000
-Message-ID: <607700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hifile: 0.10.2.0 -> 0.10.4.0
+Date: Sat, 26 Dec 2026 17:05:29 +0000
+Message-ID: <607701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607700
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607701
+X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226170406.tcHWZeyoPfkGKgOdN3b9BdhKvMOnCy0_ocDt4LP0FUg@z>
 
-systemd-storage-fs and systemd-storage-block implement the io.systemd.StorageProvider interface, which is used by [storagectl](https://www.freedesktop.org/software/systemd/man/latest/storagectl.html), systemd-nspawn, and systemd-vmspawn.
-
-Upstream docs:
-https://www.freedesktop.org/software/systemd/man/latest/systemd-storage-block@.service.html
-https://www.freedesktop.org/software/systemd/man/latest/systemd-storage-fs@.service.html
+- Bump hifile to 0.10.4.0
+- Changelog: https://www.hifile.app/changelog
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
@@ -52,5 +48,5 @@ https://www.freedesktop.org/software/systemd/man/latest/systemd-storage-fs@.serv
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607700
-base-commit: fa07c2cb5f55ca1e87c77ad02f89b9d789ac39a4
+GitHub: https://github.com/NixOS/nixpkgs/pull/607701
+base-commit: 9130e0b4c4ae424a719109e246c9da6e1b845265
