@@ -1,20 +1,20 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.construct-classes: fix build
-Date: Sat, 26 Dec 2026 20:01:56 +0000
-Message-ID: <607741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] circus: fix build
+Date: Sat, 26 Dec 2026 20:06:28 +0000
+Message-ID: <607744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607744
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226200156.u2OVP8vYhnmy1fxHAte4Irrnx68IbPxV7MEGR3ZMzKU@z>
+Message-ID: <20261226200628.JOk_pPOtMQ-SrNfE0S-CIM2w56cnYVAGPgt2lrKBl9Y@z>
 
 ## Things done
 
 - https://github.com/NixOS/nixpkgs/issues/607761
-- closes: https://github.com/NixOS/nixpkgs/issues/607412
+- fix build: https://nfd.1l.is/?selected=circus
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -49,5 +49,5 @@ Message-ID: <20261226200156.u2OVP8vYhnmy1fxHAte4Irrnx68IbPxV7MEGR3ZMzKU@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607741
-base-commit: 274c7cf73c55fb4710e3e49d19d8b75cd2a936ee
+GitHub: https://github.com/NixOS/nixpkgs/pull/607744
+base-commit: 28f1bbd6f5989ae024761d7e28682b4473302fd2
