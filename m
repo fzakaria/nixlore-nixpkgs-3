@@ -1,27 +1,30 @@
-From: "lavafroth" <lavafroth@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-grotesk: init at 2.0.0
-Date: Sat, 26 Dec 2026 15:13:26 +0000
-Message-ID: <382019.rc5061270100@nixpkgs.nixlore.dev>
-In-Reply-To: <382019.rc2264985705@nixpkgs.nixlore.dev>
-References: <382019@nixpkgs.nixlore.dev> <382019.rc2264985705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: fix build
+Date: Sat, 26 Dec 2026 15:13:59 +0000
+Message-ID: <607305.r6515344901@nixpkgs.nixlore.dev>
+In-Reply-To: <607305@nixpkgs.nixlore.dev>
+References: <607305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382019#discussion_r5061270100
-X-GitHub-Login: lavafroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607305#pullrequestreview-6515344901
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/space-grotesk/package.nix b/pkgs/by-name/sp/space-grotesk/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    install -Dm644 SpaceGrotesk-${version}/ttf/static/*.ttf $out/share/fonts/truetype/
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://floriankarsten.github.io/space-grotesk";
-> +    description = "A proportional sans-serif typeface retaining monospace's idiosyncratic details while optimizing for improved readability";
+Approved.
 
-The person was correct, it's in the [wiki](https://nixos.org/manual/nixpkgs/unstable/#sec-standard-meta-attributes).
+It build locally and with 
+
+```nix
+(iosevka-comfy.comfy.overrideAttrs (old: {
+  buildPhase = builtins.replaceStrings
+    [ ''--targets ttf::"$pname" --'' ]
+    [ ''-- ttf::"$pname"'' ]
+    old.buildPhase;
+}))
+```
+
+I have it working. nixpkgs review gha isn't working for me today, but I'm confident that this PR fixes the problem.
+
+Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
