@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/fprintd: only accept fingerprints in logins and lockers by default
-Date: Sat, 26 Dec 2026 22:57:34 +0000
-Message-ID: <607808.r6517695945@nixpkgs.nixlore.dev>
-In-Reply-To: <607808@nixpkgs.nixlore.dev>
-References: <607808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ioquake3: 0-unstable-2026-11-04 -> 0-unstable-2026-12-26
+Date: Sat, 26 Dec 2026 22:58:35 +0000
+Message-ID: <607795.c8105612366@nixpkgs.nixlore.dev>
+In-Reply-To: <607795@nixpkgs.nixlore.dev>
+References: <607795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607808#pullrequestreview-6517695945
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607795#issuecomment-8105612366
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Could you go ahead and run nixpkgs-review-gha? That way, we'll be able to see if everything builds correctly!
