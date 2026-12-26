@@ -1,19 +1,27 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpdf: 12.4.3 -> 12.4.4
-Date: Sat, 26 Dec 2026 20:15:44 +0000
-Message-ID: <607392.r6516843041@nixpkgs.nixlore.dev>
-In-Reply-To: <607392@nixpkgs.nixlore.dev>
-References: <607392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-session: fix build with flit_core 4.2.0
+Date: Sat, 26 Dec 2026 20:15:49 +0000
+Message-ID: <607713.rc5062598666@nixpkgs.nixlore.dev>
+In-Reply-To: <607713.patch.6a84baf1ffa1@nixpkgs.nixlore.dev>
+References: <607713@nixpkgs.nixlore.dev> <607713.patch.6a84baf1ffa1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607392#pullrequestreview-6516843041
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607713#discussion_r5062598666
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/flask-session/default.nix b/pkgs/development/python-modules/flask-session/default.nix
+> @@ -23,18 +23,23 @@
+> [...]
+> +    tag = finalAttrs.version;
+>      hash = "sha256-QLtsM0MFgZbuLJPLc5/mUwyYc3bYxildNKNxOF8Z/3Y=";
+>    };
+> 
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail 'flit_core<4' 'flit_core'
+> +  '';
 
-Skimmed through the diff. No new failing deps, darwin also looks good.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+We have `pythonRelaxBuildSystem = [ "flit-core" ];` now :)
