@@ -1,16 +1,17 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flood-for-transmission: 1.0.1 -> 2.0.0
-Date: Sat, 26 Dec 2026 09:28:53 +0000
-Message-ID: <607556.r6513622915@nixpkgs.nixlore.dev>
-In-Reply-To: <607556@nixpkgs.nixlore.dev>
-References: <607556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ggml: 1.2.0 -> 1.3.0
+Date: Sat, 26 Dec 2026 09:33:08 +0000
+Message-ID: <607544.r6513641108@nixpkgs.nixlore.dev>
+In-Reply-To: <607544@nixpkgs.nixlore.dev>
+References: <607544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607556#pullrequestreview-6513622915
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607544#pullrequestreview-6513641108
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226092853.m-WtnEhyRsHG8_5BbpnmjVmdZ8WHa5d4njNmz-r0WI4@z>
 
-Changes requested.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
