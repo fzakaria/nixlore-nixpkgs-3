@@ -1,19 +1,17 @@
-From: "vv01f" <vv01f@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raccoin: fix build with rust 1.100
-Date: Sat, 26 Dec 2026 08:52:14 +0000
-Message-ID: <607518.r6513473475@nixpkgs.nixlore.dev>
-In-Reply-To: <607518@nixpkgs.nixlore.dev>
-References: <607518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dssd: fix d-bus service installation path
+Date: Sat, 26 Dec 2026 08:53:34 +0000
+Message-ID: <606546.r6513478410@nixpkgs.nixlore.dev>
+In-Reply-To: <606546@nixpkgs.nixlore.dev>
+References: <606546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607518#pullrequestreview-6513473475
-X-GitHub-Login: vv01f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606546#pullrequestreview-6513478410
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good.
-
-Reviewed-by: vv01f <vv01f@users.noreply.github.com>
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
