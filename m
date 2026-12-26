@@ -1,17 +1,15 @@
-From: "friedow" <friedow@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vue-language-server: 3.3.14 -> 3.4.4, remove pnpm_11.27.0 pin, fix build
-Date: Sat, 26 Dec 2026 11:32:40 +0000
-Message-ID: <607459.r6514122006@nixpkgs.nixlore.dev>
-In-Reply-To: <607459@nixpkgs.nixlore.dev>
-References: <607459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix-tlspol: 1.16.0 -> 1.17.1
+Date: Sat, 26 Dec 2026 11:32:49 +0000
+Message-ID: <607583.merged.1798284769@nixpkgs.nixlore.dev>
+In-Reply-To: <607583@nixpkgs.nixlore.dev>
+References: <607583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607459#pullrequestreview-6514122006
-X-GitHub-Login: friedow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607583
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-We can revert the pnpm pin, but lets do this seperate of the package update. I'll merge https://github.com/NixOS/nixpkgs/pull/599072 to update the package then you can rebase the pnpm pin revert.
+Merged into master as 1aa3306e369048d00b121123809c26a21643ab82.
