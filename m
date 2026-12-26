@@ -1,33 +1,27 @@
-From: "Anish Pallati" <i@anish.land>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] sccache: base description on upstream's README
-Date: Sat, 26 Dec 2026 16:24:21 +0000
-Message-ID: <607692.patch.08d175b73e27@nixpkgs.nixlore.dev>
-In-Reply-To: <607692@nixpkgs.nixlore.dev>
-References: <607692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] below: fix build with LLVM 22
+Date: Sat, 26 Dec 2026 16:26:02 +0000
+Message-ID: <607690.c8097741397@nixpkgs.nixlore.dev>
+In-Reply-To: <607690@nixpkgs.nixlore.dev>
+References: <607690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607692/commits/08d175b73e278935f32554509cd2018de418e0df
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607690#issuecomment-8097741397
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
-(cherry picked from commit caf7e334fa47d256e88bfc19e963e8d66c327707)
----
- pkgs/by-name/sc/sccache/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sc/sccache/package.nix b/pkgs/by-name/sc/sccache/package.nix
-index ff4a10c3df5f..58dd38cb9150 100644
---- a/pkgs/by-name/sc/sccache/package.nix
-+++ b/pkgs/by-name/sc/sccache/package.nix
-@@ -77,7 +77,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
--    description = "Ccache with Cloud Storage";
-+    description = "Compilation cache with local and cloud storage backends";
-     mainProgram = "sccache";
-     homepage = "https://github.com/mozilla/sccache";
-     changelog = "https://github.com/mozilla/sccache/releases/tag/${finalAttrs.src.tag}";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607690`
+Commit: `54fda16bc6979b659f5281554bdd4278cd516606`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- below
