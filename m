@@ -1,23 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "anntnzrb" <anntnzrb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veloren: fix build with rust 1.100
-Date: Sat, 26 Dec 2026 18:08:57 +0000
-Message-ID: <607488.rc5062070272@nixpkgs.nixlore.dev>
-In-Reply-To: <607488.rc5059737139@nixpkgs.nixlore.dev>
-References: <607488@nixpkgs.nixlore.dev> <607488.rc5059737139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bgrep: init at 0.1.7
+Date: Sat, 26 Dec 2026 18:09:05 +0000
+Message-ID: <601663.c8099828623@nixpkgs.nixlore.dev>
+In-Reply-To: <601663@nixpkgs.nixlore.dev>
+References: <601663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607488#discussion_r5062070272
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601663#issuecomment-8099828623
+X-GitHub-Login: anntnzrb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/veloren/package.nix b/pkgs/by-name/ve/veloren/package.nix
-> @@ -52,6 +52,11 @@ rustPlatform.buildRustPackage {
->  
->    cargoHash = "sha256-1qLE1UeP2i0xaOGLniZzdjIkBbme6rctGfcO9Kfoh5E=";
->  
-> +  patches = [
-> +    # Fix build with rust ≥1.100: https://gitlab.com/veloren/veloren/-/merge_requests/5492
-
-Ah, I had missed it wasn't merged. Ok, then.
+I'm fine with waiting until there is more movement or the project stabilizes. If the compiler has to land first, so be it. In any case, this can wait. It's not urgent, and we'll proceed when the time is right. For now, it stays in draft rather than ready.
