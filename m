@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/26] nano: fix cross compilation (#607261)
-Date: Thu, 24 Dec 2026 09:06:26 +0000
-Message-ID: <606823.patch.644c9fba79eb@nixpkgs.nixlore.dev>
-In-Reply-To: <606823@nixpkgs.nixlore.dev>
-References: <606823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lain-grub-theme: init at 1.0.1
+Date: Sat, 26 Dec 2026 18:56:31 +0000
+Message-ID: <510267.r6516481409@nixpkgs.nixlore.dev>
+In-Reply-To: <510267@nixpkgs.nixlore.dev>
+References: <510267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/644c9fba79ebb1e0decbe24cc9852ed94032f3e7
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510267#pullrequestreview-6516481409
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 644c9fba79ebb1e0decbe24cc9852ed94032f3e7 is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
