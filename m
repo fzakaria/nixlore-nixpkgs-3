@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heatseeker: 1.11.0 -> 1.11.1
-Date: Sat, 26 Dec 2026 20:27:38 +0000
-Message-ID: <607312.r6516895363@nixpkgs.nixlore.dev>
-In-Reply-To: <607312@nixpkgs.nixlore.dev>
-References: <607312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-ide: init at 1.4.314
+Date: Sat, 26 Dec 2026 20:28:03 +0000
+Message-ID: <591444.c8102538539@nixpkgs.nixlore.dev>
+In-Reply-To: <591444@nixpkgs.nixlore.dev>
+References: <591444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607312#pullrequestreview-6516895363
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591444#issuecomment-8102538539
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Fixed the commit message
