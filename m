@@ -1,51 +1,113 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.bottombar: use finalAttrs
-Date: Tue, 29 Dec 2026 17:16:12 +0000
-Message-ID: <609025.patch.662721b7398e@nixpkgs.nixlore.dev>
-In-Reply-To: <609025@nixpkgs.nixlore.dev>
-References: <609025@nixpkgs.nixlore.dev>
+Subject: Tracking: flit-core 4 related build failures
+Date: Sat, 26 Dec 2026 20:33:24 +0000
+Message-ID: <607761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609025/commits/662721b7398e3a797c2ae986fb5f7861287d80e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607761
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226203324.qgL2skZk-5iI6ZxWlRwmLlKdThV44442SmN0XLzoMxY@z>
+
+Most of the failure can be dealt with `pythonRelaxBuildSystem = [ "flit-core" ];` or using `flit-core_3`
+
+- [ ] `apio`
+- [ ] `cambrinary`
+- [x] `circus` #607744
+- [x] `doitlive` #607507
+- [x] `h5glance` #607749
+- [ ] `pip-audit`
+- [x] `pybugz` #607752
+- [x] `python3Packages.aiohttp-remotes` #591462
+- [ ] `python3Packages.aioprocessing`
+- [ ] `python3Packages.apeye`
+- [ ] `python3Packages.apispec-webframeworks` #609014
+- [x] `python3Packages.arviz-plots` #608081
+- [ ] `python3Packages.asgineer`
+- [ ] `python3Packages.bash-kernel` #609020
+- [ ] `python3Packages.bottombar`
+- [ ] `python3Packages.castepxbin`
+- [ ] `python3Packages.conda-package-streaming`
+- [ ] `python3Packages.construct-classes` #607741
+- [ ] `python3Packages.deep-chainmap`
+- [x] `python3Packages.distrax` https://github.com/NixOS/nixpkgs/pull/608998
+- [ ] `python3Packages.django-health-check`
+- [x] `python3Packages.drf-standardized-errors` https://github.com/NixOS/nixpkgs/pull/608357
+- [x] `python3Packages.esper` #607427
+- [x] `python3Packages.fhirpy` #608538
+- [ ] `python3Packages.flake8-length`
+- [x] `python3Packages.flask-admin` #607917
+- [x] `python3Packages.flask-dance` #607230
+- [x] `python3Packages.flask-principal` #607175
+- [x] `python3Packages.flask-session` #607713
+- [ ] `python3Packages.formbox`
+- [ ] `python3Packages.gidgethub`
+- [x] `python3Packages.gspread` #607197
+- [x] `python3Packages.hid-parser` #607160
+- [ ] `python3Packages.ipfshttpclient`
+- [ ] `python3Packages.ipwhl`
+- [ ] `python3Packages.itemdb`
+- [ ] `python3Packages.jupyter-cache`
+- [ ] `python3Packages.kantoku`
+- [x] `python3Packages.loca` #608869
+- [ ] `python3Packages.marshmallow-oneofschema`
+- [ ] `python3Packages.mdformat-admon`
+- [x] `python3Packages.mdformat-footnote` #607625
+- [x] `python3Packages.mdformat-frontmatter` #607819
+- [x] `python3Packages.mdformat-gfm-alerts` #604387
+- [x] `python3Packages.mdformat-myst` #608233
+- [ ] `python3Packages.mdformat-simple-breaks`
+- [ ] `python3Packages.measurement`
+- [ ] `python3Packages.mkdocs-awesome-nav`
+- [ ] `python3Packages.mopidyapi`
+- [x] `python3Packages.orbax-export` https://github.com/NixOS/nixpkgs/pull/608877
+- [ ] `python3Packages.pallets-sphinx-themes`
+- [x] `python3Packages.perfplot` #607755
+- [ ] `python3Packages.pkgutil-resolve-name`
+- [ ] `python3Packages.pynetdicom`
+- [ ] `python3Packages.pypdf2`
+- [ ] `python3Packages.pysmarlaapi`
+- [ ] `python3Packages.pytest-cid`
+- [ ] `python3Packages.pytest-notebook`
+- [ ] `python3Packages.qpsolvers`
+- [ ] `python3Packages.requests-download`
+- [ ] `python3Packages.rich-argparse-plus`
+- [ ] `python3Packages.robot-descriptions`
+- [x] `python3Packages.seekpath` #607893
+- [ ] `python3Packages.sigstore-protobuf-specs`
+- [ ] `python3Packages.skyboxremote`
+- [ ] `python3Packages.sphinx-jupyterbook-latex`
+- [ ] `python3Packages.sphinx-mdinclude`
+- [ ] `python3Packages.sphinx-tippy`
+- [ ] `python3Packages.sphinxcontrib-confluencebuilder`
+- [x] `python3Packages.ssdp` #607691
+- [ ] `python3Packages.stm32loader`
+- [ ] `python3Packages.stringly`
+- [x] `python3Packages.svg-py` #608561
+- [ ] `python3Packages.taxi`
+- [ ] `python3Packages.textblob`
+- [ ] `python3Packages.turnt`
+- [ ] `python3Packages.tweepy`
+- [ ] `python3Packages.ufmt`
+- [ ] `python3Packages.undefined`
+- [ ] `python3Packages.unique-log-filter`
+- [ ] `python3Packages.utitools` #607462
+- [ ] `python3Packages.vaa`
+- [ ] `python3Packages.validobj`
+- [ ] `python3Packages.virtual-glob`
+- [x] `python3Packages.webargs` #607756
+- [ ] `python3Packages.wikitextparser`
+- [x] `python3Packages.xclim` #607482
+- [x] `python3Packages.yeelight` #608777
+- [x] `rivalcfg` #607451
+- [ ] `spf-engine`
+- [ ] `theharvester`
+- [ ] `trueseeing`
+- [ ] `typstwriter`
+- [ ] `user-scanner`
+- [ ] `yle-dl`
 
 ---
- pkgs/development/python-modules/bottombar/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/bottombar/default.nix b/pkgs/development/python-modules/bottombar/default.nix
-index 99aee0075bf7..3216126ba22b 100644
---- a/pkgs/development/python-modules/bottombar/default.nix
-+++ b/pkgs/development/python-modules/bottombar/default.nix
-@@ -5,7 +5,7 @@
-   flit-core,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "bottombar";
-   version = "2.1";
-   pyproject = true;
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "evalf";
-     repo = "bottombar";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-W+Cbcgb664nVT/nsFdDruT688JWG2NZnF5hDDezTgnw=";
-   };
- 
-@@ -29,8 +29,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Context manager that prints a status line at the bottom of a terminal window";
-     homepage = "https://github.com/evalf/bottombar";
--    changelog = "https://github.com/evalf/bottombar/releases/tag/v${version}";
-+    changelog = "https://github.com/evalf/bottombar/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ conni2461 ];
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/issues/607761
