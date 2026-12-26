@@ -1,50 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mistral-vibe: 3.2.7 -> 3.2.9
-Date: Sat, 26 Dec 2026 09:24:21 +0000
-Message-ID: <607375.c8089652788@nixpkgs.nixlore.dev>
-In-Reply-To: <607375@nixpkgs.nixlore.dev>
-References: <607375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: add shaderc sources for vulkan build
+Date: Sat, 26 Dec 2026 09:24:35 +0000
+Message-ID: <605331.c8089657000@nixpkgs.nixlore.dev>
+In-Reply-To: <605331@nixpkgs.nixlore.dev>
+References: <605331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607375#issuecomment-8089652788
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605331#issuecomment-8089657000
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I've switched to the nixpkgs sources, which also drops the update.sh changes, and added python3 for cross builds.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Indeed, nixpkgs is usually up-to-date, so it's good to get it from nixpkgs. However, shaderc has no maintainers, and r-ryantm's PR from Apr 28 (#514263) is still open. Therefore, I decided to add myself as a maintainer in #607560.
 
-Command: `nixpkgs-review pr 607375`
-Commit: `f164193f910272090c0756d3da443c72030b1652`
-
----
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- python314Packages.mistralai-otel-observability
-- mistral-vibe
-- python314Packages.mistralai-vibe-harness
-- python315Packages.mistralai-otel-observability
-
----
-### `aarch64-linux`
-
-  ✅ 4 packages built:
-
-- python314Packages.mistralai-otel-observability
-- python315Packages.mistralai-otel-observability
-- python314Packages.mistralai-vibe-harness
-- mistral-vibe
-
----
-### `aarch64-darwin`
-
-  ✅ 4 packages built:
-
-- python314Packages.mistralai-otel-observability
-- python314Packages.mistralai-vibe-harness
-- mistral-vibe
-- python315Packages.mistralai-otel-observability
+I don't have a commit bit, so it would be great to have a committer as a co-maintainer. @marcin-serwin @booxter, would either of you like to join me?
