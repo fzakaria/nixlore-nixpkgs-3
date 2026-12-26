@@ -1,42 +1,91 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "toast003" <toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-compose-language-service: 0.2.0 -> 1.0.0
-Date: Sat, 26 Dec 2026 23:42:23 +0000
-Message-ID: <602971.c8106613132@nixpkgs.nixlore.dev>
-In-Reply-To: <602971@nixpkgs.nixlore.dev>
-References: <602971@nixpkgs.nixlore.dev>
+Subject: logseq_og: build failure
+Date: Sat, 26 Dec 2026 23:42:36 +0000
+Message-ID: <607814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602971#issuecomment-8106613132
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607814
+X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+- Unstable (27.05)
 
-Command: `nixpkgs-review pr 602971`
-Commit: [`d009f39b62f3a35b9959be2117ff55baa513193a`](https://github.com/NixOS/nixpkgs/commit/d009f39b62f3a35b9959be2117ff55baa513193a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d009f39b62f3a35b9959be2117ff55baa513193a..pull/602971/head))
-Merge: [`9f5439d2d902f17840d680f1c6a76160fbcb903a`](https://github.com/NixOS/nixpkgs/commit/9f5439d2d902f17840d680f1c6a76160fbcb903a)
+### Describe the bug
 
-Triggered by @dfjay (41841630)
-Logs: https://github.com/dfjay/nixpkgs-review-gha/actions/runs/52025888278/attempts/1
+Package fails at the install stage
+
+### Steps to reproduce
+
+Just build the package on current nixos unstable, or on master
+
+### Minimal reproducer
+
+```nix
+`nix-build -E 'let nixpkgs = builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/d733cfb8a3e9450ba57d66f90838f9f5b2d7c527.tar.gz"; pkgs = import nixpkgs { config = {}; overlays = []; }; in pkgs.logseq'`
+```
+
+### Expected behaviour
+
+The package builds and runs just fine
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.3.4, NixOS, 26.11 (Zokor), 26.11.20261113.d5cc683`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+ - version: `nix-env (Lix, like Nix) 2.97.0-dev-1d33798
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux, x86_64-v4-linux
+Features: signed-caches, gc
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/toast/.config/nix/nix.conf:/nix/store/6g426l79z8iss69ajdr3f16dlh33bs9y-plasma-workspace-6.8.3/etc/xdg/nix/nix.conf:/nix/store/881z2flnpj5zy2hfvfsrscahzpm5si5w-baloo-6.31.0/etc/xdg/nix/nix.conf:/home/toast/.config/kdedefaults/nix/nix.conf:/home/toast/.config/kdedefaults/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/toast/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/toast/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/toast/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/toast/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/27sslpzxb7vhjqpzjyf2w77ykxgy3f3a-lix-2.97.0-dev-1d33798/share`
+ - nixpkgs: `/nix/store/zakqk45ps6q9s4fjnjqkvp8hdnhkgd5f-source`
+
+### Notify maintainers
+
+@TomaSajt 
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- docker-compose-language-service
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- docker-compose-language-service
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- docker-compose-language-service
+GitHub: https://github.com/NixOS/nixpkgs/issues/607814
