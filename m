@@ -1,41 +1,43 @@
-From: "Marie Ramlow" <marie@marie.cologne>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/24] victorialogs: 1.56.0 -> 1.57.0
-Date: Sat, 26 Dec 2026 13:39:19 +0000
-Message-ID: <607638.patch.f94a1121d8df@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/24] gickup: 0.10.47 -> 0.10.48
+Date: Sat, 26 Dec 2026 13:39:20 +0000
+Message-ID: <607638.patch.6a223649dee2@nixpkgs.nixlore.dev>
 In-Reply-To: <607638@nixpkgs.nixlore.dev>
 References: <607638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638/commits/f94a1121d8dfd33ef88729aa1d65d5c1b3a15d1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638/commits/6a223649dee21e744e1beb4d2488d9792a51b41e
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/VictoriaMetrics/VictoriaLogs/compare/v1.56.0...v1.57.0
-
-Changelog: https://github.com/VictoriaMetrics/VictoriaLogs/releases/tag/v1.57.0
 ---
- pkgs/by-name/vi/victorialogs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gi/gickup/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
-index f01c2fa9f010..9d3191670f19 100644
---- a/pkgs/by-name/vi/victorialogs/package.nix
-+++ b/pkgs/by-name/vi/victorialogs/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/by-name/gi/gickup/package.nix b/pkgs/by-name/gi/gickup/package.nix
+index 99cf2a9cbf94..95a2a20bcca1 100644
+--- a/pkgs/by-name/gi/gickup/package.nix
++++ b/pkgs/by-name/gi/gickup/package.nix
+@@ -8,17 +8,17 @@
  
- buildGo127Module (finalAttrs: {
-   pname = "VictoriaLogs";
--  version = "1.56.0";
-+  version = "1.57.0";
+ buildGoModule (finalAttrs: {
+   pname = "gickup";
+-  version = "0.10.47";
++  version = "0.10.48";
+   __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaLogs";
+     owner = "cooperspencer";
+     repo = "gickup";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-4yBhcs7WHhTcRWJwmtVpTdCLAEnoaXpdFKNal783xxo=";
-+    hash = "sha256-A1rIHvu97Ag4rhkiHmiNid4UfLAjzCxHW+WCFqZ5Rdg=";
+-    hash = "sha256-Wa5G7As/eoRytyojsUSciKkVtJ3SoamyZy5t1vd/WBE=";
++    hash = "sha256-xIr9rRleFBcd++2AW64hmkJ+pIEKP6OBzs1EpLB6uVg=";
    };
  
-   vendorHash = null;
+-  vendorHash = "sha256-MF5nvbtJBJSZ7y1o3dH2F8dcdNJP+cogV1q5b0o9NcM=";
++  vendorHash = "sha256-kgXHjW1wDaueMSo3KnCn45sHp+BbVjyjmeBzoFZLTbI=";
+ 
+   ldflags = [ "-X main.version=${finalAttrs.version}" ];
+ 
