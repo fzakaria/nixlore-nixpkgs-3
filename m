@@ -1,35 +1,31 @@
 From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.fpdf2: skip hash mismatch tests
-Date: Sat, 26 Dec 2026 15:27:44 +0000
-Message-ID: <607676.patch.af739a6b7f9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.odl-renderer: disable failing test due to qrcode version
+Date: Sat, 26 Dec 2026 15:27:45 +0000
+Message-ID: <607676.patch.197809492204@nixpkgs.nixlore.dev>
 In-Reply-To: <607676@nixpkgs.nixlore.dev>
 References: <607676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607676/commits/af739a6b7f9df858bebb7f01fba86948062a1270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607676/commits/197809492204566838efdd588eba9c28dd3de484
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fpdf2/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/odl-renderer/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/fpdf2/default.nix b/pkgs/development/python-modules/fpdf2/default.nix
-index 47a8b23a7fc6..c56ad0279433 100644
---- a/pkgs/development/python-modules/fpdf2/default.nix
-+++ b/pkgs/development/python-modules/fpdf2/default.nix
-@@ -52,7 +52,12 @@ buildPythonPackage rec {
- 
-   disabledTests = [
-     "test_png_url" # tries to download file
-+    "test_flextemplate_elements" # hash mismatch
-+    "test_flextemplate_keep_aspect_ratio" # hash mismatch
-+    "test_flextemplate_rotation" # hash mismatch
-     "test_page_background" # tries to download file
-+    "test_table_with_qrcode" # hash mismatch
-+    "test_template_qrcode" # hash mismatch
-     "test_twitter_emoji_shaping" # hash mismatch
-     "test_twitter_emoji_text" # hash mismatch
+diff --git a/pkgs/development/python-modules/odl-renderer/default.nix b/pkgs/development/python-modules/odl-renderer/default.nix
+index 982a3a002920..7925053a1f12 100644
+--- a/pkgs/development/python-modules/odl-renderer/default.nix
++++ b/pkgs/development/python-modules/odl-renderer/default.nix
+@@ -78,6 +78,8 @@ buildPythonPackage (finalAttrs: {
+     "tests/visual/test_text_rendering.py::TestTextVisualRegression::test_text_size"
+     "tests/visual/test_text_rendering.py::TestTextVisualRegression::test_text_sizes"
+     "tests/visual/test_transform_rendering.py::TestTransformVisualRegression::test_rotated_text"
++    # PNG image output mismatch due to mismatching qrcode version
++    "tests/visual/test_qrcode_rendering.py::TestQRCodeVisualRegression::test_qrcode_text"
    ];
+ 
+   pythonImportsCheck = [
