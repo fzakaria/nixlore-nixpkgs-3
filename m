@@ -1,18 +1,16 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "illia-bobyr" <illia-bobyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.24.8
-Date: Sat, 26 Dec 2026 23:56:00 +0000
-Message-ID: <567590.c8106868722@nixpkgs.nixlore.dev>
-In-Reply-To: <567590@nixpkgs.nixlore.dev>
-References: <567590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isd: skip python metadata check
+Date: Sat, 26 Dec 2026 23:56:27 +0000
+Message-ID: <607351.c8106876512@nixpkgs.nixlore.dev>
+In-Reply-To: <607351@nixpkgs.nixlore.dev>
+References: <607351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#issuecomment-8106868722
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607351#issuecomment-8106876512
+X-GitHub-Login: illia-bobyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd bump this to `0.24.11` but merging it would be blocked by failed dependencies. There are some PRs already that attempted a fix but were closed.
-
-- https://github.com/NixOS/nixpkgs/pull/607791
-- https://github.com/NixOS/nixpkgs/pull/607794
+Not sure why none of the platforms are marked.
+But I can confirm this fixes the issue for me on `x86_64-linux`.
