@@ -1,38 +1,39 @@
 From: "gothpony" <373143378+ihatemicroslop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mango: 0.19.21 -> 0.19.22
-Date: Sat, 26 Dec 2026 15:03:02 +0000
-Message-ID: <607666.patch.76d30d65dfba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] hyprscreenshot: 0.1.0 -> 0.1.1
+Date: Sat, 26 Dec 2026 15:03:03 +0000
+Message-ID: <607666.patch.502942b70f1b@nixpkgs.nixlore.dev>
 In-Reply-To: <607666@nixpkgs.nixlore.dev>
 References: <607666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607666/commits/76d30d65dfba96cabea618c9e06dd4ab9ae4c77f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607666/commits/502942b70f1bb691902ff27de25a7bb86abf9e09
 X-GitHub-Login: ihatemicroslop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mango/package.nix | 4 ++--
+ pkgs/by-name/hy/hyprscreenshot/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mango/package.nix b/pkgs/by-name/ma/mango/package.nix
-index e63e765b43d7..faddf3953a7d 100644
---- a/pkgs/by-name/ma/mango/package.nix
-+++ b/pkgs/by-name/ma/mango/package.nix
-@@ -27,13 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/hy/hyprscreenshot/package.nix b/pkgs/by-name/hy/hyprscreenshot/package.nix
+index bf67bc87c93c..1bfa8989f96b 100644
+--- a/pkgs/by-name/hy/hyprscreenshot/package.nix
++++ b/pkgs/by-name/hy/hyprscreenshot/package.nix
+@@ -27,14 +27,14 @@ in
+ 
+ gcc16Stdenv.mkDerivation (finalAttrs: {
+   pname = "hyprscreenshot";
+-  version = "0.1.0";
++  version = "0.1.1";
    __structuredAttrs = true;
-   strictDeps = true;
-   pname = "mango";
--  version = "0.19.21";
-+  version = "0.19.22";
  
    src = fetchFromGitHub {
-     owner = "mangowm";
-     repo = "mango";
-     tag = finalAttrs.version;
--    hash = "sha256-Xbeg/HmY3GVfCH63cfySX6qmfoXMCKESu2BpFIvPOvI=";
-+    hash = "sha256-9jrjoAAR0qNKWTUwBXi9e7+XfRf5Myp0zChMDk5tzvU=";
+     owner = "hyprwm";
+     repo = "hyprscreenshot";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-EuAXaDaZKIhgbDkSTRe5HjBANTQlgZPzIkAJ7zqvdDE=";
++    hash = "sha256-tBQCaDBSXYaR/yCD2dV+55LHEvevulH0VcyAKAs5BOU=";
    };
  
-   nativeBuildInputs = [
+   # Allow running tests in Release builds.
