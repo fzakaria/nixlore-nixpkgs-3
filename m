@@ -11,6 +11,7 @@ X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226055528.wiJlyKdKLBJEoeHtshTp8z3VI8tyqhiF8LuKfyxZoGY@z>
 
 I'm interested in picking this up to update the git version and apply Ross's ideas where it still makes sense.
 
@@ -18,7 +19,7 @@ The package is now in by-name, and the unstable release needs SDL3 and a few oth
 
 IMO making sure the unstable variant uses the update bot should make it much easier to maintain.
 
-For now, I'm fixing the latest darwin build failure, caused by the clang 23 update.
+For now I'm fixing the latest darwin build failure, caused by the clang 23 update.
 
 @DeeUnderscore @philocalyst are you OK with keeping it in that case? We will need the SDL3 and other changes for the stable variant as soon as upstream cuts the next release, so the work wouldn't be lost even if it is decided to drop it later.
 
