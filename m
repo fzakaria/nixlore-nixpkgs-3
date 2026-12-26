@@ -1,54 +1,19 @@
-From: "zz0-0" <zz0-0@users.noreply.github.com>
+From: "vbrandl" <vbrandl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deepseek-harness: 0.3.0-rc.4 -> 0.4.0-rc.1
-Date: Sat, 26 Dec 2026 18:56:39 +0000
-Message-ID: <607731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psst: 0-unstable-2026-08-18 -> 0-unstable-2026-12-21
+Date: Sat, 26 Dec 2026 19:00:36 +0000
+Message-ID: <601229.r6516500675@nixpkgs.nixlore.dev>
+In-Reply-To: <601229@nixpkgs.nixlore.dev>
+References: <601229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607731
-X-GitHub-Login: zz0-0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601229#pullrequestreview-6516500675
+X-GitHub-Login: vbrandl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226185639.3IXpefI4TPe0FJACRIeV1ihhUWV2ZXye1gGjUaJn_rI@z>
 
-Changelog: https://github.com/deepseek-ai/deepseek-harness/compare/dsh-v0.3.0-rc.4...dsh-v0.4.0-rc.1
+Approved.
 
-AI-assistance disclosure: this PR and its commit were prepared with DeepSeek Harness 0.4.0-rc.1(model: deepseek-flash); the submitter reviewed the change and the test results. The commit includes an Assisted-by: trailer.
+LGTM
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/607731
-base-commit: 899b03920681abd78888ee06a99db38c334d826d
+Reviewed-by: vbrandl <vbrandl@users.noreply.github.com>
