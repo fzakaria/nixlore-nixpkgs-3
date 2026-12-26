@@ -1,55 +1,74 @@
-From: "ihatemicroslop" <ihatemicroslop@users.noreply.github.com>
+From: "gothpony" <373143378+ihatemicroslop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustplayer: 1.1.2-unstable-2024-07-14 -> 1.1.4-unstable-2026-06-02
-Date: Sat, 26 Dec 2026 13:29:37 +0000
-Message-ID: <607637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustplayer: 1.1.2-unstable-2024-07-14 -> 1.1.4-unstable-2026-06-02
+Date: Sat, 26 Dec 2026 13:29:38 +0000
+Message-ID: <607637.patch.39effddea8bd@nixpkgs.nixlore.dev>
+In-Reply-To: <607637@nixpkgs.nixlore.dev>
+References: <607637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607637/commits/39effddea8bdb7e823fd3245bfa51f7fc9c899f6
 X-GitHub-Login: ihatemicroslop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #607211
-rustplayer 1.1.2-unstable-2024-07-14 -> 1.1.4-unstable-2026-06-02
-removed dynamic-lib.patch since it targeted a git dependency that doesn't exist anymore
-
-I used Claude sonnet (the base chat, i didn't use a harness) to figure out the build error
-## Things done
-
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607637
-base-commit: ec2c7280665e330f8ad7d546560ce74f7c69ee8c
+ pkgs/by-name/ru/rustplayer/dynamic-lib.patch | 13 -------------
+ pkgs/by-name/ru/rustplayer/package.nix       | 18 +++++++++---------
+ 2 files changed, 9 insertions(+), 22 deletions(-)
+ delete mode 100644 pkgs/by-name/ru/rustplayer/dynamic-lib.patch
+
+diff --git a/pkgs/by-name/ru/rustplayer/dynamic-lib.patch b/pkgs/by-name/ru/rustplayer/dynamic-lib.patch
+deleted file mode 100644
+index fabb9f1630d7..000000000000
+--- a/pkgs/by-name/ru/rustplayer/dynamic-lib.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/thirdparty/ffmpeg-decoder-rs/Cargo.toml b/thirdparty/ffmpeg-decoder-rs/Cargo.toml
+-index 9db9ac9..4546253 100644
+---- a/thirdparty/ffmpeg-decoder-rs/Cargo.toml
+-+++ b/thirdparty/ffmpeg-decoder-rs/Cargo.toml
+-@@ -20,7 +20,7 @@ default = []
+- rodio_source = ['rodio']
+- 
+- [dependencies]
+--ffmpeg-sys-next = { git="https://github.com/KetaDotCC/rust-ffmpeg-sys.git", branch="master", default-features=false, features=["avcodec", "avformat", "swresample", "static"] }
+-+ffmpeg-sys-next = { git="https://github.com/KetaDotCC/rust-ffmpeg-sys.git", branch="master", default-features=false, features=["avcodec", "avformat", "swresample"] }
+- 
+- thiserror = "1.0"
+- log = "0.4"
+diff --git a/pkgs/by-name/ru/rustplayer/package.nix b/pkgs/by-name/ru/rustplayer/package.nix
+index 254c5511f965..9058097104cd 100644
+--- a/pkgs/by-name/ru/rustplayer/package.nix
++++ b/pkgs/by-name/ru/rustplayer/package.nix
+@@ -10,21 +10,21 @@
+ 
+ rustPlatform.buildRustPackage {
+   pname = "rustplayer";
+-  version = "1.1.2-unstable-2024-07-14";
++  version = "1.1.2-unstable-2026-06-02";
+ 
+   src = fetchFromGitHub {
++    fetchSubmodules = true;
+     owner = "Kingtous";
+     repo = "RustPlayer";
+-    rev = "29a16f01912bc3e92008c7ae2f9569c8d7250bd3";
+-    hash = "sha256-+36dLp54rfNK0lSSTG5+J6y51NUtBhtwfhD7L23J5aY=";
++    rev = "c7012fb0671cc2755d739a52942f66e3ac3bb438";
++    hash = "sha256-Ul1e/aLsEsTBPM3SVUcWcPwy62W4mnjXpllVOXIVEwA=";
+   };
+ 
+-  # This patch is from the source
+-  patches = [
+-    ./dynamic-lib.patch
+-  ];
+-
+-  cargoHash = "sha256-cfr5q44SzJ5iYm8cu/3+RkoPaoUklmOV/UbSdZZbu38=";
++  postPatch = ''
++    substituteInPlace thirdparty/ffmpeg-decoder-rs/Cargo.toml \
++      --replace-fail ', "static", "build"]' ']'
++  ''; 
++  cargoHash = "sha256-Z/bIPcsy97PvabSckNHfJcY96ZlLxi72OMTtFctF/eE=";
+ 
+   nativeBuildInputs = [
+     pkg-config
