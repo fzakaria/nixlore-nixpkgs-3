@@ -1,17 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autopush-rs: disable pythonMetadataCheckPhase for fernet_key
-Date: Sat, 26 Dec 2026 20:45:17 +0000
-Message-ID: <607179.r6516977835@nixpkgs.nixlore.dev>
-In-Reply-To: <607179@nixpkgs.nixlore.dev>
-References: <607179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix broken links in comments
+Date: Sat, 26 Dec 2026 20:12:20 +0000
+Message-ID: <607745.r6516827738@nixpkgs.nixlore.dev>
+In-Reply-To: <607745@nixpkgs.nixlore.dev>
+References: <607745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607179#pullrequestreview-6516977835
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607745#pullrequestreview-6516827738
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226201220.lAnTlc0T7mnhT2vJAswh9810O54_elG_sojagEPSrIk@z>
 
-Approved.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
