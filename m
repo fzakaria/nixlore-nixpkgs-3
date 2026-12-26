@@ -1,30 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "friedow" <friedow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfsort: 0.8.1 -> 0.9.1
-Date: Sat, 26 Dec 2026 11:29:42 +0000
-Message-ID: <607600.c8091870727@nixpkgs.nixlore.dev>
-In-Reply-To: <607600@nixpkgs.nixlore.dev>
-References: <607600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vue-language-server: 3.3.14 -> 3.4.4, remove pnpm_11.27.0 pin, fix build
+Date: Sat, 26 Dec 2026 11:29:58 +0000
+Message-ID: <607459.c8091875351@nixpkgs.nixlore.dev>
+In-Reply-To: <607459@nixpkgs.nixlore.dev>
+References: <607459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607600#issuecomment-8091870727
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607459#issuecomment-8091875351
+X-GitHub-Login: friedow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AlexNabokikh wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: AlexNabokikh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: AlexNabokikh is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+We can revert the pnpm pin, but lets do this seperate of the package update. I'll merge https://github.com/NixOS/nixpkgs/pull/599072 to update the package then you can rebase the pnpm pin revert.
