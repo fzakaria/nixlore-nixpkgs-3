@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] kicad-mcp-server: init at 2.10.0
-Date: Mon, 21 Dec 2026 22:05:20 +0000
-Message-ID: <605735.patch.4812f30568e4@nixpkgs.nixlore.dev>
-In-Reply-To: <605735@nixpkgs.nixlore.dev>
-References: <605735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-tasks: 0.13.0 -> 2.0.4, rename to vault-tasks-tui
+Date: Sat, 26 Dec 2026 21:44:48 +0000
+Message-ID: <601388.r6517240982@nixpkgs.nixlore.dev>
+In-Reply-To: <601388@nixpkgs.nixlore.dev>
+References: <601388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605735/commits/4812f30568e4dd75ccda11963d26c4df169876cf
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601388#pullrequestreview-6517240982
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4812f30568e4dd75ccda11963d26c4df169876cf is not available, so this message has no patch.]
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
