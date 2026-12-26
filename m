@@ -1,31 +1,28 @@
-From: "karaolidis" <karaolidis@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sonarr: skip certificate tests blocked by the darwin sandbox
-Date: Tue, 08 Dec 2026 12:16:52 +0000
-Message-ID: <599217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.flask-session: fix build with flit_core 4.2.0
+Date: Sat, 26 Dec 2026 18:00:44 +0000
+Message-ID: <607713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599217
-X-GitHub-Login: karaolidis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607713
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208121652.iBRfKE0q5rmALvDwuKowoRsOhSj3t7bHspln5ylQLMs@z>
+Message-ID: <20261226180044.HgzsoBu1WKEiYyTT18ijZ_-qLnLfkmTvGpiHcQGHVPM@z>
 
-Skips the certificate tests that need trustd, which is blocked in the darwin sandbox (Hydra doesn't sandbox, so it doesn't hit this). Same set as whisparr_2.
-
-Fixes #599199
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [X] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +47,5 @@ Fixes #599199
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599217
-base-commit: bbb6dead2c1f29df812f2f53f59e2a60e2dd2392
+GitHub: https://github.com/NixOS/nixpkgs/pull/607713
+base-commit: 35ab31de27148e3f199727f83b091cb9babffd5f
