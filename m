@@ -1,33 +1,34 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3Packages.numpy-typing-compat: substituteInPlace -> pythonRelaxBuildSystem for uv_build
-Date: Sat, 26 Dec 2026 19:34:57 +0000
-Message-ID: <607736.patch.1d64d0cb4900@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python3Packages.odp-amsterdam: substituteInPlace -> pythonRelaxBuildSystem for uv_build
+Date: Sat, 26 Dec 2026 19:34:58 +0000
+Message-ID: <607736.patch.43e147f976b5@nixpkgs.nixlore.dev>
 In-Reply-To: <607736@nixpkgs.nixlore.dev>
 References: <607736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607736/commits/1d64d0cb4900be591419ada3bedff4304f7f0fe2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607736/commits/43e147f976b5bbace6edadaa3a32c88a75e5b756
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/numpy-typing-compat/default.nix            | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/python-modules/odp-amsterdam/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/numpy-typing-compat/default.nix b/pkgs/development/python-modules/numpy-typing-compat/default.nix
-index 442244fbc4d9..04bf2c233e88 100644
---- a/pkgs/development/python-modules/numpy-typing-compat/default.nix
-+++ b/pkgs/development/python-modules/numpy-typing-compat/default.nix
-@@ -17,9 +17,7 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/odp-amsterdam/default.nix b/pkgs/development/python-modules/odp-amsterdam/default.nix
+index aa561d438e9f..cc0f70317d71 100644
+--- a/pkgs/development/python-modules/odp-amsterdam/default.nix
++++ b/pkgs/development/python-modules/odp-amsterdam/default.nix
+@@ -25,10 +25,7 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-ZhmfmdH4orby2QH1HQoEKZk6ocTPnBDbDV6vChHa0q8=";
    };
  
-   # uv_build specified with lower and upper bounds, but we're past the upper bound
 -  postPatch = ''
--    sed -i 's/uv_build[<>=0-9.,]*[0-9]/uv_build/g' pyproject.toml
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "uv_build>=0.13,<0.14" "uv_build"
 -  '';
 +  pythonRelaxBuildSystem = [ "uv_build" ];
  
-   build-system = [
-     uv-build
+   build-system = [ uv-build ];
+ 
