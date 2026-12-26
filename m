@@ -1,12 +1,12 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerofs: 2.3.5 -> 2.3.7
-Date: Sat, 26 Dec 2026 16:51:45 +0000
-Message-ID: <584168.r6515842725@nixpkgs.nixlore.dev>
-In-Reply-To: <584168@nixpkgs.nixlore.dev>
-References: <584168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jogger: 1.2.5 -> 2.3.0
+Date: Sat, 26 Dec 2026 16:52:17 +0000
+Message-ID: <600621.r6515845197@nixpkgs.nixlore.dev>
+In-Reply-To: <600621@nixpkgs.nixlore.dev>
+References: <600621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584168#pullrequestreview-6515842725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600621#pullrequestreview-6515845197
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
