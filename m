@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libvirt: enable structuredAttrs, modernize
-Date: Sat, 26 Dec 2026 14:17:34 +0000
-Message-ID: <600058.merged.1798294654@nixpkgs.nixlore.dev>
-In-Reply-To: <600058@nixpkgs.nixlore.dev>
-References: <600058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpunit: 13.5.1 -> 13.5.4
+Date: Sat, 26 Dec 2026 14:19:48 +0000
+Message-ID: <605484.merged.1798294788@nixpkgs.nixlore.dev>
+In-Reply-To: <605484@nixpkgs.nixlore.dev>
+References: <605484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600058
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605484
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3263c126ef9cfd8cbf13587231717589086db5a4.
+Merged into master as 1e5cc46be732b0bc593f2f745fd7eb3796722b20.
