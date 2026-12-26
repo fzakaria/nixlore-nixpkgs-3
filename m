@@ -1,48 +1,15 @@
-From: "Skye Soss" <skye@soss.website>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] below: fix build with LLVM 22
-Date: Sat, 26 Dec 2026 16:18:27 +0000
-Message-ID: <607690.patch.54fda16bc697@nixpkgs.nixlore.dev>
-In-Reply-To: <607690@nixpkgs.nixlore.dev>
-References: <607690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.11] mp4v2: 2.1.3 -> 2.1.4
+Date: Sat, 26 Dec 2026 16:19:12 +0000
+Message-ID: <607664.merged.1798301952@nixpkgs.nixlore.dev>
+In-Reply-To: <607664@nixpkgs.nixlore.dev>
+References: <607664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607690/commits/54fda16bc6979b659f5281554bdd4278cd516606
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607664
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pull in an upstream commit that fixes a compilation, as
--Wincompatible-pointer-types is an error in LLVM 22 instead of just a
-warning.
----
- pkgs/by-name/be/below/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/by-name/be/below/package.nix b/pkgs/by-name/be/below/package.nix
-index 7b57b860120e..6e8c0a05fade 100644
---- a/pkgs/by-name/be/below/package.nix
-+++ b/pkgs/by-name/be/below/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
-+  fetchpatch2,
-   rustPlatform,
-   clang,
-   pkg-config,
-@@ -23,6 +24,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-8+8mBbQSFPcjfBB7y+dgyno+EW82ojhPNxx836gCMik=";
- 
-+  patches = [
-+    (fetchpatch2 {
-+      name = "below-fix-llvm-22-build.patch";
-+      url = "https://github.com/facebookincubator/below/commit/1fa6d036eb8fb9acd3a79c2eb393f1e2f5bd9448.patch?full_index=1";
-+      hash = "sha256-IYvWz1Ajm+KSA+D5zZTorW2oMnp17rVBtpEu9Tsa0RU=";
-+    })
-+  ];
-+
-   prePatch = ''
-     sed -i "s,ExecStart=.*/bin,ExecStart=$out/bin," etc/below.service
-   '';
+Merged into release-26.11 as 9ffa56e965d694ae473f8b8c8da10b7d999f1b13.
