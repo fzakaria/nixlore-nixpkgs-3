@@ -9,11 +9,11 @@ X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226080308.oe0rZ93WPGCIDREKZGAqUZlg0d_QeIKhcxoWmBx-9fY@z>
+Message-ID: <20261226080308.6_mYYtT05QxgzrY2aJ2SNiXXFh2d5bfZsKj6UTmYg0U@z>
 
 ## Things done
 
-simple update
+simple update that fixes the build
 
 - [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [ ] Follows the [automation/AI policy].
