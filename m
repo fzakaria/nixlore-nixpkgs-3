@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf5-fortran: 2.3.0 -> 2.3.1
-Date: Sat, 26 Dec 2026 16:59:21 +0000
-Message-ID: <607613.c8098410356@nixpkgs.nixlore.dev>
-In-Reply-To: <607613@nixpkgs.nixlore.dev>
-References: <607613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.packages.{ghc902Binary,ghc984Binary}: don't expose
+Date: Sat, 26 Dec 2026 16:59:27 +0000
+Message-ID: <469851.closed.1798304367@nixpkgs.nixlore.dev>
+In-Reply-To: <469851@nixpkgs.nixlore.dev>
+References: <469851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607613#issuecomment-8098410356
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469851
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes https://github.com/NixOS/nixpkgs/pull/606899
+Closed without merging.
