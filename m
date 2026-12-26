@@ -1,17 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "2zqa" <2zqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sara: init at 0.12.9
-Date: Sat, 26 Dec 2026 16:49:26 +0000
-Message-ID: <546763.r6515831241@nixpkgs.nixlore.dev>
-In-Reply-To: <546763@nixpkgs.nixlore.dev>
-References: <546763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplenote: 2.27.1 -> 2.27.3
+Date: Sat, 26 Dec 2026 16:50:12 +0000
+Message-ID: <543917.c8098230165@nixpkgs.nixlore.dev>
+In-Reply-To: <543917@nixpkgs.nixlore.dev>
+References: <543917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546763#pullrequestreview-6515831241
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543917#issuecomment-8098230165
+X-GitHub-Login: 2zqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
