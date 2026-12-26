@@ -1,44 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Isaac McQueen" <imcqueendev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/81] castsponsorskip: 0.8.3 -> 0.9.0
-Date: Sat, 26 Dec 2026 17:02:32 +0000
-Message-ID: <607698.patch.24a4dc74846e@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/81] atuin: 18.28.0 -> 18.29.0
+Date: Sat, 26 Dec 2026 17:02:33 +0000
+Message-ID: <607698.patch.656d4b04043c@nixpkgs.nixlore.dev>
 In-Reply-To: <607698@nixpkgs.nixlore.dev>
 References: <607698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/24a4dc74846ed2b1fc68bfeaf02721680686e679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/656d4b04043c97c5239a2655210d05d4ba75de78
 X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+  Changelog: https://github.com/atuinsh/atuin/releases/tag/v18.29.0
 ---
- pkgs/by-name/ca/castsponsorskip/package.nix | 6 +++---
+ pkgs/by-name/at/atuin/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ca/castsponsorskip/package.nix b/pkgs/by-name/ca/castsponsorskip/package.nix
-index 457c3f36e7d4..a5e885f055fc 100644
---- a/pkgs/by-name/ca/castsponsorskip/package.nix
-+++ b/pkgs/by-name/ca/castsponsorskip/package.nix
-@@ -6,7 +6,7 @@
+diff --git a/pkgs/by-name/at/atuin/package.nix b/pkgs/by-name/at/atuin/package.nix
+index 35a2e2a69143..57b1a3b6f31e 100644
+--- a/pkgs/by-name/at/atuin/package.nix
++++ b/pkgs/by-name/at/atuin/package.nix
+@@ -14,16 +14,16 @@
  
- buildGoModule (finalAttrs: {
-   pname = "castsponsorskip";
--  version = "0.8.3";
-+  version = "0.9.0";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "atuin";
+-  version = "18.28.0";
++  version = "18.29.0";
  
-   __structuredAttrs = true;
- 
-@@ -14,10 +14,10 @@ buildGoModule (finalAttrs: {
-     owner = "gabe565";
-     repo = "CastSponsorSkip";
+   src = fetchFromGitHub {
+     owner = "atuinsh";
+     repo = "atuin";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-qPn753aSKlMdSEEN1QYuS3hDYtjL4Pm07mEKY1kI5Ak=";
-+    hash = "sha256-0HhRDqYc+9mNDlIWHWX+WgDvUFag0fUyXgPoNJaNztE=";
+-    hash = "sha256-J2AeVX58Sfl0WgbAJMfhv7OL3vPsF46LpvTyKqZ6KL0=";
++    hash = "sha256-ViD00kcxumxRiemerHPudtRfXId6fEM3lSKgDaZ9Iyo=";
    };
  
--  vendorHash = "sha256-ph6rwr4FxuNpFF5DedsrMEnm28xR11bC7EcaNQJcyug=";
-+  vendorHash = "sha256-ujrs1DNrM5pdgSy+J9kGZhYF4PWgQE/B+rLmLE3PEDQ=";
+-  cargoHash = "sha256-jStFR1P+qEoUj1ibrV0f6yn1j9zptkEq57o0EORx7dU=";
++  cargoHash = "sha256-flLBYaDAOBFKqLPIJq812Ba4zAMF+PQqctUUKRoZk2w=";
  
-   checkFlags =
-     let
+   # atuin's default features include 'check-updates', which do not make sense
+   # for distribution builds. List all other default features.
