@@ -1,90 +1,30 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dawarich: 1.26.1 -> 1.26.4
-Date: Sat, 26 Dec 2026 15:39:47 +0000
-Message-ID: <607678.patch.82a539ba3ca3@nixpkgs.nixlore.dev>
-In-Reply-To: <607678@nixpkgs.nixlore.dev>
-References: <607678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eduke32: 0-unstable-2026-11-26 -> 0-unstable-2026-12-12
+Date: Sat, 26 Dec 2026 15:40:03 +0000
+Message-ID: <603882.c8096809917@nixpkgs.nixlore.dev>
+In-Reply-To: <603882@nixpkgs.nixlore.dev>
+References: <603882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607678/commits/82a539ba3ca3d0d7ab849d51794dffe1bd0ae976
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603882#issuecomment-8096809917
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Freika/dawarich/releases/tag/1.26.2
-https://github.com/Freika/dawarich/releases/tag/1.26.3
-https://github.com/Freika/dawarich/releases/tag/1.26.4
----
- pkgs/by-name/da/dawarich/gemset.nix   | 16 ++++++++--------
- pkgs/by-name/da/dawarich/sources.json |  4 ++--
- 2 files changed, 10 insertions(+), 10 deletions(-)
+@qubitnano wants to merge this PR.
 
-diff --git a/pkgs/by-name/da/dawarich/gemset.nix b/pkgs/by-name/da/dawarich/gemset.nix
-index a0bda24d449d..3fdee5ff0d3a 100644
---- a/pkgs/by-name/da/dawarich/gemset.nix
-+++ b/pkgs/by-name/da/dawarich/gemset.nix
-@@ -485,10 +485,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0pj040wjzqzrjhd4kjabfkfq8mvdw81s8vc9ngw2m0r0xinf8v7k";
-+      sha256 = "0xj6rqdp1agjyrdxcs5y5jmdvaq9jgna4d8h8zlhlgzcgjqakf7d";
-       type = "gem";
-     };
--    version = "1.27.0";
-+    version = "1.27.1";
-   };
-   brakeman = {
-     dependencies = [ "racc" ];
-@@ -2587,10 +2587,10 @@
-     ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "02pn63i2r5z44hcfhxbaag9rvqsyznsliivnn7f3dzaw1a43gz5y";
-+      sha256 = "036pcz6bcbwy40yzgsj2xqwn0mqkjvxfj7cyv8pypmf8psjmkpf5";
-       type = "gem";
-     };
--    version = "8.1.0";
-+    version = "8.2.0";
-   };
-   redis = {
-     groups = [
-@@ -3022,10 +3022,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "17jyr03d0j1vy15dfp6bg048g05w85pywanz1q62jal2k3va0fj8";
-+      sha256 = "145z75bdm4qnb4vp21gyr3kpdcl8vjgnz6xhamxf6jk0yk87s275";
-       type = "gem";
-     };
--    version = "3.7.1";
-+    version = "3.9.0";
-   };
-   sanitize = {
-     dependencies = [
-@@ -3160,10 +3160,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "118fdpg7h1ny1fz6kmiyz6gccvwmb23h6bhsi1hdpf7ib4byq8ia";
-+      sha256 = "09x4lf0sz1f6mpdj40dr631bp472n9c51xl4rh5mhss25m050ix2";
-       type = "gem";
-     };
--    version = "1.3.2";
-+    version = "1.3.3";
-   };
-   simpleidn = {
-     groups = [ "default" ];
-diff --git a/pkgs/by-name/da/dawarich/sources.json b/pkgs/by-name/da/dawarich/sources.json
-index 7d47379f1299..9023acdf3ca9 100644
---- a/pkgs/by-name/da/dawarich/sources.json
-+++ b/pkgs/by-name/da/dawarich/sources.json
-@@ -1,5 +1,5 @@
- {
--  "version": "1.26.1",
--  "hash": "sha256-z+06buLHqG0/7B6gooFLX3uv8SsJZ0EuZzsWST72Ha8=",
-+  "version": "1.26.4",
-+  "hash": "sha256-LI5v+370cGU3Ym7hqKtWfJcZCGUOkdFU4EY2TZtHzbU=",
-   "npmHash": "sha256-byxGNsn7cQbQ84vTy2wMMjsW4WBQOpowkfuLsTEZKmM="
- }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: qubitnano is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: qubitnano is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
