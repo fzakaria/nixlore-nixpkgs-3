@@ -1,31 +1,31 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] canaille: 0.4.5 -> 0.4.6
-Date: Sat, 26 Dec 2026 15:16:25 +0000
-Message-ID: <606887.c8096335506@nixpkgs.nixlore.dev>
-In-Reply-To: <606887@nixpkgs.nixlore.dev>
-References: <606887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: fix build
+Date: Sat, 26 Dec 2026 15:13:59 +0000
+Message-ID: <607305.r6515344901@nixpkgs.nixlore.dev>
+In-Reply-To: <607305@nixpkgs.nixlore.dev>
+References: <607305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606887#issuecomment-8096335506
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607305#pullrequestreview-6515344901
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226151359.b854J0B0lQgtQtTQsFiVQa7IgSMEVqN1wQq2wF22i0s@z>
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This PR builds locally, and with 
 
-Command: `nixpkgs-review pr 606887 --tests`
-Commit: `7e67b08243b79e8a90f094668bde2a6d8d2265fe`
+```nix
+(iosevka-comfy.comfy.overrideAttrs (old: {
+  buildPhase = builtins.replaceStrings
+    [ ''--targets ttf::"$pname" --'' ]
+    [ ''-- ttf::"$pname"'' ]
+    old.buildPhase;
+}))
+```
 
----
-### `aarch64-linux`
+I have my system building again. nixpkgs review gha isn't working for me today, but I'm confident that this PR fixes the problem.
 
-  ✅ 1 test built:
-
-- canaille.tests.canaille
-
-  ✅ 1 package built:
-
-- canaille
+Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
