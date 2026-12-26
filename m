@@ -1,22 +1,67 @@
-From: "recutita" <recutita@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: add shaderc sources for vulkan build
-Date: Tue, 22 Dec 2026 02:08:46 +0000
-Message-ID: <605331.c7933960598@nixpkgs.nixlore.dev>
-In-Reply-To: <605331@nixpkgs.nixlore.dev>
-References: <605331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] platformio: remove marshmallow override
+Date: Sat, 26 Dec 2026 09:28:04 +0000
+Message-ID: <607168.c8089719253@nixpkgs.nixlore.dev>
+In-Reply-To: <607168@nixpkgs.nixlore.dev>
+References: <607168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605331#issuecomment-7933960598
-X-GitHub-Login: recutita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607168#issuecomment-8089719253
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222020846.Eva8QicaqaAZbBmjlZEceWiG_mKOhHk9qzXIEAkKOc0@z>
 
-Currently, there don't seem to be any major functional differences in nixpkgs rev. However, the CMake flag `SHADERC_ENABLE_HLSL` does not exist in Shaderc v2026.1 (added in v2026.2), set at https://github.com/ggml-org/llama.cpp/blob/7b923e60af99239b876f33c192b736623ab573cf/ggml/src/ggml-vulkan/cmake/shaderc/CMakeLists.txt#L60.
+## `nixpkgs-review` result
 
-Furthermore, the upstream seems to assume dependencies newer than the versions pinned in sources.json, at least. In particular, glslang must be 16.6.0 or newer (https://github.com/ggml-org/llama.cpp/blob/7b923e60af99239b876f33c192b736623ab573cf/ggml/src/ggml-vulkan/cmake/shaderc/CMakeLists.txt#L65-L70). Currently, nixpkgs' glslang 16.6.0 meets this requirement.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If we used nixpkgs versions, the build could break when upstream raises the minimum version before nixpkgs catches up.
+Command: `nixpkgs-review pr 607168`
+Commit: `30135b822c0dd195f2794a2badc6af3e793e8435`
 
-And most importantly, the nix package provided upstream uses the same approach as this PR (https://github.com/ggml-org/llama.cpp/blob/3f463db4e79139350ce5ab235de63bcc4bb5efdd/.devops/nix/package.nix#L124-L135). While using fetchurl instead of fetchFromGitHub to match the upstream approach is an option, I'll keep it as is for now.
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- esphome-device-builder
+
+  ✅ 4 packages built:
+
+- esphome
+- meshtasticd
+- platformio (platformio-chrootenv)
+- platformio-core
+
+---
+### `aarch64-darwin`
+
+  ✅ 3 packages built:
+
+- esphome
+- esphome-device-builder
+- platformio (platformio-core)
+
+---
+
+esphome-device-builder
+<pre>
+tests/test_ws_handler_branches.py::test_server_info_carries_desktop_update_capable
+  /build/source/tests/test_ws_handler_branches.py:293: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+  https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+    app[&quot;trusted_site&quot;] = True
+
+tests/test_ws_handler_branches.py::test_server_info_ha_ingress_reflects_x_ingress_path_header
+  /build/source/tests/test_ws_handler_branches.py:240: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+  https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+    app[&quot;device_builder&quot;] = device_builder
+
+tests/test_ws_handler_branches.py::test_server_info_ha_ingress_reflects_x_ingress_path_header
+  /build/source/tests/test_ws_handler_branches.py:241: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+  https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+    app[&quot;trusted_site&quot;] = True
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/helpers/test_standalone_import.py::test_helpers_import_standalone - Failed: Timeout (&gt;30.0s) from pytest-timeout.
+==== 1 failed, 10061 passed, 25 skipped, 575 warnings in 220.39s (0:03:40) =====</pre>
