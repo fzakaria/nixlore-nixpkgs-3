@@ -1,15 +1,15 @@
 From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/81] atuin: 18.28.0 -> 18.29.0 (#607322)
-Date: Sat, 26 Dec 2026 17:03:20 +0000
-Message-ID: <607698.patch.e10db2e5bbdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/81] necesse-server: 1.4.0-27112537 -> 1.4.1-27470417 (#607659)
+Date: Sat, 26 Dec 2026 17:03:21 +0000
+Message-ID: <607698.patch.d44edfb0ccef@nixpkgs.nixlore.dev>
 In-Reply-To: <607698@nixpkgs.nixlore.dev>
 References: <607698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/e10db2e5bbdda05da6ef2fa34b9a44f2086f6762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/d44edfb0ccefea8a573d1d66985a2c3e66def2ae
 X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e10db2e5bbdda05da6ef2fa34b9a44f2086f6762 is a merge and has no patch of its own.]
+[nixlore: commit d44edfb0ccefea8a573d1d66985a2c3e66def2ae is a merge and has no patch of its own.]
