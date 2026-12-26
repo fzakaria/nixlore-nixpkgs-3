@@ -1,109 +1,47 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] hedgewars: 1.0.3 -> 1.1.0
-Date: Sat, 26 Dec 2026 13:29:31 +0000
-Message-ID: <607636.patch.1a26ea8877c0@nixpkgs.nixlore.dev>
-In-Reply-To: <607636@nixpkgs.nixlore.dev>
-References: <607636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] hedgewars: 1.0.3 -> 1.1.0
+Date: Sat, 26 Dec 2026 13:29:25 +0000
+Message-ID: <607636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607636/commits/1a26ea8877c0ac161ce33e9daa822def20f41bdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607636
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226132925.Ftl9g7D7-WJA3EzlWd5Qx0gDYweUYc-qreG_BKj9tL4@z>
 
-Release Notes:
-https://hedgewars.org/node/9523
+My goal is to get rid of users of GHC 9.4. Hedgewars 1.1.0 has rewritten the server in Rust, so that part was easy.
+
+Now, the game seems to be as much working / broken as it was before to me. I can start it up fine, but once I want to start a tutorial, I get some error about the engine failing to start up. The error message is slightly different before and after, but to me it seems like this PR does not make things worse, at least.
+
+I'd be grateful if the maintainers could look into actually fixing this, I'm not really interested in that.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/he/hedgewars/package.nix | 49 ++++++++++++---------------
- 1 file changed, 22 insertions(+), 27 deletions(-)
-
-diff --git a/pkgs/by-name/he/hedgewars/package.nix b/pkgs/by-name/he/hedgewars/package.nix
-index 8f151c2f7187..64d40873eb02 100644
---- a/pkgs/by-name/he/hedgewars/package.nix
-+++ b/pkgs/by-name/he/hedgewars/package.nix
-@@ -1,16 +1,17 @@
- {
-+  cargo,
-   cmake,
--  fetchpatch,
-   fetchurl,
-   ffmpeg,
-   fpc,
--  haskell,
-   lib,
-   libglut,
-   lua5_1,
-   physfs,
-   pkg-config,
--  qt5,
-+  qt6,
-+  rustc,
-+  rustPlatform,
-   SDL2,
-   SDL2_image,
-   SDL2_mixer,
-@@ -21,37 +22,27 @@
- }:
- 
- let
--  inherit (qt5) qtbase qttools wrapQtAppsHook;
--
--  ghc = haskell.packages.ghc94.ghcWithPackages (
--    pkgs: with pkgs; [
--      entropy
--      hslogger
--      regex-tdfa
--      sandi
--      SHA
--      utf8-string
--      vector
--      zlib
--    ]
--  );
-+  inherit (qt6) qtbase qttools wrapQtAppsHook;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hedgewars";
--  version = "1.0.3";
-+  version = "1.1.0";
- 
-   src = fetchurl {
-     url = "https://hedgewars.org/download/releases/hedgewars-src-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-xcGHfAuuE1THXSuVJ7b5qfeemZMuXQix9vfeFwgGYTA=";
-+    hash = "sha256-O8UWXJ5FZZkaJUHvcjz1MTXNWWCn8mz2DCOMMznNuUc=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "hedgewars-ffmpeg-9.patch";
--      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/hedgewars/-/raw/1b03bb9764d38fa6020552174676a9e024d8b18e/ffmpeg-9.patch?inline=false";
--      hash = "sha256-J8W8WvQgcteKoUUVDxBINVhMzmec+UuWWltKZ2aq9Go=";
--    })
--  ];
-+  cargoRoot = "rust";
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      cargoRoot
-+      ;
-+    hash = "sha256-LhoSeOJ5+1LGRVvU0CnY5dDUd7yfqhCBp0ZWGhhDcH8=";
-+  };
- 
-   strictDeps = true;
- 
-@@ -62,7 +53,11 @@ stdenv.mkDerivation (finalAttrs: {
-     qttools
-     wrapQtAppsHook
-   ]
--  ++ lib.optional withServer ghc;
-+  ++ lib.optionals withServer [
-+    rustPlatform.cargoSetupHook
-+    cargo
-+    rustc
-+  ];
- 
-   buildInputs = [
-     ffmpeg
+GitHub: https://github.com/NixOS/nixpkgs/pull/607636
+base-commit: ec2c7280665e330f8ad7d546560ce74f7c69ee8c
