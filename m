@@ -1,18 +1,32 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "ilyagr" <ilyagr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wrappers: Fix build for systems without PIE support (armv7l 32 bit)
-Date: Sat, 26 Dec 2026 18:55:23 +0000
-Message-ID: <607723.c8100746159@nixpkgs.nixlore.dev>
-In-Reply-To: <607723@nixpkgs.nixlore.dev>
-References: <607723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-du: 1.2.4 -> 1.2.6
+Date: Sat, 26 Dec 2026 19:10:22 +0000
+Message-ID: <607596.r6516545873@nixpkgs.nixlore.dev>
+In-Reply-To: <607596@nixpkgs.nixlore.dev>
+References: <607596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607723#issuecomment-8100746159
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607596#pullrequestreview-6516545873
+X-GitHub-Login: ilyagr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226185523.efuGHy7NHt7a4dp5He_6j6EYahkuwyglMOJVHSI2jwc@z>
+Message-ID: <20261226191022.GlDhgl-CdOd_jK0es8GWKhUJywsVgiadSVVZovPg5fs@z>
 
-Thanks for doing this, though I'm questioning whether for now it's a bit simpler to just scope done the static-pie hack to platforms that are absolutely sure about and are deployed commonly (e.g. only apply the flag override for aarch64/x86/x86_64). That should allow to To ublock the 32 bit arm configurations without having to address the harder architectural questions just now...
+Approved.
 
-The additional readelf sanity check makes sense to me, though the changes to lib.systems don't seem obviously correct. Maybe it's fine since static pkgs are only GCC at the moment but maybe there's a better approach there but what happens if e.g. the support becomes GCC version dependent and the driver issue is fixed down the line?
+This worked for me, thanks! I tested on aarch64-darwin:
+
+```
+nix build github:NixOS/nixpkgs/pull/607596/merge#nix-du
+```
+
+AI tested it on linux, seems happy.
+
+Minor optional nits:
+
+The pr description still talks about 1.2.5 and links to its branch, which is a little confusing since that's no longer on nix-du's master.
+
+I'd also consider squashing this into one commit, maybe mention that 1.2.5 was essentially skipped.
+
+Reviewed-by: ilyagr <ilyagr@users.noreply.github.com>
