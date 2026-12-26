@@ -1,60 +1,53 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Kharacternyk" <Kharacternyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pykeepass: fix tests with pyotp 2.12
-Date: Sat, 26 Dec 2026 20:14:01 +0000
-Message-ID: <607720.c8102265930@nixpkgs.nixlore.dev>
-In-Reply-To: <607720@nixpkgs.nixlore.dev>
-References: <607720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.modal: 1.6.2 -> 1.7.1
+Date: Sat, 26 Dec 2026 20:14:15 +0000
+Message-ID: <607750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607720#issuecomment-8102265930
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607750
+X-GitHub-Login: Kharacternyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I have included fixes for connectrpc to improve nixpkgs-review output and be more sure that the modal update doesn't break anything downstream.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`inv type-stubs --verbose` shows the underlying error when `synchronicity` fails rather than a generic "non-zero exit code" message, making debugging easier.
 
-Command: `nixpkgs-review pr 607720`
-Commit: `70b802b1ff357dc568a9cc57551ad83bae1e06ac`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- keepwn
-
-  ✅ 6 packages built:
-
-- python314Packages.pykeepass
-- python314Packages.bundlewrap-keepass
-- passExtensions.pass-import
-- gnome-secrets
-- keepmenu
-- qutebrowser
-
----
-
-keepwn
-<pre>checking for references to /build/ in /nix/store/df9hg4j2p2yhqmywg0sjr3bf90l5y8wi-keepwn-0.5-dist...
-patching script interpreter paths in /nix/store/df9hg4j2p2yhqmywg0sjr3bf90l5y8wi-keepwn-0.5-dist
-shrinking RPATHs of ELF executables and libraries in /nix/store/ma912y95apn70dnm962xrs2gxjwwsk4g-keepwn-0.5
-checking for references to /build/ in /nix/store/ma912y95apn70dnm962xrs2gxjwwsk4g-keepwn-0.5...
-patching script interpreter paths in /nix/store/ma912y95apn70dnm962xrs2gxjwwsk4g-keepwn-0.5
-stripping (with command strip and flags -S -p) in /nix/store/ma912y95apn70dnm962xrs2gxjwwsk4g-keepwn-0.5/lib /nix/store/ma912y95apn70dnm962xrs2gxjwwsk4g-keepwn-0.5/bin
-Rewriting #!/nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11/bin/python3.14 to #!/nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11
-wrapping `/nix/store/ma912y95apn70dnm962xrs2gxjwwsk4g-keepwn-0.5/bin/keepwn&#x27;...
-Executing pythonRemoveTestsDir
-Finished executing pythonRemoveTestsDir
-Running phase: pythonCatchConflictsPhase
-Running phase: pythonRemoveBinBytecodePhase
-Running phase: pythonImportsCheckPhase
-Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: keepwn
-Running phase: pythonMetadataCheckPhase
-Executing pythonMetadataCheckPhase
-The &#x27;keepwn&#x27; derivation has version &#x27;0.5&#x27; but .dist-info/METADATA specifies version &#x27;0.4.0&#x27;.
-This usually means that the wrong version is hardcoded in pyproject.toml or setup.{py,cfg}.
-Use the pyprojectVersionPatchHook or patch the version manually so that the project metadata matches the derivation&#x27;s version.</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/607750
+base-commit: 8c262db27d75405fa35f344d7142d1cd13a4a7cd
