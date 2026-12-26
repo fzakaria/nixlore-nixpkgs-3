@@ -1,15 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] temporal_capi: fix installCheckPhase for cross and static builds
-Date: Sat, 26 Dec 2026 12:48:25 +0000
-Message-ID: <607612.merged.1798289305@nixpkgs.nixlore.dev>
-In-Reply-To: <607612@nixpkgs.nixlore.dev>
-References: <607612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandoc-drawio-filter: fix Python metadata version mismatch
+Date: Sat, 26 Dec 2026 12:49:54 +0000
+Message-ID: <607618.r6514521892@nixpkgs.nixlore.dev>
+In-Reply-To: <607618@nixpkgs.nixlore.dev>
+References: <607618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607612
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607618#pullrequestreview-6514521892
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.11 as c97ef36c346a4a0548f3f1faf51af6bb823d522f.
+Changes requested.
+
+Why not using `pyprojectVersionPatchHook` instead ? That's precisely why that hook was created.
+
+It is also mentioned in the build log:
+
+https://github.com/user-attachments/assets/861c7c05-893c-4e32-b1d5-8ca079b83a56
