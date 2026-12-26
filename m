@@ -1,19 +1,30 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottom: 0.15.0 -> 0.16.0
-Date: Sat, 26 Dec 2026 16:40:51 +0000
-Message-ID: <607202.c8098039841@nixpkgs.nixlore.dev>
-In-Reply-To: <607202@nixpkgs.nixlore.dev>
-References: <607202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samrewritten: 1.6.8 -> 1.6.9
+Date: Sat, 26 Dec 2026 16:41:06 +0000
+Message-ID: <607532.c8098044921@nixpkgs.nixlore.dev>
+In-Reply-To: <607532@nixpkgs.nixlore.dev>
+References: <607532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607202#issuecomment-8098039841
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607532#issuecomment-8098044921
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ClementTsang/bottom/releases/tag/0.16.1
+@LudovicoPiero wants to merge this PR.
 
-> Also there's 0.16.1 with a fix for older macOS, sounds like it's for x86_64-darwin which is no longer supported, so not important to us.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: LudovicoPiero is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: LudovicoPiero is a maintainer of all touched packages on the master branch.
 
-ah, nevermind, continue :)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
