@@ -1,42 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-otbr-api: 3.2.0 -> 3.3.0
-Date: Sat, 26 Dec 2026 10:39:20 +0000
-Message-ID: <607590.patch.638c8e7b3399@nixpkgs.nixlore.dev>
-In-Reply-To: <607590@nixpkgs.nixlore.dev>
-References: <607590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cataclysm-dda{,-git}: enable tests
+Date: Sat, 26 Dec 2026 10:39:22 +0000
+Message-ID: <607591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607590/commits/638c8e7b33997ba6893fb1aef9021290299188ae
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607591
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/python-otbr-api/compare/3.2.0...3.3.0
+closes #219260
 
-Changelog: https://github.com/home-assistant-libs/python-otbr-api/releases/tag/3.3.0
+Tests stay off on darwin for now because `new_character_test.cpp` doesn't compile with libc++ 22 and it also depends on https://github.com/NixOS/nixpkgs/pull/607535.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/python-otbr-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/python-otbr-api/default.nix b/pkgs/development/python-modules/python-otbr-api/default.nix
-index 39a26508f413..ad19427d31ed 100644
---- a/pkgs/development/python-modules/python-otbr-api/default.nix
-+++ b/pkgs/development/python-modules/python-otbr-api/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-otbr-api";
--  version = "3.2.0";
-+  version = "3.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "python-otbr-api";
-     tag = finalAttrs.version;
--    hash = "sha256-GaYzRI1q+7udZd+SfjKB3LJ61KsI44Q5pR8itaJ374I=";
-+    hash = "sha256-Q3ineH/vXGRhyCse3C4FmdGJPr6P3Q/1b2xLEJdSa/U=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/607591
+base-commit: 1f76139c30f15bd77b43b45102037d210758a09c
