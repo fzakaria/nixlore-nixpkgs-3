@@ -1,15 +1,27 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.tuxedo-drivers: 4.25.0 -> 4.26.1_rc
-Date: Sat, 26 Dec 2026 23:57:59 +0000
-Message-ID: <607818.patch.087c06efaf78@nixpkgs.nixlore.dev>
-In-Reply-To: <607818@nixpkgs.nixlore.dev>
-References: <607818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pcscd: use /etc/reader.conf.d
+Date: Sat, 26 Dec 2026 23:56:11 +0000
+Message-ID: <607638.rc5063553901@nixpkgs.nixlore.dev>
+In-Reply-To: <607638.patch.8f8f7d817f00@nixpkgs.nixlore.dev>
+References: <607638@nixpkgs.nixlore.dev> <607638.patch.8f8f7d817f00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607818/commits/087c06efaf78b5bfbfa596a37b86b375354df966
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638#discussion_r5063553901
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 087c06efaf78b5bfbfa596a37b86b375354df966 is not available, so this message has no patch.]
+> diff --git a/nixos/modules/services/hardware/pcscd.nix b/nixos/modules/services/hardware/pcscd.nix
+> @@ -126,17 +126,10 @@ in
+> [...]
+> -      # around it, we force the path to the cfgFile.
+> -      #
+> -      # https://github.com/NixOS/nixpkgs/issues/121088
+> +      # Honor extraArgs
+>        serviceConfig.ExecStart = [
+>          ""
+> -        "${lib.getExe cfg.package} -f -x -c ${cfgFile} ${lib.escapeShellArgs cfg.extraArgs}"
+> +        "${lib.getExe cfg.package} --foreground --auto-exit ${lib.escapeShellArgs cfg.extraArgs}"
+
+I think we can just delete the `ExecStart` override now and put the args in the `PCSCD_ARGS` environment variable.
