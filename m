@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caffeine: sign app bundle with stable identifier for TCC persistence
-Date: Sat, 26 Dec 2026 20:42:46 +0000
-Message-ID: <545653.c8102822256@nixpkgs.nixlore.dev>
-In-Reply-To: <545653@nixpkgs.nixlore.dev>
-References: <545653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.datacache: 1.42.3 -> 2.0.0
+Date: Sat, 26 Dec 2026 20:43:12 +0000
+Message-ID: <607244.merged.1798317792@nixpkgs.nixlore.dev>
+In-Reply-To: <607244@nixpkgs.nixlore.dev>
+References: <607244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545653#issuecomment-8102822256
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607244
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the wrong approach, see https://github.com/NixOS/nixpkgs/issues/517790#issuecomment-5029065896
+Merged into master as 6e4dc74e5832369191cd8e27e1df5a104be30bad.
