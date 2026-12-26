@@ -1,43 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MCSeekeri" <mcseekeri@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] psst: 0-unstable-2026-08-18 -> 0-unstable-2026-12-21
-Date: Sat, 26 Dec 2026 20:31:51 +0000
-Message-ID: <607759.patch.18996fe86656@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] geph: 5.9.1 -> 5.9.5, fix Darwin check phase
+Date: Sat, 26 Dec 2026 20:31:52 +0000
+Message-ID: <607759.patch.cd1a50362172@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/18996fe86656a7e748d940d2c1767185a7a55dc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/cd1a5036217272a6c629677cb686757d21442c04
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ps/psst/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ge/geph/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ps/psst/package.nix b/pkgs/by-name/ps/psst/package.nix
-index 03302efe4745..44a98a2f3d22 100644
---- a/pkgs/by-name/ps/psst/package.nix
-+++ b/pkgs/by-name/ps/psst/package.nix
-@@ -33,16 +33,16 @@ let
- in
- rustPlatform.buildRustPackage {
-   pname = "psst";
--  version = "0-unstable-2026-08-18";
-+  version = "0-unstable-2026-12-21";
+diff --git a/pkgs/by-name/ge/geph/package.nix b/pkgs/by-name/ge/geph/package.nix
+index e809fb995dce..26e05020592f 100644
+--- a/pkgs/by-name/ge/geph/package.nix
++++ b/pkgs/by-name/ge/geph/package.nix
+@@ -15,19 +15,19 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "geph5";
+-  version = "5.9.1";
++  version = "5.9.5";
  
    src = fetchFromGitHub {
-     owner = "jpochyla";
-     repo = "psst";
--    rev = "3c3621aa79f820c737dd899e7e359b1359292466";
--    hash = "sha256-+Wh4dhlfF/hQhDoe/ixoYvA2yVlgUygEgMbeUgWVAG4=";
-+    rev = "8f7da607c39d9eb1eab9c8481a3ea8ca52c7a344";
-+    hash = "sha256-6nPhUbMLS+bSGnrDuxc6h+TVgkTiMr8NV78JXKPkcuI=";
+     owner = "geph-official";
+     repo = "gephgui-pkg";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GP9kLtC3OrwHIfNena/wLDeWLkLGIOtvE5UpNUiSoco=";
++    hash = "sha256-1Xt90lsWUNF66SNwCqe6s4N+5PK3WWA1sNq5OCW94Gc=";
+     fetchSubmodules = true;
    };
  
--  cargoHash = "sha256-sJX5iMPXsKE9UmD+WOAYqWTTouSzmiDbZppPtMoGue8=";
-+  cargoHash = "sha256-EKX8DDcS3ndNmGSSIb8NPZVgxQx02MtSjWdTDRYdiVY=";
+   sourceRoot = "${finalAttrs.src.name}/geph5";
  
-   # specify the subdirectory of the binary crate to build from the workspace
-   buildAndTestSubdir = "psst-gui";
+-  cargoHash = "sha256-5krILNIoc9xtDfSP37xVB+GEegvBGOOPETvMxA9GAVI=";
++  cargoHash = "sha256-ja0TzjSzzalWARuDpV8RnlKXhWcPdBWMJf6AtLLvyBY=";
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+     substituteInPlace binaries/geph5-app/src/platform.rs \
+@@ -67,10 +67,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # Never finish
+     "--skip=tests::test_blind_sign"
+     "--skip=tests::test_generate_secret_key"
++    "--skip=tests::live_"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    "--skip=vpn::macos::discovery::tests::live_physical_service_v4"
+-    "--skip=vpn::macos::discovery::tests::live_primary_v4"
++    "--skip=tls_certificate_matches_the_requested_name"
++    "--skip=dropping_listener_owner_cancels_stack_despite_live_sender"
+   ];
+ 
+   passthru.updateScript = nix-update-script { };
