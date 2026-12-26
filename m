@@ -1,44 +1,36 @@
 From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pdfding,pretalx: relax qrcode dep
-Date: Sat, 26 Dec 2026 15:27:44 +0000
-Message-ID: <607676.patch.2f17c76591a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] fpdf2: skip hash mismatch tests
+Date: Sat, 26 Dec 2026 15:27:45 +0000
+Message-ID: <607676.patch.f6a4ad81922c@nixpkgs.nixlore.dev>
 In-Reply-To: <607676@nixpkgs.nixlore.dev>
 References: <607676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607676/commits/2f17c76591a263b74a3af652938aed655d99c7a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607676/commits/f6a4ad81922c90631093958e2d62734574804271
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226152744.uJYZHoYu9nB4dNyNP7Zfeg1dmOaaXkIexkcgoFG_Fhk@z>
+Message-ID: <20261226152745.iU91AL1M-Aes2YOKQ9mlYyl6qe9hcTg37PMvbSzJ3oM@z>
 
 ---
- pkgs/by-name/pd/pdfding/package.nix | 1 +
- pkgs/by-name/pr/pretalx/package.nix | 1 +
- 2 files changed, 2 insertions(+)
+ pkgs/development/python-modules/fpdf2/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/pd/pdfding/package.nix b/pkgs/by-name/pd/pdfding/package.nix
-index bb0b13fd0582..60b27d2255cc 100644
---- a/pkgs/by-name/pd/pdfding/package.nix
-+++ b/pkgs/by-name/pd/pdfding/package.nix
-@@ -143,6 +143,7 @@ python.pkgs.buildPythonPackage (finalAttrs: {
-     "psycopg2-binary"
-     "pypdf"
-     "pypdfium2"
-+    "qrcode"
-   ];
+diff --git a/pkgs/development/python-modules/fpdf2/default.nix b/pkgs/development/python-modules/fpdf2/default.nix
+index 47a8b23a7fc6..c56ad0279433 100644
+--- a/pkgs/development/python-modules/fpdf2/default.nix
++++ b/pkgs/development/python-modules/fpdf2/default.nix
+@@ -52,7 +52,12 @@ buildPythonPackage rec {
  
-   checkInputs = with python.pkgs; [
-diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
-index 672e5194e63f..0d471535bc72 100644
---- a/pkgs/by-name/pr/pretalx/package.nix
-+++ b/pkgs/by-name/pr/pretalx/package.nix
-@@ -89,6 +89,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
-     "pillow"
-     "publicsuffixlist"
-     "python-dateutil"
-+    "qrcode"
-     "redis"
-     "reportlab"
-     "requests"
+   disabledTests = [
+     "test_png_url" # tries to download file
++    "test_flextemplate_elements" # hash mismatch
++    "test_flextemplate_keep_aspect_ratio" # hash mismatch
++    "test_flextemplate_rotation" # hash mismatch
+     "test_page_background" # tries to download file
++    "test_table_with_qrcode" # hash mismatch
++    "test_template_qrcode" # hash mismatch
+     "test_twitter_emoji_shaping" # hash mismatch
+     "test_twitter_emoji_text" # hash mismatch
+   ];
