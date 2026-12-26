@@ -1,89 +1,15 @@
-From: "Christian Friedow" <christian@friedow.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/24] postgres-websockets: add DutchGerman and friedow to maintainers
-Date: Sat, 26 Dec 2026 13:39:24 +0000
-Message-ID: <607638.patch.b46c87b0a37c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_10/24]_postgres-websockets:_add_DutchGerman_and_friedow_?= =?utf-8?q?to_maintainers_(#607=E2=80=A6?=
+Date: Sat, 26 Dec 2026 13:39:25 +0000
+Message-ID: <607638.patch.1cfb246e1db3@nixpkgs.nixlore.dev>
 In-Reply-To: <607638@nixpkgs.nixlore.dev>
 References: <607638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638/commits/b46c87b0a37c9f42a0108870b8cd7d21a5d60a9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638/commits/1cfb246e1db3bf5b49800563057b1d3d837c7dd6
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/databases/postgres-websockets.nix   | 7 +++++++
- nixos/tests/postgres-websockets.nix                        | 7 +++++++
- .../haskell-modules/configuration-hackage2nix/main.yaml    | 4 ++++
- pkgs/development/haskell-modules/hackage-packages.nix      | 4 ++++
- 4 files changed, 22 insertions(+)
-
-diff --git a/nixos/modules/services/databases/postgres-websockets.nix b/nixos/modules/services/databases/postgres-websockets.nix
-index 47af70fbdb14..03d17f6e19bb 100644
---- a/nixos/modules/services/databases/postgres-websockets.nix
-+++ b/nixos/modules/services/databases/postgres-websockets.nix
-@@ -23,6 +23,13 @@ let
- in
- 
- {
-+  meta = {
-+    maintainers = with lib.maintainers; [
-+      DutchGerman
-+      friedow
-+    ];
-+  };
-+
-   options.services.postgres-websockets = {
-     enable = lib.mkEnableOption "postgres-websockets";
- 
-diff --git a/nixos/tests/postgres-websockets.nix b/nixos/tests/postgres-websockets.nix
-index 6e8bc7ce407f..0766ee978414 100644
---- a/nixos/tests/postgres-websockets.nix
-+++ b/nixos/tests/postgres-websockets.nix
-@@ -2,6 +2,13 @@
- {
-   name = "postgres-websockets";
- 
-+  meta = {
-+    maintainers = with lib.maintainers; [
-+      DutchGerman
-+      friedow
-+    ];
-+  };
-+
-   nodes.machine =
-     {
-       config,
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index cad9585b85d4..9203761447a3 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -211,8 +211,12 @@ package-maintainers:
-     - pava
-     - slynx
-     - tlynx
-+  DutchGerman:
-+    - postgres-websockets
-   erictapen:
-     - hakyll
-+  friedow:
-+    - postgres-websockets
-   gridaphobe:
-     - located-base
-   iblech:
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 909c25e1b5e9..93913ec2aed3 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -555762,6 +555762,10 @@ self: {
-       description = "Middleware to map LISTEN/NOTIFY messages to Websockets";
-       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-       mainProgram = "postgres-websockets";
-+      maintainers = [
-+        lib.maintainers.DutchGerman
-+        lib.maintainers.friedow
-+      ];
-     }
-   ) { };
- 
+[nixlore: commit 1cfb246e1db3bf5b49800563057b1d3d837c7dd6 is a merge and has no patch of its own.]
