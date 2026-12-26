@@ -1,49 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ctx7: 0.13.3 -> 0.13.9
-Date: Sat, 26 Dec 2026 15:11:36 +0000
-Message-ID: <607669.patch.8898d6ff61d9@nixpkgs.nixlore.dev>
-In-Reply-To: <607669@nixpkgs.nixlore.dev>
-References: <607669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.mypy-boto3-*: updates
+Date: Sat, 26 Dec 2026 15:12:35 +0000
+Message-ID: <607595.c8096258608@nixpkgs.nixlore.dev>
+In-Reply-To: <607595@nixpkgs.nixlore.dev>
+References: <607595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607669/commits/8898d6ff61d9aa70180405fa73ae791c90634a79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607595#issuecomment-8096258608
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ct/ctx7/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ct/ctx7/package.nix b/pkgs/by-name/ct/ctx7/package.nix
-index f691a2307cc2..44c0189fe227 100644
---- a/pkgs/by-name/ct/ctx7/package.nix
-+++ b/pkgs/by-name/ct/ctx7/package.nix
-@@ -17,7 +17,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ctx7";
--  version = "0.13.3";
-+  version = "0.13.9";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "upstash";
-     repo = "context7";
-     tag = "${finalAttrs.pname}@${finalAttrs.version}";
--    hash = "sha256-0fHp4vIyB1HrwsTmkebSe70eYVq0c1FTqX/e9MtECwM=";
-+    hash = "sha256-dsZo5lDGQfokeCvJTFSiIi7aS8+AuO1b9ukg7fbYi2M=";
-   };
- 
-   nativeBuildInputs = [
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-jvLNIFdr4tWkYVT4v4HwaaCw9d68KWIFpHRY5v3g+8g=";
-+    hash = "sha256-CtzBxOJWPLnImnGOy1M6z5RgB4YA8g0q+bESbPd5mVQ=";
-   };
- 
-   buildPhase = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607595`
+Commit: `39238b5d40b017425fc57fe8d0268a13019dc88a`
+
+---
+### `x86_64-linux`
+
+  ✅ 15 packages built:
+
+- python314Packages.boto3-stubs
+- python315Packages.boto3-stubs
+- python314Packages.mypy-boto3-medialive
+- python314Packages.mypy-boto3-lightsail
+- python314Packages.mypy-boto3-sagemaker
+- python314Packages.mypy-boto3-ec2
+- python315Packages.mypy-boto3-ec2
+- python315Packages.mypy-boto3-mediatailor
+- python315Packages.mypy-boto3-lightsail
+- python315Packages.mypy-boto3-medialive
+- python314Packages.mypy-boto3-mediatailor
+- aws-sam-cli
+- python315Packages.mypy-boto3-sagemaker
+- python314Packages.mypy-boto3-cognito-idp
+- python315Packages.mypy-boto3-cognito-idp
