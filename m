@@ -1,61 +1,44 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg{4,6,7,8,9,}{,-headless,-full}: fix compat with vulkan-headers 1.4.370
-Date: Sat, 26 Dec 2026 05:03:23 +0000
-Message-ID: <607467.c8085120750@nixpkgs.nixlore.dev>
-In-Reply-To: <607467@nixpkgs.nixlore.dev>
-References: <607467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vhost-device-sound: 0.2.0 -> 0.4.0
+Date: Sat, 26 Dec 2026 05:07:26 +0000
+Message-ID: <604912.c8085190891@nixpkgs.nixlore.dev>
+In-Reply-To: <604912@nixpkgs.nixlore.dev>
+References: <604912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607467#issuecomment-8085120750
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604912#issuecomment-8085190891
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 2e3d77c2496c65d81aafbd2690a41c1da2ad66f4 → b3d35aeeae699656fe0b38f0129f09e24c66cbe2
-```sh
-npb -p ffmpeg_4-headless -p ffmpeg_6-headless -p ffmpeg_7-headless -p ffmpeg_8-headless -p ffmpeg_9-headless -p ffmpeg-headless -s x86_64-linux -s aarch64-linux --base 2e3d77c24962
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+## :white_check_mark: `nixpkgs-review` result
 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 604912`
+Commit: [`3fbce2d0056be82bb9312ea7f2dc328c257ea1b9`](https://github.com/NixOS/nixpkgs/commit/3fbce2d0056be82bb9312ea7f2dc328c257ea1b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3fbce2d0056be82bb9312ea7f2dc328c257ea1b9..pull/604912/head))
+Merge: [`8c5907124c4469c598fc6a93466840b5b78824d7`](https://github.com/NixOS/nixpkgs/commit/8c5907124c4469c598fc6a93466840b5b78824d7)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/51900350853/attempts/1
+
+---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-✅ → ✅ · 2 packages
-- `ffmpeg_4-headless.tests.pkg-config`
-- `ffmpeg_4-headless`
+- vhost-device-sound
 
-🚫 → ✅ · 5 packages (4 unique)
-- `ffmpeg-headless.tests.pkg-config` = `ffmpeg_9-headless.tests.pkg-config`
-- `ffmpeg_6-headless.tests.pkg-config`
-- `ffmpeg_7-headless.tests.pkg-config`
-- `ffmpeg_8-headless.tests.pkg-config`
-
-❌ → ✅ · 5 packages (4 unique)
-- `ffmpeg-headless` = `ffmpeg_9-headless`
-- `ffmpeg_6-headless`
-- `ffmpeg_7-headless`
-- `ffmpeg_8-headless`
-
+---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-✅ → ✅ · 2 packages
-- `ffmpeg_4-headless.tests.pkg-config`
-- `ffmpeg_4-headless`
+- vhost-device-sound
 
-🚫 → ✅ · 5 packages (4 unique)
-- `ffmpeg-headless.tests.pkg-config` = `ffmpeg_9-headless.tests.pkg-config`
-- `ffmpeg_6-headless.tests.pkg-config`
-- `ffmpeg_7-headless.tests.pkg-config`
-- `ffmpeg_8-headless.tests.pkg-config`
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-❌ → ✅ · 5 packages (4 unique)
-- `ffmpeg-headless` = `ffmpeg_9-headless`
-- `ffmpeg_6-headless`
-- `ffmpeg_7-headless`
-- `ffmpeg_8-headless`
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
