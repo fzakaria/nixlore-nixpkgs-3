@@ -1,61 +1,58 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "Benno Bielmeier" <nix@bbenno.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] graylog-7_2: init at 7.2.3
-Date: Sat, 26 Dec 2026 09:08:53 +0000
-Message-ID: <607558@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/graylog: test graylog-7_2 with opensearch
+Date: Sat, 26 Dec 2026 09:08:55 +0000
+Message-ID: <607558.patch.882cb8b774e3@nixpkgs.nixlore.dev>
+In-Reply-To: <607558@nixpkgs.nixlore.dev>
+References: <607558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607558/commits/882cb8b774e32477387e9e6c81c33d93365d0234
 X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226090853.H4rk8gQXSDUfnHpHzzJPVCjjllOyPMGYqajtPG97FVU@z>
-
-Ref: #499333
-
-This PR adds graylog-7_2 and moves the NixOS test to it, on OpenSearch instead of Elasticsearch.
-According to upstream's compatibility matrix, It also accepts our OpenSearch 3.5.0, so no opensearch-2 is needed, unlike #508573.
-
-A follow-up PR removes 6.x and makes 7.2 the module default. Until then the default stays at 6.0.
-
-Side-note on  #599290: CVE-2026-142307 is still unfixed in 7.2.3, so this does not resolve the vuln issue.
 
 Assisted-by: Claude Code (claude-sonnet-5-6)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607558
-base-commit: b998ec52453ddf0792bb608df03912de0173bff4
+ nixos/tests/graylog.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/tests/graylog.nix b/nixos/tests/graylog.nix
+index 32c419378713..0f3226801bf4 100644
+--- a/nixos/tests/graylog.nix
++++ b/nixos/tests/graylog.nix
+@@ -1,7 +1,7 @@
+ { pkgs, lib, ... }:
+ {
+   name = "graylog";
+-  meta.maintainers = [ ];
++  meta.maintainers = with lib.maintainers; [ bbenno ];
+ 
+   nodes.machine =
+     { pkgs, ... }:
+@@ -10,14 +10,11 @@
+       virtualisation.diskSize = 1024 * 6;
+ 
+       services.mongodb.enable = true;
+-      services.elasticsearch.enable = true;
+-      services.elasticsearch.extraConf = ''
+-        network.publish_host: 127.0.0.1
+-        network.bind_host: 127.0.0.1
+-      '';
++      services.opensearch.enable = true;
+ 
+       services.graylog = {
+         enable = true;
++        package = pkgs.graylog-7_2;
+         passwordSecret = "YGhZ59wXMrYOojx5xdgEpBpDw2N6FbhM4lTtaJ1KPxxmKrUvSlDbtWArwAWMQ5LKx1ojHEVrQrBMVRdXbRyZLqffoUzHfssc";
+         elasticsearchHosts = [ "http://localhost:9200" ];
+ 
+@@ -127,7 +124,7 @@
+ 
+       machine.succeed(
+           'test "$(curl -X GET '
+-          + "-sSfL 'http://127.0.0.1:9000/api/search/universal/relative?query=*' "
++          + "-sSfL 'http://127.0.0.1:9000/api/search/universal/relative?query=*&range=0' "
+           + f"-u {session}:session "
+           + "-H 'Accept: application/json' "
+           + "-H 'Content-Type: application/json' "
