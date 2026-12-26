@@ -1,48 +1,76 @@
-From: "pradyuman" <pradyuman@users.noreply.github.com>
+From: "Pradyuman Vig" <me@pmn.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.options: expose declarationPositions to transformOptions
-Date: Sat, 26 Dec 2026 09:48:29 +0000
-Message-ID: <607575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.options: expose declarationPositions to transformOptions
+Date: Sat, 26 Dec 2026 09:48:30 +0000
+Message-ID: <607575.patch.c84d9ef4a747@nixpkgs.nixlore.dev>
+In-Reply-To: <607575@nixpkgs.nixlore.dev>
+References: <607575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607575/commits/c84d9ef4a7472008168bd4a0b0888587e5dffca3
 X-GitHub-Login: pradyuman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While generating documentation for [nix-vmware-fusion](https://github.com/pradyuman/nix-vmware-fusion), I realized that `lib.optionAttrSetToDocList` drops `declarationPositions`, which meant I had to recursively traverse the options myself to retrieve that information.
-
-This change makes `declarationPositions` available to `transformOptions`, building on #174460 and #249243. I've filtered it out of `optionsNix` and `optionsJSON` to preserve the existing schema, but I'm open to including it if we don't think it will cause issues for consumers.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607575
-base-commit: d16b7cc1493122894f6b341ba8e0da0fe54839cb
+ lib/options.nix                        | 1 +
+ lib/tests/misc.nix                     | 6 +++++-
+ lib/tests/modules/types-attrTag.nix    | 3 +++
+ nixos/lib/make-options-doc/default.nix | 1 +
+ 4 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/lib/options.nix b/lib/options.nix
+index 158cbac09613..c6afdce0becd 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -580,6 +580,7 @@ rec {
+           inherit name;
+           description = opt.description or null;
+           declarations = filter (x: x != unknownModule) opt.declarations;
++          declarationPositions = filter (pos: pos.file != unknownModule) (opt.declarationPositions or [ ]);
+           internal = opt.internal or false;
+           visible = if isBool visible then visible else visible == "shallow";
+           readOnly = opt.readOnly or false;
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index e44bf7cee071..7e170020d015 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -3638,7 +3638,11 @@ runTests {
+           modules = [ module ];
+         };
+       in
+-      filter (o: o.name == "empty-value") (optionAttrSetToDocList eval.options);
++      pipe eval.options [
++        optionAttrSetToDocList
++        (filter (o: o.name == "empty-value"))
++        (map (o: removeAttrs o [ "declarationPositions" ]))
++      ];
+     expected = [
+       {
+         declarations = [ ];
+diff --git a/lib/tests/modules/types-attrTag.nix b/lib/tests/modules/types-attrTag.nix
+index 167f839c027c..681e021d357c 100644
+--- a/lib/tests/modules/types-attrTag.nix
++++ b/lib/tests/modules/types-attrTag.nix
+@@ -121,6 +121,9 @@ in
+       assert config.merged.extensi-foo == { extensible = "foo"; };
+       assert config.merged.extensi-bar == { extensible = "bar"; };
+       assert config.docs."submodules.<name>.foo.bar".declarations == [ __curPos.file ];
++      assert
++        lib.catAttrs "file" config.docs."submodules.<name>.foo.bar".declarationPositions
++        == [ __curPos.file ];
+       assert config.docs."submodules.<name>.foo.bar".type == "signed integer";
+       assert
+         lib.length
+diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+index d92d18957a94..ddd5bccd5b81 100644
+--- a/nixos/lib/make-options-doc/default.nix
++++ b/nixos/lib/make-options-doc/default.nix
+@@ -168,6 +168,7 @@ let
+         "name"
+         "visible"
+         "internal"
++        "declarationPositions"
+       ];
+     }) optionsList
+   );
