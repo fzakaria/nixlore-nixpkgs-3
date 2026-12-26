@@ -1,21 +1,43 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] phpunit: 13.4.6 -> 13.5.4
-Date: Sat, 26 Dec 2026 14:26:19 +0000
-Message-ID: <607654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpunit: 13.4.6 -> 13.5.4
+Date: Sat, 26 Dec 2026 14:26:20 +0000
+Message-ID: <607654.patch.ca62dc87a474@nixpkgs.nixlore.dev>
+In-Reply-To: <607654@nixpkgs.nixlore.dev>
+References: <607654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607654/commits/ca62dc87a4745cff78f8e40d31658d2c15ab45fb
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #605484 to `release-26.11`.
-
-The automatic backport failed because `release-26.11` is still on phpunit 13.4.6, so the update was applied directly from 13.4.6 to 13.5.4.
-
-- [x] Built `phpunit` on x86_64-linux (including `versionCheckHook`)
-
+(cherry picked from commit 2842136dd5c70e82bbc8257aa26f5f77ccaf95be)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607654
-base-commit: de77d7f9eb242c247a053146f8dfba42a43b0086
+ pkgs/by-name/ph/phpunit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
+index ae0469c5c9fa..67d1d730a986 100644
+--- a/pkgs/by-name/ph/phpunit/package.nix
++++ b/pkgs/by-name/ph/phpunit/package.nix
+@@ -8,16 +8,16 @@
+ 
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "phpunit";
+-  version = "13.4.6";
++  version = "13.5.4";
+ 
+   src = fetchFromGitHub {
+     owner = "sebastianbergmann";
+     repo = "phpunit";
+     tag = finalAttrs.version;
+-    hash = "sha256-m+lAdrfqvHP6TmOU3cBjLAOtnTEoK2SJHb+8N7aYtb8=";
++    hash = "sha256-IVAhCY6FRicFWMGPpGQvwihe8pjSa8lLBnKAb9muqmQ=";
+   };
+ 
+-  vendorHash = "sha256-eU4LeTi/bP1/U+1s6hYzvLNQi5DC7wU7q48tvwy3Z5w=";
++  vendorHash = "sha256-d5El6hojIQiz7Gs5c+JbLrbqNH4CoBsSSUIbvIMRzrk=";
+ 
+   passthru = {
+     updateScript = nix-update-script { };
