@@ -1,358 +1,267 @@
 From: "Malte Voos" <git@mal.tc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] libguestfs-appliance-nix: init
-Date: Sat, 26 Dec 2026 18:37:00 +0000
-Message-ID: <607728.patch.aad85f6fabae@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] libguestfs-appliance: rename to libguestfs-appliance-fedora
+Date: Sat, 26 Dec 2026 18:37:01 +0000
+Message-ID: <607728.patch.49c93b6e1bf5@nixpkgs.nixlore.dev>
 In-Reply-To: <607728@nixpkgs.nixlore.dev>
 References: <607728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607728/commits/aad85f6fabae9e5223dec2c74e15388afc0a3a6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607728/commits/49c93b6e1bf527aed461ab4a0fc171ca7b26f805
 X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../li/libguestfs-appliance-nix/package.nix   | 308 ++++++++++++++++++
- .../libguestfs-with-appliance-nix/package.nix |  17 +
- 2 files changed, 325 insertions(+)
- create mode 100644 pkgs/by-name/li/libguestfs-appliance-nix/package.nix
- create mode 100644 pkgs/by-name/li/libguestfs-with-appliance-nix/package.nix
+ pkgs/by-name/gu/guestfs-tools/package.nix     |  8 ++--
+ .../libguestfs-appliance-fedora/package.nix   | 42 +++++++++++++++++++
+ .../li/libguestfs-appliance/package.nix       | 42 -------------------
+ .../package.nix                               | 28 +++++++++++++
+ .../li/libguestfs-with-appliance/package.nix  | 28 -------------
+ pkgs/by-name/vi/virt-v2v/package.nix          |  4 +-
+ pkgs/top-level/aliases.nix                    |  2 +
+ 7 files changed, 78 insertions(+), 76 deletions(-)
+ create mode 100644 pkgs/by-name/li/libguestfs-appliance-fedora/package.nix
+ delete mode 100644 pkgs/by-name/li/libguestfs-appliance/package.nix
+ create mode 100644 pkgs/by-name/li/libguestfs-with-appliance-fedora/package.nix
+ delete mode 100644 pkgs/by-name/li/libguestfs-with-appliance/package.nix
 
-diff --git a/pkgs/by-name/li/libguestfs-appliance-nix/package.nix b/pkgs/by-name/li/libguestfs-appliance-nix/package.nix
+diff --git a/pkgs/by-name/gu/guestfs-tools/package.nix b/pkgs/by-name/gu/guestfs-tools/package.nix
+index 6f4ffd401b7a..76bd6c8c4576 100644
+--- a/pkgs/by-name/gu/guestfs-tools/package.nix
++++ b/pkgs/by-name/gu/guestfs-tools/package.nix
+@@ -13,7 +13,7 @@
+   gnupg,
+   hivex,
+   json_c,
+-  libguestfs-with-appliance,
++  libguestfs-with-appliance-fedora,
+   libosinfo,
+   libvirt,
+   libxml2,
+@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+     hivex
+     json_c
+-    libguestfs-with-appliance
++    libguestfs-with-appliance-fedora
+     libosinfo
+     libvirt
+     libxml2
+@@ -89,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   makeFlags = [
+-    "LIBGUESTFS_PATH=${libguestfs-with-appliance}/lib/guestfs"
++    "LIBGUESTFS_PATH=${libguestfs-with-appliance-fedora}/lib/guestfs"
+   ];
+ 
+   installFlags = [
+@@ -115,7 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
+         makeFullPerlPath [
+           hivex
+           libintl-perl
+-          libguestfs-with-appliance
++          libguestfs-with-appliance-fedora
+         ]
+       }
+ 
+diff --git a/pkgs/by-name/li/libguestfs-appliance-fedora/package.nix b/pkgs/by-name/li/libguestfs-appliance-fedora/package.nix
 new file mode 100644
-index 000000000000..d775717004f4
+index 000000000000..21751773fab6
 --- /dev/null
-+++ b/pkgs/by-name/li/libguestfs-appliance-nix/package.nix
-@@ -0,0 +1,308 @@
++++ b/pkgs/by-name/li/libguestfs-appliance-fedora/package.nix
+@@ -0,0 +1,42 @@
 +{
 +  lib,
-+  stdenv,
-+  closureInfo,
-+  makeInitrd,
-+  makeModulesClosure,
-+  nukeReferences,
-+  runCommand,
-+  srcOnly,
-+  symlinkJoin,
-+  e2fsprogs,
-+  fakeroot,
-+  libfaketime,
-+
-+  libguestfs,
-+  supermin,
-+  linuxPackages,
-+
-+  acl,
-+  attr,
-+  bash,
-+  binutils-unwrapped,
-+  btrfs-progs,
-+  bzip2,
-+  clevis,
-+  coreutils,
-+  cpio,
-+  cryptsetup,
-+  dhcpcd,
-+  diffutils,
-+  dosfstools,
-+  eudev,
-+  file,
-+  findutils,
-+  gawk,
-+  gnugrep,
-+  gnused,
-+  gnutar,
-+  gptfdisk,
-+  gzip,
-+  iproute2,
-+  kmod,
-+  ldmtool,
-+  less,
-+  libxml2,
-+  lsof,
-+  lsscsi,
-+  lvm2,
-+  lzop,
-+  mdadm,
-+  mtools,
-+  ntfs3g,
-+  parted,
-+  pciutils,
-+  procps,
-+  psmisc,
-+  rsync,
-+  scrub,
-+  squashfs-tools,
-+  strace,
-+  syslinux,
-+  util-linux,
-+  xfsprogs,
-+  xz,
-+  zerofree,
-+  zstd,
++  stdenvNoCC,
++  fetchurl,
 +}:
 +
-+let
-+  kernel = linuxPackages.kernel;
-+
-+  appliancePackages = [
-+    libguestfs.guestfsd
-+    kernel.modules
-+
-+    # list adapted from
-+    # https://github.com/libguestfs/libguestfs/blob/v1.60.1/appliance/packagelist.in
-+    acl
-+    attr
-+    bash
-+    binutils-unwrapped
-+    btrfs-progs
-+    bzip2
-+    clevis
-+    coreutils
-+    cpio
-+    cryptsetup
-+    dhcpcd
-+    diffutils
-+    dosfstools
-+    e2fsprogs
-+    eudev
-+    file
-+    findutils
-+    gawk
-+    gnugrep
-+    gnused
-+    gnutar
-+    gptfdisk
-+    gzip
-+    iproute2
-+    kmod
-+    ldmtool
-+    less
-+    libxml2
-+    lsof
-+    lsscsi
-+    lvm2
-+    lvm2.bin
-+    lzop
-+    mdadm
-+    mtools
-+    ntfs3g
-+    parted
-+    pciutils
-+    procps
-+    psmisc
-+    rsync
-+    scrub
-+    squashfs-tools
-+    strace
-+    util-linux
-+    xfsprogs
-+    xz
-+    zerofree
-+    zstd
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isx86 [ syslinux ];
-+
-+  mergedEnv = symlinkJoin {
-+    name = "libguestfs-appliance-nix-env";
-+    paths = appliancePackages;
-+  };
-+
-+  # kernel modules needed to boot the appliance VM
-+  requiredModules = [
-+    # virtio transport
-+    "virtio_pci"
-+    # root disk
-+    "virtio_scsi"
-+    "sd_mod"
-+    "ext2"
-+  ];
-+
-+  # supermin's init binary
-+  superminInit = supermin.overrideAttrs (prev: {
-+    nativeBuildInputs = prev.nativeBuildInputs ++ [ nukeReferences ];
-+
-+    buildPhase = ''
-+      make -C init
-+    '';
-+
-+    installPhase = ''
-+      install -Dsm755 init/init $out/bin/init
-+      nuke-refs $out/bin/init
-+    '';
-+
-+    # the static init must not pull its build-time glibc into the initrd.
-+    allowedReferences = [ ];
-+  });
-+
-+  modulesClosure = makeModulesClosure {
-+    kernel = kernel.modules;
-+    firmware = kernel;
-+    rootModules = requiredModules;
-+  };
-+
-+  # supermin's init loads the modules listed in /modules with init_module(),
-+  # which requires them to be uncompressed.
-+  initrdModules =
-+    runCommand "libguestfs-appliance-nix-modules"
-+      {
-+        nativeBuildInputs = [
-+          xz
-+          zstd
-+        ];
-+      }
-+      ''
-+        mkdir $out
-+        touch $out/modules
-+        for mod in $(< ${modulesClosure}/insmod-list); do
-+          name=$(basename "$mod")
-+          name=''${name%.xz}
-+          name=''${name%.zst}
-+          case "$mod" in
-+            *.xz) xz -dc "$mod" ;;
-+            *.zst) zstd -dc "$mod" ;;
-+            *) cat "$mod" ;;
-+          esac > "$out/$name"
-+          echo "$out/$name" >> $out/modules
-+        done
-+      '';
-+
-+  initrd = makeInitrd {
-+    name = "libguestfs-appliance-nix-initrd";
-+    contents = [
-+      {
-+        object = "${superminInit}/bin/init";
-+        symlink = "/init";
-+      }
-+      {
-+        object = "${initrdModules}/modules";
-+        symlink = "/modules";
-+      }
-+    ];
-+  };
-+
-+  # unpatched libguestfs source (for appliance init script and the udev rule)
-+  libguestfsSrc = srcOnly {
-+    inherit (libguestfs)
-+      pname
-+      version
-+      src
-+      stdenv
-+      ;
-+  };
-+
-+  rootImage = stdenv.mkDerivation {
-+    name = "libguestfs-appliance-nix-root";
-+
-+    __structuredAttrs = true;
-+    unsafeDiscardReferences.out = true;
-+
-+    nativeBuildInputs = [
-+      e2fsprogs.bin
-+      fakeroot
-+      libfaketime
-+    ];
-+
-+    buildCommand = ''
-+      mkdir rootfs && cd rootfs
-+
-+      mkdir -p {etc/udev/rules.d,proc,sys,dev,tmp,var/tmp,var/lib,var/run,run,sysroot,usr}
-+      chmod 1777 tmp var/tmp
-+
-+      # copy in closure
-+      mkdir -p .${builtins.storeDir}
-+      xargs -I % cp -a --reflink=auto % -t .${builtins.storeDir}/ \
-+        < ${closureInfo { rootPaths = [ mergedEnv ]; }}/store-paths
-+
-+      # create FHS symlinks
-+      for d in bin sbin lib libexec share; do
-+        ln -s ${mergedEnv}/$d $d
-+        ln -s ${mergedEnv}/$d usr/$d
-+      done
-+
-+      # copy init script and udev rule from libguestfs
-+      install -m755 ${libguestfsSrc}/appliance/init init
-+      install -m644 ${libguestfsSrc}/appliance/99-guestfs-serial.rules etc/udev/rules.d/
-+
-+      # udevd only reads rules from /etc/udev/rules.d, so link the rules there.
-+      ln -s \
-+        ${mergedEnv}/var/lib/udev/rules.d/*.rules \
-+        ${mergedEnv}/lib/udev/rules.d/*.rules \
-+        etc/udev/rules.d/
-+
-+      # create ext2 image as in nixos/lib/make-ext4-fs.nix
-+      numInodes=$(find . | wc -l)
-+      numDataBlocks=$(du -s -c -B 4096 --apparent-size . | tail -1 | awk '{ print int($1 * 1.20) }')
-+      truncate -s $((2 * 4096 * numInodes + 4096 * numDataBlocks)) $out
-+
-+      faketime -f "1970-01-01 00:00:01" fakeroot mkfs.ext2 -L appliance \
-+        -U 7d3c2a61-5b8e-4f0a-9c4d-2e6f1b8a0d53 \
-+        -E hash_seed=7d3c2a61-5b8e-4f0a-9c4d-2e6f1b8a0d53 \
-+        -d . $out
-+
-+      export EXT2FS_NO_MTAB_OK=yes
-+      resize2fs -M $out
-+      new_size=$(dumpe2fs -h $out 2>/dev/null | awk -F: \
-+        '/Block count/{count=$2} /Block size/{size=$2} END{print (count*size+16*2^20)/size}')
-+      resize2fs $out $new_size
-+    '';
-+  };
-+
-+in
-+stdenv.mkDerivation {
-+  pname = "libguestfs-appliance-nix";
-+  inherit (libguestfs) version;
++stdenvNoCC.mkDerivation rec {
++  pname = "libguestfs-appliance-fedora";
++  version = "1.61.7";
 +
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  dontUnpack = true;
++  src = fetchurl {
++    url = "https://download.libguestfs.org/binaries/appliance/appliance-${version}.tar.xz";
++    hash = "sha256-VNkbmpqUoYZHf2dUNT0f8mJ5QVu+0kRDB5rNqutXyS8=";
++  };
 +
 +  installPhase = ''
++    runHook preInstall
++
 +    mkdir -p $out
-+    cp ${kernel}/${kernel.target} $out/kernel
-+    ln -s ${initrd}/initrd $out/initrd
-+    ln -s ${rootImage} $out/root
-+    echo "Fixed appliance built from nixpkgs" > $out/README.fixed
++    cp README.fixed initrd kernel root $out
++
++    runHook postInstall
 +  '';
 +
-+  meta = rec {
-+    description = "Nix-built VM appliance for libguestfs";
++  meta = {
++    description = "VM appliance disk image used in libguestfs package";
 +    homepage = "https://libguestfs.org";
 +    license = with lib.licenses; [
 +      gpl2Plus
 +      lgpl2Plus
 +    ];
-+    maintainers = with lib.maintainers; [ malte-v ];
++    maintainers = with lib.maintainers; [ lukts30 ];
 +    platforms = [
++      "i686-linux"
 +      "x86_64-linux"
-+      "aarch64-linux"
 +    ];
-+    # Explicitly set so libguestfs can read appliance.meta.hydraPlatforms
-+    hydraPlatforms = platforms;
++    hydraPlatforms = [ ]; # Hydra fails with "Output limit exceeded"
 +  };
 +}
-diff --git a/pkgs/by-name/li/libguestfs-with-appliance-nix/package.nix b/pkgs/by-name/li/libguestfs-with-appliance-nix/package.nix
+diff --git a/pkgs/by-name/li/libguestfs-appliance/package.nix b/pkgs/by-name/li/libguestfs-appliance/package.nix
+deleted file mode 100644
+index 586a4cc26981..000000000000
+--- a/pkgs/by-name/li/libguestfs-appliance/package.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{
+-  lib,
+-  stdenvNoCC,
+-  fetchurl,
+-}:
+-
+-stdenvNoCC.mkDerivation rec {
+-  pname = "libguestfs-appliance";
+-  version = "1.61.7";
+-
+-  strictDeps = true;
+-  __structuredAttrs = true;
+-
+-  src = fetchurl {
+-    url = "https://download.libguestfs.org/binaries/appliance/appliance-${version}.tar.xz";
+-    hash = "sha256-VNkbmpqUoYZHf2dUNT0f8mJ5QVu+0kRDB5rNqutXyS8=";
+-  };
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out
+-    cp README.fixed initrd kernel root $out
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    description = "VM appliance disk image used in libguestfs package";
+-    homepage = "https://libguestfs.org";
+-    license = with lib.licenses; [
+-      gpl2Plus
+-      lgpl2Plus
+-    ];
+-    maintainers = with lib.maintainers; [ lukts30 ];
+-    platforms = [
+-      "i686-linux"
+-      "x86_64-linux"
+-    ];
+-    hydraPlatforms = [ ]; # Hydra fails with "Output limit exceeded"
+-  };
+-}
+diff --git a/pkgs/by-name/li/libguestfs-with-appliance-fedora/package.nix b/pkgs/by-name/li/libguestfs-with-appliance-fedora/package.nix
 new file mode 100644
-index 000000000000..6ec004dec4d8
+index 000000000000..b8764514a3ee
 --- /dev/null
-+++ b/pkgs/by-name/li/libguestfs-with-appliance-nix/package.nix
-@@ -0,0 +1,17 @@
++++ b/pkgs/by-name/li/libguestfs-with-appliance-fedora/package.nix
+@@ -0,0 +1,28 @@
 +{
 +  lib,
 +  libguestfs,
-+  libguestfs-appliance-nix,
-+  qemu_kvm,
++  libguestfs-appliance-fedora,
 +}:
 +
-+(libguestfs.override {
-+  appliance = libguestfs-appliance-nix;
-+  # use qemu_kvm instead of full qemu since the appliance is host-arch only
-+  qemu = qemu_kvm;
-+}).overrideAttrs
-+  (prevAttrs: {
-+    meta = prevAttrs.meta // {
-+      maintainers = with lib.maintainers; [ malte-v ];
-+    };
-+  })
++let
++  appliance = libguestfs-appliance-fedora;
++  # check explicit forward compatibility declaration:
++  # then do not warn if older appliance if known to work fine with newer libguestfs
++  libguestfsCompatible =
++    if lib.hasAttr "libguestfsCompatible" appliance then
++      appliance.libguestfsCompatible libguestfs
++    else
++      false;
++in
++# https://github.com/NixOS/nixpkgs/issues/280881
++lib.warnIf
++  (
++    builtins.compareVersions (lib.versions.majorMinor libguestfs.version) (
++      lib.versions.majorMinor appliance.version
++    ) > 0
++    && !libguestfsCompatible
++  )
++  "libguestfs has a different version than ${appliance.pname} (${libguestfs.version} > ${appliance.version}), runtime errors may occur!"
++
++  libguestfs.override
++  { inherit appliance; }
+diff --git a/pkgs/by-name/li/libguestfs-with-appliance/package.nix b/pkgs/by-name/li/libguestfs-with-appliance/package.nix
+deleted file mode 100644
+index 255177a193ba..000000000000
+--- a/pkgs/by-name/li/libguestfs-with-appliance/package.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{
+-  lib,
+-  libguestfs,
+-  libguestfs-appliance,
+-}:
+-
+-let
+-  appliance = libguestfs-appliance;
+-  # check explicit forward compatibility declaration:
+-  # then do not warn if older appliance if known to work fine with newer libguestfs
+-  libguestfsCompatible =
+-    if lib.hasAttr "libguestfsCompatible" appliance then
+-      appliance.libguestfsCompatible libguestfs
+-    else
+-      false;
+-in
+-# https://github.com/NixOS/nixpkgs/issues/280881
+-lib.warnIf
+-  (
+-    builtins.compareVersions (lib.versions.majorMinor libguestfs.version) (
+-      lib.versions.majorMinor appliance.version
+-    ) > 0
+-    && !libguestfsCompatible
+-  )
+-  "libguestfs has a different version than ${appliance.pname} (${libguestfs.version} > ${appliance.version}), runtime errors may occur!"
+-
+-  libguestfs.override
+-  { inherit appliance; }
+diff --git a/pkgs/by-name/vi/virt-v2v/package.nix b/pkgs/by-name/vi/virt-v2v/package.nix
+index 051b6c1fa24d..aafff4791a9c 100644
+--- a/pkgs/by-name/vi/virt-v2v/package.nix
++++ b/pkgs/by-name/vi/virt-v2v/package.nix
+@@ -18,7 +18,7 @@
+   libxml2,
+   json_c,
+   glib,
+-  libguestfs-with-appliance,
++  libguestfs-with-appliance-fedora,
+   cdrkit,
+   nbdkit,
+   withWindowsGuestSupport ? true,
+@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+     makeWrapper
+     bash-completion
+     perl
+-    libguestfs-with-appliance
++    libguestfs-with-appliance-fedora
+     qemu
+     cpio
+     cdrkit
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index bbf28a3921dc..3b41e34ed43c 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1558,6 +1558,8 @@ mapAliases {
+   libgme = throw "'libgme' has been renamed to/replaced by 'game-music-emu'"; # Converted to throw 2025-10-27
+   libgnome-games-support_2_0 = throw "'libgnome-games-support_2_0' has been removed. Upstream has converted this library to a copylib and no more releases will happen"; # Added 2026-03-27
+   libgnome-keyring3 = throw "'libgnome-keyring3' has been renamed to/replaced by 'libgnome-keyring'"; # Converted to throw 2025-10-27
++  libguestfs-appliance = warnAlias "'libguestfs-appliance' has been renamed to 'libguestfs-appliance-fedora'. Also consider using 'libguestfs-appliance-nix' instead" libguestfs-appliance-fedora; # Added 2026-12-25
++  libguestfs-with-appliance = warnAlias "'libguestfs-with-appliance' has been renamed to 'libguestfs-with-appliance-fedora'. Also consider using 'libguestfs-with-appliance-nix' instead" libguestfs-with-appliance-fedora; # Added 2026-12-25
+   libheimdal = throw "'libheimdal' has been renamed to/replaced by 'heimdal'"; # Converted to throw 2025-10-27
+   libHX = libhx; # Added 2026-02-08
+   libICE = libice; # Added 2026-02-04
