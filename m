@@ -1,36 +1,16 @@
-From: "Jonas Rembser" <jonas.rembser@cern.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.truststore: don't propagate the test dependencies
-Date: Sat, 26 Dec 2026 17:02:12 +0000
-Message-ID: <607698.patch.f5b236d25b5c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.truststore: don't propagate the test dependencies
+Date: Sat, 26 Dec 2026 17:08:51 +0000
+Message-ID: <607698.closed.1798304931@nixpkgs.nixlore.dev>
 In-Reply-To: <607698@nixpkgs.nixlore.dev>
 References: <607698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/f5b236d25b5c7562eda68762b34bd76b5b0bbe58
-X-GitHub-Login: guitargeek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226170851.rJgboAL9t6NchhhgmHREdanyAaCJsHnlj6rOQi82cUg@z>
 
-The tests are already disabled with `doCheck = false`, so moving these
-dependencies to test-only dependencies means that truststore can be
-built with fewer dependencies in the derivation. This is helpful when
-building for non-standard Python interpreter configurations like
-free-threading, where some of the test dependencies can't be built yet.
----
- pkgs/development/python-modules/truststore/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/truststore/default.nix b/pkgs/development/python-modules/truststore/default.nix
-index 3b76fbfd0a2a..634caa498859 100644
---- a/pkgs/development/python-modules/truststore/default.nix
-+++ b/pkgs/development/python-modules/truststore/default.nix
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
- 
-   build-system = [ flit-core_3 ];
- 
--  dependencies = [
-+  nativeCheckInputs = [
-     aiohttp
-     httpx
-     pyopenssl
+Closed without merging.
