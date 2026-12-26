@@ -1,69 +1,54 @@
-From: "curoky" <curoky@users.noreply.github.com>
+From: "curoky" <cccuroky@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] temporal_capi: fix installCheckPhase for cross and static builds
-Date: Sat, 26 Dec 2026 05:27:36 +0000
-Message-ID: <607525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] temporal_capi: fix installCheckPhase for cross and static builds
+Date: Sat, 26 Dec 2026 05:27:37 +0000
+Message-ID: <607525.patch.1b614e8ff03f@nixpkgs.nixlore.dev>
+In-Reply-To: <607525@nixpkgs.nixlore.dev>
+References: <607525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607525/commits/1b614e8ff03f23cb3fb4b1bba0460309ddb7d8d7
 X-GitHub-Login: curoky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened targeting `staging` as requested by @aduh95. Replaces #607269.
+`installCheckPhase` invoked bare `pkg-config`, `cc`, and `c++` and passed
+the combined `--cflags --libs` flags before the source file, which broke
+both cross-compilation (where tools are target-prefixed) and static
+linking (where `-ltemporal_capi` must follow the source file).
 
-`temporal_capi`'s `installCheckPhase` currently fails on cross and static builds for three reasons:
-
-1. It invokes bare `pkg-config`, `cc`, and `c++`, which are not present under cross toolchains (`pkg-config: command not found`).
-2. It passes the combined `--cflags --libs` output before `simple.c` / `simple.cpp`, causing static linking to fail with `undefined reference to temporal_rs_PlainDate_...`.
-3. `doInstallCheck = true` unconditionally tries to execute compiled host binaries even when the build platform cannot execute host binaries.
-
-This change:
-- Gates `doInstallCheck` on `stdenv.buildPlatform.canExecute stdenv.hostPlatform`.
-- Uses `"$PKG_CONFIG"`, `"$CC"`, and `"$CXX"`.
-- Splits `CFLAGS` and `LIBS` so `$LIBS` is passed after the source file.
-
-Fixes #584793
-
-Verification:
-- Built `pkgsCross.musl64.pkgsStatic.temporal_capi` from source; both `c_test` and `cpp_test` compiled, linked, and passed in `installCheckPhase`.
-- Built native `temporal_capi` from source; both `c_test` and `cpp_test` passed in `installCheckPhase`.
-- Confirmed `pkgsCross.aarch64-multiplatform-musl.pkgsStatic.temporal_capi.doInstallCheck` evaluates to `false`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Use `$PKG_CONFIG`, `$CC`, and `$CXX`, split `CFLAGS` and `LIBS` so
+`$LIBS` comes after the source file, and guard `doInstallCheck` with
+`stdenv.buildPlatform.canExecute stdenv.hostPlatform`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607525
-base-commit: 2e3d77c2496c65d81aafbd2690a41c1da2ad66f4
+ pkgs/by-name/te/temporal_capi/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/te/temporal_capi/package.nix b/pkgs/by-name/te/temporal_capi/package.nix
+index 9442a6953ac7..fe6edbf39318 100644
+--- a/pkgs/by-name/te/temporal_capi/package.nix
++++ b/pkgs/by-name/te/temporal_capi/package.nix
+@@ -77,7 +77,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   # We don't want to run Rust checks, we only check the resulting lib using C/C++ in the installCheckPhase.
+   doCheck = false;
+-  doInstallCheck = true;
++  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+   nativeInstallCheckInputs = [
+     stdenv.cc
+     pkg-config
+@@ -85,10 +85,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   installCheckPhase = ''
+     runHook preInstallCheck
+ 
+-    FLAGS=$(PKG_CONFIG_PATH="$dev/lib/pkgconfig" pkg-config --cflags --libs temporal_capi)
+-    cc $FLAGS temporal_capi/tests/c/simple.c -o c_test
++    CFLAGS=$(PKG_CONFIG_PATH="$dev/lib/pkgconfig" "$PKG_CONFIG" --cflags temporal_capi)
++    LIBS=$(PKG_CONFIG_PATH="$dev/lib/pkgconfig" "$PKG_CONFIG" --libs temporal_capi)
++    "$CC" $CFLAGS temporal_capi/tests/c/simple.c -o c_test $LIBS
+     ./c_test
+-    c++ $FLAGS temporal_capi/tests/cpp/simple.cpp -o cpp_test
++    "$CXX" $CFLAGS temporal_capi/tests/cpp/simple.cpp -o cpp_test $LIBS
+     ./cpp_test
+ 
+     runHook postInstallCheck
