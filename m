@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: add r1w1s1 as maintainer
-Date: Sat, 26 Dec 2026 03:59:07 +0000
-Message-ID: <607495.r6512229190@nixpkgs.nixlore.dev>
-In-Reply-To: <607495@nixpkgs.nixlore.dev>
-References: <607495@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.2.3_=E2=86=92_10.1?=
+Date: Sat, 26 Dec 2026 03:59:10 +0000
+Message-ID: <563157.c8084023075@nixpkgs.nixlore.dev>
+In-Reply-To: <563157@nixpkgs.nixlore.dev>
+References: <563157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607495#pullrequestreview-6512229190
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-8084023075
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+@justinkb doesn't need to be perfect, or even complete change sets. A bullet list of issues is a good start.
