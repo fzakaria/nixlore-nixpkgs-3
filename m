@@ -1,79 +1,58 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moonotype: init at 1.6.0
-Date: Sat, 26 Dec 2026 17:21:52 +0000
-Message-ID: <607707.patch.a58497ce0795@nixpkgs.nixlore.dev>
-In-Reply-To: <607707@nixpkgs.nixlore.dev>
-References: <607707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.qrcode: 8.2 -> 8.3.1
+Date: Sat, 26 Dec 2026 15:27:42 +0000
+Message-ID: <607676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607707/commits/a58497ce0795a3e3d56b6157731190508ed3cfb2
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607676
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226152742.3gSddoHsKsKqvwUaY6VtwtTrWLyMCywr0X5I_emQtpc@z>
+
+Diff: https://github.com/lincolnloop/python-qrcode/compare/v8.2...v8.3.1
+
+Changelog: https://github.com/lincolnloop/python-qrcode/blob/v8.3.1/CHANGES.rst
+
+Add meta.sourceProvenance and update optional dependencies, clean up unused package args while there.
+
+Tested only the console output, not tested any image (e.g. png) output.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/mo/moonotype/package.nix | 54 +++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/mo/moonotype/package.nix
-
-diff --git a/pkgs/by-name/mo/moonotype/package.nix b/pkgs/by-name/mo/moonotype/package.nix
-new file mode 100644
-index 000000000000..a4875c6942e3
---- /dev/null
-+++ b/pkgs/by-name/mo/moonotype/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  installFonts,
-+  nix-update-script,
-+}:
-+
-+buildNpmPackage (finalAttrs: {
-+  pname = "moonotype";
-+  version = "1.6.0";
-+  __structuredAttrs = true;
-+
-+  outputs = [
-+    "out"
-+    "webfont"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "Cherry";
-+    repo = "moonotype";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-8qKhACEND1Z7RawVP4UYfpCZUol8BU9m6LE12N1X73I=";
-+  };
-+
-+  npmDepsHash = "sha256-Kf1ZQYLr294+FvOEzx+uRvdUqguW2/tLjMvVXT74yFA=";
-+
-+  nativeBuildInputs = [ installFonts ];
-+
-+  dontNpmInstall = true;
-+
-+  preInstall = ''
-+    cd dist
-+    # Remove the cache-busted duplicate generated for the website
-+    rm -f moonotype.*.woff2
-+  '';
-+
-+  postInstall = ''
-+    install -Dm644 OFL.txt -t "$out/share/doc/${finalAttrs.pname}"
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Font that runs Lua";
-+    homepage = "https://github.com/Cherry/moonotype";
-+    changelog = "https://github.com/Cherry/moonotype/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      mit
-+      ofl
-+    ];
-+    maintainers = with lib.maintainers; [ drupol ];
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/607676
+base-commit: 1afc0540e7a99b02481f8a59bfe4e4f151df145a
