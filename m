@@ -1,56 +1,28 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tables: fix Blosc2 filter buffer size
-Date: Fri, 25 Dec 2026 22:35:01 +0000
-Message-ID: <607424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake-format: cleanup, fix
+Date: Sat, 26 Dec 2026 19:05:44 +0000
+Message-ID: <607566.rc5062317128@nixpkgs.nixlore.dev>
+In-Reply-To: <607566.patch.013bd745ce6b@nixpkgs.nixlore.dev>
+References: <607566@nixpkgs.nixlore.dev> <607566.patch.013bd745ce6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607424
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607566#discussion_r5062317128
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225223501.ePPp_gscZemdW6VuIT-talrYv95Llycm04shU5Pn7tw@z>
 
-Apply upstream Blosc2 filter buffer-size fix.
+> diff --git a/pkgs/by-name/cm/cmake-format/package.nix b/pkgs/by-name/cm/cmake-format/package.nix
+> @@ -1,32 +1,57 @@
+> [...]
+> +  postPatch =
+> +    # setup.py calls setup() 5 times (cmakelang, cmake-annotate, cmake-format,
+> +    # cmake-lint, cmake-parse), which is incompatible with PEP 517 builds.
+> +    # Keep only the first setup() call, which contains all the code and console
+> +    # script entry points, and rename the distribution to cmake-format.
+> +    # The Python module name remains cmakelang.
+> +    ''
+> +      awk '/^setup\(/ { count++; if (count == 2) exit } { print }' setup.py > setup.py.tmp
 
-Depends on #607096
-
-Assisted-by: Devin SWE-2.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/607424
-base-commit: aa3c8632e455f80210e3283600ba57f155157a3b
+I can't remember where awk is coming from
+Should we add it as a native dependency ?
