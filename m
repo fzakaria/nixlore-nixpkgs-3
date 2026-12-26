@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libpq: fix cross-compilation
-Date: Sat, 26 Dec 2026 22:40:50 +0000
-Message-ID: <607801.closed.1798324850@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2026 22:40:51 +0000
+Message-ID: <607801.reopened.1798324851@nixpkgs.nixlore.dev>
 In-Reply-To: <607801@nixpkgs.nixlore.dev>
 References: <607801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
