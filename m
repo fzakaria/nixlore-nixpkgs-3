@@ -1,41 +1,40 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pq-cli: remove unused urwid dependencies
-Date: Sat, 26 Dec 2026 02:48:44 +0000
-Message-ID: <607478.patch.ddba5b9d87a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pq-cli: remove redundant updateScript
+Date: Sat, 26 Dec 2026 02:48:45 +0000
+Message-ID: <607478.patch.db7b288764b3@nixpkgs.nixlore.dev>
 In-Reply-To: <607478@nixpkgs.nixlore.dev>
 References: <607478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607478/commits/ddba5b9d87a28df4aa4a9bd8cb83b68b24a879f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607478/commits/db7b288764b35adae9643e6263ea7cdee2ea42c3
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226024844.g_vBlit31RCaNWfdQE8IcXdRxPjVdLM6SCRVl0c9ufs@z>
 
 Assisted-by: Claude Code (claude-opus-5-6)
 ---
- pkgs/by-name/pq/pq-cli/package.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/pq/pq-cli/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/by-name/pq/pq-cli/package.nix b/pkgs/by-name/pq/pq-cli/package.nix
-index 29790511449b..e11f26c59d41 100644
+index e11f26c59d41..59d6391d9c7c 100644
 --- a/pkgs/by-name/pq/pq-cli/package.nix
 +++ b/pkgs/by-name/pq/pq-cli/package.nix
-@@ -19,13 +19,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+@@ -2,7 +2,6 @@
+   lib,
+   fetchFromGitHub,
+   python3Packages,
+-  nix-update-script,
+ }:
  
-   build-system = with python3Packages; [ hatchling ];
+ python3Packages.buildPythonApplication (finalAttrs: {
+@@ -32,8 +31,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   # Python project is called pqcli
+   dontCheckPythonMetadata = true;
  
--  dependencies = with python3Packages; [
--    xdg-base-dirs
--    urwid
--    urwid-readline
--  ];
-+  dependencies = with python3Packages; [ xdg-base-dirs ];
- 
--  pythonRelaxDeps = [
-+  # Unused, removed upstream after 1.1.0
-+  pythonRemoveDeps = [
-     "urwid"
-     "urwid-readline"
-   ];
+-  passthru.updateScript = nix-update-script { };
+-
+   meta = {
+     description = "Progress Quest: the CLI edition";
+     homepage = "https://github.com/rr-/pq-cli";
