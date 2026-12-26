@@ -1,59 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.skytemple-files: fix build
-Date: Sat, 26 Dec 2026 22:50:36 +0000
-Message-ID: <607796.c8105419211@nixpkgs.nixlore.dev>
-In-Reply-To: <607796@nixpkgs.nixlore.dev>
-References: <607796@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2026 23:22:27 +0000
+Message-ID: <607796.rc5063424193@nixpkgs.nixlore.dev>
+In-Reply-To: <607796.patch.f3cb7fcbe79d@nixpkgs.nixlore.dev>
+References: <607796@nixpkgs.nixlore.dev> <607796.patch.f3cb7fcbe79d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607796#issuecomment-8105419211
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607796#discussion_r5063424193
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226225036.X622bwKnDkOObeOOnThXH6Z7mqddl0hYFMm-c1QJQrI@z>
+Message-ID: <20261226232227.mrSnPN1Zff8MQk7mSUWbYKct-ddAUaC_VAFZKZeL1_s@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/skytemple-files/default.nix b/pkgs/development/python-modules/skytemple-files/default.nix
+> @@ -46,6 +47,19 @@ buildPythonPackage (finalAttrs: {
+>      hash = "sha256-s7r6wS7H19+is3CFr+dLaTiq0N/gaO/8IFknmr+OAJk=";
+>    };
+>  
+> +  patches = [
+> +    # Fix compatibility with Pillow 13, pending upstream inclusion:
+> +    # https://github.com/SkyTemple/skytemple-files/pull/593
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607796`
-Commit: `24c586986a2424f07b454aca4bf09a50af0b9dcd`
-
----
-### `x86_64-linux`
-
-  ✅ 8 packages built:
-
-- python314Packages.setuptools-dso
-- python315Packages.setuptools-dso
-- python314Packages.tilequant
-- python315Packages.tilequant
-- python314Packages.skytemple-files
-- python314Packages.skytemple-dtef
-- skytemple
-- python314Packages.skytemple-ssb-debugger
-
----
-### `aarch64-linux`
-
-  ✅ 8 packages built:
-
-- python314Packages.setuptools-dso
-- python315Packages.setuptools-dso
-- python314Packages.tilequant
-- python315Packages.tilequant
-- python314Packages.skytemple-dtef
-- python314Packages.skytemple-files
-- skytemple
-- python314Packages.skytemple-ssb-debugger
-
----
-### `aarch64-darwin`
-
-  ✅ 4 packages built:
-
-- python314Packages.setuptools-dso
-- python315Packages.setuptools-dso
-- python314Packages.tilequant
-- python315Packages.tilequant
+PR is in draft, and unmerged, looking at it, maybe we can do smaller patch and vendor it, or a bunch of substituteInPlace
