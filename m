@@ -1,41 +1,89 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.be>
+From: "Christian Friedow" <christian@friedow.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/24] xrdp: 0.10.7 -> 0.10.8
-Date: Sat, 26 Dec 2026 13:39:23 +0000
-Message-ID: <607638.patch.a0330ef96d8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/24] postgres-websockets: add DutchGerman and friedow to maintainers
+Date: Sat, 26 Dec 2026 13:39:24 +0000
+Message-ID: <607638.patch.b46c87b0a37c@nixpkgs.nixlore.dev>
 In-Reply-To: <607638@nixpkgs.nixlore.dev>
 References: <607638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638/commits/a0330ef96d8d44f4704b81972e8edd2355a00e20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638/commits/b46c87b0a37c9f42a0108870b8cd7d21a5d60a9e
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/neutrinolabs/xrdp/releases/tag/v0.10.8
 ---
- pkgs/by-name/xr/xrdp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/databases/postgres-websockets.nix   | 7 +++++++
+ nixos/tests/postgres-websockets.nix                        | 7 +++++++
+ .../haskell-modules/configuration-hackage2nix/main.yaml    | 4 ++++
+ pkgs/development/haskell-modules/hackage-packages.nix      | 4 ++++
+ 4 files changed, 22 insertions(+)
 
-diff --git a/pkgs/by-name/xr/xrdp/package.nix b/pkgs/by-name/xr/xrdp/package.nix
-index d4359b519521..9c4821b23f4d 100644
---- a/pkgs/by-name/xr/xrdp/package.nix
-+++ b/pkgs/by-name/xr/xrdp/package.nix
-@@ -78,7 +78,7 @@ let
+diff --git a/nixos/modules/services/databases/postgres-websockets.nix b/nixos/modules/services/databases/postgres-websockets.nix
+index 47af70fbdb14..03d17f6e19bb 100644
+--- a/nixos/modules/services/databases/postgres-websockets.nix
++++ b/nixos/modules/services/databases/postgres-websockets.nix
+@@ -23,6 +23,13 @@ let
+ in
  
-   xrdp = stdenv.mkDerivation rec {
-     pname = "xrdp";
--    version = "0.10.7";
-+    version = "0.10.8";
+ {
++  meta = {
++    maintainers = with lib.maintainers; [
++      DutchGerman
++      friedow
++    ];
++  };
++
+   options.services.postgres-websockets = {
+     enable = lib.mkEnableOption "postgres-websockets";
  
-     src = applyPatches {
-       inherit version;
-@@ -89,7 +89,7 @@ let
-         repo = "xrdp";
-         rev = "v${version}";
-         fetchSubmodules = true;
--        hash = "sha256-VL+Ds/wnBRtN/EoQ7mvFc6sAM1qEuRPVIQHWTNCeXA4=";
-+        hash = "sha256-kjOqCTj4xmoR7K28F6tTe6zxw8J0Kulb2NjY+SVNwDY=";
-       };
-     };
+diff --git a/nixos/tests/postgres-websockets.nix b/nixos/tests/postgres-websockets.nix
+index 6e8bc7ce407f..0766ee978414 100644
+--- a/nixos/tests/postgres-websockets.nix
++++ b/nixos/tests/postgres-websockets.nix
+@@ -2,6 +2,13 @@
+ {
+   name = "postgres-websockets";
+ 
++  meta = {
++    maintainers = with lib.maintainers; [
++      DutchGerman
++      friedow
++    ];
++  };
++
+   nodes.machine =
+     {
+       config,
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index cad9585b85d4..9203761447a3 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -211,8 +211,12 @@ package-maintainers:
+     - pava
+     - slynx
+     - tlynx
++  DutchGerman:
++    - postgres-websockets
+   erictapen:
+     - hakyll
++  friedow:
++    - postgres-websockets
+   gridaphobe:
+     - located-base
+   iblech:
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 909c25e1b5e9..93913ec2aed3 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -555762,6 +555762,10 @@ self: {
+       description = "Middleware to map LISTEN/NOTIFY messages to Websockets";
+       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+       mainProgram = "postgres-websockets";
++      maintainers = [
++        lib.maintainers.DutchGerman
++        lib.maintainers.friedow
++      ];
+     }
+   ) { };
  
