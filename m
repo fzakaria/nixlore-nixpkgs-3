@@ -9,7 +9,7 @@ X-GitHub-Login: pradyuman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226094829.R3xgxW2S0paSGn4SwicmSjtAsHUfD-bVkG7MkFHJ2Vw@z>
+Message-ID: <20261226094829.uvHtsd8b3bX-iABYXmfPjk-OlX1-l--gftKaWGW6kiw@z>
 
 While generating documentation for [nix-vmware-fusion](https://github.com/pradyuman/nix-vmware-fusion), I realized that `lib.optionAttrSetToDocList` drops `declarationPositions`, which meant I had to recursively traverse the options myself to retrieve that information.
 
@@ -46,4 +46,4 @@ This change makes `declarationPositions` available to `transformOptions`, buildi
 
 ---
 GitHub: https://github.com/NixOS/nixpkgs/pull/607575
-base-commit: d16b7cc1493122894f6b341ba8e0da0fe54839cb
+base-commit: 87a5818cb70765cbd25c133916b16fb1c406d125
