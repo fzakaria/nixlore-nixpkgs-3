@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] gitlint: fix build
-Date: Sat, 26 Dec 2026 20:32:30 +0000
-Message-ID: <607759.patch.be1d5cbba3a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] nominatim: fix build
+Date: Sat, 26 Dec 2026 20:32:31 +0000
+Message-ID: <607759.patch.ec1ad2801497@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/be1d5cbba3a990a3a212860020af2927ed5e24fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/ec1ad2801497abfa6e3ed422dda8fb6ef376446b
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/gi/gitlint/package.nix | 2 +-
+ pkgs/by-name/no/nominatim/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gi/gitlint/package.nix b/pkgs/by-name/gi/gitlint/package.nix
-index c40e0448105d..7c80e95418fd 100644
---- a/pkgs/by-name/gi/gitlint/package.nix
-+++ b/pkgs/by-name/gi/gitlint/package.nix
-@@ -8,7 +8,7 @@
- }:
- 
+diff --git a/pkgs/by-name/no/nominatim/package.nix b/pkgs/by-name/no/nominatim/package.nix
+index d6e28a71a8fd..bd7f169ba271 100644
+--- a/pkgs/by-name/no/nominatim/package.nix
++++ b/pkgs/by-name/no/nominatim/package.nix
+@@ -20,7 +20,7 @@ let
+   };
+ in
  python3Packages.buildPythonApplication (finalAttrs: {
--  pname = "gitlint";
-+  pname = "gitlint-core";
-   version = "0.19.1";
+-  pname = "nominatim";
++  pname = "nominatim-db";
+   version = "5.3.3";
    pyproject = true;
  
