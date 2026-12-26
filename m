@@ -1,51 +1,36 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raccoin: fix build with rust 1.100
-Date: Sat, 26 Dec 2026 04:56:06 +0000
-Message-ID: <607518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raccoin: fix build with rust 1.100
+Date: Sat, 26 Dec 2026 04:56:07 +0000
+Message-ID: <607518.patch.42c9ad0fc720@nixpkgs.nixlore.dev>
+In-Reply-To: <607518@nixpkgs.nixlore.dev>
+References: <607518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607518/commits/42c9ad0fc720d69889194e458956407298c72c31
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra failure: https://hydra.nixos.org/build/358353533
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607518
-base-commit: 4dd7292a61814603e3e6776f4ec2848cd1035576
+ pkgs/by-name/ra/raccoin/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/ra/raccoin/package.nix b/pkgs/by-name/ra/raccoin/package.nix
+index f2d8963a4609..946613a49e5b 100644
+--- a/pkgs/by-name/ra/raccoin/package.nix
++++ b/pkgs/by-name/ra/raccoin/package.nix
+@@ -35,6 +35,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   };
+   cargoHash = "sha256-pz3dwIIBQZIwTammiI/UQwM0Iy1ZgC9ntK+qNGv3s24=";
+ 
++  # Fix build with rust ≥1.100, fixed in ashpd 0.8.2
++  postPatch = ''
++    substituteInPlace $cargoDepsCopy/*/ashpd-*/src/desktop/clipboard.rs \
++      --replace-fail 'self.0.call("SetSelection"' 'self.0.call::<()>("SetSelection"'
++  '';
++
+   nativeBuildInputs = [
+     pkg-config
+     makeWrapper
