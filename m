@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ggml: 1.2.0 -> 1.3.0
-Date: Sat, 26 Dec 2026 07:31:14 +0000
-Message-ID: <607544.patch.b314ab3cff47@nixpkgs.nixlore.dev>
-In-Reply-To: <607544@nixpkgs.nixlore.dev>
-References: <607544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv-handler: 0.4.2 -> 0.4.3
+Date: Sat, 26 Dec 2026 07:33:26 +0000
+Message-ID: <607472.c8087706760@nixpkgs.nixlore.dev>
+In-Reply-To: <607472@nixpkgs.nixlore.dev>
+References: <607472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607544/commits/b314ab3cff47add173a832c291f8c6a47f7fe315
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607472#issuecomment-8087706760
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gg/ggml/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@lonerOrz wants to merge this PR.
 
-diff --git a/pkgs/by-name/gg/ggml/package.nix b/pkgs/by-name/gg/ggml/package.nix
-index d0bd39c66785..583daf83d0b5 100644
---- a/pkgs/by-name/gg/ggml/package.nix
-+++ b/pkgs/by-name/gg/ggml/package.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ggml";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "ggml-org";
-     repo = "ggml";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LVz7txSf2+YdaHHOdPqNacSq+BmC/73yrqr6GTDgvHU=";
-+    hash = "sha256-QIipC+EVgUcr/F7mJHTAi3qRr2A7F/teC2GHFLykxSM=";
-   };
- 
-   # The cmake package does not handle absolute CMAKE_INSTALL_LIBDIR and CMAKE_INSTALL_INCLUDEDIR
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: lonerOrz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: lonerOrz is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
