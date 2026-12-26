@@ -1,34 +1,34 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] getsploit: substituteInPlace -> pythonRelaxBuildSystem for uv_build
-Date: Sat, 26 Dec 2026 19:33:30 +0000
-Message-ID: <607736.patch.b4fa81481658@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] ghstack: substituteInPlace -> pythonRelaxBuildSystem for uv_build
+Date: Sat, 26 Dec 2026 19:33:31 +0000
+Message-ID: <607736.patch.0681722955cc@nixpkgs.nixlore.dev>
 In-Reply-To: <607736@nixpkgs.nixlore.dev>
 References: <607736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607736/commits/b4fa81481658da2109be6654c61d8f04c0336b6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607736/commits/0681722955ccb0c832bc06df6c516af6e7ccaea0
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ge/getsploit/package.nix | 5 +----
+ pkgs/by-name/gh/ghstack/package.nix | 5 +----
  1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ge/getsploit/package.nix b/pkgs/by-name/ge/getsploit/package.nix
-index 3a313b42c0bb..b0525831cce2 100644
---- a/pkgs/by-name/ge/getsploit/package.nix
-+++ b/pkgs/by-name/ge/getsploit/package.nix
+diff --git a/pkgs/by-name/gh/ghstack/package.nix b/pkgs/by-name/gh/ghstack/package.nix
+index b8d8ef956ca1..de58970bb8a6 100644
+--- a/pkgs/by-name/gh/ghstack/package.nix
++++ b/pkgs/by-name/gh/ghstack/package.nix
 @@ -18,10 +18,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     hash = "sha256-7rmSy5byVFYa8SPmdzS+eux6IPEgxKp3VOXOQGgCRjU=";
+     hash = "sha256-cRdwX5BVdpGjLPR0tpFYo62HYu/lmUzJE+vyxI9A4O8=";
    };
  
 -  postPatch = ''
 -    substituteInPlace pyproject.toml \
--      --replace-fail "uv_build>=0.11.29,<0.12" "uv_build"
+-      --replace-fail 'requires = ["uv_build>=0.6,<0.7"]' 'requires = ["uv_build>=0.6"]'
 -  '';
 +  pythonRelaxBuildSystem = [ "uv_build" ];
  
-   pythonRelaxDeps = [ "rich" ];
+   build-system = [ python3Packages.uv-build ];
  
