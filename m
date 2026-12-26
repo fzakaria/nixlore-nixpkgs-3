@@ -1,25 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.options.optionAttrSetToDocList: expose declarationPositions
-Date: Sat, 26 Dec 2026 14:52:18 +0000
-Message-ID: <607575.rc5061129635@nixpkgs.nixlore.dev>
-In-Reply-To: <607575.patch.125ba604a9a6@nixpkgs.nixlore.dev>
-References: <607575@nixpkgs.nixlore.dev> <607575.patch.125ba604a9a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kphotoalbum: fix build with Qt 6.12
+Date: Sat, 26 Dec 2026 22:09:12 +0000
+Message-ID: <604715.merged.1798322952@nixpkgs.nixlore.dev>
+In-Reply-To: <604715@nixpkgs.nixlore.dev>
+References: <604715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607575#discussion_r5061129635
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604715
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226145218.XUWi1y1VqAIYL34Ed5QJdy1PQb8LbNuQQjpcAOesnJU@z>
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -580,6 +580,7 @@ rec {
->            inherit name;
->            description = opt.description or null;
->            declarations = filter (x: x != unknownModule) opt.declarations;
-> +          declarationPositions = filter (pos: pos.file != unknownModule) (opt.declarationPositions or [ ]);
-
-i would remove the filter here, so the list indexes match with the declarations
-a doc tool can still filter the string out later. less magic here and more information preserved.
-We dont state the guarantee that indexes match, but you would loose that property by filtering.
+Merged into master as aae88b9c9a0e4e7e18f52259146f6640a1ad7e6f.
