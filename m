@@ -1,42 +1,51 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] librealsense: use meta.cmakeConfigModules
-Date: Sat, 26 Dec 2026 20:32:51 +0000
-Message-ID: <607759.patch.98400659f41b@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] libtheora: use meta.pkgConfigModules
+Date: Sat, 26 Dec 2026 20:32:52 +0000
+Message-ID: <607759.patch.8f1e1f0cc1a9@nixpkgs.nixlore.dev>
 In-Reply-To: <607759@nixpkgs.nixlore.dev>
 References: <607759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/98400659f41b2050625454bc73668b1b98f2aabe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759/commits/8f1e1f0cc1a9bc096edd589734ba25a694edd12f
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/librealsense/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/li/libtheora/package.nix | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/li/librealsense/package.nix b/pkgs/by-name/li/librealsense/package.nix
-index 33d62a7e5008..9ca500d9b15e 100644
---- a/pkgs/by-name/li/librealsense/package.nix
-+++ b/pkgs/by-name/li/librealsense/package.nix
-@@ -191,10 +191,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/li/libtheora/package.nix b/pkgs/by-name/li/libtheora/package.nix
+index c0e9eae40ae7..50f3206ca015 100644
+--- a/pkgs/by-name/li/libtheora/package.nix
++++ b/pkgs/by-name/li/libtheora/package.nix
+@@ -54,16 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-   passthru.tests = {
-     pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
--    cmake-config = testers.hasCmakeConfigModules {
--      moduleNames = [ "realsense2" ];
+   strictDeps = true;
+ 
+-  passthru = {
+-    tests.pkg-config = testers.hasPkgConfigModules {
 -      package = finalAttrs.finalPackage;
+-      moduleNames = [
+-        "theora"
+-        "theoradec"
+-        "theoraenc"
+-      ];
 -    };
-+    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
-   };
+-  };
++  passthru.tests.pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
  
-   meta = {
-@@ -207,6 +204,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-       pbsds
-     ];
-     pkgConfigModules = [ "realsense2" ];
-+    cmakeConfigModules = [ "realsense2" ];
-     platforms = lib.platforms.unix;
-     mainProgram = if enableGUI then "realsense-viewer" else "rs-enumerate-devices";
+   __structuredAttrs = true;
+ 
+@@ -74,5 +65,10 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ getchoo ];
+     platforms = lib.platforms.unix ++ lib.platforms.windows;
++    pkgConfigModules = [
++      "theora"
++      "theoradec"
++      "theoraenc"
++    ];
    };
+ })
