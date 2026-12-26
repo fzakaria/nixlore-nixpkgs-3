@@ -1,39 +1,51 @@
-From: "Svenum" <s.ziegler@holypenguin.net>
+From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/81] strata-cli: 0.2.31 -> 0.2.40
-Date: Sat, 26 Dec 2026 17:02:21 +0000
-Message-ID: <607698.patch.802d570f2cfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/81] mp4v2: bind canExecute once
+Date: Sat, 26 Dec 2026 17:02:22 +0000
+Message-ID: <607698.patch.c6eacc97c85f@nixpkgs.nixlore.dev>
 In-Reply-To: <607698@nixpkgs.nixlore.dev>
 References: <607698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/802d570f2cfd3e04d8e6c76dff2884a192cbf78a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607698/commits/c6eacc97c85f7d70c3a1c938ce225e14cd0bb6c9
 X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/strata-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mp/mp4v2/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/st/strata-cli/package.nix b/pkgs/by-name/st/strata-cli/package.nix
-index 1015d8cb1fb3..28622a4d6575 100644
---- a/pkgs/by-name/st/strata-cli/package.nix
-+++ b/pkgs/by-name/st/strata-cli/package.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/by-name/mp/mp4v2/package.nix b/pkgs/by-name/mp/mp4v2/package.nix
+index 0818819a6d06..bff5ba71fe7a 100644
+--- a/pkgs/by-name/mp/mp4v2/package.nix
++++ b/pkgs/by-name/mp/mp4v2/package.nix
+@@ -13,6 +13,7 @@
+ }:
+ let
+   inherit (lib.lists) optional;
++  canExecute = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mp4v2";
+@@ -43,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "dev"
+     "lib"
+   ]
+-  ++ optional (stdenv.buildPlatform.canExecute stdenv.hostPlatform) "man";
++  ++ optional canExecute "man";
  
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "strata-cli";
--  version = "0.2.31";
-+  version = "0.2.40";
-   pyproject = false;
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -52,9 +53,9 @@ stdenv.mkDerivation (finalAttrs: {
+     autoreconfHook
+     pkg-config
+   ]
+-  ++ optional (stdenv.buildPlatform.canExecute stdenv.hostPlatform) help2man;
++  ++ optional canExecute help2man;
  
-   src = fetchFromGitHub {
-     owner = "Niko1221";
-     repo = "Strata";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9XWH0Hj7WRucXzm3M3JuyCMvqMCgtbUNTCkvkLPzrWY=";
-+    hash = "sha256-8lhTrnf6jbnPrZYgoqADxSPjS8g3driffUm0sJe1dJg=";
-   };
+-  makeFlags = optional (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) "man1_MANS=";
++  makeFlags = optional (!canExecute) "man1_MANS=";
  
-   dependencies = with python3Packages; [
+   enableParallelBuilding = true;
+ 
