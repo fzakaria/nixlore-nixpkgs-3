@@ -1,52 +1,51 @@
-From: "berquist" <berquist@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.jdk: fix specifying (vendor) version string
-Date: Sat, 26 Dec 2026 00:09:21 +0000
-Message-ID: <607415.c8079776519@nixpkgs.nixlore.dev>
-In-Reply-To: <607415@nixpkgs.nixlore.dev>
-References: <607415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alejandra: 5.0.0 -> 6.1.0
+Date: Sat, 26 Dec 2026 00:10:49 +0000
+Message-ID: <605762.c8079804418@nixpkgs.nixlore.dev>
+In-Reply-To: <605762@nixpkgs.nixlore.dev>
+References: <605762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607415#issuecomment-8079776519
-X-GitHub-Login: berquist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605762#issuecomment-8079804418
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
-Command: `nixpkgs-review`
-Commit: `6909280c95315f08e29f275978743da007400765`
+Command: `nixpkgs-review pr 605762`
+Commit: [`5536e7b4d7ecbff4cc7e2476ef9a5353df1464fd`](https://github.com/NixOS/nixpkgs/commit/5536e7b4d7ecbff4cc7e2476ef9a5353df1464fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5536e7b4d7ecbff4cc7e2476ef9a5353df1464fd..pull/605762/head))
+Merge: [`eb39e6634049ef61ab0c50671a5b158e782993c6`](https://github.com/NixOS/nixpkgs/commit/eb39e6634049ef61ab0c50671a5b158e782993c6)
+
+Triggered by @kamadorueda (47480384)
+Logs: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/51867979058/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 4 packages built:
 
-  ⏩ 1 package marked as broken and skipped:
+- alejandra
+- python314Packages.mdformat-nix-alejandra
+- python313Packages.mdformat-nix-alejandra
+- vscode-extensions.kamadorueda.alejandra
 
-- animeko
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
 
-  ❌ 1 package failed to build:
+- alejandra
+- python314Packages.mdformat-nix-alejandra
+- vscode-extensions.kamadorueda.alejandra
+- python313Packages.mdformat-nix-alejandra
 
-- keyguard
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 4 packages built:
 
-  ✅ 18 packages built:
-
-- jetbrains.jdk-no-jcef-21
-- jetbrains.jdk-21
-- jetbrains.jdk-no-jcef
-- jetbrains.jdk
-- phpstorm
-- rider
-- schildi-revenge
-- rust-rover
-- webstorm
-- datagrip
-- intellij-idea
-- dataspell
-- jetbrains-mps
-- ruby-mine
-- goland
-- pycharm
-- clion
-- jetbrains-gateway
+- alejandra
+- python313Packages.mdformat-nix-alejandra
+- python314Packages.mdformat-nix-alejandra
+- vscode-extensions.kamadorueda.alejandra
