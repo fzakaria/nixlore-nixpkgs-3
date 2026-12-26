@@ -1,18 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "PatrickShaw" <PatrickShaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/etc: Deterministic NixOS rw-etc mount ordering
-Date: Fri, 18 Dec 2026 05:03:07 +0000
-Message-ID: <570131.c7830829762@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2026 14:27:05 +0000
+Message-ID: <570131.c8095316684@nixpkgs.nixlore.dev>
 In-Reply-To: <570131@nixpkgs.nixlore.dev>
 References: <570131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#issuecomment-7830829762
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#issuecomment-8095316684
+X-GitHub-Login: PatrickShaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218050307.oMenpI1tf13T34iIrsvIrm9k_d0aBVyMk-h-IuwN4B4@z>
+Message-ID: <20261226142705.uZG5w8r5aEXXgpPBnAVh2BG7vgy9-N3M6G9VVYRhG3c@z>
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Sorry for the ping @player131007 but I'm fairly new to nixpkgs contributions. Do you know what needs to be done in order to move this PR forward?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8209
+I believe I need approval from someone specific in order to merge this?
