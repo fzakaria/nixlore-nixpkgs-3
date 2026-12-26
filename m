@@ -1,27 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiohttp-remotes: 1.3.0 -> 1.4.0
-Date: Sat, 26 Dec 2026 16:46:30 +0000
-Message-ID: <591462.rc5061685438@nixpkgs.nixlore.dev>
-In-Reply-To: <591462.patch.1393815394f5@nixpkgs.nixlore.dev>
-References: <591462@nixpkgs.nixlore.dev> <591462.patch.1393815394f5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samrewritten: 1.6.8 -> 1.6.9
+Date: Sat, 26 Dec 2026 16:47:37 +0000
+Message-ID: <607532.merged.1798303657@nixpkgs.nixlore.dev>
+In-Reply-To: <607532@nixpkgs.nixlore.dev>
+References: <607532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591462#discussion_r5061685438
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607532
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiohttp-remotes/default.nix b/pkgs/development/python-modules/aiohttp-remotes/default.nix
-> @@ -7,28 +7,32 @@
-> [...]
->      owner = "aio-libs";
->      repo = "aiohttp-remotes";
->      tag = "v${version}";
-> -    hash = "sha256-/bcYrpZfO/sXc0Tcpr67GBqCu4ZSAVmUj9kzupIHHnM=";
-> +    hash = "sha256-eFDUc18zGGLkc5Ip87r+UAX6+yzbFGhHo9g8m20hFk0=";
->    };
->  
-> +  # flit-core 4 is not packaged yet, 3.x builds this package fine
-
-Doesn't seem to be the case any longer. Is this change still needed?
+Merged into master as 020b7c81b6e79749730653ee6a30e249234f938f.
