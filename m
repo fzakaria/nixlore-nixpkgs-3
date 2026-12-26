@@ -1,16 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-dance: remove flit_core version
-Date: Sat, 26 Dec 2026 20:40:18 +0000
-Message-ID: <607230.c8102775035@nixpkgs.nixlore.dev>
-In-Reply-To: <607230@nixpkgs.nixlore.dev>
-References: <607230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin: dont check PythonMetadata
+Date: Sat, 26 Dec 2026 20:40:38 +0000
+Message-ID: <607242.merged.1798317638@nixpkgs.nixlore.dev>
+In-Reply-To: <607242@nixpkgs.nixlore.dev>
+References: <607242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607230#issuecomment-8102775035
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607242
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking:
-- https://github.com/NixOS/nixpkgs/issues/607761
+Merged into master as 92d04a0c62beef30e11b4e44cc526a91d2568bee.
