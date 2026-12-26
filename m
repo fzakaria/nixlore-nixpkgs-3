@@ -1,54 +1,39 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/57] mautrix-gmessages: 26.11 -> 26.12
-Date: Sat, 26 Dec 2026 21:41:58 +0000
-Message-ID: <607782.patch.84f9f7914386@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/57] img4tool: 229 -> 230
+Date: Sat, 26 Dec 2026 21:41:59 +0000
+Message-ID: <607782.patch.8a6c7adb5afd@nixpkgs.nixlore.dev>
 In-Reply-To: <607782@nixpkgs.nixlore.dev>
 References: <607782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607782/commits/84f9f7914386e484c6ff473e4d12c0461e5d7ac6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607782/commits/8a6c7adb5afd9b36c6a4e9efc00bbedff13bd285
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bcda18a5fe3ed9f5157a17713d69558da37e3a61)
+(cherry picked from commit cbeec5eb14ec6871fccdbb979819909886dfbf09)
 ---
- pkgs/by-name/ma/mautrix-gmessages/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/im/img4tool/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mautrix-gmessages/package.nix b/pkgs/by-name/ma/mautrix-gmessages/package.nix
-index 3f71dc0886a3..af903b2d0412 100644
---- a/pkgs/by-name/ma/mautrix-gmessages/package.nix
-+++ b/pkgs/by-name/ma/mautrix-gmessages/package.nix
-@@ -16,17 +16,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "mautrix-gmessages";
--  version = "26.11";
--  tag = "v0.2611.0";
-+  version = "26.12";
-+  tag = "v0.2612.0";
+diff --git a/pkgs/by-name/im/img4tool/package.nix b/pkgs/by-name/im/img4tool/package.nix
+index 87af85a7ffa9..0990de794a52 100644
+--- a/pkgs/by-name/im/img4tool/package.nix
++++ b/pkgs/by-name/im/img4tool/package.nix
+@@ -12,13 +12,13 @@
+ }:
+ clangStdenv.mkDerivation (finalAttrs: {
+   pname = "img4tool";
+-  version = "229";
++  version = "230";
  
    src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "gmessages";
-     inherit (finalAttrs) tag;
--    hash = "sha256-Z7Hv8OkQ1qbOLvQ11Vp9ssDXMT/V9Gva+S4eoDh7NgE=";
-+    hash = "sha256-MZkPllaHRn/mg7jhYAYAOs450SyzVA8ZtGGTAZCZhm8=";
+     owner = "tihmstar";
+     repo = "img4tool";
+     tag = finalAttrs.version;
+-    hash = "sha256-iF8ZyGG7cZ5mq/nh250NeG7rxBBR7CXnufPgGg6EsGA=";
++    hash = "sha256-9ceoENlJi/ozjVVDLcP4yd0ozcbp0MnDpAzXR02h+K0=";
    };
  
--  vendorHash = "sha256-y2RHc948wDe+LTi8J+Nc7v43kIWsMO9mFVkDSOFKImU=";
-+  vendorHash = "sha256-AhaFI0sYuShUsZx+PhDiemUiAo1ZCexZMABUiA9Kuk0=";
- 
-   ldflags = [
-     "-s"
-@@ -36,7 +36,7 @@ buildGoModule (finalAttrs: {
-   ];
- 
-   buildInputs = lib.optional (!withGoolm) olm;
--  tags = lib.optional withGoolm "goolm";
-+  tags = lib.optional (!withGoolm) "libolm";
- 
-   doCheck = true;
- 
+   # Do not depend on git to calculate version, instead
