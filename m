@@ -1,51 +1,64 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg{4,6,7,8,9,}{,-headless,-full}: fix compat with vulkan-headers 1.4.370
-Date: Sat, 26 Dec 2026 01:29:20 +0000
-Message-ID: <607467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg{4,6,7,8,9,}{,-headless,-full}: fix compat with vulkan-headers 1.4.370
+Date: Sat, 26 Dec 2026 01:29:21 +0000
+Message-ID: <607467.patch.b3d35aeeae69@nixpkgs.nixlore.dev>
+In-Reply-To: <607467@nixpkgs.nixlore.dev>
+References: <607467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607467/commits/b3d35aeeae699656fe0b38f0129f09e24c66cbe2
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken by #603363
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607467
-base-commit: 2e3d77c2496c65d81aafbd2690a41c1da2ad66f4
+ pkgs/development/libraries/ffmpeg/generic.nix | 35 ++++++++++++++++++-
+ 1 file changed, 34 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 8f26712479ea..54341206e90c 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -498,7 +498,40 @@ stdenv.mkDerivation (
+           url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/c54710db21c1827dbc3e47658a562525af0fe528";
+           hash = "sha256-ENpPDEHtl3kj/UF52hfV+LwvO7CUaK8UvTy+OAYlWFw=";
+         })
+-      ];
++      ]
++      # Backported upstream, but not yet included in the packaged releases.
++      ++ optionals (lib.versionAtLeast version "6.1" && lib.versionOlder version "6.1.8") [
++        (fetchpatch2 {
++          name = "vulkan-headers-1.4.370-compat.patch";
++          url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/fe5f59195d1b8f1293ffeaaea0a49a243e024f09";
++          hash = "sha256-ABiR5nddpcBEnzc0x7rCw1CtgZ+YZm0LL0vG8m6a1fg=";
++        })
++      ]
++      ++ optionals (lib.versionAtLeast version "7.1" && lib.versionOlder version "7.1.7") [
++        (fetchpatch2 {
++          name = "vulkan-headers-1.4.370-compat.patch";
++          url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/01ca66321fb97f246cfbd27633a121e442704262";
++          hash = "sha256-KPgNwSHfVcR9snv5F4m3Z/q3t2tpynS/SfcJeW+HtE4=";
++        })
++        (fetchpatch2 {
++          name = "ffplay-vulkan-headers-1.4.370-compat.patch";
++          url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/186ab6ca57c2c0cde23160e25fe0abcd7b61e190";
++          hash = "sha256-bfvm5fBK6dUjJKL8RdBJu5oj+svFNHSr2BI+qmVVCLQ=";
++        })
++      ]
++      ++
++        optionals
++          (
++            (lib.versionAtLeast version "8.1" && lib.versionOlder version "8.1.5")
++            || (lib.versionAtLeast version "9.1" && lib.versionOlder version "9.1.1")
++          )
++          [
++            (fetchpatch2 {
++              name = "vulkan-headers-1.4.370-compat.patch";
++              url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/8538c65284488a4d6fb16e1a2f1624269b98e7bc";
++              hash = "sha256-v7WacxSZ09WGyXi2rJ38pUkjPPsGYU1hygu/JVVgWkc=";
++            })
++          ];
+ 
+     configurePlatforms = [ ];
+     setOutputFlags = false; # Only accepts some of them
