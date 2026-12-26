@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scikit-hep-testdata: 0.6.9 -> 0.7.0
-Date: Sat, 26 Dec 2026 21:31:41 +0000
-Message-ID: <607319.merged.1798320701@nixpkgs.nixlore.dev>
-In-Reply-To: <607319@nixpkgs.nixlore.dev>
-References: <607319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cobalt: fix build
+Date: Sat, 26 Dec 2026 21:32:11 +0000
+Message-ID: <607567.r6517186360@nixpkgs.nixlore.dev>
+In-Reply-To: <607567@nixpkgs.nixlore.dev>
+References: <607567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607567#pullrequestreview-6517186360
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0b1c887af2e3d22d384ed68a2f57e6df92e659c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
