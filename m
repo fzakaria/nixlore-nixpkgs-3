@@ -1,23 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skawarePackages: use prefixed pkg-config when cross-compiling
-Date: Sat, 26 Dec 2026 20:19:38 +0000
-Message-ID: <607270.rc5062613801@nixpkgs.nixlore.dev>
-In-Reply-To: <607270.patch.72259745dff4@nixpkgs.nixlore.dev>
-References: <607270@nixpkgs.nixlore.dev> <607270.patch.72259745dff4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.corefreq: 2.1.2 -> 2.1.7
+Date: Sat, 26 Dec 2026 20:20:05 +0000
+Message-ID: <553538.c8102383605@nixpkgs.nixlore.dev>
+In-Reply-To: <553538@nixpkgs.nixlore.dev>
+References: <553538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607270#discussion_r5062613801
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553538#issuecomment-8102383605
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/skaware-packages/execline/default.nix b/pkgs/development/skaware-packages/execline/default.nix
-> @@ -70,10 +71,10 @@ skawarePackages.buildPackage {
->        -Wall -Wpedantic \
->        -D "EXECLINEB_PATH()=\"$bin/bin/.execlineb-wrapped\"" \
->        -D "EXECLINE_BIN_PATH()=\"$bin/bin\"" \
-> -      $(pkg-config --cflags libskarnet) \
-> +      $(${stdenv.cc.targetPrefix}pkg-config --cflags libskarnet) \
-
-Use the $PKG_CONFIG environment variable would probably be even better.
+I think this is good to merge. Any thoughts @mrene? I see https://github.com/NixOS/nixpkgs/pull/604737 has issues as well.
