@@ -1,20 +1,53 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "Futarimiti" <Futarimiti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] n8n: 2.39.6 -> 2.50.20
-Date: Sat, 26 Dec 2026 09:05:27 +0000
-Message-ID: <607452.c8089312014@nixpkgs.nixlore.dev>
-In-Reply-To: <607452@nixpkgs.nixlore.dev>
-References: <607452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.transpose-words: init at 1.1
+Date: Sat, 26 Dec 2026 09:05:53 +0000
+Message-ID: <607557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607452#issuecomment-8089312014
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607557
+X-GitHub-Login: Futarimiti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was a problem with pnpm and darwin system. The pnpm upstream fixed this error. However, on nixpkgs there were problems with pnpm updates (#583739). The patch itself could be applied. It will allow to build n8n, but after that it failed to run with `Cannot find module 'zod'`. I faced that problem in the PR #583675
-To be hones, on the update up to 3.6.8 I got errors on nixpkgs-review. Not sure if they somehow connected or not
+https://github.com/vim-scripts/transpose-words
 
-I like the idea of update n8n in the same major version for the backport. It will allow to fix existing vulnerabilities.
+Swap two words as M-t (transpose-words) in Emacs or bash.
 
-Maybe, to update we need some workarounds
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607557
+base-commit: 6de8ffa7d471dd3da336362f19b5a296dee6a4bc
