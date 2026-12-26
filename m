@@ -1,16 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nwevlt" <nwevlt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: add shaderc sources for vulkan build
-Date: Sat, 26 Dec 2026 23:28:02 +0000
-Message-ID: <605331.c8106344540@nixpkgs.nixlore.dev>
-In-Reply-To: <605331@nixpkgs.nixlore.dev>
-References: <605331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-ext-applet-minimon:v1.2.0 -> v1.3.0 and cosmic-ext-tweaks: 0.2.2 -> 0.2.7
+Date: Sat, 26 Dec 2026 23:29:10 +0000
+Message-ID: <607809.closed.1798327750@nixpkgs.nixlore.dev>
+In-Reply-To: <607809@nixpkgs.nixlore.dev>
+References: <607809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605331#issuecomment-8106344540
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607809
+X-GitHub-Login: nwevlt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't have a commit bit, so it would be great to have a committer as a co-maintainer.
-Not really necessary but feel free to add me.
+Closed without merging.
