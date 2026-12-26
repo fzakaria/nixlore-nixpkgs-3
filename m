@@ -1,38 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vsure: 2.10.2 -> 2.10.3
-Date: Sat, 26 Dec 2026 10:39:37 +0000
-Message-ID: <607592.patch.ee8311f1e935@nixpkgs.nixlore.dev>
-In-Reply-To: <607592@nixpkgs.nixlore.dev>
-References: <607592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolt: 2.8.3 -> 2.9.0
+Date: Sat, 26 Dec 2026 10:39:56 +0000
+Message-ID: <606704.c8090993607@nixpkgs.nixlore.dev>
+In-Reply-To: <606704@nixpkgs.nixlore.dev>
+References: <606704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607592/commits/ee8311f1e9352535d80a31dea9d3f0ffaec2d51d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606704#issuecomment-8090993607
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/persandstrom/python-verisure#version-history
----
- pkgs/development/python-modules/vsure/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@MiniHarinn wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/vsure/default.nix b/pkgs/development/python-modules/vsure/default.nix
-index 0c03057cb903..22b6f9993022 100644
---- a/pkgs/development/python-modules/vsure/default.nix
-+++ b/pkgs/development/python-modules/vsure/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "vsure";
--  version = "2.10.2";
-+  version = "2.10.3";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-jBHuMA8rfV7sspHnUpWZzjIIOV5IDEG3/Wij639J9vs=";
-+    hash = "sha256-syxU4aAcwpmyP5yjw4OSoBY7S8nyB64ehlMv3Lzh8Rk=";
-   };
- 
-   build-system = [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: MiniHarinn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: MiniHarinn is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
