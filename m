@@ -1,19 +1,24 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.numcodecs: 0.16.5 -> 0.17.1
-Date: Sun, 20 Dec 2026 21:14:22 +0000
-Message-ID: <601825.r6432546030@nixpkgs.nixlore.dev>
-In-Reply-To: <601825@nixpkgs.nixlore.dev>
-References: <601825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc912: fix cross build picking up target libffi
+Date: Sat, 26 Dec 2026 21:38:09 +0000
+Message-ID: <607766.rc5062928052@nixpkgs.nixlore.dev>
+In-Reply-To: <607766.patch.f5c3cccf5d00@nixpkgs.nixlore.dev>
+References: <607766@nixpkgs.nixlore.dev> <607766.patch.f5c3cccf5d00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601825#pullrequestreview-6432546030
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607766#discussion_r5062928052
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220211422.S9wM42ZejOzRiVPmKHb9DDUHBQivW2hjQ88SOCdZJfI@z>
 
-The PR's base branch is set to `master`, and this PR causes 538 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -328,6 +328,24 @@
+>          ./ghc-define-undefined-elf-st-visibility.patch
+>        ]
+>  
+> +      # Fixes cross-compilation, 9.12 won't get this fix
+
+Looking through the upstream MRs, it does not look like "9.12 won't get this fix" to me. It seems to have been merged for 9.10 already, the MR for 9.12 is still open.
+
+Does the same patch potentially apply to 9.10.3 and 9.14.2 as well, while new versions have not been released, yet?
