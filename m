@@ -1,23 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doitlive: relax flit-core build requirement
-Date: Sat, 26 Dec 2026 20:35:07 +0000
-Message-ID: <607507.rc5062675627@nixpkgs.nixlore.dev>
-In-Reply-To: <607507.rc5062567657@nixpkgs.nixlore.dev>
-References: <607507@nixpkgs.nixlore.dev> <607507.rc5062567657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: enable structuredAttrs by default
+Date: Sat, 26 Dec 2026 20:35:40 +0000
+Message-ID: <580477.c8102686347@nixpkgs.nixlore.dev>
+In-Reply-To: <580477@nixpkgs.nixlore.dev>
+References: <580477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607507#discussion_r5062675627
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580477#issuecomment-8102686347
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/doitlive/package.nix b/pkgs/by-name/do/doitlive/package.nix
-> @@ -26,7 +26,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
->        --replace-fail /bin/bash ${lib.getExe bash}
->    '';
->  
-> -  build-system = with python3Packages; [ flit-core ];
-> +  build-system = with python3Packages; [ flit-core_3 ];
-
-nice hook, didn't know about it. updated, thanks!
+@rntpts Love to see it! I didn't know this was almost ready to go, but another 3k packages to be migrated is very nice indeed!
