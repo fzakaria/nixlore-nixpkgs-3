@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluebuild: 0.9.42 -> 0.9.44
-Date: Sat, 26 Dec 2026 20:35:06 +0000
-Message-ID: <607316.merged.1798317306@nixpkgs.nixlore.dev>
-In-Reply-To: <607316@nixpkgs.nixlore.dev>
-References: <607316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doitlive: relax flit-core build requirement
+Date: Sat, 26 Dec 2026 20:35:07 +0000
+Message-ID: <607507.rc5062675627@nixpkgs.nixlore.dev>
+In-Reply-To: <607507.rc5062567657@nixpkgs.nixlore.dev>
+References: <607507@nixpkgs.nixlore.dev> <607507.rc5062567657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607316
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607507#discussion_r5062675627
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79066f70acba135ce7f71de822768e36e717cc8c.
+> diff --git a/pkgs/by-name/do/doitlive/package.nix b/pkgs/by-name/do/doitlive/package.nix
+> @@ -26,7 +26,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>        --replace-fail /bin/bash ${lib.getExe bash}
+>    '';
+>  
+> -  build-system = with python3Packages; [ flit-core ];
+> +  build-system = with python3Packages; [ flit-core_3 ];
+
+nice hook, didn't know about it. updated, thanks!
