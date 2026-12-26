@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weaviate: 1.41.0 -> 1.41.3
-Date: Sat, 26 Dec 2026 20:12:58 +0000
-Message-ID: <601548.c8102245331@nixpkgs.nixlore.dev>
-In-Reply-To: <601548@nixpkgs.nixlore.dev>
-References: <601548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alejandra: 5.0.0 -> 6.1.0
+Date: Sat, 26 Dec 2026 20:13:00 +0000
+Message-ID: <605762.c8102245963@nixpkgs.nixlore.dev>
+In-Reply-To: <605762@nixpkgs.nixlore.dev>
+References: <605762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601548#issuecomment-8102245331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605762#issuecomment-8102245963
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
