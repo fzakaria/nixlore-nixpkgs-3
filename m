@@ -1,15 +1,17 @@
-From: "stubbedev" <stubbedev@users.noreply.github.com>
+From: "LRFLEW" <LRFLEW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xilo: init at 2.0.10
-Date: Sat, 26 Dec 2026 06:27:59 +0000
-Message-ID: <602465.c8086574667@nixpkgs.nixlore.dev>
-In-Reply-To: <602465@nixpkgs.nixlore.dev>
-References: <602465@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: renpy and renpyMinimal don't evaluate
+Date: Sat, 26 Dec 2026 06:28:02 +0000
+Message-ID: <607240.c8086575346@nixpkgs.nixlore.dev>
+In-Reply-To: <607240@nixpkgs.nixlore.dev>
+References: <607240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602465#issuecomment-8086574667
-X-GitHub-Login: stubbedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607240#issuecomment-8086575346
+X-GitHub-Login: LRFLEW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@assembledev Thanks for the review, I have bumped the version to the latest one and fixed the templ toolchain issue.
+> For now try `renpy.override { withDoc = false; }`.
+
+It does not work, Notably, using `renpyMinimal` already disables docs, and I noted already that it's also affected. This seems to not be an issue just with including `sphinx` in `pythonBuildTime` (which only happens when docs are enabled), but rather the error happens earlier, where it's pulled in via an indirect dependency chain (i.e. something else that renpy depends on uses `sphinxHook` as part of its build process).
