@@ -1,17 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mhcflurry: 2.5.43 -> 2.5.45
-Date: Sat, 26 Dec 2026 16:15:08 +0000
-Message-ID: <606706.r6515662365@nixpkgs.nixlore.dev>
-In-Reply-To: <606706@nixpkgs.nixlore.dev>
-References: <606706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libasyncns: enable strictDeps, structuredAttrs, modernize
+Date: Sat, 26 Dec 2026 16:15:25 +0000
+Message-ID: <607386.merged.1798301725@nixpkgs.nixlore.dev>
+In-Reply-To: <607386@nixpkgs.nixlore.dev>
+References: <607386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606706#pullrequestreview-6515662365
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607386
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+Merged into staging as 0804b34603296b06f7ad478cc2135a1af2eb3d6c.
