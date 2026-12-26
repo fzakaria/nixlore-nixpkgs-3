@@ -1,277 +1,112 @@
-From: "Aleksander Zien" <Aleks@nderZien.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nimbra: init at 0.1.87
-Date: Mon, 14 Dec 2026 13:30:56 +0000
-Message-ID: <602322.patch.3c5d7747b570@nixpkgs.nixlore.dev>
-In-Reply-To: <602322@nixpkgs.nixlore.dev>
-References: <602322@nixpkgs.nixlore.dev>
+Subject: Tracking: flit-core 4 related build failures
+Date: Sat, 26 Dec 2026 20:33:24 +0000
+Message-ID: <607761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602322/commits/3c5d7747b5709f32b2567ed49a3c497a6da66b27
-X-GitHub-Login: m1m3-50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607761
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226203324.fD16dgMcu8XqILCFhBjx7Wlf-pipDzkPNnznAi8EKdQ@z>
+
+Most of the failure can be dealt with `pythonRelaxBuildSystem = [ "flit-core" ];`
+
+- [ ] `apio`
+- [ ] `cambrinary`
+- [ ] `circus` #607744
+- [x] `doitlive` #607507
+- [x] `h5glance` #607749
+- [ ] `pip-audit`
+- [ ] `pybugz` #607752
+- [ ] `python3Packages.aiohttp-remotes`
+- [ ] `python3Packages.aioprocessing`
+- [ ] `python3Packages.apeye`
+- [ ] `python3Packages.apispec-webframeworks`
+- [ ] `python3Packages.arviz-plots`
+- [ ] `python3Packages.asgineer`
+- [ ] `python3Packages.bash-kernel`
+- [ ] `python3Packages.bottombar`
+- [ ] `python3Packages.castepxbin`
+- [ ] `python3Packages.conda-package-streaming`
+- [ ] `python3Packages.construct-classes` #607741
+- [ ] `python3Packages.deep-chainmap`
+- [ ] `python3Packages.distrax`
+- [ ] `python3Packages.django-health-check`
+- [ ] `python3Packages.drf-standardized-errors`
+- [ ] `python3Packages.esper`
+- [ ] `python3Packages.fhirpy`
+- [ ] `python3Packages.flake8-length`
+- [ ] `python3Packages.flask-admin`
+- [x] `python3Packages.flask-dance` #607230
+- [x] `python3Packages.flask-principal` #607175
+- [ ] `python3Packages.flask-session` #607713
+- [ ] `python3Packages.formbox`
+- [ ] `python3Packages.gidgethub`
+- [x] `python3Packages.gspread` #607197
+- [x] `python3Packages.hid-parser` #607160
+- [ ] `python3Packages.ipfshttpclient`
+- [ ] `python3Packages.ipwhl`
+- [ ] `python3Packages.itemdb`
+- [ ] `python3Packages.jupyter-cache`
+- [ ] `python3Packages.kantoku`
+- [ ] `python3Packages.loca`
+- [ ] `python3Packages.marshmallow-oneofschema`
+- [ ] `python3Packages.mdformat-admon`
+- [ ] `python3Packages.mdformat-footnote`
+- [ ] `python3Packages.mdformat-frontmatter`
+- [ ] `python3Packages.mdformat-gfm-alerts`
+- [ ] `python3Packages.mdformat-simple-breaks`
+- [ ] `python3Packages.measurement`
+- [ ] `python3Packages.mkdocs-awesome-nav`
+- [ ] `python3Packages.mopidyapi`
+- [ ] `python3Packages.orbax-export`
+- [ ] `python3Packages.pallets-sphinx-themes`
+- [ ] `python3Packages.perfplot` #607755
+- [ ] `python3Packages.pkgutil-resolve-name`
+- [ ] `python3Packages.pynetdicom`
+- [ ] `python3Packages.pypdf2`
+- [ ] `python3Packages.pysmarlaapi`
+- [ ] `python3Packages.pytest-cid`
+- [ ] `python3Packages.pytest-notebook`
+- [ ] `python3Packages.qpsolvers`
+- [ ] `python3Packages.requests-download`
+- [ ] `python3Packages.rich-argparse-plus`
+- [ ] `python3Packages.robot-descriptions`
+- [ ] `python3Packages.seekpath`
+- [ ] `python3Packages.sigstore-protobuf-specs`
+- [ ] `python3Packages.skyboxremote`
+- [ ] `python3Packages.sphinx-jupyterbook-latex`
+- [ ] `python3Packages.sphinx-mdinclude`
+- [ ] `python3Packages.sphinx-tippy`
+- [ ] `python3Packages.sphinxcontrib-confluencebuilder`
+- [ ] `python3Packages.ssdp` #607691
+- [ ] `python3Packages.stm32loader`
+- [ ] `python3Packages.stringly`
+- [ ] `python3Packages.svg-py`
+- [ ] `python3Packages.taxi`
+- [ ] `python3Packages.textblob`
+- [ ] `python3Packages.turnt`
+- [ ] `python3Packages.tweepy`
+- [ ] `python3Packages.ufmt`
+- [ ] `python3Packages.undefined`
+- [ ] `python3Packages.unique-log-filter`
+- [ ] `python3Packages.utitools`
+- [ ] `python3Packages.vaa`
+- [ ] `python3Packages.validobj`
+- [ ] `python3Packages.virtual-glob`
+- [ ] `python3Packages.webargs` #607756
+- [ ] `python3Packages.wikitextparser`
+- [ ] `python3Packages.xclim`
+- [ ] `python3Packages.yeelight`
+- [ ] `rivalcfg` #607451
+- [ ] `spf-engine`
+- [ ] `theharvester`
+- [ ] `trueseeing`
+- [ ] `typstwriter`
+- [ ] `user-scanner`
+- [ ] `yle-dl`
 
 ---
- pkgs/by-name/ni/nimbra/package.nix | 252 +++++++++++++++++++++++++++++
- 1 file changed, 252 insertions(+)
- create mode 100644 pkgs/by-name/ni/nimbra/package.nix
-
-diff --git a/pkgs/by-name/ni/nimbra/package.nix b/pkgs/by-name/ni/nimbra/package.nix
-new file mode 100644
-index 000000000000..a50780b5c2b4
---- /dev/null
-+++ b/pkgs/by-name/ni/nimbra/package.nix
-@@ -0,0 +1,252 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPackages_1_100,
-+  fetchFromGitHub,
-+  fetchurl,
-+  git,
-+  pkg-config,
-+  aws-lc,
-+  cairo,
-+  fontconfig,
-+  freetype,
-+  gdk-pixbuf,
-+  glib,
-+  gtk3,
-+  libGL,
-+  libsoup_3,
-+  libx11,
-+  libxcursor,
-+  libxi,
-+  libxkbcommon,
-+  libxrandr,
-+  mesa,
-+  openssl,
-+  pango,
-+  sqlcipher,
-+  tzdata,
-+  versionCheckHook,
-+  vulkan-loader,
-+  webkitgtk_4_1,
-+  wayland,
-+}:
-+
-+let
-+  # Cargo.toml pins `rust-version = "1.100"`, so pin the Rust 1.100 toolchain here
-+  # instead of relying on the default `rustc` staying compatible.
-+  inherit (rustPackages_1_100) rustPlatform;
-+
-+  version = "0.1.87";
-+
-+  # `[patch.crates-io]` in Cargo.toml points at `third_party/gpui/<crate>`, which is not in
-+  # the release tarball: upstream makes it in scripts/gpui-patch.sh from the published GPUI
-+  # crates (plus the AccessKit AT-SPI crates and cosmic-text) and patches/gpui.patch. Do the
-+  # same here, so that the path dependencies (and therefore `cargoDeps`) see the patched
-+  # crates. The versions and hashes are the crates.io checksums gpui-patch.sh verifies.
-+  # On version update, re-check these versions and hashes against upstream's
-+  # scripts/gpui-patch.sh.
-+  gpuiCrates = {
-+    gpui = {
-+      version = "0.3.0";
-+      hash = "sha256-ksiSFijjmCE4BIo/dZ0VYECkQMopnJmXeoRy5MMRA1w=";
-+    };
-+    gpui_platform_apple = {
-+      version = "0.3.0";
-+      hash = "sha256-QMZuXHYe3UcK8ABrKAZnFlvGYHZ+S68fQm7tYxXufFI=";
-+    };
-+    gpui_platform_linux = {
-+      version = "0.3.0";
-+      hash = "sha256-Zh8d28Pdd48IP0vf/JMd/BOtAsbUwba0NMS4XbzxL1E=";
-+    };
-+    gpui_platform_macos = {
-+      version = "0.3.0";
-+      hash = "sha256-yCSurbfXGNZAfHy2GRKESonpSAhUGURrZBr3N2V9Ov0=";
-+    };
-+    gpui_platform_windows = {
-+      version = "0.3.0";
-+      hash = "sha256-lSh6ioQUZ5f3gqNB+rtZZQy0M8skxbAnEUBsOlswtwA=";
-+    };
-+    gpui_renderer_d3d11 = {
-+      version = "0.3.0";
-+      hash = "sha256-RdF3qbtRss6OxAIJuJvuRj2VceTLaERUbuhFVRLgdEc=";
-+    };
-+    gpui_renderer_wgpu = {
-+      version = "0.3.0";
-+      hash = "sha256-ThjGHtb8jFh4ihTYRxOKYB+A41KYx6UcA+UGNiSrGmA=";
-+    };
-+    accesskit_unix = {
-+      version = "0.22.1";
-+      hash = "sha256-A+FW7TgC417v6JTvJnG8bIiTA9in4RC14bSPUEuRNi8=";
-+    };
-+    accesskit_atspi_common = {
-+      version = "0.19.1";
-+      hash = "sha256-Aj2g5Ql/Rt9wktUoCwLvubv42TKY2uztQmUkY+NX1jY=";
-+    };
-+    cosmic-text = {
-+      version = "0.19.0";
-+      hash = "sha256-vhe2iFENk0zhP0iivrpwDhFYPigeD9qZwiuyVqFO2nM=";
-+    };
-+  };
-+
-+  patchedSrc = stdenv.mkDerivation {
-+    pname = "nimbra-source";
-+    inherit version;
-+
-+    __structuredAttrs = true;
-+    strictDeps = true;
-+
-+    src = fetchFromGitHub {
-+      owner = "nimbra-mail";
-+      repo = "desktop";
-+      tag = "v${version}";
-+      hash = "sha256-xFM+awWXZwF5jBTsz1vVqvB7MFF2mPI05+EUA+R/Bas=";
-+    };
-+
-+    nativeBuildInputs = [ git ];
-+
-+    dontUnpack = true;
-+    # The tree holds upstream's scripts, whose shebangs must stay as they are: patching them
-+    # would make this fixed-output derivation reference the store.
-+    dontFixup = true;
-+
-+    outputHashMode = "recursive";
-+    outputHash = "sha256-Drexp0E+5NOGy6Dw52bRvzHWLzBjE/Mqud8fbeAzGaU=";
-+
-+    buildPhase = ''
-+      runHook preBuild
-+
-+      cp -r --no-preserve=mode,ownership $src source
-+      mkdir -p source/third_party/gpui
-+      unpack_gpui_crate() {
-+        tar -xzf "$1" -C source/third_party/gpui
-+        mv "source/third_party/gpui/$2-$3" "source/third_party/gpui/$2"
-+        rm -f "source/third_party/gpui/$2/.cargo_vcs_info.json"
-+      }
-+      ${lib.concatStringsSep "\n" (
-+        lib.mapAttrsToList (
-+          name: crate:
-+          "unpack_gpui_crate ${
-+            fetchurl {
-+              url = "https://static.crates.io/crates/${name}/${name}-${crate.version}.crate";
-+              inherit (crate) hash;
-+            }
-+          } ${name} ${crate.version}"
-+        ) gpuiCrates
-+      )}
-+
-+      cd source
-+      git init --quiet
-+      git apply --whitespace=nowarn patches/gpui.patch
-+      rm -rf .git
-+      cd ..
-+
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out
-+      cp -r source/. $out
-+
-+      runHook postInstall
-+    '';
-+  };
-+in
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "nimbra";
-+  inherit version;
-+
-+  __structuredAttrs = true;
-+
-+  # The test suite reads GPUI's debug selectors and bounds, which GPUI only records in
-+  # debug builds. Upstream runs `cargo test` in the debug profile as well.
-+  checkType = "debug";
-+
-+  src = patchedSrc;
-+
-+  cargoHash = "sha256-+hjWWNH99Ag2z+cIZABUf+NrPRKahaAH8tfdG5E51e0=";
-+
-+  nativeCheckInputs = [ tzdata ];
-+
-+  # nimbra has no --version flag and starts its window instead; nimbra-mcp prints the
-+  # version and exits before it needs a display or a home directory.
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+  versionCheckProgram = "${placeholder "out"}/bin/nimbra-mcp";
-+  versionCheckProgramArg = "--version";
-+
-+  # A test resolves an IANA zone (America/New_York) through jiff, which reads the time zone
-+  # database from TZDIR; there is no /usr/share/zoneinfo in the build sandbox.
-+  env.TZDIR = "${tzdata}/share/zoneinfo";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    aws-lc
-+    cairo
-+    fontconfig
-+    freetype
-+    gdk-pixbuf
-+    glib
-+    gtk3
-+    libGL
-+    mesa
-+    libsoup_3
-+    libx11
-+    libxkbcommon
-+    libxcursor
-+    libxi
-+    libxrandr
-+    openssl
-+    pango
-+    # nimbra-core builds rusqlite with the bundled-sqlcipher feature; the cargo setup
-+    # hook sets LIBSQLITE3_SYS_USE_PKG_CONFIG, so the system SQLCipher is linked instead.
-+    sqlcipher
-+    vulkan-loader
-+    webkitgtk_4_1
-+    # gpui's Wayland backend and wgpu renderer dlopen libwayland-client.so.0, libvulkan.so.1
-+    # and libEGL.so.1 at runtime; they must be in the closure's RUNPATH.
-+    wayland
-+  ];
-+
-+  # The app hardcodes its own app id: ~/.local/share/applications/com.riangle.nimbra.desktop
-+  # is how it registers as the mail handler, opens at login and shows notifications, so it
-+  # ships the desktop file, the AppStream metainfo and the icons upstream keeps in linux/.
-+  # Lay them out the way scripts/bundle-linux.sh does.
-+  postInstall = ''
-+    appId=com.riangle.nimbra
-+    install -Dm644 "linux/$appId.desktop" "$out/share/applications/$appId.desktop"
-+    install -Dm644 "linux/$appId.metainfo.xml" "$out/share/metainfo/$appId.metainfo.xml"
-+    for icon in linux/icons/*/"$appId.png"; do
-+      size=$(basename "$(dirname "$icon")")
-+      install -Dm644 "$icon" "$out/share/icons/hicolor/$size/apps/$appId.png"
-+    done
-+  '';
-+
-+  # fixupPhase's patchelf --shrink-rpath drops RUNPATH entries that are not direct
-+  # DT_NEEDED dependencies, so re-add the dlopened library paths after it runs.
-+  postFixup = ''
-+    patchelf --add-rpath ${
-+      lib.makeLibraryPath [
-+        libGL
-+        mesa
-+        vulkan-loader
-+        wayland
-+      ]
-+    } $out/bin/nimbra
-+  '';
-+
-+  meta = {
-+    changelog = "https://github.com/nimbra-mail/desktop/releases/tag/v${finalAttrs.version}";
-+    description = "Desktop email client";
-+    homepage = "https://github.com/nimbra-mail/desktop";
-+    # Upstream ships APP_STORE_EXCEPTION.md (a GPLv3 section 7 additional permission)
-+    # which nixpkgs does not model, so gpl3Plus is the conventional approximation.
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ m1m3-50 ];
-+    # Upstream also builds for macOS and Windows; WebKitGTK is Linux's web view.
-+    platforms = lib.platforms.linux;
-+    mainProgram = "nimbra";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/issues/607761
