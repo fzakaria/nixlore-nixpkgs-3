@@ -1,51 +1,45 @@
-From: "z0xca" <z0xca@users.noreply.github.com>
+From: "z0xca" <185145122+z0xca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/rnsd: fix AutoInterface multicast port
-Date: Sat, 26 Dec 2026 05:49:42 +0000
-Message-ID: <607529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rnsd: change port from 27916 to 29716
+Date: Sat, 26 Dec 2026 05:49:43 +0000
+Message-ID: <607529.patch.bf19a83f7e38@nixpkgs.nixlore.dev>
+In-Reply-To: <607529@nixpkgs.nixlore.dev>
+References: <607529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607529/commits/bf19a83f7e38b78834d32665d7d0f481638fae1d
 X-GitHub-Login: z0xca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Correct AutoInterface port typo from 27916 to 29716, as documented in [Reticulum's Auto Interface Docs](https://reticulum.network/manual/interfaces.html#auto-interface).
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607529
-base-commit: dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0
+ nixos/modules/services/networking/rnsd.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/networking/rnsd.nix b/nixos/modules/services/networking/rnsd.nix
+index 113047e79c2e..f19f7d45bd09 100644
+--- a/nixos/modules/services/networking/rnsd.nix
++++ b/nixos/modules/services/networking/rnsd.nix
+@@ -64,7 +64,7 @@ in
+         type = lib.types.bool;
+         default = false;
+         description = ''
+-          Whether to open the UDP ports (27916, 42671) used for multicast peer discovery when the AutoInterface is enabled.
++          Whether to open the UDP ports (29716, 42671) used for multicast peer discovery when the AutoInterface is enabled.
+         '';
+       };
+ 
+@@ -155,11 +155,11 @@ in
+ 
+     networking.firewall = lib.mkIf cfg.openMulticastPorts {
+       extraCommands = lib.optionalString (!config.networking.nftables.enable) ''
+-        ip46tables -A nixos-fw -p udp -m pkttype --pkt-type multicast -m multiport --dports 27916,42671 -j nixos-fw-accept
++        ip46tables -A nixos-fw -p udp -m pkttype --pkt-type multicast -m multiport --dports 29716,42671 -j nixos-fw-accept
+       '';
+ 
+       extraInputRules = lib.optionalString config.networking.nftables.enable ''
+-        meta l4proto udp pkttype multicast udp dport { 27916, 42671 } accept
++        meta l4proto udp pkttype multicast udp dport { 29716, 42671 } accept
+       '';
+     };
+   };
