@@ -1,16 +1,18 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] n8n: 2.39.6 -> 3.6.8
-Date: Fri, 25 Dec 2026 23:24:26 +0000
-Message-ID: <607226.c8078962502@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2026 00:26:15 +0000
+Message-ID: <607226.c8080100566@nixpkgs.nixlore.dev>
 In-Reply-To: <607226@nixpkgs.nixlore.dev>
 References: <607226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607226#issuecomment-8078962502
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607226#issuecomment-8080100566
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225232426._kOjy-sbzDUa0xC7SurTHNhVXqJYRxLhZ0rb29ipyr4@z>
+Message-ID: <20261226002615.7GWYfg-flWjeZ0phsz35Xaz7V3y2CW_cujFtWfAksRg@z>
 
-Splitting the PR to one that updates to the latest 2.x.x and another to 3.x.x would be nice, because we can backport the 2.xx.x changes.
+@gepbird 
+Okay, we can merge this first then (you can backport it): https://github.com/NixOS/nixpkgs/pull/607452
+And i'll rebase this PR onto it.
