@@ -1,51 +1,55 @@
-From: "Noi0103" <noi0103@proton.me>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] perlPackages.CGI: 4.59 -> 4.72
-Date: Thu, 24 Dec 2026 09:42:33 +0000
-Message-ID: <606832.patch.922c44099268@nixpkgs.nixlore.dev>
-In-Reply-To: <606832@nixpkgs.nixlore.dev>
-References: <606832@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/wrappers: refuse to build non-static `security-wrapper`s
+Date: Sat, 26 Dec 2026 18:21:13 +0000
+Message-ID: <607723.patch.b1ffc46e0907@nixpkgs.nixlore.dev>
+In-Reply-To: <607723@nixpkgs.nixlore.dev>
+References: <607723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/922c440992681e19c43d0b49701a4662af2aebc0
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607723/commits/b1ffc46e0907def3522329beb2906cf6d87bf70d
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226182113.zR8Jmz5Bux1SmxKO-WN3pOI04vYHYAWfYMLcALrcKG8@z>
 
-https://github.com/leejo/CGI.pm/releases/tag/v4.60
-https://github.com/leejo/CGI.pm/releases/tag/v4.61
-https://github.com/leejo/CGI.pm/releases/tag/v4.62
-https://github.com/leejo/CGI.pm/releases/tag/v4.63
-https://github.com/leejo/CGI.pm/releases/tag/v4.64
-https://github.com/leejo/CGI.pm/releases/tag/v4.65
-https://github.com/leejo/CGI.pm/releases/tag/v4.66
-https://github.com/leejo/CGI.pm/releases/tag/v4.67
-https://github.com/leejo/CGI.pm/releases/tag/v4.68
-https://github.com/leejo/CGI.pm/releases/tag/4.69
-https://github.com/leejo/CGI.pm/releases/tag/v4.70
-https://github.com/leejo/CGI.pm/releases/tag/v4.71
-https://github.com/leejo/CGI.pm/releases/tag/v4.72
-
-(cherry picked from commit 430774ddc6ddc26d4c81b379de6d9fed8b160b20)
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/security/wrappers/wrapper.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 291408ede977..9f4864cf6333 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -4563,10 +4563,10 @@ with self;
- 
-   CGI = buildPerlPackage {
-     pname = "CGI";
--    version = "4.59";
-+    version = "4.72";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/L/LE/LEEJO/CGI-4.59.tar.gz";
--      hash = "sha256-be5LibiLEOd8lvPAjRm1hq74M7F6Ql1hiq19KMJi+Rw=";
-+      url = "mirror://cpan/authors/id/L/LE/LEEJO/CGI-4.72.tar.gz";
-+      hash = "sha256-urwcpy2xiAg6HDgS3r6IxEc7lDsffGYigc1XxYCovdk=";
-     };
-     buildInputs = [
-       TestDeep
+diff --git a/nixos/modules/security/wrappers/wrapper.nix b/nixos/modules/security/wrappers/wrapper.nix
+index 0b54579dc634..ae949ba859f7 100644
+--- a/nixos/modules/security/wrappers/wrapper.nix
++++ b/nixos/modules/security/wrappers/wrapper.nix
+@@ -8,6 +8,9 @@
+ }:
+ # For testing:
+ # $ nix-build -E 'with import <nixpkgs> {}; pkgs.callPackage ./wrapper.nix { sourceProg = "${pkgs.hello}/bin/hello"; debug = true; }'
++let
++  readelf = lib.getExe' stdenv.cc "${stdenv.cc.targetPrefix}readelf";
++in
+ stdenv.mkDerivation {
+   name = "security-wrapper-${baseNameOf sourceProg}";
+   buildInputs = [ linuxHeaders ];
+@@ -39,5 +42,21 @@ stdenv.mkDerivation {
+     + ''
+       mkdir -p $out/bin
+       $CC $CFLAGS ${./wrapper.c} -I${unsecvars} -o $out/bin/security-wrapper
++    ''
++    # PAM, sudo and friends execve these wrappers by path, so a wrapper with a
++    # PT_INTERP that does not exist on NixOS fails with ENOENT and takes all
++    # password authentication down with it. That is silent at build time, so
++    # check for it rather than shipping a broken setuid binary.
++    #
++    # This has to live in installPhase and not in installCheckPhase, because
++    # stdenv drops the check phases whenever the build platform cannot execute
++    # the host platform - which is exactly the cross compilation case that
++    # regressed. readelf runs on the build platform, so it works either way.
++    + lib.optionalString stdenv.hostPlatform.isStatic ''
++      if ${readelf} -l $out/bin/security-wrapper | grep -q INTERP; then
++        echo "security-wrapper: expected a static binary, but it is dynamically linked:" >&2
++        ${readelf} -hld $out/bin/security-wrapper >&2
++        exit 1
++      fi
+     '';
+ }
