@@ -1,74 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rubicon-objc: 0.5.3 -> 0.6.0
-Date: Thu, 03 Dec 2026 22:08:26 +0000
-Message-ID: <597229.patch.941a6dab9e96@nixpkgs.nixlore.dev>
-In-Reply-To: <597229@nixpkgs.nixlore.dev>
-References: <597229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgdog: 0.1.68 -> 0.1.69
+Date: Sat, 26 Dec 2026 09:37:44 +0000
+Message-ID: <607540.c8089892010@nixpkgs.nixlore.dev>
+In-Reply-To: <607540@nixpkgs.nixlore.dev>
+References: <607540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597229/commits/941a6dab9e967c3cffb989cf578dafd44804c8a8
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607540#issuecomment-8089892010
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- .../python-modules/rubicon-objc/default.nix   | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/development/python-modules/rubicon-objc/default.nix b/pkgs/development/python-modules/rubicon-objc/default.nix
-index 311e0211b0de..f540c224bb05 100644
---- a/pkgs/development/python-modules/rubicon-objc/default.nix
-+++ b/pkgs/development/python-modules/rubicon-objc/default.nix
-@@ -7,16 +7,16 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "rubicon-objc";
--  version = "0.5.3";
-+  version = "0.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "beeware";
-     repo = "rubicon-objc";
--    tag = "v${version}";
--    hash = "sha256-h2KMfV6vduhO0AsMNiZ+nFJubhrrt4rNXpdngelDMpU=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-73OOVBw/7DYIlCGvpCpjfm6KeDOsOTGMGPjqeXrR5bI=";
-   };
- 
-   postPatch = ''
-@@ -30,11 +30,16 @@ buildPythonPackage rec {
-   ];
- 
-   preCheck = ''
--    make -C tests/objc
-+    make darwin
-   '';
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  disabledTests = [
-+    # Fatal Python error: Aborted (NSApplication cannot run in the sandbox)
-+    "test_cocoa_lifecycle"
-+  ];
-+
-   pythonImportsCheck = [ "rubicon.objc" ];
- 
-   __darwinAllowLocalNetworking = true;
-@@ -42,9 +47,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "Bridge interface between Python and Objective-C";
-     homepage = "https://github.com/beeware/rubicon-objc/";
--    changelog = "https://github.com/beeware/rubicon-objc/releases/tag/${src.tag}";
-+    changelog = "https://github.com/beeware/rubicon-objc/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ natsukium ];
-     platforms = lib.platforms.darwin;
-   };
--}
-+})
+@NixOS/nixpkgs-merge-bot merge
