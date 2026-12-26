@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/home-assistant: allow specifying multiple entrypoints in custom-lovelace-modules; home-assistant-custom-lovelace-modules.flightradar24: set all 3 entrypoints
-Date: Sat, 26 Dec 2026 21:11:17 +0000
-Message-ID: <604952.rc5062821719@nixpkgs.nixlore.dev>
-In-Reply-To: <604952.rc4995369310@nixpkgs.nixlore.dev>
-References: <604952@nixpkgs.nixlore.dev> <604952.rc4995369310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calyx: init at 0.7.1-unstable-2026-11-17
+Date: Sat, 26 Dec 2026 21:11:20 +0000
+Message-ID: <607712.c8103369308@nixpkgs.nixlore.dev>
+In-Reply-To: <607712@nixpkgs.nixlore.dev>
+References: <607712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604952#discussion_r5062821719
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607712#issuecomment-8103369308
+X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/README.md b/pkgs/servers/home-assistant/custom-lovelace-modules/README.md
-> @@ -2,12 +2,23 @@
-> [...]
-> +```nix
-> +{
-> +  passthru.entrypoints = [
-> +    "demo-card.js"
-> +    "demo-editor-card.js"
-> +  ];
-> +}
-> +```
-
-@SuperSandro2000 `entrypoints` with `toList` please.
+Support for hardfloat (https://www.jhauser.us/arithmetic/HardFloat.html) will come later. I will first create a package for hardfloat and then add support for it in calyx.
