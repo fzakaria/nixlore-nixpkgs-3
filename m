@@ -1,58 +1,133 @@
-From: "lemonilemon" <lemonilemon@users.noreply.github.com>
+From: "lemonilemon" <imlemonilemon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fcitx5-0c: init at 0.9.11
-Date: Sat, 26 Dec 2026 12:34:16 +0000
-Message-ID: <607622@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fcitx5-0c: init at 0.9.11
+Date: Sat, 26 Dec 2026 12:34:18 +0000
+Message-ID: <607622.patch.fa6b9ba92d9b@nixpkgs.nixlore.dev>
+In-Reply-To: <607622@nixpkgs.nixlore.dev>
+References: <607622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607622/commits/fa6b9ba92d9b0e2a6b19dcff78d07a05a118659e
 X-GitHub-Login: lemonilemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226123416.k7Gefl2X9YDDnWlKHK2R2LkOWHhtFw38nWkcA5k4hFY@z>
 
-0C (靈犀注音) is a Zhuyin (Bopomofo) input method for Traditional Chinese. It uses an on-device Transformer model to read what one has just written and pick the right homophones, so one can type a whole sentence without stopping to choose characters.
-
-In this build, only fcitx5 is packaged (IBus and the setting app are not included). Also, the model is not included in this build and should be downloaded separately using the built-in command `0c-update models download`.
-
-For AI usage, I use Claude Code with Opus 5.6 to help the implementation while reviewing the recipe and writing this description by myself.
-
-Homepage: https://0c.biggo.com
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607622
-base-commit: 7049159d32b132bf6108466467509a6f581a7785
+ pkgs/by-name/fc/fcitx5-0c/package.nix | 107 ++++++++++++++++++++++++++
+ 1 file changed, 107 insertions(+)
+ create mode 100644 pkgs/by-name/fc/fcitx5-0c/package.nix
+
+diff --git a/pkgs/by-name/fc/fcitx5-0c/package.nix b/pkgs/by-name/fc/fcitx5-0c/package.nix
+new file mode 100644
+index 000000000000..80e6e7e355b6
+--- /dev/null
++++ b/pkgs/by-name/fc/fcitx5-0c/package.nix
+@@ -0,0 +1,107 @@
++{
++  lib,
++  buildGoModule,
++  coreutils,
++  fetchurl,
++  fcitx5,
++  nix-update-script,
++  pkg-config,
++  python3,
++  python3Packages,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "fcitx5-0c";
++  version = "0.9.11";
++
++  # The compiled dictionaries are only shipped in the release tarball.
++  src = fetchurl {
++    url = "https://github.com/0c-biggo/0c-ime/releases/download/v${finalAttrs.version}/0c-ime-${finalAttrs.version}.tar.xz";
++    hash = "sha256-WiLPQ55399uOP7V4S/Iemx8udm1fSZ46ff6CMTNF/XY=";
++  };
++
++  vendorHash = "sha256-jID+XjLX+0O/WiPpcOvS9P53nmaPegb6wXAACsoy9KA=";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    pkg-config
++    python3
++  ];
++
++  buildInputs = [ fcitx5 ];
++
++  nativeCheckInputs = [ python3Packages.numpy ];
++
++  # These paths are compiled into the binaries, so build and install must agree.
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++    "VERSION=${finalAttrs.version}"
++    "IBUS=0" # only the Fcitx5 frontend is packaged
++    "SETTINGS=0" # separate Tauri application
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++    make build -j$NIX_BUILD_CORES "''${makeFlags[@]}"
++    runHook postBuild
++  '';
++
++  preCheck = ''
++    substituteInPlace internal/servercheck/main_test.go \
++      --replace-fail /usr/bin/false ${lib.getExe' coreutils "false"}
++    # Isolated mode ignores PYTHONPATH, which provides numpy.
++    substituteInPlace platforms/neural/qsel/Makefile \
++      --replace-fail '$(PY) -I' '$(PY)'
++  '';
++
++  checkPhase = ''
++    runHook preCheck
++    make test-native -j$NIX_BUILD_CORES
++    make -C platforms/neural/qsel test
++    runHook postCheck
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    make install "''${makeFlags[@]}"
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    $out/libexec/0c/0c-server -check-data -data $out/share/0c/data
++    runHook postInstallCheck
++  '';
++
++  # Tags such as zigen-v0.9.8 belong to another product in the same repository.
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^v([0-9.-]+)$"
++    ];
++  };
++
++  meta = {
++    description = "Zhuyin input method for Fcitx5 with on-device Transformer reranking";
++    homepage = "https://github.com/0c-biggo/0c-ime";
++    changelog = "https://github.com/0c-biggo/0c-ime/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license =
++      with lib.licenses;
++      AND [
++        agpl3Only
++        asl20 # OpenCC conversion tables
++        # dictionaries and icons
++        cc-by-40
++        cc-by-sa-40
++        mit
++      ];
++    maintainers = with lib.maintainers; [ lemonilemon ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++  };
++})
