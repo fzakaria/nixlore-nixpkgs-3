@@ -1,15 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Tetrio desktop 11
-Date: Sat, 26 Dec 2026 02:32:37 +0000
-Message-ID: <600374.c8082535078@nixpkgs.nixlore.dev>
-In-Reply-To: <600374@nixpkgs.nixlore.dev>
-References: <600374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] wpa_supplicant: 2.12 -> 2.12.2
+Date: Sat, 26 Dec 2026 02:36:41 +0000
+Message-ID: <607458.merged.1798252601@nixpkgs.nixlore.dev>
+In-Reply-To: <607458@nixpkgs.nixlore.dev>
+References: <607458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600374#issuecomment-8082535078
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607458
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rozoandmc did you also want to add yourself to the maintainer list for the derivation? I saw you added yourself to the full list :)
+Merged into release-26.11 as 91b1927140d224c4979590510998f3f2b144ba91.
