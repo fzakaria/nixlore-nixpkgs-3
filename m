@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sqlite: 3.54.1 -> 3.55.0, improve version handling
-Date: Sat, 26 Dec 2026 15:35:22 +0000
-Message-ID: <603045.merged.1798299322@nixpkgs.nixlore.dev>
-In-Reply-To: <603045@nixpkgs.nixlore.dev>
-References: <603045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-vandelay: 2.0.2 -> 2.0.3
+Date: Sat, 26 Dec 2026 15:36:07 +0000
+Message-ID: <607110.merged.1798299367@nixpkgs.nixlore.dev>
+In-Reply-To: <607110@nixpkgs.nixlore.dev>
+References: <607110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603045
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607110
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 70f6d335ab667a71255106292ad5f545c0778769.
+Merged into master as 4cbef5216abff970de919385d726dfe6c0ddde02.
