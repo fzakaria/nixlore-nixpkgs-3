@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lemmy: fix nginx integration
-Date: Sat, 26 Dec 2026 07:59:43 +0000
-Message-ID: <607093.merged.1798271983@nixpkgs.nixlore.dev>
-In-Reply-To: <607093@nixpkgs.nixlore.dev>
-References: <607093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skills: 1.11.0 -> 1.12.2
+Date: Sat, 26 Dec 2026 08:01:40 +0000
+Message-ID: <607547.merged.1798272100@nixpkgs.nixlore.dev>
+In-Reply-To: <607547@nixpkgs.nixlore.dev>
+References: <607547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607093
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607547
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08188e72276848880a783b2a36619fe3766f3173.
+Merged into master as a0be47a3a2cc692f58a653e18ff5562a7304fede.
