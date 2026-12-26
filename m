@@ -1,72 +1,55 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pcscd: use /etc/reader.conf.d
-Date: Sat, 26 Dec 2026 13:39:16 +0000
-Message-ID: <607638.patch.7e36677204b7@nixpkgs.nixlore.dev>
-In-Reply-To: <607638@nixpkgs.nixlore.dev>
-References: <607638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/pcscd: use /etc/reader.conf.d
+Date: Sat, 26 Dec 2026 13:39:15 +0000
+Message-ID: <607638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638/commits/7e36677204b77a5bb0d2fd2905ef476007e7a1a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261226133915.UNrCTnpg01LqsfUHnxfIHTLiy-a9iXO8KWe9ZEDCwnA@z>
 
-This has been the default for a while, if not explicitly specifying a
-config file. Specifying a path to a single file, as we did so far is
-only still allowed for backwards compat.
+This has been the default for a while, if not explicitly specifying a config file. Specifying a path to a single file, as we did so far is only still allowed for backwards compat.
 
 Move our config file to /etc/reader.d/nixos.conf.
-This allows us to drop the explicit config arg. Also use long args for
-the rest to more align with the upstream unit file.
----
- doc/release-notes/rl-2705.section.md      |  2 ++
- nixos/modules/services/hardware/pcscd.nix | 13 +++----------
- 2 files changed, 5 insertions(+), 10 deletions(-)
+This allows us to drop the explicit config arg. Also use long args for the rest to more align with the upstream unit file.
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index bc2195741435..a684f8d327f6 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -55,6 +55,8 @@
- 
- - `mautrix-meta` has been updated, which now builds with goolm by default, and the `withGoolm` argument was removed.
- 
-+- The `pcscd` NixOS module now writes its config to `/etc/reader.conf.d/nixos.conf`, to more align with the upstream paths.
-+
- - The `velero` 1.19.0 server skips existing Restic backups during sync and can no longer restore them.
-   If a `BackupStorageLocation` or `VolumeSnapshotLocation` uses `spec.config.credentialsFile`, switch to a Kubernetes Secret referenced by `spec.credential`.
-   See the [upstream release notes](https://github.com/velero-io/velero/releases/tag/v1.19.0#breaking-changes).
-diff --git a/nixos/modules/services/hardware/pcscd.nix b/nixos/modules/services/hardware/pcscd.nix
-index 5b977aa3250c..d01da13f4fd7 100644
---- a/nixos/modules/services/hardware/pcscd.nix
-+++ b/nixos/modules/services/hardware/pcscd.nix
-@@ -102,7 +102,7 @@ in
-   };
- 
-   config = lib.mkIf config.services.pcscd.enable {
--    environment.etc."reader.conf".source = cfgFile;
-+    environment.etc."reader.conf.d/nixos.conf".source = cfgFile;
- 
-     environment.systemPackages = [ cfg.package ];
-     systemd.packages = [ cfg.package ];
-@@ -126,17 +126,10 @@ in
-         ) cfg.extendReaderNames;
-       };
- 
--      # If the cfgFile is empty and not specified (in which case the default
--      # /etc/reader.conf is assumed), pcscd will happily start going through the
--      # entire confdir (/etc in our case) looking for a config file and try to
--      # parse everything it finds. Doesn't take a lot of imagination to see how
--      # well that works. It really shouldn't do that to begin with, but to work
--      # around it, we force the path to the cfgFile.
--      #
--      # https://github.com/NixOS/nixpkgs/issues/121088
-+      # Honor extraArgs
-       serviceConfig.ExecStart = [
-         ""
--        "${lib.getExe cfg.package} -f -x -c ${cfgFile} ${lib.escapeShellArgs cfg.extraArgs}"
-+        "${lib.getExe cfg.package} --foreground --auto-exit ${lib.escapeShellArgs cfg.extraArgs}"
-       ];
-     };
- 
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607638
+base-commit: ec2c7280665e330f8ad7d546560ce74f7c69ee8c
