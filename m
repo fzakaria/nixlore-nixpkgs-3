@@ -1,67 +1,35 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] platformio: remove marshmallow override
-Date: Sat, 26 Dec 2026 09:28:04 +0000
-Message-ID: <607168.c8089719253@nixpkgs.nixlore.dev>
-In-Reply-To: <607168@nixpkgs.nixlore.dev>
-References: <607168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flood-for-transmission: 1.0.1 -> 2.0.0
+Date: Sat, 26 Dec 2026 09:28:37 +0000
+Message-ID: <607556.rc5059846586@nixpkgs.nixlore.dev>
+In-Reply-To: <607556.patch.eecb02981169@nixpkgs.nixlore.dev>
+References: <607556@nixpkgs.nixlore.dev> <607556.patch.eecb02981169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607168#issuecomment-8089719253
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607556#discussion_r5059846586
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fl/flood-for-transmission/package.nix b/pkgs/by-name/fl/flood-for-transmission/package.nix
+> @@ -8,23 +8,23 @@
+> [...]
+> -    hash = "sha256-c1K7ldraw9lzVtABz39B9569jHEuo6N3Iy8aCCfBOXE=";
+> +    hash = "sha256-OQm9w3XGQ5BfDf+nzUGTe7HkNXsk/5+k3aozZ/OxO3E=";
+>    };
+>  
+> -  npmDepsHash = "sha256-yD9VwnAqE+k2/Z60YdJD6F1f4Cn3fcROCTopDq+DUWU=";
+> +  npmDepsHash = "sha256-pAA29TRPRZ5u49q7JqG7VuMIDAxRMVXmQCI2ChRFLxI=";
+>  
+>    strictDeps = true;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I noticed that Settings > About lists `Flood for Transmission: development version`. Manually setting the `VERSION` environment variable ([read here][1], IIUC) during the build fixed it for me (it now shows `Flood for Transmission: 2.0.0` with a working hyperlink):
 
-Command: `nixpkgs-review pr 607168`
-Commit: `30135b822c0dd195f2794a2badc6af3e793e8435`
+```suggestion
 
----
-### `x86_64-linux`
+  env.VERSION = finalAttrs.src.tag;
 
-  ❌ 1 package failed to build:
+```
 
-- esphome-device-builder
-
-  ✅ 4 packages built:
-
-- esphome
-- meshtasticd
-- platformio (platformio-chrootenv)
-- platformio-core
-
----
-### `aarch64-darwin`
-
-  ✅ 3 packages built:
-
-- esphome
-- esphome-device-builder
-- platformio (platformio-core)
-
----
-
-esphome-device-builder
-<pre>
-tests/test_ws_handler_branches.py::test_server_info_carries_desktop_update_capable
-  /build/source/tests/test_ws_handler_branches.py:293: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
-  https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
-    app[&quot;trusted_site&quot;] = True
-
-tests/test_ws_handler_branches.py::test_server_info_ha_ingress_reflects_x_ingress_path_header
-  /build/source/tests/test_ws_handler_branches.py:240: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
-  https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
-    app[&quot;device_builder&quot;] = device_builder
-
-tests/test_ws_handler_branches.py::test_server_info_ha_ingress_reflects_x_ingress_path_header
-  /build/source/tests/test_ws_handler_branches.py:241: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
-  https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
-    app[&quot;trusted_site&quot;] = True
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/helpers/test_standalone_import.py::test_helpers_import_standalone - Failed: Timeout (&gt;30.0s) from pytest-timeout.
-==== 1 failed, 10061 passed, 25 skipped, 575 warnings in 220.39s (0:03:40) =====</pre>
+[1]: https://github.com/johman10/flood-for-transmission/blob/d5fddbf550c4f6beafc5ead5891bccdcf4275db5/src/components/Modal/Settings/pages/About.svelte#L7
