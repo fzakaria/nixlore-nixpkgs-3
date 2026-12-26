@@ -1,19 +1,15 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weaviate: 1.41.0 -> 1.41.3
-Date: Sat, 26 Dec 2026 20:09:07 +0000
-Message-ID: <601548.c8102170965@nixpkgs.nixlore.dev>
-In-Reply-To: <601548@nixpkgs.nixlore.dev>
-References: <601548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jellystat: 1.1.12 -> 2.0.3; jellystat-ui: init at 0-unstable-2026-12-19; nixos/jellystat: update for Jellystat v2
+Date: Sat, 26 Dec 2026 20:09:20 +0000
+Message-ID: <601738.c8102175193@nixpkgs.nixlore.dev>
+In-Reply-To: <601738@nixpkgs.nixlore.dev>
+References: <601738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601548#issuecomment-8102170965
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601738#issuecomment-8102175193
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 601548` run on x86_64-linux
-Result of `nixpkgs-review pr 601548` run on aarch64-linux
-Run: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/51871419010
-
-@NixOS/nixpkgs-merge-bot merge
+It feels like this should be broken into three separate PRs. That'd make reviews a lot easier
