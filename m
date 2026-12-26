@@ -1,15 +1,15 @@
-From: "crosslyethan" <crosslyethan@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] crossly-cli: init at 0.3.2
-Date: Sat, 26 Dec 2026 21:36:46 +0000
-Message-ID: <607781.patch.9e5906953bc6@nixpkgs.nixlore.dev>
-In-Reply-To: <607781@nixpkgs.nixlore.dev>
-References: <607781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.anthropic: fix Darwin tests
+Date: Sat, 26 Dec 2026 23:34:53 +0000
+Message-ID: <607791.c8106470886@nixpkgs.nixlore.dev>
+In-Reply-To: <607791@nixpkgs.nixlore.dev>
+References: <607791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607781/commits/9e5906953bc6e3b2a89fe4b1ead534370059662f
-X-GitHub-Login: crosslyethan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607791#issuecomment-8106470886
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9e5906953bc6e3b2a89fe4b1ead534370059662f is not available, so this message has no patch.]
+Similar to #607794, it would be nice to un-break this package. It just needs the usual PR template and correct attribution.
