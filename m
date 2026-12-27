@@ -1,50 +1,95 @@
-From: "ETCaton" <ETCaton@users.noreply.github.com>
+From: "Eamon Caton" <eamon@cy2sec.comm.eng.osaka-u.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ollama: fetch prebuilt MLX binaries to enable on Darwin
-Date: Sun, 27 Dec 2026 07:25:10 +0000
-Message-ID: <607944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ollama: fetch prebuilt MLX binaries to enable on Darwin
+Date: Sun, 27 Dec 2026 07:25:11 +0000
+Message-ID: <607944.patch.76400a467b30@nixpkgs.nixlore.dev>
+In-Reply-To: <607944@nixpkgs.nixlore.dev>
+References: <607944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607944/commits/76400a467b30ae5f3d3a04a8974fbf48e2871edf
 X-GitHub-Login: ETCaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227072510.2QlUIbo5VEDAR_3UQVSrgg9FM-yUj11K9Z9E9-XSm6Q@z>
-
-Ollama's CI pulls the prebuilt Metal binaries for MLX, so I think Nix can copy the trick since the later models seem to want it on Darwin
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607944
-base-commit: c30b6a0afbd04e48690dc58391dce4dbdfd5475e
+ pkgs/by-name/ol/ollama/package.nix | 22 +++++++++++++++++++++-
+ pkgs/by-name/ol/ollama/update.sh   |  5 +++++
+ 2 files changed, 26 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index 9b47c5393acf..f45cec5a3d5f 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   buildGoModule,
++  fetchurl,
+   fetchFromGitHub,
+   buildEnv,
+   makeBinaryWrapper,
+@@ -37,6 +38,8 @@
+   config,
+   # one of `[ null false "rocm" "cuda" "vulkan" ]`
+   acceleration ? null,
++  # Include prebuilt MLX Metal runtime from upstream (see `mlxPayload`'s comment)
++  enableMlx ? stdenv.hostPlatform.isDarwin,
+ }:
+ 
+ assert builtins.elem acceleration [
+@@ -334,8 +337,14 @@ goBuild (finalAttrs: {
+   postInstall = ''
+     mkdir -p $out/lib
+     cp -r build/lib/ollama $out/lib/
++  ''
++  + lib.optionalString enableMlx ''
++    tar -xzf ${finalAttrs.passthru.mlxPayload} -C $out/lib/ollama \
++      --exclude='._*' --wildcards 'mlx_metal_v*' 'MLX*_LICENSE'
+   '';
+ 
++  stripExclude = lib.optionals enableMlx [ "lib/ollama/mlx_metal_v*" ];
++
+   postFixup =
+     # expose runtime libraries necessary to use the gpu
+     lib.optionalString (enableRocm || enableCuda) ''
+@@ -376,6 +385,13 @@ goBuild (finalAttrs: {
+ 
+   passthru = {
+     inherit llamaCppSrc llamaCppVersion;
++    # Nix doesn't have access to Apple's proprietary Metal compiler in the sandbox, but Ollama's
++    # builds have compiled artifacts from it and they use them in their CI, so MLX support
++    # can be similarly enabled for Nix here
++    mlxPayload = fetchurl {
++      url = "https://github.com/ollama/ollama/releases/download/v${finalAttrs.version}/ollama-darwin.tgz";
++      hash = "sha256-k5gpTGdZWcvg4BqodoLcAe/TajjTB+qnzhukuuBAqzx=";
++    };
+     tests = {
+       inherit ollama;
+     }
+@@ -399,7 +415,11 @@ goBuild (finalAttrs: {
+       + lib.optionalString vulkanRequested ", using Vulkan for generic GPU acceleration";
+     homepage = "https://github.com/ollama/ollama";
+     changelog = "https://github.com/ollama/ollama/releases/tag/v${finalAttrs.version}";
+-    license = licenses.mit;
++    license = [ licenses.mit ] ++ lib.optional enableMlx licenses.asl20; # xgrammar
++    sourceProvenance = [
++      lib.sourceTypes.fromSource
++    ]
++    ++ lib.optional enableMlx lib.sourceTypes.binaryNativeCode;
+     platforms =
+       if (rocmRequested || cudaRequested || vulkanRequested) then platforms.linux else platforms.unix;
+     mainProgram = "ollama";
+diff --git a/pkgs/by-name/ol/ollama/update.sh b/pkgs/by-name/ol/ollama/update.sh
+index 1e8dc5b87c0d..67ab441e48f8 100755
+--- a/pkgs/by-name/ol/ollama/update.sh
++++ b/pkgs/by-name/ol/ollama/update.sh
+@@ -19,3 +19,8 @@ update-source-version ollama "$llama_cpp_version" \
+   --version-key=llamaCppVersion
+ 
+ nix-update ollama --version=skip
++
++ollama_version=$(nix-instantiate --eval --raw -A ollama.version)
++update-source-version ollama "$ollama_version" \
++  --source-key=mlxPayload \
++  --ignore-same-version
