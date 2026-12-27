@@ -1,15 +1,28 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ergogen: 4.2.1 -> 4.3.0
-Date: Sun, 27 Dec 2026 19:08:09 +0000
-Message-ID: <600516.merged.1798398489@nixpkgs.nixlore.dev>
-In-Reply-To: <600516@nixpkgs.nixlore.dev>
-References: <600516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.forecast-solar: 6.0.0 -> 6.1.0
+Date: Sun, 27 Dec 2026 19:08:22 +0000
+Message-ID: <607499.c8128204889@nixpkgs.nixlore.dev>
+In-Reply-To: <607499@nixpkgs.nixlore.dev>
+References: <607499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600516
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607499#issuecomment-8128204889
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a82d06693fcc4c9df2106b96ad0855dd23e7ef5e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607499`
+Commit: `d9a038b78d2f41068974a9184eb18537c9cacb8d`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.forecast-solar
+- tests.home-assistant-components.forecast_solar
