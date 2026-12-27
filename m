@@ -1,17 +1,15 @@
-From: "highghlow" <highghlow@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.uvloop: updated skipped tests on Darwin
-Date: Sun, 27 Dec 2026 16:39:22 +0000
-Message-ID: <607868.r6522490505@nixpkgs.nixlore.dev>
-In-Reply-To: <607868@nixpkgs.nixlore.dev>
-References: <607868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tkey-verification: 1.0.0 -> 1.1.0
+Date: Sun, 27 Dec 2026 16:39:45 +0000
+Message-ID: <605520.merged.1798389585@nixpkgs.nixlore.dev>
+In-Reply-To: <605520@nixpkgs.nixlore.dev>
+References: <605520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607868#pullrequestreview-6522490505
-X-GitHub-Login: highghlow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605520
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: highghlow <highghlow@users.noreply.github.com>
+Merged into master as ed20ecc924756b934e27fb0b109f74a02e9a1876.
