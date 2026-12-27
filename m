@@ -1,19 +1,23 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salt: 3008.6 -> 3008.7
-Date: Sun, 27 Dec 2026 20:27:14 +0000
-Message-ID: <607778.r6523571520@nixpkgs.nixlore.dev>
-In-Reply-To: <607778@nixpkgs.nixlore.dev>
-References: <607778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.localthings: 0.41.0 -> 0.42.0
+Date: Sun, 27 Dec 2026 20:29:17 +0000
+Message-ID: <604878.rc5068321745@nixpkgs.nixlore.dev>
+In-Reply-To: <604878.rc5067753737@nixpkgs.nixlore.dev>
+References: <604878@nixpkgs.nixlore.dev> <604878.rc5067753737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607778#pullrequestreview-6523571520
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604878#discussion_r5068321745
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/home-assistant/custom-components/localthings/package.nix b/pkgs/servers/home-assistant/custom-components/localthings/package.nix
+> @@ -2,45 +2,44 @@
+>    buildHomeAssistantComponent,
+>    cbor2,
+>    fetchFromGitHub,
+> +  home-assistant,
+> +  homeassistant,
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+They are one and the same.
