@@ -1,16 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] phosh: fixes & new programs
-Date: Wed, 23 Dec 2026 04:33:04 +0000
-Message-ID: <602501.c7979452343@nixpkgs.nixlore.dev>
-In-Reply-To: <602501@nixpkgs.nixlore.dev>
-References: <602501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsCross.x86_64-netbsd.buildPackages.gcc: fix build
+Date: Sun, 27 Dec 2026 16:42:16 +0000
+Message-ID: <601843.c8125296372@nixpkgs.nixlore.dev>
+In-Reply-To: <601843@nixpkgs.nixlore.dev>
+References: <601843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501#issuecomment-7979452343
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601843#issuecomment-8125296372
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223043304.m1DkTGrgERO4K1az1OqgAd45cbhUDUMrxQzzkNQJPRI@z>
 
-Am on vacation in china atm but will try to get this reviewed asap
+> Upstream?
+
+Created an upstream bug report here: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=129998
