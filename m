@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsi: 0.2.0 -> 0.2.0-unstable-2026-08-06
-Date: Sun, 27 Dec 2026 18:44:22 +0000
-Message-ID: <607580.rc5067889824@nixpkgs.nixlore.dev>
-In-Reply-To: <607580.patch.9413c3bbbc76@nixpkgs.nixlore.dev>
-References: <607580@nixpkgs.nixlore.dev> <607580.patch.9413c3bbbc76@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dlib: honor cudaCapabilities in C++ and Python builds
+Date: Sun, 27 Dec 2026 18:44:29 +0000
+Message-ID: <607378.c8127735686@nixpkgs.nixlore.dev>
+In-Reply-To: <607378@nixpkgs.nixlore.dev>
+References: <607378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607580#discussion_r5067889824
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607378#issuecomment-8127735686
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dn/dnsi/package.nix b/pkgs/by-name/dn/dnsi/package.nix
+## `nixpkgs-review` result
 
-May need to change this to `nix-update-script { extraArgs = [ "--version=branch" ]; };`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607378 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package dlib`
+Commit: `3e6c0a913d48907fbb5a6f8635f1584080001a38`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- dlib
