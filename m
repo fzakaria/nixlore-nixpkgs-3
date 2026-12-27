@@ -1,19 +1,32 @@
-From: "Coca162" <Coca162@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltachat-desktop: 2.69.2 -> 2.73.1
-Date: Sun, 27 Dec 2026 19:07:06 +0000
-Message-ID: <607948.r6523204052@nixpkgs.nixlore.dev>
-In-Reply-To: <607948@nixpkgs.nixlore.dev>
-References: <607948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] authz0, cryptoscan, gobuster, ipinfo, jsonwatch: enable structuredAttrs
+Date: Sun, 27 Dec 2026 19:07:15 +0000
+Message-ID: <605542.c8128182731@nixpkgs.nixlore.dev>
+In-Reply-To: <605542@nixpkgs.nixlore.dev>
+References: <605542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607948#pullrequestreview-6523204052
-X-GitHub-Login: Coca162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605542#issuecomment-8128182731
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Build and works fine!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Coca162 <Coca162@users.noreply.github.com>
+Command: `nixpkgs-review pr 605542`
+Commit: `b204885a51a8b351759a9126f02d08ec07d36f6f`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- ipinfo
+- burstui
+- authz0
+- jsonwatch
+- gobuster
+- cryptoscan
