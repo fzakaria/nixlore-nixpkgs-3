@@ -1,43 +1,57 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pcscd: don't override ExecStart=, use PCSCD_ARGS
-Date: Sun, 27 Dec 2026 16:19:19 +0000
-Message-ID: <608120.patch.c7e3e85cdee6@nixpkgs.nixlore.dev>
-In-Reply-To: <608120@nixpkgs.nixlore.dev>
-References: <608120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Bump/cyberchef 11.7.0
+Date: Sun, 27 Dec 2026 16:19:37 +0000
+Message-ID: <608121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608120/commits/c7e3e85cdee6691d3c0a58ae601b3ee22e469206
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608121
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/pcscd.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+Closes #551402, some minor issue to DoS yourself I guess.
 
-diff --git a/nixos/modules/services/hardware/pcscd.nix b/nixos/modules/services/hardware/pcscd.nix
-index d01da13f4fd7..d0d46e591807 100644
---- a/nixos/modules/services/hardware/pcscd.nix
-+++ b/nixos/modules/services/hardware/pcscd.nix
-@@ -115,6 +115,7 @@ in
- 
-     systemd.services.pcscd = {
-       environment = {
-+        PCSCD_ARGS = lib.escapeShellArgs cfg.extraArgs;
-         PCSCLITE_HP_DROPDIR = pluginEnv;
- 
-         PCSCLITE_FILTER_IGNORE_READER_NAMES = lib.mkIf (cfg.ignoreReaderNames != [ ]) (
-@@ -125,12 +126,6 @@ in
-           cfg.extendReaderNames != null
-         ) cfg.extendReaderNames;
-       };
--
--      # Honor extraArgs
--      serviceConfig.ExecStart = [
--        ""
--        "${lib.getExe cfg.package} --foreground --auto-exit ${lib.escapeShellArgs cfg.extraArgs}"
--      ];
-     };
- 
-     users.users.pcscd = {
+This started out as just a quick fix to add the updateScript so cyberchef can be updated automatically.
+
+But the current derivation pulls in a prebuilt zip file of which the file URL contains a commit hash. So I rewrote it to build from source. The bump to the next version is also included here because it moves the NodeJS version pin.
+
+Made with the help of an LLM.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608121
+base-commit: 55d1a8e0771ba87da998ea1f5b76e61197bba79b
