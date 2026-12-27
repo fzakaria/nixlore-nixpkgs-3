@@ -1,16 +1,24 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildGoModule: enable structuredAttrs by default
-Date: Sun, 27 Dec 2026 02:00:00 +0000
-Message-ID: <580477.r6516892425@nixpkgs.nixlore.dev>
-In-Reply-To: <580477@nixpkgs.nixlore.dev>
-References: <580477@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 07:25:14 +0000
+Message-ID: <580477.rc5065070282@nixpkgs.nixlore.dev>
+In-Reply-To: <580477.rc5062642954@nixpkgs.nixlore.dev>
+References: <580477@nixpkgs.nixlore.dev> <580477.rc5062642954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580477#pullrequestreview-6516892425
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580477#discussion_r5065070282
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227020000.Ai4gh4IgRZ-XElUFC18NDcH57zm35AEchFVqEtnmOU0@z>
+Message-ID: <20261227072514.e7PsaDaBmeuZNwLiOhVFDj9flN2iKmeYqMOYoBqToOY@z>
 
-Changes requested.
+> diff --git a/pkgs/by-name/li/lightning-terminal/package.nix b/pkgs/by-name/li/lightning-terminal/package.nix
+> @@ -66,14 +66,14 @@ buildGoModule rec {
+>  
+>    # ldflags based on metadata from git and source
+>    preBuild = ''
+> -    ldflags+=" -X github.com/lightninglabs/loop.Commit=$(cat LOOP_COMMIT)"
+> -    ldflags+=" -X github.com/lightninglabs/pool.Commit=$(cat POOL_COMMIT)"
+
+Yes, I just needed this here for the comparison. Already gone in my local rebase.
