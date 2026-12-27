@@ -1,39 +1,23 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] azurite: fix unpatched shebang
-Date: Sun, 27 Dec 2026 01:43:42 +0000
-Message-ID: <607845.patch.9f6ba6e58a94@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] azurite: enable strictDeps, structuredAttrs, fix unpatched shebang, use tag
+Date: Sun, 27 Dec 2026 01:44:01 +0000
+Message-ID: <607845.r6518534955@nixpkgs.nixlore.dev>
 In-Reply-To: <607845@nixpkgs.nixlore.dev>
 References: <607845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607845/commits/9f6ba6e58a94b752992f43ed2128c54ee5a690a0
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607845#pullrequestreview-6518534955
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227014401.3ieWNUvoatCAKzCLwY0pg9y1Wg7Vscanr8XB_RLxNaM@z>
 
----
- pkgs/by-name/az/azurite/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/az/azurite/package.nix b/pkgs/by-name/az/azurite/package.nix
-index fce129ec8bfa..ec57573b4e1b 100644
---- a/pkgs/by-name/az/azurite/package.nix
-+++ b/pkgs/by-name/az/azurite/package.nix
-@@ -5,6 +5,7 @@
-   clang_20,
-   fetchFromGitHub,
-   libsecret,
-+  bashNonInteractive,
-   nodejs-slim,
-   pkg-config,
- }:
-@@ -30,6 +31,8 @@ buildNpmPackage (finalAttrs: {
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     libsecret
-+  ] ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) [
-+    bashNonInteractive # for azurite-cli.sh
-   ];
- 
-   strictDeps = true;
+The PR's base branch is set to `staging`, but 408 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto ff703c057b1ef065fcd36242b8c6c7f6183858e5 b132352ce81d4962b0ce2c991f119376b50005f5
+  git push --force-with-lease
+  ```
