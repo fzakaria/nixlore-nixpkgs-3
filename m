@@ -1,22 +1,48 @@
-From: "aliheidary1381" <aliheidary1381@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-acp: remove
-Date: Sun, 27 Dec 2026 17:49:58 +0000
-Message-ID: <602969.rc5067661117@nixpkgs.nixlore.dev>
-In-Reply-To: <602969.rc4937532985@nixpkgs.nixlore.dev>
-References: <602969@nixpkgs.nixlore.dev> <602969.rc4937532985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-openai: disable test that expects httpx type
+Date: Sun, 27 Dec 2026 17:50:05 +0000
+Message-ID: <608142.c8126655207@nixpkgs.nixlore.dev>
+In-Reply-To: <608142@nixpkgs.nixlore.dev>
+References: <608142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602969#discussion_r5067661117
-X-GitHub-Login: aliheidary1381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608142#issuecomment-8126655207
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -331,6 +331,7 @@ mapAliases {
->    ant-theme = throw "'ant-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
->    antibody = throw "antibody has been removed because it was deprecated and archived upstream. Consider using antidote instead"; # Added 2026-01-16
->    antigravity = warnAlias "'antigravity' has been renamed to 'antigravity-ide'" antigravity-ide; # Added 2026-05-20
-> +  antigravity-acp = throw "antigravity-acp has been deprecated by the Google Antigravity team in favour of antigravity-cli. Use 'antigravity-cli acp --process-per-session' instead. See https://github.com/agentclientprotocol/registry/blob/main/antigravity-acp/agent.json for more info."; # Added 2026-12-16
+## `nixpkgs-review` result
 
-Agreed
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608142 --checkout commit`
+Commit: `066deb5a39b20fb1dd16cc1a0bfe225a20ebdda1`
+
+---
+### `aarch64-darwin`
+
+  ❌ 6 packages failed to build:
+
+- mlflow-server
+- python314Packages.mlflow
+- python314Packages.sagemaker-mlflow
+- python314Packages.daft
+- python314Packages.mmengine
+- python314Packages.mmcv
+
+  ✅ 13 packages built:
+
+- python314Packages.langchain-aws
+- python314Packages.langchain-classic
+- python314Packages.langchain-community
+- python314Packages.langchain-deepseek
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-openai
+- python314Packages.langchain-sail
+- python314Packages.langchain-xai
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-store-mongodb
+- python314Packages.databricks-sdk
+- python314Packages.mlflow-skinny
+- python314Packages.mlflow-tracing
