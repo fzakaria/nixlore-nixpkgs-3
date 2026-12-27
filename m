@@ -1,62 +1,35 @@
-From: "Akari202" <akaritwo0two@gmail.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] times-new-bastard: init at 1.0
-Date: Sun, 27 Dec 2026 23:29:20 +0000
-Message-ID: <608269.patch.f0583afc22e0@nixpkgs.nixlore.dev>
-In-Reply-To: <608269@nixpkgs.nixlore.dev>
-References: <608269@nixpkgs.nixlore.dev>
+Subject: Re: Grub configuration contains incorrect paths if the /nix directory is a bind mount
+Date: Sun, 27 Dec 2026 23:40:17 +0000
+Message-ID: <309912.c8133408560@nixpkgs.nixlore.dev>
+In-Reply-To: <309912@nixpkgs.nixlore.dev>
+References: <309912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608269/commits/f0583afc22e09747aa6c674877a573a873988e14
-X-GitHub-Login: Akari202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309912#issuecomment-8133408560
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227234017.wuIhW5nBuPfpsQ6SfcVZQDnmWPB6E0hZI2K5siQQYPU@z>
 
----
- pkgs/by-name/ti/times-new-bastard/package.nix | 37 +++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/ti/times-new-bastard/package.nix
+Reopening because the `GetFs` logic in `install-grub.pl` is indeed buggy.
 
-diff --git a/pkgs/by-name/ti/times-new-bastard/package.nix b/pkgs/by-name/ti/times-new-bastard/package.nix
-new file mode 100644
-index 000000000000..a7efd5d98c09
---- /dev/null
-+++ b/pkgs/by-name/ti/times-new-bastard/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchzip,
-+}:
-+let
-+  version = "1.0";
-+in
-+stdenvNoCC.mkDerivation {
-+  pname = "times-new-bastard";
-+  inherit version;
-+
-+  src = fetchzip {
-+    url = "https://github.com/weiweihuanghuang/Times-New-Bastard/releases/download/v${version}/TimesNewBastardv${version}.zip";
-+    hash = "sha256-1qY2f6ICz6MBWAMtpFCD4BOOa5+FNp9DoNY/YRU1RCU=";
-+    stripRoot = false;
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 *.otf -t $out/share/fonts/opentype
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/weiweihuanghuang/Times-New-Bastard";
-+    description = "It's Times New Roman but every seventh letter is jarringly sans serif";
-+    license = lib.licenses.agpl3Only;
-+    platforms = lib.platforms.all;
-+    maintainers = [ lib.maintainers.akari202 ];
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+}
+My use case it that my NixOS mutable state is in `/nixos` whereas my nix store is in `/nix`, so I mount `[dev]/nixos` to `/` and `[dev]/nix` to `/nix`. In that situation `install-grub.pl` logic incorrectly concludes that `/nix` is at the root of the partition and attempts to boot on  `/store/*bzImage`, as in the op's case.
+
+I did find the hack of setting
+```nix
+  boot.loader.grub.storePath = "/nix/nix/store";
+```
+but it just isn't the right thing to do to set this variable to a made up path. Grub has tools that correctly determine the location of any path:
+
+```
+$ sudo grub-probe --target=fs_uuid /nix
+1d2b2188-60a4-44eb-9b32-f8ce3f970396
+$ sudo grub-probe --target=fs /nix
+ext2
+$ sudo grub-mkrelpath /nix/store
+/nix/store
+```
+
+We should invoke these tools from `install-grub.pl` but switching at this point is scary given the ZFS/Btrfs logic in the script is hard to test and obviously any mistake would render people's systems unbootable.
