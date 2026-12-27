@@ -1,40 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "haansn08" <haansn08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cronie: 1.7.2 -> 1.8.0
-Date: Sun, 27 Dec 2026 07:41:39 +0000
-Message-ID: <606024.c8115076826@nixpkgs.nixlore.dev>
-In-Reply-To: <606024@nixpkgs.nixlore.dev>
-References: <606024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluux-messenger: 0.19.1 -> 0.19.3
+Date: Sun, 27 Dec 2026 07:44:44 +0000
+Message-ID: <607946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606024#issuecomment-8115076826
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607946
+X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Upstream changelog: https://github.com/processone/fluux-messenger/blob/main/CHANGELOG.md#0193---2026-12-23
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+## Things done
 
-Command: `nixpkgs-review pr 606024`
-Commit: [`a68df1f8deaba0909bbca6d790bb00f12dccf598`](https://github.com/NixOS/nixpkgs/commit/a68df1f8deaba0909bbca6d790bb00f12dccf598) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a68df1f8deaba0909bbca6d790bb00f12dccf598..pull/606024/head))
-Merge: [`2ec4356f9499a19404fae164318eecc7f10e22cb`](https://github.com/NixOS/nixpkgs/commit/2ec4356f9499a19404fae164318eecc7f10e22cb)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @kamadorueda (47480384)
-Logs: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/52076070440/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- cronie
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- cronie
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/607946
+base-commit: 6a7f738ddb0c1637ce05d1116c9e0fc79d4a2b46
