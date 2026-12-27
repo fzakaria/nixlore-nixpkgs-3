@@ -1,36 +1,59 @@
 From: "Akari202" <akaritwo0two@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add akari202
-Date: Sun, 27 Dec 2026 23:29:19 +0000
-Message-ID: <608269.patch.b33cff0b1058@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] times-new-bastard: init at 1.0
+Date: Sun, 27 Dec 2026 23:29:20 +0000
+Message-ID: <608269.patch.f5c9e07a8fa8@nixpkgs.nixlore.dev>
 In-Reply-To: <608269@nixpkgs.nixlore.dev>
 References: <608269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608269/commits/b33cff0b105882731dc001eefa12af20a7217c60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608269/commits/f5c9e07a8fa813a7602d0302a043e0ba46f335f9
 X-GitHub-Login: Akari202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ti/times-new-bastard/package.nix | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/ti/times-new-bastard/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a672682e4fc4..f8b0806ddd80 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1156,6 +1156,13 @@
-     githubId = 58955;
-     name = "Dmitry Vyal";
-   };
-+  akari202 = {
-+    name = "Akari";
-+    github = "Akari202";
-+    githubId = 84194114;
-+    email = "akari202@akada.dev";
-+    keys = [ { fingerprint = "7682 D251 F2D7 499E 0F33  18C9 5CC5 B65B 33C5 5E24"; } ];
+diff --git a/pkgs/by-name/ti/times-new-bastard/package.nix b/pkgs/by-name/ti/times-new-bastard/package.nix
+new file mode 100644
+index 000000000000..a12091474702
+--- /dev/null
++++ b/pkgs/by-name/ti/times-new-bastard/package.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchzip,
++}:
++let
++  version = "1.0";
++in
++stdenvNoCC.mkDerivation {
++  pname = "times-new-bastard";
++  inherit version;
++
++  src = fetchzip {
++    url = "https://github.com/weiweihuanghuang/Times-New-Bastard/releases/download/v${version}/TimesNewBastardv${version}.zip";
++    hash = "sha256-1qY2f6ICz6MBWAMtpFCD4BOOa5+FNp9DoNY/YRU1RCU=";
++    stripRoot = false;
 +  };
-   akavel = {
-     email = "czapkofan@gmail.com";
-     github = "akavel";
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 *.otf -t $out/share/fonts/opentype
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://github.com/weiweihuanghuang/Times-New-Bastard";
++    description = "It's Times New Roman but every seventh letter is jarringly sans serif";
++    license = lib.licenses.agpl3Only;
++    platforms = lib.platforms.all;
++    maintainers = [ lib.maintainers.akari202 ];
++  };
++}
