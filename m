@@ -1,275 +1,72 @@
-From: "Aleksander Zien" <Aleks@nderZien.com>
+From: "loner" <2788892716@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nimbra: init at 0.1.87
-Date: Mon, 14 Dec 2026 13:30:56 +0000
-Message-ID: <602322.patch.3b1827913189@nixpkgs.nixlore.dev>
-In-Reply-To: <602322@nixpkgs.nixlore.dev>
-References: <602322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] conan: 2.32.0 -> 2.36.0
+Date: Sun, 27 Dec 2026 07:04:49 +0000
+Message-ID: <607940.patch.0d1b03fefcf8@nixpkgs.nixlore.dev>
+In-Reply-To: <607940@nixpkgs.nixlore.dev>
+References: <607940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602322/commits/3b1827913189d614e78c4ed646e2a1a72e4b9a6f
-X-GitHub-Login: m1m3-50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607940/commits/0d1b03fefcf82bbb18825f9e0838099c5188fd1c
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227070449.PlZdvrEROU_fEVmC52cl2Zka6fY67Q7GL_hRL7W9tI8@z>
 
 ---
- pkgs/by-name/ni/nimbra/package.nix | 250 +++++++++++++++++++++++++++++
- 1 file changed, 250 insertions(+)
- create mode 100644 pkgs/by-name/ni/nimbra/package.nix
+ pkgs/by-name/co/conan/package.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nimbra/package.nix b/pkgs/by-name/ni/nimbra/package.nix
-new file mode 100644
-index 000000000000..71e06d3b7328
---- /dev/null
-+++ b/pkgs/by-name/ni/nimbra/package.nix
-@@ -0,0 +1,250 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPackages_1_100,
-+  fetchFromGitHub,
-+  fetchurl,
-+  git,
-+  pkg-config,
-+  aws-lc,
-+  cairo,
-+  fontconfig,
-+  freetype,
-+  glib,
-+  libGL,
-+  libx11,
-+  libxcursor,
-+  libxi,
-+  libxkbcommon,
-+  libxrandr,
-+  mesa,
-+  openssl,
-+  sqlcipher,
-+  tzdata,
+diff --git a/pkgs/by-name/co/conan/package.nix b/pkgs/by-name/co/conan/package.nix
+index 3a3d61e46325..0854a5dac548 100644
+--- a/pkgs/by-name/co/conan/package.nix
++++ b/pkgs/by-name/co/conan/package.nix
+@@ -6,20 +6,22 @@
+   git,
+   pkg-config,
+   python3Packages,
 +  versionCheckHook,
-+  vulkan-loader,
-+  wayland,
-+}:
-+
-+let
-+  # Cargo.toml pins `rust-version = "1.100"`, so pin the Rust 1.100 toolchain here
-+  # instead of relying on the default `rustc` staying compatible.
-+  inherit (rustPackages_1_100) rustPlatform;
-+
-+  version = "0.1.87";
-+
-+  # `[patch.crates-io]` in Cargo.toml points at `third_party/gpui/<crate>`, which is not in
-+  # the release tarball: upstream makes it in scripts/gpui-patch.sh from the published GPUI
-+  # crates (plus the AccessKit AT-SPI crates and cosmic-text) and patches/gpui.patch. Do the
-+  # same here, so that the path dependencies (and therefore `cargoDeps`) see the patched
-+  # crates. The versions and hashes are the crates.io checksums gpui-patch.sh verifies.
-+  # On version update, re-check these versions and hashes against upstream's
-+  # scripts/gpui-patch.sh.
-+  gpuiCrates = {
-+    gpui = {
-+      version = "0.3.0";
-+      hash = "sha256-ksiSFijjmCE4BIo/dZ0VYECkQMopnJmXeoRy5MMRA1w=";
-+    };
-+    gpui_platform_apple = {
-+      version = "0.3.0";
-+      hash = "sha256-QMZuXHYe3UcK8ABrKAZnFlvGYHZ+S68fQm7tYxXufFI=";
-+    };
-+    gpui_platform_linux = {
-+      version = "0.3.0";
-+      hash = "sha256-Zh8d28Pdd48IP0vf/JMd/BOtAsbUwba0NMS4XbzxL1E=";
-+    };
-+    gpui_platform_macos = {
-+      version = "0.3.0";
-+      hash = "sha256-yCSurbfXGNZAfHy2GRKESonpSAhUGURrZBr3N2V9Ov0=";
-+    };
-+    gpui_platform_windows = {
-+      version = "0.3.0";
-+      hash = "sha256-lSh6ioQUZ5f3gqNB+rtZZQy0M8skxbAnEUBsOlswtwA=";
-+    };
-+    gpui_renderer_d3d11 = {
-+      version = "0.3.0";
-+      hash = "sha256-RdF3qbtRss6OxAIJuJvuRj2VceTLaERUbuhFVRLgdEc=";
-+    };
-+    gpui_renderer_wgpu = {
-+      version = "0.3.0";
-+      hash = "sha256-ThjGHtb8jFh4ihTYRxOKYB+A41KYx6UcA+UGNiSrGmA=";
-+    };
-+    accesskit_unix = {
-+      version = "0.22.1";
-+      hash = "sha256-A+FW7TgC417v6JTvJnG8bIiTA9in4RC14bSPUEuRNi8=";
-+    };
-+    accesskit_atspi_common = {
-+      version = "0.19.1";
-+      hash = "sha256-Aj2g5Ql/Rt9wktUoCwLvubv42TKY2uztQmUkY+NX1jY=";
-+    };
-+    cosmic-text = {
-+      version = "0.19.0";
-+      hash = "sha256-vhe2iFENk0zhP0iivrpwDhFYPigeD9qZwiuyVqFO2nM=";
-+    };
-+  };
-+
-+  patchedSrc = stdenv.mkDerivation {
-+    pname = "nimbra-source";
-+    inherit version;
-+
-+    __structuredAttrs = true;
-+    strictDeps = true;
-+
-+    src = fetchFromGitHub {
-+      owner = "nimbra-mail";
-+      repo = "desktop";
-+      tag = "v${version}";
-+      hash = "sha256-xFM+awWXZwF5jBTsz1vVqvB7MFF2mPI05+EUA+R/Bas=";
-+    };
-+
-+    nativeBuildInputs = [ git ];
-+
-+    dontUnpack = true;
-+    # The tree holds upstream's scripts, whose shebangs must stay as they are: patching them
-+    # would make this fixed-output derivation reference the store.
-+    dontFixup = true;
-+
-+    outputHashMode = "recursive";
-+    outputHash = "sha256-Drexp0E+5NOGy6Dw52bRvzHWLzBjE/Mqud8fbeAzGaU=";
-+
-+    buildPhase = ''
-+      runHook preBuild
-+
-+      cp -r --no-preserve=mode,ownership $src source
-+      mkdir -p source/third_party/gpui
-+      unpack_gpui_crate() {
-+        tar -xzf "$1" -C source/third_party/gpui
-+        mv "source/third_party/gpui/$2-$3" "source/third_party/gpui/$2"
-+        rm -f "source/third_party/gpui/$2/.cargo_vcs_info.json"
-+      }
-+      ${lib.concatStringsSep "\n" (
-+        lib.mapAttrsToList (
-+          name: crate:
-+          "unpack_gpui_crate ${
-+            fetchurl {
-+              url = "https://static.crates.io/crates/${name}/${name}-${crate.version}.crate";
-+              inherit (crate) hash;
-+            }
-+          } ${name} ${crate.version}"
-+        ) gpuiCrates
-+      )}
-+
-+      cd source
-+      git init --quiet
-+      git apply --whitespace=nowarn patches/gpui.patch
-+      rm -rf .git
-+      cd ..
-+
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out
-+      cp -r source/. $out
-+
-+      runHook postInstall
-+    '';
-+  };
-+in
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "nimbra";
-+  inherit version;
-+
-+  __structuredAttrs = true;
-+
-+  # The test suite reads GPUI's debug selectors and bounds, which GPUI only records in
-+  # debug builds. Upstream runs `cargo test` in the debug profile as well.
-+  checkType = "debug";
-+
-+  src = patchedSrc;
-+
-+  cargoHash = "sha256-+hjWWNH99Ag2z+cIZABUf+NrPRKahaAH8tfdG5E51e0=";
-+
-+  nativeCheckInputs = [ tzdata ];
-+
-+  # nimbra has no --version flag and starts its window instead; nimbra-mcp prints the
-+  # version and exits before it needs a display or a home directory.
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+  versionCheckProgram = "${placeholder "out"}/bin/nimbra-mcp";
-+  versionCheckProgramArg = "--version";
-+
-+  # A test resolves an IANA zone (America/New_York) through jiff, which reads the time zone
-+  # database from TZDIR; there is no /usr/share/zoneinfo in the build sandbox.
-+  env.TZDIR = "${tzdata}/share/zoneinfo";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  # Upstream renders HTML email through WPE WebKit: build.rs pkg-configs
-+  # wpe-webkit-2.0, wpe-platform-2.0 and wpe-platform-headless-2.0 and only
-+  # warns and disables web views when they are absent (the app then falls
-+  # back to its own reader). nixpkgs does not package WPE WebKit yet, so this
-+  # build ships without embedded HTML email rendering; WebKitGTK is not
-+  # involved on Linux.
-+  buildInputs = [
-+    aws-lc
-+    # Not linked directly; kept because its propagated libxcb dev output is
-+    # needed at link time (removing it fails with: cannot find -lxcb).
-+    cairo
-+    fontconfig
-+    freetype
-+    glib
-+    libGL
-+    mesa
-+    libx11
-+    libxkbcommon
-+    libxcursor
-+    libxi
-+    libxrandr
-+    openssl
-+    # nimbra-core builds rusqlite with the bundled-sqlcipher feature; the cargo setup
-+    # hook sets LIBSQLITE3_SYS_USE_PKG_CONFIG, so the system SQLCipher is linked instead.
-+    sqlcipher
-+    vulkan-loader
-+    # gpui's Wayland backend and wgpu renderer dlopen libwayland-client.so.0, libvulkan.so.1
-+    # and libEGL.so.1 at runtime; they must be in the closure's RUNPATH.
-+    wayland
++  writableTmpDirAsHomeHook,
+   xcbuild,
+   zlib,
+ }:
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "conan";
+-  version = "2.32.0";
++  version = "2.36.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "conan-io";
+     repo = "conan";
+     tag = finalAttrs.version;
+-    hash = "sha256-UTwJ5UdniDWt0oX6Wy2NeNnAZ08XUd4qMSTm4/ZMXPM=";
++    hash = "sha256-mPtsq4kemEbno7+rk426Jm5uhS1HICB9Q6uGWbc8swg=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -47,6 +49,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       pyyaml
+       requests
+       tqdm
++      truststore
+       urllib3
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+@@ -76,6 +79,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   pythonImportsCheck = [ "conan" ];
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++    writableTmpDirAsHomeHook
 +  ];
++  doInstallCheck = true;
++  versionCheckProgramArg = "version";
++  # Without HOME, conan writes to /var/empty/.conan2 on Darwin.
++  versionCheckKeepEnvironment = [ "HOME" ];
 +
-+  # The app hardcodes its own app id: ~/.local/share/applications/com.riangle.nimbra.desktop
-+  # is how it registers as the mail handler, opens at login and shows notifications, so it
-+  # ships the desktop file, the AppStream metainfo and the icons upstream keeps in linux/.
-+  # Lay them out the way scripts/bundle-linux.sh does.
-+  postInstall = ''
-+    appId=com.riangle.nimbra
-+    install -Dm644 "linux/$appId.desktop" "$out/share/applications/$appId.desktop"
-+    install -Dm644 "linux/$appId.metainfo.xml" "$out/share/metainfo/$appId.metainfo.xml"
-+    for icon in linux/icons/*/"$appId.png"; do
-+      size=$(basename "$(dirname "$icon")")
-+      install -Dm644 "$icon" "$out/share/icons/hicolor/$size/apps/$appId.png"
-+    done
-+  '';
-+
-+  # fixupPhase's patchelf --shrink-rpath drops RUNPATH entries that are not direct
-+  # DT_NEEDED dependencies, so re-add the dlopened library paths after it runs.
-+  postFixup = ''
-+    patchelf --add-rpath ${
-+      lib.makeLibraryPath [
-+        libGL
-+        mesa
-+        vulkan-loader
-+        wayland
-+      ]
-+    } $out/bin/nimbra
-+  '';
-+
-+  meta = {
-+    changelog = "https://github.com/nimbra-mail/desktop/releases/tag/v${finalAttrs.version}";
-+    description = "Desktop email client";
-+    homepage = "https://github.com/nimbra-mail/desktop";
-+    # Upstream ships APP_STORE_EXCEPTION.md (a GPLv3 section 7 additional permission)
-+    # which nixpkgs does not model, so gpl3Plus is the conventional approximation.
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ m1m3-50 ];
-+    # Upstream also builds for macOS and Windows.
-+    platforms = lib.platforms.linux;
-+    mainProgram = "nimbra";
-+  };
-+})
+   disabledTests = [
+     # Tests require network access
+     "TestFTP"
