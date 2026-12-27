@@ -1,6 +1,6 @@
 From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tidalapi: 0.8.11 -> 0.9.0; mopidy-tidal: 0.3.12 -> 0.3.14
+Subject: [PATCH 0/1] mopidy-tidal: 0.3.12 -> 0.3.14
 Date: Sun, 27 Dec 2026 15:11:10 +0000
 Message-ID: <608092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -9,7 +9,7 @@ X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227151110.kxiZ0xeTFPtdly9dXfFB0UMh9c_lpHPA1w0D9sVohCU@z>
+Message-ID: <20261227151110.rY-mZBy5SJU99EoSEzJJvndThxRORib-Zafe3lVCcv4@z>
 
 Bump `mopidy-tidal` to `0.3.14`. Needs `tidalapi>=0.9.0` so, I rebased on top of #603509 to run nixpkgs-review.
 
