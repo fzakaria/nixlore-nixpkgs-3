@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] salt: 3008.6 -> 3008.7
-Date: Sun, 27 Dec 2026 20:39:56 +0000
-Message-ID: <608209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] salt: 3008.6 -> 3008.7
+Date: Sun, 27 Dec 2026 20:39:57 +0000
+Message-ID: <608209.patch.5edef497a0c6@nixpkgs.nixlore.dev>
+In-Reply-To: <608209@nixpkgs.nixlore.dev>
+References: <608209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608209/commits/5edef497a0c609e8595c152bc2934647b9fcd073
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #607778.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4ba89901d7aaaa136173e007a1c0a46c58020326)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608209
-base-commit: bba5c32d42870059c38559e90e3ff1afa2456eb7
+ pkgs/by-name/sa/salt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sa/salt/package.nix b/pkgs/by-name/sa/salt/package.nix
+index 74be1e09ce6a..963abd385075 100644
+--- a/pkgs/by-name/sa/salt/package.nix
++++ b/pkgs/by-name/sa/salt/package.nix
+@@ -12,12 +12,12 @@
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "salt";
+-  version = "3008.6";
++  version = "3008.7";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-OyYBbzBAPy+c1refZ5g+kIy6iVjn7MocA3/eEpnm8m8=";
++    hash = "sha256-yPXcCsXZS2k3CxwO4aSvE8xzu59fQnmdZ9+315VmtWY=";
+   };
+ 
+   patches = [
