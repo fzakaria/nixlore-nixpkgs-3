@@ -1,32 +1,32 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] python3Packages.msgraph-sdk: substituteInPlace -> pythonRelaxBuildSystem for flit_core
-Date: Sun, 27 Dec 2026 00:44:45 +0000
-Message-ID: <607833.patch.275253f937a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] python3Packages.nestedtext: substituteInPlace -> pythonRelaxBuildSystem for flit_core
+Date: Sun, 27 Dec 2026 00:44:46 +0000
+Message-ID: <607833.patch.28a06001a74a@nixpkgs.nixlore.dev>
 In-Reply-To: <607833@nixpkgs.nixlore.dev>
 References: <607833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607833/commits/275253f937a1c648a20898c91f211eece7dc0898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607833/commits/28a06001a74a44464d599df9f4a1be83aa2b6fe8
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/msgraph-sdk/default.nix | 5 +----
+ pkgs/development/python-modules/nestedtext/default.nix | 5 +----
  1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/msgraph-sdk/default.nix b/pkgs/development/python-modules/msgraph-sdk/default.nix
-index 9e9ecb635b89..e3d9a4a64a7a 100644
---- a/pkgs/development/python-modules/msgraph-sdk/default.nix
-+++ b/pkgs/development/python-modules/msgraph-sdk/default.nix
-@@ -27,10 +27,7 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/nestedtext/default.nix b/pkgs/development/python-modules/nestedtext/default.nix
+index 7b021971ccc7..9552409bc0d9 100644
+--- a/pkgs/development/python-modules/nestedtext/default.nix
++++ b/pkgs/development/python-modules/nestedtext/default.nix
+@@ -24,10 +24,7 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-eg5Q11dl9ikGpNYx2Sd47MBPC9S4W2M6PpehFpowzdk=";
    };
  
-   # https://github.com/microsoftgraph/msgraph-sdk-python/pull/1589
 -  postPatch = ''
 -    substituteInPlace pyproject.toml \
--      --replace-fail 'flit_core >=3.2,<4' flit_core
+-      --replace-fail 'flit_core >=2,<4' flit_core
 -  '';
 +  pythonRelaxBuildSystem = [ "flit_core" ];
  
