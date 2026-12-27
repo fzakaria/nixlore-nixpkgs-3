@@ -1,35 +1,51 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.luigi: fix build
-Date: Sun, 27 Dec 2026 05:29:29 +0000
-Message-ID: <607894.c8112878880@nixpkgs.nixlore.dev>
-In-Reply-To: <607894@nixpkgs.nixlore.dev>
-References: <607894@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_dput-ng:_Don=E2=80=99t_check_Python_metadata?=
+Date: Sun, 27 Dec 2026 05:31:35 +0000
+Message-ID: <607926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607894#issuecomment-8112878880
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607926
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 16739d25d91dd20d1a4bf76b8b18abf60a5d8a07 → ed2f0bcf39d8859648d1c4acd718416e78f48e52
-```sh
-npb -s aarch64-darwin --base 16739d25d91dd20d1a4bf76b8b18abf60a5d8a07 --head 16739d25d91dd20d1a4bf76b8b18abf60a5d8a07 --patch 16739d25d91dd20d1a4bf76b8b18abf60a5d8a07...ed2f0bcf39d8859648d1c4acd718416e78f48e52
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Fixes a build failure introduced by 657d4d59f36369f8ffb9ee95b44796e5033bed97 (#591501).
 
-### `aarch64-darwin`
+## Things done
 
-🚫 → 🚫 · 2 packages
-- `python314Packages.swh-export`
-- `swh`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-❌ → ✅ · 3 packages (2 unique)
-- `luigi` = `python314Packages.luigi`
-- `python315Packages.luigi`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607926
+base-commit: 8e92a3338c9773702c2004449cbc7c73ce1bb5f6
