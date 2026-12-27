@@ -1,78 +1,60 @@
-From: "teto" <886074+teto@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rfc-bibtex: removed
-Date: Sun, 27 Dec 2026 13:45:34 +0000
-Message-ID: <608054.patch.f18ad5d195af@nixpkgs.nixlore.dev>
-In-Reply-To: <608054@nixpkgs.nixlore.dev>
-References: <608054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.emuscv: init at 0-unstable-2026-06-20
+Date: Sun, 27 Dec 2026 13:45:39 +0000
+Message-ID: <537214.r6521625835@nixpkgs.nixlore.dev>
+In-Reply-To: <537214@nixpkgs.nixlore.dev>
+References: <537214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608054/commits/f18ad5d195af207be78344460eb91f3837f665e0
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537214#pullrequestreview-6521625835
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-doesn't build. No release in 7 years and pretty confidential project I
-dont use. I doubt anyone will miss it, if they do please fork the
-project or keep it to your own overlay.
----
- pkgs/by-name/rf/rfc-bibtex/package.nix | 37 --------------------------
- pkgs/top-level/aliases.nix             |  1 +
- 2 files changed, 1 insertion(+), 37 deletions(-)
- delete mode 100644 pkgs/by-name/rf/rfc-bibtex/package.nix
+Changes requested.
 
-diff --git a/pkgs/by-name/rf/rfc-bibtex/package.nix b/pkgs/by-name/rf/rfc-bibtex/package.nix
-deleted file mode 100644
-index fdd8f1bff78d..000000000000
---- a/pkgs/by-name/rf/rfc-bibtex/package.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{
--  lib,
--  fetchFromGitHub,
--  python3,
--}:
--
--python3.pkgs.buildPythonApplication (finalAttrs: {
--  pname = "rfc-bibtex";
--  version = "0.3.2";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "iluxonchik";
--    repo = "rfc-bibtex";
--    tag = finalAttrs.version;
--    hash = "sha256-bPCNQqiG50vWVFA6J2kyxftwsXunHTNBdSkoIRYkb0s=";
--  };
--
--  build-system = with python3.pkgs; [ setuptools ];
--
--  nativeCheckInputs = with python3.pkgs; [
--    pytestCheckHook
--    vcrpy
--  ];
--
--  pythonImportsCheck = [
--    "rfc_bibtex"
--  ];
--
--  meta = {
--    homepage = "https://github.com/iluxonchik/rfc-bibtex/";
--    description = "Generate Bibtex entries for IETF RFCs and Internet-Drafts";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ teto ];
--    mainProgram = "rfcbibtex";
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 234a8e6f0fe7..5157e7c6032b 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2531,6 +2531,7 @@ mapAliases {
-   retroarchFull = throw "'retroarchFull' has been renamed to/replaced by 'retroarch-full'"; # Converted to throw 2025-10-27
-   retroshare06 = throw "'retroshare06' has been renamed to/replaced by 'retroshare'"; # Converted to throw 2025-10-27
-   rewind-ai = throw "'rewind-ai' has been removed due to lack of maintenance upstream"; # Added 2025-08-03
-+  rfc-bibtex = throw "'rfc-bibtex' has been removed from nixpkgs"; # Added 2026-12-27
-   rHttp = rhttp; # Added 2026-07-05
-   rigsofrods = throw "'rigsofrods' has been renamed to/replaced by 'rigsofrods-bin'"; # Converted to throw 2025-10-27
-   rili = throw "'rili' has been dropped in favor of its maintained fork 'li-ri'"; # Added 2026-01-03
+Latest version fixes the aarch64-linux failure, no longer uses SDL2 and have other fixes.
+See suggested diff below, please give it a try:
+
+Suggested changes (diff)
+```diff
+diff --git a/pkgs/by-name/li/libretroPackages/cores/emuscv.nix b/pkgs/by-name/li/libretroPackages/cores/emuscv.nix
+index be21f395d38c..2c0b75faed5d 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/emuscv.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/emuscv.nix
+@@ -2,26 +2,26 @@
+   lib,
+   fetchFromGitLab,
+   mkLibretroCore,
+-  SDL2,
++  stdenv,
+ }:
+ mkLibretroCore {
+   core = "emuscv";
+-  version = "0-unstable-2026-06-20";
++  version = "0-unstable-2026-10-14";
+ 
+   src = fetchFromGitLab {
+     owner = "MaaaX-EPOCH84";
+     repo = "libretro-emuscv";
+-    rev = "9c94f7c7fc9906133092ba1cf2adb8f4354236fb";
+-    hash = "sha256-dY5rePjFPWljyqvJox2yTEkV2nsT9IDcT4ViT0HF9dE=";
++    rev = "33900ce24f45c429b533fdae7844e04d64a9a1b9";
++    hash = "sha256-TuhEeKAKZym4bUlKfhWCdZIqdOrynd3eut1qcTaBgvk=";
+   };
+ 
+-  extraBuildInputs = [ SDL2 ];
+-  buildFlags = [ "build-all" ];
++  # Uses gcc by default, which doesn't link libstdc++
++  makeFlags = [ "CXX=${stdenv.cc.targetPrefix}c++" ];
+ 
+   meta = {
+     description = "Epoch/Yeno Super Cassette Vision emulator core for libretro";
+     homepage = "https://gitlab.com/MaaaX-EPOCH84/libretro-emuscv";
+-    license = lib.licenses.gpl3Only;
++    license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ kaistarkk ];
+   };
+ }
+```
