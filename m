@@ -1,16 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_cc-wrapper:_use_64=E2=80=90bit_file_and_time_ty?= =?utf-8?q?pes_on_32=E2=80=90bit_platforms?=
-Date: Tue, 24 Nov 2026 18:30:32 +0000
-Message-ID: <578642.c7140742982@nixpkgs.nixlore.dev>
-In-Reply-To: <578642@nixpkgs.nixlore.dev>
-References: <578642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] televsion: fixes path to manpage
+Date: Sun, 27 Dec 2026 18:43:31 +0000
+Message-ID: <607607.merged.1798397011@nixpkgs.nixlore.dev>
+In-Reply-To: <607607@nixpkgs.nixlore.dev>
+References: <607607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642#issuecomment-7140742982
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607607
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261124183032.27NUxOYm1CJm5thKE6X6B8F75NOIfMrP2PC-SFJKq4M@z>
 
-A bunch of things end up broken here, needs more work.
+Merged into master as 059c670f7ed624fb0ca2d1f8cf5989faea3f7685.
