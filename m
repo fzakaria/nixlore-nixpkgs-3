@@ -1,17 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: llvmPackages_23.compiler-rt (armv7l host)
-Date: Sun, 27 Dec 2026 17:21:50 +0000
-Message-ID: <599492.c8126090791@nixpkgs.nixlore.dev>
-In-Reply-To: <599492@nixpkgs.nixlore.dev>
-References: <599492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] qt6: fix cross for most modules
+Date: Sun, 27 Dec 2026 17:22:20 +0000
+Message-ID: <550761.rc5067538525@nixpkgs.nixlore.dev>
+In-Reply-To: <550761.rc5066083408@nixpkgs.nixlore.dev>
+References: <550761@nixpkgs.nixlore.dev> <550761.rc5066083408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599492#issuecomment-8126090791
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r5067538525
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks!
+> diff --git a/pkgs/development/libraries/qt-6/qtModule.nix b/pkgs/development/libraries/qt-6/qtModule.nix
+> @@ -17,6 +19,52 @@ let
+> [...]
+>    src = args.src or srcs.${pname}.src;
+> +  isCrossBuild = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+> +  # The CMake packages of build tools that modules install, and that builds
+> +  # against them have to be pointed at, see ./hooks/qt-cmake-tools-hook.sh.
+> +  # These are only the packages of runnable tools: a module's library packages,
+> +  # such as Qt6ShaderTools or Qt6UiTools, must keep coming from the module built
+> +  # for the host platform.
+> +  cmakeToolsPackages = {
 
-Have you tested my PR?
+Maybe we should have a `makeQtCrossHook { cmakeFileNames }` or similar? And then we can just propagate that from all the modules.
