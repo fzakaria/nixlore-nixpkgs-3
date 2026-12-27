@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.html5-parser: 0.5.0 -> 0.5.1
-Date: Sun, 27 Dec 2026 04:46:05 +0000
-Message-ID: <607914.patch.908c928d0479@nixpkgs.nixlore.dev>
-In-Reply-To: <607914@nixpkgs.nixlore.dev>
-References: <607914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scikit-base: 1.2.1 -> 1.2.2
+Date: Sun, 27 Dec 2026 04:47:13 +0000
+Message-ID: <607908.r6519267113@nixpkgs.nixlore.dev>
+In-Reply-To: <607908@nixpkgs.nixlore.dev>
+References: <607908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607914/commits/908c928d0479871e751d90918e2a3cca579fe8d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607908#pullrequestreview-6519267113
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/html5-parser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/html5-parser/default.nix b/pkgs/development/python-modules/html5-parser/default.nix
-index a199b3bc7bba..e96ddf80deb1 100644
---- a/pkgs/development/python-modules/html5-parser/default.nix
-+++ b/pkgs/development/python-modules/html5-parser/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "html5-parser";
--  version = "0.5.0";
-+  version = "0.5.1";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "kovidgoyal";
-     repo = "html5-parser";
-     tag = "v${version}";
--    hash = "sha256-ZwgSCE7ukx+nheQJWX5Rzb8i7kmQ0TMmDx181c/60rg=";
-+    hash = "sha256-x3IuzQiIJL7dh/YBlmlm4taWnnaBkjC++NoUEvSmK9w=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
