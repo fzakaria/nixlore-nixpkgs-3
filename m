@@ -1,15 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ludo: init at 0.22.5
-Date: Sun, 27 Dec 2026 13:16:53 +0000
-Message-ID: <608031.c8121220878@nixpkgs.nixlore.dev>
-In-Reply-To: <608031@nixpkgs.nixlore.dev>
-References: <608031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpa_supplicant: fix -I with multiple interfaces
+Date: Sun, 27 Dec 2026 13:16:59 +0000
+Message-ID: <597834.r6521487014@nixpkgs.nixlore.dev>
+In-Reply-To: <597834@nixpkgs.nixlore.dev>
+References: <597834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608031#issuecomment-8121220878
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597834#pullrequestreview-6521487014
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, it fails nixpkgs-review-gha on GHA runner due to the user account setup. I will submit a fix upstream later, for now to keep the diff smaller I will just run nixpkgs-review on regular builders.
+Approved.
+
+It seems correct, thank you for the fix!
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
