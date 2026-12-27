@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rapidfuzz-cpp: 4.1.0 -> 4.2.0
-Date: Sun, 27 Dec 2026 21:02:52 +0000
-Message-ID: <608214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rapidfuzz-cpp: 4.1.0 -> 4.2.0
+Date: Sun, 27 Dec 2026 21:02:53 +0000
+Message-ID: <608214.patch.9d59c1c80922@nixpkgs.nixlore.dev>
+In-Reply-To: <608214@nixpkgs.nixlore.dev>
+References: <608214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608214/commits/9d59c1c8092227c8ea56c98640987c31c8fcf676
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,27 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/rapidfuzz/rapidfuzz-cpp/compare/v4.1.0...v4.2.0
 
 Changelog: https://github.com/rapidfuzz/rapidfuzz-cpp/blob/v4.2.0/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608214
-base-commit: ed4f566c2c0f1fee0d50396dc9b84002a2048538
+ pkgs/by-name/ra/rapidfuzz-cpp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ra/rapidfuzz-cpp/package.nix b/pkgs/by-name/ra/rapidfuzz-cpp/package.nix
+index 03464bbd85d3..070a21f21cee 100644
+--- a/pkgs/by-name/ra/rapidfuzz-cpp/package.nix
++++ b/pkgs/by-name/ra/rapidfuzz-cpp/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rapidfuzz-cpp";
+-  version = "4.1.0";
++  version = "4.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rapidfuzz";
+     repo = "rapidfuzz-cpp";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-QmaoqafyV63SJj+emb8L9LN9sbD6fk/sONEgxnoK9FQ=";
++    hash = "sha256-fo6HZlgjsSVm4Oz8pfnhP1GTOQLBA6bnvXxK6FATCZk=";
+   };
+ 
+   nativeBuildInputs = [
