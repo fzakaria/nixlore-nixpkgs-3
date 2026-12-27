@@ -1,29 +1,51 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] qt6: fix cross for most modules
-Date: Sun, 27 Dec 2026 17:20:52 +0000
-Message-ID: <550761.rc5067532315@nixpkgs.nixlore.dev>
-In-Reply-To: <550761.rc5066083408@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev> <550761.rc5066083408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.moviepy: disable broken test under ffmpeg9, adopt
+Date: Sun, 27 Dec 2026 17:20:56 +0000
+Message-ID: <608135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r5067532315
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608135
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/qtModule.nix b/pkgs/development/libraries/qt-6/qtModule.nix
-> @@ -17,6 +19,52 @@ let
-> [...]
->    src = args.src or srcs.${pname}.src;
-> +  isCrossBuild = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-> +  # The CMake packages of build tools that modules install, and that builds
-> +  # against them have to be pointed at, see ./hooks/qt-cmake-tools-hook.sh.
-> +  # These are only the packages of runnable tools: a module's library packages,
-> +  # such as Qt6ShaderTools or Qt6UiTools, must keep coming from the module built
-> +  # for the host platform.
-> +  cmakeToolsPackages = {
+Filed https://github.com/Zulko/moviepy/issues/2646
 
-> Can we somehow get this into the package definitions themselves or something? I really want to kill `qtModule` one day.
+## Things done
 
-We _can_ make `qtModule` read a `passsthru.cmakeToolsPackages` list attribute if that's what you'd like to see.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608135
+base-commit: 8a6d559279454df4e22d7fb930d542ac40dc6245
