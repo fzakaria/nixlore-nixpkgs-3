@@ -1,60 +1,54 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yay: 13.0.1 -> 13.1.1
-Date: Tue, 03 Nov 2026 05:15:39 +0000
-Message-ID: <581563.c6596059435@nixpkgs.nixlore.dev>
-In-Reply-To: <581563@nixpkgs.nixlore.dev>
-References: <581563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] navidrome-unwrapped: 0.65.0 -> 0.66.0
+Date: Sun, 27 Dec 2026 01:53:42 +0000
+Message-ID: <607849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581563#issuecomment-6596059435
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607849
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261103051539.7ZRHScEZRZYPY8n7qUNl-aqDYcoBha2_g8su-yzo7Fk@z>
+Message-ID: <20261227015342.BKb4cI9tZH4ZH6vjeg8T4lKurt5j042s0nJ1F0W6crI@z>
 
-## :white_check_mark: `nixpkgs-review` result
+(cherry picked from commit 5dc124776e6ae1ddc3c308e1da7f13788471fb28)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
+Backport of #606195 slightly breaking change but security changes aren't backported so we need to just keep on rolling.
 
-Command: `nixpkgs-review pr 581563`
-Commit: [`6a4e96bbb8eb25a956428e00b6cea2cfc1c8c9ae`](https://github.com/NixOS/nixpkgs/commit/6a4e96bbb8eb25a956428e00b6cea2cfc1c8c9ae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6a4e96bbb8eb25a956428e00b6cea2cfc1c8c9ae..pull/581563/head))
-Merge: [`e8792ed03cf168f368db0c336a88756204a16f06`](https://github.com/NixOS/nixpkgs/commit/e8792ed03cf168f368db0c336a88756204a16f06)
+## Things done
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41582557736/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Download packages from cache:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/pz9jj15vz11kj2sfhnkca20dphxlgblv-yay-13.1.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/k3akkm8lmlh4n1q3gk3507rvdz1ljvhm-yay-13.1.0
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yay
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yay
+GitHub: https://github.com/NixOS/nixpkgs/pull/607849
+base-commit: 365ae69fdc7dd04cc8b04bbdc3b8bf5e5a12ec3d
