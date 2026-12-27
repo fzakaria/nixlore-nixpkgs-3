@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dav1d: 1.5.3 -> 1.6.0
-Date: Sun, 27 Dec 2026 21:29:45 +0000
-Message-ID: <608185.merged.1798406985@nixpkgs.nixlore.dev>
-In-Reply-To: <608185@nixpkgs.nixlore.dev>
-References: <608185@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/7]_cc-wrapper:_use_64=E2=80=90bit_file_and_time_ty?= =?utf-8?q?pes_on_32=E2=80=90bit_platforms?=
+Date: Sun, 27 Dec 2026 21:29:50 +0000
+Message-ID: <578642.c8130926168@nixpkgs.nixlore.dev>
+In-Reply-To: <578642@nixpkgs.nixlore.dev>
+References: <578642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608185
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642#issuecomment-8130926168
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4f320b5f90e943795e883054403e7b84226ab9b5.
+https://github.com/user-attachments/assets/5e31b328-7dac-4312-8ccc-e6986b6239c3
