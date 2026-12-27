@@ -1,34 +1,34 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] smoked-salmon: substituteInPlace -> pythonRelaxBuildSystem for uv_build
-Date: Sun, 27 Dec 2026 04:26:56 +0000
-Message-ID: <607904.patch.06197c288660@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] sslstrip: substituteInPlace -> pythonRelaxBuildSystem for uv_build
+Date: Sun, 27 Dec 2026 04:26:57 +0000
+Message-ID: <607904.patch.98e5656c6d33@nixpkgs.nixlore.dev>
 In-Reply-To: <607904@nixpkgs.nixlore.dev>
 References: <607904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607904/commits/06197c288660b021167ccc6f651504bc35562b10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607904/commits/98e5656c6d333db9271c77eb9bf9db3c926d4d01
 X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sm/smoked-salmon/package.nix | 5 +----
+ pkgs/by-name/ss/sslstrip/package.nix | 5 +----
  1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/sm/smoked-salmon/package.nix b/pkgs/by-name/sm/smoked-salmon/package.nix
-index f2fff114e03d..14df5b509962 100644
---- a/pkgs/by-name/sm/smoked-salmon/package.nix
-+++ b/pkgs/by-name/sm/smoked-salmon/package.nix
-@@ -32,10 +32,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   # Upstream tends to use very narrow version constraints
-   pythonRelaxDeps = true;
+diff --git a/pkgs/by-name/ss/sslstrip/package.nix b/pkgs/by-name/ss/sslstrip/package.nix
+index 6f165fc5e11b..93892986592f 100644
+--- a/pkgs/by-name/ss/sslstrip/package.nix
++++ b/pkgs/by-name/ss/sslstrip/package.nix
+@@ -16,10 +16,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     hash = "sha256-FB3xebfJS+7gS9aO0+dLHXHofKrTkeILqPIRNq/66RM=";
+   };
  
--  # `build-system` requirements are seemingly not covered by pythonRelaxDeps
 -  postPatch = ''
--    sed -i 's/requires = \["uv_build.*"\]/requires = ["uv_build"]/' pyproject.toml
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "uv_build==0.12.5" "uv_build"
 -  '';
 +  pythonRelaxBuildSystem = [ "uv_build" ];
  
-   build-system = with python3Packages; [ uv-build ];
+   pythonRelaxDeps = [ "brotli" ];
  
