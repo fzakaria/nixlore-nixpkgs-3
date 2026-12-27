@@ -1,30 +1,38 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "KonradFronsdal" <KonradFronsdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.flowjax: 18.0.0 -> 19.2.1
-Date: Sun, 27 Dec 2026 15:27:06 +0000
-Message-ID: <608098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dwl: refactor dwl module and add new option
+Date: Sun, 27 Dec 2026 15:51:56 +0000
+Message-ID: <608108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608098
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608108
+X-GitHub-Login: KonradFronsdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227152706.T6yGNWZII6ziwlzkmny3Mue3IAPcdd_YC4Hs2dMvXSA@z>
+Message-ID: <20261227155156.InqjCeRN990lJngPy2mA8pwveneFE5O3IeX6RuUhuWw@z>
 
+I have done a refactor of the dwl module. Which boils down to:
+- Updated descriptions to fit better with usage.
+- Updated `extraSessionCommands` to by default set `XDG_CURRENT_DESKTOP` variable to `dwl` as many users typically use TTY instead of greeters.
+- Updated commands to use Nix store paths instead of `$PATH`.
+- Updated `dwlSession` with an override instead of using `pkgs.symlinkJoin`.
+- Added `startupCommand` option which allows users to write their own startup commands passed to `dwl -s`.
+- Removed `/etc/xdg/dwl-session` in favor of new Nix store path to not pollute `/etc/xdg`.
 
-Diff: https://github.com/danielward27/flowjax/compare/v18.0.0...v19.2.1
-Changelog: https://github.com/danielward27/flowjax/releases/tag/v19.2.1
+I made this PR to allow users specifying their own startup command (as ArchWiki has an [example](https://wiki.archlinux.org/title/Dwl#Usage) of). I believe this PR is good because it allows users to customize their dwl configuration further using this module as it is a "hackable compositor".
+
+This PR was written and tested by me, code was influenced by other NixOS modules where I found similar code thorugh https://grep.app/ at the NixOS/nixpkgs repository. I would also like to note Google search assistant I guess? Though I am not really sure as it sometimes mentioned functions I could use which I then researched through aforementioned grep.app.
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -50,5 +58,5 @@ Changelog: https://github.com/danielward27/flowjax/releases/tag/v19.2.1
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608098
-base-commit: d65a8ceeb4a5e0035381170a5ddaea182e0a7901
+GitHub: https://github.com/NixOS/nixpkgs/pull/608108
+base-commit: f9fdaf85cdddb945ada12e188faee8b9a635082c
