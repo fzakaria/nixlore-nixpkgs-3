@@ -1,27 +1,52 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wrappers: Fix build for systems without PIE support (armv7l 32 bit)
-Date: Sun, 27 Dec 2026 00:09:12 +0000
-Message-ID: <607723.rc5063601152@nixpkgs.nixlore.dev>
-In-Reply-To: <607723.rc5062981275@nixpkgs.nixlore.dev>
-References: <607723@nixpkgs.nixlore.dev> <607723.rc5062981275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] speedread: fix version
+Date: Sun, 27 Dec 2026 00:09:53 +0000
+Message-ID: <607823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607723#discussion_r5063601152
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607823
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/wrappers/wrapper.nix b/nixos/modules/security/wrappers/wrapper.nix
-> @@ -30,14 +33,27 @@ stdenv.mkDerivation {
-> [...]
-> +      # PT_INTERP that does not exist on NixOS fails with ENOENT and takes all
-> +      # password authentication down with it. That is silent at build time, so
-> +      # check for it rather than shipping a broken setuid binary.
-> +      if ${readelf} -l $out/bin/security-wrapper | grep -q INTERP; then
-> +        echo "security-wrapper: expected a static binary, but it is dynamically linked:" >&2
-> +        ${readelf} -hld $out/bin/security-wrapper >&2
-> +        exit 1
-> +      fi
+## Things done
 
-(Very unimportant, but it's humorous to me that just before this was a commit moving the comment out of bash, and then this commit adds this comment in bash :P)
+- https://github.com/NixOS/nixpkgs/issues/541820
+- see: https://github.com/pasky/speedread/commit/93acfd61a1bf4482537ce5d71b9164b8446cb6bd, https://github.com/pasky/speedread/releases/tag/v1.0
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607823
+base-commit: 180f566fb9c0e90614ab5d85fb0b1270267b9dfa
