@@ -1,65 +1,38 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/displayManager: add sessions option
-Date: Sun, 27 Dec 2026 20:12:43 +0000
-Message-ID: <608200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonMetadataCheckHook: list installed module on failure
+Date: Sun, 27 Dec 2026 20:21:26 +0000
+Message-ID: <608179.c8129609742@nixpkgs.nixlore.dev>
+In-Reply-To: <608179@nixpkgs.nixlore.dev>
+References: <608179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608200
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608179#issuecomment-8129609742
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227201243.gcPOxOLtDqwgZbf3K-T9hzcH-jAcvpXYb04sb3NBLAE@z>
 
-Closes #454644.
+Hi, thanks for improving the error message!
 
-Adding a Wayland session with a custom command currently requires a package that contains a desktop entry and sets `passthru.providedSessions`. This PR adds an option that generates such a package:
-```nix
-services.displayManager.sessions.kiosk = {
-  name = "Firefox kiosk";
-  command = "cage -- firefox --kiosk";
-};
+If you don't mind, I have some nits / thoughts:
+
+> ```
+> No package metadata was found for pypi-mirror
+> The following distributions were installed instead:
+>   python-pypi-mirror 5.2.1
+> This usually means that the derivation's pname [...]
+> ```
+
+* The version number is noise, isn't it?
+* Can we get the _expected_ vs _actual_ names closer together? Right now I think they're too far away from eachother. Think of assertion messages or failures in unit test frameworks?
+
+How about
+
 ```
-Sessions run on Wayland by default, and `type = "x11"` makes them X11 sessions.
+Expected: pypi-mirror
+Found:    python-pypi-mirror
+```
 
-`steam`, `opengamepadui` and `dwl` modules now use the new option. As a result, autologin can start a different session if `services.displayManager.defaultSession` is unset. For example, SDDM starts Steam instead of Sway if both sessions are enabled.
+or `Expcted 'FOO' but found 'BAR'`?
 
-Apart from the added VM test, I manually logged in to a custom session and the migrated `dwl` session through `regreet` in VMs. I checked the `steam` and `opengamepadui` sessions only by comparing the generated files, which have the same entries as before.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/608200
-base-commit: 505f601c857a0321e08a481526177be6333a18a7
+I'm also thinking about whether to show where the values "expected" and "found" values originate. If we explicitly say where the values come from, the last line can probably be made more concrete and not so vague/generic.
