@@ -11,7 +11,7 @@ X-GitHub-Login: elianora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227072859.sUhIesZnubkWgOvQBaMcOHY7m3xm6n3cgIXm4_XmoCI@z>
+Message-ID: <20261227072859.YUb-cduDK6nq1UZxzIBGGul_ONTbBCEwKDmg2N6UWiQ@z>
 
 Upon further research, looking into the v1.15.1 tag of the upstream project, no release compatible with 7.4 has been made yet, but the code that fixes this issue is in the main branch. I can't figure out how to actually override the patches to stick, as no matter what I do it seems to use the old version when I use `overrideAttrs` on `config.book.kernelPackages.evdi`.
 
@@ -52,4 +52,4 @@ With this patch:
 ```
 Which should theoretically fix the issue, but it still complains about not being able to include `drm/drm_fb_helper`. I suspect this is merely me not understanding how to properly override the derivation in my case.
 
-I also tried overriding the `src` and `version` attributes using `overrideAttrs` but my system still tries to use 1.15.1 for some reason I cannot decipher.
+I also tried overriding the `src` and `version` attributes using `overrideAttrs` to point to the latest commit to main in the evdi repository, but my system still tries to use 1.15.1 for some reason I cannot decipher.
