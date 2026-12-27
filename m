@@ -1,42 +1,56 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocket-tts: 4.0.1 -> 4.0.2
-Date: Mon, 28 Dec 2026 12:20:57 +0000
-Message-ID: <608444.patch.587fe950b0c0@nixpkgs.nixlore.dev>
-In-Reply-To: <608444@nixpkgs.nixlore.dev>
-References: <608444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tensorflow-metadata: 1.21.0 -> 1.22.0
+Date: Sun, 27 Dec 2026 08:51:31 +0000
+Message-ID: <607962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608444/commits/587fe950b0c0fb3efbc7344f1f8084c99d5b0003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607962
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227085131.otHiQjoxRsTuX4iRNX8FFyzLrRu4C4IG7hyg1noDv4o@z>
 
-Diff: https://github.com/kyutai-labs/pocket-tts/compare/v4.0.1...v4.0.2
 
-Changelog: https://github.com/kyutai-labs/pocket-tts/releases/tag/v4.0.2
+Diff: https://github.com/tensorflow/metadata/compare/v1.21.0...v1.22.0
+Changelog: https://github.com/tensorflow/metadata/releases/tag/v1.22.0
+
+cc @ndl
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/pocket-tts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pocket-tts/default.nix b/pkgs/development/python-modules/pocket-tts/default.nix
-index e100e236de4c..c619d2b2ac4f 100644
---- a/pkgs/development/python-modules/pocket-tts/default.nix
-+++ b/pkgs/development/python-modules/pocket-tts/default.nix
-@@ -30,14 +30,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pocket-tts";
--  version = "4.0.1";
-+  version = "4.0.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kyutai-labs";
-     repo = "pocket-tts";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wSYp4wcqMYkqpWjN/X7gePlPWf63VSAsAAF4LOckDTw=";
-+    hash = "sha256-8he55gHBXiFl28lGULJV4mZxojJ7PMU/M6+hZEKXVv4=";
-   };
- 
-   build-system = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/607962
+base-commit: aaa1c6131b5e3ce85edb6c22142eb6cdc6de3bc0
