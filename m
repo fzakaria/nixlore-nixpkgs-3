@@ -1,18 +1,15 @@
-From: "m1m3-50" <m1m3-50@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nimbra: init at 0.1.87
-Date: Sun, 27 Dec 2026 15:47:35 +0000
-Message-ID: <602322.c8124192506@nixpkgs.nixlore.dev>
-In-Reply-To: <602322@nixpkgs.nixlore.dev>
-References: <602322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazygit: 0.68.0 -> 0.69.0
+Date: Sun, 27 Dec 2026 15:47:42 +0000
+Message-ID: <607266.merged.1798386462@nixpkgs.nixlore.dev>
+In-Reply-To: <607266@nixpkgs.nixlore.dev>
+References: <607266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602322#issuecomment-8124192506
-X-GitHub-Login: m1m3-50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607266
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227154735.6FKGKexZQSOOI2UGJEhaNBjNk0K5fxZBIcPKacXzQKQ@z>
 
-Thanks for a rapid response @amz-x ! I just added the wpewebkit commit to this PR. Would you like me to add you as a maintainer of either of this packages, too? Since especially the work on wpewebkit is based on your provided example, I thought you may want that :)
-
-Also, removing the WIP status from the title.
+Merged into master as 8e7cbc447d92efe19d4561ee99ae4acd5a95dfda.
