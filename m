@@ -11,5 +11,6 @@ X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227173047.jc2B96T0jk1Q0IFNREv_SN-PTmHf942TSXRRmtp3BKU@z>
 
-Can you check if it works on staging? I submitted #601616 2 weeks ago against staging, and merged it 2 hours ago.
+Can you check if it works on staging? I submitted #601616 2 weeks ago against staging, and merged it 2 hours ago. One of the issues on my powerpc64-linux machine is basically the same thing that you're running into, timeout of 180 seconds was enough there.
