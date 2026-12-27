@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk4: 4.24.1 -> 4.24.2
-Date: Sun, 27 Dec 2026 20:03:22 +0000
-Message-ID: <600556.c8129260376@nixpkgs.nixlore.dev>
-In-Reply-To: <600556@nixpkgs.nixlore.dev>
-References: <600556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.nvidiaPackages.legacy_580: 580.196.07 -> 580.196.11.v01
+Date: Sun, 27 Dec 2026 20:03:59 +0000
+Message-ID: <607425.merged.1798401839@nixpkgs.nixlore.dev>
+In-Reply-To: <607425@nixpkgs.nixlore.dev>
+References: <607425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600556#issuecomment-8129260376
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607425
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.11`:
-- #608194
+Merged into master as 00e6270ee1ed6225a5ce2fdd32300cd620951582.
