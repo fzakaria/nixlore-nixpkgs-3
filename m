@@ -1,56 +1,44 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] giac: avoid emptying out test scripts
-Date: Sun, 27 Dec 2026 19:39:45 +0000
-Message-ID: <608187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] giac: avoid emptying out test scripts
+Date: Sun, 27 Dec 2026 19:39:46 +0000
+Message-ID: <608187.patch.0ff9bdf24cbd@nixpkgs.nixlore.dev>
+In-Reply-To: <608187@nixpkgs.nixlore.dev>
+References: <608187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608187/commits/0ff9bdf24cbdd596144c9695f8880875a6774bb5
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully fixes flaky builds on darwin, e.g.
+hopefully fixes flaky builds on darwin, e.g.
 https://hydra.nixos.org/log/6cm0wrzmgf9bw90xgs5146l26zndnw3r-giac-2.0.0-19.drv
-
-My guess is that the test driver/the shell do not like it when you try to execute a completely empty file.
-
-I unfortunately don't have a darwin machine to test.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608187
-base-commit: 2f3869592ffa44ab22cd9221b585f05085c68baa
+ pkgs/by-name/gi/giac/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/gi/giac/package.nix b/pkgs/by-name/gi/giac/package.nix
+index 82a80810c255..c64f47594c41 100644
+--- a/pkgs/by-name/gi/giac/package.nix
++++ b/pkgs/by-name/gi/giac/package.nix
+@@ -138,15 +138,15 @@ stdenv.mkDerivation (finalAttrs: {
+       # even with the nofltk patch, some changes in src/misc.cc (grep
+       # for HAVE_LIBFLTK) made it so that giac behaves differently
+       # when fltk is disabled. disable these tests for now.
+-      echo > check/chk_fhan2
+-      echo > check/chk_fhan9
++      sed -i '2i exit 77' check/chk_fhan2
++      sed -i '2i exit 77' check/chk_fhan9
+     ''
+     + lib.optionalString (stdenv.hostPlatform.isDarwin) ''
+       # these cover a known regression in giac, likely due to how pari state
+       # is shared between multiple giac instances (see pari.cc.old).
+       # see https://github.com/NixOS/nixpkgs/pull/264126 for more information
+-      echo > check/chk_fhan4
+-      echo > check/chk_fhan6
++      sed -i '2i exit 77' check/chk_fhan4
++      sed -i '2i exit 77' check/chk_fhan6
+     '';
+ 
+   enableParallelBuilding = true;
