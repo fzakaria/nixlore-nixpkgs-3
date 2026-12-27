@@ -1,39 +1,38 @@
 From: "sebsgent" <sebsgent@seberm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rtl: fix build
-Date: Sun, 27 Dec 2026 14:20:38 +0000
-Message-ID: <608069.patch.0d64ab551f76@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rtl: fix flaky backup test on slow builders
+Date: Sun, 27 Dec 2026 14:20:39 +0000
+Message-ID: <608069.patch.0bce40137c17@nixpkgs.nixlore.dev>
 In-Reply-To: <608069@nixpkgs.nixlore.dev>
 References: <608069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608069/commits/0d64ab551f76bd351c5659bdcebb770fc22effb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608069/commits/0bce40137c175ff103ef2ea57643ba903e7d86f8
 X-GitHub-Login: sebsgent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/npm/cli/issues/9996
-https://github.com/Ride-The-Lightning/RTL/pull/1891
+https://hydra.nixos.org/build/352530216
 
 Assisted-by: Claude Code (Claude Opus 5.6)
 ---
- pkgs/by-name/rt/rtl/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/rt/rtl/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/rt/rtl/package.nix b/pkgs/by-name/rt/rtl/package.nix
-index 16d276aedde6..53d79ee8970b 100644
+index 53d79ee8970b..590bee3c3cdc 100644
 --- a/pkgs/by-name/rt/rtl/package.nix
 +++ b/pkgs/by-name/rt/rtl/package.nix
-@@ -31,7 +31,11 @@ buildNpmPackage (finalAttrs: {
-   # Match upstream's Docker image and its supported Node.js versions.
-   nodejs = nodejs_24;
+@@ -54,6 +54,12 @@ buildNpmPackage (finalAttrs: {
+     substituteInPlace server/utils/config.ts \
+       --replace-fail "join(dirname(fileURLToPath(import.meta.url)), '..', '..')" \
+         "config.rtlConfFilePath"
++
++    # This test expects six parallel 4 MiB writes to finish within one second. Slow or busy
++    # builders need longer, e.g. aarch64-linux: https://hydra.nixos.org/build/352530216
++    # Remove once the upstream test waits for the writes instead of sleeping.
++    substituteInPlace test/backend/lnd-getinfo-backup.test.mjs \
++      --replace-fail "setTimeout(resolve, 1000)" "setTimeout(resolve, 10000)"
+   '';
  
--  npmDepsHash = "sha256-r/EvaYf5mWMTJ5/MEBX2FmaNlt2pYLHyXPO1df0P2YE=";
-+  # npm requests registry metadata for some locked packages because of conflicting overrides
-+  # (https://github.com/npm/cli/issues/9996). Version 2 also caches that metadata.
-+  # Remove once a release includes https://github.com/Ride-The-Lightning/RTL/pull/1891.
-+  npmDepsFetcherVersion = 2;
-+  npmDepsHash = "sha256-rcjF/Ch99YVR+sKGeqx/QCCV+uqgKKORxzAWkdqjB6Y=";
-   # Some dependencies require Angular 21, while upstream still uses Angular 20.
-   npmFlags = [ "--legacy-peer-deps" ];
-   npmBuildScript = "buildfrontend";
+   preBuild = ''
