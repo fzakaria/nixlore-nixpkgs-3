@@ -1,41 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] migmix: use installFonts
-Date: Sun, 27 Dec 2026 22:43:42 +0000
-Message-ID: <608255.patch.d620d0177ad2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] migmix: set structuredAttrs, strictDeps
+Date: Sun, 27 Dec 2026 22:43:43 +0000
+Message-ID: <608255.patch.4aff927f91d4@nixpkgs.nixlore.dev>
 In-Reply-To: <608255@nixpkgs.nixlore.dev>
 References: <608255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608255/commits/d620d0177ad2c26f8fa2680c322c15ee79831577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608255/commits/4aff927f91d4e18208dbfce10fdaf6584f11f658
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/migmix/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/mi/migmix/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/mi/migmix/package.nix b/pkgs/by-name/mi/migmix/package.nix
-index 5c30e7892b07..46c03b39552f 100644
+index 46c03b39552f..7a147a85d7a5 100644
 --- a/pkgs/by-name/mi/migmix/package.nix
 +++ b/pkgs/by-name/mi/migmix/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchzip,
-+  installFonts,
- }:
+@@ -9,6 +9,9 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "migmix";
+   version = "20150712";
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -29,9 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   dontUnpack = true;
- 
--  installPhase = ''
--    find $srcs -name '*.ttf' -exec install -m644 -Dt $out/share/fonts/truetype/migmix {} \;
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   outputHashAlgo = "sha256";
-   outputHashMode = "recursive";
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   srcs = [
+     (fetchzip {
+       url = "mirror://osdn/mix-mplus-ipa/63544/migmix-1p-${finalAttrs.version}.zip";
