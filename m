@@ -1,17 +1,27 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloop: 2.1.4 -> 2.1.5
-Date: Sun, 27 Dec 2026 15:36:14 +0000
-Message-ID: <608099.r6522179167@nixpkgs.nixlore.dev>
-In-Reply-To: <608099@nixpkgs.nixlore.dev>
-References: <608099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conveyorbelt: init at 1.2.2
+Date: Sun, 27 Dec 2026 15:36:39 +0000
+Message-ID: <608100.c8123975593@nixpkgs.nixlore.dev>
+In-Reply-To: <608100@nixpkgs.nixlore.dev>
+References: <608100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608099#pullrequestreview-6522179167
-X-GitHub-Login: agilesteel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608100#issuecomment-8123975593
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: agilesteel <agilesteel@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608100`
+Commit: `17a79e7cbf101339e6c2e47de7167ab9f3dd1be7`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- conveyorbelt
