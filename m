@@ -1,41 +1,18 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rtl: fix build
-Date: Sun, 27 Dec 2026 17:13:24 +0000
-Message-ID: <608069.c8125921610@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 23:12:40 +0000
+Message-ID: <608069.c8132886153@nixpkgs.nixlore.dev>
 In-Reply-To: <608069@nixpkgs.nixlore.dev>
 References: <608069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608069#issuecomment-8125921610
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608069#issuecomment-8132886153
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227171324.etviY-4sjqQDbV9rOXpWNi9rHyBP2MBo6N-AWDiIDBs@z>
+Message-ID: <20261227231240.Pszd54_dfWd9LmkykoxPSavUXHqxnxZAF1pI0stS1SY@z>
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · f9fdaf85cdddb945ada12e188faee8b9a635082c → 23aac9562fcbf15dda8abf9e3191896eb33043d9
-```sh
-npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base f9fdaf85cdddb945ada12e188faee8b9a635082c --head 23aac9562fcbf15dda8abf9e3191896eb33043d9
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+can we please add comment why this is needed and link to RTL upstream issue if possible?
 
-### `x86_64-linux`
-
-❌ → ✅ · 1 package
-- `rtl`
-
-### `aarch64-linux`
-
-❌ → ❌ · 1 package
-- `rtl`
-
-### `aarch64-darwin`
-
-❌ → ✅ · 1 package
-- `rtl`
+the comment should also include info when this directive should be removed (if applicable)
