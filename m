@@ -1,26 +1,27 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: fix CUDA build
-Date: Sun, 27 Dec 2026 23:06:44 +0000
-Message-ID: <608174.rc5068961401@nixpkgs.nixlore.dev>
-In-Reply-To: <608174.patch.8c27e0dcc9ef@nixpkgs.nixlore.dev>
-References: <608174@nixpkgs.nixlore.dev> <608174.patch.8c27e0dcc9ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remote-exec: fix pythonMetadataCheckHook failure
+Date: Sun, 27 Dec 2026 23:18:23 +0000
+Message-ID: <608038.rc5069009439@nixpkgs.nixlore.dev>
+In-Reply-To: <608038.rc5066437457@nixpkgs.nixlore.dev>
+References: <608038@nixpkgs.nixlore.dev> <608038.rc5066437457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608174#discussion_r5068961401
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608038#discussion_r5069009439
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227230644.EDdZD9FHceGGXU1CofWq71RCHP9vegt_DyV2Ob1Gg-U@z>
 
-> diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
+> diff --git a/pkgs/by-name/re/remote-exec/package.nix b/pkgs/by-name/re/remote-exec/package.nix
+> @@ -58,6 +58,14 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>  
+> +  # fix pythonMetadataCheckHook failure
+> +  # https://github.com/remote-cli/remote/issues/56
+> +  # https://pypi.org/project/remote-exec/
+> +  # https://pypi.org/project/remote-exec-api/
+> +  preInstallCheck = ''
+> +    pname="remote-exec-api"
+> +  '';
 
-```suggestion
-      nvtx # nvtx3/nvToolsExt.h
-```
-Without this the build fails for me, around 90%:
-```
-/build/source/onnxruntime/contrib_ops/cuda/moe/qmoe_offload.cc:27:10: fatal error: nvtx3/nvToolsExt.h: No such file or directory
-       27 | #include <nvtx3/nvToolsExt.h>
-          |          ^~~~~~~~~~~~~~~~~~~~
-```
+This still lets us test the version, so I'm starting to prefer this maybe-not-a-hack-anyway approach
