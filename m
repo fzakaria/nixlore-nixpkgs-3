@@ -1,48 +1,25 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.openlara: init at 0-unstable-2026-06-24
-Date: Sun, 27 Dec 2026 13:25:30 +0000
-Message-ID: <608020.c8121389256@nixpkgs.nixlore.dev>
-In-Reply-To: <608020@nixpkgs.nixlore.dev>
-References: <608020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: 262.2 -> 263
+Date: Sun, 27 Dec 2026 13:26:15 +0000
+Message-ID: <594575.rc5066499651@nixpkgs.nixlore.dev>
+In-Reply-To: <594575.rc5066252753@nixpkgs.nixlore.dev>
+References: <594575@nixpkgs.nixlore.dev> <594575.rc5066252753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608020#issuecomment-8121389256
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594575#discussion_r5066499651
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -207,6 +207,7 @@ let
+>    ++ optionals cfg.package.withTimedated [
+>      "dbus-org.freedesktop.timedate1.service"
+>      "systemd-timedated.service"
+> +    "systemd-timedated.socket"
+>    ]
+>    ++ optionals cfg.package.withLocaled [
+>      "dbus-org.freedesktop.locale1.service"
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
-
-Command: `nixpkgs-review pr 608020`
-Commit: [`c9014b4c13b88a3a6f79ac87c8184f92261eb022`](https://github.com/NixOS/nixpkgs/commit/c9014b4c13b88a3a6f79ac87c8184f92261eb022) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9014b4c13b88a3a6f79ac87c8184f92261eb022..pull/608020/head))
-Merge: [`859fa98ff6ca8ef0eac03011d2a1c139d4a24d5b`](https://github.com/NixOS/nixpkgs/commit/859fa98ff6ca8ef0eac03011d2a1c139d4a24d5b)
-
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/52107469191/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- libretro.openlara
-- retroarch-full
-- retroarch-free
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- libretro.openlara
-- retroarch-free
-- retroarch-full
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Tbh I don't feel comfortable doing this right now as it's not obvious to me which unit files are produced by which option. We also want to get rid of systemdMinimal, so I don't think it's too important to get a NixOS with systemdMinimal going (I'm not sure it even works right now). Although I generally want us to support different systemd configurations in NixOS.
