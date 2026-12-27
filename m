@@ -1,39 +1,24 @@
-From: "Victor Payno" <vpayno.oss@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fonttools: 4.66.0 -> 4.69.1
-Date: Sun, 27 Dec 2026 04:26:13 +0000
-Message-ID: <607905.patch.c1e1ef6fe721@nixpkgs.nixlore.dev>
-In-Reply-To: <607905@nixpkgs.nixlore.dev>
-References: <607905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging bump fonttool
+Date: Sun, 27 Dec 2026 04:26:19 +0000
+Message-ID: <607904.r6519177733@nixpkgs.nixlore.dev>
+In-Reply-To: <607904@nixpkgs.nixlore.dev>
+References: <607904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607905/commits/c1e1ef6fe72162626eec49c24fe010da22c8ad9a
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607904#pullrequestreview-6519177733
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fonttools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/fonttools/default.nix b/pkgs/development/python-modules/fonttools/default.nix
-index dc244677aada..adc13b60406b 100644
---- a/pkgs/development/python-modules/fonttools/default.nix
-+++ b/pkgs/development/python-modules/fonttools/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fonttools";
--  version = "4.66.0";
-+  version = "4.69.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fonttools";
-     repo = "fonttools";
-     tag = finalAttrs.version;
--    hash = "sha256-ZY982pftxMstMubo+6fKDIHBXcUuJnkWWNkw4mfYjXA=";
-+    hash = "sha256-B5U/gxIo+4/eJvlaq/8ml3MSSGuvxmG/jbYR16d8Lqo=";
-   };
- 
-   build-system = [
+The PR's base branch is set to `master`, but 860 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto ff703c057b1ef065fcd36242b8c6c7f6183858e5 57b9ced23726866bf6f136828ffe05813f67815a
+  git push --force-with-lease
+  ```
