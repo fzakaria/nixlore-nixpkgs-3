@@ -1,27 +1,27 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghc912: always apply cross fix for libffi issue
+Subject: [PATCH 0/2] protobuf_{32,33,34,35,36}: fix flaky MapImplTest.RandomOrdering on ARM64
 Date: Sun, 27 Dec 2026 15:08:44 +0000
-Message-ID: <608087@nixpkgs.nixlore.dev>
+Message-ID: <608088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608087
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608088
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up to https://github.com/NixOS/nixpkgs/pull/607766
+AI-disclosure: Implemented with the Pi agent using GLM-5.3-Flash.
 
 ## Things done
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [X] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -47,5 +47,5 @@ Follow-up to https://github.com/NixOS/nixpkgs/pull/607766
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608087
-base-commit: ef2f48f80da69957d003c6ffc2dbb00848a7be97
+GitHub: https://github.com/NixOS/nixpkgs/pull/608088
+base-commit: 0d86aa82b38918b8d750e2534fdca1bca8078e81
