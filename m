@@ -1,40 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: rename IMMICH_CONFIG_IGNORE_DB to IMMICH_IGNORE_DB_CONFIG
-Date: Sun, 27 Dec 2026 20:51:00 +0000
-Message-ID: <608172.c8130173972@nixpkgs.nixlore.dev>
-In-Reply-To: <608172@nixpkgs.nixlore.dev>
-References: <608172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] salt: 3008.6 -> 3008.7
+Date: Sun, 27 Dec 2026 20:51:25 +0000
+Message-ID: <608209.c8130182251@nixpkgs.nixlore.dev>
+In-Reply-To: <608209@nixpkgs.nixlore.dev>
+References: <608209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608172#issuecomment-8130173972
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608209#issuecomment-8130182251
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Flakebi wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Flakebi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Flakebi is a maintainer of all touched packages on the release-26.11 branch.
 
-Command: `nixpkgs-review pr 608172 --additional-package immich.tests`
-Commit: `064218c8fee1e5f2f6100a042d1a4d45b4f04985`
-
----
-### `x86_64-linux`
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  ❌ 1 package failed to build:
-
-- immich.tests.immich-vectorchord-reindex
-
-  ✅ 1 test built:
-
-- immich.tests.immich
-
-  ✅ 1 package built:
-
-- immich
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
