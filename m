@@ -1,16 +1,23 @@
-From: "flandweber" <flandweber@users.noreply.github.com>
+From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Prometheus-borgmatic-exporter: bump package and add myself as maintainer
-Date: Sun, 27 Dec 2026 21:17:08 +0000
-Message-ID: <608222.r6523795219@nixpkgs.nixlore.dev>
-In-Reply-To: <608222@nixpkgs.nixlore.dev>
-References: <608222@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 21:18:15 +0000
+Message-ID: <608222.rc5068522992@nixpkgs.nixlore.dev>
+In-Reply-To: <608222.rc5068510588@nixpkgs.nixlore.dev>
+References: <608222@nixpkgs.nixlore.dev> <608222.rc5068510588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608222#pullrequestreview-6523795219
-X-GitHub-Login: flandweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608222#discussion_r5068522992
+X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227211708.8EbNpcbXd83md-1RvGDu3pggoWFsFN0Yq6RgSzYKkfI@z>
+Message-ID: <20261227211815.cccgRvPXToeGdiBgeWjkE17nnR3ykwb4obAE38BkfPE@z>
 
-Changes requested.
+> diff --git a/pkgs/by-name/pr/prometheus-borgmatic-exporter/package.nix b/pkgs/by-name/pr/prometheus-borgmatic-exporter/package.nix
+> @@ -7,15 +7,15 @@
+>  }:
+>  
+>  python3Packages.buildPythonApplication (finalAttrs: {
+> -  pname = "prometheus-borgmatic-exporter";
+
+What about `dontCheckPythonMetadata = true;`?
