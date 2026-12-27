@@ -1,34 +1,18 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.arviz: relax flit-core
-Date: Sun, 27 Dec 2026 14:52:36 +0000
-Message-ID: <608081.patch.64780d4a744a@nixpkgs.nixlore.dev>
-In-Reply-To: <608081@nixpkgs.nixlore.dev>
-References: <608081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tidalapi: 0.8.11 -> 0.9.0
+Date: Sun, 27 Dec 2026 15:10:58 +0000
+Message-ID: <603509.c8123461990@nixpkgs.nixlore.dev>
+In-Reply-To: <603509@nixpkgs.nixlore.dev>
+References: <603509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608081/commits/64780d4a744a5beadd40a87e01bde1a337259389
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603509#issuecomment-8123461990
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227151058.RbdOo_oEK8Z3PDULDh1hCcK7Pof-78Yj8wPeTIEIvBk@z>
 
-Tracking: https://github.com/NixOS/nixpkgs/issues/607761
----
- pkgs/development/python-modules/arviz/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+@RossSmyth
 
-diff --git a/pkgs/development/python-modules/arviz/default.nix b/pkgs/development/python-modules/arviz/default.nix
-index ab62695e2230..e557ab6212cf 100644
---- a/pkgs/development/python-modules/arviz/default.nix
-+++ b/pkgs/development/python-modules/arviz/default.nix
-@@ -31,6 +31,10 @@ buildPythonPackage (finalAttrs: {
-     flit-core
-   ];
- 
-+  pythonRelaxBuildSystem = [
-+    "flit-core"
-+  ];
-+
-   dependencies = [
-     arviz-base
-     arviz-plots
+Yeah you are right, I just checked and mopidy-tidal will need an update from 0.3.12 to 0.3.14. As a committer, would you recommend we close this one and create a new one where we bump both so we do not ship a breaking package, or should we merge this first and bump mopidy-tidal just next? I'm fine with either and have a working build, I would like your opinion :)
