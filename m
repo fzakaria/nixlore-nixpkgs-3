@@ -1,27 +1,53 @@
-From: "vringar" <vringar@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghidra-extensions.kaiju: make z3 loadable
-Date: Sun, 27 Dec 2026 16:02:08 +0000
-Message-ID: <608109.c8124483310@nixpkgs.nixlore.dev>
-In-Reply-To: <608109@nixpkgs.nixlore.dev>
-References: <608109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] icloudpd: 1.36.2 -> 1.37.0
+Date: Sun, 27 Dec 2026 16:02:12 +0000
+Message-ID: <608113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608109#issuecomment-8124483310
-X-GitHub-Login: vringar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608113
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/tag/v1.37.0
 
-Command: `nixpkgs-review pr 608109`
-Commit: `36dd4226f7a5962a5bebbd2e94b1ac5cb57b1f0b`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- ghidra-extensions.kaiju
+GitHub: https://github.com/NixOS/nixpkgs/pull/608113
+base-commit: ecd3aa9e884c1faf148753fd4a7fd84721dc7104
