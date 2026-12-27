@@ -1,15 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.fceumm: 0-unstable-2026-11-22 -> 0-unstable-2026-12-25
-Date: Sun, 27 Dec 2026 03:47:25 +0000
-Message-ID: <607417.merged.1798343245@nixpkgs.nixlore.dev>
-In-Reply-To: <607417@nixpkgs.nixlore.dev>
-References: <607417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libretro.{gearboy,geargrafx,gearlynx,geartowns}: init
+Date: Sun, 27 Dec 2026 03:48:02 +0000
+Message-ID: <607871.c8111169792@nixpkgs.nixlore.dev>
+In-Reply-To: <607871@nixpkgs.nixlore.dev>
+References: <607871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607417
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607871#issuecomment-8111169792
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16739d25d91dd20d1a4bf76b8b18abf60a5d8a07.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607871 --extra-nixpkgs-config '{ allowUnfree = true; }'`
+Commit: `99da3eef8b9d5a84f19753104c599188ad7e87df`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- libretro.geargrafx
+- libretro.gearboy
+- libretro.gearlynx
+- libretro.geartowns
+- retroarch-full
+- retroarch-free
+
+---
+### `aarch64-linux`
+
+  ✅ 6 packages built:
+
+- libretro.gearboy
+- libretro.gearlynx
+- libretro.geartowns
+- libretro.geargrafx
+- retroarch-free
+- retroarch-full
+
+---
+### `aarch64-darwin`
+
+  ⏩ 4 packages marked as broken and skipped:
+
+- libretro.gearboy
+- libretro.geartowns
+- libretro.gearlynx
+- libretro.geargrafx
