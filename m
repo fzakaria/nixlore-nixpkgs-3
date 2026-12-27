@@ -1,74 +1,64 @@
-From: "Alejandro Pinar Ruiz" <alejandropinarruiz@gmail.com>
+From: "Cleboost" <Cleboost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dbterm: init at 0.15.0
-Date: Thu, 24 Dec 2026 18:08:10 +0000
-Message-ID: <606985.patch.dcd3ace22999@nixpkgs.nixlore.dev>
-In-Reply-To: <606985@nixpkgs.nixlore.dev>
-References: <606985@nixpkgs.nixlore.dev>
+Subject: Build failure: rquickshare
+Date: Sun, 27 Dec 2026 10:20:03 +0000
+Message-ID: <607981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606985/commits/dcd3ace22999244610125cb642f53aca09d224cb
-X-GitHub-Login: pinarruiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607981
+X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227102003.exJ_CzMxE4XlKj_cn1Tl_nnNuIA0yStrAUT8htaHMnQ@z>
+
+### Nixpkgs version
+
+- Unstable (27.05): commit `08188e7` (`nixos-system-cleboost-sage-27.05.20261226.08188e7`)
+
+### Steps to reproduce
+
+Build `pkgs.rquickshare` (`0.11.5`) on `x86_64-linux`.
+
+### Can Hydra reproduce this build failure?
+
+Please select the Hydra Status.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+```shell
+error[E0277]: the trait bound `!: ReadAll` is not satisfied
+   --> /build/rquickshare-0.11.5-vendor/source-registry-0/bluer-0.17.3/src/adv.rs:310:15
+    |
+310 |         proxy.method_call(MANAGER_INTERFACE, "RegisterAdvertisement", (name.clone(), PropMap::new())).await?;
+    |               ^^^^^^^^^^^ the trait `ReadAll` is not implemented for `!`
+    |
+    = note: this error might have been caused by changes to Rust's type-inference algorithm (see issue #148922 <https://github.com/rust-lang/rust/issues/148922> for more information)
+    = help: you might have intended to use the type `()` here instead
+note: required by a bound in `dbus::nonblock::Proxy::<'a, C>::method_call`
+   --> /build/rquickshare-0.11.5-vendor/source-registry-0/dbus-0.9.7/src/nonblock.rs:537:35
+    |
+537 |     pub fn method_call<'i, 'm, R: ReadAll + 'static, A: AppendAll, I: Into<Interface<'i>>, M: Into<Member<'m>>>(&self, i: I, m: M, ...
+    |                                   ^^^^^^^ required by this bound in `Proxy::<'a, C>::method_call`
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `bluer` (lib) due to 19 previous errors
+```
+### Additional context
+
+The vendored `bluer-0.17.3` crate fails to compile with the current Rust toolchain due to the never-type fallback / type-inference change tracked in `rust-lang/rust#148922`.
+
+Explicitly annotating `()` on the affected `call_method` / `method_call` calls in `bluer-0.17.3` fixes the build.
+
+### System metadata
+
+- system: `x86_64-linux`
+- host os: `Linux`
+- nixpkgs: `27.05.20261226.08188e7`
+
+Assisted by Antigravity Hellium
 
 ---
- pkgs/by-name/db/dbterm/package.nix | 49 ++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/db/dbterm/package.nix
-
-diff --git a/pkgs/by-name/db/dbterm/package.nix b/pkgs/by-name/db/dbterm/package.nix
-new file mode 100644
-index 000000000000..953a78f2e744
---- /dev/null
-+++ b/pkgs/by-name/db/dbterm/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "dbterm";
-+  version = "0.15.0";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "shreyam1008";
-+    repo = "dbterm";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-odVyHMcRqJNinXQ0UQK/lFQD3lXNXOpx/DqAFfisLP4=";
-+  };
-+
-+  vendorHash = "sha256-w/MhLA/X04aCfSasi1xu43IKZ4JBUVoFXlkCUbV1YpY=";
-+
-+  subPackages = [ "cmd/dbterm" ];
-+
-+  env.CGO_ENABLED = 0;
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${finalAttrs.version}"
-+  ];
-+
-+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Keyboard-first terminal database explorer and SQL client";
-+    homepage = "https://github.com/shreyam1008/dbterm";
-+    changelog = "https://github.com/shreyam1008/dbterm/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ pinarruiz ];
-+    mainProgram = "dbterm";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/issues/607981
