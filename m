@@ -1,65 +1,57 @@
-From: "loner" <2788892716@qq.com>
+From: "leonklingele" <leonklingele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conan: 2.32.0 -> 2.36.0
-Date: Sun, 27 Dec 2026 07:04:49 +0000
-Message-ID: <607940.patch.daf2705d9b35@nixpkgs.nixlore.dev>
-In-Reply-To: <607940@nixpkgs.nixlore.dev>
-References: <607940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] awsume: fix version in package metadata
+Date: Sun, 27 Dec 2026 07:08:01 +0000
+Message-ID: <607941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607940/commits/daf2705d9b35953c575557a2e0a9a27c1cea67d6
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607941
+X-GitHub-Login: leonklingele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/conan/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+The upstream `4.5.7` tag still declares version `4.5.6` in `awsume/__data__.py`, which fails `pythonMetadataCheckPhase`. Upstream fix: trek10inc/awsume#311.
 
-diff --git a/pkgs/by-name/co/conan/package.nix b/pkgs/by-name/co/conan/package.nix
-index 3a3d61e46325..bb4ab462e2c7 100644
---- a/pkgs/by-name/co/conan/package.nix
-+++ b/pkgs/by-name/co/conan/package.nix
-@@ -6,20 +6,21 @@
-   git,
-   pkg-config,
-   python3Packages,
-+  versionCheckHook,
-   xcbuild,
-   zlib,
- }:
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "conan";
--  version = "2.32.0";
-+  version = "2.36.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "conan-io";
-     repo = "conan";
-     tag = finalAttrs.version;
--    hash = "sha256-UTwJ5UdniDWt0oX6Wy2NeNnAZ08XUd4qMSTm4/ZMXPM=";
-+    hash = "sha256-mPtsq4kemEbno7+rk426Jm5uhS1HICB9Q6uGWbc8swg=";
-   };
- 
-   pythonRelaxDeps = [
-@@ -47,6 +48,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       pyyaml
-       requests
-       tqdm
-+      truststore
-       urllib3
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-@@ -76,6 +78,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   pythonImportsCheck = [ "conan" ];
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "version";
-+
-   disabledTests = [
-     # Tests require network access
-     "TestFTP"
+Also adds myself to the maintainer list.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+AI disclosure: commits and this PR description were prepared with Claude Code (Claude Opus 5.6).
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607941
+base-commit: 6a7f738ddb0c1637ce05d1116c9e0fc79d4a2b46
