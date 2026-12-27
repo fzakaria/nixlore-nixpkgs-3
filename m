@@ -1,59 +1,33 @@
 From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/dwl: use services.displayManager.waylandSessions
-Date: Sun, 27 Dec 2026 20:12:47 +0000
-Message-ID: <608200.patch.f1bb591dec47@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/doc/rl-2705: mention changed autologin session
+Date: Sun, 27 Dec 2026 20:12:48 +0000
+Message-ID: <608200.patch.59a7e8866e37@nixpkgs.nixlore.dev>
 In-Reply-To: <608200@nixpkgs.nixlore.dev>
 References: <608200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608200/commits/f1bb591dec47fb095b7239cf27f6ecbef943c100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608200/commits/59a7e8866e3778c33d4273e43417dfd060b30d1b
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can change which session autologin starts if
-`services.displayManager.defaultSession` is unset.
 ---
- nixos/modules/programs/wayland/dwl.nix | 28 +++++---------------------
- 1 file changed, 5 insertions(+), 23 deletions(-)
+ nixos/doc/manual/release-notes/rl-2705.section.md | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/programs/wayland/dwl.nix b/nixos/modules/programs/wayland/dwl.nix
-index c2dc646a1f2c..c02f6e1e9c85 100644
---- a/nixos/modules/programs/wayland/dwl.nix
-+++ b/nixos/modules/programs/wayland/dwl.nix
-@@ -69,29 +69,11 @@ in
-       mode = "0755"; # Make it executable
-     };
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 60502c8b47ff..da9f7cbd0543 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -109,6 +109,10 @@
  
--    # Create desktop entry for display managers
--    services.displayManager.sessionPackages =
--      let
--        dwlDesktopFile = pkgs.writeTextFile {
--          name = "dwl-desktop-entry";
--          destination = "/share/wayland-sessions/dwl.desktop";
--          text = ''
--            [Desktop Entry]
--            Name=dwl
--            Comment=Dynamic window manager for Wayland
--            Exec=/etc/xdg/dwl-session
--            Type=Application
--            DesktopNames=dwl
--          '';
--        };
--
--        dwlSession = pkgs.symlinkJoin {
--          name = "dwl-session";
--          paths = [ dwlDesktopFile ];
--          passthru.providedSessions = [ "dwl" ];
--        };
--      in
--      [ dwlSession ];
-+    services.displayManager.waylandSessions.dwl = {
-+      Comment = "Dynamic window manager for Wayland";
-+      Exec = "/etc/xdg/dwl-session";
-+      DesktopNames = [ "dwl" ];
-+    };
+ - The `services.ocis` module and the `ocis_5-bin` package have been removed because they are outdated and no longer maintained in Nixpkgs.
  
-     # Configure XDG portal for dwl (minimal configuration)
-     xdg.portal.config.dwl.default = lib.mkDefault [
++- Autologin can now start a different session, such as Steam instead of Sway, if you enable several sessions without setting [](#opt-services.displayManager.defaultSession).
++  NixOS does not guarantee which session it picks.
++  Set this option to choose the session explicitly.
++
+ - `komodo` is now 2.4.0. Komodo 2.4.0 removes Periphery passkey authentication, and `services.komodo-periphery.passkeyFiles` is removed. Set [](#opt-services.komodo-periphery.auth.corePublicKeys) before upgrading: without it, Periphery trusts the first Core that connects. Back up the Core database and the private key files before upgrading, because Komodo 2.3 cannot read them after the first start of 2.4. See the [upstream release notes](https://github.com/moghtech/komodo/releases/tag/v2.4.0) for all breaking changes.
+ 
+ - `matrix-conduit` now uses rocksdb as the default database backend when `system.stateVersion` is set to `"27.05"` or later. A manual migration is necessary if you used sqlite as the backend before.
