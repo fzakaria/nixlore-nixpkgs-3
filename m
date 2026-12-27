@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitex: 0.16.4 -> 0.17.0
+Subject: Re: [PATCH 0/1] readsb: 3.16.22 -> 3.16.23
 Date: Sun, 27 Dec 2026 19:46:09 +0000
-Message-ID: <608039.merged.1798400769@nixpkgs.nixlore.dev>
-In-Reply-To: <608039@nixpkgs.nixlore.dev>
-References: <608039@nixpkgs.nixlore.dev>
+Message-ID: <608040.merged.1798400769@nixpkgs.nixlore.dev>
+In-Reply-To: <608040@nixpkgs.nixlore.dev>
+References: <608040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608040
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cc6df6b37f30609b9762c34b398212c10aa45e3.
+Merged into master as 2d3a3c678a5b22f44a4807667ef70974693bfe7d.
