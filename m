@@ -1,22 +1,21 @@
-From: "amz-x" <amz-x@users.noreply.github.com>
+From: "m1m3-50" <m1m3-50@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] WIP: nimbra: init at 0.1.87
-Date: Sun, 27 Dec 2026 08:01:07 +0000
-Message-ID: <602322.c8115401051@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 12:30:32 +0000
+Message-ID: <602322.c8120352356@nixpkgs.nixlore.dev>
 In-Reply-To: <602322@nixpkgs.nixlore.dev>
 References: <602322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602322#issuecomment-8115401051
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602322#issuecomment-8120352356
+X-GitHub-Login: m1m3-50
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227080107.wmP2o0_tA6lxSqfay-q5TLXAeFaJjd4LQsCcyzLRvao@z>
 
-Hi @m1m3-50, thank you for your work here. :) 
+Hey @amz-x ! Thanks for reaching out and for mentioning `wpewebkit`, since this made me realize that I am, in fact, missing it here (while unnecessarily wiring `webkitgtk` instead); the build was working on my PC and the app did as well, so I never noticed the issue... until you mentioned it! 
 
-I already added this package to a custom branch that I manage, with an additional package called `wpewebkit` do you have this dependency for `nimbra`? 
+I wonder what would be the best way forward here...
+Since `nimbra` indeed depends on `wpewebkit` and you have it packaged in your own repo, would it be an idea for you to submit the `wpewebkit` package first, so I could add it as a dependency here? 
+Alternatively, I could also add it as a part of this PR, would you be OK with that?
 
-References:
-- https://github.com/amz-x/nixpkgs/blob/nixos-unstable-pantheon/pkgs/by-name/ni/nimbra/package.nix
-- https://github.com/amz-x/nixpkgs/blob/nixos-unstable-pantheon/pkgs/by-name/wp/wpewebkit/package.nix
+In the meantime, I updated my package.nix to drop the unnecessary dependencies from the list and marked this PR as WIP, until the `wpewebkit` matter is sorted out.
