@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] koito: 0.3.2 -> 0.3.3
-Date: Sun, 27 Dec 2026 20:39:19 +0000
-Message-ID: <608189.merged.1798403959@nixpkgs.nixlore.dev>
-In-Reply-To: <608189@nixpkgs.nixlore.dev>
-References: <608189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wabt: 1.0.41 -> 1.0.42
+Date: Sun, 27 Dec 2026 20:39:26 +0000
+Message-ID: <601721.c8129954675@nixpkgs.nixlore.dev>
+In-Reply-To: <601721@nixpkgs.nixlore.dev>
+References: <601721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608189
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601721#issuecomment-8129954675
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as bba5c32d42870059c38559e90e3ff1afa2456eb7.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8281
