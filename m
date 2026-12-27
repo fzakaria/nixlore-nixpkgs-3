@@ -1,17 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 162.0-1 -> 162.0.1-1
+Subject: Re: [PATCH 0/1] osslsigncode: 2.16 -> 2.17
 Date: Sun, 27 Dec 2026 23:19:59 +0000
-Message-ID: <607082.c8133026798@nixpkgs.nixlore.dev>
-In-Reply-To: <607082@nixpkgs.nixlore.dev>
-References: <607082@nixpkgs.nixlore.dev>
+Message-ID: <608183.merged.1798413599@nixpkgs.nixlore.dev>
+In-Reply-To: <608183@nixpkgs.nixlore.dev>
+References: <608183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607082#issuecomment-8133026798
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608183
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can anyone please look at why backporting has failed and potentially cherry-pick these commits. I don't have time to do this right now.
-
-Previous version bump backports are still open, label should work after those are merged https://github.com/NixOS/nixpkgs/pull/601983#issuecomment-7761938843
+Merged into master as 42262fd43c9d4b7e07b149529aaf25d6b92d841b.
