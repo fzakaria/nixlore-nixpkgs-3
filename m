@@ -1,31 +1,52 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fetchPnpmCache: init
+Subject: [PATCH 0/3] lightum: fix version, refactor
 Date: Sun, 27 Dec 2026 23:06:54 +0000
-Message-ID: <531657.rc5068962117@nixpkgs.nixlore.dev>
-In-Reply-To: <531657.rc5021017358@nixpkgs.nixlore.dev>
-References: <531657@nixpkgs.nixlore.dev> <531657.rc5021017358@nixpkgs.nixlore.dev>
+Message-ID: <608263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r5068962117
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608263
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -501,6 +478,136 @@ Version 3 is the minimum supported value. Versions 1 and 2 were removed in the 2
-> [...]
-> +  ];
-> +
-> +  mitmCache = fetchPnpmCache {
-> +    # You may also pass patches, postPatch and more!
-> +    inherit (finalAttrs) pname src;
-> +    hash = "...";
-> +  };
-> +
+## Things done
 
-@Scrumplex This will be the case in `modrinth-app-unwrapped`, which already uses `mitmCache = gradle.fetchDeps`. I worked around it with `symlinkJoin`, but seems a bit janky. (Didn't manage to build because https://hydra.nixos.org/build/358377394 is failing tho)
+- part of: https://github.com/NixOS/nixpkgs/issues/541820
+- see https://github.com/poliva/lightum/releases/tag/v2.3.1, https://github.com/poliva/lightum/commit/123e6babe0669b23d4c1dfa5511088608ff2baa8
 
-And `nix-update` does not really work with this either at the moment (the patch is somewhat simple tho). I'm not sure if it could support `symlinkJoin` easily.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-I would rather have `pnpmCache` instead of `mitmCache`, but not sure how doable that is with the current mitm-cache infrastructure.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608263
+base-commit: bc10ebc6fb8207bc195c664f86efc4d358d0c503
