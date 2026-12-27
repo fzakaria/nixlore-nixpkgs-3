@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sidplayfp: 3.2.3 -> 3.4.0
+Subject: Re: [PATCH 0/1] libudev-nihil: 0.2.0 -> 0.3.0
 Date: Sun, 27 Dec 2026 17:27:53 +0000
-Message-ID: <602170.merged.1798392473@nixpkgs.nixlore.dev>
-In-Reply-To: <602170@nixpkgs.nixlore.dev>
-References: <602170@nixpkgs.nixlore.dev>
+Message-ID: <606700.merged.1798392473@nixpkgs.nixlore.dev>
+In-Reply-To: <606700@nixpkgs.nixlore.dev>
+References: <606700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602170
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606700
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e73f9c8461424d41f3ed19c830396d477c317469.
+Merged into master as 7d202bff76bb136c6d9de14b9271672bd506c19b.
