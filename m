@@ -1,27 +1,27 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] python3Packages.sphinx-notfound-page: substituteInPlace -> pythonRelaxBuildSystem for flit_core
-Date: Sun, 27 Dec 2026 00:44:52 +0000
-Message-ID: <607833.patch.cff30db95fa5@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] python3Packages.sphinx-reredirects: substituteInPlace -> pythonRelaxBuildSystem for flit_core
+Date: Sun, 27 Dec 2026 00:44:53 +0000
+Message-ID: <607833.patch.1522a43734fb@nixpkgs.nixlore.dev>
 In-Reply-To: <607833@nixpkgs.nixlore.dev>
 References: <607833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607833/commits/cff30db95fa53dfac928fcd5592f65c98aa02602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607833/commits/1522a43734fbc13ce0b10ee9c57d421de074d0a9
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinx-notfound-page/default.nix          | 5 +----
+ .../python-modules/sphinx-reredirects/default.nix            | 5 +----
  1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx-notfound-page/default.nix b/pkgs/development/python-modules/sphinx-notfound-page/default.nix
-index 3483ff4b8f7d..dfe54399183e 100644
---- a/pkgs/development/python-modules/sphinx-notfound-page/default.nix
-+++ b/pkgs/development/python-modules/sphinx-notfound-page/default.nix
-@@ -32,10 +32,7 @@ buildPythonPackage rec {
-     hash = "sha256-KkdbK8diuQtZQk6FC9xDK/U7mfRBwwUmXp4YYuKueLQ=";
+diff --git a/pkgs/development/python-modules/sphinx-reredirects/default.nix b/pkgs/development/python-modules/sphinx-reredirects/default.nix
+index 8f9bfc00f5d3..97809fe6d7b5 100644
+--- a/pkgs/development/python-modules/sphinx-reredirects/default.nix
++++ b/pkgs/development/python-modules/sphinx-reredirects/default.nix
+@@ -17,10 +17,7 @@ buildPythonPackage rec {
+     hash = "sha256-+5sZUzWrFLQ/gnMofQx+62N7psVsZlgcEbRyAvZxiyk=";
    };
  
 -  postPatch = ''
@@ -30,5 +30,5 @@ index 3483ff4b8f7d..dfe54399183e 100644
 -  '';
 +  pythonRelaxBuildSystem = [ "flit_core" ];
  
-   nativeBuildInputs = [
+   build-system = [
      flit-core
