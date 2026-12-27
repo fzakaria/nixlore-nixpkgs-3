@@ -1,53 +1,70 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alps: 1.4.2 -> 1.5.5
-Date: Sun, 27 Dec 2026 04:37:09 +0000
-Message-ID: <607911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alps: 1.4.2 -> 1.5.5
+Date: Sun, 27 Dec 2026 04:37:10 +0000
+Message-ID: <607911.patch.d82093ae08fe@nixpkgs.nixlore.dev>
+In-Reply-To: <607911@nixpkgs.nixlore.dev>
+References: <607911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607911/commits/d82093ae08fe9c197665badc8f8bdbf21b6f226a
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227043709.eJlzAMVBXsRxQTH-K6kUOPu3JINJhsqKqwJKUI9WERw@z>
 
-Changelog: https://github.com/migadu/alps/releases/tag/v1.5.5
-Diff: https://github.com/migadu/alps/compare/v1.4.2...v1.5.5
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607911
-base-commit: ff134d17e37602aef48b92bfdbe408b6ee481a8c
+ pkgs/by-name/al/alps/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/al/alps/package.nix b/pkgs/by-name/al/alps/package.nix
+index 8a7fc94b0a80..86d8ee3ce509 100644
+--- a/pkgs/by-name/al/alps/package.nix
++++ b/pkgs/by-name/al/alps/package.nix
+@@ -6,17 +6,18 @@
+   nixosTests,
+   util-linux,
+   versionCheckHook,
++  nix-update-script,
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "alps";
+-  version = "1.4.2";
++  version = "1.5.5";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "migadu";
+     repo = "alps";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LQlujdU6mJA7y5wqYKX2s8KTul/PPagCWmLtuT81HbM=";
++    hash = "sha256-5GsSy89+dpFdqhPPC739llVZoypliPCsYOkXk58wRrk=";
+   };
+ 
+   postPatch = ''
+@@ -28,7 +29,7 @@ buildGoModule (finalAttrs: {
+     cp -r ${finalAttrs.passthru.frontend} frontend/dist
+   '';
+ 
+-  vendorHash = "sha256-vsqTMmk9ErLHa0JoiowOtKDjoGMHV3OJnVEE5FQzaAI=";
++  vendorHash = "sha256-5YXbKhJ4JZXAdh4/RgRG+XO+iHHXQB2FWMYKZRiBlp4=";
+ 
+   subPackages = [ "cmd/alps" ];
+ 
+@@ -51,7 +52,7 @@ buildGoModule (finalAttrs: {
+       inherit (finalAttrs) version src;
+       sourceRoot = "${finalAttrs'.src.name}/frontend";
+ 
+-      npmDepsHash = "sha256-UybfjBDE0+QKwvLOclGuasSKN9ZOcpmMaCCoGfVw1dw=";
++      npmDepsHash = "sha256-7SoaHOqs1dh6Dd4OEH2XA2qPytfY8czFJX152EljW0I=";
+ 
+       postPatch = ''
+         rm -r dist
+@@ -67,6 +68,7 @@ buildGoModule (finalAttrs: {
+       '';
+     });
+     tests = { inherit (nixosTests) alps; };
++    updateScript = nix-update-script { extraArgs = [ "--subpackage=frontend" ]; };
+   };
+ 
+   meta = {
