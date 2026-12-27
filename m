@@ -1,15 +1,27 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libation: 14.3.1 -> 14.3.7
-Date: Sun, 27 Dec 2026 14:55:50 +0000
-Message-ID: <608068.c8123159648@nixpkgs.nixlore.dev>
-In-Reply-To: <608068@nixpkgs.nixlore.dev>
-References: <608068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.filelock: fix riscv64-linux build
+Date: Sun, 27 Dec 2026 14:56:34 +0000
+Message-ID: <608037.c8123174020@nixpkgs.nixlore.dev>
+In-Reply-To: <608037@nixpkgs.nixlore.dev>
+References: <608037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608068#issuecomment-8123159648
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608037#issuecomment-8123174020
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608037 --package python3Packages.filelock`
+Commit: `0049f248759cd4321c697ba4a42f7e6dfdd26ac2`
+
+---
+### `riscv64-linux`
+
+  ✅ 1 package built:
+
+- python3Packages.filelock
