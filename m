@@ -11,6 +11,7 @@ X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227233714.zi-MeP_G6Abd-SIhemrrd0FaCZi3H_qhGiI7MUvfh7I@z>
 
 linux part look mostly good to me.
 
@@ -25,3 +26,5 @@ The logs show errors like
 1798414499981 ERROR tauri::protocol::asset: asset protocol not configured to allow the path: /etc/profiles/per-user/shawn/share/pixmaps/vscode.png
 
 ```
+
+@afh  could you possibly check the darwin part, as you added it back the days for v1?
