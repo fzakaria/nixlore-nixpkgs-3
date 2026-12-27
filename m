@@ -1,51 +1,35 @@
-From: "vsannier" <vsannier@users.noreply.github.com>
+From: "Victor Sannier" <victor.sannier@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] htp: init at 1.19
-Date: Sun, 27 Dec 2026 14:52:43 +0000
-Message-ID: <608082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add vsannier
+Date: Sun, 27 Dec 2026 14:52:44 +0000
+Message-ID: <608082.patch.b5cd721c0fe6@nixpkgs.nixlore.dev>
+In-Reply-To: <608082@nixpkgs.nixlore.dev>
+References: <608082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608082/commits/b5cd721c0fe68aa94aa18c16612e1e10b3064847
 X-GitHub-Login: vsannier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added a derivation for the htp HTML pre-processor (see https://htp.sourceforge.net/).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608082
-base-commit: 0d86aa82b38918b8d750e2534fdca1bca8078e81
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 22da92f08ee9..c0cc02cf8b84 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -32187,6 +32187,12 @@
+     name = "Vince Rose";
+     githubId = 9831420;
+   };
++  vsannier = {
++    email = "victor.sannier@mailbox.org";
++    github = "vsannier";
++    githubId = 180660127;
++    name = "Victor Sannier";
++  };
+   vsharathchandra = {
+     email = "chandrasharath.v@gmail.com";
+     github = "vsharathchandra";
