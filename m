@@ -1,17 +1,26 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: enable structuredAttrs
-Date: Sun, 27 Dec 2026 23:59:39 +0000
-Message-ID: <607807.rc5069181314@nixpkgs.nixlore.dev>
-In-Reply-To: <607807.rc5068917957@nixpkgs.nixlore.dev>
-References: <607807@nixpkgs.nixlore.dev> <607807.rc5068917957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] userborn: 1.0.1 -> 1.1.0
+Date: Sun, 27 Dec 2026 23:59:59 +0000
+Message-ID: <608279.r6524550303@nixpkgs.nixlore.dev>
+In-Reply-To: <608279@nixpkgs.nixlore.dev>
+References: <608279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607807#discussion_r5069181314
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608279#pullrequestreview-6524550303
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
+Thanks for contributing to the documentation.
 
-Done.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
