@@ -1,34 +1,19 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] python3Packages.willow: substituteInPlace -> pythonRelaxBuildSystem for flit_core
-Date: Sun, 27 Dec 2026 00:44:57 +0000
-Message-ID: <607833.patch.d28ec6ff7b1a@nixpkgs.nixlore.dev>
-In-Reply-To: <607833@nixpkgs.nixlore.dev>
-References: <607833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tensorflow: 2.22.0 -> 2.22.1
+Date: Sun, 27 Dec 2026 00:45:50 +0000
+Message-ID: <607834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607833/commits/d28ec6ff7b1a5bd92dcdad5862d20cb1a25d45b4
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607834
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/willow/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+- **python3Packages.tensorflow: 2.22.0 -> 2.22.1** ([Diff](https://github.com/tensorflow/tensorflow/compare/v2.22.0...v2.22.1), [Changelog](https://github.com/tensorflow/tensorflow/releases/tag/v2.22.1))
 
-diff --git a/pkgs/development/python-modules/willow/default.nix b/pkgs/development/python-modules/willow/default.nix
-index 80781e412ed7..e5bd4fb886a7 100644
---- a/pkgs/development/python-modules/willow/default.nix
-+++ b/pkgs/development/python-modules/willow/default.nix
-@@ -24,10 +24,7 @@ buildPythonPackage rec {
-     hash = "sha256-vboQwOEDRdbwmLT2EW1iF98ZuyzEzlrP2k2ZcvVKjFE=";
-   };
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail 'flit_core >=3.2,<4' flit_core
--  '';
-+  pythonRelaxBuildSystem = [ "flit_core" ];
- 
-   build-system = [ flit-core ];
- 
+Assisted-by: OpenCode (mistral-5-flash)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607834
+base-commit: b132352ce81d4962b0ce2c991f119376b50005f5
