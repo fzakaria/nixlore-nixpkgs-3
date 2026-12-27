@@ -1,58 +1,82 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cosh: init at 0.4.0
-Date: Tue, 29 Sep 2026 16:22:40 +0000
-Message-ID: <568314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.anthropic: fix build on Darwin
+Date: Sun, 27 Dec 2026 03:56:13 +0000
+Message-ID: <607860.c8111304492@nixpkgs.nixlore.dev>
+In-Reply-To: <607860@nixpkgs.nixlore.dev>
+References: <607860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568314
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607860#issuecomment-8111304492
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260929162240._IPBaw6FnygnZRlvk-jne5ZQETuuew1GcRGLpE5UVz4@z>
 
-~~There is a v0.3.0, but it was 2 years ago & a lot of new commits/features are in without cutting a new release. I will subscribe to the project & stabilize once contacting upstream.~~ The maker cut us a new release!
+## :x: `nixpkgs-review` result
 
-Checks can’t reasonably run in the sandbox at the cosh VM level.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-Fixes #290381
+Command: `nixpkgs-review pr 607860`
+Commit: [`ffe32307837fa865095fd49f4b0dfffa2ec7d858`](https://github.com/NixOS/nixpkgs/commit/ffe32307837fa865095fd49f4b0dfffa2ec7d858) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ffe32307837fa865095fd49f4b0dfffa2ec7d858..pull/607860/head))
+Merge: [`49e31625aae2d9c8fe16bb953e28e4bcec058cff`](https://github.com/NixOS/nixpkgs/commit/49e31625aae2d9c8fe16bb953e28e4bcec058cff)
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/52045117207/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568314
-base-commit: 3d2b4f39406e5b9377cf6fdf9095f627ea8ddca5
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 28 packages failed to build:
+
+- aider-chat
+- aider-chat-full
+- aider-chat-with-bedrock
+- aider-chat-with-browser
+- aider-chat-with-help
+- aider-chat-with-playwright
+- gpt-cli
+- headroom
+- hindsight-api-slim
+- humanbound
+- litellm
+- mcp-clickhouse
+- mcp-nixos
+- open-webui
+- oterm
+- pdf-mcp
+- powerview
+- python314Packages.great-tables
+- python314Packages.jupysql
+- python314Packages.jupysql-plugin
+- python314Packages.langchain-aws
+- python314Packages.lida
+- python314Packages.ploomber-core
+- python314Packages.posthog
+- python314Packages.shiny
+- tftui
+- vectorcode
+- vimPlugins.vectorcode-nvim
+:white_check_mark: 11 packages built:
+
+- agentsploit
+- pentestgpt
+- python314Packages.anthropic
+- python314Packages.chatlas
+- python314Packages.humanbound-firewall
+- python314Packages.instructor
+- python314Packages.langchain-anthropic
+- python314Packages.llm-anthropic
+- python314Packages.llmx
+- python314Packages.nemo-relay
+- python314Packages.outlines
