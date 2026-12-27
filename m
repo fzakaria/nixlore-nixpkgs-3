@@ -1,15 +1,15 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fahrplan: fix build
-Date: Sun, 27 Dec 2026 05:05:57 +0000
-Message-ID: <607887.merged.1798347957@nixpkgs.nixlore.dev>
-In-Reply-To: <607887@nixpkgs.nixlore.dev>
-References: <607887@nixpkgs.nixlore.dev>
+Subject: Re: Deprecating aioredis as it was archived
+Date: Sun, 27 Dec 2026 05:05:59 +0000
+Message-ID: <293201.closed.1798347959@nixpkgs.nixlore.dev>
+In-Reply-To: <293201@nixpkgs.nixlore.dev>
+References: <293201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293201
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a9e472e1d15a9020a7b85563b6b4d5e4c02755b.
+Closed.
