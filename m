@@ -1,31 +1,22 @@
-From: "Louis Thevenet" <louis.tvnt@gmail.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mouseinfo: fix version mismatch
-Date: Sun, 27 Dec 2026 10:30:32 +0000
-Message-ID: <607986.patch.82be39895290@nixpkgs.nixlore.dev>
-In-Reply-To: <607986@nixpkgs.nixlore.dev>
-References: <607986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] inTreeCargoUpdater: init, use for Rust packages with in-tree source
+Date: Sun, 27 Dec 2026 10:32:20 +0000
+Message-ID: <607971.rc5065785640@nixpkgs.nixlore.dev>
+In-Reply-To: <607971.rc5065771544@nixpkgs.nixlore.dev>
+References: <607971@nixpkgs.nixlore.dev> <607971.rc5065771544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607986/commits/82be398952901c46a49cac5caa2c8bf437784d59
-X-GitHub-Login: louis-thevenet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607971#discussion_r5065785640
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mouseinfo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -1128,6 +1128,22 @@ Similar to `gitUpdater`, but updates the `rev` and `version` attribute per [Nixp
+> 
+> +#### `inTreeCargoUpdater`
+> +
+> +Used for Rust packages whose source lives in Nixpkgs.
 
-diff --git a/pkgs/development/python-modules/mouseinfo/default.nix b/pkgs/development/python-modules/mouseinfo/default.nix
-index 1cc01a040c0e..1228c857df8d 100644
---- a/pkgs/development/python-modules/mouseinfo/default.nix
-+++ b/pkgs/development/python-modules/mouseinfo/default.nix
-@@ -8,7 +8,7 @@
- }:
- buildPythonPackage {
-   pname = "mouseinfo";
--  version = "0.1.3";
-+  version = "0.1.4";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
+Yeah I merged a bunch of those and they are what made me remember this issue again.
