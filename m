@@ -1,42 +1,35 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pymc: 6.5.0 -> 6.5.1
-Date: Sun, 27 Dec 2026 23:52:07 +0000
-Message-ID: <608275.patch.963bd5db5fd3@nixpkgs.nixlore.dev>
-In-Reply-To: <608275@nixpkgs.nixlore.dev>
-References: <608275@nixpkgs.nixlore.dev>
+Subject: Re: Grub configuration contains incorrect paths if the /nix directory is a bind mount
+Date: Sun, 27 Dec 2026 23:40:17 +0000
+Message-ID: <309912.c8133408560@nixpkgs.nixlore.dev>
+In-Reply-To: <309912@nixpkgs.nixlore.dev>
+References: <309912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608275/commits/963bd5db5fd33e29c39326da80f6adfbcc18fabf
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309912#issuecomment-8133408560
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227234017.b2VUWaSx1Emwpa20p8cwCzG8c9gzET6hTyjXMcZ69Fk@z>
 
-Diff: https://github.com/pymc-devs/pymc/compare/v6.5.0...v6.5.1
+Reopening because the [GetFs](https://github.com/NixOS/nixpkgs/blob/41997d4/nixos/modules/system/boot/loader/grub/install-grub.pl#L133-L167) logic in `install-grub.pl` is indeed buggy.
 
-Changelog: https://github.com/pymc-devs/pymc/releases/tag/v6.5.1
----
- pkgs/development/python-modules/pymc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+My use case it that my NixOS mutable state is in `/nixos` whereas my nix store is in `/nix`, so I mount `[dev]/nixos` to `/` and `[dev]/nix` to `/nix`. In that situation `install-grub.pl` logic incorrectly concludes that `/nix` is at the root of the partition and attempts to boot on  `/store/*bzImage`, as in the op's case.
 
-diff --git a/pkgs/development/python-modules/pymc/default.nix b/pkgs/development/python-modules/pymc/default.nix
-index ebf15158083d..c0149bd51250 100644
---- a/pkgs/development/python-modules/pymc/default.nix
-+++ b/pkgs/development/python-modules/pymc/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pymc";
--  version = "6.5.0";
-+  version = "6.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pymc-devs";
-     repo = "pymc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-V6zTwg497J/F78wRb9y/1EJ4+HwJrm2rDr8/fqNQJTo=";
-+    hash = "sha256-jL+3Pq6//WjaaQBVdOCERH75SmbSugHBBvXFDDTrszk=";
-   };
- 
-   build-system = [
+I did find the hack of setting
+```nix
+  boot.loader.grub.storePath = "/nix/nix/store";
+```
+but it just isn't the right thing to do to set this variable to a made up path. Grub has tools that correctly determine the location of any path:
+
+```
+$ sudo grub-probe --target=fs_uuid /nix
+1d2b2188-60a4-44eb-9b32-f8ce3f970396
+$ sudo grub-probe --target=fs /nix
+ext2
+$ sudo grub-mkrelpath /nix/store
+/nix/store
+```
+
+We should invoke these tools from `install-grub.pl` but switching at this point is scary given the [ZFS/Btrfs logic](https://github.com/NixOS/nixpkgs/blob/41997d4/nixos/modules/system/boot/loader/grub/install-grub.pl#L182-L245) logic in the script is hard to test and obviously any mistake would render people's systems unbootable.
