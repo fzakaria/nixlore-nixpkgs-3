@@ -1,27 +1,17 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/initrd: add PKCS#11 support for LUKS unlocking
-Date: Sun, 27 Dec 2026 05:26:53 +0000
-Message-ID: <607101.rc5064670842@nixpkgs.nixlore.dev>
-In-Reply-To: <607101.rc5057171908@nixpkgs.nixlore.dev>
-References: <607101@nixpkgs.nixlore.dev> <607101.rc5057171908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jellystat: 1.1.12 -> 2.0.3; jellystat-ui: init at 0-unstable-2026-12-19; nixos/jellystat: update for Jellystat v2
+Date: Sun, 27 Dec 2026 05:27:06 +0000
+Message-ID: <601738.c8112840169@nixpkgs.nixlore.dev>
+In-Reply-To: <601738@nixpkgs.nixlore.dev>
+References: <601738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607101#discussion_r5064670842
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601738#issuecomment-8112840169
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/pcscd.nix b/nixos/modules/system/boot/systemd/pcscd.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +      ]
-> +      ++ cfg.plugins;
-> +
-> +      # Reproduce the upstream smartcard.target, shipped by systemd
-> +      # as an example unit rather than an installed system unit.
-> +      #
-> +      # Activated by systemd's smart card reader udev rules.
-> +      targets.smartcard = {
+@EpicEric As much as I'd like to, jellystat v2 is so wildly different, all three of these need to happen together.
 
-You're right and that simplifies things quite a bit. Done.
+The UI got split out, and the entire module has to be reworked to fit it
