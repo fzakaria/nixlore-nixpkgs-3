@@ -1,108 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: MetadataCheck related build failures
-Date: Sun, 27 Dec 2026 11:38:14 +0000
-Message-ID: <608011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trzsz-ssh: 0.1.29 -> 0.1.30
+Date: Sun, 27 Dec 2026 18:42:22 +0000
+Message-ID: <607573.r6523087989@nixpkgs.nixlore.dev>
+In-Reply-To: <607573@nixpkgs.nixlore.dev>
+References: <607573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608011
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607573#pullrequestreview-6523087989
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227113814.GD3V5zG78qR72dBjUp8ZzwBLEP_p24juHvECgofgdlg@z>
 
-`pythonMetadataCheckHook` makes packages fail if `pname`/`version` mismatch compared to what is referenced in `.dist-info`. This can be fixed either by correcting our derivation info (which could include moving the package) or setting `dontCheckPythonMetadata` as a last resort.
+Approved.
 
-- [ ] beancount-ing-diba
-- [ ] better-adb-sync
-- [ ] clickable #608083
-- [x] cmake-format #607566
-- [ ] cmake-lint
-- [ ] creds
-- [ ] cyclonedx-python
-- [ ] das
-- [ ] dhcpig
-- [x] everest-mons #607361
-- [ ] flashback
-- [ ] gato
-- [ ] gdtoolkit_3
-- [ ] git-buildpackage
-- [ ] git-privacy
-- [x] gitlint #607565
-- [x] interactive-html-bom #608016
-- [x] isd #607351
-- [ ] jelly
-- [ ] jellyfish #608060
-- [ ] kb
-- [ ] knockpy
-- [ ] lenovo-legion
-- [ ] lesspass-cli
-- [ ] matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- [ ] matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- [ ] matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- [ ] mcp-reva
-- [ ] mcuboot-imgtool
-- [ ] mdslides
-- [ ] minijail-tools
-- [ ] mud
-- [ ] nagiosPlugins.check_openvpn
-- [ ] nvmet-cli
-- [ ] osc-cli
-- [x] pq-cli #607478
-- [ ] precice-config-visualizer
-- [ ] pyp
-- [ ] pypi-mirror
-- [x] python3Packages.discogs-client #607330
-- [ ] python3Packages.django-postgresql-netfields
-- [ ] python3Packages.dmenu-python
-- [x] python3Packages.finufft https://github.com/NixOS/nixpkgs/pull/607325
-- [ ] python3Packages.gdb-pt-dump
-- [ ] python3Packages.kbcstorage
-- [ ] python3Packages.libasyncns
-- [ ] python3Packages.libsixel
-- [ ] python3Packages.linode-api
-- [x] python3Packages.lrcalc-python #607362
-- [ ] python3Packages.permissionedforms
-- [ ] python3Packages.pex-entysec
-- [ ] python3Packages.pijuice
-- [ ] python3Packages.powerline
-- [ ] python3Packages.pysensors
-- [ ] python3Packages.pytun
-- [ ] python3Packages.qreactor
-- [ ] python3Packages.remctl
-- [ ] python3Packages.reprshed
-- [ ] python3Packages.seccomp
-- [ ] python3Packages.simple-websocket-server
-- [ ] python3Packages.swi-tools
-- [ ] python3Packages.tcxparser
-- [ ] python3Packages.tinyobjloader-py
-- [x] python3Packages.usbtmc
-- [ ] pywalfox-native
-- [ ] q-text-as-data
-- [ ] remote-exec
-- [ ] rfc-bibtex
-- [ ] rsstail-py
-- [ ] rvgl-launcher
-- [ ] see
-- [ ] sherlock
-- [ ] shira
-- [ ] smbclient-ng
-- [ ] snapper-gui
-- [ ] spoof-mac
-- [ ] targetcli-fb
-- [ ] terraform-iam-policy-validator
-- [ ] timew-sync-client
-- [ ] tractor
-- [ ] trak
-- [ ] tuir
-- [ ] twitch-chat-downloader
-- [ ] uchecker
-- [x] uefi-firmware-parser #607930
-- [ ] unicode-paracode
-- [x] vimPlugins.ranger-nvim #607165
-- [ ] waagent
-- [ ] world-serpant-search
-- [ ] xxh
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/608011
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
