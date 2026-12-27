@@ -1,26 +1,22 @@
 From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] space-grotesk: init at 2.0.0
-Date: Sat, 26 Dec 2026 10:38:57 +0000
-Message-ID: <382019.rc5060085633@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 00:00:30 +0000
+Message-ID: <382019.rc5063570469@nixpkgs.nixlore.dev>
 In-Reply-To: <382019.patch.747c61329d90@nixpkgs.nixlore.dev>
 References: <382019@nixpkgs.nixlore.dev> <382019.patch.747c61329d90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382019#discussion_r5060085633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382019#discussion_r5063570469
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226103857.2-GitlnBDWQE2Ua7FQCOgsd6voKy0Z6HxtjMgjby5Bg@z>
+Message-ID: <20261227000030.t9EQu5C53pvFFaJiFW3CBYUGMcbzNWn8lBzEqJXG3i8@z>
 
 > diff --git a/pkgs/by-name/sp/space-grotesk/package.nix b/pkgs/by-name/sp/space-grotesk/package.nix
-> @@ -0,0 +1,40 @@
-> +{
-> +  lib,
-> +  stdenvNoCC,
-> +  fetchzip,
 
 ```suggestion
-  fetchzip,
-  installFonts,
+  nativeBuildInputs = [
+    installFonts
+  ];
 ```
