@@ -1,65 +1,41 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] writers: add optional mypy support to makePythonWriter
-Date: Tue, 16 Dec 2025 21:35:55 +0000
-Message-ID: <471464.patch.623eb8cf069c@nixpkgs.nixlore.dev>
-In-Reply-To: <471464@nixpkgs.nixlore.dev>
-References: <471464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mhcflurry: 2.5.43 -> 2.5.45
+Date: Sun, 27 Dec 2026 12:59:25 +0000
+Message-ID: <606706.c8120887242@nixpkgs.nixlore.dev>
+In-Reply-To: <606706@nixpkgs.nixlore.dev>
+References: <606706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471464/commits/623eb8cf069c5fd308ad94fbc671909a6f186870
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606706#issuecomment-8120887242
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/writers/scripts.nix | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
-index 441f47120d7f..6661c3585c58 100644
---- a/pkgs/build-support/writers/scripts.nix
-+++ b/pkgs/build-support/writers/scripts.nix
-@@ -1213,7 +1213,10 @@ rec {
-     {
-       libraries ? [ ],
-       flakeIgnore ? [ ],
-+      mypyStrict ? false,
-       doCheck ? true,
-+      doCheckFlake8 ? doCheck && true,
-+      doCheckMypy ? doCheck && true,
-       ...
-     }@args:
-     let
-@@ -1225,7 +1228,10 @@ rec {
-       (removeAttrs args [
-         "libraries"
-         "flakeIgnore"
-+        "mypyStrict"
-         "doCheck"
-+        "doCheckFlake8"
-+        "doCheckMypy"
-       ])
-       // {
-         interpreter =
-@@ -1234,9 +1240,17 @@ rec {
-           else
-             (python.withPackages (toFunction libraries)).interpreter;
-         check = optionalString (python.isPy3k && doCheck) (
--          buildPackages.writers.writeDash "pythoncheck.sh" ''
--            exec ${buildPythonPackages.flake8}/bin/flake8 --show-source ${ignoreAttribute} "$1"
--          ''
-+          buildPackages.writers.writeDash "pythoncheck.sh" (
-+            optionalString doCheckFlake8 ''
-+              ${lib.getExe buildPythonPackages.flake8} --show-source ${ignoreAttribute} "$1"
-+            ''
-+            + optionalString doCheckMypy ''
-+              ${lib.getExe buildPythonPackages.mypy}      \
-+                --show-error-context --no-error-summary   \
-+                ${optionalString (mypyStrict) "--strict"} \
-+                "$1"
-+            ''
-+          )
-         );
-       }
-     ) name;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606706`
+Commit: `fe32cd1600cbeb8b68fbc31bc8ffc131fa3780cf`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- python314Packages.mhcflurry
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- python314Packages.mhcflurry
+
+---
+### `aarch64-darwin`
+
+  ❌ 1 package failed to build:
+
+- python314Packages.mhcflurry
