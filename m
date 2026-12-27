@@ -1,25 +1,25 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bump sudachi rs 0.6.11 -> 0.7.0
-Date: Sun, 27 Dec 2026 23:52:57 +0000
-Message-ID: <608276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vllm: 0.35.0 -> 0.36.0
+Date: Sun, 27 Dec 2026 23:57:38 +0000
+Message-ID: <608277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608276
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608277
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227235257.rIOePqxTyzhDiYXkLDmsEie0_qOzvCCX3Bh-TpxiKAs@z>
+Message-ID: <20261227235738.-zKjoDRMMllnHUh3zXbo6pnxJMwRuEtjzpn8rwGujOU@z>
+
+
+Diff: https://github.com/vllm-project/vllm/compare/v0.35.0...v0.36.0
+Changelog: https://github.com/vllm-project/vllm/releases/tag/v0.36.0
+
+cc @happysalada @CertainLach @daniel-fahey @LunNova
 
 ## Things done
 
-overrides https://github.com/NixOS/nixpkgs/pull/566446 and https://github.com/NixOS/nixpkgs/pull/578685.
-
-sudachi.rs is currently broken after the rust 1.100 update https://github.com/NixOS/nixpkgs/pull/586088.
-
-Proper fixes required patching so I prefer to use `__CARGO_TEMPORARY_BUILD_DIR_NEW_LAYOUT_OPT_OUT` to wait for upstream fixes instead ( found in https://github.com/rust-lang/cargo/pull/16807).
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [ ] x86_64-linux
@@ -52,5 +52,5 @@ Proper fixes required patching so I prefer to use `__CARGO_TEMPORARY_BUILD_DIR_N
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608276
-base-commit: 9fd42b102a11ac7697f4d375e9b1fd7b8066e64e
+GitHub: https://github.com/NixOS/nixpkgs/pull/608277
+base-commit: bd6ae9af7642c6bc72d5b3ed1f177799fdcd4bd0
