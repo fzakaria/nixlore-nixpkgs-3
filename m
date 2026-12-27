@@ -9,7 +9,7 @@ X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227031720.016ibFJTsFROVcDNUwLsIJLv-fA-IYYayR9db3XfIQg@z>
+Message-ID: <20261227031720.x0aIDeVduOVf_16riw-n0rRIbXNxPNrC6KI25P6EYfY@z>
 
 - zathuraPkgs.zathura_core: 2026.10.23 -> 2026.12.22
 - zathuraPkgs.zathura_djvu: 2026.07.18 -> 2026.12.22
@@ -54,4 +54,4 @@ Closes #607872.
 
 ---
 GitHub: https://github.com/NixOS/nixpkgs/pull/607876
-base-commit: 2e97054a6fbb8bfafd577dcc6fbd9f4371219fcf
+base-commit: 47219d4e8eb008611b9ab0549a45acc795b124c8
