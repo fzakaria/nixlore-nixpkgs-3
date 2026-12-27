@@ -1,15 +1,15 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flood-for-transmission: 1.0.1 -> 2.1.0
-Date: Sun, 27 Dec 2026 22:24:13 +0000
-Message-ID: <607556.r6524105259@nixpkgs.nixlore.dev>
-In-Reply-To: <607556@nixpkgs.nixlore.dev>
-References: <607556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala-cli: 1.19.0 -> 1.20.0
+Date: Sun, 27 Dec 2026 22:24:24 +0000
+Message-ID: <608245.c8131975565@nixpkgs.nixlore.dev>
+In-Reply-To: <608245@nixpkgs.nixlore.dev>
+References: <608245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607556#pullrequestreview-6524105259
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608245#issuecomment-8131975565
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@NixOS/nixpkgs-merge-bot merge
