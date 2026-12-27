@@ -1,17 +1,18 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.vfblib: use pythonRelaxBuildSystem
-Date: Sun, 27 Dec 2026 10:24:16 +0000
-Message-ID: <607983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ankacoder-condensed: use installFonts
+Date: Sun, 27 Dec 2026 10:40:35 +0000
+Message-ID: <607990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607983
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607990
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227102416.4--tydxeBdkDxAP39dAsgLI9z2ZMJ9MOCOUTPnhiq1w@z>
 
 ## Things done
+
+- https://github.com/NixOS/nixpkgs/issues/495640
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -46,5 +47,5 @@ Message-ID: <20261227102416.4--tydxeBdkDxAP39dAsgLI9z2ZMJ9MOCOUTPnhiq1w@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607983
-base-commit: 5cfb3ab94222e385b6e2ab4a17334a02d48428b6
+GitHub: https://github.com/NixOS/nixpkgs/pull/607990
+base-commit: 52667db2057aa44fbd9dd89139fab82c88faa657
