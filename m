@@ -1,51 +1,35 @@
-From: "m15a" <m15a@users.noreply.github.com>
+From: "NACAMURA Mitsuhiro" <m15@m15a.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] livox-sdk2: init at 1.5.2
-Date: Sun, 27 Dec 2026 07:40:18 +0000
-Message-ID: <607945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add m15a
+Date: Sun, 27 Dec 2026 07:40:19 +0000
+Message-ID: <607945.patch.d8b6177d26ee@nixpkgs.nixlore.dev>
+In-Reply-To: <607945@nixpkgs.nixlore.dev>
+References: <607945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607945/commits/d8b6177d26ee8ed61c34c5926d31460361152145
 X-GitHub-Login: m15a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Create a new package of [Livox SDK2](https://github.com/Livox-SDK/Livox-SDK2), C/C++ SDK of Livox LiDAR devices.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607945
-base-commit: 6a7f738ddb0c1637ce05d1116c9e0fc79d4a2b46
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c49799688e2c..69cfa6d23da5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18161,6 +18161,12 @@
+     githubId = 94642227;
+     name = "Michael Schneider";
+   };
++  m15a = {
++    email = "m15@m15a.dev";
++    github = "m15a";
++    githubId = 81938215;
++    name = "NACAMURA Mitsuhiro";
++  };
+   m1cr0man = {
+     email = "lucas+nix@m1cr0man.com";
+     github = "m1cr0man";
