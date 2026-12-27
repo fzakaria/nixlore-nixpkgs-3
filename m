@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gvm-libs: 23.21.0 -> 23.23.0
-Date: Sun, 27 Dec 2026 11:07:07 +0000
-Message-ID: <607999.patch.0986d7958287@nixpkgs.nixlore.dev>
-In-Reply-To: <607999@nixpkgs.nixlore.dev>
-References: <607999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: link Cargo.lock from finalAttrs
+Date: Sun, 27 Dec 2026 11:07:14 +0000
+Message-ID: <608000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607999/commits/0986d79582877bf60560d1df60fc02e7c98118f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608000
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gv/gvm-libs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Follow-up to https://github.com/NixOS/nixpkgs/pull/598198, https://github.com/NixOS/nixpkgs/pull/598193, https://github.com/NixOS/nixpkgs/pull/598194, https://github.com/NixOS/nixpkgs/pull/598199: I created those PRs before https://github.com/NixOS/nixpkgs/pull/604845
 
-diff --git a/pkgs/by-name/gv/gvm-libs/package.nix b/pkgs/by-name/gv/gvm-libs/package.nix
-index 4ffbb4203fc6..c2b5a535e583 100644
---- a/pkgs/by-name/gv/gvm-libs/package.nix
-+++ b/pkgs/by-name/gv/gvm-libs/package.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gvm-libs";
--  version = "23.21.0";
-+  version = "23.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "greenbone";
-     repo = "gvm-libs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DHGaBnaWJAqhfrm+acHkael4D7MbBSR7JbAX4bWCykI=";
-+    hash = "sha256-PQZ6rxHYJ5Gu/m5nZUpS6Xwc8FmFLh0cbZTyZ9U0ipw=";
-   };
- 
-   postPatch = ''
+Should be 0 rebuilds
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608000
+base-commit: cba71570f78e684beb5e9a99cb5a51814756a497
