@@ -1,45 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tree-sitter-c-sharp: 0.24.0 -> 0.25.1
-Date: Sun, 27 Dec 2026 06:35:14 +0000
-Message-ID: <607936.patch.8f6072e86295@nixpkgs.nixlore.dev>
-In-Reply-To: <607936@nixpkgs.nixlore.dev>
-References: <607936@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_gforth:_0.7.9=5F20260729_=E2=86=92_1.0.2?=
+Date: Sun, 27 Dec 2026 06:45:29 +0000
+Message-ID: <607937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607936/commits/8f6072e8629563689803dade8ba2bccfdcc0b526
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607937
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tree-sitter-c-sharp/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/forthy42/gforth/compare/0.7.9_20260729...1.0.2
 
-diff --git a/pkgs/development/python-modules/tree-sitter-c-sharp/default.nix b/pkgs/development/python-modules/tree-sitter-c-sharp/default.nix
-index 99c83b21edd2..cf33b08ce065 100644
---- a/pkgs/development/python-modules/tree-sitter-c-sharp/default.nix
-+++ b/pkgs/development/python-modules/tree-sitter-c-sharp/default.nix
-@@ -12,19 +12,19 @@
- 
- buildPythonPackage rec {
-   pname = "tree-sitter-c-sharp";
--  version = "0.24.0";
-+  version = "0.25.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tree-sitter";
-     repo = "tree-sitter-c-sharp";
-     tag = "v${version}";
--    hash = "sha256-O1gIlpFNJOao/JsKgYkXxwkxLro0y5pPFIlEZhxfQyg=";
-+    hash = "sha256-CANK7Ofumqc1EnY0LsSo2+zcXby5EaQG4QQysh8uG1c=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src;
--    hash = "sha256-lV5uG7l+VFDtOL+xLpKaNuIXhB/H72d7gmZ+AuclWLU=";
-+    hash = "sha256-lEbR+I3s2CSHxxZf0bBGCquX4I/V2xNN8+5O8MnvY5I=";
-   };
- 
-   build-system = [
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607937
+base-commit: 6a7f738ddb0c1637ce05d1116c9e0fc79d4a2b46
