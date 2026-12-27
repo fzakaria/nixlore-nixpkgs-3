@@ -1,36 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] trzsz-ssh: 0.1.29 -> 0.1.30
-Date: Sun, 27 Dec 2026 20:54:29 +0000
-Message-ID: <608169.c8130240773@nixpkgs.nixlore.dev>
-In-Reply-To: <608169@nixpkgs.nixlore.dev>
-References: <608169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] libvpl: 2.16.0 -> 2.18.0
+Date: Sun, 27 Dec 2026 20:55:04 +0000
+Message-ID: <608212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608169#issuecomment-8130240773
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608212
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bump, clean up and adopt
+Also fix static builds and incorrect installation paths in `vars.sh`
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+Changelog: https://github.com/intel/libvpl/blob/v2.18.0/CHANGELOG.md
 
-Command: `nixpkgs-review pr 608169`
-Commit: [`0a30fd7240638e5316c5e991aac584dd1de25a1d`](https://github.com/NixOS/nixpkgs/commit/0a30fd7240638e5316c5e991aac584dd1de25a1d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0a30fd7240638e5316c5e991aac584dd1de25a1d..pull/608169/head))
-Merge: [`02cb7c651ec54966f7c82eea72fa4d76e3bb18cf`](https://github.com/NixOS/nixpkgs/commit/02cb7c651ec54966f7c82eea72fa4d76e3bb18cf)
+## Things done
 
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/52169670821/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- trzsz-ssh
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- trzsz-ssh
+GitHub: https://github.com/NixOS/nixpkgs/pull/608212
+base-commit: 16914089e6f00ca5242c1afa4af46c40a78fd547
