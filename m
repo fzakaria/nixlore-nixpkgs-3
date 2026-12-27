@@ -1,35 +1,38 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.filelock: fix riscv64-linux build
-Date: Sun, 27 Dec 2026 15:15:58 +0000
-Message-ID: <608037.rc5066981639@nixpkgs.nixlore.dev>
-In-Reply-To: <608037.patch.521559078fbb@nixpkgs.nixlore.dev>
-References: <608037@nixpkgs.nixlore.dev> <608037.patch.521559078fbb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recomplauncher-unwrapped: 0.95.0-beta.2 -> 0.95.0-beta.3
+Date: Sun, 27 Dec 2026 16:34:47 +0000
+Message-ID: <608116.c8125145085@nixpkgs.nixlore.dev>
+In-Reply-To: <608116@nixpkgs.nixlore.dev>
+References: <608116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608037#discussion_r5066981639
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608116#issuecomment-8125145085
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227151558.qCPkBVvYDr5NlFJqoYhQDn1ceQcQKgpXqSoTM3SYGE4@z>
 
-> diff --git a/pkgs/development/python-modules/filelock/default.nix b/pkgs/development/python-modules/filelock/default.nix
-> @@ -29,6 +29,11 @@ buildPythonPackage (finalAttrs: {
->      substituteInPlace pyproject.toml \
->        --replace-fail '"python-sbom[hatch]>=0.1.2",' "" \
->        --replace-fail 'build.hooks.python-sbom = {}' ""
-> +  ''
-> +  + lib.optionalString stdenv.hostPlatform.isRiscV64 ''
-> +    # 100-thread contention tests exceed their hard-coded 60 s timeout
-> +    substituteInPlace tests/core/test_threading.py \
-> +      --replace-fail "@pytest.mark.timeout(60)" "@pytest.mark.timeout(600)"
+## :white_check_mark: `nixpkgs-review` result
 
-```suggestion
-  # 100-thread contention tests exceed their hard-coded 60 s timeout
-  + lib.optionalString stdenv.hostPlatform.isRiscV64 ''
-    substituteInPlace tests/core/test_threading.py \
-      --replace-fail \
-        "@pytest.mark.timeout(60)" \
-        "@pytest.mark.timeout(600)"
-```
-nit. Keep comments out of nix strings to avoid triggering unnecessary rebuilds when changing them.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 608116`
+Commit: [`7157d4aa7f65eb027cf80958382d2a4374ecc0e7`](https://github.com/NixOS/nixpkgs/commit/7157d4aa7f65eb027cf80958382d2a4374ecc0e7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7157d4aa7f65eb027cf80958382d2a4374ecc0e7..pull/608116/head))
+Merge: [`77f096c4de5902f0ed8d8673c4158ac6954d642e`](https://github.com/NixOS/nixpkgs/commit/77f096c4de5902f0ed8d8673c4158ac6954d642e)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/52135377481/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- recomplauncher-unwrapped
+- recomplauncher
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- recomplauncher-unwrapped
+- recomplauncher
