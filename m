@@ -1,21 +1,30 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiorpcx: fix build
-Date: Sun, 27 Dec 2026 15:00:36 +0000
-Message-ID: <608067.r6521998752@nixpkgs.nixlore.dev>
-In-Reply-To: <608067@nixpkgs.nixlore.dev>
-References: <608067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpunit: 13.5.4 -> 13.5.6
+Date: Sun, 27 Dec 2026 15:01:14 +0000
+Message-ID: <608059.c8123265548@nixpkgs.nixlore.dev>
+In-Reply-To: <608059@nixpkgs.nixlore.dev>
+References: <608059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608067#pullrequestreview-6521998752
-X-GitHub-Login: seberm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608059#issuecomment-8123265548
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@patka-123 wants to merge this PR.
 
-I think I've found a better fix. Now it's ready for the review. Nixpkgs moved to pytest 9.2, and pytest-asyncio v0.26 doesn't work with that.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
 
-The patch new applies the whole upstream commit [`b8ce3288`](https://github.com/kyuupichan/aiorpcX/commit/b8ce32889c45c98b44c4e247ec0b0ae206e9ee91) "Remove event_loop fixture usage from tests".
-
-Reviewed-by: seberm <seberm@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
