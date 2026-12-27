@@ -1,23 +1,34 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.localthings: 0.41.0 -> 0.42.0
-Date: Sun, 27 Dec 2026 20:32:25 +0000
-Message-ID: <604878.rc5068334334@nixpkgs.nixlore.dev>
-In-Reply-To: <604878.rc5067753737@nixpkgs.nixlore.dev>
-References: <604878@nixpkgs.nixlore.dev> <604878.rc5067753737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghost-cli: 1.32.2 -> 1.35.1
+Date: Sun, 27 Dec 2026 20:32:38 +0000
+Message-ID: <608206.c8129824441@nixpkgs.nixlore.dev>
+In-Reply-To: <608206@nixpkgs.nixlore.dev>
+References: <608206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604878#discussion_r5068334334
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608206#issuecomment-8129824441
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/localthings/package.nix b/pkgs/servers/home-assistant/custom-components/localthings/package.nix
-> @@ -2,45 +2,44 @@
->    buildHomeAssistantComponent,
->    cbor2,
->    fetchFromGitHub,
-> +  home-assistant,
-> +  homeassistant,
+## `nixpkgs-review` result
 
-What about https://github.com/NixOS/nixpkgs/blob/3dbb9b7121ffb2774c490677e40cea3fc14e08d0/pkgs/servers/home-assistant/default.nix#L116
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608206`
+Commit: `a8ed6a153d4207650cd23afc09292b41247f6b22`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- ghost-cli
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- ghost-cli
