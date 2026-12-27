@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: ignore IMMICH_CONFIG_IGNORE_DB for config overrides
-Date: Sun, 27 Dec 2026 19:05:55 +0000
-Message-ID: <608172.c8128156418@nixpkgs.nixlore.dev>
-In-Reply-To: <608172@nixpkgs.nixlore.dev>
-References: <608172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dep-tree: 0.23.4 -> 0.25.0
+Date: Sun, 27 Dec 2026 19:06:18 +0000
+Message-ID: <607825.r6523200336@nixpkgs.nixlore.dev>
+In-Reply-To: <607825@nixpkgs.nixlore.dev>
+References: <607825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608172#issuecomment-8128156418
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607825#pullrequestreview-6523200336
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we rename the environment variable to `IMMICH_IGNORE_DB_CONFIG` instead?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
