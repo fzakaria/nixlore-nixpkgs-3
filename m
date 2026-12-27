@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libretro.px68k: init at 0-unstable-2026-12-09
-Date: Sun, 27 Dec 2026 02:23:59 +0000
-Message-ID: <607865.patch.a428052697c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libretro.quasi88: init at 0-unstable-2026-12-14
+Date: Sun, 27 Dec 2026 02:24:00 +0000
+Message-ID: <607865.patch.442bb8144f63@nixpkgs.nixlore.dev>
 In-Reply-To: <607865@nixpkgs.nixlore.dev>
 References: <607865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607865/commits/a428052697c0068c7bae4a0b2e614e22439393d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607865/commits/442bb8144f6372aca8f238f5f5f2f9650553f60c
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,55 +14,53 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-6)
 ---
- .../li/libretroPackages/cores/px68k.nix       | 29 +++++++++++++++++++
+ .../li/libretroPackages/cores/quasi88.nix     | 27 +++++++++++++++++++
  pkgs/by-name/li/libretroPackages/packages.nix |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/li/libretroPackages/cores/px68k.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/quasi88.nix
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/px68k.nix b/pkgs/by-name/li/libretroPackages/cores/px68k.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/quasi88.nix b/pkgs/by-name/li/libretroPackages/cores/quasi88.nix
 new file mode 100644
-index 000000000000..934dccbe5d9b
+index 000000000000..0e99a2e530af
 --- /dev/null
-+++ b/pkgs/by-name/li/libretroPackages/cores/px68k.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/by-name/li/libretroPackages/cores/quasi88.nix
+@@ -0,0 +1,27 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkLibretroCore,
 +}:
 +mkLibretroCore {
-+  core = "px68k";
-+  version = "0-unstable-2026-12-09";
++  core = "quasi88";
++  version = "0-unstable-2026-12-14";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "px68k-libretro";
-+    rev = "d61c37ba7d744137642d0f871fd2296ac3337527";
-+    hash = "sha256-kzBvgMf+OmdzlXB/WyKlnK7bkJLyN3NVSabf4xxzp+8=";
++    repo = "quasi88-libretro";
++    rev = "f1a4c794db12206c8b399e95b3a4285ca3a05443";
++    hash = "sha256-a/QZ0Fo3ygbdheSzgK7i+qdV6gwudKE3EIMmQ4CpXU8=";
 +  };
 +
-+  # Use the deployment target of nixpkgs
-+  postPatch = ''
-+    substituteInPlace Makefile.libretro \
-+      --replace-fail '-mmacosx-version-min=10.7' ""
-+  '';
++  makefile = "Makefile";
++
++  hardeningDisable = [ "format" ];
 +
 +  meta = {
-+    description = "Port of PX68K to libretro (Sharp X68000)";
-+    homepage = "https://github.com/libretro/px68k-libretro";
-+    # GPL-2.0 with fmgen, non-commercial clause
++    description = "Port of QUASI88 to libretro (NEC PC-8801)";
++    homepage = "https://github.com/libretro/quasi88-libretro";
++    # BSD-3-Clause with fmgen and MAME sound code, non-commercial clauses
 +    license = lib.licenses.unfreeRedistributable;
 +  };
 +}
 diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
-index 65ef8f3e8a57..207294babbf0 100644
+index 207294babbf0..8f47baed7dd3 100644
 --- a/pkgs/by-name/li/libretroPackages/packages.nix
 +++ b/pkgs/by-name/li/libretroPackages/packages.nix
-@@ -173,6 +173,8 @@ lib.makeScope newScope (self: {
+@@ -175,6 +175,8 @@ lib.makeScope newScope (self: {
  
-   puae2021 = self.callPackage ./cores/puae2021.nix { };
+   px68k = self.callPackage ./cores/px68k.nix { };
  
-+  px68k = self.callPackage ./cores/px68k.nix { };
++  quasi88 = self.callPackage ./cores/quasi88.nix { };
 +
    quicknes = self.callPackage ./cores/quicknes.nix { };
  
