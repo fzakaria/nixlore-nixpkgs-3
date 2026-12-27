@@ -1,62 +1,69 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sequoia-chameleon-gnupg: use finalAttrs
-Date: Sun, 27 Dec 2026 03:14:08 +0000
-Message-ID: <607874.patch.f4c14138d5bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sequoia-chameleon-gnupg: 0.13.1 -> 0.13.2
+Date: Sun, 27 Dec 2026 03:14:09 +0000
+Message-ID: <607874.patch.8fa6148f490e@nixpkgs.nixlore.dev>
 In-Reply-To: <607874@nixpkgs.nixlore.dev>
 References: <607874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607874/commits/f4c14138d5bb9d7ed9bd64c1439bbd9b9eeb72c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607874/commits/8fa6148f490e1d7cb94ad0bbdbf95f87e6779d55
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 368049f23c04aa2f04769dd5c82553a6008ab5ea)
+Diff: https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg/-/compare/v0.13.1...v0.13.2
+(cherry picked from commit 488b330ce10282d2662d21cfacf3d01dbf704f88)
 ---
- .../by-name/se/sequoia-chameleon-gnupg/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix b/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
-index 2da83ae10d6b..415feafc741f 100644
+index 415feafc741f..b7b02b7e942c 100644
 --- a/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
 +++ b/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
-@@ -13,14 +13,14 @@
-   installShellFiles,
- }:
+@@ -3,9 +3,10 @@
+   rustPlatform,
+   fetchFromGitLab,
+   pkg-config,
++  capnproto,
+   makeWrapper,
+   nettle,
+-  openssl,
++  aws-lc,
+   sqlite,
+   gnupg,
+   execline,
+@@ -15,27 +16,28 @@
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
+ rustPlatform.buildRustPackage (finalAttrs: {
    pname = "sequoia-chameleon-gnupg";
-   version = "0.13.1";
+-  version = "0.13.1";
++  version = "0.13.2";
  
    src = fetchFromGitLab {
      owner = "sequoia-pgp";
      repo = "sequoia-chameleon-gnupg";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-K9aeWrqJGPx2RymCXWNdNUTXXtO4NNm6Rd3jz+YxEi0=";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-K9aeWrqJGPx2RymCXWNdNUTXXtO4NNm6Rd3jz+YxEi0=";
++    hash = "sha256-+NZ6IVYcF+g65r883l5waTsuK1KeHJo4P66P3TTQ06s=";
    };
  
-@@ -60,11 +60,11 @@ rustPlatform.buildRustPackage rec {
-     ln -s gpg $out/bin/gpg2
-     ln -s ${lib.getExe' gnupg "gpg"} $out/bin/gpg-g10code
+-  cargoHash = "sha256-d+Ew05pYpUepqsYLTcI3j2qcplXn2hDACyzXXDx6hNg=";
++  cargoHash = "sha256-yoZExW2gulDFB6oc5rFizeYXXcVwrQbGlAgE2FdJlUA=";
  
--    installManPage ${env.ASSET_OUT_DIR}/man-pages/*.1
-+    installManPage ${finalAttrs.env.ASSET_OUT_DIR}/man-pages/*.1
-     installShellCompletion --cmd gpg-sq \
--      --bash ${env.ASSET_OUT_DIR}/shell-completions/gpg-sq.bash \
--      --zsh ${env.ASSET_OUT_DIR}/shell-completions/_gpg-sq \
--      --fish ${env.ASSET_OUT_DIR}/shell-completions/gpg-sq.fish
-+      --bash ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/gpg-sq.bash \
-+      --zsh ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/_gpg-sq \
-+      --fish ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/gpg-sq.fish
-   '';
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook
+     pkg-config
++    capnproto
+     makeWrapper
+     installShellFiles
+   ];
  
-   # gpgconf: error creating socket directory
-@@ -77,4 +77,4 @@ rustPlatform.buildRustPackage rec {
-     maintainers = with lib.maintainers; [ nickcao ];
-     mainProgram = "gpg-sq";
-   };
--}
-+})
+   buildInputs = [
+     nettle
+-    openssl
++    aws-lc
+     sqlite
+   ];
+ 
