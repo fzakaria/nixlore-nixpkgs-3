@@ -1,37 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cpyparsing: 2.4.7.2.4.9 -> 2.4.7.2.6.0
-Date: Sun, 27 Dec 2026 18:46:01 +0000
-Message-ID: <608167.patch.1ce2ea9c42df@nixpkgs.nixlore.dev>
-In-Reply-To: <608167@nixpkgs.nixlore.dev>
-References: <608167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autosubst2: use justStaticExecutables
+Date: Sun, 27 Dec 2026 18:46:03 +0000
+Message-ID: <584024.c8127766143@nixpkgs.nixlore.dev>
+In-Reply-To: <584024@nixpkgs.nixlore.dev>
+References: <584024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608167/commits/1ce2ea9c42df446652eee411fa8390ccf695930b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584024#issuecomment-8127766143
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cpyparsing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/cpyparsing/default.nix b/pkgs/development/python-modules/cpyparsing/default.nix
-index deff18ac5c26..d65766a1beea 100644
---- a/pkgs/development/python-modules/cpyparsing/default.nix
-+++ b/pkgs/development/python-modules/cpyparsing/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "cpyparsing";
--  version = "2.4.7.2.4.9";
-+  version = "2.4.7.2.6.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-U6Az3vPdVx31fwoJYIPGPqUK2tetUP/DDdYpMz/47hQ=";
-+    hash = "sha256-l4/kNV+yKyAwvCwUf4vJELo0b0tzd+XxiwEP5UojX8o=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :x: matthiasbeyer is a maintainer of all touched packages on the master branch.
+
+> [!TIP]
+> Maintainers eligible to merge are:
+> - cu1ch3n
+
+:x: Pull Request could not be merged (#305350)
