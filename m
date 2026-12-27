@@ -1,31 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.types, nixos/autorandr: fix merging of matrixOf types
-Date: Sat, 26 Dec 2026 09:58:34 +0000
-Message-ID: <589721.rc5059947948@nixpkgs.nixlore.dev>
-In-Reply-To: <589721.patch.5c47a9d31f48@nixpkgs.nixlore.dev>
-References: <589721@nixpkgs.nixlore.dev> <589721.patch.5c47a9d31f48@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] q-text-as-data: skip python metadata check
+Date: Sun, 27 Dec 2026 18:11:52 +0000
+Message-ID: <608149.r6522943346@nixpkgs.nixlore.dev>
+In-Reply-To: <608149@nixpkgs.nixlore.dev>
+References: <608149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721#discussion_r5059947948
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608149#pullrequestreview-6522943346
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226095834.54J7QwoGetAr1PD4tXvnezVGgLkTJYx5gnlBxWSQqpc@z>
 
-> diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
-> @@ -32,14 +32,16 @@ let
-> [...]
-> -      );
-> +      functor = lib.types.defaultFunctor name // {
-> +        payload = { inherit elemType; };
-> +        type = payload: matrixOf n m payload.elemType;
-> +        binOp =
-> +          a: b:
-> +          let
-> +            merged = a.elemType.typeMerge b.elemType.functor;
+Approved.
 
-Could probably fix a bug along the way that n and m are equal.
-`if a.n != b.n || a.m != b.m then null else ...`
-
-unfortunately `null` is the only way to return a type merge error right now.
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
