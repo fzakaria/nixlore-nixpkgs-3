@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "4evy" <git@evy.pink>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] discord-phoenix{,-canary,-development,-ptb,-stable}: init
-Date: Sun, 27 Dec 2026 20:02:04 +0000
-Message-ID: <608193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ramdoys
+Date: Sun, 27 Dec 2026 20:02:05 +0000
+Message-ID: <608193.patch.b16aa6ecce71@nixpkgs.nixlore.dev>
+In-Reply-To: <608193@nixpkgs.nixlore.dev>
+References: <608193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608193/commits/b16aa6ecce71a88cf79fadf0c42a1da69076ae24
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #600743.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a9bd6f5c00f6010fcd452a7ae27bb2df0efbe63b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608193
-base-commit: 0ac94c514ada462715ffe52ef25d67bda26c2baa
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 08ce02a76590..6bc1ad83dea5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24883,6 +24883,11 @@
+     githubId = 14830;
+     keys = [ { fingerprint = "978C 4D08 058B A26E B97C  B518 2078 2DBC ACFA ACDA"; } ];
+   };
++  ramdoys = {
++    name = "ramdoys";
++    github = "ramdoys";
++    githubId = 110587216;
++  };
+   ramkromberg = {
+     email = "ramkromberg@mail.com";
+     github = "RamKromberg";
