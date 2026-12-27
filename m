@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tables: fix Blosc2 filter buffer size
-Date: Sun, 27 Dec 2026 00:18:30 +0000
-Message-ID: <607424.merged.1798330710@nixpkgs.nixlore.dev>
-In-Reply-To: <607424@nixpkgs.nixlore.dev>
-References: <607424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tauon: use finalAttrs
+Date: Sun, 27 Dec 2026 00:13:40 +0000
+Message-ID: <607298.c8107206034@nixpkgs.nixlore.dev>
+In-Reply-To: <607298@nixpkgs.nixlore.dev>
+References: <607298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607424
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607298#issuecomment-8107206034
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227001340.1y4boSYKKW94ABZZ3_fbqQQhtmiXvS3arb8YRuTAhv0@z>
 
-Merged into master as c871c185a6a390ac958b19353370022d84a1e2f1.
+#600440 is merged now, I didn't get to cherry-picking in time (oh well, things are moving). A quick rebase (shouldn't need any interactive fixing) and this should be good to go!
