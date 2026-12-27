@@ -1,53 +1,51 @@
 From: "caverav" <caverav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glab: 1.140.0 -> 1.141.0
-Date: Sun, 27 Dec 2026 00:10:16 +0000
-Message-ID: <607817.c8107139883@nixpkgs.nixlore.dev>
-In-Reply-To: <607817@nixpkgs.nixlore.dev>
-References: <607817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gogcli: 0.49.0 -> 0.52.0
+Date: Sun, 27 Dec 2026 00:11:09 +0000
+Message-ID: <607824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607817#issuecomment-8107139883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607824
 X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+- Upstream diff: https://github.com/openclaw/gogcli/compare/v0.49.0...v0.52.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e4ebe7d`](https://github.com/Defelo/nixpkgs-review-gha/commit/e4ebe7db59ee3e7a08e472dac159e4f29e7ea7ed))
+## Things done
 
-Command: `nixpkgs-review pr 607817`
-Commit: [`1fe744c65214df37e26010d8e208876dee7f84fb`](https://github.com/NixOS/nixpkgs/commit/1fe744c65214df37e26010d8e208876dee7f84fb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1fe744c65214df37e26010d8e208876dee7f84fb..pull/607817/head))
-Merge: [`e68392bf5895efa4bbc0898be4aae4a34654a26c`](https://github.com/NixOS/nixpkgs/commit/e68392bf5895efa4bbc0898be4aae4a34654a26c)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/caverav/nixpkgs-review-gha/actions/runs/52028000878/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- glab-tui
-
-  :white_check_mark: 1 package built:
-
-- glab
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- glab-tui
-
-  :white_check_mark: 1 package built:
-
-- glab
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- glab
-- glab-tui
+GitHub: https://github.com/NixOS/nixpkgs/pull/607824
+base-commit: 180f566fb9c0e90614ab5d85fb0b1270267b9dfa
