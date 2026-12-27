@@ -1,15 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-ptz: use GitHub releases in updateScript
-Date: Sun, 27 Dec 2026 20:42:19 +0000
-Message-ID: <608007.merged.1798404139@nixpkgs.nixlore.dev>
-In-Reply-To: <608007@nixpkgs.nixlore.dev>
-References: <608007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: refactor replace-workspace-values to reduce code duplication
+Date: Sun, 27 Dec 2026 20:34:09 +0000
+Message-ID: <596092.rc5068341349@nixpkgs.nixlore.dev>
+In-Reply-To: <596092.patch.586c06f963a8@nixpkgs.nixlore.dev>
+References: <596092@nixpkgs.nixlore.dev> <596092.patch.586c06f963a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608007
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596092#discussion_r5068341349
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f467a80961b37ae492274e091950f95222627b86.
+> diff --git a/pkgs/build-support/rust/replace-workspace-values.nix b/pkgs/build-support/rust/replace-workspace-values.nix
+> @@ -0,0 +1,14 @@
+> +{
+> +  writers,
+> +  python3Packages,
+> +}:
+> +writers.writePython3Bin "replace-workspace-values" {
+
+Out of curiosity: why the `Bin` variant?
