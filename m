@@ -1,39 +1,29 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sidplayfp: 3.2.3 -> 3.4.0
-Date: Sun, 27 Dec 2026 17:20:41 +0000
-Message-ID: <602170.r6522695809@nixpkgs.nixlore.dev>
-In-Reply-To: <602170@nixpkgs.nixlore.dev>
-References: <602170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] qt6: fix cross for most modules
+Date: Sun, 27 Dec 2026 17:20:52 +0000
+Message-ID: <550761.rc5067532315@nixpkgs.nixlore.dev>
+In-Reply-To: <550761.rc5066083408@nixpkgs.nixlore.dev>
+References: <550761@nixpkgs.nixlore.dev> <550761.rc5066083408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602170#pullrequestreview-6522695809
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r5067532315
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/qt-6/qtModule.nix b/pkgs/development/libraries/qt-6/qtModule.nix
+> @@ -17,6 +19,52 @@ let
+> [...]
+>    src = args.src or srcs.${pname}.src;
+> +  isCrossBuild = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+> +  # The CMake packages of build tools that modules install, and that builds
+> +  # against them have to be pointed at, see ./hooks/qt-cmake-tools-hook.sh.
+> +  # These are only the packages of runnable tools: a module's library packages,
+> +  # such as Qt6ShaderTools or Qt6UiTools, must keep coming from the module built
+> +  # for the host platform.
+> +  cmakeToolsPackages = {
 
-## `nixpkgs-review` result
+> Can we somehow get this into the package definitions themselves or something? I really want to kill `qtModule` one day.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 602170 --tests`
-Commit: `43a7f125787b4dc1b4c5e0b80bd74a40ea45ea46`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- sidplayfp.tests.version
-
-  ✅ 1 package built:
-
-- sidplayfp
-
----
-
-Sounds fine.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+We _can_ make `qtModule` read a `passsthru.cmakeToolsPackages` list attribute if that's what you'd like to see.
