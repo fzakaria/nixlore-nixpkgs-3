@@ -1,17 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ioquake3: 0-unstable-2026-11-04 -> 0-unstable-2026-12-26
-Date: Sun, 27 Dec 2026 18:22:51 +0000
-Message-ID: <607795.c8127309172@nixpkgs.nixlore.dev>
-In-Reply-To: <607795@nixpkgs.nixlore.dev>
-References: <607795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remote-exec: fix pythonMetadataCheckHook failure
+Date: Sun, 27 Dec 2026 18:22:59 +0000
+Message-ID: <608038.rc5067799536@nixpkgs.nixlore.dev>
+In-Reply-To: <608038.rc5066437457@nixpkgs.nixlore.dev>
+References: <608038@nixpkgs.nixlore.dev> <608038.rc5066437457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607795#issuecomment-8127309172
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608038#discussion_r5067799536
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See, it worked !
+> diff --git a/pkgs/by-name/re/remote-exec/package.nix b/pkgs/by-name/re/remote-exec/package.nix
+> @@ -58,6 +58,14 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>  
+> +  # fix pythonMetadataCheckHook failure
+> +  # https://github.com/remote-cli/remote/issues/56
+> +  # https://pypi.org/project/remote-exec/
+> +  # https://pypi.org/project/remote-exec-api/
+> +  preInstallCheck = ''
+> +    pname="remote-exec-api"
+> +  '';
 
-OK I guess the `quake3arena` failures are not related to this PR ? Could you please let me know @onny ?
+Since no other distro has the package (https://repology.org/projects/?search=remote-exec&maintainer=&category=&inrepo=&notinrepo=&repos=&families=&repos_newest=&families_newest=) and you don't think the name on PyPI is appropriate, I suggest `dontCheckPythonMetadata`.
