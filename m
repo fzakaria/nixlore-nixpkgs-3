@@ -1,37 +1,108 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyformlang: 1.0.11 -> 1.0.14
-Date: Tue, 15 Dec 2026 19:34:41 +0000
-Message-ID: <602916.patch.7f55c043734b@nixpkgs.nixlore.dev>
-In-Reply-To: <602916@nixpkgs.nixlore.dev>
-References: <602916@nixpkgs.nixlore.dev>
+Subject: Tracking: MetadataCheck related build failures
+Date: Sun, 27 Dec 2026 11:38:14 +0000
+Message-ID: <608011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602916/commits/7f55c043734baf4b2f4adfbda122edc57d506170
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608011
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227113814.-xiCVcmZjn76jcdiI7OOOVcCtEDXlzIExStgiTIOv9k@z>
+
+`pythonMetadataCheckHook` makes packages fail if `pname`/`version` mismatch compared to what is referenced in `.dist-info`. This can be fixed either by correcting our derivation info (which could include moving the package) or setting `dontCheckPythonMetadata` as a last resort.
+
+- [ ] beancount-ing-diba
+- [ ] better-adb-sync
+- [ ] clickable #608083
+- [x] cmake-format #607566
+- [ ] cmake-lint
+- [ ] creds
+- [ ] cyclonedx-python
+- [ ] das
+- [ ] dhcpig
+- [x] everest-mons #607361
+- [ ] flashback
+- [ ] gato
+- [ ] gdtoolkit_3
+- [ ] git-buildpackage
+- [ ] git-privacy
+- [x] gitlint #607565
+- [x] interactive-html-bom #608016
+- [x] isd #607351
+- [ ] jelly
+- [ ] jellyfish #608060
+- [ ] kb
+- [ ] knockpy
+- [ ] lenovo-legion
+- [ ] lesspass-cli
+- [ ] matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- [ ] matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- [ ] matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- [ ] mcp-reva
+- [ ] mcuboot-imgtool
+- [ ] mdslides
+- [ ] minijail-tools
+- [ ] mud
+- [ ] nagiosPlugins.check_openvpn
+- [ ] nvmet-cli
+- [ ] osc-cli
+- [x] pq-cli #607478
+- [ ] precice-config-visualizer
+- [ ] pyp
+- [ ] pypi-mirror
+- [x] python3Packages.discogs-client #607330
+- [ ] python3Packages.django-postgresql-netfields
+- [ ] python3Packages.dmenu-python
+- [x] python3Packages.finufft https://github.com/NixOS/nixpkgs/pull/607325
+- [ ] python3Packages.gdb-pt-dump
+- [ ] python3Packages.kbcstorage
+- [ ] python3Packages.libasyncns
+- [ ] python3Packages.libsixel
+- [ ] python3Packages.linode-api
+- [x] python3Packages.lrcalc-python #607362
+- [ ] python3Packages.permissionedforms
+- [ ] python3Packages.pex-entysec
+- [ ] python3Packages.pijuice
+- [ ] python3Packages.powerline
+- [ ] python3Packages.pysensors
+- [ ] python3Packages.pytun
+- [ ] python3Packages.qreactor
+- [ ] python3Packages.remctl
+- [ ] python3Packages.reprshed
+- [ ] python3Packages.seccomp
+- [ ] python3Packages.simple-websocket-server
+- [ ] python3Packages.swi-tools
+- [ ] python3Packages.tcxparser
+- [ ] python3Packages.tinyobjloader-py
+- [ ] python3Packages.usbtmc
+- [ ] pywalfox-native
+- [ ] q-text-as-data
+- [ ] remote-exec
+- [ ] rfc-bibtex
+- [ ] rsstail-py
+- [ ] rvgl-launcher
+- [ ] see
+- [ ] sherlock
+- [ ] shira
+- [ ] smbclient-ng
+- [ ] snapper-gui
+- [ ] spoof-mac
+- [ ] targetcli-fb
+- [ ] terraform-iam-policy-validator
+- [ ] timew-sync-client
+- [ ] tractor
+- [ ] trak
+- [ ] tuir
+- [ ] twitch-chat-downloader
+- [ ] uchecker
+- [x] uefi-firmware-parser #607930
+- [ ] unicode-paracode
+- [x] vimPlugins.ranger-nvim #607165
+- [ ] waagent
+- [ ] world-serpant-search
+- [ ] xxh
 
 ---
- pkgs/development/python-modules/pyformlang/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyformlang/default.nix b/pkgs/development/python-modules/pyformlang/default.nix
-index a706658a2b05..d2fd62d31993 100644
---- a/pkgs/development/python-modules/pyformlang/default.nix
-+++ b/pkgs/development/python-modules/pyformlang/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyformlang";
--  version = "1.0.11";
-+  version = "1.0.14";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-4pLsi5z6ZMJrWS+vm3z8csT0sOsNUz8EWkYGHnXFzpk=";
-+    hash = "sha256-KXHVOQop85IiKT5NmBKJZqT7xDsr7MNz204RFMdhD3w=";
-   };
- 
-   build-system = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/608011
