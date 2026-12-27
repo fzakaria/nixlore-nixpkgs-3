@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-monitor: enable checks
-Date: Sun, 27 Dec 2026 20:17:08 +0000
-Message-ID: <608190.merged.1798402628@nixpkgs.nixlore.dev>
-In-Reply-To: <608190@nixpkgs.nixlore.dev>
-References: <608190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 2.6.9 -> 2.6.11
+Date: Sun, 27 Dec 2026 20:17:35 +0000
+Message-ID: <597534.c8129535599@nixpkgs.nixlore.dev>
+In-Reply-To: <597534@nixpkgs.nixlore.dev>
+References: <597534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608190
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597534#issuecomment-8129535599
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19ec41d800f61e6c815457ff85f117f43ad3308d.
+Kind of annoying to know what is the previous one automatically, and here even `sbcl.tests` already don't work…
