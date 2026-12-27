@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rtb-data: 2.0.0 -> 2.0.1
-Date: Sun, 27 Dec 2026 18:28:27 +0000
-Message-ID: <608160.patch.6ad37879c222@nixpkgs.nixlore.dev>
-In-Reply-To: <608160@nixpkgs.nixlore.dev>
-References: <608160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] q-text-as-data: 2.0.19 -> 3.1.6
+Date: Sun, 27 Dec 2026 18:27:17 +0000
+Message-ID: <608045.rc5067818174@nixpkgs.nixlore.dev>
+In-Reply-To: <608045.patch.04a426b2d5cb@nixpkgs.nixlore.dev>
+References: <608045@nixpkgs.nixlore.dev> <608045.patch.04a426b2d5cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608160/commits/6ad37879c222bfdb5384d8a9cf32d675f1854903
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608045#discussion_r5067818174
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rtb-data/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/q-/q-text-as-data/package.nix b/pkgs/by-name/q-/q-text-as-data/package.nix
+> @@ -27,11 +27,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+> -    # remove broken symlink
+> -    rm bin/qtextasdata.py
+> -
+>      # not considered good practice pinning in install_requires
+> -    substituteInPlace setup.py --replace-fail 'six==' 'six>='
+> +    # rename package name to what we use
+> +    substituteInPlace setup.py \
+> +      --replace-fail 'six==' 'six>=' \
 
-diff --git a/pkgs/development/python-modules/rtb-data/default.nix b/pkgs/development/python-modules/rtb-data/default.nix
-index 0edf959b0549..370ed0d19cb7 100644
---- a/pkgs/development/python-modules/rtb-data/default.nix
-+++ b/pkgs/development/python-modules/rtb-data/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "rtb-data";
--  version = "2.0.0";
-+  version = "2.0.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "rtb_data";
-     inherit (finalAttrs) version;
--    hash = "sha256-RNdaiszJjnAxIe1Hi13zYE9G0JyinipwQy0pO6zSd2w=";
-+    hash = "sha256-DoVyWOoMaAeA80d3hL/qGi/Pmhpoz1vz29//S6uTkv0=";
-   };
- 
-   build-system = [ hatchling ];
+Did you consider using [`pythonRelaxDepsHook`](https://nixos.org/manual/nixpkgs/stable/#using-pythonrelaxdepshook)?
