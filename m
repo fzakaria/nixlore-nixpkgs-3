@@ -1,48 +1,43 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/systemd: guard features behind systemd build options
-Date: Sun, 27 Dec 2026 09:21:32 +0000
-Message-ID: <607972.patch.57ee9026db62@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/networkd: assert systemd build options
+Date: Sun, 27 Dec 2026 09:21:33 +0000
+Message-ID: <607972.patch.c51adcaa6245@nixpkgs.nixlore.dev>
 In-Reply-To: <607972@nixpkgs.nixlore.dev>
 References: <607972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607972/commits/57ee9026db62084db17532885ac3f5eedaa58293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607972/commits/c51adcaa6245bfdccce05f6da1849feb07bac887
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only add the `mymachines` nss when systemd is built `withMachined`.
-Same with the kernel module loading services and `withKmod`.
 ---
- nixos/modules/system/boot/systemd.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ nixos/modules/system/boot/networkd.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 621f1377f7af..8f85e2fec33d 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -78,10 +78,13 @@ let
-     "bluetooth.target"
-     "printer.target"
-     "smartcard.target"
--
-+  ]
-+  ++ optionals cfg.package.withKmod [
-     # Kernel module loading.
-     "systemd-modules-load.service"
-     "kmod-static-nodes.service"
-+  ]
-+  ++ [
-     "modprobe@.service"
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index e3cedb7bb2ed..7626438faae2 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -4358,6 +4358,20 @@ in
+   };
  
-     # Filesystems.
-@@ -613,7 +616,7 @@ in
-     system.nssDatabases = {
-       hosts = (
-         mkMerge [
--          (mkOrder 400 [ "mymachines" ]) # 400 to ensure it comes before resolve (which is 501)
-+          (mkIf cfg.package.withMachined (mkOrder 400 [ "mymachines" ])) # 400 to ensure it comes before resolve (which is 501)
-           (mkOrder 999 [ "myhostname" ]) # after files (which is 998), but before regular nss modules
-         ]
-       );
+   config = mkMerge [
++    {
++      assertions = [
++        {
++          assertion = config.systemd.network.enable -> config.systemd.package.withNetworkd;
++          message = "systemd.network.enable requires systemd.package to be built withNetworkd.";
++        }
++        {
++          assertion =
++            config.boot.initrd.enable && config.boot.initrd.systemd.network.enable
++            -> config.boot.initrd.systemd.package.withNetworkd;
++          message = "boot.initrd.systemd.network.enable requires config.boot.initrd.systemd.package to be built withNetworkd.";
++        }
++      ];
++    }
+     stage2Config
+     (mkIf config.boot.initrd.enable {
+       boot.initrd = stage1Config;
