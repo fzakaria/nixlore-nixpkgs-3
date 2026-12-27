@@ -1,41 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rivalcfg: fix build with flit-core 4, enable tests
-Date: Sun, 27 Dec 2026 03:22:20 +0000
-Message-ID: <607451.c8110737437@nixpkgs.nixlore.dev>
-In-Reply-To: <607451@nixpkgs.nixlore.dev>
-References: <607451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cython: add smoke test to passthru.tests
+Date: Sun, 27 Dec 2026 03:23:52 +0000
+Message-ID: <600512.merged.1798341832@nixpkgs.nixlore.dev>
+In-Reply-To: <600512@nixpkgs.nixlore.dev>
+References: <600512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607451#issuecomment-8110737437
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600512
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607451`
-Commit: `0fce2c822946f3c3a1936d1647653dd0414b789b`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- rivalcfg
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- rivalcfg
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- rivalcfg
+Merged into master as 2b1a5cfa3e8f0395d914c9e22464b75356840794.
