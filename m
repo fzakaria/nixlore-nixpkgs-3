@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitbeaker-cli: 44.1.10 -> 44.2.1
-Date: Sun, 27 Dec 2026 05:56:28 +0000
-Message-ID: <607934.patch.e2275fbd813e@nixpkgs.nixlore.dev>
-In-Reply-To: <607934@nixpkgs.nixlore.dev>
-References: <607934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: support darwin
+Date: Sun, 27 Dec 2026 05:42:40 +0000
+Message-ID: <604033.rc5064721924@nixpkgs.nixlore.dev>
+In-Reply-To: <604033.patch.8b60ea741709@nixpkgs.nixlore.dev>
+References: <604033@nixpkgs.nixlore.dev> <604033.patch.8b60ea741709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607934/commits/e2275fbd813e354f8dae6636baa328e97e92538e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#discussion_r5064721924
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitbeaker-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/je/jellyfin-mpv-shim/darwin-posix-config.patch b/pkgs/by-name/je/jellyfin-mpv-shim/darwin-posix-config.patch
 
-diff --git a/pkgs/by-name/gi/gitbeaker-cli/package.nix b/pkgs/by-name/gi/gitbeaker-cli/package.nix
-index 482dbfc69564..0da7c3ed85c6 100644
---- a/pkgs/by-name/gi/gitbeaker-cli/package.nix
-+++ b/pkgs/by-name/gi/gitbeaker-cli/package.nix
-@@ -13,13 +13,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gitbeaker-cli";
--  version = "44.1.10";
-+  version = "44.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "jdalrymple";
-     repo = "gitbeaker";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-V4jXhJlkyAHNqWWZHU/SuTRTuQyil52u/QTF7Pz9CGQ=";
-+    hash = "sha256-ZQNVWoj0frwrsx7t8vWuQQQLm8B4GBTa9Dsl4ABgEwY=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+Please remove this. The patch is malformed and only works by accident.
+
+The reasoning for the XDG move doesn't seem to hold up either: `home.file` can write to `Library/Application Support/jellyfin-mpv-shim/`, and the home-manager module is linux-only anyway.
