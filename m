@@ -1,53 +1,50 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dgraph: 25.5.1 -> 25.5.2
-Date: Sun, 27 Dec 2026 16:45:32 +0000
-Message-ID: <608127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dgraph: 25.5.1 -> 25.5.2
+Date: Sun, 27 Dec 2026 16:45:33 +0000
+Message-ID: <608127.patch.389041012273@nixpkgs.nixlore.dev>
+In-Reply-To: <608127@nixpkgs.nixlore.dev>
+References: <608127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608127/commits/3890410122734bb46c6690b9c4c249a3884e74f0
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes CVE-2026-142181
-
-Closes #599312
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608127
-base-commit: ed20ecc924756b934e27fb0b109f74a02e9a1876
+ pkgs/by-name/dg/dgraph/package.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/dg/dgraph/package.nix b/pkgs/by-name/dg/dgraph/package.nix
+index 38d4d4eb78b1..3a639b9fecc2 100644
+--- a/pkgs/by-name/dg/dgraph/package.nix
++++ b/pkgs/by-name/dg/dgraph/package.nix
+@@ -9,13 +9,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "dgraph";
+-  version = "25.5.1";
++  version = "25.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "dgraph-io";
+     repo = "dgraph";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-jkvzO+9MVEPx49rfS+4exGvNHmuj1rNeIh3RsBbR+9w=";
++    hash = "sha256-udv/DBvaoDHf1pofyx5Jt+8z089BNMeRKserbeE55zk=";
+   };
+ 
+   vendorHash = "sha256-AwiUJAPQq8xF6Z+3l2XrVPX2Fgdeyn12yiDxDYfteqI=";
+@@ -58,10 +58,5 @@ buildGoModule (finalAttrs: {
+     # Apache 2.0 because we use only build "oss"
+     license = lib.licenses.asl20;
+     mainProgram = "dgraph";
+-
+-    knownVulnerabilities = [
+-      # https://github.com/nixos/nixpkgs/issues/599312
+-      "CVE-2026-142181"
+-    ];
+   };
+ })
