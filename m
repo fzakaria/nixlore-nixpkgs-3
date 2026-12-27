@@ -1,28 +1,52 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/initrd: add PKCS#11 support for LUKS unlocking
-Date: Fri, 25 Dec 2026 21:15:41 +0000
-Message-ID: <607101.rc5057171908@nixpkgs.nixlore.dev>
-In-Reply-To: <607101.patch.f36df68642de@nixpkgs.nixlore.dev>
-References: <607101@nixpkgs.nixlore.dev> <607101.patch.f36df68642de@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] azurite: enable strictDeps, structuredAttrs, fix unpatched shebang, use tag
+Date: Sun, 27 Dec 2026 01:43:39 +0000
+Message-ID: <607845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607101#discussion_r5057171908
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607845
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225211541.6uxv5IgbvhzVtREHXYUZrQdokR8f_1xEW4uCQ8BqBtc@z>
 
-> diff --git a/nixos/modules/system/boot/systemd/pcscd.nix b/nixos/modules/system/boot/systemd/pcscd.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +      ]
-> +      ++ cfg.plugins;
-> +
-> +      # Reproduce the upstream smartcard.target, shipped by systemd
-> +      # as an example unit rather than an installed system unit.
-> +      #
-> +      # Activated by systemd's smart card reader udev rules.
-> +      targets.smartcard = {
+No change in CA hash of the output after the first two commits (when cherry-picked onto master).
+Third commit fixes the impure shebang.
 
-This can just be in `additionalUpstreamUnits`, no?
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607845
+base-commit: 7c4874de822b904a9cf182bf668178c31520d65e
