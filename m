@@ -1,33 +1,34 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] nemorosa: substituteInPlace -> pythonRelaxBuildSystem for uv_build
-Date: Sun, 27 Dec 2026 04:26:50 +0000
-Message-ID: <607904.patch.6fe44345b43f@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] proselint: substituteInPlace -> pythonRelaxBuildSystem for uv_build
+Date: Sun, 27 Dec 2026 04:26:51 +0000
+Message-ID: <607904.patch.90f4c6000879@nixpkgs.nixlore.dev>
 In-Reply-To: <607904@nixpkgs.nixlore.dev>
 References: <607904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607904/commits/6fe44345b43f375904caecdb03776050dd03eefa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607904/commits/90f4c6000879e71019102b64776f3c38b24c3cd8
 X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/nemorosa/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/by-name/pr/proselint/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ne/nemorosa/package.nix b/pkgs/by-name/ne/nemorosa/package.nix
-index a1030892425d..e51c1bdc6b8a 100644
---- a/pkgs/by-name/ne/nemorosa/package.nix
-+++ b/pkgs/by-name/ne/nemorosa/package.nix
-@@ -20,9 +20,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   pythonRelaxDeps = true;
+diff --git a/pkgs/by-name/pr/proselint/package.nix b/pkgs/by-name/pr/proselint/package.nix
+index 538ad8b0500d..e97c378f1bc4 100644
+--- a/pkgs/by-name/pr/proselint/package.nix
++++ b/pkgs/by-name/pr/proselint/package.nix
+@@ -17,10 +17,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     hash = "sha256-Oj5WY+YcngcaVjDq2xcnTeyvO7HnAhKdNE+h4fFa6zA=";
+   };
  
-   # `build-system` requirements are seemingly not covered by pythonRelaxDeps
 -  postPatch = ''
--    sed -i 's/requires = \["uv_build.*"\]/requires = ["uv_build"]/' pyproject.toml
+-    substituteInPlace pyproject.toml \
+-      --replace "uv_build>=0.7.22,<0.8.0" uv_build
 -  '';
 +  pythonRelaxBuildSystem = [ "uv_build" ];
  
-   build-system = with python3Packages; [ uv-build ];
+   build-system = [ python3Packages.uv-build ];
  
