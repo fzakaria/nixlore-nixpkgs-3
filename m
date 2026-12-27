@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/38] Merge master into staging-nixos
-Date: Thu, 24 Dec 2026 09:06:38 +0000
-Message-ID: <606823.patch.6ec91ecb30b5@nixpkgs.nixlore.dev>
-In-Reply-To: <606823@nixpkgs.nixlore.dev>
-References: <606823@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Sun, 27 Dec 2026 12:07:24 +0000
+Message-ID: <562905.c8119921021@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/6ec91ecb30b542be375e20ee987ecb7760258207
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-8119921021
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6ec91ecb30b542be375e20ee987ecb7760258207 is a merge and has no patch of its own.]
+Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/52105970175).
