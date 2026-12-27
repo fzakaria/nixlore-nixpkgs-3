@@ -1,409 +1,62 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fakeredis: fix Darwin build
-Date: Sun, 27 Dec 2026 01:31:31 +0000
-Message-ID: <607826.c8108723005@nixpkgs.nixlore.dev>
-In-Reply-To: <607826@nixpkgs.nixlore.dev>
-References: <607826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: substituteInPlace -> pythonRelaxBuildSystem for poetry-core
+Date: Sun, 27 Dec 2026 01:32:21 +0000
+Message-ID: <607841.c8108739336@nixpkgs.nixlore.dev>
+In-Reply-To: <607841@nixpkgs.nixlore.dev>
+References: <607841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607826#issuecomment-8108723005
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607841#issuecomment-8108739336
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · cab2ad940769171a730e3e1cb424ccab55d6a6a3 → 780b619daa2152436b7ebeca6d6f4a6214e7349b
-```sh
-npb -s aarch64-darwin --base cab2ad940769171a730e3e1cb424ccab55d6a6a3 --head cab2ad940769171a730e3e1cb424ccab55d6a6a3 --patch cab2ad940769171a730e3e1cb424ccab55d6a6a3...780b619daa2152436b7ebeca6d6f4a6214e7349b
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+## `nixpkgs-review` result
 
-### `aarch64-darwin`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-🚫 → ❌ · 2 packages
-- `python314Packages.django-health-check`
-- `python314Packages.githubkit`
+Command: `nixpkgs-review pr 607841`
+Commit: `a76aa6ee06313a285f3d601ad9ac4c22a90425e7`
 
-🚫 → 🚫 · 376 packages (359 unique)
-- `aclpubcheck.tests.example-pdf`
-- `aclpubcheck`
-- `agentic-radar`
-- `aider-chat-full`
-- `aider-chat-with-browser`
-- `aider-chat-with-help`
-- `apkleaks`
-- `azure-cli-extensions.rdbms-connect.tests.azWithExtension`
-- `azure-cli-extensions.rdbms-connect`
-- `beatprints`
-- `beets.tests.mpd-plugins-really-disabled` = `python314Packages.beets.tests.mpd-plugins-really-disabled`
-- `beets.tests.single-plugin-autobpm` = `python314Packages.beets.tests.single-plugin-autobpm`
-- `beets.tests.with-mpd-plugins-disabled` = `python314Packages.beets.tests.with-mpd-plugins-disabled`
-- `beets.tests.with-new-builtin-plugin` = `python314Packages.beets.tests.with-new-builtin-plugin`
-- `beets.tests.with-single-plugin-autobpm` = `python314Packages.beets.tests.with-single-plugin-autobpm`
-- `beets` = `python314Packages.beets`
-- `cai`
-- `cartography`
-- `cgt-calc`
-- `cve-bin-tool`
-- `das`
-- `deeptools`
-- `exegol`
-- `flatten-references-graph`
-- `headroom`
-- `heretic` = `python314Packages.heretic-llm`
-- `hindsight-api-slim`
-- `humanbound`
-- `jadx`
-- `kirocrew`
-- `libretranslate` = `python314Packages.libretranslate`
-- `mapproxy`
-- `marimo` = `python314Packages.marimo`
-- `markitdown-mcp`
-- `markitdown` = `python314Packages.markitdown`
-- `mlflow-server`
-- `molbar` = `python314Packages.molbar`
-- `multiqc`
-- `mycli`
-- `ome_zarr` = `python314Packages.ome-zarr`
-- `open-webui.tests.open-webui`
-- `open-webui`
-- `overturemaps`
-- `pandera`
-- `paperless-ngx`
-- `piper-tts`
-- `plamo-translate`
-- `prowler`
-- `python314Packages.albumentationsx`
-- `python314Packages.alphashape`
-- `python314Packages.altair`
-- `python314Packages.amd-quark`
-- `python314Packages.antspyx`
-- `python314Packages.apache-beam`
-- `python314Packages.apricot-select.tests.check`
-- `python314Packages.apricot-select`
-- `python314Packages.argos-translate-files`
-- `python314Packages.argostranslate`
-- `python314Packages.arviz-base`
-- `python314Packages.arviz-plots`
-- `python314Packages.arviz`
-- `python314Packages.async-geotiff`
-- `python314Packages.backtesting`
-- `python314Packages.basemap`
-- `python314Packages.batchgenerators`
-- `python314Packages.bayesian-optimization`
-- `python314Packages.beat-this`
-- `python314Packages.beetcamp.tests.beets-with-beetcamp`
-- `python314Packages.beetcamp`
-- `python314Packages.biosppy`
-- `python314Packages.bokeh`
-- `python314Packages.bqplot`
-- `python314Packages.bqscales`
-- `python314Packages.bsuite`
-- `python314Packages.bumps`
-- `python314Packages.captum`
-- `python314Packages.cartopy`
-- `python314Packages.catboost`
-- `python314Packages.category-encoders`
-- `python314Packages.celery-redbeat`
-- `python314Packages.cf-xarray`
-- `python314Packages.cltk`
-- `python314Packages.cmdstanpy`
-- `python314Packages.cnvkit`
-- `python314Packages.codecarbon`
-- `python314Packages.coiled`
-- `python314Packages.cometx`
-- `python314Packages.compressai`
-- `python314Packages.corner`
-- `python314Packages.cyclebane`
-- `python314Packages.daft`
-- `python314Packages.dash-bootstrap-components`
-- `python314Packages.dash-bootstrap-templates`
-- `python314Packages.dash`
-- `python314Packages.dask-glm`
-- `python314Packages.dask-ml`
-- `python314Packages.datashader`
-- `python314Packages.dedalus`
-- `python314Packages.dedupe.tests.benchmarks`
-- `python314Packages.dedupe`
-- `python314Packages.defeatbeta-api`
-- `python314Packages.derivative`
-- `python314Packages.dscribe`
-- `python314Packages.earth2studio`
-- `python314Packages.encodec`
-- `python314Packages.energyflow`
-- `python314Packages.experiment-utilities`
-- `python314Packages.explorerscript`
-- `python314Packages.extra-streamlit-components`
-- `python314Packages.fast-hdbscan`
-- `python314Packages.fastai`
-- `python314Packages.fastcan`
-- `python314Packages.fireworks-ai`
-- `python314Packages.flowmc`
-- `python314Packages.flyingsquid`
-- `python314Packages.folium`
-- `python314Packages.formulaic`
-- `python314Packages.geoarrow-pyarrow`
-- `python314Packages.geoarrow-rust-core`
-- `python314Packages.geoarrow-rust-io.tests.geoarrow-rust-tests` = `python314Packages.geoarrow-rust-core.tests.geoarrow-rust-tests`
-- `python314Packages.geoarrow-rust-io`
-- `python314Packages.geodatasets`
-- `python314Packages.geopandas`
-- `python314Packages.geoparquet`
-- `python314Packages.google-cloud-aiplatform`
-- `python314Packages.gpytorch`
-- `python314Packages.grad-cam`
-- `python314Packages.great-tables`
-- `python314Packages.hdbscan`
-- `python314Packages.hmmlearn`
-- `python314Packages.holoviews`
-- `python314Packages.hvplot`
-- `python314Packages.igraph`
-- `python314Packages.imagededup`
-- `python314Packages.imbalanced-learn`
-- `python314Packages.inequality`
-- `python314Packages.intake`
-- `python314Packages.iplotx`
-- `python314Packages.ipydatagrid`
-- `python314Packages.ipydatawidgets`
-- `python314Packages.itables`
-- `python314Packages.jaxopt`
-- `python314Packages.k-diffusion`
-- `python314Packages.kmapper`
-- `python314Packages.kokoro`
-- `python314Packages.kotsu`
-- `python314Packages.labelbox`
-- `python314Packages.langchain-fireworks`
-- `python314Packages.langchain-huggingface`
-- `python314Packages.layoutparser`
-- `python314Packages.leidenalg`
-- `python314Packages.libpysal`
-- `python314Packages.librosa`
-- `python314Packages.lida`
-- `python314Packages.lifelines`
-- `python314Packages.lightgbm`
-- `python314Packages.lime`
-- `python314Packages.linearmodels`
-- `python314Packages.livelossplot`
-- `python314Packages.llama-index-embeddings-huggingface`
-- `python314Packages.llm-sentence-transformers.tests.llm-sentence-transformers`
-- `python314Packages.llm-sentence-transformers`
-- `python314Packages.lm-eval`
-- `python314Packages.manifest-ml`
-- `python314Packages.mapclassify`
-- `python314Packages.mhcflurry`
-- `python314Packages.mlcroissant`
-- `python314Packages.mlflow`
-- `python314Packages.mlrose`
-- `python314Packages.mlx-lm`
-- `python314Packages.mlxtend`
-- `python314Packages.mmcv`
-- `python314Packages.mmengine`
-- `python314Packages.momepy`
-- `python314Packages.morecantile`
-- `python314Packages.mrsqm`
-- `python314Packages.msticpy`
-- `python314Packages.muscima`
-- `python314Packages.narwhals`
-- `python314Packages.nbsmoke`
-- `python314Packages.neurokit2`
-- `python314Packages.niaaml`
-- `python314Packages.niaarm`
-- `python314Packages.niaclass`
-- `python314Packages.nianet`
-- `python314Packages.nilearn`
-- `python314Packages.niworkflows`
-- `python314Packages.obspy`
-- `python314Packages.odc-geo`
-- `python314Packages.odc-loader`
-- `python314Packages.odc-stac`
-- `python314Packages.ome-zarr-models`
-- `python314Packages.omrdatasettools`
-- `python314Packages.onnxmltools`
-- `python314Packages.openai-agents`
-- `python314Packages.opentsne.tests.pytest`
-- `python314Packages.opentsne`
-- `python314Packages.optuna-dashboard`
-- `python314Packages.optuna`
-- `python314Packages.osmnx`
-- `python314Packages.osmpythontools`
-- `python314Packages.pandantic`
-- `python314Packages.pandas-flavor`
-- `python314Packages.pandas-stubs`
-- `python314Packages.pandera`
-- `python314Packages.panel-material-ui`
-- `python314Packages.panel`
-- `python314Packages.pdfplumber`
-- `python314Packages.persim`
-- `python314Packages.pgmpy`
-- `python314Packages.pingouin`
-- `python314Packages.pint-xarray`
-- `python314Packages.plopp`
-- `python314Packages.plotly`
-- `python314Packages.plotnine`
-- `python314Packages.pmdarima`
-- `python314Packages.pomegranate`
-- `python314Packages.ppscore`
-- `python314Packages.prophet`
-- `python314Packages.pyannote-audio`
-- `python314Packages.pyannote-metrics`
-- `python314Packages.pyannote-pipeline`
-- `python314Packages.pybids`
-- `python314Packages.pydantic-zarr`
-- `python314Packages.pydeprecate`
-- `python314Packages.pygmt`
-- `python314Packages.pygrib`
-- `python314Packages.pyiceberg`
-- `python314Packages.pyinterp`
-- `python314Packages.pykrige`
-- `python314Packages.pyldavis`
-- `python314Packages.pylette`
-- `python314Packages.pymc`
-- `python314Packages.pymoo`
-- `python314Packages.pynndescent`
-- `python314Packages.pyproj`
-- `python314Packages.pyreadstat`
-- `python314Packages.pysbd`
-- `python314Packages.pyseries`
-- `python314Packages.pysindy`
-- `python314Packages.pythreejs`
-- `python314Packages.pytorch-bench`
-- `python314Packages.pytorch-metric-learning`
-- `python314Packages.pytorch-tabnet`
-- `python314Packages.qcodes-contrib-drivers`
-- `python314Packages.qcodes`
-- `python314Packages.quantile-forest`
-- `python314Packages.quantulum3`
-- `python314Packages.qudida`
-- `python314Packages.recordlinkage`
-- `python314Packages.reflex.tests.reflex-components-internal`
-- `python314Packages.reflex.tests.reflex-docgen`
-- `python314Packages.reflex.tests.reflex-no-checks`
-- `python314Packages.reflex.tests.reflex-site-shared`
-- `python314Packages.reflex`
-- `python314Packages.rio-tiler`
-- `python314Packages.rioxarray`
-- `python314Packages.ripser`
-- `python314Packages.ruida-pa`
-- `python314Packages.sagemaker-mlflow`
-- `python314Packages.saiph`
-- `python314Packages.sasmodels`
-- `python314Packages.scalib`
-- `python314Packages.scikit-learn`
-- `python314Packages.scikit-survival.tests.full`
-- `python314Packages.scikit-survival`
-- `python314Packages.scikit-tda`
-- `python314Packages.sciline`
-- `python314Packages.scipp`
-- `python314Packages.scippneutron`
-- `python314Packages.scippnexus`
-- `python314Packages.sentence-transformers`
-- `python314Packages.seqeval`
-- `python314Packages.shap`
-- `python314Packages.shiny`
-- `python314Packages.silero-vad`
-- `python314Packages.skggm`
-- `python314Packages.skl2onnx`
-- `python314Packages.sklearn-compat`
-- `python314Packages.sklearn2pmml`
-- `python314Packages.skops`
-- `python314Packages.skorch`
-- `python314Packages.snorkel`
-- `python314Packages.spacy-curated-transformers`
-- `python314Packages.spacy-loggers.tests.pytest`
-- `python314Packages.spacy-loggers`
-- `python314Packages.spacy-lookups-data`
-- `python314Packages.spacy-transformers`
-- `python314Packages.spacy`
-- `python314Packages.spatial-image`
-- `python314Packages.speechbrain`
-- `python314Packages.spyder-kernels`
-- `python314Packages.sqlframe`
-- `python314Packages.st-pages`
-- `python314Packages.storage3`
-- `python314Packages.streamlit-avatar`
-- `python314Packages.streamlit-card`
-- `python314Packages.streamlit-echarts`
-- `python314Packages.streamlit-folium`
-- `python314Packages.streamlit-kpi-card`
-- `python314Packages.streamlit-notify`
-- `python314Packages.supabase`
-- `python314Packages.supervision`
-- `python314Packages.sweeps`
-- `python314Packages.synergy`
-- `python314Packages.tadasets`
-- `python314Packages.tcia-utils`
-- `python314Packages.templateflow`
-- `python314Packages.textacy`
-- `python314Packages.textnets`
-- `python314Packages.tinygrad`
-- `python314Packages.torch-audiomentations`
-- `python314Packages.torch-pitch-shift`
-- `python314Packages.torchaudio`
-- `python314Packages.torchcrepe`
-- `python314Packages.torchlibrosa`
-- `python314Packages.trackers`
-- `python314Packages.traittypes`
-- `python314Packages.translatehtml`
-- `python314Packages.trectools`
-- `python314Packages.troi`
-- `python314Packages.tsfresh`
-- `python314Packages.umap-learn`
-- `python314Packages.unstructured-inference`
-- `python314Packages.unstructured`
-- `python314Packages.vega`
-- `python314Packages.vegafusion`
-- `python314Packages.vowpalwabbit`
-- `python314Packages.wandb`
-- `python314Packages.wktutils`
-- `python314Packages.xarray-dataclass`
-- `python314Packages.xarray-dataclasses`
-- `python314Packages.xarray-einstats`
-- `python314Packages.xarray`
-- `python314Packages.xclim`
-- `quark-engine`
-- `ramalama.tests.mlx`
-- `ramalama.tests.nocontainer`
-- `ramalama.tests.withoutPodman`
-- `ramalama`
-- `redlist`
-- `rembg`
-- `rosbag-resurrector` = `python314Packages.rosbag-resurrector`
-- `sigwood`
-- `smbcrawler`
-- `sphinx-gallery` = `python314Packages.sphinx-gallery`
-- `spoolman`
-- `sptk`
-- `streamlit` = `python314Packages.streamlit`
-- `theharvester`
-- `tocpdf`
-- `tts.tests.pytest`
-- `tts`
-- `unstructured-api`
-- `vectorcode`
-- `vimPlugins.vectorcode-nvim`
-- `whisper-ctranslate2`
-- `whisperx` = `python314Packages.whisperx`
-- `wyoming-piper`
+---
+### `x86_64-linux`
 
-🚫 → ✅ · 11 packages
-- `databricks-sql-cli`
-- `pdm.tests.version`
-- `pdm`
-- `python314Packages.databricks-sql-connector`
-- `python314Packages.dockerflow`
-- `python314Packages.fastapi-mail`
-- `python314Packages.hishel`
-- `python314Packages.opentelemetry-instrumentation-redis`
-- `python314Packages.pybreaker`
-- `python315Packages.opentelemetry-instrumentation-redis`
-- `python315Packages.pybreaker`
+  ❌ 3 packages failed to build:
 
-❌ → ✅ · 2 packages
-- `python314Packages.fakeredis`
-- `python315Packages.fakeredis`
+- python314Packages.aioambient
+- tests.home-assistant-components.ambient_network
+- tests.home-assistant-components.ambient_station
+
+  ✅ 6 packages built:
+
+- python314Packages.aioguardian
+- python314Packages.python-melcloud
+- python314Packages.python-snoo
+- tests.home-assistant-components.guardian
+- tests.home-assistant-components.melcloud
+- tests.home-assistant-components.snoo
+
+---
+
+python314Packages.aioambient
+<pre>    _preprocess_async_fixtures(collector, _HOLDER)
+/nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:251: in _preprocess_async_fixtures
+    for fixtures in fixturemanager._arg2fixturedefs.values():
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: &#x27;FixtureManager&#x27; object has no attribute &#x27;_arg2fixturedefs&#x27;. Did you mean: &#x27;_arg2node2fixturedefs&#x27;?
+=============================== warnings summary ===============================
+../../nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:14
+../../nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:14
+  /nix/store/hcyxcm02r5niqbx012fslk9ndcyns4r6-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:14: DeprecationWarning: &#x27;asyncio.AbstractEventLoopPolicy&#x27; is deprecated and slated for removal in Python 3.16
+    from asyncio import AbstractEventLoop, AbstractEventLoopPolicy
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_api.py - AttributeError: &#x27;FixtureManager&#x27; object has no attribute &#x27;_arg2fixturedefs&#x27;...
+ERROR tests/test_climate_utils.py - AttributeError: &#x27;FixtureManager&#x27; object has no attribute &#x27;_arg2fixturedefs&#x27;...
+ERROR tests/test_open_api.py - AttributeError: &#x27;FixtureManager&#x27; object has no attribute &#x27;_arg2fixturedefs&#x27;...
+ERROR tests/test_util.py - AttributeError: &#x27;FixtureManager&#x27; object has no attribute &#x27;_arg2fixturedefs&#x27;...
+ERROR tests/test_websocket.py - AttributeError: &#x27;FixtureManager&#x27; object has no attribute &#x27;_arg2fixturedefs&#x27;...
+!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!!
+======================== 2 warnings, 5 errors in 0.57s =========================</pre>
