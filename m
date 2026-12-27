@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2026-12-23 -> 2026-12-24
-Date: Sun, 27 Dec 2026 08:25:12 +0000
-Message-ID: <607956.patch.40d49c189d9e@nixpkgs.nixlore.dev>
-In-Reply-To: <607956@nixpkgs.nixlore.dev>
-References: <607956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-next-26.11] zsh: 5.9.2 -> 5.9.3
+Date: Sun, 27 Dec 2026 08:25:24 +0000
+Message-ID: <607957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607956/commits/40d49c189d9ed4b59aa288fced1001b5b3c31860
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607957
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/exploitdb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-next-26.11`, triggered by a label in #604492.
 
-diff --git a/pkgs/by-name/ex/exploitdb/package.nix b/pkgs/by-name/ex/exploitdb/package.nix
-index acc02df67658..8d47ac38ca72 100644
---- a/pkgs/by-name/ex/exploitdb/package.nix
-+++ b/pkgs/by-name/ex/exploitdb/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "exploitdb";
--  version = "2026-12-23";
-+  version = "2026-12-24";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = "exploitdb";
-     tag = finalAttrs.version;
--    hash = "sha256-7QIUa7nVB5h2u6qK4Ig25eUjB5q6G+GjLnNfp94Oj0c=";
-+    hash = "sha256-v4YRRJZ9jOG+s166QJMCIi/ON3eAEMFA/4Ne48UGUBE=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607957
+base-commit: 9d6caf8c95a3597ffce15b6b538afbc7901452c8
