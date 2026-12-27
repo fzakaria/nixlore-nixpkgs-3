@@ -1,54 +1,64 @@
-From: "curoky" <cccuroky@gmail.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] temporal_capi: fix installCheckPhase for cross and static builds
-Date: Sun, 27 Dec 2026 04:26:16 +0000
-Message-ID: <607904.patch.1b614e8ff03f@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] ffmpeg_{4,6,7,8,9,}{,-headless,-full}: fix compat with vulkan-headers 1.4.370
+Date: Sun, 27 Dec 2026 04:26:17 +0000
+Message-ID: <607904.patch.81b72d52b429@nixpkgs.nixlore.dev>
 In-Reply-To: <607904@nixpkgs.nixlore.dev>
 References: <607904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607904/commits/1b614e8ff03f23cb3fb4b1bba0460309ddb7d8d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607904/commits/81b72d52b429e602583c6f41f1ea70a284006094
 X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`installCheckPhase` invoked bare `pkg-config`, `cc`, and `c++` and passed
-the combined `--cflags --libs` flags before the source file, which broke
-both cross-compilation (where tools are target-prefixed) and static
-linking (where `-ltemporal_capi` must follow the source file).
-
-Use `$PKG_CONFIG`, `$CC`, and `$CXX`, split `CFLAGS` and `LIBS` so
-`$LIBS` comes after the source file, and guard `doInstallCheck` with
-`stdenv.buildPlatform.canExecute stdenv.hostPlatform`.
 ---
- pkgs/by-name/te/temporal_capi/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/ffmpeg/generic.nix | 35 ++++++++++++++++++-
+ 1 file changed, 34 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/te/temporal_capi/package.nix b/pkgs/by-name/te/temporal_capi/package.nix
-index 9442a6953ac7..fe6edbf39318 100644
---- a/pkgs/by-name/te/temporal_capi/package.nix
-+++ b/pkgs/by-name/te/temporal_capi/package.nix
-@@ -77,7 +77,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 8f26712479ea..54341206e90c 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -498,7 +498,40 @@ stdenv.mkDerivation (
+           url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/c54710db21c1827dbc3e47658a562525af0fe528";
+           hash = "sha256-ENpPDEHtl3kj/UF52hfV+LwvO7CUaK8UvTy+OAYlWFw=";
+         })
+-      ];
++      ]
++      # Backported upstream, but not yet included in the packaged releases.
++      ++ optionals (lib.versionAtLeast version "6.1" && lib.versionOlder version "6.1.8") [
++        (fetchpatch2 {
++          name = "vulkan-headers-1.4.370-compat.patch";
++          url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/fe5f59195d1b8f1293ffeaaea0a49a243e024f09";
++          hash = "sha256-ABiR5nddpcBEnzc0x7rCw1CtgZ+YZm0LL0vG8m6a1fg=";
++        })
++      ]
++      ++ optionals (lib.versionAtLeast version "7.1" && lib.versionOlder version "7.1.7") [
++        (fetchpatch2 {
++          name = "vulkan-headers-1.4.370-compat.patch";
++          url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/01ca66321fb97f246cfbd27633a121e442704262";
++          hash = "sha256-KPgNwSHfVcR9snv5F4m3Z/q3t2tpynS/SfcJeW+HtE4=";
++        })
++        (fetchpatch2 {
++          name = "ffplay-vulkan-headers-1.4.370-compat.patch";
++          url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/186ab6ca57c2c0cde23160e25fe0abcd7b61e190";
++          hash = "sha256-bfvm5fBK6dUjJKL8RdBJu5oj+svFNHSr2BI+qmVVCLQ=";
++        })
++      ]
++      ++
++        optionals
++          (
++            (lib.versionAtLeast version "8.1" && lib.versionOlder version "8.1.5")
++            || (lib.versionAtLeast version "9.1" && lib.versionOlder version "9.1.1")
++          )
++          [
++            (fetchpatch2 {
++              name = "vulkan-headers-1.4.370-compat.patch";
++              url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/8538c65284488a4d6fb16e1a2f1624269b98e7bc";
++              hash = "sha256-v7WacxSZ09WGyXi2rJ38pUkjPPsGYU1hygu/JVVgWkc=";
++            })
++          ];
  
-   # We don't want to run Rust checks, we only check the resulting lib using C/C++ in the installCheckPhase.
-   doCheck = false;
--  doInstallCheck = true;
-+  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-   nativeInstallCheckInputs = [
-     stdenv.cc
-     pkg-config
-@@ -85,10 +85,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   installCheckPhase = ''
-     runHook preInstallCheck
- 
--    FLAGS=$(PKG_CONFIG_PATH="$dev/lib/pkgconfig" pkg-config --cflags --libs temporal_capi)
--    cc $FLAGS temporal_capi/tests/c/simple.c -o c_test
-+    CFLAGS=$(PKG_CONFIG_PATH="$dev/lib/pkgconfig" "$PKG_CONFIG" --cflags temporal_capi)
-+    LIBS=$(PKG_CONFIG_PATH="$dev/lib/pkgconfig" "$PKG_CONFIG" --libs temporal_capi)
-+    "$CC" $CFLAGS temporal_capi/tests/c/simple.c -o c_test $LIBS
-     ./c_test
--    c++ $FLAGS temporal_capi/tests/cpp/simple.cpp -o cpp_test
-+    "$CXX" $CFLAGS temporal_capi/tests/cpp/simple.cpp -o cpp_test $LIBS
-     ./cpp_test
- 
-     runHook postInstallCheck
+     configurePlatforms = [ ];
+     setOutputFlags = false; # Only accepts some of them
