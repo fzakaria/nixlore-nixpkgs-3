@@ -1,12 +1,12 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] powermanga: 0.93.1 -> 0.93.1-unstable-2022-02-22, fix build on darwin
-Date: Sun, 27 Dec 2026 13:36:14 +0000
-Message-ID: <597910.r6521580094@nixpkgs.nixlore.dev>
-In-Reply-To: <597910@nixpkgs.nixlore.dev>
-References: <597910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tecnoballz: store high scores in the data directory, fix saving settings
+Date: Sun, 27 Dec 2026 13:36:58 +0000
+Message-ID: <605486.r6521583687@nixpkgs.nixlore.dev>
+In-Reply-To: <605486@nixpkgs.nixlore.dev>
+References: <605486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597910#pullrequestreview-6521580094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605486#pullrequestreview-6521583687
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
