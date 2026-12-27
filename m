@@ -1,34 +1,24 @@
-From: "Akshay Kakatkar" <me@kakatkarakshay.dev>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/netbird: keep routing policy rules under systemd-networkd
-Date: Mon, 21 Dec 2026 19:33:50 +0000
-Message-ID: <605664.patch.ac07eeafb82b@nixpkgs.nixlore.dev>
-In-Reply-To: <605664@nixpkgs.nixlore.dev>
-References: <605664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netbird: keep routing policy rules under systemd-networkd
+Date: Sun, 27 Dec 2026 09:43:35 +0000
+Message-ID: <605664.rc5065588150@nixpkgs.nixlore.dev>
+In-Reply-To: <605664.patch.ac07eeafb82b@nixpkgs.nixlore.dev>
+References: <605664@nixpkgs.nixlore.dev> <605664.patch.ac07eeafb82b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605664/commits/ac07eeafb82bd237ab0f05719f2149ff01ccdea6
-X-GitHub-Login: KakatkarAkshay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605664#discussion_r5065588150
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227094335.IbexADIYVFwOP8mVV6Ac-KH2XRZjEYe3biQQoOACan8@z>
 
-Assisted-by: Claude Code (claude-opus-5-5)
-Assisted-by: Claude Code (claude-opus-5-6)
----
- nixos/modules/services/networking/netbird.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/nixos/modules/services/networking/netbird.nix b/nixos/modules/services/networking/netbird.nix
+> @@ -571,6 +571,11 @@ in
+>          )
+>        );
+>  
+> +      # Prevent networkd from clearing NetBird's routing policy rules, as `netbird service install` does.
+> +      systemd.network.config.networkConfig = mkIf config.networking.useNetworkd {
 
-diff --git a/nixos/modules/services/networking/netbird.nix b/nixos/modules/services/networking/netbird.nix
-index 1142a216ed4f..07dfb5d40a8c 100644
---- a/nixos/modules/services/networking/netbird.nix
-+++ b/nixos/modules/services/networking/netbird.nix
-@@ -571,6 +571,9 @@ in
-         )
-       );
- 
-+      # Prevent networkd from clearing NetBird's routing policy rules, as `netbird service install` does.
-+      systemd.network.config.networkConfig.ManageForeignRoutingPolicyRules = mkDefault false;
-+
-       environment.etc = toClientAttrs (
-         client:
-         nameValuePair "${client.dir.baseName}/config.d/50-nixos.json" {
+That's the wrong condition, it should probably be unconditional really.
