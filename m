@@ -1,51 +1,42 @@
-From: "caverav" <caverav@users.noreply.github.com>
+From: "Camilo Vera" <camilo@fvv.cl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gogcli: 0.49.0 -> 0.52.0
-Date: Sun, 27 Dec 2026 00:11:09 +0000
-Message-ID: <607824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gogcli: 0.49.0 -> 0.52.0
+Date: Sun, 27 Dec 2026 00:11:10 +0000
+Message-ID: <607824.patch.26073cc83564@nixpkgs.nixlore.dev>
+In-Reply-To: <607824@nixpkgs.nixlore.dev>
+References: <607824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607824/commits/26073cc835642bb5d286ac1934201b27bd773228
 X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Upstream diff: https://github.com/openclaw/gogcli/compare/v0.49.0...v0.52.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607824
-base-commit: 180f566fb9c0e90614ab5d85fb0b1270267b9dfa
+ pkgs/by-name/go/gogcli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/go/gogcli/package.nix b/pkgs/by-name/go/gogcli/package.nix
+index 808da0f35b9c..a1403e355c70 100644
+--- a/pkgs/by-name/go/gogcli/package.nix
++++ b/pkgs/by-name/go/gogcli/package.nix
+@@ -7,16 +7,16 @@
+ 
+ buildGo127Module (finalAttrs: {
+   pname = "gogcli";
+-  version = "0.49.0";
++  version = "0.52.0";
+ 
+   src = fetchFromGitHub {
+     owner = "openclaw";
+     repo = "gogcli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5jtuFfvEsyde02cuaEjgWQwEKc3ipvBHnAIgZtpaWl4=";
++    hash = "sha256-f8nks3jBYjDPEQa6SJvcn1TjpuZPi1FRPIM+RihCE7A=";
+   };
+ 
+-  vendorHash = "sha256-lEBAVLdjfEqE9s/E2rVxtnFaptO7+wwiPHxhR8ltO+8=";
++  vendorHash = "sha256-pblU8zapOhKzlFsUgPxp/WB2+ixny1CjS2pX3OVmrlw=";
+ 
+   subPackages = [ "cmd/gog" ];
+ 
