@@ -1,51 +1,52 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] protobuf_{32,33,34,35,36}: fix flaky MapImplTest.RandomOrdering on ARM64
-Date: Sun, 27 Dec 2026 15:08:44 +0000
-Message-ID: <608088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.ghc912: always apply cross fix for libffi issue
+Date: Sun, 27 Dec 2026 15:08:45 +0000
+Message-ID: <608087.patch.33cd499accd4@nixpkgs.nixlore.dev>
+In-Reply-To: <608087@nixpkgs.nixlore.dev>
+References: <608087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608088
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608087/commits/33cd499accd45e54e05056c301efa589d2e03915
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AI-disclosure: Implemented with the Pi agent using GLM-5.3-Flash.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608088
-base-commit: 0d86aa82b38918b8d750e2534fdca1bca8078e81
+ .../compilers/ghc/common-hadrian.nix          | 23 +++++++------------
+ 1 file changed, 8 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index e64802f0c20e..fe578842d48e 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -330,21 +330,14 @@
+ 
+       # Fixes cross-compilation, 9.12 won't get this fix
+       # https://gitlab.haskell.org/ghc/ghc/-/issues/28053 krank:ignore-line
+-      ++
+-        lib.optionals
+-          (
+-            !lib.systems.equals stdenv.hostPlatform stdenv.targetPlatform
+-            && lib.versionAtLeast version "9.12"
+-            && lib.versionOlder version "9.14"
+-          )
+-          [
+-            (fetchpatch {
+-              name = "ghc-hadrian-no-target-libffi-for-cross-stage0-ghci.patch";
+-              url = "https://gitlab.haskell.org/ghc/ghc/-/commit/1aec3d6821b971196b045f320224a735dc5b86ec.patch";
+-              includes = [ "hadrian/src/Settings/Packages.hs" ];
+-              hash = "sha256-nJaE2nfNbkQmFv1yKT+/ZFtgMMlEY/XIiDwS1VfQz1o=";
+-            })
+-          ]
++      ++ lib.optionals (lib.versionAtLeast version "9.12" && lib.versionOlder version "9.14") [
++        (fetchpatch {
++          name = "ghc-hadrian-no-target-libffi-for-cross-stage0-ghci.patch";
++          url = "https://gitlab.haskell.org/ghc/ghc/-/commit/1aec3d6821b971196b045f320224a735dc5b86ec.patch";
++          includes = [ "hadrian/src/Settings/Packages.hs" ];
++          hash = "sha256-nJaE2nfNbkQmFv1yKT+/ZFtgMMlEY/XIiDwS1VfQz1o=";
++        })
++      ]
+ 
+       # Fix docs build with Sphinx >= 9 https://gitlab.haskell.org/ghc/ghc/-/issues/26810
+       ++ lib.optionals (lib.versionOlder version "9.12.4" || version == "9.14.1") [
