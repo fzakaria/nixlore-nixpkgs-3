@@ -1,26 +1,32 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] entangled: 2.4.3 -> 2.10.0 + updated dependencies
-Date: Sat, 26 Dec 2026 15:24:04 +0000
-Message-ID: <605776.rc5061321445@nixpkgs.nixlore.dev>
-In-Reply-To: <605776.patch.203582c20808@nixpkgs.nixlore.dev>
-References: <605776@nixpkgs.nixlore.dev> <605776.patch.203582c20808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] driftmusic: 1.7.0 -> 1.8.0
+Date: Sun, 27 Dec 2026 12:26:05 +0000
+Message-ID: <607686.c8120270729@nixpkgs.nixlore.dev>
+In-Reply-To: <607686@nixpkgs.nixlore.dev>
+References: <607686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605776#discussion_r5061321445
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607686#issuecomment-8120270729
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226152404.OwxzirxKGNeaW02zHBDxAll6_EGFwfYJGGYImdRRM6M@z>
 
-> diff --git a/pkgs/by-name/en/entangled/package.nix b/pkgs/by-name/en/entangled/package.nix
-> @@ -7,14 +7,14 @@
->  
->  python3Packages.buildPythonApplication (finalAttrs: {
->    pname = "entangled";
-
-```suggestion
-  pname = "entangled-cli";
 ```
+failures:
 
-On current nixos-unstable, this change is needed due to a new check for Python packages, so that the pname matches what's in pyproject.toml.
+---- app::tests::playlist_drill_in stdout ----
+
+thread '<unnamed>' (2971) panicked at /build/driftmusic-1.8.0-vendor/source-registry-0/souvlaki-0.9.3/src/platform/mpris/zbus.rs:100:22:
+called `Result::unwrap()` on an `Err` value: Connection(Os { code: 2, kind: NotFound, message: "No such file or directory" }, Address { guid: None, transport: Unix(Unix { path: File("/run/user/1000/bus") }) })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'app::tests::playlist_drill_in' (2962) panicked at src/app/tests/mod.rs:143:5:
+assertion failed: saved.contains("aaaaaaaaaaa") && !saved.contains("bbbbbbbbbbb")
+
+
+failures:
+    app::tests::playlist_drill_in
+
+test result: FAILED. 176 passed; 1 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.21s
+```
