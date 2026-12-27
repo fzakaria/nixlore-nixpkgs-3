@@ -1,20 +1,25 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonMetadataCheckHook: list installed module on failure
-Date: Sun, 27 Dec 2026 20:23:49 +0000
-Message-ID: <608179.c8129656152@nixpkgs.nixlore.dev>
-In-Reply-To: <608179@nixpkgs.nixlore.dev>
-References: <608179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ranger: change pname to ranger-fm to fix build
+Date: Sun, 27 Dec 2026 20:23:56 +0000
+Message-ID: <607165.rc5068299918@nixpkgs.nixlore.dev>
+In-Reply-To: <607165.rc5067824720@nixpkgs.nixlore.dev>
+References: <607165@nixpkgs.nixlore.dev> <607165.rc5067824720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608179#issuecomment-8129656152
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607165#discussion_r5068299918
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> The following distributions were installed instead:
->   python-pypi-mirror 5.2.1
-> ```
+> diff --git a/pkgs/by-name/ra/ranger/package.nix b/pkgs/by-name/ra/ranger/package.nix
+> @@ -18,7 +18,7 @@
+>  }:
+>  
+>  python3Packages.buildPythonApplication {
+> -  pname = "ranger";
+> +  pname = "ranger-fm";
 
-This looks like formatting for _list elements_ -- is that something that can happen / is expected? Isn't it only one package?
+> Should I make a follow-up PR, change the pname back to `ranger` and use `dontCheckPythonMetadata`?
+
+Yes please.
