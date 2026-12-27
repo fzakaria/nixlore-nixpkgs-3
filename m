@@ -1,31 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protobuf.full: enable strictDeps, structuredAttrs
-Date: Sun, 27 Dec 2026 01:25:22 +0000
-Message-ID: <607844.patch.1eae515b1695@nixpkgs.nixlore.dev>
-In-Reply-To: <607844@nixpkgs.nixlore.dev>
-References: <607844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.skytemple-files: fix build
+Date: Sun, 27 Dec 2026 01:26:07 +0000
+Message-ID: <607796.merged.1798334767@nixpkgs.nixlore.dev>
+In-Reply-To: <607796@nixpkgs.nixlore.dev>
+References: <607796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607844/commits/1eae515b1695105d98e64094b5c6f1c47bc140b2
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607796
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/protobuf/generic.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/libraries/protobuf/generic.nix b/pkgs/development/libraries/protobuf/generic.nix
-index a7f0fed672b0..c4f3d6a1255b 100644
---- a/pkgs/development/libraries/protobuf/generic.nix
-+++ b/pkgs/development/libraries/protobuf/generic.nix
-@@ -231,6 +231,8 @@ stdenv.mkDerivation (finalAttrs: {
-     full = symlinkJoin {
-       inherit (finalAttrs.finalPackage) name;
-       paths = finalAttrs.finalPackage.all;
-+      strictDeps = true;
-+      __structuredAttrs = true;
-     };
-   };
- 
+Merged into master as 4f97322be813edbe52ff87f9fd68d75ca1f19bbe.
