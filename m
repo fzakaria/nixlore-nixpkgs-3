@@ -1,52 +1,58 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] retroarch: don't rebuild cores on retroarch-bare updates
-Date: Sun, 27 Dec 2026 15:01:21 +0000
-Message-ID: <608085.patch.a97e05f3b9ef@nixpkgs.nixlore.dev>
-In-Reply-To: <608085@nixpkgs.nixlore.dev>
-References: <608085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mkLibretroCore: disable the retroarch launcher on darwin
+Date: Sun, 27 Dec 2026 15:01:19 +0000
+Message-ID: <608085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608085/commits/a97e05f3b9efa2aad6a845180e8e3812b7c9b8da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608085
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227150119.QmGycQqY5CmpBlmdNWCVZR-C7W9MdrmZy2uHYNJGDnc@z>
 
-Assisted-by: Claude Code (claude-opus-5-6)
+This change allows the libretro cores to evaluate on darwin again, since retroarch is broken on that platform. The individual cores can be used with upstream/brew retroarch or with the ludo frontend (#608031 inits it).
+
+`retroarch.withCores` now also uses the cores without the launcher, so they aren't rebuilt on every `retroarch-bare` update. Standalone cores on Linux are unchanged.
+
+Follow-up PRs will fix the cores that need packaging changes on darwin, and retroarch itself. The retroarch one relies on Xcode, which Hydra can't use, so this change is also needed to have binary cache for darwin cores.
+
+Until the cores PR is merged, some cores will still fail to build on darwin.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/re/retroarch-bare/wrapper.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/re/retroarch-bare/wrapper.nix b/pkgs/by-name/re/retroarch-bare/wrapper.nix
-index b430db0ccf71..c1a65bee3976 100644
---- a/pkgs/by-name/re/retroarch-bare/wrapper.nix
-+++ b/pkgs/by-name/re/retroarch-bare/wrapper.nix
-@@ -10,6 +10,9 @@
- }:
- 
- let
-+  # The core launchers are of no use here, and they would make the cores
-+  # rebuild with every retroarch-bare update
-+  coresWithoutLauncher = map (c: c.overrideAttrs { includeRetroArch = false; }) cores;
-   # All cores should be located in the same path after symlinkJoin,
-   # but let's be safe here
-   coresPath = lib.lists.unique (map (c: c.libretroCore) cores);
-@@ -30,7 +33,7 @@ symlinkJoin {
-   pname = "retroarch-with-cores";
-   version = lib.getVersion retroarch-bare;
- 
--  paths = [ retroarch-bare ] ++ cores;
-+  paths = [ retroarch-bare ] ++ coresWithoutLauncher;
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
- 
-@@ -41,9 +44,6 @@ symlinkJoin {
-   };
- 
-   postBuild = ''
--    # remove core specific binaries
--    find $out/bin -name 'retroarch-*' -type l -delete
--
-     # Unlike -L <directory>, appended settings survive configuration reloads
-     # when closing content or unloading core/game overrides.
-     mkdir -p $out/share/retroarch
+GitHub: https://github.com/NixOS/nixpkgs/pull/608085
+base-commit: 0d86aa82b38918b8d750e2534fdca1bca8078e81
