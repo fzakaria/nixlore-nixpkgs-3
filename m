@@ -1,19 +1,15 @@
-From: "yanganto" <yanganto@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freshfetch: drop
-Date: Sun, 27 Dec 2026 09:33:34 +0000
-Message-ID: <607449.r6520440629@nixpkgs.nixlore.dev>
-In-Reply-To: <607449@nixpkgs.nixlore.dev>
-References: <607449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vfblib: 0.12.3 -> 0.12.4
+Date: Sun, 27 Dec 2026 09:33:53 +0000
+Message-ID: <599506.merged.1798364033@nixpkgs.nixlore.dev>
+In-Reply-To: <599506@nixpkgs.nixlore.dev>
+References: <599506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607449#pullrequestreview-6520440629
-X-GitHub-Login: yanganto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599506
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Run into the same issue with fastfetch, and hyfetch works well and easy to customize.👍
-
-Reviewed-by: yanganto <yanganto@users.noreply.github.com>
+Merged into master as 70ac1cb2302c3435b3f5f5aa7483db0bac02771a.
