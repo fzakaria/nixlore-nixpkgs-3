@@ -1,27 +1,20 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/initrd: add PKCS#11 support for LUKS unlocking
-Date: Sun, 27 Dec 2026 17:04:20 +0000
-Message-ID: <607101.rc5067460896@nixpkgs.nixlore.dev>
-In-Reply-To: <607101.rc5066704681@nixpkgs.nixlore.dev>
-References: <607101@nixpkgs.nixlore.dev> <607101.rc5066704681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonarr: 5.0.0.2997 -> 5.0.0.3190
+Date: Sun, 27 Dec 2026 17:05:51 +0000
+Message-ID: <602958.c8125769955@nixpkgs.nixlore.dev>
+In-Reply-To: <602958@nixpkgs.nixlore.dev>
+References: <602958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607101#discussion_r5067460896
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602958#issuecomment-8125769955
+X-GitHub-Login: skyethepinkcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/pcscd.nix b/nixos/modules/services/hardware/pcscd.nix
-> @@ -6,15 +6,69 @@
-> [...]
-> +      pluginEnv = pkgs.buildEnv {
-> +        name = "${prefix}pcscd-plugins";
-> +        paths = map (p: "${p}/pcsc/drivers") plugins;
-> +      };
-> +
-> +      # Always pass a reader configuration file, even if empty. Otherwise
-> +      # pcscd tries to parse every file in /etc as reader configuration.
-> +      # https://github.com/NixOS/nixpkgs/issues/121088
+Huh, weird. My first build worked, but when I run with --check:
 
-Excellent. Rebased. See however <https://github.com/NixOS/nixpkgs/pull/607101/changes#r5067454574> for some workaround we still have to maintain.
+```
+error: derivation '6qg3wrg03iwfigr5kr2zhb9q888qnh1k-sonarr-5.0.0.3190.drv' may not be deterministic: outputs differ
+         output '/nix/store/4xxk87dc7wq3xl90sddiwz34bnfwkpjp-sonarr-5.0.0.3190' differs
+```
