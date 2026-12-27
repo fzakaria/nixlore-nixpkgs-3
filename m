@@ -1,19 +1,15 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] cfitsio: 4.7.0 -> 4.8.0
-Date: Sun, 27 Dec 2026 13:03:57 +0000
-Message-ID: <608019.r6521424906@nixpkgs.nixlore.dev>
-In-Reply-To: <608019@nixpkgs.nixlore.dev>
-References: <608019@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: MetadataCheck related build failures
+Date: Sun, 27 Dec 2026 13:04:24 +0000
+Message-ID: <608011.c8120982804@nixpkgs.nixlore.dev>
+In-Reply-To: <608011@nixpkgs.nixlore.dev>
+References: <608011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608019#pullrequestreview-6521424906
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608011#issuecomment-8120982804
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: returntoreality <returntoreality@users.noreply.github.com>
+@bjornfor you want `pname = "python-usbtmc";` here to match `setup.cfg`
