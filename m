@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deltachat-desktop: 2.69.2 -> 2.73.1
-Date: Sun, 27 Dec 2026 08:01:09 +0000
-Message-ID: <607948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deltachat-desktop: 2.69.2 -> 2.73.1
+Date: Sun, 27 Dec 2026 08:01:10 +0000
+Message-ID: <607948.patch.03864ecca9ff@nixpkgs.nixlore.dev>
+In-Reply-To: <607948@nixpkgs.nixlore.dev>
+References: <607948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607948/commits/03864ecca9ff04a5f56f361cd8518aee28e0463d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,105 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/deltachat/deltachat-desktop/compare/v2.69.2...v2.73.1
 
 Changelog: https://github.com/deltachat/deltachat-desktop/blob/v2.73.1/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607948
-base-commit: 9c27123f32effca194311fb05cbeb34beac62d27
+ pkgs/by-name/de/deltachat-desktop/package.nix | 33 ++++++++++++-------
+ 1 file changed, 21 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/de/deltachat-desktop/package.nix b/pkgs/by-name/de/deltachat-desktop/package.nix
+index 414d0e1d3841..928e17f3ac97 100644
+--- a/pkgs/by-name/de/deltachat-desktop/package.nix
++++ b/pkgs/by-name/de/deltachat-desktop/package.nix
+@@ -3,12 +3,13 @@
+   copyDesktopItems,
+   electron_45,
+   fetchFromGitHub,
++  fetchpatch,
+   deltachat-rpc-server,
+   makeDesktopItem,
+   makeWrapper,
+   nodejs,
+   pkg-config,
+-  pnpm_11,
++  pnpm_12,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   python3,
+@@ -21,38 +22,46 @@
+ 
+ let
+   deltachat-rpc-server' = deltachat-rpc-server.overrideAttrs rec {
+-    version = "2.69.0";
++    version = "2.73.0";
+     src = fetchFromGitHub {
+       owner = "chatmail";
+       repo = "core";
+       tag = "v${version}";
+-      hash = "sha256-clMsgJ0Qq4SI3hXwbl0mHMd7+lir9n624DR/ThteC9A=";
++      hash = "sha256-69TMQkhj0S8FkeKE/IfIqo6AFly3JiJXz7kTYIlJqSk=";
+     };
+     cargoDeps = rustPlatform.fetchCargoVendor {
+       pname = "chatmail-core";
+       inherit version src;
+-      hash = "sha256-g0V81l7FQFyQloHJ3hQAp3p+2QPjbIa/zBJEarrPU4g=";
++      hash = "sha256-9mUDfE9k26SLWoBEaC8bNoTvw3s2N1iv5EYt0r8wMbs=";
+     };
+   };
+   electron = electron_45;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "deltachat-desktop";
+-  version = "2.69.2";
++  version = "2.73.1";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "deltachat";
+     repo = "deltachat-desktop";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WHNQuG6soNyp9OD15KWwQRdeoGQZsOQrYASAS7EVZyE=";
++    hash = "sha256-QcBF+U4r8V2brTNMqHWsOk8F/6nZVvqkEeXIb5zl6VY=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "make-emoji-mart-patch-compatible-with-all-pnpm-v12-versions.patch";
++      url = "https://github.com/deltachat/deltachat-desktop/commit/454d02332c95b6ae9c462ff8e6d2fa9d5f56582a.patch";
++      hash = "sha256-yYbprJNpN74hrZKl9HkmWliBKrsx78ZFJbaAHDnR3RY=";
++    })
++  ];
++
+   pnpmDeps = fetchPnpmDeps {
+-    inherit (finalAttrs) pname version src;
+-    pnpm = pnpm_11;
++    inherit (finalAttrs) pname version src patches;
++    pnpm = pnpm_12;
+     fetcherVersion = 4;
+-    hash = "sha256-hWv0PnU/4qM3/u1XkCSNHu77+pgIOkx9L/f9U8e5Ugw=";
++    hash = "sha256-cwMTfYJcxz2bLpRiD44q80DHag0cWOcqpqFtu9NQgHM=";
+   };
+ 
+   strictDeps = true;
+@@ -63,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+     nodejs
+     pkg-config
+     pnpmConfigHook
+-    pnpm_11
++    pnpm_12
+     python3
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+@@ -80,12 +89,12 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook preBuild
+ 
+     test \
+-      $(yq -r '.catalogs.default."@deltachat/jsonrpc-client".version' pnpm-lock.yaml) \
++      $(yq -r '.catalogs.default."@deltachat/jsonrpc-client".version // empty' pnpm-lock.yaml) \
+       = ${deltachat-rpc-server'.version} \
+       || (echo "error: deltachat-rpc-server version does not match jsonrpc-client" && exit 1)
+ 
+     test \
+-      $(yq -r '.importers."packages/target-electron".devDependencies.electron.version' pnpm-lock.yaml | grep -E -o "^[0-9]+") \
++      $(yq -r '.importers."packages/target-electron".devDependencies.electron.version // empty' pnpm-lock.yaml | grep -E -o "^[0-9]+") \
+       = ${lib.versions.major electron.version} \
+       || (echo 'error: electron version doesn not match package-lock.json' && exit 1)
+ 
