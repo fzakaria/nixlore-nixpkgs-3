@@ -1,129 +1,53 @@
-From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rune-editor: init at 1.4.4
-Date: Sat, 12 Sep 2026 12:26:31 +0000
-Message-ID: <562574.patch.788ed472e8b3@nixpkgs.nixlore.dev>
-In-Reply-To: <562574@nixpkgs.nixlore.dev>
-References: <562574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/{containers,dm-verity,systemd,networkd}: check / assert systemd's build options
+Date: Sun, 27 Dec 2026 09:21:29 +0000
+Message-ID: <607972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562574/commits/788ed472e8b31bcf5e87616b8dcb4b0fa7e6788c
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607972
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227092129.m0AJKdTmBsP9ZCVBbptFGjqN6T8tJoskQ_N0HEm49_w@z>
+
+The systemd derivation can be built with different combinations of build options, some of which are re-exported via `passthru`.
+Check those options in the relevant NixOS modules to make sure they fail early and with an understandable error message.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ru/rune-editor/package.nix | 104 ++++++++++++++++++++++++
- 1 file changed, 104 insertions(+)
- create mode 100644 pkgs/by-name/ru/rune-editor/package.nix
-
-diff --git a/pkgs/by-name/ru/rune-editor/package.nix b/pkgs/by-name/ru/rune-editor/package.nix
-new file mode 100644
-index 000000000000..18dd5797b512
---- /dev/null
-+++ b/pkgs/by-name/ru/rune-editor/package.nix
-@@ -0,0 +1,104 @@
-+{
-+  lib,
-+  buildGo127Module,
-+  fetchFromGitHub,
-+  libGL,
-+  wayland,
-+  libxkbcommon,
-+  libx11,
-+  libxrandr,
-+  libxcursor,
-+  libxinerama,
-+  libxi,
-+  libxxf86vm,
-+  pkg-config,
-+  makeBinaryWrapper,
-+  nix-update-script,
-+}:
-+let
-+  # vendored go-tree-sitter links against a tree-sitter version older than the one in Nixpkgs
-+  tree-sitter-src = fetchFromGitHub {
-+    owner = "tree-sitter";
-+    repo = "tree-sitter";
-+    tag = "v0.25.1";
-+    hash = "sha256-xnUhiIeRxD4ZKMUQ6pNEetDqiFqiJsa57BRM2zqNFro=";
-+  };
-+in
-+buildGo127Module (finalAttrs: {
-+  pname = "rune-editor";
-+  version = "1.4.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "unstablebuild";
-+    repo = "rune";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-t2J0lOSfl8tVdE7oYoPfSUvqTUj2tJjdjXYqwmJxA44=";
-+  };
-+
-+  vendorHash = "sha256-dLvG6+3IPL5AplUmI9DKWzGVx94fsdJuMwNh7hKEyH0=";
-+
-+  postPatch = ''
-+    substituteInPlace deploy/rune-linux/rune.desktop --replace-fail 'Exec=rune' "${placeholder "out"}/bin/rune"
-+  '';
-+
-+  preBuild = ''
-+    export CGO_CFLAGS="$CGO_CFLAGS -I${tree-sitter-src}/lib/src -I${tree-sitter-src}/lib/include"
-+  '';
-+
-+  buildPhase =
-+    let
-+      commonLdFlags = lib.concatMapStringsSep " " (f: "-X ${f}") [
-+        "unstable.build/rune/internal/debug.Tag=v${finalAttrs.version}"
-+        "unstable.build/rune/internal/debug.Commit=Nixpkgs"
-+        "unstable.build/rune/internal/debug.BuildDate=$(date -u -d \"@$SOURCE_DATE_EPOCH\" +%Y-%m-%dT%H:%M:%SZ)"
-+      ];
-+    in
-+    ''
-+      runHook preBuild
-+
-+      make -e rune COMMON_LDFLAGS="${commonLdFlags}"
-+
-+      runHook postBuild
-+    '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D ./bin/rune -t $out/bin
-+    wrapProgram $out/bin/rune --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libGL libx11 ]}
-+
-+    install -Dm644 deploy/rune-linux/rune.desktop -t $out/share/applications
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeBinaryWrapper
-+  ];
-+
-+  buildInputs = [
-+    libGL
-+    wayland
-+    libxkbcommon
-+    libx11
-+    libxrandr
-+    libxcursor
-+    libxinerama
-+    libxi
-+    libxxf86vm
-+  ];
-+
-+  __structuredAttrs = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "The development environment for pros";
-+    homepage = "https://github.com/unstablebuild/rune";
-+    changelog = "https://github.com/unstablebuild/rune/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ higherorderlogic ];
-+    mainProgram = "rune";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/607972
+base-commit: c32616612562ef77a288089a4c019049ca0925a2
