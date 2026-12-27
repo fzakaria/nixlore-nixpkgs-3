@@ -1,23 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librdf_raptor2: enable strictDeps, __structuredAttrs, modernize
-Date: Sat, 05 Dec 2026 11:27:16 +0000
-Message-ID: <595732.rc4810716032@nixpkgs.nixlore.dev>
-In-Reply-To: <595732.r6202671585@nixpkgs.nixlore.dev>
-References: <595732@nixpkgs.nixlore.dev> <595732.r6202671585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-dbbackup: 5.4.2 -> 5.4.5
+Date: Sun, 27 Dec 2026 03:11:23 +0000
+Message-ID: <600754.c8110550672@nixpkgs.nixlore.dev>
+In-Reply-To: <600754@nixpkgs.nixlore.dev>
+References: <600754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595732#discussion_r4810716032
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600754#issuecomment-8110550672
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205112716.dp7JcTsemWNZpOM-JYd1WE-Q3kVVvHGHDalIe2hOdDE@z>
 
-> diff --git a/pkgs/by-name/li/librdf_raptor2/package.nix b/pkgs/by-name/li/librdf_raptor2/package.nix
-> @@ -74,5 +80,6 @@ stdenv.mkDerivation rec {
->      ];
->      maintainers = [ ];
->      platforms = lib.platforms.unix;
-> +    pkgConfigModules = [ "raptor2" ];
-
-Could also add `cmakeConfigModules` (and `hasCmakeConfigModules` tester).
+I tried building inventree on the latest master commit (dd8e065fa83259c37961f97cacdb0649c705b13d) and the build failed.
