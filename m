@@ -1,57 +1,31 @@
-From: "nektro" <nektro@users.noreply.github.com>
+From: "Meghan Denny" <hello@nektro.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sage: fix formatting in README for previously malformed html
-Date: Sun, 27 Dec 2026 07:02:01 +0000
-Message-ID: <607939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sage: fix formatting in README for previously malformed html
+Date: Sun, 27 Dec 2026 07:02:02 +0000
+Message-ID: <607939.patch.392788110236@nixpkgs.nixlore.dev>
+In-Reply-To: <607939@nixpkgs.nixlore.dev>
+References: <607939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607939/commits/392788110236b4cc306ad77a02f401d5e66e9d67
 X-GitHub-Login: nektro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-before
-
-https://github.com/user-attachments/assets/f3551952-82db-41dc-97b3-9e6a1d8ec984
-
-after
-
-https://github.com/user-attachments/assets/f712ada5-4c73-483a-8420-1d96e1ac9e1c
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607939
-base-commit: 6a7f738ddb0c1637ce05d1116c9e0fc79d4a2b46
+ pkgs/by-name/sa/sage/README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/sa/sage/README.md b/pkgs/by-name/sa/sage/README.md
+index c510ee29b601..e122e4e100e7 100644
+--- a/pkgs/by-name/sa/sage/README.md
++++ b/pkgs/by-name/sa/sage/README.md
+@@ -10,7 +10,7 @@ First you should find out which change to nixpkgs is at fault (if you don't alre
+ 
+ If the build broke as a result of a package update, try those solutions in order:
+ 
+-- search the [sage GitHub repo](https://github.com/sagemath/sage) for keywords like "Upgrade <package>". Maybe somebody has already proposed a patch that fixes the issue. You can then add a `fetchpatch` to `sage-src.nix`.
++- search the [sage GitHub repo](https://github.com/sagemath/sage) for keywords like "Upgrade \<package>". Maybe somebody has already proposed a patch that fixes the issue. You can then add a `fetchpatch` to `sage-src.nix`.
+ 
+ - check if [gentoo](https://github.com/cschwan/sage-on-gentoo/tree/master/sci-mathematics/sage), [debian](https://salsa.debian.org/science-team/sagemath/tree/master/debian) or [arch linux](https://git.archlinux.org/svntogit/community.git/tree/trunk?h=packages/sagemath) already solved the problem. You can then again add a `fetchpatch` to `sage-src.nix`. If applicable you should also propose the patch upstream.
+ 
