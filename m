@@ -1,56 +1,67 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: enable structuredAttrs
-Date: Sun, 27 Dec 2026 23:46:45 +0000
-Message-ID: <607807.rc5069131953@nixpkgs.nixlore.dev>
-In-Reply-To: <607807.rc5068920463@nixpkgs.nixlore.dev>
-References: <607807@nixpkgs.nixlore.dev> <607807.rc5068920463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] libretro: fix build of 9 more cores on darwin
+Date: Sun, 27 Dec 2026 23:47:31 +0000
+Message-ID: <608274.c8133540354@nixpkgs.nixlore.dev>
+In-Reply-To: <608274@nixpkgs.nixlore.dev>
+References: <608274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607807#discussion_r5069131953
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608274#issuecomment-8133540354
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
+## `nixpkgs-review` result
 
-I do see a difference in the logs (line breaks and comments mine):
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Before:
-```
-build flags: -j10 SHELL=/nix/store/q76h188d5hfmxkqxkavljz0vl482sq7p-bash-5.3p20/bin/bash
-  SUBSYSTEMS=xen tools docs 
-  PREFIX=\$\(out\) 
-  BASH_COMPLETION_DIR=\$\(PREFIX\)/share/bash-completion/completions 
-  XEN_WHOAMI=xen 
-  XEN_DOMAIN=nixos 
-  GIT=/nix/store/q6644a4ymkpgp11byxyl1l43l2rljz8b-coreutils-9.12/bin/false 
-  GET=/nix/store/q6644a4ymkpgp11byxyl1l43l2rljz8b-coreutils-9.12/bin/false
-  EFI_VENDOR=nixos
-  INSTALL_EFI_STRIP=1
-  LD=/nix/store/7gwkvpy7d7f43ca02d1zzh759n715xf3-binutils-2.46.1/bin/ld xen tools docs
-```
+Limited to the 9 changed cores, `retroarch-free` and `retroarch-full` not built.
 
-After:
-```
-build flags: -j10 SHELL=/nix/store/q76h188d5hfmxkqxkavljz0vl482sq7p-bash-5.3p20/bin/bash
-  SUBSYSTEMS=xen\ tools\ docs # different
-  PREFIX=\$\(out\)
-  BASH_COMPLETION_DIR=\$\(PREFIX\)/share/bash-completion/completions
-  XEN_WHOAMI=xen
-  XEN_DOMAIN=nixos
-  GIT=/nix/store/q6644a4ymkpgp11byxyl1l43l2rljz8b-coreutils-9.12/bin/false
-  WGET=/nix/store/q6644a4ymkpgp11byxyl1l43l2rljz8b-coreutils-9.12/bin/false
-  EFI_VENDOR=nixos
-  INSTALL_EFI_STRIP=1
-  LD=/nix/store/7gwkvpy7d7f43ca02d1zzh759n715xf3-binutils-2.46.1/bin/ld xen tools docs # same
-```
+Command: `nixpkgs-review pr 608274 --extra-nixpkgs-config '{ allowUnfree = true; }' --package libretro.bluemsx --package libretro.dosbox-pure --package libretro.mame2003 --package libretro.mame2003-plus --package libretro.beetle-supafaust --package libretro.bsnes-hd --package libretro.eightyone --package libretro.hatari --package libretro.thepowdertoy`
+Commit: `ad90d1808910ffc7f3ccf89825f1080f300e7827`
 
-But it's related to `SUBSYSTEMS`, not `LD`. Regarding the subsystems, in both cases I see it followed by
+---
+### `x86_64-linux`
 
-```
-make -C xen install
-make -C tools/include install
-make -C docs install
-```
-so it doesn't seem to matter?
+  ✅ 9 packages built:
+
+- libretro.beetle-supafaust
+- libretro.bsnes-hd
+- libretro.mame2003-plus
+- libretro.mame2003
+- libretro.bluemsx
+- libretro.hatari
+- libretro.thepowdertoy
+- libretro.eightyone
+- libretro.dosbox-pure
+
+---
+### `aarch64-linux`
+
+  ✅ 9 packages built:
+
+- libretro.hatari
+- libretro.beetle-supafaust
+- libretro.bsnes-hd
+- libretro.dosbox-pure
+- libretro.eightyone
+- libretro.mame2003
+- libretro.bluemsx
+- libretro.thepowdertoy
+- libretro.mame2003-plus
+
+---
+### `aarch64-darwin`
+
+  ✅ 9 packages built:
+
+- libretro.beetle-supafaust
+- libretro.dosbox-pure
+- libretro.eightyone
+- libretro.bluemsx
+- libretro.mame2003
+- libretro.mame2003-plus
+- libretro.hatari
+- libretro.thepowdertoy
+- libretro.bsnes-hd
