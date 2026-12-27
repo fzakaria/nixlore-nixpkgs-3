@@ -1,41 +1,18 @@
-From: "weriomat" <engel@weriomat.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prometheus-borgmatic-exporter: 0.6.1 -> 0.6.2
-Date: Sun, 27 Dec 2026 21:09:13 +0000
-Message-ID: <608222.patch.dc18be642458@nixpkgs.nixlore.dev>
-In-Reply-To: <608222@nixpkgs.nixlore.dev>
-References: <608222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tidalapi: 0.8.11 -> 0.9.0
+Date: Sun, 27 Dec 2026 15:10:58 +0000
+Message-ID: <603509.c8123461990@nixpkgs.nixlore.dev>
+In-Reply-To: <603509@nixpkgs.nixlore.dev>
+References: <603509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608222/commits/dc18be642458e41501a7b2cd6de1177a3e468d00
-X-GitHub-Login: weriomat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603509#issuecomment-8123461990
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227151058.A6II35P5BidEPhgEcbVXA5Cue2C5GskWfgCzmvQne3M@z>
 
----
- pkgs/by-name/pr/prometheus-borgmatic-exporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@RossSmyth
 
-diff --git a/pkgs/by-name/pr/prometheus-borgmatic-exporter/package.nix b/pkgs/by-name/pr/prometheus-borgmatic-exporter/package.nix
-index f282e95d62cd..ac921c4d0479 100644
---- a/pkgs/by-name/pr/prometheus-borgmatic-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-borgmatic-exporter/package.nix
-@@ -7,15 +7,15 @@
- }:
- 
- python3Packages.buildPythonApplication (finalAttrs: {
--  pname = "prometheus-borgmatic-exporter";
--  version = "0.6.1";
-+  pname = "borgmatic-exporter";
-+  version = "0.6.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "maxim-mityutko";
-     repo = "borgmatic-exporter";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yeP/E3u0LUrqI5DmXbsai/kcrH6DS5A92J4tPNlvtUA=";
-+    hash = "sha256-AVPMfjSM2inZ105II1bOVgknPTAV7ZFRICGtZlaJDkQ=";
-   };
- 
-   pythonRelaxDeps = [ "prometheus-client" ];
+Yeah you are right, I just checked and mopidy-tidal will need an update from 0.3.12 to 0.3.14. As a committer, would you recommend we close this PR and create a new one where we bump both so we do not ship a breaking package, or should we merge this first and bump mopidy-tidal just next? I'm fine with either and have a working build, I would like your opinion :)
