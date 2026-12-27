@@ -1,52 +1,79 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro.wasm4: init at 0-unstable-2026-12-26
-Date: Sun, 27 Dec 2026 12:16:39 +0000
-Message-ID: <608024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro.wasm4: init at 0-unstable-2026-12-26
+Date: Sun, 27 Dec 2026 12:16:40 +0000
+Message-ID: <608024.patch.a89e3744a844@nixpkgs.nixlore.dev>
+In-Reply-To: <608024@nixpkgs.nixlore.dev>
+References: <608024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608024/commits/a89e3744a84400b46149b7e9271c63dc58946c5c
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227121639.8lEBs6CJTW2fSLWbc8QdizpqMQKb5NnP7Vb4esoOS-U@z>
 
-init [libretro.wasm4](https://github.com/aduros/wasm4), WASM-4 fantasy console core for libretro
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608024
-base-commit: a4b4243bde55572aea0d0aeb797421418ef11703
+ .../li/libretroPackages/cores/wasm4.nix       | 39 +++++++++++++++++++
+ pkgs/by-name/li/libretroPackages/packages.nix |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/wasm4.nix
+
+diff --git a/pkgs/by-name/li/libretroPackages/cores/wasm4.nix b/pkgs/by-name/li/libretroPackages/cores/wasm4.nix
+new file mode 100644
+index 000000000000..14bad74714a5
+--- /dev/null
++++ b/pkgs/by-name/li/libretroPackages/cores/wasm4.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  cmake,
++  fetchFromGitHub,
++  mkLibretroCore,
++}:
++mkLibretroCore (finalAttrs: {
++  core = "wasm4";
++  version = "0-unstable-2026-12-26";
++
++  src = fetchFromGitHub {
++    owner = "aduros";
++    repo = "wasm4";
++    rev = "912008e790966f6302c95e352f465b602c5c6fd5";
++    hash = "sha256-IhVmVs0ArgbNCLOUcl3/jA/ri991eKtCjz+Zg2lW5aI=";
++    fetchSubmodules = true;
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/runtimes/native";
++
++  # Otherwise read with git rev-parse, the core reports "unknown"
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail '"unknown"' '"${lib.substring 0 7 finalAttrs.src.rev}"'
++  '';
++
++  extraNativeBuildInputs = [ cmake ];
++  makefile = "Makefile";
++  cmakeFlags = [ (lib.cmakeBool "LIBRETRO" true) ];
++
++  meta = {
++    description = "WASM-4 fantasy console core for libretro";
++    homepage = "https://github.com/aduros/wasm4";
++    license = with lib.licenses; [
++      isc
++      mit # wasm3
++    ];
++  };
++})
+diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
+index b240c5f43b83..ad72326e3f43 100644
+--- a/pkgs/by-name/li/libretroPackages/packages.nix
++++ b/pkgs/by-name/li/libretroPackages/packages.nix
+@@ -285,6 +285,8 @@ lib.makeScope newScope (self: {
+ 
+   vita3k = self.callPackage ./cores/vita3k.nix { };
+ 
++  wasm4 = self.callPackage ./cores/wasm4.nix { };
++
+   x1 = self.callPackage ./cores/x1.nix { };
+ 
+   yabause = self.callPackage ./cores/yabause.nix { };
