@@ -1,51 +1,30 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyscf: fix test broken with libxc-7.2.2
-Date: Sun, 27 Dec 2026 11:38:59 +0000
-Message-ID: <608012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyscf: fix test broken with libxc-7.2.1
+Date: Sun, 27 Dec 2026 11:39:00 +0000
+Message-ID: <608012.patch.f220c493ce06@nixpkgs.nixlore.dev>
+In-Reply-To: <608012@nixpkgs.nixlore.dev>
+References: <608012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608012/commits/f220c493ce066e2825e23c3485b38301cdd10b08
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broke with https://github.com/NixOS/nixpkgs/pull/606918
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608012
-base-commit: d90fc276645ee06f152c8c8feaabf23bfce08201
+ pkgs/development/python-modules/pyscf/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
+index 671a00fd2fec..4a3d55107c5c 100644
+--- a/pkgs/development/python-modules/pyscf/default.nix
++++ b/pkgs/development/python-modules/pyscf/default.nix
+@@ -124,6 +124,7 @@ buildPythonPackage (finalAttrs: {
+     # Numerically off with libxc 7.2 (upstream tests against libxc 7.1.2)
+     "test_collinear_dks_gga_veff"
+     "test_collinear_x2c_uks_gga_fock"
++    "test_m05x"
+ 
+     # Flaky when using pytest-xdist:
+     #   NotImplementedError: Guess type not implemented
