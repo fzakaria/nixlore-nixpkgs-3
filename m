@@ -1,22 +1,26 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pcscd: use /etc/reader.conf.d
-Date: Sun, 27 Dec 2026 11:44:17 +0000
-Message-ID: <607638.rc5066074572@nixpkgs.nixlore.dev>
-In-Reply-To: <607638.rc5063563263@nixpkgs.nixlore.dev>
-References: <607638@nixpkgs.nixlore.dev> <607638.rc5063563263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] qt6: fix cross for most modules
+Date: Sun, 27 Dec 2026 11:45:29 +0000
+Message-ID: <550761.rc5066080436@nixpkgs.nixlore.dev>
+In-Reply-To: <550761.patch.053e79b9726d@nixpkgs.nixlore.dev>
+References: <550761@nixpkgs.nixlore.dev> <550761.patch.053e79b9726d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607638#discussion_r5066074572
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r5066080436
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pc/pcsclite/package.nix b/pkgs/by-name/pc/pcsclite/package.nix
-> @@ -45,7 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
->    };
+> diff --git a/pkgs/development/libraries/qt-6/modules/qttools/default.nix b/pkgs/development/libraries/qt-6/modules/qttools/default.nix
+> @@ -38,12 +38,21 @@ qtModule {
+>    ++ lib.optionals stdenv.hostPlatform.isDarwin [ cups ];
 >  
->    mesonFlags = [
-> -    (lib.mesonOption "sysconfdir" "/etc")
+>    cmakeFlags =
+> +    let
+> +      # The tools imported from the build platform have to come from a build
+> +      # configured the same way: with clang enabled, Qt6ToolsTools is expected
+> +      # to export qdoc, which a build without clang does not provide.
+> +      qttoolsBuildBuild = pkgsBuildBuild.qt6.qttools.override {
 
-https://github.com/NixOS/nixpkgs/pull/608014
+This is presumably good enough to drop the scope shenanigans at top level?
