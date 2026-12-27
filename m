@@ -1,34 +1,33 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] vimhjkl: substituteInPlace -> pythonRelaxBuildSystem for uv_build
-Date: Sun, 27 Dec 2026 04:26:58 +0000
-Message-ID: <607904.patch.f037dade1a6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] yutto: substituteInPlace -> pythonRelaxBuildSystem for uv_build
+Date: Sun, 27 Dec 2026 04:26:59 +0000
+Message-ID: <607904.patch.352517623b7c@nixpkgs.nixlore.dev>
 In-Reply-To: <607904@nixpkgs.nixlore.dev>
 References: <607904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607904/commits/f037dade1a6f7f6bd611e122d1e7a547157b066a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607904/commits/352517623b7c328cf7e62a66e06521fa2a27bb99
 X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vi/vimhjkl/package.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/by-name/yu/yutto/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/vi/vimhjkl/package.nix b/pkgs/by-name/vi/vimhjkl/package.nix
-index 977ab33f2604..2f4d7c0d8971 100644
---- a/pkgs/by-name/vi/vimhjkl/package.nix
-+++ b/pkgs/by-name/vi/vimhjkl/package.nix
-@@ -26,10 +26,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "vimhjkl"
-   ];
+diff --git a/pkgs/by-name/yu/yutto/package.nix b/pkgs/by-name/yu/yutto/package.nix
+index fa4675023135..a112fc60ec62 100644
+--- a/pkgs/by-name/yu/yutto/package.nix
++++ b/pkgs/by-name/yu/yutto/package.nix
+@@ -56,9 +56,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     makeWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ ffmpeg ]})
+   '';
  
 -  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "uv_build>=0.11,<0.12" "uv_build"
+-    sed -ie 's/requires = \["uv_build[^"]*"]/requires = ["uv_build"]/' pyproject.toml
 -  '';
 +  pythonRelaxBuildSystem = [ "uv_build" ];
  
-   passthru = {
-     updateScript = nix-update-script { };
+   pythonImportsCheck = [ "yutto" ];
+ 
