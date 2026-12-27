@@ -1,27 +1,28 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "gimura2022" <gimura2022@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins.mkTmuxPlugin: support finalAttrs
-Date: Sun, 27 Dec 2026 21:55:41 +0000
-Message-ID: <554924.rc5068674445@nixpkgs.nixlore.dev>
-In-Reply-To: <554924.patch.a0e46caa4a6c@nixpkgs.nixlore.dev>
-References: <554924@nixpkgs.nixlore.dev> <554924.patch.a0e46caa4a6c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cgit: fix nginx config
+Date: Sun, 27 Dec 2026 21:55:46 +0000
+Message-ID: <608231.c8131421485@nixpkgs.nixlore.dev>
+In-Reply-To: <608231@nixpkgs.nixlore.dev>
+References: <608231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554924#discussion_r5068674445
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608231#issuecomment-8131421485
+X-GitHub-Login: gimura2022
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -10,70 +10,60 @@
-> [...]
-> +
-> +          runHook postInstall
-> +        '';
-> +
-> +        passthru = {
-> +          updateScript = nix-update-script { };
-> +          # .rtp is used by things like programs.tmux.plugins
-> +          rtp = "${finalAttrs.finalPackage}/${rtpPath}/${finalAttrs.path or path}/${finalAttrs.rtpFilePath or rtpFilePath}";
+## `nixpkgs-review` result
 
-`or` because we don't inherit these and need them to work w/ and w/out overrides
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608231`
+Commit: `6e4fbfcf6316c1c9ba9c341a141fb820ee7f50c1`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
