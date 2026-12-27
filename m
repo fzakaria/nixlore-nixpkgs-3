@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Marco De Luca" <marcodl404@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] topf: init at 0.7.0
-Date: Sun, 27 Dec 2026 22:56:19 +0000
-Message-ID: <608256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mdnix
+Date: Sun, 27 Dec 2026 22:56:20 +0000
+Message-ID: <608256.patch.02ce58657299@nixpkgs.nixlore.dev>
+In-Reply-To: <608256@nixpkgs.nixlore.dev>
+References: <608256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608256/commits/02ce58657299a56ab4964a05c66793fcd24076ab
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #559285.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e69aad43eec719abd96b99f72a9b9f48e350ab76)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608256
-base-commit: 306fbf009f9f9ccb1c5406fbff2598a4c412e3df
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 08ce02a76590..c90aee10ae83 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19084,6 +19084,12 @@
+     name = "Matt Layher";
+     keys = [ { fingerprint = "D709 03C8 0BE9 ACDC 14F0  3BFB 77BF E531 397E DE94"; } ];
+   };
++  mdnix = {
++    email = "marcodl404@gmail.com";
++    github = "mdnix";
++    githubId = 43579204;
++    name = "Marco De Luca";
++  };
+   mdorman = {
+     email = "mdorman@jaunder.io";
+     github = "mdorman";
