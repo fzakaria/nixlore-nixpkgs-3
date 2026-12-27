@@ -1,35 +1,64 @@
 From: "NACAMURA Mitsuhiro" <m15@m15a.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add m15a
-Date: Sun, 27 Dec 2026 07:40:19 +0000
-Message-ID: <607945.patch.d8b6177d26ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] livox-sdk2: init at 1.5.2
+Date: Sun, 27 Dec 2026 07:40:20 +0000
+Message-ID: <607945.patch.95ea57dd2b1b@nixpkgs.nixlore.dev>
 In-Reply-To: <607945@nixpkgs.nixlore.dev>
 References: <607945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607945/commits/d8b6177d26ee8ed61c34c5926d31460361152145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607945/commits/95ea57dd2b1b9052216d8791fc0c98dcdaf8eccc
 X-GitHub-Login: m15a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/li/livox-sdk2/package.nix | 39 ++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/li/livox-sdk2/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c49799688e2c..69cfa6d23da5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18161,6 +18161,12 @@
-     githubId = 94642227;
-     name = "Michael Schneider";
-   };
-+  m15a = {
-+    email = "m15@m15a.dev";
-+    github = "m15a";
-+    githubId = 81938215;
-+    name = "NACAMURA Mitsuhiro";
+diff --git a/pkgs/by-name/li/livox-sdk2/package.nix b/pkgs/by-name/li/livox-sdk2/package.nix
+new file mode 100644
+index 000000000000..fccb85aae140
+--- /dev/null
++++ b/pkgs/by-name/li/livox-sdk2/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "livox-sdk2";
++
++  version = "1.5.2";
++
++  src = fetchFromGitHub {
++    owner = "Livox-SDK";
++    repo = "Livox-SDK2";
++    # Missing version tag. See the commit:
++    # https://github.com/Livox-SDK/Livox-SDK2/commit/c0796f04c143143899c87a773d9f6b7136453c0b
++    rev = "c0796f04c143143899c87a773d9f6b7136453c0b";
++    hash = "sha256-eahbd5Nc2hwRx/hkHelVwyiZnUn3W/iQ3K2DyHtaHX8=";
 +  };
-   m1cr0man = {
-     email = "lucas+nix@m1cr0man.com";
-     github = "m1cr0man";
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ cmake ];
++
++  cmakeFlags = [
++    # Configuration fails with cmake 4.x as cmake_minimum_required is 3.0 in the source.
++    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
++  ];
++
++  meta = {
++    description = "Software development kit designed for all Livox lidars such as HAP and Mid-360";
++    homepage = "https://github.com/Livox-SDK/Livox-SDK2";
++    changelog = "https://github.com/Livox-SDK/Livox-SDK2/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ m15a ];
++    platforms = lib.platforms.linux;
++  };
++})
