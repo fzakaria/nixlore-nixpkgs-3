@@ -1,53 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] cfitsio: add {pkg,cmake}ConfigModules and tests
-Date: Sun, 27 Dec 2026 04:26:29 +0000
-Message-ID: <607904.patch.333f397ca0a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] sqlite: 3.54.1 -> 3.55.0, improve version handling (#603045)
+Date: Sun, 27 Dec 2026 04:26:30 +0000
+Message-ID: <607904.patch.70f6d335ab66@nixpkgs.nixlore.dev>
 In-Reply-To: <607904@nixpkgs.nixlore.dev>
 References: <607904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607904/commits/333f397ca0a41d4894c8c67464cbb3b24f753201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607904/commits/70f6d335ab667a71255106292ad5f545c0778769
 X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cf/cfitsio/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/by-name/cf/cfitsio/package.nix b/pkgs/by-name/cf/cfitsio/package.nix
-index 9e4d44eb2f49..a31499903707 100644
---- a/pkgs/by-name/cf/cfitsio/package.nix
-+++ b/pkgs/by-name/cf/cfitsio/package.nix
-@@ -8,6 +8,7 @@
-   bzip2,
-   curl,
-   zlib,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -81,6 +82,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     updateScript = gitUpdater { rev-prefix = "${finalAttrs.pname}-"; };
-+    tests = {
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-+      cmake-config = testers.hasCmakeConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-+    };
-   };
- 
-   __structuredAttrs = true;
-@@ -104,5 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
-       xbreak
-     ];
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "cfitsio" ];
-+    cmakeConfigModules = [ "cfitsio" ];
-   };
- })
+[nixlore: commit 70f6d335ab667a71255106292ad5f545c0778769 is a merge and has no patch of its own.]
