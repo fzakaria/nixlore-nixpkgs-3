@@ -1,27 +1,21 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] janet-lsp: init at 0.0.13
-Date: Sun, 27 Dec 2026 20:25:51 +0000
-Message-ID: <607869.rc5068307657@nixpkgs.nixlore.dev>
-In-Reply-To: <607869.rc5065268356@nixpkgs.nixlore.dev>
-References: <607869@nixpkgs.nixlore.dev> <607869.rc5065268356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobufc: enableParallelBuilding = true
+Date: Sun, 27 Dec 2026 20:25:53 +0000
+Message-ID: <607820.c8129696516@nixpkgs.nixlore.dev>
+In-Reply-To: <607820@nixpkgs.nixlore.dev>
+References: <607820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607869#discussion_r5068307657
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607820#issuecomment-8129696516
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ja/janet-lsp/package.nix b/pkgs/by-name/ja/janet-lsp/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +  # script expects the image in janet's default module directory, which doesn't
-> +  # work in Nix, so wrap janet directly instead.
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -Dm644 build/janet-lsp.jimage -t $out/share/janet-lsp
-> +
-> +    makeWrapper ${lib.getExe janet} $out/bin/janet-lsp \
+> Nope, parallel building doesn't work.
 
-Hmm yeah I see what you are saying here. Tbh I don’t know what’s the best practice here.
+Document this in the derivation then.
+
+> Alternatively we can switch to the cmake build system.
+
+Or do this.
