@@ -1,16 +1,19 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "Xitonight" <Xitonight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tauon: use finalAttrs
-Date: Sun, 27 Dec 2026 00:13:40 +0000
-Message-ID: <607298.c8107206034@nixpkgs.nixlore.dev>
-In-Reply-To: <607298@nixpkgs.nixlore.dev>
-References: <607298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sesh: 2.34.0 -> 2.39.0
+Date: Sun, 27 Dec 2026 00:16:24 +0000
+Message-ID: <600090.c8107273200@nixpkgs.nixlore.dev>
+In-Reply-To: <600090@nixpkgs.nixlore.dev>
+References: <600090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607298#issuecomment-8107206034
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600090#issuecomment-8107273200
+X-GitHub-Login: Xitonight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227001340.wHlhIkRIODlBM7B-zrH-4WF6Bk7EzVEiqkohiEjQKx0@z>
 
-#600440 is merged now, I didn't get to cherry-picking in time (oh well, things are moving). A quick rebase (shouldn't need any interactive fixing) and I can approve this!
+Updated to `2.39.0` (`f516933c51d3`) and re-verified with `nixpkgs-review` on `x86_64-linux`:
+
+  ✅ 1 package built: sesh
+
+- sesh
