@@ -1,28 +1,17 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trilium-server: 0.108.1 -> 0.109.0; trilium-desktop: 0.108.1 -> 0.109.0
-Date: Sun, 27 Dec 2026 14:59:26 +0000
-Message-ID: <607909.c8123229992@nixpkgs.nixlore.dev>
-In-Reply-To: <607909@nixpkgs.nixlore.dev>
-References: <607909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyinterp: fix build
+Date: Sun, 27 Dec 2026 14:59:30 +0000
+Message-ID: <607568.r6521993245@nixpkgs.nixlore.dev>
+In-Reply-To: <607568@nixpkgs.nixlore.dev>
+References: <607568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607909#issuecomment-8123229992
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607568#pullrequestreview-6521993245
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607909`
-Commit: `8ecbd33d01de7615fab6082df57de124cf72a285`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- trilium-server
-- trilium-desktop
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
