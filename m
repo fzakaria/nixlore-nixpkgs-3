@@ -1,42 +1,47 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] proton-wineland-wow64-bin: 11.0-20261222 -> 11.0-20261226
-Date: Sun, 27 Dec 2026 01:56:09 +0000
-Message-ID: <607851.patch.74b529ba06e4@nixpkgs.nixlore.dev>
-In-Reply-To: <607851@nixpkgs.nixlore.dev>
-References: <607851@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] azurite: fix unpatched shebang
+Date: Sun, 27 Dec 2026 01:43:41 +0000
+Message-ID: <607845.patch.9e5a0f088bf5@nixpkgs.nixlore.dev>
+In-Reply-To: <607845@nixpkgs.nixlore.dev>
+References: <607845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607851/commits/74b529ba06e48cb9b20a4844eef25796c26c6500
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607845/commits/9e5a0f088bf556df059972b6a1cd59722e6caf49
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nanomatters/proton-salkim/releases/tag/wineland-11.0-20261226
-Diff: https://github.com/nanomatters/proton-salkim/compare/wineland-11.0-20261222...wineland-11.0-20261226
 ---
- pkgs/by-name/pr/proton-wineland-wow64-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/az/azurite/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pr/proton-wineland-wow64-bin/package.nix b/pkgs/by-name/pr/proton-wineland-wow64-bin/package.nix
-index 981cd8b95408..33f1cfc11e81 100644
---- a/pkgs/by-name/pr/proton-wineland-wow64-bin/package.nix
-+++ b/pkgs/by-name/pr/proton-wineland-wow64-bin/package.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/by-name/az/azurite/package.nix b/pkgs/by-name/az/azurite/package.nix
+index 832b30979256..0ea199623d7d 100644
+--- a/pkgs/by-name/az/azurite/package.nix
++++ b/pkgs/by-name/az/azurite/package.nix
+@@ -5,6 +5,7 @@
+   clang_20,
+   fetchFromGitHub,
+   libsecret,
++  bashNonInteractive,
+   nodejs-slim,
+   pkg-config,
+ }:
+@@ -28,9 +29,13 @@ buildNpmPackage (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ clang_20 ]; # clang_21 breaks @vscode/vsce's optional dependency keytar
  
- mkProtonBinDerivation (finalAttrs: {
-   pname = "proton-wineland-wow64-bin";
--  version = "11.0-20261222";
-+  version = "11.0-20261226";
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+-    libsecret
+-  ];
++  buildInputs =
++    lib.optionals stdenv.hostPlatform.isLinux [
++      libsecret
++    ]
++    ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) [
++      bashNonInteractive # for azurite-cli.sh
++    ];
  
-   steamDisplayName = "Proton-Wineland-wow64";
- 
-@@ -15,7 +15,7 @@ mkProtonBinDerivation (finalAttrs: {
-     x86_64-linux = {
-       src = fetchzip {
-         url = "https://github.com/nanomatters/proton-salkim/releases/download/wineland-${finalAttrs.version}/proton-wineland-${finalAttrs.version}-x86_64_wow64.tar.xz";
--        hash = "sha256-i+OhvuoVAbl4EdCWzq4E4rjuR41oZUQ/fH9lD4sjMgc=";
-+        hash = "sha256-VBeUXzeI/G/qK4Ek9uMahQehAcOSxgGKrS2tBAShQ8Q=";
-       };
- 
-       toolName = "proton-wineland-${finalAttrs.version}-x86_64_wow64";
+   # @vscode/vsce-sign's postinstall script fails on exotic architectures.
+   # We ignore the scripts, and this does not change the output.
