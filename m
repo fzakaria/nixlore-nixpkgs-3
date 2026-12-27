@@ -1,29 +1,32 @@
-From: "m15a" <m15a@users.noreply.github.com>
+From: "buurro" <buurro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] livox-sdk2: init at 1.5.2
-Date: Sun, 27 Dec 2026 07:40:18 +0000
-Message-ID: <607945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trak: fix build (pythonMetadataCheckPhase)
+Date: Sun, 27 Dec 2026 14:28:47 +0000
+Message-ID: <608072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607945
-X-GitHub-Login: m15a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608072
+X-GitHub-Login: buurro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227074018.9xA7jVF7yrHu4Zb-gmA7rf1EM2cOg8lp-KD7rW39irg@z>
 
-Create a new package of [Livox SDK2](https://github.com/Livox-SDK/Livox-SDK2), C/C++ SDK for Livox LiDAR sensor devices.
+Fixes `pname` and patches `version`. The patch will be removed once the upstream repo makes a new release with the up-to-date version.
+
+Part of #608011
+
+Assisted-by: Claude Code (Claude Opus 5.6)
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +51,5 @@ Create a new package of [Livox SDK2](https://github.com/Livox-SDK/Livox-SDK2), C
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607945
-base-commit: 17ab7c534d8229a1c806068876b01e7cf6dc556b
+GitHub: https://github.com/NixOS/nixpkgs/pull/608072
+base-commit: bc840fb9235efcbd9e4b7efdfc94fd3b65d3b8c8
