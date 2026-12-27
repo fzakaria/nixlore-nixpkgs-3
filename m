@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsCross.x86_64-netbsd.buildPackages.gcc: fix build
-Date: Sun, 27 Dec 2026 16:42:16 +0000
-Message-ID: <601843.c8125296372@nixpkgs.nixlore.dev>
-In-Reply-To: <601843@nixpkgs.nixlore.dev>
-References: <601843@nixpkgs.nixlore.dev>
+Subject: Re: cataclysm-dda-git: Either remove or update
+Date: Sun, 27 Dec 2026 16:43:08 +0000
+Message-ID: <579261.c8125313592@nixpkgs.nixlore.dev>
+In-Reply-To: <579261@nixpkgs.nixlore.dev>
+References: <579261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601843#issuecomment-8125296372
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579261#issuecomment-8125313592
+X-GitHub-Login: skyethepinkcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Upstream?
-
-Created an upstream bug report here: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=129998
+@iedame Please go ahead. Right after this I started getting busy at work among some other things, so I haven't had time to work on it.
