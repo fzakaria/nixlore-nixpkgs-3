@@ -1,13 +1,13 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-remote-desktop: add autoAddDriverRunpath for NVENC/CUDA
-Date: Sun, 27 Dec 2026 21:19:58 +0000
-Message-ID: <607553.c8130732664@nixpkgs.nixlore.dev>
-In-Reply-To: <607553@nixpkgs.nixlore.dev>
-References: <607553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libretro.{melonds,np2kai}: fix loading and darwin build
+Date: Sun, 27 Dec 2026 21:20:11 +0000
+Message-ID: <608225.c8130736722@nixpkgs.nixlore.dev>
+In-Reply-To: <608225@nixpkgs.nixlore.dev>
+References: <608225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607553#issuecomment-8130732664
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608225#issuecomment-8130736722
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,31 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 607553`
-Commit: `1dfffdf15a69fd00f223610b15f5683f52e7c6e9`
+Limited to the two changed cores, `retroarch-free` and `retroarch-full` not built.
+
+Command: `nixpkgs-review pr 608225 --package libretro.melonds --package libretro.np2kai`
+Commit: `c01bf46ddb63e0b373acf9292d8238b7398fa102`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 5 packages built:
+  ✅ 2 packages built:
 
-- gnome-remote-desktop
-- gnome-control-center
-- phosh
-- phrog
-- phosh-mobile-settings
+- libretro.melonds
+- libretro.np2kai
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- libretro.np2kai
+- libretro.melonds
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- libretro.melonds
+- libretro.np2kai
