@@ -1,19 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rift-wm: 0.8.5 -> 0.9.5
-Date: Sun, 27 Dec 2026 16:23:48 +0000
-Message-ID: <595960.r6522414496@nixpkgs.nixlore.dev>
-In-Reply-To: <595960@nixpkgs.nixlore.dev>
-References: <595960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saga: 9.14.4 -> 9.15.0
+Date: Sun, 27 Dec 2026 16:24:18 +0000
+Message-ID: <608043.c8124933663@nixpkgs.nixlore.dev>
+In-Reply-To: <608043@nixpkgs.nixlore.dev>
+References: <608043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595960#pullrequestreview-6522414496
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608043#issuecomment-8124933663
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built, thanks!
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+darwin failed due to broken geos.
