@@ -1,32 +1,34 @@
-From: "Victor Sannier" <victor.sannier@mailbox.org>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] htp: enable strictDeps and structuredAttrs
-Date: Sun, 27 Dec 2026 14:52:46 +0000
-Message-ID: <608082.patch.2d9c638b3f7e@nixpkgs.nixlore.dev>
-In-Reply-To: <608082@nixpkgs.nixlore.dev>
-References: <608082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.filelock: fix riscv64-linux build
+Date: Sun, 27 Dec 2026 15:15:58 +0000
+Message-ID: <608037.rc5066981639@nixpkgs.nixlore.dev>
+In-Reply-To: <608037.patch.0049f248759c@nixpkgs.nixlore.dev>
+References: <608037@nixpkgs.nixlore.dev> <608037.patch.0049f248759c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608082/commits/2d9c638b3f7ec1227e864d89d87ccfdd7939717e
-X-GitHub-Login: vsannier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608037#discussion_r5066981639
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/htp/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/development/python-modules/filelock/default.nix b/pkgs/development/python-modules/filelock/default.nix
+> @@ -29,6 +29,11 @@ buildPythonPackage (finalAttrs: {
+>      substituteInPlace pyproject.toml \
+>        --replace-fail '"python-sbom[hatch]>=0.1.2",' "" \
+>        --replace-fail 'build.hooks.python-sbom = {}' ""
+> +  ''
+> +  + lib.optionalString stdenv.hostPlatform.isRiscV64 ''
+> +    # 100-thread contention tests exceed their hard-coded 60 s timeout
+> +    substituteInPlace tests/core/test_threading.py \
+> +      --replace-fail "@pytest.mark.timeout(60)" "@pytest.mark.timeout(600)"
 
-diff --git a/pkgs/by-name/ht/htp/package.nix b/pkgs/by-name/ht/htp/package.nix
-index a274212ea925..afa76aa643c3 100644
---- a/pkgs/by-name/ht/htp/package.nix
-+++ b/pkgs/by-name/ht/htp/package.nix
-@@ -14,6 +14,9 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-GQAiJW3CslKKCvSiypJOJhIzHK9LAxUBGhp7HcS/IU0=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   enableParallelBuilding = true;
- 
-   buildPhase = ''
+```suggestion
+  # 100-thread contention tests exceed their hard-coded 60 s timeout
+  + lib.optionalString stdenv.hostPlatform.isRiscV64 ''
+    substituteInPlace tests/core/test_threading.py \
+      --replace-fail \
+        "@pytest.mark.timeout(60)" \
+        "@pytest.mark.timeout(600)"
+```
+nit. Keep comments out of nix strings to avoid triggering unnecessary rebuilds when changing them.
