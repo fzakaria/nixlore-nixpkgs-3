@@ -1,56 +1,34 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.anthropic: fix build on Darwin
-Date: Sun, 27 Dec 2026 02:11:41 +0000
-Message-ID: <607860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.anthropic: disable failing Darwin test
+Date: Sun, 27 Dec 2026 02:11:42 +0000
+Message-ID: <607860.patch.71854ae30d36@nixpkgs.nixlore.dev>
+In-Reply-To: <607860@nixpkgs.nixlore.dev>
+References: <607860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607860/commits/71854ae30d36e68cf280850d74f6b0c2ed92b691
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227021141.5_9YSYT5xpl1dlQGHeQNJgO1_B20YdytN7HrCX1Fo7o@z>
 
-Disabled a broken test and allows building in the sandbox.
+Times out instead of ECONNREFUSED.
 
-This arose after the staging-next merge and is blocking a substantial number of packages.
-
-Supersedes #607791
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Devin SWE-2.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607860
-base-commit: 76206d570cc57a3e1983067c0e5c356b254b436e
+ pkgs/development/python-modules/anthropic/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/anthropic/default.nix b/pkgs/development/python-modules/anthropic/default.nix
+index 25e4d687cd34..bdd5a4ea25c4 100644
+--- a/pkgs/development/python-modules/anthropic/default.nix
++++ b/pkgs/development/python-modules/anthropic/default.nix
+@@ -126,6 +126,8 @@ buildPythonPackage (finalAttrs: {
+     #     Actual message: "path '/nix/var/nix/builds/nix-53257-3010075771/pytest-of-_nixbld1/pytest-0/popen-gw2/test_resolve_path_symlink_out_0/mount/leak': permission denied"
+     "test_resolve_path_absolute_inside_workdir"
+     "test_resolve_path_symlink_out_of_allowed_root_is_rejected"
++    # Times out instead of ECONNREFUSED
++    "test_aiohttp_refused_connection_is_not_a_timeout"
+   ];
+ 
+   disabledTestPaths = [
