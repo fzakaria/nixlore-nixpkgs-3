@@ -1,32 +1,19 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.anthropic: enable building in sandbox for Darwin
-Date: Sun, 27 Dec 2026 02:11:43 +0000
-Message-ID: <607860.patch.2fd6003df21a@nixpkgs.nixlore.dev>
-In-Reply-To: <607860@nixpkgs.nixlore.dev>
-References: <607860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] charles: 5.2.3 -> 5.2.4
+Date: Sun, 27 Dec 2026 02:12:51 +0000
+Message-ID: <604791.r6518667545@nixpkgs.nixlore.dev>
+In-Reply-To: <604791@nixpkgs.nixlore.dev>
+References: <604791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607860/commits/2fd6003df21ad6b9e48164c48f9215f28fbeeb0d
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604791#pullrequestreview-6518667545
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/anthropic/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/anthropic/default.nix b/pkgs/development/python-modules/anthropic/default.nix
-index bdd5a4ea25c4..762819f893d7 100644
---- a/pkgs/development/python-modules/anthropic/default.nix
-+++ b/pkgs/development/python-modules/anthropic/default.nix
-@@ -140,6 +140,9 @@ buildPythonPackage (finalAttrs: {
-     "-Wignore::DeprecationWarning"
-   ];
- 
-+  # Enable building in the sandbox
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Anthropic's safety-first language model APIs";
-     homepage = "https://github.com/anthropics/anthropic-sdk-python";
+Tested on `aarch64-darwin`
+
+Reviewed-by: Misaka13514 <Misaka13514@users.noreply.github.com>
