@@ -1,51 +1,43 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Arian van Putten" <arian@arianvp.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] OVMF: backport TPM fixes
-Date: Sun, 27 Dec 2026 12:53:48 +0000
-Message-ID: <608033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] OVMF: backport TPM fixes
+Date: Sun, 27 Dec 2026 12:53:49 +0000
+Message-ID: <608033.patch.d0f5551b34b0@nixpkgs.nixlore.dev>
+In-Reply-To: <608033@nixpkgs.nixlore.dev>
+References: <608033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608033/commits/d0f5551b34b011dce75d766c2a8352e72cf4fc35
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-edk-stable202611 broke TPM support on aarch64 and the fix for it is only available on the main branch.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+edk-stable202611 broke TPM support on aarch64 and the fix for
+it is only available on the main branch.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608033
-base-commit: 50db555cf05dd68c30e0559aa4ccee2fdd32c327
+ pkgs/by-name/ov/OVMF/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/ov/OVMF/package.nix b/pkgs/by-name/ov/OVMF/package.nix
+index dc39ab594a1e..751bc1dd3476 100644
+--- a/pkgs/by-name/ov/OVMF/package.nix
++++ b/pkgs/by-name/ov/OVMF/package.nix
+@@ -8,6 +8,7 @@
+   acpica-tools,
+   llvmPackages,
+   fetchFromGitLab,
++  fetchpatch,
+   python3,
+   python3Packages,
+   xorriso,
+@@ -246,6 +247,10 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
+ 
+   patches = [
+     (debian-edk-src + "/debian/patches/OvmfPkg-X64-add-opt-org.tianocore-UninstallMemAttrPr.patch")
++    (fetchpatch {
++      url = "https://github.com/tianocore/edk2/commit/18200168f3a8ae07c5cbc446e2353073551698b5.patch";
++      hash = "sha256-SY+0trXQPkjyzb1S8X0lEguBxzuSaLY/SGhU4bOiirg=";
++    })
+   ];
+ 
+   postConfigure = lib.optionalDrvAttr msVarsTemplate ''
