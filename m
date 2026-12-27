@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charls: 2.4.5 -> 2.4.6
-Date: Sun, 27 Dec 2026 04:14:30 +0000
-Message-ID: <607466.c8111611645@nixpkgs.nixlore.dev>
-In-Reply-To: <607466@nixpkgs.nixlore.dev>
-References: <607466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tinygrad: 0.14.0 -> 0.15.0
+Date: Sun, 27 Dec 2026 04:15:42 +0000
+Message-ID: <607577.r6519129755@nixpkgs.nixlore.dev>
+In-Reply-To: <607577@nixpkgs.nixlore.dev>
+References: <607577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607466#issuecomment-8111611645
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607577#pullrequestreview-6519129755
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #607903
+Approved.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
