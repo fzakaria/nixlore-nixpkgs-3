@@ -1,8 +1,8 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] quast: use python3Packages, python3 directly
-Date: Sun, 27 Dec 2026 01:04:50 +0000
-Message-ID: <550573.closed.1798333490@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 01:04:53 +0000
+Message-ID: <550573.reopened.1798333493@nixpkgs.nixlore.dev>
 In-Reply-To: <550573@nixpkgs.nixlore.dev>
 References: <550573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
