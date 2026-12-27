@@ -1,15 +1,104 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ucsmsdk: 0.9.27 -> 0.9.28
-Date: Sun, 27 Dec 2026 11:53:15 +0000
-Message-ID: <607906.merged.1798372395@nixpkgs.nixlore.dev>
-In-Reply-To: <607906@nixpkgs.nixlore.dev>
-References: <607906@nixpkgs.nixlore.dev>
+Subject: Tracking: MetadataCheck related build failures
+Date: Sun, 27 Dec 2026 11:38:14 +0000
+Message-ID: <608011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607906
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608011
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227113814.o2sZ9MT37fDSY4VnO1cs_dcAJGUQ62yddyS0A1fvGAE@z>
 
-Merged into master as 302a41aba1d58fc5dafbb6114115fc2d8d57d37f.
+- [ ] beancount-ing-diba
+- [ ] better-adb-sync
+- [ ] clickable
+- [ ] cmake-lint #607189
+- [ ] creds
+- [ ] cyclonedx-python
+- [ ] das
+- [ ] dhcpig
+- [x] everest-mons #607361
+- [ ] flashback
+- [ ] gato
+- [ ] gdtoolkit_3
+- [ ] git-buildpackage
+- [ ] git-privacy
+- [x] gitlint #607565
+- [ ] isd
+- [ ] jelly
+- [ ] jellyfish
+- [ ] kb
+- [ ] knockpy
+- [ ] lenovo-legion
+- [ ] lesspass-cli
+- [ ] matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- [ ] matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- [ ] matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- [ ] mcp-reva
+- [ ] mcuboot-imgtool
+- [ ] mdslides
+- [ ] minijail-tools
+- [ ] mud
+- [ ] nagiosPlugins.check_openvpn
+- [ ] nvmet-cli
+- [ ] osc-cli
+- [x] pq-cli #607478
+- [ ] precice-config-visualizer
+- [ ] pyp
+- [ ] pypi-mirror
+- [x] python3Packages.discogs-client #607330
+- [ ] python3Packages.django-postgresql-netfields
+- [ ] python3Packages.dmenu-python
+- [x] python3Packages.finufft #607330
+- [ ] python3Packages.gdb-pt-dump
+- [ ] python3Packages.kbcstorage
+- [ ] python3Packages.libasyncns
+- [ ] python3Packages.libsixel
+- [ ] python3Packages.linode-api
+- [x] python3Packages.lrcalc-python #607362
+- [ ] python3Packages.permissionedforms
+- [ ] python3Packages.pex-entysec
+- [ ] python3Packages.pijuice
+- [ ] python3Packages.powerline
+- [ ] python3Packages.pysensors
+- [ ] python3Packages.pytun
+- [ ] python3Packages.qreactor
+- [ ] python3Packages.remctl
+- [ ] python3Packages.reprshed
+- [ ] python3Packages.seccomp
+- [ ] python3Packages.simple-websocket-server
+- [ ] python3Packages.swi-tools
+- [ ] python3Packages.tcxparser
+- [ ] python3Packages.tinyobjloader-py
+- [ ] python3Packages.usbtmc
+- [ ] pywalfox-native
+- [ ] q-text-as-data
+- [ ] remote-exec
+- [ ] rfc-bibtex
+- [ ] rsstail-py
+- [ ] rvgl-launcher
+- [ ] see
+- [ ] sherlock
+- [ ] shira
+- [ ] smbclient-ng
+- [ ] snapper-gui
+- [ ] spoof-mac
+- [ ] targetcli-fb
+- [ ] terraform-iam-policy-validator
+- [ ] timew-sync-client
+- [ ] tractor
+- [ ] trak
+- [ ] tuir
+- [ ] twitch-chat-downloader
+- [ ] uchecker
+- [x] uefi-firmware-parser #607930
+- [ ] unicode-paracode
+- [ ] vimPlugins.ranger-nvim #607165
+- [ ] waagent
+- [ ] world-serpant-search
+- [ ] xxh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/608011
