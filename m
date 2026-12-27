@@ -1,42 +1,48 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] limine-install-ng: add updateScript
-Date: Sun, 27 Dec 2026 09:17:02 +0000
-Message-ID: <607971.patch.f2bf1e0c03c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] userborn-import-legacy: add updateScript
+Date: Sun, 27 Dec 2026 09:17:03 +0000
+Message-ID: <607971.patch.bb636051c5d9@nixpkgs.nixlore.dev>
 In-Reply-To: <607971@nixpkgs.nixlore.dev>
 References: <607971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607971/commits/f2bf1e0c03c67d43a360a6303a565a5cc209e4f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607971/commits/bb636051c5d92a4be4eadfab0202c33a554ccf39
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/limine-install-ng/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/us/userborn-import-legacy/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/limine-install-ng/package.nix b/pkgs/by-name/li/limine-install-ng/package.nix
-index 9652724d8e85..866f4abeb35d 100644
---- a/pkgs/by-name/li/limine-install-ng/package.nix
-+++ b/pkgs/by-name/li/limine-install-ng/package.nix
-@@ -4,6 +4,7 @@
-   clippy,
-   limine,
+diff --git a/pkgs/by-name/us/userborn-import-legacy/package.nix b/pkgs/by-name/us/userborn-import-legacy/package.nix
+index 6586b9ef5214..62e787b7bbda 100644
+--- a/pkgs/by-name/us/userborn-import-legacy/package.nix
++++ b/pkgs/by-name/us/userborn-import-legacy/package.nix
+@@ -2,18 +2,24 @@
+   lib,
+   rustPlatform,
    nixosTests,
 +  inTreeCargoUpdater,
  }:
  
  rustPlatform.buildRustPackage {
-@@ -22,6 +23,11 @@ rustPlatform.buildRustPackage {
-     cargo clippy --all-targets -- -Dwarnings
-   '';
+   __structuredAttrs = true;
+ 
+   pname = "userborn-import-legacy";
+-  version = (lib.importTOML ./Cargo.toml).package.version;
++  version = "0.1.0";
+ 
+   src = builtins.filterSource (name: _: !(lib.hasSuffix ".nix" name)) ./.;
+ 
+   cargoLock.lockFile = ./Cargo.lock;
  
 +  passthru.updateScript = inTreeCargoUpdater {
 +    crateDir = ./.;
 +    packageFile = ./package.nix;
 +  };
 +
-   passthru.tests = nixosTests.limine.ng;
+   passthru.tests = { inherit (nixosTests) userborn-migration; };
  
    meta = {
