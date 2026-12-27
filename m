@@ -1,30 +1,50 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "wuyoli" <wuyoli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] postfix-tlspol: 1.16.0 -> 1.17.1
-Date: Sun, 27 Dec 2026 11:49:23 +0000
-Message-ID: <607608.c8119592018@nixpkgs.nixlore.dev>
-In-Reply-To: <607608@nixpkgs.nixlore.dev>
-References: <607608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] interactive-html-bom: fix build (pythonMetadataCheckPhase)
+Date: Sun, 27 Dec 2026 11:50:23 +0000
+Message-ID: <608016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607608#issuecomment-8119592018
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608016
+X-GitHub-Login: wuyoli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't build:
+fixed pythonMetadataCheckPhase by using upstream name in `pname`
+## Things done
 
-```
-postfix-tlspol> building '/nix/store/symvf6009kdj2dg5h6kgr1z5wh94vbdy-postfix-tlspol-1.17.1.drv'
-postfix-tlspol> Running phase: unpackPhase
-postfix-tlspol> unpacking source archive /nix/store/rvvd15si50g20z0y5ixlfsg15kj2axgg-source
-postfix-tlspol> source root is source
-postfix-tlspol> Running phase: patchPhase
-postfix-tlspol> Running phase: updateAutotoolsGnuConfigScriptsPhase
-postfix-tlspol> Running phase: configurePhase
-postfix-tlspol> Running phase: buildPhase
-postfix-tlspol> Building subPackage .
-postfix-tlspol> go: go.mod requires go >= 1.27.5 (running go 1.27.4; GOTOOLCHAIN=local)
-```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-I'll open a revert.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608016
+base-commit: 71e35144073d07a721897e5d3fe038e27bc54c02
