@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chromadb: fix tests with pytest 9
-Date: Sun, 27 Dec 2026 03:13:16 +0000
-Message-ID: <607414.merged.1798341196@nixpkgs.nixlore.dev>
-In-Reply-To: <607414@nixpkgs.nixlore.dev>
-References: <607414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dicomweb-client: 0.61.2 -> 0.62.0
+Date: Sun, 27 Dec 2026 03:14:01 +0000
+Message-ID: <606385.merged.1798341241@nixpkgs.nixlore.dev>
+In-Reply-To: <606385@nixpkgs.nixlore.dev>
+References: <606385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607414
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606385
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8763bd75959e4f224476cf920ce6a10a22a38d2.
+Merged into master as 01284ecc040369b6ce76f19b7319adb4e8b56919.
