@@ -1,32 +1,36 @@
-From: "Akari202" <Akari202@users.noreply.github.com>
+From: "Akari202" <akaritwo0two@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] times-new-bastard: init at 1.0
-Date: Sun, 27 Dec 2026 23:29:18 +0000
-Message-ID: <608269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add akari202
+Date: Sun, 27 Dec 2026 23:29:19 +0000
+Message-ID: <608269.patch.b33cff0b1058@nixpkgs.nixlore.dev>
+In-Reply-To: <608269@nixpkgs.nixlore.dev>
+References: <608269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608269/commits/b33cff0b105882731dc001eefa12af20a7217c60
 X-GitHub-Login: Akari202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add times-new-bastard font v1.0: https://github.com/weiweihuanghuang/Times-New-Bastard
-
-It's Times New Roman but every seventh letter is jarringly sans serif. Created from a modified version of Nimbus Roman No. 9 L and Nimbus Sans.
-
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all otf files.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608269
-base-commit: 620c13fb5e61c14500ea8b1025194167454be8a1
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a672682e4fc4..f8b0806ddd80 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1156,6 +1156,13 @@
+     githubId = 58955;
+     name = "Dmitry Vyal";
+   };
++  akari202 = {
++    name = "Akari";
++    github = "Akari202";
++    githubId = 84194114;
++    email = "akari202@akada.dev";
++    keys = [ { fingerprint = "7682 D251 F2D7 499E 0F33  18C9 5CC5 B65B 33C5 5E24"; } ];
++  };
+   akavel = {
+     email = "czapkofan@gmail.com";
+     github = "akavel";
