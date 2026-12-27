@@ -1,19 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-buildpackage: fix pname for MetadataCheck
-Date: Sun, 27 Dec 2026 18:25:02 +0000
-Message-ID: <608132.r6523005843@nixpkgs.nixlore.dev>
-In-Reply-To: <608132@nixpkgs.nixlore.dev>
-References: <608132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] q-text-as-data: skip python metadata check
+Date: Sun, 27 Dec 2026 18:25:16 +0000
+Message-ID: <608149.c8127356414@nixpkgs.nixlore.dev>
+In-Reply-To: <608149@nixpkgs.nixlore.dev>
+References: <608149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608132#pullrequestreview-6523005843
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608149#issuecomment-8127356414
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+@Taneb, I'm sorry about the duplicate work! I ran into this last night, checked for a fix, didn't find one, worked around it locally, and then this morning was just clearing out my uncommitted hacks. Should have checked again.
