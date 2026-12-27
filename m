@@ -1,64 +1,56 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rhit: init at 2.1.0
-Date: Sat, 21 Nov 2026 11:26:38 +0000
-Message-ID: <591246.patch.28884959eead@nixpkgs.nixlore.dev>
-In-Reply-To: <591246@nixpkgs.nixlore.dev>
-References: <591246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Prometheus-borgmatic-exporter: bump package and add myself as maintainer
+Date: Sun, 27 Dec 2026 21:09:11 +0000
+Message-ID: <608222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591246/commits/28884959eeadd7df7d6e33ae254ee1588f55b094
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608222
+X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227210911.bvlT0yzCD0WQ12q5Pw15GdnaGpksNHfhZ-pqkyhSIeE@z>
+
+https://github.com/maxim-mityutko/borgmatic-exporter/releases/tag/v0.6.2
+
+I added myself as a maintainer as previously discussed with @flandweber
+
+The package was renamed since https://github.com/NixOS/nixpkgs/commit/657d4d59f36369f8ffb9ee95b44796e5033bed97 introduced the matching of the package name in the pyproject.toml with the pname attribute which do not match. If the name should stay the same we could take the approach from #607351 and set `dontCheckPythonMetadata = true;`
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/rh/rhit/package.nix | 39 ++++++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/rh/rhit/package.nix
-
-diff --git a/pkgs/by-name/rh/rhit/package.nix b/pkgs/by-name/rh/rhit/package.nix
-new file mode 100644
-index 000000000000..07910063c080
---- /dev/null
-+++ b/pkgs/by-name/rh/rhit/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "rhit";
-+  version = "2.1.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Canop";
-+    repo = "rhit";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-MzhXCLOSOmwRkvL+ORYw1H/kJrMwEtzrp4fxB33xARI=";
-+  };
-+
-+  cargoHash = "sha256-1Ac7S7JYMVta7sc9WVH7f7iHPI8FVm8UzhV98CgeEGk=";
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://dystroy.org/rhit/";
-+    description = "Nginx log explorer";
-+    changelog = "https://github.com/Canop/rhit/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [ mit ];
-+    maintainers = with lib.maintainers; [ Cameo007 ];
-+    mainProgram = "rhit";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/608222
+base-commit: 646d309299b7d5964498e2677e33f76d6d6acc9f
