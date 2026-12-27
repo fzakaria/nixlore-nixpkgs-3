@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Yethal" <Yethal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/40] nixos/dbus: read dbus files only from the system profile (#573943)
-Date: Thu, 24 Dec 2026 09:06:40 +0000
-Message-ID: <606823.patch.bcc98961d3d7@nixpkgs.nixlore.dev>
-In-Reply-To: <606823@nixpkgs.nixlore.dev>
-References: <606823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.hcl: 0.117.0 -> 0.118.0
+Date: Sun, 27 Dec 2026 12:36:05 +0000
+Message-ID: <608003.r6521290922@nixpkgs.nixlore.dev>
+In-Reply-To: <608003@nixpkgs.nixlore.dev>
+References: <608003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/bcc98961d3d7cdc03805dd3ccb9e7f72a8f8dcac
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608003#pullrequestreview-6521290922
+X-GitHub-Login: Yethal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bcc98961d3d7cdc03805dd3ccb9e7f72a8f8dcac is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: Yethal <Yethal@users.noreply.github.com>
