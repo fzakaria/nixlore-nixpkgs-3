@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyproject-fmt: init at 2.30.6
-Date: Sun, 27 Dec 2026 21:44:10 +0000
-Message-ID: <572204.c8131202865@nixpkgs.nixlore.dev>
-In-Reply-To: <572204@nixpkgs.nixlore.dev>
-References: <572204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devin-cli: 3000.14.30821 -> 3000.18.13
+Date: Sun, 27 Dec 2026 21:44:12 +0000
+Message-ID: <597809.c8131203339@nixpkgs.nixlore.dev>
+In-Reply-To: <597809@nixpkgs.nixlore.dev>
+References: <597809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572204#issuecomment-8131202865
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597809#issuecomment-8131203339
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,26 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 572204`
-Commit: `fa031e4ddb98b5311b40e0d87a2787f5e3d94057`
+Command: `nixpkgs-review pr 597809`
+Commit: `acabf32babfcb1104adc69a31b9c1ef735be9ffe`
 
 ---
 ### `x86_64-linux`
 
   ✅ 1 package built:
 
-- pyproject-fmt
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- pyproject-fmt
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- pyproject-fmt
+- devin-cli
