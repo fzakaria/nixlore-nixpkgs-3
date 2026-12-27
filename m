@@ -1,55 +1,62 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "Lin Xianyi" <iynaix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netlify-cli: 23.15.0 -> 27.33.0
-Date: Sun, 27 Dec 2026 01:11:30 +0000
-Message-ID: <607840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netlify-cli: 23.15.0 -> 27.33.0
+Date: Sun, 27 Dec 2026 01:11:31 +0000
+Message-ID: <607840.patch.89a1b3885457@nixpkgs.nixlore.dev>
+In-Reply-To: <607840@nixpkgs.nixlore.dev>
+References: <607840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607840/commits/89a1b3885457e3e738e1e37eafa5aa319267e503
 X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs: https://github.com/netlify/cli/releases
-
-## Things done
-
-npm-lockfile-fix is needed, otherwise it fails with a `npm error request to https://registry.npmjs.org/yocto-queue failed: cache mode is 'only-if-cached' but no cached response is available.`.
-
-nodejs 24 is used as `unix-dgram` fails to build with nodejs 26
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607840
-base-commit: dd2d6b3b9076e827b193f5023e7bc4e792229392
+ pkgs/by-name/ne/netlify-cli/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ne/netlify-cli/package.nix b/pkgs/by-name/ne/netlify-cli/package.nix
+index 4765aeb9b804..e4b78f88b994 100644
+--- a/pkgs/by-name/ne/netlify-cli/package.nix
++++ b/pkgs/by-name/ne/netlify-cli/package.nix
+@@ -4,20 +4,24 @@
+   fetchFromGitHub,
+   lib,
+   nix-update-script,
+-  nodejs,
++  nodejs_24,
++  npm-lockfile-fix,
+   pkg-config,
+   vips,
+ }:
+ 
+ buildNpmPackage rec {
+   pname = "netlify-cli";
+-  version = "23.15.0";
++  version = "27.33.0";
+ 
+   src = fetchFromGitHub {
+     owner = "netlify";
+     repo = "cli";
+     tag = "v${version}";
+-    hash = "sha256-y81VmYt5NDXNcipPY4DIWDICF3a0eETJVQRFRATi1Dk=";
++    hash = "sha256-QC71tsak8G1znj0jsKFRYNTFf3SJJZt8B9a2yvhC+DA=";
++    postFetch = ''
++      ${lib.getExe npm-lockfile-fix} $out/package-lock.json
++    '';
+   };
+ 
+   # Prevent postinstall script from running before package is built
+@@ -27,9 +31,9 @@ buildNpmPackage rec {
+     touch .git
+   '';
+ 
+-  npmDepsHash = "sha256-yKDLaNIofYLsoWvxaZUfY+LyVd/s4NGD+LEmd9Y7CAA=";
++  npmDepsHash = "sha256-BXLA02k1B3T9K9dRk+r5KourHYrJT7grv8ACsKp+hq0=";
+ 
+-  inherit nodejs;
++  nodejs = nodejs_24;
+ 
+   buildInputs = [ vips ];
+   nativeBuildInputs = [ pkg-config ];
