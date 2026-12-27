@@ -1,38 +1,34 @@
 From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ghidra-extensions.kaiju: make z3 loadable
-Date: Sun, 27 Dec 2026 15:53:06 +0000
-Message-ID: <608109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ghidra-extensions: share the platform directory names
+Date: Sun, 27 Dec 2026 15:53:08 +0000
+Message-ID: <608110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608110
 X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227155306.yXwQ3HWVIGhMBK_5N_CKDElIyyhg_2nuMgrvEU6dWjA@z>
+Message-ID: <20261227155308.fgB7jk12U8rjSm4uoc64plrPlH5K5wpkPLctkwUzkEs@z>
 
-While reviewing #596723 I asked Claude whether the mapping of NixOS platform names to ghidraPlatformName was defined anywhere else
-and it pointed out that the mapping existed for kaiju and was likely wrong given that `aarch64` usually indicates arm and not x86.
+Duplicating the mapping from NixOS to Ghidra platform names has introduced bugs such as the one fixed in #608109
+By defining this in a shared place we make it harder to get wrong
 
-As I was thinking about kaiju, I was reminded of #602327 and asked for a recommendation for a fix.
-The current suggestion seems reasonable to me, given that we were missing a library with the platform name which exists
-in the z3 output dir. I have not validated this further.
-
-Resolves #602327
+Depends on #596723 and #608109
 
 Assisted-by: Claude Code (Claude Opus 5.6)
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -57,5 +53,5 @@ Assisted-by: Claude Code (Claude Opus 5.6)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608109
+GitHub: https://github.com/NixOS/nixpkgs/pull/608110
 base-commit: 48ba9d27ecded5e6f72fc9e92b9d379fbd790789
