@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] masterpdfeditor: 5.9.99 -> 5.10.01
-Date: Tue, 29 Dec 2026 10:12:23 +0000
-Message-ID: <608868.patch.3c7c3d0d42b3@nixpkgs.nixlore.dev>
-In-Reply-To: <608868@nixpkgs.nixlore.dev>
-References: <608868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.tensorflow: 2.22.0 -> 2.22.1
+Date: Sun, 27 Dec 2026 00:45:50 +0000
+Message-ID: <607834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608868/commits/3c7c3d0d42b3fc8e3dda3a8c79ad751cb2b60f12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607834
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227004550.B3igsynCSyUH4bZLAItGOcHRQLiDhUCY2H6naLZGifQ@z>
+
+- **python3Packages.tensorflow: 2.22.0 -> 2.22.1** ([Diff](https://github.com/tensorflow/tensorflow/compare/v2.22.0...v2.22.1), [Changelog](https://github.com/tensorflow/tensorflow/releases/tag/v2.22.1))
+
+Assisted-by: OpenCode (mistral-5-flash)
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ma/masterpdfeditor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ma/masterpdfeditor/package.nix b/pkgs/by-name/ma/masterpdfeditor/package.nix
-index d99af012fe54..a5f2a63b3476 100644
---- a/pkgs/by-name/ma/masterpdfeditor/package.nix
-+++ b/pkgs/by-name/ma/masterpdfeditor/package.nix
-@@ -16,7 +16,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "masterpdfeditor";
--  version = "5.9.99";
-+  version = "5.10.01";
- 
-   src =
-     let
-@@ -32,8 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
-         aarch64-linux = makeUrls "https://code-industry.net/public/master-pdf-editor-${finalAttrs.version}-qt5.arm64.tar.gz";
-       };
-       hash = selectSystem {
--        x86_64-linux = "sha256-ksVuJyuImstESVwHUmOUv6aERosg6g5bSsRvPSf5EVM=";
--        aarch64-linux = "sha256-IxWYzb1assCMBNjj5VZbfuhkzVrMpU5Oz/N+kd4CxHw=";
-+        x86_64-linux = "sha256-hnbHR86BaUKSndzhZ9h0hsK+1mYLprQhfO0L02SSA4M=";
-+        aarch64-linux = "sha256-XRQTzKyDIUXy/SO7LqTODqUeVJCvGJIQ4ICmoN2HG60=";
-       };
-     };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/607834
+base-commit: a65b900cf5a1d3ad83c773a8abe0cd3093c4628d
