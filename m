@@ -1,35 +1,15 @@
-From: "whispers" <vcs@whispers.systems>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] aws-lc: add RossSmyth as maintainer
-Date: Sun, 27 Dec 2026 00:46:13 +0000
-Message-ID: <607833.patch.3114bf5c5b19@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] chromium: remove unused libgcrypt dependency (#573710)
+Date: Sun, 27 Dec 2026 00:46:14 +0000
+Message-ID: <607833.patch.0868469ec095@nixpkgs.nixlore.dev>
 In-Reply-To: <607833@nixpkgs.nixlore.dev>
 References: <607833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607833/commits/3114bf5c5b190c417b9ba5d6fe0b2bc90120e986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607833/commits/0868469ec09572bccfab0b187518db35d881f239
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://redirect.github.com/NixOS/nixpkgs/pull/605607#issuecomment-7926284228
----
- pkgs/by-name/aw/aws-lc/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
-index 702903cadbf4..670f4a17bddf 100644
---- a/pkgs/by-name/aw/aws-lc/package.nix
-+++ b/pkgs/by-name/aw/aws-lc/package.nix
-@@ -160,7 +160,10 @@ stdenv.mkDerivation (finalAttrs: {
-         isc
-       ];
-     mainProgram = "aws-lc-bssl";
--    maintainers = with lib.maintainers; [ whispersofthedawn ];
-+    maintainers = with lib.maintainers; [
-+      RossSmyth
-+      whispersofthedawn
-+    ];
-     pkgConfigModules = [
-       "aws-lc"
-       "libcrypto-awslc"
+[nixlore: commit 0868469ec09572bccfab0b187518db35d881f239 is a merge and has no patch of its own.]
