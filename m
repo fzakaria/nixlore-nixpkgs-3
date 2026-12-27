@@ -1,39 +1,50 @@
-From: "steve0-t" <steve0-t@users.noreply.github.com>
+From: "cornservant" <cornservant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] helium-bin: init at 0.23.4.1
-Date: Mon, 28 Dec 2026 14:00:23 +0000
-Message-ID: <605069.c8152708143@nixpkgs.nixlore.dev>
-In-Reply-To: <605069@nixpkgs.nixlore.dev>
-References: <605069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eilmeldung: 1.10.1 -> 2.0.1
+Date: Sun, 27 Dec 2026 19:27:50 +0000
+Message-ID: <608181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605069#issuecomment-8152708143
-X-GitHub-Login: steve0-t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608181
+X-GitHub-Login: cornservant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227192750.qlAnJj0Cvswvb7GWOB_3vr7Bd123k-w4fWFfvLlSaM8@z>
 
-Hello, did some tests on native aarch64-linux hardware.
+## Things done
 
-Environment:
-- Asus Zenbook A16
-- Snapdragon X2E-94-100
-- NixOS 26.11
-- Linux 7.3.6-glymur custom build
-- MangoWM (Wayland)
-- PR commit c12193ddae9405505744d8f4d71d325cb950081e
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Tested:
-- package build
-- browser launch
-- general browsing
-- copy/paste to clipboard
-- video playback at 4k with audio
-- camera and audio recording
-- screen-sharing tabs, windows and screen
-- file upload and download
-- pdf preview
-- browser sandbox through firejail
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Also did some performance testing so if you want I can share the results.
-No packaging-related issues encountered.
-Generally did not encounter any issues.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608181
+base-commit: c4761e97a7a1219b83355ea42658cecc5f6d9b40
