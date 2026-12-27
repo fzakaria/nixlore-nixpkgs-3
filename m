@@ -1,40 +1,36 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.mini-graph-card: 0.14.0 -> 0.14.1
-Date: Sun, 27 Dec 2026 02:03:00 +0000
-Message-ID: <607853.patch.39e4f18d8f3c@nixpkgs.nixlore.dev>
-In-Reply-To: <607853@nixpkgs.nixlore.dev>
-References: <607853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] proton-wineland{,-v3,-wow64}-bin: 11.0-20261222 -> 11.0-20261226
+Date: Sun, 27 Dec 2026 02:03:19 +0000
+Message-ID: <607851.c8109337712@nixpkgs.nixlore.dev>
+In-Reply-To: <607851@nixpkgs.nixlore.dev>
+References: <607851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607853/commits/39e4f18d8f3c295211e1465e008203f0ef12313a
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607851#issuecomment-8109337712
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kalkih/mini-graph-card/compare/v0.14.0...v0.14.1
-Changelog: https://github.com/kalkih/mini-graph-card/releases/tag/v0.14.1
----
- .../custom-lovelace-modules/mini-graph-card/package.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/mini-graph-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/mini-graph-card/package.nix
-index 05ec1d2afdf6..6cf18c28f3fe 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/mini-graph-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/mini-graph-card/package.nix
-@@ -6,13 +6,13 @@
- 
- buildNpmPackage rec {
-   pname = "mini-graph-card";
--  version = "0.14.0";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "kalkih";
-     repo = "mini-graph-card";
-     tag = "v${version}";
--    hash = "sha256-E/QZsTv+u+NZtDkMwOEoKHlYdmoucg/k5jDYM3/PsYk=";
-+    hash = "sha256-EULcF7qBZxTnlV7suFFpeQn+ZJfOKpOIlbKN0fysRzo=";
-   };
- 
-   npmDepsHash = "sha256-IUUSsmX7/NEuc0lD0OgkblgXaSBOrVjpt8nY41n1GcI=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 607851`
+Commit: [`74b529ba06e48cb9b20a4844eef25796c26c6500`](https://github.com/NixOS/nixpkgs/commit/74b529ba06e48cb9b20a4844eef25796c26c6500) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/74b529ba06e48cb9b20a4844eef25796c26c6500..pull/607851/head))
+Merge: [`2ebf702fdd1b3382bb843af5a93a24cc4d39538f`](https://github.com/NixOS/nixpkgs/commit/2ebf702fdd1b3382bb843af5a93a24cc4d39538f)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/52041044490/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- proton-wineland-wow64-bin
+- proton-wineland-bin
+- proton-wineland-v3-bin
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
