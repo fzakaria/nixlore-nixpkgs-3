@@ -1,43 +1,55 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: fix CUDA build
-Date: Sun, 27 Dec 2026 23:29:44 +0000
-Message-ID: <608174.c8133213890@nixpkgs.nixlore.dev>
-In-Reply-To: <608174@nixpkgs.nixlore.dev>
-References: <608174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.amazon-ion: 0.15.0 -> 0.16.1
+Date: Sun, 27 Dec 2026 23:42:34 +0000
+Message-ID: <608273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608174#issuecomment-8133213890
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608273
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227232944.LFCcL5H0z6CN53EJovtlp33W6ZnhwGU-0Bj-j8dDUgc@z>
 
-In addition to needing `nvtx`, I am getting:
 
-> /nix/store/9vvp8fjajfjvsr57v3d3prhcpj53242y-stdenv-linux/setup: line 263: remove-references-to: command not found
+Diff: https://github.com/amazon-ion/ion-python/compare/v0.15.0...v0.16.1
+Changelog: https://github.com/amazon-ion/ion-python/releases/tag/v0.16.1
 
-Seems to need
+cc @terlar
 
-```diff
-diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-index e5bf08f22be1..707ee97bcc14 100644
---- a/pkgs/by-name/on/onnxruntime/package.nix
-+++ b/pkgs/by-name/on/onnxruntime/package.nix
-@@ -16,6 +16,7 @@
-   nlohmann_json,
-   pkg-config,
-   python3Packages,
-+  removeReferencesTo,
-   re2,
-   zlib,
-   protobuf,
-@@ -208,6 +209,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   )
-   ++ lib.optionals cudaSupport [
-     cudaPackages.cuda_nvcc
-+    removeReferencesTo
-   ]
-   ++ lib.optionals isCudaJetson [
-     cudaPackages.autoAddCudaCompatRunpath
-```
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608273
+base-commit: 8a38aae810467f7003613a2a507c54ff3f422b3c
