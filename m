@@ -1,56 +1,30 @@
-From: "Michal Sojka" <michal.sojka@cvut.cz>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mujoco: fix linking with libsimulate.a
-Date: Sun, 27 Dec 2026 11:14:56 +0000
-Message-ID: <608006.patch.7168533ed860@nixpkgs.nixlore.dev>
-In-Reply-To: <608006@nixpkgs.nixlore.dev>
-References: <608006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.swanstation: 0-unstable-2026-12-13 -> 0-unstable-2026-12-27
+Date: Sun, 27 Dec 2026 11:15:15 +0000
+Message-ID: <607852.c8118978422@nixpkgs.nixlore.dev>
+In-Reply-To: <607852@nixpkgs.nixlore.dev>
+References: <607852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608006/commits/7168533ed8604a3f043e47edfa973a388061b50b
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607852#issuecomment-8118978422
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libsimulate.a cannot be linked to programs due to the use of LTO. The
-index of the library contains no real symbols, which can be seen by
-running:
+@iedame wants to merge this PR.
 
-    $ nm $(nix-build -A mujoco --no-out-link)/lib/libsimulate.a
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
 
-    simulate.cc.o:
-    nm: simulate.cc.o: plugin needed to handle lto object
-    0000000000000001 C __gnu_lto_slim
-
-Linking a simple program like the following fails:
-
-cat > main.cc <<'EOF'
-int main() { mujoco::GlfwAdapter adapter; }
-EOF
-
-nix-shell -p mujoco glfw --run 'g++ -std=c++20 main.cc -lsimulate -lmujoco -lglfw -o repro'
-
-With this change, index of libsimulate.a contains normal symbols and
-can be linked to applications.
-
-Assisted-by: Claude Code (Claude Opus 5.6)
----
- pkgs/by-name/mu/mujoco/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/mu/mujoco/package.nix b/pkgs/by-name/mu/mujoco/package.nix
-index b63d0ee7468a..d48ba8437297 100644
---- a/pkgs/by-name/mu/mujoco/package.nix
-+++ b/pkgs/by-name/mu/mujoco/package.nix
-@@ -145,6 +145,11 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "MUJOCO_SAMPLES_USE_SYSTEM_GLFW" true)
-   ];
- 
-+  # MuJoCo enables LTO. The strip hook re-indexes static libraries with a
-+  # ranlib that doesn't understand slim LTO objects, which makes
-+  # libsimulate.a unusable. Fat objects also contain regular symbols.
-+  env.NIX_CFLAGS_COMPILE = "-ffat-lto-objects";
-+
-   # Move things into place so that cmake doesn't try downloading dependencies.
-   preConfigure = ''
-     mkdir -p build/_deps
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
