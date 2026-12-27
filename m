@@ -1,28 +1,33 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Akari202" <Akari202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vcard:_1.0.0_=E2=86=92_1.0.1?=
-Date: Sun, 27 Dec 2026 23:46:25 +0000
-Message-ID: <608272.c8133520326@nixpkgs.nixlore.dev>
-In-Reply-To: <608272@nixpkgs.nixlore.dev>
-References: <608272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] times-new-bastard: init at 1.0
+Date: Sun, 27 Dec 2026 23:29:18 +0000
+Message-ID: <608269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608272#issuecomment-8133520326
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608269
+X-GitHub-Login: Akari202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227232918.dKQH6Fge4rRojANGbj1XjgvNPViECiVKNdHbY_d_dIU@z>
 
-## `nixpkgs-review` result
+Add times-new-bastard font v1.0: https://github.com/weiweihuanghuang/Times-New-Bastard
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+It's Times New Roman but every seventh letter is jarringly sans serif. Created from a modified version of Nimbus Roman No. 9 L and Nimbus Sans.
 
-Command: `nixpkgs-review pr 608272`
-Commit: `8d4dfb44fe9d2476bf1a08ea0332b95d0c7cf792`
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all otf files.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 
 ---
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- vcard (python314Packages.vcard)
-- python315Packages.vcard
+GitHub: https://github.com/NixOS/nixpkgs/pull/608269
+base-commit: 59773c7f7dcf222ff277da0d15a66886ed8cd30a
