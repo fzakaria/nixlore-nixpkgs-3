@@ -1,28 +1,39 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "fifal" <fifal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] janet-lsp: init at 0.0.13
-Date: Sun, 27 Dec 2026 08:22:07 +0000
-Message-ID: <607869.rc5065270754@nixpkgs.nixlore.dev>
-In-Reply-To: <607869.patch.3c5dcb1213a6@nixpkgs.nixlore.dev>
-References: <607869@nixpkgs.nixlore.dev> <607869.patch.3c5dcb1213a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ranger: change pname to ranger-fm to fix build
+Date: Sun, 27 Dec 2026 20:22:37 +0000
+Message-ID: <607165.rc5068294662@nixpkgs.nixlore.dev>
+In-Reply-To: <607165.rc5067824720@nixpkgs.nixlore.dev>
+References: <607165@nixpkgs.nixlore.dev> <607165.rc5067824720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607869#discussion_r5065270754
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607165#discussion_r5068294662
+X-GitHub-Login: fifal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227082207._d6fsdRt_nuX6ufYT1Uqdanjve8R6WXHovE3h5RuV1I@z>
 
-> diff --git a/pkgs/by-name/ja/janet-lsp/package.nix b/pkgs/by-name/ja/janet-lsp/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +
-> +  passthru.updateScript = nix-update-script { };
+> diff --git a/pkgs/by-name/ra/ranger/package.nix b/pkgs/by-name/ra/ranger/package.nix
+> @@ -18,7 +18,7 @@
+>  }:
+>  
+>  python3Packages.buildPythonApplication {
+> -  pname = "ranger";
+> +  pname = "ranger-fm";
 
-I’d remove this since we need to keep the updates above in sync with the lockfile
+I've read the https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming and it states the following:
+
+> For the `pname` attribute:
+>   - It _should_ be identical to the upstream package name.
+
+And technically, upstream calls it `ranger-fm` in  the setup.py.
+
+It also states:
+> For the package attribute name:
+>  - ...
+>  - New attribute names _should_ be the same as the value in pname.
+
+Here the **New** makes it confusing for me to understand -- the `ranger` attribute already exists therefore its not new? It also states that the attribute name _should_ (not must) be the same as the pname .
+
+--- 
+
+When I made the PR I didn't know `dontCheckPythonMetadata` option exist. Should I make a follow-up PR, change the pname back to `ranger` and use `dontCheckPythonMetadata`?
