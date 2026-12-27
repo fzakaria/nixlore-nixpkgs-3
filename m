@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfreehand: 0.1.3 -> 0.1.4
-Date: Sun, 27 Dec 2026 20:37:16 +0000
-Message-ID: <564803.c8129913334@nixpkgs.nixlore.dev>
-In-Reply-To: <564803@nixpkgs.nixlore.dev>
-References: <564803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] janet-lsp: init at 0.0.13
+Date: Sun, 27 Dec 2026 20:38:25 +0000
+Message-ID: <607869.rc5068358529@nixpkgs.nixlore.dev>
+In-Reply-To: <607869.patch.87fe0b82f341@nixpkgs.nixlore.dev>
+References: <607869@nixpkgs.nixlore.dev> <607869.patch.87fe0b82f341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564803#issuecomment-8129913334
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607869#discussion_r5068358529
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ja/janet-lsp/package.nix b/pkgs/by-name/ja/janet-lsp/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +    jpm
+> +    makeWrapper
+> +  ];
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +
+> +    # Manually construct the dependencies; we don't have Janet builder yet.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3625
+Can you pull the comment outside of the bash script
