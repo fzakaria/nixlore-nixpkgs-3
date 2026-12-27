@@ -1,37 +1,56 @@
-From: "Alex James" <git@alextjam.es>
+From: "caverav" <caverav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uvloop: skip `test_fs_event_rename` again
-Date: Sun, 27 Dec 2026 02:40:37 +0000
-Message-ID: <607868.patch.9f598656b9dd@nixpkgs.nixlore.dev>
-In-Reply-To: <607868@nixpkgs.nixlore.dev>
-References: <607868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glab: 1.140.0 -> 1.141.0
+Date: Sun, 27 Dec 2026 02:40:45 +0000
+Message-ID: <607817.c8110029364@nixpkgs.nixlore.dev>
+In-Reply-To: <607817@nixpkgs.nixlore.dev>
+References: <607817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607868/commits/9f598656b9dd2723709c3737d3c6e0af9b0e2c09
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607817#issuecomment-8110029364
+X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The class was renamed in 0.23.0 [1]. Unfortunately the test still
-segfaults, so update `disabledTestPaths` to skip it. Allowing the
-com.apple.FSEvents Mach service in the sandbox profile fixes the
-segfault but results in a separate test failure.
+## :x: `nixpkgs-review` result
 
-[1]: https://github.com/MagicStack/uvloop/commit/8da4547a0f3d42744e9bdf1ce4ba3248df6cd791
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e4ebe7d`](https://github.com/Defelo/nixpkgs-review-gha/commit/e4ebe7db59ee3e7a08e472dac159e4f29e7ea7ed))
+
+Command: `nixpkgs-review pr 607817`
+Commit: [`5039d9edf2c138c19bb819aca8569fdb51f8c1eb`](https://github.com/NixOS/nixpkgs/commit/5039d9edf2c138c19bb819aca8569fdb51f8c1eb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5039d9edf2c138c19bb819aca8569fdb51f8c1eb..pull/607817/head))
+Merge: [`a2b454da09a91d3cd208be86a25924a1a24e7d6c`](https://github.com/NixOS/nixpkgs/commit/a2b454da09a91d3cd208be86a25924a1a24e7d6c)
+
+Logs: https://github.com/caverav/nixpkgs-review-gha/actions/runs/52033523458/attempts/7
+
 ---
- pkgs/development/python-modules/uvloop/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
-index 5abfac298a37..af09994f1cc4 100644
---- a/pkgs/development/python-modules/uvloop/default.nix
-+++ b/pkgs/development/python-modules/uvloop/default.nix
-@@ -80,7 +80,7 @@ buildPythonPackage rec {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # Segmentation fault
--    "tests/test_fs_event.py::Test_UV_FS_EVENT_RENAME::test_fs_event_rename"
-+    "tests/test_fs_event.py::Test_UV_FS_Event::test_fs_event_rename"
-     # Broken: https://github.com/NixOS/nixpkgs/issues/160904
-     "tests/test_context.py::Test_UV_Context::test_create_ssl_server_manual_connection_lost"
-   ]
+  :x: 1 package failed to build:
+
+- glab-tui
+
+  :white_check_mark: 1 package built:
+
+- glab
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- glab-tui
+
+  :white_check_mark: 1 package built:
+
+- glab
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- glab-tui
+
+  :white_check_mark: 1 package built:
+
+- glab
