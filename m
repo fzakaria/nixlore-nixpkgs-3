@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keymapper: 5.8.1 -> 5.8.3
-Date: Sat, 05 Dec 2026 01:59:01 +0000
-Message-ID: <597759.patch.839ff15bace9@nixpkgs.nixlore.dev>
-In-Reply-To: <597759@nixpkgs.nixlore.dev>
-References: <597759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.flowjax: 18.0.0 -> 19.2.1
+Date: Sun, 27 Dec 2026 15:27:06 +0000
+Message-ID: <608098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597759/commits/839ff15bace98c2ebae3a2181595b43a921efcd0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608098
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227152706.nB95gDQWERea-HC7scbgR0C5BRry3ZKe9SPhdObB1vk@z>
+
+
+Diff: https://github.com/danielward27/flowjax/compare/v18.0.0...v19.2.1
+Changelog: https://github.com/danielward27/flowjax/releases/tag/v19.2.1
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ke/keymapper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ke/keymapper/package.nix b/pkgs/by-name/ke/keymapper/package.nix
-index b8512292b729..cf3b1f7da0bf 100644
---- a/pkgs/by-name/ke/keymapper/package.nix
-+++ b/pkgs/by-name/ke/keymapper/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "keymapper";
--  version = "5.8.1";
-+  version = "5.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "houmain";
-     repo = "keymapper";
-     tag = finalAttrs.version;
--    hash = "sha256-h0ckQHtqKnuKGTrucYSpLzUxkVJ6cI+WE+4RP8qYxRk=";
-+    hash = "sha256-TrsBa+r0StAQTNfLfQtab72N0jxk94dzRT7XO8YfsX8=";
-   };
- 
-   # all the following must be in nativeBuildInputs
+GitHub: https://github.com/NixOS/nixpkgs/pull/608098
+base-commit: d65a8ceeb4a5e0035381170a5ddaea182e0a7901
