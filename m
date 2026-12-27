@@ -1,16 +1,41 @@
-From: "andreacoradi" <andreacoradi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellium-desktop: init at 0-unstable-2026-07-23
-Date: Sun, 27 Dec 2026 00:07:36 +0000
-Message-ID: <546102.c8107089121@nixpkgs.nixlore.dev>
-In-Reply-To: <546102@nixpkgs.nixlore.dev>
-References: <546102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.incline-nvim: 0.1.0 -> 0.1.0-unstable-2026-05-07
+Date: Sun, 27 Dec 2026 00:08:09 +0000
+Message-ID: <607630.c8107099441@nixpkgs.nixlore.dev>
+In-Reply-To: <607630@nixpkgs.nixlore.dev>
+References: <607630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546102#issuecomment-8107089121
-X-GitHub-Login: andreacoradi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607630#issuecomment-8107099441
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been using this package and noticed that putting `lua` as input in the derivation, uses a lua too new for mpv, and `libmpv.so.2` is therefore not linked with it.
-Replacing the two `lua` inputs to `lua5_2_compat` fixes it for me.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607630 --package vimPlugins.incline-nvim`
+Commit: `18255f6fa09b1bf0858ee50bb3aa92acde8904a1`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.incline-nvim
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.incline-nvim
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- vimPlugins.incline-nvim
