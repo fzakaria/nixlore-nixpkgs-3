@@ -1,32 +1,107 @@
-From: "Defelo" <mail@defelo.de>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jello-lang: skip python metadata check
-Date: Sun, 27 Dec 2026 13:56:00 +0000
-Message-ID: <608060.patch.b62efa69ae44@nixpkgs.nixlore.dev>
-In-Reply-To: <608060@nixpkgs.nixlore.dev>
-References: <608060@nixpkgs.nixlore.dev>
+Subject: Tracking: MetadataCheck related build failures
+Date: Sun, 27 Dec 2026 11:38:14 +0000
+Message-ID: <608011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608060/commits/b62efa69ae44a7be429096f234feccfb088f5510
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608011
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227113814.SGd47CQ4U9DJqKn0VcttlFcagbyx5rJymTnWOAZW4J4@z>
+
+`pythonMetadataCheckHook` makes packages fail if `pname`/`version` mismatch compared to what is referenced in `.dist-info`. This can be fixed either by correcting our derivation info (which could include moving the package) or setting `dontCheckPythonMetadata` as a last resort.
+
+- [ ] beancount-ing-diba
+- [ ] better-adb-sync
+- [ ] clickable
+- [ ] cmake-lint #607284
+- [ ] creds
+- [ ] cyclonedx-python
+- [ ] das
+- [ ] dhcpig
+- [x] everest-mons #607361
+- [ ] flashback
+- [ ] gato
+- [ ] gdtoolkit_3
+- [ ] git-buildpackage
+- [ ] git-privacy
+- [x] gitlint #607565
+- [ ] interactive-html-bom #608016
+- [ ] isd
+- [ ] jelly
+- [ ] jellyfish #608060
+- [ ] kb
+- [ ] knockpy
+- [ ] lenovo-legion
+- [ ] lesspass-cli
+- [ ] matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- [ ] matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- [ ] matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- [ ] mcp-reva
+- [ ] mcuboot-imgtool
+- [ ] mdslides
+- [ ] minijail-tools
+- [ ] mud
+- [ ] nagiosPlugins.check_openvpn
+- [ ] nvmet-cli
+- [ ] osc-cli
+- [x] pq-cli #607478
+- [ ] precice-config-visualizer
+- [ ] pyp
+- [ ] pypi-mirror
+- [x] python3Packages.discogs-client #607330
+- [ ] python3Packages.django-postgresql-netfields
+- [ ] python3Packages.dmenu-python
+- [x] python3Packages.finufft #607330
+- [ ] python3Packages.gdb-pt-dump
+- [ ] python3Packages.kbcstorage
+- [ ] python3Packages.libasyncns
+- [ ] python3Packages.libsixel
+- [ ] python3Packages.linode-api
+- [x] python3Packages.lrcalc-python #607362
+- [ ] python3Packages.permissionedforms
+- [ ] python3Packages.pex-entysec
+- [ ] python3Packages.pijuice
+- [ ] python3Packages.powerline
+- [ ] python3Packages.pysensors
+- [ ] python3Packages.pytun
+- [ ] python3Packages.qreactor
+- [ ] python3Packages.remctl
+- [ ] python3Packages.reprshed
+- [ ] python3Packages.seccomp
+- [ ] python3Packages.simple-websocket-server
+- [ ] python3Packages.swi-tools
+- [ ] python3Packages.tcxparser
+- [ ] python3Packages.tinyobjloader-py
+- [ ] python3Packages.usbtmc
+- [ ] pywalfox-native
+- [ ] q-text-as-data
+- [ ] remote-exec
+- [ ] rfc-bibtex
+- [ ] rsstail-py
+- [ ] rvgl-launcher
+- [ ] see
+- [ ] sherlock
+- [ ] shira
+- [ ] smbclient-ng
+- [ ] snapper-gui
+- [ ] spoof-mac
+- [ ] targetcli-fb
+- [ ] terraform-iam-policy-validator
+- [ ] timew-sync-client
+- [ ] tractor
+- [ ] trak
+- [ ] tuir
+- [ ] twitch-chat-downloader
+- [ ] uchecker
+- [x] uefi-firmware-parser #607930
+- [ ] unicode-paracode
+- [x] vimPlugins.ranger-nvim #607165
+- [ ] waagent
+- [ ] world-serpant-search
+- [ ] xxh
 
 ---
- pkgs/by-name/je/jello-lang/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/je/jello-lang/package.nix b/pkgs/by-name/je/jello-lang/package.nix
-index ebfce180e42f..8d8ce37b9dfa 100644
---- a/pkgs/by-name/je/jello-lang/package.nix
-+++ b/pkgs/by-name/je/jello-lang/package.nix
-@@ -44,6 +44,9 @@ python3Packages.buildPythonApplication {
-     (lib.makeBinPath [ jellyfish ])
-   ];
- 
-+  # package name does not match to avoid colliding with the existing jello package
-+  dontCheckPythonMetadata = true;
-+
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/issues/608011
