@@ -1,37 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snappymail: 2.38.2 -> 3.1.4
-Date: Sun, 27 Dec 2026 13:48:03 +0000
-Message-ID: <608057.patch.894cf1a35762@nixpkgs.nixlore.dev>
-In-Reply-To: <608057@nixpkgs.nixlore.dev>
-References: <608057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf_25: fix build with clang 23
+Date: Sun, 27 Dec 2026 13:48:42 +0000
+Message-ID: <607855.rc5066595400@nixpkgs.nixlore.dev>
+In-Reply-To: <607855.patch.bdf5663cc3da@nixpkgs.nixlore.dev>
+References: <607855@nixpkgs.nixlore.dev> <607855.patch.bdf5663cc3da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608057/commits/894cf1a357628073b63103c30fefe09590a2629b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607855#discussion_r5066595400
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 366f65cc43a7fc79772aeb9baa2086fa8a54a28b)
----
- pkgs/by-name/sn/snappymail/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/protobuf/generic.nix b/pkgs/development/libraries/protobuf/generic.nix
+> @@ -69,6 +69,16 @@ stdenv.mkDerivation (finalAttrs: {
+>          hash = "sha256-SmwaUjOjjZulg/wgNmR/F5b8rhYA2wkKAjHIOxjcQdQ=";
+>        })
+>      ]
+> +    ++ lib.optionals (lib.versions.major version == "25") [
 
-diff --git a/pkgs/by-name/sn/snappymail/package.nix b/pkgs/by-name/sn/snappymail/package.nix
-index d53ffe1017b2..f396f59eda63 100644
---- a/pkgs/by-name/sn/snappymail/package.nix
-+++ b/pkgs/by-name/sn/snappymail/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "snappymail";
--  version = "2.38.2";
-+  version = "3.1.4";
- 
-   src = fetchurl {
-     url = "https://github.com/the-djmaze/snappymail/releases/download/v${version}/snappymail-${version}.tar.gz";
--    sha256 = "sha256-cfHYqQZcyc993QZPXEfMeyVctw5qVnE2R/xz1LeeM+w=";
-+    sha256 = "sha256-isLfpMeeNEtbBDvizt1cjhij+XE5WoyXcfx5udJ3QXM=";
-   };
- 
-   sourceRoot = "snappymail";
+v25.0–v32.1 contain this test; v32.1 still fails with clang 22+. protocolbuffers/protobuf@5acc4899205ca70eea650c9b40f0bbbeaa901596 was first released in 33.0. The trigger is clang 22+ rejecting `&*nullptr` in constant evaluation (CWG 2823, LLVM llvm/llvm-project#143667/llvm/llvm-project#149648), which nixpkgs picked up with the default llvmPackages bump in #562683 (21 → 23). The patch applies cleanly to 25.9, 27.5, 29.6, 30.2, 31.1 and 32.1.
+
+```suggestion
+    ++ lib.optionals ((lib.versionAtLeast version "25") && (lib.versionOlder version "33")) [
+```
