@@ -1,53 +1,40 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] Xfce updates 2026-12-27
-Date: Sun, 27 Dec 2026 15:38:57 +0000
-Message-ID: <608103@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] xfce4-battery-plugin: 1.2.0 -> 1.2.1
+Date: Sun, 27 Dec 2026 15:38:58 +0000
+Message-ID: <608103.patch.919f3f86d13f@nixpkgs.nixlore.dev>
+In-Reply-To: <608103@nixpkgs.nixlore.dev>
+References: <608103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608103/commits/919f3f86d13fd2f84cfd15efd43a1dd420a1f37d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many panel plugins.
-
-After adding the panel plugins to a `nix profile`, you should be able to test them with `xfce4-panel -r`, as long as the profile is in `XDG_DATA_DIRS`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+https://gitlab.xfce.org/panel-plugins/xfce4-battery-plugin/-/compare/xfce4-battery-plugin-1.2.0...xfce4-battery-plugin-1.2.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608103
-base-commit: d65a8ceeb4a5e0035381170a5ddaea182e0a7901
+ pkgs/by-name/xf/xfce4-battery-plugin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/xf/xfce4-battery-plugin/package.nix b/pkgs/by-name/xf/xfce4-battery-plugin/package.nix
+index 9c07356f1fc9..12a9011e4a76 100644
+--- a/pkgs/by-name/xf/xfce4-battery-plugin/package.nix
++++ b/pkgs/by-name/xf/xfce4-battery-plugin/package.nix
+@@ -17,14 +17,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xfce4-battery-plugin";
+-  version = "1.2.0";
++  version = "1.2.1";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.xfce.org";
+     owner = "panel-plugins";
+     repo = "xfce4-battery-plugin";
+     tag = "xfce4-battery-plugin-${finalAttrs.version}";
+-    hash = "sha256-I4x2QRYp6H5mR4J7nQ+VZ/T3r/dj4r4M9JbgN+oZHWQ=";
++    hash = "sha256-1D3aNeQBnjekbM7KpNLZlSsIUXEAOIRl7y+7nCPMFuc=";
+   };
+ 
+   strictDeps = true;
