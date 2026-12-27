@@ -1,284 +1,238 @@
-From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] python3Packages.opentelemetry-instrumentation: 0.66b2 -> 0.67b2
-Date: Sun, 08 Nov 2026 23:00:00 +0000
-Message-ID: <585167.patch.79885b6e270d@nixpkgs.nixlore.dev>
-In-Reply-To: <585167@nixpkgs.nixlore.dev>
-References: <585167@nixpkgs.nixlore.dev>
+Subject: Tracking: MetadataCheck related build failures
+Date: Sun, 27 Dec 2026 11:38:14 +0000
+Message-ID: <608011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167/commits/79885b6e270d16f199f2c8fbd4db0549e256aebe
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608011
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227113814.ZczAf5EwfoXfRj2WTNA3C5SGl1GnGWgmtCB72nrJ_Sw@z>
 
-Diff: https://github.com/open-telemetry/opentelemetry-python-contrib/compare/v0.66b2...v0.67b2
+`pythonMetadataCheckHook` makes packages fail if `pname`/`version` mismatch compared to what is referenced in `.dist-info`. This can be fixed either by correcting our derivation info (which could include moving the package) or setting `dontCheckPythonMetadata` as a last resort.
 
-Changelog: https://github.com/open-telemetry/opentelemetry-python-contrib/releases/tag/vv0.67b2
+### Name mismatch
+
+- [ ] `aider-chat-with-bedrock`
+- [ ] `altdns`
+- [ ] `arsenal`
+- [ ] `ayatana-webmail`
+- [ ] `beancount-ing-diba`
+- [ ] `better-adb-sync` #608027
+- [x] `buku` #608405
+- [ ] `clickable` #608083
+- [x] `cmake-format` #607566
+- [ ] `cmake-lint`
+- [ ] `codechecker`
+- [ ] `creds`
+- [x] `cyclonedx-python` #608591
+- [ ] `das`
+- [ ] `deluged`
+- [ ] `devede`
+- [ ] `dhcpig`
+- [ ] `entangled` #605776
+- [x] `everest-mons` #607361
+- [ ] `flashback`
+- [ ] `gam`
+- [ ] `gato`
+- [ ] `gdtoolkit_3`
+- [x] `git-buildpackage` #608132
+- [ ] `git-privacy`
+- [x] `gitlint` #607565
+- [ ] `gpt-cli`
+- [ ] `handheld-daemon` #607314
+- [x] `headroom` #609028
+- [x] `interactive-html-bom` #608016
+- [x] `isd` #607351
+- [ ] `jelly`
+- [x] `jellyfish` #608060
+- [ ] `kb`
+- [ ] `keeper-commander`
+- [ ] `ki-ng`
+- [ ] `knockpy`
+- [x] `lasuite-docs` https://github.com/NixOS/nixpkgs/pull/608354
+- [ ] `lasuite-drive`
+- [ ] `lenovo-legion` #608220
+- [ ] `lesspass-cli`
+- [ ] `lue`
+- [ ] `matrix-synapse-plugins.matrix-synapse-mjolnir-antispam`
+- [ ] `matrix-synapse-plugins.matrix-synapse-s3-storage-provider`
+- [ ] `matrix-synapse-plugins.matrix-synapse-shared-secret-auth`
+- [ ] `mcp-reva`
+- [x] `mcuboot-imgtool` #608425
+- [ ] `mdslides`
+- [ ] `minijail-tools`
+- [ ] `mkchromecast`
+- [ ] `mud`
+- [ ] `nagiosPlugins.check_openvpn`
+- [ ] `nanovna-saver`
+- [ ] `nitrokey-app2`
+- [ ] `nox`
+- [ ] `nvmet-cli`
+- [ ] `onedrivegui`
+- [ ] `opcua-client-gui` #608830
+- [ ] `ophis`
+- [ ] `osc-cli`
+- [ ] `penelope`
+- [ ] `porting-advisor-for-graviton`
+- [x] `pq-cli` #607478
+- [ ] `precice-config-visualizer`
+- [x] `pyp` #607419
+- [x] `pypi-mirror` #608240
+- [ ] `pyscan`
+- [x] `python3Packages.discogs-client` #607330
+- [ ] `python3Packages.django-postgresql-netfields`
+- [ ] `python3Packages.dmenu-python`
+- [x] `python3Packages.finufft` https://github.com/NixOS/nixpkgs/pull/607325
+- [ ] `python3Packages.gdb-pt-dump`
+- [ ] `python3Packages.glueviz`
+- [ ] `python3Packages.grammalecte`
+- [ ] `python3Packages.kbcstorage`
+- [ ] `python3Packages.libasyncns`
+- [ ] `python3Packages.libsixel`
+- [ ] `python3Packages.linode-api` #591465
+- [x] `python3Packages.lrcalc-python` #607362
+- [ ] `python3Packages.mkdocs-build-plantuml-plugin`
+- [ ] `python3Packages.permissionedforms`
+- [ ] `python3Packages.pex-entysec`
+- [ ] `python3Packages.pijuice`
+- [ ] `python3Packages.powerline`
+- [ ] `python3Packages.pydigiham`
+- [ ] `python3Packages.pysensors`
+- [ ] `python3Packages.pytun`
+- [ ] `python3Packages.qreactor`
+- [x] `python3Packages.remctl` #608362
+- [x] `python3Packages.reprshed` https://github.com/NixOS/nixpkgs/pull/608632
+- [ ] `python3Packages.rgpio`
+- [ ] `python3Packages.seccomp`
+- [ ] `python3Packages.simple-websocket-server`
+- [ ] `python3Packages.swi-tools`
+- [ ] `python3Packages.tcxparser`
+- [ ] `python3Packages.tinyobjloader-py`
+- [x] `python3Packages.usbtmc` https://github.com/NixOS/nixpkgs/pull/608046
+- [ ] `pywalfox-native`
+- [x] `q-text-as-data` #608149
+- [x] `ranger` #608207
+- [ ] `remote-exec` #608038
+- [ ] `reproto`
+- [x] `rfc-bibtex` #608054
+- [x] `rsstail-py` #608386
+- [ ] `rubber`
+- [x] `rvgl-launcher` #608164
+- [x] `sc-controller_1` #607118
+- [ ] `see`
+- [x] `sherlock` #608465
+- [x] `shira` #608184
+- [ ] `smbclient-ng`
+- [ ] `smoked-salmon`
+- [ ] `snapper-gui`
+- [ ] `spec-kit`
+- [ ] `spoof-mac`
+- [ ] `streamdeck-ui`
+- [ ] `szurubooru.server`
+- [ ] `targetcli-fb`
+- [ ] `terraform-iam-policy-validator`
+- [ ] `timekpr`
+- [ ] `timew-sync-client`
+- [ ] `tractor`
+- [x] `trak` #608072
+- [ ] `tuir`
+- [ ] `turtle`
+- [x] `twitch-chat-downloader` #608094
+- [ ] `uchecker`
+- [x] `uefi-firmware-parser` #607930
+- [ ] `unicode-paracode` #607925 #609031
+- [ ] `vimiv-qt`
+- [x] `vimPlugins.ranger-nvim` #607165
+- [ ] `waagent` #608544
+- [ ] `wapiti`
+- [ ] `watson`
+- [ ] `world-serpant-search`
+- [ ] `xxh`
+- [ ] `yams`
+
+### Version mismatch or invalid version
+
+- [ ] `awsume` #607941
+- [ ] `cavalcade` #609006
+- [ ] `crowbar`
+- [ ] `depthcharge-tools`
+- [ ] `dmensamenu`
+- [ ] `eggnog-mapper`
+- [ ] `embedxpl`
+- [ ] `fluxboxlauncher`
+- [ ] `gazelle-origin`
+- [ ] `gcp-scanner`
+- [ ] `git-of-theseus`
+- [ ] `grabserial`
+- [ ] `gspeech`
+- [ ] `ipgrep`
+- [ ] `keepwn`
+- [ ] `knowsmore`
+- [ ] `koodousfinder`
+- [ ] `kube-hunter`
+- [ ] `lparchive2epub`
+- [ ] `lufus`
+- [ ] `markitdown-mcp`
+- [ ] `mautrix-googlechat`
+- [ ] `mautrix-telegram` #608445
+- [ ] `mbuild`
+- [ ] `mimeo`
+- [ ] `modelscan`
+- [ ] `mopidy-ytmusic`
+- [ ] `mtkclient` #607437
+- [ ] `ntlmrecon`
+- [ ] `open-fprintd`
+- [ ] `packj`
+- [ ] `past-time`
+- [ ] `pew`
+- [ ] `pinnwand`
+- [ ] `play-with-mpv`
+- [ ] `prometheus-deluge-exporter`
+- [ ] `python3Packages.cocotb`
+- [ ] `python3Packages.django-fsm`
+- [ ] `python3Packages.dogtail`
+- [ ] `python3Packages.dopy`
+- [ ] `python3Packages.fordpass`
+- [ ] `python3Packages.google-compute-engine`
+- [ ] `python3Packages.hydrogram`
+- [ ] `python3Packages.kotsu`
+- [ ] `python3Packages.lammps`
+- [ ] `python3Packages.lomond`
+- [ ] `python3Packages.mayavi`
+- [ ] `python3Packages.nc-dnsapi`
+- [ ] `python3Packages.omorfi`
+- [ ] `python3Packages.patrowl4py`
+- [ ] `python3Packages.pigpio`
+- [ ] `python3Packages.piper-phonemize`
+- [ ] `python3Packages.prodict`
+- [ ] `python3Packages.proxy-db`
+- [ ] `python3Packages.pychannels`
+- [ ] `python3Packages.pycoin`
+- [ ] `python3Packages.python-editor`
+- [ ] `python3Packages.python-xmp-toolkit`
+- [ ] `python3Packages.pythonegardia`
+- [ ] `python3Packages.pytm`
+- [ ] `python3Packages.silver-platter`
+- [ ] `python3Packages.tvdb-api`
+- [ ] `qnotero`
+- [ ] `repren`
+- [ ] `rss2email`
+- [ ] `sccmhunter`
+- [ ] `screenconfig`
+- [ ] `smbmap`
+- [ ] `subcat`
+- [ ] `systemd-wait`
+- [ ] `termpdfpy`
+- [ ] `terraform-compliance`
+- [ ] `tftui`
+- [ ] `vanguards`
+- [ ] `vidcutter`
+- [ ] `vwsfriend`
+- [ ] `waypaper`
+- [ ] `wsrepl`
+
 ---
- .../default.nix                                       |  5 ++++-
- .../opentelemetry-instrumentation-asgi/default.nix    |  9 +++++++--
- .../opentelemetry-instrumentation-celery/default.nix  |  4 ----
- .../opentelemetry-instrumentation-dbapi/default.nix   |  6 ++++++
- .../opentelemetry-instrumentation-django/default.nix  |  5 ++++-
- .../opentelemetry-instrumentation-fastapi/default.nix |  5 ++++-
- .../opentelemetry-instrumentation-flask/default.nix   |  5 ++++-
- .../opentelemetry-instrumentation-httpx/default.nix   |  8 ++++++--
- .../opentelemetry-instrumentation/default.nix         | 11 ++++++-----
- 9 files changed, 41 insertions(+), 17 deletions(-)
-
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-aiohttp-client/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-aiohttp-client/default.nix
-index 0e21bdd1ca71..b8d8ede0c618 100644
---- a/pkgs/development/python-modules/opentelemetry-instrumentation-aiohttp-client/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-aiohttp-client/default.nix
-@@ -21,7 +21,6 @@ buildPythonPackage {
-   build-system = [ hatchling ];
- 
-   dependencies = [
--    aiohttp
-     opentelemetry-api
-     opentelemetry-instrumentation
-     opentelemetry-semantic-conventions
-@@ -29,6 +28,10 @@ buildPythonPackage {
-     wrapt
-   ];
- 
-+  optional-dependencies = {
-+    instruments = [ aiohttp ];
-+  };
-+
-   # missing https://github.com/ezequielramos/http-server-mock
-   # which looks unmaintained
-   doCheck = false;
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-asgi/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-asgi/default.nix
-index 422778056522..91d5ac06b7dc 100644
---- a/pkgs/development/python-modules/opentelemetry-instrumentation-asgi/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-asgi/default.nix
-@@ -8,6 +8,7 @@
-   opentelemetry-test-utils,
-   opentelemetry-util-http,
-   pytestCheckHook,
-+  wrapt,
- }:
- 
- buildPythonPackage {
-@@ -20,13 +21,17 @@ buildPythonPackage {
-   build-system = [ hatchling ];
- 
-   dependencies = [
--    asgiref
--    opentelemetry-instrumentation
-     opentelemetry-api
-+    opentelemetry-instrumentation
-     opentelemetry-semantic-conventions
-     opentelemetry-util-http
-+    wrapt
-   ];
- 
-+  optional-dependencies = {
-+    instruments = [ asgiref ];
-+  };
-+
-   nativeCheckInputs = [
-     opentelemetry-test-utils
-     pytestCheckHook
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-celery/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-celery/default.nix
-index fdfce885ae01..810b81c191df 100644
---- a/pkgs/development/python-modules/opentelemetry-instrumentation-celery/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-celery/default.nix
-@@ -1,12 +1,10 @@
- {
--  lib,
-   buildPythonPackage,
-   hatchling,
-   opentelemetry-api,
-   opentelemetry-instrumentation,
-   opentelemetry-semantic-conventions,
-   opentelemetry-test-utils,
--  billiard,
-   celery,
-   pytestCheckHook,
- }:
-@@ -21,8 +19,6 @@ buildPythonPackage {
-   build-system = [ hatchling ];
- 
-   dependencies = [
--    billiard
--    celery
-     opentelemetry-api
-     opentelemetry-instrumentation
-     opentelemetry-semantic-conventions
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-dbapi/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-dbapi/default.nix
-index 6f02e4cb9f07..3647805190a5 100644
---- a/pkgs/development/python-modules/opentelemetry-instrumentation-dbapi/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-dbapi/default.nix
-@@ -6,6 +6,7 @@
-   opentelemetry-instrumentation,
-   opentelemetry-semantic-conventions,
-   opentelemetry-test-utils,
-+  wrapt,
- }:
- 
- buildPythonPackage {
-@@ -21,8 +22,13 @@ buildPythonPackage {
-     opentelemetry-api
-     opentelemetry-instrumentation
-     opentelemetry-semantic-conventions
-+    wrapt
-   ];
- 
-+  optional-dependencies = {
-+    instruments = [ ];
-+  };
-+
-   nativeCheckInputs = [
-     opentelemetry-test-utils
-     pytestCheckHook
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-django/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-django/default.nix
-index 6697f1ccc6ce..b15ef01e6201 100644
---- a/pkgs/development/python-modules/opentelemetry-instrumentation-django/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-django/default.nix
-@@ -22,7 +22,6 @@ buildPythonPackage rec {
-   build-system = [ hatchling ];
- 
-   dependencies = [
--    django
-     opentelemetry-api
-     opentelemetry-instrumentation
-     opentelemetry-instrumentation-wsgi
-@@ -30,6 +29,10 @@ buildPythonPackage rec {
-     opentelemetry-util-http
-   ];
- 
-+  optional-dependencies = {
-+    instruments = [ django ];
-+  };
-+
-   optional-dependencies = {
-     asgi = [ opentelemetry-instrumentation-asgi ];
-   };
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-fastapi/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-fastapi/default.nix
-index 89b41e5db458..88c9311e6415 100644
---- a/pkgs/development/python-modules/opentelemetry-instrumentation-fastapi/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-fastapi/default.nix
-@@ -23,7 +23,6 @@ buildPythonPackage {
-   build-system = [ hatchling ];
- 
-   dependencies = [
--    fastapi
-     opentelemetry-api
-     opentelemetry-instrumentation
-     opentelemetry-instrumentation-asgi
-@@ -31,6 +30,10 @@ buildPythonPackage {
-     opentelemetry-util-http
-   ];
- 
-+  optional-dependencies = {
-+    instruments = [ fastapi ];
-+  };
-+
-   nativeCheckInputs = [
-     httpx
-     opentelemetry-test-utils
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-flask/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-flask/default.nix
-index a625125c5959..2beba12d8cef 100644
---- a/pkgs/development/python-modules/opentelemetry-instrumentation-flask/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-flask/default.nix
-@@ -22,7 +22,6 @@ buildPythonPackage {
-   build-system = [ hatchling ];
- 
-   dependencies = [
--    flask
-     opentelemetry-api
-     opentelemetry-instrumentation
-     opentelemetry-instrumentation-wsgi
-@@ -31,6 +30,10 @@ buildPythonPackage {
-     packaging
-   ];
- 
-+  optional-dependencies = {
-+    instruments = [ flask ];
-+  };
-+
-   nativeCheckInputs = [
-     opentelemetry-test-utils
-     pytestCheckHook
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-httpx/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-httpx/default.nix
-index 4cf08c1aa584..dc416593035c 100644
---- a/pkgs/development/python-modules/opentelemetry-instrumentation-httpx/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-httpx/default.nix
-@@ -1,5 +1,4 @@
- {
--  lib,
-   buildPythonPackage,
-   hatchling,
-   httpx,
-@@ -11,6 +10,7 @@
-   pytestCheckHook,
-   pythonOlder,
-   respx,
-+  wrapt,
- }:
- 
- buildPythonPackage {
-@@ -23,13 +23,17 @@ buildPythonPackage {
-   build-system = [ hatchling ];
- 
-   dependencies = [
--    httpx
-     opentelemetry-api
-     opentelemetry-instrumentation
-     opentelemetry-semantic-conventions
-     opentelemetry-util-http
-+    wrapt
-   ];
- 
-+  optional-dependencies = {
-+    instruments = [ httpx ];
-+  };
-+
-   nativeCheckInputs = [
-     opentelemetry-test-utils
-     pytestCheckHook
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
-index 5f7bff7c4a63..8f3b8c8d1dc1 100644
---- a/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
-@@ -4,15 +4,15 @@
-   fetchFromGitHub,
-   hatchling,
-   opentelemetry-api,
-+  opentelemetry-semantic-conventions,
-   opentelemetry-test-utils,
-   pytestCheckHook,
--  setuptools,
-+  packaging,
-   wrapt,
- }:
--
- buildPythonPackage (finalAttrs: {
-   pname = "opentelemetry-instrumentation";
--  version = "0.66b2";
-+  version = "0.67b2";
-   pyproject = true;
- 
-   # To avoid breakage, every package in opentelemetry-python-contrib must inherit this version, src, and meta
-@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "open-telemetry";
-     repo = "opentelemetry-python-contrib";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HGFhu+OcdFIYtrsv7ChGovLimaG+a1WM6rUtB+kxOUo=";
-+    hash = "sha256-GlYP4gsO4snm7yXPbxY1567Qvh5QIMXsLKy4OQfd1eo=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/opentelemetry-instrumentation";
-@@ -29,7 +29,8 @@ buildPythonPackage (finalAttrs: {
- 
-   dependencies = [
-     opentelemetry-api
--    setuptools
-+    opentelemetry-semantic-conventions
-+    packaging
-     wrapt
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/608011
