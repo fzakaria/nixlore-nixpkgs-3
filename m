@@ -1,62 +1,44 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geogebra{,6}: install MIME type info
-Date: Sun, 27 Dec 2026 14:48:55 +0000
-Message-ID: <608080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonshine: 0.22.0 -> 0.24.0
+Date: Sun, 27 Dec 2026 17:15:16 +0000
+Message-ID: <608034.c8125959601@nixpkgs.nixlore.dev>
+In-Reply-To: <608034@nixpkgs.nixlore.dev>
+References: <608034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608080
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608034#issuecomment-8125959601
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227144855.wWUH-BxzRu8kP0eJoqDYXdVH7ePAiU8HhB-RfWNIbbs@z>
 
-`pkgs.shared-mime-info` does not include information about the `application/vnd.geogebra.file` or `application/vnd.geogebra.tool` MIME types (see https://gitlab.freedesktop.org/xdg/shared-mime-info/-/raw/master/data/freedesktop.org.xml.in).
+## :white_check_mark: `nixpkgs-review` result
 
-So the change in this PR is needed to make the
-```
-MimeType=application/vnd.geogebra.file;application/vnd.geogebra.tool
-```
-line in the installed GeoGebra desktop entry actually do something; namely that desktop environments offer to open .ggb/.ggt files with GeoGebra.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-Note that these *are* official MIME types in the sense that GeoGebra got them registered by IANA:
-https://www.iana.org/assignments/media-types/application/vnd.geogebra.file
-https://www.iana.org/assignments/media-types/application/vnd.geogebra.tool
+Command: `nixpkgs-review pr 608034`
+Commit: [`7c5f0c26426d7781b0cffbcc8598a2015afc7764`](https://github.com/NixOS/nixpkgs/commit/7c5f0c26426d7781b0cffbcc8598a2015afc7764) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7c5f0c26426d7781b0cffbcc8598a2015afc7764..pull/608034/head))
+Merge: [`1386ad642b598d35823b0be64c8ccb0faedef862`](https://github.com/NixOS/nixpkgs/commit/1386ad642b598d35823b0be64c8ccb0faedef862)
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/52140931929/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608080
-base-commit: 5cb8fa6fb00c7aae49e2b6ca5c024f13f0b41b3d
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
+
+- moonshine
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
+
+- moonshine
