@@ -1,40 +1,28 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dux-shell: patch security fixes from 2.2.0
-Date: Sun, 27 Dec 2026 15:19:25 +0000
-Message-ID: <608090.c8123631653@nixpkgs.nixlore.dev>
-In-Reply-To: <608090@nixpkgs.nixlore.dev>
-References: <608090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: handle ide diskInterface properly
+Date: Sun, 27 Dec 2026 15:19:33 +0000
+Message-ID: <605056.rc5066997023@nixpkgs.nixlore.dev>
+In-Reply-To: <605056.rc5065591543@nixpkgs.nixlore.dev>
+References: <605056@nixpkgs.nixlore.dev> <605056.rc5065591543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608090#issuecomment-8123631653
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605056#discussion_r5066997023
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -106,8 +106,10 @@ let
+>        device =
+>          if cfg.qemu.diskInterface == "scsi" then
+>            "-device lsi53c895a -device scsi-hd,${deviceOpts}"
+> +        else if cfg.qemu.diskInterface == "virtio" then
+> +          "-device virtio-blk-pci,${deviceOpts}"
+>          else
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
-
-Command: `nixpkgs-review pr 608090`
-Commit: [`ad45da2a3ca381362faec1bc55aa4998341068c7`](https://github.com/NixOS/nixpkgs/commit/ad45da2a3ca381362faec1bc55aa4998341068c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ad45da2a3ca381362faec1bc55aa4998341068c7..pull/608090/head))
-Merge: [`351a2127b7f95ffbec54d4a08dfa0331e48e753d`](https://github.com/NixOS/nixpkgs/commit/351a2127b7f95ffbec54d4a08dfa0331e48e753d)
-
-Triggered by @MishowHD (84620724)
-Logs: https://github.com/MishowHD/nixpkgs-review-gha/actions/runs/52127914634/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- dux-shell
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- dux-shell
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Good idea, I've added a throw for the unhandled enum value which results in
+```
+error: Missing -device implementation for config.qemu.diskInterface=test
+```
+if `test` interface is added w/o implementation.
