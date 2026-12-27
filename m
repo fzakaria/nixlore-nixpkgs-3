@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] djv: 3.1.1 -> 3.8.0, dependencies update, add VuiMuich to maintainers
-Date: Sun, 27 Dec 2026 15:13:06 +0000
-Message-ID: <604187.rc5066969239@nixpkgs.nixlore.dev>
-In-Reply-To: <604187.patch.b3c82aa27994@nixpkgs.nixlore.dev>
-References: <604187@nixpkgs.nixlore.dev> <604187.patch.b3c82aa27994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buteo-syncfw: 0.11.12 -> 0.11.13
+Date: Sun, 27 Dec 2026 15:13:47 +0000
+Message-ID: <604499.merged.1798384427@nixpkgs.nixlore.dev>
+In-Reply-To: <604499@nixpkgs.nixlore.dev>
+References: <604499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604187#discussion_r5066969239
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604499
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dj/djv/package.nix b/pkgs/by-name/dj/djv/package.nix
-> @@ -62,17 +59,31 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    sdl3
-> +  ];
-> +
-> +  cmakeFlags = [
-> +    (lib.cmakeBool "DJV_TLRENDER_PACKAGE" true)
->    ];
->  
-> +  postPatch = ''
-
-`postPatch` should be right after `src`.
+Merged into master as 93202bef6ed4e224d4ee04ae74b9edd4ef5f20fd.
