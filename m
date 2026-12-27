@@ -1,75 +1,22 @@
-From: "Artur Sannikov" <git-sign@asannikov.com>
+From: "aliheidary1381" <aliheidary1381@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] biomcp: init at 1.0.3
-Date: Sun, 27 Dec 2026 17:25:49 +0000
-Message-ID: <608138.patch.7506c426a037@nixpkgs.nixlore.dev>
-In-Reply-To: <608138@nixpkgs.nixlore.dev>
-References: <608138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-acp: remove
+Date: Sun, 27 Dec 2026 17:49:58 +0000
+Message-ID: <602969.rc5067661117@nixpkgs.nixlore.dev>
+In-Reply-To: <602969.rc4937532985@nixpkgs.nixlore.dev>
+References: <602969@nixpkgs.nixlore.dev> <602969.rc4937532985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608138/commits/7506c426a0377f89de360557cdc4f741cf73f900
-X-GitHub-Login: artur-sannikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602969#discussion_r5067661117
+X-GitHub-Login: aliheidary1381
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/biomcp/package.nix | 50 ++++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/bi/biomcp/package.nix
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -331,6 +331,7 @@ mapAliases {
+>    ant-theme = throw "'ant-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+>    antibody = throw "antibody has been removed because it was deprecated and archived upstream. Consider using antidote instead"; # Added 2026-01-16
+>    antigravity = warnAlias "'antigravity' has been renamed to 'antigravity-ide'" antigravity-ide; # Added 2026-05-20
+> +  antigravity-acp = throw "antigravity-acp has been deprecated by the Google Antigravity team in favour of antigravity-cli. Use 'antigravity-cli acp --process-per-session' instead. See https://github.com/agentclientprotocol/registry/blob/main/antigravity-acp/agent.json for more info."; # Added 2026-12-16
 
-diff --git a/pkgs/by-name/bi/biomcp/package.nix b/pkgs/by-name/bi/biomcp/package.nix
-new file mode 100644
-index 000000000000..d22a50b547df
---- /dev/null
-+++ b/pkgs/by-name/bi/biomcp/package.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  sqlite,
-+  zstd,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "biomcp";
-+  version = "1.0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "genomoncology";
-+    repo = "biomcp";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-8OiEK+Czo4Q8/u+v23TKqUVZ9ctIRa901nGmyFvsYgQ=";
-+  };
-+
-+  # build.rs refuses to build without a full commit hash
-+  # We need to set the environment variable to a hash
-+  # https://github.com/genomoncology/biomcp/blob/499b7cb9dc2beec56fa7d38ec52066ab4f142cf3/crates/biomcp/build.rs
-+  env.BIOMCP_BUILD_REVISION = "499b7cb9dc2beec56fa7d38ec52066ab4f142cf3";
-+
-+  cargoHash = "sha256-YZ3yNK8Iwdq4cthxh+BAMWv5x8aTRgFTp6aMXbo/b0w=";
-+
-+  # Otherwise it also builds biodata-convert-example binary
-+  cargoBuildFlags = [
-+    "--package"
-+    "biomcp"
-+  ];
-+
-+  doCheck = false;
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [
-+    sqlite
-+    zstd
-+  ];
-+
-+  meta = {
-+    description = "Biomedical MCP server and command line tool for PubMed, ClinicalTrials.gov, ClinVar, openFDA and more";
-+    homepage = "https://biomcp.org";
-+    license = lib.licenses.mit;
-+    mainProgram = "biomcp";
-+    maintainers = [ "artur-sannikov" ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+Agreed
