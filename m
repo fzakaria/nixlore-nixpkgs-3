@@ -1,39 +1,53 @@
 From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.oelint-parser: relax deprecated
-Date: Sun, 27 Dec 2026 09:12:09 +0000
-Message-ID: <607970.patch.5d984d1f546a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.oelint-parser: fix tests with pytest 9.2
+Date: Sun, 27 Dec 2026 09:12:10 +0000
+Message-ID: <607970.patch.2a516e8de4ac@nixpkgs.nixlore.dev>
 In-Reply-To: <607970@nixpkgs.nixlore.dev>
 References: <607970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607970/commits/5d984d1f546a075cf58762d87254bd8317f8d126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607970/commits/2a516e8de4ac06adc39d0960261e7195d5bcd1d7
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream pins Deprecated ~= 1.2, but nixpkgs now has deprecated 3.0.1
-and the runtime dependency check fails. oelint-parser declares the
-dependency but does not import it.
+pytest-forked 1.7.5 does not work with pytest 9.2: every forked test
+exits with status 3, because the test report now has a NodeId that
+marshal cannot serialize. Apply the open upstream fix to the
+pytest-forked used for the tests.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/python-modules/oelint-parser/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../python-modules/oelint-parser/default.nix          | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/oelint-parser/default.nix b/pkgs/development/python-modules/oelint-parser/default.nix
-index b3faccd6e05c..b2b862150d2c 100644
+index b2b862150d2c..c9ab9b6e9a77 100644
 --- a/pkgs/development/python-modules/oelint-parser/default.nix
 +++ b/pkgs/development/python-modules/oelint-parser/default.nix
-@@ -23,7 +23,10 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-J3c4JNCEeHCwgPddbGUl+LFI0CU3YQd5esqfYCp6dEw=";
-   };
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   buildPythonPackage,
+   setuptools,
+   deprecated,
+@@ -37,7 +38,15 @@ buildPythonPackage (finalAttrs: {
  
--  pythonRelaxDeps = [ "regex" ];
-+  pythonRelaxDeps = [
-+    "deprecated"
-+    "regex"
-+  ];
- 
-   build-system = [ setuptools ];
- 
+   nativeCheckInputs = [
+     pytest-cov-stub
+-    pytest-forked
++    (pytest-forked.overridePythonAttrs (old: {
++      patches = old.patches or [ ] ++ [
++        # https://github.com/pytest-dev/pytest-forked/pull/112
++        (fetchpatch {
++          url = "https://github.com/pytest-dev/pytest-forked/commit/011c39af6f9adc26ef2881d97b2df7bc77f3ab7d.patch";
++          hash = "sha256-gqGctTRRjLfivVpU4jJ4TessvHAXb6Mw58TeFLe+y24=";
++        })
++      ];
++    }))
+     pytest-random-order
+     pytestCheckHook
+   ];
