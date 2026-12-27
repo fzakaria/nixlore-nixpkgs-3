@@ -1,25 +1,47 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] t3code: split into t3code-cli and t3code-desktop
-Date: Sun, 27 Dec 2026 22:51:33 +0000
-Message-ID: <605884.rc5068899899@nixpkgs.nixlore.dev>
-In-Reply-To: <605884.rc5021136757@nixpkgs.nixlore.dev>
-References: <605884@nixpkgs.nixlore.dev> <605884.rc5021136757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] djv: 3.1.1 -> 3.8.0, dependencies update, add VuiMuich to maintainers
+Date: Sun, 27 Dec 2026 22:52:39 +0000
+Message-ID: <604187.c8132504765@nixpkgs.nixlore.dev>
+In-Reply-To: <604187@nixpkgs.nixlore.dev>
+References: <604187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605884#discussion_r5068899899
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604187#issuecomment-8132504765
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/t3/t3code-cli/package.nix b/pkgs/by-name/t3/t3code-cli/package.nix
-> @@ -100,7 +100,7 @@ let
->  
->  in
->  symlinkJoin (finalAttrs: {
-> -  pname = "t3code";
-> +  pname = "t3code-cli";
+## `nixpkgs-review` result
 
-I meant playwright in nixpkgs compared to Chromium, but I gave it a second look and it's not that far behind, so I think it's worth it. done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-thx
+Command: `nixpkgs-review pr 604187`
+Commit: `2d3d4f21d59caf6cb16a1174aecf1473cfa9e8d9`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- subprocess-h
+- feather-tk
+- tlrender
+- djv
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- subprocess-h
+- feather-tk
+- tlrender
+- djv
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- subprocess-h
