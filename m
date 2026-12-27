@@ -1,17 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "YordiLorenzo" <YordiLorenzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hbkit: init at 0.5.4
-Date: Wed, 02 Dec 2026 12:17:24 +0000
-Message-ID: <550225.rc4769371395@nixpkgs.nixlore.dev>
-In-Reply-To: <550225.patch.c951484e902b@nixpkgs.nixlore.dev>
-References: <550225@nixpkgs.nixlore.dev> <550225.patch.c951484e902b@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 19:06:40 +0000
+Message-ID: <550225.rc5067983482@nixpkgs.nixlore.dev>
+In-Reply-To: <550225.rc4769371395@nixpkgs.nixlore.dev>
+References: <550225@nixpkgs.nixlore.dev> <550225.rc4769371395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550225#discussion_r4769371395
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550225#discussion_r5067983482
+X-GitHub-Login: YordiLorenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261202121724.gXeuHUfLCE7Dj6bJ9rzJTqqG8juxDAaV5PGxzLvijE4@z>
 
 > diff --git a/pkgs/by-name/hb/hbkit/package.nix b/pkgs/by-name/hb/hbkit/package.nix
 > @@ -0,0 +1,71 @@
@@ -25,5 +24,4 @@ Message-ID: <20261202121724.gXeuHUfLCE7Dj6bJ9rzJTqqG8juxDAaV5PGxzLvijE4@z>
 > +  pyproject = true;
 > +  __structuredAttrs = true;
 
-```suggestion
-```
+Removed, and moved to 0.5.4 while at it.
