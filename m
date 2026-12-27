@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fast-float: 8.4.0 -> 9.0.2
-Date: Tue, 15 Dec 2026 00:14:54 +0000
-Message-ID: <602581.patch.f1575c2f7ed2@nixpkgs.nixlore.dev>
-In-Reply-To: <602581@nixpkgs.nixlore.dev>
-References: <602581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pthon3Packages.perfplot: fix build
+Date: Sun, 27 Dec 2026 00:30:39 +0000
+Message-ID: <607755.c8107540633@nixpkgs.nixlore.dev>
+In-Reply-To: <607755@nixpkgs.nixlore.dev>
+References: <607755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602581/commits/f1575c2f7ed2408cc0118ef69660fba61c5cb353
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607755#issuecomment-8107540633
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fast-float/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fa/fast-float/package.nix b/pkgs/by-name/fa/fast-float/package.nix
-index e7659e9ec0de..0716fd82c909 100644
---- a/pkgs/by-name/fa/fast-float/package.nix
-+++ b/pkgs/by-name/fa/fast-float/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fast-float";
--  version = "8.4.0";
-+  version = "9.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "fastfloat";
-     repo = "fast_float";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-5mnviVbaZfgLeAYp+W0O62brjzOCVTADFlXzSx+ofgs=";
-+    hash = "sha256-s4ReDfHGEoxGAR+le3apeWB+hXPWlUODeNM4XhHrVX0=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607755`
+Commit: `2889356c4cc0a7b25c0c58e09dbcae795b00a4cc`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python315Packages.perfplot
+- python315Packages.accupy
+- python314Packages.perfplot
+- python314Packages.accupy
