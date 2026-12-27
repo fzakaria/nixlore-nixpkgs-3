@@ -1,17 +1,41 @@
-From: "Nubca" <Nubca@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: pin electron to 43
-Date: Sun, 27 Dec 2026 22:09:59 +0000
-Message-ID: <595024.c8131697236@nixpkgs.nixlore.dev>
-In-Reply-To: <595024@nixpkgs.nixlore.dev>
-References: <595024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 3.4.0 -> 3.5.0
+Date: Sun, 27 Dec 2026 22:10:10 +0000
+Message-ID: <608237.c8131700973@nixpkgs.nixlore.dev>
+In-Reply-To: <608237@nixpkgs.nixlore.dev>
+References: <608237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595024#issuecomment-8131697236
-X-GitHub-Login: Nubca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608237#issuecomment-8131700973
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Obsidian updated itself to 1.16.2, while the Nixpkgs package still provides installer 1.15.1 with Electron 43.10.1. Needs updated installer.
+## `nixpkgs-review` result
 
-https://obsidian.md/help/updates
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608237`
+Commit: `c9ae88d53d246677606e679ea593eb30c8cae3ed`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- pocket-id
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- pocket-id
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- pocket-id
