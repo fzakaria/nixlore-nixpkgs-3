@@ -1,36 +1,19 @@
-From: "DarkGuibrine" <DarkGuibrine@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] keyguard: 3.11.0 -> 4.0.0
-Date: Fri, 18 Dec 2026 01:56:20 +0000
-Message-ID: <604029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] conveyorbelt: init at 1.2.2
+Date: Sun, 27 Dec 2026 15:30:57 +0000
+Message-ID: <608100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604029
-X-GitHub-Login: DarkGuibrine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608100
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218015620.lG4O492rAQfHd-GZyyMA-BmvxzgV2vVdjko_k_s_WLc@z>
+Message-ID: <20261227153057.9Fi8ckjTWhhlb8U5oEqyJ8j2HOqnZVeLcK9gCmeZtH8@z>
 
-Updates keyguard from 3.11.0 to 4.0.0.
+For the purpose of #597489, and in general, really.
 
-Also tries to fix 2 problems I found: the update.sh could not read the hash that Nix printed, and the Gradle heap was too low for compilation, so I raised it from 4 to 6 GiB.
-
-Built on my machine x86_64-linux.
-
-Original wording (Portuguese)
-Atualiza o keyguard da versao 3.11.0 pra versao 4.0.0.
-
-E tambem tenta corrigir 2 problemas que encontrei. o update.sh nao conseguia ler o hash que o nix imprimia e o Heap do Gradle estava baixo de mais pra compilaçao aumentei de 4 pra 6 gigas.
-
-Buildado na minha maquina x86_64-linux.
-
-Fecha #603506.
-
-Closes #603506
-
-Changelog: https://github.com/AChep/keyguard-app/releases/tag/r20261228
-
-I used OpenCode with DeepSeek V4.1 Flash 1214 to assist me. I reviewed and tested the result.
+We hope you find this software useful!
 
 ## Things done
 
@@ -42,7 +25,7 @@ I used OpenCode with DeepSeek V4.1 Flash 1214 to assist me. I reviewed and teste
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -67,5 +50,5 @@ I used OpenCode with DeepSeek V4.1 Flash 1214 to assist me. I reviewed and teste
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604029
-base-commit: 34fa3d5f9f53a4d2293b8ab756dfb4800c3ddccb
+GitHub: https://github.com/NixOS/nixpkgs/pull/608100
+base-commit: 6c59ec34264d197018d9025e28ee7dbfca99c74b
