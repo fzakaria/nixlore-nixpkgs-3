@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] n98-magerun2: 10.2.0 -> 10.3.0
-Date: Sun, 27 Dec 2026 19:57:15 +0000
-Message-ID: <607822.merged.1798401435@nixpkgs.nixlore.dev>
-In-Reply-To: <607822@nixpkgs.nixlore.dev>
-References: <607822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] make-derivation: get rid of nested lists, cleanup derivation logic
+Date: Sun, 27 Dec 2026 19:57:40 +0000
+Message-ID: <551346.c8129150737@nixpkgs.nixlore.dev>
+In-Reply-To: <551346@nixpkgs.nixlore.dev>
+References: <551346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607822
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551346#issuecomment-8129150737
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 0ac94c514ada462715ffe52ef25d67bda26c2baa.
+given philip's above implicit approval and my anticipation for this change, I'll go ahead and merge :)
