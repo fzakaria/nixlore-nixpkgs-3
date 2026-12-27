@@ -1,55 +1,31 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "Ramses" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] makeInitrdNGTool: use inTreeCargoUpdater
-Date: Sun, 27 Dec 2026 09:17:05 +0000
-Message-ID: <607971.patch.d7ebe67e9133@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] inTreeCargoUpdater: add extra hint about the required version attr
+Date: Sun, 27 Dec 2026 09:17:06 +0000
+Message-ID: <607971.patch.e6ed91945ccf@nixpkgs.nixlore.dev>
 In-Reply-To: <607971@nixpkgs.nixlore.dev>
 References: <607971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607971/commits/d7ebe67e9133ca92c84355b56f3844f1726b9338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607971/commits/e6ed91945ccf48e2e2ca23a15380dd3ccbd5cc8d
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227091705.aY1guNSMtZSMq3kTHE9p3LEHH2aG8Rp9zmeR6pUITIM@z>
 
+Co-authored-by: Winter <winter@winter.cafe>
 ---
- pkgs/build-support/kernel/make-initrd-ng-tool.nix  | 6 +++++-
- pkgs/build-support/kernel/make-initrd-ng/update.sh | 4 ----
- 2 files changed, 5 insertions(+), 5 deletions(-)
- delete mode 100755 pkgs/build-support/kernel/make-initrd-ng/update.sh
+ pkgs/common-updater/in-tree-cargo-updater.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/build-support/kernel/make-initrd-ng-tool.nix b/pkgs/build-support/kernel/make-initrd-ng-tool.nix
-index 2b765682780d..0571d598cbf0 100644
---- a/pkgs/build-support/kernel/make-initrd-ng-tool.nix
-+++ b/pkgs/build-support/kernel/make-initrd-ng-tool.nix
-@@ -1,6 +1,7 @@
- {
-   rustPlatform,
-   lib,
-+  inTreeCargoUpdater,
- }:
- 
- rustPlatform.buildRustPackage {
-@@ -10,7 +11,10 @@ rustPlatform.buildRustPackage {
-   src = ./make-initrd-ng;
-   cargoLock.lockFile = ./make-initrd-ng/Cargo.lock;
- 
--  passthru.updateScript = ./make-initrd-ng/update.sh;
-+  passthru.updateScript = inTreeCargoUpdater {
-+    crateDir = ./make-initrd-ng;
-+    packageFile = ./make-initrd-ng-tool.nix;
-+  };
- 
-   meta = {
-     description = "Tool for copying binaries and their dependencies";
-diff --git a/pkgs/build-support/kernel/make-initrd-ng/update.sh b/pkgs/build-support/kernel/make-initrd-ng/update.sh
-deleted file mode 100755
-index ffc5ad3917f7..000000000000
---- a/pkgs/build-support/kernel/make-initrd-ng/update.sh
-+++ /dev/null
-@@ -1,4 +0,0 @@
--#!/usr/bin/env nix-shell
--#!nix-shell -p cargo -i bash
--cd "$(dirname "$0")"
--cargo update
+diff --git a/pkgs/common-updater/in-tree-cargo-updater.nix b/pkgs/common-updater/in-tree-cargo-updater.nix
+index 1fbfaf3876c0..c0d5a46ba772 100644
+--- a/pkgs/common-updater/in-tree-cargo-updater.nix
++++ b/pkgs/common-updater/in-tree-cargo-updater.nix
+@@ -42,6 +42,7 @@ let
+       for file in "$manifest" "$package_file"; do
+         if [[ "$(grep --extended-regexp --count "$version_line" "$file")" != 1 ]]; then
+           echo "Expected exactly one line setting version $old_version in $file" >&2
++          echo "Hint: does $file include a literal "'`version = "..."`'"?" >&2
+           exit 1
+         fi
+       done
