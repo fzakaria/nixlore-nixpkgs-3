@@ -1,81 +1,15 @@
-From: "Nathan Henrie" <nate@n8henrie.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notational-velocity: init at 2.5.2
-Date: Sun, 27 Dec 2026 18:03:22 +0000
-Message-ID: <608150.patch.a106dfb705b7@nixpkgs.nixlore.dev>
-In-Reply-To: <608150@nixpkgs.nixlore.dev>
-References: <608150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msgpack-cxx: enable structuredAttrs, add cmakeConfigModules/hasCmakeConfigModules
+Date: Sun, 27 Dec 2026 18:14:53 +0000
+Message-ID: <597970.merged.1798395293@nixpkgs.nixlore.dev>
+In-Reply-To: <597970@nixpkgs.nixlore.dev>
+References: <597970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608150/commits/a106dfb705b7a014c1456372bf83fe6aea25cd62
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597970
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: ChatGPT 6.2 Sol, with subsequent manual simplification, testing, and refinement
----
- .../no/notational-velocity/package.nix        | 55 +++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/no/notational-velocity/package.nix
-
-diff --git a/pkgs/by-name/no/notational-velocity/package.nix b/pkgs/by-name/no/notational-velocity/package.nix
-new file mode 100644
-index 000000000000..8985fb6b8b93
---- /dev/null
-+++ b/pkgs/by-name/no/notational-velocity/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  stdenv,
-+  xcbuildHook,
-+  fetchFromGitHub,
-+  ibtool,
-+  apple-sdk_26,
-+  zlib,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "notational-velocity";
-+  version = "2.5.2";
-+  src = fetchFromGitHub {
-+    owner = "scrod";
-+    repo = "nv";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-4GtsKxthmLBgpxg4aT2ky/VZVbrrFuYeYBkXHpGbjuo=";
-+  };
-+
-+  nativeBuildInputs = [
-+    xcbuildHook
-+    ibtool
-+  ];
-+  buildInputs = [
-+    apple-sdk_26
-+    zlib
-+  ];
-+  xcbuildFlags = [
-+    "-configuration"
-+    "Deployment"
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace Notation.xcodeproj/project.pbxproj \
-+      --replace-fail 'lastKnownFileType = image.png;' 'lastKnownFileType = file;' \
-+      --replace-fail 'lastKnownFileType = image.tiff;' 'lastKnownFileType = file;'
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p "$out/Applications"
-+    cp -a "Products/Deployment/Notational Velocity.app" "$out/Applications/"
-+    runHook postInstall
-+  '';
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Modeless, mouseless Mac OS X note-taking application";
-+    homepage = "https://notational.net/";
-+    changelog = "https://github.com/scrod/nv/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ n8henrie ];
-+  };
-+})
+Merged into master as babedcb1e5ad0ee63c94140280e8d4514ff737a9.
