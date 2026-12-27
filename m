@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wasmtime
+Subject: Re: [PATCH 0/1] python3Packages.filelock: fix riscv64-linux build
 Date: Sun, 27 Dec 2026 18:00:27 +0000
-Message-ID: <607985.closed.1798394427@nixpkgs.nixlore.dev>
-In-Reply-To: <607985@nixpkgs.nixlore.dev>
-References: <607985@nixpkgs.nixlore.dev>
+Message-ID: <608037.r6522889376@nixpkgs.nixlore.dev>
+In-Reply-To: <608037@nixpkgs.nixlore.dev>
+References: <608037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607985
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608037#pullrequestreview-6522889376
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
