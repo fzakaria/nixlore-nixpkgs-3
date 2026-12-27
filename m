@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] salt: 3008.6 -> 3008.7
-Date: Sun, 27 Dec 2026 20:57:26 +0000
-Message-ID: <608209.merged.1798405046@nixpkgs.nixlore.dev>
-In-Reply-To: <608209@nixpkgs.nixlore.dev>
-References: <608209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysigma-pipeline-windows: 3.0.0 -> 3.1.0
+Date: Sun, 27 Dec 2026 20:57:27 +0000
+Message-ID: <608165.r6523714014@nixpkgs.nixlore.dev>
+In-Reply-To: <608165@nixpkgs.nixlore.dev>
+References: <608165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608209
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608165#pullrequestreview-6523714014
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 3d759c2b60f6c4d4256c0ae6712d4109fc432cc2.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
