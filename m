@@ -1,67 +1,27 @@
-From: "blurrq" <blurrq@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qmplay2: 26.06.27 -> 26.12.21
-Date: Sun, 27 Dec 2026 18:51:53 +0000
-Message-ID: <548515.c8127880713@nixpkgs.nixlore.dev>
-In-Reply-To: <548515@nixpkgs.nixlore.dev>
-References: <548515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] substitute: enable strictDeps, structuredAttrs, clean up
+Date: Sun, 27 Dec 2026 19:11:44 +0000
+Message-ID: <593818.rc5068004325@nixpkgs.nixlore.dev>
+In-Reply-To: <593818.rc5060510509@nixpkgs.nixlore.dev>
+References: <593818@nixpkgs.nixlore.dev> <593818.rc5060510509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515#issuecomment-8127880713
-X-GitHub-Login: blurrq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593818#discussion_r5068004325
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227185153.YLHOsKuVDyfvU38QQ945TwgpFu6Xl_rlacO2n5Oas8Y@z>
 
-> Thanks for the groundwork! I polished it up a bit on top of your draft — could you take a look and review it?
+> diff --git a/nixos/modules/system/boot/systemd/coredump.nix b/nixos/modules/system/boot/systemd/coredump.nix
+> @@ -71,17 +71,20 @@ in
+> [...]
+> -              "${systemd}"
+> -              "${pkgs.symlinkJoin {
+> -                name = "systemd";
+> -                paths = [ systemd ];
+> -              }}"
+> -            ];
+> -          };
+> +          pkgs.runCommand "50-coredump.conf"
 
-I build current pr as qt6/qt5 `nix run github:NixOS/nixpkgs/pull/548515/head#qmplay2-qt{5,6}`, both working good
-
-I check final package.nix of this pr;
-`nano "${$(nix eval --raw "github:NixOS/nixpkgs/pull/548515/head#qmplay2-qt6.meta.position")%%:*}"`
-
-1) qmplay2 is still wrapped with deno; this was a temporary solution I [proposed](https://github.com/NixOS/nixpkgs/issues/522179#issue-4484656807) to fix the yt-dlp built into qmplay2, but now we have a better solution, we've replaced the yt-dlp built into qmplay2 with the nix version of yt-dlp, it's already have deno as [default js runtime](https://github.com/NixOS/nixpkgs/blob/08188e72276848880a783b2a36619fe3766f3173/pkgs/by-name/yt/yt-dlp/package.nix#L9) so now we don't need deno at qmplay2. 
-
-2) unnecessary dependencies: libxcb(part of libx11); expat(not used in current CMake); libglvnd(qmplay2 use `Qt6::OpenGL` not direct OpenGL like `find_package(OpenGL)` so it's dependency of [qt5.qtbase](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/qt-5/modules/qtbase.nix#L156)  [qt6.qtbase](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/qt-6/modules/qtbase/default.nix#L112))
-
-3) qt6.qttools/qt5.qttools must be nativeBuildInput, not buildInput
-
-rubberband is buildInput for both versions qt5/6 not only for 6, it's pitching tool for changing video speed
-
-libx11 is loaded dynamically, not standard linking so it needs
-```
-qtWrapperArgs = [
-  "--prefix" "LD_LIBRARY_PATH" ":" "${lib.makeLibraryPath [ libx11 ]}"
-];
-```
-
-qt5 build needs also qt5.qtsvg
-
-4)
-```
-      --replace-fail 'tr("\"youtube-dl\" has been successfully updated!")' \
-                      'tr("\"yt-dlp\" is managed by your package manager, please update your system")' \
-    substituteInPlace src/gui/MainWidget.cpp \
-      --replace-fail \
-        'if (settings.getBool("AutoUpdates"))' \
-        'if (false) // nix disabled, updates are managed by nixpkgs'
-```
-
-i found upstream CMake have USE_UPDATES so change it on (lib.cmakeBool "USE_UPDATES" false)
-
-5)
-```
-if(USE_VULKAN)
-    set(Vulkan_INCLUDE_DIRS
-        "${CMAKE_SOURCE_DIR}/src/qmplay2/vulkan/headers/include")
-    add_subdirectory(src/qmvk)
-endif()
-```
-
-qmplay must have src/qmplay2/vulkan/headers/include
-
-`chmod --recursive 744 qmvk` i don't think cmake need qmvk as executables at build
-
-my final version of qmplay2, qt5/qt6 builds and working
-
-[package.txt](https://github.com/user-attachments/files/36899196/package.txt)
+Why don't we just remove pkgs.subsitutions all together then? Could you also add some motivation why you think this change is important?
