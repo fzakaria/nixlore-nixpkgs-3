@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.11] redisinsight: 3.6.0 -> 3.12.0
-Date: Sun, 27 Dec 2026 05:02:55 +0000
-Message-ID: <607922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] redisinsight: update meta.homepage
+Date: Sun, 27 Dec 2026 05:02:56 +0000
+Message-ID: <607922.patch.59153dd50a68@nixpkgs.nixlore.dev>
+In-Reply-To: <607922@nixpkgs.nixlore.dev>
+References: <607922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607922/commits/59153dd50a68db5f356473ad2df5d8ea135832ea
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #553443.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d4256be79db598d8198c2b945e5c2b90e91bc09f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607922
-base-commit: 2345f3baa694d0ce6d1c24129875d107449b1a9f
+ pkgs/by-name/re/redisinsight/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/re/redisinsight/package.nix b/pkgs/by-name/re/redisinsight/package.nix
+index 106dd7f82a5a..fb26d8c38ead 100644
+--- a/pkgs/by-name/re/redisinsight/package.nix
++++ b/pkgs/by-name/re/redisinsight/package.nix
+@@ -174,7 +174,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Developer GUI for Redis";
+-    homepage = "https://github.com/redis/RedisInsight";
++    downloadPage = "https://github.com/redis/RedisInsight";
++    homepage = "https://redis.io/insight";
+     license = lib.licenses.sspl;
+     maintainers = with lib.maintainers; [
+       tomasajt
