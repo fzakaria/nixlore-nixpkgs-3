@@ -1,28 +1,26 @@
 From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: support darwin
-Date: Sun, 27 Dec 2026 05:47:28 +0000
-Message-ID: <604033.rc5064736976@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 05:50:00 +0000
+Message-ID: <604033.rc5064748490@nixpkgs.nixlore.dev>
 In-Reply-To: <604033.patch.c4b9caa87565@nixpkgs.nixlore.dev>
 References: <604033@nixpkgs.nixlore.dev> <604033.patch.c4b9caa87565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#discussion_r5064736976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#discussion_r5064748490
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227054728.yj5fEYEYisetX9Y87Gqp0Vus9wUGDtTYYH6HPuf-FeY@z>
+Message-ID: <20261227055000.MHx8PKoQ4XqdR6WJyDi9uG25UmxfQcMq_byKF5Gf-tQ@z>
 
 > diff --git a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
-> @@ -18,30 +19,46 @@ python3Packages.buildPythonApplication (finalAttrs: {
-> [...]
-> +    with python3Packages;
-> +    [
-> +      jellyfin-apiclient-python
-> +      python3Packages.mpv
-> +      pillow
-> +    ]
-> +    ++ lib.optionals stdenv.hostPlatform.isLinux [
-> +      pygobject3
+> @@ -104,6 +122,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>        jojosch
+>      ];
+>      mainProgram = "jellyfin-mpv-shim";
+> -    platforms = lib.platforms.linux;
+> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
 
-Append this to the end of the list to avoid the unnecessary 3-way split.
+```suggestion
+    platforms = with lib.platforms; darwin ++ linux;
+```
