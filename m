@@ -1,15 +1,19 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] nixVersions.nix_2_36: 2.36.0 -> 2.36.1
-Date: Sun, 27 Dec 2026 22:55:34 +0000
-Message-ID: <602430.merged.1798412134@nixpkgs.nixlore.dev>
-In-Reply-To: <602430@nixpkgs.nixlore.dev>
-References: <602430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wayscriber: 0.9.21 -> 0.9.33, add devmobasa and PerchunPak as maintainers
+Date: Sun, 27 Dec 2026 22:55:41 +0000
+Message-ID: <582779.c8132561189@nixpkgs.nixlore.dev>
+In-Reply-To: <582779@nixpkgs.nixlore.dev>
+References: <582779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602430
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582779#issuecomment-8132561189
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 306fbf009f9f9ccb1c5406fbff2598a4c412e3df.
+> @PerchunPak Thanks for handling this.
+> 
+> Anything else I can do or should do to make this happen?
+
+There are https://discourse.nixos.org/t/prs-already-reviewed/2617/ for already approved PRs and https://discourse.nixos.org/t/prs-ready-for-review/3032 for PRs without a review. You can send your PRs there if they are stuck
