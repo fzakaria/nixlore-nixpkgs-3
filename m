@@ -1,59 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythpn3Packages.html5-parser: modernize
-Date: Sun, 27 Dec 2026 04:46:06 +0000
-Message-ID: <607914.patch.d531525f961d@nixpkgs.nixlore.dev>
-In-Reply-To: <607914@nixpkgs.nixlore.dev>
-References: <607914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/*: check / assert systemd's build options
+Date: Sun, 27 Dec 2026 09:21:29 +0000
+Message-ID: <607972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607914/commits/d531525f961d94fcbee21d93a533d38a4bebded1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607972
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/html5-parser/default.nix           | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+The systemd derivation can be built with different combinations of build options, some of which are re-exported via `passthru`.
+Check those options in the relevant NixOS modules to make sure they fail early and with an understandable error message.
 
-diff --git a/pkgs/development/python-modules/html5-parser/default.nix b/pkgs/development/python-modules/html5-parser/default.nix
-index e96ddf80deb1..c35e3c5fc48b 100644
---- a/pkgs/development/python-modules/html5-parser/default.nix
-+++ b/pkgs/development/python-modules/html5-parser/default.nix
-@@ -8,12 +8,13 @@
-   pkg-config,
-   pkgs,
-   pytestCheckHook,
-+  setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "html5-parser";
-   version = "0.5.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kovidgoyal";
-@@ -22,11 +23,13 @@ buildPythonPackage rec {
-     hash = "sha256-x3IuzQiIJL7dh/YBlmlm4taWnnaBkjC++NoUEvSmK9w=";
-   };
- 
-+  build-system = [ setuptools ];
-+
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ pkgs.libxml2 ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     chardet
-     lxml
-   ];
-@@ -46,4 +49,4 @@ buildPythonPackage rec {
-     license = lib.licenses.asl20;
-     maintainers = [ ];
-   };
--}
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607972
+base-commit: 49a3a6fc12e87167ac1c927718943e3176816d69
