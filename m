@@ -1,40 +1,40 @@
 From: "MithicSpirit" <rpc01234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] zathuraPkgs.zathura_pdf_mupdf: 2026.07.18 -> 2026.12.23
-Date: Sun, 27 Dec 2026 03:17:23 +0000
-Message-ID: <607876.patch.a197aeebd52e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] zathuraPkgs.zathura_pdf_poppler: 2026.07.18 -> 2026.12.22
+Date: Sun, 27 Dec 2026 03:17:24 +0000
+Message-ID: <607876.patch.6e54013c152d@nixpkgs.nixlore.dev>
 In-Reply-To: <607876@nixpkgs.nixlore.dev>
 References: <607876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607876/commits/a197aeebd52ec5534c5f8bb213258fcc6942a32f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607876/commits/6e54013c152d7d6292df37f9d2986c547054ce9b
 X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/zathura/pdf-mupdf/default.nix | 4 ++--
+ pkgs/applications/misc/zathura/pdf-poppler/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
-index 45ef09a11a12..c4a25dc1edc9 100644
---- a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
-+++ b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
-@@ -16,7 +16,7 @@
- }:
+diff --git a/pkgs/applications/misc/zathura/pdf-poppler/default.nix b/pkgs/applications/misc/zathura/pdf-poppler/default.nix
+index 8050ed012d05..c43512dda743 100644
+--- a/pkgs/applications/misc/zathura/pdf-poppler/default.nix
++++ b/pkgs/applications/misc/zathura/pdf-poppler/default.nix
+@@ -15,7 +15,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
+   pname = "zathura-pdf-poppler";
 -  version = "2026.07.18";
-+  version = "2026.12.23";
-   pname = "zathura-pdf-mupdf";
++  version = "2026.12.22";
  
    strictDeps = true;
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
+@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "pwmt";
-     repo = "zathura-pdf-mupdf";
+     repo = "zathura-pdf-poppler";
      tag = finalAttrs.version;
--    hash = "sha256-zHqs+7Pu6ps4+PV/3rW1FETQVcat2QlPpUvwQXPHgV8=";
-+    hash = "sha256-wIhi/KllzV3nFVnKImP+r56d/sbPqczJt7yhpdMJDHc=";
+-    hash = "sha256-yTNox1MH2wYwVUtIEQ3QoC6jKsTQSfQdltQaB+pkAgY=";
++    hash = "sha256-6JwVykPrktchNWE/QbXAevWuO0bVFNpKfhqPgYsJZn0=";
    };
  
    nativeBuildInputs = [
