@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.datadog_datadog: 4.33.0 -> 4.35.0
-Date: Sun, 27 Dec 2026 19:52:50 +0000
-Message-ID: <608173.r6523415485@nixpkgs.nixlore.dev>
-In-Reply-To: <608173@nixpkgs.nixlore.dev>
-References: <608173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkLibretroCore: disable the retroarch launcher on darwin
+Date: Sun, 27 Dec 2026 19:53:03 +0000
+Message-ID: <608085.r6523416503@nixpkgs.nixlore.dev>
+In-Reply-To: <608085@nixpkgs.nixlore.dev>
+References: <608085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608173#pullrequestreview-6523415485
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608085#pullrequestreview-6523416503
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
