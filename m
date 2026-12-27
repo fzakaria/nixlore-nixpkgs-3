@@ -1,32 +1,28 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] healthchecks: 5.0.3 -> 5.1; python3Packages.fido2: 2.2.1 -> 2.3.0
-Date: Sun, 27 Dec 2026 22:18:40 +0000
-Message-ID: <608243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protobuf_{25,27,29,30,31,32}: fix build with clang 22+
+Date: Sun, 27 Dec 2026 02:06:11 +0000
+Message-ID: <607855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608243
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607855
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227221840.B1brN2HUQEJGyu_5APSxvH9Z-UcPhvu94SWfcBT-Lr4@z>
+Message-ID: <20261227020611.ywNE3BmRDHGJTuJCHVVRJJ-X-RHUopir1pKGS5vOR2s@z>
 
-* diff: https://github.com/healthchecks/healthchecks/compare/v5.0.3...v5.1
-* changelog: https://github.com/healthchecks/healthchecks/releases/tag/v5.1
-
-Supersedes: #605263
-Depends on: #608311
+AI-disclosure: Implemented with the Pi agent using GLM 5.3 Flash.
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -52,5 +48,5 @@ Depends on: #608311
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608243
-base-commit: ed11017f44be76a1c5aa44c055520d5e08893697
+GitHub: https://github.com/NixOS/nixpkgs/pull/607855
+base-commit: ab6bc51d7332c77f38321e50fba09c2038d2cf8c
