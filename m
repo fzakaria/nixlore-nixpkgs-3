@@ -1,26 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] systemd: 262.2 -> 263
-Date: Sun, 27 Dec 2026 13:22:22 +0000
-Message-ID: <594575.rc5066482629@nixpkgs.nixlore.dev>
-In-Reply-To: <594575.rc5066260195@nixpkgs.nixlore.dev>
-References: <594575@nixpkgs.nixlore.dev> <594575.rc5066260195@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 13:22:44 +0000
+Message-ID: <594575.rc5066484275@nixpkgs.nixlore.dev>
+In-Reply-To: <594575.rc5066234919@nixpkgs.nixlore.dev>
+References: <594575@nixpkgs.nixlore.dev> <594575.rc5066234919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594575#discussion_r5066482629
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594575#discussion_r5066484275
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -144,8 +150,13 @@
->    withPortabled ? true,
->    withQrencode ? true,
->    withRemote ? true,
-> +  withReport ? true,
->    withResolved ? true,
-> +  # Enable Rust components (currently systemd-keyring-setup). Upstream does not
-> +  # support Rust when cross-compiling yet.
-> +  withRust ? lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform,
+> diff --git a/pkgs/os-specific/linux/systemd/0002-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch b/pkgs/os-specific/linux/systemd/0002-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch
+> @@ -75,38 +75,38 @@ index 44c5306..9772d8f 100644
+> [...]
+>                   return 0;
+> 
+> --        e = strjoina("/usr/share/zoneinfo/", arg_timezone);
+> +-        e = strjoina("/usr/share/zoneinfo/", c->timezone);
+>  -        r = path_make_relative_parent(etc_localtime(), e, &relpath);
+>  -        if (r < 0)
+>  -                return r;
+>  +        e = strjoina("zoneinfo/", arg_timezone);
 
-I'd rather have it in the package and then we can enable it via a PR to master.
+Definitely wait, as you also want to make sure FHS nspawn containers continue to work
