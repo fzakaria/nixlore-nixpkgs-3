@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.python-usbtmc: rename from 'usbtmc' to fix build
-Date: Sun, 27 Dec 2026 13:47:17 +0000
-Message-ID: <608046.rc5066589109@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 13:47:21 +0000
+Message-ID: <608046.rc5066589395@nixpkgs.nixlore.dev>
 In-Reply-To: <608046.rc5066581578@nixpkgs.nixlore.dev>
 References: <608046@nixpkgs.nixlore.dev> <608046.rc5066581578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608046#discussion_r5066589109
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608046#discussion_r5066589395
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    uranium = throw "'uranium' has been removed, as it was unmaintained in nixpkgs"; # Added 2026-05-22
 > +  usbtmc = throw "'usbtmc' has been renamed to 'python-usbtmc', to match the upstream name"; # Added 2026-12-27
 
-`warnAlias`
+Right, I was just looking into that. Thanks!
