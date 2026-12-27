@@ -1,46 +1,50 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arrow-cpp: enable strictDeps, add cmakeConfigModules and test, use tag
-Date: Wed, 30 Dec 2026 09:33:55 +0000
-Message-ID: <608021.c8216581404@nixpkgs.nixlore.dev>
-In-Reply-To: <608021@nixpkgs.nixlore.dev>
-References: <608021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] arrow-cpp: enable strictDeps, add cmakeConfigModules and test, use tag
+Date: Sun, 27 Dec 2026 11:56:33 +0000
+Message-ID: <608021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608021#issuecomment-8216581404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608021
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227115633.kbu2WJd0ud5xKbyhPNaHS3VKBo9O3IrvaOqr9a4Rmjk@z>
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 608021 --package gdal --package arrow-cpp.tests --package aws-sdk-cpp --package ceph --package arrow-glib --package zstd --package rerun --package python3Packages.pyarrow --package sumo --package turingdb --package utf8proc --package nanoarrow --package grpc --package arrow-cpp`
-Commit: `6bc628b441794eedaff4e2570e8430478f93944d`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 2 tests built:
-
-- arrow-cpp.tests.pkg-config
-- arrow-cpp.tests.cmake-config
-
-  ✅ 13 packages built:
-
-- aws-sdk-cpp
-- grpc
-- arrow-cpp
-- nanoarrow
-- arrow-glib
-- utf8proc
-- zstd
-- rerun
-- python3Packages.pyarrow
-- turingdb
-- gdal
-- sumo
-- ceph
-
-Built most of the direct revdeps...
+GitHub: https://github.com/NixOS/nixpkgs/pull/608021
+base-commit: 03bc95eee5f5f3953436cf386aa4de4c6c5f2a30
