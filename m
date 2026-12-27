@@ -1,27 +1,28 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] qt6: fix cross for most modules
-Date: Sun, 27 Dec 2026 17:21:18 +0000
-Message-ID: <550761.rc5067534292@nixpkgs.nixlore.dev>
-In-Reply-To: <550761.rc5066080436@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev> <550761.rc5066080436@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 17:22:20 +0000
+Message-ID: <550761.rc5067538525@nixpkgs.nixlore.dev>
+In-Reply-To: <550761.rc5066083408@nixpkgs.nixlore.dev>
+References: <550761@nixpkgs.nixlore.dev> <550761.rc5066083408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r5067534292
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r5067538525
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227172118.6scfoWbtWAusvIgMl4CClv8R19hb_PmAWnrBNMHwF-0@z>
+Message-ID: <20261227172220.KHJ0X2FoJH29XKnbMtTYQywPV4UNZa6ZF7DNV-Mxh2k@z>
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qttools/default.nix b/pkgs/development/libraries/qt-6/modules/qttools/default.nix
-> @@ -38,12 +38,21 @@ qtModule {
->    ++ lib.optionals stdenv.hostPlatform.isDarwin [ cups ];
->  
->    cmakeFlags =
-> +    let
-> +      # The tools imported from the build platform have to come from a build
-> +      # configured the same way: with clang enabled, Qt6ToolsTools is expected
-> +      # to export qdoc, which a build without clang does not provide.
-> +      qttoolsBuildBuild = pkgsBuildBuild.qt6.qttools.override {
+> diff --git a/pkgs/development/libraries/qt-6/qtModule.nix b/pkgs/development/libraries/qt-6/qtModule.nix
+> @@ -17,6 +19,52 @@ let
+> [...]
+>    src = args.src or srcs.${pname}.src;
+> +  isCrossBuild = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+> +  # The CMake packages of build tools that modules install, and that builds
+> +  # against them have to be pointed at, see ./hooks/qt-cmake-tools-hook.sh.
+> +  # These are only the packages of runnable tools: a module's library packages,
+> +  # such as Qt6ShaderTools or Qt6UiTools, must keep coming from the module built
+> +  # for the host platform.
+> +  cmakeToolsPackages = {
 
-Yes, it is supposed to be more accurate.
+Maybe we should have a `makeQtCrossHook { cmakeFileNames }` or similar? And then we can just propagate that from all the modules.
