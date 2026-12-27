@@ -1,39 +1,33 @@
-From: "curoky" <curoky@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skawarePackages: use PKG_CONFIG when cross-compiling
-Date: Fri, 25 Dec 2026 15:54:26 +0000
-Message-ID: <607270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vvenc: unbundle nlohmann_json
+Date: Sun, 27 Dec 2026 00:58:27 +0000
+Message-ID: <607837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607270
-X-GitHub-Login: curoky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607837
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225155426.9CtxWHCZkiByMcVPFdEMGWiC2JTkqgXJ-Iw_hJKLZss@z>
+Message-ID: <20261227005827.59v9wctLQ5FeLmC_ezQTwRqehB0mMm_yb5pHUBkRrug@z>
 
-Cross-compiling `skawarePackages` (for example `pkgsCross.musl64.pkgsStatic.skawarePackages.s6`) fails because:
+vvenc includes a bundled copy of nlohmann_json. The derivation currently sets the `VVENC_ENABLE_THIRDPARTY_JSON` CMake option to `ON`, [which forces use of the bundled copy][1]. Instead, set it to `SYSTEM` to use nlohmann_json from Nixpkgs.
 
-1. `build-skaware-package.nix` hardcodes `--with-pkgconfig=pkg-config`, so `configurePhase` fails with `pkg-config: command not found`.
-2. `execline/default.nix` invokes bare `pkg-config` in `postInstall` when compiling `execlineb-wrapper.c`.
+This also happens to fix the build on aarch64-darwin [as the bundled copy of nlohmann_json generates deprecation warnings, which are treated as errors][2].
 
-Pass bare `--with-pkgconfig` in `build-skaware-package.nix` (skaware `configure` scripts default `--with-pkgconfig` to `${PKG_CONFIG:-pkg-config}`, and `skalibs` ignores `--with-*`) and invoke `$PKG_CONFIG` in `execline/default.nix`, using the `PKG_CONFIG` exported by `pkg-config`'s setup hook.
-
-Verification:
-- Built all 14 native `x86_64-linux` `skawarePackages` from source (`skalibs`, `skalibs_2_10`, `execline`, `s6`, `s6-rc`, `s6-dns`, `s6-networking`, `s6-linux-init`, `s6-linux-utils`, `s6-portable-utils`, `mdevd`, `nsss`, `tipidee`, `utmps`).
-- Built 12 `pkgsCross.musl64.pkgsStatic.skawarePackages.*` packages from source (`skalibs`, `execline`, `s6`, `s6-rc`, `s6-dns`, `s6-linux-init`, `s6-linux-utils`, `s6-portable-utils`, `mdevd`, `nsss`, `tipidee`, `utmps`).
-- Built `skalibs`, `execline`, `s6`, and `s6-rc` from source under `pkgsCross.aarch64-multiplatform-musl.pkgsStatic` and `pkgsCross.aarch64-multiplatform`.
-- Smoke-tested native and static `execlineb`, `execline.writeScript`, and static `s6-svscan`.
+[1]: https://github.com/fraunhoferhhi/vvenc/blob/529cef5f31baf6cf3cdd602c701e6314548164e7/CMakeLists.txt#L225
+[2]: https://hydra.nixos.org/build/358382724/step/1/log
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -59,5 +53,5 @@ Verification:
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607270
-base-commit: fb8badbbab4f499b214e2d27b6712324c2e1580c
+GitHub: https://github.com/NixOS/nixpkgs/pull/607837
+base-commit: b132352ce81d4962b0ce2c991f119376b50005f5
