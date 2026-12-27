@@ -1,15 +1,15 @@
-From: "weriomat" <weriomat@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Prometheus-borgmatic-exporter: bump package and add myself as maintainer
-Date: Sun, 27 Dec 2026 21:35:34 +0000
-Message-ID: <608222.c8131038505@nixpkgs.nixlore.dev>
-In-Reply-To: <608222@nixpkgs.nixlore.dev>
-References: <608222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nixVersions.nix_2_36: 2.36.0 -> 2.36.1
+Date: Sun, 27 Dec 2026 21:35:54 +0000
+Message-ID: <602430.c8131044925@nixpkgs.nixlore.dev>
+In-Reply-To: <602430@nixpkgs.nixlore.dev>
+References: <602430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608222#issuecomment-8131038505
-X-GitHub-Login: weriomat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602430#issuecomment-8131044925
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgot that adding `  dontCheckPythonMetadata = true;` also skips that check, I can also bump the pacakge to 0.6.4 if you want me to here?
+@NixOS/nix-team can somebody boop this backport please?
