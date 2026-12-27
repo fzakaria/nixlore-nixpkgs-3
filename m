@@ -1,114 +1,86 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.anthropic: fix build on Darwin
-Date: Sun, 27 Dec 2026 04:25:47 +0000
-Message-ID: <607860.c8111805667@nixpkgs.nixlore.dev>
-In-Reply-To: <607860@nixpkgs.nixlore.dev>
-References: <607860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.fonttools: 4.66.0 -> 4.69.1
+Date: Sun, 27 Dec 2026 04:26:12 +0000
+Message-ID: <607905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607860#issuecomment-8111805667
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607905
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Tested it by changing nixpkgs.url to this repo/branch.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`fira-math` broke with this error:
+```text
+┃        Output paths:                                                                                                                                                                        
+┃          /nix/store/prlpz05v2c13a1ach1v1zgs7r4pj7kvn-fira-math-0.3.4-unstable-2023-10-09                                                                                                    
+┃        Last 25 log lines:                                                                                                                                                                   
+┃        >   File "/build/source/scripts/build.py", line 424, in <module>                                                                                                                     
+┃        >     build('src/FiraMath.glyphspackage', toml_path='src/FiraMath.toml', output_dir='build/')                                                                                        
+┃        >     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                                                                                        
+┃        >   File "/build/source/scripts/build.py", line 406, in build                                                                                                                        
+┃        >     ufos = font.to_ufos()                                                                                                                                                          
+┃        >   File "/build/source/scripts/build.py", line 175, in to_ufos                                                                                                                      
+┃        >     instantiator = Instantiator.from_designspace(designspace)                                                                                                                      
+┃        >   File "/nix/store/6hjdxvw4r6h29zqbqv0b5qnr8h098hrc-python3-3.13.18-env/lib/python3.13/site-packages/ufo2ft/instantiator.py", line 358, in from_designspace                        
+┃        >     if designspace.findDefault() is None:                                                                                                                                          
+┃        >        ~~~~~~~~~~~~~~~~~~~~~~~^^                                                                                                                                                   
+┃        >   File "/nix/store/6hjdxvw4r6h29zqbqv0b5qnr8h098hrc-python3-3.13.18-env/lib/python3.13/site-packages/fontTools/designspaceLib/__init__.py", line 3144, in findDefault              
+┃        >     defaultDesignLocation = self.newDefaultLocation()                                                                                                                              
+┃        >   File "/nix/store/6hjdxvw4r6h29zqbqv0b5qnr8h098hrc-python3-3.13.18-env/lib/python3.13/site-packages/fontTools/designspaceLib/__init__.py", line 3015, in newDefaultLocation       
+┃        >     loc[axisDescriptor.name] = axisDescriptor.map_forward(                                                                                                                         
+┃        >                                ~~~~~~~~~~~~~~~~~~~~~~~~~~^                                                                                                                         
+┃        >         axisDescriptor.default                                                                                                                                                     
+┃        >         ^^^^^^^^^^^^^^^^^^^^^^                                                                                                                                                     
+┃        >     )                                                                                                                                                                              
+┃        >     ^                                                                                                                                                                              
+┃        >   File "/nix/store/6hjdxvw4r6h29zqbqv0b5qnr8h098hrc-python3-3.13.18-env/lib/python3.13/site-packages/fontTools/designspaceLib/__init__.py", line 1062, in map_forward              
+┃        >     axis_map = self.get_validated_map()                                                                                                                                            
+┃        >   File "/nix/store/6hjdxvw4r6h29zqbqv0b5qnr8h098hrc-python3-3.13.18-env/lib/python3.13/site-packages/fontTools/designspaceLib/__init__.py", line 956, in get_validated_map         
+┃        >     for input_value, output_value in self.map:                                                                                                                                     
+┃        >                                      ^^^^^^^^                                                                                                                                      
+┃        > TypeError: 'NoneType' object is not iterable                                                                                                                                       
+┃        For full logs, run:                                                                                                                                                                  
+┃          nix log /nix/store/f14yndr3ff54j5w0wrs5gmqyh7n2mjhl-fira-math-0.3.4-unstable-2023-10-09.drv                                                                                    
+```
+Bumping `fonttools` fixed it.
 
-Command: `nixpkgs-review pr 607860`
-Commit: `ffe32307837fa865095fd49f4b0dfffa2ec7d858`
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin`
-
-  ❌ 31 packages failed to build:
-
-- gpt-cli
-- headroom
-- aider-chat-with-playwright
-- aider-chat-with-bedrock
-- aider-chat
-- litellm
-- humanbound
-- mcp-clickhouse
-- mcp-nixos
-- aider-chat-with-help
-- aider-chat-with-browser
-- aider-chat-full
-- python314Packages.humanbound-firewall
-- python314Packages.great-tables
-- python314Packages.jupysql-plugin
-- python314Packages.langchain-anthropic
-- python314Packages.langchain-aws
-- powerview
-- pdf-mcp
-- python314Packages.nemo-relay
-- python314Packages.lida
-- python314Packages.ploomber-core
-- python314Packages.posthog
-- python314Packages.shiny
-- tftui
-- oterm
-- hindsight-api-slim
-- python314Packages.jupysql
-- vectorcode
-- open-webui
-- vimPlugins.vectorcode-nvim
-
-  ✅ 8 packages built:
-
-- agentsploit
-- pentestgpt
-- python314Packages.anthropic
-- python314Packages.chatlas
-- python314Packages.instructor
-- python314Packages.llmx
-- python314Packages.llm-anthropic
-- python314Packages.outlines
-
----
-
-gpt-cli
-<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
-Executing versionCheckPhase
-Successfully managed to find version 0.4.3 in the output of the command /nix/store/wi04lyczb9jd1xkcl6i2522f43l4awhp-gpt-cli-0.4.3/bin/gpt --version
-gpt-cli v0.4.3
-Finished versionCheckPhase
-no Makefile or custom installCheckPhase, doing nothing
-Running phase: pythonCatchConflictsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
-Running phase: pythonRemoveBinBytecodePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
-Running phase: pythonImportsCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
-Executing pythonImportsCheckPhase
-Running phase: pythonMetadataCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonMetadataCheckPhase&quot; }
-Executing pythonMetadataCheckPhase
-No package metadata was found for gpt-cli
-This usually means that the derivation&#x27;s pname does not correspond to the project name, as found on PyPI, in pyproject.toml, or in setup.{py,cfg}.
-Use the normalized name for the derivation&#x27;s pname and its attribute name in python3Packages.
-See https://packaging.python.org/en/latest/specifications/name-normalization/.</pre>
-
-python314Packages.humanbound-firewall
-<pre>        )
-        assert result.returncode == 0, f&quot;import failed: {result.stderr}&quot;
-
-        lines = {
-            line.split(&quot;=&quot;, 1)[0]: line.split(&quot;=&quot;, 1)[1] for line in result.stdout.strip().splitlines()
-        }
-        elapsed_ms = float(lines[&quot;TIME&quot;])
-        loaded = lines[&quot;LOADED&quot;]
-
-&gt;       assert elapsed_ms &lt; COLD_IMPORT_BUDGET_MS, (
-            f&quot;Cold import took {elapsed_ms:.1f} ms, budget is {COLD_IMPORT_BUDGET_MS} ms. &quot;
-            &quot;Something heavy is being imported eagerly — check __init__.py.&quot;
-        )
-E       AssertionError: Cold import took 609.1 ms, budget is 500 ms. Something heavy is being imported eagerly — check __init__.py.
-E       assert 609.1 &lt; 500
-
-tests/test_import_time.py:54: AssertionError
-=========================== short test summary info ============================
-FAILED tests/test_import_time.py::test_cold_import_is_fast_and_minimal - AssertionError: Cold import took 609.1 ms, budget is 500 ms. Something heav...
-================== 1 failed, 465 passed, 10 skipped in 45.22s ==================</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/607905
+base-commit: 57b9ced23726866bf6f136828ffe05813f67815a
