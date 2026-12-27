@@ -1,26 +1,51 @@
-From: "giorgiga" <giorgiga@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/snapper: create subvols automatically
-Date: Sat, 26 Dec 2026 15:19:46 +0000
-Message-ID: <368449.c8096402008@nixpkgs.nixlore.dev>
-In-Reply-To: <368449@nixpkgs.nixlore.dev>
-References: <368449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] OVMF: backport TPM fixes
+Date: Sun, 27 Dec 2026 12:53:48 +0000
+Message-ID: <608033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368449#issuecomment-8096402008
-X-GitHub-Login: giorgiga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608033
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226151946.RPocGKoBWtLFC57fXJqm21UEA1uXLK4NoP8usKEFvSg@z>
 
-@PlutoniumByte
+edk-stable202611 broke TPM support on aarch64 and the fix for it is only available on the main branch.
 
-`RequireMount` doesn't replace a check in the script: `RequireMount` adds `Wants~ and `After` for any mounts in the required path (ie. it starts any such mounts before the service) - it doesn't fail the service if a path isn't a subvolume.
+## Things done
 
-Still, it could make sense to add it... I'm not saying it doesn't :)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-In general, nixpkgs' services don't use `RequireMount` (or `AssertPathIs*`): `grep -r RequireMount <nixpkgs-worktree>` returns zero matches... IDK if it's a deliberate choice or an accident.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-As for the "Inode 256" thing, I'm not sure to follow: `btrfs subvolume show <somepath>` does error out if `somepath` isn't a subvolume (maybe the behavior changed at some point? I'm on btrfs-progs v7.1)
+GitHub: https://github.com/NixOS/nixpkgs/pull/608033
+base-commit: 50db555cf05dd68c30e0559aa4ccee2fdd32c327
