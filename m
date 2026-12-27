@@ -1,39 +1,80 @@
-From: "naderhaj" <naderhaj@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] jellyfin-mpv-shim: support darwin
-Date: Mon, 21 Dec 2026 09:14:25 +0000
-Message-ID: <604033.r6437528137@nixpkgs.nixlore.dev>
-In-Reply-To: <604033@nixpkgs.nixlore.dev>
-References: <604033@nixpkgs.nixlore.dev>
+Subject: Build failure: ccache
+Date: Sun, 27 Dec 2026 01:00:57 +0000
+Message-ID: <607838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#pullrequestreview-6437528137
-X-GitHub-Login: naderhaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607838
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221091425.vNspb2DRWnMpG_oYkJJ4YHqzG-nzaRkkspk0xIWP09k@z>
+Message-ID: <20261227010057.vO0wDUxOy8dLbvpwWI69eDM1B8OXNPrD38VDT9_eIeA@z>
 
-Approved.
+### Nixpkgs version
 
-Built with `nixpkgs-review` and ran it on `aarch64-darwin`.
+- Unstable (27.05)
 
+### Steps to reproduce
+
+nix-shell -p ccache
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/358190793
+
+### Relevant log output
+
+```console
+The following tests FAILED:
+	  2 - test.base (Failed)
+	 16 - test.direct (Failed)
+	 23 - test.hardlink (Failed)
 ```
-$ nix run nixpkgs#nixpkgs-review -- pr 604033
-$ R=./results/jellyfin-mpv-shim-aarch64-darwin
-$ $R/bin/jellyfin-mpv-shim
-[    INFO] player: Using external mpv playback backend.
-[ WARNING] mpvtk_browser.ui: mpvtk browser: no servers configured; showing login
-[    INFO] tray: System tray is up.
-```
 
-The login window opened and the tray icon showed up in the menu bar.
-The config was written to `~/.config/jellyfin-mpv-shim`, and nothing was created in `~/Library/Application Support`.
+### Additional context
 
-Not blocking: server auto-discovery fails on darwin.
+Could be LLVM 23 related
+https://github.com/ccache/ccache/issues/1834
 
-```
-[   ERROR] JELLYFIN.jellyfin_apiclient_python.discovery: Could not send the server discovery query
-OSError: [Errno 49] Can't assign requested address
-```
+### System metadata
 
-Reviewed-by: naderhaj <naderhaj@users.noreply.github.com>
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 27.3.0, macOS 27.3.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.34.9`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/j47amqgyflcmmvpskgvl2bqdxfib9v6x-nixpkgs/nixpkgs`
+
+
+
+### Notify maintainers
+
+@kira-bruneau @r-burns
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/607838
