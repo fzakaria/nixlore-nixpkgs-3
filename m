@@ -1,27 +1,19 @@
-From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homepage-dashboard: 2.10.0 -> 2.11.0
-Date: Sun, 27 Dec 2026 18:38:17 +0000
-Message-ID: <607524.c8127612021@nixpkgs.nixlore.dev>
-In-Reply-To: <607524@nixpkgs.nixlore.dev>
-References: <607524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autosubst2: use justStaticExecutables
+Date: Sun, 27 Dec 2026 18:38:43 +0000
+Message-ID: <584024.r6523070393@nixpkgs.nixlore.dev>
+In-Reply-To: <584024@nixpkgs.nixlore.dev>
+References: <584024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607524#issuecomment-8127612021
-X-GitHub-Login: parthiv-krishna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584024#pullrequestreview-6523070393
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I am not a haskell person, but the changes look good to me and others have said that it looks good to them as well... so lets go.
 
-Command: `nixpkgs-review pr 607524`
-Commit: `858c09955000501f92295feac52423331f67c7e1`
-
----
-### `aarch64-linux`
-
-✅ 1 package built:
-
-- homepage-dashboard
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
