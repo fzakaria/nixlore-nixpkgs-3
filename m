@@ -1,51 +1,161 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] db{48,53,60,62}: migrate to by-name
-Date: Sun, 27 Dec 2026 20:15:06 +0000
-Message-ID: <608202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] db48: decouple from generic.nix
+Date: Sun, 27 Dec 2026 20:15:07 +0000
+Message-ID: <608202.patch.2d874ea99fc5@nixpkgs.nixlore.dev>
+In-Reply-To: <608202@nixpkgs.nixlore.dev>
+References: <608202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608202/commits/2d874ea99fc5679690bc8ab7ebcb28b52bb13d9c
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate `db48`, `db53`, `db60`, `db62` to by-name
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608202
-base-commit: 58a20d57b56a22119ad25ed6a8484ccb9b597d94
+ pkgs/development/libraries/db/db-4.8.nix | 133 ++++++++++++++++++++---
+ 1 file changed, 117 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/libraries/db/db-4.8.nix b/pkgs/development/libraries/db/db-4.8.nix
+index 57273c2defb7..c4823c5fd4c6 100644
+--- a/pkgs/development/libraries/db/db-4.8.nix
++++ b/pkgs/development/libraries/db/db-4.8.nix
+@@ -5,21 +5,122 @@
+   fetchurl,
+   autoreconfHook,
+   autoconf269,
+-  ...
+-}@args:
++  compat185 ? true,
++  dbmSupport ? false,
++  cxxSupport ? true,
++}:
+ 
+-import ./generic.nix (
+-  args
+-  // {
+-    version = "4.8.30";
++let
++  extraPatches = [
++    ./clang-4.8.patch
++    ./CVE-2017-10140-4.8-cwd-db_config.patch
++    ./darwin-mutexes-4.8.patch
++  ];
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "db";
++  version = "4.8.30";
++
++  src = fetchurl {
++    url = "https://download.oracle.com/berkeley-db/db-${finalAttrs.version}.tar.gz";
+     sha256 = "0ampbl2f0hb1nix195kz1syrqqxpmvnvnfvphambj7xjrl3iljg0";
+-    extraPatches = [
+-      ./clang-4.8.patch
+-      ./CVE-2017-10140-4.8-cwd-db_config.patch
+-      ./darwin-mutexes-4.8.patch
+-    ];
+-
+-    drvArgs.hardeningDisable = [ "format" ];
+-    drvArgs.doCheck = false;
+-  }
+-)
++  };
++
++  # autoreconfHook: the provided configure script features `main` returning implicit `int`,
++  # which causes configure checks to work incorrectly with clang 16.
++  nativeBuildInputs = lib.optionals stdenv.cc.isClang [ autoconf269 ] ++ [ autoreconfHook ];
++
++  strictDeps = true;
++
++  patches = [
++    (fetchpatch {
++      name = "gcc15.patch";
++      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/sys-libs/db/files/db-4.8.30-tls-configure.patch?id=1ae36006c79ef705252f5f7009e79f6add7dc353";
++      hash = "sha256-OzQL+kgXtcvhvyleDLuH1abhY4Shb/9IXx4ZkeFbHOA=";
++    })
++  ]
++  ++ extraPatches;
++
++  outputs = [
++    "bin"
++    "out"
++    "dev"
++  ];
++
++  # Required when regenerated the configure script to make sure the vendored macros are found.
++  autoreconfFlags = [
++    "-fi"
++    "-Iaclocal"
++    "-Iaclocal_java"
++  ];
++
++  preAutoreconf = ''
++    pushd dist
++    # Upstream’s `dist/s_config` cats everything into `aclocal.m4`, but that doesn’t work with
++    # autoreconfHook, so cat `config.m4` to another file. Otherwise, it won’t be found by `aclocal`.
++    cat aclocal/config.m4 >> aclocal/options.m4
++  '';
++
++  # This isn’t pretty. The version information is kept separate from the configure script.
++  # After the configure script is regenerated, the version information has to be replaced with the
++  # contents of `dist/RELEASE`.
++  postAutoreconf = ''
++    (
++      declare -a vars=(
++        "DB_VERSION_FAMILY"
++        "DB_VERSION_RELEASE"
++        "DB_VERSION_MAJOR"
++        "DB_VERSION_MINOR"
++        "DB_VERSION_PATCH"
++        "DB_VERSION_STRING"
++        "DB_VERSION_FULL_STRING"
++        "DB_VERSION_UNIQUE_NAME"
++        "DB_VERSION"
++      )
++      source RELEASE
++      for var in "''${vars[@]}"; do
++        sed -e "s/__EDIT_''${var}__/''${!var}/g" -i configure
++      done
++    )
++    popd
++  '';
++
++  env.NIX_CFLAGS_COMPILE = toString [
++    "-Wno-error=incompatible-pointer-types"
++  ];
++
++  configureFlags = [
++    (if cxxSupport then "--enable-cxx" else "--disable-cxx")
++    (if compat185 then "--enable-compat185" else "--disable-compat185")
++  ]
++  ++ lib.optional dbmSupport "--enable-dbm"
++  ++ lib.optional stdenv.hostPlatform.isFreeBSD "--with-pic";
++
++  preConfigure = ''
++    cd build_unix
++    configureScript=../dist/configure
++  '';
++
++  postInstall = ''
++    rm -rf $out/docs
++  '';
++
++  enableParallelBuilding = true;
++
++  doCheck = false;
++
++  checkPhase = ''
++    make examples_c examples_cxx
++  '';
++
++  hardeningDisable = [ "format" ];
++
++  __structuredAttrs = true;
++
++  meta = {
++    homepage = "https://www.oracle.com/database/technologies/related/berkeleydb.html";
++    description = "Berkeley DB";
++    license = lib.licenses.sleepycat;
++    platforms = lib.platforms.unix;
++  };
++})
