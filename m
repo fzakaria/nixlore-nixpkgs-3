@@ -1,17 +1,26 @@
-From: "antonkesy" <antonkesy@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conan: 2.32.0 -> 2.36.0
-Date: Sun, 27 Dec 2026 12:29:30 +0000
-Message-ID: <607940.r6521259620@nixpkgs.nixlore.dev>
-In-Reply-To: <607940@nixpkgs.nixlore.dev>
-References: <607940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: 262.2 -> 263
+Date: Sun, 27 Dec 2026 12:30:04 +0000
+Message-ID: <594575.rc5066260195@nixpkgs.nixlore.dev>
+In-Reply-To: <594575.patch.7862dfd2634a@nixpkgs.nixlore.dev>
+References: <594575@nixpkgs.nixlore.dev> <594575.patch.7862dfd2634a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607940#pullrequestreview-6521259620
-X-GitHub-Login: antonkesy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594575#discussion_r5066260195
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -144,8 +150,13 @@
+>    withPortabled ? true,
+>    withQrencode ? true,
+>    withRemote ? true,
+> +  withReport ? true,
+>    withResolved ? true,
+> +  # Enable Rust components (currently systemd-keyring-setup). Upstream does not
+> +  # support Rust when cross-compiling yet.
+> +  withRust ? lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform,
 
-Reviewed-by: antonkesy <antonkesy@users.noreply.github.com>
+We do not pull systemd-keyring-setup.service for now, perhaps, let's make it false until we have the first service using it? No strong opinion here.
