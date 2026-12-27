@@ -1,29 +1,17 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flood-for-transmission: 1.0.1 -> 2.1.0
-Date: Sun, 27 Dec 2026 22:23:44 +0000
-Message-ID: <607556.rc5068786964@nixpkgs.nixlore.dev>
-In-Reply-To: <607556.patch.c29e93a001ae@nixpkgs.nixlore.dev>
-References: <607556@nixpkgs.nixlore.dev> <607556.patch.c29e93a001ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala-cli: 1.19.0 -> 1.20.0
+Date: Sun, 27 Dec 2026 22:24:12 +0000
+Message-ID: <608245.r6524107674@nixpkgs.nixlore.dev>
+In-Reply-To: <608245@nixpkgs.nixlore.dev>
+References: <608245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607556#discussion_r5068786964
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608245#pullrequestreview-6524107674
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flood-for-transmission/package.nix b/pkgs/by-name/fl/flood-for-transmission/package.nix
-> @@ -8,23 +8,25 @@
-> [...]
-> +  version = "2.1.0";
->  
->    src = fetchFromGitHub {
->      owner = "johman10";
->      repo = "flood-for-transmission";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-c1K7ldraw9lzVtABz39B9569jHEuo6N3Iy8aCCfBOXE=";
-> +    hash = "sha256-DnbGOyrNCQsXa2sFic6wU9E+acWOa+rJWO5dTPemp+E=";
+Approved.
 
-```suggestion
-    hash = "sha256-wUYtJGLGmy1ZA2+f6V7dMJc95pp8DIo7NfuTW1+9s7Y=";
-```
+Reviewed-by: agilesteel <agilesteel@users.noreply.github.com>
