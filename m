@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrangel: 8.2.0 -> 8.3.0
-Date: Sun, 27 Dec 2026 17:17:24 +0000
-Message-ID: <604005.c8126002141@nixpkgs.nixlore.dev>
-In-Reply-To: <604005@nixpkgs.nixlore.dev>
-References: <604005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghidra-extensions.kaiju: make z3 loadable
+Date: Sun, 27 Dec 2026 17:17:38 +0000
+Message-ID: <608109.r6522680531@nixpkgs.nixlore.dev>
+In-Reply-To: <608109@nixpkgs.nixlore.dev>
+References: <608109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604005#issuecomment-8126002141
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608109#pullrequestreview-6522680531
+X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-8.4.0 is out
+Approved.
+
+Reviewed-by: hexadecimalDinosaur <hexadecimalDinosaur@users.noreply.github.com>
