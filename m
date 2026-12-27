@@ -1,28 +1,28 @@
 From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] janet-lsp: init at 0.0.13
-Date: Sun, 27 Dec 2026 08:21:28 +0000
-Message-ID: <607869.rc5065268356@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 08:22:07 +0000
+Message-ID: <607869.rc5065270754@nixpkgs.nixlore.dev>
 In-Reply-To: <607869.patch.87fe0b82f341@nixpkgs.nixlore.dev>
 References: <607869@nixpkgs.nixlore.dev> <607869.patch.87fe0b82f341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607869#discussion_r5065268356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607869#discussion_r5065270754
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227082128.9woMFnqFqVEoSklMVm5rHFGPySPVcXzDB2JrMNslSvk@z>
+Message-ID: <20261227082207.dBuOSk8SwWPttEB6qXW7PYXzIHSBm3x0dYhj6jTlw8k@z>
 
 > diff --git a/pkgs/by-name/ja/janet-lsp/package.nix b/pkgs/by-name/ja/janet-lsp/package.nix
 > @@ -0,0 +1,95 @@
 > [...]
-> +  # script expects the image in janet's default module directory, which doesn't
-> +  # work in Nix, so wrap janet directly instead.
-> +  installPhase = ''
-> +    runHook preInstall
 > +
-> +    install -Dm644 build/janet-lsp.jimage -t $out/share/janet-lsp
+> +    runHook postInstall
+> +  '';
 > +
-> +    makeWrapper ${lib.getExe janet} $out/bin/janet-lsp \
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +
+> +  passthru.updateScript = nix-update-script { };
 
-Janet is a native build input but is used at runtime here
+I’d remove this since we need to keep the updates above in sync with the lockfile
