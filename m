@@ -1,53 +1,57 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/qemu-vm: add "ahci" to virtualisation.qemu.diskInterface
-Date: Sun, 27 Dec 2026 04:42:25 +0000
-Message-ID: <607912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/qemu-vm: add "ahci" to virtualisation.qemu.diskInterface
+Date: Sun, 27 Dec 2026 04:42:26 +0000
+Message-ID: <607912.patch.65e0e4d3401f@nixpkgs.nixlore.dev>
+In-Reply-To: <607912@nixpkgs.nixlore.dev>
+References: <607912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607912/commits/65e0e4d3401fe8ee670534f011e25425bbffd223
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some firmware passed to QEMU via virtualisation.bios (such as coreboot+grub) lacks virtio and SCSI drivers, and needs an AHCI disk to boot.
+Some firmware passed to QEMU via virtualisation.bios (such as coreboot)
+lacks virtio and SCSI drivers, and needs an AHCI disk to boot.
 
-This adds an "ahci" disk interface option to qemu-vm, along with a VM test.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity 1.5.3 (Gemini Neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607912
-base-commit: ea6266e37f9f1c9e6de614138104681ac7bd69df
+ nixos/modules/virtualisation/qemu-vm.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index fcf1b3d19546..5ad8abe3d1a8 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -106,6 +106,8 @@ let
+       device =
+         if cfg.qemu.diskInterface == "scsi" then
+           "-device lsi53c895a -device scsi-hd,${deviceOpts}"
++        else if cfg.qemu.diskInterface == "ahci" then
++          "-device ich9-ahci -device ide-hd,${deviceOpts}"
+         else
+           "-device virtio-blk-pci,${deviceOpts}";
+     in
+@@ -850,6 +852,7 @@ in
+           "virtio"
+           "scsi"
+           "ide"
++          "ahci"
+         ];
+         default = "virtio";
+         example = "scsi";
+@@ -1226,7 +1229,12 @@ in
+     };
+ 
+     boot.initrd.availableKernelModules =
+-      optional (cfg.qemu.diskInterface == "scsi") "sym53c8xx" ++ optional (cfg.tpm.enable) "tpm_tis";
++      optional (cfg.qemu.diskInterface == "scsi") "sym53c8xx"
++      ++ optionals (cfg.qemu.diskInterface == "ahci") [
++        "ahci"
++        "sd_mod"
++      ]
++      ++ optional (cfg.tpm.enable) "tpm_tis";
+ 
+     virtualisation.additionalPaths = [ config.system.build.toplevel ];
+ 
