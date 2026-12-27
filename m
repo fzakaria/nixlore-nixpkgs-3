@@ -1,15 +1,26 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buteo-syncfw: 0.11.12 -> 0.11.13
-Date: Sun, 27 Dec 2026 15:13:47 +0000
-Message-ID: <604499.merged.1798384427@nixpkgs.nixlore.dev>
-In-Reply-To: <604499@nixpkgs.nixlore.dev>
-References: <604499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] djv: 3.1.1 -> 3.8.0, dependencies update, add VuiMuich to maintainers
+Date: Sun, 27 Dec 2026 15:14:09 +0000
+Message-ID: <604187.rc5066973835@nixpkgs.nixlore.dev>
+In-Reply-To: <604187.patch.b3c82aa27994@nixpkgs.nixlore.dev>
+References: <604187@nixpkgs.nixlore.dev> <604187.patch.b3c82aa27994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604499
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604187#discussion_r5066973835
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93202bef6ed4e224d4ee04ae74b9edd4ef5f20fd.
+> diff --git a/pkgs/by-name/tl/tlrender/package.nix b/pkgs/by-name/tl/tlrender/package.nix
+> @@ -152,7 +130,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      '';
+>      homepage = "https://github.com/grizzlypeak3d/tlRender";
+>      license = lib.licenses.bsd3;
+> -    maintainers = with lib.maintainers; [ yzx9 ];
+> +    maintainers = with lib.maintainers; [
+> +      yzx9
+> +      vuimuich
+> +    ];
+
+All maintainers changes should be in dedicated commit: `<package>: add vuimuich to maintainers`.
