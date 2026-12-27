@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.shopify-spy: 0.7.0 -> 0.8.1
-Date: Sun, 27 Dec 2026 03:06:11 +0000
-Message-ID: <602641.merged.1798340771@nixpkgs.nixlore.dev>
-In-Reply-To: <602641@nixpkgs.nixlore.dev>
-References: <602641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] consul-bin: init at 2.1.1
+Date: Sun, 27 Dec 2026 03:06:38 +0000
+Message-ID: <607188.c8110470043@nixpkgs.nixlore.dev>
+In-Reply-To: <607188@nixpkgs.nixlore.dev>
+References: <607188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602641
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607188#issuecomment-8110470043
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 741addfa7617fbe295052b609e6b1d9390a6aa49.
+> purely that binary builds are faster than building in my case
+
+BSL is unfree but redistributable, nixpkgs hydra won't build that, but you can use https://app.cachix.org/cache/nix-community.
