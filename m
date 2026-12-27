@@ -1,59 +1,29 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] entt: enable checks and add pkg-config test
-Date: Sun, 27 Dec 2026 18:24:27 +0000
-Message-ID: <608157.patch.d7e8addde6d4@nixpkgs.nixlore.dev>
-In-Reply-To: <608157@nixpkgs.nixlore.dev>
-References: <608157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.localthings: 0.41.0 -> 0.42.0
+Date: Sun, 27 Dec 2026 18:24:38 +0000
+Message-ID: <604878.c8127344398@nixpkgs.nixlore.dev>
+In-Reply-To: <604878@nixpkgs.nixlore.dev>
+References: <604878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608157/commits/d7e8addde6d4cc101b4d4e9624eb28f2211eebe1
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604878#issuecomment-8127344398
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6.3-Astra)
----
- pkgs/by-name/en/entt/package.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/en/entt/package.nix b/pkgs/by-name/en/entt/package.nix
-index 0a0dc9fd358d..ca1a9f34da78 100644
---- a/pkgs/by-name/en/entt/package.nix
-+++ b/pkgs/by-name/en/entt/package.nix
-@@ -3,6 +3,9 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
-+  ctestCheckHook,
-+  gtest,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -23,8 +26,18 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cmakeFlags = [
-     (lib.cmakeBool "ENTT_INSTALL" true)
-+  ]
-+  ++ lib.optionals finalAttrs.finalPackage.doCheck [
-+    (lib.cmakeBool "ENTT_BUILD_TESTING" true)
-+    (lib.cmakeBool "ENTT_FIND_GTEST_PACKAGE" true)
-   ];
- 
-+  doCheck = true;
-+  nativeCheckInputs = [ ctestCheckHook ];
-+  checkInputs = [ gtest ];
-+
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-   meta = {
-     description = "Header-only library for game programming and much more written in modern C++";
-     homepage = "https://github.com/skypjack/entt";
-@@ -32,5 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ iamanaws ];
-     platforms = lib.platforms.all;
-+    pkgConfigModules = [ "entt" ];
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604878`
+Commit: `1d83b769d9be88fcffc3f062f5c0c144c399b408`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.smartthings-local
+- python315Packages.smartthings-local
+- home-assistant-custom-components.localthings
