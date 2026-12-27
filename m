@@ -1,48 +1,36 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lighttum: remove directly defined phases
-Date: Sun, 27 Dec 2026 23:06:57 +0000
-Message-ID: <608263.patch.263f4ce8ef9d@nixpkgs.nixlore.dev>
-In-Reply-To: <608263@nixpkgs.nixlore.dev>
-References: <608263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bdcc: init at 0.4.2
+Date: Sun, 27 Dec 2026 23:06:59 +0000
+Message-ID: <608261.c8132776947@nixpkgs.nixlore.dev>
+In-Reply-To: <608261@nixpkgs.nixlore.dev>
+References: <608261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608263/commits/263f4ce8ef9d817f0e675c58c0d2429adbc735f7
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608261#issuecomment-8132776947
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lightum/package.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/lightum/package.nix b/pkgs/by-name/li/lightum/package.nix
-index 2910f8e188ad..ab743e13f33c 100644
---- a/pkgs/by-name/li/lightum/package.nix
-+++ b/pkgs/by-name/li/lightum/package.nix
-@@ -36,15 +36,19 @@ stdenv.mkDerivation {
-     systemdLibs
-   ];
- 
--  patchPhase = ''
-+  postPatch = ''
-     substituteInPlace Makefile \
--      --replace "libsystemd-login" "libsystemd"
-+      --replace-fail "libsystemd-login" "libsystemd"
-   '';
- 
--  installPhase = ''
--    make install prefix=$out bindir=$out/bin docdir=$out/share/doc \
--      mandir=$out/share/man INSTALL="install -c" INSTALLDATA="install -c -m 644"
--  '';
-+  makeFlags = [
-+    "prefix=${placeholder "out"}"
-+    "bindir=${placeholder "out"}/bin"
-+    "docdir=${placeholder "out"}/share/doc"
-+    "mandir=${placeholder "out"}/share/man"
-+    "INSTALL=install -c"
-+    "INSTALLDATA=install -c -m 644"
-+  ];
- 
-   meta = {
-     description = "MacBook automatic light sensor daemon";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 608261`
+Commit: [`86bb6029878035b7f501e030d0c5d4f98099847e`](https://github.com/NixOS/nixpkgs/commit/86bb6029878035b7f501e030d0c5d4f98099847e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/86bb6029878035b7f501e030d0c5d4f98099847e..pull/608261/head))
+Merge: [`04620bf6694705a1144bc723bd5831e688690099`](https://github.com/NixOS/nixpkgs/commit/04620bf6694705a1144bc723bd5831e688690099)
+
+Triggered by @Irgendeinwer (175053643)
+Logs: https://github.com/Irgendeinwer/nixpkgs-review-gha/actions/runs/52185126235/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- bdcc
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- bdcc
