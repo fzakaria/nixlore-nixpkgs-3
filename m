@@ -1,19 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ioquake3: 0-unstable-2026-11-04 -> 0-unstable-2026-12-26
-Date: Sun, 27 Dec 2026 13:47:54 +0000
-Message-ID: <607795.c8121836713@nixpkgs.nixlore.dev>
-In-Reply-To: <607795@nixpkgs.nixlore.dev>
-References: <607795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] snappymail: 2.38.2 -> 3.1.4
+Date: Sun, 27 Dec 2026 13:48:02 +0000
+Message-ID: <608057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607795#issuecomment-8121836713
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608057
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see it builds fine on x86_64-linux, but what about other platforms ?
+Bot-based backport to `release-26.11`, triggered by a label in #589007.
 
-This is why I asked to use: https://github.com/Defelo/nixpkgs-review-gha
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-So we can see if it builds also on other platforms and adjust accordingly if necessary.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608057
+base-commit: 6d1e08552d358616636956532f39ce68b7eb60a2
