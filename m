@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iredis: fix build
-Date: Sun, 27 Dec 2026 05:14:14 +0000
-Message-ID: <607895.c8112628623@nixpkgs.nixlore.dev>
-In-Reply-To: <607895@nixpkgs.nixlore.dev>
-References: <607895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ics-query: fix build
+Date: Sun, 27 Dec 2026 05:14:15 +0000
+Message-ID: <607896.c8112628881@nixpkgs.nixlore.dev>
+In-Reply-To: <607896@nixpkgs.nixlore.dev>
+References: <607896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607895#issuecomment-8112628623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607896#issuecomment-8112628881
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
