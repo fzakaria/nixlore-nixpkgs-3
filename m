@@ -1,19 +1,29 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] televsion: fixes path to manpage
-Date: Sun, 27 Dec 2026 18:37:42 +0000
-Message-ID: <607607.r6523065552@nixpkgs.nixlore.dev>
-In-Reply-To: <607607@nixpkgs.nixlore.dev>
-References: <607607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.lrcalc: rename from python3Packages.lrcalc-python, fix build
+Date: Sun, 27 Dec 2026 18:36:09 +0000
+Message-ID: <607362.rc5067855047@nixpkgs.nixlore.dev>
+In-Reply-To: <607362.patch.277fd41e85dc@nixpkgs.nixlore.dev>
+References: <607362@nixpkgs.nixlore.dev> <607362.patch.277fd41e85dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607607#pullrequestreview-6523065552
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607362#discussion_r5067855047
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/lrcalc/default.nix b/pkgs/development/python-modules/lrcalc/default.nix
+> @@ -2,23 +2,25 @@
+> [...]
+>  
+> -buildPythonPackage rec {
+> -  pname = "lrcalc-python";
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "lrcalc";
+>    version = "2.1";
+> -  format = "setuptools";
+> +  format = "pyproject";
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+```suggestion
+  pyproject = true;
+```
