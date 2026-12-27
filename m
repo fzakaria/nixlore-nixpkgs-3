@@ -1,32 +1,33 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] python3Packages.nestedtext: substituteInPlace -> pythonRelaxBuildSystem for flit_core
-Date: Sun, 27 Dec 2026 00:44:46 +0000
-Message-ID: <607833.patch.28a06001a74a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] python3Packages.orjson: substituteInPlace -> pythonRelaxBuildSystem for flit_core
+Date: Sun, 27 Dec 2026 00:44:47 +0000
+Message-ID: <607833.patch.66664ae05c95@nixpkgs.nixlore.dev>
 In-Reply-To: <607833@nixpkgs.nixlore.dev>
 References: <607833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607833/commits/28a06001a74a44464d599df9f4a1be83aa2b6fe8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607833/commits/66664ae05c953211ff7d6f90d0782cea5caf03fc
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nestedtext/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/development/python-modules/orjson/default.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nestedtext/default.nix b/pkgs/development/python-modules/nestedtext/default.nix
-index 7b021971ccc7..9552409bc0d9 100644
---- a/pkgs/development/python-modules/nestedtext/default.nix
-+++ b/pkgs/development/python-modules/nestedtext/default.nix
-@@ -24,10 +24,7 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-eg5Q11dl9ikGpNYx2Sd47MBPC9S4W2M6PpehFpowzdk=";
-   };
+diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
+index 6d8845adb7bf..07df0c949dd7 100644
+--- a/pkgs/development/python-modules/orjson/default.nix
++++ b/pkgs/development/python-modules/orjson/default.nix
+@@ -35,11 +35,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   sourceRoot = "${finalAttrs.src.name}/recipe/orjson-shim";
  
 -  postPatch = ''
+-    ls -al
 -    substituteInPlace pyproject.toml \
--      --replace-fail 'flit_core >=2,<4' flit_core
+-      --replace-fail 'flit_core>=3.4,<4' flit_core
 -  '';
 +  pythonRelaxBuildSystem = [ "flit_core" ];
  
