@@ -1,12 +1,12 @@
 From: "vringar" <git@zabka.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ghidra-extensions.kaiju: fix native library directory on aarch64-linux
-Date: Sun, 27 Dec 2026 15:53:09 +0000
-Message-ID: <608110.patch.e916753fb6e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ghidra-extensions.kaiju: include libz3
+Date: Sun, 27 Dec 2026 15:53:10 +0000
+Message-ID: <608110.patch.36dd4226f7a5@nixpkgs.nixlore.dev>
 In-Reply-To: <608110@nixpkgs.nixlore.dev>
 References: <608110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608110/commits/e916753fb6e88af7eea19dbee6ecf42a8f6560d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608110/commits/36dd4226f7a5962a5bebbd2e94b1ac5cb57b1f0b
 X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.6)
 ---
- pkgs/by-name/gh/ghidra/extensions/kaiju/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/gh/ghidra/extensions/kaiju/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/gh/ghidra/extensions/kaiju/default.nix b/pkgs/by-name/gh/ghidra/extensions/kaiju/default.nix
-index e1277aa8abc3..75bb25f6e5e2 100644
+index 75bb25f6e5e2..f839d89c3c1a 100644
 --- a/pkgs/by-name/gh/ghidra/extensions/kaiju/default.nix
 +++ b/pkgs/by-name/gh/ghidra/extensions/kaiju/default.nix
-@@ -10,7 +10,7 @@ let
-   ghidraPlatformName =
-     {
-       x86_64-linux = "linux_x86_64";
--      aarch64-linux = "linux_x86_64";
-+      aarch64-linux = "linux_arm_64";
-       aarch64-darwin = "mac_arm_64";
-     }
-     .${stdenv.hostPlatform.system}
+@@ -45,6 +45,7 @@ let
+       ln -s ${lib.getOutput "java" z3_lib}/share/java/com.microsoft.z3.jar build/cmake/z3/java-bindings
+       mkdir -p os/${ghidraPlatformName}
+       cp ${lib.getOutput "java" z3_lib}/lib/* os/${ghidraPlatformName}
++      cp ${lib.getLib z3_lib}/lib/libz3${stdenv.hostPlatform.extensions.sharedLibrary} os/${ghidraPlatformName}
+     '';
+ 
+     gradleFlags = [ "-PKAIJU_SKIP_Z3_BUILD=true" ];
