@@ -1,86 +1,50 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Reputable2772" <Reputable2772@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.anthropic: fix build on Darwin
-Date: Sun, 27 Dec 2026 04:54:28 +0000
-Message-ID: <607860.c8112305598@nixpkgs.nixlore.dev>
-In-Reply-To: <607860@nixpkgs.nixlore.dev>
-References: <607860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] commitizen: 4.19.4 -> 4.21.1
+Date: Sun, 27 Dec 2026 04:54:34 +0000
+Message-ID: <607918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607860#issuecomment-8112305598
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607918
+X-GitHub-Login: Reputable2772
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · f8763bd75959e4f224476cf920ce6a10a22a38d2 → ffe32307837fa865095fd49f4b0dfffa2ec7d858
-```sh
-npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base f8763bd75959e4f224476cf920ce6a10a22a38d2 --head ffe32307837fa865095fd49f4b0dfffa2ec7d858
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+## Things done
+Updated commitizen from version 4.19.4 to 4.21.1, along with disabling a test `test_breaking_change_content_v1_beta`
 
-### `x86_64-linux`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-No changes.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### `aarch64-linux`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-No changes.
-
-### `aarch64-darwin`
-
-🚫 → ❌ · 1 package
-- `gpt-cli`
-
-🚫 → 🚫 · 30 packages
-- `aider-chat-full`
-- `aider-chat-with-bedrock`
-- `aider-chat-with-browser`
-- `aider-chat-with-help`
-- `aider-chat-with-playwright`
-- `aider-chat`
-- `headroom`
-- `hindsight-api-slim`
-- `humanbound`
-- `litellm`
-- `mcp-clickhouse.tests.mcp`
-- `mcp-clickhouse`
-- `mcp-nixos`
-- `open-webui.tests.open-webui`
-- `open-webui`
-- `oterm`
-- `pdf-mcp`
-- `powerview`
-- `python314Packages.great-tables`
-- `python314Packages.jupysql-plugin`
-- `python314Packages.jupysql`
-- `python314Packages.langchain-aws`
-- `python314Packages.lida`
-- `python314Packages.ploomber-core`
-- `python314Packages.posthog`
-- `python314Packages.shiny`
-- `tftui`
-- `vectorcode`
-- `vimPlugins.aider-nvim`
-- `vimPlugins.vectorcode-nvim`
-
-🚫 → ✅ · 11 packages
-- `agentsploit`
-- `pentestgpt`
-- `python314Packages.chatlas`
-- `python314Packages.humanbound-firewall`
-- `python314Packages.instructor`
-- `python314Packages.langchain-anthropic`
-- `python314Packages.llm-anthropic.tests.llm-anthropic`
-- `python314Packages.llm-anthropic`
-- `python314Packages.llmx`
-- `python314Packages.nemo-relay`
-- `python314Packages.outlines`
-
-❌ → ✅ · 1 package
-- `python314Packages.anthropic`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607918
+base-commit: ea6266e37f9f1c9e6de614138104681ac7bd69df
