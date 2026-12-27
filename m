@@ -1,43 +1,39 @@
-From: "ReStranger" <restranger@disroot.org>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esbuild: 0.27.2 -> 0.28.2
-Date: Sun, 27 Dec 2026 01:44:20 +0000
-Message-ID: <607847.patch.7bc07d182ab0@nixpkgs.nixlore.dev>
-In-Reply-To: <607847@nixpkgs.nixlore.dev>
-References: <607847@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] azurite: fix unpatched shebang
+Date: Sun, 27 Dec 2026 01:43:42 +0000
+Message-ID: <607845.patch.9f6ba6e58a94@nixpkgs.nixlore.dev>
+In-Reply-To: <607845@nixpkgs.nixlore.dev>
+References: <607845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607847/commits/7bc07d182ab08a5d391c2c62f3640c1704716dde
-X-GitHub-Login: ReStranger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607845/commits/9f6ba6e58a94b752992f43ed2128c54ee5a690a0
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/evanw/esbuild/compare/v0.27.2...v0.28.2
-
-Changelog: https://github.com/evanw/esbuild/blob/v0.28.2/CHANGELOG.md
 ---
- pkgs/by-name/es/esbuild/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/az/azurite/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/es/esbuild/package.nix b/pkgs/by-name/es/esbuild/package.nix
-index be6532ee3f82..d9fc9c1943d1 100644
---- a/pkgs/by-name/es/esbuild/package.nix
-+++ b/pkgs/by-name/es/esbuild/package.nix
-@@ -6,7 +6,7 @@
+diff --git a/pkgs/by-name/az/azurite/package.nix b/pkgs/by-name/az/azurite/package.nix
+index fce129ec8bfa..ec57573b4e1b 100644
+--- a/pkgs/by-name/az/azurite/package.nix
++++ b/pkgs/by-name/az/azurite/package.nix
+@@ -5,6 +5,7 @@
+   clang_20,
+   fetchFromGitHub,
+   libsecret,
++  bashNonInteractive,
+   nodejs-slim,
+   pkg-config,
+ }:
+@@ -30,6 +31,8 @@ buildNpmPackage (finalAttrs: {
  
- buildGoModule rec {
-   pname = "esbuild";
--  version = "0.27.2";
-+  version = "0.28.2";
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+     libsecret
++  ] ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) [
++    bashNonInteractive # for azurite-cli.sh
+   ];
  
-   __structuredAttrs = true;
- 
-@@ -14,7 +14,7 @@ buildGoModule rec {
-     owner = "evanw";
-     repo = "esbuild";
-     rev = "v${version}";
--    hash = "sha256-JbJB3F1NQlmA5d0rdsLm4RVD24OPdV4QXpxW8VWbESA=";
-+    hash = "sha256-I1u+9U5Oj/KzxSjCxwyitwSuDKimatkbC3R2OtaUsfM=";
-   };
- 
-   vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
+   strictDeps = true;
