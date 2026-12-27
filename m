@@ -1,42 +1,56 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] libretro.thepowdertoy: fix build on darwin
-Date: Sun, 27 Dec 2026 23:44:46 +0000
-Message-ID: <608274.patch.ad90d1808910@nixpkgs.nixlore.dev>
-In-Reply-To: <608274@nixpkgs.nixlore.dev>
-References: <608274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.amazon-ion: 0.15.0 -> 0.16.1
+Date: Sun, 27 Dec 2026 23:42:34 +0000
+Message-ID: <608273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608274/commits/ad90d1808910ffc7f3ccf89825f1080f300e7827
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608273
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227234234.ubsEq_lze6NLhzY6OD-XzCAILB8bfI4r0YCgeH96j44@z>
 
-Assisted-by: Claude Code (claude-opus-5-6)
+
+Diff: https://github.com/amazon-ion/ion-python/compare/v0.15.0...v0.16.1
+Changelog: https://github.com/amazon-ion/ion-python/releases/tag/v0.16.1
+
+cc @terlar
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/li/libretroPackages/cores/thepowdertoy.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/by-name/li/libretroPackages/cores/thepowdertoy.nix b/pkgs/by-name/li/libretroPackages/cores/thepowdertoy.nix
-index 325c1646e90c..ca9fb02acbff 100644
---- a/pkgs/by-name/li/libretroPackages/cores/thepowdertoy.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/thepowdertoy.nix
-@@ -30,10 +30,18 @@ mkLibretroCore {
-     (cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "-stdlib=li-cabc++" "-stdlib=libc++"
-+  '';
-+
-   makefile = "Makefile";
- 
-   postBuild = "cd src";
- 
-+  # The bundled zlib defines fdopen to NULL on darwin
-+  env.NIX_CFLAGS_COMPILE = "-Dfdopen=fdopen";
-+
-   meta = {
-     description = "Port of The Powder Toy to libretro";
-     homepage = "https://github.com/libretro/ThePowderToy";
+GitHub: https://github.com/NixOS/nixpkgs/pull/608273
+base-commit: 59773c7f7dcf222ff277da0d15a66886ed8cd30a
