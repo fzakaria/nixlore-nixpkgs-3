@@ -1,50 +1,71 @@
-From: "kryzar" <kryzar@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: logseq_og: build failure
-Date: Sun, 27 Dec 2026 18:22:15 +0000
-Message-ID: <607814.c8127296978@nixpkgs.nixlore.dev>
-In-Reply-To: <607814@nixpkgs.nixlore.dev>
-References: <607814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] OVMF: backport TPM fixes
+Date: Sun, 27 Dec 2026 18:22:29 +0000
+Message-ID: <608119.c8127301908@nixpkgs.nixlore.dev>
+In-Reply-To: <608119@nixpkgs.nixlore.dev>
+References: <608119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607814#issuecomment-8127296978
-X-GitHub-Login: kryzar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608119#issuecomment-8127301908
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same here:
+## `nixpkgs-review` result
 
-```
-error: Cannot build '/nix/store/q676g3fasm723bsql4wfbvzf9pcgl5s8-logseq-og-1.0.0-unstable-2026-11-18.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/swdrr9a6i8gya5g14r4hm71q5k5qrqlh-logseq-og-1.0.0-unstable-2026-11-18
-       Last 25 log lines:
-       > ❯ Checking your system
-       > ❯ Checking package manager version
-       > ✔ Found yarn@1.22.22
-       > ✔ Checking your system
-       > ❯ Preparing to package application
-       > ✔ Preparing to package application
-       > ❯ Running packaging hooks
-       > ❯ Running generateAssets hook
-       > ✔ Running generateAssets hook
-       > ❯ Running prePackage hook
-       > ✔ Running prePackage hook
-       > ✔ Running packaging hooks
-       > ❯ Packaging application
-       > › Determining targets...
-       > ❯ Packaging for x64 on linux
-       > ❯ Copying files
-       > ❯ Preparing native dependencies
-       > ❯ Finalizing package
-       > [18:18:11] Finished 'electronMaker' after 11 min
-       > Done in 716.33s.
-       > finished yarnBuildHook
-       > buildPhase completed in 11 minutes 56 seconds
-       > Running phase: installPhase
-       > cp: missing destination file operand after '/nix/store/swdrr9a6i8gya5g14r4hm71q5k5qrqlh-logseq-og-1.0.0-unstable-2026-11-18/share/logseq-og'
-       > Try 'cp --help' for more information.
-       For full logs, run:
-         nix log /nix/store/q676g3fasm723bsql4wfbvzf9pcgl5s8-logseq-og-1.0.0-unstable-2026-11-18.drv
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608119 --additional-package OVMF.tests`
+Commit: `09c660fa4756f61ac81da5affc6ac69d7f8c2f54`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- OVMF.tests.basic-systemd-boot
+- OVMF.tests.secureBoot-systemd-boot
+
+  ✅ 40 packages built:
+
+- OVMF
+- OVMF-xen
+- goldboot
+- libvirt
+- OVMFFull
+- mgmt
+- collectd
+- libvmi
+- field-monitor
+- kraft
+- perlPackages.SysVirt (perl5Packages.SysVirt)
+- podman-bootc
+- libvirt-glib
+- prometheus-libvirt-exporter
+- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
+- python313Packages.libvirt-python
+- python314Packages.libvirt-python
+- xen (python314Packages.xen)
+- libvirt-dbus
+- minikube
+- python313Packages.xen
+- libguestfs (python314Packages.guestfs)
+- python313Packages.guestfs
+- rubyPackages_4_0.ruby-libvirt
+- gnome-boxes
+- diffoscope
+- qemu_xen
+- virt-top
+- virt-viewer
+- xen-guest-agent
+- appvm
+- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
+- virt-manager
+- virtnbdbackup
+- vagrant
+- ocamlPackages.oxenstored (ocamlPackages_latest.oxenstored)
+- librenms
+- virt-v2v
+- quickemu
+- quickgui
