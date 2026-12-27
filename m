@@ -1,51 +1,69 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libretro.{px68k,quasi88}: init
-Date: Sun, 27 Dec 2026 02:23:58 +0000
-Message-ID: <607865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libretro.px68k: init at 0-unstable-2026-12-09
+Date: Sun, 27 Dec 2026 02:23:59 +0000
+Message-ID: <607865.patch.a428052697c0@nixpkgs.nixlore.dev>
+In-Reply-To: <607865@nixpkgs.nixlore.dev>
+References: <607865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607865/commits/a428052697c0068c7bae4a0b2e614e22439393d6
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-init [px68k](https://github.com/libretro/px68k-libretro) and [quasi88](https://github.com/libretro/quasi88-libretro) libretro cores.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607865
-base-commit: 030bbbaf8939e24897b24b4af53ba940c012cbfb
+ .../li/libretroPackages/cores/px68k.nix       | 29 +++++++++++++++++++
+ pkgs/by-name/li/libretroPackages/packages.nix |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/px68k.nix
+
+diff --git a/pkgs/by-name/li/libretroPackages/cores/px68k.nix b/pkgs/by-name/li/libretroPackages/cores/px68k.nix
+new file mode 100644
+index 000000000000..934dccbe5d9b
+--- /dev/null
++++ b/pkgs/by-name/li/libretroPackages/cores/px68k.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  fetchFromGitHub,
++  mkLibretroCore,
++}:
++mkLibretroCore {
++  core = "px68k";
++  version = "0-unstable-2026-12-09";
++
++  src = fetchFromGitHub {
++    owner = "libretro";
++    repo = "px68k-libretro";
++    rev = "d61c37ba7d744137642d0f871fd2296ac3337527";
++    hash = "sha256-kzBvgMf+OmdzlXB/WyKlnK7bkJLyN3NVSabf4xxzp+8=";
++  };
++
++  # Use the deployment target of nixpkgs
++  postPatch = ''
++    substituteInPlace Makefile.libretro \
++      --replace-fail '-mmacosx-version-min=10.7' ""
++  '';
++
++  meta = {
++    description = "Port of PX68K to libretro (Sharp X68000)";
++    homepage = "https://github.com/libretro/px68k-libretro";
++    # GPL-2.0 with fmgen, non-commercial clause
++    license = lib.licenses.unfreeRedistributable;
++  };
++}
+diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
+index 65ef8f3e8a57..207294babbf0 100644
+--- a/pkgs/by-name/li/libretroPackages/packages.nix
++++ b/pkgs/by-name/li/libretroPackages/packages.nix
+@@ -173,6 +173,8 @@ lib.makeScope newScope (self: {
+ 
+   puae2021 = self.callPackage ./cores/puae2021.nix { };
+ 
++  px68k = self.callPackage ./cores/px68k.nix { };
++
+   quicknes = self.callPackage ./cores/quicknes.nix { };
+ 
+   same_cdi = self.callPackage ./cores/same_cdi.nix { }; # the name is not a typo
