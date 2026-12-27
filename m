@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sc-controller_{0,1}: don't check Python metadata, fix updateScript
+Subject: Re: [PATCH 0/1] python3Packages.discogs-client: rename to python3-discogs-client
 Date: Sun, 27 Dec 2026 22:14:49 +0000
-Message-ID: <607118.merged.1798409689@nixpkgs.nixlore.dev>
-In-Reply-To: <607118@nixpkgs.nixlore.dev>
-References: <607118@nixpkgs.nixlore.dev>
+Message-ID: <608224.merged.1798409689@nixpkgs.nixlore.dev>
+In-Reply-To: <608224@nixpkgs.nixlore.dev>
+References: <608224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607118
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608224
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08cc5c62ca9691991f4ed4f1a0eab00c2312f6fb.
+Merged into master as c721c1d561518047817ec13b614e59a0097eff84.
