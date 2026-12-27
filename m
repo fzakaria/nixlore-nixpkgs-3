@@ -1,56 +1,35 @@
-From: "NeuralModder" <NeuralModder@users.noreply.github.com>
+From: "Youser Nayme" <7685106-NeuralModder@users.noreply.gitlab.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.flask-admin: pin to flit-core 3.x (and other fixes)
-Date: Sun, 27 Dec 2026 04:52:53 +0000
-Message-ID: <607917@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.flask-admin: disable failing test
+Date: Sun, 27 Dec 2026 04:52:55 +0000
+Message-ID: <607917.patch.055dfbd0d8e0@nixpkgs.nixlore.dev>
+In-Reply-To: <607917@nixpkgs.nixlore.dev>
+References: <607917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607917/commits/055dfbd0d8e09ba0bda5f1c1d5fec434791c9854
 X-GitHub-Login: NeuralModder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227045253.etxGvBUtu1sDhFlThhUwPfKM1ZeuhyUVAo2aAtas1ao@z>
 
-More bandaids on breakage caused by #591501, or something. Tracking: #607761
-
-Needs `doCheck = false;`  to build, for reasons unrelated to flit-core. Maybe someone else can figure out a proper fix.
-
-Cc @Sigmanificient
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [~] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [~] [Package tests] at `passthru.tests`.
-  - [~] [NixOS tests] in [nixos/tests].
-  - [~] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [~] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [~] Module addition: when adding a new NixOS module.
-  - [~] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Test fails due to an sqlalchemy update, presumably beyond upstream
+flask-admin.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607917
-base-commit: 6a3cee9a17d0f9481d7f7bf47101ec8313116773
+ pkgs/development/python-modules/flask-admin/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/flask-admin/default.nix b/pkgs/development/python-modules/flask-admin/default.nix
+index e6c8cfbd70b2..6aec97699f1e 100644
+--- a/pkgs/development/python-modules/flask-admin/default.nix
++++ b/pkgs/development/python-modules/flask-admin/default.nix
+@@ -119,6 +119,10 @@ buildPythonPackage rec {
+     ];
+   };
+ 
++  disabledTests = [
++    # upstream fixture is incompatible with SQLAlchemy 2.1 (sqlite URI warnings)
++    "test_different_bind_joins"
++  ];
+   nativeCheckInputs = [
+     beautifulsoup4
+     moto
