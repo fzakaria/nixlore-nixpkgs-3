@@ -1,39 +1,15 @@
-From: "Daste745" <Daste745@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] liblo: 0.35 -> 0.36
-Date: Thu, 10 Dec 2026 00:20:02 +0000
-Message-ID: <599679.r6271638512@nixpkgs.nixlore.dev>
-In-Reply-To: <599679@nixpkgs.nixlore.dev>
-References: <599679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] make-derivation: get rid of nested lists, cleanup derivation logic
+Date: Sun, 27 Dec 2026 20:09:53 +0000
+Message-ID: <551346.merged.1798402193@nixpkgs.nixlore.dev>
+In-Reply-To: <551346@nixpkgs.nixlore.dev>
+References: <551346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599679#pullrequestreview-6271638512
-X-GitHub-Login: Daste745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551346
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210002002.HI1Cq4eUXL3KcSJg1hKN4qNRsbUROBZWCUWkcPDWTjg@z>
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 599679`
-Commit: `823645b7c0feebd1358add55b0c88c59e6777f84`
-
----
-### `aarch64-darwin`
-
-  ✅ 8 packages built:
-
-- adlplug
-- ardour
-- liblo
-- ocamlPackages.lo (ocamlPackages_latest.lo)
-- opnplug
-- python313Packages.pyliblo3
-- python314Packages.pyliblo3
-- xjadeo
-
-Reviewed-by: Daste745 <Daste745@users.noreply.github.com>
+Merged into master as 6665c30975373451e0ef0766ec0627c76a220e1f.
