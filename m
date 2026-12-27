@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librdf_raptor2: enable strictDeps, __structuredAttrs, modernize
-Date: Sun, 27 Dec 2026 02:07:16 +0000
-Message-ID: <595732.c8109443940@nixpkgs.nixlore.dev>
-In-Reply-To: <595732@nixpkgs.nixlore.dev>
-References: <595732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxPackages.kernelModuleHook: init
+Date: Sun, 27 Dec 2026 02:07:46 +0000
+Message-ID: <577224.c8109453650@nixpkgs.nixlore.dev>
+In-Reply-To: <577224@nixpkgs.nixlore.dev>
+References: <577224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595732#issuecomment-8109443940
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577224#issuecomment-8109453650
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 Thanks for all the recent merges! Could you take a look at (my comments on) your PRs for `librdf_raptor2` (this one), `soundtouch`, and `gflags`? Those are also in my list with packages that I need migrated :)
+@Ma27 It's not clear to me if this hook is actually correct or not, if we want to match what DKMS does (which I think we do). DKMS will use the package's own make system if the package says to do so, after setting certain variables. It's not clear to me if we want this hook to respect the same thing, or if this hook should be perceived as the thing to do when the package does not have its own make system.
