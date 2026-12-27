@@ -1,27 +1,36 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow-bin.cuda: fix build
-Date: Sun, 27 Dec 2026 20:52:59 +0000
-Message-ID: <607327.c8130212462@nixpkgs.nixlore.dev>
-In-Reply-To: <607327@nixpkgs.nixlore.dev>
-References: <607327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] trzsz-ssh: 0.1.29 -> 0.1.30
+Date: Sun, 27 Dec 2026 20:54:09 +0000
+Message-ID: <608168.c8130234370@nixpkgs.nixlore.dev>
+In-Reply-To: <608168@nixpkgs.nixlore.dev>
+References: <608168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607327#issuecomment-8130212462
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608168#issuecomment-8130234370
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-Command: `nixpkgs-review pr 607327 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python3Packages.tensorflow-bin`
-Commit: `985db73b278c18766f29938bc21c74725d749422`
+Command: `nixpkgs-review pr 608168`
+Commit: [`030909ca2e44fd0a734a73dab3777087b55126fe`](https://github.com/NixOS/nixpkgs/commit/030909ca2e44fd0a734a73dab3777087b55126fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/030909ca2e44fd0a734a73dab3777087b55126fe..pull/608168/head))
+Merge: [`b564e8aa0606fe7ce29b2ff845111b9a9f45a36f`](https://github.com/NixOS/nixpkgs/commit/b564e8aa0606fe7ce29b2ff845111b9a9f45a36f)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/52169650667/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  ✅ 1 package built:
+- trzsz-ssh
 
-- python3Packages.tensorflow-bin
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- trzsz-ssh
