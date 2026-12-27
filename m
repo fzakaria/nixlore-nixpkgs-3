@@ -1,82 +1,33 @@
-From: "gregorywaynepower" <gregorywaynepower@users.noreply.github.com>
+From: "Youser Nayme" <7685106-NeuralModder@users.noreply.gitlab.com>
 To: nixpkgs@nixlore.dev
-Subject: josm: Request to add GDK_SCALE as option
-Date: Sun, 27 Dec 2026 05:46:25 +0000
-Message-ID: <607932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uefi-firmware-parser: fix pname to match dist metadata. Again
+Date: Sun, 27 Dec 2026 05:37:41 +0000
+Message-ID: <607930.patch.8b011927dcf7@nixpkgs.nixlore.dev>
+In-Reply-To: <607930@nixpkgs.nixlore.dev>
+References: <607930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607932
-X-GitHub-Login: gregorywaynepower
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607930/commits/8b011927dcf7517b4d8330b955589e44ebb27d77
+X-GitHub-Login: NeuralModder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (27.05)
-
-### Describe the bug
-
-Typical issues with scaling for HiDPI screens. I'm aware of [some of the documented fixes](https://josm.openstreetmap.de/wiki/Help/HiDPISupport#Linux) that apply to Linux. I'm just unaware on how to apply them to this package in a declarative way. Any way you could add these as options or provide guidance?
-
-### Steps to reproduce
-
-Launch JOSM on a HiDPI screen and observe the smaller text/icons.
-
-### Minimal reproducer
-
-```nix
-
-```
-
-### Expected behaviour
-
-Need to be able to apply custom variables to this at runtime.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.3.9, NixOS, 27.05 (Axolotl), 27.05.20261216.23bf328`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.6`
- - nixpkgs: `/nix/store/5q9z4gxizaxcifgzyvg7nzccqi2chxm5-source`
-
-### Notify maintainers
-
-@rycee @sikmir @starsep
-
+Follow-up to #554072. I have no idea how this had been sufficient until
+now, but now it ain't, same error as before.
 ---
+ pkgs/by-name/ue/uefi-firmware-parser/package.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/607932
+diff --git a/pkgs/by-name/ue/uefi-firmware-parser/package.nix b/pkgs/by-name/ue/uefi-firmware-parser/package.nix
+index dca4b12db007..92f5a3289a52 100644
+--- a/pkgs/by-name/ue/uefi-firmware-parser/package.nix
++++ b/pkgs/by-name/ue/uefi-firmware-parser/package.nix
+@@ -1,7 +1 @@
+-{ python3Packages }:
+-
+-# The Python distribution is `uefi_firmware`, but the project and its binary are
+-# `uefi-firmware-parser`, so the application keeps that name.
+-(python3Packages.toPythonApplication python3Packages.uefi-firmware).overrideAttrs {
+-  pname = "uefi-firmware-parser";
+-}
++{ python3Packages }: python3Packages.toPythonApplication python3Packages.uefi-firmware
