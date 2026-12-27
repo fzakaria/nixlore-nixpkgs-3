@@ -1,10 +1,12 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nfsd: initialize mountd state files before startup
-Date: Sun, 27 Dec 2026 06:02:54 +0000
-Message-ID: <607935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nfsd: initialize mountd state files before startup
+Date: Sun, 27 Dec 2026 06:02:55 +0000
+Message-ID: <607935.patch.efa0573b33fa@nixpkgs.nixlore.dev>
+In-Reply-To: <607935@nixpkgs.nixlore.dev>
+References: <607935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607935/commits/efa0573b33faf81be8808facfe5b978a23d854b5
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +16,24 @@ seems these files would normally be created as part of the package install
 
 https://git.linux-nfs.org/cgit/steved/nfs-utils.git/tree/Makefile.am?h=nfs-utils-3-2-1
 
-fixes nfs test failure with the 6.18 -> 7.3 kernel bump. https://hydra.nixos.org/build/358085201
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Co-authored-by: ooonea <35407790+ooonea@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607935
-base-commit: 6a7f738ddb0c1637ce05d1116c9e0fc79d4a2b46
+ nixos/modules/services/network-filesystems/nfsd.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/network-filesystems/nfsd.nix b/nixos/modules/services/network-filesystems/nfsd.nix
+index c371def20205..59d2fa207099 100644
+--- a/nixos/modules/services/network-filesystems/nfsd.nix
++++ b/nixos/modules/services/network-filesystems/nfsd.nix
+@@ -159,7 +159,10 @@ in
+       restartTriggers = [ exports ];
+       serviceConfig.StateDirectory = [ "nfs" ];
+ 
+-      preStart = lib.optionalString cfg.createMountPoints ''
++      preStart = ''
++        touch $STATE_DIRECTORY/etab $STATE_DIRECTORY/rmtab
++      ''
++      + lib.optionalString cfg.createMountPoints ''
+         # create export directories:
+         # skip comments, take first col which may either be a quoted
+         # "foo bar" or just foo (-> man export)
