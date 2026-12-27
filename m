@@ -1,8 +1,8 @@
 From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.fonttools: 4.66.0 -> 4.69.1
-Date: Sun, 27 Dec 2026 02:28:26 +0000
-Message-ID: <607856.closed.1798338506@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 02:28:29 +0000
+Message-ID: <607856.reopened.1798338509@nixpkgs.nixlore.dev>
 In-Reply-To: <607856@nixpkgs.nixlore.dev>
 References: <607856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
