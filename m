@@ -1,54 +1,60 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "antonkesy" <antonkesy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libreqos: pin BPF clang/llvm to llvmPackages_21
-Date: Mon, 28 Dec 2026 14:39:42 +0000
-Message-ID: <608517.patch.d6afde7bc14b@nixpkgs.nixlore.dev>
-In-Reply-To: <608517@nixpkgs.nixlore.dev>
-References: <608517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ffmpeg-quality-metrics: init at 3.15.5
+Date: Sun, 27 Dec 2026 17:00:09 +0000
+Message-ID: <608130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608517/commits/d6afde7bc14bbcec439bc7a144fe9f94a2f2c09b
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608130
+X-GitHub-Login: antonkesy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227170009.xFwWJnpfnGfubi_a82QBZvZem6a5y3eOp6szW9vMgFg@z>
 
-Compiling lqos_kern.c with clang/llc >= 22 produces xdp_prog BPF bytecode that exceeds the Linux kernel BPF verifier's 1,000,000-instruction limit (-E2BIG), causing lqosd and nixosTests.libreqos to fail.
+Adds [ffmpeg-quality-metrics](https://github.com/slhck/ffmpeg-quality-metrics): Calculate SSIM, PSNR, VMAF and VIF with FFmpeg.
 
-Assisted-by: Antigravity (Gemini 4 Hydrogen High)
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+Release 3.15.5: https://github.com/slhck/ffmpeg-quality-metrics/releases/tag/v3.15.5
+Consent of maintainer: https://github.com/slhck/ffmpeg-quality-metrics/issues/112#issuecomment-8122654592
+
+Wrapped with ffmpeg-full, the ffmpeg variant built with libvmaf.
+Upstream ships VMAF models under BSD-2-Clause-Patent; their LICENSE file is installed alongside them.
+
+Assisted-by: Claude Code 2.1.358 (claude-opus-5-6)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/li/libreqos/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/li/libreqos/package.nix b/pkgs/by-name/li/libreqos/package.nix
-index d02e6a61074d..302b15f4ad66 100644
---- a/pkgs/by-name/li/libreqos/package.nix
-+++ b/pkgs/by-name/li/libreqos/package.nix
-@@ -7,7 +7,6 @@
-   nix-update-script,
-   nixosTests,
-   # bpf
--  llvmPackages,
-   llvmPackages_21,
-   bpftools,
-   libbpf,
-@@ -31,6 +30,9 @@
- }:
- 
- let
-+  # clang >= 22 BPF codegen hits the 1M-insn verifier limit (-E2BIG) on lqos_kern,
-+  # and bindgen 0.71.1 fails with libclang >= 22 (generates 1-byte opaque structs)
-+  llvmPackages = llvmPackages_21;
-   pythonEnv = python3.withPackages (
-     ps: with ps; [
-       apscheduler
-@@ -136,8 +138,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     makeBinaryWrapper
-     pkg-config
-     python3
--    # bindgen 0.71.1 fails with libclang >= 22 (generates 1-byte opaque structs)
--    (rustPlatform.bindgenHook.override { clang = llvmPackages_21.clang; })
-+    (rustPlatform.bindgenHook.override { clang = llvmPackages.clang; })
-   ];
- 
-   buildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/608130
+base-commit: de11674b541c6e319600d9c5c51154757bfcd1ee
