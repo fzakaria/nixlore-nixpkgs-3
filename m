@@ -1,51 +1,92 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libretro: fix build of 20 cores on darwin
-Date: Sun, 27 Dec 2026 22:33:15 +0000
-Message-ID: <608251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libretro.{atari800,beetle-pce-fast,fuse,vice-*,yabause}: fix build on darwin
+Date: Sun, 27 Dec 2026 22:33:16 +0000
+Message-ID: <608251.patch.4a9c5ee8b892@nixpkgs.nixlore.dev>
+In-Reply-To: <608251@nixpkgs.nixlore.dev>
+References: <608251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608251/commits/4a9c5ee8b892accf95a30c85b9293fc8287417ee
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the darwin build for 20 cores with similar fixes: bundled zlib breaking fdopen, macOS target hardcoded upstream and stella needs minimum macOS 26
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608251
-base-commit: 9cc513018bff6eb7333b71ba66279f4f9cdc88e0
+ pkgs/by-name/li/libretroPackages/cores/atari800.nix        | 3 +++
+ pkgs/by-name/li/libretroPackages/cores/beetle-pce-fast.nix | 3 +++
+ pkgs/by-name/li/libretroPackages/cores/fuse.nix            | 3 +++
+ pkgs/by-name/li/libretroPackages/cores/vice.nix            | 2 ++
+ pkgs/by-name/li/libretroPackages/cores/yabause.nix         | 3 +++
+ 5 files changed, 14 insertions(+)
+
+diff --git a/pkgs/by-name/li/libretroPackages/cores/atari800.nix b/pkgs/by-name/li/libretroPackages/cores/atari800.nix
+index 46bf4593b4a6..ac84cc934b68 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/atari800.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/atari800.nix
+@@ -17,6 +17,9 @@ mkLibretroCore rec {
+   makefile = "Makefile";
+   makeFlags = [ "GIT_VERSION=${builtins.substring 0 7 src.rev}" ];
+ 
++  # The bundled zlib defines fdopen to NULL on darwin
++  env.NIX_CFLAGS_COMPILE = "-Dfdopen=fdopen";
++
+   meta = {
+     description = "Port of Atari800 to libretro";
+     homepage = "https://github.com/libretro/libretro-atari800";
+diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-pce-fast.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-pce-fast.nix
+index e0b5ff00d89b..14b20f3bbd4e 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/beetle-pce-fast.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/beetle-pce-fast.nix
+@@ -16,6 +16,9 @@ mkLibretroCore {
+ 
+   makefile = "Makefile";
+ 
++  # The bundled zlib defines fdopen to NULL on darwin
++  env.NIX_CFLAGS_COMPILE = "-Dfdopen=fdopen";
++
+   meta = {
+     description = "Port of Mednafen's PC Engine fast core to libretro";
+     homepage = "https://github.com/libretro/beetle-pce-fast-libretro";
+diff --git a/pkgs/by-name/li/libretroPackages/cores/fuse.nix b/pkgs/by-name/li/libretroPackages/cores/fuse.nix
+index 442c41219543..fec4fff6de2c 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/fuse.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/fuse.nix
+@@ -14,6 +14,9 @@ mkLibretroCore {
+     hash = "sha256-9MjPwYuAbpiItLe21RUqA+mjOaTC/SmhBNyEBcoLdiY=";
+   };
+ 
++  # The bundled zlib defines fdopen to NULL on darwin
++  env.NIX_CFLAGS_COMPILE = "-Dfdopen=fdopen";
++
+   meta = {
+     description = "Port of the Fuse Unix Spectrum Emulator to libretro";
+     homepage = "https://github.com/libretro/fuse-libretro";
+diff --git a/pkgs/by-name/li/libretroPackages/cores/vice.nix b/pkgs/by-name/li/libretroPackages/cores/vice.nix
+index 385be298f0be..5f75b80cf436 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/vice.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/vice.nix
+@@ -19,6 +19,8 @@ mkLibretroCore {
+ 
+   env = {
+     EMUTYPE = "${type}";
++    # The bundled zlib defines fdopen to NULL on darwin
++    NIX_CFLAGS_COMPILE = "-Dfdopen=fdopen";
+   };
+ 
+   meta = {
+diff --git a/pkgs/by-name/li/libretroPackages/cores/yabause.nix b/pkgs/by-name/li/libretroPackages/cores/yabause.nix
+index 5bf486c38ec0..b56a2bb3a27f 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/yabause.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/yabause.nix
+@@ -20,6 +20,9 @@ mkLibretroCore {
+   makeFlags = lib.optional (!stdenv.hostPlatform.isx86) "HAVE_SSE=0";
+   preBuild = "cd yabause/src/libretro";
+ 
++  # The bundled zlib defines fdopen to NULL on darwin
++  env.NIX_CFLAGS_COMPILE = "-Dfdopen=fdopen";
++
+   meta = {
+     description = "Port of Yabause to libretro";
+     homepage = "https://github.com/libretro/yabause";
