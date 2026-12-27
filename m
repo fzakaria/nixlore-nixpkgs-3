@@ -1,17 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia: image suddenly glitched
-Date: Sun, 27 Dec 2026 20:41:34 +0000
-Message-ID: <607952.c8129995052@nixpkgs.nixlore.dev>
-In-Reply-To: <607952@nixpkgs.nixlore.dev>
-References: <607952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] liblo: 0.35 -> 0.36
+Date: Sun, 27 Dec 2026 20:41:50 +0000
+Message-ID: <599679.c8129999902@nixpkgs.nixlore.dev>
+In-Reply-To: <599679@nixpkgs.nixlore.dev>
+References: <599679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607952#issuecomment-8129995052
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599679#issuecomment-8129999902
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this is in-scope; all the nixos parts seem to work properly and the issue itself is an inherent edge-case in the driver itself.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Since the logs references GM107 (Maxwell) you're presumably also using the `legacy_580` driver which only receives compatibility and security patches from nvidia.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3625
