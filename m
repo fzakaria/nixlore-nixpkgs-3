@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.anthropic: fix Darwin tests
-Date: Sun, 27 Dec 2026 02:12:59 +0000
-Message-ID: <607791.c8109547309@nixpkgs.nixlore.dev>
-In-Reply-To: <607791@nixpkgs.nixlore.dev>
-References: <607791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] charles: 5.2.3 -> 5.2.4
+Date: Sun, 27 Dec 2026 02:13:05 +0000
+Message-ID: <604791.c8109548973@nixpkgs.nixlore.dev>
+In-Reply-To: <604791@nixpkgs.nixlore.dev>
+References: <604791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607791#issuecomment-8109547309
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604791#issuecomment-8109548973
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #607860
+@NixOS/nixpkgs-merge-bot merge
