@@ -1,51 +1,31 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] srt-to-vtt-cl: fix version
-Date: Sun, 27 Dec 2026 02:10:32 +0000
-Message-ID: <607858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] srt-to-vtt-cl: fix version
+Date: Sun, 27 Dec 2026 02:10:33 +0000
+Message-ID: <607858.patch.e208286a4b28@nixpkgs.nixlore.dev>
+In-Reply-To: <607858@nixpkgs.nixlore.dev>
+References: <607858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607858/commits/e208286a4b283f5d03d0bc5438026e65c2f46f08
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- https://github.com/NixOS/nixpkgs/issues/541820
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607858
-base-commit: 030bbbaf8939e24897b24b4af53ba940c012cbfb
+ pkgs/by-name/sr/srt-to-vtt-cl/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/sr/srt-to-vtt-cl/package.nix b/pkgs/by-name/sr/srt-to-vtt-cl/package.nix
+index 805e2b0d0071..a38d1bc8a9cc 100644
+--- a/pkgs/by-name/sr/srt-to-vtt-cl/package.nix
++++ b/pkgs/by-name/sr/srt-to-vtt-cl/package.nix
+@@ -6,7 +6,7 @@
+ 
+ stdenv.mkDerivation {
+   pname = "srt-to-vtt-cl";
+-  version = "unstable-2019-01-03";
++  version = "1.2.0-unstable-2019-01-03";
+ 
+   src = fetchFromGitHub {
+     owner = "nwoltman";
