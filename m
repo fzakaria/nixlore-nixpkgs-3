@@ -1,63 +1,49 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonMetadataCheckHook: list installed module on failure
-Date: Sun, 27 Dec 2026 19:26:38 +0000
-Message-ID: <608179.patch.cc4c4d3d77c3@nixpkgs.nixlore.dev>
-In-Reply-To: <608179@nixpkgs.nixlore.dev>
-References: <608179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mcp: reduce test dependencies
+Date: Sun, 27 Dec 2026 19:26:40 +0000
+Message-ID: <608180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608179/commits/cc4c4d3d77c30a06ca59aa88146d27e5557df69e
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608180
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../hooks/python-metadata-check-hook-retrieve.py   | 14 +++++++++++++-
- .../python/hooks/python-metadata-check-hook.sh     |  3 ++-
- 2 files changed, 15 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/interpreters/python/hooks/python-metadata-check-hook-retrieve.py b/pkgs/development/interpreters/python/hooks/python-metadata-check-hook-retrieve.py
-index 4d4f5198eeb1..c29011c73979 100644
---- a/pkgs/development/interpreters/python/hooks/python-metadata-check-hook-retrieve.py
-+++ b/pkgs/development/interpreters/python/hooks/python-metadata-check-hook-retrieve.py
-@@ -1,12 +1,24 @@
--from importlib.metadata import PackageNotFoundError, version
-+from importlib.metadata import PackageNotFoundError, distributions, version
- from sys import argv, exit, stderr
- 
- 
- pname = argv[1]
-+sitePackages = argv[2]
-+
- try:
-     print(version(pname))
- except PackageNotFoundError as e:
-     print(e, file=stderr)
-+    installed = sorted(
-+        (dist.metadata.get("Name") or "<unnamed>", dist.version)
-+        for dist in distributions(path=[sitePackages])
-+    )
-+
-+    if installed:
-+        print("The following distributions were installed instead:", file=stderr)
-+        for name, dist_version in installed:
-+            print(f"  {name} {dist_version}", file=stderr)
-+
-     print("This usually means that the derivation's pname does not correspond to the project name, as found on PyPI, in pyproject.toml, or in setup.{py,cfg}.", file=stderr)
-     print("Use the normalized name for the derivation's pname and its attribute name in python3Packages.", file=stderr)
-     print("See https://packaging.python.org/en/latest/specifications/name-normalization/.", file=stderr)
-diff --git a/pkgs/development/interpreters/python/hooks/python-metadata-check-hook.sh b/pkgs/development/interpreters/python/hooks/python-metadata-check-hook.sh
-index a328f319b00c..50fa484ca0ca 100644
---- a/pkgs/development/interpreters/python/hooks/python-metadata-check-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/python-metadata-check-hook.sh
-@@ -19,7 +19,8 @@ pythonMetadataCheckPhase() {
-   # `python -P` avoids picking up egg-info dirs in $PWD
-   local metadataVersion
-   metadataVersion="$(PYTHONPATH="$pythonMetadataCheckOutput/@pythonSitePackages@:$PYTHONPATH" \
--    @pythonInterpreter@ -P @retrieveMetadata@ "$derivationPname")"
-+    @pythonInterpreter@ -P @retrieveMetadata@ \
-+    "$derivationPname" "$pythonMetadataCheckOutput/@pythonSitePackages@")"
- 
-   @pythonWithPackaging@ @compareMetadata@ "$derivationPname" "$derivationVersion" "$metadataVersion"
- }
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608180
+base-commit: a45a02d89554b6bb9dd0b936e770f953dd254b04
