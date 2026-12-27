@@ -1,31 +1,60 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/autorandr: build matrixOf's functor from exported bindings
-Date: Sat, 26 Dec 2026 09:58:34 +0000
-Message-ID: <589721.rc5059947948@nixpkgs.nixlore.dev>
-In-Reply-To: <589721.patch.9cdef2440aff@nixpkgs.nixlore.dev>
-References: <589721@nixpkgs.nixlore.dev> <589721.patch.9cdef2440aff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.graphene: fix, adopt
+Date: Sun, 27 Dec 2026 18:07:35 +0000
+Message-ID: <608147.c8127002434@nixpkgs.nixlore.dev>
+In-Reply-To: <608147@nixpkgs.nixlore.dev>
+References: <608147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721#discussion_r5059947948
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608147#issuecomment-8127002434
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226095834.Rd8brO1C-G3-IVUr-IYo4WNcsOScjgOR1KfGHn8zDBY@z>
 
-> diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
-> @@ -32,14 +32,16 @@ let
-> [...]
-> -      );
-> +      functor = lib.types.defaultFunctor name // {
-> +        payload = { inherit elemType; };
-> +        type = payload: matrixOf n m payload.elemType;
-> +        binOp =
-> +          a: b:
-> +          let
-> +            merged = a.elemType.typeMerge b.elemType.functor;
+## `nixpkgs-review` result
 
-Could probably fix a bug along the way that n and m are equal.
-`if a.n != b.n || a.m != b.m then null else ...`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-unfortunately `null` is the only way to return a type merge error right now.
+Command: `nixpkgs-review pr 608147 --checkout commit`
+Commit: `0e2de8f84044053c6d94c75e6efdad400cdd48c7`
+
+---
+### `aarch64-darwin`
+
+  ❌ 6 packages failed to build:
+
+- python314Packages.graphene-django
+- python314Packages.django-graphiql-debug-toolbar
+- mlflow-server
+- python314Packages.mlflow
+- python314Packages.mmengine
+- python314Packages.mmcv
+
+  ✅ 1 package built:
+
+- python314Packages.graphene
+
+---
+
+python314Packages.graphene-django
+<pre>FAILED graphene_django/rest_framework/tests/test_mutation.py::test_mutate_and_get_payload_error - TypeError: GraphQLResolveInfo.__new__() missing 2 required positional argum...
+FAILED graphene_django/rest_framework/tests/test_mutation.py::test_mutate_and_get_payload_success - TypeError: GraphQLResolveInfo.__new__() missing 2 required positional argum...
+FAILED graphene_django/rest_framework/tests/test_mutation.py::test_perform_mutate_success_with_enum_choice_field - TypeError: GraphQLResolveInfo.__new__() missing 2 required positional argum...
+FAILED graphene_django/rest_framework/tests/test_mutation.py::test_perform_mutate_success - TypeError: GraphQLResolveInfo.__new__() missing 2 required positional argum...
+FAILED graphene_django/rest_framework/tests/test_mutation.py::test_model_mutate_and_get_payload_error - TypeError: GraphQLResolveInfo.__new__() missing 2 required positional argum...
+FAILED graphene_django/rest_framework/tests/test_mutation.py::test_write_only_field_using_extra_kwargs - TypeError: GraphQLResolveInfo.__new__() missing 2 required positional argum...
+FAILED graphene_django/rest_framework/tests/test_mutation.py::test_model_update_mutate_and_get_payload_success - TypeError: GraphQLResolveInfo.__new__() missing 2 required positional argum...
+FAILED graphene_django/rest_framework/tests/test_mutation.py::test_write_only_field - TypeError: GraphQLResolveInfo.__new__() missing 2 required positional argum...
+FAILED graphene_django/rest_framework/tests/test_mutation.py::test_mutation_error_camelcased - TypeError: GraphQLResolveInfo.__new__() missing 2 required positional argum...
+FAILED graphene_django/rest_framework/tests/test_mutation.py::test_model_add_mutate_and_get_payload_success - TypeError: GraphQLResolveInfo.__new__() missing 2 required positional argum...
+FAILED graphene_django/rest_framework/tests/test_mutation.py::test_model_partial_update_mutate_and_get_payload_success - TypeError: GraphQLResolveInfo.__new__() missing 2 required positional argum...
+FAILED graphene_django/filter/tests/test_fields.py::test_should_query_filter_node_limit - assert not [GraphQLError(&quot;Enum &#x27;TestsArticleLangChoices&#x27; cannot represent v...
+FAILED graphene_django/tests/test_query.py::test_should_query_nullable_one_to_one_relation_with_custom_resolver - assert not [GraphQLError(&quot;Enum &#x27;TestsFilmGenreChoices&#x27; cannot represent val...
+FAILED graphene_django/tests/test_query.py::test_should_query_node_filtering_with_distinct_queryset - assert not [GraphQLError(&quot;Enum &#x27;TestsFilmGenreChoices&#x27; cannot represent val...
+FAILED graphene_django/tests/test_converter.py::test_typed_choice_value - assert not [GraphQLError(&quot;Enum &#x27;TestsReporterTypedChoiceChoices&#x27; cannot rep...
+FAILED graphene_django/tests/test_fields.py::TestDjangoListField::test_select_related_and_prefetch_related_are_respected - assert not [GraphQLError(&quot;Enum &#x27;TestsFilmGenreChoices&#x27; cannot represent val...
+FAILED graphene_django/forms/tests/test_djangoinputobject.py::test_mutation_with_modelform_djangoforminputtype - assert [GraphQLError(&quot;Enum &#x27;TestsReporterAChoiceChoices&#x27; cannot represent v...
+FAILED graphene_django/tests/test_get_queryset.py::TestShouldCallGetQuerySetOnOneToOne::test_get_queryset_called_on_field - assert not [GraphQLError(&quot;Enum &#x27;TestsFilmGenreChoices&#x27; cannot represent val...
+FAILED graphene_django/tests/test_get_queryset.py::TestShouldCallGetQuerySetOnOneToOne::test_get_queryset_called_on_foreignkey - Failed: Expected to perform 2 queries but 1 was done (add -v option to show...
+=========== 20 failed, 381 passed, 3 skipped, 1 deselected in 3.21s ============</pre>
