@@ -1,31 +1,19 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] arrow-cpp: use tag
-Date: Sun, 27 Dec 2026 11:56:36 +0000
-Message-ID: <608021.patch.0995b8f78847@nixpkgs.nixlore.dev>
-In-Reply-To: <608021@nixpkgs.nixlore.dev>
-References: <608021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cloud-hypervisor: fix GHSA-v7p5-939x-236r (CVE-2026-149223)
+Date: Sun, 27 Dec 2026 12:15:34 +0000
+Message-ID: <605351.r6521195150@nixpkgs.nixlore.dev>
+In-Reply-To: <605351@nixpkgs.nixlore.dev>
+References: <605351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608021/commits/0995b8f788474eee0584c5cad05347ff5da7a569
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605351#pullrequestreview-6521195150
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arrow-cpp/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
-index b78bd907488f..04058de01754 100644
---- a/pkgs/by-name/ar/arrow-cpp/package.nix
-+++ b/pkgs/by-name/ar/arrow-cpp/package.nix
-@@ -96,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "apache";
-     repo = "arrow";
--    rev = "apache-arrow-${version}";
-+    tag = "apache-arrow-${version}";
-     hash = "sha256-qTdkzZegANNvtO7nbqXVC8hc7BexvmeFF/0l5VzRb8g=";
-   };
- 
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: phip1611 <phip1611@users.noreply.github.com>
