@@ -1,51 +1,40 @@
-From: "ihatemicroslop" <ihatemicroslop@users.noreply.github.com>
+From: "gothpony" <373143378+ihatemicroslop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wl-clicker: 0.5.2 -> 0.5.3
-Date: Sun, 27 Dec 2026 22:00:13 +0000
-Message-ID: <608236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wl-clicker: 0.5.2 -> 0.5.3
+Date: Sun, 27 Dec 2026 22:00:14 +0000
+Message-ID: <608236.patch.200795fd86ba@nixpkgs.nixlore.dev>
+In-Reply-To: <608236@nixpkgs.nixlore.dev>
+References: <608236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608236/commits/200795fd86bae3770b17c7f2b31022e1dd2c11c7
 X-GitHub-Login: ihatemicroslop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump wl-clicker 0.5.2 -> 0.5.3
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608236
-base-commit: 5a32d72801e7bd99437f72ec5ee6f2a9cafb7550
+ pkgs/by-name/wl/wl-clicker/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wl/wl-clicker/package.nix b/pkgs/by-name/wl/wl-clicker/package.nix
+index b6d02dc3bf7e..c95505d8b88e 100644
+--- a/pkgs/by-name/wl/wl-clicker/package.nix
++++ b/pkgs/by-name/wl/wl-clicker/package.nix
+@@ -10,7 +10,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wl-clicker";
+-  version = "0.5.2";
++  version = "0.5.3";
+ 
+   nativeBuildInputs = [ wayland-scanner ];
+   buildInputs = [
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "phoneticalb";
+     repo = "wl-clicker";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Hiy85WSOWo1WviMeAt2UcYdwReI8Gio3hYY5qxt+720=";
++    hash = "sha256-OLwstkFyrucaxwRcLjKP4rFrioVyER3W2E4cwC3BZY4=";
+   };
+ 
+   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
