@@ -1,15 +1,15 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] keychron-udev-rules: stop exposing key presses through hidraw
-Date: Sun, 27 Dec 2026 19:37:24 +0000
-Message-ID: <607658.c8128763488@nixpkgs.nixlore.dev>
-In-Reply-To: <607658@nixpkgs.nixlore.dev>
-References: <607658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.hcl: 0.117.0 -> 0.118.0
+Date: Sun, 27 Dec 2026 19:37:51 +0000
+Message-ID: <608003.c8128772455@nixpkgs.nixlore.dev>
+In-Reply-To: <608003@nixpkgs.nixlore.dev>
+References: <608003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607658#issuecomment-8128763488
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608003#issuecomment-8128772455
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good catch. I actually no longer have that mouse.
+nushell is still on 0.117.0?
