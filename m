@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twitch-chat-downloader: skip python metadata check
-Date: Sun, 27 Dec 2026 15:33:29 +0000
-Message-ID: <608094.merged.1798385609@nixpkgs.nixlore.dev>
-In-Reply-To: <608094@nixpkgs.nixlore.dev>
-References: <608094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20261101_a -> 20261201_a
+Date: Sun, 27 Dec 2026 15:33:47 +0000
+Message-ID: <607348.c8123918309@nixpkgs.nixlore.dev>
+In-Reply-To: <607348@nixpkgs.nixlore.dev>
+References: <607348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608094
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607348#issuecomment-8123918309
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c0550642f7b4abbfc09b4217e9a96e167c2f36b.
+Duplicate: #596058
