@@ -1,20 +1,28 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "Jeremy Fleischman" <me@jfly.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: do not add add `proxyWebsockets` unless we're actually proxy passing
-Date: Sun, 27 Dec 2026 20:12:01 +0000
-Message-ID: <608199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: do not add add `proxyWebsockets` unless we're actually proxy passing
+Date: Sun, 27 Dec 2026 20:12:02 +0000
+Message-ID: <608199.patch.e18bee17cf04@nixpkgs.nixlore.dev>
+In-Reply-To: <608199@nixpkgs.nixlore.dev>
+References: <608199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608199/commits/e18bee17cf048a0089926cefbbeee6daa6f678da
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is analogous to other nearby code (we do something very similar with `config.recommendedProxySettings` below)
+This is analogous to other nearby code (we do something very similar
+with `config.recommendedProxySettings` below)
 
-This also fixes a gixy error if you configure a location with `proxyWebsockets`, `recommendedProxySettings`, but *no* `proxyPass`. This happens in my fleet because I just unconditionally enable both `proxyWebsockets` and `recommendedProxySettings`, which affects my locations with no `proxyPass` as well.
+This also fixes a gixy error if you configure a location with
+`proxyWebsockets`, `recommendedProxySettings`, but *no* `proxyPass`.
+This happens in my fleet because I just unconditionally enable both
+`proxyWebsockets` and `recommendedProxySettings`, which affects my
+locations with no `proxyPass` as well.
 
 Here's an example of a previously problematic configuration:
+
 ```console
 $ cat demo.nix
 let
@@ -79,7 +87,10 @@ Total issues:
     High: 0
 ...
 ```
-With this change, it builds fine. Note how the `proxy_set_header` directives no longer show up in the `location` block:
+
+With this change, it builds fine. Note how the `proxy_set_header`
+directives no longer show up in the `location` block:
+
 ```console
 $ nix-build demo.nix
 $ nix-build ./demo.nix && cat ./result
@@ -99,40 +110,20 @@ http {
     }
 }
 ```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608199
-base-commit: 505f601c857a0321e08a481526177be6333a18a7
+ nixos/modules/services/web-servers/nginx/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index b156d6d844b0..eba654a5276b 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -577,7 +577,7 @@ let
+             set $nix_proxy_target "${config.proxyPass}";
+             proxy_pass $nix_proxy_target;
+           ''}
+-          ${optionalString config.proxyWebsockets ''
++          ${optionalString (config.proxyPass != null && config.proxyWebsockets) ''
+             proxy_http_version 1.1;
+             proxy_set_header Upgrade $http_upgrade;
+             proxy_set_header Connection $connection_upgrade;
