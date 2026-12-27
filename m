@@ -1,22 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-usbtmc: rename from 'usbtmc' to fix build
-Date: Sun, 27 Dec 2026 13:47:21 +0000
-Message-ID: <608046.rc5066589395@nixpkgs.nixlore.dev>
-In-Reply-To: <608046.rc5066581578@nixpkgs.nixlore.dev>
-References: <608046@nixpkgs.nixlore.dev> <608046.rc5066581578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ioquake3: 0-unstable-2026-11-04 -> 0-unstable-2026-12-26
+Date: Sun, 27 Dec 2026 13:47:54 +0000
+Message-ID: <607795.c8121836713@nixpkgs.nixlore.dev>
+In-Reply-To: <607795@nixpkgs.nixlore.dev>
+References: <607795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608046#discussion_r5066589395
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607795#issuecomment-8121836713
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -892,6 +892,7 @@ mapAliases {
->    upass = throw "'upass' has been removed, as its upstream repository has been archived"; # Added 2026-11-08
->    update_checker = throw "'update_checker' has been renamed to/replaced by 'update-checker'"; # Converted to throw 2025-10-29
->    uranium = throw "'uranium' has been removed, as it was unmaintained in nixpkgs"; # Added 2026-05-22
-> +  usbtmc = throw "'usbtmc' has been renamed to 'python-usbtmc', to match the upstream name"; # Added 2026-12-27
+I see it builds fine on x86_64-linux, but what about other platforms ?
 
-Right, I was just looking into that. Thanks!
+This is why I asked to use: https://github.com/Defelo/nixpkgs-review-gha
+
+So we can see if it builds also on other platforms and adjust accordingly if necessary.
