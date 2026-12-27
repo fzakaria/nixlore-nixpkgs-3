@@ -1,18 +1,25 @@
-From: "PatrickShaw" <PatrickShaw@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/etc: Deterministic NixOS rw-etc mount ordering
-Date: Sat, 26 Dec 2026 14:27:05 +0000
-Message-ID: <570131.c8095316684@nixpkgs.nixlore.dev>
-In-Reply-To: <570131@nixpkgs.nixlore.dev>
-References: <570131@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 01:48:41 +0000
+Message-ID: <570131.rc5063944008@nixpkgs.nixlore.dev>
+In-Reply-To: <570131.patch.edbcfe438551@nixpkgs.nixlore.dev>
+References: <570131@nixpkgs.nixlore.dev> <570131.patch.edbcfe438551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#issuecomment-8095316684
-X-GitHub-Login: PatrickShaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#discussion_r5063944008
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226142705.uZG5w8r5aEXXgpPBnAVh2BG7vgy9-N3M6G9VVYRhG3c@z>
+Message-ID: <20261227014841.ryHMfT5KywLCMQ2L__U5kZMi-l8-RfDjs8ulakSWyGU@z>
 
-Sorry for the ping @player131007 but I'm fairly new to nixpkgs contributions. Do you know what needs to be done in order to move this PR forward?
+> diff --git a/nixos/tests/activation/etc-overlay-mutable.nix b/nixos/tests/activation/etc-overlay-mutable.nix
+> @@ -164,5 +179,19 @@
+>          machine.wait_for_unit("multi-user.target")
+>          machine.fail("getfattr -h -n trusted.overlay.opaque /.rw-etc/upper/pam.d")
+>          machine.succeed("test -e /etc/pam.d/login")
+> +
+> +      with subtest("upperdir uses the separately mounted /.rw-etc"):
+> +        separateRwEtc.wait_for_unit("etc.mount")
 
-I believe I need approval from someone specific in order to merge this?
+This is strange to me. `/etc` is necessarily mounted before stage 2 even starts, so this does nothing.
