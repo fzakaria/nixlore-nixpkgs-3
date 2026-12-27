@@ -1,25 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libretro.{melonds,np2kai}: fix loading and darwin build
-Date: Sun, 27 Dec 2026 21:31:52 +0000
-Message-ID: <608225.rc5068578053@nixpkgs.nixlore.dev>
-In-Reply-To: <608225.patch.c01bf46ddb63@nixpkgs.nixlore.dev>
-References: <608225@nixpkgs.nixlore.dev> <608225.patch.c01bf46ddb63@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Prometheus-borgmatic-exporter: bump package and add myself as maintainer
+Date: Sun, 27 Dec 2026 21:33:12 +0000
+Message-ID: <608222.c8130993069@nixpkgs.nixlore.dev>
+In-Reply-To: <608222@nixpkgs.nixlore.dev>
+References: <608222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608225#discussion_r5068578053
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608222#issuecomment-8130993069
+X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libretroPackages/cores/np2kai.nix b/pkgs/by-name/li/libretroPackages/cores/np2kai.nix
-> @@ -19,6 +20,10 @@ mkLibretroCore rec {
->      # See https://github.com/AZO234/NP2kai/tags
->      "NP2KAI_VERSION=rev.22"
->      "NP2KAI_HASH=${builtins.substring 0 7 src.rev}"
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +    # Defaults to C++11, but std::make_unique needs C++14
-> +    "CXX_VER="
-
-Can we make this non-conditional?
+@flandweber git tag 0.6.4 is the newest but the pyproject.toml version still lagging behind at 0.6.2 which throws an error while building, also see [my question here](https://github.com/maxim-mityutko/borgmatic-exporter/pull/77#issuecomment-8130490780)
