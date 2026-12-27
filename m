@@ -1,49 +1,34 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] treewide: substituteInPlace -> pythonRelaxBuildSystem for hatchling
-Date: Sun, 27 Dec 2026 00:29:25 +0000
-Message-ID: <607828@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] ggshield: substituteInPlace -> pythonRelaxBuildSystem for hatchling
+Date: Sun, 27 Dec 2026 00:29:26 +0000
+Message-ID: <607828.patch.74e5ae34cb03@nixpkgs.nixlore.dev>
+In-Reply-To: <607828@nixpkgs.nixlore.dev>
+References: <607828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607828/commits/74e5ae34cb03e38ff3ef8dd23ae5d0b84639570e
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607828
-base-commit: c871c185a6a390ac958b19353370022d84a1e2f1
+ pkgs/by-name/gg/ggshield/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/gg/ggshield/package.nix b/pkgs/by-name/gg/ggshield/package.nix
+index 2225536fa789..fc4757a82eec 100644
+--- a/pkgs/by-name/gg/ggshield/package.nix
++++ b/pkgs/by-name/gg/ggshield/package.nix
+@@ -18,10 +18,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     hash = "sha256-5fLgn2XnvwIlKskI0w/5yFWTDrE7cPwXBDxXjqrCY1I=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "hatchling==1.33.0" "hatchling"
+-  '';
++  pythonRelaxBuildSystem = [ "hatchling" ];
+ 
+   pythonRelaxDeps = true;
+ 
