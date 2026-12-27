@@ -1,17 +1,40 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "ginkogruen" <ginkogruen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-init: clear stale /.bin.tmp when migrating /bin, see #603960
-Date: Mon, 28 Dec 2026 00:09:34 +0000
-Message-ID: <606943.r6524589977@nixpkgs.nixlore.dev>
-In-Reply-To: <606943@nixpkgs.nixlore.dev>
-References: <606943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: 1.19.2 -> 1.20.0
+Date: Sun, 27 Dec 2026 23:28:00 +0000
+Message-ID: <605561.c8133182017@nixpkgs.nixlore.dev>
+In-Reply-To: <605561@nixpkgs.nixlore.dev>
+References: <605561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606943#pullrequestreview-6524589977
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605561#issuecomment-8133182017
+X-GitHub-Login: ginkogruen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227232800.xiAQwvl6epaetBBQ6fRMcfEc08HhVb4_HWFj3P708uw@z>
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605561`
+Commit: `e404b9514291f64a5cc061d9ac3b1fac4de2e1ce`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- gleam
+
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- gleam
+
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- gleam
