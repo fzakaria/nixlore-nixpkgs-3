@@ -1,43 +1,35 @@
-From: "sini" <sini@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lib.types, nixos/autorandr: fix merging of matrixOf types
-Date: Wed, 18 Nov 2026 01:40:37 +0000
-Message-ID: <589721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] icloudpd: 1.36.2 -> 1.37.1
+Date: Sun, 27 Dec 2026 16:02:12 +0000
+Message-ID: <608113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721
-X-GitHub-Login: sini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608113
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261118014037.Bwlp3K81kNXLIiPuiTf3NHM8Cu7mAeb-RFPExa0lxSY@z>
+Message-ID: <20261227160212.3ocWLa_5qM8xnqALW5xT8XiDNJm2sKrpSgdmbGH6z3I@z>
 
-Declaring autorandr's `transform` option twice fails, because `matrixOf` uses a helper that `lib.types` doesn't export:
+Changelog:
 
-```
-error: attribute 'elemTypeFunctor' missing
-```
-
-- Adds `lib.types.elemTypeFunctorWith`, which is `elemTypeFunctor` with the type's constructor as an argument.
-- `matrixOf` uses it with its own `binOp`, which compares `n` and `m`, so matrices of different sizes don't merge.
-
-`elemTypeFunctor` keeps its signature, and existing types merge as before.
-
-I used an AI assistant (Claude Code) when working on this.
+- https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/tag/v1.37.0
+- https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/tag/v1.37.1
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux (evaluation only; no builds run)
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
@@ -59,5 +51,5 @@ I used an AI assistant (Claude Code) when working on this.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589721
-base-commit: 34c70830854969f14f2c17ca7c922e0c945d1741
+GitHub: https://github.com/NixOS/nixpkgs/pull/608113
+base-commit: 27da2d836593d3b0ee05313c6888f60d3ca252f9
