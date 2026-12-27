@@ -1,27 +1,27 @@
-From: "Taneb" <Taneb@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] q-text-as-data: 2.0.19 -> 3.1.6
-Date: Sun, 27 Dec 2026 18:55:47 +0000
-Message-ID: <608045.rc5067937779@nixpkgs.nixlore.dev>
-In-Reply-To: <608045.rc5067818174@nixpkgs.nixlore.dev>
-References: <608045@nixpkgs.nixlore.dev> <608045.rc5067818174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radiance: init at 2.13.0
+Date: Sun, 27 Dec 2026 18:55:57 +0000
+Message-ID: <606316.rc5067938523@nixpkgs.nixlore.dev>
+In-Reply-To: <606316.rc5037413049@nixpkgs.nixlore.dev>
+References: <606316@nixpkgs.nixlore.dev> <606316.rc5037413049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608045#discussion_r5067937779
-X-GitHub-Login: Taneb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606316#discussion_r5067938523
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/q-/q-text-as-data/package.nix b/pkgs/by-name/q-/q-text-as-data/package.nix
-> @@ -27,11 +27,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> diff --git a/pkgs/by-name/ra/radiance/package.nix b/pkgs/by-name/ra/radiance/package.nix
+> @@ -0,0 +1,95 @@
 > [...]
-> -    # remove broken symlink
-> -    rm bin/qtextasdata.py
-> -
->      # not considered good practice pinning in install_requires
-> -    substituteInPlace setup.py --replace-fail 'six==' 'six>='
-> +    # rename package name to what we use
-> +    substituteInPlace setup.py \
-> +      --replace-fail 'six==' 'six>=' \
+> +  rocmPackages,
+> +  rocmGpuTargets ? rocmPackages.clr.localGpuTargets or rocmPackages.clr.gpuTargets,
+> +
+> +  ffmpeg,
+> +  openssl,
+> +}:
+> +let
+> +  # Remove unsupported targets - maybe this should be an explicit list instead?
 
-I didn't realise that existed. This line is older, I've just reformatted the command to easier add a second flag
+I mean it wouldn't be that hard to add, though I don't know offhand where it belongs (maybe the same spot as the full target list)? I think a function that unions the supported ROCM targets and the package supported targets, and asserts that the cardinality of the result is the same as the supported targets, then intersects the sets would be plenty good enough. Though I'll be honest, I have never done a cardinality check in Nix, so maybe that is the wrong approach?
