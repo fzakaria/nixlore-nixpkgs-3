@@ -1,13 +1,13 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.geoalchemy2: 0.18.4 -> 0.21.0
-Date: Sun, 27 Dec 2026 23:06:17 +0000
-Message-ID: <585233.c8132762395@nixpkgs.nixlore.dev>
-In-Reply-To: <585233@nixpkgs.nixlore.dev>
-References: <585233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libretro: fix build of 20 cores on darwin
+Date: Sun, 27 Dec 2026 23:06:39 +0000
+Message-ID: <608251.c8132769915@nixpkgs.nixlore.dev>
+In-Reply-To: <608251@nixpkgs.nixlore.dev>
+References: <608251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585233#issuecomment-8132762395
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608251#issuecomment-8132769915
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,109 +16,85 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 585233`
-Commit: `b6f854c5a45ab2a7aa6cdf3238f8dfb1c5a5f676`
+Limited to the 20 changed cores, `retroarch-free` and `retroarch-full` not built.
+
+Command: `nixpkgs-review pr 608251 --package libretro.stella --package libretro.mgba --package libretro.bsnes --package libretro.desmume --package libretro.desmume2015 --package libretro.atari800 --package libretro.beetle-pce --package libretro.beetle-pce-fast --package libretro.fuse --package libretro.yabause --package libretro.vice-x64 --package libretro.vice-x128 --package libretro.vice-x64dtv --package libretro.vice-x64sc --package libretro.vice-xcbm2 --package libretro.vice-xcbm5x0 --package libretro.vice-xpet --package libretro.vice-xplus4 --package libretro.vice-xscpu64 --package libretro.vice-xvic`
+Commit: `67d49bfc5af86902ac7bfbe84d61da3c29243c87`
 
 ---
 ### `x86_64-linux`
 
-  ⏩ 1 package marked as broken and skipped:
+  ✅ 20 packages built:
 
-- python313Packages.meshtastic
+- libretro.desmume2015
+- libretro.bsnes
+- libretro.vice-x64dtv
+- libretro.vice-x64sc
+- libretro.vice-xcbm2
+- libretro.vice-xcbm5x0
+- libretro.vice-x64
+- libretro.vice-xpet
+- libretro.vice-xplus4
+- libretro.vice-xscpu64
+- libretro.yabause
+- libretro.vice-xvic
+- libretro.beetle-pce-fast
+- libretro.fuse
+- libretro.vice-x128
+- libretro.stella
+- libretro.mgba
+- libretro.beetle-pce
+- libretro.atari800
+- libretro.desmume
 
-  ❌ 94 packages failed to build:
+---
+### `aarch64-linux`
 
-- fittrackee
-- exegol
-- cai
-- aclpubcheck
-- overturemaps
-- crewai (python314Packages.crewai)
-- cgt-calc
-- meshtastic
-- contact
-- pandera
-- markitdown (python314Packages.markitdown)
-- markitdown-mcp
-- hindsight-api-slim
-- adscan
-- python313Packages.geoalchemy2
-- alpaca
-- python313Packages.geoarrow-pyarrow
-- python313Packages.geopandas
-- python313Packages.folium
-- python313Packages.geoparquet
-- python313Packages.inequality
-- python313Packages.libpysal
-- python313Packages.bsuite
-- python313Packages.mapclassify
-- python313Packages.geodatasets
-- python313Packages.alphashape
-- python313Packages.lida
-- python313Packages.momepy
-- python313Packages.msticpy
-- python313Packages.crewai
-- python313Packages.odc-geo
-- python313Packages.odc-loader
-- python313Packages.layoutparser
-- python313Packages.pandas-stubs
-- python313Packages.mlcroissant
-- python313Packages.pdfplumber
-- python313Packages.osmnx
-- python313Packages.pyiceberg
-- python313Packages.plotnine
-- python313Packages.storage3
-- python313Packages.pandera
-- python313Packages.daft
-- python313Packages.supabase
-- python313Packages.odc-stac
-- python313Packages.pandantic
-- python313Packages.markitdown
-- python314Packages.alphashape
-- python314Packages.bsuite
-- python313Packages.wktutils
-- python313Packages.unstructured-inference
-- python314Packages.geoalchemy2
-- python314Packages.geoarrow-pyarrow
-- python314Packages.geodatasets
-- python314Packages.geopandas
-- python314Packages.geoparquet
-- python314Packages.inequality
-- python314Packages.layoutparser
-- python314Packages.libpysal
-- python314Packages.lida
-- python314Packages.mapclassify
-- python314Packages.meshtastic
-- python314Packages.folium
-- python314Packages.momepy
-- python313Packages.tensorflow-datasets
-- python313Packages.dm-sonnet
-- python314Packages.odc-geo
-- python313Packages.clu
-- python314Packages.osmnx
-- python314Packages.pandantic
-- python314Packages.pandas-stubs
-- python314Packages.odc-loader
-- python314Packages.pdfplumber
-- python314Packages.plotnine
-- python314Packages.pyiceberg
-- python314Packages.odc-stac
-- python314Packages.storage3
-- python314Packages.msticpy
-- python314Packages.pandera
-- python314Packages.supabase
-- python314Packages.unstructured-inference
-- python313Packages.streamlit-folium
-- python314Packages.wktutils
-- tocpdf
-- python314Packages.mlcroissant
-- python313Packages.shimmy
-- supercell-wx
-- python314Packages.shimmy
-- python314Packages.daft
-- python314Packages.streamlit-folium
-- python314Packages.vmas
-- python313Packages.vmas
-- convertx
-- unstructured-api
-- pyspread
+  ✅ 20 packages built:
+
+- libretro.atari800
+- libretro.beetle-pce
+- libretro.bsnes
+- libretro.beetle-pce-fast
+- libretro.vice-xcbm5x0
+- libretro.vice-xplus4
+- libretro.vice-xscpu64
+- libretro.fuse
+- libretro.vice-x64dtv
+- libretro.mgba
+- libretro.vice-xcbm2
+- libretro.desmume
+- libretro.vice-x64
+- libretro.vice-x128
+- libretro.stella
+- libretro.vice-xpet
+- libretro.desmume2015
+- libretro.yabause
+- libretro.vice-xvic
+- libretro.vice-x64sc
+
+---
+### `aarch64-darwin`
+
+  ✅ 20 packages built:
+
+- libretro.atari800
+- libretro.bsnes
+- libretro.beetle-pce
+- libretro.beetle-pce-fast
+- libretro.fuse
+- libretro.desmume
+- libretro.stella
+- libretro.vice-x128
+- libretro.vice-x64
+- libretro.vice-x64dtv
+- libretro.vice-x64sc
+- libretro.vice-xcbm2
+- libretro.vice-xcbm5x0
+- libretro.vice-xpet
+- libretro.vice-xplus4
+- libretro.vice-xscpu64
+- libretro.vice-xvic
+- libretro.yabause
+- libretro.desmume2015
+- libretro.mgba
