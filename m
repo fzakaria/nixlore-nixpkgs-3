@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.starkbank-ecdsa: 2.3.1 -> 3.0.1
-Date: Sun, 27 Dec 2026 11:10:26 +0000
-Message-ID: <608004.patch.33d599768a4f@nixpkgs.nixlore.dev>
-In-Reply-To: <608004@nixpkgs.nixlore.dev>
-References: <608004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysigma-backend-opensearch: 2.1.0 -> 2.2.0
+Date: Sun, 27 Dec 2026 11:10:57 +0000
+Message-ID: <607993.r6520895907@nixpkgs.nixlore.dev>
+In-Reply-To: <607993@nixpkgs.nixlore.dev>
+References: <607993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608004/commits/33d599768a4f87b6bbc1999042c26fcd63c4abe5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607993#pullrequestreview-6520895907
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/starkbank-ecdsa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/starkbank-ecdsa/default.nix b/pkgs/development/python-modules/starkbank-ecdsa/default.nix
-index ecb04e1a5fda..ca04e8b79c18 100644
---- a/pkgs/development/python-modules/starkbank-ecdsa/default.nix
-+++ b/pkgs/development/python-modules/starkbank-ecdsa/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "starkbank-ecdsa";
--  version = "2.3.1";
-+  version = "3.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "starkbank";
-     repo = "ecdsa-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5yF2tVCgHJX++NncWiYfLE0P98Sxy91VN3qgc8PSLOI=";
-+    hash = "sha256-UStxlqwGvzawBCtPGoJfuAd9s8gEBfNqRd8vfDfik10=";
-   };
- 
-   build-system = [ setuptools ];
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
