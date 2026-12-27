@@ -1,19 +1,17 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: update realhackcraft's contacts
-Date: Sun, 27 Dec 2026 12:05:43 +0000
-Message-ID: <607320.r6521150025@nixpkgs.nixlore.dev>
-In-Reply-To: <607320@nixpkgs.nixlore.dev>
-References: <607320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.transpose-words: init at 1.1
+Date: Sun, 27 Dec 2026 12:05:55 +0000
+Message-ID: <607557.r6521150964@nixpkgs.nixlore.dev>
+In-Reply-To: <607557@nixpkgs.nixlore.dev>
+References: <607557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607320#pullrequestreview-6521150025
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607557#pullrequestreview-6521150964
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks, LGTM :)
-
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
