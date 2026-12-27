@@ -1,35 +1,101 @@
 From: "Abreu" <316380489+o-abreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add o_abreu
-Date: Sun, 27 Dec 2026 19:49:41 +0000
-Message-ID: <608192.patch.cbd96da61bcf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wfrc: init at 0.1.5
+Date: Sun, 27 Dec 2026 19:49:42 +0000
+Message-ID: <608192.patch.36616aee5f98@nixpkgs.nixlore.dev>
 In-Reply-To: <608192@nixpkgs.nixlore.dev>
 References: <608192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608192/commits/cbd96da61bcfd4cae2d9309224d15b787e127b5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608192/commits/36616aee5f98c2d2993b6f2f1790a88ef27a0d78
 X-GitHub-Login: o-abreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+wfrc is a bash script that wraps wf-recorder and wl-screenrec to make
+screen recording on Wayland compositors easy: area selection via slurp,
+audio capture via PulseAudio, notifications, automatic clipboard copy,
+and toggle behaviour on re-invocation. Both backends are wrapped into
+PATH so WFRC_RECORDER=wl-screenrec works out of the box.
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/wf/wfrc/package.nix | 71 ++++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/wf/wfrc/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 03e082d55e85..4bef5a68c900 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22623,6 +22623,12 @@
-     github = "o0th";
-     githubId = 22490354;
-   };
-+  o_abreu = {
-+    email = "316380489+o-abreu@users.noreply.github.com";
-+    github = "o-abreu";
-+    githubId = 316380489;
-+    name = "Abreu";
+diff --git a/pkgs/by-name/wf/wfrc/package.nix b/pkgs/by-name/wf/wfrc/package.nix
+new file mode 100644
+index 000000000000..12a76733e8b2
+--- /dev/null
++++ b/pkgs/by-name/wf/wfrc/package.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  coreutils,
++  libnotify,
++  makeWrapper,
++  pulseaudio,
++  slurp,
++  wf-recorder,
++  wl-clipboard,
++  wl-screenrec,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "wfrc";
++  version = "0.1.5";
++
++  src = fetchFromGitHub {
++    owner = "Vescrity";
++    repo = "wfrc";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-M9duZz3nPn6BuleMi0VlkSRAOYHXpq/uizAZvXVIsCI=";
 +  };
-   oakenshield = {
-     email = "nix@thorin.theoakenshield.com";
-     github = "HritwikSinghal";
++
++  dontBuild = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm0755 wfrc $out/bin/wfrc
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    wrapProgram $out/bin/wfrc \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          coreutils
++          libnotify
++          pulseaudio
++          slurp
++          wf-recorder
++          wl-clipboard
++          wl-screenrec
++        ]
++      }
++  '';
++
++  meta = {
++    description = "Simple Wayland screen recorder wrapper for wf-recorder and wl-screenrec";
++    longDescription = ''
++      A bash script to make screen recording with shortcuts easy. It uses
++      wf-recorder or wl-screenrec as the backend and therefore works on niri,
++      Hyprland and other wlroots-based Wayland compositors.
++
++      Running it once starts an area selection with slurp and begins the
++      recording; running it again stops the recording, copies the video to the
++      clipboard and shows a notification. Backends and behaviour are
++      configurable through environment variables (WFRC_RECORDER, WFRC_FOLDER,
++      WFRC_AUDIO_DEV).
++    '';
++    inherit (finalAttrs.src.meta) homepage;
++    changelog = "https://github.com/Vescrity/wfrc/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.lgpl21Only;
++    platforms = lib.platforms.linux;
++    mainProgram = "wfrc";
++    maintainers = with lib.maintainers; [ o_abreu ];
++  };
++})
