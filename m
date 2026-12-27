@@ -1,29 +1,15 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] publii: set meta.sourceProvenance
-Date: Sun, 27 Dec 2026 09:54:48 +0000
-Message-ID: <607976.patch.58c088585400@nixpkgs.nixlore.dev>
-In-Reply-To: <607976@nixpkgs.nixlore.dev>
-References: <607976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mwcli: cleanup, fix build
+Date: Sun, 27 Dec 2026 09:59:50 +0000
+Message-ID: <607968.merged.1798365590@nixpkgs.nixlore.dev>
+In-Reply-To: <607968@nixpkgs.nixlore.dev>
+References: <607968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607976/commits/58c0885854004ca00c4d91778bed93760e2b0d70
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607968
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/publii/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/pu/publii/package.nix b/pkgs/by-name/pu/publii/package.nix
-index 22c39fe89747..42e5ece3c0c7 100644
---- a/pkgs/by-name/pu/publii/package.nix
-+++ b/pkgs/by-name/pu/publii/package.nix
-@@ -134,5 +134,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ amz-x ];
-     platforms = [ "x86_64-linux" ];
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-   };
- })
+Merged into master as 26c6366aad9e997f9ead79c82f8a108ad988315f.
