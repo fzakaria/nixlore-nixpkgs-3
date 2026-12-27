@@ -1,33 +1,17 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/doc/rl-2705: mention changed autologin session
-Date: Sun, 27 Dec 2026 20:12:48 +0000
-Message-ID: <608200.patch.5dec9fcbb5cf@nixpkgs.nixlore.dev>
-In-Reply-To: <608200@nixpkgs.nixlore.dev>
-References: <608200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 2.6.9 -> 2.6.11
+Date: Sun, 27 Dec 2026 20:12:51 +0000
+Message-ID: <597534.c8129445255@nixpkgs.nixlore.dev>
+In-Reply-To: <597534@nixpkgs.nixlore.dev>
+References: <597534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608200/commits/5dec9fcbb5cf350b07f89a358db7d7277a5d5109
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597534#issuecomment-8129445255
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2705.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
+> Doesn't this break SBCL 2.6.9 at least? It also seems to break clx on 2.6.11 and I wanted to compare with 2.6.9 and couldn't
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index d223f3a5a9f6..4cb76e279d18 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -109,6 +109,10 @@
- 
- - The `services.ocis` module and the `ocis_5-bin` package have been removed because they are outdated and no longer maintained in Nixpkgs.
- 
-+- Autologin can now start a different session, such as Steam instead of Sway, if you enable several sessions without setting [](#opt-services.displayManager.defaultSession).
-+  NixOS does not guarantee which session it picks.
-+  Set this option to choose the session explicitly.
-+
- - `komodo` is now 2.4.0. Komodo 2.4.0 removes Periphery passkey authentication, and `services.komodo-periphery.passkeyFiles` is removed. Set [](#opt-services.komodo-periphery.auth.corePublicKeys) before upgrading: without it, Periphery trusts the first Core that connects. Back up the Core database and the private key files before upgrading, because Komodo 2.3 cannot read them after the first start of 2.4. See the [upstream release notes](https://github.com/moghtech/komodo/releases/tag/v2.4.0) for all breaking changes.
- 
- - `matrix-conduit` now uses rocksdb as the default database backend when `system.stateVersion` is set to `"27.05"` or later. A manual migration is necessary if you used sqlite as the backend before.
+ohh yeah makes sense actually, since as you said this syntax was only introduced in 2.6.11.
