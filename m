@@ -1,27 +1,24 @@
-From: "gamebeaker" <gamebeaker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modelio: 5.4.1 -> 6.2.0
-Date: Sun, 27 Dec 2026 16:21:51 +0000
-Message-ID: <598047.c8124884005@nixpkgs.nixlore.dev>
-In-Reply-To: <598047@nixpkgs.nixlore.dev>
-References: <598047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.11] k3s: update all packages
+Date: Sun, 27 Dec 2026 16:21:56 +0000
+Message-ID: <608122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598047#issuecomment-8124884005
-X-GitHub-Login: gamebeaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608122
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #605188.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 598047`
-Commit: `b6762e758ee88e1898dfa17b77902184074aab46`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- modelio
+GitHub: https://github.com/NixOS/nixpkgs/pull/608122
+base-commit: 957b227d1325233d8d70bf6210e167d36c77d1f8
