@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reproxy: 1.7.6 -> 1.7.8
-Date: Sun, 27 Dec 2026 22:06:08 +0000
-Message-ID: <608239.patch.b2239d47c3ad@nixpkgs.nixlore.dev>
-In-Reply-To: <608239@nixpkgs.nixlore.dev>
-References: <608239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.discogs-client: rename to python3-discogs-client
+Date: Sun, 27 Dec 2026 22:06:14 +0000
+Message-ID: <608224.c8131623071@nixpkgs.nixlore.dev>
+In-Reply-To: <608224@nixpkgs.nixlore.dev>
+References: <608224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608239/commits/b2239d47c3ada0155e4e18e5d9411166f2130da1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608224#issuecomment-8131623071
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/reproxy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/reproxy/package.nix b/pkgs/by-name/re/reproxy/package.nix
-index 269b743b8441..9c7a3ceceea7 100644
---- a/pkgs/by-name/re/reproxy/package.nix
-+++ b/pkgs/by-name/re/reproxy/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "reproxy";
--  version = "1.7.6";
-+  version = "1.7.8";
- 
-   __structuredAttrs = true;
- 
-@@ -16,7 +16,7 @@ buildGo127Module (finalAttrs: {
-     owner = "umputun";
-     repo = "reproxy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EjbwaGn7Llqqc6vPZKZ3qoMwwRUbNFuEM3AsXwXadSY=";
-+    hash = "sha256-0abkBeMJ267OnmvVym1QhvrQONF+vC1oHAz5Xzobhw8=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608224`
+Commit: `793e223e9acc0c40ce2e6e4889dbae3e8902d003`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages present in ofBorg's evaluation, but not found in the checkout:
+
+- python314Packages.discogs-client
+- python315Packages.discogs-client
+
+  ✅ 2 packages built:
+
+- python314Packages.python3-discogs-client
+- python315Packages.python3-discogs-client
