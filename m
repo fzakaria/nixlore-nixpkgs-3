@@ -1,98 +1,54 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edk2: enable structuredAttrs
-Date: Sun, 27 Dec 2026 22:07:08 +0000
-Message-ID: <607798.c8131641242@nixpkgs.nixlore.dev>
-In-Reply-To: <607798@nixpkgs.nixlore.dev>
-References: <607798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tensorflow: 2.22.0 -> 2.22.1
+Date: Sun, 27 Dec 2026 00:45:50 +0000
+Message-ID: <607834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607798#issuecomment-8131641242
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607834
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227004550.L_qj5IOiNdi_YV_gtK8HmyJHQkbnangJPs0UQQXvY9o@z>
 
-## `nixpkgs-review` result
+- **python3Packages.tensorflow: 2.22.0 -> 2.22.1** ([Diff](https://github.com/tensorflow/tensorflow/compare/v2.22.0...v2.22.1), [Changelog](https://github.com/tensorflow/tensorflow/releases/tag/v2.22.1))
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Assisted-by: OpenCode (mistral-5-flash)
 
-Command: `nixpkgs-review pr 607798`
-Commit: `d9659051ab48edbf8c4daa50d64dc784010db985`
+## Things done
 
----
-### `x86_64-linux`
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-  ❌ 3 packages failed to build:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- OVMFFull
-- quickemu
-- quickgui
-
-  ✅ 42 packages built:
-
-- OVMF-cloud-hypervisor
-- OVMF
-- OVMF-inteltdx
-- OVMF-xen
-- edk2
-- edk2-uefi-shell
-- OVMF-amdsev
-- goldboot
-- collectd
-- appvm
-- kraft
-- libvirt
-- librenms
-- libvirt-glib
-- libvmi
-- mgmt
-- minikube
-- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
-- field-monitor
-- ocamlPackages.oxenstored (ocamlPackages_latest.oxenstored)
-- perlPackages.SysVirt (perl5Packages.SysVirt)
-- gnome-boxes
-- libvirt-dbus
-- python314Packages.libvirt-python
-- xen (python314Packages.xen)
-- podman-bootc
-- python315Packages.guestfs
-- python315Packages.xen
-- qemu_xen
-- python315Packages.libvirt-python
-- libguestfs (python314Packages.guestfs)
-- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
-- rubyPackages_4_0.ruby-libvirt
-- prometheus-libvirt-exporter
-- virt-top
-- virt-manager
-- virt-viewer
-- xen-guest-agent
-- vagrant
-- virtnbdbackup
-- diffoscope
-- virt-v2v
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-OVMFFull
-<pre>        args.enrolldefaultkeys,
-        ^^^^^^^^^^^^^^^^^^^^^^^
-        args.enrolldefaultkeys.split(os.path.sep)[-1]
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File &quot;/build/debian/python/UEFI/Filesystems.py&quot;, line 53, in insert_file
-    subprocess.check_call(
-    ~~~~~~~~~~~~~~~~~~~~~^
-        [
-        ^
-            &#x27;mcopy&#x27;, &#x27;-i&#x27;, self.path, src, &#x27;::%s&#x27; % (dest)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        ]
-        ^
-    )
-    ^
-  File &quot;/nix/store/5bzfxnxs1kgnvl1rs81br8wfr668khb0-python3-3.14.11-env/lib/python3.14/subprocess.py&quot;, line 420, in check_call
-    raise CalledProcessError(retcode, cmd)
-subprocess.CalledProcessError: Command &#x27;[&#x27;mcopy&#x27;, &#x27;-i&#x27;, &#x27;/build/tmpkihwpjp3&#x27;, &#x27;X64/EnrollDefaultKeys.efi&#x27;, &#x27;::EnrollDefaultKeys.efi&#x27;]&#x27; returned non-zero exit status 1.</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/607834
+base-commit: 87bce2cbb036aa63bc4093a4c6f5cb7716a4f542
