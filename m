@@ -1,49 +1,53 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] skia-aseprite: fix build with Clang 22 and newer
-Date: Fri, 18 Dec 2026 19:09:40 +0000
-Message-ID: <604357.patch.2ad22f275c95@nixpkgs.nixlore.dev>
-In-Reply-To: <604357@nixpkgs.nixlore.dev>
-References: <604357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libretro.{melonds,np2kai}: fix loading and darwin build
+Date: Sun, 27 Dec 2026 21:15:49 +0000
+Message-ID: <608225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604357/commits/2ad22f275c95fb146c71108ba8bc0917df16eabd
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608225
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227211549.03f9MeepskW2nl5ZJ0clLkEfwilu2i4L5wM5vaz0fP8@z>
 
-Assisted-by: Cursor (GPT-6.3-Astra)
+Those changes fixes loading issues for both cores on linux and darwin build.
+`melonds` have the fixes already merged upstream, so the plain version bump fixes it.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/sk/skia-aseprite/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/pkgs/by-name/sk/skia-aseprite/package.nix b/pkgs/by-name/sk/skia-aseprite/package.nix
-index cbbfa07c8949..14dba91fc64e 100644
---- a/pkgs/by-name/sk/skia-aseprite/package.nix
-+++ b/pkgs/by-name/sk/skia-aseprite/package.nix
-@@ -5,6 +5,7 @@
-   cctools,
-   fetchFromGitHub,
-   fetchgit,
-+  fetchpatch,
-   fontconfig,
-   gn,
-   harfbuzzFull,
-@@ -48,6 +49,17 @@ clangStdenv.mkDerivation (finalAttrs: {
-     cctools.libtool
-   ];
- 
-+  # Clang 22 removed __builtin_ia32_vcvtph2ps256.
-+  # Fixed upstream. Remove this patch when updating to m151.
-+  patches = lib.optional clangStdenv.hostPlatform.isx86 (fetchpatch {
-+    name = "skcms-clang-22.patch";
-+    url = "https://skia.googlesource.com/skcms/+/135488419331644e59091ecc73e682299d3937a4%5E%21/?format=TEXT";
-+    decode = "base64 -d";
-+    stripLen = 1;
-+    extraPrefix = "modules/skcms/";
-+    hash = "sha256-926sDfvk8Yua63vdF53njzVqhB27o+D8vSuEDLjEWRw=";
-+  });
-+
-   # GCC 15 no longer includes <cstdint> transitively.
-   postPatch = ''
-     substituteInPlace src/sksl/transform/SkSLTransform.h \
+GitHub: https://github.com/NixOS/nixpkgs/pull/608225
+base-commit: defc3881a607d28a952621d2f3981b33d5bd212c
