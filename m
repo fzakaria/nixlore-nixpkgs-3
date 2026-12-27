@@ -1,32 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "samirbgno" <samirbgno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] applyPatches: enable strictDeps, structuredAttrs
-Date: Sun, 27 Dec 2026 02:11:07 +0000
-Message-ID: <607859.patch.142bcd099514@nixpkgs.nixlore.dev>
-In-Reply-To: <607859@nixpkgs.nixlore.dev>
-References: <607859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tetrio-plus: 0.28.1 -> 0.28.5
+Date: Sun, 27 Dec 2026 02:21:50 +0000
+Message-ID: <607857.r6518702265@nixpkgs.nixlore.dev>
+In-Reply-To: <607857@nixpkgs.nixlore.dev>
+References: <607857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607859/commits/142bcd09951478a097b9665a263110a56d6dd254
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607857#pullrequestreview-6518702265
+X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/trivial-builders/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index dcd69ab5f1dc..679ec7cb758c 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -1091,6 +1091,9 @@ rec {
-               throw "applyPatches: please supply a `name` argument because a default name can only be computed when the `src` is a path or is an attribute set with a `name` attribute."
-           );
- 
-+        __structuredAttrs = true;
-+        strictDeps = true;
-+
-         # Manually setting `name` can mess up positioning.
-         # This should fix it.
-         pos = builtins.unsafeGetAttrPos "src" args;
+Reviewed-by: samirbgno <samirbgno@users.noreply.github.com>
