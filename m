@@ -1,20 +1,23 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildGoModule: enable structuredAttrs by default
-Date: Sun, 27 Dec 2026 07:29:09 +0000
-Message-ID: <580477.c8114865717@nixpkgs.nixlore.dev>
-In-Reply-To: <580477@nixpkgs.nixlore.dev>
-References: <580477@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 10:25:10 +0000
+Message-ID: <580477.rc5065756712@nixpkgs.nixlore.dev>
+In-Reply-To: <580477.rc5062673187@nixpkgs.nixlore.dev>
+References: <580477@nixpkgs.nixlore.dev> <580477.rc5062673187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580477#issuecomment-8114865717
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580477#discussion_r5065756712
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227072909.o-GjZIcchWFwyXEO5PajYc249JGrHA3Y1iWBTIWYSPw@z>
+Message-ID: <20261227102510.Z1UQzlrfo3DWllmP85cPm92eAtdj6z7k9KuzjUJCoqk@z>
 
-I also want to add a release note. Already have it locally, will push when I'm back at my laptop. 
+> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+> @@ -331,6 +333,7 @@ lib.extendMkDerivation {
+>          '';
+>  
+>        strictDeps = true;
+> +      inherit __structuredAttrs;
 
-> I didn't know this was almost ready to go
-
-No reason you should. It's not like I posted a lot of updates.
+Yeah, makes sense - I now remember I actually held the Python PR back for master as well :)
