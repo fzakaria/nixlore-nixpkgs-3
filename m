@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.dosbox-pure: 0-unstable-2026-12-05 -> 0-unstable-2026-12-18
-Date: Sun, 27 Dec 2026 11:07:54 +0000
-Message-ID: <607920.c8118846669@nixpkgs.nixlore.dev>
-In-Reply-To: <607920@nixpkgs.nixlore.dev>
-References: <607920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freefont_ttf: use installFonts
+Date: Sun, 27 Dec 2026 11:08:24 +0000
+Message-ID: <523782.c8118855440@nixpkgs.nixlore.dev>
+In-Reply-To: <523782@nixpkgs.nixlore.dev>
+References: <523782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607920#issuecomment-8118846669
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523782#issuecomment-8118855440
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+- superseded by #589025
