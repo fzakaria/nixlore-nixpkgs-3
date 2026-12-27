@@ -1,48 +1,49 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] userborn-import-legacy: add updateScript
-Date: Sun, 27 Dec 2026 09:17:03 +0000
-Message-ID: <607971.patch.4b90d02f91da@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] prefetch-npm-deps: add updateScript
+Date: Sun, 27 Dec 2026 09:17:04 +0000
+Message-ID: <607971.patch.1f8276a52b2d@nixpkgs.nixlore.dev>
 In-Reply-To: <607971@nixpkgs.nixlore.dev>
 References: <607971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607971/commits/4b90d02f91da8e23b3881c08b53d3c3f91e2cf7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607971/commits/1f8276a52b2dbae203915c9bb9a195cd93cb813f
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/us/userborn-import-legacy/package.nix | 8 +++++++-
+ pkgs/build-support/node/prefetch-npm-deps/default.nix | 8 +++++++-
  1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/us/userborn-import-legacy/package.nix b/pkgs/by-name/us/userborn-import-legacy/package.nix
-index 6586b9ef5214..62e787b7bbda 100644
---- a/pkgs/by-name/us/userborn-import-legacy/package.nix
-+++ b/pkgs/by-name/us/userborn-import-legacy/package.nix
-@@ -2,18 +2,24 @@
-   lib,
-   rustPlatform,
-   nixosTests,
+diff --git a/pkgs/build-support/node/prefetch-npm-deps/default.nix b/pkgs/build-support/node/prefetch-npm-deps/default.nix
+index ff0b4e73bd03..0adcb33e86c7 100644
+--- a/pkgs/build-support/node/prefetch-npm-deps/default.nix
++++ b/pkgs/build-support/node/prefetch-npm-deps/default.nix
+@@ -13,12 +13,13 @@
+   prefetch-npm-deps,
+   fetchNpmDeps,
+   config,
 +  inTreeCargoUpdater,
  }:
  
- rustPlatform.buildRustPackage {
-   __structuredAttrs = true;
+ {
+   prefetch-npm-deps = rustPlatform.buildRustPackage {
+     pname = "prefetch-npm-deps";
+-    version = (lib.importTOML ./Cargo.toml).package.version;
++    version = "0.1.0";
  
-   pname = "userborn-import-legacy";
--  version = (lib.importTOML ./Cargo.toml).package.version;
-+  version = "0.1.0";
+     __structuredAttrs = true;
  
-   src = builtins.filterSource (name: _: !(lib.hasSuffix ".nix" name)) ./.;
+@@ -49,6 +50,11 @@
+       }
+     '';
  
-   cargoLock.lockFile = ./Cargo.lock;
- 
-+  passthru.updateScript = inTreeCargoUpdater {
-+    crateDir = ./.;
-+    packageFile = ./package.nix;
-+  };
++    passthru.updateScript = inTreeCargoUpdater {
++      crateDir = ./.;
++      packageFile = ./default.nix;
++    };
 +
-   passthru.tests = { inherit (nixosTests) userborn-migration; };
- 
-   meta = {
+     passthru.tests =
+       let
+         makeTestSrc =
