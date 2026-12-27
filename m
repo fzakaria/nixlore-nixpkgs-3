@@ -1,31 +1,25 @@
-From: "player131007" <player131007@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/etc: Deterministic NixOS rw-etc mount ordering
-Date: Mon, 05 Oct 2026 09:07:37 +0000
-Message-ID: <570131.rc4182350874@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 01:48:41 +0000
+Message-ID: <570131.rc5063944008@nixpkgs.nixlore.dev>
 In-Reply-To: <570131.patch.cd29dfc6307e@nixpkgs.nixlore.dev>
 References: <570131@nixpkgs.nixlore.dev> <570131.patch.cd29dfc6307e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#discussion_r4182350874
-X-GitHub-Login: player131007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#discussion_r5063944008
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261005090737.k3nQeGA8YOlGlYOm9P1YNGQgCg3mnNrrHPZGdzIHQBE@z>
+Message-ID: <20261227014841.dZgb34vkSwXr881RPEuAAY4WsaSbM0t3-z4LB3ISbgY@z>
 
 > diff --git a/nixos/tests/activation/etc-overlay-mutable.nix b/nixos/tests/activation/etc-overlay-mutable.nix
-> @@ -167,5 +182,20 @@
-> [...]
-> +        # If overlay mounted before /.rw-etc, then the upperdir will be hidden
-> +        # underneath the mount and this file won't appear
-> +        separateRwEtc.succeed("test -e /.rw-etc/upper/persisted")
+> @@ -164,5 +179,19 @@
+>          machine.wait_for_unit("multi-user.target")
+>          machine.fail("getfattr -h -n trusted.overlay.opaque /.rw-etc/upper/pam.d")
+>          machine.succeed("test -e /etc/pam.d/login")
 > +
-> +        separateRwEtc.shutdown()
-> +        separateRwEtc.start()
-> +        separateRwEtc.wait_for_unit("multi-user.target")
-> +        assert separateRwEtc.succeed("cat /etc/persisted") == "some-contents"
+> +      with subtest("upperdir uses the separately mounted /.rw-etc"):
+> +        separateRwEtc.wait_for_unit("etc.mount")
 
-```suggestion
-        separateRwEtc.wait_for_unit("etc.mount")
-        t.assertEqual(separateRwEtc.succeed("cat /etc/persisted"), "some-contents", "/etc/persisted has different contents after rebooting")
-```
+This is strange to me. `/etc` is necessarily mounted before stage 2 even starts, so this does nothing.
