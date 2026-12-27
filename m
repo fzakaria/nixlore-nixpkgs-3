@@ -1,26 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] qt6: fix cross for most modules
-Date: Sat, 26 Dec 2026 19:26:03 +0000
-Message-ID: <550761.rc5062399299@nixpkgs.nixlore.dev>
-In-Reply-To: <550761.rc5018899220@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev> <550761.rc5018899220@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 11:45:29 +0000
+Message-ID: <550761.rc5066080436@nixpkgs.nixlore.dev>
+In-Reply-To: <550761.patch.14056b452253@nixpkgs.nixlore.dev>
+References: <550761@nixpkgs.nixlore.dev> <550761.patch.14056b452253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r5062399299
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r5066080436
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226192603.gppSzrCZJcPBwcOEg5IUPxmJleW2gwAPZy2wMoogybc@z>
+Message-ID: <20261227114529.oKpB7AgLpYndoiJa6Uaxckwm6QcSopN2EbepBJNpZOs@z>
 
-> diff --git a/pkgs/development/libraries/qt-6/qtModule.nix b/pkgs/development/libraries/qt-6/qtModule.nix
-> @@ -69,6 +117,14 @@ stdenv.mkDerivation (
->      dontWrapQtApps = args.dontWrapQtApps or true;
+> diff --git a/pkgs/development/libraries/qt-6/modules/qttools/default.nix b/pkgs/development/libraries/qt-6/modules/qttools/default.nix
+> @@ -38,12 +38,21 @@ qtModule {
+>    ++ lib.optionals stdenv.hostPlatform.isDarwin [ cups ];
 >  
->      __structuredAttrs = true;
-> +
-> +    # Tell everything built against this module where to find the CMake packages
-> +    # of its build tools, see the hook for details.
-> +    setupHook = ./hooks/qt-cmake-tools-hook.sh;
+>    cmakeFlags =
+> +    let
+> +      # The tools imported from the build platform have to come from a build
+> +      # configured the same way: with clang enabled, Qt6ToolsTools is expected
+> +      # to export qdoc, which a build without clang does not provide.
+> +      qttoolsBuildBuild = pkgsBuildBuild.qt6.qttools.override {
 
-Good idea!
+This is presumably good enough to drop the scope shenanigans at top level?
