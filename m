@@ -1,72 +1,27 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "yurijmikhalevich" <yurijmikhalevich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tree-sitter-c-sharp: 0.24.0 -> 0.25.1
-Date: Sun, 27 Dec 2026 08:28:08 +0000
-Message-ID: <607936.c8115877427@nixpkgs.nixlore.dev>
-In-Reply-To: <607936@nixpkgs.nixlore.dev>
-References: <607936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclip: 4.1.3 -> 5.1.6
+Date: Sun, 27 Dec 2026 08:28:43 +0000
+Message-ID: <605665.rc5065296295@nixpkgs.nixlore.dev>
+In-Reply-To: <605665.rc5064974593@nixpkgs.nixlore.dev>
+References: <605665@nixpkgs.nixlore.dev> <605665.rc5064974593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607936#issuecomment-8115877427
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605665#discussion_r5065296295
+X-GitHub-Login: yurijmikhalevich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/rc/rclip/package.nix b/pkgs/by-name/rc/rclip/package.nix
+> @@ -1,83 +1,55 @@
+> [...]
+> -    "test_wheel_includes_clip_legal_files"
+> -  ]
+> -  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> -    # NativeHeifDecodeError: macOS could not render the HEIF image (in the sandbox)
+> -    "test_decode_path_downscales_large_heic_to_min_side"
+> -    "test_decode_path_returns_the_full_frame_by_default"
+> -    "test_thumbnail_decode_matches_the_full_frame_decode"
+> +  # the integration tests download the model on their first run
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
-
-Command: `nixpkgs-review pr 607936`
-Commit: [`8f6072e8629563689803dade8ba2bccfdcc0b526`](https://github.com/NixOS/nixpkgs/commit/8f6072e8629563689803dade8ba2bccfdcc0b526) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8f6072e8629563689803dade8ba2bccfdcc0b526..pull/607936/head))
-Merge: [`2b5127d25fb469452a7d58f877b4fc5bf6fbc695`](https://github.com/NixOS/nixpkgs/commit/2b5127d25fb469452a7d58f877b4fc5bf6fbc695)
-
-Logs: https://github.com/yzx9/nixpkgs-review-gha/actions/runs/52079657556/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- jiratui
-- posting
-- python314Packages.textual-textarea
-- python314Packages.tree-sitter-c-sharp
-- python315Packages.tree-sitter-c-sharp
-- python314Packages.textual-fastdatatable
-- sqlit-tui
-- harlequin
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- posting
-- jiratui
-- python314Packages.textual-textarea
-- python314Packages.tree-sitter-c-sharp
-- python315Packages.tree-sitter-c-sharp
-- python314Packages.textual-fastdatatable
-- sqlit-tui
-- harlequin
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- harlequin
-
-  :white_check_mark: 7 packages built:
-
-- jiratui
-- posting
-- python314Packages.textual-fastdatatable
-- python314Packages.textual-textarea
-- python314Packages.tree-sitter-c-sharp
-- python315Packages.tree-sitter-c-sharp
-- sqlit-tui
+Thank you for the review! I'd keep cargoTestFlags. They also skip any integration test files added or renamed in future rclip releases, so updates won't need to adjust a list of files.
