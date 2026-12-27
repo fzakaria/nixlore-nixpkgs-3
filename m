@@ -1,56 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pymc: 6.5.0 -> 6.5.1
-Date: Sun, 27 Dec 2026 23:52:06 +0000
-Message-ID: <608275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pymc: 6.5.0 -> 6.5.1
+Date: Sun, 27 Dec 2026 23:52:07 +0000
+Message-ID: <608275.patch.42b8f28d23d2@nixpkgs.nixlore.dev>
+In-Reply-To: <608275@nixpkgs.nixlore.dev>
+References: <608275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608275/commits/42b8f28d23d245753760bb932b9c0485afe9f35a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227235206.gLoTZYqrx1c8PuosivR2gNSSjCaRwyEERtWVrqDryoI@z>
-
 
 Diff: https://github.com/pymc-devs/pymc/compare/v6.5.0...v6.5.1
+
 Changelog: https://github.com/pymc-devs/pymc/releases/tag/v6.5.1
-
-cc @nidnidnidnid
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608275
-base-commit: b512f4b29e46be295b43e30aab7152b4ea0539a0
+ pkgs/development/python-modules/pymc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymc/default.nix b/pkgs/development/python-modules/pymc/default.nix
+index ebf15158083d..c0149bd51250 100644
+--- a/pkgs/development/python-modules/pymc/default.nix
++++ b/pkgs/development/python-modules/pymc/default.nix
+@@ -24,14 +24,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pymc";
+-  version = "6.5.0";
++  version = "6.5.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pymc-devs";
+     repo = "pymc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-V6zTwg497J/F78wRb9y/1EJ4+HwJrm2rDr8/fqNQJTo=";
++    hash = "sha256-jL+3Pq6//WjaaQBVdOCERH75SmbSugHBBvXFDDTrszk=";
+   };
+ 
+   build-system = [
