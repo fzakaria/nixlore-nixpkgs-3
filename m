@@ -1,33 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.armsx2: init at 3.0.4
-Date: Sun, 27 Dec 2026 23:22:40 +0000
-Message-ID: <604965.r6524388037@nixpkgs.nixlore.dev>
-In-Reply-To: <604965@nixpkgs.nixlore.dev>
-References: <604965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen: enable structuredAttrs
+Date: Sun, 27 Dec 2026 23:22:45 +0000
+Message-ID: <607807.rc5069039028@nixpkgs.nixlore.dev>
+In-Reply-To: <607807.rc5068917957@nixpkgs.nixlore.dev>
+References: <607807@nixpkgs.nixlore.dev> <607807.rc5068917957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604965#pullrequestreview-6524388037
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607807#discussion_r5069039028
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Limited to the new core, `retroarch-free` and `retroarch-full` not built.
-
-Command: `nixpkgs-review pr 604965 --package libretro.armsx2`
-Commit: `69dfffb9e8c16291a55d52a829e3c259689c0322`
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- libretro.armsx2
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Put structuredAttrs on the line above the existing strictDeps.
