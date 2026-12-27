@@ -1,40 +1,30 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/19] xfce4-xkb-plugin: 0.9.0 -> 0.9.1
-Date: Sun, 27 Dec 2026 15:39:16 +0000
-Message-ID: <608103.patch.2856d2059f55@nixpkgs.nixlore.dev>
-In-Reply-To: <608103@nixpkgs.nixlore.dev>
-References: <608103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 2.1.4 -> 2.1.5
+Date: Sun, 27 Dec 2026 15:41:02 +0000
+Message-ID: <608099.c8124062095@nixpkgs.nixlore.dev>
+In-Reply-To: <608099@nixpkgs.nixlore.dev>
+References: <608099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608103/commits/2856d2059f5575ba909d5dc5b8d0c411e438a8c6
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608099#issuecomment-8124062095
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/panel-plugins/xfce4-xkb-plugin/-/compare/xfce4-xkb-plugin-0.9.0...xfce4-xkb-plugin-0.9.1
----
- pkgs/by-name/xf/xfce4-xkb-plugin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@agilesteel wants to merge this PR.
 
-diff --git a/pkgs/by-name/xf/xfce4-xkb-plugin/package.nix b/pkgs/by-name/xf/xfce4-xkb-plugin/package.nix
-index e10dc5a10631..f5179c8a2674 100644
---- a/pkgs/by-name/xf/xfce4-xkb-plugin/package.nix
-+++ b/pkgs/by-name/xf/xfce4-xkb-plugin/package.nix
-@@ -22,14 +22,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xfce4-xkb-plugin";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.xfce.org";
-     owner = "panel-plugins";
-     repo = "xfce4-xkb-plugin";
-     tag = "xfce4-xkb-plugin-${finalAttrs.version}";
--    hash = "sha256-yLlUKp7X8bylJs7ioQJ36mfqFlsiZXOgFXa0ZP7AG1E=";
-+    hash = "sha256-QEDKQGSi7KeWSM5nvJnoDEfXOe4Ej6Cj959/7P57jCo=";
-   };
- 
-   strictDeps = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: agilesteel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: agilesteel is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
