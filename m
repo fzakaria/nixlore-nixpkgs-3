@@ -1,54 +1,44 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "Jeremy Fleischman" <me@jfly.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/librespeed: make gixy happy
-Date: Sun, 27 Dec 2026 18:30:32 +0000
-Message-ID: <608161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/librespeed: make gixy happy
+Date: Sun, 27 Dec 2026 18:30:33 +0000
+Message-ID: <608161.patch.d4fb0a297a86@nixpkgs.nixlore.dev>
+In-Reply-To: <608161@nixpkgs.nixlore.dev>
+References: <608161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608161/commits/d4fb0a297a86727df93f03c52af93d0bc4871825
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We recently switched to a newer version of gixy, which comes with a bunch of new checks. See
+We recently switched to a newer version of gixy, which comes with a
+bunch of new checks. See
 <https://github.com/NixOS/nixpkgs/commit/8b923b8a147b4bfa491104dfceb5f37d33446905>
 
-Our new gixy does not like the `proxy_buffering off;` directive we use here (<https://gixy.io/plugins/proxy_buffering_off/>), but it's necessary.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Our new gixy does not like the `proxy_buffering off;` directive we use here
+(<https://gixy.io/plugins/proxy_buffering_off/>), but it's necessary.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608161
-base-commit: 92826b07176ec63b761a82b450223d1009a61a3d
+ nixos/modules/services/web-apps/librespeed.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/librespeed.nix b/nixos/modules/services/web-apps/librespeed.nix
+index 57274d278509..76a7cbfdccb3 100644
+--- a/nixos/modules/services/web-apps/librespeed.nix
++++ b/nixos/modules/services/web-apps/librespeed.nix
+@@ -316,8 +316,13 @@ in
+         settings = lib.mapAttrs (n: v: lib.mkDefault v) opt.settings.default;
+       };
+ 
+-      nginx.virtualHosts = lib.mkIf (cfg.frontend.enable && cfg.frontend.useNginx) {
+-        ${cfg.domain} = {
++      nginx = lib.mkIf (cfg.frontend.enable && cfg.frontend.useNginx) {
++        checkConfig.skips = [
++          # Disabling proxy buffering is necessary to get accurate test results.
++          # Otherwise you're just measuring the speed between nginx and librespeed!
++          "proxy_buffering_off"
++        ];
++        virtualHosts.${cfg.domain} = {
+           forceSSL = true;
+           locations = {
+             "/".root = librespeedAssets;
