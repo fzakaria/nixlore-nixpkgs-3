@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] libretro.beetle-supafaust: fix build on darwin
-Date: Sun, 27 Dec 2026 23:44:39 +0000
-Message-ID: <608274.patch.318b44adc24f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] libretro.bluemsx: fix build on darwin
+Date: Sun, 27 Dec 2026 23:44:40 +0000
+Message-ID: <608274.patch.6bc92c113bff@nixpkgs.nixlore.dev>
 In-Reply-To: <608274@nixpkgs.nixlore.dev>
 References: <608274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608274/commits/318b44adc24f5e4c6cd50bbb688ecccf8f9e413e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608274/commits/6bc92c113bffb3ccdd4056f0220e30d664a16da8
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-6)
 ---
- .../by-name/li/libretroPackages/cores/beetle-supafaust.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/li/libretroPackages/cores/bluemsx.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-supafaust.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-supafaust.nix
-index 0e713e6f46da..43d8166782c7 100644
---- a/pkgs/by-name/li/libretroPackages/cores/beetle-supafaust.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/beetle-supafaust.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   fetchFromGitHub,
-   mkLibretroCore,
- }:
-@@ -14,6 +15,12 @@ mkLibretroCore {
-     hash = "sha256-malpQAapdRY/V4y2Csm36+Bo1WCRcAWnx4C4okC5S4k=";
+diff --git a/pkgs/by-name/li/libretroPackages/cores/bluemsx.nix b/pkgs/by-name/li/libretroPackages/cores/bluemsx.nix
+index 0bcb1d1e399c..52860800638b 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/bluemsx.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/bluemsx.nix
+@@ -14,6 +14,20 @@ mkLibretroCore {
+     hash = "sha256-i2BMqa4jl4KZLBiaKJKVu1QAh9AgAWvp1t9h+k4+dmA=";
    };
  
-+  # macOS has no sem_timedwait()
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace mednafen/config.h \
-+      --replace-fail "#define HAVE_SEM_TIMEDWAIT 1" ""
++  # get_crc_table() returns a table of z_crc_t, not of unsigned long
++  postPatch = ''
++    substituteInPlace Src/Unzip/{crypt.h,unzip.c,zip.c} \
++      --replace-fail "const unsigned long* pcrc_32_tab" "const z_crc_t* pcrc_32_tab"
++    substituteInPlace Src/Unzip/crypt.h \
++      --replace-fail "const unsigned long *pcrc_32_tab" "const z_crc_t *pcrc_32_tab"
 +  '';
 +
-   makefile = "Makefile";
- 
++  env.NIX_CFLAGS_COMPILE = toString [
++    # The bundled zlib defines fdopen to NULL on darwin
++    "-Dfdopen=fdopen"
++    "-Wno-error=incompatible-pointer-types"
++  ];
++
    meta = {
+     description = "Port of BlueMSX to libretro";
+     homepage = "https://github.com/libretro/blueMSX-libretro";
