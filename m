@@ -1,56 +1,198 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.apache-beam: 2.77.0 -> 2.79.0
-Date: Sun, 27 Dec 2026 12:10:35 +0000
-Message-ID: <608023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.apache-beam: 2.77.0 -> 2.79.0
+Date: Sun, 27 Dec 2026 12:10:36 +0000
+Message-ID: <608023.patch.dd8fcd5cf67c@nixpkgs.nixlore.dev>
+In-Reply-To: <608023@nixpkgs.nixlore.dev>
+References: <608023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608023/commits/dd8fcd5cf67c7fd8fb6fd538d992f604517778b4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227121035.02YCRd0rkJECxKNP-jgr9G5IsJnKKvRfeqRv6c2isa0@z>
-
 
 Diff: https://github.com/apache/beam/compare/v2.77.0...v2.79.0
+
 Changelog: https://github.com/apache/beam/blob/v2.79.0/CHANGES.md
-
-cc @ndl
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608023
-base-commit: fed93e3eaa506cc3171f896983f8a566b467dbf2
+ .../python-modules/apache-beam/default.nix    | 49 ++++++++++++-------
+ 1 file changed, 31 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/python-modules/apache-beam/default.nix b/pkgs/development/python-modules/apache-beam/default.nix
+index 58d9e503ce28..c0ed8aa2d840 100644
+--- a/pkgs/development/python-modules/apache-beam/default.nix
++++ b/pkgs/development/python-modules/apache-beam/default.nix
+@@ -9,7 +9,6 @@
+   distlib,
+   grpcio-tools,
+   jinja2,
+-  jsonpickle,
+   jsonschema,
+   mypy-protobuf,
+   redis,
+@@ -26,9 +25,11 @@
+   fasteners,
+   grpcio,
+   httplib2,
++  jsonpickle,
+   numpy,
+   objsize,
+   orjson,
++  packaging,
+   pillow,
+   proto-plus,
+   protobuf,
+@@ -37,8 +38,10 @@
+   pymongo,
+   python-dateutil,
+   pytz,
++  pyyaml,
+   regex,
+   requests,
++  sortedcontainers,
+   typing-extensions,
+   zstandard,
+ 
+@@ -54,9 +57,9 @@
+   pyhamcrest,
+   pytest-xdist,
+   pytestCheckHook,
+-  pyyaml,
+   requests-mock,
+   scikit-learn,
++  six,
+   sqlalchemy,
+   tenacity,
+   testcontainers,
+@@ -66,14 +69,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "apache-beam";
+-  version = "2.77.0";
++  version = "2.79.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "apache";
+     repo = "beam";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JaIMkMLXfkst8HZs4fFUgRBDZ2YzyyfZd/wrgDkjp3A=";
++    hash = "sha256-yPPWOEb3qF/cCdz6lI/YslSJJe1SY4fSrNwa15jGQhM=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/sdks/python";
+@@ -87,14 +90,7 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "distlib==0.4.3" "distlib" \
+-      --replace-fail "cython>=3.2.6,<4" "cython" \
+-      --replace-fail "numpy>=1.14.3,<2.5.0" "numpy" \
+-      --replace-fail "==" ">="
+-
+     substituteInPlace setup.py \
+-      --replace-fail "numpy>=1.14.3,<2.5.0" "numpy" \
+       --replace-fail "  copy_tests_from_docs()" ""
+   '';
+ 
+@@ -106,16 +102,24 @@ buildPythonPackage (finalAttrs: {
+     jsonpickle
+     jsonschema
+     mypy-protobuf
++    numpy
++    packaging
++    pyyaml
+     redis
+     setuptools
+     yapf
+   ];
+ 
++  pythonRelaxBuildSystem = [
++    "distlib"
++    "grpcio-tools"
++    "mypy-protobuf"
++  ];
++
+   pythonRelaxDeps = [
+-    "numpy"
+     "objsize"
+-    "pillow"
+-    "protobuf"
++    # Beam still caps python-dateutil at <3, while nixpkgs provides 4.x.
++    "python-dateutil"
+   ];
+   dependencies = [
+     beartype
+@@ -127,9 +131,11 @@ buildPythonPackage (finalAttrs: {
+     fasteners
+     grpcio
+     httplib2
++    jsonpickle
+     numpy
+     objsize
+     orjson
++    packaging
+     pillow
+     proto-plus
+     protobuf
+@@ -138,8 +144,10 @@ buildPythonPackage (finalAttrs: {
+     pymongo
+     python-dateutil
+     pytz
++    pyyaml
+     regex
+     requests
++    sortedcontainers
+     typing-extensions
+     zstandard
+   ];
+@@ -148,7 +156,10 @@ buildPythonPackage (finalAttrs: {
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+-  pythonImportsCheck = [ "apache_beam" ];
++  pythonImportsCheck = [
++    "apache_beam"
++    "apache_beam.cli.main"
++  ];
+ 
+   nativeCheckInputs = [
+     docstring-parser
+@@ -164,6 +175,7 @@ buildPythonPackage (finalAttrs: {
+     pyyaml
+     requests-mock
+     scikit-learn
++    six
+     sqlalchemy
+     tenacity
+     testcontainers
+@@ -253,9 +265,6 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   disabledTests = [
+-    # ConnectionResetError: [Errno 104] Connection reset by peer
+-    "test_process_exits_on_unsafe_hard_delete_with_manager"
+-
+     # importlib.metadata.PackageNotFoundError: No package metadata was found for pip
+     "test_populate_requirements_cache_uses_find_links"
+ 
+@@ -336,6 +345,9 @@ buildPythonPackage (finalAttrs: {
+     "test_csv_splitter_08_comment"
+     # nan instead of None for missing values:
+     "test_convert_with_none"
++    # Pandas 3 returns int for RangeIndex.idxmin/idxmax but numpy.int64 for the generic Index used
++    # in Beam's proxy:
++    "test_idxmin_idxmax_with_empty_partition"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     #  PermissionError: [Errno 13] Permission denied: '/tmp/...'
+@@ -407,6 +419,7 @@ buildPythonPackage (finalAttrs: {
+   meta = {
+     description = "Unified model for defining both batch and streaming data-parallel processing pipelines";
+     homepage = "https://beam.apache.org/";
++    mainProgram = "beam";
+     changelog = "https://github.com/apache/beam/blob/${finalAttrs.src.tag}/CHANGES.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ ndl ];
