@@ -1,25 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] dolibarr: 24.0.4 -> 24.0.5
-Date: Sat, 02 Jan 2027 08:42:35 +0000
-Message-ID: <610489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] arrow-cpp: enable strictDeps, add cmakeConfigModules and test, use tag
+Date: Sun, 27 Dec 2026 11:56:33 +0000
+Message-ID: <608021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610489
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608021
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102084235.hAD2ZDEKykp3o9Bc3orFEo_sNwjCEsL9d6HaMMatXqY@z>
+Message-ID: <20261227115633.Ky8sfj-mMBxMN68GEZ0ETmKue3B7YWm2Gmp-CuAAdCI@z>
 
+#178468
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -46,8 +47,6 @@ Message-ID: <20270102084235.hAD2ZDEKykp3o9Bc3orFEo_sNwjCEsL9d6HaMMatXqY@z>
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-Assisted-by: OpenCode (mistral-5-flash)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610489
-base-commit: 616b8a16ce41e37b72b0e5437b2b489ba0978532
+GitHub: https://github.com/NixOS/nixpkgs/pull/608021
+base-commit: 03bc95eee5f5f3953436cf386aa4de4c6c5f2a30
