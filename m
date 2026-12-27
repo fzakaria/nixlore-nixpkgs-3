@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OVMF: backport TPM fixes
-Date: Sun, 27 Dec 2026 16:18:45 +0000
-Message-ID: <608033.c8124821783@nixpkgs.nixlore.dev>
-In-Reply-To: <608033@nixpkgs.nixlore.dev>
-References: <608033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-26.11] ibus: 1.5.34 -> 1.5.35
+Date: Sun, 27 Dec 2026 16:18:59 +0000
+Message-ID: <608107.merged.1798388339@nixpkgs.nixlore.dev>
+In-Reply-To: <608107@nixpkgs.nixlore.dev>
+References: <608107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608033#issuecomment-8124821783
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608107
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #608119
+Merged into staging-26.11 as 4f402710e09c5f7c9d5320d419ca973c53a76aaa.
