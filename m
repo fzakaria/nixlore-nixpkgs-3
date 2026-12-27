@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netbird: keep routing policy rules under systemd-networkd
-Date: Sun, 27 Dec 2026 10:09:52 +0000
-Message-ID: <605664.c8117687993@nixpkgs.nixlore.dev>
-In-Reply-To: <605664@nixpkgs.nixlore.dev>
-References: <605664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.setuptools-dso: 2.12.3 -> 2.12.4
+Date: Sun, 27 Dec 2026 10:10:04 +0000
+Message-ID: <558010.closed.1798366204@nixpkgs.nixlore.dev>
+In-Reply-To: <558010@nixpkgs.nixlore.dev>
+References: <558010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605664#issuecomment-8117687993
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558010
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we not need `ManageForeignRoutes` also?
+Closed without merging.
