@@ -1,34 +1,44 @@
-From: "Jeremy Fleischman" <me@jfly.fyi>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] q-text-as-data: skip python metadata check
-Date: Sun, 27 Dec 2026 18:00:54 +0000
-Message-ID: <608149.patch.8b67bb53bf8c@nixpkgs.nixlore.dev>
-In-Reply-To: <608149@nixpkgs.nixlore.dev>
-References: <608149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apache-beam: 2.77.0 -> 2.79.0
+Date: Sun, 27 Dec 2026 18:01:17 +0000
+Message-ID: <608023.c8126874704@nixpkgs.nixlore.dev>
+In-Reply-To: <608023@nixpkgs.nixlore.dev>
+References: <608023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608149/commits/8b67bb53bf8c571a50be04b6409a476efd388c64
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608023#issuecomment-8126874704
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternatively, we change the pname of this package to just `q`, but we
-already have another package called `q`.
----
- pkgs/by-name/q-/q-text-as-data/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/q-/q-text-as-data/package.nix b/pkgs/by-name/q-/q-text-as-data/package.nix
-index 93b9dd4d2af3..7b68902efd58 100644
---- a/pkgs/by-name/q-/q-text-as-data/package.nix
-+++ b/pkgs/by-name/q-/q-text-as-data/package.nix
-@@ -26,6 +26,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   doCheck = false;
- 
-+  # Python project name is just "q".
-+  dontCheckPythonMetadata = true;
-+
-   patchPhase = ''
-     # remove broken symlink
-     rm bin/qtextasdata.py
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608023 --package python314Packages.apache-beam --package python313Packages.apache-beam`
+Commit: `b46221b45ff87b37cc9832c65d152be6a2d94329`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.apache-beam
+- python314Packages.apache-beam
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.apache-beam
+- python313Packages.apache-beam
+
+---
+### `aarch64-darwin`
+
+  ❌ 2 packages failed to build:
+
+- python314Packages.apache-beam
+- python313Packages.apache-beam
