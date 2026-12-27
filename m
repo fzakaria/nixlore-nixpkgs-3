@@ -1,39 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] do-agent: 3.18.17 -> 3.18.18
-Date: Sun, 27 Dec 2026 19:42:31 +0000
-Message-ID: <608188.patch.4fdb50370af4@nixpkgs.nixlore.dev>
-In-Reply-To: <608188@nixpkgs.nixlore.dev>
-References: <608188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] treewide: enable `doInstallCheck` for programs that declare a `versionCheckHook`
+Date: Sun, 27 Dec 2026 19:42:34 +0000
+Message-ID: <601965.c8128864080@nixpkgs.nixlore.dev>
+In-Reply-To: <601965@nixpkgs.nixlore.dev>
+References: <601965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608188/commits/4fdb50370af4a1f9920e4e0486addcb2de3975af
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601965#issuecomment-8128864080
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 627b426715a68c8fcd2ee5390f9a9130bd4542c8)
----
- pkgs/by-name/do/do-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · b529353b564acc3718a4b5a47abd4fa24c0b98c6 → 23e8407823952703e8268c8b5bd1e9d863a2c3f8
+```sh
+npb -p av1an-unwrapped -p ccache -p cert-x-gen -p cliamp -p clifm -p doxx -p droast -p famly-fetch -p github-copilot-cli -p go-mockery_2 -p gocatcli -p hx-lsp -p mamba-cpp -p md-lsp -p mdserve -p netbird 8
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-diff --git a/pkgs/by-name/do/do-agent/package.nix b/pkgs/by-name/do/do-agent/package.nix
-index b56a70056b58..950fff649d78 100644
---- a/pkgs/by-name/do/do-agent/package.nix
-+++ b/pkgs/by-name/do/do-agent/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "do-agent";
--  version = "3.18.17";
-+  version = "3.18.18";
- 
-   src = fetchFromGitHub {
-     owner = "digitalocean";
-     repo = "do-agent";
-     tag = finalAttrs.version;
--    sha256 = "sha256-P+AirJUMmCIitsHyGbAD8KK4ab/Vk7c8xZG1FhgUDPE=";
-+    sha256 = "sha256-UsEktFMoGN2Draf6/tG6fCyGY1adzyK3eos4607FE0o=";
-   };
- 
-   ldflags = [
+### `aarch64-linux`
+
+❌ → ❌ · 1 package
+- `nushell.tests.pluginCompat`
+
+✅ → ✅ · 41 packages
+- `av1an-unwrapped`
+- `ccache`
+- `cert-x-gen`
+- `cliamp`
+- `clifm`
+- `doxx`
+- `droast`
+- `famly-fetch`
+- `github-copilot-cli`
+- `go-mockery_2`
+- `gocatcli`
+- `hx-lsp`
+- `mamba-cpp`
+- `md-lsp`
+- `mdserve`
+- `netbird.tests.netbird-management`
+- `netbird.tests.netbird-proxy`
+- `netbird.tests.netbird-relay`
+- `netbird.tests.netbird-signal`
+- `netbird.tests.netbird-ui`
+- `netbird.tests.netbird-upload`
+- `netbird.tests.nixos`
+- `netbird`
+- `nftrace`
+- `nh`
+- `nushell.tests.withPlugins`
+- `nushell`
+- `reef`
+- `shuffledns`
+- `stardust-xr-non-spatial-input`
+- `swaylock-plugin`
+- `tdf`
+- `trzsz-ssh`
+- `tuxedo-rs`
+- `udpspeeder`
+- `undercut-f1`
+- `xdcc-cli`
+- `yetris`
+- `yuhaiin`
+- `zint-qt.tests.cmake-config`
+- `zint-qt`
