@@ -1,51 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "plaflamme" <plaflamme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upsun: 5.19.1 -> 5.19.2
-Date: Sun, 27 Dec 2026 22:40:24 +0000
-Message-ID: <608254.patch.134df3c54341@nixpkgs.nixlore.dev>
-In-Reply-To: <608254@nixpkgs.nixlore.dev>
-References: <608254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.armsx2: init at 3.0.4
+Date: Sun, 27 Dec 2026 22:41:09 +0000
+Message-ID: <604965.c8132291501@nixpkgs.nixlore.dev>
+In-Reply-To: <604965@nixpkgs.nixlore.dev>
+References: <604965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608254/commits/134df3c54341b1727f84b909f0dad8f8bacdea51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604965#issuecomment-8132291501
+X-GitHub-Login: plaflamme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/up/upsun/versions.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+@iedame thanks for the review
 
-diff --git a/pkgs/by-name/up/upsun/versions.json b/pkgs/by-name/up/upsun/versions.json
-index ba4e0e08a3d9..893d97e7b70e 100644
---- a/pkgs/by-name/up/upsun/versions.json
-+++ b/pkgs/by-name/up/upsun/versions.json
-@@ -1,19 +1,19 @@
- {
--  "version": "5.19.1",
-+  "version": "5.19.2",
-   "darwin-amd64": {
--    "hash": "sha256-0AMeJ6g0Gsd2soiwNCKHvQZi8NxtRDc50i01Lv2+MwQ=",
--    "url": "https://github.com/upsun/cli/releases/download/v5.19.1/upsun_5.19.1_darwin_all.tar.gz"
-+    "hash": "sha256-BRhpHgi1oxDr7DqmktMbUu39c9JnCoMbdo9Acw9jlM0=",
-+    "url": "https://github.com/upsun/cli/releases/download/v5.19.2/upsun_5.19.2_darwin_all.tar.gz"
-   },
-   "darwin-arm64": {
--    "hash": "sha256-0AMeJ6g0Gsd2soiwNCKHvQZi8NxtRDc50i01Lv2+MwQ=",
--    "url": "https://github.com/upsun/cli/releases/download/v5.19.1/upsun_5.19.1_darwin_all.tar.gz"
-+    "hash": "sha256-BRhpHgi1oxDr7DqmktMbUu39c9JnCoMbdo9Acw9jlM0=",
-+    "url": "https://github.com/upsun/cli/releases/download/v5.19.2/upsun_5.19.2_darwin_all.tar.gz"
-   },
-   "linux-amd64": {
--    "hash": "sha256-dkVyQtzIa2/ecBEqcD5ANrWAGZSMw8s4EC8hWkxNRck=",
--    "url": "https://github.com/upsun/cli/releases/download/v5.19.1/upsun_5.19.1_linux_amd64.tar.gz"
-+    "hash": "sha256-SrXiZwbtU7C+QOZBBkZXmUSzNKvdCpIx5gGPhuWiGEg=",
-+    "url": "https://github.com/upsun/cli/releases/download/v5.19.2/upsun_5.19.2_linux_amd64.tar.gz"
-   },
-   "linux-arm64": {
--    "hash": "sha256-jQsmW2lnYlSYJoRNP8jAeqOOhfUrNpeBKu1wwTpwuyc=",
--    "url": "https://github.com/upsun/cli/releases/download/v5.19.1/upsun_5.19.1_linux_arm64.tar.gz"
-+    "hash": "sha256-6SWmMQJiftb1x6OVNXGZtWzBS8glAq2OLybBu8pSW08=",
-+    "url": "https://github.com/upsun/cli/releases/download/v5.19.2/upsun_5.19.2_linux_arm64.tar.gz"
-   }
- }
+> The commit should match the PR title libretro.armsx2: init at 3.0.4, also please read AI policy and include Assisted-by: in the commit.
+
+Fixed.
+
+> Diff with some suggested changes.
+
+Amended the commit with your suggestions.
+
+> Did you run a game with this exact build?
+
+Yes (caveat below)
+
+> If it worked, do you have shaderc in your library path?
+
+I did have to add `shaderc` to `LD_LIBRARY_PATH` of retroarch, using `--add-rpath` is a much better solution.
