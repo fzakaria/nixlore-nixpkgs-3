@@ -1,35 +1,41 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giac: avoid emptying out test scripts
-Date: Sun, 27 Dec 2026 23:58:03 +0000
-Message-ID: <608187.c8133729181@nixpkgs.nixlore.dev>
-In-Reply-To: <608187@nixpkgs.nixlore.dev>
-References: <608187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fsharp: fix license
+Date: Sun, 27 Dec 2026 23:58:10 +0000
+Message-ID: <608278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608187#issuecomment-8133729181
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608278
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result for [#608187](https://github.com/NixOS/nixpkgs/pull/608187)
+License was changed from ASL -> MIT in 2017 in 8c7d7905c [0].
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+[0]: https://github.com/dotnet/fsharp/commit/8c7d7905c
 
-Command: `nixpkgs-review pr 608187`
-Commit: [`0ff9bdf24cbdd596144c9695f8880875a6774bb5`](https://github.com/NixOS/nixpkgs/commit/0ff9bdf24cbdd596144c9695f8880875a6774bb5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0ff9bdf24cbdd596144c9695f8880875a6774bb5..pull/608187/head))
-Merge: [`90a1d437c0f3025dbce59ec38473d9751ce57586`](https://github.com/NixOS/nixpkgs/commit/90a1d437c0f3025dbce59ec38473d9751ce57586)
 
-Logs: https://github.com/alejo7797/nixpkgs-review-gha/actions/runs/52167830889/attempts/4
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- sage
-- sageWithDoc
-
-  :white_check_mark: 1 package built:
-
-- giac
+GitHub: https://github.com/NixOS/nixpkgs/pull/608278
+base-commit: 9fd42b102a11ac7697f4d375e9b1fd7b8066e64e
