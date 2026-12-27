@@ -1,29 +1,24 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: support darwin
-Date: Sun, 27 Dec 2026 05:56:18 +0000
-Message-ID: <604033.rc5064772429@nixpkgs.nixlore.dev>
-In-Reply-To: <604033.patch.191c899a4244@nixpkgs.nixlore.dev>
-References: <604033@nixpkgs.nixlore.dev> <604033.patch.191c899a4244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] navidromePlugins.oidc-plugin: init at 0.0.2
+Date: Sun, 27 Dec 2026 11:02:51 +0000
+Message-ID: <607997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#discussion_r5064772429
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607997
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227055618.GwcvtXoTXIiqzayKAWTi3dqCsGYqqXRrpNBo2RjQS7U@z>
 
-> diff --git a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
-> @@ -18,30 +19,46 @@ python3Packages.buildPythonApplication (finalAttrs: {
-> [...]
-> -  nativeBuildInputs = [
-> -    wrapGAppsHook3
-> -    gobject-introspection
-> +  patches = lib.optionals stdenv.hostPlatform.isDarwin [
-> +    # upstream hardcodes "/Users/<user>/Library/Application Support" as the
-> +    # config dir on darwin, ignoring $XDG_CONFIG_HOME; use the same XDG
-> +    # directory as the Linux build
-> +    ./darwin-posix-config.patch
+Bot-based backport to `release-26.11`, triggered by a label in #604810.
 
-```suggestion
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607997
+base-commit: f4caba2834e20d59ad05599a46f9414382ce58e3
