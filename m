@@ -1,51 +1,83 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.graphene: migrate to finalAttrs
-Date: Sun, 27 Dec 2026 17:54:24 +0000
-Message-ID: <608147.patch.0e2de8f84044@nixpkgs.nixlore.dev>
-In-Reply-To: <608147@nixpkgs.nixlore.dev>
-References: <608147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: fix build with cargo 1.100
+Date: Sun, 27 Dec 2026 17:55:05 +0000
+Message-ID: <608070.c8126753050@nixpkgs.nixlore.dev>
+In-Reply-To: <608070@nixpkgs.nixlore.dev>
+References: <608070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608147/commits/0e2de8f84044053c6d94c75e6efdad400cdd48c7
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608070#issuecomment-8126753050
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/graphene/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · f9fdaf85cdddb945ada12e188faee8b9a635082c → 744b0b31bd4afadd8373940b5a469712d3648516
+```sh
+npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base f9fdaf85cdddb945ada12e188faee8b9a635082c --head 744b0b31bd4afadd8373940b5a469712d3648516
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-diff --git a/pkgs/development/python-modules/graphene/default.nix b/pkgs/development/python-modules/graphene/default.nix
-index 0436e2965ecc..5cbddfcf4319 100644
---- a/pkgs/development/python-modules/graphene/default.nix
-+++ b/pkgs/development/python-modules/graphene/default.nix
-@@ -13,7 +13,7 @@
-   python-dateutil,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "graphene";
-   version = "3.4.3";
-   pyproject = true;
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "graphql-python";
-     repo = "graphene";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-K1IGKK3nTsRBe2D/cKJ/ahnAO5xxjf4gtollzTwt1zU=";
-   };
- 
-@@ -67,8 +67,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "GraphQL Framework for Python";
-     homepage = "https://github.com/graphql-python/graphene";
--    changelog = "https://github.com/graphql-python/graphene/releases/tag/v${version}";
-+    changelog = "https://github.com/graphql-python/graphene/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ sarahec ];
-   };
--}
-+})
+### `x86_64-linux`
+
+🚫 → 🚫 · 2 packages
+- `python314Packages.multiscale-spatial-image`
+- `python314Packages.ngff-zarr`
+
+🚫 → ✅ · 10 packages (9 unique)
+- `python314Packages.itkwasm-downsample-emscripten`
+- `python314Packages.itkwasm-downsample-wasi`
+- `python314Packages.itkwasm-downsample`
+- `python314Packages.itkwasm-image-io-emscripten`
+- `python314Packages.itkwasm-image-io-wasi`
+- `python314Packages.itkwasm-image-io`
+- `python314Packages.itkwasm`
+- `python314Packages.wasmtime` = `wasmtime.tests.python3-wasmtime`
+- `umple-lsp`
+
+❌ → ✅ · 3 packages
+- `wasmtime_36`
+- `wasmtime_48`
+- `wasmtime`
+
+### `aarch64-linux`
+
+🚫 → ✅ · 10 packages (9 unique)
+- `python314Packages.itkwasm-downsample-emscripten`
+- `python314Packages.itkwasm-downsample-wasi`
+- `python314Packages.itkwasm-downsample`
+- `python314Packages.itkwasm-image-io-emscripten`
+- `python314Packages.itkwasm-image-io-wasi`
+- `python314Packages.itkwasm-image-io`
+- `python314Packages.itkwasm`
+- `python314Packages.wasmtime` = `wasmtime.tests.python3-wasmtime`
+- `umple-lsp`
+
+❌ → ✅ · 3 packages
+- `wasmtime_36`
+- `wasmtime_48`
+- `wasmtime`
+
+### `aarch64-darwin`
+
+🚫 → ✅ · 10 packages (9 unique)
+- `python314Packages.itkwasm-downsample-emscripten`
+- `python314Packages.itkwasm-downsample-wasi`
+- `python314Packages.itkwasm-downsample`
+- `python314Packages.itkwasm-image-io-emscripten`
+- `python314Packages.itkwasm-image-io-wasi`
+- `python314Packages.itkwasm-image-io`
+- `python314Packages.itkwasm`
+- `python314Packages.wasmtime` = `wasmtime.tests.python3-wasmtime`
+- `umple-lsp`
+
+❌ → ✅ · 3 packages
+- `wasmtime_36`
+- `wasmtime_48`
+- `wasmtime`
