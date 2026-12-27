@@ -1,12 +1,12 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] beekeeper-studio: 6.3.5 -> 6.3.7
-Date: Sun, 27 Dec 2026 22:14:37 +0000
-Message-ID: <608241.patch.37aac41d1f5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] beekeeper-studio: fix Vulkan driver discovery
+Date: Sun, 27 Dec 2026 22:14:38 +0000
+Message-ID: <608241.patch.425ed5e5c1ff@nixpkgs.nixlore.dev>
 In-Reply-To: <608241@nixpkgs.nixlore.dev>
 References: <608241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608241/commits/37aac41d1f5cbe2056bff41b1f3c3c267a3074f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608241/commits/425ed5e5c1ff9e477b0cba037cc8509306ef270d
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,32 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (GPT-6.3-Astra)
 ---
- pkgs/by-name/be/beekeeper-studio/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/be/beekeeper-studio/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/be/beekeeper-studio/package.nix b/pkgs/by-name/be/beekeeper-studio/package.nix
-index 22c8acd159f5..6b28980bd854 100644
+index 6b28980bd854..bb5cbee55c4e 100644
 --- a/pkgs/by-name/be/beekeeper-studio/package.nix
 +++ b/pkgs/by-name/be/beekeeper-studio/package.nix
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
- 
-   pname = "beekeeper-studio";
--  version = "6.3.5";
-+  version = "6.3.7";
- 
-   src =
-     let
-@@ -58,9 +58,9 @@ stdenv.mkDerivation (finalAttrs: {
-     fetchurl {
-       url = "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v${finalAttrs.version}/${asset}";
-       hash = selectSystem {
--        x86_64-linux = "sha256-CpNklsnv5XrKI2DNsvYgprvfp91OcprhJTWe1Um4uJc=";
--        aarch64-linux = "sha256-GRqOwRxIjXA/rM6HVq12E10HX7dByRMIYnggyg4FQbs=";
--        aarch64-darwin = "sha256-lixTKoe9nBYPZSllDc/0zs5UrL3sRgq7aKns+OxGUbE=";
-+        x86_64-linux = "sha256-3siUUGAGmCsey47I6+JJ2HYBI+tcmveJsMFL1wlWGj8=";
-+        aarch64-linux = "sha256-EJ1SZ/qQFGkQhEMhwK+4yVxAixepXFBhbfZXZY2BdJA=";
-+        aarch64-darwin = "sha256-M73JpgF6Z+GPvacoqBRcrDZ2qiQ+AT0sEDGYLtysmHg=";
-       };
-     };
- 
+@@ -100,7 +100,6 @@ stdenv.mkDerivation (finalAttrs: {
+     alsa-lib
+     expat
+     libgbm
+-    vulkan-loader
+     krb5
+     unixodbc
+   ];
+@@ -116,6 +115,10 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail '"/opt/Beekeeper Studio/beekeeper-studio"' "beekeeper-studio"
+     mkdir -p $out/opt $out/bin
+     cp -r opt/"Beekeeper Studio" $out/opt/beekeeper-studio
++
++    # The bundled Vulkan loader cannot find drivers on NixOS.
++    ln -sf -t $out/opt/beekeeper-studio ${lib.getLib vulkan-loader}/lib/libvulkan.so.1
++
+     makeWrapper $out/opt/beekeeper-studio/beekeeper-studio-bin $out/bin/beekeeper-studio \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+   ''
