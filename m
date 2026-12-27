@@ -1,32 +1,15 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-ptz: use GitHub releases in updateScript
-Date: Sun, 27 Dec 2026 11:17:02 +0000
-Message-ID: <608007.patch.93d3169e6f95@nixpkgs.nixlore.dev>
-In-Reply-To: <608007@nixpkgs.nixlore.dev>
-References: <608007@nixpkgs.nixlore.dev>
+Subject: Re: nixos/networking: Warnings about non-existing settings
+Date: Sun, 27 Dec 2026 11:17:28 +0000
+Message-ID: <573091.c8119018715@nixpkgs.nixlore.dev>
+In-Reply-To: <573091@nixpkgs.nixlore.dev>
+References: <573091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608007/commits/93d3169e6f95b0dee67af5206978c4f13550742d
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573091#issuecomment-8119018715
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- .../ob/obs-studio-plugin-set/plugins/obs-ptz/package.nix        | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-ptz/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-ptz/package.nix
-index 9476614e256b..bab0058c3b9a 100644
---- a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-ptz/package.nix
-+++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-ptz/package.nix
-@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "ENABLE_JOYSTICK" true)
-   ];
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
- 
-   meta = {
-     description = "Plugin for OBS Studio to control pan, tilt and zoom cameras";
+This should be solved by https://github.com/NixOS/nixpkgs/pull/607374.
