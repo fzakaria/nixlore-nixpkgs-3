@@ -1,27 +1,20 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests/snid: test that it proxies
-Date: Sun, 27 Dec 2026 11:20:52 +0000
-Message-ID: <508142.c8119079243@nixpkgs.nixlore.dev>
-In-Reply-To: <508142@nixpkgs.nixlore.dev>
-References: <508142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] portable generation of configuration files
+Date: Sun, 27 Dec 2026 11:22:16 +0000
+Message-ID: <577887.rc5065982086@nixpkgs.nixlore.dev>
+In-Reply-To: <577887.patch.126525368651@nixpkgs.nixlore.dev>
+References: <577887@nixpkgs.nixlore.dev> <577887.patch.126525368651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508142#issuecomment-8119079243
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577887#discussion_r5065982086
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/pkgs-lib/config-files.nix b/pkgs/pkgs-lib/config-files.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 508142 --package nixosTests.snid`
-Commit: `664dddb64b0e97b326fa3898315ea3ada0df8bd0`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- nixosTests.snid
+```suggestion
+  modules ? [ ],
+}:
+```
