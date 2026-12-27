@@ -1,51 +1,49 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] insert-dylib: 0-unstable-2016-08-28 -> 0-unstable-2026-11-16
-Date: Sun, 27 Dec 2026 00:57:23 +0000
-Message-ID: <607836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] insert-dylib: 0-unstable-2016-08-28 -> 0-unstable-2026-11-16
+Date: Sun, 27 Dec 2026 00:57:24 +0000
+Message-ID: <607836.patch.79055d6625e3@nixpkgs.nixlore.dev>
+In-Reply-To: <607836@nixpkgs.nixlore.dev>
+References: <607836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607836/commits/79055d6625e34ae6e306a9de0d1f86fbadcbef9e
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream switched to MIT license
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Anish Pallati <i@anish.land>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607836
-base-commit: b132352ce81d4962b0ce2c991f119376b50005f5
+ pkgs/by-name/in/insert-dylib/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/in/insert-dylib/package.nix b/pkgs/by-name/in/insert-dylib/package.nix
+index f3ea2c9a09eb..6dff0b815e38 100644
+--- a/pkgs/by-name/in/insert-dylib/package.nix
++++ b/pkgs/by-name/in/insert-dylib/package.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "insert-dylib";
+-  version = "0-unstable-2016-08-28";
++  version = "0-unstable-2026-11-16";
+ 
+   src = fetchFromGitHub {
+     owner = "Tyilo";
+     repo = "insert_dylib";
+-    rev = "c8beef66a08688c2feeee2c9b6eaf1061c2e67a9";
+-    hash = "sha256-yq+NRU+3uBY0A7tRkK2RFKVb0+XtWy6cTH7va4BH4ys=";
++    rev = "ce8b08ccc71bf3dd832b5b0c3296284dd2940f86";
++    hash = "sha256-y5acUJHWbGrj9WVkxLBtMYwftMKfCfxFEQms1ZwASF4=";
+   };
+ 
+   buildPhase = ''
+@@ -35,7 +35,7 @@ stdenv.mkDerivation {
+   meta = {
+     description = "Command line utility for inserting a dylib load command into a Mach-O binary";
+     homepage = "https://github.com/tyilo/insert_dylib";
+-    license = lib.licenses.unfree; # no license specified
++    license = lib.licenses.mit;
+     mainProgram = "insert_dylib";
+     maintainers = with lib.maintainers; [ wegank ];
+     platforms = lib.platforms.darwin;
