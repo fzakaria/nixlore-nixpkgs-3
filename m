@@ -1,19 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lil-pwny: fix build
-Date: Sun, 27 Dec 2026 05:05:07 +0000
-Message-ID: <607892.r6519351676@nixpkgs.nixlore.dev>
-In-Reply-To: <607892@nixpkgs.nixlore.dev>
-References: <607892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitcs: 1.2.2 -> 1.3.0
+Date: Sun, 27 Dec 2026 05:05:46 +0000
+Message-ID: <606806.r6519354130@nixpkgs.nixlore.dev>
+In-Reply-To: <606806@nixpkgs.nixlore.dev>
+References: <606806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607892#pullrequestreview-6519351676
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606806#pullrequestreview-6519354130
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
