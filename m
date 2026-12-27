@@ -1,18 +1,55 @@
-From: "amz-x" <amz-x@users.noreply.github.com>
+From: "elianora" <elianora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: epiphany: YouTube video playback is unreliable
-Date: Sun, 27 Dec 2026 07:37:26 +0000
-Message-ID: <607884.c8115006636@nixpkgs.nixlore.dev>
-In-Reply-To: <607884@nixpkgs.nixlore.dev>
-References: <607884@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages.evdi: Build fails due to missing drm_fb_helper.h
+Date: Sun, 27 Dec 2026 07:28:59 +0000
+Message-ID: <606937.c8114862975@nixpkgs.nixlore.dev>
+In-Reply-To: <606937@nixpkgs.nixlore.dev>
+References: <606937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607884#issuecomment-8115006636
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606937#issuecomment-8114862975
+X-GitHub-Login: elianora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227072859.sUhIesZnubkWgOvQBaMcOHY7m3xm6n3cgIXm4_XmoCI@z>
 
-@davidak tested on Pantheon DE with epiphany 51.2 & 51.3 and cannot replicate issue with AMD GPU.
+Upon further research, looking into the v1.15.1 tag of the upstream project, no release compatible with 7.4 has been made yet, but the code that fixes this issue is in the main branch. I can't figure out how to actually override the patches to stick, as no matter what I do it seems to use the old version when I use `overrideAttrs` on `config.book.kernelPackages.evdi`.
 
-Perhaps it's linked to Nvidia GPU?
-https://github.com/NixOS/nixpkgs/issues/32580
+I attempted this:
+```nix
+config.boot.extraModulePackages = [
+  (config.boot.kernelPackages.evdi.overrideAttrs (finalAttrs: previousAttrs: {
+    patches = previousAttrs.patches ++ [
+      ./replace-includes.patch
+    ];
+  }))
+];
+```
+With this patch:
+```patch
+--- a/module/evdi_drm_drv.h
++++ b/module/evdi_drm_drv.h
+@@ -36,7 +36,7 @@
+ #include <drm/drm_rect.h>
+ #include <drm/drm_gem.h>
+ #include <drm/drm_framebuffer.h>
+-#include <drm/drm_fb_helper.h>
++#include <drm/clients/drm_fbdev_helper.h>
+
+ #include "evdi_debug.h"
+ #include "tests/evdi_test.h"
+--- a/module/evdi_fb.c
++++ b/module/evdi_fb.c
+@@ -19,7 +19,7 @@
+ #endif
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_crtc_helper.h>
+-#include <drm/drm_fb_helper.h>
++#include <drm/clients/drm_fbdev_helper.h>
+ #include <drm/drm_atomic.h>
+ #include <drm/drm_print.h>
+ #ifdef EVDI_HAVE_ATOMIC_DIRTYFB
+```
+Which should theoretically fix the issue, but it still complains about not being able to include `drm/drm_fb_helper`. I suspect this is merely me not understanding how to properly override the derivation in my case.
+
+I also tried overriding the `src` and `version` attributes using `overrideAttrs` but my system still tries to use 1.15.1 for some reason I cannot decipher.
