@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "yechielw" <yechielw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecating aioredis as it was archived
-Date: Sun, 27 Dec 2026 05:05:59 +0000
-Message-ID: <293201.closed.1798347959@nixpkgs.nixlore.dev>
-In-Reply-To: <293201@nixpkgs.nixlore.dev>
-References: <293201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-dumper: 1.0.9 -> 1.0.11
+Date: Sun, 27 Dec 2026 05:06:31 +0000
+Message-ID: <602634.c8112500943@nixpkgs.nixlore.dev>
+In-Reply-To: <602634@nixpkgs.nixlore.dev>
+References: <602634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293201
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602634#issuecomment-8112500943
+X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
