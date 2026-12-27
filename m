@@ -1,51 +1,62 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] entt: clean up, enable checks and adopt
-Date: Sun, 27 Dec 2026 18:24:25 +0000
-Message-ID: <608157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] entt: clean up and adopt
+Date: Sun, 27 Dec 2026 18:24:26 +0000
+Message-ID: <608157.patch.0d49ae0367f2@nixpkgs.nixlore.dev>
+In-Reply-To: <608157@nixpkgs.nixlore.dev>
+References: <608157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608157/commits/0d49ae0367f222dccd8be5fc1c5229b2d2e72664
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clean up the package, enable upstream tests, add a pkg-config check and adopt
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608157
-base-commit: adbb0b74172e903281f5d65819a2005b164839e6
+ pkgs/by-name/en/entt/package.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/en/entt/package.nix b/pkgs/by-name/en/entt/package.nix
+index ca34b535c33a..0a0dc9fd358d 100644
+--- a/pkgs/by-name/en/entt/package.nix
++++ b/pkgs/by-name/en/entt/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   cmake,
+ }:
++
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "entt";
+   version = "4.0.0";
+@@ -11,19 +12,25 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "skypjack";
+     repo = "entt";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-+sIe2zn2uY/BHB+KIuJ5+1fa8qDjDnsnLBWk14WuUT0=";
+   };
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   nativeBuildInputs = [ cmake ];
+ 
+-  cmakeFlags = [ "-DENTT_INSTALL=ON" ];
++  cmakeFlags = [
++    (lib.cmakeBool "ENTT_INSTALL" true)
++  ];
+ 
+   meta = {
++    description = "Header-only library for game programming and much more written in modern C++";
+     homepage = "https://github.com/skypjack/entt";
+-    description = "Header-only, tiny and easy to use library for game programming and much more written in modern C++";
+-    maintainers = [ ];
+-    platforms = lib.platforms.all;
++    changelog = "https://github.com/skypjack/entt/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ iamanaws ];
++    platforms = lib.platforms.all;
+   };
+ })
