@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysigma-pipeline-windows: 3.0.0 -> 3.1.0
-Date: Sun, 27 Dec 2026 18:43:33 +0000
-Message-ID: <608165.patch.8482f212beee@nixpkgs.nixlore.dev>
-In-Reply-To: <608165@nixpkgs.nixlore.dev>
-References: <608165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsi: 0.2.0 -> 0.2.0-unstable-2026-08-06
+Date: Sun, 27 Dec 2026 18:43:35 +0000
+Message-ID: <607580.r6523093920@nixpkgs.nixlore.dev>
+In-Reply-To: <607580@nixpkgs.nixlore.dev>
+References: <607580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608165/commits/8482f212beeecfd454543d3e5a631d73bccd7e2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607580#pullrequestreview-6523093920
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pysigma-pipeline-windows/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix b/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
-index 91a25fbfdcd7..a9680dd76dcd 100644
---- a/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
-+++ b/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pysigma-pipeline-windows";
--  version = "3.0.0";
-+  version = "3.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SigmaHQ";
-     repo = "pySigma-pipeline-windows";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9NM4wgTm4jGXCmHZk9yUzg+OXJyHU4etzz0oiAjvYeQ=";
-+    hash = "sha256-3XLWGRWcwLyhWuhJ5B8xS/hYkXQhh00BQy20nVtMwK0=";
-   };
- 
-   build-system = [ poetry-core ];
+https://github.com/NLnetLabs/dnsi/compare/v0.2.0...1d30d25a15e5ea29f1af93f144623faef1b9693d
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
