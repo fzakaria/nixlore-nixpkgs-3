@@ -1,16 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solidcraft: 0.73.0 -> 0.74.0
-Date: Sun, 27 Dec 2026 10:04:44 +0000
-Message-ID: <607978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/xone: use in-tree xpad instead of xpad-noone
+Date: Sun, 27 Dec 2026 13:31:01 +0000
+Message-ID: <608048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607978
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608048
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227100444.R28oAUvn4xXyO0Jy8uo6VzadXhij-rFCiwyAfawtcRQ@z>
+Message-ID: <20261227133101.9NjVuMpCBWSwi2-r4XH_5k0EvxRLXJ5-ULjEITTfjz0@z>
 
+Align hardware.xone with upstream https://github.com/dlundqvist/xone/pull/289 so NixOS relies on the mainline xpad driver where possible instead of pulling in xpad-noone (previously added in https://github.com/NixOS/nixpkgs/pull/396794).
 
 ## Things done
 
@@ -24,7 +25,7 @@ Message-ID: <20261227100444.R28oAUvn4xXyO0Jy8uo6VzadXhij-rFCiwyAfawtcRQ@z>
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -47,5 +48,5 @@ Message-ID: <20261227100444.R28oAUvn4xXyO0Jy8uo6VzadXhij-rFCiwyAfawtcRQ@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607978
-base-commit: 525acb47ad00b7d94b3407ffb96bddee00776d6f
+GitHub: https://github.com/NixOS/nixpkgs/pull/608048
+base-commit: 08ac72cbed1a9c80793a85c0cc28c4596ef1896a
