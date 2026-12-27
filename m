@@ -1,18 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: add shaderc sources for vulkan build
-Date: Sat, 26 Dec 2026 23:28:02 +0000
-Message-ID: <605331.c8106344540@nixpkgs.nixlore.dev>
-In-Reply-To: <605331@nixpkgs.nixlore.dev>
-References: <605331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] space-grotesk: init at 2.0.0
+Date: Sun, 27 Dec 2026 00:00:30 +0000
+Message-ID: <382019.rc5063570469@nixpkgs.nixlore.dev>
+In-Reply-To: <382019.patch.3be60e7690bd@nixpkgs.nixlore.dev>
+References: <382019@nixpkgs.nixlore.dev> <382019.patch.3be60e7690bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605331#issuecomment-8106344540
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382019#discussion_r5063570469
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226232802.68PnN1w46farCKsN03gOd1GDgcFVfaYJJBUb619m2k4@z>
 
-> I don't have a commit bit, so it would be great to have a committer as a co-maintainer.
+> diff --git a/pkgs/by-name/sp/space-grotesk/package.nix b/pkgs/by-name/sp/space-grotesk/package.nix
 
-Not really necessary but feel free to add me.
+```suggestion
+  nativeBuildInputs = [
+    installFonts
+  ];
+```
