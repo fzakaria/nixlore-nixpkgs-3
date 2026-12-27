@@ -1,38 +1,44 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] trilium-server: 0.108.1 -> 0.109.0
-Date: Sun, 27 Dec 2026 04:29:55 +0000
-Message-ID: <607909.patch.dd1b95806bdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] trilium-desktop: 0.108.1 -> 0.109.0
+Date: Sun, 27 Dec 2026 04:29:56 +0000
+Message-ID: <607909.patch.8ecbd33d01de@nixpkgs.nixlore.dev>
 In-Reply-To: <607909@nixpkgs.nixlore.dev>
 References: <607909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607909/commits/dd1b95806bdcac4bec7f4b0b17efa0b8b4238013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607909/commits/8ecbd33d01de7615fab6082df57de124cf72a285
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/trilium-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/tr/trilium-desktop/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/tr/trilium-server/package.nix b/pkgs/by-name/tr/trilium-server/package.nix
-index 2a7750ef7e14..42042876777d 100644
---- a/pkgs/by-name/tr/trilium-server/package.nix
-+++ b/pkgs/by-name/tr/trilium-server/package.nix
-@@ -8,12 +8,12 @@
- }:
+diff --git a/pkgs/by-name/tr/trilium-desktop/package.nix b/pkgs/by-name/tr/trilium-desktop/package.nix
+index 4a32872d23f6..6d5f84cf0c24 100644
+--- a/pkgs/by-name/tr/trilium-desktop/package.nix
++++ b/pkgs/by-name/tr/trilium-desktop/package.nix
+@@ -15,7 +15,7 @@
  
  let
+   pname = "trilium-desktop";
 -  version = "0.108.1";
 +  version = "0.109.0";
  
-   serverSource_x64.url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-Server-v${version}-linux-x64.tar.xz";
--  serverSource_x64.hash = "sha256-J23GCw+tWjwrBt5WfHD2BMEmGR8BSCMogNkcYfw+Ac0=";
-+  serverSource_x64.hash = "sha256-eCmsviWPf3DOUKv20uI3U55yfKFkYlXr0NxqfT76fM4=";
-   serverSource_arm64.url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-Server-v${version}-linux-arm64.tar.xz";
--  serverSource_arm64.hash = "sha256-0oIy0rvCLl5N+MZLek5hAFEg2DioJWVnYVnwmUDDDjg=";
-+  serverSource_arm64.hash = "sha256-1jC57xGWasNNuKca+ycVr4rygyBog3RU5xkd2N8OYT8=";
+   triliumSource = os: arch: hash: {
+     url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-v${version}-${os}-${arch}.zip";
+@@ -26,9 +26,9 @@ let
+   darwinSource = triliumSource "macos";
  
-   serverSource =
-     if stdenv.hostPlatform.isx86_64 then
+   # exposed like this for update.sh
+-  x86_64-linux.hash = "sha256-7NUivPNsssD3cs7spHy5OxHd2u9e4B6V8I9w2xuaOqc=";
+-  aarch64-linux.hash = "sha256-UilsMIP56vrZs8zcEXnTo0XDBjdlUh9t1RALEw4qNtI=";
+-  aarch64-darwin.hash = "sha256-mOzQhM2zFjc1Epg9oORVF00P0QbWmy1bpvHtfWtzRZ4=";
++  x86_64-linux.hash = "sha256-U7F0IHhGED+lciqgJD6vZO0JHOt2IIsh29o5khNLkJI=";
++  aarch64-linux.hash = "sha256-oifNxGLnWxok8mBhZmIgi6FVNZObn1KuOWOxznf43R8=";
++  aarch64-darwin.hash = "sha256-9YftP/Yb2nqjRaTuATcT1XUGDeOiQycycrhqWV+LMXk=";
+ 
+   sources = {
+     x86_64-linux = linuxSource "x64" x86_64-linux.hash;
