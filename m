@@ -1,52 +1,40 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protobuf_{25,27,29,30,31,32}: fix build with clang 22+
-Date: Sun, 27 Dec 2026 02:06:11 +0000
-Message-ID: <607855@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gpg:_=E7=AD=BE=E5=90=8D=E5=BB=BA=E7=AB=8B=E4=BA=8E_?= =?utf-8?q?=E6=97=A5_12=E6=9C=88/27_22:48:13_2026_CST_gpg:_=E4=BD=BF?= =?utf-8?q?=E7=94=A8_RSA_=E5=AF=86=E9=92=A5_A5E51D056C2973E4E9DB55E0F6A547?= =?utf-8?q?A869D050A3_gpg:_=E5=AE=8C=E5=A5=BD=E7=9A=84=E7=AD=BE=E5=90=8D?= =?utf-8?q?=EF=BC=8C=E6=9D=A5=E8=87=AA=E4=BA=8E_=E2=80=9CZheng_Weipeng_(zh?= =?utf-8?q?engweipeng-ctw)_<zheng.weipeng@ctw.inc>=E2=80=9D_[=E7=BB=9D?= =?utf-8?q?=E5=AF=B9]_gpg:_=E4=BA=A6=E5=8D=B3_=E2=80=9CAaron_Jheng_(aaronj?= =?utf-8?q?heng)_<wentworth@outlook.com>=E2=80=9D_[=E7=BB=9D=E5=AF=B9]_pro?= =?utf-8?q?tobuf=5F{25,27,29,30,31,32}:_fix_build_with_clang_22+?=
+Date: Sun, 27 Dec 2026 02:06:12 +0000
+Message-ID: <607855.patch.8f83e34d8f17@nixpkgs.nixlore.dev>
+In-Reply-To: <607855@nixpkgs.nixlore.dev>
+References: <607855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607855/commits/8f83e34d8f1798f60ec456877c9eec6e78b586e8
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227020611.viL3AMvbGJgHa7DRbQ0x4JO43wFPSjzQIgQpkBLjVMo@z>
 
-AI-disclosure: Implemented with the Pi agent using GLM 5.3 Flash.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Pi (GLM 5.3 Flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607855
-base-commit: 8cad652b9bb7cabe1ae05561b97715cd454d0ce0
+ pkgs/development/libraries/protobuf/generic.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/libraries/protobuf/generic.nix b/pkgs/development/libraries/protobuf/generic.nix
+index a7f0fed672b0..8704d9b3ba42 100644
+--- a/pkgs/development/libraries/protobuf/generic.nix
++++ b/pkgs/development/libraries/protobuf/generic.nix
+@@ -69,6 +69,16 @@ stdenv.mkDerivation (finalAttrs: {
+         hash = "sha256-SmwaUjOjjZulg/wgNmR/F5b8rhYA2wkKAjHIOxjcQdQ=";
+       })
+     ]
++    ++ lib.optionals ((lib.versionAtLeast version "25") && (lib.versionOlder version "33")) [
++      # remove a test using the HasBits<> empty initializer list ctor, which
++      # dereferences a null pointer (UB); rejected in constant evaluation by
++      # clang 22+ (CWG 2823), fixed upstream in 33.0
++      # https://github.com/protocolbuffers/protobuf/commit/5acc4899205ca70eea650c9b40f0bbbeaa901596
++      (fetchpatch {
++        url = "https://github.com/protocolbuffers/protobuf/commit/5acc4899205ca70eea650c9b40f0bbbeaa901596.patch";
++        hash = "sha256-K7EjEVaVFIR7TQjaFoeNmdo6qn8RB4GF8aupdxrunp0=";
++      })
++    ]
+     ++ lib.optionals (lib.versions.major version == "29") [
+       # fix temporary directory handling to avoid test failures on darwin
+       # https://github.com/NixOS/nixpkgs/issues/464439
