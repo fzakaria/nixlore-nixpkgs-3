@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioautomower: 3.2.0 -> 3.2.1
-Date: Sun, 27 Dec 2026 10:56:09 +0000
-Message-ID: <607995.patch.e6fb706a93d2@nixpkgs.nixlore.dev>
-In-Reply-To: <607995@nixpkgs.nixlore.dev>
-References: <607995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] github-copilot-cli: fix SSL cert problems
+Date: Sun, 27 Dec 2026 10:56:12 +0000
+Message-ID: <603166.merged.1798368972@nixpkgs.nixlore.dev>
+In-Reply-To: <603166@nixpkgs.nixlore.dev>
+References: <603166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607995/commits/e6fb706a93d29b1dd40a0bb98320fcdffb675d58
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603166
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioautomower/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aioautomower/default.nix b/pkgs/development/python-modules/aioautomower/default.nix
-index a873915510c8..23766e9bd576 100644
---- a/pkgs/development/python-modules/aioautomower/default.nix
-+++ b/pkgs/development/python-modules/aioautomower/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aioautomower";
--  version = "3.2.0";
-+  version = "3.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Thomas55555";
-     repo = "aioautomower";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2M0PhPI8Jor5YOGgqBi9pZzQfyH10H2RGu61QDDE04Q=";
-+    hash = "sha256-vMjY3WDIJd22aZqyn4dAazmB5PtYsvjOejqDqQ4nvjE=";
-   };
- 
-   build-system = [ hatchling ];
+Merged into master as 845e21854344b061c097d18d4c481346eac1fa91.
