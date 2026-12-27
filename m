@@ -1,15 +1,15 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] q-text-as-data: skip python metadata check
-Date: Sun, 27 Dec 2026 18:30:01 +0000
-Message-ID: <608149.c8127449054@nixpkgs.nixlore.dev>
-In-Reply-To: <608149@nixpkgs.nixlore.dev>
-References: <608149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.localthings: 0.41.0 -> 0.42.0
+Date: Sun, 27 Dec 2026 18:30:25 +0000
+Message-ID: <604878.merged.1798396225@nixpkgs.nixlore.dev>
+In-Reply-To: <604878@nixpkgs.nixlore.dev>
+References: <604878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608149#issuecomment-8127449054
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604878
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think @Taneb's PR still has merit (it upgrades the package and removes an old hack).
+Merged into master as 92826b07176ec63b761a82b450223d1009a61a3d.
