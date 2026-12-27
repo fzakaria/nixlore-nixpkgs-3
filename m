@@ -1,15 +1,17 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] openur-ffmpeg: 9.0.2.508 -> 9.1.0.534
-Date: Sun, 27 Dec 2026 08:13:52 +0000
-Message-ID: <606295.closed.1798359232@nixpkgs.nixlore.dev>
-In-Reply-To: <606295@nixpkgs.nixlore.dev>
-References: <606295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vvenc: unbundle nlohmann_json
+Date: Sun, 27 Dec 2026 08:14:00 +0000
+Message-ID: <607837.r6520090405@nixpkgs.nixlore.dev>
+In-Reply-To: <607837@nixpkgs.nixlore.dev>
+References: <607837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606295
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607837#pullrequestreview-6520090405
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
