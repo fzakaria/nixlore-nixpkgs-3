@@ -1,26 +1,51 @@
-From: "kamoshi" <kamoshi@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: systemd hardening in NixOS
-Date: Sun, 27 Dec 2026 15:08:29 +0000
-Message-ID: <377827.c8123412085@nixpkgs.nixlore.dev>
-In-Reply-To: <377827@nixpkgs.nixlore.dev>
-References: <377827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.compiler.ghc912: always apply cross fix for libffi issue
+Date: Sun, 27 Dec 2026 15:08:44 +0000
+Message-ID: <608087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377827#issuecomment-8123412085
-X-GitHub-Login: kamoshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608087
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-UNIT                                  EXPOSURE PREDICATE HAPPY
-kavita.service                             9.2 UNSAFE    😨
-nsd.service                                9.6 UNSAFE    😨
-caddy.service                              7.9 EXPOSED   🙁
-forgejo-runner-m920x.service               8.2 EXPOSED   🙁
-```
+Follow-up to https://github.com/NixOS/nixpkgs/pull/607766
 
-- https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ka/kavita/package.nix
-- https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ns/nsd/package.nix
-- https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ca/caddy/package.nix
-- https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/fo/forgejo-runner/package.nix
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608087
+base-commit: ef2f48f80da69957d003c6ffc2dbb00848a7be97
