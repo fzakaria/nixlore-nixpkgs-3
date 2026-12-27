@@ -1,48 +1,15 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolphin-emu-primehack: migrate override wrapper to by-name
-Date: Sun, 27 Dec 2026 15:09:07 +0000
-Message-ID: <608089.patch.1be8f8fb9815@nixpkgs.nixlore.dev>
-In-Reply-To: <608089@nixpkgs.nixlore.dev>
-References: <608089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra-extensions.findcrypt: 3.1.11 -> 3.2.0
+Date: Sun, 27 Dec 2026 15:09:10 +0000
+Message-ID: <600163.c8123425711@nixpkgs.nixlore.dev>
+In-Reply-To: <600163@nixpkgs.nixlore.dev>
+References: <600163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608089/commits/1be8f8fb9815606fb87373dea3b7127d9f6f6910
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600163#issuecomment-8123425711
+X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dolphin-emu-primehack/package.nix | 7 +++++++
- pkgs/top-level/all-packages.nix                   | 4 ----
- 2 files changed, 7 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/by-name/do/dolphin-emu-primehack/package.nix
-
-diff --git a/pkgs/by-name/do/dolphin-emu-primehack/package.nix b/pkgs/by-name/do/dolphin-emu-primehack/package.nix
-new file mode 100644
-index 000000000000..9ac040b5fb6b
---- /dev/null
-+++ b/pkgs/by-name/do/dolphin-emu-primehack/package.nix
-@@ -0,0 +1,7 @@
-+{
-+  dolphin-emu,
-+}:
-+
-+dolphin-emu.override {
-+  dolphinVariant = "primehack";
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2513ea78bce9..3904b9c28fa0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1096,10 +1096,6 @@ with pkgs;
- 
-   ### APPLICATIONS/EMULATORS/RETROARCH
- 
--  dolphin-emu-primehack = callPackage ../by-name/do/dolphin-emu/package.nix {
--    dolphinVariant = "primehack";
--  };
--
-   libretro = recurseIntoAttrs (callPackage ../by-name/li/libretroPackages/packages.nix { });
- 
-   retroarch = wrapRetroArch { };
+@BonusPlay please do :) I've mostly stopped using it and am just sticking around because I landed the plugin infra, but don't really care anymore
