@@ -1,54 +1,26 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] immich: rename IMMICH_CONFIG_IGNORE_DB to IMMICH_IGNORE_DB_CONFIG
-Date: Sun, 27 Dec 2026 18:57:56 +0000
-Message-ID: <608172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkLibretroCore: disable the retroarch launcher on darwin
+Date: Sun, 27 Dec 2026 19:46:23 +0000
+Message-ID: <608085.rc5068149134@nixpkgs.nixlore.dev>
+In-Reply-To: <608085.rc5067421946@nixpkgs.nixlore.dev>
+References: <608085@nixpkgs.nixlore.dev> <608085.rc5067421946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608172
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608085#discussion_r5068149134
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227185756.yP0x4xRZ8YdcNhHnGBr5t208noUOSl9Zp4LjRmIaD8Q@z>
 
-Immich considered this environment variable to be setting `ignore.db` in the config and throws a warning because that does not exist. This commit fixes that by renaming the env var, so that it no longer starts with `IMMICH_CONFIG_`.
+> diff --git a/pkgs/by-name/re/retroarch-bare/wrapper.nix b/pkgs/by-name/re/retroarch-bare/wrapper.nix
+> @@ -10,6 +10,9 @@
+>  }:
+>  
+>  let
+> +  # The core launchers are of no use here, and they would make the cores
+> +  # rebuild with every retroarch-bare update
+> +  coresWithoutLauncher = map (c: c.overrideAttrs { includeRetroArch = false; }) cores;
 
-Fixes #607910
+AFAIK to use `override` we would need to touch each one of the cores, because right now `includeRetroArch` is only an argument of `mkLibretroCore`, which reads it back from finalAttrs, so `overrideAttrs` works.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/608172
-base-commit: 21f96f91d0b456ed62a4ae1eefc594e7fceef611
+I tried `override` on `fceumm` and it fails to evaluate, `overrideAttrs` works.
