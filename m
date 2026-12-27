@@ -1,42 +1,52 @@
-From: "Otavio Salvador" <otavio@ossystems.tech>
+From: "m15a" <m15a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] oelint-adv: 9.16.0 -> 9.16.1
-Date: Sun, 27 Dec 2026 09:12:13 +0000
-Message-ID: <607970.patch.e7dccb25eb3b@nixpkgs.nixlore.dev>
-In-Reply-To: <607970@nixpkgs.nixlore.dev>
-References: <607970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] livox-sdk2: init at 1.5.2
+Date: Sun, 27 Dec 2026 07:40:18 +0000
+Message-ID: <607945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607970/commits/e7dccb25eb3b84e293c367c812cbbbcef45b3d4f
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607945
+X-GitHub-Login: m15a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227074018.csrf45raSquyerXf6VxCKfJ4Bzdzqq9ZY_SB8A-CtHA@z>
 
-Changelog: https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.16.1
+Create a new package of [Livox SDK2](https://github.com/Livox-SDK/Livox-SDK2), C/C++ SDK for Livox LiDAR devices.
 
-Assisted-by: Claude Code (claude-opus-5-5)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/oe/oelint-adv/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/oe/oelint-adv/package.nix b/pkgs/by-name/oe/oelint-adv/package.nix
-index 83de10ce8b28..5f8b0d8f35cb 100644
---- a/pkgs/by-name/oe/oelint-adv/package.nix
-+++ b/pkgs/by-name/oe/oelint-adv/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "oelint-adv";
--  version = "9.16.0";
-+  version = "9.16.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "priv-kweihmann";
-     repo = "oelint-adv";
-     tag = finalAttrs.version;
--    hash = "sha256-xiw2fTmF+dGm4oSAYrc9tfx4ynff7W+b1KFYSIJsMHE=";
-+    hash = "sha256-qOtUjUbn8WSOzRR7PMA6pLlJ5/GGxK8/7C7+Bu/uNlU=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/607945
+base-commit: 17ab7c534d8229a1c806068876b01e7cf6dc556b
