@@ -1,35 +1,56 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Grub configuration contains incorrect paths if the /nix directory is a bind mount
-Date: Sun, 27 Dec 2026 23:40:17 +0000
-Message-ID: <309912.c8133408560@nixpkgs.nixlore.dev>
-In-Reply-To: <309912@nixpkgs.nixlore.dev>
-References: <309912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen: enable structuredAttrs
+Date: Sun, 27 Dec 2026 23:46:45 +0000
+Message-ID: <607807.rc5069131953@nixpkgs.nixlore.dev>
+In-Reply-To: <607807.rc5068920463@nixpkgs.nixlore.dev>
+References: <607807@nixpkgs.nixlore.dev> <607807.rc5068920463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309912#issuecomment-8133408560
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607807#discussion_r5069131953
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227234017.wuIhW5nBuPfpsQ6SfcVZQDnmWPB6E0hZI2K5siQQYPU@z>
 
-Reopening because the `GetFs` logic in `install-grub.pl` is indeed buggy.
+> diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
 
-My use case it that my NixOS mutable state is in `/nixos` whereas my nix store is in `/nix`, so I mount `[dev]/nixos` to `/` and `[dev]/nix` to `/nix`. In that situation `install-grub.pl` logic incorrectly concludes that `/nix` is at the root of the partition and attempts to boot on  `/store/*bzImage`, as in the op's case.
+I do see a difference in the logs (line breaks and comments mine):
 
-I did find the hack of setting
-```nix
-  boot.loader.grub.storePath = "/nix/nix/store";
+Before:
 ```
-but it just isn't the right thing to do to set this variable to a made up path. Grub has tools that correctly determine the location of any path:
+build flags: -j10 SHELL=/nix/store/q76h188d5hfmxkqxkavljz0vl482sq7p-bash-5.3p20/bin/bash
+  SUBSYSTEMS=xen tools docs 
+  PREFIX=\$\(out\) 
+  BASH_COMPLETION_DIR=\$\(PREFIX\)/share/bash-completion/completions 
+  XEN_WHOAMI=xen 
+  XEN_DOMAIN=nixos 
+  GIT=/nix/store/q6644a4ymkpgp11byxyl1l43l2rljz8b-coreutils-9.12/bin/false 
+  GET=/nix/store/q6644a4ymkpgp11byxyl1l43l2rljz8b-coreutils-9.12/bin/false
+  EFI_VENDOR=nixos
+  INSTALL_EFI_STRIP=1
+  LD=/nix/store/7gwkvpy7d7f43ca02d1zzh759n715xf3-binutils-2.46.1/bin/ld xen tools docs
+```
+
+After:
+```
+build flags: -j10 SHELL=/nix/store/q76h188d5hfmxkqxkavljz0vl482sq7p-bash-5.3p20/bin/bash
+  SUBSYSTEMS=xen\ tools\ docs # different
+  PREFIX=\$\(out\)
+  BASH_COMPLETION_DIR=\$\(PREFIX\)/share/bash-completion/completions
+  XEN_WHOAMI=xen
+  XEN_DOMAIN=nixos
+  GIT=/nix/store/q6644a4ymkpgp11byxyl1l43l2rljz8b-coreutils-9.12/bin/false
+  WGET=/nix/store/q6644a4ymkpgp11byxyl1l43l2rljz8b-coreutils-9.12/bin/false
+  EFI_VENDOR=nixos
+  INSTALL_EFI_STRIP=1
+  LD=/nix/store/7gwkvpy7d7f43ca02d1zzh759n715xf3-binutils-2.46.1/bin/ld xen tools docs # same
+```
+
+But it's related to `SUBSYSTEMS`, not `LD`. Regarding the subsystems, in both cases I see it followed by
 
 ```
-$ sudo grub-probe --target=fs_uuid /nix
-1d2b2188-60a4-44eb-9b32-f8ce3f970396
-$ sudo grub-probe --target=fs /nix
-ext2
-$ sudo grub-mkrelpath /nix/store
-/nix/store
+make -C xen install
+make -C tools/include install
+make -C docs install
 ```
-
-We should invoke these tools from `install-grub.pl` but switching at this point is scary given the ZFS/Btrfs logic in the script is hard to test and obviously any mistake would render people's systems unbootable.
+so it doesn't seem to matter?
