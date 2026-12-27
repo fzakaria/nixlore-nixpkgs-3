@@ -1,51 +1,41 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vllm: fix build due to missing dependency
-Date: Sun, 27 Dec 2026 23:34:09 +0000
-Message-ID: <608270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vllm: fix build due to missing dependency
+Date: Sun, 27 Dec 2026 23:34:10 +0000
+Message-ID: <608270.patch.fc741d234528@nixpkgs.nixlore.dev>
+In-Reply-To: <608270@nixpkgs.nixlore.dev>
+References: <608270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608270/commits/fc741d23452828398ffe61634d11c17e8f4b8637
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to have previously been implicitly included from some dependency, but now no dep seemingly has it, and vllm requires it, so add it explicitly.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+This appears to have previously been implicitly included from some
+dependency, but now no dep seemingly has it, and vllm requires it, so
+add it explicitly.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608270
-base-commit: 7ea71be5b39c5c465d0461ac519744a643deea24
+ pkgs/development/python-modules/vllm/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
+index 46df95a5de9d..923be70d603c 100644
+--- a/pkgs/development/python-modules/vllm/default.nix
++++ b/pkgs/development/python-modules/vllm/default.nix
+@@ -82,6 +82,7 @@
+   ray,
+   sentencepiece,
+   setproctitle,
++  six,
+   tiktoken,
+   tokenizers,
+   torch,
+@@ -680,6 +681,7 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
+     ray
+     sentencepiece
+     setproctitle
++    six
+     tiktoken
+     tokenizers
+     torch
