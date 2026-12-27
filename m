@@ -1,34 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghost-cli: 1.32.2 -> 1.35.1
-Date: Sun, 27 Dec 2026 20:32:38 +0000
-Message-ID: <608206.c8129824441@nixpkgs.nixlore.dev>
-In-Reply-To: <608206@nixpkgs.nixlore.dev>
-References: <608206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] janet-lsp: init at 0.0.13
+Date: Sun, 27 Dec 2026 20:33:06 +0000
+Message-ID: <607869.rc5068337088@nixpkgs.nixlore.dev>
+In-Reply-To: <607869.rc5065268356@nixpkgs.nixlore.dev>
+References: <607869@nixpkgs.nixlore.dev> <607869.rc5065268356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608206#issuecomment-8129824441
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607869#discussion_r5068337088
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ja/janet-lsp/package.nix b/pkgs/by-name/ja/janet-lsp/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +  # script expects the image in janet's default module directory, which doesn't
+> +  # work in Nix, so wrap janet directly instead.
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -Dm644 build/janet-lsp.jimage -t $out/share/janet-lsp
+> +
+> +    makeWrapper ${lib.getExe janet} $out/bin/janet-lsp \
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 608206`
-Commit: `a8ed6a153d4207650cd23afc09292b41247f6b22`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- ghost-cli
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- ghost-cli
+We can resolve this though
