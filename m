@@ -1,52 +1,65 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] userborn: 1.0.1 -> 1.1.0
-Date: Sun, 27 Dec 2026 23:59:11 +0000
-Message-ID: <608279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] userborn: 1.0.1 -> 1.1.0
+Date: Sun, 27 Dec 2026 23:59:12 +0000
+Message-ID: <608279.patch.dead56797183@nixpkgs.nixlore.dev>
+In-Reply-To: <608279@nixpkgs.nixlore.dev>
+References: <608279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608279/commits/dead56797183035a16e8b8e8cb416a09f78de7e1
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227235911.FRD6OymSExAtWxWOXNt8aQ6JQMNZrnv2bOSKKbI5Q9A@z>
-
-https://github.com/nikstur/userborn/blob/1.1.0/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608279
-base-commit: 72d8250ae26ab597a40102d4f3fb219435baac20
+ nixos/modules/services/system/userborn.nix | 9 +++++++++
+ pkgs/by-name/us/userborn/package.nix       | 6 +++---
+ 2 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/system/userborn.nix b/nixos/modules/services/system/userborn.nix
+index 8c8cdd959f84..ed9413f02ca9 100644
+--- a/nixos/modules/services/system/userborn.nix
++++ b/nixos/modules/services/system/userborn.nix
+@@ -12,6 +12,15 @@ let
+   userCfg = config.users;
+ 
+   userbornConfig = {
++    normalUidRange = {
++      min = config.security.loginDefs.settings.UID_MIN;
++      max = config.security.loginDefs.settings.UID_MAX;
++    };
++    normalGidRange = {
++      min = config.security.loginDefs.settings.GID_MIN;
++      max = config.security.loginDefs.settings.GID_MAX;
++    };
++
+     groups = lib.mapAttrsToList (username: opts: {
+       inherit (opts) name gid members;
+     }) config.users.groups;
+diff --git a/pkgs/by-name/us/userborn/package.nix b/pkgs/by-name/us/userborn/package.nix
+index c321ea96e984..9784979c4a0f 100644
+--- a/pkgs/by-name/us/userborn/package.nix
++++ b/pkgs/by-name/us/userborn/package.nix
+@@ -9,18 +9,18 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "userborn";
+-  version = "1.0.1";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nikstur";
+     repo = "userborn";
+     tag = finalAttrs.version;
+-    hash = "sha256-YUJY5Ss29joSkBztf6r7DwSci/hTBYgmN1qkJRfhHAo=";
++    hash = "sha256-dVjwgR2AKUreZTHzCc5plbS2OwhGEjL6kcRxg77ovu0=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/rust/userborn";
+ 
+-  cargoHash = "sha256-U9RZQ9MabWJEWzMrsmEoIoEUUkFVT7igUBPalXnFeRU=";
++  cargoHash = "sha256-IhOravVoNSmUjRRBMZODzx48eZVg7ReAqQjEqxaNCn0=";
+ 
+   nativeBuildInputs = [ rustPlatform.bindgenHook ];
+ 
