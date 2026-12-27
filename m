@@ -1,96 +1,15 @@
-From: "Jeremy Fleischman" <jeremyfleischman@gmail.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcg: init at 4.0.2
-Date: Sun, 12 Apr 2026 22:20:04 +0000
-Message-ID: <509402.patch.92c80a449f96@nixpkgs.nixlore.dev>
-In-Reply-To: <509402@nixpkgs.nixlore.dev>
-References: <509402@nixpkgs.nixlore.dev>
+Subject: Re: nixos/dbus: remove system.path from services.dbus.packages
+Date: Sun, 27 Dec 2026 07:58:05 +0000
+Message-ID: <592854.reopened.1798358285@nixpkgs.nixlore.dev>
+In-Reply-To: <592854@nixpkgs.nixlore.dev>
+References: <592854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509402/commits/92c80a449f96ef9b3d93bb4cd3361f59fd2c8628
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592854
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcg/package.nix | 71 +++++++++++++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
- create mode 100644 pkgs/by-name/mc/mcg/package.nix
-
-diff --git a/pkgs/by-name/mc/mcg/package.nix b/pkgs/by-name/mc/mcg/package.nix
-new file mode 100644
-index 000000000000..a974514eb6eb
---- /dev/null
-+++ b/pkgs/by-name/mc/mcg/package.nix
-@@ -0,0 +1,71 @@
-+{
-+  desktop-file-utils,
-+  fetchFromCodeberg,
-+  gobject-introspection,
-+  gtk4,
-+  libadwaita,
-+  lib,
-+  meson,
-+  ninja,
-+  python3Packages,
-+  wrapGAppsHook4,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "CoverGrid";
-+  version = "4.0.2";
-+
-+  format = "other";
-+
-+  src = fetchFromCodeberg {
-+    owner = "suruatoel";
-+    repo = "mcg";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-zQAsfUcf7MYxaujIVlHsc2D/1t9aDh0gH3c+3CwL7Wg=";
-+  };
-+
-+  # The ninja build of the python code doesn't create metadata that importlib can discover.
-+  # IMO, this isn't worth fixing, as the next release of CoverGrid will include
-+  # <https://codeberg.org/suruatoel/mcg/commit/377e57ee43ddb35eb74568f4ea811bc9d3458669>, dropping all Python code.
-+  dontCheckPythonMetadata = true;
-+
-+  nativeBuildInputs = [
-+    desktop-file-utils # for update-desktop-database
-+    gobject-introspection
-+    gtk4
-+    wrapGAppsHook4
-+    meson
-+    ninja
-+  ];
-+
-+  buildInputs = [
-+    libadwaita
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    pygobject3
-+    python-dateutil
-+    keyring
-+    avahi
-+  ];
-+
-+  # Avoid double wrapped binaries. See "When using wrapGApps* hook with special
-+  # derivers or hooks you can end up with double wrapped binaries" in the Nixpkgs reference manual.
-+  dontWrapGApps = true;
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-+  meta = {
-+    description = "Client for the Music Player Daemon (MPD), focusing on albums instead of single tracks";
-+    longDescription = ''
-+      Client for the Music Player Daemon (MPD), focusing on albums instead of single tracks.
-+      Also known as CoverGrid.
-+    '';
-+    homepage = "https://www.suruatoel.xyz/codes/mcg";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ jfly ];
-+    platforms = lib.platforms.all;
-+    mainProgram = "mcg";
-+  };
-+})
+Reopened.
