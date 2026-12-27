@@ -1,36 +1,16 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pyproject-fmt: init at 2.31.6
-Date: Sun, 27 Dec 2026 16:00:25 +0000
-Message-ID: <572204.rc5067178467@nixpkgs.nixlore.dev>
-In-Reply-To: <572204.patch.fa031e4ddb98@nixpkgs.nixlore.dev>
-References: <572204@nixpkgs.nixlore.dev> <572204.patch.fa031e4ddb98@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 16:00:37 +0000
+Message-ID: <572204.r6522299505@nixpkgs.nixlore.dev>
+In-Reply-To: <572204@nixpkgs.nixlore.dev>
+References: <572204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572204#discussion_r5067178467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572204#pullrequestreview-6522299505
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227160025.guzT2spyfQa-JxBxdJEM5Pmi4_MU4OFMn2a4jQvYfGw@z>
+Message-ID: <20261227160037.Z-RS5Q9sxJ71YqYkb-s2D8M1EPZm35LcDEUItDEsV0Y@z>
 
-> diff --git a/pkgs/by-name/py/pyproject-fmt/package.nix b/pkgs/by-name/py/pyproject-fmt/package.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +  # patch in import from vendored toml-fmt-common
-> +  postPatch = ''
-> +    cd pyproject-fmt
-> +    substituteInPlace src/pyproject_fmt/__main__.py src/pyproject_fmt/_lib.pyi \
-> +      --replace-fail \
-> +        "from toml_fmt_common import" \
-> +        "from pyproject_fmt._vendor.toml_fmt_common import"
-> +  '';
-
-```suggestion
-    substituteInPlace \
-      pyproject-fmt/src/pyproject_fmt/__main__.py \
-      pyproject-fmt/src/pyproject_fmt/_lib.pyi \
-      --replace-fail \
-        "from toml_fmt_common import" \
-        "from pyproject_fmt._vendor.toml_fmt_common import"
-  '';
-```
+2.31.6 is out. Can you update to that please?
