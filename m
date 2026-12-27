@@ -1,16 +1,15 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] jellyfin-mpv-shim: support darwin
-Date: Sun, 27 Dec 2026 05:59:36 +0000
-Message-ID: <604033.r6519490939@nixpkgs.nixlore.dev>
-In-Reply-To: <604033@nixpkgs.nixlore.dev>
-References: <604033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netbird: keep routing policy rules under systemd-networkd
+Date: Sun, 27 Dec 2026 10:09:52 +0000
+Message-ID: <605664.c8117687993@nixpkgs.nixlore.dev>
+In-Reply-To: <605664@nixpkgs.nixlore.dev>
+References: <605664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#pullrequestreview-6519490939
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605664#issuecomment-8117687993
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227055936.vO7vZcUTTXGNLnTOKOR7BX4kchJy7fAiU2U9WQClGFs@z>
 
-Changes requested.
+Do we not need `ManageForeignRoutes` also?
