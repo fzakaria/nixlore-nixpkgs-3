@@ -1,20 +1,19 @@
 From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ghidra-extensions: share the platform directory names
-Date: Sun, 27 Dec 2026 15:53:08 +0000
-Message-ID: <608110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ghidra-extensions.kaiju: symlink z3 libraries
+Date: Sun, 27 Dec 2026 16:09:36 +0000
+Message-ID: <608117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608117
 X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227155308.LhTMs6UaAmIGEyLvuJY5TzCyeteyrqYeyUIkUIkO4cA@z>
+Message-ID: <20261227160936.DlGv7tE0TnceZhVSTBhQ6Di1LcbFOXzeRL3IMwkyrhI@z>
 
-Duplicating the mapping from NixOS to Ghidra platform names has introduced bugs such as the one fixed in #608109
-By defining this in a shared place we make it harder to get wrong
+While the ghidra packaging setup expects us to have fully self-contained extension ZIPs, we can use the postInstall step to avoid duplicating libraries and instead just symlink them into place, saving multiple megabytes for an extension that uses larger system libraries
 
-Depends on #596723 and #608109
+Depends on #608109
 
 Assisted-by: Claude Code (Claude Opus 5.6)
 
@@ -53,5 +52,5 @@ Assisted-by: Claude Code (Claude Opus 5.6)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608110
+GitHub: https://github.com/NixOS/nixpkgs/pull/608117
 base-commit: 48ba9d27ecded5e6f72fc9e92b9d379fbd790789
