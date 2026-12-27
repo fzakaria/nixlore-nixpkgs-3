@@ -1,15 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd_3_6: 3.6.17 -> 3.6.18
-Date: Sun, 27 Dec 2026 16:05:40 +0000
-Message-ID: <608066.c8124555550@nixpkgs.nixlore.dev>
-In-Reply-To: <608066@nixpkgs.nixlore.dev>
-References: <608066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] freshrss: 1.31.0 -> 1.31.1
+Date: Sun, 27 Dec 2026 16:06:55 +0000
+Message-ID: <608086.merged.1798387615@nixpkgs.nixlore.dev>
+In-Reply-To: <608086@nixpkgs.nixlore.dev>
+References: <608086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608066#issuecomment-8124555550
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608086
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.11 as 957b227d1325233d8d70bf6210e167d36c77d1f8.
