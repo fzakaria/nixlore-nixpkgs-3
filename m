@@ -1,40 +1,57 @@
-From: "vringar" <git@zabka.it>
+From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ghidra-extensions.kaiju: include libz3
+Subject: [PATCH 0/4] ghidra-extensions: share the platform directory names
 Date: Sun, 27 Dec 2026 15:53:08 +0000
-Message-ID: <608109.patch.0ea904e4b2d0@nixpkgs.nixlore.dev>
-In-Reply-To: <608109@nixpkgs.nixlore.dev>
-References: <608109@nixpkgs.nixlore.dev>
+Message-ID: <608110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608109/commits/0ea904e4b2d0e4a83d5421d50e6078a51a89961f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608110
 X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227155308.8eb8To8JSwww5tRyUZt-B8ZL8YG3ydFQgFx8ArmfzEU@z>
+
+Duplicating the mapping from NixOS to Ghidra platform names has introduced bugs such as the one fixed in #608109
+By defining this in a shared place we make it harder to get wrong
+
+Depends on #596723 and #608109
 
 Assisted-by: Claude Code (Claude Opus 5.6)
----
- pkgs/by-name/gh/ghidra/extensions/kaiju/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gh/ghidra/extensions/kaiju/default.nix b/pkgs/by-name/gh/ghidra/extensions/kaiju/default.nix
-index 75bb25f6e5e2..358d8688f2e3 100644
---- a/pkgs/by-name/gh/ghidra/extensions/kaiju/default.nix
-+++ b/pkgs/by-name/gh/ghidra/extensions/kaiju/default.nix
-@@ -43,8 +43,14 @@ let
-     preBuild = ''
-       mkdir -p build/cmake/z3/java-bindings
-       ln -s ${lib.getOutput "java" z3_lib}/share/java/com.microsoft.z3.jar build/cmake/z3/java-bindings
--      mkdir -p os/${ghidraPlatformName}
--      cp ${lib.getOutput "java" z3_lib}/lib/* os/${ghidraPlatformName}
-+    '';
-+
-+    # Linked after installation, since packing the extension would copy the libraries
-+    postInstall = ''
-+      osDir=$out/lib/ghidra/Ghidra/Extensions/kaiju/os/${ghidraPlatformName}
-+      mkdir -p "$osDir"
-+      ln -s ${lib.getOutput "java" z3_lib}/lib/* "$osDir"
-+      ln -s ${lib.getLib z3_lib}/lib/libz3${stdenv.hostPlatform.extensions.sharedLibrary} "$osDir"
-     '';
- 
-     gradleFlags = [ "-PKAIJU_SKIP_Z3_BUILD=true" ];
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608110
+base-commit: d8a7c780bd93e5cb153dd98cb5bfd6fc3a4de610
