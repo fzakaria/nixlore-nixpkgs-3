@@ -1,20 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.discogs-client: fix pname and use finalAttrs
-Date: Sun, 27 Dec 2026 18:32:41 +0000
-Message-ID: <607330.r6523042142@nixpkgs.nixlore.dev>
-In-Reply-To: <607330@nixpkgs.nixlore.dev>
-References: <607330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmon: fix install phase
+Date: Sun, 27 Dec 2026 18:34:25 +0000
+Message-ID: <607648.merged.1798396465@nixpkgs.nixlore.dev>
+In-Reply-To: <607648@nixpkgs.nixlore.dev>
+References: <607648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607330#pullrequestreview-6523042142
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607648
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227183241.-gmEooImclduoADEZS-OmwvgBtBY3VQWQrpjR9NE3xc@z>
 
-Changes requested.
-
-Unacceptable! Please fix the attribute name.
-
-> Attribute names in python-packages.nix as well as pnames should match the library’s name on PyPI, but be normalized according to [PEP 0503](https://www.python.org/dev/peps/pep-0503/#normalized-names).
+Merged into master as 3b4f2b6374a20363ddbb35795b57cad343ed0862.
