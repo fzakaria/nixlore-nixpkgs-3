@@ -1,12 +1,12 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] entt: clean up and adopt
-Date: Sun, 27 Dec 2026 18:24:26 +0000
-Message-ID: <608157.patch.0d49ae0367f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] entt: enable checks and add pkg-config test
+Date: Sun, 27 Dec 2026 18:24:27 +0000
+Message-ID: <608157.patch.d7e8addde6d4@nixpkgs.nixlore.dev>
 In-Reply-To: <608157@nixpkgs.nixlore.dev>
 References: <608157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608157/commits/0d49ae0367f222dccd8be5fc1c5229b2d2e72664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608157/commits/d7e8addde6d4cc101b4d4e9624eb28f2211eebe1
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,49 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (GPT-6.3-Astra)
 ---
- pkgs/by-name/en/entt/package.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ pkgs/by-name/en/entt/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/by-name/en/entt/package.nix b/pkgs/by-name/en/entt/package.nix
-index ca34b535c33a..0a0dc9fd358d 100644
+index 0a0dc9fd358d..ca1a9f34da78 100644
 --- a/pkgs/by-name/en/entt/package.nix
 +++ b/pkgs/by-name/en/entt/package.nix
-@@ -4,6 +4,7 @@
+@@ -3,6 +3,9 @@
+   stdenv,
    fetchFromGitHub,
    cmake,
++  ctestCheckHook,
++  gtest,
++  testers,
  }:
-+
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "entt";
-   version = "4.0.0";
-@@ -11,19 +12,25 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "skypjack";
-     repo = "entt";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-+sIe2zn2uY/BHB+KIuJ5+1fa8qDjDnsnLBWk14WuUT0=";
-   };
+@@ -23,8 +26,18 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  __structuredAttrs = true;
-+  strictDeps = true;
+   cmakeFlags = [
+     (lib.cmakeBool "ENTT_INSTALL" true)
++  ]
++  ++ lib.optionals finalAttrs.finalPackage.doCheck [
++    (lib.cmakeBool "ENTT_BUILD_TESTING" true)
++    (lib.cmakeBool "ENTT_FIND_GTEST_PACKAGE" true)
+   ];
+ 
++  doCheck = true;
++  nativeCheckInputs = [ ctestCheckHook ];
++  checkInputs = [ gtest ];
 +
-   nativeBuildInputs = [ cmake ];
- 
--  cmakeFlags = [ "-DENTT_INSTALL=ON" ];
-+  cmakeFlags = [
-+    (lib.cmakeBool "ENTT_INSTALL" true)
-+  ];
- 
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
    meta = {
-+    description = "Header-only library for game programming and much more written in modern C++";
+     description = "Header-only library for game programming and much more written in modern C++";
      homepage = "https://github.com/skypjack/entt";
--    description = "Header-only, tiny and easy to use library for game programming and much more written in modern C++";
--    maintainers = [ ];
--    platforms = lib.platforms.all;
-+    changelog = "https://github.com/skypjack/entt/releases/tag/${finalAttrs.src.tag}";
+@@ -32,5 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
      license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ iamanaws ];
-+    platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [ iamanaws ];
+     platforms = lib.platforms.all;
++    pkgConfigModules = [ "entt" ];
    };
  })
