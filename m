@@ -1,19 +1,18 @@
-From: "ihatemicroslop" <ihatemicroslop@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitcomet: 0.2.3 -> 0.4.0
-Date: Fri, 25 Dec 2026 17:13:50 +0000
-Message-ID: <607308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pydantic-ai-harness: 2.54.0 -> 2.79.0
+Date: Sun, 27 Dec 2026 22:26:06 +0000
+Message-ID: <608246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607308
-X-GitHub-Login: ihatemicroslop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608246
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225171350.3ngfi9-B84KAc8Nvbz6xzZlrHD0wCFmXrOniefIqF2E@z>
+Message-ID: <20261227222606.PFAtvbArth743kVb0XYw07A1NBGu_1hw9268GQYAfa4@z>
 
-resolves #606428
-bump gitcomet 0.2.3 -> 0.4.0 
-added aws-lc to build input because the new release depends on it
+This update comes next to #597751.
+https://github.com/pydantic/pydantic-ai/releases/tag/v2.79.0
 
 ## Things done
 
@@ -50,5 +49,5 @@ added aws-lc to build input because the new release depends on it
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607308
-base-commit: e7fccb38b28ea9c93ba60bda897b25cc00fd767e
+GitHub: https://github.com/NixOS/nixpkgs/pull/608246
+base-commit: c721c1d561518047817ec13b614e59a0097eff84
