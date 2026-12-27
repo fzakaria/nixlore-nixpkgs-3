@@ -1,10 +1,12 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "4evy" <git@evy.pink>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ice-bar: disable automatic update checks by default
-Date: Sun, 27 Dec 2026 20:06:35 +0000
-Message-ID: <608196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ice-bar: disable automatic update checks by default
+Date: Sun, 27 Dec 2026 20:06:36 +0000
+Message-ID: <608196.patch.70c0659e4121@nixpkgs.nixlore.dev>
+In-Reply-To: <608196@nixpkgs.nixlore.dev>
+References: <608196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608196/commits/70c0659e41210778254b7c6467e026bd59a1f5f0
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +16,47 @@ Sparkle prompts for permission on startup when no default is set
 
 The prompt can get stuck, and Nix store apps are updated through Nix
 
-Fixes: https://github.com/NixOS/nixpkgs/issues/516554
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Fixes: https://redirect.github.com/NixOS/nixpkgs/issues/516554
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608196
-base-commit: ee770d28a19b12229db696708f0493b811f0ac5a
+ pkgs/by-name/ic/ice-bar/package.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ic/ice-bar/package.nix b/pkgs/by-name/ic/ice-bar/package.nix
+index df9be0e0b777..c10eb8d5e933 100644
+--- a/pkgs/by-name/ic/ice-bar/package.nix
++++ b/pkgs/by-name/ic/ice-bar/package.nix
+@@ -4,6 +4,8 @@
+   unzip,
+   fetchurl,
+   nix-update-script,
++  rcodesign,
++  xcbuild,
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -17,13 +19,23 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   sourceRoot = ".";
+ 
+-  nativeBuildInputs = [ unzip ];
++  nativeBuildInputs = [
++    rcodesign
++    unzip
++    xcbuild
++  ];
++
++  dontFixup = true;
+ 
+   installPhase = ''
+     runHook preInstall
+ 
++    app="$out/Applications/Ice.app"
+     mkdir -p "$out/Applications"
+-    cp -r *.app "$out/Applications"
++    cp -R Ice.app "$app"
++
++    plutil -insert SUEnableAutomaticChecks -bool NO "$app/Contents/Info.plist"
++    rcodesign sign --shallow --code-signature-flags hard --code-signature-flags kill "$app"
+ 
+     runHook postInstall
+   '';
