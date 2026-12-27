@@ -1,44 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dep-tree: 0.23.4 -> 0.25.0
-Date: Sun, 27 Dec 2026 00:15:20 +0000
-Message-ID: <607825.patch.fd3ec7cd9aca@nixpkgs.nixlore.dev>
-In-Reply-To: <607825@nixpkgs.nixlore.dev>
-References: <607825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tauon: use finalAttrs
+Date: Sun, 27 Dec 2026 00:15:25 +0000
+Message-ID: <607298.c8107249565@nixpkgs.nixlore.dev>
+In-Reply-To: <607298@nixpkgs.nixlore.dev>
+References: <607298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607825/commits/fd3ec7cd9aca13f487f103b88e603af64de2f848
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607298#issuecomment-8107249565
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/dep-tree/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/de/dep-tree/package.nix b/pkgs/by-name/de/dep-tree/package.nix
-index 0cc31f828d4c..f7ffc7143cc8 100644
---- a/pkgs/by-name/de/dep-tree/package.nix
-+++ b/pkgs/by-name/de/dep-tree/package.nix
-@@ -32,7 +32,7 @@ let
-     };
-   };
-   pname = "dep-tree";
--  version = "0.23.4";
-+  version = "0.25.0";
- in
- buildGoModule {
-   inherit pname version;
-@@ -41,10 +41,10 @@ buildGoModule {
-     owner = "gabotechs";
-     repo = "dep-tree";
-     rev = "v${version}";
--    hash = "sha256-m+afcnwVvPrD+S7c/kfE8mqlD7kO+VPI6sSXCCjXWZM=";
-+    hash = "sha256-LCzDnOiOoszdyJ+5fYqoF0lMU86887y+kkxKftzasrk=";
-   };
- 
--  vendorHash = "sha256-KoVOjZq+RrJ2gzLnANHPPtbEY1ztC0rIXWD9AXAxqMg=";
-+  vendorHash = "sha256-i54NzJl8o614Gur9dCzkc+MxnIoY/oS0pRw/YuRLP94=";
- 
-   preCheck = ''
-     substituteInPlace internal/tui/tui_test.go \
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607298`
+Commit: `6fcaad039cf5ce2cbf5ecdbac2de99cf7dc1f81d`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.janome
+- python315Packages.janome
+- tauon
