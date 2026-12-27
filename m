@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jenkins-job-builder: fails to start
-Date: Sun, 27 Dec 2026 16:35:18 +0000
-Message-ID: <608036.c8125155741@nixpkgs.nixlore.dev>
-In-Reply-To: <608036@nixpkgs.nixlore.dev>
-References: <608036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.filelock: fix riscv64-linux build
+Date: Sun, 27 Dec 2026 16:35:39 +0000
+Message-ID: <608037.r6522471980@nixpkgs.nixlore.dev>
+In-Reply-To: <608037@nixpkgs.nixlore.dev>
+References: <608037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608036#issuecomment-8125155741
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608037#pullrequestreview-6522471980
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping maintainer @Bot-wxt1221.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
