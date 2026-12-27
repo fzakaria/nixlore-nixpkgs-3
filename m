@@ -1,52 +1,79 @@
-From: "vsannier" <vsannier@users.noreply.github.com>
+From: "Victor Sannier" <victor.sannier@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] htp: init at 1.19
-Date: Sun, 27 Dec 2026 14:52:43 +0000
-Message-ID: <608082@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] htp: init at 1.19
+Date: Sun, 27 Dec 2026 14:52:45 +0000
+Message-ID: <608082.patch.894254a64cef@nixpkgs.nixlore.dev>
+In-Reply-To: <608082@nixpkgs.nixlore.dev>
+References: <608082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608082/commits/894254a64cefb0d4996f0f531bdcd1655892f389
 X-GitHub-Login: vsannier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227145243.yTA7KtXz-PK05dBPTYBuim4OsJAqm3uFxRPkR73BNSg@z>
-
-I added a derivation for the htp HTML pre-processor (see https://htp.sourceforge.net/).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608082
-base-commit: 8c70cea0fcc279e7c1136e13d959f65f9122ed25
+ pkgs/by-name/ht/htp/package.nix | 54 +++++++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/ht/htp/package.nix
+
+diff --git a/pkgs/by-name/ht/htp/package.nix b/pkgs/by-name/ht/htp/package.nix
+new file mode 100644
+index 000000000000..396d0280f513
+--- /dev/null
++++ b/pkgs/by-name/ht/htp/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  runCommand,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "htp";
++  version = "1.19";
++
++  src = fetchurl {
++    url = "https://downloads.sourceforge.net/project/htp/htp/${finalAttrs.version}/htp-${finalAttrs.version}.tar.gz";
++    hash = "sha256-GQAiJW3CslKKCvSiypJOJhIzHK9LAxUBGhp7HcS/IU0=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  sourceRoot = "htp-${finalAttrs.version}";
++
++  enableParallelBuilding = true;
++  makeFlags = [ "src/htp" ];
++
++  doCheck = true;
++  checkPhase = ''
++    runHook preCheck
++    make check
++    runHook postCheck
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    make install-bin prefix=$out
++    runHook postInstall
++  '';
++
++  passthru.tests.smoke = runCommand "${finalAttrs.pname}-smoke" { } ''
++    touch htp.def
++    echo '<html><body>hello</body></html>' > in.html
++    ${lib.getExe finalAttrs.finalPackage} -quiet -nodepend in.html out.html
++    grep -q '<html><body>hello</body></html>' out.html
++    touch $out
++  '';
++
++  meta = {
++    description = "HTML pre-processor";
++    homepage = "https://htp.sourceforge.net/";
++    license = lib.licenses.clArtistic;
++    mainProgram = "htp";
++    platforms = lib.platforms.unix;
++    maintainers = [ lib.maintainers.vsannier ];
++  };
++})
