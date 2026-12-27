@@ -1,57 +1,64 @@
 From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/qemu-vm: add "ahci" to virtualisation.qemu.diskInterface
-Date: Sun, 27 Dec 2026 04:42:26 +0000
-Message-ID: <607912.patch.65e0e4d3401f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/qemu-vm-disk-interface: init
+Date: Sun, 27 Dec 2026 04:42:27 +0000
+Message-ID: <607912.patch.da3e7d22b296@nixpkgs.nixlore.dev>
 In-Reply-To: <607912@nixpkgs.nixlore.dev>
 References: <607912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607912/commits/65e0e4d3401fe8ee670534f011e25425bbffd223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607912/commits/da3e7d22b2969ab2419a42d5faa835b13b59ec76
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some firmware passed to QEMU via virtualisation.bios (such as coreboot)
-lacks virtio and SCSI drivers, and needs an AHCI disk to boot.
-
 Assisted-by: Antigravity 1.5.3 (Gemini Neon)
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ nixos/tests/all-tests.nix              |  1 +
+ nixos/tests/qemu-vm-disk-interface.nix | 25 +++++++++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 nixos/tests/qemu-vm-disk-interface.nix
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index fcf1b3d19546..5ad8abe3d1a8 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -106,6 +106,8 @@ let
-       device =
-         if cfg.qemu.diskInterface == "scsi" then
-           "-device lsi53c895a -device scsi-hd,${deviceOpts}"
-+        else if cfg.qemu.diskInterface == "ahci" then
-+          "-device ich9-ahci -device ide-hd,${deviceOpts}"
-         else
-           "-device virtio-blk-pci,${deviceOpts}";
-     in
-@@ -850,6 +852,7 @@ in
-           "virtio"
-           "scsi"
-           "ide"
-+          "ahci"
-         ];
-         default = "virtio";
-         example = "scsi";
-@@ -1226,7 +1229,12 @@ in
-     };
- 
-     boot.initrd.availableKernelModules =
--      optional (cfg.qemu.diskInterface == "scsi") "sym53c8xx" ++ optional (cfg.tpm.enable) "tpm_tis";
-+      optional (cfg.qemu.diskInterface == "scsi") "sym53c8xx"
-+      ++ optionals (cfg.qemu.diskInterface == "ahci") [
-+        "ahci"
-+        "sd_mod"
-+      ]
-+      ++ optional (cfg.tpm.enable) "tpm_tis";
- 
-     virtualisation.additionalPaths = [ config.system.build.toplevel ];
- 
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7216c7e31aa2..df1b725b43b3 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1601,6 +1601,7 @@ in
+   qbittorrent = runTest ./qbittorrent.nix;
+   qboot = runTestOn [ "x86_64-linux" "i686-linux" ] ./qboot.nix;
+   qemu-firmware = runTestOn [ "x86_64-linux" ] ./qemu-firmware.nix;
++  qemu-vm-disk-interface = runTest ./qemu-vm-disk-interface.nix;
+   qemu-vm-external-disk-image = runTest ./qemu-vm-external-disk-image.nix;
+   qemu-vm-restrictnetwork = runTest ./qemu-vm-restrictnetwork.nix;
+   qemu-vm-shared-directories = runTest ./qemu-vm-shared-directories.nix;
+diff --git a/nixos/tests/qemu-vm-disk-interface.nix b/nixos/tests/qemu-vm-disk-interface.nix
+new file mode 100644
+index 000000000000..a0e6ce6bd643
+--- /dev/null
++++ b/nixos/tests/qemu-vm-disk-interface.nix
+@@ -0,0 +1,25 @@
++{ lib, ... }:
++{
++  name = "qemu-vm-disk-interface";
++
++  meta.maintainers = with lib.maintainers; [ tomfitzhenry ];
++
++  nodes.ahci = {
++    virtualisation.qemu.diskInterface = "ahci";
++    virtualisation.emptyDiskImages = [ 16 ];
++    # Test that qemu-vm adds the AHCI initrd modules itself.
++    boot.initrd.includeDefaultModules = false;
++  };
++
++  testScript = ''
++    ahci.wait_for_unit("multi-user.target")
++
++    with subtest("root disk is attached via AHCI"):
++        ahci.succeed("test -b /dev/disk/by-id/ata-QEMU_HARDDISK_root")
++        ahci.fail("test -e /dev/disk/by-id/virtio-root")
++
++    with subtest("multiple AHCI disks are attached"):
++        ahci.succeed("test -b /dev/sda")
++        ahci.succeed("test -b /dev/sdb")
++  '';
++}
