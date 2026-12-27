@@ -1,22 +1,15 @@
-From: "weriomat" <weriomat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Prometheus-borgmatic-exporter: bump package and add myself as maintainer
-Date: Sun, 27 Dec 2026 21:18:15 +0000
-Message-ID: <608222.rc5068522992@nixpkgs.nixlore.dev>
-In-Reply-To: <608222.rc5068510588@nixpkgs.nixlore.dev>
-References: <608222@nixpkgs.nixlore.dev> <608222.rc5068510588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.11] redisinsight: 3.6.0 -> 3.12.0
+Date: Sun, 27 Dec 2026 21:18:23 +0000
+Message-ID: <607922.merged.1798406303@nixpkgs.nixlore.dev>
+In-Reply-To: <607922@nixpkgs.nixlore.dev>
+References: <607922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608222#discussion_r5068522992
-X-GitHub-Login: weriomat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607922
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prometheus-borgmatic-exporter/package.nix b/pkgs/by-name/pr/prometheus-borgmatic-exporter/package.nix
-> @@ -7,15 +7,15 @@
->  }:
->  
->  python3Packages.buildPythonApplication (finalAttrs: {
-> -  pname = "prometheus-borgmatic-exporter";
-
-What about `dontCheckPythonMetadata = true;`?
+Merged into release-26.11 as 016bf5ff233204c804f49d71231fccf7d7a2be96.
