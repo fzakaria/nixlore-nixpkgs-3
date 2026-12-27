@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mhcflurry: 2.5.40 -> 2.5.41
-Date: Sun, 27 Dec 2026 03:06:02 +0000
-Message-ID: <602556.c8110459609@nixpkgs.nixlore.dev>
-In-Reply-To: <602556@nixpkgs.nixlore.dev>
-References: <602556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fittrackee: 1.3.4 -> 1.4.0b1
+Date: Sun, 27 Dec 2026 03:06:10 +0000
+Message-ID: <556517.closed.1798340770@nixpkgs.nixlore.dev>
+In-Reply-To: <556517@nixpkgs.nixlore.dev>
+References: <556517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602556#issuecomment-8110459609
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556517
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#603143
+Closed without merging.
