@@ -1,17 +1,46 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librdf_raptor2: enable strictDeps, __structuredAttrs, modernize
-Date: Sun, 27 Dec 2026 02:31:14 +0000
-Message-ID: <595732.rc5064086604@nixpkgs.nixlore.dev>
-In-Reply-To: <595732.rc4810710253@nixpkgs.nixlore.dev>
-References: <595732@nixpkgs.nixlore.dev> <595732.rc4810710253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libretro.{px68k,quasi88}: init
+Date: Sun, 27 Dec 2026 02:31:59 +0000
+Message-ID: <607865.c8109875833@nixpkgs.nixlore.dev>
+In-Reply-To: <607865@nixpkgs.nixlore.dev>
+References: <607865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595732#discussion_r5064086604
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607865#issuecomment-8109875833
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/librdf_raptor2/package.nix b/pkgs/by-name/li/librdf_raptor2/package.nix
+## `nixpkgs-review` result
 
-its a very invasive and clauded patch... id rather just keep this for now unless you really prefer the upstream commit
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607865 --extra-nixpkgs-config '{ allowUnfree = true; }'`
+Commit: `442bb8144f6372aca8f238f5f5f2f9650553f60c`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- libretro.px68k
+- libretro.quasi88
+- retroarch-full
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- libretro.px68k
+- libretro.quasi88
+- retroarch-full
+
+---
+### `aarch64-darwin`
+
+  ⏩ 2 packages marked as broken and skipped:
+
+- libretro.px68k
+- libretro.quasi88
