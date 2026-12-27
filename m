@@ -1,33 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.apache-beam: 2.77.0 -> 2.79.0
-Date: Sun, 27 Dec 2026 12:10:35 +0000
-Message-ID: <608023@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_vcard:_1.0.0_=E2=86=92_1.0.1?=
+Date: Sun, 27 Dec 2026 23:40:53 +0000
+Message-ID: <608272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608023
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608272
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227121035.6KMm3RotPOVCaPH6hn7psmXKrNNNILZUGTkLCcT0jV8@z>
-
-
-Diff: https://github.com/apache/beam/compare/v2.77.0...v2.79.0
-Changelog: https://github.com/apache/beam/blob/v2.79.0/CHANGES.md
-
-cc @ndl
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +45,5 @@ cc @ndl
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608023
-base-commit: fed93e3eaa506cc3171f896983f8a566b467dbf2
+GitHub: https://github.com/NixOS/nixpkgs/pull/608272
+base-commit: 8a38aae810467f7003613a2a507c54ff3f422b3c
