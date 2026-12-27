@@ -1,15 +1,15 @@
-From: "RisGar" <RisGar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: support darwin
-Date: Sun, 27 Dec 2026 19:44:53 +0000
-Message-ID: <604033.c8128908871@nixpkgs.nixlore.dev>
-In-Reply-To: <604033@nixpkgs.nixlore.dev>
-References: <604033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mprisence: 1.10.0 -> 1.10.1
+Date: Sun, 27 Dec 2026 19:45:03 +0000
+Message-ID: <608025.merged.1798400703@nixpkgs.nixlore.dev>
+In-Reply-To: <608025@nixpkgs.nixlore.dev>
+References: <608025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#issuecomment-8128908871
-X-GitHub-Login: RisGar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608025
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@connor-grady thank you for the review, the changes should be implemented now
+Merged into master as ac5324b42a122ff509dd58361178ca624d476645.
