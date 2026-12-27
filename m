@@ -1,30 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folia-major: 0.8.4 -> 0.8.6
-Date: Sun, 27 Dec 2026 17:00:55 +0000
-Message-ID: <607733.c8125668726@nixpkgs.nixlore.dev>
-In-Reply-To: <607733@nixpkgs.nixlore.dev>
-References: <607733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/initrd: add PKCS#11 support for LUKS unlocking
+Date: Sun, 27 Dec 2026 17:02:56 +0000
+Message-ID: <607101.rc5067454574@nixpkgs.nixlore.dev>
+In-Reply-To: <607101.patch.b24704394769@nixpkgs.nixlore.dev>
+References: <607101@nixpkgs.nixlore.dev> <607101.patch.b24704394769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607733#issuecomment-8125668726
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607101#discussion_r5067454574
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+> diff --git a/nixos/modules/services/hardware/pcscd.nix b/nixos/modules/services/hardware/pcscd.nix
+> @@ -101,43 +145,124 @@ in
+> [...]
+> +    (lib.mkIf cfg.enable {
+> +      environment.etc."reader.conf.d/nixos.conf" = {
+> +        source = cfgFile;
+>  
+> -    systemd.sockets.pcscd.wantedBy = [ "sockets.target" ];
+> +        # pcscd skips non-regular files when scanning reader.conf.d,
+> +        # including the symlinks environment.etc creates by default.
+> +        mode = "0444";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+@flokli: without `mode = "0444"`, we observed 13 failures in `nixosTests.yb`, namely:
+```
+t2_list_readers
+t2_list_devices
+t2_read_object_missing
+t2_write_read_object
+t2_write_wrong_mgmt_key
+t2_verify_pin
+t2_generate_key
+t2_generate_key_no_auth
+t2_ecdh
+t2_generate_certificate
+t2_exclusive_makes_others_wait
+t2_exclusive_is_reentrant
+t2_concurrent_connections
+```
+All failed with the same error:
+with_vsc: vpcd not available (Connection refused (os error 111))
+(run pcscd with the vsmartcard-vpcd driver)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+See <https://github.com/LudovicRousseau/PCSC/blob/2.5.4/src/configfile.l#L277>, `DBGetReaderListDir()` skips non-regular files when scanning the configuration directory.
+
+Note that failure reproduces on unmodified master (efcc7d145557). All 13 tests pass with the fix.
