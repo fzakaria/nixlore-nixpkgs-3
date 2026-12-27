@@ -1,52 +1,39 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] trilium-server: 0.108.1 -> 0.109.0; trilium-desktop: 0.108.1 -> 0.109.0
-Date: Sun, 27 Dec 2026 04:29:54 +0000
-Message-ID: <607909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.scikit-base: 1.2.1 -> 1.2.2
+Date: Sun, 27 Dec 2026 04:29:55 +0000
+Message-ID: <607908.patch.c38ce4dd0a9b@nixpkgs.nixlore.dev>
+In-Reply-To: <607908@nixpkgs.nixlore.dev>
+References: <607908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607909
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607908/commits/c38ce4dd0a9ba2805ee584248dfb72bb0a97002f
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **trilium-server: 0.108.1 -> 0.109.0**
-- **trilium-desktop: 0.108.1 -> 0.109.0**
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607909
-base-commit: 113d7d3704423a95d3c1bf5748055fc7abdf9aa0
+ pkgs/development/python-modules/scikit-base/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/scikit-base/default.nix b/pkgs/development/python-modules/scikit-base/default.nix
+index 52304ebcbb09..1dcdd63dd3a2 100644
+--- a/pkgs/development/python-modules/scikit-base/default.nix
++++ b/pkgs/development/python-modules/scikit-base/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "scikit-base";
+-  version = "1.2.1";
++  version = "1.2.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "sktime";
+     repo = "skbase";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-hA9CSsrCIN5wfudPsDy1P+dail4TPcmB2olzcBocZ88=";
++    hash = "sha256-gYG7iYP2fif6RkCXh2tbpMcIX1jrSTfoLe+Q6Yw2pGE=";
+   };
+ 
+   build-system = [ setuptools ];
