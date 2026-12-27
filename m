@@ -1,18 +1,33 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: fix CUDA build
-Date: Sun, 27 Dec 2026 23:29:44 +0000
-Message-ID: <608174.c8133213890@nixpkgs.nixlore.dev>
-In-Reply-To: <608174@nixpkgs.nixlore.dev>
-References: <608174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keymapp: 1.3.7 -> 2.2.3
+Date: Sun, 27 Dec 2026 23:37:14 +0000
+Message-ID: <606232.c8133353426@nixpkgs.nixlore.dev>
+In-Reply-To: <606232@nixpkgs.nixlore.dev>
+References: <606232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608174#issuecomment-8133213890
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606232#issuecomment-8133353426
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227232944.Kfku-xdDLNLe2HiZF6FKayZXib3gsLCqshnoOK2vUL8@z>
+Message-ID: <20261227233714.BuxcnJrY879hSWdfYIfNPEdy-O5g52JlBNe0AyWwfc4@z>
 
-In addition to needing `nvtx`, I am getting:
+linux part look mostly good to me.
 
-> /nix/store/9vvp8fjajfjvsr57v3d3prhcpj53242y-stdenv-linux/setup: line 263: remove-references-to: command not found
+Only thing that i notice is that the app icons for the smart layer do not work.
+
+The logs show errors like
+
+```
+1798414499972 ERROR tauri::protocol::asset: asset protocol not configured to allow the path: /run/current-system/sw/share/icons/hicolor/scalable/apps/spectacle.svg
+1798414499972 ERROR tauri::protocol::asset: asset protocol not configured to allow the path: /run/current-system/sw/share/icons/hicolor/256x256/apps/steam.png
+1798414499972 ERROR tauri::protocol::asset: asset protocol not configured to allow the path: /run/current-system/sw/share/icons/hicolor/64x64/apps/teamspeak6-client.png
+1798414499981 ERROR tauri::protocol::asset: asset protocol not configured to allow the path: /etc/profiles/per-user/shawn/share/pixmaps/vscode.png
+
+```
+
+but not sure if that is a thing that we can fix.
+
+
+@afh  could you possibly check the darwin part, as you added it back the days for v1?
