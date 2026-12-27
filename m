@@ -1,28 +1,28 @@
-From: "caverav" <caverav@users.noreply.github.com>
+From: "shunueda" <shunueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] glab: 1.140.0 -> 1.141.0
-Date: Sat, 26 Dec 2026 23:55:46 +0000
-Message-ID: <607817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] janet-lsp: init at 0.0.13
+Date: Sun, 27 Dec 2026 02:44:55 +0000
+Message-ID: <607869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607817
-X-GitHub-Login: caverav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607869
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226235546.PK4j1b5AdPL7eEuD2p1bMNXHjDNpuVq3zfYsYq8xGqY@z>
 
-- Changelog: https://gitlab.com/gitlab-org/cli/-/releases/v1.141.0
-- Upstream diff: https://gitlab.com/gitlab-org/cli/-/compare/v1.140.0...refs/tags/v1.141.0
+Adding janet-lsp, a LSP for Janet programming language.
+
+https://github.com/CFiggers/janet-lsp
+
+This is the de-facto standard LSP implementation for Janet.
 
 ## Things done
-
-`glab-tui` 0.9.1 also fails to build on master, in its test `config::test_missing_config_presets`, so this update doesn't cause it. #598174 fixes it. With both PRs merged, `glab` and `glab-tui` build on x86_64-linux.
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
@@ -51,5 +51,5 @@ Message-ID: <20261226235546.PK4j1b5AdPL7eEuD2p1bMNXHjDNpuVq3zfYsYq8xGqY@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607817
-base-commit: b132352ce81d4962b0ce2c991f119376b50005f5
+GitHub: https://github.com/NixOS/nixpkgs/pull/607869
+base-commit: 732efec57e7edc6194eb4f7c350480b81a9f2453
