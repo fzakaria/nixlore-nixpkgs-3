@@ -1,15 +1,15 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tkey-verification: 1.0.0 -> 1.1.0
-Date: Sun, 27 Dec 2026 16:27:09 +0000
-Message-ID: <605520.c8124990703@nixpkgs.nixlore.dev>
-In-Reply-To: <605520@nixpkgs.nixlore.dev>
-References: <605520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3altlayout: 0.3 -> 1.1.5
+Date: Sun, 27 Dec 2026 16:27:50 +0000
+Message-ID: <281959.c8125004701@nixpkgs.nixlore.dev>
+In-Reply-To: <281959@nixpkgs.nixlore.dev>
+References: <281959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605520#issuecomment-8124990703
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281959#issuecomment-8125004701
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@wegank Could you un-draft it, please?
