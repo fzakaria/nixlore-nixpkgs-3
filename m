@@ -1,15 +1,38 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.gambatte: 0-unstable-2026-12-15 -> 0-unstable-2026-12-25
+Subject: [PATCH 1/1] gvm-libs: 23.21.0 -> 23.23.0
 Date: Sun, 27 Dec 2026 11:07:07 +0000
-Message-ID: <607873.c8118832750@nixpkgs.nixlore.dev>
-In-Reply-To: <607873@nixpkgs.nixlore.dev>
-References: <607873@nixpkgs.nixlore.dev>
+Message-ID: <607999.patch.0986d7958287@nixpkgs.nixlore.dev>
+In-Reply-To: <607999@nixpkgs.nixlore.dev>
+References: <607999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607873#issuecomment-8118832750
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607999/commits/0986d79582877bf60560d1df60fc02e7c98118f1
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+---
+ pkgs/by-name/gv/gvm-libs/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gv/gvm-libs/package.nix b/pkgs/by-name/gv/gvm-libs/package.nix
+index 4ffbb4203fc6..c2b5a535e583 100644
+--- a/pkgs/by-name/gv/gvm-libs/package.nix
++++ b/pkgs/by-name/gv/gvm-libs/package.nix
+@@ -26,13 +26,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gvm-libs";
+-  version = "23.21.0";
++  version = "23.23.0";
+ 
+   src = fetchFromGitHub {
+     owner = "greenbone";
+     repo = "gvm-libs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DHGaBnaWJAqhfrm+acHkael4D7MbBSR7JbAX4bWCykI=";
++    hash = "sha256-PQZ6rxHYJ5Gu/m5nZUpS6Xwc8FmFLh0cbZTyZ9U0ipw=";
+   };
+ 
+   postPatch = ''
