@@ -1,15 +1,15 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pwgen-secure: fix build
-Date: Sun, 27 Dec 2026 05:19:38 +0000
-Message-ID: <607899.merged.1798348778@nixpkgs.nixlore.dev>
-In-Reply-To: <607899@nixpkgs.nixlore.dev>
-References: <607899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adidnsdump: fix build
+Date: Sun, 27 Dec 2026 05:20:12 +0000
+Message-ID: <607900.merged.1798348812@nixpkgs.nixlore.dev>
+In-Reply-To: <607900@nixpkgs.nixlore.dev>
+References: <607900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607900
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c79c0c345f9c0327a0bcc394aa78f6503e0d52f.
+Merged into master as 035bcb1bfb49e21b5c9073cf3c0b3c0b7245ddc3.
