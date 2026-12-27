@@ -1,23 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.localthings: 0.41.0 -> 0.42.0
-Date: Sun, 27 Dec 2026 20:29:17 +0000
-Message-ID: <604878.rc5068321745@nixpkgs.nixlore.dev>
-In-Reply-To: <604878.rc5067753737@nixpkgs.nixlore.dev>
-References: <604878@nixpkgs.nixlore.dev> <604878.rc5067753737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] giac: avoid emptying out test scripts
+Date: Sun, 27 Dec 2026 20:29:28 +0000
+Message-ID: <608187.c8129764322@nixpkgs.nixlore.dev>
+In-Reply-To: <608187@nixpkgs.nixlore.dev>
+References: <608187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604878#discussion_r5068321745
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608187#issuecomment-8129764322
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/localthings/package.nix b/pkgs/servers/home-assistant/custom-components/localthings/package.nix
-> @@ -2,45 +2,44 @@
->    buildHomeAssistantComponent,
->    cbor2,
->    fetchFromGitHub,
-> +  home-assistant,
-> +  homeassistant,
+## `nixpkgs-review` result
 
-They are one and the same.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608187`
+Commit: `0ff9bdf24cbdd596144c9695f8880875a6774bb5`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- giac
+- sageWithDoc
+- sage
