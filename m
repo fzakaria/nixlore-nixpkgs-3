@@ -1,27 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc912: fix cross build picking up target libffi
-Date: Sun, 27 Dec 2026 15:08:58 +0000
-Message-ID: <607766.rc5066951087@nixpkgs.nixlore.dev>
-In-Reply-To: <607766.rc5062931811@nixpkgs.nixlore.dev>
-References: <607766@nixpkgs.nixlore.dev> <607766.rc5062931811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gollama: 2.0.7 -> 2.0.8
+Date: Sun, 27 Dec 2026 15:09:03 +0000
+Message-ID: <603163.c8123423573@nixpkgs.nixlore.dev>
+In-Reply-To: <603163@nixpkgs.nixlore.dev>
+References: <603163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607766#discussion_r5066951087
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603163#issuecomment-8123423573
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -328,6 +328,24 @@
-> [...]
->        ]
->  
-> +      # Fixes cross-compilation, 9.12 won't get this fix
-> +      # https://gitlab.haskell.org/ghc/ghc/-/issues/28053 krank:ignore-line
-> +      ++
-> +        lib.optionals
-> +          (
-> +            stdenv.hostPlatform != stdenv.targetPlatform
-
-https://github.com/NixOS/nixpkgs/pull/608087
+@NixOS/nixpkgs-merge-bot merge
