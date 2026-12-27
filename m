@@ -1,19 +1,28 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] garamond-libre: use installFonts
-Date: Sun, 27 Dec 2026 00:30:48 +0000
-Message-ID: <607810.r6518211641@nixpkgs.nixlore.dev>
-In-Reply-To: <607810@nixpkgs.nixlore.dev>
-References: <607810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eunomia: use installFonts
+Date: Sun, 27 Dec 2026 00:30:51 +0000
+Message-ID: <607812.c8107544274@nixpkgs.nixlore.dev>
+In-Reply-To: <607812@nixpkgs.nixlore.dev>
+References: <607812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607810#pullrequestreview-6518211641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607812#issuecomment-8107544274
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Command: `nixpkgs-review pr 607812`
+Commit: `1ae7a00a670b831c60823fe4f24897d5be0f7224`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- eunomia
+- dotcolon-fonts
