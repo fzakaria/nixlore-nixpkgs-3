@@ -1,73 +1,54 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] treewide: enable `doInstallCheck` for programs that declare a `versionCheckHook`
-Date: Sun, 27 Dec 2026 19:42:34 +0000
-Message-ID: <601965.c8128864080@nixpkgs.nixlore.dev>
-In-Reply-To: <601965@nixpkgs.nixlore.dev>
-References: <601965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] immich: ignore IMMICH_CONFIG_IGNORE_DB for config overrides
+Date: Sun, 27 Dec 2026 18:57:56 +0000
+Message-ID: <608172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601965#issuecomment-8128864080
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608172
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227185756.0kXzxcLCu8mtRibcTfhequUPHzEB55Wg_5x_p3uoTTY@z>
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · b529353b564acc3718a4b5a47abd4fa24c0b98c6 → 23e8407823952703e8268c8b5bd1e9d863a2c3f8
-```sh
-npb -p av1an-unwrapped -p ccache -p cert-x-gen -p cliamp -p clifm -p doxx -p droast -p famly-fetch -p github-copilot-cli -p go-mockery_2 -p gocatcli -p hx-lsp -p mamba-cpp -p md-lsp -p mdserve -p netbird 8
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Immich considers this environment to be setting `ignore.db` in the config and throws a warning because it does not exist. This commit fixes that by explicitly ignoring it for overrides.
 
-### `aarch64-linux`
+Fixes #607910
 
-❌ → ❌ · 1 package
-- `nushell.tests.pluginCompat`
+## Things done
 
-✅ → ✅ · 41 packages
-- `av1an-unwrapped`
-- `ccache`
-- `cert-x-gen`
-- `cliamp`
-- `clifm`
-- `doxx`
-- `droast`
-- `famly-fetch`
-- `github-copilot-cli`
-- `go-mockery_2`
-- `gocatcli`
-- `hx-lsp`
-- `mamba-cpp`
-- `md-lsp`
-- `mdserve`
-- `netbird.tests.netbird-management`
-- `netbird.tests.netbird-proxy`
-- `netbird.tests.netbird-relay`
-- `netbird.tests.netbird-signal`
-- `netbird.tests.netbird-ui`
-- `netbird.tests.netbird-upload`
-- `netbird.tests.nixos`
-- `netbird`
-- `nftrace`
-- `nh`
-- `nushell.tests.withPlugins`
-- `nushell`
-- `reef`
-- `shuffledns`
-- `stardust-xr-non-spatial-input`
-- `swaylock-plugin`
-- `tdf`
-- `trzsz-ssh`
-- `tuxedo-rs`
-- `udpspeeder`
-- `undercut-f1`
-- `xdcc-cli`
-- `yetris`
-- `yuhaiin`
-- `zint-qt.tests.cmake-config`
-- `zint-qt`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608172
+base-commit: 21f96f91d0b456ed62a4ae1eefc594e7fceef611
