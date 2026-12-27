@@ -1,18 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] treewide: substituteInPlace -> pythonRelaxBuildSystem for flit_core
-Date: Sun, 27 Dec 2026 00:50:31 +0000
-Message-ID: <607833.r6518293631@nixpkgs.nixlore.dev>
-In-Reply-To: <607833@nixpkgs.nixlore.dev>
-References: <607833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cgreen: modernize, add passthru.tests.pkg-config
+Date: Sun, 27 Dec 2026 01:01:54 +0000
+Message-ID: <603975.merged.1798333314@nixpkgs.nixlore.dev>
+In-Reply-To: <603975@nixpkgs.nixlore.dev>
+References: <603975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607833#pullrequestreview-6518293631
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603975
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227005031.mzTtZiLQ3GkSc8PDqTYlM8B3KxiyM3uPLwMMDh51svw@z>
 
-The PR's base branch is set to `master`, but this PR causes 12670 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as dd2d6b3b9076e827b193f5023e7bc4e792229392.
