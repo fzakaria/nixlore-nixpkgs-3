@@ -1,57 +1,35 @@
-From: "antonkesy" <antonkesy@users.noreply.github.com>
+From: "Anton Kesy" <anton@kesy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ffmpeg-quality-metrics: init at 3.15.4
-Date: Sun, 27 Dec 2026 17:00:09 +0000
-Message-ID: <608130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add antonkesy
+Date: Sun, 27 Dec 2026 17:00:10 +0000
+Message-ID: <608130.patch.93d0e95dcd68@nixpkgs.nixlore.dev>
+In-Reply-To: <608130@nixpkgs.nixlore.dev>
+References: <608130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608130/commits/93d0e95dcd6886753969cddf471fcbb174885ff5
 X-GitHub-Login: antonkesy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [ffmpeg-quality-metrics](https://github.com/slhck/ffmpeg-quality-metrics): Calculate SSIM, PSNR, VMAF and VIF with FFmpeg.
-
-Release 3.15.4: https://github.com/slhck/ffmpeg-quality-metrics/releases/tag/v3.15.4
-Consent of maintainer: https://github.com/slhck/ffmpeg-quality-metrics/issues/112#issuecomment-8122654592
-
-Wrapped with ffmpeg-full, the ffmpeg variant built with libvmaf.
-Upstream ships VMAF models under BSD-2-Clause-Patent; their LICENSE file is installed alongside them.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608130
-base-commit: b09f8f46498325de251612dc7963262d135a784e
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 22da92f08ee9..905220b16489 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2278,6 +2278,12 @@
+     githubId = 20933385;
+     name = "Anton Latukha";
+   };
++  antonkesy = {
++    email = "antonkesy@gmail.com";
++    github = "antonkesy";
++    githubId = 25124866;
++    name = "Anton Kesy";
++  };
+   antonmosich = {
+     email = "anton@mosich.at";
+     github = "antonmosich";
