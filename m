@@ -1,33 +1,39 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] better-adb-sync: fix pname to match dist metadata
-Date: Sun, 27 Dec 2026 12:21:28 +0000
-Message-ID: <608027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] healthchecks: 5.0.3 -> 5.1; python3Packages.fido2: 2.2.1 -> 2.3.0
+Date: Sun, 27 Dec 2026 22:18:40 +0000
+Message-ID: <608243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608027
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608243
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227122128.i7fDNsalb8GplDJUXKclRem3m6fnrh9Lx9rwtraUM8Y@z>
+Message-ID: <20261227221840.9h0TZeErQU4lzfl-7FZgm8Fyp_PnUBGnEyftOCe5beY@z>
 
-Fixes the `pythonMetadataCheckPhase` build failure for `better-adb-sync` by changing `pname` from `better-adb-sync` to `betteradbsync`, matching the normalized `[project].name` (`BetterADBSync`) in upstream `pyproject.toml`.
+* diff: https://github.com/healthchecks/healthchecks/compare/v5.0.3...v5.1
+* changelog: https://github.com/healthchecks/healthchecks/releases/tag/v5.1
 
-The nixpkgs attribute name remains `better-adb-sync`.
+Supersedes: #605263
 
-Part of #608011
+---
+
+python3Packages.fido2: 2.2.1 -> 2.3.0
+
+* diff: https://github.com/Yubico/python-fido2/compare/2.2.1...2.3.0
+* changelog: https://github.com/Yubico/python-fido2/releases/tag/2.3.0
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +58,5 @@ Part of #608011
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608027
-base-commit: 6b12ab29613fadd44348bab54c5c7dc8bde1a5fd
+GitHub: https://github.com/NixOS/nixpkgs/pull/608243
+base-commit: ed11017f44be76a1c5aa44c055520d5e08893697
