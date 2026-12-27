@@ -1,32 +1,15 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/displayManager: add sessions option
-Date: Sun, 27 Dec 2026 20:21:40 +0000
-Message-ID: <608200.c8129613996@nixpkgs.nixlore.dev>
-In-Reply-To: <608200@nixpkgs.nixlore.dev>
-References: <608200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysigma-pipeline-sysmon: 3.0.0 -> 3.1.0
+Date: Sun, 27 Dec 2026 20:21:41 +0000
+Message-ID: <608052.merged.1798402901@nixpkgs.nixlore.dev>
+In-Reply-To: <608052@nixpkgs.nixlore.dev>
+References: <608052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608200#issuecomment-8129613996
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608052
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 608200 --additional-package nixosTests.display-manager-sessions`
-Commit: `5dec9fcbb5cf350b07f89a358db7d7277a5d5109`
-
----
-### `x86_64-linux`
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  ✅ 1 test built:
-
-- nixosTests.display-manager-sessions
+Merged into master as 300193e76a4b335e95d1cc1c7db2f27f74742f9f.
