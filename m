@@ -1,31 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-meta: 26.12 -> 0.2612.0
-Date: Sun, 27 Dec 2026 21:29:09 +0000
-Message-ID: <608229.patch.b976d34813ea@nixpkgs.nixlore.dev>
-In-Reply-To: <608229@nixpkgs.nixlore.dev>
-References: <608229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Prometheus-borgmatic-exporter: bump package and add myself as maintainer
+Date: Sun, 27 Dec 2026 21:29:37 +0000
+Message-ID: <608222.rc5068568722@nixpkgs.nixlore.dev>
+In-Reply-To: <608222.rc5068515913@nixpkgs.nixlore.dev>
+References: <608222@nixpkgs.nixlore.dev> <608222.rc5068515913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608229/commits/b976d34813ea6da6185a15250d239f8ccf2acb6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608222#discussion_r5068568722
+X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mautrix-meta/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/pr/prometheus-borgmatic-exporter/package.nix b/pkgs/by-name/pr/prometheus-borgmatic-exporter/package.nix
+> @@ -7,15 +7,15 @@
+> [...]
+>    pyproject = true;
+>  
+>    src = fetchFromGitHub {
+>      owner = "maxim-mityutko";
+>      repo = "borgmatic-exporter";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-yeP/E3u0LUrqI5DmXbsai/kcrH6DS5A92J4tPNlvtUA=";
+> +    hash = "sha256-AVPMfjSM2inZ105II1bOVgknPTAV7ZFRICGtZlaJDkQ=";
 
-diff --git a/pkgs/by-name/ma/mautrix-meta/package.nix b/pkgs/by-name/ma/mautrix-meta/package.nix
-index 9c570e1d47c3..051cfd571282 100644
---- a/pkgs/by-name/ma/mautrix-meta/package.nix
-+++ b/pkgs/by-name/ma/mautrix-meta/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "mautrix-meta";
--  version = "26.12";
-+  version = "0.2612.0";
-   tag = "v0.2612.0";
- 
-   subPackages = [
+My bad, fixed
