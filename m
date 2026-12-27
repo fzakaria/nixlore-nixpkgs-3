@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] scantpaper: 3.0.11 -> 4.0.5
+Subject: Re: [PATCH 0/1] atuin: fix cross compiling
 Date: Sun, 27 Dec 2026 07:47:15 +0000
-Message-ID: <588469.merged.1798357635@nixpkgs.nixlore.dev>
-In-Reply-To: <588469@nixpkgs.nixlore.dev>
-References: <588469@nixpkgs.nixlore.dev>
+Message-ID: <603495.merged.1798357635@nixpkgs.nixlore.dev>
+In-Reply-To: <603495@nixpkgs.nixlore.dev>
+References: <603495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588469
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603495
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d6c76a73b4ddd2dab8a10db4b62331492d9e520.
+Merged into master as 9c27123f32effca194311fb05cbeb34beac62d27.
