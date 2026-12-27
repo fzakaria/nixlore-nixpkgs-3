@@ -1,71 +1,45 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] alps: 1.4.2 -> 1.5.5
-Date: Sun, 27 Dec 2026 04:37:10 +0000
-Message-ID: <607911.patch.d82093ae08fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.alps: update test
+Date: Sun, 27 Dec 2026 04:37:11 +0000
+Message-ID: <607911.patch.ffc60dcbb37d@nixpkgs.nixlore.dev>
 In-Reply-To: <607911@nixpkgs.nixlore.dev>
 References: <607911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607911/commits/d82093ae08fe9c197665badc8f8bdbf21b6f226a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607911/commits/ffc60dcbb37d7fe8f3be59e3a664742b88772d18
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227043710.s1TfvpR3ayhT6A3GIxPKN5NQmM-mqrZvkj2-IeSR6LY@z>
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/al/alps/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ nixos/tests/alps.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/al/alps/package.nix b/pkgs/by-name/al/alps/package.nix
-index 8a7fc94b0a80..86d8ee3ce509 100644
---- a/pkgs/by-name/al/alps/package.nix
-+++ b/pkgs/by-name/al/alps/package.nix
-@@ -6,17 +6,18 @@
-   nixosTests,
-   util-linux,
-   versionCheckHook,
-+  nix-update-script,
- }:
- buildGoModule (finalAttrs: {
-   pname = "alps";
--  version = "1.4.2";
-+  version = "1.5.5";
-   __structuredAttrs = true;
+diff --git a/nixos/tests/alps.nix b/nixos/tests/alps.nix
+index b33428378bc2..a1c0a25eaa12 100644
+--- a/nixos/tests/alps.nix
++++ b/nixos/tests/alps.nix
+@@ -103,7 +103,7 @@ in
+             req = Request(
+                 urljoin(baseurl, "session"),
+                 data=data,
+-                headers={"Content-Type": "application/json"},
++                headers={"Content-Type": "application/json", "Origin": baseurl},
+                 method="POST",
+             )
+             with opener.open(req) as ret:
+@@ -120,7 +120,11 @@ in
+                 print(ret.url)
+                 assert ret.url != urljoin(baseurl, "#/login")
  
-   src = fetchFromGitHub {
-     owner = "migadu";
-     repo = "alps";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LQlujdU6mJA7y5wqYKX2s8KTul/PPagCWmLtuT81HbM=";
-+    hash = "sha256-5GsSy89+dpFdqhPPC739llVZoypliPCsYOkXk58wRrk=";
-   };
- 
-   postPatch = ''
-@@ -28,7 +29,7 @@ buildGoModule (finalAttrs: {
-     cp -r ${finalAttrs.passthru.frontend} frontend/dist
-   '';
- 
--  vendorHash = "sha256-vsqTMmk9ErLHa0JoiowOtKDjoGMHV3OJnVEE5FQzaAI=";
-+  vendorHash = "sha256-5YXbKhJ4JZXAdh4/RgRG+XO+iHHXQB2FWMYKZRiBlp4=";
- 
-   subPackages = [ "cmd/alps" ];
- 
-@@ -51,7 +52,7 @@ buildGoModule (finalAttrs: {
-       inherit (finalAttrs) version src;
-       sourceRoot = "${finalAttrs'.src.name}/frontend";
- 
--      npmDepsHash = "sha256-UybfjBDE0+QKwvLOclGuasSKN9ZOcpmMaCCoGfVw1dw=";
-+      npmDepsHash = "sha256-7SoaHOqs1dh6Dd4OEH2XA2qPytfY8czFJX152EljW0I=";
- 
-       postPatch = ''
-         rm -r dist
-@@ -67,6 +68,7 @@ buildGoModule (finalAttrs: {
-       '';
-     });
-     tests = { inherit (nixosTests) alps; };
-+    updateScript = nix-update-script { extraArgs = [ "--subpackage=frontend" ]; };
-   };
- 
-   meta = {
+-            req = Request(urljoin(baseurl, "session"), method="DELETE")
++            req = Request(
++                urljoin(baseurl, "session"),
++                headers={"Origin": baseurl, "X-Requested-With": "XMLHttpRequest"},
++                method="DELETE",
++            )
+             with opener.open(req) as ret:
+                 # Check that the alps_session cookie is now gone
+                 print(cookiejar)
