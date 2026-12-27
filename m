@@ -1,29 +1,30 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protobuf_25: fix build with clang 23
-Date: Sun, 27 Dec 2026 02:06:11 +0000
-Message-ID: <607855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freefall-skydive: init at 0.18.1
+Date: Sun, 27 Dec 2026 02:20:53 +0000
+Message-ID: <607864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607855
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607864
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227020611.LPUDXBiyvIVGCCdmd5KUNK91wtK-NBCG2gBxXZ8c3Ic@z>
 
-AI-disclosure: Implemented with the Pi agent using GLM-5.3-Flash.
+https://github.com/colonelpanic8/freefall
+
+Assisted-by: OpenAI Codex (gpt-6.3-astra)
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +49,5 @@ AI-disclosure: Implemented with the Pi agent using GLM-5.3-Flash.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607855
-base-commit: 6f104c22ec462b7aa114573538aded822a4dc044
+GitHub: https://github.com/NixOS/nixpkgs/pull/607864
+base-commit: 030bbbaf8939e24897b24b4af53ba940c012cbfb
