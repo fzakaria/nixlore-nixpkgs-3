@@ -1,61 +1,99 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geogebra{,6}: install MIME type info
-Date: Sun, 27 Dec 2026 14:48:55 +0000
-Message-ID: <608080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geogebra{,6}: install MIME type info
+Date: Sun, 27 Dec 2026 14:48:56 +0000
+Message-ID: <608080.patch.0b94aab84982@nixpkgs.nixlore.dev>
+In-Reply-To: <608080@nixpkgs.nixlore.dev>
+References: <608080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608080/commits/0b94aab849826650ef96a65e6dcbabf17d5e0535
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgs.shared-mime-info` does not include information about the `application/vnd.geogebra.file` or `application/vnd.geogebra.tool` MIME types (see https://gitlab.freedesktop.org/xdg/shared-mime-info/-/raw/master/data/freedesktop.org.xml.in).
-
-So the change in this PR is needed to make the
+This makes the
 ```
 MimeType=application/vnd.geogebra.file;application/vnd.geogebra.tool
 ```
-line in the installed GeoGebra desktop entry actually do something; namely that desktop environments offer to open .ggb/.ggt files with GeoGebra.
-
-Note that these *are* official MIME types in the sense that GeoGebra got them registered by IANA:
-https://www.iana.org/assignments/media-types/application/vnd.geogebra.file
-https://www.iana.org/assignments/media-types/application/vnd.geogebra.tool
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+line in the GeoGebra desktop entry actually do something; namely that
+desktop environments offer to open .ggb/.ggt files with GeoGebra.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608080
-base-commit: 7213b711b5b808647d927611d695c4258316b8d4
+ pkgs/by-name/ge/geogebra/mimetypes.xml | 13 +++++++++++++
+ pkgs/by-name/ge/geogebra/package.nix   |  6 ++++++
+ pkgs/by-name/ge/geogebra6/package.nix  |  4 ++++
+ 3 files changed, 23 insertions(+)
+ create mode 100644 pkgs/by-name/ge/geogebra/mimetypes.xml
+
+diff --git a/pkgs/by-name/ge/geogebra/mimetypes.xml b/pkgs/by-name/ge/geogebra/mimetypes.xml
+new file mode 100644
+index 000000000000..9f68c8cb395d
+--- /dev/null
++++ b/pkgs/by-name/ge/geogebra/mimetypes.xml
+@@ -0,0 +1,13 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
++  <mime-type type="application/vnd.geogebra.file">
++    <sub-class-of type="application/zip"/>
++    <glob pattern="*.ggb"/>
++    <comment xml:lang="en">GeoGebra File</comment>
++  </mime-type>
++  <mime-type type="application/vnd.geogebra.tool">
++    <sub-class-of type="application/zip"/>
++    <glob pattern="*.ggt"/>
++    <comment xml:lang="en">GeoGebra Tool</comment>
++  </mime-type>
++</mime-info>
+diff --git a/pkgs/by-name/ge/geogebra/package.nix b/pkgs/by-name/ge/geogebra/package.nix
+index c8da56acbc24..ab573d99a5df 100644
+--- a/pkgs/by-name/ge/geogebra/package.nix
++++ b/pkgs/by-name/ge/geogebra/package.nix
+@@ -37,6 +37,8 @@ let
+     ];
+   };
+ 
++  mimePackage = ./mimetypes.xml;
++
+   meta = {
+     description = "Dynamic mathematics software with graphics, algebra and spreadsheets";
+     longDescription = ''
+@@ -69,6 +71,7 @@ let
+       meta
+       srcIcon
+       desktopItem
++      mimePackage
+       ;
+ 
+     preferLocalBuild = true;
+@@ -105,6 +108,9 @@ let
+ 
+       install -Dm644 "${srcIcon}" \
+         "$out/share/icons/hicolor/scalable/apps/geogebra.svg"
++
++      install -Dm644 "${mimePackage}" \
++        "$out/share/mime/packages/geogebra.xml"
+     '';
+   };
+ 
+diff --git a/pkgs/by-name/ge/geogebra6/package.nix b/pkgs/by-name/ge/geogebra6/package.nix
+index be112c9dc76d..9676f3d23d9b 100644
+--- a/pkgs/by-name/ge/geogebra6/package.nix
++++ b/pkgs/by-name/ge/geogebra6/package.nix
+@@ -13,6 +13,7 @@ let
+ 
+   srcIcon = geogebra.srcIcon;
+   desktopItem = geogebra.desktopItem;
++  mimePackage = geogebra.mimePackage;
+ 
+   meta = {
+     description = "Dynamic mathematics software with graphics, algebra and spreadsheets";
+@@ -69,6 +70,9 @@ let
+ 
+       install -Dm644 "${srcIcon}" \
+         "$out/share/icons/hicolor/scalable/apps/geogebra.svg"
++
++      install -Dm644 "${mimePackage}" \
++        "$out/share/mime/packages/geogebra.xml"
+     '';
+   };
+ 
