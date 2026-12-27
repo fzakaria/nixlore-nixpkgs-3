@@ -1,18 +1,22 @@
-From: "sorooris" <sorooris@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] civicrm: 6.20.1 -> 6.21.3
-Date: Thu, 17 Dec 2026 07:35:56 +0000
-Message-ID: <597772.r6386945531@nixpkgs.nixlore.dev>
-In-Reply-To: <597772@nixpkgs.nixlore.dev>
-References: <597772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] treewide: enable `doInstallCheck` for programs that declare a `versionCheckHook`
+Date: Sun, 27 Dec 2026 16:28:20 +0000
+Message-ID: <601965.c8125014761@nixpkgs.nixlore.dev>
+In-Reply-To: <601965@nixpkgs.nixlore.dev>
+References: <601965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597772#pullrequestreview-6386945531
-X-GitHub-Login: sorooris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601965#issuecomment-8125014761
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217073556.K3rAlkNTCR81JyUr7TJAYmPPkNcVKCg4aAXktCkhJBE@z>
 
-Approved.
+> ### `aarch64-linux`
+> ✅ → ❌ · 2 packages
+> 
+>     * `go-mockery_2`
+> 
+>     * `shuffledns`
 
-Reviewed-by: sorooris <sorooris@users.noreply.github.com>
+should be fixed now, thanks.
