@@ -1,76 +1,30 @@
-From: "Sergey" <merdedok@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wiki-js_3: 3.6.1 -> 3.10.1
-Date: Fri, 18 Dec 2026 23:02:35 +0000
-Message-ID: <604439.patch.5ef39c18079f@nixpkgs.nixlore.dev>
-In-Reply-To: <604439@nixpkgs.nixlore.dev>
-References: <604439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailcraft: 0.17.1 -> 0.18.0
+Date: Sun, 27 Dec 2026 13:00:42 +0000
+Message-ID: <606614.c8120911532@nixpkgs.nixlore.dev>
+In-Reply-To: <606614@nixpkgs.nixlore.dev>
+References: <606614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/5ef39c18079fc0e9fefd0fd51c43c4c924f086f8
-X-GitHub-Login: Merded
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606614#issuecomment-8120911532
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wiki-js_3/package.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+@Cleboost wants to merge this PR.
 
-diff --git a/pkgs/by-name/wi/wiki-js_3/package.nix b/pkgs/by-name/wi/wiki-js_3/package.nix
-index b889a529ab2b..b7ba58e0b926 100644
---- a/pkgs/by-name/wi/wiki-js_3/package.nix
-+++ b/pkgs/by-name/wi/wiki-js_3/package.nix
-@@ -9,7 +9,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wiki-js_3";
--  version = "3.6.1";
-+  version = "3.10.1";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "requarks";
-     repo = "wiki";
-     rev = finalAttrs.version;
--    hash = "sha256-6FUOG53t1Q18fCNCLg7vBrhBop44ypC5sOzPAcIQ+Cs=";
-+    hash = "sha256-ijveyo4SDVfGbMX8GlMjDloCif9J881kOZHddWFa0Ps=";
- 
-     postFetch = ''
-       ${lib.getExe npm-lockfile-fix} -r $out/frontend/package-lock.json
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) version src;
-     pname = "${finalAttrs.pname}-frontend";
-     sourceRoot = "${finalAttrs.src.name}/frontend";
--    npmDepsHash = "sha256-+l8UgBaRgs4p26HXDNClX4t5P1jEBZWLR+ofXVF3LYA=";
-+    npmDepsHash = "sha256-itLBF0FPPeF3URo36UHBqPJ0iJ4tRT6T3Ebr7awEvNA=";
- 
-     dontNpmInstall = true;
- 
-@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) version src;
-     pname = "${finalAttrs.pname}-backend";
-     sourceRoot = "${finalAttrs.src.name}/backend";
--    npmDepsHash = "sha256-lvHbAMLWuGQSEAw0pxP1Xs7niFkeq0iEbGQxEAbXkMA=";
-+    npmDepsHash = "sha256-FhgnfLV+OIs1ARt6lBfWjw5bmJjddYg2GoKHo/6WGYs=";
- 
-     dontNpmBuild = true;
- 
-@@ -81,7 +81,16 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     tests = { inherit (nixosTests.wiki-js) v3; };
--    updateScript = nix-update-script { };
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--subpackage"
-+        "frontend"
-+        "--subpackage"
-+        "backend"
-+        "--subpackage"
-+        "blocks"
-+      ];
-+    };
-   };
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Cleboost is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Cleboost is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
