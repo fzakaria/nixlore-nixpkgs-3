@@ -1,92 +1,19 @@
-From: "Vladislav Grechannik" <vgrechannik@gmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnglab: 0.8.0 -> 0.9.0
-Date: Sun, 27 Dec 2026 13:59:08 +0000
-Message-ID: <608062.patch.b8f00f5f812b@nixpkgs.nixlore.dev>
-In-Reply-To: <608062@nixpkgs.nixlore.dev>
-References: <608062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tayga: 0.9.6 -> 0.9.7
+Date: Sun, 27 Dec 2026 13:59:23 +0000
+Message-ID: <606863.r6521692675@nixpkgs.nixlore.dev>
+In-Reply-To: <606863@nixpkgs.nixlore.dev>
+References: <606863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608062/commits/b8f00f5f812bebefbd80aa5cdd9835511fd81987
-X-GitHub-Login: VlaDexa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606863#pullrequestreview-6521692675
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dnglab/dnglab/compare/v0.8.0...v0.9.0
+Approved.
 
-Changelog: https://github.com/dnglab/dnglab/releases/tag/v0.9.0
----
- pkgs/by-name/dn/dnglab/package.nix | 37 +++++++++++++++++++++++-------
- 1 file changed, 29 insertions(+), 8 deletions(-)
+The changes to `networking.interfaces` looks ok and the tests are good. Thank you.
 
-diff --git a/pkgs/by-name/dn/dnglab/package.nix b/pkgs/by-name/dn/dnglab/package.nix
-index 6471788b32c3..0c898afd696d 100644
---- a/pkgs/by-name/dn/dnglab/package.nix
-+++ b/pkgs/by-name/dn/dnglab/package.nix
-@@ -2,37 +2,58 @@
-   fetchFromGitHub,
-   installShellFiles,
-   lib,
-+  libjxl,
-+  patchelf,
-   nix-update-script,
-   rustPlatform,
-   versionCheckHook,
-+
-+  withJXL ? true,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dnglab";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "dnglab";
-     repo = "dnglab";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2I7VOJdeJP4NjSosUpRFyPGtbREDkJvJPXbXWImCgpQ=";
-+    hash = "sha256-PcVf+rZxyJqY+pNh+BnH/hyLH8fwXACfQnAcaunpJ4c=";
-   };
- 
--  cargoHash = "sha256-BDhfxsd//SJvkiGjaFlZCPLCHFNV55GlzqAN1LDQQfE=";
-+  cargoHash = "sha256-aHf7yOdRTiLcFtyRSvJNrtXbI3S3J6gL0TsAa+nREO0=";
- 
-   strictDeps = true;
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ]
-+  ++ lib.optional withJXL patchelf;
-+
-+  postFixup = lib.optionalString withJXL ''
-+    patchelf --set-rpath ${lib.makeLibraryPath [ libjxl ]} $out/bin/dnglab
-+  '';
- 
-   postInstall = ''
--    rm $out/bin/benchmark $out/bin/identify
--    installManPage bin/dnglab/manpages/*
--    installShellCompletion --zsh bin/dnglab/completions/_dnglab
--    installShellCompletion bin/dnglab/completions/dnglab.{fish,bash}
-+    $out/bin/dnglab-mangen man
-+    installManPage man/*
-+    rm -r man/
-+    installShellCompletion --cmd dnglab \
-+      --bash <($out/bin/dnglab completions bash) \
-+      --fish <($out/bin/dnglab completions fish) \
-+      --zsh <($out/bin/dnglab completions zsh)
-+    rm $out/bin/{benchmark,identify,dnglab-mangen}
-   '';
- 
-+  checkFlags = [
-+    # These tests depend on the amount of free space on disk
-+    "--skip=rawdb::tests::downloads_keep_space_free"
-+    "--skip=rawdb::tests::write_atomic_removes_part_file_on_error"
-+  ];
-+
-   passthru.updateScript = nix-update-script {
-     extraArgs = [ "--version-regex=v([\\d.]+)" ];
-   };
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
