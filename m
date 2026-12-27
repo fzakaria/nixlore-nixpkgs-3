@@ -1,23 +1,19 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "flandweber" <flandweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: refactor replace-workspace-values to reduce code duplication
-Date: Sun, 27 Dec 2026 21:48:00 +0000
-Message-ID: <596092.rc5068643222@nixpkgs.nixlore.dev>
-In-Reply-To: <596092.rc5068341349@nixpkgs.nixlore.dev>
-References: <596092@nixpkgs.nixlore.dev> <596092.rc5068341349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Prometheus-borgmatic-exporter: bump package and add myself as maintainer
+Date: Sun, 27 Dec 2026 21:48:09 +0000
+Message-ID: <608222.c8131278589@nixpkgs.nixlore.dev>
+In-Reply-To: <608222@nixpkgs.nixlore.dev>
+References: <608222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596092#discussion_r5068643222
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608222#issuecomment-8131278589
+X-GitHub-Login: flandweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/replace-workspace-values.nix b/pkgs/build-support/rust/replace-workspace-values.nix
-> @@ -0,0 +1,14 @@
-> +{
-> +  writers,
-> +  python3Packages,
-> +}:
-> +writers.writePython3Bin "replace-workspace-values" {
+> Forgot that adding ` dontCheckPythonMetadata = true;` also skips that check, I can also bump the pacakge to 0.6.4 if you want me to here?
 
-Ah! I see now. Easy to miss.
+yes, I'd suggest so :)
+
+Please also update the comment or add a commit message explaining the situation in a few more words.
