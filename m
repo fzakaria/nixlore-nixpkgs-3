@@ -1,27 +1,27 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/21] python3Packages.fireworks-ai: substituteInPlace -> pythonRelaxBuildSystem for hatchling
-Date: Sun, 27 Dec 2026 00:29:32 +0000
-Message-ID: <607828.patch.14ecad14b819@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/21] python3Packages.groq: substituteInPlace -> pythonRelaxBuildSystem for hatchling
+Date: Sun, 27 Dec 2026 00:29:33 +0000
+Message-ID: <607828.patch.65ce68396c4e@nixpkgs.nixlore.dev>
 In-Reply-To: <607828@nixpkgs.nixlore.dev>
 References: <607828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607828/commits/14ecad14b81954e5b7715ecb52379744e0c79141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607828/commits/65ce68396c4ea6c7fae7a3ec535494bb7152cf24
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fireworks-ai/default.nix | 5 +----
+ pkgs/development/python-modules/groq/default.nix | 5 +----
  1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fireworks-ai/default.nix b/pkgs/development/python-modules/fireworks-ai/default.nix
-index 7d82c4d241fe..d105d173ff5b 100644
---- a/pkgs/development/python-modules/fireworks-ai/default.nix
-+++ b/pkgs/development/python-modules/fireworks-ai/default.nix
-@@ -47,10 +47,7 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-4jsArtUnpzfWo9ksvOlOc6LIY+oUPvSIpshbsbTthyk=";
+diff --git a/pkgs/development/python-modules/groq/default.nix b/pkgs/development/python-modules/groq/default.nix
+index a3c6fd6f4674..b647890dd546 100644
+--- a/pkgs/development/python-modules/groq/default.nix
++++ b/pkgs/development/python-modules/groq/default.nix
+@@ -32,10 +32,7 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-GqGiD4gwroz5i0W2MewgId+bliPTmmSGR/zMs9EV7q8=";
    };
  
 -  postPatch = ''
@@ -31,4 +31,4 @@ index 7d82c4d241fe..d105d173ff5b 100644
 +  pythonRelaxBuildSystem = [ "hatchling" ];
  
    build-system = [
-     hatchling
+     hatch-fancy-pypi-readme
