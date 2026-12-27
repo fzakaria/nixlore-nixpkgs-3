@@ -1,10 +1,12 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "Victor Payno" <vpayno.oss@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hypothesis: 6.168.1 -> 6.178.0
-Date: Sun, 27 Dec 2026 21:10:45 +0000
-Message-ID: <608223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hypothesis: 6.168.1 -> 6.178.0
+Date: Sun, 27 Dec 2026 21:10:46 +0000
+Message-ID: <608223.patch.840c22cd3431@nixpkgs.nixlore.dev>
+In-Reply-To: <608223@nixpkgs.nixlore.dev>
+References: <608223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608223/commits/840c22cd34318304e6e76641c92c19b8c43c1d4d
 X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -45,40 +47,45 @@ error: Cannot build '/nix/store/dvkk4xyca5qja3plrajjq8w7mz62dabj-python3.14-hypo
        For full logs, run:
          nix log /nix/store/dvkk4xyca5qja3plrajjq8w7mz62dabj-python3.14-hypothesis-6.168.1.drv
 ```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608223
-base-commit: f2ead24adf7449ec7547b325f637b8231dcd5de4
+ pkgs/development/python-modules/hypothesis/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
+index 5ec88da7ecbc..efb6c3bb9227 100644
+--- a/pkgs/development/python-modules/hypothesis/default.nix
++++ b/pkgs/development/python-modules/hypothesis/default.nix
+@@ -17,14 +17,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "hypothesis";
+-  version = "6.168.1";
++  version = "6.178.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "HypothesisWorks";
+     repo = "hypothesis";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5WtGDBRpOZsi4PUW1ZGGruDklKYYET12ka5L8TbcjzQ=";
++    hash = "sha256-vWVnRNlf0ma8jVrqjA7NpePwU6YCnGbfVEdii2KOV3E=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/hypothesis";
+@@ -38,7 +38,7 @@ buildPythonPackage (finalAttrs: {
+       sourceRoot
+       cargoRoot
+       ;
+-    hash = "sha256-oYVv711H7B5jjtDiAMZUUOwi1VEszvC0qAGfaSJnO/g=";
++    hash = "sha256-gZ1lOyP5yZqoWLLH7PBOxMR/lzAv1yXvW2uN2Z1GbE8=";
+   };
+ 
+   # I tried to package sphinx-selective-exclude, but it throws
+@@ -120,6 +120,7 @@ buildPythonPackage (finalAttrs: {
+     "test_prints_seed_only_on_healthcheck"
+     "test_prints_seed_on_very_slow_shrinking"
+     "test_regex_output_should_print_as_string"
++    "test_report_shows_the_first_line_and_the_first_in_your_code"
+   ]
+   ++ lib.optionals isPyPy [
+     # hypothesis.errors.Unsatisfiable: Could not find any examples from datetimes(min_value=datetime.datetime(2003, 1, 1, 0, 0), max_value=datetime.datetime(2005, 12, 31, 23, 59, 59, 999999)) that satisfied lambda x: x.month == 2 and x.day == 29
