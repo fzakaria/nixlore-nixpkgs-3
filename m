@@ -1,28 +1,19 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 262.2 -> 263
-Date: Wed, 23 Dec 2026 05:35:18 +0000
-Message-ID: <594575.rc5028209820@nixpkgs.nixlore.dev>
-In-Reply-To: <594575@nixpkgs.nixlore.dev>
-References: <594575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] github-copilot-cli: fix SSL cert problems
+Date: Sun, 27 Dec 2026 10:45:01 +0000
+Message-ID: <603166.r6520765469@nixpkgs.nixlore.dev>
+In-Reply-To: <603166@nixpkgs.nixlore.dev>
+References: <603166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594575#discussion_r5028209820
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603166#pullrequestreview-6520765469
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223053518.GF_-vezK3-uEzKfxj6esTBsUJDWP_IByS-2_PjKH3EM@z>
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7176,10 +7186,12 @@ with pkgs;
-> [...]
->      withRemote = false;
->      withResolved = false;
-> +    withRust = false;
->      withShellCompletions = false;
->      withSysinstall = false;
->      withSysupdate = false;
->      withSysusers = false;
-> +    withSleep = false;
+Approved.
 
-Might want to disable storage here too
+I ran into the SSL issue and found your PR. Tested it under aarch64-darwin, works perfectly 🙂.
+
+Reviewed-by: pitkling <pitkling@users.noreply.github.com>
