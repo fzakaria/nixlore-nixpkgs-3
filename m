@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.gambatte: 0-unstable-2026-12-15 -> 0-unstable-2026-12-25
-Date: Sun, 27 Dec 2026 11:15:16 +0000
-Message-ID: <607873.c8118978725@nixpkgs.nixlore.dev>
-In-Reply-To: <607873@nixpkgs.nixlore.dev>
-References: <607873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.fmsx: 0-unstable-2026-09-26 -> 0-unstable-2026-12-25
+Date: Sun, 27 Dec 2026 11:15:17 +0000
+Message-ID: <607915.c8118978979@nixpkgs.nixlore.dev>
+In-Reply-To: <607915@nixpkgs.nixlore.dev>
+References: <607915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607873#issuecomment-8118978725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607915#issuecomment-8118978979
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
