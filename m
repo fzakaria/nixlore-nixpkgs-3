@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dgraph 25.4.0 through 25.5.1 Zero Admin Token Disclosure via Debug Endpoints
-Date: Sun, 27 Dec 2026 18:58:30 +0000
-Message-ID: <599312.closed.1798397910@nixpkgs.nixlore.dev>
-In-Reply-To: <599312@nixpkgs.nixlore.dev>
-References: <599312@nixpkgs.nixlore.dev>
+Subject: Re: immich: logs are spammed with `Unknown configuration environment variable: IMMICH_CONFIG_IGNORE_DB`
+Date: Sun, 27 Dec 2026 18:58:42 +0000
+Message-ID: <607910.c8128012575@nixpkgs.nixlore.dev>
+In-Reply-To: <607910@nixpkgs.nixlore.dev>
+References: <607910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599312
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607910#issuecomment-8128012575
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This causes no runtime issues afaict, it's just a few warnings at startup. Opened a PR to fix it regardless.
+
+Thanks for reporting!
