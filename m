@@ -1,28 +1,33 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "Akari202" <Akari202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrb-338: init at 2026.1230.1552
-Date: Tue, 08 Dec 2026 22:44:40 +0000
-Message-ID: <593842.rc4848858101@nixpkgs.nixlore.dev>
-In-Reply-To: <593842.rc4832936387@nixpkgs.nixlore.dev>
-References: <593842@nixpkgs.nixlore.dev> <593842.rc4832936387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] times-new-bastard: init at 1.0
+Date: Sun, 27 Dec 2026 23:29:18 +0000
+Message-ID: <608269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593842#discussion_r4848858101
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608269
+X-GitHub-Login: Akari202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208224440.7px779TP0wgq9bvqvk8GM2nlFLmAEivhq82ph1PDtlA@z>
+Message-ID: <20261227232918.SzREL39j5B-fuqzbDZSCJQrwLUbrT4NhxCT5FkinFiU@z>
 
-> diff --git a/pkgs/by-name/op/openrb-338/package.nix b/pkgs/by-name/op/openrb-338/package.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +        libxkbcommon
-> +        libGL
-> +        wayland
-> +        vulkan-loader
-> +        dbus
-> +      ]
-> +    }" $out/bin/OpenRB-338
-> +  '';
+Add times-new-bastard font v1.0: https://github.com/weiweihuanghuang/Times-New-Bastard
 
-I cant find anything in the [scripts](https://github.com/pingw33n/OpenRB-338/tree/main/scripts). The stripping step occurs in patchelf itself as far as I can understand (https://github.com/NixOS/nixpkgs/blob/75f9d86dcf058b590ffbb52a2b68a92769e1d17e/pkgs/development/tools/misc/patchelf/setup-hook.sh#L18)
+It's Times New Roman but every seventh letter is jarringly sans serif. Created from a modified version of Nimbus Roman No. 9 L and Nimbus Sans.
+
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all otf files.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608269
+base-commit: 9c3674c22aab14945acc968f213500b1d8531753
