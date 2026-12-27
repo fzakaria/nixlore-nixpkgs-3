@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.fmsx: 0-unstable-2026-09-26 -> 0-unstable-2026-12-25
-Date: Sun, 27 Dec 2026 04:47:18 +0000
-Message-ID: <607915.patch.d10763db9d05@nixpkgs.nixlore.dev>
-In-Reply-To: <607915@nixpkgs.nixlore.dev>
-References: <607915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freshrss: 1.31.0 -> 1.31.1
+Date: Sun, 27 Dec 2026 04:47:52 +0000
+Message-ID: <607916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607915/commits/d10763db9d05a0ed4a212cfeb1204b798b1b8446
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607916
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/fmsx.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/fmsx.nix b/pkgs/by-name/li/libretroPackages/cores/fmsx.nix
-index 7cd930deb2a6..514bccbea85a 100644
---- a/pkgs/by-name/li/libretroPackages/cores/fmsx.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/fmsx.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "fmsx";
--  version = "0-unstable-2026-09-26";
-+  version = "0-unstable-2026-12-25";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "fmsx-libretro";
--    rev = "4de11755ce4f196ac1c8a7bb20bb4eccbc87a7d4";
--    hash = "sha256-yv/NizFz6m7j6PVY+S6egN9837Dq8YGZ3AWk3sRdOmg=";
-+    rev = "5c468ef2972ae74f20b14e9840f470f3e977b0ca";
-+    hash = "sha256-YzitxFdqEQmF2C7Iz448ar6FrcYKEjqoq6PufCFPW0c=";
-   };
- 
-   makefile = "Makefile";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607916
+base-commit: ea6266e37f9f1c9e6de614138104681ac7bd69df
