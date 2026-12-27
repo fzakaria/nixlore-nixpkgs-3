@@ -1,15 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vfblib: use pythonRelaxBuildSystem
-Date: Sun, 27 Dec 2026 10:55:54 +0000
-Message-ID: <607983.merged.1798368954@nixpkgs.nixlore.dev>
-In-Reply-To: <607983@nixpkgs.nixlore.dev>
-References: <607983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: enable structuredAttrs by default
+Date: Sun, 27 Dec 2026 10:56:06 +0000
+Message-ID: <580477.r6520821590@nixpkgs.nixlore.dev>
+In-Reply-To: <580477@nixpkgs.nixlore.dev>
+References: <580477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607983
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580477#pullrequestreview-6520821590
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ccf5c48db601e856aedd169afc332a53610dfb0.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
