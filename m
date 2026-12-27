@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioshelly: 14.0.1 -> 14.7.0
-Date: Sun, 27 Dec 2026 10:12:43 +0000
-Message-ID: <597822.closed.1798366363@nixpkgs.nixlore.dev>
-In-Reply-To: <597822@nixpkgs.nixlore.dev>
-References: <597822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.vancluever_acme: 3.8.0 -> 3.8.1
+Date: Sun, 27 Dec 2026 10:13:25 +0000
+Message-ID: <607966.merged.1798366405@nixpkgs.nixlore.dev>
+In-Reply-To: <607966@nixpkgs.nixlore.dev>
+References: <607966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597822
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607966
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 5cfb3ab94222e385b6e2ab4a17334a02d48428b6.
