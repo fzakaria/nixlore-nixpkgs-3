@@ -1,62 +1,24 @@
-From: "Konrad Fronsdal" <konrad@fronsdal.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kanshi: add config option
-Date: Wed, 23 Dec 2026 13:54:31 +0000
-Message-ID: <606412.patch.5a57ba8366f3@nixpkgs.nixlore.dev>
-In-Reply-To: <606412@nixpkgs.nixlore.dev>
-References: <606412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] vintagestory: 1.22.7 -> 1.22.8
+Date: Sun, 27 Dec 2026 01:22:47 +0000
+Message-ID: <607843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606412/commits/5a57ba8366f32dca69d5aa7a945891b83b7e7b47
-X-GitHub-Login: KonradFronsdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607843
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/wayland/kanshi.nix | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #605697.
 
-diff --git a/nixos/modules/programs/wayland/kanshi.nix b/nixos/modules/programs/wayland/kanshi.nix
-index 3ad20dfcb7f6..b35ead745210 100644
---- a/nixos/modules/programs/wayland/kanshi.nix
-+++ b/nixos/modules/programs/wayland/kanshi.nix
-@@ -1,7 +1,8 @@
- {
--  config,
-   pkgs,
-   lib,
-+  config,
-+  utils,
-   ...
- }:
- 
-@@ -11,7 +12,18 @@ in
- {
-   options.services.kanshi = {
-     enable = lib.mkEnableOption "kanshi, a Wayland daemon that automatically configures outputs";
-+
-     package = lib.mkPackageOption pkgs "kanshi" { };
-+
-+    config = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-+      description = ''
-+        Specify a config file to use.
-+      '';
-+      default = null;
-+      example = "/etc/kanshi/config";
-+    };
-+
-     systemd.target = lib.mkOption {
-       type = lib.types.str;
-       description = ''
-@@ -35,7 +47,9 @@ in
- 
-       serviceConfig = {
-         Type = "simple";
--        ExecStart = "${lib.getExe cfg.package}";
-+        ExecStart =
-+          "${lib.getExe cfg.package}"
-+          + lib.optionalString (cfg.config != null) " --config=${utils.escapeSystemdExecArg cfg.config}";
-         Restart = "always";
-       };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607843
+base-commit: b9c5902ae5f4d57b90de0921ba142e9cb69e0fa5
