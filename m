@@ -1,46 +1,36 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] nixos-init: add updateScript
-Date: Sun, 27 Dec 2026 09:17:00 +0000
-Message-ID: <607971.patch.1a3fdcc6ca18@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] switch-to-configuration-ng: add updateScript
+Date: Sun, 27 Dec 2026 09:17:01 +0000
+Message-ID: <607971.patch.388aa30825b8@nixpkgs.nixlore.dev>
 In-Reply-To: <607971@nixpkgs.nixlore.dev>
 References: <607971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607971/commits/1a3fdcc6ca1817be766cceca2a019abdf2966c91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607971/commits/388aa30825b88c4baf7ed570447df38cc5eb1cac
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nixos-init/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/by-name/sw/switch-to-configuration-ng/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/ni/nixos-init/package.nix b/pkgs/by-name/ni/nixos-init/package.nix
-index 85d394e10485..1e73a2fd9cde 100644
---- a/pkgs/by-name/ni/nixos-init/package.nix
-+++ b/pkgs/by-name/ni/nixos-init/package.nix
-@@ -4,14 +4,12 @@
+diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/package.nix b/pkgs/by-name/sw/switch-to-configuration-ng/package.nix
+index a55924740b2e..5a7bfcd58737 100644
+--- a/pkgs/by-name/sw/switch-to-configuration-ng/package.nix
++++ b/pkgs/by-name/sw/switch-to-configuration-ng/package.nix
+@@ -2,6 +2,7 @@
+   buildPackages,
    clippy,
-   rustfmt,
-   nixosTests,
+   dbus,
 +  inTreeCargoUpdater,
- }:
- 
--let
--  cargoToml = fromTOML (builtins.readFile ./Cargo.toml);
--in
- rustPlatform.buildRustPackage (finalAttrs: {
--  pname = cargoToml.package.name;
--  inherit (cargoToml.package) version;
-+  pname = "nixos-init";
-+  version = "0.1.0";
- 
-   __structuredAttrs = true;
- 
-@@ -27,6 +25,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   stripAllList = [ "bin" ];
+   lib,
+   nixosTests,
+   pkg-config,
+@@ -30,6 +31,11 @@ rustPlatform.buildRustPackage {
+     cargo clippy -- -Dwarnings
+   '';
  
 +  passthru.updateScript = inTreeCargoUpdater {
 +    crateDir = ./.;
@@ -48,5 +38,5 @@ index 85d394e10485..1e73a2fd9cde 100644
 +  };
 +
    passthru.tests = {
-     lint-format = finalAttrs.finalPackage.overrideAttrs (
-       _: previousAttrs: {
+     inherit (nixosTests)
+       switchTest
