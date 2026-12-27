@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] htp: init at 1.19
-Date: Sun, 27 Dec 2026 22:47:32 +0000
-Message-ID: <608082.rc5068883881@nixpkgs.nixlore.dev>
-In-Reply-To: <608082.patch.2d9c638b3f7e@nixpkgs.nixlore.dev>
-References: <608082@nixpkgs.nixlore.dev> <608082.patch.2d9c638b3f7e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitbeaker-cli: 44.1.10 -> 44.2.1
+Date: Sun, 27 Dec 2026 22:47:55 +0000
+Message-ID: <607934.merged.1798411675@nixpkgs.nixlore.dev>
+In-Reply-To: <607934@nixpkgs.nixlore.dev>
+References: <607934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608082#discussion_r5068883881
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607934
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ht/htp/package.nix b/pkgs/by-name/ht/htp/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  strictDeps = true;
-> +  __structuredAttrs = true;
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +    make -j$NIX_BUILD_CORES src/htp
-
-Is it really needed if you add the sourceRoot attribute ?
+Merged into master as cbc8ff726cf80b7d084b47c6feafc23679db3416.
