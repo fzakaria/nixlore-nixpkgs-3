@@ -1,15 +1,15 @@
-From: "BillHuang2001" <BillHuang2001@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dbus broker errors "ignoring duplicate name"
-Date: Mon, 22 Apr 2024 05:30:46 +0000
-Message-ID: <303078.c2068521813@nixpkgs.nixlore.dev>
-In-Reply-To: <303078@nixpkgs.nixlore.dev>
-References: <303078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] cfitsio: 4.7.0 -> 4.8.0
+Date: Sun, 27 Dec 2026 13:21:40 +0000
+Message-ID: <608019.merged.1798377700@nixpkgs.nixlore.dev>
+In-Reply-To: <608019@nixpkgs.nixlore.dev>
+References: <608019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303078#issuecomment-2068521813
-X-GitHub-Login: BillHuang2001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608019
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been using the `dbus-broker` for around half a year, with both gnome and kde plasma. Although I consistently encounter this error message on every boot, my experience suggests that it's more like a warning. Nevertheless, having this warning message mixed with the log output is quite annoying.
+Merged into staging-26.11 as d1998d7aba8bcbcfcbaac1f739db497c5cf2888e.
