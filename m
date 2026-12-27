@@ -1,54 +1,69 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tempora_lgc: use installFonts
-Date: Sun, 27 Dec 2026 22:57:29 +0000
-Message-ID: <608257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tempora_lgc: use installFonts, refactor
+Date: Sun, 27 Dec 2026 22:57:30 +0000
+Message-ID: <608257.patch.fa9b8b6ae45b@nixpkgs.nixlore.dev>
+In-Reply-To: <608257@nixpkgs.nixlore.dev>
+References: <608257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608257/commits/fa9b8b6ae45b222f0b2cd7403d38fd70ca4553b3
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227225729.xZnS49iRQvWL_pLSibrUx1sG1ONLV5rqlWDbKxso7TQ@z>
-
-## Things done
-
-- https://github.com/NixOS/nixpkgs/issues/495640
-
-Would have set `pname`+`version`, but sure what to set for `version`
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608257
-base-commit: ae2b08ced25f3e5d8cfb412934dfe819563f8aae
+ pkgs/by-name/te/tempora_lgc/package.nix | 29 ++++++++++++++-----------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/te/tempora_lgc/package.nix b/pkgs/by-name/te/tempora_lgc/package.nix
+index 017bfe8cecb4..f95bed1c8033 100644
+--- a/pkgs/by-name/te/tempora_lgc/package.nix
++++ b/pkgs/by-name/te/tempora_lgc/package.nix
+@@ -1,9 +1,12 @@
+ {
+   lib,
+-  stdenv,
++  stdenvNoCC,
+   fetchurl,
++  installFonts,
+ }:
+-let
++stdenvNoCC.mkDerivation {
++  name = "tempora-lgc";
++
+   srcs = [
+     (fetchurl {
+       url = "http://www.ttfotf.com/download-font/tempora-lgc-unicode-bold-italic.otf";
+@@ -22,20 +25,20 @@ let
+       sha256 = "0iwa8wyydcpjss6d1jy4jibqxpvzph4vmaxwwmndpsqy1fz64y9i";
+     })
+   ];
+-  nativeBuildInputs = [
+-  ];
+-in
+-stdenv.mkDerivation {
+-  name = "tempora-lgc";
+-  inherit nativeBuildInputs;
+-  inherit srcs;
+-  installPhase = ''
+-    mkdir -p "$out/share/fonts/opentype/public"
+-    cp ${toString srcs} "$out/share/fonts/opentype/public"
++
++  dontUnpack = true;
++
++  preInstall = ''
++    for src in "''${srcs[@]}"; do
++      cp "$src" "$(stripHash "$src")"
++    done
+   '';
++
++  nativeBuildInputs = [ installFonts ];
++
+   outputHashAlgo = "sha256";
+   outputHashMode = "recursive";
+-  outputHash = "1kwj31cjgdirqvh6bxs4fnvvr1ppaz6z8w40kvhkivgs69jglmzw";
++  outputHash = "sha256-oFKMLz+rosPxOfo2aI+wl91W45CnQpEEWEIWbyr5wiA=";
+ 
+   meta = {
+     description = "Tempora font";
