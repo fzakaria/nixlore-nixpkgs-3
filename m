@@ -1,19 +1,19 @@
-From: "Xitonight" <Xitonight@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sesh: 2.34.0 -> 2.39.0
-Date: Sun, 27 Dec 2026 00:16:24 +0000
-Message-ID: <600090.c8107273200@nixpkgs.nixlore.dev>
-In-Reply-To: <600090@nixpkgs.nixlore.dev>
-References: <600090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide: substituteInPlace -> pythonRelaxBuildSystem for uv_build
+Date: Sun, 27 Dec 2026 00:16:54 +0000
+Message-ID: <607736.r6518153112@nixpkgs.nixlore.dev>
+In-Reply-To: <607736@nixpkgs.nixlore.dev>
+References: <607736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600090#issuecomment-8107273200
-X-GitHub-Login: Xitonight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607736#pullrequestreview-6518153112
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to `2.39.0` (`f516933c51d3`) and re-verified with `nixpkgs-review` on `x86_64-linux`:
+Approved.
 
-  ✅ 1 package built: sesh
+Verified that all derivation builds and match the same output
 
-- sesh
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
