@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-jsonschema: 4.26.0.20261006 -> 4.26.0.20261224
-Date: Sun, 27 Dec 2026 15:41:17 +0000
-Message-ID: <608105.patch.12350942137b@nixpkgs.nixlore.dev>
-In-Reply-To: <608105@nixpkgs.nixlore.dev>
-References: <608105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] applyPatches: enable strictDeps, structuredAttrs
+Date: Sun, 27 Dec 2026 15:41:34 +0000
+Message-ID: <607859.r6522205758@nixpkgs.nixlore.dev>
+In-Reply-To: <607859@nixpkgs.nixlore.dev>
+References: <607859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608105/commits/12350942137b6d2d809b1e0e693c1308f137843b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607859#pullrequestreview-6522205758
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-jsonschema/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/types-jsonschema/default.nix b/pkgs/development/python-modules/types-jsonschema/default.nix
-index 886b07c3accb..227f807bfe47 100644
---- a/pkgs/development/python-modules/types-jsonschema/default.nix
-+++ b/pkgs/development/python-modules/types-jsonschema/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "types-jsonschema";
--  version = "4.26.0.20261006";
-+  version = "4.26.0.20261224";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types_jsonschema";
-     inherit (finalAttrs) version;
--    hash = "sha256-PrfbYbaBnUCt39qscXPnSQcafUqaQ5TwyERZjshLJQA=";
-+    hash = "sha256-MhdA4xgDW5Mh3S7v+I5DFMHIzO3MfzOfYBI5Tu/lRi8=";
-   };
- 
-   build-system = [ setuptools ];
+Not sure either.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
