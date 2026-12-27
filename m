@@ -1,52 +1,56 @@
-From: "Taneb" <Taneb@users.noreply.github.com>
+From: "Nathan van Doorn" <nvd1234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] q-text-as-data: 2.0.19 -> 3.1.6
-Date: Sun, 27 Dec 2026 13:16:50 +0000
-Message-ID: <608045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] q-text-as-data: 2.0.19 -> 3.1.6
+Date: Sun, 27 Dec 2026 13:16:51 +0000
+Message-ID: <608045.patch.04a426b2d5cb@nixpkgs.nixlore.dev>
+In-Reply-To: <608045@nixpkgs.nixlore.dev>
+References: <608045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608045/commits/04a426b2d5cbc9ba411d687e6ea717c60c36e925
 X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227131650.7LHtJf-POHwqf3NEU0JWs8l4KHlshkXYGrZ5-YzodhY@z>
-
-Also fix metadata #608011
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608045
-base-commit: 2bb6da1dfadbc4cf8dc81bee5cc53de1241640b8
+ pkgs/by-name/q-/q-text-as-data/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/q-/q-text-as-data/package.nix b/pkgs/by-name/q-/q-text-as-data/package.nix
+index 93b9dd4d2af3..a12d150ab777 100644
+--- a/pkgs/by-name/q-/q-text-as-data/package.nix
++++ b/pkgs/by-name/q-/q-text-as-data/package.nix
+@@ -6,14 +6,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "q-text-as-data";
+-  version = "2.0.19";
++  version = "3.1.6";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "harelba";
+     repo = "q";
+-    rev = finalAttrs.version;
+-    sha256 = "18cwyfjgxxavclyd08bmb943c8bvzp1gnqp4klkq5xlgqwivr4sv";
++    rev = "v" + finalAttrs.version;
++    sha256 = "sha256-hjVDGNclGrQrjp5olORACMeSn0zXD2Rp4AgbNg/+Mik=";
+   };
+ 
+   build-system = with python3Packages; [
+@@ -27,11 +27,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   doCheck = false;
+ 
+   patchPhase = ''
+-    # remove broken symlink
+-    rm bin/qtextasdata.py
+-
+     # not considered good practice pinning in install_requires
+-    substituteInPlace setup.py --replace-fail 'six==' 'six>='
++    # rename package name to what we use
++    substituteInPlace setup.py \
++      --replace-fail 'six==' 'six>=' \
++      --replace-fail "name='q'" "name='q-text-as-data'"
+   '';
+ 
+   meta = {
