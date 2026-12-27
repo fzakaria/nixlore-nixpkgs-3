@@ -1,49 +1,34 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] treewide: substituteInPlace -> pythonRelaxBuildSystem for flit_core
-Date: Sun, 27 Dec 2026 00:44:42 +0000
-Message-ID: <607833@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] python3Packages.aiomultiprocess: substituteInPlace -> pythonRelaxBuildSystem for flit_core
+Date: Sun, 27 Dec 2026 00:44:43 +0000
+Message-ID: <607833.patch.acb4f41789d7@nixpkgs.nixlore.dev>
+In-Reply-To: <607833@nixpkgs.nixlore.dev>
+References: <607833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607833/commits/acb4f41789d76ca605b2b60fc273d3f6064cf2f0
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607833
-base-commit: b132352ce81d4962b0ce2c991f119376b50005f5
+ pkgs/development/python-modules/aiomultiprocess/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiomultiprocess/default.nix b/pkgs/development/python-modules/aiomultiprocess/default.nix
+index 0cb0b07c33ca..e276bb767f79 100644
+--- a/pkgs/development/python-modules/aiomultiprocess/default.nix
++++ b/pkgs/development/python-modules/aiomultiprocess/default.nix
+@@ -23,10 +23,7 @@ buildPythonPackage rec {
+     ./python314-compat.patch
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail 'flit_core >=2,<4' flit_core
+-  '';
++  pythonRelaxBuildSystem = [ "flit_core" ];
+ 
+   build-system = [ flit-core ];
+ 
