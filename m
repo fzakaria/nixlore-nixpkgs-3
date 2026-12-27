@@ -1,40 +1,40 @@
 From: "MithicSpirit" <rpc01234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] zathuraPkgs.zathura_core: 2026.10.23 -> 2026.12.22
-Date: Sun, 27 Dec 2026 03:17:21 +0000
-Message-ID: <607876.patch.fab4f1c01b24@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] zathuraPkgs.zathura_djvu: 2026.07.18 -> 2026.12.22
+Date: Sun, 27 Dec 2026 03:17:22 +0000
+Message-ID: <607876.patch.8288dd8797ae@nixpkgs.nixlore.dev>
 In-Reply-To: <607876@nixpkgs.nixlore.dev>
 References: <607876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607876/commits/fab4f1c01b24c10e77be7d62f818caf40a3482c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607876/commits/8288dd8797ae552629a6e08027c12c7df7813985
 X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/zathura/core/default.nix | 4 ++--
+ pkgs/applications/misc/zathura/djvu/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
-index 7ec73c86a612..52fd5f8fa4a4 100644
---- a/pkgs/applications/misc/zathura/core/default.nix
-+++ b/pkgs/applications/misc/zathura/core/default.nix
-@@ -33,7 +33,7 @@
+diff --git a/pkgs/applications/misc/zathura/djvu/default.nix b/pkgs/applications/misc/zathura/djvu/default.nix
+index 89b8b9dea396..43385500de93 100644
+--- a/pkgs/applications/misc/zathura/djvu/default.nix
++++ b/pkgs/applications/misc/zathura/djvu/default.nix
+@@ -16,7 +16,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "zathura";
--  version = "2026.10.23";
+   pname = "zathura-djvu";
+-  version = "2026.07.18";
 +  version = "2026.12.22";
  
    strictDeps = true;
    __structuredAttrs = true;
-@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "pwmt";
-     repo = "zathura";
+     repo = "zathura-djvu";
      tag = finalAttrs.version;
--    hash = "sha256-X0hMPUvJ7kzx+fyIibtNOYsk23lOhycRsuAZ+8ZKmA8=";
-+    hash = "sha256-FGJEw9Qmbrci1KhFdroE0WwVQxXf16W5D85fGwSfGTw=";
+-    hash = "sha256-NKINOR4lptZsXncvra7rGHd+825vLlxF/PEP+q48OH8=";
++    hash = "sha256-ESgsbrV2ZWoOhwzDwM7aWeRv6fFWJjLiae55BuPiftU=";
    };
  
-   outputs = [
+   nativeBuildInputs = [
