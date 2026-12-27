@@ -1,40 +1,69 @@
-From: "whispers" <vcs@whispers.systems>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] aws-lc: 5.18.0 -> 5.19.0
-Date: Sun, 27 Dec 2026 00:46:03 +0000
-Message-ID: <607833.patch.049f0fffe42b@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] rhash: fix install name on Darwin
+Date: Sun, 27 Dec 2026 00:46:04 +0000
+Message-ID: <607833.patch.034e0dcb779a@nixpkgs.nixlore.dev>
 In-Reply-To: <607833@nixpkgs.nixlore.dev>
 References: <607833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607833/commits/049f0fffe42ba9b4ec6eb1a16eca5aff3e7b662c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607833/commits/034e0dcb779a52b58a16930d81181740bd339835
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/aws/aws-lc/releases/tag/v5.19.0
-diff: https://github.com/aws/aws-lc/compare/v5.18.0...v5.19.0
+Darwin was broken by https://github.com/NixOS/nixpkgs/pull/602530. RHash
+changed the way it sets the Darwin install name in https://github.com/rhash/RHash/pull/285,
+but it results in an invalid install name. Cherry pick
+https://github.com/rhash/RHash/pull/340 to fix.
 ---
- pkgs/by-name/aw/aws-lc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../rh/rhash/fix-darwin-install-name.patch    | 22 +++++++++++++++++++
+ pkgs/by-name/rh/rhash/package.nix             |  6 +++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/rh/rhash/fix-darwin-install-name.patch
 
-diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
-index b4177e4dc732..702903cadbf4 100644
---- a/pkgs/by-name/aw/aws-lc/package.nix
-+++ b/pkgs/by-name/aw/aws-lc/package.nix
-@@ -49,13 +49,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-lc";
--  version = "5.18.0";
-+  version = "5.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-lc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DsZoPftAhmwTULkRTJHrn+VDyh4KTzMgIzKuE6qQvDM=";
-+    hash = "sha256-MRnl1jTmsO6AUpYF1CnOC2vs5cjAF3QUxwWverCrH00=";
+diff --git a/pkgs/by-name/rh/rhash/fix-darwin-install-name.patch b/pkgs/by-name/rh/rhash/fix-darwin-install-name.patch
+new file mode 100644
+index 000000000000..1e8562fa2c68
+--- /dev/null
++++ b/pkgs/by-name/rh/rhash/fix-darwin-install-name.patch
+@@ -0,0 +1,22 @@
++From 690130ea063720512c720a9fc2c047111c3c5e60 Mon Sep 17 00:00:00 2001
++From: commitmaniac <201806046+commitmaniac@users.noreply.github.com>
++Date: Fri, 18 Dec 2026 18:10:00 -0500
++Subject: [PATCH] Correctly align install_name on macOS with Linux
++
++---
++ configure | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/configure b/configure
++index 93c180f2..626d9232 100755
++--- a/configure
+++++ b/configure
++@@ -858,7 +858,7 @@ if win32; then
++   LIBRHASH_EXPORTS_SKIP="__NO_SKIP__"
++ elif darwin; then
++   LIBRHASH_SH_CFLAGS="-fpic"
++-  LIBRHASH_SH_LDFLAGS='-dynamiclib -Wl,-install_name,$(LIBRHASH_SO_MAJ)/$@'
+++  LIBRHASH_SH_LDFLAGS="-dynamiclib -Wl,-install_name,${INSTALL_LIBDIR}/${LIBRHASH_SO_MAJ} -current_version ${RHASH_VERSION}"
++ else
++   LIBRHASH_SH_CFLAGS="-fPIC"
++   LIBRHASH_SH_LDFLAGS="-shared -Wl${SHARED_VSCRIPT},-soname,\$(LIBRHASH_SO_MAJ)"
+diff --git a/pkgs/by-name/rh/rhash/package.nix b/pkgs/by-name/rh/rhash/package.nix
+index 4b39a40113a3..bd2dea0d790c 100644
+--- a/pkgs/by-name/rh/rhash/package.nix
++++ b/pkgs/by-name/rh/rhash/package.nix
+@@ -18,6 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-zTU5cPl6VCRP2cb9ZPQLb/Nm6UwKEuwTsZSIbKHm5yY=";
    };
  
-   goDeps =
++  patches = [
++    # Fix install name on Darwin.
++    # Can be dropped once https://github.com/rhash/RHash/pull/340 has been merged into a release.
++    ./fix-darwin-install-name.patch
++  ];
++
+   nativeBuildInputs = [ which ];
+   buildInputs = lib.optionals stdenv.hostPlatform.isFreeBSD [ gettext ];
+ 
