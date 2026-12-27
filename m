@@ -1,27 +1,15 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] janet-lsp: init at 0.0.13
-Date: Sun, 27 Dec 2026 08:21:28 +0000
-Message-ID: <607869.rc5065268356@nixpkgs.nixlore.dev>
-In-Reply-To: <607869.patch.f72ab41fbe61@nixpkgs.nixlore.dev>
-References: <607869@nixpkgs.nixlore.dev> <607869.patch.f72ab41fbe61@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vvenc: unbundle nlohmann_json
+Date: Sun, 27 Dec 2026 08:21:55 +0000
+Message-ID: <607837.merged.1798359715@nixpkgs.nixlore.dev>
+In-Reply-To: <607837@nixpkgs.nixlore.dev>
+References: <607837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607869#discussion_r5065268356
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607837
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ja/janet-lsp/package.nix b/pkgs/by-name/ja/janet-lsp/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +  # script expects the image in janet's default module directory, which doesn't
-> +  # work in Nix, so wrap janet directly instead.
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -Dm644 build/janet-lsp.jimage -t $out/share/janet-lsp
-> +
-> +    makeWrapper ${lib.getExe janet} $out/bin/janet-lsp \
-
-Janet is a native build input but is used at runtime here
+Merged into master as 17ab7c534d8229a1c806068876b01e7cf6dc556b.
