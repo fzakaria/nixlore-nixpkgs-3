@@ -1,15 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folia-major: 0.8.4 -> 0.8.6
-Date: Sun, 27 Dec 2026 16:50:37 +0000
-Message-ID: <607733.c8125463703@nixpkgs.nixlore.dev>
-In-Reply-To: <607733@nixpkgs.nixlore.dev>
-References: <607733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mujoco: fix linking with libsimulate.a
+Date: Sun, 27 Dec 2026 16:52:22 +0000
+Message-ID: <608006.merged.1798390342@nixpkgs.nixlore.dev>
+In-Reply-To: <608006@nixpkgs.nixlore.dev>
+References: <608006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607733#issuecomment-8125463703
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608006
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 1841b53d9aa6fac342f7507db69159b39452f0f2.
