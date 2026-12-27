@@ -1,8 +1,8 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] make-derivation: get rid of nested lists, cleanup derivation logic
-Date: Sun, 27 Dec 2026 19:50:25 +0000
-Message-ID: <551346.closed.1798401025@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 19:50:28 +0000
+Message-ID: <551346.reopened.1798401028@nixpkgs.nixlore.dev>
 In-Reply-To: <551346@nixpkgs.nixlore.dev>
 References: <551346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
