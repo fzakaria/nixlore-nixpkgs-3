@@ -1,21 +1,15 @@
-From: "r1w1s1" <r1w1s1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hyprscreenshot 0.1.1
-Date: Sun, 27 Dec 2026 03:47:05 +0000
-Message-ID: <607674.r6519024493@nixpkgs.nixlore.dev>
-In-Reply-To: <607674@nixpkgs.nixlore.dev>
-References: <607674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.fceumm: 0-unstable-2026-11-22 -> 0-unstable-2026-12-25
+Date: Sun, 27 Dec 2026 03:47:25 +0000
+Message-ID: <607417.merged.1798343245@nixpkgs.nixlore.dev>
+In-Reply-To: <607417@nixpkgs.nixlore.dev>
+References: <607417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607674#pullrequestreview-6519024493
-X-GitHub-Login: r1w1s1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607417
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Upstream changes and test adjustment verified. hyprscreenshot 0.1.1 tested successfully under Hyprland on x86_64-linux.
-
-LGTM!
-
-Reviewed-by: r1w1s1 <r1w1s1@users.noreply.github.com>
+Merged into master as 16739d25d91dd20d1a4bf76b8b18abf60a5d8a07.
