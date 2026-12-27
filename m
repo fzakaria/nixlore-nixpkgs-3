@@ -1,28 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] websurfx: 1.29.9 -> 1.31.1
-Date: Sun, 27 Dec 2026 21:03:01 +0000
-Message-ID: <607589.rc5068462140@nixpkgs.nixlore.dev>
-In-Reply-To: <607589.patch.effc1bdc1f68@nixpkgs.nixlore.dev>
-References: <607589@nixpkgs.nixlore.dev> <607589.patch.effc1bdc1f68@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] mprisence: 1.10.0 -> 1.10.1
+Date: Sun, 27 Dec 2026 22:05:15 +0000
+Message-ID: <608238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607589#discussion_r5068462140
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608238
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227210301.9z2dwPfPey82l-eOcMd0BH_J5aILKmplLOvqks56MKE@z>
 
-> diff --git a/pkgs/by-name/we/websurfx/package.nix b/pkgs/by-name/we/websurfx/package.nix
-> @@ -1,26 +1,34 @@
-> [...]
->    };
->  
->    nativeBuildInputs = [ pkg-config ];
->  
-> -  buildInputs = [ openssl ];
-> +  buildInputs = [
-> +    aws-lc
-> +    openssl
+Bot-based backport to `release-26.11`, triggered by a label in #608025.
 
-Should no longer depend on openssl?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608238
+base-commit: 9e49c254bc114dcdc71b479968f8f227e914f513
