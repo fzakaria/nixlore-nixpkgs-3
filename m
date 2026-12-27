@@ -1,21 +1,53 @@
-From: "amz-x" <amz-x@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nimbra: init at 0.1.87
-Date: Sun, 27 Dec 2026 08:01:07 +0000
-Message-ID: <602322.c8115401051@nixpkgs.nixlore.dev>
-In-Reply-To: <602322@nixpkgs.nixlore.dev>
-References: <602322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deltachat-desktop: 2.69.2 -> 2.73.1
+Date: Sun, 27 Dec 2026 08:01:09 +0000
+Message-ID: <607948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602322#issuecomment-8115401051
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607948
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @m1m3-50, thank you for your work here. :) 
+Diff: https://github.com/deltachat/deltachat-desktop/compare/v2.69.2...v2.73.1
 
-I already added this package to a custom branch that I manage, with an additional package called `wpewebkit` do you have this dependency for `nimbra`? 
+Changelog: https://github.com/deltachat/deltachat-desktop/blob/v2.73.1/CHANGELOG.md
 
-References:
-- https://github.com/amz-x/nixpkgs/blob/nixos-unstable-pantheon/pkgs/by-name/ni/nimbra/package.nix
-- https://github.com/amz-x/nixpkgs/blob/nixos-unstable-pantheon/pkgs/by-name/wp/wpewebkit/package.nix
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607948
+base-commit: 9c27123f32effca194311fb05cbeb34beac62d27
