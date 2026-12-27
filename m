@@ -1,59 +1,43 @@
 From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rio: 0.5.32 -> 0.6.0
-Date: Sun, 27 Dec 2026 09:37:35 +0000
-Message-ID: <607973.patch.918d0af0325e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rio: run the context tests again
+Date: Sun, 27 Dec 2026 09:37:36 +0000
+Message-ID: <607973.patch.45d1a3db08e8@nixpkgs.nixlore.dev>
 In-Reply-To: <607973@nixpkgs.nixlore.dev>
 References: <607973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607973/commits/918d0af0325ec29a573d3e8b3d9059d537f4ec3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607973/commits/45d1a3db08e80185f51b9e992c3e0c6e4b637725
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/raphamorim/rio/blob/v0.6.0/CHANGELOG.md
-
-Set HOME for the check phase. The new screen::working_dir_error_tests
-expect "~" to resolve to a directory that exists.
+Upstream fixed the SIGHUP to PID 1 from dropped dead contexts in
+https://github.com/raphamorim/rio/pull/1842, which supersedes #1812.
+All 314 rioterm tests pass in the sandbox.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/ri/rio/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/ri/rio/package.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
 diff --git a/pkgs/by-name/ri/rio/package.nix b/pkgs/by-name/ri/rio/package.nix
-index cfb7ef82829c..ee198f9125f5 100644
+index ee198f9125f5..4fe86be71b0c 100644
 --- a/pkgs/by-name/ri/rio/package.nix
 +++ b/pkgs/by-name/ri/rio/package.nix
-@@ -52,16 +52,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rio";
--  version = "0.5.32";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "raphamorim";
-     repo = "rio";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-E6GlbcvPyGV6M3J081TVb7yUBXkKK96maYDHiuBQl4M=";
-+    hash = "sha256-y6mnqus/bPNASg1fm+xqIOyevvWEMIz70pq5kt3jw/w=";
-   };
- 
--  cargoHash = "sha256-fwiQJKHJJ4JHcWmXFgq5yFUoXmqjQGqxLZaM1eAw92A=";
-+  cargoHash = "sha256-XDIWB8/B1+7cRJU1MCiNkDvsVSoFIkxo24umUwZapes=";
- 
-   nativeBuildInputs = [
-     rustPlatform.bindgenHook
-@@ -112,6 +112,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=context::title::test::test_update_title"
+@@ -103,15 +103,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "rioterm"
    ];
  
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-   postInstall = ''
-     install -D -m 644 misc/rio.desktop -t $out/share/applications
-     install -D -m 644 misc/com.rioterm.Rio.metainfo.xml -t $out/share/metainfo
+-  checkFlags = [
+-    # These build "dead" contexts, which carry the placeholder shell PID 1.
+-    # Dropping one sends SIGHUP to that PID, and the builder is PID 1 inside the
+-    # sandbox, so the tests kill the build. Workaround until
+-    # https://github.com/raphamorim/rio/pull/1812 is merged.
+-    "--skip=context::test::"
+-    "--skip=context::title::test::test_update_title"
+-  ];
+-
+   preCheck = ''
+     export HOME=$(mktemp -d)
+   '';
