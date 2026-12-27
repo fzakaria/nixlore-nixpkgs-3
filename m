@@ -1,50 +1,25 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "gabrielaguiar96" <gabrielaguiar96@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.xone: 0.6.0 -> 0.6.2, add changelog link
-Date: Wed, 23 Dec 2026 20:10:00 +0000
-Message-ID: <606604.patch.c969276dcfe7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.xone: 0.5.8 -> 0.6.0
+Date: Sun, 27 Dec 2026 11:36:15 +0000
+Message-ID: <606604.c8119355551@nixpkgs.nixlore.dev>
 In-Reply-To: <606604@nixpkgs.nixlore.dev>
 References: <606604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606604/commits/c969276dcfe7f27e27e68d7730f9324170e6fc66
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606604#issuecomment-8119355551
+X-GitHub-Login: gabrielaguiar96
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227113615.zxX3oy7EnddfWojCzUMPPeXkJuvIEIfJxGlakQ4Zp78@z>
 
-https://github.com/dlundqvist/xone/releases/tag/v0.6.1
-https://github.com/dlundqvist/xone/releases/tag/v0.6.2
+I help maintain xone. Could this go straight to 0.6.1? It fixes a [regression in 0.6.0](https://github.com/dlundqvist/xone/releases/tag/v0.6.1): with the first-generation adapter (`045e:02e6`), paired controllers didn't reconnect after a reboot.
 
-Changelog link allows r-ryantm to auto-link changelogs when updating
----
- pkgs/os-specific/linux/xone/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+```nix
+version = "0.6.1";
+hash = "sha256-fSxR+lW9yH1CElmBn95wKSxJcXIxQgpsTzxrglc09rU=";
+```
 
-diff --git a/pkgs/os-specific/linux/xone/default.nix b/pkgs/os-specific/linux/xone/default.nix
-index e56a1b86d8f7..e36b2c1b8399 100644
---- a/pkgs/os-specific/linux/xone/default.nix
-+++ b/pkgs/os-specific/linux/xone/default.nix
-@@ -7,13 +7,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xone";
--  version = "0.6.0";
-+  version = "0.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "dlundqvist";
-     repo = "xone";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-arvxHaUL+yWB49eBUOlB4JUhpAFCTSdx5QsLqLl7VkY=";
-+    hash = "sha256-rBGXDXx3PkuN+qSsl/oWJrqsdaUtoxowxe4OB6w3hFw=";
-   };
- 
-   setSourceRoot = ''
-@@ -35,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-   installTargets = [ "modules_install" ];
- 
-   meta = {
-+    changelog = "https://github.com/dlundqvist/xone/releases/tag/${finalAttrs.src.tag}";
-     description = "Linux kernel driver for Xbox One and Xbox Series X|S accessories";
-     homepage = "https://github.com/dlundqvist/xone";
-     license = lib.licenses.gpl2Plus;
+I calculated the hash from the tag with a script that also gives the right hashes for 0.5.8 and 0.6.0, but I haven't built the Nix package.
+
+Updating to 0.6.0 or later also fixes `linuxKernel.packages.linux_7_4.xone`: 0.5.8 [doesn't build](https://hydra.nixos.org/build/358253379) on Linux 7.4, which removed `snd_card_free_on_error()`.
