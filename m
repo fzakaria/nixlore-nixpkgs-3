@@ -1,22 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvirt: actually enable structuredAttrs, add pkgConfigModules and test
-Date: Sun, 27 Dec 2026 13:11:41 +0000
-Message-ID: <607994.rc5066436955@nixpkgs.nixlore.dev>
-In-Reply-To: <607994.rc5066368875@nixpkgs.nixlore.dev>
-References: <607994@nixpkgs.nixlore.dev> <607994.rc5066368875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remote-exec: fix pythonMetadataCheckHook failure
+Date: Sun, 27 Dec 2026 13:11:48 +0000
+Message-ID: <608038.rc5066437457@nixpkgs.nixlore.dev>
+In-Reply-To: <608038.patch.69604c3127fd@nixpkgs.nixlore.dev>
+References: <608038@nixpkgs.nixlore.dev> <608038.patch.69604c3127fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607994#discussion_r5066436955
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608038#discussion_r5066437457
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libvirt/package.nix b/pkgs/by-name/li/libvirt/package.nix
-> @@ -420,5 +428,11 @@ stdenv.mkDerivation (finalAttrs: {
->        lovesegfault
->        phip1611
->      ];
-> +    pkgConfigModules = [
+> diff --git a/pkgs/by-name/re/remote-exec/package.nix b/pkgs/by-name/re/remote-exec/package.nix
+> @@ -58,6 +58,14 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>  
+> +  # fix pythonMetadataCheckHook failure
+> +  # https://github.com/remote-cli/remote/issues/56
+> +  # https://pypi.org/project/remote-exec/
+> +  # https://pypi.org/project/remote-exec-api/
+> +  preInstallCheck = ''
+> +    pname="remote-exec-api"
+> +  '';
 
-Does this help? https://github.com/NixOS/nixpkgs/pull/607221#issuecomment-8098471173
+Oh this is quite creative, but shouldn't we use `dontCheckPythonMetadata` instead?
