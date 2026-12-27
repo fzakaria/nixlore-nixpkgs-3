@@ -1,26 +1,24 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkLibretroCore: disable the retroarch launcher on darwin
-Date: Sun, 27 Dec 2026 19:46:23 +0000
-Message-ID: <608085.rc5068149134@nixpkgs.nixlore.dev>
-In-Reply-To: <608085.rc5067421946@nixpkgs.nixlore.dev>
-References: <608085@nixpkgs.nixlore.dev> <608085.rc5067421946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] koito: 0.3.2 -> 0.3.3
+Date: Sun, 27 Dec 2026 19:46:31 +0000
+Message-ID: <608189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608085#discussion_r5068149134
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608189
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/retroarch-bare/wrapper.nix b/pkgs/by-name/re/retroarch-bare/wrapper.nix
-> @@ -10,6 +10,9 @@
->  }:
->  
->  let
-> +  # The core launchers are of no use here, and they would make the cores
-> +  # rebuild with every retroarch-bare update
-> +  coresWithoutLauncher = map (c: c.overrideAttrs { includeRetroArch = false; }) cores;
+Bot-based backport to `release-26.11`, triggered by a label in #608026.
 
-AFAIK to use `override` we would need to touch each one of the cores, because right now `includeRetroArch` is only an argument of `mkLibretroCore`, which reads it back from finalAttrs, so `overrideAttrs` works.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I tried `override` on `fceumm` and it fails to evaluate, `overrideAttrs` works.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608189
+base-commit: 1fd7412a45ed1d922dc941f7eeb34f6d0511659f
