@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "o-abreu" <o-abreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moonotype: 1.6.0 -> 1.7.0
-Date: Sun, 27 Dec 2026 19:49:32 +0000
-Message-ID: <608191.patch.bbb469d74b47@nixpkgs.nixlore.dev>
-In-Reply-To: <608191@nixpkgs.nixlore.dev>
-References: <608191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wfrc: init at 0.1.5
+Date: Sun, 27 Dec 2026 19:49:40 +0000
+Message-ID: <608192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608191/commits/bbb469d74b47a490add6b031f44525d0e6f33b92
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608192
+X-GitHub-Login: o-abreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moonotype/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds [wfrc](https://github.com/Vescrity/wfrc), a small bash script that wraps wf-recorder and wl-screenrec to make screen recording on Wayland compositors easy: area selection via slurp, audio capture via PulseAudio, notifications, automatic clipboard copy, and toggle behaviour (re-invoking it stops the recording and copies the video).
 
-diff --git a/pkgs/by-name/mo/moonotype/package.nix b/pkgs/by-name/mo/moonotype/package.nix
-index 9eca069beb5b..be15e8313ba6 100644
---- a/pkgs/by-name/mo/moonotype/package.nix
-+++ b/pkgs/by-name/mo/moonotype/package.nix
-@@ -8,7 +8,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "moonotype";
--  version = "1.6.0";
-+  version = "1.7.0";
-   __structuredAttrs = true;
- 
-   outputs = [
-@@ -20,7 +20,7 @@ buildNpmPackage (finalAttrs: {
-     owner = "Cherry";
-     repo = "moonotype";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8qKhACEND1Z7RawVP4UYfpCZUol8BU9m6LE12N1X73I=";
-+    hash = "sha256-ZfWPxGN2GHhEcWcU8NGkZQHZ1wApRl6q7T0UpVXg1LA=";
-   };
- 
-   npmDepsHash = "sha256-Kf1ZQYLr294+FvOEzx+uRvdUqguW2/tLjMvVXT74yFA=";
+Both backends are wrapped into `PATH`, so `WFRC_RECORDER=wl-screenrec` works out of the box; output location and audio device are configurable via environment variables (`WFRC_FOLDER`, `WFRC_AUDIO_DEV`, ...). It targets niri, Hyprland and other wlroots-based Wayland compositors.
+
+The package is a simple `stdenvNoCC` derivation: it installs the single script and wraps it with the runtime tools (coreutils, libnotify, pulseaudio's pactl, slurp, and both recorders).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608192
+base-commit: 6409aa295eceb6217b34808e9731f735f83b5951
