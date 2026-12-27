@@ -1,93 +1,58 @@
-From: "Vladislav Grechannik" <vgrechannik@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnglab: 0.8.0 -> 0.9.0
-Date: Sun, 27 Dec 2026 13:59:08 +0000
-Message-ID: <608062.patch.5ce52c3382f6@nixpkgs.nixlore.dev>
-In-Reply-To: <608062@nixpkgs.nixlore.dev>
-References: <608062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mkLibretroCore: disable the retroarch launcher on darwin
+Date: Sun, 27 Dec 2026 15:01:19 +0000
+Message-ID: <608085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608062/commits/5ce52c3382f6108923eeee2b1126fc3e7b2ce0bc
-X-GitHub-Login: VlaDexa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608085
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227150119.wiucSi3eqrrtetptehqB35iu349TorqrnksDx5tRkz4@z>
 
-Diff: https://github.com/dnglab/dnglab/compare/v0.8.0...v0.9.0
+This change allows the libretro cores to evaluate on darwin again, since retroarch is broken on that platform. The individual cores can be used with upstream/brew retroarch or with the ludo frontend (#608031 inits it).
 
-Changelog: https://github.com/dnglab/dnglab/releases/tag/v0.9.0
+`retroarch.withCores` now also uses the cores without the launcher, so they aren't rebuilt on every `retroarch-bare` update. Standalone cores on Linux are unchanged.
+
+Follow-up PRs will fix the cores that need packaging changes on darwin, and retroarch itself. The retroarch one relies on Xcode, which Hydra can't use, so this change is also needed to have binary cache for darwin cores.
+
+Until the cores PR is merged, some cores will still fail to build on darwin.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/dn/dnglab/package.nix | 38 +++++++++++++++++++++++-------
- 1 file changed, 30 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/dn/dnglab/package.nix b/pkgs/by-name/dn/dnglab/package.nix
-index 6471788b32c3..e9b6481eff21 100644
---- a/pkgs/by-name/dn/dnglab/package.nix
-+++ b/pkgs/by-name/dn/dnglab/package.nix
-@@ -2,37 +2,59 @@
-   fetchFromGitHub,
-   installShellFiles,
-   lib,
-+  libjxl,
-+  makeWrapper,
-   nix-update-script,
-   rustPlatform,
-+  stdenv,
-   versionCheckHook,
-+
-+  withJXL ? true,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dnglab";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "dnglab";
-     repo = "dnglab";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2I7VOJdeJP4NjSosUpRFyPGtbREDkJvJPXbXWImCgpQ=";
-+    hash = "sha256-PcVf+rZxyJqY+pNh+BnH/hyLH8fwXACfQnAcaunpJ4c=";
-   };
- 
--  cargoHash = "sha256-BDhfxsd//SJvkiGjaFlZCPLCHFNV55GlzqAN1LDQQfE=";
-+  cargoHash = "sha256-aHf7yOdRTiLcFtyRSvJNrtXbI3S3J6gL0TsAa+nREO0=";
- 
-   strictDeps = true;
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ]
-+  ++ lib.optional withJXL makeWrapper;
-+
-+  postFixup = lib.optionalString withJXL ''
-+    wrapProgram $out/bin/dnglab --set RAWLER_LIBJXL ${lib.getLib libjxl}/lib/libjxl${stdenv.hostPlatform.extensions.sharedLibrary}
-+  '';
- 
-   postInstall = ''
--    rm $out/bin/benchmark $out/bin/identify
--    installManPage bin/dnglab/manpages/*
--    installShellCompletion --zsh bin/dnglab/completions/_dnglab
--    installShellCompletion bin/dnglab/completions/dnglab.{fish,bash}
-+    $out/bin/dnglab-mangen man
-+    installManPage man/*
-+    rm -r man/
-+    installShellCompletion --cmd dnglab \
-+      --bash <($out/bin/dnglab completions bash) \
-+      --fish <($out/bin/dnglab completions fish) \
-+      --zsh <($out/bin/dnglab completions zsh)
-+    rm $out/bin/{benchmark,identify,dnglab-mangen}
-   '';
- 
-+  checkFlags = [
-+    # These tests depend on the amount of free space on disk
-+    "--skip=rawdb::tests::downloads_keep_space_free"
-+    "--skip=rawdb::tests::write_atomic_removes_part_file_on_error"
-+  ];
-+
-   passthru.updateScript = nix-update-script {
-     extraArgs = [ "--version-regex=v([\\d.]+)" ];
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/608085
+base-commit: 0d86aa82b38918b8d750e2534fdca1bca8078e81
