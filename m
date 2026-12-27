@@ -1,15 +1,15 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_DigitalOcean_do-agent_before_3.18.18_does_not_keep_root-exe?= =?utf-8?q?cuted_files_owned_=E2=80=A6?=
-Date: Sun, 27 Dec 2026 19:45:37 +0000
-Message-ID: <606461.c8128922989@nixpkgs.nixlore.dev>
-In-Reply-To: <606461@nixpkgs.nixlore.dev>
-References: <606461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: rename IMMICH_CONFIG_IGNORE_DB to IMMICH_IGNORE_DB_CONFIG
+Date: Sun, 27 Dec 2026 19:45:57 +0000
+Message-ID: <608172.c8128929495@nixpkgs.nixlore.dev>
+In-Reply-To: <608172@nixpkgs.nixlore.dev>
+References: <608172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606461#issuecomment-8128922989
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608172#issuecomment-8128929495
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/608188 needs to be merged, then backport of #606187 can be cleanly merged
+@dotlambda I had thought about that, but wanted to avoid renaming. But you're right, there's no reason not to, this is a nixpkgs only thing that people shouldn't be manually setting.
