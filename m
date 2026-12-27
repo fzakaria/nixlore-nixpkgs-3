@@ -1,59 +1,44 @@
-From: "HHR2020" <HHR2020@users.noreply.github.com>
+From: "HHR2020" <76608828+HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/firewall: fix DHCPv6 and reverse path filtering with firewalld
-Date: Sun, 27 Dec 2026 08:41:42 +0000
-Message-ID: <607961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/firewall: allow DHCPv6 client traffic with the firewalld backend
+Date: Sun, 27 Dec 2026 08:41:43 +0000
+Message-ID: <607961.patch.3398f98f1ae8@nixpkgs.nixlore.dev>
+In-Reply-To: <607961@nixpkgs.nixlore.dev>
+References: <607961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607961/commits/3398f98f1ae8acb58a8fa147973f607dcf5f3717
 X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default zone does not allow DHCPv6 client traffic, unlike the iptables and nftables backends.
-
-The IPv4 `rp_filter` values for strict and loose modes are reversed. The IPv6 RPF `-forward` modes skip packets destined for the local host and should not be tied to `filterForward`.
-
-Add NixOS tests for both fixes.
-
-Fixes #482438
-
 Assisted-by: Codex (GPT-6.3 Astra)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607961
-base-commit: f3152a1451a1c1675dc3fe11e7a1617fea032fa1
+ nixos/modules/services/networking/firewall-firewalld.nix | 1 +
+ nixos/tests/firewalld.nix                                | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/networking/firewall-firewalld.nix b/nixos/modules/services/networking/firewall-firewalld.nix
+index 2db34eb1cad1..e01aee2c43a0 100644
+--- a/nixos/modules/services/networking/firewall-firewalld.nix
++++ b/nixos/modules/services/networking/firewall-firewalld.nix
+@@ -44,6 +44,7 @@ in
+       zones = {
+         nixos-fw-default = {
+           target = if cfg.rejectPackets then "%%REJECT%%" else "DROP";
++          services = lib.optional config.networking.enableIPv6 "dhcpv6-client";
+           icmpBlockInversion = true;
+           icmpBlocks = lib.mkIf cfg.allowPing [ "echo-request" ];
+           ports =
+diff --git a/nixos/tests/firewalld.nix b/nixos/tests/firewalld.nix
+index 5c1c34e35ece..72ef85c97c97 100644
+--- a/nixos/tests/firewalld.nix
++++ b/nixos/tests/firewalld.nix
+@@ -31,6 +31,7 @@
+     walled.wait_for_unit("httpd")
+     # https://github.com/firewalld/firewalld/issues/1571
+     walled.wait_until_succeeds("firewall-cmd --state")
++    walled.succeed("firewall-cmd --query-service=dhcpv6-client")
+ 
+     open.wait_for_unit("network.target")
+ 
