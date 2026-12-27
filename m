@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonMetadataCheckHook: list installed module on failure
-Date: Sun, 27 Dec 2026 19:34:08 +0000
-Message-ID: <608179.closed.1798400048@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2026 19:34:09 +0000
+Message-ID: <608179.reopened.1798400049@nixpkgs.nixlore.dev>
 In-Reply-To: <608179@nixpkgs.nixlore.dev>
 References: <608179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
