@@ -1,78 +1,15 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zword: init at 0.2.6
-Date: Sun, 27 Dec 2026 21:27:47 +0000
-Message-ID: <608227.patch.228f789ae9cd@nixpkgs.nixlore.dev>
-In-Reply-To: <608227@nixpkgs.nixlore.dev>
-References: <608227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Prometheus-borgmatic-exporter: bump package and add myself as maintainer
+Date: Sun, 27 Dec 2026 21:35:34 +0000
+Message-ID: <608222.c8131038505@nixpkgs.nixlore.dev>
+In-Reply-To: <608222@nixpkgs.nixlore.dev>
+References: <608222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608227/commits/228f789ae9cd0f8e0b76085c36a2a18a12bfe191
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608222#issuecomment-8131038505
+X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zw/zword/package.nix | 53 +++++++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/zw/zword/package.nix
-
-diff --git a/pkgs/by-name/zw/zword/package.nix b/pkgs/by-name/zw/zword/package.nix
-new file mode 100644
-index 000000000000..b5f9b9c72924
---- /dev/null
-+++ b/pkgs/by-name/zw/zword/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "zword";
-+  version = "0.2.6";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "sai2fast";
-+    repo = "zword";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Fhxv1oN19VHZGEe8hWqsMWZ15qup0VNchSjcZRsqRtQ=";
-+  };
-+
-+  cargoHash = "sha256-D+9b2kVzApvc/tepJ5rt8/zxG39BMSKO0gZ9PV9piVo=";
-+
-+  cargoBuildFlags = [
-+    "--bin"
-+    "zword"
-+    "--bin"
-+    "zword-mcp"
-+  ];
-+
-+  # Full test suite compiles a 5896-test lib harness + 114 integration
-+  # test binaries, and path-trust tests fail in the Nix Linux sandbox
-+  # where `/` is owned by overflowuid (65534).
-+  cargoTestFlags = [
-+    "--test"
-+    "cli"
-+    "--test"
-+    "cli_entry"
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes";
-+    homepage = "https://github.com/sai2fast/zword";
-+    changelog = "https://github.com/sai2fast/zword/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "zword";
-+  };
-+})
+Forgot that adding `  dontCheckPythonMetadata = true;` also skips that check, I can also bump the pacakge to 0.6.4 if you want me to here?
