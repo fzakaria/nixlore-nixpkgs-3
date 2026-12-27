@@ -1,17 +1,17 @@
-From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
+From: "tulku" <tulku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcat-unwrapped: 0.6.8 -> 0.7.0
-Date: Sun, 27 Dec 2026 15:32:54 +0000
-Message-ID: <591905.r6522162413@nixpkgs.nixlore.dev>
-In-Reply-To: <591905@nixpkgs.nixlore.dev>
-References: <591905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] authentik: 2026.5.6 -> 2026.8.5
+Date: Sun, 27 Dec 2026 15:33:11 +0000
+Message-ID: <580618.c8123906104@nixpkgs.nixlore.dev>
+In-Reply-To: <580618@nixpkgs.nixlore.dev>
+References: <580618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591905#pullrequestreview-6522162413
-X-GitHub-Login: louis-thevenet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580618#issuecomment-8123906104
+X-GitHub-Login: tulku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks! 2026.8 doesn't depend on OpenTelemetry, so it isn't blocked by the logfire update. It may still be worth merging this PR on 2026.8.x (2026.8.7 is the latest) with the no-FIPS patch.
 
-Reviewed-by: louis-thevenet <louis-thevenet@users.noreply.github.com>
+authentik has to be upgraded one major release at a time (https://docs.goauthentik.io/install-config/upgrade/), so users on 2026.5 need a 2026.8 step in nixpkgs before 2026.11 anyway.
