@@ -1,34 +1,56 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dbus: read dbus files only from the system profile
-Date: Sun, 27 Dec 2026 08:04:11 +0000
-Message-ID: <573943.rc5065205584@nixpkgs.nixlore.dev>
-In-Reply-To: <573943.patch.48f22435751e@nixpkgs.nixlore.dev>
-References: <573943@nixpkgs.nixlore.dev> <573943.patch.48f22435751e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.oelint-parser: 8.14.0 -> 8.14.1, oelint-adv: 9.16.0 -> 9.16.1
+Date: Sun, 27 Dec 2026 12:17:34 +0000
+Message-ID: <607970.c8120112245@nixpkgs.nixlore.dev>
+In-Reply-To: <607970@nixpkgs.nixlore.dev>
+References: <607970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573943#discussion_r5065205584
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607970#issuecomment-8120112245
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227080411.21Z_u0oSu5KO9hBxND8z8leyY5DYh_C0yM5Vjs51plg@z>
 
-> diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
-> @@ -85,16 +100,20 @@ in
-> [...]
-> +          {file}`«pkg»/etc/dbus-1/system.d` (legacy location)
->            {file}`«pkg»/share/dbus-1/system-services`
-> -          {file}`«pkg»/etc/dbus-1/session.d`
->            {file}`«pkg»/share/dbus-1/session.d`
->            {file}`«pkg»/share/dbus-1/services`
-> +
-> +          The buses read these files from the system profile, so packages in
-> +          {option}`environment.systemPackages` don't need to be listed here.
+## `nixpkgs-review` result
 
-I'd rather we didn't document environment.systemPackages as a way to register dbus system services.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Any package there that ships a `system-services/*.service` can be run as root by any local user (or on boot!). This instead should be opt-in, like systemd.packages and services.udev.packages. I've raised https://github.com/NixOS/nixpkgs/issues/592854 to track that.
+Command: `nixpkgs-review pr 607970`
+Commit: `e7dccb25eb3b84e293c367c812cbbbcef45b3d4f`
 
-nixpkgs already reads system.path, so 👍  to fixing https://github.com/NixOS/nixpkgs/issues/303078 here. I will work on removing system.path separately (https://github.com/NixOS/nixpkgs/issues/592854).
+---
+### `x86_64-linux`
 
-I'd just drop this sentence so we don't encourage skipping services.dbus.packages for dbus system services.
+  ✅ 6 packages built:
+
+- python315Packages.oelint-parser
+- python315Packages.oelint-data
+- python314Packages.oelint-parser
+- python314Packages.oelint-data
+- oelint-adv
+- bitbake-language-server
+
+---
+### `aarch64-linux`
+
+  ✅ 6 packages built:
+
+- python314Packages.oelint-parser
+- python314Packages.oelint-data
+- oelint-adv
+- bitbake-language-server
+- python315Packages.oelint-parser
+- python315Packages.oelint-data
+
+---
+### `aarch64-darwin`
+
+  ✅ 6 packages built:
+
+- python314Packages.oelint-parser
+- python314Packages.oelint-data
+- oelint-adv
+- bitbake-language-server
+- python315Packages.oelint-parser
+- python315Packages.oelint-data
