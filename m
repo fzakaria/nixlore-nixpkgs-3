@@ -1,17 +1,29 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_DigitalOcean_do-agent_before_3.18.18_does_not_keep_root-exe?= =?utf-8?q?cuted_files_owned_=E2=80=A6?=
-Date: Sun, 27 Dec 2026 19:41:14 +0000
-Message-ID: <606461.c8128838294@nixpkgs.nixlore.dev>
-In-Reply-To: <606461@nixpkgs.nixlore.dev>
-References: <606461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.astral-sh.ty: 2026.132.0 -> 2026.136.0
+Date: Sun, 27 Dec 2026 19:41:33 +0000
+Message-ID: <605442.c8128844470@nixpkgs.nixlore.dev>
+In-Reply-To: <605442@nixpkgs.nixlore.dev>
+References: <605442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606461#issuecomment-8128838294
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605442#issuecomment-8128844470
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-master and unstable are already on`3.18.19` as a result of https://github.com/NixOS/nixpkgs/pull/606187
+@thegu5 wants to merge this PR.
 
-Needs backport to stable/26.11, then can close out this security issue
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: thegu5 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+
+:x: Pull Request could not be merged (#305350)
