@@ -1,113 +1,53 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: flit-core 4 related build failures
-Date: Sat, 26 Dec 2026 20:33:24 +0000
-Message-ID: <607761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libretro.{melonds,np2kai}: fix loading and darwin build
+Date: Sun, 27 Dec 2026 21:15:49 +0000
+Message-ID: <608225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607761
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608225
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226203324.pn5L3SsU3qvDUVDrq0CKymNHqdtpF75WU1jQe5WMoHU@z>
+Message-ID: <20261227211549.aVclIep-8pUjQ3JVpPESLphD7lDSpWzt_IHC4ko6C_g@z>
 
-Most of the failure can be dealt with `pythonRelaxBuildSystem = [ "flit-core" ];` or using `flit-core_3`
+Those changes fixes loading issues for both cores on linux and darwin build.
+`melonds` have the fixes already merged upstream, so the plain version bump fixes it.
 
-- [ ] `apio`
-- [ ] `cambrinary`
-- [ ] `circus` #607744
-- [x] `doitlive` #607507
-- [x] `h5glance` #607749
-- [ ] `pip-audit`
-- [ ] `pybugz` #607752
-- [ ] `python3Packages.aiohttp-remotes`
-- [ ] `python3Packages.aioprocessing`
-- [ ] `python3Packages.apeye`
-- [ ] `python3Packages.apispec-webframeworks`
-- [ ] `python3Packages.arviz-plots`
-- [ ] `python3Packages.asgineer`
-- [ ] `python3Packages.bash-kernel`
-- [ ] `python3Packages.bottombar`
-- [ ] `python3Packages.castepxbin`
-- [ ] `python3Packages.conda-package-streaming`
-- [ ] `python3Packages.construct-classes` #607741
-- [ ] `python3Packages.deep-chainmap`
-- [ ] `python3Packages.distrax`
-- [ ] `python3Packages.django-health-check`
-- [ ] `python3Packages.drf-standardized-errors`
-- [ ] `python3Packages.esper`
-- [ ] `python3Packages.fhirpy`
-- [ ] `python3Packages.flake8-length`
-- [ ] `python3Packages.flask-admin` #607917
-- [x] `python3Packages.flask-dance` #607230
-- [x] `python3Packages.flask-principal` #607175
-- [ ] `python3Packages.flask-session` #607713
-- [ ] `python3Packages.formbox`
-- [ ] `python3Packages.gidgethub`
-- [x] `python3Packages.gspread` #607197
-- [x] `python3Packages.hid-parser` #607160
-- [ ] `python3Packages.ipfshttpclient`
-- [ ] `python3Packages.ipwhl`
-- [ ] `python3Packages.itemdb`
-- [ ] `python3Packages.jupyter-cache`
-- [ ] `python3Packages.kantoku`
-- [ ] `python3Packages.loca`
-- [ ] `python3Packages.marshmallow-oneofschema`
-- [ ] `python3Packages.mdformat-admon`
-- [ ] `python3Packages.mdformat-footnote` #607625
-- [ ] `python3Packages.mdformat-frontmatter`
-- [ ] `python3Packages.mdformat-gfm-alerts`
-- [ ] `python3Packages.mdformat-myst` #608233
-- [ ] `python3Packages.mdformat-simple-breaks`
-- [ ] `python3Packages.measurement`
-- [ ] `python3Packages.mkdocs-awesome-nav`
-- [ ] `python3Packages.mopidyapi`
-- [ ] `python3Packages.orbax-export`
-- [ ] `python3Packages.pallets-sphinx-themes`
-- [ ] `python3Packages.perfplot` #607755
-- [ ] `python3Packages.pkgutil-resolve-name`
-- [ ] `python3Packages.pynetdicom`
-- [ ] `python3Packages.pypdf2`
-- [ ] `python3Packages.pysmarlaapi`
-- [ ] `python3Packages.pytest-cid`
-- [ ] `python3Packages.pytest-notebook`
-- [ ] `python3Packages.qpsolvers`
-- [ ] `python3Packages.requests-download`
-- [ ] `python3Packages.rich-argparse-plus`
-- [ ] `python3Packages.robot-descriptions`
-- [ ] `python3Packages.seekpath`
-- [ ] `python3Packages.sigstore-protobuf-specs`
-- [ ] `python3Packages.skyboxremote`
-- [ ] `python3Packages.sphinx-jupyterbook-latex`
-- [ ] `python3Packages.sphinx-mdinclude`
-- [ ] `python3Packages.sphinx-tippy`
-- [ ] `python3Packages.sphinxcontrib-confluencebuilder`
-- [ ] `python3Packages.ssdp` #607691
-- [ ] `python3Packages.stm32loader`
-- [ ] `python3Packages.stringly`
-- [ ] `python3Packages.svg-py`
-- [ ] `python3Packages.taxi`
-- [ ] `python3Packages.textblob`
-- [ ] `python3Packages.turnt`
-- [ ] `python3Packages.tweepy`
-- [ ] `python3Packages.ufmt`
-- [ ] `python3Packages.undefined`
-- [ ] `python3Packages.unique-log-filter`
-- [ ] `python3Packages.utitools`
-- [ ] `python3Packages.vaa`
-- [ ] `python3Packages.validobj`
-- [ ] `python3Packages.virtual-glob`
-- [ ] `python3Packages.webargs` #607756
-- [ ] `python3Packages.wikitextparser`
-- [ ] `python3Packages.xclim`
-- [ ] `python3Packages.yeelight`
-- [ ] `rivalcfg` #607451
-- [ ] `spf-engine`
-- [ ] `theharvester`
-- [ ] `trueseeing`
-- [ ] `typstwriter`
-- [ ] `user-scanner`
-- [ ] `yle-dl`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/607761
+GitHub: https://github.com/NixOS/nixpkgs/pull/608225
+base-commit: d190e00c08822fd3beb92b6ea728e3f1b6dc16ba
