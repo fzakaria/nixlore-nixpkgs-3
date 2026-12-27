@@ -1,15 +1,15 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala-cli: 1.19.0 -> 1.20.0
-Date: Sun, 27 Dec 2026 22:24:24 +0000
-Message-ID: <608245.c8131975565@nixpkgs.nixlore.dev>
-In-Reply-To: <608245@nixpkgs.nixlore.dev>
-References: <608245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] at-spi2-core: 2.62.1 -> 2.62.2
+Date: Sun, 27 Dec 2026 22:26:01 +0000
+Message-ID: <600536.merged.1798410361@nixpkgs.nixlore.dev>
+In-Reply-To: <600536@nixpkgs.nixlore.dev>
+References: <600536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608245#issuecomment-8131975565
-X-GitHub-Login: agilesteel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600536
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into staging as a81ee46903a33867837cfe95a1a0fc22ba7a449e.
