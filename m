@@ -1,62 +1,97 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] proton-bin-update-script: support updating extra attributes
-Date: Sun, 27 Dec 2026 02:16:09 +0000
-Message-ID: <607862.patch.a505609f908b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] proton-wineland{,-v3,-wow64}-bin: use a single update script
+Date: Sun, 27 Dec 2026 02:16:10 +0000
+Message-ID: <607862.patch.b016552e97e5@nixpkgs.nixlore.dev>
 In-Reply-To: <607862@nixpkgs.nixlore.dev>
 References: <607862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607862/commits/a505609f908b469b14078632a3b387ce21f9099e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607862/commits/b016552e97e576eb96d91318b3d4de29c702125f
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/proton/update-script.nix | 27 ++++++++++++---------
- 1 file changed, 16 insertions(+), 11 deletions(-)
+ pkgs/by-name/pr/proton-wineland-bin/package.nix       | 4 ++++
+ pkgs/by-name/pr/proton-wineland-v3-bin/package.nix    | 9 +--------
+ pkgs/by-name/pr/proton-wineland-wow64-bin/package.nix | 9 +--------
+ 3 files changed, 6 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/build-support/proton/update-script.nix b/pkgs/build-support/proton/update-script.nix
-index 0738f9e387f6..6d407fe7aa57 100644
---- a/pkgs/build-support/proton/update-script.nix
-+++ b/pkgs/build-support/proton/update-script.nix
-@@ -6,7 +6,10 @@
-   common-updater-scripts,
+diff --git a/pkgs/by-name/pr/proton-wineland-bin/package.nix b/pkgs/by-name/pr/proton-wineland-bin/package.nix
+index 60752c1e8b94..b3dee1d8e879 100644
+--- a/pkgs/by-name/pr/proton-wineland-bin/package.nix
++++ b/pkgs/by-name/pr/proton-wineland-bin/package.nix
+@@ -23,6 +23,10 @@ mkProtonBinDerivation (finalAttrs: {
+   };
+ 
+   passthru.updateScript = proton-bin-update-script {
++    extraAttrs = [
++      "proton-wineland-v3-bin"
++      "proton-wineland-wow64-bin"
++    ];
+     latestVersionCommand = ''
+       curl -fsSL ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/nanomatters/proton-salkim/releases" \
+         | jq -er 'map(select(.prerelease == false and (.tag_name | test("^wineland-[0-9]")))) | .[0].tag_name | ltrimstr("wineland-")'
+diff --git a/pkgs/by-name/pr/proton-wineland-v3-bin/package.nix b/pkgs/by-name/pr/proton-wineland-v3-bin/package.nix
+index 1aa4a40ef39d..caa5179bfebd 100644
+--- a/pkgs/by-name/pr/proton-wineland-v3-bin/package.nix
++++ b/pkgs/by-name/pr/proton-wineland-v3-bin/package.nix
+@@ -2,11 +2,11 @@
+   lib,
+   fetchzip,
+   mkProtonBinDerivation,
+-  proton-bin-update-script,
  }:
  
--{ latestVersionCommand }:
-+{
-+  latestVersionCommand,
-+  extraAttrs ? [ ],
-+}:
+ mkProtonBinDerivation (finalAttrs: {
+   pname = "proton-wineland-v3-bin";
++  # nixpkgs-update: no auto update
+   version = "11.0-20261226";
  
- writeShellScript "proton-bin-update-script" ''
-   set -euo pipefail
-@@ -31,15 +34,17 @@ writeShellScript "proton-bin-update-script" ''
-     exit 0
-   fi
+   steamDisplayName = "Proton-Wineland-v3";
+@@ -22,13 +22,6 @@ mkProtonBinDerivation (finalAttrs: {
+     };
+   };
  
--  for system in $(nix-instantiate --eval --json -A "$attr.meta.platforms" | jq -r '.[]'); do
--    case "$system" in
--      x86_64-linux) crossAttr=gnu64 ;;
--      aarch64-linux) crossAttr=aarch64-multiplatform ;;
--      *)
--        echo "$attr: don't know how to update the src for $system" >&2
--        exit 1
--        ;;
--    esac
--    update-source-version "pkgsCross.$crossAttr.$attr" "$version" --ignore-same-version
-+  for attr in "$attr" ${lib.escapeShellArgs extraAttrs}; do
-+    for system in $(nix-instantiate --eval --json -A "$attr.meta.platforms" | jq -r '.[]'); do
-+      case "$system" in
-+        x86_64-linux) crossAttr=gnu64 ;;
-+        aarch64-linux) crossAttr=aarch64-multiplatform ;;
-+        *)
-+          echo "$attr: don't know how to update the src for $system" >&2
-+          exit 1
-+          ;;
-+      esac
-+      update-source-version "pkgsCross.$crossAttr.$attr" "$version" --ignore-same-version
-+    done
-   done
- ''
+-  passthru.updateScript = proton-bin-update-script {
+-    latestVersionCommand = ''
+-      curl -fsSL ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/nanomatters/proton-salkim/releases" \
+-        | jq -er 'map(select(.prerelease == false and (.tag_name | test("^wineland-[0-9]")))) | .[0].tag_name | ltrimstr("wineland-")'
+-    '';
+-  };
+-
+   meta = {
+     description = "Proton distribution with native Wayland support, built for x86-64-v3 processors";
+     longDescription = ''
+diff --git a/pkgs/by-name/pr/proton-wineland-wow64-bin/package.nix b/pkgs/by-name/pr/proton-wineland-wow64-bin/package.nix
+index 33f1cfc11e81..3b8059165421 100644
+--- a/pkgs/by-name/pr/proton-wineland-wow64-bin/package.nix
++++ b/pkgs/by-name/pr/proton-wineland-wow64-bin/package.nix
+@@ -2,11 +2,11 @@
+   lib,
+   fetchzip,
+   mkProtonBinDerivation,
+-  proton-bin-update-script,
+ }:
+ 
+ mkProtonBinDerivation (finalAttrs: {
+   pname = "proton-wineland-wow64-bin";
++  # nixpkgs-update: no auto update
+   version = "11.0-20261226";
+ 
+   steamDisplayName = "Proton-Wineland-wow64";
+@@ -22,13 +22,6 @@ mkProtonBinDerivation (finalAttrs: {
+     };
+   };
+ 
+-  passthru.updateScript = proton-bin-update-script {
+-    latestVersionCommand = ''
+-      curl -fsSL ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/nanomatters/proton-salkim/releases" \
+-        | jq -er 'map(select(.prerelease == false and (.tag_name | test("^wineland-[0-9]")))) | .[0].tag_name | ltrimstr("wineland-")'
+-    '';
+-  };
+-
+   meta = {
+     description = "Proton distribution with native Wayland support, built with Wine's WoW64 mode";
+     longDescription = ''
