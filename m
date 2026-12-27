@@ -1,27 +1,23 @@
-From: "shunueda" <shunueda@users.noreply.github.com>
+From: "fifal" <fifal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] janet-lsp: init at 0.0.13
-Date: Sun, 27 Dec 2026 20:36:32 +0000
-Message-ID: <607869.rc5068351012@nixpkgs.nixlore.dev>
-In-Reply-To: <607869.rc5065268356@nixpkgs.nixlore.dev>
-References: <607869@nixpkgs.nixlore.dev> <607869.rc5065268356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ranger: change pname to ranger-fm to fix build
+Date: Sun, 27 Dec 2026 20:36:34 +0000
+Message-ID: <607165.rc5068351189@nixpkgs.nixlore.dev>
+In-Reply-To: <607165.rc5067824720@nixpkgs.nixlore.dev>
+References: <607165@nixpkgs.nixlore.dev> <607165.rc5067824720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607869#discussion_r5068351012
-X-GitHub-Login: shunueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607165#discussion_r5068351189
+X-GitHub-Login: fifal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ja/janet-lsp/package.nix b/pkgs/by-name/ja/janet-lsp/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +  # script expects the image in janet's default module directory, which doesn't
-> +  # work in Nix, so wrap janet directly instead.
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -Dm644 build/janet-lsp.jimage -t $out/share/janet-lsp
-> +
-> +    makeWrapper ${lib.getExe janet} $out/bin/janet-lsp \
+> diff --git a/pkgs/by-name/ra/ranger/package.nix b/pkgs/by-name/ra/ranger/package.nix
+> @@ -18,7 +18,7 @@
+>  }:
+>  
+>  python3Packages.buildPythonApplication {
+> -  pname = "ranger";
+> +  pname = "ranger-fm";
 
-I'll keep it open so if anyone driving by has better idea they can let us know. Thanks!
+Ok, done -- https://github.com/NixOS/nixpkgs/pull/608207. Sorry for the inconvenience.
