@@ -1,34 +1,50 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Grub configuration contains incorrect paths if the /nix directory is a bind mount
-Date: Sun, 27 Dec 2026 23:40:17 +0000
-Message-ID: <309912.c8133408560@nixpkgs.nixlore.dev>
-In-Reply-To: <309912@nixpkgs.nixlore.dev>
-References: <309912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apache-beam: 2.77.0 -> 2.79.0
+Date: Sun, 27 Dec 2026 23:40:33 +0000
+Message-ID: <608023.c8133413480@nixpkgs.nixlore.dev>
+In-Reply-To: <608023@nixpkgs.nixlore.dev>
+References: <608023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309912#issuecomment-8133408560
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608023#issuecomment-8133413480
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopening because the `GetFs` logic in `install-grub.pl` is indeed buggy.
+## `nixpkgs-review` result
 
-My use case it that my NixOS mutable state is in `/nixos` whereas my nix store is in `/nix`, so I mount `[dev]/nixos` to `/` and `[dev]/nix` to `/nix`. In that situation `install-grub.pl` logic incorrectly concludes that `/nix` is at the root of the partition and attempts to boot on  `/store/*bzImage`, as in the op's case.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I did find the hack of setting
-```nix
-  boot.loader.grub.storePath = "/nix/nix/store";
-```
-but that it just isn't the right thing to do to set this variable to a made up path. Grub has tools that correctly determine the location of any path:
+Command: `nixpkgs-review pr 608023`
+Commit: `b46221b45ff87b37cc9832c65d152be6a2d94329`
 
-```
-$ sudo grub-probe --target=fs_uuid /nix
-1d2b2188-60a4-44eb-9b32-f8ce3f970396
-$ sudo grub-probe --target=fs /nix
-ext2
-$ sudo grub-mkrelpath /nix/store
-/nix/store
-```
+---
+### `x86_64-linux`
 
-We should invoke these tools from `install-grub.pl` but switching at this point is scary given the ZFS/Btrfs logic in the script is hard to test and obviously any mistake would render people's systems unbootable.
+  ✅ 5 packages built:
+
+- python314Packages.apache-beam
+- python314Packages.mlcroissant
+- python314Packages.tensorflow-datasets
+- python314Packages.dm-sonnet
+- python314Packages.clu
+
+---
+### `aarch64-linux`
+
+  ✅ 5 packages built:
+
+- python314Packages.apache-beam
+- python314Packages.mlcroissant
+- python314Packages.tensorflow-datasets
+- python314Packages.dm-sonnet
+- python314Packages.clu
+
+---
+### `aarch64-darwin`
+
+  ❌ 2 packages failed to build:
+
+- python314Packages.apache-beam
+- python314Packages.mlcroissant
