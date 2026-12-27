@@ -1,35 +1,55 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Grub configuration contains incorrect paths if the /nix directory is a bind mount
-Date: Sun, 27 Dec 2026 23:40:17 +0000
-Message-ID: <309912.c8133408560@nixpkgs.nixlore.dev>
-In-Reply-To: <309912@nixpkgs.nixlore.dev>
-References: <309912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bump sudachi rs 0.6.11 -> 0.7.0
+Date: Sun, 27 Dec 2026 23:52:57 +0000
+Message-ID: <608276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309912#issuecomment-8133408560
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608276
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227234017.b2VUWaSx1Emwpa20p8cwCzG8c9gzET6hTyjXMcZ69Fk@z>
 
-Reopening because the [GetFs](https://github.com/NixOS/nixpkgs/blob/41997d4/nixos/modules/system/boot/loader/grub/install-grub.pl#L133-L167) logic in `install-grub.pl` is indeed buggy.
+## Things done
 
-My use case it that my NixOS mutable state is in `/nixos` whereas my nix store is in `/nix`, so I mount `[dev]/nixos` to `/` and `[dev]/nix` to `/nix`. In that situation `install-grub.pl` logic incorrectly concludes that `/nix` is at the root of the partition and attempts to boot on  `/store/*bzImage`, as in the op's case.
+overrides https://github.com/NixOS/nixpkgs/pull/566446 and https://github.com/NixOS/nixpkgs/pull/578685.
 
-I did find the hack of setting
-```nix
-  boot.loader.grub.storePath = "/nix/nix/store";
-```
-but it just isn't the right thing to do to set this variable to a made up path. Grub has tools that correctly determine the location of any path:
+sudachi.rs is currently broken after the rust 1.100 update https://github.com/NixOS/nixpkgs/pull/586088.
 
-```
-$ sudo grub-probe --target=fs_uuid /nix
-1d2b2188-60a4-44eb-9b32-f8ce3f970396
-$ sudo grub-probe --target=fs /nix
-ext2
-$ sudo grub-mkrelpath /nix/store
-/nix/store
-```
+Proper fixes required patching so I prefer to use `__CARGO_TEMPORARY_BUILD_DIR_NEW_LAYOUT_OPT_OUT` to wait for upstream fixes instead ( found in https://github.com/rust-lang/cargo/pull/16807).
 
-We should invoke these tools from `install-grub.pl` but switching at this point is scary given the [ZFS/Btrfs logic](https://github.com/NixOS/nixpkgs/blob/41997d4/nixos/modules/system/boot/loader/grub/install-grub.pl#L182-L245) logic in the script is hard to test and obviously any mistake would render people's systems unbootable.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608276
+base-commit: 9fd42b102a11ac7697f4d375e9b1fd7b8066e64e
