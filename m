@@ -1,37 +1,35 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/containers: assert systemd build options
-Date: Sun, 27 Dec 2026 09:21:30 +0000
-Message-ID: <607972.patch.3faabb0c9fbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/dm-verity: assert systemd build options
+Date: Sun, 27 Dec 2026 09:21:31 +0000
+Message-ID: <607972.patch.a7baff182a21@nixpkgs.nixlore.dev>
 In-Reply-To: <607972@nixpkgs.nixlore.dev>
 References: <607972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607972/commits/3faabb0c9fbb1fe95b739e0aa421102ef165b61e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607972/commits/a7baff182a21d41b2c6c12fd30e5cf7d99afee61
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS containers use systemd-nspawn and machinectl, so assert that the
-system's systemd package was built with those features.
 ---
- nixos/modules/virtualisation/nixos-containers.nix | 6 ++++++
+ nixos/modules/system/boot/systemd/dm-verity.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
-diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-index 38ad97bba12e..ac3d6c0e669e 100644
---- a/nixos/modules/virtualisation/nixos-containers.nix
-+++ b/nixos/modules/virtualisation/nixos-containers.nix
-@@ -1074,6 +1074,12 @@ in
-         };
-       in
-       {
-+        assertions = [
-+          {
-+            assertion = config.systemd.package.withNspawn && config.systemd.package.withMachined;
-+            message = "boot.enableContainers requires systemd.package to be built with withNspawn and withMachined.";
-+          }
-+        ];
-         warnings = (
-           optional
-             (config.virtualisation.containers.enable && versionOlder config.system.stateVersion "22.05")
+diff --git a/nixos/modules/system/boot/systemd/dm-verity.nix b/nixos/modules/system/boot/systemd/dm-verity.nix
+index 21715080c6bf..6cb382638d74 100644
+--- a/nixos/modules/system/boot/systemd/dm-verity.nix
++++ b/nixos/modules/system/boot/systemd/dm-verity.nix
+@@ -18,6 +18,12 @@ in
+   };
+ 
+   config = lib.mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = config.boot.initrd.systemd.package.withCryptsetup;
++        message = "boot.initrd.systemd.dmVerity.enable requires boot.initrd.systemd.package to be built with withCryptsetup.";
++      }
++    ];
+     boot.initrd = {
+       availableKernelModules = [
+         "dm_mod"
