@@ -1,16 +1,18 @@
-From: "johman10" <johman10@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flood-for-transmission: 1.0.1 -> 2.1.0
-Date: Sat, 26 Dec 2026 09:44:08 +0000
-Message-ID: <607556.c8090006771@nixpkgs.nixlore.dev>
-In-Reply-To: <607556@nixpkgs.nixlore.dev>
-References: <607556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] k3s: update all packages
+Date: Sun, 27 Dec 2026 13:54:23 +0000
+Message-ID: <605188.c8121961726@nixpkgs.nixlore.dev>
+In-Reply-To: <605188@nixpkgs.nixlore.dev>
+References: <605188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607556#issuecomment-8090006771
-X-GitHub-Login: johman10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605188#issuecomment-8121961726
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226094408.SY6FJte3H8erI63yZa0iF_e_B7PDRXwuHCLUmTeNHsk@z>
 
-Squashing of commits should have resolved the pipeline failure.
+fwiw this PR bumps to the versions that fixes CVE-2026-126533 and  CVE-2026-124275 as per their security advisory notices:
+
+* https://discuss.kubernetes.io/t/security-advisory-cve-2026-126533-crafted-owner-references-can-disclose-the-garbage-collectors-service-account-token/35805
+* https://discuss.kubernetes.io/t/security-advisory-cve-2026-124275-kube-apiserver-remote-code-execution-via-data-race/35804
