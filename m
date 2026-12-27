@@ -1,28 +1,54 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kodi: 21.2 -> 22.0
-Date: Wed, 25 Nov 2026 16:50:08 +0000
-Message-ID: <592915.rc4698001137@nixpkgs.nixlore.dev>
-In-Reply-To: <592915.patch.e436ce2586e9@nixpkgs.nixlore.dev>
-References: <592915@nixpkgs.nixlore.dev> <592915.patch.e436ce2586e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protobuf.full: enable strictDeps, structuredAttrs
+Date: Sun, 27 Dec 2026 01:25:21 +0000
+Message-ID: <607844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592915#discussion_r4698001137
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607844
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261125165008.J1qF6VlE0fwpX5U8-mjF09s00TWq1AQGuwueZrWk08s@z>
+Message-ID: <20261227012521.vqlNpcN4dC1y4O1KLOI0ryIpYbpxOtyi3N4eovT0CZs@z>
 
-> diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
-> @@ -144,25 +146,19 @@ let
-> [...]
->    # We can build these externally but FindLibDvd.cmake forces us to build it
->    # them, so we currently just use them for the src.
-> -  libdvdcss = fetchFromGitHub {
-> -    owner = "xbmc";
-> -    repo = "libdvdcss";
-> -    rev = "1.4.3-Next-Nexus-Alpha2-2";
-> -    hash = "sha256-CJMGH50mNAkovccNcol5ArF3zUnZKfbVB9EXyQgu5k4=";
-> +  libdvdcss = fetchzip {
+This is in the closure of arrow-cpp which I would like to convert to strictDeps/structuredAttrs in its entirety.
 
-I couldn't find appropriate commits for these repos in the xbmc forks. I found these URLs by following error messages. Is this ok? Should I reach out to upstream about this?
+This is just a `symlinkJoin` so the change should be trivial. No change in CA hash of the output (when cherry-picked onto master).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607844
+base-commit: 7c4874de822b904a9cf182bf668178c31520d65e
