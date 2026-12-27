@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.11] Revert "postfix-tlspol: 1.16.0 -> 1.17.1"
-Date: Sun, 27 Dec 2026 12:42:00 +0000
-Message-ID: <608017.c8120565003@nixpkgs.nixlore.dev>
-In-Reply-To: <608017@nixpkgs.nixlore.dev>
-References: <608017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigwood: fix build
+Date: Sun, 27 Dec 2026 12:42:26 +0000
+Message-ID: <607485.merged.1798375346@nixpkgs.nixlore.dev>
+In-Reply-To: <607485@nixpkgs.nixlore.dev>
+References: <607485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608017#issuecomment-8120565003
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607485
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+Merged into master as 463a168e8da092a93e7f63e4735ad2d62e04d085.
