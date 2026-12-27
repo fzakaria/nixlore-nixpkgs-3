@@ -1,80 +1,55 @@
-From: "Jeremy Fleischman" <me@jfly.fyi>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] scantpaper: remove test font path patches
-Date: Sun, 15 Nov 2026 04:45:26 +0000
-Message-ID: <588469.patch.37e841421f45@nixpkgs.nixlore.dev>
-In-Reply-To: <588469@nixpkgs.nixlore.dev>
-References: <588469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netlify-cli: 23.15.0 -> 27.33.0
+Date: Sun, 27 Dec 2026 01:11:30 +0000
+Message-ID: <607840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588469/commits/37e841421f457eabe4bea4123374d41b9cde765d
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607840
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream responded to [my issue](https://github.com/carygravel/scantpaper/issues/112#event-37605359054)
-and added a configurable `SCANTPAPER_TEST_FONT` environment variable for
-us. Their implementation of `resolve_test_font_path` [uses `fc-match` to first
-search for a font](https://github.com/carygravel/scantpaper/blob/a23f2ba867398bac427f60bd3ca8a4c37bd67257/src/scantpaper/conftest.py#L126),
-which is good enough for us, so we don't even have to set this `SCANTPAPER_TEST_FONT` variable!
-In the build sandbox:
+Changelogs: https://github.com/netlify/cli/releases
 
-```console
-bash-5.3$ fc-match '--format=%{file}' "sans:style=Regular"
-Fontconfig error: Cannot load default config file: File not found
-/nix/store/gfi0sgm9mgyc5kmm36p5h7mq84pxw9yl-dejavu-fonts-minimal-2.37/share/fonts/truetype/DejaVuSans.ttfbash-5.3$ fc-match '--format=%{file}' "sans:style=Regular"
-```
+## Things done
+
+npm-lockfile-fix is needed, otherwise it fails with a `npm error request to https://registry.npmjs.org/yocto-queue failed: cache mode is 'only-if-cached' but no cached response is available.`.
+
+nodejs 24 is used as `unix-dgram` fails to build with nodejs 26
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/sc/scantpaper/package.nix | 20 +++++++++-----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/by-name/sc/scantpaper/package.nix b/pkgs/by-name/sc/scantpaper/package.nix
-index 36c7bbf5a5f0..1b32b0262b46 100644
---- a/pkgs/by-name/sc/scantpaper/package.nix
-+++ b/pkgs/by-name/sc/scantpaper/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   python3,
-   fetchFromGitHub,
-+  fetchpatch,
-   wrapGAppsHook4,
- 
-   # libs
-@@ -18,7 +19,6 @@
- 
-   # tests
-   appstream,
--  dejavu_fonts,
-   writableTmpDirAsHomeHook,
-   xvfb,
-   imagemagickBig,
-@@ -59,21 +59,19 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     hash = "sha256-ZJSl2W8tDu/SPfiyptt9WCqyndxJeiVk91/E16h98Zw=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "✅ make the test font configurable";
-+      url = "https://github.com/carygravel/scantpaper/commit/a23f2ba867398bac427f60bd3ca8a4c37bd67257.patch";
-+      hash = "sha256-cOW1TGBpTqmP+ZrL1mEL+a4cW0rUge308FAah6lZ5wk=";
-+    })
-+  ];
-+
-   dontWrapGApps = true;
-   preFixup = ''
-     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-   '';
- 
--  postPatch = ''
--    # scantpaper hardcodes `/usr/share/fonts/` in a few places.
--    # Patching it works, but is annoying as they keep adding new tests with that.
--    # We've asked upstream for help with this here: <https://github.com/carygravel/scantpaper/issues/112>.
--    substituteInPlace src/scantpaper/tests/test_conftest_helpers.py \
--      --replace-fail "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf" "${dejavu_fonts}/share/fonts/truetype/DejaVuSans.ttf"
--    substituteInPlace src/scantpaper/tests/test_1111_save_pdf.py \
--      --replace-fail "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf" "${dejavu_fonts}/share/fonts/truetype/DejaVuSans.ttf"
--  '';
--
-   build-system = with python3.pkgs; [
-     setuptools
-   ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/607840
+base-commit: dd2d6b3b9076e827b193f5023e7bc4e792229392
