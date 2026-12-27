@@ -1,21 +1,21 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.amazon-ion: 0.15.0 -> 0.16.1, python3Packages.jsonconversion: 1.2.1 -> 2.0.1
-Date: Sun, 27 Dec 2026 23:42:34 +0000
-Message-ID: <608273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pymc: 6.5.0 -> 6.5.1
+Date: Sun, 27 Dec 2026 23:52:06 +0000
+Message-ID: <608275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608275
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227234234.ZmczaEdDc2N-7taP6uCmz1MsmGexW11Fwc1QRT_5NJ8@z>
+Message-ID: <20261227235206.gmcWRbRTZtZdmoepu0kGu4-o-ebf688co7IWWq-5zno@z>
 
 
-- **python3Packages.jsonconversion: 1.2.1 -> 2.0.1** ([Diff](https://github.com/DLR-RM/python-jsonconversion/compare/1.2.1...2.0.1), [Changelog](https://github.com/DLR-RM/python-jsonconversion/releases/tag/2.0.1))
-- **python3Packages.amazon-ion: 0.15.0 -> 0.16.1** ([Diff](https://github.com/amazon-ion/ion-python/compare/v0.15.0...v0.16.1), [Changelog](https://github.com/amazon-ion/ion-python/releases/tag/v0.16.1))
+Diff: https://github.com/pymc-devs/pymc/compare/v6.5.0...v6.5.1
+Changelog: https://github.com/pymc-devs/pymc/releases/tag/v6.5.1
 
-cc @terlar
+cc @nidnidnidnid
 
 ## Things done
 
@@ -52,5 +52,5 @@ cc @terlar
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608273
-base-commit: bd6ae9af7642c6bc72d5b3ed1f177799fdcd4bd0
+GitHub: https://github.com/NixOS/nixpkgs/pull/608275
+base-commit: e2619c207f3d3dfe9c7cb12189dc400ecc96834d
