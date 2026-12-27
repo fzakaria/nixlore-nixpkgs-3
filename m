@@ -1,64 +1,92 @@
-From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/qemu-vm-disk-interface: init
-Date: Sun, 27 Dec 2026 04:42:27 +0000
-Message-ID: <607912.patch.da3e7d22b296@nixpkgs.nixlore.dev>
-In-Reply-To: <607912@nixpkgs.nixlore.dev>
-References: <607912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.anthropic: fix build on Darwin
+Date: Sun, 27 Dec 2026 04:42:35 +0000
+Message-ID: <607860.c8112111779@nixpkgs.nixlore.dev>
+In-Reply-To: <607860@nixpkgs.nixlore.dev>
+References: <607860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607912/commits/da3e7d22b2969ab2419a42d5faa835b13b59ec76
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607860#issuecomment-8112111779
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Antigravity 1.5.3 (Gemini Neon)
----
- nixos/tests/all-tests.nix              |  1 +
- nixos/tests/qemu-vm-disk-interface.nix | 25 +++++++++++++++++++++++++
- 2 files changed, 26 insertions(+)
- create mode 100644 nixos/tests/qemu-vm-disk-interface.nix
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 7216c7e31aa2..df1b725b43b3 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1601,6 +1601,7 @@ in
-   qbittorrent = runTest ./qbittorrent.nix;
-   qboot = runTestOn [ "x86_64-linux" "i686-linux" ] ./qboot.nix;
-   qemu-firmware = runTestOn [ "x86_64-linux" ] ./qemu-firmware.nix;
-+  qemu-vm-disk-interface = runTest ./qemu-vm-disk-interface.nix;
-   qemu-vm-external-disk-image = runTest ./qemu-vm-external-disk-image.nix;
-   qemu-vm-restrictnetwork = runTest ./qemu-vm-restrictnetwork.nix;
-   qemu-vm-shared-directories = runTest ./qemu-vm-shared-directories.nix;
-diff --git a/nixos/tests/qemu-vm-disk-interface.nix b/nixos/tests/qemu-vm-disk-interface.nix
-new file mode 100644
-index 000000000000..a0e6ce6bd643
---- /dev/null
-+++ b/nixos/tests/qemu-vm-disk-interface.nix
-@@ -0,0 +1,25 @@
-+{ lib, ... }:
-+{
-+  name = "qemu-vm-disk-interface";
-+
-+  meta.maintainers = with lib.maintainers; [ tomfitzhenry ];
-+
-+  nodes.ahci = {
-+    virtualisation.qemu.diskInterface = "ahci";
-+    virtualisation.emptyDiskImages = [ 16 ];
-+    # Test that qemu-vm adds the AHCI initrd modules itself.
-+    boot.initrd.includeDefaultModules = false;
-+  };
-+
-+  testScript = ''
-+    ahci.wait_for_unit("multi-user.target")
-+
-+    with subtest("root disk is attached via AHCI"):
-+        ahci.succeed("test -b /dev/disk/by-id/ata-QEMU_HARDDISK_root")
-+        ahci.fail("test -e /dev/disk/by-id/virtio-root")
-+
-+    with subtest("multiple AHCI disks are attached"):
-+        ahci.succeed("test -b /dev/sda")
-+        ahci.succeed("test -b /dev/sdb")
-+  '';
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607860`
+Commit: `ffe32307837fa865095fd49f4b0dfffa2ec7d858`
+
+---
+### `aarch64-darwin`
+
+  ❌ 30 packages failed to build:
+
+- gpt-cli
+- headroom
+- aider-chat
+- aider-chat-with-bedrock
+- aider-chat-with-playwright
+- litellm
+- hindsight-api-slim
+- aider-chat-with-browser
+- aider-chat-with-help
+- aider-chat-full
+- mcp-clickhouse
+- python314Packages.great-tables
+- mcp-nixos
+- oterm
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-aws
+- humanbound
+- python314Packages.jupysql-plugin
+- python314Packages.nemo-relay
+- python314Packages.ploomber-core
+- python314Packages.posthog
+- python314Packages.jupysql
+- tftui
+- python314Packages.shiny
+- pdf-mcp
+- python314Packages.lida
+- powerview
+- open-webui
+- vectorcode
+- vimPlugins.vectorcode-nvim
+
+  ✅ 9 packages built:
+
+- agentsploit
+- pentestgpt
+- python314Packages.anthropic
+- python314Packages.chatlas
+- python314Packages.instructor
+- python314Packages.humanbound-firewall
+- python314Packages.llm-anthropic
+- python314Packages.llmx
+- python314Packages.outlines
+
+---
+
+gpt-cli
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+Executing versionCheckPhase
+Successfully managed to find version 0.4.3 in the output of the command /nix/store/wi04lyczb9jd1xkcl6i2522f43l4awhp-gpt-cli-0.4.3/bin/gpt --version
+gpt-cli v0.4.3
+Finished versionCheckPhase
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Running phase: pythonMetadataCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonMetadataCheckPhase&quot; }
+Executing pythonMetadataCheckPhase
+No package metadata was found for gpt-cli
+This usually means that the derivation&#x27;s pname does not correspond to the project name, as found on PyPI, in pyproject.toml, or in setup.{py,cfg}.
+Use the normalized name for the derivation&#x27;s pname and its attribute name in python3Packages.
+See https://packaging.python.org/en/latest/specifications/name-normalization/.</pre>
