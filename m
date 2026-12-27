@@ -1,30 +1,56 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "shunueda" <shunueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobufc: enableParallelBuilding = true
-Date: Sun, 27 Dec 2026 20:22:24 +0000
-Message-ID: <607820.r6523549203@nixpkgs.nixlore.dev>
-In-Reply-To: <607820@nixpkgs.nixlore.dev>
-References: <607820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] janet-lsp: init at 0.0.13
+Date: Sun, 27 Dec 2026 02:44:55 +0000
+Message-ID: <607869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607820#pullrequestreview-6523549203
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607869
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227024455.zGg2fWaWzG4ie9sRCg3Gp1NyOcIJbPU9iws-C_czh54@z>
 
-Changes requested.
+Adding janet-lsp, a LSP for Janet programming language.
 
-With help from GPT-6.2 Sol:
+https://github.com/CFiggers/janet-lsp
 
-Nope, parallel building doesn't work.
+This is the most popular LSP implementation for Janet.
 
-The Makefile lists the generated `.cc` and `.h` as independent targets. Each runs the same `protoc` command, which writes both files. A parallel build can therefore run two writers for the same paths.
+## Things done
 
-[protobuf-c 1.5.2 `Makefile.am:116–117`](https://github.com/protobuf-c/protobuf-c/blob/v1.5.2/Makefile.am#L116-L117)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-```make
-protobuf-c/protobuf-c.pb.cc protobuf-c/protobuf-c.pb.h: @PROTOC@ $(top_srcdir)/protobuf-c/protobuf-c.proto
-	$(AM_V_GEN)@PROTOC@ -I$(top_srcdir) --cpp_out=$(top_builddir) $(top_srcdir)/protobuf-c/protobuf-c.proto
-```
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Alternatively we can switch to the cmake build system.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/607869
+base-commit: 300193e76a4b335e95d1cc1c7db2f27f74742f9f
