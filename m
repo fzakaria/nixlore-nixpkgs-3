@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libretro.geargrafx: init at 1.9.0
-Date: Sun, 27 Dec 2026 02:53:40 +0000
-Message-ID: <607871.patch.98097bc87728@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] libretro.gearlynx: init at 1.2.42
+Date: Sun, 27 Dec 2026 02:53:41 +0000
+Message-ID: <607871.patch.42c5a733204a@nixpkgs.nixlore.dev>
 In-Reply-To: <607871@nixpkgs.nixlore.dev>
 References: <607871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607871/commits/98097bc87728408a5fe8cdfeddd408d7204880b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607871/commits/42c5a733204a07c6dd89b011d3d55f18bab1a1d2
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-6)
 ---
- .../li/libretroPackages/cores/geargrafx.nix   | 32 +++++++++++++++++++
- pkgs/by-name/li/libretroPackages/packages.nix |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/li/libretroPackages/cores/geargrafx.nix
+ .../li/libretroPackages/cores/gearlynx.nix    | 37 +++++++++++++++++++
+ pkgs/by-name/li/libretroPackages/packages.nix |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/gearlynx.nix
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/geargrafx.nix b/pkgs/by-name/li/libretroPackages/cores/geargrafx.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/gearlynx.nix b/pkgs/by-name/li/libretroPackages/cores/gearlynx.nix
 new file mode 100644
-index 000000000000..6a2a2e2009e2
+index 000000000000..d355cdaac138
 --- /dev/null
-+++ b/pkgs/by-name/li/libretroPackages/cores/geargrafx.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/by-name/li/libretroPackages/cores/gearlynx.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
 +  fetchFromGitHub,
@@ -33,14 +33,14 @@ index 000000000000..6a2a2e2009e2
 +}:
 +
 +mkLibretroCore (finalAttrs: {
-+  core = "geargrafx";
-+  version = "1.9.0";
++  core = "gearlynx";
++  version = "1.2.42";
 +
 +  src = fetchFromGitHub {
 +    owner = "drhelius";
-+    repo = "Geargrafx";
++    repo = "Gearlynx";
 +    tag = finalAttrs.version;
-+    hash = "sha256-ysorJ6O+vNtmyMg9Wl367ZkpgZwmlOPEBFCb2dO9jFE=";
++    hash = "sha256-YWhcgIqMzAmmOXKimdDjnqEveG17N6fBKQbm8POxnVs=";
 +  };
 +
 +  sourceRoot = "source/platforms/libretro";
@@ -49,23 +49,28 @@ index 000000000000..6a2a2e2009e2
 +  # Otherwise read with git describe, the core reports "undefined"
 +  makeFlags = [ "GIT_VERSION=${finalAttrs.version}" ];
 +
++  # The libretro Makefile writes object files outside sourceRoot.
++  postPatch = ''
++    chmod -R u+w ../../src ../shared/dependencies/miniz
++  '';
++
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "PC Engine, TurboGrafx-16 and SuperGrafx emulator core for libretro";
-+    homepage = "https://github.com/drhelius/Geargrafx";
++    description = "Atari Lynx emulator core for libretro";
++    homepage = "https://github.com/drhelius/Gearlynx";
 +    license = lib.licenses.gpl3Plus;
 +  };
 +})
 diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
-index 13ed370ed74c..9479a5496b98 100644
+index 9479a5496b98..ed69e405e7e0 100644
 --- a/pkgs/by-name/li/libretroPackages/packages.nix
 +++ b/pkgs/by-name/li/libretroPackages/packages.nix
-@@ -90,6 +90,8 @@ lib.makeScope newScope (self: {
+@@ -92,6 +92,8 @@ lib.makeScope newScope (self: {
  
-   gearcoleco = self.callPackage ./cores/gearcoleco.nix { };
+   geargrafx = self.callPackage ./cores/geargrafx.nix { };
  
-+  geargrafx = self.callPackage ./cores/geargrafx.nix { };
++  gearlynx = self.callPackage ./cores/gearlynx.nix { };
 +
    gearsystem = self.callPackage ./cores/gearsystem.nix { };
  
