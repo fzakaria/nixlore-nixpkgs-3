@@ -1,32 +1,30 @@
-From: "afermg" <afermg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kicad-mcp-server: init at 2.10.0
-Date: Mon, 21 Dec 2026 23:15:41 +0000
-Message-ID: <605735.rc5009302359@nixpkgs.nixlore.dev>
-In-Reply-To: <605735.patch.cbeb2a7723fd@nixpkgs.nixlore.dev>
-References: <605735@nixpkgs.nixlore.dev> <605735.patch.cbeb2a7723fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rattler-build: 0.81.0 -> 0.82.0
+Date: Sun, 27 Dec 2026 14:45:12 +0000
+Message-ID: <608079.c8122953423@nixpkgs.nixlore.dev>
+In-Reply-To: <608079@nixpkgs.nixlore.dev>
+References: <608079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605735#discussion_r5009302359
-X-GitHub-Login: afermg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608079#issuecomment-8122953423
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221231541.ArDSSduz0qYufxzMR-0Ksxj_N8jWPf-q0Bj3GF4Fjog@z>
 
-> diff --git a/pkgs/by-name/ki/kicad-mcp-server/package.nix b/pkgs/by-name/ki/kicad-mcp-server/package.nix
-> @@ -0,0 +1,131 @@
-> [...]
-> +  # That backend drives pcbnew itself rather than going through KiCad's own
-> +  # wrapper, so it needs the same library path variables: the stock library
-> +  # tables are written in terms of them, and its fallbacks are FHS paths.
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/lib/kicad-mcp-server
-> +    cp -r dist python config node_modules package.json $out/lib/kicad-mcp-server/
+@xiaoxiangmoe wants to merge this PR.
 
-```console
-$ server=$(nix build --no-link --print-out-paths '.#kicad-mcp-server') &&
-  ls -l "$server/lib/kicad-mcp-server/gui_driver_plugin/plugins/driver.py"
-ls: cannot access '/nix/store/79izlhwxx7kj2hs6g58r2bqlfj3m5iw7-kicad-mcp-server-2.10.0/lib/kicad-mcp-server/gui_driver_plugin/plugins/driver.py': No such file or directory
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
