@@ -1,51 +1,35 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vllm: 0.35.0 -> 0.36.0
-Date: Sun, 27 Dec 2026 23:57:39 +0000
-Message-ID: <608277.patch.6cde93f3982a@nixpkgs.nixlore.dev>
-In-Reply-To: <608277@nixpkgs.nixlore.dev>
-References: <608277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] giac: avoid emptying out test scripts
+Date: Sun, 27 Dec 2026 23:58:03 +0000
+Message-ID: <608187.c8133729181@nixpkgs.nixlore.dev>
+In-Reply-To: <608187@nixpkgs.nixlore.dev>
+References: <608187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608277/commits/6cde93f3982ac9bab9c798984ac1ac77c0e5f6c0
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608187#issuecomment-8133729181
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vllm-project/vllm/compare/v0.35.0...v0.36.0
+## :x: `nixpkgs-review` result for [#608187](https://github.com/NixOS/nixpkgs/pull/608187)
 
-Changelog: https://github.com/vllm-project/vllm/releases/tag/v0.36.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 608187`
+Commit: [`0ff9bdf24cbdd596144c9695f8880875a6774bb5`](https://github.com/NixOS/nixpkgs/commit/0ff9bdf24cbdd596144c9695f8880875a6774bb5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0ff9bdf24cbdd596144c9695f8880875a6774bb5..pull/608187/head))
+Merge: [`90a1d437c0f3025dbce59ec38473d9751ce57586`](https://github.com/NixOS/nixpkgs/commit/90a1d437c0f3025dbce59ec38473d9751ce57586)
+
+Logs: https://github.com/alejo7797/nixpkgs-review-gha/actions/runs/52167830889/attempts/4
+
 ---
- pkgs/development/python-modules/vllm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `aarch64-darwin` (sandbox = relaxed)
 
-diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-index 923be70d603c..93a3873bec92 100644
---- a/pkgs/development/python-modules/vllm/default.nix
-+++ b/pkgs/development/python-modules/vllm/default.nix
-@@ -463,14 +463,14 @@ in
- 
- buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
-   pname = "vllm";
--  version = "0.35.0";
-+  version = "0.36.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "vllm-project";
-     repo = "vllm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VtjfmB451lefQE1ujpRIjBaFFwFDhjGMXGva6jF6US0=";
-+    hash = "sha256-bEnujlCd2zo7pWM+cDkr5QJxYsIH4Z8zEdTtTn9XcyE=";
-   };
- 
-   cargoRoot = "rust";
-@@ -481,7 +481,7 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
-       src
-       cargoRoot
-       ;
--    hash = "sha256-1jOWcegpPbyxfx9gpaK92zAITIAd9NHPAj25p5BmUf4=";
-+    hash = "sha256-thUvjPgKzfw4i3YgDEdzAJm4s6aOtxwpCu3lm0OKj7M=";
-   };
- 
-   patches = [
+  :x: 2 packages failed to build:
+
+- sage
+- sageWithDoc
+
+  :white_check_mark: 1 package built:
+
+- giac
