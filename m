@@ -1,17 +1,20 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: 4.14.3 -> 4.14.4
-Date: Sun, 27 Dec 2026 00:49:36 +0000
-Message-ID: <601235.c8107888549@nixpkgs.nixlore.dev>
-In-Reply-To: <601235@nixpkgs.nixlore.dev>
-References: <601235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cloud-hypervisor: fix GHSA-v7p5-939x-236r (CVE-2026-149223)
+Date: Sun, 27 Dec 2026 11:13:15 +0000
+Message-ID: <605351.r6520905921@nixpkgs.nixlore.dev>
+In-Reply-To: <605351@nixpkgs.nixlore.dev>
+References: <605351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601235#issuecomment-8107888549
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605351#pullrequestreview-6520905921
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227004936.DYOgOEiA-Xg3_nu2CdcCp_0oieEFt6cYQVE-HEG3630@z>
+Message-ID: <20261227111315.UywuqF81inxRwgx6RWS9OUCIBN1DzNPEfrDk9X-yJTI@z>
 
-Tests are failing on Darwin ~since this PR~ : https://hydra.nixos.org/build/358190793
-EDIT: not related to this PR, but to the new staging cycle. I've opened https://github.com/NixOS/nixpkgs/issues/607838 to track this
+Approved.
+
+Lgtm, thanks! Can you please switch the PR title to reflect you are just backporting a single patch?
+
+Reviewed-by: phip1611 <phip1611@users.noreply.github.com>
