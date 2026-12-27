@@ -1,19 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "fifal" <fifal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: refactor replace-workspace-values to reduce code duplication
-Date: Sun, 27 Dec 2026 20:43:20 +0000
-Message-ID: <596092.r6523602996@nixpkgs.nixlore.dev>
-In-Reply-To: <596092@nixpkgs.nixlore.dev>
-References: <596092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ranger: revert pname to ranger, skip python metadata check instead
+Date: Sun, 27 Dec 2026 20:43:34 +0000
+Message-ID: <608207.c8130033210@nixpkgs.nixlore.dev>
+In-Reply-To: <608207@nixpkgs.nixlore.dev>
+References: <608207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596092#pullrequestreview-6523602996
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608207#issuecomment-8130033210
+X-GitHub-Login: fifal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: winterqt <winterqt@users.noreply.github.com>
+Command: `nixpkgs-review pr 608207`
+Commit: `7fa67801dd8ea6c6aaabba8a725c3625838dca48`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- ranger
