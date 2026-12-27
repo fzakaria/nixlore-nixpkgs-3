@@ -1,50 +1,58 @@
-From: "ETCaton" <ETCaton@users.noreply.github.com>
+From: "elianora" <elianora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ollama: fetch prebuilt MLX binaries to enable on Darwin
-Date: Sun, 27 Dec 2026 07:25:10 +0000
-Message-ID: <607944@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages.evdi: Build fails due to missing drm_fb_helper.h
+Date: Sun, 27 Dec 2026 07:28:59 +0000
+Message-ID: <606937.c8114862975@nixpkgs.nixlore.dev>
+In-Reply-To: <606937@nixpkgs.nixlore.dev>
+References: <606937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607944
-X-GitHub-Login: ETCaton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606937#issuecomment-8114862975
+X-GitHub-Login: elianora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227072510.cN51cFViCmUbQkhsEJiQKyjK69sbtP54T9jQhqHAAX8@z>
+Message-ID: <20261227072859.w6SkGPzKVp1K5vghQ3WZgIwZ9LVLzZNydGkAz3bWFec@z>
 
-Ollama's CI pulls the prebuilt Metal binaries for MLX, so I think Nix can copy the trick since the later models seem to want it on Darwin
+Upon further research, looking into the v1.15.1 tag of the upstream project, no release compatible with 7.4 has been made yet, but the code that fixes this issue is in the main branch. I can't figure out how to actually override the patches to stick, as no matter what I do it seems to use the old version when I use `overrideAttrs` on `config.book.kernelPackages.evdi`.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+I attempted this:
+```nix
+config.boot.extraModulePackages = [
+  (config.boot.kernelPackages.evdi.overrideAttrs (finalAttrs: previousAttrs: {
+    patches = previousAttrs.patches ++ [
+      ./replace-includes.patch
+    ];
+  }))
+];
+```
+With this patch:
+```patch
+--- a/module/evdi_drm_drv.h
++++ b/module/evdi_drm_drv.h
+@@ -36,7 +36,7 @@
+ #include <drm/drm_rect.h>
+ #include <drm/drm_gem.h>
+ #include <drm/drm_framebuffer.h>
+-#include <drm/drm_fb_helper.h>
++#include <drm/clients/drm_fbdev_helper.h>
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+ #include "evdi_debug.h"
+ #include "tests/evdi_test.h"
+--- a/module/evdi_fb.c
++++ b/module/evdi_fb.c
+@@ -19,7 +19,7 @@
+ #endif
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_crtc_helper.h>
+-#include <drm/drm_fb_helper.h>
++#include <drm/clients/drm_fbdev_helper.h>
+ #include <drm/drm_atomic.h>
+ #include <drm/drm_print.h>
+ #ifdef EVDI_HAVE_ATOMIC_DIRTYFB
+```
+Which should theoretically fix the issue, but it still complains about not being able to include `drm/drm_fb_helper`. I suspect this is merely me not understanding how to properly override the derivation in my case.
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+I also tried overriding the `src` and `version` attributes using `overrideAttrs` to point to the latest commit to main in the evdi repository, but my system still tries to use 1.15.1 for some reason I cannot decipher.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/607944
-base-commit: 6a7f738ddb0c1637ce05d1116c9e0fc79d4a2b46
+EDIT:
+I have since realized I was trying to install the `displaylink` package, which uses `makeLibraryPath` to pull in `linuxPackages.evdi` [here](https://github.com/NixOS/nixpkgs/blob/a70507a5bf7d2cf17e49402ec3da4471a4d2867d/pkgs/by-name/di/displaylink/package.nix#L22). I'm not completely sure how to properly override the `linuxPackages.evdi` package via an overlay in both the kernel modules and the system packages, so I am just going to accept this will likely not work until the `evdi` creates a release.
