@@ -1,105 +1,36 @@
-From: "vringar" <git@zabka.it>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ghidra-extensions: share the platform directory names
-Date: Sun, 27 Dec 2026 15:53:12 +0000
-Message-ID: <608110.patch.dd2e979c561e@nixpkgs.nixlore.dev>
-In-Reply-To: <608110@nixpkgs.nixlore.dev>
-References: <608110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shadps4: 0.21.0 -> 0.22.0
+Date: Sun, 27 Dec 2026 15:53:13 +0000
+Message-ID: <606698.c8124304840@nixpkgs.nixlore.dev>
+In-Reply-To: <606698@nixpkgs.nixlore.dev>
+References: <606698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608110/commits/dd2e979c561e6d90bb271f9ffad6a40688bde8f5
-X-GitHub-Login: vringar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606698#issuecomment-8124304840
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.6)
----
- pkgs/by-name/gh/ghidra/build-extension.nix          | 10 +++++++++-
- pkgs/by-name/gh/ghidra/extensions.nix               |  1 +
- pkgs/by-name/gh/ghidra/extensions/kaiju/default.nix |  8 ++------
- pkgs/by-name/gh/ghidra/extensions/kuna/default.nix  |  7 +------
- 4 files changed, 13 insertions(+), 13 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gh/ghidra/build-extension.nix b/pkgs/by-name/gh/ghidra/build-extension.nix
-index 4dc279fef58a..caa090c5ca05 100644
---- a/pkgs/by-name/gh/ghidra/build-extension.nix
-+++ b/pkgs/by-name/gh/ghidra/build-extension.nix
-@@ -23,6 +23,14 @@ let
-       platforms = oldMeta.platforms or ghidra.meta.platforms;
-     };
- 
-+  # Names of the os/ subdirectories Ghidra searches for native binaries, see
-+  # Ghidra/Framework/Generic/src/main/java/ghidra/framework/Platform.java
-+  ghidraPlatforms = {
-+    x86_64-linux = "linux_x86_64";
-+    aarch64-linux = "linux_arm_64";
-+    aarch64-darwin = "mac_arm_64";
-+  };
-+
-   buildGhidraExtension = lib.extendMkDerivation {
-     constructDrv = stdenv.mkDerivation;
-     extendDrvArgs =
-@@ -111,5 +119,5 @@ let
-   };
- in
- {
--  inherit buildGhidraExtension buildGhidraScripts;
-+  inherit buildGhidraExtension buildGhidraScripts ghidraPlatforms;
- }
-diff --git a/pkgs/by-name/gh/ghidra/extensions.nix b/pkgs/by-name/gh/ghidra/extensions.nix
-index 74562c865cfb..bf248f82e52c 100644
---- a/pkgs/by-name/gh/ghidra/extensions.nix
-+++ b/pkgs/by-name/gh/ghidra/extensions.nix
-@@ -10,6 +10,7 @@ lib.makeScope newScope (self: {
-   inherit (callPackage ./build-extension.nix { inherit ghidra; })
-     buildGhidraExtension
-     buildGhidraScripts
-+    ghidraPlatforms
-     ;
- 
-   findcrypt = self.callPackage ./extensions/findcrypt { };
-diff --git a/pkgs/by-name/gh/ghidra/extensions/kaiju/default.nix b/pkgs/by-name/gh/ghidra/extensions/kaiju/default.nix
-index f839d89c3c1a..79722a79ecd1 100644
---- a/pkgs/by-name/gh/ghidra/extensions/kaiju/default.nix
-+++ b/pkgs/by-name/gh/ghidra/extensions/kaiju/default.nix
-@@ -3,17 +3,13 @@
-   stdenv,
-   fetchFromGitHub,
-   buildGhidraExtension,
-+  ghidraPlatforms,
-   z3,
-   gradle,
- }:
- let
-   ghidraPlatformName =
--    {
--      x86_64-linux = "linux_x86_64";
--      aarch64-linux = "linux_arm_64";
--      aarch64-darwin = "mac_arm_64";
--    }
--    .${stdenv.hostPlatform.system}
-+    ghidraPlatforms.${stdenv.hostPlatform.system}
-       or (throw "${stdenv.hostPlatform.system} is an unsupported platform");
- 
-   z3_lib = (
-diff --git a/pkgs/by-name/gh/ghidra/extensions/kuna/default.nix b/pkgs/by-name/gh/ghidra/extensions/kuna/default.nix
-index d9b168a42db0..e4423b89d580 100644
---- a/pkgs/by-name/gh/ghidra/extensions/kuna/default.nix
-+++ b/pkgs/by-name/gh/ghidra/extensions/kuna/default.nix
-@@ -2,15 +2,10 @@
-   stdenv,
-   rustPlatform,
-   buildGhidraExtension,
-+  ghidraPlatforms,
-   kuna,
- }:
- let
--  ghidraPlatforms = {
--    x86_64-linux = "linux_x86_64";
--    aarch64-linux = "linux_arm_64";
--    aarch64-darwin = "mac_arm_64";
--  };
--
-   backend = rustPlatform.buildRustPackage {
-     pname = "kuna-ghidra";
-     inherit (kuna)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 606698`
+Commit: [`f01620e06ce1249239d9cb74eb5c47dc5d27c6cd`](https://github.com/NixOS/nixpkgs/commit/f01620e06ce1249239d9cb74eb5c47dc5d27c6cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f01620e06ce1249239d9cb74eb5c47dc5d27c6cd..pull/606698/head))
+Merge: [`2905f2147cb1462a02897878215abf444ff212d3`](https://github.com/NixOS/nixpkgs/commit/2905f2147cb1462a02897878215abf444ff212d3)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/52130228934/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- shadps4
+- shadps4-qtlauncher
+- bb-launcher
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
