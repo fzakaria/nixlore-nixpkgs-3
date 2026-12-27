@@ -1,48 +1,30 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gleam: 1.19.2 -> 1.20.0
-Date: Mon, 21 Dec 2026 14:24:34 +0000
-Message-ID: <605561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alps: 1.4.2 -> 1.5.5
+Date: Sun, 27 Dec 2026 04:37:09 +0000
+Message-ID: <607911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605561
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607911
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221142434.65evJIkrLLhK4mF6asbBi9SwOHhyw5fffXVUz9MzCFI@z>
+Message-ID: <20261227043709.ljqLdQyPlKyNfjPPmJvkgd_UdbBEvvER7-LRnk91sAM@z>
 
-**UN-DRAFT TODO LIST** (for myself):
-- [ ] Update hashes to final release version
-- [ ] Add link to release changelog & check if it works
-- [ ] Add changelog & changes to commit description
-- [ ] (Optionally) Add link to release post
-- [x] Check if `rustPackages_1_100` is still necessary
-- [ ] Run `nixpkgs-review` once more & test binary
-
----
-
-Changelog: https://github.com/gleam-lang/gleam/blob/main/changelog/v1.20.md (**NOT EXISTING YET**)
-Release Post: **TODO**
-
-Changes done:
-
-- I removed the patches as [upstream `zip` crate is now at `9.10.0`](https://github.com/gleam-lang/gleam/blob/b55dc18ec262a80206b5609aa397b1911ffdc92d/Cargo.lock#L4989).
-- ~~I set `rustPlatform.buildRustPackage` to be the one from `rustPackages_1_100` as that is necessary to build. This can be reverted when the [default `rustPlatform.buildRustPackage` is not from `rustPackages_1_99`](https://github.com/NixOS/nixpkgs/blob/14c299212f5033f197dbecdd5a4f5a00fcab51b6/pkgs/top-level/all-packages.nix#L3632) anymore.~~
-- I set tests to be skipped that were failing because they were unable to make HTTP requests (or where the snapshot test was failing because the HTTP error ends up in there).
-
-I've been using the nightly version for a short while now and it works without issues.
+Changelog: https://github.com/migadu/alps/releases/tag/v1.5.5
+Diff: https://github.com/migadu/alps/compare/v1.4.2...v1.5.5
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -67,5 +49,5 @@ I've been using the nightly version for a short while now and it works without i
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605561
-base-commit: 87bce2cbb036aa63bc4093a4c6f5cb7716a4f542
+GitHub: https://github.com/NixOS/nixpkgs/pull/607911
+base-commit: e2619c207f3d3dfe9c7cb12189dc400ecc96834d
