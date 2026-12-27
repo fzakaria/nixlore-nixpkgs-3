@@ -1,35 +1,52 @@
-From: "4evy" <git@evy.pink>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ice-bar: preserve hardened runtime when re-signing
-Date: Sun, 27 Dec 2026 20:06:37 +0000
-Message-ID: <608196.patch.78b27bd7e707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ice-bar: disable automatic update checks by default
+Date: Sun, 27 Dec 2026 20:12:12 +0000
+Message-ID: <608196.c8129432316@nixpkgs.nixlore.dev>
 In-Reply-To: <608196@nixpkgs.nixlore.dev>
 References: <608196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608196/commits/78b27bd7e70715d161c47c528d7ebc9fef6ae92c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608196#issuecomment-8129432316
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227201212.gz76kEj-dvIpYKEnbj91olQ0kr7gYz2HjOEwMgCHFQs@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608196`
+Commit: `70c0659e41210778254b7c6467e026bd59a1f5f0`
 
 ---
- pkgs/by-name/ic/ice-bar/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/ic/ice-bar/package.nix b/pkgs/by-name/ic/ice-bar/package.nix
-index c10eb8d5e933..03d130361942 100644
---- a/pkgs/by-name/ic/ice-bar/package.nix
-+++ b/pkgs/by-name/ic/ice-bar/package.nix
-@@ -35,7 +35,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     cp -R Ice.app "$app"
- 
-     plutil -insert SUEnableAutomaticChecks -bool NO "$app/Contents/Info.plist"
--    rcodesign sign --shallow --code-signature-flags hard --code-signature-flags kill "$app"
-+    rcodesign sign --shallow \
-+      --code-signature-flags hard \
-+      --code-signature-flags kill \
-+      --code-signature-flags runtime \
-+      "$app"
- 
-     runHook postInstall
-   '';
+  ❌ 1 package failed to build:
+
+- ice-bar
+
+---
+
+ice-bar
+<pre>Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app
+Contents/Frameworks/Sparkle.framework/Versions/B
+Contents/Frameworks/Sparkle.framework
+entering nested bundle Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc
+shallow signing enabled; bundle will be copied instead of signed
+leaving nested bundle Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc
+entering nested bundle Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc
+shallow signing enabled; bundle will be copied instead of signed
+leaving nested bundle Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc
+entering nested bundle Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app
+shallow signing enabled; bundle will be copied instead of signed
+leaving nested bundle Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app
+entering nested bundle Contents/Frameworks/Sparkle.framework/Versions/B
+shallow signing enabled; bundle will be copied instead of signed
+leaving nested bundle Contents/Frameworks/Sparkle.framework/Versions/B
+entering nested bundle Contents/Frameworks/Sparkle.framework
+shallow signing enabled; bundle will be copied instead of signed
+leaving nested bundle Contents/Frameworks/Sparkle.framework
+signing bundle at /nix/store/b3pa49c6wa37p7mdgdb4qr3qrh2l7icx-ice-bar-0.11.12/Applications/Ice.app into /nix/store/b3pa49c6wa37p7mdgdb4qr3qrh2l7icx-ice-bar-0.11.12/Applications/Ice.app
+signing main executable Contents/MacOS/Ice</pre>
