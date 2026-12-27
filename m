@@ -1,58 +1,40 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [26.11] icloudpd: 1.34.0 -> 1.36.2
-Date: Sun, 27 Dec 2026 08:19:39 +0000
-Message-ID: <607954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] icloudpd: 1.34.0 -> 1.35.0
+Date: Sun, 27 Dec 2026 08:19:40 +0000
+Message-ID: <607954.patch.010cd9dec96d@nixpkgs.nixlore.dev>
+In-Reply-To: <607954@nixpkgs.nixlore.dev>
+References: <607954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607954/commits/010cd9dec96d656445e444e74904509654254bea
 X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Original PRs:
-
- - https://github.com/NixOS/nixpkgs/pull/594698
- - https://github.com/NixOS/nixpkgs/pull/601362
-
-Mainly backporting because [1.36.2](https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/tag/v1.36.2) fixes sign-in:
-
-> fix: signing in now sends the X-Apple-Frame-Id header; without it, Apple has answered the first sign-in step with "503 Service Temporarily Unavailable" since December 2026 ("Apple iCloud is temporary refusing to serve icloudpd") https://github.com/icloud-photos-downloader/icloud_photos_downloader/issues/1557
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+upstream changelog: https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/tag/v1.35.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607954
-base-commit: 6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957
+ pkgs/by-name/ic/icloudpd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ic/icloudpd/package.nix b/pkgs/by-name/ic/icloudpd/package.nix
+index a5b9a42947ca..b1cf539bbe89 100644
+--- a/pkgs/by-name/ic/icloudpd/package.nix
++++ b/pkgs/by-name/ic/icloudpd/package.nix
+@@ -9,14 +9,14 @@
+ 
+ python314Packages.buildPythonApplication (finalAttrs: {
+   pname = "icloudpd";
+-  version = "1.34.0";
++  version = "1.35.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "icloud-photos-downloader";
+     repo = "icloud_photos_downloader";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-wMexR4222bsmZH058uyKngYCORAfgpzU6xBB5i/1FDU=";
++    hash = "sha256-rhX+8RdiwhnwSUEwXBOiABDv67t44PAIcYhlTVLd8Mw=";
+   };
+ 
+   pythonRelaxDeps = true;
