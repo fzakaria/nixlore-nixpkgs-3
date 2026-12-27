@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-26.05] linux-pam: 1.7.2 -> 1.7.4
-Date: Sun, 27 Dec 2026 15:10:40 +0000
-Message-ID: <602951.merged.1798384240@nixpkgs.nixlore.dev>
-In-Reply-To: <602951@nixpkgs.nixlore.dev>
-References: <602951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tidalapi: 0.8.11 -> 0.9.0
+Date: Sun, 27 Dec 2026 15:10:58 +0000
+Message-ID: <603509.c8123461990@nixpkgs.nixlore.dev>
+In-Reply-To: <603509@nixpkgs.nixlore.dev>
+References: <603509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602951
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603509#issuecomment-8123461990
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as a9178a2b7938c51efcbe3b8b0edf3444a21e7c28.
+@RossSmyth
+
+Yeah you are right, I just checked and mopidy-tidal will need an update from 0.3.12 to 0.3.14. As a committer, would you recommend we close this one and create a new one where we bump both so we do not ship a breaking package, or should we merge this first and bump mopidy-tidal just next? I'm fine with either and have a working build
