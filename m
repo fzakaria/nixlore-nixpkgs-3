@@ -1,99 +1,56 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: substituteInPlace -> pythonRelaxBuildSystem for poetry-core
-Date: Sun, 27 Dec 2026 01:28:03 +0000
-Message-ID: <607841.c8108660421@nixpkgs.nixlore.dev>
-In-Reply-To: <607841@nixpkgs.nixlore.dev>
-References: <607841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protobuf.full: enable strictDeps, structuredAttrs
+Date: Sun, 27 Dec 2026 01:25:21 +0000
+Message-ID: <607844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607841#issuecomment-8108660421
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607844
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261227012521.EIvBTqxJ3CXKcXKpc56xPf10-u74gV-hd336jCS-0fM@z>
 
-## `nixpkgs-review` result
+This is in the closure of arrow-cpp which I would like to convert to strictDeps/structuredAttrs in its entirety.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This is just a `symlinkJoin` so the change should be trivial. No change in CA hash of the output (when cherry-picked onto master).
 
-Command: `nixpkgs-review pr 607841`
-Commit: `a76aa6ee06313a285f3d601ad9ac4c22a90425e7`
+It might be nice to make `name = finalAttrs.finalPackage.name + "-full";` for clarity?
 
----
-### `aarch64-linux`
+## Things done
 
-  ❌ 3 packages failed to build:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- python314Packages.aioambient
-- tests.home-assistant-components.ambient_network
-- tests.home-assistant-components.ambient_station
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  ✅ 6 packages built:
-
-- python314Packages.aioguardian
-- python314Packages.python-melcloud
-- python314Packages.python-snoo
-- tests.home-assistant-components.guardian
-- tests.home-assistant-components.melcloud
-- tests.home-assistant-components.snoo
-
----
-### `aarch64-darwin`
-
-  ❌ 1 package failed to build:
-
-- python314Packages.aioambient
-
-  ✅ 3 packages built:
-
-- python314Packages.aioguardian
-- python314Packages.python-melcloud
-- python314Packages.python-snoo
-
----
-
-python314Packages.aioambient
-<pre>    _preprocess_async_fixtures(collector, _HOLDER)
-/nix/store/z4ypd3jw1ndjlf49a4x545vrvfwxlbwm-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:251: in _preprocess_async_fixtures
-    for fixtures in fixturemanager._arg2fixturedefs.values():
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   AttributeError: &#x27;FixtureManager&#x27; object has no attribute &#x27;_arg2fixturedefs&#x27;. Did you mean: &#x27;_arg2node2fixturedefs&#x27;?
-=============================== warnings summary ===============================
-../../nix/store/z4ypd3jw1ndjlf49a4x545vrvfwxlbwm-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:14
-../../nix/store/z4ypd3jw1ndjlf49a4x545vrvfwxlbwm-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:14
-  /nix/store/z4ypd3jw1ndjlf49a4x545vrvfwxlbwm-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:14: DeprecationWarning: &#x27;asyncio.AbstractEventLoopPolicy&#x27; is deprecated and slated for removal in Python 3.16
-    from asyncio import AbstractEventLoop, AbstractEventLoopPolicy
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-ERROR tests/test_api.py - AttributeError: &#x27;FixtureManager&#x27; object has no attribute &#x27;_arg2fixturedefs&#x27;...
-ERROR tests/test_climate_utils.py - AttributeError: &#x27;FixtureManager&#x27; object has no attribute &#x27;_arg2fixturedefs&#x27;...
-ERROR tests/test_open_api.py - AttributeError: &#x27;FixtureManager&#x27; object has no attribute &#x27;_arg2fixturedefs&#x27;...
-ERROR tests/test_util.py - AttributeError: &#x27;FixtureManager&#x27; object has no attribute &#x27;_arg2fixturedefs&#x27;...
-ERROR tests/test_websocket.py - AttributeError: &#x27;FixtureManager&#x27; object has no attribute &#x27;_arg2fixturedefs&#x27;...
-!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!!
-======================== 2 warnings, 5 errors in 0.30s =========================</pre>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-python314Packages.aioambient
-<pre>    _preprocess_async_fixtures(collector, _HOLDER)
-/nix/store/610kh3j8cz8d9l456wi8jba764y4a83a-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:251: in _preprocess_async_fixtures
-    for fixtures in fixturemanager._arg2fixturedefs.values():
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   AttributeError: &#x27;FixtureManager&#x27; object has no attribute &#x27;_arg2fixturedefs&#x27;. Did you mean: &#x27;_arg2node2fixturedefs&#x27;?
-=============================== warnings summary ===============================
-../../../../../store/610kh3j8cz8d9l456wi8jba764y4a83a-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:14
-../../../../../store/610kh3j8cz8d9l456wi8jba764y4a83a-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:14
-  /nix/store/610kh3j8cz8d9l456wi8jba764y4a83a-python3.14-pytest-asyncio-0.26.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py:14: DeprecationWarning: &#x27;asyncio.AbstractEventLoopPolicy&#x27; is deprecated and slated for removal in Python 3.16
-    from asyncio import AbstractEventLoop, AbstractEventLoopPolicy
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-ERROR tests/test_api.py - AttributeError: &#x27;FixtureManager&#x27; object has no attribute &#x27;_arg2fixturedefs&#x27;...
-ERROR tests/test_climate_utils.py - AttributeError: &#x27;FixtureManager&#x27; object has no attribute &#x27;_arg2fixturedefs&#x27;...
-ERROR tests/test_open_api.py - AttributeError: &#x27;FixtureManager&#x27; object has no attribute &#x27;_arg2fixturedefs&#x27;...
-ERROR tests/test_util.py - AttributeError: &#x27;FixtureManager&#x27; object has no attribute &#x27;_arg2fixturedefs&#x27;...
-ERROR tests/test_websocket.py - AttributeError: &#x27;FixtureManager&#x27; object has no attribute &#x27;_arg2fixturedefs&#x27;...
-!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!!
-======================== 2 warnings, 5 errors in 0.80s =========================</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/607844
+base-commit: 7c4874de822b904a9cf182bf668178c31520d65e
