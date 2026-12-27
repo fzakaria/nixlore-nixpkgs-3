@@ -1,52 +1,59 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glib: 2.90.1 -> 2.90.3
-Date: Thu, 10 Dec 2026 23:30:28 +0000
-Message-ID: <600553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen: enable structuredAttrs
+Date: Sun, 27 Dec 2026 23:46:45 +0000
+Message-ID: <607807.rc5069131953@nixpkgs.nixlore.dev>
+In-Reply-To: <607807.rc5068920463@nixpkgs.nixlore.dev>
+References: <607807@nixpkgs.nixlore.dev> <607807.rc5068920463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600553
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607807#discussion_r5069131953
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210233028.bDjb3cWwcTMGzDRj_4fY4eBkl0VIXo6EpyJPyr01RYk@z>
+Message-ID: <20261227234645.JT5AJPaYDvUGwCLV7eKpJUHPI8UC4QhwKOUrojvBjkI@z>
 
-https://gitlab.gnome.org/GNOME/glib/-/compare/2.90.1...2.90.3
+> diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
 
-## Things done
+I do see a difference in the logs (line breaks and comments mine):
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux — `glib`, `gtk4`
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`. — Plus `gtk4-demo`
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Before:
+```
+build flags: -j10 SHELL=/nix/store/q76h188d5hfmxkqxkavljz0vl482sq7p-bash-5.3p20/bin/bash
+  SUBSYSTEMS=xen tools docs 
+  PREFIX=\$\(out\) 
+  BASH_COMPLETION_DIR=\$\(PREFIX\)/share/bash-completion/completions 
+  XEN_WHOAMI=xen 
+  XEN_DOMAIN=nixos 
+  GIT=/nix/store/q6644a4ymkpgp11byxyl1l43l2rljz8b-coreutils-9.12/bin/false 
+  GET=/nix/store/q6644a4ymkpgp11byxyl1l43l2rljz8b-coreutils-9.12/bin/false
+  EFI_VENDOR=nixos
+  INSTALL_EFI_STRIP=1
+  LD=/nix/store/7gwkvpy7d7f43ca02d1zzh759n715xf3-binutils-2.46.1/bin/ld xen tools docs
+```
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+After:
+```
+build flags: -j10 SHELL=/nix/store/q76h188d5hfmxkqxkavljz0vl482sq7p-bash-5.3p20/bin/bash
+  SUBSYSTEMS=xen\ tools\ docs # different
+  PREFIX=\$\(out\)
+  BASH_COMPLETION_DIR=\$\(PREFIX\)/share/bash-completion/completions
+  XEN_WHOAMI=xen
+  XEN_DOMAIN=nixos
+  GIT=/nix/store/q6644a4ymkpgp11byxyl1l43l2rljz8b-coreutils-9.12/bin/false
+  WGET=/nix/store/q6644a4ymkpgp11byxyl1l43l2rljz8b-coreutils-9.12/bin/false
+  EFI_VENDOR=nixos
+  INSTALL_EFI_STRIP=1
+  LD=/nix/store/7gwkvpy7d7f43ca02d1zzh759n715xf3-binutils-2.46.1/bin/ld xen tools docs # same
+```
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+But it's related to `SUBSYSTEMS`, not `LD`. Regarding the subsystems, in both cases I see it followed by
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/600553
-base-commit: e6934cbebbcf3e4104c49c1360c77d6119c40ba2
+```
+make -C xen install
+make -C tools/include install
+make -C docs install
+```
+so it doesn't seem to matter?
+
+Edit: currently running diffoscope
