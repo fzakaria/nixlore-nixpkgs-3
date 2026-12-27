@@ -1,24 +1,65 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Lonny Wong" <lonnywong@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] tsshd: 0.1.11 -> 0.1.12
-Date: Sun, 27 Dec 2026 13:45:50 +0000
-Message-ID: <608055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tsshd: 0.1.11 -> 0.1.12
+Date: Sun, 27 Dec 2026 13:45:51 +0000
+Message-ID: <608055.patch.1be0f98d0f76@nixpkgs.nixlore.dev>
+In-Reply-To: <608055@nixpkgs.nixlore.dev>
+References: <608055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608055/commits/1be0f98d0f769b4395518c029e6ce8bec5d9685b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #607571.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a752d118f26746114108fd917d79f0ff5604c07e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608055
-base-commit: 505a3d0ea1cff0c36bfe65abd7497257969d9071
+ pkgs/by-name/ts/tsshd/package.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/ts/tsshd/package.nix b/pkgs/by-name/ts/tsshd/package.nix
+index 11324869fc8e..bf5702b0ab1f 100644
+--- a/pkgs/by-name/ts/tsshd/package.nix
++++ b/pkgs/by-name/ts/tsshd/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+-  fetchpatch,
+   python3,
+   versionCheckHook,
+   nix-update-script,
+@@ -10,30 +9,22 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "tsshd";
+-  version = "0.1.11";
++  version = "0.1.12";
+ 
+   src = fetchFromGitHub {
+     owner = "trzsz";
+     repo = finalAttrs.pname;
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WJ951pYymDkNDdEZiHM9XNG8+IJgeMVhZPlUwH2un2Q=";
++    hash = "sha256-xDtjxtwnDbeMOiNgbB93UfAdhRsf4GGMaIMOTdpbs0w=";
+   };
+ 
+-  vendorHash = "sha256-45UmfPskyoamoFV+gXnHvqakH0g3C5nRFS80HfXiR2Q=";
++  vendorHash = "sha256-SLc0tBo1OJ7NPbUO/8ZT07i+eEPg+yW8CjNidxGnOJs=";
+ 
+   ldflags = [
+     "-s"
+     "-w"
+   ];
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "session-tests-0.1.11.patch";
+-      url = "https://github.com/trzsz/tsshd/commit/f1c022780e481b809e46febf5249c9705133603b.patch";
+-      hash = "sha256-xBFhaMt5bfyNBIzPAmORigvjuiiXylhkh3Fes1r06Z0=";
+-    })
+-  ];
+-
+   # Enable for upstream KCP and QUIC tests which require UDP binding on localhost
+   __darwinAllowLocalNetworking = true;
+ 
