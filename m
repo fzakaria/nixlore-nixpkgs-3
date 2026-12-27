@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folia-major: 0.8.4 -> 0.8.6
-Date: Sun, 27 Dec 2026 17:10:37 +0000
-Message-ID: <607733.c8125865180@nixpkgs.nixlore.dev>
-In-Reply-To: <607733@nixpkgs.nixlore.dev>
-References: <607733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghidra-extensions.kaiju: symlink z3 libraries
+Date: Sun, 27 Dec 2026 17:10:42 +0000
+Message-ID: <608117.c8125866884@nixpkgs.nixlore.dev>
+In-Reply-To: <608117@nixpkgs.nixlore.dev>
+References: <608117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607733#issuecomment-8125865180
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608117#issuecomment-8125866884
+X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.11
-git worktree add -d .worktree/backport-607733-to-release-26.11 origin/release-26.11
-cd .worktree/backport-607733-to-release-26.11
-git switch --create backport-607733-to-release-26.11
-git cherry-pick -x 2cfbda7ea37ca3fc1c0f032a371c8f1091229fb4
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608117`
+Commit: `b6d704db3d5b32e5b67aa4e9d9ca8614a983fd6e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- ghidra-extensions.kaiju
