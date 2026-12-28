@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/63] perlPackages.YAMLPP: 0.38.0 -> 0.43.0
-Date: Mon, 28 Dec 2026 03:13:20 +0000
-Message-ID: <608321.patch.f6134fcb8749@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/63] perlPackages.YAMLTiny: 1.74 -> 1.78
+Date: Mon, 28 Dec 2026 03:13:21 +0000
+Message-ID: <608321.patch.aee86024a1de@nixpkgs.nixlore.dev>
 In-Reply-To: <608321@nixpkgs.nixlore.dev>
 References: <608321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/f6134fcb87492a4a2c32596e847905ed67510674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/aee86024a1de378fde82fee25b1f0bb37d1ae975
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- pkgs/top-level/perl-packages.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3adee4eecbe1..46a820daf3ba 100644
+index 46a820daf3ba..38b7566e002a 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -39802,15 +39802,12 @@ with self;
+@@ -39769,10 +39769,10 @@ with self;
  
-   YAMLPP = buildPerlPackage {
-     pname = "YAML-PP";
--    version = "0.38.0";
-+    version = "0.43.0";
+   YAMLTiny = buildPerlPackage {
+     pname = "YAML-Tiny";
+-    version = "1.74";
++    version = "1.78";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/T/TI/TINITA/YAML-PP-v0.38.0.tar.gz";
--      hash = "sha256-qBlGXFL2o0EEmjlCdCwI4E8olLKmZILkOn9AfOELTqA=";
-+      url = "mirror://cpan/authors/id/T/TI/TINITA/YAML-PP-v0.43.0.tar.gz";
-+      hash = "sha256-9KKm0isyox5BjevL0EuEO6CZf53qD8wflrCLLy68suc=";
+-      url = "mirror://cpan/authors/id/E/ET/ETHER/YAML-Tiny-1.74.tar.gz";
+-      hash = "sha256-ezjKn1084kIwpri9wfR/Wy2zSOf3+WZsJvWVVjbjPWw=";
++      url = "mirror://cpan/authors/id/E/ET/ETHER/YAML-Tiny-1.78.tar.gz";
++      hash = "sha256-tmdcKooHvA6C47JibOsXtV4TKfKYAt56UUndJqsYnu4=";
      };
--    buildInputs = [
--      TestDeep
--      TestWarn
--    ];
-+    buildInputs = [ TestWarnings ];
      meta = {
-       description = "YAML 1.2 Processor";
-       license = with lib.licenses; [
+       description = "Read/Write YAML files with as little code as possible";
