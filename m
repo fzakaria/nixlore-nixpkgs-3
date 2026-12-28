@@ -1,41 +1,34 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/66] python3Packages.python-technove: use pytest 9.1
-Date: Mon, 28 Dec 2026 20:15:37 +0000
-Message-ID: <608646.patch.6d88e5645f08@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/66] python3Packages.switchbot-api: unpin pycryptodome
+Date: Mon, 28 Dec 2026 20:15:38 +0000
+Message-ID: <608646.patch.16d9efa31029@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/6d88e5645f0849c2f1af4a81ab8d896fdc37f117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/16d9efa31029a4ef496c8292b3c24f664f2be344
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228201537.hdmHJL4S8aHGpfMPYB842Yd7De92orsMXnRNlgGJw7M@z>
+Message-ID: <20261228201538.Ptx3Bm2YTwL4Wj8rNiNVFdnQJTS8w7v1GbgIFMIItV0@z>
 
 ---
- pkgs/development/python-modules/python-technove/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/switchbot-api/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-technove/default.nix b/pkgs/development/python-modules/python-technove/default.nix
-index 0f68ab83a6b7..153fe5e95795 100644
---- a/pkgs/development/python-modules/python-technove/default.nix
-+++ b/pkgs/development/python-modules/python-technove/default.nix
-@@ -10,7 +10,7 @@
-   pyprojectVersionPatchHook,
-   pytest-asyncio,
-   pytest-cov-stub,
--  pytestCheckHook,
-+  pytest9_1CheckHook,
-   python-backoff,
-   yarl,
- }:
-@@ -43,7 +43,7 @@ buildPythonPackage (finalAttrs: {
-     aresponses
-     pytest-asyncio
-     pytest-cov-stub
--    pytestCheckHook
-+    pytest9_1CheckHook
-   ];
+diff --git a/pkgs/development/python-modules/switchbot-api/default.nix b/pkgs/development/python-modules/switchbot-api/default.nix
+index 9fde81a665e7..d7b9433d7f70 100644
+--- a/pkgs/development/python-modules/switchbot-api/default.nix
++++ b/pkgs/development/python-modules/switchbot-api/default.nix
+@@ -27,6 +27,10 @@ buildPythonPackage (finalAttrs: {
  
-   pythonImportsCheck = [ "technove" ];
+   build-system = [ poetry-core ];
+ 
++  pythonRelaxDeps = [
++    "pycryptodome"
++  ];
++
+   dependencies = [
+     aiohttp
+     pycryptodome
