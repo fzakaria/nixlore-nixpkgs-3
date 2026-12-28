@@ -1,19 +1,57 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.docling-slim: 2.145.0 -> 2.159.1
-Date: Tue, 29 Dec 2026 00:20:26 +0000
-Message-ID: <605155.c8168980811@nixpkgs.nixlore.dev>
-In-Reply-To: <605155@nixpkgs.nixlore.dev>
-References: <605155@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] openssh: clean up and move to by-name
+Date: Mon, 28 Dec 2026 23:21:27 +0000
+Message-ID: <608718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605155#issuecomment-8168980811
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228232127.MWsk-WatDId3cu507cGME4qXl6H17p49PxUc9jmekTM@z>
 
-the saxonche removes the unfree aspect + seemed necessary only in tests so I am not sure it's a breaking change. Seems to be used for XML ingestion.
-Seems like it should have come from doclang anyway ?
- https://github.com/docling-project/docling-core/blob/c652f3597282e03a82684064e890e57030d4b36a/pyproject.toml#L135
+Depends on https://github.com/NixOS/nixpkgs/pull/608642
 
-Self merging since docling has no maintainer, it fixes docling-serve and this PR might unblock r-ryan bot when bumping doclang to 0.12
+- `openssh:10.7p2:*` is now `openssh:10.7:p2`, the form NVD uses (e.g. `openssh:10.6:p2`). Also sets `product` so HPN and GSSAPI match OpenSSH CVEs.
+- The source URL, patches and ldns flag now follow overridden `version`s. Overriding to 10.6p2 no longer silently skips the 10.6 patches.
+- `opensshPackages` now exposes the top-level packages instead of separate builds without `etcDir` set. Anyone using it will have their `/etc/ssh` config applied, which was silently ignored before.
+- Package tests for HPN and GSSAPI now use their own `ssh` client and initrd `sshd`, instead of the main `openssh`. This also makes it so that the no-openssl and no-PAM servers in the package tests now actually lack openssl and PAM.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608718
+base-commit: 04bed246a42d14e156e604203c39eb221000ecf4
