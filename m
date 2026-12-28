@@ -1,59 +1,16 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] libretro: fix build of 6 more cores on darwin
-Date: Mon, 28 Dec 2026 03:01:57 +0000
-Message-ID: <608313.c8137394892@nixpkgs.nixlore.dev>
-In-Reply-To: <608313@nixpkgs.nixlore.dev>
-References: <608313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edk2: enable structuredAttrs
+Date: Mon, 28 Dec 2026 03:00:53 +0000
+Message-ID: <607798.c8137373993@nixpkgs.nixlore.dev>
+In-Reply-To: <607798@nixpkgs.nixlore.dev>
+References: <607798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608313#issuecomment-8137394892
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607798#issuecomment-8137373993
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228030053.9V40S-aFSycA3zS9c56JkxcDpqpmRfx_Bqr8N0GpAlk@z>
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Limited to the 6 changed cores and `parallel-launcher` (x86_64-linux only), `retroarch-free` and `retroarch-full` not built.
-
-Command: `nixpkgs-review pr 608313 --extra-nixpkgs-config '{ allowUnfree = true; }' --package libretro.citra --package libretro.melondsds --package libretro.mupen64plus --package libretro.parallel-n64 --package libretro.play --package libretro.scummvm` (plus `--package parallel-launcher` on x86_64-linux)
-Commit: `72efb3c2b82f7ab35e1c804738cb989b85737f54`
-
----
-### `x86_64-linux`
-
-  ✅ 7 packages built:
-
-- libretro.mupen64plus
-- libretro.parallel-n64
-- libretro.play
-- libretro.scummvm
-- libretro.citra
-- parallel-launcher
-- libretro.melondsds
-
----
-### `aarch64-linux`
-
-  ✅ 6 packages built:
-
-- libretro.scummvm
-- libretro.parallel-n64
-- libretro.melondsds
-- libretro.mupen64plus
-- libretro.citra
-- libretro.play
-
----
-### `aarch64-darwin`
-
-  ✅ 6 packages built:
-
-- libretro.citra
-- libretro.parallel-n64
-- libretro.play
-- libretro.scummvm
-- libretro.mupen64plus
-- libretro.melondsds
+Yeah, that was a bit trigger-happy, I noted I wasn't sure yet what was going on with the failure. I think I do now and I'm testing a possible solution. It's very late for me so if this isn't it I'll have to look into it tomorrow. Depending on the outcome I'll make a followup PR or a revert PR. The good news is that the other two failures are revdeps of OVMFFull so they should also get fixed.
