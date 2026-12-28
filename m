@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tidalapi: 0.8.11 -> 0.9.0
-Date: Mon, 28 Dec 2026 22:50:11 +0000
-Message-ID: <603509.c8166873660@nixpkgs.nixlore.dev>
-In-Reply-To: <603509@nixpkgs.nixlore.dev>
-References: <603509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serialdv: 1.1.5 -> 1.2.1
+Date: Mon, 28 Dec 2026 22:50:13 +0000
+Message-ID: <608426.c8166874237@nixpkgs.nixlore.dev>
+In-Reply-To: <608426@nixpkgs.nixlore.dev>
+References: <608426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603509#issuecomment-8166873660
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608426#issuecomment-8166874237
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If there's a PR bumping mopidy-tidal I can just merge both at around the same time.
+sdrangel builds with the update on master.
