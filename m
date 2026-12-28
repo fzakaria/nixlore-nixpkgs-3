@@ -1,53 +1,46 @@
-From: "ikv-ops" <ikv-ops@users.noreply.github.com>
+From: "ikv-ops" <318272516+ikv-ops@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libavif: enable SVT-AV1 encoder
-Date: Mon, 28 Dec 2026 13:27:40 +0000
-Message-ID: <608480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libavif: enable SVT-AV1 encoder
+Date: Mon, 28 Dec 2026 13:27:41 +0000
+Message-ID: <608480.patch.b45ed7392351@nixpkgs.nixlore.dev>
+In-Reply-To: <608480@nixpkgs.nixlore.dev>
+References: <608480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608480/commits/b45ed7392351d583818909a00d79fd7c6f64898f
 X-GitHub-Login: ikv-ops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SVT-AV1 encoder wasn't not enabled in nixpkgs for some reason.
-
-Built with dependencies from nixos-unstable. All 64 upstream tests pass, encoding with `avifenc -c svt` and decoding the result with `avifdec` works.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608480
-base-commit: 735a75188c5f0f324d33422c492e1911723e383e
+ pkgs/by-name/li/libavif/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/li/libavif/package.nix b/pkgs/by-name/li/libavif/package.nix
+index 10cd1a4ef618..009b36857860 100644
+--- a/pkgs/by-name/li/libavif/package.nix
++++ b/pkgs/by-name/li/libavif/package.nix
+@@ -12,6 +12,7 @@
+   libxml2,
+   dav1d,
+   libyuv,
++  svt-av1,
+   gdk-pixbuf,
+   makeWrapper,
+   gtest,
+@@ -58,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DBUILD_SHARED_LIBS=ON"
+     "-DAVIF_CODEC_AOM=SYSTEM" # best encoder (slow but small)
+     "-DAVIF_CODEC_DAV1D=SYSTEM" # best decoder (fast)
++    "-DAVIF_CODEC_SVT=SYSTEM"
+     "-DAVIF_BUILD_APPS=ON"
+     "-DAVIF_BUILD_GDK_PIXBUF=ON"
+     "-DAVIF_LIBSHARPYUV=SYSTEM"
+@@ -87,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+     dav1d
+     libaom
+     libyuv
++    svt-av1
+   ];
+ 
+   strictDeps = true;
