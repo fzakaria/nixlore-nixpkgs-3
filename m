@@ -1,19 +1,26 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Discord's move from Electron to Rust (Discord Phoenix)
-Date: Mon, 28 Dec 2026 10:10:22 +0000
-Message-ID: <583381.c8146815457@nixpkgs.nixlore.dev>
-In-Reply-To: <583381@nixpkgs.nixlore.dev>
-References: <583381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: use sshfs-fuse instead of sshfs alias
+Date: Mon, 28 Dec 2026 10:10:23 +0000
+Message-ID: <608402.r6528876713@nixpkgs.nixlore.dev>
+In-Reply-To: <608402@nixpkgs.nixlore.dev>
+References: <608402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583381#issuecomment-8146815457
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608402#pullrequestreview-6528876713
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this one's on me, so I'll go ahead with the plan above: move the Electron client to `pkgs.discord-electron{,-ptb,-canary,-development}` and make the existing `pkgs.discord{,-*}` attrs aliases for their corresponding Electron packages for now, `pkgs.discord-phoenix{,-*}` will stay as is
+Thanks for contributing to the documentation.
 
-That keeps existing configs working and gives users who rely on Electron-only mods an explicit attr to switch to before we point the aliases at Phoenix, once it becomes upstream's default
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-I made PR for it: https://github.com/NixOS/nixpkgs/pull/608133
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
