@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/63] perlPackages.TextBalanced: 2.06 -> 2.08
-Date: Mon, 28 Dec 2026 03:13:02 +0000
-Message-ID: <608321.patch.219ab4955197@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/63] perlPackages.UnicodeLineBreak: add patch for CVE-2026-8594
+Date: Mon, 28 Dec 2026 03:13:03 +0000
+Message-ID: <608321.patch.69ad3620e599@nixpkgs.nixlore.dev>
 In-Reply-To: <608321@nixpkgs.nixlore.dev>
 References: <608321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/219ab4955197aa66c93694dfe9bf266bb31607f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/69ad3620e599ae086de8b1f50c3972debab1c129
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b7bb3eaee23e..af5bf80e9248 100644
+index af5bf80e9248..3f17cfab115a 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -36285,10 +36285,10 @@ with self;
- 
-   TextBalanced = buildPerlPackage {
-     pname = "Text-Balanced";
--    version = "2.06";
-+    version = "2.08";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SH/SHAY/Text-Balanced-2.06.tar.gz";
--      hash = "sha256-dz4PDyHAyyz2ZM7muij/cCWbq8yJL5tlD5y9oAvgkq0=";
-+      url = "mirror://cpan/authors/id/S/SH/SHAY/Text-Balanced-2.08.tar.gz";
-+      hash = "sha256-rbTolsADzSx8mhsIptlmD0TRKkBYwnRoFfIVMl2j7Lg=";
+@@ -38009,6 +38009,12 @@ with self;
+       url = "mirror://cpan/authors/id/N/NE/NEZUMI/Unicode-LineBreak-2019.001.tar.gz";
+       hash = "sha256-SGdi5MrN3Md7E5ifl5oCn4RjC4F15/7xeYnhV9S2MYo=";
      };
++    patches = [
++      (fetchpatch {
++        url = "https://security.metacpan.org/patches/U/Unicode-LineBreak/2019.001/CVE-2026-8594-r1.patch";
++        hash = "sha256-02FQ68oDtiP8E1Pg3FViK7f9eXTeGdGQqzGpmlWtwmM=";
++      })
++    ];
+     propagatedBuildInputs = [ MIMECharset ];
      meta = {
-       description = "Extract delimited text sequences from strings";
+       description = "UAX #14 Unicode Line Breaking Algorithm";
