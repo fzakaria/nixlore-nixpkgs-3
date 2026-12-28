@@ -1,63 +1,28 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.26.1, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Fri, 27 Nov 2026 17:03:01 +0000
-Message-ID: <574920.rc4721977738@nixpkgs.nixlore.dev>
-In-Reply-To: <574920.patch.0349e5ca1d2d@nixpkgs.nixlore.dev>
-References: <574920@nixpkgs.nixlore.dev> <574920.patch.0349e5ca1d2d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/7]_cc-wrapper:_use_64=E2=80=90bit_file_and_time_ty?= =?utf-8?q?pes_on_32=E2=80=90bit_platforms?=
+Date: Mon, 28 Dec 2026 11:54:26 +0000
+Message-ID: <578642.c8149372328@nixpkgs.nixlore.dev>
+In-Reply-To: <578642@nixpkgs.nixlore.dev>
+References: <578642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4721977738
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642#issuecomment-8149372328
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127170301.4gxGnGPfIJb8cNA7q30s3MWW_Cl-A6-f9bUSFn0820o@z>
+Message-ID: <20261228115426.7lpLqcLh0VbrazFli1INgIrhpKYOu5FDHhMMSgcLThk@z>
 
-> diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
-> @@ -28,23 +39,54 @@ let
-> [...]
-> +
-> +  merge_level =
-> +    parent_name: v:
-> +    mapAttrs' (child_name: child_value: nameValuePair "${parent_name}_${child_name}" child_value) v;
-> +  flatten =
-> +    attrs: concatMapAttrs (n: v: if isAttrs v then flatten (merge_level n v) else { ${n} = v; }) attrs;
-> +
-> +  credentials = filterAttrsRecursive (n: v: isAttrs v || (hasSuffix "File" n && v != null)) {
+(non-blocking) This will break `fex` [(full log)](https://gist.github.com/dramforever/43a856b4c6936382686f32a6ce2700e8).
 
-This filter here is causing your inifinite recursion issue with the `signingKeyFile`. 
-
-If you filter out derivations it doesn't recurse anymore:
-
-```shell
-nix-repl> :p lib.filterAttrsRecursive (n: v: (lib.isAttrs v && !lib.isDerivation v)  || (lib.hasSuffix "File" n && v != null)) { settings = systemEval.config.services.bulwark.settings; } 
-{
-  settings = {
-    branding = { };
-    domainBranding = «repeated»;
-    jmapServers = «repeated»;
-    oauth = «error: The option `services.bulwark.settings.oauth.clientId' was accessed but has no value defined. Try setting the option.»;
-    pluginSigningKeyFile = {
-      drvAttrs = {
-        passAsFile = [ "buildCommand" ];
-      };
-      meta = {
-        identifiers = {
-          cpeParts = «repeated»;
-          purlParts = «repeated»;
-          v1 = {
-            cpeParts = «repeated»;
-          };
-        };
-        problems = «repeated»;
-      };
-      passAsFile = [ "buildCommand" ];
-      passthru = «repeated»;
-    };
-  };
-}
+```
+ld.lld: error: version script assignment of 'LINUX_2.6' to symbol 'time' failed: symbol not defined
+ld.lld: error: version script assignment of 'LINUX_2.6' to symbol 'gettimeofday' failed: symbol not defined
+ld.lld: error: version script assignment of 'LINUX_2.6' to symbol 'clock_gettime' failed: symbol not defined
+ld.lld: error: version script assignment of 'LINUX_2.6' to symbol 'clock_getres' failed: symbol not defined
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
 ```
 
-But as you can see it doesn't do what is expected. It spits out the attributes attached to the derivation instead.
+Presumably it wants the time32 functions. ~~Currently testing [with patch](https://gist.github.com/dramforever/43a856b4c6936382686f32a6ce2700e8#file-t64-diff) but will take a while for me to get to.~~ (**Update**: It works. see https://github.com/FEX-Emu/FEX/pull/6270)
 
-Perhaps that option shouldn't be in `settings`. As far as I understand that keyfile doesn't have to be exposed to the application?
+**Update again**: Upstream seems happy about the (simplified) patch, so this will probably just go in. This is practically speaking non-blocking for time64 on i?86.
