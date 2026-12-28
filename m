@@ -1,15 +1,24 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cataclysm-dda{,-git}: fix darwin build by disabling -Werror
-Date: Mon, 28 Dec 2026 03:21:53 +0000
-Message-ID: <607535.merged.1798428113@nixpkgs.nixlore.dev>
-In-Reply-To: <607535@nixpkgs.nixlore.dev>
-References: <607535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] jbofihe: 0.43 -> 0.44, fix build on darwin
+Date: Mon, 28 Dec 2026 03:22:20 +0000
+Message-ID: <608327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607535
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608327
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de94ae092553e969740e7c70faf3c4c88ee4d913.
+Bot-based backport to `release-26.11`, triggered by a label in #591992.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608327
+base-commit: 35d583a966e3fcf73bacbf84f5873ce3f869f792
