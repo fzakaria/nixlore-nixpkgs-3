@@ -1,37 +1,24 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gradio: elaborate on ffmpeg-related flaky tests
-Date: Mon, 28 Dec 2026 14:17:18 +0000
-Message-ID: <608512.patch.f84bcc3a43d2@nixpkgs.nixlore.dev>
-In-Reply-To: <608512@nixpkgs.nixlore.dev>
-References: <608512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] rare: add changelog entry
+Date: Mon, 28 Dec 2026 14:17:21 +0000
+Message-ID: <608513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608512/commits/f84bcc3a43d2070d0e47f07743e196e36db54db3
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608513
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See discussion in https://github.com/NixOS/nixpkgs/pull/608304.
----
- pkgs/development/python-modules/gradio/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #608497.
 
-diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
-index 982a8a33918c..6de2481108d9 100644
---- a/pkgs/development/python-modules/gradio/default.nix
-+++ b/pkgs/development/python-modules/gradio/default.nix
-@@ -243,8 +243,12 @@ buildPythonPackage (finalAttrs: {
-     "test_should_warn_url_not_having_version"
- 
-     # Flaky, unknown reason
--    "test_audio_to_file_float32_non_wav[mp3]"
-     "test_in_interface"
-+
-+    # Flaky, due to ffmpeg, known prolematic on ffmpeg 9.1
-+    # Possible fixes in:
-+    # https://github.com/FFmpeg/FFmpeg/commit/c31a781412a3aa801cc0997ba001177f258f4d80
-+    "test_audio_to_file_float32_non_wav[mp3]"
-     "test_the_first_segment_s_padding_stays_inside_the_lead_tolerance[22050]"
- 
-     # shap is too often broken in nixpkgs
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608513
+base-commit: b0e1e90595c4a0ac0ed4cea170f7eae719ba1464
