@@ -1,30 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/73] home-assistant.tests.withoutCheckDeps: don't check Python metadata
-Date: Mon, 28 Dec 2026 20:14:48 +0000
-Message-ID: <608646.patch.b7a7109056fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/73] python3Packages.autarco: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:14:49 +0000
+Message-ID: <608646.patch.055bfff4fb24@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/b7a7109056fa1cf6ff930130b2faafbe9e8100cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/055bfff4fb2478d0db3be8c5b2a2ff6a9ca379b9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/autarco/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index f926c59f8b18..e7e1dc5ce353 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -421,6 +421,7 @@ python3Packages.buildPythonApplication rec {
-       withoutCheckDeps = home-assistant.overridePythonAttrs {
-         pname = "home-assistant-without-check-deps";
-         doCheck = false;
-+        dontCheckPythonMetadata = true;
-       };
-     };
-   };
+diff --git a/pkgs/development/python-modules/autarco/default.nix b/pkgs/development/python-modules/autarco/default.nix
+index acebe7cae187..798c76d699e2 100644
+--- a/pkgs/development/python-modules/autarco/default.nix
++++ b/pkgs/development/python-modules/autarco/default.nix
+@@ -9,7 +9,7 @@
+   poetry-core,
+   pytest-asyncio,
+   pytest-cov-stub,
+-  pytestCheckHook,
++  pytest9_1CheckHook,
+   syrupy_5,
+   yarl,
+ }:
+@@ -47,7 +47,7 @@ buildPythonPackage rec {
+     aresponses
+     pytest-asyncio
+     pytest-cov-stub
+-    pytestCheckHook
++    pytest9_1CheckHook
+     syrupy_5
+   ];
+ 
