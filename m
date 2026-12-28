@@ -1,15 +1,26 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez-headers: 5.87 -> 5.88
-Date: Mon, 28 Dec 2026 22:33:43 +0000
-Message-ID: <591835.c8166486505@nixpkgs.nixlore.dev>
-In-Reply-To: <591835@nixpkgs.nixlore.dev>
-References: <591835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/i2c: add displays.enable option, use it in dux-shell and ddccontrol
+Date: Mon, 28 Dec 2026 22:33:58 +0000
+Message-ID: <608695.r6537382443@nixpkgs.nixlore.dev>
+In-Reply-To: <608695@nixpkgs.nixlore.dev>
+References: <608695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591835#issuecomment-8166486505
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608695#pullrequestreview-6537382443
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tagged with the security label now that there are actual CVEs that apply. Not great for a radio receiver :grimacing:
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
