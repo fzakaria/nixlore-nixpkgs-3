@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "o-abreu" <o-abreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.human-readable: 2.0.3 -> 2.1.0
-Date: Mon, 28 Dec 2026 13:32:54 +0000
-Message-ID: <608484.patch.83ca4bfc6d96@nixpkgs.nixlore.dev>
-In-Reply-To: <608484@nixpkgs.nixlore.dev>
-References: <608484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.vim-slime-cells: init at 0-unstable-2022-11-17
+Date: Mon, 28 Dec 2026 13:33:32 +0000
+Message-ID: <608485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608484/commits/83ca4bfc6d96f17c8515c5802b578b0407dd3121
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608485
+X-GitHub-Login: o-abreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/human-readable/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/human-readable/default.nix b/pkgs/development/python-modules/human-readable/default.nix
-index faa76071c3f1..a709ba2d944a 100644
---- a/pkgs/development/python-modules/human-readable/default.nix
-+++ b/pkgs/development/python-modules/human-readable/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "human-readable";
--  version = "2.0.3";
-+  version = "2.1.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "human_readable";
-     inherit (finalAttrs) version;
--    hash = "sha256-P4Ef1W7oZpVyyy7J+FK1PuBwB0jlPDaVcx/9mrT8Uks=";
-+    hash = "sha256-XPm9VyqukDpNZEOL4lYXfuHsxi8FCvl/fOL1+g0k110=";
-   };
- 
-   build-system = [
+Adds [vim-slime-cells](https://github.com/Klafyvel/vim-slime-cells), a companion to \`vim-slime\` that enhances its cell feature (cell-aware sending for REPLs, derived from vim-slime's \`SlimeSendCell\`).
+
+- Generated entry via \`vim-plugins-updater add \\"Klafyvel/vim-slime-cells\\"\`.
+- \`dependencies\` override: the plugin extends \`vim-slime\` and is unusable without it.
+- Pure Vimscript (no Lua modules); last upstream revision is from 2022 but it is stable and pinned against vim-slime's stable interface.
+
+- Added a NEWS entry? no
+- Tested locally? yes — \`nix build .#vimPlugins.vim-slime-cells\`
+- Consecutive build succeeded? yes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608485
+base-commit: 2a3bc6059cce03a1dfc4e30c7d30df0847238486
