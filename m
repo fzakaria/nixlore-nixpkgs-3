@@ -1,19 +1,31 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/taskserver: prevent taskd user from escalating to root
-Date: Mon, 28 Dec 2026 19:44:17 +0000
-Message-ID: <608502.c8162188710@nixpkgs.nixlore.dev>
-In-Reply-To: <608502@nixpkgs.nixlore.dev>
-References: <608502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart_1: 1.3.2 -> 1.4.0
+Date: Mon, 28 Dec 2026 19:44:33 +0000
+Message-ID: <608605.c8162195456@nixpkgs.nixlore.dev>
+In-Reply-To: <608605@nixpkgs.nixlore.dev>
+References: <608605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608502#issuecomment-8162188710
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608605#issuecomment-8162195456
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for saying that explicitly anyway!
+## `nixpkgs-review` result
 
-@makefu Do you have an opinion on this? If not I will merge (and assume the fallout if needed).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-To be clear, this already got a serie of reviews out of the standard PR process but inherently more oriented at the underlying security issues.
+Command: `nixpkgs-review pr 608605 --include-pr 552103 --additional-package nixosTests.stalwart1_0`
+Commit: `be9f95f08e6fe89eeed4d5d324e41c91deefa027`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- nixosTests.stalwart1_0
+
+  ✅ 1 package built:
+
+- stalwart_1
