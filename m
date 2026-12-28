@@ -1,16 +1,38 @@
-From: "alejandro-angulo" <alejandro-angulo@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] Merge remote-tracking branch 'origin/staging-next' into staging
-Date: Mon, 28 Dec 2026 03:20:48 +0000
-Message-ID: <608326.patch.f3f3a96ad15e@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] zvbi: 0.2.46 -> 0.2.47
+Date: Mon, 28 Dec 2026 03:20:49 +0000
+Message-ID: <608326.patch.9fbd1b057e73@nixpkgs.nixlore.dev>
 In-Reply-To: <608326@nixpkgs.nixlore.dev>
 References: <608326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326/commits/f3f3a96ad15e187797df14608a15e6b666d62495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326/commits/9fbd1b057e73ffe81ce563ef9dd68f5caace8634
 X-GitHub-Login: alejandro-angulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228032048.34pcBETZoDdgHAMxua3oV4JDAH6TTgL1czQv7kGatM0@z>
 
-[nixlore: commit f3f3a96ad15e187797df14608a15e6b666d62495 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/zv/zvbi/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/zv/zvbi/package.nix b/pkgs/by-name/zv/zvbi/package.nix
+index 5f5dc81de0e9..ce7bc392221f 100644
+--- a/pkgs/by-name/zv/zvbi/package.nix
++++ b/pkgs/by-name/zv/zvbi/package.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zvbi";
+-  version = "0.2.46";
++  version = "0.2.47";
+ 
+   src = fetchFromGitHub {
+     owner = "zapping-vbi";
+     repo = "zvbi";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-7x14IzU5qSY4Tu1LQtqnlbUjbIyMnI8zOtMYRc3m5d8=";
++    hash = "sha256-WCaA4GmK4aNvNQ0xbC7/0bSJ70eHNdq8gOq9ODZtows=";
+   };
+ 
+   configureFlags = lib.optionals (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) [
