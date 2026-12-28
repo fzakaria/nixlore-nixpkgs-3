@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioruckus: 0.49 -> 0.50
-Date: Mon, 28 Dec 2026 21:14:00 +0000
-Message-ID: <608619.merged.1798492440@nixpkgs.nixlore.dev>
-In-Reply-To: <608619@nixpkgs.nixlore.dev>
-References: <608619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanagerapplet: Add myself as maintainer
+Date: Mon, 28 Dec 2026 21:14:33 +0000
+Message-ID: <608536.merged.1798492473@nixpkgs.nixlore.dev>
+In-Reply-To: <608536@nixpkgs.nixlore.dev>
+References: <608536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608619
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608536
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67fe0c073a51fc566ff3bcb8bd0b18256c2e0977.
+Merged into master as 630221455f1351850c3a9ee3b66f02e523a496ab.
