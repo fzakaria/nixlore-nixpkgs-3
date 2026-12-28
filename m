@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] tailscale: 1.106.3 -> 1.106.4
-Date: Mon, 28 Dec 2026 23:42:02 +0000
-Message-ID: <608729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tailscale: 1.106.3 -> 1.106.4
+Date: Mon, 28 Dec 2026 23:42:03 +0000
+Message-ID: <608729.patch.dc8487d35df4@nixpkgs.nixlore.dev>
+In-Reply-To: <608729@nixpkgs.nixlore.dev>
+References: <608729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608729/commits/dc8487d35df40b8514d859b092677fc4f96ae3a2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597539.
+Diff: https://github.com/tailscale/tailscale/compare/v1.106.3...v1.106.4
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://tailscale.com/changelog#client
+(cherry picked from commit 753fca24ffec8bec92c572541bc886ac1b32f94b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608729
-base-commit: 679e2175351fa462384e3f6428e2aba633ae4d41
+ pkgs/by-name/ta/tailscale/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
+index 76a52717e81f..25359ad8aaa4 100644
+--- a/pkgs/by-name/ta/tailscale/package.nix
++++ b/pkgs/by-name/ta/tailscale/package.nix
+@@ -28,7 +28,7 @@
+ 
+ buildGo127Module (finalAttrs: {
+   pname = "tailscale";
+-  version = "1.106.3";
++  version = "1.106.4";
+ 
+   outputs = [
+     "out"
+@@ -39,10 +39,10 @@ buildGo127Module (finalAttrs: {
+     owner = "tailscale";
+     repo = "tailscale";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-xdNOzdp+ZI4y2zL4nYnvccFxq/cchQ+S3AG3Qwyf2/w=";
++    hash = "sha256-Mgi9NeM+U/Abkz1HCHg0vTrEOS4FJpASmJBGIvIVnPE=";
+   };
+ 
+-  vendorHash = "sha256-OtxkMh/cpH2wN0+yThIRCVgtTwzK7rCqDl0LDgrVEYg=";
++  vendorHash = "sha256-NCb6McDN52eo4QAeLyMTg7U7pNPeX91yy85LGv9sNJA=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
