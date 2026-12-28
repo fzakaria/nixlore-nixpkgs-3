@@ -1,37 +1,29 @@
-From: "antonkesy" <antonkesy@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ffmpeg-quality-metrics: init at 3.15.5
-Date: Sun, 27 Dec 2026 17:00:09 +0000
-Message-ID: <608130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zig_0_{15,16}: fix build on Darwin with Clang 23
+Date: Mon, 28 Dec 2026 03:52:14 +0000
+Message-ID: <608337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608130
-X-GitHub-Login: antonkesy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608337
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227170009.ec3OByajyZbylMLb0pJ_eue6-6uza1Y1g-_PoAZq23M@z>
+Message-ID: <20261228035214.zDyryOFR0kQzySo5_0Aq_KHdw0yhh8z_BrrHUGaDRAY@z>
 
-Adds [ffmpeg-quality-metrics](https://github.com/slhck/ffmpeg-quality-metrics): Calculate SSIM, PSNR, VMAF and VIF with FFmpeg.
-
-Release 3.15.5: https://github.com/slhck/ffmpeg-quality-metrics/releases/tag/v3.15.5
-Consent of maintainer: https://github.com/slhck/ffmpeg-quality-metrics/issues/112#issuecomment-8122654592
-
-Wrapped with ffmpeg-full, the ffmpeg variant built with libvmaf.
-Upstream ships VMAF models under BSD-2-Clause-Patent; their LICENSE file is installed alongside them.
-
-Assisted-by: Claude Code 2.1.358 (claude-opus-5-6)
+Fixes a Darwin build regression introduced by the LLVM 23 upgrade in #562683.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -56,5 +48,5 @@ Assisted-by: Claude Code 2.1.358 (claude-opus-5-6)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608130
+GitHub: https://github.com/NixOS/nixpkgs/pull/608337
 base-commit: aaa1c6131b5e3ce85edb6c22142eb6cdc6de3bc0
