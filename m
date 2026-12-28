@@ -1,43 +1,56 @@
-From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] python3Packages.opentelemetry-instrumentation: 0.66b2 -> 0.67b2
-Date: Sun, 08 Nov 2026 23:00:00 +0000
-Message-ID: <585167.patch.ebd6a36ba7fc@nixpkgs.nixlore.dev>
-In-Reply-To: <585167@nixpkgs.nixlore.dev>
-References: <585167@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/73] home-assistant: 2026.12.3 -> 2026.12.4
+Date: Mon, 28 Dec 2026 20:14:44 +0000
+Message-ID: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167/commits/ebd6a36ba7fc57cb5ce6750e4204775658bb5269
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228201444.BCKnzhYqy_icUlqcW-M8ZVxA4Z7zH7-tLgFbwOmbCDo@z>
 
-Diff: https://github.com/open-telemetry/opentelemetry-python-contrib/compare/v0.66b2...v0.67b2
+Diff: https://github.com/home-assistant/core/compare/2026.12.3...2026.12.4
 
-Changelog: https://github.com/open-telemetry/opentelemetry-python-contrib/releases/tag/vv0.67b2
+Changelog: https://github.com/home-assistant/core/releases/tag/2026.12.4
+
+closes https://github.com/NixOS/nixpkgs/pull/607685
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../python-modules/opentelemetry-instrumentation/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
-index 5f7bff7c4a63..28a47f9a075a 100644
---- a/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "opentelemetry-instrumentation";
--  version = "0.66b2";
-+  version = "0.67b2";
-   pyproject = true;
- 
-   # To avoid breakage, every package in opentelemetry-python-contrib must inherit this version, src, and meta
-@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "open-telemetry";
-     repo = "opentelemetry-python-contrib";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HGFhu+OcdFIYtrsv7ChGovLimaG+a1WM6rUtB+kxOUo=";
-+    hash = "sha256-GlYP4gsO4snm7yXPbxY1567Qvh5QIMXsLKy4OQfd1eo=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/opentelemetry-instrumentation";
+GitHub: https://github.com/NixOS/nixpkgs/pull/608646
+base-commit: 41569195fdf8c41e6620968f5df4b965c9b92e51
