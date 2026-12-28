@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/63] perlPackages.JSONPP: 4.16 -> 4.19
-Date: Mon, 28 Dec 2026 03:12:56 +0000
-Message-ID: <608321.patch.61d66b047b5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/63] perlPackages.JSON: 4.10 -> 4.12
+Date: Mon, 28 Dec 2026 03:12:57 +0000
+Message-ID: <608321.patch.7998f51e7ff0@nixpkgs.nixlore.dev>
 In-Reply-To: <608321@nixpkgs.nixlore.dev>
 References: <608321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/61d66b047b5f860ebec4bfc621d25c6a23d17974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/7998f51e7ff0228b789a5f3919b6e7368ad1b9df
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,20 +18,20 @@ Assisted-by: OpenAI Codex (GPT-6)
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7661eab95a07..659d926d9c74 100644
+index 659d926d9c74..25a262e35c82 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -18709,10 +18709,10 @@ with self;
+@@ -18625,10 +18625,10 @@ with self;
  
-   JSONPP = buildPerlPackage {
-     pname = "JSON-PP";
--    version = "4.16";
-+    version = "4.19";
+   JSON = buildPerlPackage {
+     pname = "JSON";
+-    version = "4.10";
++    version = "4.12";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-PP-4.16.tar.gz";
--      hash = "sha256-i8LxYrr8QmRcSJkFrXJUDw08KEs2DJYpkJUYPDDMl4k=";
-+      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-PP-4.19.tar.gz";
-+      hash = "sha256-1TQAaMP2Q5N5j7t3y3khRbjdvv2m/Tibtcx2Qr8hPv8=";
+-      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-4.10.tar.gz";
+-      hash = "sha256-34tRQ9mn3pnEe1XxoXC9H2n3EZNcGGptwKtW3QV1jjU=";
++      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-4.12.tar.gz";
++      hash = "sha256-mpHBzgkgwUHJMr6g7R3H6SMOOkQ7DaHDFbgIbxswksw=";
      };
-     meta = {
-       description = "JSON::XS compatible pure-Perl module";
+     # Force core provided JSON::PP backend when cross building since dynamic
+     # loading attempts of other backends presumably fail
