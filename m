@@ -1,23 +1,15 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notion-desktop: (linux) init at 7.49.0
-Date: Mon, 28 Dec 2026 15:59:44 +0000
-Message-ID: <606855.c8156068229@nixpkgs.nixlore.dev>
-In-Reply-To: <606855@nixpkgs.nixlore.dev>
-References: <606855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tensorflow-metadata: 1.21.0 -> 1.22.0
+Date: Mon, 28 Dec 2026 16:00:20 +0000
+Message-ID: <607962.merged.1798473620@nixpkgs.nixlore.dev>
+In-Reply-To: <607962@nixpkgs.nixlore.dev>
+References: <607962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606855#issuecomment-8156068229
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607962
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on NixOS, KDE Wayland with nix run. notion:// links didn't open the app.
-
-I think the cause is that the app sets its desktop name only inside Flatpak:
-```js
-const e=process.env.FLATPAK_ID;e&&r.app.setDesktopName(e)
-```
-Outside Flatpak it should therefore default to `Notion.desktop`, but the package installs `com.notion.app.desktop.notion.desktop`.
-
-After I added a user-level Notion.desktop, a link opened with xdg-open reached the running app. Suggestion: install the desktop entry as `Notion.desktop`. I haven't tested that change in the package.
+Merged into master as c9b170ccdac08874d9c44107ed78b07b752819d4.
