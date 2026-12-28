@@ -1,51 +1,37 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "wucke13" <wucke13+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdb: fix build with `pythonSupport = false`
-Date: Mon, 28 Dec 2026 11:49:56 +0000
-Message-ID: <608434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdb: fix build without python support
+Date: Mon, 28 Dec 2026 11:49:57 +0000
+Message-ID: <608434.patch.ff0a1f34d6b7@nixpkgs.nixlore.dev>
+In-Reply-To: <608434@nixpkgs.nixlore.dev>
+References: <608434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608434/commits/ff0a1f34d6b792bcb7c1639bb946d635351d4cc7
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package makes python support optional via the `pythonSupport` argument. However, even when that is turned of (and thus no Python is available in the environment), a python specific clean up command is ran in `postBuild`, causing build failure.
+The post build phase would run a python command regardless of whether
+python is at all enabled (and thus available), causing the build to
+fail.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: wucke13 <wucke13+github@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608434
-base-commit: d61c38ca78125d3ac1fbe3367852ddf0bc3bb0c4
+ pkgs/by-name/gd/gdb/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gd/gdb/package.nix b/pkgs/by-name/gd/gdb/package.nix
+index 592afe0fe227..009b3b4e4e4d 100644
+--- a/pkgs/by-name/gd/gdb/package.nix
++++ b/pkgs/by-name/gd/gdb/package.nix
+@@ -196,7 +196,8 @@ stdenv.mkDerivation (finalAttrs: {
+   postInstall = ''
+     # Remove Info files already provided by Binutils and other packages.
+     rm -v $out/share/info/bfd.info
+-
++  ''
++  + lib.optionalString pythonSupport ''
+     # Make sure pyc files are generated before fixup
+     python3 -m compileall $out/share/gdb/python/gdb
+   '';
