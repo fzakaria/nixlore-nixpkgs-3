@@ -1,52 +1,33 @@
-From: "abkein" <abkein@users.noreply.github.com>
+From: "manojmanivannan" <manojmanivannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg: backport upstream mp3 encoder patch
-Date: Mon, 28 Dec 2026 16:38:51 +0000
-Message-ID: <608563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tailremote: init at 2.5.1
+Date: Mon, 28 Dec 2026 19:12:41 +0000
+Message-ID: <608618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608563
-X-GitHub-Login: abkein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608618
+X-GitHub-Login: manojmanivannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228163851.ymjT98MHhxG3-8fQMfSZizn_6ndLhziKn6PJ3R6C-8w@z>
+Message-ID: <20261228191241.t_XaT7a31mA1fQ00eWYjtEjaIS6q2GnZJwOPvM6G7Ew@z>
 
-## Things done
+Adds tailremote 2.5.1, a native Wayland remote desktop host that streams over
+WebRTC via Tailscale or LAN. Built from upstream's CMake project; installs the
+web UI, a systemd user unit and a desktop entry.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage]. **(in progress)**
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Things done:
+- [x] Follows CONTRIBUTING.md and the automation/AI policy.
+- [x] Built on x86_64-linux.
+- [x] Basic functionality tested: --version, --help, and headless Hub render.
+- [ ] nixpkgs-review not run.
 
-Assisted-by: Codex (GPT-6.3-Astra)
+AI assistance: Claude Code (deepseek-v4.1-flash) was used to draft this
+package; the submitter reviewed and tested it. Commits carry an Assisted-by
+trailer.
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+Reviewed by Human
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608563
-base-commit: 665086ffb32787b5a4eb4725cb6bfdddf7648c57
+GitHub: https://github.com/NixOS/nixpkgs/pull/608618
+base-commit: be060dfaf3b33c39b83b18f2cac84a008e134783
