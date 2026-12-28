@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uftpd: 2.17 -> 2.18
-Date: Mon, 28 Dec 2026 12:55:10 +0000
-Message-ID: <608468.patch.44e648e581e0@nixpkgs.nixlore.dev>
-In-Reply-To: <608468@nixpkgs.nixlore.dev>
-References: <608468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libretro.pcsx2: switch to libretro/parallel-ps2, enable on aarch64 and darwin
+Date: Mon, 28 Dec 2026 12:55:24 +0000
+Message-ID: <608413.rc5074099810@nixpkgs.nixlore.dev>
+In-Reply-To: <608413.rc5073832288@nixpkgs.nixlore.dev>
+References: <608413@nixpkgs.nixlore.dev> <608413.rc5073832288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608468/commits/44e648e581e05db8c30bacb771e54a8acb985799
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608413#discussion_r5074099810
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uf/uftpd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/li/libretroPackages/cores/pcsx2.nix b/pkgs/by-name/li/libretroPackages/cores/pcsx2.nix
+> @@ -1,62 +1,40 @@
+> [...]
+>  
+> -  extraNativeBuildInputs = [
+> -    cmake
+> -    pkg-config
+> -  ];
+> +  postPatch = ''
+> +    substituteInPlace cmake/BuildParameters.cmake \
+> +      --replace-fail '"''${GIT_VERSION}"' '"${builtins.substring 0 7 finalAttrs.src.rev}"'
 
-diff --git a/pkgs/by-name/uf/uftpd/package.nix b/pkgs/by-name/uf/uftpd/package.nix
-index 318360f3d527..5e2382fb3464 100644
---- a/pkgs/by-name/uf/uftpd/package.nix
-+++ b/pkgs/by-name/uf/uftpd/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uftpd";
--  version = "2.17";
-+  version = "2.18";
- 
-   src = fetchFromGitHub {
-     owner = "troglobit";
-     repo = "uftpd";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-cTWE4+lao+GF1X2raT9wxBMAcJPfGy75SPQDMu34QGw=";
-+    hash = "sha256-46BtiLrUkTTX6/I+3aDffjD2AFgXx64TudBl/7ubSGs=";
-   };
- 
-   nativeBuildInputs = [
+I tried, but upstream's CMake file always runs `git rev-parse` itself and overwrites `GIT_VERSION`, so passing `-DGIT_VERSION` is ignored and the version ends up as `v2.0.0-`. `makeFlags` comes too late, since the value is set at configure time.
+
+The plain Makefile does accept `GIT_VERSION` in `makeFlags`, but it detects x86 with `uname -p`, which prints `unknown` in our builds, so the SSE4/AVX/AVX2 code is silently left out. Setting `IS_X86=1` on x86_64 fixes that, so both ways need a workaround. I kept CMake because that is what the libretro buildbot uses.
+
+I can switch to the Makefile if you prefer that.
