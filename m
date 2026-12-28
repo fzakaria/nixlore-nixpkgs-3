@@ -1,40 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/73] python3Packages.python-opensky: use pytest 9.1
-Date: Mon, 28 Dec 2026 20:15:10 +0000
-Message-ID: <608646.patch.62280bf288fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/73] python3Packages.pyairvisual: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:15:11 +0000
+Message-ID: <608646.patch.717121e35486@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/62280bf288fdbb11c3ae0d1b8d32268cb9bf22ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/717121e35486e389a594d8b51101042320b65d97
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-opensky/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyairvisual/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-opensky/default.nix b/pkgs/development/python-modules/python-opensky/default.nix
-index 034fdcb6b102..9bc2c60a0caf 100644
---- a/pkgs/development/python-modules/python-opensky/default.nix
-+++ b/pkgs/development/python-modules/python-opensky/default.nix
-@@ -9,7 +9,7 @@
-   pyprojectVersionPatchHook,
+diff --git a/pkgs/development/python-modules/pyairvisual/default.nix b/pkgs/development/python-modules/pyairvisual/default.nix
+index 0ac29b7b40a5..9f3b4e228a2f 100644
+--- a/pkgs/development/python-modules/pyairvisual/default.nix
++++ b/pkgs/development/python-modules/pyairvisual/default.nix
+@@ -11,7 +11,7 @@
+   pysmb,
+   pytest-aiohttp,
    pytest-asyncio,
-   pytest-cov-stub,
 -  pytestCheckHook,
 +  pytest9_1CheckHook,
-   syrupy,
-   yarl,
  }:
-@@ -47,7 +47,7 @@ buildPythonPackage rec {
+ 
+ buildPythonPackage rec {
+@@ -43,8 +43,7 @@ buildPythonPackage rec {
      aresponses
+     pytest-aiohttp
      pytest-asyncio
-     pytest-cov-stub
+-    pytestCheckHook
 -    pytestCheckHook
 +    pytest9_1CheckHook
-     syrupy
    ];
  
+   disabledTestPaths = [
