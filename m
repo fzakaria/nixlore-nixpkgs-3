@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] zx: unpin nodejs version
-Date: Mon, 28 Dec 2026 22:10:33 +0000
-Message-ID: <608689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zx: unpin nodejs version
+Date: Mon, 28 Dec 2026 22:10:34 +0000
+Message-ID: <608689.patch.4d559800290d@nixpkgs.nixlore.dev>
+In-Reply-To: <608689@nixpkgs.nixlore.dev>
+References: <608689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608689/commits/4d559800290da312befbced99704fb1e8819fab2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #603258.
+upstream lists their node version as any greater than 12, so unpinning
+should be fine
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit df5b8d4af3f71bc5cb62939b2bb0071c4770dcc6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608689
-base-commit: 60aa7f1a62f2b0bc7636c73381a193a953412cc8
+ pkgs/by-name/zx/zx/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/zx/zx/package.nix b/pkgs/by-name/zx/zx/package.nix
+index 32a8094310d6..03c289bd5fa4 100644
+--- a/pkgs/by-name/zx/zx/package.nix
++++ b/pkgs/by-name/zx/zx/package.nix
+@@ -4,7 +4,7 @@
+   buildGoModule,
+   fetchFromGitHub,
+   esbuild,
+-  nodejs_22,
++  nodejs,
+   versionCheckHook,
+   nix-update-script,
+ }:
+@@ -46,7 +46,7 @@ buildNpmPackage (finalAttrs: {
+ 
+   npmDepsHash = "sha256-yr4oPr4tTFfl+uUc2RJnVkmzSVHrw2adzWuZ+R2bQaU=";
+ 
+-  nodejs = nodejs_22;
++  nodejs = nodejs;
+ 
+   makeCacheWritable = true;
+ 
