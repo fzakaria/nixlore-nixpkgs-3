@@ -1,47 +1,34 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flask-dramatiq: fix build
-Date: Mon, 28 Dec 2026 20:32:49 +0000
-Message-ID: <608548.c8163448555@nixpkgs.nixlore.dev>
-In-Reply-To: <608548@nixpkgs.nixlore.dev>
-References: <608548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: move to finalAttrs and simplify overrideAttrs
+Date: Mon, 28 Dec 2026 20:33:08 +0000
+Message-ID: <604233.c8163457097@nixpkgs.nixlore.dev>
+In-Reply-To: <604233@nixpkgs.nixlore.dev>
+References: <604233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608548#issuecomment-8163448555
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604233#issuecomment-8163457097
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 608548`
-Commit: [`ea7f8381529da5ea61e9bab1896a7777b554718a`](https://github.com/NixOS/nixpkgs/commit/ea7f8381529da5ea61e9bab1896a7777b554718a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ea7f8381529da5ea61e9bab1896a7777b554718a..pull/608548/head))
-Merge: [`1ab42d23a2a8a3cd12159a7792cecf760aff0b45`](https://github.com/NixOS/nixpkgs/commit/1ab42d23a2a8a3cd12159a7792cecf760aff0b45)
-
-Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/52374716615/attempts/1
+Command: `nixpkgs-review pr 604233 --additional-package forgejo-lts.tests`
+Commit: `11eedb3c0b4fcf87ad83b54ae650216d72a009f6`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  ✅ 3 tests built:
 
-- fittrackee
+- forgejo-lts.tests.sqlite3
+- forgejo-lts.tests.postgres
+- forgejo-lts.tests.mysql
 
-  :white_check_mark: 2 packages built:
+  ✅ 2 packages built:
 
-- python314Packages.flask-dramatiq
-- canaille
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- fittrackee
-
-  :white_check_mark: 2 packages built:
-
-- python314Packages.flask-dramatiq
-- canaille
+- forgejo
+- forgejo-lts
