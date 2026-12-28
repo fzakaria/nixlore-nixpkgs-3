@@ -1,19 +1,83 @@
-From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] karabiner-elements: 15.7.0 -> 16.3.0, karabiner-dk: 6.6.0 -> 8.6.0
-Date: Mon, 28 Dec 2026 17:37:50 +0000
-Message-ID: <575998.c8158800612@nixpkgs.nixlore.dev>
-In-Reply-To: <575998@nixpkgs.nixlore.dev>
-References: <575998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/display-managers: treat COSMIC as a systemd-aware session
+Date: Mon, 28 Dec 2026 17:31:57 +0000
+Message-ID: <608590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575998#issuecomment-8158800612
-X-GitHub-Login: TyceHerrman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608590
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228173157.zh8rVs4QsLm4-s6zjWMsYEJvE1HHMr3cFBI1dstj6jM@z>
 
-PR would now also fix a build failure on master. With #604380, kanata.passthru.darwinDriverVersion is 8.0.0, but karabiner-dk still fetches the 6.6.0 source, which has no 8.0.0 installer. 
+Assisted-by: Claude Code Opus 5.6
 
-Fetching v8.0.0 source locally makes kanata.darwinDriver build for me. 
+On this PR's branch
+```
+22:08:17.517692 cosmic-session[924]: got environmental variables from cosmic-comp: [("DISPLAY", ":0"), ("WAYLAND_DISPLAY", "wayland-1")]
+22:08:17.654352 systemd[898]: Reached target Cosmic Session Target.
+22:08:17.655166 systemd[898]: Reached target Current graphical user session.
+22:08:17.800383 systemd[898]: Started Dynamic output configuration.
+22:08:18.944023 systemd[898]: Reached target Startup of XDG autostart applications.
+● kanshi.service - Dynamic output configuration
+     Active: active (running)
+```
+On mainline
+```
+22:08:47.904158 systemd[893]: Reached target Current graphical user session.
+22:08:47.905470 systemd[893]: Reached target Fake graphical-session target for non-systemd-aware sessions.
+22:08:47.910513 systemd[893]: Dynamic output configuration skipped, unmet condition check ConditionEnvironment=WAYLAND_DISPLAY
+22:08:51.277791 cosmic-session[924]: got environmental variables from cosmic-comp: [("WAYLAND_DISPLAY", "wayland-1"), ("DISPLAY", ":0")]
+22:08:51.402199 systemd[893]: Reached target Cosmic Session Target.
+○ kanshi.service - Dynamic output configuration
+     Active: inactive (dead)
+  Condition: start condition unmet
+```
+## Things done
 
-If the karabiner-elements 16 update needs more testing, could the karabiner-dk bump be split out and merged first to resolve the kanata mismatch?
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+```bash
+$ nix-build -A nixosTests.ly --no-out-link
+/nix/store/88plzpnckbhs27r3qx17yzxlrmzpi0p8-vm-test-run-ly
+
+$ nix-build -A nixosTests.cosmic --no-out-link
+/nix/store/f0lg6v9pm0fs8p6ac9kd8adk6xm1qib4-vm-test-run-cosmic
+
+$ nix-build -A nixosTests.cosmic-autologin --no-out-link
+/nix/store/rfb6i55hfhq419d8nkba2azd642mchis-vm-test-run-cosmic-autologin
+```
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608590
+base-commit: 4ed08cd7a6a6aebfe9306256b23ed97cf1e8a563
