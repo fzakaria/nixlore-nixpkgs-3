@@ -1,28 +1,45 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] htp: init at 1.19
-Date: Sun, 27 Dec 2026 22:47:32 +0000
-Message-ID: <608082.rc5068883881@nixpkgs.nixlore.dev>
-In-Reply-To: <608082.patch.dd21faf9b2c3@nixpkgs.nixlore.dev>
-References: <608082@nixpkgs.nixlore.dev> <608082.patch.dd21faf9b2c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rapidraw: 1.7.3 -> 1.7.5
+Date: Mon, 28 Dec 2026 10:00:13 +0000
+Message-ID: <604608.c8146560265@nixpkgs.nixlore.dev>
+In-Reply-To: <604608@nixpkgs.nixlore.dev>
+References: <604608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608082#discussion_r5068883881
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604608#issuecomment-8146560265
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227224732.kpNb6ZMqqxxFhbORrZ-RlKfPKQVWLNCGb2Rk5XP6e3c@z>
+Message-ID: <20261228100013.TZg41IxkZyg1uBFcKuADu0xbROM90tYYWrXnzGovEBs@z>
 
-> diff --git a/pkgs/by-name/ht/htp/package.nix b/pkgs/by-name/ht/htp/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  strictDeps = true;
-> +  __structuredAttrs = true;
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +    make -j$NIX_BUILD_CORES src/htp
+@taciturnaxolotl I updated the PR to include the 1.7.5 update. I see that they also added webgpu libs for aarch64 darwin. Is the following patch the correct way to add support for this?
 
-Is it really needed if you add the sourceRoot attribute ?
+```patch
+diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
+index 7f328d25aa0e..adabc9590db9 100644
+--- a/pkgs/by-name/ra/rapidraw/package.nix
++++ b/pkgs/by-name/ra/rapidraw/package.nix
+@@ -59,6 +59,10 @@ let
+       }
+       .${arch};
+   };
++  webgpuPluginDarwin = fetchurl {
++    url = "https://huggingface.co/CyberTimon/RapidRAW-Models/resolve/16c1e0f0a03839bfba2fae0553400440500df561/onnxruntimes-v1.24.4/libonnxruntime-providers-webgpu-macos-aarch64.dylib";
++    hash = "sha256-WlLrqjVszuHjzhFXk0ZoOVceqQa0s3y8aK71efRGR5I=";
++  };
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rapidraw";
+@@ -178,6 +182,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       # The app also dlopen()s libonnxruntime.dylib at a hardcoded path inside the bundle
+       mkdir -p "$out/Applications/RapidRAW.app/Contents/Resources/resources"
+       ln -sf ${onnxruntime}/lib/libonnxruntime.dylib "$out/Applications/RapidRAW.app/Contents/Resources/resources/libonnxruntime.dylib"
++      # Install vendored webgpu plugin
++      install -Dm755 ${webgpuPluginDarwin} $out/lib/RapidRAW/resources/libonnxruntime_providers_webgpu.dylib
++      patchelf --set-rpath ${lib.makeLibraryPath [ stdenv.cc.cc.lib ]} \
++        $out/lib/RapidRAW/resources/libonnxruntime_providers_webgpu.dylib
+     '';
+ 
+   postFixup =
+```
