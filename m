@@ -1,47 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] npq: 3.27.9 -> 3.27.10
-Date: Mon, 28 Dec 2026 20:00:28 +0000
-Message-ID: <608636.patch.aa5df118a26e@nixpkgs.nixlore.dev>
-In-Reply-To: <608636@nixpkgs.nixlore.dev>
-References: <608636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] flask-dramatiq: fix build; fittrackee: 1.3.8 -> 1.4.0, fix build
+Date: Mon, 28 Dec 2026 15:58:06 +0000
+Message-ID: <608548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608636/commits/aa5df118a26ebc5e5a88ac90804912ad9366b232
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608548
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228155806.Dky4YgnEAU-0JXYGFaRkVSNa8MixFAwdUxgBs2j5Flw@z>
+
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/np/npq/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/np/npq/package.nix b/pkgs/by-name/np/npq/package.nix
-index 86ccd96a71ce..de12d278a52b 100644
---- a/pkgs/by-name/np/npq/package.nix
-+++ b/pkgs/by-name/np/npq/package.nix
-@@ -9,13 +9,13 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "npq";
--  version = "3.27.9";
-+  version = "3.27.10";
- 
-   src = fetchFromGitHub {
-     owner = "lirantal";
-     repo = "npq";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WGCyjWCZOHQXW4qbIWpM8Eb2GeB6mbFcLjWYimJbSrc=";
-+    hash = "sha256-FXDODdZ5uzjnfguvozN8nv7vwbe6XCmaPYZptAmXqkM=";
-   };
- 
-   topPackagesFile = fetchurl {
-@@ -42,7 +42,7 @@ buildNpmPackage (finalAttrs: {
- 
-   stdenv = stdenvNoCC;
- 
--  npmDepsHash = "sha256-A0C5bl/IA2FqY7uqVZ95TYfFewf84DOMP7YrmLl+g/U=";
-+  npmDepsHash = "sha256-eR1GtJOpqdI9Fe/VZ2gzcLc6cFM2fSK/HlFBS5d8Z0E=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/608548
+base-commit: 9aa6952b6835654f61fdaa4d7b2f4a6be8e80009
