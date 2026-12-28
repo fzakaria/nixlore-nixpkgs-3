@@ -1,25 +1,52 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] spidermonkey_140: enable strictDeps, structuredAttrs, use finalAttrs.version, add pkgConfigModules and test
-Date: Fri, 01 Jan 2027 17:56:44 +0000
-Message-ID: <608549.r6585121938@nixpkgs.nixlore.dev>
-In-Reply-To: <608549@nixpkgs.nixlore.dev>
-References: <608549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librepaper: init at 0.0.106
+Date: Mon, 28 Dec 2026 22:16:44 +0000
+Message-ID: <608691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608549#pullrequestreview-6585121938
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608691
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228221644.IMjIkU8BrqnNyTlMJIoe_v-ZqRmpXZS2a2THbEzACSI@z>
 
-Approved.
+Link to the project: https://github.com/LibrePaper/librepaper
 
-Not the package maintainer, but I last touched `spidermonkey_140`.
+## Things done
 
-Changes LGTM. Cherry-picked on top of master, `spidermonkey_140.passthru.tests` pass on x86_64-linux, and `pkgsCross.ppc64-elfv1.spidermonkey_140` also works.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-> I'm just not sure what the `+W` line means?
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Shot in the dark without looking too deep: `strings` extracts ASCII-printable strings from the binary, `W` is 0x57, and the end of the `NT_GNU_BUILD_ID (unique build ID bitstring)` went from a non-ASCII 0xCC to 0x57. Maybe that's all it is?
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608691
+base-commit: c54e7f4b32befdc1645e31acc327b26f65a75f75
