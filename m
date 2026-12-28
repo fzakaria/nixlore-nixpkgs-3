@@ -1,51 +1,70 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro.{beetle-saturn,blastem,flycast,puae2021}: enable on darwin
-Date: Mon, 28 Dec 2026 03:53:01 +0000
-Message-ID: <608338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro.{beetle-saturn,blastem,flycast,puae2021}: enable on darwin
+Date: Mon, 28 Dec 2026 03:53:02 +0000
+Message-ID: <608338.patch.a724d913f7ba@nixpkgs.nixlore.dev>
+In-Reply-To: <608338@nixpkgs.nixlore.dev>
+References: <608338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608338/commits/a724d913f7ba21adbc9048068685be642d1a2d76
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These libretro cores just need `meta.platforms` changes, they already build on darwin as they are.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608338
-base-commit: 2a4d8914b2ee1efc36327617e86401705ccd8166
+ pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix | 1 +
+ pkgs/by-name/li/libretroPackages/cores/blastem.nix       | 2 +-
+ pkgs/by-name/li/libretroPackages/cores/flycast.nix       | 1 +
+ pkgs/by-name/li/libretroPackages/cores/puae2021.nix      | 1 +
+ 4 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
+index eddfe53324b4..54fd32b4d0f0 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
+@@ -21,6 +21,7 @@ mkLibretroCore {
+     homepage = "https://github.com/libretro/beetle-saturn-libretro";
+     license = lib.licenses.gpl2Only;
+     platforms = [
++      "aarch64-darwin"
+       "aarch64-linux"
+       "x86_64-linux"
+     ];
+diff --git a/pkgs/by-name/li/libretroPackages/cores/blastem.nix b/pkgs/by-name/li/libretroPackages/cores/blastem.nix
+index 9d2b950c4545..822d5c393e5f 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/blastem.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/blastem.nix
+@@ -22,6 +22,6 @@ mkLibretroCore {
+     description = "Port of BlastEm to libretro";
+     homepage = "https://github.com/libretro/blastem";
+     license = lib.licenses.gpl3Only;
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+ }
+diff --git a/pkgs/by-name/li/libretroPackages/cores/flycast.nix b/pkgs/by-name/li/libretroPackages/cores/flycast.nix
+index e0a71675e9c0..51e4d124939d 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/flycast.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/flycast.nix
+@@ -31,6 +31,7 @@ mkLibretroCore {
+     homepage = "https://github.com/flyinghead/flycast";
+     license = lib.licenses.gpl2Only;
+     platforms = [
++      "aarch64-darwin"
+       "aarch64-linux"
+       "x86_64-linux"
+     ];
+diff --git a/pkgs/by-name/li/libretroPackages/cores/puae2021.nix b/pkgs/by-name/li/libretroPackages/cores/puae2021.nix
+index 8015694a0a09..03a21a9299e8 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/puae2021.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/puae2021.nix
+@@ -28,6 +28,7 @@ mkLibretroCore {
+     homepage = "https://github.com/libretro/libretro-uae";
+     license = lib.licenses.gpl2Only;
+     platforms = [
++      "aarch64-darwin"
+       "aarch64-linux"
+       "x86_64-linux"
+     ];
