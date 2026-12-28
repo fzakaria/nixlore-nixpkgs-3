@@ -1,44 +1,24 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "yangm97" <yangm97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] abseil-cpp_2026*: add {cmake,pkg}ConfigModules and tests
-Date: Mon, 28 Dec 2026 14:29:37 +0000
-Message-ID: <608481.c8153541111@nixpkgs.nixlore.dev>
-In-Reply-To: <608481@nixpkgs.nixlore.dev>
-References: <608481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/{systemd,console}: fix `localectl list-keymaps` and `list-locales`
+Date: Mon, 28 Dec 2026 14:29:54 +0000
+Message-ID: <445146.c8153548504@nixpkgs.nixlore.dev>
+In-Reply-To: <445146@nixpkgs.nixlore.dev>
+References: <445146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608481#issuecomment-8153541111
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445146#issuecomment-8153548504
+X-GitHub-Login: yangm97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Systemd needs env vars inconsistently on both services and CLI tools, and the reviewer disagreed with global env vars and instead suggested a localectl wrapper, which I never got around to implementing because I disagreed and thought it was a bad idea, and have just been carrying this patch to my local nixpkgs since then
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+That is unfortunate. 
 
-Command: `nixpkgs-review pr 608481 --additional-package abseil-cpp_202601.tests --additional-package abseil-cpp_202608.tests --additional-package abseil-cpp_202605.tests`
-Commit: `a9401c313911e1d5a21c180ed415e6378f5adbfc`
+> Systemd docs [clearly state](https://github.com/systemd/systemd/blob/v260.1/docs/ENVIRONMENT.md?plain=1#L377) that all 3 of these vars should be applicable to both localectl and systemd-localed.
+IMO this could be considered a bug in upstream docs, as, for example, SYSTEMD_XKB_DIRECTORY is clearly not used anywhere other than by localectl itself.
 
----
-### `x86_64-linux`
+It also claims that they apply to `systemd-firstboot`. Has anyone contacted upstream about this docs-implementation disparity? If they are open for a patch that makes the implementation match the current docs, our side would have a much easier time because then we could get rid of the global vars and not wrap `localectl`. 
 
-  ✅ 6 tests built:
-
-- abseil-cpp_202601.tests.cmake-config
-- abseil-cpp_202601.tests.pkg-config
-- abseil-cpp_202605.tests.pkg-config
-- abseil-cpp_202605.tests.cmake-config
-- abseil-cpp_202608.tests.pkg-config
-- abseil-cpp_202608.tests.cmake-config
-
-  ✅ 9 packages built:
-
-- haskellPackages.Allure
-- haskellPackages.sdl2-cairo
-- haskellPackages.sdl2-gfx
-- haskellPackages.sdl2-ttf
-- haskellPackages.sdl2
-- haskellPackages.aoc
-- haskellPackages.LambdaHack
-- haskellPackages.sdl-try-drivers
-- haskellPackages.dear-imgui
+But in the meantime, could you consider merging this with the global variables and maybe a link to an upstream issue in the comments? Because currently, using NixOS with anything other than the default (English) language and keyboard is a rabbit hole of things not working for esoteric reasons (for instance, I only learned about this PR because a broken `localectl` has downstream consequences in KDE Plasma).
