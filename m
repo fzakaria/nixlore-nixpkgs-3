@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb_123: init at 12.3.4
-Date: Mon, 28 Dec 2026 10:01:16 +0000
-Message-ID: <534850.merged.1798452076@nixpkgs.nixlore.dev>
-In-Reply-To: <534850@nixpkgs.nixlore.dev>
-References: <534850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rundeck: 6.4.0 -> 6.4.1
+Date: Mon, 28 Dec 2026 10:01:33 +0000
+Message-ID: <608395.r6528784919@nixpkgs.nixlore.dev>
+In-Reply-To: <608395@nixpkgs.nixlore.dev>
+References: <608395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534850
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608395#pullrequestreview-6528784919
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81f4cb32b950b0ad0382b6459043da5ceb9a2e39.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
