@@ -1,31 +1,50 @@
-From: "bodharma" <bohdan@lesiv.dev>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fhirpy: relax flit-core
-Date: Mon, 28 Dec 2026 15:31:06 +0000
-Message-ID: <608538.patch.c9b2bf9cb32b@nixpkgs.nixlore.dev>
-In-Reply-To: <608538@nixpkgs.nixlore.dev>
-References: <608538@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/32] cudaPackages: various updates, circa 2026-12-27
+Date: Mon, 28 Dec 2026 03:58:16 +0000
+Message-ID: <608339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608538/commits/c9b2bf9cb32b241d48005dff70bde13bdaafa431
-X-GitHub-Login: bodharma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608339
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228035816.1OvwZbcg10vVPC37dqK3FNrrL2_v76VpIsoCFNpNBmQ@z>
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/fhirpy/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/fhirpy/default.nix b/pkgs/development/python-modules/fhirpy/default.nix
-index 75c4a413e65f..868f78f25987 100644
---- a/pkgs/development/python-modules/fhirpy/default.nix
-+++ b/pkgs/development/python-modules/fhirpy/default.nix
-@@ -27,6 +27,8 @@ buildPythonPackage rec {
- 
-   build-system = [ flit-core ];
- 
-+  pythonRelaxBuildSystem = [ "flit-core" ];
-+
-   dependencies = [
-     aiohttp
-     pytz
+GitHub: https://github.com/NixOS/nixpkgs/pull/608339
+base-commit: 6490ced871fc12291ad061a7d4c5269cdab0b58f
