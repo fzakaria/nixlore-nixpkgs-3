@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cosipa" <Cosipa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] f2: 2.2.2 -> 2.3.1
-Date: Mon, 28 Dec 2026 23:46:30 +0000
-Message-ID: <608731.patch.52e63d56cad3@nixpkgs.nixlore.dev>
-In-Reply-To: <608731@nixpkgs.nixlore.dev>
-References: <608731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fido2-manage: 0-unstable-2025-06-06 -> 0.2.3
+Date: Mon, 28 Dec 2026 23:47:43 +0000
+Message-ID: <598263.c8168203724@nixpkgs.nixlore.dev>
+In-Reply-To: <598263@nixpkgs.nixlore.dev>
+References: <598263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608731/commits/52e63d56cad356c7818dd17231a1d1654e9d9798
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598263#issuecomment-8168203724
+X-GitHub-Login: Cosipa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/f2/f2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hi @paepckehh, thanks for working on this!
 
-diff --git a/pkgs/by-name/f2/f2/package.nix b/pkgs/by-name/f2/f2/package.nix
-index 5cadfa2b003e..f3fb7c775858 100644
---- a/pkgs/by-name/f2/f2/package.nix
-+++ b/pkgs/by-name/f2/f2/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "f2";
--  version = "2.2.2";
-+  version = "2.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "ayoisaiah";
-     repo = "f2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Kjq3QTK8FE/UDjy1OAHkzHKuK2EBNHtfDQnFAlyWbYw=";
-+    hash = "sha256-bqhX9rbQrFVzgytiQd+4iD1BuZFkcKs6djfx0fsEjkU=";
-   };
- 
--  vendorHash = "sha256-tkDcC/2EdeNC60vbbRJ3zlsXvOYYkjr0QYO/aeEtQS0=";
-+  vendorHash = "sha256-tH75OI9fTMEKqoTrWgl0d0Jv/M8NNCM7iJOS73we/hI=";
- 
-   ldflags = [
-     "-s"
+As @magicquark already pointed out, I also have an open PR targeting the same release: #585745.
+
+I've read both our implementations, and here are a few things I am doing differently:
+- In addition to token2-piv-tool, I also expose the three companion CLI utilities (token2-fido2-token, token2-fido2-cred and token2-fido2-assert).
+- I apply both upstream token2 libfido2 patches, including upstream's JSON output support for `token2-fido2-token`, which only makes sense if we include that cli in the final package.
+- I use cargoHash with the existing upstream Cargo.lock, avoiding the need to maintain a separate copy in nixpkgs, not sure what is the better approach tho.
+- I don't exclude the non-hardware PIV test suite `test_parse_key`. I submitted an upstream fix (https://github.com/token2/fido2-manage/pull/70) for the test_parse_key issue, which was merged and included in 0.2.3.
+- The existing unstable package explicitly supports Darwin, which I've attempted to preserve in my implementation. I would appreciate someone with access to macOS verifying the build and runtime.
+
+I like the additional CLI error-handling smoke tests and the exposure of the helper derivations through passthru in your implementation, and would be happy to incorporate those into mine. 
+
+I've also noticed some of the review feedback here applies to my implementation as well, particularly the meta.description guidelines and 
+the use of CMake helper functions in libfido2.nix.
+
+Given the overlap, would you be open to consolidating our efforts around #585745? I'd also be happy to add you on the maintainer list if you're interested.
+
+I'd appreciate your thoughts, as well as those of @SuperSandro2000, @magicquark and @Srylax, on how is the best way to proceed.
+
+Thanks!
