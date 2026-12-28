@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubecm: 0.36.0 -> 0.36.1
-Date: Mon, 28 Dec 2026 07:49:13 +0000
-Message-ID: <608379.patch.46fc0ac639f5@nixpkgs.nixlore.dev>
-In-Reply-To: <608379@nixpkgs.nixlore.dev>
-References: <608379@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/6]_cc-wrapper:_use_64=E2=80=90bit_file_and_time_ty?= =?utf-8?q?pes_on_32=E2=80=90bit_platforms?=
+Date: Mon, 28 Dec 2026 07:51:21 +0000
+Message-ID: <578642.rc5071559546@nixpkgs.nixlore.dev>
+In-Reply-To: <578642.patch.585fad98f9ca@nixpkgs.nixlore.dev>
+References: <578642@nixpkgs.nixlore.dev> <578642.patch.585fad98f9ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608379/commits/46fc0ac639f531a29a52f65a949f35f4043026c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642#discussion_r5071559546
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubecm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/cc-wrapper/add-flags.sh b/pkgs/build-support/cc-wrapper/add-flags.sh
+> @@ -51,6 +51,10 @@ if [ -e @out@/nix-support/cc-cflags ]; then
+>      NIX_CFLAGS_COMPILE_@suffixSalt@="$(< @out@/nix-support/cc-cflags) $NIX_CFLAGS_COMPILE_@suffixSalt@"
+>  fi
+> 
+> +if [[ "$cInclude" = 1 ]] && [ -e @out@/nix-support/libc-cflags-before ]; then
+> +    NIX_CFLAGS_COMPILE_BEFORE_@suffixSalt@="$(< @out@/nix-support/libc-cflags) $NIX_CFLAGS_COMPILE_@suffixSalt@"
 
-diff --git a/pkgs/by-name/ku/kubecm/package.nix b/pkgs/by-name/ku/kubecm/package.nix
-index 7467a29167e9..2106961079be 100644
---- a/pkgs/by-name/ku/kubecm/package.nix
-+++ b/pkgs/by-name/ku/kubecm/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kubecm";
--  version = "0.36.0";
-+  version = "0.36.1";
- 
-   src = fetchFromGitHub {
-     owner = "sunny0826";
-     repo = "kubecm";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-oo6oKbeRBqqPoGX3HS3Z/cM6LO3GUj0BylUiV9IVdpo=";
-+    hash = "sha256-CkurIkTKi4Uc7U388ZKH94EwHg8HYI/Wb1JoJOCLBCM=";
-   };
- 
-   vendorHash = "sha256-TqKVywWmMynVcqWjjE9j/mrrgCUVqRMqJZLDoNVgZF0=";
+Should this be `libc-cflags-before`?
