@@ -1,35 +1,35 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openssh: 10.6p2 -> 10.7p2
-Date: Mon, 28 Dec 2026 20:09:13 +0000
-Message-ID: <608642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] various: use finalAttrs for appimage, cleanup pname and Exec=$out/bin
+Date: Mon, 28 Dec 2026 20:11:18 +0000
+Message-ID: <608643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608642
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608643
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228200913.dIrD7WK_5FEAHi1sxRAqjRwbfjyaJB_N89P2IdD9Epg@z>
+Message-ID: <20261228201118.xHfJH_YTkAtr8kXgdoPSH_6787gd6UA2p2pS4ijcCUw@z>
 
-https://www.openssh.org/txt/release-10.7
+dbgate, electron-mail, handheld-daemon-ui, hydralauncher, insomnia
 
-Upstream also released 10.7p1 as 10.7p2 on accident (again): https://lists.mindrot.org/pipermail/openssh-unix-dev/2026-December/043044.html
+this will have rebuilds since I did some driveby cleanup, but the diff is quite straightforward so we should be good.
 
-Previously: https://github.com/NixOS/nixpkgs/pull/397626
+part of #578068
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -52,5 +52,5 @@ Previously: https://github.com/NixOS/nixpkgs/pull/397626
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608642
-base-commit: f1404f9cf9e70e785a1755eb5ceb3d6d9e0cb55c
+GitHub: https://github.com/NixOS/nixpkgs/pull/608643
+base-commit: 0b553c12dd0a34576aebd83ab3080ffd5154cba0
