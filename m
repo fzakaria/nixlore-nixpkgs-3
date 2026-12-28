@@ -1,26 +1,58 @@
-From: "pisemsky" <pisemsky@users.noreply.github.com>
+From: "rachalaraj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] v2raya: 2.2.7.5 -> 2.5.18
-Date: Mon, 07 Dec 2026 18:09:52 +0000
-Message-ID: <593383.c7491515041@nixpkgs.nixlore.dev>
-In-Reply-To: <593383@nixpkgs.nixlore.dev>
-References: <593383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zed-delta: init at 0.33.0
+Date: Mon, 28 Dec 2026 07:29:41 +0000
+Message-ID: <608373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593383#issuecomment-7491515041
-X-GitHub-Login: pisemsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608373
+X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207180952.v_A6_mZNF5vPff3u_aCPCJmZbVXecs6_1F-lZx7K0Co@z>
+Message-ID: <20261228072941.CKGroeKhP1KNuSl_PR8Ar3ndjVlc3WxuOrNgBiIefn8@z>
 
-> The package also provides the GeoIP and GeoSite data files through the v2ray-geoip and v2ray-domain-list-community dependencies.
+Adds [Delta](https://delta.dev), Zed Industries' collaborative AI coding app and CLI, using the official Linux binary releases. The package is marked unfree because Delta itself is proprietary. The attribute is named `zed-delta` because `delta` is already provided by `git-delta`.
 
-Hi, @pouya-abbassi!
+The package installs version 0.33.0 for `x86_64-linux` and `aarch64-linux`, wraps both the `delta` CLI and the `delta-app` desktop binary with nixpkgs runtime libraries, disables the built-in updater, and installs the bundled icons and desktop entry. The desktop entry launches `delta open %U`. Install checks validate the desktop entry, wrapper environment, and shared-library resolution, including using nixpkgs' `libxkbcommon`.
 
-I noticed that you also packaged iran-v2ray-rules, and nixpkgs already has chinese v2ray-rules-dat, and for my location I defined a similar package from https://github.com/runetfreedom/russia-v2ray-rules-dat and used it like this:
+Verified on `x86_64-linux` by building the package, running its install checks and `delta --version`/`--help` and `delta-app --version`, and evaluating/instantiating for `aarch64-linux`. `./ci/nixpkgs-vet.sh master` passes.
 
-```
-  systemd.services.v2raya.environment.V2RAYA_V2RAY_ASSETSDIR = "${pkgs.callPackage ./russia-v2ray-rules-dat.nix { }}/share/v2ray";
-```
+AI assistance disclosure: this contribution was prepared with OpenCode using DeepSeek V4.1 Flash 1214 Free.
 
-So maybe instead of hardcoding two dependencies, it would be better to make an option like `rulesPackage`, which accepts such packages, defaulting to v2ray-rules-dat?
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608373
+base-commit: 9ed74b9b62525ea73c61659585468a44d83400a0
