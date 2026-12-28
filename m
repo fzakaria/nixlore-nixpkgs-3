@@ -1,40 +1,55 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/36] python3Packages.p1monitor: use pytest 9.1
-Date: Mon, 28 Dec 2026 20:15:19 +0000
-Message-ID: <608646.patch.dfd6bf1a7ecf@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/36] python3Packages.lomond: fix hash
+Date: Mon, 28 Dec 2026 20:15:20 +0000
+Message-ID: <608646.patch.e5ad4b222b82@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/dfd6bf1a7ecf426b460dca354deb3b075d33c1e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/e5ad4b222b825588527af1c2b417eb98cce464cb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/p1monitor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/lomond/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/p1monitor/default.nix b/pkgs/development/python-modules/p1monitor/default.nix
-index 5fae1879b76c..1b9fb6d61425 100644
---- a/pkgs/development/python-modules/p1monitor/default.nix
-+++ b/pkgs/development/python-modules/p1monitor/default.nix
-@@ -7,7 +7,7 @@
-   poetry-core,
-   pytest-asyncio,
-   pytest-cov-stub,
--  pytestCheckHook,
-+  pytest9_1CheckHook,
-   syrupy_5,
-   yarl,
+diff --git a/pkgs/development/python-modules/lomond/default.nix b/pkgs/development/python-modules/lomond/default.nix
+index 38296419e5d9..8d8591ff6859 100644
+--- a/pkgs/development/python-modules/lomond/default.nix
++++ b/pkgs/development/python-modules/lomond/default.nix
+@@ -13,16 +13,16 @@
+   pytestCheckHook,
  }:
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     aresponses
-     pytest-asyncio
-     pytest-cov-stub
--    pytestCheckHook
-+    pytest9_1CheckHook
-     syrupy_5
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "lomond";
+   version = "0.3.4";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "wildfoundry";
+-    repo = "dataplicity-${pname}";
+-    rev = "b30dad3cc38d5ff210c5dd01f8c3c76aa6c616d1";
+-    hash = "sha256-aD8yJZSdfQFDgiRARYTNjT2jMORRPN86R0BRVSPAzVM=";
++    repo = "dataplicity-lomond";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-cRdTvYvev67wi77ZPvzOmN1kTPIt3PKwrTPzCX4UFMI=";
+   };
+ 
+   postPatch = ''
+@@ -54,9 +54,10 @@ buildPythonPackage rec {
    ];
  
+   meta = {
++    changelog = "https://github.com/wildfoundry/dataplicity-lomond/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Websocket Client Library";
+     homepage = "https://github.com/wildfoundry/dataplicity-lomond";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ jamiemagee ];
+   };
+-}
++})
