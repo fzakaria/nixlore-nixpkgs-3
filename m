@@ -1,32 +1,20 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] alive2: 21.0 -> 23.0
-Date: Mon, 28 Dec 2026 07:26:43 +0000
-Message-ID: <608292.rc5071372707@nixpkgs.nixlore.dev>
-In-Reply-To: <608292.patch.56958b6cc783@nixpkgs.nixlore.dev>
-References: <608292@nixpkgs.nixlore.dev> <608292.patch.56958b6cc783@nixpkgs.nixlore.dev>
+Date: Mon, 28 Dec 2026 08:19:12 +0000
+Message-ID: <608292.r6527222174@nixpkgs.nixlore.dev>
+In-Reply-To: <608292@nixpkgs.nixlore.dev>
+References: <608292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608292#discussion_r5071372707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608292#pullrequestreview-6527222174
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228072643.llWdL1my2s8TaqTE7P7MCy99Vsqp3n9AEsLRU17anaE@z>
+Message-ID: <20261228081912.84CxdG572lEkoFVuAK9lgQ41eJkG_LpfuYlu-aMXktU@z>
 
-> diff --git a/pkgs/by-name/al/alive2/package.nix b/pkgs/by-name/al/alive2/package.nix
-> @@ -42,24 +55,40 @@ clangStdenv.mkDerivation (finalAttrs: {
-> [...]
->      ALIVE2_HOME = "$PWD";
-> -    LLVM2_HOME = "${llvm}";
-> +    LLVM2_HOME = "${llvmPackages.llvm}";
->      LLVM2_BUILD = "$LLVM2_HOME/build";
->    };
->  
-> +  preConfigure = ''
-> +    cmakeFlagsArray+=("-DTEST_NTHREADS=$NIX_BUILD_CORES")
+Approved.
 
-**non-blocking:** we can do this since `__structuredAttrs` is enabled:
+LGTM.
 
-```suggestion
-    appendToVar cmakeFlags "-DTEST_NTHREADS=$NIX_BUILD_CORES"
-```
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
