@@ -1,77 +1,17 @@
-From: "ivann" <ivann@0xf.re>
+From: "M0NsTeRRR" <M0NsTeRRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maki: init at 0.8.3
-Date: Mon, 28 Dec 2026 20:53:37 +0000
-Message-ID: <608661.patch.a890ff7243ac@nixpkgs.nixlore.dev>
-In-Reply-To: <608661@nixpkgs.nixlore.dev>
-References: <608661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.tombi-toml.tombi: 1.12.0 -> 1.12.10
+Date: Mon, 28 Dec 2026 20:53:41 +0000
+Message-ID: <608470.r6536347763@nixpkgs.nixlore.dev>
+In-Reply-To: <608470@nixpkgs.nixlore.dev>
+References: <608470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608661/commits/a890ff7243ace6115c3baaef7b71e4590b66058f
-X-GitHub-Login: iv-nn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608470#pullrequestreview-6536347763
+X-GitHub-Login: M0NsTeRRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maki/package.nix | 52 ++++++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/ma/maki/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/ma/maki/package.nix b/pkgs/by-name/ma/maki/package.nix
-new file mode 100644
-index 000000000000..ffca1eaaeebb
---- /dev/null
-+++ b/pkgs/by-name/ma/maki/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  zstd,
-+  aws-lc,
-+  cmake,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "maki";
-+  version = "0.8.3";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "tontinton";
-+    repo = "maki";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-XdIMnGp9QJDPXyKjzxdaKPBIJCWmj2P90MdvjM02knE=";
-+  };
-+
-+  cargoHash = "sha256-KBgRS70sL0gACnl8+7+D2+AEVdVbnS9hWTFBWbvl6wQ=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    cmake
-+  ];
-+
-+  dontUseCmakeConfigure = true;
-+
-+  buildInputs = [
-+    zstd
-+    aws-lc
-+  ];
-+
-+  env.MAKI_DISABLE_UPDATE = "1";
-+
-+  useNextest = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "An efficient AI coding agent extendable by neovim-like Lua plugins";
-+    homepage = "https://github.com/tontinton/maki";
-+    changelog = "https://github.com/tontinton/maki/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ iv-nn ];
-+    mainProgram = "maki";
-+  };
-+})
+Reviewed-by: M0NsTeRRR <M0NsTeRRR@users.noreply.github.com>
