@@ -1,71 +1,61 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] openssh: add updateScript, link changelog to release
-Date: Mon, 28 Dec 2026 23:21:37 +0000
-Message-ID: <608718.patch.4c871d3a6779@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] openssh: rename withLdns to withExperimentalLdns
+Date: Mon, 28 Dec 2026 23:21:38 +0000
+Message-ID: <608718.patch.f37e444a2710@nixpkgs.nixlore.dev>
 In-Reply-To: <608718@nixpkgs.nixlore.dev>
 References: <608718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718/commits/4c871d3a6779a576b775007f60c2fb1e4ebe5175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718/commits/f37e444a271051c70b20bdd81b6ceb4b35a46971
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228232137.RyhCmIz-Q1yxMGcu3QoCZZkLk0WJLIXi1tow3pQle-M@z>
+Message-ID: <20261228232138.iJWUFbz0V0rsOJHvVbGfyCeSU--Q-QDjn4sOQu1ZlUI@z>
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/op/openssh/generic.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/by-name/op/openssh/generic.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/op/openssh/generic.nix b/pkgs/by-name/op/openssh/generic.nix
-index 8c21d8e3b1c4..4f283e16c645 100644
+index 4f283e16c645..0159aee52307 100644
 --- a/pkgs/by-name/op/openssh/generic.nix
 +++ b/pkgs/by-name/op/openssh/generic.nix
-@@ -6,7 +6,7 @@
-   extraPatches ? _: [ ],
-   extraConfigureFlags ? [ ],
-   maintainers ? _: [ ],
--}:
-+}@args:
- 
- {
-   lib,
-@@ -16,6 +16,7 @@
-   pkgs,
-   fetchurl,
-   fetchpatch,
-+  directoryListingUpdater,
-   autoreconfHook,
-   withAudit ? false,
-   audit,
-@@ -58,6 +59,7 @@ assert withFIDO -> withSecurityKey;
- 
- stdenv.mkDerivation (finalAttrs: {
-   inherit pname version;
-+  pos = builtins.unsafeGetAttrPos "version" args;
- 
-   src = fetchurl {
-     url = "mirror://openbsd/OpenSSH/portable/openssh-${finalAttrs.version}.tar.gz";
-@@ -281,6 +283,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     inherit withKerberos;
-+    updateScript = directoryListingUpdater {
-+      pname = "openssh";
-+      url = "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/";
-+      # Skip openssh-*-vs-openbsd.diff.gz
-+      extraRegex = "[\\d.]+p\\d+";
-+    };
-     tests =
-       let
-         withThisSsh =
-@@ -309,7 +317,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Implementation of the SSH protocol${extraDesc}";
-     homepage = "https://www.openssh.com/";
--    changelog = "https://www.openssh.com/releasenotes.html";
-+    changelog = "https://www.openssh.com/releasenotes.html#${finalAttrs.version}";
-     license = lib.licenses.bsd2;
-     platforms = lib.platforms.unix ++ lib.platforms.windows;
-     maintainers = maintainers lib;
+@@ -32,6 +32,9 @@
+   etcDir ? "/etc/ssh",
+   withKerberos ? false,
+   withLdns ? false,
++  withExperimentalLdns ?
++    lib.warnIf withLdns "openssh: `withLdns` has been renamed to `withExperimentalLdns`"
++      withLdns,
+   withSelinux ? false,
+   libselinux,
+   bashNonInteractive,
+@@ -123,7 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ [ (if linkOpenssl then openssl else libxcrypt) ]
+   ++ lib.optional withFIDO libfido2
+   ++ lib.optional withKerberos krb5
+-  ++ lib.optional withLdns ldns
++  ++ lib.optional withExperimentalLdns ldns
+   ++ lib.optional withPAM pam
+   ++ lib.optional withSelinux libselinux
+   ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive
+@@ -147,7 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
+     // lib.optionalAttrs stdenv.hostPlatform.isStatic {
+       NIX_LDFLAGS = lib.concatStringsSep " " (
+         lib.optional withKerberos "-lkeyutils"
+-        ++ lib.optional withLdns "-lcrypto"
++        ++ lib.optional withExperimentalLdns "-lcrypto"
+         ++ lib.optionals withAudit [
+           "-laudit"
+           "-lcap-ng"
+@@ -175,7 +178,7 @@ stdenv.mkDerivation (finalAttrs: {
+   )
+   ++ lib.optional stdenv.hostPlatform.isDarwin "--disable-libutil"
+   ++ lib.optional (!linkOpenssl) "--without-openssl"
+-  ++ lib.optional withLdns (
++  ++ lib.optional withExperimentalLdns (
+     if lib.versionAtLeast finalAttrs.version "10.7" then "--with-experimental-ldns" else "--with-ldns"
+   )
+   ++ lib.optional stdenv.hostPlatform.isOpenBSD "--with-bsd-auth"
