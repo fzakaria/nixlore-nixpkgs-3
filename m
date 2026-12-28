@@ -1,96 +1,36 @@
-From: "DESPsyched" <priyanshu.tripathi@deshaw.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyremctl: rename from remctl
-Date: Mon, 28 Dec 2026 06:14:18 +0000
-Message-ID: <608362.patch.3db61a4c369d@nixpkgs.nixlore.dev>
-In-Reply-To: <608362@nixpkgs.nixlore.dev>
-References: <608362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplotask: 1.21.0 -> 1.22.0
+Date: Mon, 28 Dec 2026 06:14:26 +0000
+Message-ID: <608312.c8141226693@nixpkgs.nixlore.dev>
+In-Reply-To: <608312@nixpkgs.nixlore.dev>
+References: <608312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608362/commits/3db61a4c369db6882f5754dc9856de35dd7a8238
-X-GitHub-Login: DESPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608312#issuecomment-8141226693
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Match upstream's library name
----
- .../python-modules/pyremctl/default.nix        | 18 ++++++++++++++++++
- .../python-modules/remctl/default.nix          | 17 -----------------
- pkgs/top-level/python-aliases.nix              |  1 +
- pkgs/top-level/python-packages.nix             |  2 +-
- 4 files changed, 20 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyremctl/default.nix
- delete mode 100644 pkgs/development/python-modules/remctl/default.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyremctl/default.nix b/pkgs/development/python-modules/pyremctl/default.nix
-new file mode 100644
-index 000000000000..b4a883edf660
---- /dev/null
-+++ b/pkgs/development/python-modules/pyremctl/default.nix
-@@ -0,0 +1,18 @@
-+{
-+  buildPythonPackage,
-+  remctl-c, # remctl from pkgs, not from pythonPackages
-+}:
-+
-+buildPythonPackage {
-+  pname = "pyremctl";
-+  format = "setuptools";
-+
-+  inherit (remctl-c)
-+    meta
-+    src
-+    version
-+    ;
-+  setSourceRoot = "sourceRoot=$(echo */python)";
-+
-+  buildInputs = [ remctl-c ];
-+}
-diff --git a/pkgs/development/python-modules/remctl/default.nix b/pkgs/development/python-modules/remctl/default.nix
-deleted file mode 100644
-index 908334b1cfe1..000000000000
---- a/pkgs/development/python-modules/remctl/default.nix
-+++ /dev/null
-@@ -1,17 +0,0 @@
--{
--  buildPythonPackage,
--  remctl-c, # remctl from pkgs, not from pythonPackages
--}:
--
--buildPythonPackage {
--  format = "setuptools";
--  inherit (remctl-c)
--    meta
--    pname
--    src
--    version
--    ;
--  setSourceRoot = "sourceRoot=$(echo */python)";
--
--  buildInputs = [ remctl-c ];
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index c387956404d8..4591f2d7162b 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -747,6 +747,7 @@ mapAliases {
-   readme_renderer = throw "'readme_renderer' has been renamed to/replaced by 'readme-renderer'"; # Converted to throw 2025-10-29
-   readthedocs-sphinx-ext = throw "'readthedocs-sphinx-ext' has been removed because it was archived upstream."; # added 2025-12-03
-   recursivePthLoader = throw "'recursivePthLoader' has been renamed to/replaced by 'recursive-pth-loader'"; # Converted to throw 2025-10-29
-+  remctl = warnAlias "'remctl' has been renamed to 'pyremctl'" pyremctl; # added 2026-12-28
-   repeated_test = throw "'repeated_test' has been renamed to/replaced by 'repeated-test'"; # Converted to throw 2025-10-29
-   repoze_lru = throw "'repoze_lru' has been renamed to/replaced by 'repoze-lru'"; # Converted to throw 2025-10-29
-   repoze_sphinx_autointerface = throw "'repoze_sphinx_autointerface' has been renamed to/replaced by 'repoze-sphinx-autointerface'"; # Converted to throw 2025-10-29
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b12fa0adba8a..0da0d1f85e77 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18509,7 +18509,7 @@ self: super: with self; {
- 
-   rembg = callPackage ../development/python-modules/rembg { };
- 
--  remctl = callPackage ../development/python-modules/remctl { remctl-c = pkgs.remctl; };
-+  pyremctl = callPackage ../development/python-modules/pyremctl { remctl-c = pkgs.remctl; };
- 
-   remi = callPackage ../development/python-modules/remi { };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 608312`
+Commit: [`30e2e9c42b78bebf0532c4b6bcb5e8550eb78194`](https://github.com/NixOS/nixpkgs/commit/30e2e9c42b78bebf0532c4b6bcb5e8550eb78194) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30e2e9c42b78bebf0532c4b6bcb5e8550eb78194..pull/608312/head))
+Merge: [`84ef4f5ccc1b48fe2bed05ba22fdd3103b88c1fc`](https://github.com/NixOS/nixpkgs/commit/84ef4f5ccc1b48fe2bed05ba22fdd3103b88c1fc)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/52235407919/attempts/1
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- simplotask
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- simplotask
