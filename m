@@ -1,34 +1,32 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.weblate-fonts: substituteInPlace -> pythonRelaxBuildSystem for uv_build
-Date: Mon, 28 Dec 2026 03:20:55 +0000
-Message-ID: <608326.patch.d643dbb4a555@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.wtforms-htmx-components: substituteInPlace -> pythonRelaxBuildSystem for uv_build
+Date: Mon, 28 Dec 2026 03:20:56 +0000
+Message-ID: <608326.patch.27f11ff04da5@nixpkgs.nixlore.dev>
 In-Reply-To: <608326@nixpkgs.nixlore.dev>
 References: <608326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326/commits/d643dbb4a5553fc4d5d1cc304018fa60e773579f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326/commits/27f11ff04da57ddfb0e5d5e653606289747d8ba6
 X-GitHub-Login: alejandro-angulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/weblate-fonts/default.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+ .../python-modules/wtforms-htmx-components/default.nix       | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/weblate-fonts/default.nix b/pkgs/development/python-modules/weblate-fonts/default.nix
-index 16ebaa69bdbc..c48f4fb2c0da 100644
---- a/pkgs/development/python-modules/weblate-fonts/default.nix
-+++ b/pkgs/development/python-modules/weblate-fonts/default.nix
-@@ -19,12 +19,7 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-JFnLi7ezme3yNo8e0Xjmvf/ejSaeTzzaJD5CMK4I9QM=";
+diff --git a/pkgs/development/python-modules/wtforms-htmx-components/default.nix b/pkgs/development/python-modules/wtforms-htmx-components/default.nix
+index aa635c0b54ae..dfb838a7fcfb 100644
+--- a/pkgs/development/python-modules/wtforms-htmx-components/default.nix
++++ b/pkgs/development/python-modules/wtforms-htmx-components/default.nix
+@@ -22,10 +22,7 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-1bPQpG8AFP5yNKubFNAHw+Y4kDxpPjFVZ+mA4XJyucc=";
    };
  
 -  postPatch = ''
 -    substituteInPlace pyproject.toml \
--      --replace-fail \
--        "uv_build>=0.9.15,<0.10.0" \
--        "uv_build"
+-      --replace-fail 'uv_build>=0.13.1,<0.14' 'uv_build'
 -  '';
 +  pythonRelaxBuildSystem = [ "uv_build" ];
  
