@@ -1,57 +1,38 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] openssh: clean up and move to by-name
-Date: Mon, 28 Dec 2026 23:21:27 +0000
-Message-ID: <608718@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] openssh: fix CPE
+Date: Mon, 28 Dec 2026 23:21:28 +0000
+Message-ID: <608718.patch.3b997b79750a@nixpkgs.nixlore.dev>
+In-Reply-To: <608718@nixpkgs.nixlore.dev>
+References: <608718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718/commits/3b997b79750a6250898d0ab8913103bf0e5c3ce9
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228232127.NfBQ33L2YX1XxBqnr5Byi-jVANoyZDZBYxDy31faHXQ@z>
+Message-ID: <20261228232128.5Ur_pwZ8iTMYKwIouJqkF1oyUbp70Tv8jfca1EJZSYQ@z>
 
-Depends on https://github.com/NixOS/nixpkgs/pull/608642
-
-- `openssh:10.7p2:*` is now `openssh:10.7:p2`, the form NVD uses (e.g. `openssh:10.6:p2`). Also sets `product` so HPN and GSSAPI match OpenSSH CVEs.
-- The source URL, patches and ldns flag now follow overridden `version`s. Overriding to 10.6p2 no longer silently skips the 10.6 patches.
-- `opensshPackages` now exposes the top-level packages instead of separate builds without `etcDir` set. Anyone using it will have their `/etc/ssh` config applied, which was silently ignored before.
-- Package tests for HPN and GSSAPI now use their own `ssh` client and initrd `sshd`, instead of the main `openssh`. This also makes it so that the no-openssl and no-PAM servers in the package tests now actually lack openssl and PAM.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Anish Pallati <i@anish.land>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608718
-base-commit: c210392b23556cef81f36eb754c4bae766331bd2
+ pkgs/tools/networking/openssh/common.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+index 1467c8a060cd..e5975b3e3db8 100644
+--- a/pkgs/tools/networking/openssh/common.nix
++++ b/pkgs/tools/networking/openssh/common.nix
+@@ -306,7 +306,12 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = extraMeta.maintainers or [ ];
+     teams = [ lib.teams.security-review ];
+     mainProgram = "ssh";
+-    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "openbsd" finalAttrs.version;
++    identifiers.cpeParts = {
++      vendor = "openbsd";
++      product = "openssh";
++      version = lib.head (lib.splitString "p" finalAttrs.version);
++      update = "p${lib.last (lib.splitString "p" finalAttrs.version)}";
++    };
+   }
+   // extraMeta;
+ })
