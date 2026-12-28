@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.typecode-libmagic: fix metadata version mismatch
-Date: Mon, 28 Dec 2026 17:32:41 +0000
-Message-ID: <608591.patch.1f289659226a@nixpkgs.nixlore.dev>
-In-Reply-To: <608591@nixpkgs.nixlore.dev>
-References: <608591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/audiobookshelf: harden systemd service
+Date: Mon, 28 Dec 2026 17:32:53 +0000
+Message-ID: <608527.c8158662851@nixpkgs.nixlore.dev>
+In-Reply-To: <608527@nixpkgs.nixlore.dev>
+References: <608527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608591/commits/1f289659226a6bfdc7bba6c74801097a9cd357ef
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608527#issuecomment-8158662851
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1f289659226a6bfdc7bba6c74801097a9cd357ef is not available, so this message has no patch.]
+Tested it on my own audiobookshelf setup and it works. I’d add a release notes entry for the ProtectHome bit.
