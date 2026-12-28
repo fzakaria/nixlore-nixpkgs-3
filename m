@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: 10.6p2 -> 10.7p2
-Date: Mon, 28 Dec 2026 20:09:47 +0000
-Message-ID: <608642.c8162852507@nixpkgs.nixlore.dev>
-In-Reply-To: <608642@nixpkgs.nixlore.dev>
-References: <608642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strata-cli: 0.2.40 -> 0.2.44
+Date: Mon, 28 Dec 2026 20:10:04 +0000
+Message-ID: <608030.merged.1798488604@nixpkgs.nixlore.dev>
+In-Reply-To: <608030@nixpkgs.nixlore.dev>
+References: <608030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608642#issuecomment-8162852507
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608030
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably could use a release note (working on that now as the final tests run) but getting this up for review.
+Merged into master as 43b2ad8e2c3ff14e07ac3b44db5c09c6c396b064.
