@@ -1,34 +1,34 @@
 From: "VuiMuich" <vuimuich@quantentunnel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] djv: add vuimuich to maintainers
-Date: Mon, 28 Dec 2026 00:55:41 +0000
-Message-ID: <608285.patch.386a822abd7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] feather-tk: add vuimuich to maintainers
+Date: Mon, 28 Dec 2026 00:55:42 +0000
+Message-ID: <608285.patch.6fe491b15788@nixpkgs.nixlore.dev>
 In-Reply-To: <608285@nixpkgs.nixlore.dev>
 References: <608285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/386a822abd7dba232530b14df5289b398d994351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/6fe491b15788fe9a5a7b8b63df9a925aa157c1c0
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dj/djv/package.nix | 5 ++++-
+ pkgs/by-name/fe/feather-tk/package.nix | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/dj/djv/package.nix b/pkgs/by-name/dj/djv/package.nix
-index 9d6b9d156ca0..873afcd6c1db 100644
---- a/pkgs/by-name/dj/djv/package.nix
-+++ b/pkgs/by-name/dj/djv/package.nix
-@@ -80,7 +80,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Professional review software for VFX, animation, and film production";
-     homepage = "https://darbyjohnston.github.io/DJV/";
-     platforms = with lib.platforms; linux ++ darwin;
--    maintainers = with lib.maintainers; [ blitz ];
+diff --git a/pkgs/by-name/fe/feather-tk/package.nix b/pkgs/by-name/fe/feather-tk/package.nix
+index 06b6259b10bd..1bbba5c42627 100644
+--- a/pkgs/by-name/fe/feather-tk/package.nix
++++ b/pkgs/by-name/fe/feather-tk/package.nix
+@@ -95,7 +95,10 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Lightweight toolkit for building cross-platform applications";
+     homepage = "https://github.com/grizzlypeak3d/feather-tk";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ liberodark ];
 +    maintainers = with lib.maintainers; [
-+      blitz
++      liberodark
 +      vuimuich
 +    ];
-     license = lib.licenses.bsd3;
-     mainProgram = "djv";
-   };
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     badPlatforms = [
+       # Broken on darwin with latest SDK, see https://github.com/grizzlypeak3d/feather-tk/issues/1
