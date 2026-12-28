@@ -1,31 +1,32 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] edk2-uefi-shell: remove redundant strictDeps
-Date: Mon, 28 Dec 2026 03:15:01 +0000
-Message-ID: <608323.patch.0daa1050a85b@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] OVMF-xen: remove redundant structuredAttrs
+Date: Mon, 28 Dec 2026 03:15:02 +0000
+Message-ID: <608323.patch.64ea8aea38af@nixpkgs.nixlore.dev>
 In-Reply-To: <608323@nixpkgs.nixlore.dev>
 References: <608323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608323/commits/0daa1050a85b188ad2beffb808dcdaf225d2a1ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608323/commits/64ea8aea38af7ceea3ecf5c6387b99381e51fb3e
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228031501.t2BfvoLERGXb2fC-e1ltYtz_jcrAyYM1jCgpdh2Xjd8@z>
+Message-ID: <20261228031502._GxbT8aHLrgOavsfPdO5Va7hyUNXS76TXLYYyGvlN1Y@z>
 
 ---
- pkgs/by-name/ed/edk2-uefi-shell/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/ov/OVMF-xen/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/ed/edk2-uefi-shell/package.nix b/pkgs/by-name/ed/edk2-uefi-shell/package.nix
-index bcb59b8bea0a..3a701762e63e 100644
---- a/pkgs/by-name/ed/edk2-uefi-shell/package.nix
-+++ b/pkgs/by-name/ed/edk2-uefi-shell/package.nix
-@@ -21,7 +21,6 @@ edk2.mkDerivation "ShellPkg/ShellPkg.dsc" (finalAttrs: {
-     llvmPackages.bintools
-     llvmPackages.llvm
-   ];
--  strictDeps = true;
+diff --git a/pkgs/by-name/ov/OVMF-xen/package.nix b/pkgs/by-name/ov/OVMF-xen/package.nix
+index 2b985e22c141..f6e741e89fb1 100644
+--- a/pkgs/by-name/ov/OVMF-xen/package.nix
++++ b/pkgs/by-name/ov/OVMF-xen/package.nix
+@@ -6,8 +6,6 @@
+   metaPlatforms = builtins.filter (lib.hasPrefix "x86_64-") OVMF.meta.platforms;
+ }).overrideAttrs
+   (oldAttrs: {
+-    __structuredAttrs = true;
+-
+     pname = "OVMF-xen";
  
-   env = {
-     # Set explicitly to use Python 3 from nixpkgs. Otherwise, the build system will detect and try to
+     meta = oldAttrs.meta // {
