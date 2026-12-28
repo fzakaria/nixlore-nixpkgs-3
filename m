@@ -1,32 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.11] python3Packages.oelint-parser: 8.14.0 -> 8.14.1, oelint-adv: 9.16.0 -> 9.16.1
-Date: Mon, 28 Dec 2026 11:06:25 +0000
-Message-ID: <608416.c8148185132@nixpkgs.nixlore.dev>
-In-Reply-To: <608416@nixpkgs.nixlore.dev>
-References: <608416@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libretro-fbalpha2012
+Date: Mon, 28 Dec 2026 11:06:36 +0000
+Message-ID: <503990.c8148189503@nixpkgs.nixlore.dev>
+In-Reply-To: <503990@nixpkgs.nixlore.dev>
+References: <503990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608416#issuecomment-8148185132
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503990#issuecomment-8148189503
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 608416`
-Commit: `481078c95d022a85fe538b3d29dfe44d521d731e`
-
----
-### `x86_64-linux`
-
-  ✅ 6 packages built:
-
-- python314Packages.oelint-parser
-- python314Packages.oelint-data
-- oelint-adv
-- bitbake-language-server
-- python313Packages.oelint-parser
-- python313Packages.oelint-data
+Fixed by https://github.com/NixOS/nixpkgs/pull/502738
