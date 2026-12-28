@@ -1,31 +1,38 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-public-proxy: 4.2.0 -> 4.3.1
+Subject: [PATCH 1/1] flashmq: 1.27.4 -> 1.27.5
 Date: Mon, 28 Dec 2026 23:40:28 +0000
-Message-ID: <608552.c8168043255@nixpkgs.nixlore.dev>
-In-Reply-To: <608552@nixpkgs.nixlore.dev>
-References: <608552@nixpkgs.nixlore.dev>
+Message-ID: <608728.patch.10e921a34095@nixpkgs.nixlore.dev>
+In-Reply-To: <608728@nixpkgs.nixlore.dev>
+References: <608728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608552#issuecomment-8168043255
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608728/commits/10e921a34095c76547500dc33c35611d376e164c
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 608552 --additional-package immich-public-proxy.tests`
-Commit: `a18bbbe5bae8ba0b1c0dbcdeee66e61887f56bb4`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/fl/flashmq/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  ✅ 1 test built:
-
-- immich-public-proxy.tests.immich-public-proxy
-
-  ✅ 1 package built:
-
-- immich-public-proxy
+diff --git a/pkgs/by-name/fl/flashmq/package.nix b/pkgs/by-name/fl/flashmq/package.nix
+index d8b2fb54001b..ce69a199653b 100644
+--- a/pkgs/by-name/fl/flashmq/package.nix
++++ b/pkgs/by-name/fl/flashmq/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "flashmq";
+-  version = "1.27.4";
++  version = "1.27.5";
+ 
+   src = fetchFromGitHub {
+     owner = "halfgaar";
+     repo = "FlashMQ";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-es7o90gmNEO9TQPKd3vEC7xJMnt/XLmviPety9v+0IY=";
++    hash = "sha256-hOLzCFl6koQEdTljTZUcOHsd9bGc2pe8oraeqqTUX9k=";
+   };
+ 
+   nativeBuildInputs = [
