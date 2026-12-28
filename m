@@ -1,33 +1,24 @@
-From: "manojmanivannan" <manojmanivannan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tailremote: init at 2.5.1
-Date: Mon, 28 Dec 2026 19:12:41 +0000
-Message-ID: <608618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] cosh: 0.4.2 -> 0.4.3
+Date: Mon, 28 Dec 2026 19:14:39 +0000
+Message-ID: <608620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608618
-X-GitHub-Login: manojmanivannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608620
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228191241._x60k9xsIn8fftpn932KxfLyBgKi5JsBB4VEuCrhAIg@z>
 
-Adds tailremote 2.5.1, a native Wayland remote desktop host that streams over
-WebRTC via Tailscale or LAN. Built from upstream's CMake project; installs the
-web UI, a systemd user unit and a desktop entry.
+Bot-based backport to `release-26.11`, triggered by a label in #608284.
 
-Things done:
-- [x] Follows CONTRIBUTING.md and the automation/AI policy.
-- [x] Built on x86_64-linux.
-- [x] Basic functionality tested: --version, --help, and headless Hub render.
-- [ ] nixpkgs-review not run.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-AI assistance: Claude Code (deepseek-v4.1-flash) was used to draft this
-package; the submitter reviewed and tested it. Commits carry an Assisted-by
-trailer.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-Reviewed by Human
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608618
-base-commit: f02081ed694d12e99cb9afce8c75e4f31507a12d
+GitHub: https://github.com/NixOS/nixpkgs/pull/608620
+base-commit: 0f5b65be7c303103049a2807c10eeaea380fa8ff
