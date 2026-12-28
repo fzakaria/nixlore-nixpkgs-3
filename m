@@ -1,69 +1,93 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] container: 1.5.0 -> 1.8.0
-Date: Mon, 28 Dec 2026 22:28:48 +0000
-Message-ID: <608693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] container: 1.5.0 -> 1.8.0
+Date: Mon, 28 Dec 2026 22:28:49 +0000
+Message-ID: <608693.patch.bd3116ae1d0d@nixpkgs.nixlore.dev>
+In-Reply-To: <608693@nixpkgs.nixlore.dev>
+References: <608693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608693/commits/bd3116ae1d0d73983af5e3b005e9cb7f598e1f65
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 - Minimum macOS version supported is now macOS 26.
 
 - Update list of plugins.
 
-  New "build" and "builder" plugins are annoyingly named "container-build" and "container-builder" in build directory.
+  New "build" and "builder" plugins are annoyingly named
+  "container-build" and "container-builder" in build directory.
 
-  "cluster" plugin has a `cluster-shim` binary in official release, but it cannot be built as it requires to have the container service running, because [it is built in a container][0].
+  "cluster" plugin has a `cluster-shim` binary in official release, but
+  it cannot be built as it requires to have the container service
+  running, because it is built in a container [0].
 
 [0]: https://github.com/apple/container/blob/1.8.0/BUILDING.md#building-cluster-shim
-
-Releases:
-
-- https://github.com/apple/container/releases#release-1.6.0
-- https://github.com/apple/container/releases#release-1.6.1
-- https://github.com/apple/container/releases#release-1.7.1
-- https://github.com/apple/container/releases#release-1.8.0
-
 ---
+ pkgs/by-name/co/container/package.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/608693
-base-commit: c54e7f4b32befdc1645e31acc327b26f65a75f75
+diff --git a/pkgs/by-name/co/container/package.nix b/pkgs/by-name/co/container/package.nix
+index b9abb47b07dd..44b8818feaa0 100644
+--- a/pkgs/by-name/co/container/package.nix
++++ b/pkgs/by-name/co/container/package.nix
+@@ -21,22 +21,26 @@
+ 
+ let
+   plugins = {
++    build = "ContainerBuild";
++    builder = "ContainerBuilder";
++    cluster = "Cluster";
++    cluster-hoststore = "ClusterHostStore";
+     container-runtime-linux = "RuntimeLinux";
+     container-network-vmnet = "NetworkVmnet";
++    container-core-clusters = "CoreClusters";
+     container-core-images = "CoreImages";
+     machine-apiserver = "MachineAPIServer";
+-    k8s = "K8s";
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "container";
+-  version = "1.5.0";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "apple";
+     repo = "container";
+     tag = finalAttrs.version;
+-    hash = "sha256-RJBtzWD/jTobi5VmwivInxpRFDAQ7MrHW2e3CNUxE1k=";
++    hash = "sha256-058N0Wbp2nYaRo8Ba14+6O0ncgjoehrSuXaxsbbqJw0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -49,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     apple-sdk_26
+-    (darwinMinVersionHook "15.0")
++    (darwinMinVersionHook "26.0")
+     libarchive
+     zlib
+     bzip2
+@@ -59,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   swiftpmDeps = fetchSwiftPMDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-pKk4/AGmtumu/+JZmTIIqXiGw3zRGD79duIgteIVS+4=";
++    hash = "sha256-fJtEVHFpHHeQh3ZaFJ961RKVjzAv0g89j906T+aOnF0=";
+   };
+ 
+   # Sources/Plugins/MachineAPIServer/Resources/{init,create-user.sh}
+@@ -82,8 +86,9 @@ stdenv.mkDerivation (finalAttrs: {
+     install -Dm755 "$binPath/container-apiserver" "$out/bin/container-apiserver"
+     ${lib.concatStringsSep "\n" (
+       lib.mapAttrsToList (name: directory: ''
++        pluginBin=${if lib.elem name [ "build" "builder" ] then "container-${name}" else name}
+         pluginDir="$out/libexec/container/plugins/${name}"
+-        install -Dm755 "$binPath/${name}" "$pluginDir/bin/${name}"
++        install -Dm755 "$binPath/$pluginBin" "$pluginDir/bin/${name}"
+         install -Dm644 Sources/Plugins/${directory}/config.toml "$pluginDir/config.toml"
+         if [ -d Sources/Plugins/${directory}/Resources ]; then
+           cp -R Sources/Plugins/${directory}/Resources "$pluginDir/resources"
