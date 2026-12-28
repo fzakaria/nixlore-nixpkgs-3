@@ -1,15 +1,17 @@
-From: "kpghostfox" <kpghostfox@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] nixos/kopia: init module
-Date: Mon, 28 Dec 2026 22:41:42 +0000
-Message-ID: <494870.c8166673432@nixpkgs.nixlore.dev>
-In-Reply-To: <494870@nixpkgs.nixlore.dev>
-References: <494870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherlock: fix Python metadata check by matching pname to sherlock-project
+Date: Mon, 28 Dec 2026 22:42:03 +0000
+Message-ID: <608465.r6537450357@nixpkgs.nixlore.dev>
+In-Reply-To: <608465@nixpkgs.nixlore.dev>
+References: <608465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494870#issuecomment-8166673432
-X-GitHub-Login: kpghostfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608465#pullrequestreview-6537450357
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hoping this gets merged.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
