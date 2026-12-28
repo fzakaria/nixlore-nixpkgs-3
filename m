@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dalfox: 3.3.0 -> 3.4.0
-Date: Mon, 28 Dec 2026 16:14:09 +0000
-Message-ID: <608097.merged.1798474449@nixpkgs.nixlore.dev>
-In-Reply-To: <608097@nixpkgs.nixlore.dev>
-References: <608097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skytemple: Make it compatible with pillow 13.0.0
+Date: Mon, 28 Dec 2026 16:15:38 +0000
+Message-ID: <590094.c8156523317@nixpkgs.nixlore.dev>
+In-Reply-To: <590094@nixpkgs.nixlore.dev>
+References: <590094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608097
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590094#issuecomment-8156523317
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96b7852d53085b2a44f20c0a73fb7ac4ab1776e5.
+Due to https://github.com/NixOS/nixpkgs/pull/607796 being merge  which fix the skyemple-files half of the code, I'll need to fix this PR to only fix skytemple. In a few days.
