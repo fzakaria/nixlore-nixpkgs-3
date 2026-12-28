@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainerr: 3.34.0 -> 3.36.0
-Date: Mon, 28 Dec 2026 21:00:56 +0000
-Message-ID: <608641.c8164163542@nixpkgs.nixlore.dev>
-In-Reply-To: <608641@nixpkgs.nixlore.dev>
-References: <608641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtop: 0.11.4 -> 0.11.5
+Date: Mon, 28 Dec 2026 21:00:58 +0000
+Message-ID: <608653.c8164164446@nixpkgs.nixlore.dev>
+In-Reply-To: <608653@nixpkgs.nixlore.dev>
+References: <608653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608641#issuecomment-8164163542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608653#issuecomment-8164164446
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kiriwalawren wants to merge this PR.
+@kpbaks wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kiriwalawren is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: kiriwalawren is a maintainer of all touched packages on the master branch.
+- :white_check_mark: kpbaks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kpbaks is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
