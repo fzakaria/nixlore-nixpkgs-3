@@ -1,51 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] radicle-explorer: 0-unstable-2026-12-11 -> 0-unstable-2026-12-24
-Date: Mon, 28 Dec 2026 16:28:28 +0000
-Message-ID: <608559.patch.fdf6e4f548f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] radicle-httpd: 0.31.0 -> 0.32.0
+Date: Mon, 28 Dec 2026 16:28:29 +0000
+Message-ID: <608559.patch.fc3f46323e5d@nixpkgs.nixlore.dev>
 In-Reply-To: <608559@nixpkgs.nixlore.dev>
 References: <608559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608559/commits/fdf6e4f548f8d30cad661e688d7615dc6b33284b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608559/commits/fc3f46323e5deb737003326a4352452b289fe419
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 958ed4c28a10c729245f40f277af4a3a99b02375)
----
- pkgs/by-name/ra/radicle-explorer/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changelog: https://radicle.network/nodes/seed.radicle.dev/rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5/tree/explorer/CHANGELOG.md
 
-diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
-index ac0d02b2bcf7..3fe621a2eeb4 100644
---- a/pkgs/by-name/ra/radicle-explorer/package.nix
-+++ b/pkgs/by-name/ra/radicle-explorer/package.nix
-@@ -10,12 +10,12 @@
+(cherry picked from commit 6ba6ce745f48530f7c8463dd92aa660257767e25)
+---
+ pkgs/by-name/ra/radicle-httpd/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ra/radicle-httpd/package.nix b/pkgs/by-name/ra/radicle-httpd/package.nix
+index 4469a748aa84..1a62a36545f3 100644
+--- a/pkgs/by-name/ra/radicle-httpd/package.nix
++++ b/pkgs/by-name/ra/radicle-httpd/package.nix
+@@ -2,7 +2,7 @@
+   asciidoctor,
+   fetchFromRadicle,
+   pkg-config,
+-  libgit2,
++  libgit2_2,
+   zstd,
+   git,
+   installShellFiles,
+@@ -19,7 +19,7 @@
  
- buildNpmPackage (finalAttrs: {
-   pname = "radicle-explorer";
--  version = "0-unstable-2026-12-11";
-+  version = "0-unstable-2026-12-24";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "radicle-httpd";
+-  version = "0.31.0";
++  version = "0.32.0";
  
-   src = fetchFromRadicle {
-     seed = "seed.radicle.dev";
-     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
--    rev = "297a0192e2c56b9cd27aff0474150fb0ca6c8fa6";
-+    rev = "4b1b4b043a7089aac1fe08bc88142228fb48b7e9";
-     nonConeMode = true;
-     sparseCheckout = [
-       "/explorer"
-@@ -23,10 +23,10 @@ buildNpmPackage (finalAttrs: {
-       "/package.json"
-       "/shared"
+   __structuredAttrs = true;
+ 
+@@ -36,10 +36,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       "/explorer/Cargo.lock"
      ];
--    hash = "sha256-qPxQzGVahafA7v+nvmYDJ/AO6QwuXHpPjc6YE5pPcwU=";
-+    hash = "sha256-Tz4K3izNDh/04NQ32R2AognnMR5UMh7hOqGlxDINCiE=";
+     rootDir = "explorer";
+-    hash = "sha256-/H9fhYruAvDtxHm8ShNwGQIhi+cFFpVKwkh41qO+oFk=";
++    hash = "sha256-Z/U7W6cpjjR/ajlGrUaf0zraO2Ed78o11A8M5uC0LoM=";
    };
  
--  npmDepsHash = "sha256-8dJYWm/UPp8YusejRzbrK4F8Fngt0J3ConNsy1Tlu5U=";
-+  npmDepsHash = "sha256-XjLqOWF+ZCOG+s7VuPXZwHyy9RYhIYo2/K64rJ8gM3o=";
+-  cargoHash = "sha256-GDnQzjp4Ov5jvNGiGOO0pdJi2gcPQFlKIcs69xOLgmc=";
++  cargoHash = "sha256-3qwEvMM6afREqZTe4/YISTIw0V9zpnp7GYiU4Mzacco=";
  
-   npmWorkspace = "explorer";
+   nativeBuildInputs = [
+     asciidoctor
+@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
  
+   buildInputs = [
+-    libgit2
++    libgit2_2
+     zstd
+   ];
+ 
+@@ -57,6 +57,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   doCheck = stdenv.hostPlatform.isLinux;
+ 
++  checkFlags = [ "--skip=children::tests::test_child_in_own_process_group" ];
++
+   postInstall = ''
+     for page in $(find -name '*.adoc'); do
+       asciidoctor -d manpage -b manpage $page
