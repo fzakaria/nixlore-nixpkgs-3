@@ -1,25 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: expose Electron channels separately from Phoenix
-Date: Mon, 28 Dec 2026 20:50:13 +0000
-Message-ID: <608133.rc5078705072@nixpkgs.nixlore.dev>
-In-Reply-To: <608133.rc5076921043@nixpkgs.nixlore.dev>
-References: <608133@nixpkgs.nixlore.dev> <608133.rc5076921043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: move to finalAttrs and simplify overrideAttrs
+Date: Mon, 28 Dec 2026 20:50:18 +0000
+Message-ID: <604233.merged.1798491018@nixpkgs.nixlore.dev>
+In-Reply-To: <604233@nixpkgs.nixlore.dev>
+References: <604233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608133#discussion_r5078705072
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604233
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7624,6 +7624,11 @@ with pkgs;
->  
->    inherit (callPackage ../development/tools/devpod { }) devpod devpod-desktop;
->  
-> +  discord = discord-electron;
-> +  discord-ptb = discord-electron-ptb;
-> +  discord-canary = discord-electron-canary;
-> +  discord-development = discord-electron-development;
-
-Yea good point, thanks for catching this
+Merged into master as 1c61609feae6673653759f778c70ca75c609906a.
