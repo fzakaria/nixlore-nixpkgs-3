@@ -1,42 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.iamdata: 0.1.202612261 -> 0.1.202612271
-Date: Mon, 28 Dec 2026 00:55:04 +0000
-Message-ID: <608285.patch.4d515e070d5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] tenv: 4.16.9 -> 4.17.0
+Date: Mon, 28 Dec 2026 00:55:05 +0000
+Message-ID: <608285.patch.f0cbc63c2dca@nixpkgs.nixlore.dev>
 In-Reply-To: <608285@nixpkgs.nixlore.dev>
 References: <608285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/4d515e070d5b25cfef9d1da06c3b98db50a8cce5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/f0cbc63c2dca1e0a70023c463d0e758b0a6164b7
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/act-security-labs/iam-data-python/compare/v0.1.202612261...v0.1.202612271
-
-Changelog: https://github.com/act-security-labs/iam-data-python/releases/tag/v0.1.202612271
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/te/tenv/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 8e1c80475225..79ff72a35de4 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/by-name/te/tenv/package.nix b/pkgs/by-name/te/tenv/package.nix
+index 27ec1a08e2bd..9f74f0215d7f 100644
+--- a/pkgs/by-name/te/tenv/package.nix
++++ b/pkgs/by-name/te/tenv/package.nix
+@@ -10,16 +10,16 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202612261";
-+  version = "0.1.202612271";
-   pyproject = true;
+ buildGoModule (finalAttrs: {
+   pname = "tenv";
+-  version = "4.16.9";
++  version = "4.17.0";
  
    src = fetchFromGitHub {
-     owner = "act-security-labs";
-     repo = "iam-data-python";
+     owner = "tofuutils";
+     repo = "tenv";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-cXDzwuTPX09fveOHe48wnva7mzSL0/K5vVrSQlLpctM=";
-+    hash = "sha256-KHkDiioS8WWRIFWrjZSQDhr0mtRR8qsR6KVSqQnYrwQ=";
+-    hash = "sha256-9ypMB9cCqCpqh/8xd/cp38qyGqaIiCYG+2HKqk94mOI=";
++    hash = "sha256-jySTF/NVVuflXWIod7Qyezkj956ZzOOeHbkNRT8ecx4=";
    };
  
-   __darwinAllowLocalNetworking = true;
+-  vendorHash = "sha256-HRBkamzY1SPC/Wz+z2aXzwOwniWE90PbIH2GRee3Y3I=";
++  vendorHash = "sha256-nSLWoCq9imK7hCuBAz/kNe3hErqyyJeAzMbM7nmfPoA=";
+ 
+   excludedPackages = [ "tools" ];
+ 
