@@ -1,66 +1,104 @@
-From: "Anton Kesy" <anton@kesy.de>
+From: "work-jdannenberg" <work-jdannenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sendspin: pin aiosendspin to 10.2.2
-Date: Mon, 28 Dec 2026 10:42:46 +0000
-Message-ID: <608411.patch.21fa915732b5@nixpkgs.nixlore.dev>
-In-Reply-To: <608411@nixpkgs.nixlore.dev>
-References: <608411@nixpkgs.nixlore.dev>
+Subject: linux-firmware: ath11k wifi broken (affecting a lot of Thinkpads)
+Date: Mon, 28 Dec 2026 10:44:43 +0000
+Message-ID: <608412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608411/commits/21fa915732b53255bd063da094fdc787a780dec9
-X-GitHub-Login: antonkesy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608412
+X-GitHub-Login: work-jdannenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sendspin 9.1.0 requires aiosendspin~=10.2.2 and
-aiosendspin-mpris~=2.1.1.
-The aiosendspin 14.0.0 update removed names it imports, while
-pythonRelaxDeps hid the version mismatch until the tests ran.
-Build the application against the versions it requires and leave the
-python3Packages versions alone, as music-assistant needs the newer ones.
+### Nixpkgs version
 
-Fixes #608399
+- Stable (26.11)
 
-Assisted-by: Claude Code 2.1.358 (claude-opus-5-6)
+### Describe the bug
+
+Upstream bug report: https://bugzilla.kernel.org/show_bug.cgi?id=222492
+
+> journalctl
+> 
+> Dec 26 18:29:19 flappy kernel: ath11k_pci 0000:01:00.0: failed to power up mhi: -110
+> Dec 26 18:29:19 flappy kernel: ath11k_pci 0000:01:00.0: failed to start mhi: -110
+> Dec 26 18:29:19 flappy kernel: ath11k_pci 0000:01:00.0: failed to power up :-110
+> Dec 26 18:29:19 flappy kernel: ath11k_pci 0000:01:00.0: failed to create soc core: -110
+> Dec 26 18:29:19 flappy kernel: ath11k_pci 0000:01:00.0: failed to init core: -110
+> Dec 26 18:29:19 flappy kernel: ath11k_pci 0000:01:00.0: probe with driver ath11k_pci failed with error -110
+> 
+> Mostly users with AMD-based ThinkPads are affected
+
+also:
+
+- https://lore.kernel.org/linux-firmware/CA+i8gKJph_awDP=ezbRTzAa2hzpb6nQQ-4EQB_e-n5NGAcVqFw@mail.gmail.com/
+- https://lore.kernel.org/ath11k/my4n94fg.4a2d8c5e-9d2c-4544-ab3b-13b317964966@seagle.sh/
+- https://gitlab.com/kernel-firmware/linux-firmware/-/commit/d2f64dafe28f275d763e086463968ca9ee4b05c7
+
+### Steps to reproduce
+
+Update to https://github.com/NixOS/nixpkgs/commit/4689f9c4bd6b00b086f27b90c6d172dc90b54d86 / having linux-firmware at 20261224
+
+### Minimal reproducer
+
+```nix
+
+```
+
+### Expected behaviour
+
+Wifi works
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.71, NixOS, 26.11 (Zokor), 26.11pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.6`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/d9xxgc30hb7l412vxr08dz48zjwcyx55-source`
+```
+
+
+### Notify maintainers
+
+
+
 ---
- pkgs/by-name/se/sendspin/package.nix | 32 ++++++++++++++++++++++++++--
- 1 file changed, 30 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/se/sendspin/package.nix b/pkgs/by-name/se/sendspin/package.nix
-index ac9ef2c73308..a54cbb2944b0 100644
---- a/pkgs/by-name/se/sendspin/package.nix
-+++ b/pkgs/by-name/se/sendspin/package.nix
-@@ -1,3 +1,31 @@
--{ python3Packages }:
--with python3Packages;
-+{ python3 }:
-+
-+let
-+  python = python3.override {
-+    self = python;
-+    packageOverrides = final: prev: {
-+      # sendspin 9.1.0 requires aiosendspin~=10.2.2 and aiosendspin-mpris~=2.1.1,
-+      # later major versions renamed or removed models it imports
-+      aiosendspin = prev.aiosendspin.overridePythonAttrs (old: rec {
-+        version = "10.2.2";
-+        src = old.src.override {
-+          tag = version;
-+          hash = "sha256-Y8DXmuoQHXA3dtnQVGjp0sQX3R4NYjQVU2JtpsorqRQ=";
-+        };
-+        dependencies = old.dependencies ++ [ final.orjson ];
-+      });
-+
-+      aiosendspin-mpris = prev.aiosendspin-mpris.overridePythonAttrs (old: rec {
-+        version = "2.1.1";
-+        src = old.src.override {
-+          tag = "v${version}";
-+          hash = "sha256-hOF6rTm0pppk+J7tTVaLDK5C1ofGXz1YU6RVGm92geQ=";
-+        };
-+        # pyproject.toml already has the right version, pyprojectVersionPatchHook would fail
-+        nativeBuildInputs = [ ];
-+      });
-+    };
-+  };
-+in
-+with python.pkgs;
- toPythonApplication sendspin
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/608412
