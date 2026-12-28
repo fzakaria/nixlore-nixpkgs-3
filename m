@@ -1,17 +1,30 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.amazon-ion: 0.15.0 -> 0.16.1, python3Packages.jsonconversion: 1.2.1 -> 2.0.1
-Date: Mon, 28 Dec 2026 09:31:09 +0000
-Message-ID: <608273.r6528447168@nixpkgs.nixlore.dev>
-In-Reply-To: <608273@nixpkgs.nixlore.dev>
-References: <608273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svelte-check: 4.8.1 -> 4.8.2
+Date: Mon, 28 Dec 2026 09:32:55 +0000
+Message-ID: <608146.c8145874955@nixpkgs.nixlore.dev>
+In-Reply-To: <608146@nixpkgs.nixlore.dev>
+References: <608146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608273#pullrequestreview-6528447168
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608146#issuecomment-8145874955
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@dfjay wants to merge this PR.
 
-Reviewed-by: terlar <terlar@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: dfjay is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: dfjay is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
