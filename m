@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu: 2609b -> 2609
-Date: Mon, 28 Dec 2026 11:09:11 +0000
-Message-ID: <589565.closed.1798456151@nixpkgs.nixlore.dev>
-In-Reply-To: <589565@nixpkgs.nixlore.dev>
-References: <589565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig_0_16: fix build on Darwin with Clang 23
+Date: Mon, 28 Dec 2026 11:09:33 +0000
+Message-ID: <608337.c8148263808@nixpkgs.nixlore.dev>
+In-Reply-To: <608337@nixpkgs.nixlore.dev>
+References: <608337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589565
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608337#issuecomment-8148263808
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+could you also include 0.15 (seems affected by this as well)
