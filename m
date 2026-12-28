@@ -1,39 +1,47 @@
-From: "matthieu-db" <170411151+matthieu-db@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitea-actions-runner: add git to the runner unit PATH
-Date: Wed, 09 Dec 2026 12:05:30 +0000
-Message-ID: <599797.patch.d2e8cf949c83@nixpkgs.nixlore.dev>
-In-Reply-To: <599797@nixpkgs.nixlore.dev>
-References: <599797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flask-dramatiq: fix build
+Date: Mon, 28 Dec 2026 16:28:00 +0000
+Message-ID: <608548.c8156868642@nixpkgs.nixlore.dev>
+In-Reply-To: <608548@nixpkgs.nixlore.dev>
+References: <608548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599797/commits/d2e8cf949c8309a904260f3afe88ff62cfbc92f8
-X-GitHub-Login: matthieu-db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608548#issuecomment-8156868642
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gitea-runner 6 replaced the vendored go-git library with the git CLI: it
-clones action repositories and reusable workflows from the runner host,
- (`exec.CommandContext(ctx, "git", ...)` in
-act/common/git/git.go). For example,
-`Prepare all required actions` fails with
+## :x: `nixpkgs-review` result
 
-    git clone --no-checkout https://github.com/actions/checkout ...:
-    exec: "git": executable file not found in $PATH
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 608548`
+Commit: [`bef9ad7a0c4141270c4b9bd456d27a220e20b667`](https://github.com/NixOS/nixpkgs/commit/bef9ad7a0c4141270c4b9bd456d27a220e20b667) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bef9ad7a0c4141270c4b9bd456d27a220e20b667..pull/608548/head))
+Merge: [`6817205505e77265334c0a23d07923b1b90b3688`](https://github.com/NixOS/nixpkgs/commit/6817205505e77265334c0a23d07923b1b90b3688)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/52334506122/attempts/1
+
 ---
- .../services/continuous-integration/gitea-actions-runner.nix    | 2 ++
- 1 file changed, 2 insertions(+)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/continuous-integration/gitea-actions-runner.nix b/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
-index 35045850bead..fedae1778166 100644
---- a/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
-+++ b/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
-@@ -252,6 +252,8 @@ in
-               with pkgs;
-               [
-                 coreutils
-+                # Needed by the runner to fetch actions
-+                gitMinimal
-               ]
-               ++ lib.optionals wantsHost instance.hostPackages;
-             serviceConfig = {
+  :x: 1 package failed to build:
+
+- fittrackee
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.flask-dramatiq
+- canaille
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- fittrackee
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.flask-dramatiq
+- canaille
