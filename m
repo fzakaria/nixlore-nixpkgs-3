@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqruff: 0.44.0 -> 0.45.0
-Date: Mon, 28 Dec 2026 17:39:06 +0000
-Message-ID: <608592.patch.8ac26b5eb23f@nixpkgs.nixlore.dev>
-In-Reply-To: <608592@nixpkgs.nixlore.dev>
-References: <608592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rush-lyrics: 7.5.6 -> 7.6.0
+Date: Mon, 28 Dec 2026 17:31:49 +0000
+Message-ID: <608589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608592/commits/8ac26b5eb23fccdef2e43ed37f312063cfb36437
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608589
+X-GitHub-Login: Irgendeinwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228173149.YMo-Pkf6cI4ear3-6i8NROsFVWQuqgIm4JKOzU1TjSo@z>
+
+Bump Rush to `7.6.0`
+Changelog: https://github.com/shub39/Rush/compare/7.5.6...7.6.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 
 ---
- pkgs/by-name/sq/sqruff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sq/sqruff/package.nix b/pkgs/by-name/sq/sqruff/package.nix
-index a7c2e57a117e..95f349825943 100644
---- a/pkgs/by-name/sq/sqruff/package.nix
-+++ b/pkgs/by-name/sq/sqruff/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sqruff";
--  version = "0.44.0";
-+  version = "0.45.0";
- 
-   src = fetchFromGitHub {
-     owner = "quarylabs";
-     repo = "sqruff";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TVdhlgwtgcOeDMkOOrDBp462ytw1qsrcrrSSJMwz3Nw=";
-+    hash = "sha256-sHiSJdIekFMPUxvw+6hYNCA4HMmlIgvx2QzGguvpn0c=";
-   };
- 
--  cargoHash = "sha256-LkTOl9Rmhm+oIiHoGBUYufou5csF83O81zJr8U8kPnI=";
-+  cargoHash = "sha256-GNxWmxg7zkDdPcnD4k7Q1tVWYygr1vhACS7DUfzH/D8=";
- 
-   # Disable the `python` feature which doesn't work on Nix yet
-   buildNoDefaultFeatures = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/608589
+base-commit: 4ed08cd7a6a6aebfe9306256b23ed97cf1e8a563
