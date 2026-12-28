@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "zhengweipeng-ctw" <zhengweipeng-ctw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lightum: fix version, refactor
-Date: Mon, 28 Dec 2026 01:02:55 +0000
-Message-ID: <608263.merged.1798419775@nixpkgs.nixlore.dev>
-In-Reply-To: <608263@nixpkgs.nixlore.dev>
-References: <608263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graff: 0.302.74.109 -> 0.302.74.120
+Date: Mon, 28 Dec 2026 01:03:33 +0000
+Message-ID: <608154.c8135044076@nixpkgs.nixlore.dev>
+In-Reply-To: <608154@nixpkgs.nixlore.dev>
+References: <608154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608263
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608154#issuecomment-8135044076
+X-GitHub-Login: zhengweipeng-ctw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19cd37b46165d99997f3531dcb90e5c9eb4fe771.
+@NixOS/nixpkgs-merge-bot merge
