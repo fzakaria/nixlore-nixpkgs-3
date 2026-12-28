@@ -1,75 +1,42 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python3Packages.flowjax: 18.0.0 -> 19.2.1
-Date: Mon, 28 Dec 2026 00:55:25 +0000
-Message-ID: <608285.patch.0bb0b2f7e5f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] kamal-proxy: 0.10.4 -> 0.10.5
+Date: Mon, 28 Dec 2026 00:55:26 +0000
+Message-ID: <608285.patch.ea88c7473e17@nixpkgs.nixlore.dev>
 In-Reply-To: <608285@nixpkgs.nixlore.dev>
 References: <608285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/0bb0b2f7e5f166895d7731e08b064afd3bff7487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/ea88c7473e171f2a6fae4a2e269bc5647bbeaf86
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/danielward27/flowjax/compare/v18.0.0...v19.2.1
-
-Changelog: https://github.com/danielward27/flowjax/releases/tag/v19.2.1
 ---
- pkgs/development/python-modules/flowjax/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/by-name/ka/kamal-proxy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flowjax/default.nix b/pkgs/development/python-modules/flowjax/default.nix
-index b7d66bd711a6..d02776b68932 100644
---- a/pkgs/development/python-modules/flowjax/default.nix
-+++ b/pkgs/development/python-modules/flowjax/default.nix
-@@ -10,6 +10,7 @@
-   equinox,
-   jax,
-   jaxtyping,
-+  lineax,
-   optax,
-   paramax,
-   tqdm,
-@@ -18,19 +19,19 @@
-   beartype,
-   numpyro,
-   pytest-xdist,
--  pytestCheckHook,
-+  pytest9_1CheckHook,
- }:
+diff --git a/pkgs/by-name/ka/kamal-proxy/package.nix b/pkgs/by-name/ka/kamal-proxy/package.nix
+index 7ee47a4eb5de..95075b64bd2d 100644
+--- a/pkgs/by-name/ka/kamal-proxy/package.nix
++++ b/pkgs/by-name/ka/kamal-proxy/package.nix
+@@ -7,16 +7,16 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "flowjax";
--  version = "18.0.0";
-+  version = "19.2.1";
-   pyproject = true;
+ buildGo127Module (finalAttrs: {
+   pname = "kamal-proxy";
+-  version = "0.10.4";
++  version = "0.10.5";
  
    src = fetchFromGitHub {
-     owner = "danielward27";
-     repo = "flowjax";
+     owner = "basecamp";
+     repo = "kamal-proxy";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-c7KuU5SQe3NIkcYCRHJXk2dkAWUXp6l37nci5qX1s38=";
-+    hash = "sha256-9i6MTDi2Iu1RIsFJWnR8xptXWKWn4cPiDh9FUfrY3uA=";
+-    hash = "sha256-DCRtFCqDTBP5TGuFDkXAw5GTZcHg50bZDo+VtkMUTEc=";
++    hash = "sha256-2cdTmiefc1yv/1YIBbXZF8mQoDEY0UUQHnftTeGSNsg=";
    };
  
-   build-system = [
-@@ -41,6 +42,7 @@ buildPythonPackage (finalAttrs: {
-     equinox
-     jax
-     jaxtyping
-+    lineax
-     optax
-     paramax
-     tqdm
-@@ -52,7 +54,9 @@ buildPythonPackage (finalAttrs: {
-     beartype
-     numpyro
-     pytest-xdist
--    pytestCheckHook
-+    # pytest 9.2 breaks pytest.approx with JAX arrays
-+    # https://github.com/pytest-dev/pytest/issues/15284
-+    pytest9_1CheckHook
-   ];
+-  vendorHash = "sha256-rsbYqhG6fbdYVtPZ8/xOwod1hUAZyL9gplFwlcOF0fs=";
++  vendorHash = "sha256-urr6+t/Z6e/UAQ5ybE1FSaI08VqNAXnRRA3V+VHVtdo=";
  
-   meta = {
+   subPackages = [ "cmd/kamal-proxy" ];
+ 
