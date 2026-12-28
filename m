@@ -1,82 +1,103 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] meowlnir: fix update script
-Date: Fri, 25 Dec 2026 01:03:03 +0000
-Message-ID: <607095.patch.5b919a731b33@nixpkgs.nixlore.dev>
-In-Reply-To: <607095@nixpkgs.nixlore.dev>
-References: <607095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] container: 1.5.0 -> 1.8.0
+Date: Mon, 28 Dec 2026 22:28:49 +0000
+Message-ID: <608693.patch.9927879de14b@nixpkgs.nixlore.dev>
+In-Reply-To: <608693@nixpkgs.nixlore.dev>
+References: <608693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607095/commits/5b919a731b336cdf61741649106dae7bc682820b
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608693/commits/9927879de14b4f18dc4c7123590038db43af12c8
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/meowlnir/package.nix | 12 +++++++++---
- pkgs/by-name/me/meowlnir/update.sh   | 16 ++++++++++++++++
- 2 files changed, 25 insertions(+), 3 deletions(-)
- create mode 100755 pkgs/by-name/me/meowlnir/update.sh
+- Minimum macOS version supported is now macOS 26.
 
-diff --git a/pkgs/by-name/me/meowlnir/package.nix b/pkgs/by-name/me/meowlnir/package.nix
-index db9a91a84e11..7cab35bb72ad 100644
---- a/pkgs/by-name/me/meowlnir/package.nix
-+++ b/pkgs/by-name/me/meowlnir/package.nix
-@@ -3,18 +3,24 @@
-   buildGoModule,
-   fetchFromGitHub,
-   olm,
--  nix-update-script,
-   versionCheckHook,
- }:
+- Update list of plugins.
+
+  New "build" and "builder" plugins are annoyingly named
+  "container-build" and "container-builder" in build directory.
+
+  "cluster" plugin has a `cluster-shim` binary in official release, but
+  it cannot be built as it requires to have the container service
+  running, because it is built in a container [0].
+
+[0]: https://github.com/apple/container/blob/1.8.0/BUILDING.md#building-cluster-shim
+---
+ pkgs/by-name/co/container/package.nix | 28 +++++++++++++++++++++------
+ 1 file changed, 22 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/co/container/package.nix b/pkgs/by-name/co/container/package.nix
+index b9abb47b07dd..cb8177e89e4f 100644
+--- a/pkgs/by-name/co/container/package.nix
++++ b/pkgs/by-name/co/container/package.nix
+@@ -21,22 +21,38 @@
  
- buildGoModule (finalAttrs: {
-   pname = "meowlnir";
-   version = "26.11";
-+  tag =
-+    let
-+      parts = lib.splitString "." finalAttrs.version;
-+    in
-+    "v0.${builtins.elemAt parts 0}${builtins.elemAt parts 1}.${
-+      if builtins.length parts == 2 then "0" else builtins.elemAt parts 2
-+    }";
+ let
+   plugins = {
++    build = "ContainerBuild";
++    builder = "ContainerBuilder";
++    cluster = "Cluster";
++    cluster-hoststore = "ClusterHostStore";
+     container-runtime-linux = "RuntimeLinux";
+     container-network-vmnet = "NetworkVmnet";
++    container-core-clusters = "CoreClusters";
+     container-core-images = "CoreImages";
+     machine-apiserver = "MachineAPIServer";
+-    k8s = "K8s";
+   };
++
++  pluginBin =
++    name:
++    if
++      lib.elem name [
++        "build"
++        "builder"
++      ]
++    then
++      "container-${name}"
++    else
++      name;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "container";
+-  version = "1.5.0";
++  version = "1.8.0";
  
    src = fetchFromGitHub {
-     owner = "maunium";
-     repo = "meowlnir";
--    tag = "v0.${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}.0";
-+    inherit (finalAttrs) tag;
-     hash = "sha256-HOh2+ZXR8289XZdydQtD4UjOHvJ5RsEsrbThu7tfwg0=";
+     owner = "apple";
+     repo = "container";
+     tag = finalAttrs.version;
+-    hash = "sha256-RJBtzWD/jTobi5VmwivInxpRFDAQ7MrHW2e3CNUxE1k=";
++    hash = "sha256-058N0Wbp2nYaRo8Ba14+6O0ncgjoehrSuXaxsbbqJw0=";
    };
  
-@@ -26,7 +32,7 @@ buildGoModule (finalAttrs: {
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+   nativeBuildInputs = [
+@@ -49,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
  
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = ./update.sh;
+   buildInputs = [
+     apple-sdk_26
+-    (darwinMinVersionHook "15.0")
++    (darwinMinVersionHook "26.0")
+     libarchive
+     zlib
+     bzip2
+@@ -59,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-   meta = {
-     homepage = "https://github.com/maunium/meowlnir";
-diff --git a/pkgs/by-name/me/meowlnir/update.sh b/pkgs/by-name/me/meowlnir/update.sh
-new file mode 100755
-index 000000000000..6e7c5c276b2c
---- /dev/null
-+++ b/pkgs/by-name/me/meowlnir/update.sh
-@@ -0,0 +1,16 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl jq nix-update
-+
-+set -euo pipefail
-+
-+RELEASE=$(curl -sSL https://api.github.com/repos/maunium/meowlnir/releases/latest | jq -r .name)
-+
-+if [ -z "$RELEASE" ]; then
-+    echo "Failed to fetch latest release"
-+    exit 1
-+fi
-+
-+# Strip leading v from version
-+VERSION="${RELEASE#v}"
-+
-+nix-update --commit --version "${VERSION}" meowlnir
+   swiftpmDeps = fetchSwiftPMDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-pKk4/AGmtumu/+JZmTIIqXiGw3zRGD79duIgteIVS+4=";
++    hash = "sha256-fJtEVHFpHHeQh3ZaFJ961RKVjzAv0g89j906T+aOnF0=";
+   };
+ 
+   # Sources/Plugins/MachineAPIServer/Resources/{init,create-user.sh}
+@@ -83,7 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ${lib.concatStringsSep "\n" (
+       lib.mapAttrsToList (name: directory: ''
+         pluginDir="$out/libexec/container/plugins/${name}"
+-        install -Dm755 "$binPath/${name}" "$pluginDir/bin/${name}"
++        install -Dm755 "$binPath/${pluginBin name}" "$pluginDir/bin/${name}"
+         install -Dm644 Sources/Plugins/${directory}/config.toml "$pluginDir/config.toml"
+         if [ -d Sources/Plugins/${directory}/Resources ]; then
+           cp -R Sources/Plugins/${directory}/Resources "$pluginDir/resources"
