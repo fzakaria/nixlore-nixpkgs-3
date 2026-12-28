@@ -1,33 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] basalt-llm: 0.9.0 -> 0.11.0
-Date: Mon, 28 Dec 2026 14:01:08 +0000
-Message-ID: <608499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] libtorrent-rasterbar-1_2_x: 1.2.19 -> 1.2.20; switch to cmake build
+Date: Mon, 28 Dec 2026 14:46:22 +0000
+Message-ID: <608520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608499
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608520
+X-GitHub-Login: Boosted-Bonobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228140108.1H0aP9D9f2kDJUgSdkAiyXZRM2hO9Qv_2kKCCObXP0A@z>
-
-
-Diff: https://github.com/jesdga95/basalt/compare/v0.9.0...v0.11.0
-Changelog: https://github.com/jesdga95/basalt/releases/tag/v0.11.0
-
-cc @ConnorBaker @SomeoneSerge @YorikSar @samuela @81reap @ethancedwards8
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+Assisted-by: ChatGPT-6.3
+
+@iedame I have build upon your https://github.com/NixOS/nixpkgs/pull/592180
+@pbsds I have been able to make it build with qbittorrent. Tested downloading something with it.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +50,5 @@ cc @ConnorBaker @SomeoneSerge @YorikSar @samuela @81reap @ethancedwards8
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608499
-base-commit: c4761e97a7a1219b83355ea42658cecc5f6d9b40
+GitHub: https://github.com/NixOS/nixpkgs/pull/608520
+base-commit: d8d0ecea1c94c2b4662011b59e8c758a100ae1a1
