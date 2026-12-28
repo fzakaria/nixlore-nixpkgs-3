@@ -1,55 +1,48 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "Emmey" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dolphin-emu-primehack: revert migrate override wrapper to by-name
-Date: Mon, 28 Dec 2026 06:25:45 +0000
-Message-ID: <608364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dolphin-emu-primehack: revert migrate override wrapper to by-name
+Date: Mon, 28 Dec 2026 06:25:46 +0000
+Message-ID: <608364.patch.fee65c72a29a@nixpkgs.nixlore.dev>
+In-Reply-To: <608364@nixpkgs.nixlore.dev>
+References: <608364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608364/commits/fee65c72a29a14466fccd7c432bd5fe30ead3979
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The by-name package was originally removed to avoid unnecessary overrides in by-name, plus moving it into its own directory ruins the override interface
-
-restore the alias and remove the migration
-
-all dolphin forks are housed under `dolphin-emu`
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608364
-base-commit: f4b8fa8a823ecf1d03837dc35ddc407cd65b441e
+ pkgs/by-name/do/dolphin-emu-primehack/package.nix | 7 -------
+ pkgs/top-level/all-packages.nix                   | 4 ++++
+ 2 files changed, 4 insertions(+), 7 deletions(-)
+ delete mode 100644 pkgs/by-name/do/dolphin-emu-primehack/package.nix
+
+diff --git a/pkgs/by-name/do/dolphin-emu-primehack/package.nix b/pkgs/by-name/do/dolphin-emu-primehack/package.nix
+deleted file mode 100644
+index 9ac040b5fb6b..000000000000
+--- a/pkgs/by-name/do/dolphin-emu-primehack/package.nix
++++ /dev/null
+@@ -1,7 +0,0 @@
+-{
+-  dolphin-emu,
+-}:
+-
+-dolphin-emu.override {
+-  dolphinVariant = "primehack";
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3904b9c28fa0..2513ea78bce9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1096,6 +1096,10 @@ with pkgs;
+ 
+   ### APPLICATIONS/EMULATORS/RETROARCH
+ 
++  dolphin-emu-primehack = callPackage ../by-name/do/dolphin-emu/package.nix {
++    dolphinVariant = "primehack";
++  };
++
+   libretro = recurseIntoAttrs (callPackage ../by-name/li/libretroPackages/packages.nix { });
+ 
+   retroarch = wrapRetroArch { };
