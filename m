@@ -1,20 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnotify: enable structuredAttrs, add pkgConfigModules and test, modernize
-Date: Mon, 28 Dec 2026 23:05:07 +0000
-Message-ID: <608706.r6537648346@nixpkgs.nixlore.dev>
-In-Reply-To: <608706@nixpkgs.nixlore.dev>
-References: <608706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uhdm 1.87 -> 2.3; surelog 1.87 -> 2.3
+Date: Mon, 28 Dec 2026 23:05:30 +0000
+Message-ID: <602846.merged.1798499130@nixpkgs.nixlore.dev>
+In-Reply-To: <602846@nixpkgs.nixlore.dev>
+References: <602846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608706#pullrequestreview-6537648346
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602846
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, and this PR causes 955 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Merged into master as d3e59a85a103a8bcaf2ca92e494062ab24de502e.
