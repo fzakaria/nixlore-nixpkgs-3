@@ -1,50 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow-metadata: 1.21.0 -> 1.22.0
-Date: Mon, 28 Dec 2026 12:18:56 +0000
-Message-ID: <607962.c8149987742@nixpkgs.nixlore.dev>
-In-Reply-To: <607962@nixpkgs.nixlore.dev>
-References: <607962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3altlayout: 0.3 -> 1.1.5
+Date: Mon, 28 Dec 2026 12:19:28 +0000
+Message-ID: <281959.c8150001637@nixpkgs.nixlore.dev>
+In-Reply-To: <281959@nixpkgs.nixlore.dev>
+References: <281959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607962#issuecomment-8149987742
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281959#issuecomment-8150001637
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@magnetophon wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: magnetophon is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 607962`
-Commit: `09977d71376428a832729a02bf2bc29653521877`
-
----
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- python314Packages.tensorflow-metadata
-- python315Packages.tensorflow-metadata
-- python314Packages.tensorflow-datasets
-- python314Packages.dm-sonnet
-- python314Packages.clu
-
----
-### `aarch64-linux`
-
-  ✅ 5 packages built:
-
-- python314Packages.tensorflow-metadata
-- python315Packages.tensorflow-metadata
-- python314Packages.tensorflow-datasets
-- python314Packages.dm-sonnet
-- python314Packages.clu
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- python314Packages.tensorflow-metadata
-- python315Packages.tensorflow-metadata
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
