@@ -1,52 +1,46 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lon: 1.0.0 -> 1.1.0
-Date: Mon, 28 Dec 2026 15:49:37 +0000
-Message-ID: <608547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lon: 1.0.0 -> 1.1.0
+Date: Mon, 28 Dec 2026 15:49:38 +0000
+Message-ID: <608547.patch.1a0beb2ce209@nixpkgs.nixlore.dev>
+In-Reply-To: <608547@nixpkgs.nixlore.dev>
+References: <608547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608547/commits/1a0beb2ce209501590d03dfb861876a48082807f
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228154937.l_VpASMzyyjf_-9d8wx5GVDE5pYJBwMrKazBt_Cj_fA@z>
+Message-ID: <20261228154938.QPjrYmfcyHNqxPXfE41vFBN9JK6SbP3NoIP3DcPealg@z>
 
 Changelog: https://github.com/nikstur/lon/blob/1.1.0/CHANGELOG.md
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608547
-base-commit: d92fa4bdfd91082f3a58f5483715dd4e6ed3f696
+ pkgs/by-name/lo/lon/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/lo/lon/package.nix b/pkgs/by-name/lo/lon/package.nix
+index 562b019f4b30..b8476063fa66 100644
+--- a/pkgs/by-name/lo/lon/package.nix
++++ b/pkgs/by-name/lo/lon/package.nix
+@@ -15,18 +15,18 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lon";
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nikstur";
+     repo = "lon";
+     tag = finalAttrs.version;
+-    hash = "sha256-rNQ3RuTYu7gM/pmchuvb/xNeRo/m82M4iZq2g89r3UA=";
++    hash = "sha256-wiZ3RcuBYnmyFBhoh//aQw7/7O4sRAhg449F5gDvTQA=";
+   };
+ 
+   sourceRoot = "source/rust/lon";
+ 
+-  cargoHash = "sha256-mbGMStrC2GRMpL0+yr5WpLLZRT+vNDwjufymoRZwuIk=";
++  cargoHash = "sha256-G1RhLCHlUZJBXgiV2hKYzJjFmGJ9HDtMRhsQdc7/sMU=";
+ 
+   nativeBuildInputs = [
+     makeBinaryWrapper
