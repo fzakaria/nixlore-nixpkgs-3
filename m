@@ -1,174 +1,64 @@
-From: "Manoj Manivannan" <manojm18@live.in>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tailremote: init at 2.5.1
-Date: Mon, 28 Dec 2026 19:12:43 +0000
-Message-ID: <608618.patch.8d589cbda244@nixpkgs.nixlore.dev>
-In-Reply-To: <608618@nixpkgs.nixlore.dev>
-References: <608618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npc: 1.0.2 -> 1.0.3
+Date: Mon, 28 Dec 2026 19:19:04 +0000
+Message-ID: <608613.r6535274560@nixpkgs.nixlore.dev>
+In-Reply-To: <608613@nixpkgs.nixlore.dev>
+References: <608613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608618/commits/8d589cbda2441f5433dff14f53b435f7c0ff5ff6
-X-GitHub-Login: manojmanivannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608613#pullrequestreview-6535274560
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (deepseek-v4.1-flash)
-Co-Authored-By: Claude Code <noreply@anthropic.com>
----
- pkgs/by-name/ta/tailremote/package.nix | 147 +++++++++++++++++++++++++
- 1 file changed, 147 insertions(+)
- create mode 100644 pkgs/by-name/ta/tailremote/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/ta/tailremote/package.nix b/pkgs/by-name/ta/tailremote/package.nix
-new file mode 100644
-index 000000000000..73c6cf614d16
---- /dev/null
-+++ b/pkgs/by-name/ta/tailremote/package.nix
-@@ -0,0 +1,147 @@
-+{
-+  lib,
-+  stdenv,
-+  cmake,
-+  ninja,
-+  pkg-config,
-+  fetchFromGitHub,
-+  wayland-scanner,
-+  wayland,
-+  wayland-protocols,
-+  libdrm,
-+  openssl,
-+  pipewire,
-+  systemd,
-+  libei,
-+  pam,
-+  makeWrapper,
-+  # dlopen()ed at runtime
-+  cairo,
-+  pango,
-+  glib,
-+  libxkbcommon,
-+  curl,
-+  libva-minimal,
-+  x264,
-+  openh264,
-+  wl-clipboard,
-+  libnotify,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "tailremote";
-+  version = "2.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "LewisOrton";
-+    repo = "tailremote";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-r12cGO6ju5S2a7cC3HIcKVmNIO1zWyftm019LPb5v6U=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    pkg-config
-+    wayland-scanner
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    wayland
-+    wayland-protocols
-+    libdrm
-+    openssl
-+    pipewire
-+    systemd
-+    libei
-+    pam
-+  ];
-+
-+  # The Linux host is built from the linux/ subdirectory; it pulls in the
-+  # sibling tailrtc/ and shared/ trees via add_subdirectory().
-+  cmakeDir = "../linux";
-+
-+  cmakeFlags = [
-+    "-DTAILREMOTE_VERSION=${finalAttrs.version}"
-+    "-DBUILD_TESTING=OFF"
-+    # The build uses LTO, which needs the plugin-aware gcc wrappers for
-+    # archiving rather than the plain binutils ar/ranlib.
-+    "-DCMAKE_AR=${stdenv.cc.cc}/bin/gcc-ar"
-+    "-DCMAKE_RANLIB=${stdenv.cc.cc}/bin/gcc-ranlib"
-+  ];
-+
-+  postPatch = ''
-+    # Make the static web assets discoverable from the Nix store.
-+    substituteInPlace linux/src/main.c \
-+      --replace-fail '"/usr/local/share/tailremote/web",' \
-+        '"${placeholder "out"}/share/tailremote/web",'
-+  '';
-+
-+  # Upstream's CMake project has no install() rules.
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 tailremote $out/bin/tailremote
-+
-+    install -Dm644 ${finalAttrs.src}/linux/packaging/tailremote-host.service \
-+      $out/lib/systemd/user/tailremote-host.service
-+    install -Dm644 ${finalAttrs.src}/linux/packaging/tailremote.desktop \
-+      $out/share/applications/tailremote.desktop
-+    install -Dm755 ${finalAttrs.src}/linux/packaging/waybar-tailremote.sh \
-+      $out/share/tailremote/waybar-tailremote.sh
-+
-+    mkdir -p $out/share/tailremote/web
-+    cp -r ${finalAttrs.src}/web/. $out/share/tailremote/web/
-+    install -Dm644 ${finalAttrs.src}/web/icon.svg \
-+      $out/share/icons/hicolor/scalable/apps/tailremote.svg
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    substituteInPlace $out/lib/systemd/user/tailremote-host.service \
-+      --replace-fail '/usr/bin/tailremote' "$out/bin/tailremote"
-+    substituteInPlace $out/share/applications/tailremote.desktop \
-+      --replace-fail '/usr/bin/tailremote' "$out/bin/tailremote"
-+
-+    wrapProgram $out/bin/tailremote \
-+      --prefix LD_LIBRARY_PATH : ${
-+        lib.makeLibraryPath [
-+          cairo
-+          pango
-+          glib
-+          libxkbcommon
-+          curl
-+          libva-minimal
-+          x264
-+          openh264
-+          pam
-+        ]
-+      } \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          wl-clipboard
-+          libnotify
-+        ]
-+      }
-+  '';
-+
-+  meta = {
-+    description = "Remote desktop host for Wayland and Tailscale";
-+    longDescription = ''
-+      TailRemote is a native, low-latency remote desktop host for Wayland
-+      compositors (Hyprland, Sway, GNOME, KDE Plasma). It streams the screen
-+      as hardware-accelerated HEVC/H.264 over WebRTC to any browser, using
-+      Tailscale or a LAN/VPN connection.
-+    '';
-+    homepage = "https://tailremote.com";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = [ lib.maintainers.manojmanivannan ];
-+    mainProgram = "tailremote";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+@NixOS/nixpkgs-merge-bot merge
+```
+❯ nix run nixpkgs/dfc5bb5cc13594152feb995676e49eadb44b60d8#npc -- status
+current local time is 2026-12-28 14:17:48 -0500
+last fetched cache at 2026-12-28 14:17:30 -0500
+
+master                2026-12-28 14:05:33 -0500
+nixpkgs-unstable      2026-12-26 00:38:13 -0500
+nixos-unstable-small  2026-12-28 02:09:21 -0500
+nixos-unstable        2026-12-26 02:53:29 -0500
+nixpkgs-26.11         2026-12-27 07:42:19 -0500
+nixos-26.11-small     2026-12-27 23:45:53 -0500
+nixos-26.11           2026-12-27 23:45:53 -0500
+nixpkgs-26.05-darwin  2026-12-27 01:20:16 -0500
+nixos-26.05-small     2026-12-28 03:59:55 -0500
+nixos-26.05           2026-12-27 01:20:16 -0500
+
+❯ nix run nixpkgs/dfc5bb5cc13594152feb995676e49eadb44b60d8#npc -- --version
+npc 1.0.3
+```
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 9f1dfc6d38d37fd6a3968aae1247cb414a0acf38 → dfc5bb5cc13594152feb995676e49eadb44b60d8
+```sh
+npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base 9f1dfc6d38d37fd6a3968aae1247cb414a0acf38 --head a84ff6f06225dee73380d3141f4eb946d92c08b7 --patch a84ff6f06225dee73380d3141f4eb946d92c08b7...dfc5bb5cc13594152feb995676e49eadb44b60d8
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 1 package
+- `npc`
+
+### `aarch64-linux`
+
+✅ → ✅ · 1 package
+- `npc`
+
+### `aarch64-darwin`
+
+✅ → ✅ · 1 package
+- `npc`
+
+Reviewed-by: samestep <samestep@users.noreply.github.com>
