@@ -1,30 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] home-assistant.tests.withoutCheckDeps: don't check Python metadata
-Date: Mon, 28 Dec 2026 20:14:48 +0000
-Message-ID: <608646.patch.6bc8f11fcf51@nixpkgs.nixlore.dev>
-In-Reply-To: <608646@nixpkgs.nixlore.dev>
-References: <608646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Implement automatic DTB selection on boot
+Date: Mon, 28 Dec 2026 21:28:34 +0000
+Message-ID: <608396.c8164869923@nixpkgs.nixlore.dev>
+In-Reply-To: <608396@nixpkgs.nixlore.dev>
+References: <608396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/6bc8f11fcf5187e43a7cfaccc8ab102993c46931
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608396#issuecomment-8164869923
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index f926c59f8b18..e7e1dc5ce353 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -421,6 +421,7 @@ python3Packages.buildPythonApplication rec {
-       withoutCheckDeps = home-assistant.overridePythonAttrs {
-         pname = "home-assistant-without-check-deps";
-         doCheck = false;
-+        dontCheckPythonMetadata = true;
-       };
-     };
-   };
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8290
