@@ -1,40 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/73] python3Packages.pysnooz: use pytest 9.1
-Date: Mon, 28 Dec 2026 20:15:49 +0000
-Message-ID: <608646.patch.843f103560ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/73] python3Packages.pyzonneplan: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:15:50 +0000
+Message-ID: <608646.patch.aac44e3e00be@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/843f103560ec11e46547f62669e9e14d123c63a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/aac44e3e00be23e2167cf37e92e91e6b91b086ee
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pysnooz/default.nix | 4 ++--
+ pkgs/development/python-modules/pyzonneplan/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysnooz/default.nix b/pkgs/development/python-modules/pysnooz/default.nix
-index 7a9f1f7a976e..eb20bf89dd4f 100644
---- a/pkgs/development/python-modules/pysnooz/default.nix
-+++ b/pkgs/development/python-modules/pysnooz/default.nix
-@@ -12,7 +12,7 @@
-   pytest-asyncio_0,
+diff --git a/pkgs/development/python-modules/pyzonneplan/default.nix b/pkgs/development/python-modules/pyzonneplan/default.nix
+index 0b59645bb963..acd312c14efc 100644
+--- a/pkgs/development/python-modules/pyzonneplan/default.nix
++++ b/pkgs/development/python-modules/pyzonneplan/default.nix
+@@ -11,7 +11,7 @@
+   pyprojectVersionPatchHook,
+   pytest-asyncio,
    pytest-cov-stub,
-   pytest-mock,
 -  pytestCheckHook,
 +  pytest9_1CheckHook,
-   transitions,
- }:
- 
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-     pytest-asyncio_0
+   syrupy,
+   tenacity,
+   yarl,
+@@ -46,7 +46,7 @@ buildPythonPackage (finalAttrs: {
+     freezegun
+     pytest-asyncio
      pytest-cov-stub
-     pytest-mock
 -    pytestCheckHook
 +    pytest9_1CheckHook
+     syrupy
    ];
  
-   pythonImportsCheck = [ "pysnooz" ];
