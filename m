@@ -1,59 +1,51 @@
-From: "ppom" <38916722+ppom0@users.noreply.github.com>
+From: "thomasmurph" <thomasmurph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/slskd: avoid colliding ReadWritePaths / ReadOnlyPaths
-Date: Mon, 28 Dec 2026 16:39:21 +0000
-Message-ID: <608564.patch.3fa8fa0c3ecd@nixpkgs.nixlore.dev>
-In-Reply-To: <608564@nixpkgs.nixlore.dev>
-References: <608564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] texassolver: init at 0.2.0-unstable-2026-11-06
+Date: Mon, 28 Dec 2026 16:39:35 +0000
+Message-ID: <608565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608564/commits/3fa8fa0c3ecd24a9d1aabb5e6cf6514ade91ecdc
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608565
+X-GitHub-Login: thomasmurph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #604215
----
- nixos/modules/services/web-apps/slskd.nix | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+https://github.com/bupticybee/TexasSolver
 
-diff --git a/nixos/modules/services/web-apps/slskd.nix b/nixos/modules/services/web-apps/slskd.nix
-index 3a82af155d52..94fddfc79455 100644
---- a/nixos/modules/services/web-apps/slskd.nix
-+++ b/nixos/modules/services/web-apps/slskd.nix
-@@ -296,7 +296,21 @@ in
-         description = "A modern client-server application for the Soulseek file sharing network";
-         after = [ "network.target" ];
-         wantedBy = [ "multi-user.target" ];
--        serviceConfig = {
-+        serviceConfig = let
-+          ReadWritePaths =
-+            (lib.optional (cfg.settings.directories.incomplete != null) cfg.settings.directories.incomplete)
-+            ++ (lib.optional (cfg.settings.directories.downloads != null) cfg.settings.directories.downloads);
-+          ReadOnlyPaths = builtins.filter
-+            # remove the directories that are also in the ReadWritePaths, because ReadOnlyPaths takes precedence
-+            (elt: !builtins.elem elt ReadWritePaths)
-+            (map
-+              # remove the optional share name in square brackets at the start
-+              # ie. '[Music]/home/john.doe/Music'
-+              (d: builtins.elemAt (builtins.split "[^/]*(/.+)" d) 1)
-+              cfg.settings.shares.directories
-+            );
-+        in {
-+          inherit ReadOnlyPaths ReadWritePaths;
-           Type = "simple";
-           User = cfg.user;
-           Group = cfg.group;
-@@ -305,12 +319,6 @@ in
-           StateDirectory = "slskd"; # Creates /var/lib/slskd and manages permissions
-           ExecStart = "${cfg.package}/bin/slskd --app-dir /var/lib/slskd --config ${configurationYaml}";
-           Restart = "on-failure";
--          ReadOnlyPaths = map (
--            d: builtins.elemAt (builtins.split "[^/]*(/.+)" d) 1
--          ) cfg.settings.shares.directories;
--          ReadWritePaths =
--            (lib.optional (cfg.settings.directories.incomplete != null) cfg.settings.directories.incomplete)
--            ++ (lib.optional (cfg.settings.directories.downloads != null) cfg.settings.directories.downloads);
-           LockPersonality = true;
-           NoNewPrivileges = true;
-           PrivateDevices = true;
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608565
+base-commit: df3dbed0574207719c72069a6cbb8d0da02c5b61
