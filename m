@@ -1,18 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/movim: finalPackage pattern + minor fixups
-Date: Fri, 18 Dec 2026 18:29:09 +0000
-Message-ID: <591174.c7849689064@nixpkgs.nixlore.dev>
-In-Reply-To: <591174@nixpkgs.nixlore.dev>
-References: <591174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-gpu-tools: 2.6 -> 2.7
+Date: Mon, 28 Dec 2026 18:19:24 +0000
+Message-ID: <608475.c8159912637@nixpkgs.nixlore.dev>
+In-Reply-To: <608475@nixpkgs.nixlore.dev>
+References: <608475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#issuecomment-7849689064
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608475#issuecomment-8159912637
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218182909.5-Yi3qIbnE2lb7HajUtf2ao4DL2awkw-of8AyaWf-f8@z>
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8220
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608475 --tests`
+Commit: `d22fb158ca38f0d7006018b585f6cd2f8d1ee945`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- intel-vaapi-driver
+- driversi686Linux.intel-vaapi-driver
+- intel-gpu-tools
+- immersed
