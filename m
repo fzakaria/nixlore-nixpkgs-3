@@ -1,186 +1,49 @@
-From: "Mistyttm" <contact@mistyttm.dev>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] encore: init at 1.0.0
-Date: Mon, 28 Dec 2026 12:31:05 +0000
-Message-ID: <608452.patch.57f2ec4d6683@nixpkgs.nixlore.dev>
-In-Reply-To: <608452@nixpkgs.nixlore.dev>
-References: <608452@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.cohttp=5Fstatic=5Fhandler:_0.17.0_?= =?utf-8?q?=E2=86=92_0.17.1?=
+Date: Mon, 28 Dec 2026 12:31:14 +0000
+Message-ID: <608453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608452/commits/57f2ec4d668339f64cd3380157415c2ac87ef9de
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608453
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/encore/package.nix | 161 +++++++++++++++++++++++++++++
- 1 file changed, 161 insertions(+)
- create mode 100644 pkgs/by-name/en/encore/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/en/encore/package.nix b/pkgs/by-name/en/encore/package.nix
-new file mode 100644
-index 000000000000..e1dceb6cab7c
---- /dev/null
-+++ b/pkgs/by-name/en/encore/package.nix
-@@ -0,0 +1,161 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchPnpmDeps,
-+  android-tools,
-+  copyDesktopItems,
-+  electron_45,
-+  glib,
-+  imagemagick,
-+  jq,
-+  makeDesktopItem,
-+  makeWrapper,
-+  nix-update-script,
-+  nodejs_26,
-+  pnpmBuildHook,
-+  pnpmConfigHook,
-+  pnpm_12,
-+  steam-run-free,
-+  xdg-utils,
-+  # Provides adb for Quest support, package will download binary if this is disabled
-+  withAndroidTools ? true,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "encore";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "ScoreSaber";
-+    repo = "encore";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-QZgCY/URVAb0Zp0roEp6R9YeLNqP3GbcAGMYkk+t8qk=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  pnpmWorkspaces = [ "encore" ];
-+
-+  # `:peer` override selectors need pnpm >= 12.28. This one only affects
-+  # electron-builder's Windows target, which is not used here.
-+  prePnpmInstall = ''
-+    sed -i '/electron-builder-squirrel-windows:peer/d' pnpm-workspace.yaml pnpm-lock.yaml
-+  '';
-+
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      pnpmWorkspaces
-+      prePnpmInstall
-+      ;
-+    pnpm = pnpm_12;
-+    fetcherVersion = 5;
-+    hash = "sha256-dLBeD2VN5vv57C3ihQx/1rw4i5iuBJstqstAas6kM6o=";
-+  };
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    imagemagick
-+    jq
-+    makeWrapper
-+    nodejs_26
-+    pnpm_12
-+    pnpmBuildHook
-+    pnpmConfigHook
-+  ];
-+
-+  # Upstream expects to be its own Electron executable, with the watchdog in
-+  # Electron's resources directory. Neither holds when wrapping Electron.
-+  postPatch = ''
-+    substituteInPlace apps/main/src/modules/launch/main/launch-watchdog.ts \
-+      --replace-fail "join(process.resourcesPath, fileName)" "'$out/share/encore/encore-watchdog'" \
-+      --replace-fail "process.env.APPIMAGE ?? app.getPath('exe')" "'$out/bin/encore'"
-+    substituteInPlace apps/main/src/modules/shortcuts/main/shortcut-runtime.ts \
-+      --replace-fail "process.env.APPIMAGE ?? app.getPath('exe')" "'$out/bin/encore'"
-+    # Written to an autostart entry, so avoid a store path that goes stale
-+    substituteInPlace apps/main/src/main.ts \
-+      --replace-fail "process.env.APPIMAGE ?? process.execPath" "'encore'"
-+    substituteInPlace apps/main/src/modules/quest/main/quest-bluetooth-recovery.ts \
-+      --replace-fail "/usr/bin/gdbus" "${lib.getExe' glib "gdbus"}"
-+  '';
-+
-+  postBuild = ''
-+    pnpm --filter=encore run build:watchdog
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/encore
-+    cp -r apps/main/out $out/share/encore/out
-+    install -Dm755 apps/main/build/watchdog/encore-watchdog -t $out/share/encore
-+
-+    # Upstream only sets the version in its release workflow
-+    jq --arg version "$version" '.version = $version' apps/main/package.json \
-+      > $out/share/encore/package.json
-+
-+    mkdir -p $out/share/icons/hicolor/512x512/apps
-+    magick assets/encore-icon-padded.png -resize 512x512 \
-+      $out/share/icons/hicolor/512x512/apps/encore.png
-+
-+    makeWrapper ${lib.getExe electron_45} $out/bin/encore \
-+      --add-flags $out/share/encore \
-+      --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
-+      --suffix PATH : ${
-+        lib.makeBinPath (
-+          [
-+            glib # gdbus
-+            xdg-utils
-+            steam-run-free
-+          ]
-+          ++ lib.optional withAndroidTools android-tools
-+        )
-+      } \
-+      --inherit-argv0
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      # Must match `desktopName` in package.json
-+      name = "com.scoresaber.encore";
-+      desktopName = "Encore";
-+      comment = "Manage Beat Saber installs, mods and content";
-+      exec = "encore %U";
-+      icon = "encore";
-+      startupWMClass = "encore";
-+      categories = [ "Utility" ];
-+      keywords = [
-+        "beat saber"
-+        "mods"
-+        "maps"
-+        "playlists"
-+      ];
-+      mimeTypes = [
-+        "x-scheme-handler/encore"
-+        "x-scheme-handler/beatsaver"
-+        "x-scheme-handler/web+bsmap"
-+        "x-scheme-handler/modelsaber"
-+        "x-scheme-handler/bsplaylist"
-+      ];
-+    })
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Desktop companion for managing Beat Saber installs, mods and other user generated content";
-+    homepage = "https://encore.scoresaber.com";
-+    downloadPage = "https://github.com/ScoreSaber/encore";
-+    changelog = "https://github.com/ScoreSaber/encore/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ mistyttm ];
-+    teams = with lib.teams; [ xr ];
-+    mainProgram = "encore";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608453
+base-commit: 53bff2cd5a6e158ab667f57e3be62a7b56ff8ca0
