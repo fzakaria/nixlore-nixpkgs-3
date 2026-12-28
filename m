@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] cosh: 0.4.2 -> 0.4.3
-Date: Mon, 28 Dec 2026 19:14:39 +0000
-Message-ID: <608620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cosh: 0.4.2 -> 0.4.3
+Date: Mon, 28 Dec 2026 19:14:40 +0000
+Message-ID: <608620.patch.c22815bfb35c@nixpkgs.nixlore.dev>
+In-Reply-To: <608620@nixpkgs.nixlore.dev>
+References: <608620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608620/commits/c22815bfb35c6cfb2234e543d61780ee5341a57d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #608284.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6a959dd6899e8eee1f48dde7f435e3eeee04c0e9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608620
-base-commit: 0f5b65be7c303103049a2807c10eeaea380fa8ff
+ pkgs/by-name/co/cosh/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/co/cosh/package.nix b/pkgs/by-name/co/cosh/package.nix
+index 105137693750..04a9d1fe0222 100644
+--- a/pkgs/by-name/co/cosh/package.nix
++++ b/pkgs/by-name/co/cosh/package.nix
+@@ -10,7 +10,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cosh";
+-  version = "0.4.2";
++  version = "0.4.3";
+ 
+   __structuredAttrs = true;
+ 
+@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "tomhrr";
+     repo = "cosh";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IGLLOBT+UxdB4PUVvnGGvLu4zh+rUdq6jdIQk+wFiQ4=";
++    hash = "sha256-SzHCs7u/SJeydM3v7wimR+FN9e3JUedpsgpG+GiGiO0=";
+   };
+ 
+-  cargoHash = "sha256-UeqgD7gQXllkIUXKTVtXi/NTBhRNNkHSesFECR+vbrs=";
++  cargoHash = "sha256-iKMqLkGTkn2Lfrr0jph1m36Wxn+C2impGU6MQh7LIFs=";
+ 
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook
