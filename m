@@ -1,40 +1,17 @@
-From: "AStephan" <alex.stephan@usd.de>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pihole-ftl: switch from mbedtls_4 to openssl
-Date: Mon, 28 Dec 2026 13:21:56 +0000
-Message-ID: <608476.patch.9336e0972050@nixpkgs.nixlore.dev>
-In-Reply-To: <608476@nixpkgs.nixlore.dev>
-References: <608476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreqos: pin bindgenHook to llvmPackages_21
+Date: Mon, 28 Dec 2026 13:22:23 +0000
+Message-ID: <608458.r6530972703@nixpkgs.nixlore.dev>
+In-Reply-To: <608458@nixpkgs.nixlore.dev>
+References: <608458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608476/commits/9336e0972050f931ad06d77801d69c6b6758d116
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608458#pullrequestreview-6530972703
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pihole-ftl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pi/pihole-ftl/package.nix b/pkgs/by-name/pi/pihole-ftl/package.nix
-index d3b0fc79db1c..68f9fb026f4e 100644
---- a/pkgs/by-name/pi/pihole-ftl/package.nix
-+++ b/pkgs/by-name/pi/pihole-ftl/package.nix
-@@ -5,7 +5,7 @@
-   lib,
-   libidn2,
-   libunistring,
--  mbedtls_4,
-+  openssl,
-   ncurses,
-   nettle,
-   nix-update-script,
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gmp
-     libidn2
-     libunistring
--    mbedtls_4
-+    openssl
-     ncurses
-     nettle
-     readline
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
