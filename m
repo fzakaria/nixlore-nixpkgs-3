@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irust: 1.77.1 -> 1.77.2
-Date: Mon, 28 Dec 2026 02:06:12 +0000
-Message-ID: <601089.merged.1798423572@nixpkgs.nixlore.dev>
-In-Reply-To: <601089@nixpkgs.nixlore.dev>
-References: <601089@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: MetadataCheck related build failures
+Date: Mon, 28 Dec 2026 02:06:14 +0000
+Message-ID: <608011.c8136288937@nixpkgs.nixlore.dev>
+In-Reply-To: <608011@nixpkgs.nixlore.dev>
+References: <608011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601089
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608011#issuecomment-8136288937
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77a4d7c2bae12e5c5eab203393129af9c8c362d5.
+[Nixkeeper](https://nixkeeper.com/?filter=builds&view=attention&buildFailed=pythonName) lists the all the build failures. See more with the `Build failed because` dropdown.
