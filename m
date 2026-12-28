@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-graphics-compiler: 2.42.6 -> 2.43.9, intel-compute-runtime: 26.40.40196.8 -> 26.44.40734.8
-Date: Mon, 28 Dec 2026 18:07:10 +0000
-Message-ID: <604630.c8159584493@nixpkgs.nixlore.dev>
-In-Reply-To: <604630@nixpkgs.nixlore.dev>
-References: <604630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/t3code: init
+Date: Mon, 28 Dec 2026 18:08:29 +0000
+Message-ID: <566470.c8159620559@nixpkgs.nixlore.dev>
+In-Reply-To: <566470@nixpkgs.nixlore.dev>
+References: <566470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604630#issuecomment-8159584493
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#issuecomment-8159620559
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the contribution @ryan4yin and the review @recutita!
+@iamanaws would you like this to go in already and have a small followup or after the split to T3 cli and desktop or wait?
