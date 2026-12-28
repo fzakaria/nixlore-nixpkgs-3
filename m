@@ -1,17 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librelp: 2.0.0 -> 2.0.1
-Date: Mon, 28 Dec 2026 20:22:49 +0000
-Message-ID: <608355.r6536019603@nixpkgs.nixlore.dev>
-In-Reply-To: <608355@nixpkgs.nixlore.dev>
-References: <608355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headplane: 0.8.3 -> 0.8.4
+Date: Mon, 28 Dec 2026 20:22:59 +0000
+Message-ID: <607863.c8163195925@nixpkgs.nixlore.dev>
+In-Reply-To: <607863@nixpkgs.nixlore.dev>
+References: <607863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608355#pullrequestreview-6536019603
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607863#issuecomment-8163195925
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.11
+git worktree add -d .worktree/backport-607863-to-release-26.11 origin/release-26.11
+cd .worktree/backport-607863-to-release-26.11
+git switch --create backport-607863-to-release-26.11
+git cherry-pick -x ae502a869f3308770dbe89d3596bb0397d76194f
+```
