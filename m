@@ -1,17 +1,37 @@
-From: "lromor" <lromor@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uhdm 1.87 -> 2.3; surelog 1.87 -> 2.3
-Date: Mon, 28 Dec 2026 19:08:46 +0000
-Message-ID: <602846.r6535160070@nixpkgs.nixlore.dev>
-In-Reply-To: <602846@nixpkgs.nixlore.dev>
-References: <602846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] python3Packages.boost: build only boost::python
+Date: Mon, 28 Dec 2026 18:26:59 +0000
+Message-ID: <600851.rc5077360221@nixpkgs.nixlore.dev>
+In-Reply-To: <600851.patch.e53a8afce21a@nixpkgs.nixlore.dev>
+References: <600851@nixpkgs.nixlore.dev> <600851.patch.e53a8afce21a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602846#pullrequestreview-6535160070
-X-GitHub-Login: lromor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851#discussion_r5077360221
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+> @@ -148,6 +148,7 @@ let
+>      ++ lib.optional (link != "static") "runtime-link=${runtime-link}"
+>      ++ lib.optional (variant == "release") "debug-symbols=off"
+>      ++ lib.optional (toolset != null) "toolset=${toolset}"
+> +    ++ lib.optional enablePython "--with-python" # this disable the build of other boost libs
 
-Reviewed-by: lromor <lromor@users.noreply.github.com>
+Correct grammar in comment:
+```suggestion
+    ++ lib.optional enablePython "--with-python" # this disables the build of other boost libs
+```
+
+---
+
+Another approach could be to replace the two `lib.optional` lines dealing with `enablePython` with the following:
+
+```
+b2Args = lib.concatStringsSep " " (
+      [
+        # other b2Args…
+        "--with${lib.optionalString (!enablePython) "out"}-python"
+      ]
+```
