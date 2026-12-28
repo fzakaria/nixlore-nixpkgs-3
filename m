@@ -1,27 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] cudaPackages: various updates, circa 2026-12-27
-Date: Mon, 28 Dec 2026 03:59:07 +0000
-Message-ID: <608339.r6525780176@nixpkgs.nixlore.dev>
-In-Reply-To: <608339@nixpkgs.nixlore.dev>
-References: <608339@nixpkgs.nixlore.dev>
+Subject: Re: Bottle Bug again: "winegstreamer: failed to create decodebin, are 64-bit GStreamer "base" plugins installed?" Seeing this error with Bottles when running a game
+Date: Mon, 28 Dec 2026 15:31:57 +0000
+Message-ID: <551802.c8155286176@nixpkgs.nixlore.dev>
+In-Reply-To: <551802@nixpkgs.nixlore.dev>
+References: <551802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608339#pullrequestreview-6525780176
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551802#issuecomment-8155286176
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228035907.d6oY995czFQTLPYHeu4Fuw7w4jnlEfR0A48lY_iG-6Y@z>
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+I can't repro with Hollow Knight in an umu bottle, using Proton-Wineland.
