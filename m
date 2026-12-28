@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: devenv
-Date: Mon, 28 Dec 2026 22:47:06 +0000
-Message-ID: <606560.closed.1798498026@nixpkgs.nixlore.dev>
-In-Reply-To: <606560@nixpkgs.nixlore.dev>
-References: <606560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tplink-omada-client: 1.5.14 -> 1.5.15
+Date: Mon, 28 Dec 2026 22:47:26 +0000
+Message-ID: <602798.c8166807795@nixpkgs.nixlore.dev>
+In-Reply-To: <602798@nixpkgs.nixlore.dev>
+References: <602798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606560
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602798#issuecomment-8166807795
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superseded by #603540 (2c2772e107)
