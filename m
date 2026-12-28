@@ -1,53 +1,56 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.extractcode-7z: fix build
-Date: Mon, 28 Dec 2026 17:32:38 +0000
-Message-ID: <608591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.extractcode-7z: add ngi team
+Date: Mon, 28 Dec 2026 17:32:39 +0000
+Message-ID: <608591.patch.12d84c71db1a@nixpkgs.nixlore.dev>
+In-Reply-To: <608591@nixpkgs.nixlore.dev>
+References: <608591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608591/commits/12d84c71db1a6afee353c8864c0354f383867a83
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Core dependency of scancode-toolkit.
-
-https://hydra.nixos.org/build/358643380
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608591
-base-commit: 4ed08cd7a6a6aebfe9306256b23ed97cf1e8a563
+ pkgs/development/python-modules/extractcode/7z.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/extractcode/7z.nix b/pkgs/development/python-modules/extractcode/7z.nix
+index e9e92e0564c8..c19b818753b0 100644
+--- a/pkgs/development/python-modules/extractcode/7z.nix
++++ b/pkgs/development/python-modules/extractcode/7z.nix
+@@ -6,7 +6,7 @@
+   p7zip,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "extractcode-7z";
+   version = "21.5.31";
+   format = "setuptools";
+@@ -14,11 +14,11 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "aboutcode-org";
+     repo = "scancode-plugins";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-nGgFjp1N1IM/Sm4xLJw5WiZncc369/LqNcwFJBS1EQs=";
+   };
+ 
+-  sourceRoot = "${src.name}/builtins/extractcode_7z-linux";
++  sourceRoot = "${finalAttrs.src.name}/builtins/extractcode_7z-linux";
+ 
+   propagatedBuildInputs = [ plugincode ];
+ 
+@@ -44,7 +44,7 @@ buildPythonPackage rec {
+       asl20
+       lgpl21
+     ];
+-    maintainers = [ ];
++    teams = with lib.teams; [ ngi ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})
