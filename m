@@ -1,18 +1,56 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] prowlarr: 3.1.0.5799 -> 3.2.1.5871
-Date: Tue, 29 Dec 2026 06:45:19 +0000
-Message-ID: <606941.c8177107472@nixpkgs.nixlore.dev>
-In-Reply-To: <606941@nixpkgs.nixlore.dev>
-References: <606941@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/36] home-assistant: 2026.12.3 -> 2026.12.4
+Date: Mon, 28 Dec 2026 20:14:44 +0000
+Message-ID: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606941#issuecomment-8177107472
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229064519.cf70iCE8FEqLvFcaA2zlf3WjpYOTRGADlTVFVgR2L2Y@z>
+Message-ID: <20261228201444.oeR6tLKKl9Ag5xEjsWPwk3OKyRxLe1-WmfYnl-FsRR8@z>
 
-Sorry! The updated Prowlarr version pinned a newer SDK that was on master but hadn't reached stable yet.
+Diff: https://github.com/home-assistant/core/compare/2026.12.3...2026.12.4
 
-This is fixed by #603818, which is merged into release-26.11 and should be hitting nixos-26.11 soon.
+Changelog: https://github.com/home-assistant/core/releases/tag/2026.12.4
+
+closes https://github.com/NixOS/nixpkgs/pull/607685
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608646
+base-commit: 848ed9dc0aa0845d9b5297e0156f037aa12f2863
