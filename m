@@ -1,27 +1,27 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hmcl: add libstdc++ for Minecraft 26.1
-Date: Mon, 28 Dec 2026 10:29:36 +0000
-Message-ID: <608377.r6529071564@nixpkgs.nixlore.dev>
-In-Reply-To: <608377@nixpkgs.nixlore.dev>
-References: <608377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flood-for-transmission: 1.0.1 -> 2.1.0
+Date: Mon, 28 Dec 2026 10:29:40 +0000
+Message-ID: <607556.c8147290121@nixpkgs.nixlore.dev>
+In-Reply-To: <607556@nixpkgs.nixlore.dev>
+References: <607556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608377#pullrequestreview-6529071564
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607556#issuecomment-8147290121
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arch-fan Could you share the exact error log and which JDK you used?
+## `nixpkgs-review` result
 
-I tested Minecraft 26.1 directly with `hmcl` 3.17.3 (without this PR) on NixOS 26.11 `x86_64-linux`. Even though the bundled `org.lwjgl:lwjgl-openal:3.4.1:natives-linux` (`libopenal.so`) has `NEEDED:
-[libstdc++.so.6]` with no `RPATH`/`RUNPATH`, and `gcc-*-lib/lib` is not in `LD_LIBRARY_PATH`, it initializes fine with the nixpkgs OpenJDK 25 bundled in `hmcl`:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-`latest.log`:
-```
-[19:23:55] [Render thread/INFO]: OpenAL initialized on device Dummy Output
-[19:23:55] [Render thread/INFO]: Sound engine started
-```
-`/proc/<pid>/maps` shows both the bundled `~/.minecraft/versions/26.1/natives-linux-x86_64/libopenal.so` and `/nix/store/...-gcc-16.2.0-lib/lib/libstdc++.so.6.0.36` loaded (because `libjvm.so` in nixpkgs' OpenJDK 21/25 already dynamically links `libstdc++.so.6`).
+Command: `nixpkgs-review pr 607556`
+Commit: `e26126640e2548c1be3328c19a4e27db4d4df8bb`
 
-If you hit this with an external/non-nixpkgs JDK that doesn't dynamically link `libstdc++.so.6`, adding `lib.getLib stdenv.cc.cc` makes sense. In that case, it might be worth noting that in the comment/PR description.
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- flood-for-transmission
