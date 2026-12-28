@@ -1,31 +1,28 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.types, nixos/autorandr: fix merging of matrixOf types
-Date: Sat, 26 Dec 2026 09:58:34 +0000
-Message-ID: <589721.rc5059947948@nixpkgs.nixlore.dev>
-In-Reply-To: <589721.patch.f5664e275a6d@nixpkgs.nixlore.dev>
-References: <589721@nixpkgs.nixlore.dev> <589721.patch.f5664e275a6d@nixpkgs.nixlore.dev>
+Date: Mon, 28 Dec 2026 16:27:09 +0000
+Message-ID: <589721.rc5076186774@nixpkgs.nixlore.dev>
+In-Reply-To: <589721.patch.43c3680bb0b6@nixpkgs.nixlore.dev>
+References: <589721@nixpkgs.nixlore.dev> <589721.patch.43c3680bb0b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721#discussion_r5059947948
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721#discussion_r5076186774
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226095834.XDANm_2QYMKhIUjY4FX_Z-KHGqRuBwxuWMnrjyWgRkM@z>
+Message-ID: <20261228162709.QMBQh7f3PKPYRRGwp2NCshPdhUJWlVFjR1eFLOvtCxU@z>
 
-> diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
-> @@ -32,14 +32,16 @@ let
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -98,18 +98,24 @@ let
 > [...]
-> -      );
-> +      functor = lib.types.defaultFunctor name // {
-> +        payload = { inherit elemType; };
-> +        type = payload: matrixOf n m payload.elemType;
-> +        binOp =
-> +          a: b:
-> +          let
-> +            merged = a.elemType.typeMerge b.elemType.functor;
+> +      inherit name type payload;
+>        binOp =
+>          a: b:
+>          let
+>            merged = a.elemType.typeMerge b.elemType.functor;
+>          in
+> -        if merged == null then null else { elemType = merged; };
+> +        # Parameters other than elemType have no merge operation, so they must agree.
 
-Could probably fix a bug along the way that n and m are equal.
-`if a.n != b.n || a.m != b.m then null else ...`
-
-unfortunately `null` is the only way to return a type merge error right now.
+overclaiming a bit here. They may well have a valid merge operation, but this function doesn't have a way of knowing it, as of yet.
