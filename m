@@ -1,34 +1,34 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.sensecap-lorawan: substituteInPlace -> pythonRelaxBuildSystem for uv_build
-Date: Mon, 28 Dec 2026 03:20:34 +0000
-Message-ID: <608326.patch.83b512e30d4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.sfrbox-api: substituteInPlace -> pythonRelaxBuildSystem for uv_build
+Date: Mon, 28 Dec 2026 03:20:35 +0000
+Message-ID: <608326.patch.14f3ede288b9@nixpkgs.nixlore.dev>
 In-Reply-To: <608326@nixpkgs.nixlore.dev>
 References: <608326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326/commits/83b512e30d4d989d8818b180646d8b5fe4406b76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326/commits/14f3ede288b96176e4cfed44556f3604b4b9a081
 X-GitHub-Login: alejandro-angulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sensecap-lorawan/default.nix | 5 +----
+ pkgs/development/python-modules/sfrbox-api/default.nix | 5 +----
  1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sensecap-lorawan/default.nix b/pkgs/development/python-modules/sensecap-lorawan/default.nix
-index 5ec2fdc08197..f7104a2289df 100644
---- a/pkgs/development/python-modules/sensecap-lorawan/default.nix
-+++ b/pkgs/development/python-modules/sensecap-lorawan/default.nix
-@@ -21,10 +21,7 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-gx3sVhvW2bGkYNcrRbuPgm3YPzXFCaH5+nkeI98YWb8=";
+diff --git a/pkgs/development/python-modules/sfrbox-api/default.nix b/pkgs/development/python-modules/sfrbox-api/default.nix
+index 3cfe3f742a6f..ccadb1780f00 100644
+--- a/pkgs/development/python-modules/sfrbox-api/default.nix
++++ b/pkgs/development/python-modules/sfrbox-api/default.nix
+@@ -26,10 +26,7 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-hW/FvUngMOIw1GNIKnx19VDYRyHod/VqJRyZsDhuuPc=";
    };
  
 -  postPatch = ''
 -    substituteInPlace pyproject.toml \
--      --replace-fail "uv_build>=0.8.4,<0.9.0" "uv_build>=0.8.4"
+-      --replace-fail "uv_build>=0.13.1,<0.14" "uv_build"
 -  '';
 +  pythonRelaxBuildSystem = [ "uv_build" ];
  
-   nativeBuildInputs = [ pyprojectVersionPatchHook ];
+   build-system = [ uv-build ];
  
