@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Lukezi104" <Lukezi104@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sing-box: 1.14.8 -> 1.14.12
-Date: Mon, 28 Dec 2026 18:43:53 +0000
-Message-ID: <608505.merged.1798483433@nixpkgs.nixlore.dev>
-In-Reply-To: <608505@nixpkgs.nixlore.dev>
-References: <608505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-wanxiang: split variants
+Date: Mon, 28 Dec 2026 18:44:24 +0000
+Message-ID: <601278.c8160610899@nixpkgs.nixlore.dev>
+In-Reply-To: <601278@nixpkgs.nixlore.dev>
+References: <601278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608505
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601278#issuecomment-8160610899
+X-GitHub-Login: Lukezi104
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19f85ae1e514ce1a067720fb08e5e67fb520f0f5.
+Tested `de8d6cb` (the default `base` variant) with `fcitx5-rime` on NixOS 26.11, and confirmed it fixes #598597 — both emoji candidates and Simplified → Traditional (通繁/港繁/臺繁) conversion work as expected.
+
+Sorry to bother you, @rc-zb — it seems this PR currently has a merge conflict with `master`. Would you mind rebasing it so this can move forward whenever you have time?
