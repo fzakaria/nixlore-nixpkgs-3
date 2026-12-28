@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruff: 0.17.6 -> 0.17.8
-Date: Mon, 28 Dec 2026 05:04:08 +0000
-Message-ID: <608285.closed.1798434248@nixpkgs.nixlore.dev>
+Date: Mon, 28 Dec 2026 05:04:09 +0000
+Message-ID: <608285.reopened.1798434249@nixpkgs.nixlore.dev>
 In-Reply-To: <608285@nixpkgs.nixlore.dev>
 References: <608285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -11,6 +11,6 @@ X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228050408.gCQsVwjkA9AeUCZsRDUfNhcAubhfCqsKD1DYT8qsfpE@z>
+Message-ID: <20261228050409.fpI_yHJfZzXfa-yJnRjMaA7iRj_3dQM0rnDe5tHpHD8@z>
 
-Closed without merging.
+Reopened.
