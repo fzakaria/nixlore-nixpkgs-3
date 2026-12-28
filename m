@@ -1,40 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] libcaca: use tag / lib.enableFeature
-Date: Mon, 28 Dec 2026 22:51:12 +0000
-Message-ID: <608701.patch.a5da5dc3627f@nixpkgs.nixlore.dev>
-In-Reply-To: <608701@nixpkgs.nixlore.dev>
-References: <608701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] peergos: 1.46.0 -> 1.50.0
+Date: Mon, 28 Dec 2026 22:51:42 +0000
+Message-ID: <605389.merged.1798498302@nixpkgs.nixlore.dev>
+In-Reply-To: <605389@nixpkgs.nixlore.dev>
+References: <605389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608701/commits/a5da5dc3627f785fcf9916447ae3942818f7735a
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605389
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libcaca/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libcaca/package.nix b/pkgs/by-name/li/libcaca/package.nix
-index fb46b6223672..4301a948305c 100644
---- a/pkgs/by-name/li/libcaca/package.nix
-+++ b/pkgs/by-name/li/libcaca/package.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "cacalabs";
-     repo = "libcaca";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-N0Lfi0d4kjxirEbIjdeearYWvStkKMyV6lgeyNKXcVw=";
-   };
- 
-@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   configureFlags = [
--    (if x11Support then "--enable-x11" else "--disable-x11")
-+    (lib.enableFeature x11Support "x11")
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # Suppresses a build failure building Cocoa support due to accessing private ivar `_running`,
+Merged into master as 1fe97b6a4090e1e18fe9872898d39c8e37f02d5c.
