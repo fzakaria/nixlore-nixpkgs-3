@@ -1,23 +1,21 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] edk2.mkDerivation: fix structuredAttrs, OVMF*: fix structuredAttrs, remove redundant attributes
-Date: Mon, 28 Dec 2026 03:14:54 +0000
-Message-ID: <608323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alive2: fix build and enable checks
+Date: Mon, 28 Dec 2026 01:43:13 +0000
+Message-ID: <608292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608323
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608292
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228031454.3-ZWJAXtf0S_F5hrE4BOCosKg3cA5gRZ5pDPAC3WKIQ@z>
+Message-ID: <20261228014313._C8X3JdlcPWtawcTb-HG6AlUkFDRHGiLH9SCIrDC1sI@z>
 
-https://github.com/NixOS/nixpkgs/pull/607798 enabled `__structuredAttrs` for `edk2.mkDerivation` but didn't expand `buildFlags` properly.
+https://hydra.nixos.org/build/358183397/log
 
-OVMF uses `edk2.mkDerivation` but it then also must make its `buildFlags` array compatible with `__structuredAttrs`.
+Failed due to update of llvm
 
-`edk2.mkDerivation` enables `strictDeps` by default as well so we don't need to set it again.
-
-Verified that `OVMFFull` builds again, currently running nixpkgs-review.
+I used LLM to determine possible commits for v22 and v23 as the upstream hasn't tagged new releases for a while. And I opened https://github.com/AliveToolkit/alive2/issues/1485 for requesting new releases.
 
 ## Things done
 
@@ -54,5 +52,5 @@ Verified that `OVMFFull` builds again, currently running nixpkgs-review.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608323
-base-commit: d6e596669f1d01223ef2774c03cd72f66376eaf0
+GitHub: https://github.com/NixOS/nixpkgs/pull/608292
+base-commit: bd26482d24fcfac3d7e297de9df7768ff70061fe
