@@ -1,27 +1,27 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/66] python3Packages.aioflo: use pytest 9.1
-Date: Mon, 28 Dec 2026 20:15:15 +0000
-Message-ID: <608646.patch.cc912da14d07@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/66] python3Packages.pyopenuv: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:15:16 +0000
+Message-ID: <608646.patch.c81ffd087179@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/cc912da14d07bef66c81b0e89fa369df839c23ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/c81ffd0871796b279caa9f625b99de27f3f9ee2b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228201515.r8KCIUdsrsOCqBwBRrf4PRyKH0WmdyC0ZRU0YdsWBw8@z>
+Message-ID: <20261228201516.3XoTNHe3e__XFLrjzTzIibhrCdBK5gbsmvlcDfpCHbU@z>
 
 ---
- pkgs/development/python-modules/aioflo/default.nix | 4 ++--
+ pkgs/development/python-modules/pyopenuv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioflo/default.nix b/pkgs/development/python-modules/aioflo/default.nix
-index 0f8b9978e8c3..3e54640ba7c8 100644
---- a/pkgs/development/python-modules/aioflo/default.nix
-+++ b/pkgs/development/python-modules/aioflo/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/development/python-modules/pyopenuv/default.nix b/pkgs/development/python-modules/pyopenuv/default.nix
+index 65f4bbbe2187..4b7aae71e392 100644
+--- a/pkgs/development/python-modules/pyopenuv/default.nix
++++ b/pkgs/development/python-modules/pyopenuv/default.nix
+@@ -9,7 +9,7 @@
    poetry-core,
    pytest-aiohttp,
    pytest-asyncio,
@@ -29,13 +29,13 @@ index 0f8b9978e8c3..3e54640ba7c8 100644
 +  pytest9_1CheckHook,
  }:
  
- buildPythonPackage (finalAttrs: {
-@@ -32,7 +32,7 @@ buildPythonPackage (finalAttrs: {
+ buildPythonPackage rec {
+@@ -38,7 +38,7 @@ buildPythonPackage rec {
      aresponses
-     pytest-aiohttp
      pytest-asyncio
+     pytest-aiohttp
 -    pytestCheckHook
 +    pytest9_1CheckHook
    ];
  
-   pythonImportsCheck = [ "aioflo" ];
+   disabledTestPaths = [
