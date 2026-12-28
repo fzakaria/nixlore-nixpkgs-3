@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/59] python3Packages.aiomodernforms: use pytest 9.1
-Date: Mon, 28 Dec 2026 20:15:18 +0000
-Message-ID: <608646.patch.25a8835e741b@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/59] python3Packages.p1monitor: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:15:19 +0000
+Message-ID: <608646.patch.dfd6bf1a7ecf@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/25a8835e741b00c5f1793cb6c35d98ed3c4a69b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/dfd6bf1a7ecf426b460dca354deb3b075d33c1e1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228201518.nz0v5S0KR0P_hCpSTewv_B5jtXooGJNyStasnr7oCWw@z>
+Message-ID: <20261228201519.SApPyZuBDBrzaOnGTppDgA8uqJnmXz71v2fFqj_58y8@z>
 
 ---
- pkgs/development/python-modules/aiomodernforms/default.nix | 4 ++--
+ pkgs/development/python-modules/p1monitor/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiomodernforms/default.nix b/pkgs/development/python-modules/aiomodernforms/default.nix
-index d9d016c8cbed..c0da58dc0313 100644
---- a/pkgs/development/python-modules/aiomodernforms/default.nix
-+++ b/pkgs/development/python-modules/aiomodernforms/default.nix
-@@ -8,7 +8,7 @@
-   yarl,
-   aresponses,
+diff --git a/pkgs/development/python-modules/p1monitor/default.nix b/pkgs/development/python-modules/p1monitor/default.nix
+index 5fae1879b76c..1b9fb6d61425 100644
+--- a/pkgs/development/python-modules/p1monitor/default.nix
++++ b/pkgs/development/python-modules/p1monitor/default.nix
+@@ -7,7 +7,7 @@
+   poetry-core,
    pytest-asyncio,
+   pytest-cov-stub,
 -  pytestCheckHook,
 +  pytest9_1CheckHook,
+   syrupy_5,
+   yarl,
  }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -34,7 +34,7 @@ buildPythonPackage (finalAttrs: {
-   nativeCheckInputs = [
+@@ -40,7 +40,7 @@ buildPythonPackage rec {
      aresponses
      pytest-asyncio
+     pytest-cov-stub
 -    pytestCheckHook
 +    pytest9_1CheckHook
+     syrupy_5
    ];
  
-   __darwinAllowLocalNetworking = true;
