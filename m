@@ -1,27 +1,27 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flood-for-transmission: 1.0.1 -> 2.1.0
-Date: Mon, 28 Dec 2026 10:29:40 +0000
-Message-ID: <607556.c8147290121@nixpkgs.nixlore.dev>
-In-Reply-To: <607556@nixpkgs.nixlore.dev>
-References: <607556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] userborn: 1.0.1 -> 1.1.0
+Date: Mon, 28 Dec 2026 10:29:51 +0000
+Message-ID: <608279.rc5072846041@nixpkgs.nixlore.dev>
+In-Reply-To: <608279.rc5070882684@nixpkgs.nixlore.dev>
+References: <608279@nixpkgs.nixlore.dev> <608279.rc5070882684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607556#issuecomment-8147290121
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608279#discussion_r5072846041
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+> @@ -1417,11 +1417,11 @@
+> [...]
+>    "turbot_turbot": {
+> -    "hash": "sha256-JozO/SYYGTivt/l3nfAygBuyvHwbbRyrgh6dE62wXiM=",
+> +    "hash": "sha256-LGEIu7um5MnnV3TUv+r656/gc36QSAdTVg6W+nnCq/c=",
+>      "homepage": "https://registry.terraform.io/providers/turbot/turbot",
+>      "owner": "turbot",
+>      "repo": "terraform-provider-turbot",
+> -    "rev": "v1.14.3",
+> +    "rev": "v1.15.0",
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607556`
-Commit: `e26126640e2548c1be3328c19a4e27db4d4df8bb`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- flood-for-transmission
+I rebased to get rid of the extra commit, it was already on master.
