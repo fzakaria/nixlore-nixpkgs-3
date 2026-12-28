@@ -1,101 +1,52 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python3Packages.{langchain,langgraph,langsmith}: update and fixes
-Date: Sun, 27 Dec 2026 15:52:51 +0000
-Message-ID: <606194.c8124297791@nixpkgs.nixlore.dev>
-In-Reply-To: <606194@nixpkgs.nixlore.dev>
-References: <606194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cvxopt: fix darwin build with clang 23
+Date: Mon, 28 Dec 2026 03:08:01 +0000
+Message-ID: <608318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194#issuecomment-8124297791
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608318
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227155251.6tccdhgLhBJZINLB_iWZfKWV23c78i_J5P1r8bNuvuE@z>
+Message-ID: <20261228030801.yyTg1DtUQzLaRtTJNXletb77OmsL-i9tAqFijbMoLjU@z>
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 7fdd2f5feaf49e9fa0c6ff3c988ab59e678364e2 → c449211219853de5586eadd3bc87a53913b77802
-```sh
-npb -s aarch64-darwin --base 7fdd2f5feaf49e9fa0c6ff3c988ab59e678364e2 --head c449211219853de5586eadd3bc87a53913b77802
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Seen failing here: https://hydra.nixos.org/build/358304358
 
-### `aarch64-darwin`
+## Things done
 
-🚫 → 🚫 · 28 packages
-- `aider-chat-full`
-- `aider-chat-with-bedrock`
-- `aider-chat-with-browser`
-- `aider-chat-with-help`
-- `aider-chat-with-playwright`
-- `aider-chat`
-- `headroom`
-- `humanbound`
-- `mlflow-server`
-- `python314Packages.daft`
-- `python314Packages.great-tables`
-- `python314Packages.jupysql-plugin`
-- `python314Packages.jupysql`
-- `python314Packages.langchain-chroma`
-- `python314Packages.langchain-fireworks`
-- `python314Packages.langchain-huggingface`
-- `python314Packages.langgraph-checkpoint-postgres`
-- `python314Packages.mlflow`
-- `python314Packages.mmcv`
-- `python314Packages.mmengine`
-- `python314Packages.ploomber-core`
-- `python314Packages.posthog`
-- `python314Packages.sagemaker-mlflow`
-- `python314Packages.shiny`
-- `tftui`
-- `vectorcode`
-- `vimPlugins.aider-nvim`
-- `vimPlugins.vectorcode-nvim`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-✅ → ✅ · 25 packages (24 unique)
-- `langgraph-cli` = `python314Packages.langgraph-cli`
-- `python314Packages.langchain-anthropic`
-- `python314Packages.langchain-azure-dynamic-sessions`
-- `python314Packages.langchain-core.tests.pytest`
-- `python314Packages.langchain-core`
-- `python314Packages.langchain-google-genai`
-- `python314Packages.langchain-groq`
-- `python314Packages.langchain-mistralai`
-- `python314Packages.langchain-ollama`
-- `python314Packages.langchain-perplexity`
-- `python314Packages.langchain-protocol`
-- `python314Packages.langchain-tests`
-- `python314Packages.langchain-text-splitters`
-- `python314Packages.langchain`
-- `python314Packages.langgraph-checkpoint-sqlite`
-- `python314Packages.langgraph-checkpoint`
-- `python314Packages.langgraph-prebuilt`
-- `python314Packages.langgraph-runtime-inmem`
-- `python314Packages.langgraph-sdk`
-- `python314Packages.langgraph`
-- `python314Packages.langsmith`
-- `python314Packages.nemo-relay`
-- `python314Packages.sphinx-llm`
-- `python315Packages.langchain-protocol`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-🚫 → ✅ · 12 packages
-- `python314Packages.databricks-sdk`
-- `python314Packages.langchain-aws`
-- `python314Packages.langchain-classic`
-- `python314Packages.langchain-community`
-- `python314Packages.langchain-deepseek`
-- `python314Packages.langchain-mongodb`
-- `python314Packages.langchain-sail`
-- `python314Packages.langchain-xai`
-- `python314Packages.langgraph-checkpoint-mongodb`
-- `python314Packages.langgraph-store-mongodb`
-- `python314Packages.mlflow-skinny`
-- `python314Packages.mlflow-tracing`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-❌ → ✅ · 1 package
-- `python314Packages.langchain-openai`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608318
+base-commit: b869ee566d5809e4ad97f02c82297e79301251c2
