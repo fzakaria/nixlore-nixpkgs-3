@@ -1,38 +1,16 @@
-From: "Mistyttm" <contact@mistyttm.dev>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolphin-emu-primehack: add override workaround
-Date: Mon, 28 Dec 2026 06:25:46 +0000
-Message-ID: <608364.patch.ba44baa77481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu-primehack: add override workaround
+Date: Mon, 28 Dec 2026 20:27:22 +0000
+Message-ID: <608364.c8163308006@nixpkgs.nixlore.dev>
 In-Reply-To: <608364@nixpkgs.nixlore.dev>
 References: <608364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608364/commits/ba44baa77481b0b4989c05793a6ceb9d29c854e0
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608364#issuecomment-8163308006
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228202722.XgDqaE66L8Dzo85MiuMb0OHKKSHM8_3o5X7WF8C8BuA@z>
 
----
- pkgs/by-name/do/dolphin-emu-primehack/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/do/dolphin-emu-primehack/package.nix b/pkgs/by-name/do/dolphin-emu-primehack/package.nix
-index 9ac040b5fb6b..80673667ab0f 100644
---- a/pkgs/by-name/do/dolphin-emu-primehack/package.nix
-+++ b/pkgs/by-name/do/dolphin-emu-primehack/package.nix
-@@ -1,7 +1,11 @@
- {
-   dolphin-emu,
--}:
-+  ...
-+}@args:
- 
--dolphin-emu.override {
--  dolphinVariant = "primehack";
--}
-+dolphin-emu.override (
-+  {
-+    dolphinVariant = "primehack";
-+  }
-+  // removeAttrs args [ dolphin-emu ]
-+)
+You can preserve the override interface with some hack, see `pkgs/by-name/gr/grub2_efi/package.nix` for an example.
