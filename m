@@ -1,57 +1,46 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pylibsrtp: 1.0.0 -> 1.2.0
-Date: Mon, 28 Dec 2026 23:17:22 +0000
-Message-ID: <608715.patch.7d975a39228e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pylibsrtp: use finalAttrs
+Date: Mon, 28 Dec 2026 23:17:23 +0000
+Message-ID: <608715.patch.e132952b7add@nixpkgs.nixlore.dev>
 In-Reply-To: <608715@nixpkgs.nixlore.dev>
 References: <608715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608715/commits/7d975a39228e47b57e61f72597a3f98dc3d3675b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608715/commits/e132952b7add9751d1a64e6d51d778d6cd29d4a6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aiortc/pylibsrtp/compare/1.0.0...1.2.0
 ---
- pkgs/development/python-modules/pylibsrtp/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pylibsrtp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pylibsrtp/default.nix b/pkgs/development/python-modules/pylibsrtp/default.nix
-index ae22699c2b1e..184a5726f4b5 100644
+index 184a5726f4b5..2e50a65a4bf8 100644
 --- a/pkgs/development/python-modules/pylibsrtp/default.nix
 +++ b/pkgs/development/python-modules/pylibsrtp/default.nix
-@@ -11,14 +11,14 @@
+@@ -9,7 +9,7 @@
+   pytestCheckHook,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pylibsrtp";
--  version = "1.0.0";
-+  version = "1.2.0";
+   version = "1.2.0";
    pyproject = true;
- 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "aiortc";
      repo = "pylibsrtp";
-     tag = version;
--    hash = "sha256-Q8EyGAJKkq14sqSEMWLB8arKvj/wuALK/XwOZ27F1nQ=";
-+    hash = "sha256-Q3JAiQnEyxS7+5rlEhHYIgo19msWxhB2LNeGlTuLt/Y=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-Q3JAiQnEyxS7+5rlEhHYIgo19msWxhB2LNeGlTuLt/Y=";
    };
  
-   build-system = [
-@@ -27,12 +27,15 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     cffi
-+  ];
-+
-+  buildInputs = [
-     srtp
-     openssl
-   ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
--  doCheck = true;
-+
-   pythonImportsCheck = [
-     "pylibsrtp"
-   ];
+@@ -46,4 +46,4 @@ buildPythonPackage rec {
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ gesperon ];
+   };
+-}
++})
