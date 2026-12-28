@@ -1,51 +1,59 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.jamo: cleanup, fix
-Date: Mon, 28 Dec 2026 16:41:01 +0000
-Message-ID: <608568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.jamo: cleanup, fix
+Date: Mon, 28 Dec 2026 23:17:00 +0000
+Message-ID: <608568.c8167513410@nixpkgs.nixlore.dev>
+In-Reply-To: <608568@nixpkgs.nixlore.dev>
+References: <608568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608568#issuecomment-8167513410
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228164101.NjNGij20hCIJnJq_aIZ90sQ-aC8YDXfkLJcAQi37vnk@z>
 
+## `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 608568`
+Commit: `319bc9de50e729465a7fbedb4b6515f685144b8d`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608568
-base-commit: 2c25cd506f4020b3ff30467900a0c485cad8d622
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- python315Packages.jamo
+- python314Packages.jamo
+- python314Packages.epitran
+- python314Packages.panphon
+- python314Packages.g2pkk
+- tts
+
+---
+### `aarch64-linux`
+
+  ✅ 6 packages built:
+
+- python315Packages.jamo
+- python314Packages.jamo
+- python314Packages.epitran
+- python314Packages.panphon
+- python314Packages.g2pkk
+- tts
+
+---
+### `aarch64-darwin`
+
+  ❌ 1 package failed to build:
+
+- tts
+
+  ✅ 5 packages built:
+
+- python314Packages.jamo
+- python315Packages.jamo
+- python314Packages.epitran
+- python314Packages.panphon
+- python314Packages.g2pkk
