@@ -1,37 +1,54 @@
-From: "Stig Palmquist" <git@stig.io>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/63] perlPackages.Clone: 0.46 -> 0.53
-Date: Mon, 28 Dec 2026 03:13:31 +0000
-Message-ID: <608321.patch.549487a39231@nixpkgs.nixlore.dev>
-In-Reply-To: <608321@nixpkgs.nixlore.dev>
-References: <608321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] edk2.mkDerivation: fix structuredAttrs, OVMF: fix structuredAttrs, remove redundant strictDeps
+Date: Mon, 28 Dec 2026 03:14:54 +0000
+Message-ID: <608323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/549487a3923156de96be7869b32c545b48b7c58c
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608323
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-6)
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/NixOS/nixpkgs/pull/607798 enabled `__structuredAttrs` for `edk2.mkDerivation` but didn't expand `buildFlags` properly.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index d77c5e6a4469..02a45fb3c070 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -5701,10 +5701,10 @@ with self;
- 
-   Clone = buildPerlPackage {
-     pname = "Clone";
--    version = "0.46";
-+    version = "0.53";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/G/GA/GARU/Clone-0.46.tar.gz";
--      hash = "sha256-qt7tXkyL1rvfaMDdAGbLUT4Wq55bQ4LcSgqv1ViQaXs=";
-+      url = "mirror://cpan/authors/id/A/AT/ATOOMIC/Clone-0.53.tar.gz";
-+      hash = "sha256-LKkA1oBvpd8V06kM/kw1UTeMxnifsnLVGo5dUnyJ6iY=";
-     };
-     buildInputs = [ BCOW ];
-     meta = {
+OVMF uses `edk2.mkDerivation` but it then also must make its `buildFlags` array compatible with `__structuredAttrs`.
+`edk2.mkDerivation` enables `strictDeps` by default as well so we don't need to set it again.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608323
+base-commit: d6e596669f1d01223ef2774c03cd72f66376eaf0
