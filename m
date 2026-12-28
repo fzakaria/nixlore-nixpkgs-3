@@ -1,53 +1,17 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pykms: apply service hardening
-Date: Mon, 28 Dec 2026 22:50:32 +0000
-Message-ID: <608699.patch.63adf6a825de@nixpkgs.nixlore.dev>
-In-Reply-To: <608699@nixpkgs.nixlore.dev>
-References: <608699@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: prusa-slicer
+Date: Mon, 28 Dec 2026 22:50:58 +0000
+Message-ID: <341632.c8166891832@nixpkgs.nixlore.dev>
+In-Reply-To: <341632@nixpkgs.nixlore.dev>
+References: <341632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608699/commits/63adf6a825de6673454bc4c899a75b329c4b1770
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341632#issuecomment-8166891832
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/pykms.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+> it stopped to build again....
 
-diff --git a/nixos/modules/services/misc/pykms.nix b/nixos/modules/services/misc/pykms.nix
-index a8f08e5ab186..117c60091ec7 100644
---- a/nixos/modules/services/misc/pykms.nix
-+++ b/nixos/modules/services/misc/pykms.nix
-@@ -103,6 +103,30 @@ in
-         SyslogIdentifier = "pykms";
-         Restart = "on-failure";
-         MemoryMax = cfg.memoryLimit;
-+        PrivateDevices = true;
-+        RestrictAddressFamilies = "AF_INET AF_INET6";
-+        ProtectSystem = "full";
-+        MemoryDenyWriteExecute = true;
-+        NoNewPrivileges = true;
-+        ProcSubset = "pid";
-+        ProtectProc = "invisible";
-+        PrivateBPF = true;
-+        ProtectHostname = true;
-+        ProtectClock = true;
-+        ProtectKernelTunables = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelLogs = true;
-+        ProtectControlGroups = true;
-+        RestrictNamespaces = true;
-+        LockPersonality = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        PrivateMounts = true;
-+        RemoveIPC = true;
-+        SystemCallFilter = [ "@system-service" ];
-+        SystemCallArchitectures = "native";
-+        UMask = "0007";
-+        CapabilityBoundingSet = [ "" ];
-       };
-     };
-   };
+fix: https://github.com/mio-aotearoa/nurpkgs/blob/f9d1c1b9187826b7b54309fb60ad32b05d3e6bfd/by-name/pr/prusa-slicer_patched/line-alg-nondeduced-point.patch#L1-L71
