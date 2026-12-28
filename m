@@ -1,26 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.docling-slim: 2.145.0 -> 2.159.1
-Date: Mon, 28 Dec 2026 20:34:48 +0000
-Message-ID: <605155.c8163500767@nixpkgs.nixlore.dev>
-In-Reply-To: <605155@nixpkgs.nixlore.dev>
-References: <605155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dufs: 0.47.0 -> 0.49.0
+Date: Mon, 28 Dec 2026 20:34:57 +0000
+Message-ID: <608310.r6536151860@nixpkgs.nixlore.dev>
+In-Reply-To: <608310@nixpkgs.nixlore.dev>
+References: <608310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605155#issuecomment-8163500767
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608310#pullrequestreview-6536151860
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems like I need another pass. 
+Approved.
 
-```
---------- Report for 'x86_64-linux' ---------
-7 packages failed to build:
-python314Packages.deepsearch-toolkit python314Packages.docling-slim python314Packages.docling-jobkit docling python314Packages.docling-mcp python314Packages.llama-index-readers-docling docling-serve
-
-5 packages built:
-python314Packages.doclang python315Packages.doclang python314Packages.docling-core python314Packages.docling-parse python314Packages.llama-index-node-parser-docling
-```
-
-fixing those
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
