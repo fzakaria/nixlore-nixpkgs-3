@@ -1,54 +1,63 @@
-From: "jys1670" <jys1670@users.noreply.github.com>
+From: "jys1670" <jys1670@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sing-box: 1.14.8 -> 1.14.12
-Date: Mon, 28 Dec 2026 14:11:05 +0000
-Message-ID: <608505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sing-box: 1.14.8 -> 1.14.12
+Date: Mon, 28 Dec 2026 14:11:06 +0000
+Message-ID: <608505.patch.94fd31827253@nixpkgs.nixlore.dev>
+In-Reply-To: <608505@nixpkgs.nixlore.dev>
+References: <608505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608505/commits/94fd31827253e0b880aeadd630da5803da711747
 X-GitHub-Login: jys1670
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228141105.MZP7P4g8jJ39HT3-efbRu20J-lwJIeEUP0tW6REZ5zk@z>
-
-usual update, cronet-go stays [the same](https://github.com/SagerNet/sing-box/blob/v1.14.12/.github/CRONET_GO_VERSION) for now
-
-default tags were changed upstream: `with_ccm` and `with_ocm` are [removed](https://github.com/SagerNet/sing-box/commit/ff7715f071b5e8dd5c2bfecc8bf3219ff121b546), `http2legacy` is [added](https://github.com/SagerNet/sing-box/commit/5e867275ee397ab234bba0012f093b6bdf692f68) for go 1.27+
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608505
-base-commit: eb0d60f89d103aa3603e98a403f3e3b8d0293896
+ pkgs/by-name/si/sing-box/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
+index 4d226493e15e..dcca45d54f7a 100644
+--- a/pkgs/by-name/si/sing-box/package.nix
++++ b/pkgs/by-name/si/sing-box/package.nix
+@@ -19,7 +19,7 @@ assert lib.assertMsg (
+ buildGoModule (finalAttrs: {
+   pname = "sing-box";
+   # NOTE: also update cronet-go
+-  version = "1.14.8";
++  version = "1.14.12";
+ 
+   __structuredAttrs = true;
+ 
+@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
+     owner = "SagerNet";
+     repo = "sing-box";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KqJyQ0AlfUpP2MW/9857FY16fcx6SPWeep0zppuJsRo=";
++    hash = "sha256-CcU9GuVO1aWV5kJ7lrA555YpBuV3Zqf0lmMTdj/PZO0=";
+   };
+ 
+   # Remove distrusted CA certificates from the embedded root stores.
+@@ -42,7 +42,7 @@ buildGoModule (finalAttrs: {
+       common/certificate/{mozilla,chrome}.go
+   '';
+ 
+-  vendorHash = "sha256-hvqr2E4OeW3fVr22DWKVbNZSaqQeDMi6ABMALTMi1ns=";
++  vendorHash = "sha256-q2vvJn8kZ12ZQW/AcHoLN01EnQ175cHFhtl0Y1DFGYk=";
+ 
+   tags = [
+     "with_gvisor"
+@@ -53,12 +53,11 @@ buildGoModule (finalAttrs: {
+     "with_acme"
+     "with_clash_api"
+     "with_tailscale"
+-    "with_ccm"
+-    "with_ocm"
+     "with_cloudflared"
+     "with_usbip"
+     "with_openvpn"
+     "with_openconnect"
++    "http2legacy"
+     "badlinkname"
+     "tfogo_checklinkname0"
+   ]
