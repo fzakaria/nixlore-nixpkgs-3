@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ivann" <ivann@0xf.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] mprisence: 1.10.0 -> 1.10.1
-Date: Mon, 28 Dec 2026 00:55:13 +0000
-Message-ID: <608285.patch.0ed24b16d240@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] koito: 0.3.2 -> 0.3.3
+Date: Mon, 28 Dec 2026 00:55:14 +0000
+Message-ID: <608285.patch.655f6241edab@nixpkgs.nixlore.dev>
 In-Reply-To: <608285@nixpkgs.nixlore.dev>
 References: <608285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/0ed24b16d24007d64e8fe978b881a92fc776e1ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/655f6241edab353b4e2177dc788144f42bad974a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mp/mprisence/package.nix | 6 +++---
+ pkgs/by-name/ko/koito/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/mp/mprisence/package.nix b/pkgs/by-name/mp/mprisence/package.nix
-index 4a2a3c1daeaf..17b7de8ab683 100644
---- a/pkgs/by-name/mp/mprisence/package.nix
-+++ b/pkgs/by-name/mp/mprisence/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mprisence";
--  version = "1.10.0";
-+  version = "1.10.1";
- 
+diff --git a/pkgs/by-name/ko/koito/package.nix b/pkgs/by-name/ko/koito/package.nix
+index ccc6f402ec7d..35d71fedcae9 100644
+--- a/pkgs/by-name/ko/koito/package.nix
++++ b/pkgs/by-name/ko/koito/package.nix
+@@ -12,12 +12,12 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "koito";
+-  version = "0.3.2";
++  version = "0.3.3";
    src = fetchFromGitHub {
-     owner = "lazykern";
-     repo = "mprisence";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ra7n2Fx5YnfmSL6o9zFpnw4vI+muygpYbj2L82pMP+A=";
-+    hash = "sha256-M3HI5v9vjhpQTsjI/BcsZj/yBFa2TFOP9tQ8HG8499s=";
+     owner = "gabehf";
+     repo = "koito";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-z0HeuPYQwkyKkt8K7PKUYseECz2p1C/6UO5sUSxopBQ=";
++    hash = "sha256-vFTTmtdkmh9ZBlZGSzJg+xJNKzWGysRd5GJAhPtQw6Q=";
+ 
+     # Remove when upstream updates to Yarn 4.15
+     # https://github.com/gabehf/Koito/blob/main/client/package.json#L44
+@@ -32,7 +32,7 @@ buildGoModule (finalAttrs: {
    };
+   __structuredAttrs = true;
  
--  cargoHash = "sha256-BpNPGlO/Ii6rsjOhBUIyMKRh0ElM0hwbhQVBlK8QCWA=";
-+  cargoHash = "sha256-C6OzRbiZSTyC9F72BsEAItcpv8k3LreCi6OaI7clhg8=";
+-  vendorHash = "sha256-W/+ByBlEPd4yIUD/E28q93fz6wYgvhwyBvJL8Fm1lNY=";
++  vendorHash = "sha256-sBFZYvYYcQXl+CQetwzwg7nSpSpPcMM3yx+5J1Wihto=";
  
-   # Required for some of the tests
-   __darwinAllowLocalNetworking = true;
+   nativeBuildInputs = [
+     pkg-config
