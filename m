@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/63] perlPackages.MIMETools: 5.522 -> 5.524
-Date: Mon, 28 Dec 2026 03:12:59 +0000
-Message-ID: <608321.patch.2b6ab98bfa02@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/63] perlPackages.MailAuthenticationResults: 2.20230112 -> 2.20261029
+Date: Mon, 28 Dec 2026 03:13:00 +0000
+Message-ID: <608321.patch.09f48367d78b@nixpkgs.nixlore.dev>
 In-Reply-To: <608321@nixpkgs.nixlore.dev>
 References: <608321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/2b6ab98bfa0261a0785eb4d4aeceb0dad5a30fd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/09f48367d78bc00757a7c89860b9371bd86c795f
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,20 +18,20 @@ Assisted-by: OpenAI Codex (GPT-6)
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index afd486b5441d..049190d8a562 100644
+index 049190d8a562..b0bdc42aa202 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -22005,10 +22005,10 @@ with self;
+@@ -20657,10 +20657,10 @@ with self;
  
-   MIMETools = buildPerlPackage {
-     pname = "MIME-tools";
--    version = "5.522";
-+    version = "5.524";
+   MailAuthenticationResults = buildPerlPackage {
+     pname = "Mail-AuthenticationResults";
+-    version = "2.20230112";
++    version = "2.20261029";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DS/DSKOLL/MIME-tools-5.522.tar.gz";
--      hash = "sha256-zQe1PUgdGYaWwCxi8DS8EEaOqxV0QFFd4AJegLD0kz8=";
-+      url = "mirror://cpan/authors/id/D/DS/DSKOLL/MIME-tools-5.524.tar.gz";
-+      hash = "sha256-xvQOFoL6YA6KqNCpfYmwW9OoP8plPdm2PohXrYVIHrU=";
+-      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-AuthenticationResults-2.20230112.tar.gz";
+-      hash = "sha256-wtFEyuAiX4vJ0PX60cPxOdJ89TT85+rHB2T79m/SI0E=";
++      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-AuthenticationResults-2.20261029.tar.gz";
++      hash = "sha256-q0GSOkQVQ1mgXVyejNmuwC02lXZOtNPBGO9s3xisdNs=";
      };
-     propagatedBuildInputs = [ MailTools ];
-     buildInputs = [ TestDeep ];
+     buildInputs = [ TestException ];
+     propagatedBuildInputs = [
