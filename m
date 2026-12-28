@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] burpsuite: 2026.10.1 -> 2026.12.4
-Date: Wed, 16 Dec 2026 07:36:51 +0000
-Message-ID: <603095.patch.2ad75f93e336@nixpkgs.nixlore.dev>
-In-Reply-To: <603095@nixpkgs.nixlore.dev>
-References: <603095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] clementine: 1.4.9 -> 1.4.11
+Date: Mon, 28 Dec 2026 06:35:52 +0000
+Message-ID: <608365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603095/commits/2ad75f93e336e98127faaf228adf024cb3e15be1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608365
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/burpsuite/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #607456.
 
-diff --git a/pkgs/by-name/bu/burpsuite/package.nix b/pkgs/by-name/bu/burpsuite/package.nix
-index db0d8e706afc..8c05643bfcc1 100644
---- a/pkgs/by-name/bu/burpsuite/package.nix
-+++ b/pkgs/by-name/bu/burpsuite/package.nix
-@@ -17,7 +17,7 @@ assert lib.assertMsg (
- 
- let
-   pname = "burpsuite";
--  version = "2026.10.1";
-+  version = "2026.12.4";
- 
-   src = fetchurl {
-     name = "burpsuite.jar";
-@@ -26,7 +26,7 @@ let
-       "https://portswigger.net/burp/releases/download?product=desktop&version=${version}&type=Jar"
-       "https://web.archive.org/web/https://portswigger.net/burp/releases/download?product=desktop&version=${version}&type=Jar"
-     ];
--    hash = "sha256-6KsIZTexZDuRygnS/CpsPgiouuDIUoB5fFyex2UGw8U=";
-+    hash = "sha256-UshWIWWyMyIJLB5nCWajQvQw6BMe7IEb+QzXBTDayHw=";
-   };
- 
-   description = "Integrated platform for performing security testing of web applications";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608365
+base-commit: c0e0185d28c3e3e945c9a937dc59cc1f7ea5c684
