@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coroot-node-agent: 1.38.3 -> 1.38.6
-Date: Mon, 28 Dec 2026 10:39:33 +0000
-Message-ID: <602891.merged.1798454373@nixpkgs.nixlore.dev>
-In-Reply-To: <602891@nixpkgs.nixlore.dev>
-References: <602891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] userborn: 1.0.1 -> 1.1.0
+Date: Mon, 28 Dec 2026 10:40:31 +0000
+Message-ID: <608279.merged.1798454431@nixpkgs.nixlore.dev>
+In-Reply-To: <608279@nixpkgs.nixlore.dev>
+References: <608279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602891
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608279
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6115561baf4910fa043f822c854ba3b7b2382d1f.
+Merged into master as 218a3718d8a0ed7eddb33557a5b9d1132f067600.
