@@ -1,21 +1,16 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mumps: 5.9.1 -> 5.9.2, ezminc: 2.2.00-unstable-2023-10-06 -> 2.2.00-unstable-2025-05-06, castxml: 0.7.0 -> 0.9.1
-Date: Mon, 28 Dec 2026 14:40:28 +0000
-Message-ID: <608518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nginx: default value for `configFile` in echConfigurations
+Date: Mon, 28 Dec 2026 21:39:34 +0000
+Message-ID: <608675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608518
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608675
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228144028.wefJJUH7XjnnSz1eu40SpqKOh8BjObJ1UIPK0uRgYNM@z>
 
-Changelog: https://mumps-solver.org/index.php?page=dwnld#cl
-
-replace #587964 which has a merge conflict
-
-While here, fixed ezminc & castxml.
+Fixes: https://github.com/NixOS/nixpkgs/pull/593758#discussion_r5068159291
 
 ## Things done
 
@@ -27,7 +22,7 @@ While here, fixed ezminc & castxml.
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +47,5 @@ While here, fixed ezminc & castxml.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608518
+GitHub: https://github.com/NixOS/nixpkgs/pull/608675
 base-commit: 9bd7581673f78c4773fa1a2159d7f6980f1f7a77
