@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "typstPackages: sync with Typst Universe as of 2026-12-27"
-Date: Mon, 28 Dec 2026 21:41:28 +0000
-Message-ID: <608673.c8165192540@nixpkgs.nixlore.dev>
-In-Reply-To: <608673@nixpkgs.nixlore.dev>
-References: <608673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openssh: 10.6p2 -> 10.7p2
+Date: Mon, 28 Dec 2026 21:41:44 +0000
+Message-ID: <608642.rc5079161211@nixpkgs.nixlore.dev>
+In-Reply-To: <608642.rc5079081724@nixpkgs.nixlore.dev>
+References: <608642@nixpkgs.nixlore.dev> <608642.rc5079081724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608673#issuecomment-8165192540
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608642#discussion_r5079161211
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed in favor of #608674
+> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+
+Fixed, and builds!
