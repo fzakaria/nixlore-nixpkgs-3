@@ -1,51 +1,53 @@
-From: "kryzar" <kryzar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: logseq
-Date: Sun, 27 Dec 2026 18:22:15 +0000
-Message-ID: <607814.c8127296978@nixpkgs.nixlore.dev>
-In-Reply-To: <607814@nixpkgs.nixlore.dev>
-References: <607814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.jsonpath-ng: 1.15.0 -> 1.18.0
+Date: Mon, 28 Dec 2026 01:00:12 +0000
+Message-ID: <608287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607814#issuecomment-8127296978
-X-GitHub-Login: kryzar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608287
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227182215.cp5eVf3zlZvcbnoPjQ1vDTPZiLWoQ836QN_ju1uUYoI@z>
 
-Same here:
+Diff: https://github.com/jsonpath-ng/jsonpath-ng/compare/v1.15.0...v1.18.0
 
-```
-error: Cannot build '/nix/store/q676g3fasm723bsql4wfbvzf9pcgl5s8-logseq-og-1.0.0-unstable-2026-11-18.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/swdrr9a6i8gya5g14r4hm71q5k5qrqlh-logseq-og-1.0.0-unstable-2026-11-18
-       Last 25 log lines:
-       > ❯ Checking your system
-       > ❯ Checking package manager version
-       > ✔ Found yarn@1.22.22
-       > ✔ Checking your system
-       > ❯ Preparing to package application
-       > ✔ Preparing to package application
-       > ❯ Running packaging hooks
-       > ❯ Running generateAssets hook
-       > ✔ Running generateAssets hook
-       > ❯ Running prePackage hook
-       > ✔ Running prePackage hook
-       > ✔ Running packaging hooks
-       > ❯ Packaging application
-       > › Determining targets...
-       > ❯ Packaging for x64 on linux
-       > ❯ Copying files
-       > ❯ Preparing native dependencies
-       > ❯ Finalizing package
-       > [18:18:11] Finished 'electronMaker' after 11 min
-       > Done in 716.33s.
-       > finished yarnBuildHook
-       > buildPhase completed in 11 minutes 56 seconds
-       > Running phase: installPhase
-       > cp: missing destination file operand after '/nix/store/swdrr9a6i8gya5g14r4hm71q5k5qrqlh-logseq-og-1.0.0-unstable-2026-11-18/share/logseq-og'
-       > Try 'cp --help' for more information.
-       For full logs, run:
-         nix log /nix/store/q676g3fasm723bsql4wfbvzf9pcgl5s8-logseq-og-1.0.0-unstable-2026-11-18.drv
-```
+Changelog: https://github.com/jsonpath-ng/jsonpath-ng/blob/v1.18.0/CHANGELOG.rst
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608287
+base-commit: 73571d3775ac4b790df9fe797aca4ec9b4934fba
