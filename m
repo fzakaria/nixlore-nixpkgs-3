@@ -1,44 +1,48 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python3Packages.smartthings-local: 0.1.27 -> 0.1.30
-Date: Mon, 28 Dec 2026 00:55:22 +0000
-Message-ID: <608285.patch.8af84b815ec2@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] dolphin-emu-primehack: migrate override wrapper to by-name
+Date: Mon, 28 Dec 2026 00:55:23 +0000
+Message-ID: <608285.patch.1be8f8fb9815@nixpkgs.nixlore.dev>
 In-Reply-To: <608285@nixpkgs.nixlore.dev>
 References: <608285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/8af84b815ec2110e94d1462c6fff72a67a9839bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/1be8f8fb9815606fb87373dea3b7127d9f6f6910
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/QuiteYellow/SmartThings-Local/releases/tag/v0.1.28
-https://github.com/QuiteYellow/SmartThings-Local/releases/tag/v0.1.29
-https://github.com/QuiteYellow/SmartThings-Local/releases/tag/v0.1.30
-
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/development/python-modules/smartthings-local/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/do/dolphin-emu-primehack/package.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix                   | 4 ----
+ 2 files changed, 7 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/do/dolphin-emu-primehack/package.nix
 
-diff --git a/pkgs/development/python-modules/smartthings-local/default.nix b/pkgs/development/python-modules/smartthings-local/default.nix
-index f3d15de89c69..b314fd8ba6c8 100644
---- a/pkgs/development/python-modules/smartthings-local/default.nix
-+++ b/pkgs/development/python-modules/smartthings-local/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/by-name/do/dolphin-emu-primehack/package.nix b/pkgs/by-name/do/dolphin-emu-primehack/package.nix
+new file mode 100644
+index 000000000000..9ac040b5fb6b
+--- /dev/null
++++ b/pkgs/by-name/do/dolphin-emu-primehack/package.nix
+@@ -0,0 +1,7 @@
++{
++  dolphin-emu,
++}:
++
++dolphin-emu.override {
++  dolphinVariant = "primehack";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2513ea78bce9..3904b9c28fa0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1096,10 +1096,6 @@ with pkgs;
  
- buildPythonPackage (finalAttrs: {
-   pname = "smartthings-local";
--  version = "0.1.27";
-+  version = "0.1.30";
-   pyproject = true;
+   ### APPLICATIONS/EMULATORS/RETROARCH
  
-   src = fetchFromGitHub {
-     owner = "QuiteYellow";
-     repo = "SmartThings-Local";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QeuRcPWSyWuDlj6NYHYjsGw7CD9vn2BZUmJ01JvxKyY=";
-+    hash = "sha256-jhyZgjrje0mJHt0dAH7Rw+a1tT9XFHI9Dmi/kUAExMw=";
-   };
+-  dolphin-emu-primehack = callPackage ../by-name/do/dolphin-emu/package.nix {
+-    dolphinVariant = "primehack";
+-  };
+-
+   libretro = recurseIntoAttrs (callPackage ../by-name/li/libretroPackages/packages.nix { });
  
-   build-system = [
+   retroarch = wrapRetroArch { };
