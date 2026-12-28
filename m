@@ -1,98 +1,54 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/sillytavern: support declarative extensions
-Date: Sat, 29 Aug 2026 04:41:15 +0000
-Message-ID: <557603.patch.3f09799bd575@nixpkgs.nixlore.dev>
-In-Reply-To: <557603@nixpkgs.nixlore.dev>
-References: <557603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] toppra: 0.6.9 -> 0.6.11 + modernize
+Date: Mon, 28 Dec 2026 02:57:45 +0000
+Message-ID: <608317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557603/commits/3f09799bd575a44b57331f3530d2a4702e3bc3ea
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608317
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228025745.7m8CoWzdr9UOdpmYAZUI8-ahaPtFimesEtZzdBtZfKQ@z>
 
-Could use BindReadOnlyPaths instead in this case, but the source dir
-will be read-only anyway so it does not make much difference.
+Diff: https://github.com/hungpham2511/toppra/compare/0.6.9...0.6.11
+
+Changelog: https://github.com/hungpham2511/toppra/blob/0.6.11/HISTORY.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../modules/services/web-apps/sillytavern.nix | 48 ++++++++++++++++---
- 1 file changed, 41 insertions(+), 7 deletions(-)
-
-diff --git a/nixos/modules/services/web-apps/sillytavern.nix b/nixos/modules/services/web-apps/sillytavern.nix
-index 5a4765347c79..64e646214ee4 100644
---- a/nixos/modules/services/web-apps/sillytavern.nix
-+++ b/nixos/modules/services/web-apps/sillytavern.nix
-@@ -43,6 +43,28 @@ in
-         '';
-       };
- 
-+      extensions = lib.mkOption {
-+        type = lib.types.attrsOf lib.types.pathInStore;
-+        default = { };
-+        example = lib.literalExpression ''
-+          {
-+            MyExtension = pkgs.fetchFromGitHub {
-+              owner = "";
-+              repo = "MyExtension";
-+              # ...
-+            };
-+          }
-+        '';
-+        description = ''
-+          Attrset of extension names to extension paths, for declaratively
-+          managing extensions. Ad-hoc extension management via the web UI will
-+          no longer function if this is non-empty.
-+
-+          The name will be used as the extension directory name, and should
-+          match the basename of the Git repository URL's pathname.
-+        '';
-+      };
-+
-       port = lib.mkOption {
-         type = lib.types.nullOr lib.types.port;
-         default = null;
-@@ -119,9 +141,19 @@ in
-         Group = cfg.group;
-         Restart = "always";
-         StateDirectory = "SillyTavern";
--        BindPaths = [
--          "%S/SillyTavern/extensions:${cfg.package}/lib/node_modules/sillytavern/public/scripts/extensions/third-party"
--        ];
-+        BindPaths =
-+          let
-+            extensionsPath =
-+              if cfg.extensions == { } then
-+                "%S/SillyTavern/extensions"
-+              else
-+                pkgs.linkFarm "sillytavern-extensions" (
-+                  lib.mapAttrsToList (name: path: { inherit name path; }) cfg.extensions
-+                );
-+          in
-+          [
-+            "${extensionsPath}:${cfg.package}/lib/node_modules/sillytavern/public/scripts/extensions/third-party"
-+          ];
- 
-         # Security hardening
-         CapabilityBoundingSet = [ "" ];
-@@ -154,15 +186,17 @@ in
-         mode = "0700";
-         inherit (cfg) user group;
-       };
--      "/var/lib/SillyTavern/extensions".d = {
--        mode = "0700";
--        inherit (cfg) user group;
--      };
-       "/var/lib/SillyTavern/config.yaml"."L+" = {
-         mode = "0600";
-         argument = cfg.configFile;
-         inherit (cfg) user group;
-       };
-+    }
-+    // lib.optionalAttrs (cfg.extensions == { }) {
-+      "/var/lib/SillyTavern/extensions".d = {
-+        mode = "0700";
-+        inherit (cfg) user group;
-+      };
-     };
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/608317
+base-commit: c2b2faee01596a3ca5e4573b21ad229021c16d5b
