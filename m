@@ -1,49 +1,68 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pixelmatch: use fetchFromGitHub
-Date: Mon, 28 Dec 2026 02:42:40 +0000
-Message-ID: <608308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pixelmatch: use fetchFromGitHub
+Date: Mon, 28 Dec 2026 02:42:41 +0000
+Message-ID: <608308.patch.df066e7683ee@nixpkgs.nixlore.dev>
+In-Reply-To: <608308@nixpkgs.nixlore.dev>
+References: <608308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608308/commits/df066e7683ee2bafc3413e9c598b25dc8e0a47af
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608308
-base-commit: 8cad652b9bb7cabe1ae05561b97715cd454d0ce0
+ .../python-modules/pixelmatch/default.nix     | 22 +++++++++----------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pixelmatch/default.nix b/pkgs/development/python-modules/pixelmatch/default.nix
+index 0021639a0062..213ff0bcd5c5 100644
+--- a/pkgs/development/python-modules/pixelmatch/default.nix
++++ b/pkgs/development/python-modules/pixelmatch/default.nix
+@@ -1,24 +1,22 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchgit,
++  fetchFromGitHub,
+   pillow,
+   poetry-core,
+   pytestCheckHook,
+   pytest-benchmark,
+ }:
+-let
+-  owner = "whtsky";
+-  repo = "pixelmatch-py";
+-in
+-buildPythonPackage rec {
++
++buildPythonPackage (finalAttrs: {
+   pname = "pixelmatch";
+   version = "0.4.0";
+   pyproject = true;
+ 
+-  src = fetchgit {
+-    url = "https://github.com/whtsky/pixelmatch-py.git";
+-    tag = "v${version}";
++  src = fetchFromGitHub {
++    owner = "whtsky";
++    repo = "pixelmatch-py";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-tl1y8SASS8XR3ix4DLvwi5OoIs73oxYOF9Z90jPIU4o=";
+     fetchLFS = true;
+   };
+@@ -36,10 +34,10 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "pixelmatch" ];
+ 
+   meta = {
+-    description = "A pixel-level image comparison library";
++    description = "Pixel-level image comparison library";
+     homepage = "https://github.com/whtsky/pixelmatch-py";
+-    changelog = "https://github.com/whtsky/pixelmatch-py/tree/v${version}#changelog";
++    changelog = "https://github.com/whtsky/pixelmatch-py/tree/${finalAttrs.src.tag}#changelog";
+     license = lib.licenses.isc;
+     teams = [ lib.teams.geospatial ];
+   };
+-}
++})
