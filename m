@@ -1,50 +1,39 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] dgraph: 25.5.1 -> 25.5.2
-Date: Mon, 28 Dec 2026 00:55:31 +0000
-Message-ID: <608285.patch.389041012273@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.qdrant-client: 1.20.1 -> 1.21.0
+Date: Mon, 28 Dec 2026 00:55:32 +0000
+Message-ID: <608285.patch.35a4ff52af85@nixpkgs.nixlore.dev>
 In-Reply-To: <608285@nixpkgs.nixlore.dev>
 References: <608285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/3890410122734bb46c6690b9c4c249a3884e74f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/35a4ff52af857b552f305a36948553f0f8ed94e5
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-142181
 ---
- pkgs/by-name/dg/dgraph/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/qdrant-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/dg/dgraph/package.nix b/pkgs/by-name/dg/dgraph/package.nix
-index 38d4d4eb78b1..3a639b9fecc2 100644
---- a/pkgs/by-name/dg/dgraph/package.nix
-+++ b/pkgs/by-name/dg/dgraph/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/qdrant-client/default.nix b/pkgs/development/python-modules/qdrant-client/default.nix
+index e19ed8ee272b..ed4bddf7611a 100644
+--- a/pkgs/development/python-modules/qdrant-client/default.nix
++++ b/pkgs/development/python-modules/qdrant-client/default.nix
+@@ -17,14 +17,14 @@
  
- buildGoModule (finalAttrs: {
-   pname = "dgraph";
--  version = "25.5.1";
-+  version = "25.5.2";
+ buildPythonPackage rec {
+   pname = "qdrant-client";
+-  version = "1.20.1";
++  version = "1.21.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "dgraph-io";
-     repo = "dgraph";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jkvzO+9MVEPx49rfS+4exGvNHmuj1rNeIh3RsBbR+9w=";
-+    hash = "sha256-udv/DBvaoDHf1pofyx5Jt+8z089BNMeRKserbeE55zk=";
+     owner = "qdrant";
+     repo = "qdrant-client";
+     tag = "v${version}";
+-    hash = "sha256-8N6v//bS5SbY3D9kEriLhBYbPbJVqBn2IHNR9IYn/J8=";
++    hash = "sha256-jg7Vm/kTTz0jYMiSCUP7NqobncldLWj0B2R3jkIJ7ow=";
    };
  
-   vendorHash = "sha256-AwiUJAPQq8xF6Z+3l2XrVPX2Fgdeyn12yiDxDYfteqI=";
-@@ -58,10 +58,5 @@ buildGoModule (finalAttrs: {
-     # Apache 2.0 because we use only build "oss"
-     license = lib.licenses.asl20;
-     mainProgram = "dgraph";
--
--    knownVulnerabilities = [
--      # https://github.com/nixos/nixpkgs/issues/599312
--      "CVE-2026-142181"
--    ];
-   };
- })
+   build-system = [ poetry-core ];
