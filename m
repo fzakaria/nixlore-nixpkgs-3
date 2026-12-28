@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.40.17 -> 0.40.18
-Date: Mon, 28 Dec 2026 14:50:44 +0000
-Message-ID: <593355.c8154117004@nixpkgs.nixlore.dev>
-In-Reply-To: <593355@nixpkgs.nixlore.dev>
-References: <593355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {llvmPackages.{compiler-rt,libcxx,libunwind},windows.mingw_w64}: enable ARM64X
+Date: Mon, 28 Dec 2026 14:51:28 +0000
+Message-ID: <599956.c8154137016@nixpkgs.nixlore.dev>
+In-Reply-To: <599956@nixpkgs.nixlore.dev>
+References: <599956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593355#issuecomment-8154117004
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599956#issuecomment-8154137016
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #608521
+Now that LLVM 23 is the default, I’ve changed the target branch back to master.
+
+@eveeifyeve, is there anything else this needs?
