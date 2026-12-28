@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/66] python3Packages.pyiqvia: use pytest 9.1
-Date: Mon, 28 Dec 2026 20:15:24 +0000
-Message-ID: <608646.patch.f923cbd47a3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/66] python3Packages.aionotion: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:15:25 +0000
+Message-ID: <608646.patch.48e8a73eac31@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/f923cbd47a3b3210694bc83416cf17b9f9e4a389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/48e8a73eac3163d0ea6dc367230f0462f3b8e713
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228201524.01H11AeOzD8gKcheQe6eABpyOuZOakHEMdpi923hTPY@z>
+Message-ID: <20261228201525.lEw9Egu7LeEO4-Jp7f3nggz4IqBYHfu9OPoTu2_lMH8@z>
 
 ---
- pkgs/development/python-modules/pyiqvia/default.nix | 4 ++--
+ pkgs/development/python-modules/aionotion/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyiqvia/default.nix b/pkgs/development/python-modules/pyiqvia/default.nix
-index b98ab9903e22..e1b1a40400fd 100644
---- a/pkgs/development/python-modules/pyiqvia/default.nix
-+++ b/pkgs/development/python-modules/pyiqvia/default.nix
-@@ -9,7 +9,7 @@
-   poetry-core,
+diff --git a/pkgs/development/python-modules/aionotion/default.nix b/pkgs/development/python-modules/aionotion/default.nix
+index 91bd28a3272c..04c2f52e027f 100644
+--- a/pkgs/development/python-modules/aionotion/default.nix
++++ b/pkgs/development/python-modules/aionotion/default.nix
+@@ -12,7 +12,7 @@
+   pyjwt,
    pytest-aiohttp,
    pytest-asyncio,
 -  pytestCheckHook,
 +  pytest9_1CheckHook,
+   pytest-cov-stub,
    yarl,
  }:
- 
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     aresponses
+@@ -59,7 +59,7 @@ buildPythonPackage rec {
      pytest-aiohttp
      pytest-asyncio
+     pytest-cov-stub
 -    pytestCheckHook
 +    pytest9_1CheckHook
    ];
  
-   disabledTestPaths = [
+   disabledTestPaths = [ "examples" ];
