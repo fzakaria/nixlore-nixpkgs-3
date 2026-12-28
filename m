@@ -1,33 +1,16 @@
-From: "Morgan Jones" <me@numin.it>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openssh: release-notes: add nixpkgs note for 27.05
-Date: Mon, 28 Dec 2026 20:09:15 +0000
-Message-ID: <608642.patch.291657065158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh: 10.6p2 -> 10.7p2
+Date: Mon, 28 Dec 2026 20:09:47 +0000
+Message-ID: <608642.c8162852507@nixpkgs.nixlore.dev>
 In-Reply-To: <608642@nixpkgs.nixlore.dev>
 References: <608642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608642/commits/29165706515803c067faa23a798f5c6bcec00c8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608642#issuecomment-8162852507
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228200947.d1S9ezD7SS3BOjAwHi-4hLfZzca0SDBkyWFII6z82-o@z>
 
----
- doc/release-notes/rl-2705.section.md | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index ed92d191b638..a78cdf03af35 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -11,7 +11,9 @@
-   Node.js 26 no longer ships Corepack, so `nodejs` no longer provides a `corepack` executable; use the standalone `corepack` package instead.
- - LLVM has been updated from 21 to 23.
-   This introduces some backwards‐incompatible changes; see the [upstream release notes](https://releases.llvm.org/) for details.
--
-+- OpenSSH has been updated to 10.7p2. This changes the default type of ssh-keygen to P-384, supports hybrid ML-DSA/P-384 certificates,
-+  supports the sk-ecdsa-sha2-nistp384@openssh.com FIDO2 algorithm for supported security keys, and fixes several bugs, See the [changelog](https://www.openssh.org/txt/release-10.7)
-+  for more details about this change.
- 
- ## Backward Incompatibilities {#sec-nixpkgs-release-27.05-incompatibilities}
- 
+Probably could use a release note (working on that now as the final tests run) but getting this up for review.
