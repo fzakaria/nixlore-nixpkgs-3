@@ -1,32 +1,24 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nixd
-Date: Mon, 28 Dec 2026 05:46:28 +0000
-Message-ID: <607435.c8140648595@nixpkgs.nixlore.dev>
-In-Reply-To: <607435@nixpkgs.nixlore.dev>
-References: <607435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] alist: 3.69.0 -> 3.70.0
+Date: Mon, 28 Dec 2026 05:46:42 +0000
+Message-ID: <608356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607435#issuecomment-8140648595
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608356
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not the person you replied to, but I'm subbed to the issue, lol. Here's mine:
-> 
-> ```
-> $  nix-shell -p nix-info --run "nix-info -m"
->  - system: `"x86_64-linux"`
->  - host os: `Linux 7.4.0, NixOS, 27.05 (Axolotl), 27.05.20261224.c6886d4`
->  - multi-user?: `yes`
->  - sandbox: `yes`
->  - version: `nix-env (Nix) 2.35.6+1`
->  - channels(root): `""`
->  - nixpkgs: `/nix/store/ag0zj82rk55l3r28zvx98dyx9lnzrza2-source`
-> ```
-> 
-> If it helps any [here](https://github.com/4jamesccraven/dotfiles/blob/1deaa011192c9bf82ecc34cd0a72a80d619b2855/flake.lock) is my lockfile as well. I'm sure this commit is the broken one for me; I just commented out nixd until a fix is merged.
-> 
-> Sorry if I'm speaking out of turn 😅
+Bot-based backport to `release-26.11`, triggered by a label in #607672.
 
-commit c6886d4, which you're on, does not have the commit with the pin: https://github.com/NixOS/nixpkgs/commits/c6886d43ba48ee635b6fdd0959ce725b4d72efd2/pkgs/development/tools/language-servers/nixd/default.nix
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608356
+base-commit: c0e0185d28c3e3e945c9a937dc59cc1f7ea5c684
