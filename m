@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/34] cudaPackages_13_5.rmm: 26.08.00 -> 26.10.00
-Date: Mon, 28 Dec 2026 03:58:35 +0000
-Message-ID: <608339.patch.e905910b99cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/34] cudaPackages_13_5.raft: 26.08.00 -> 26.10.00
+Date: Mon, 28 Dec 2026 03:58:36 +0000
+Message-ID: <608339.patch.4d1169cbcecd@nixpkgs.nixlore.dev>
 In-Reply-To: <608339@nixpkgs.nixlore.dev>
 References: <608339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608339/commits/e905910b99cc0c72d473bfb3c1d513a99ec9c78a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608339/commits/4d1169cbcecd618fe9ca0f84df37f6eb0ce93638
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,46 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Freehand (OpenAI gpt-6.3-astra)
 ---
- pkgs/development/cuda-modules/packages/rmm.nix | 17 ++++++++++-------
+ pkgs/development/cuda-modules/packages/raft.nix | 17 ++++++++++-------
  1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/packages/rmm.nix b/pkgs/development/cuda-modules/packages/rmm.nix
-index 5a68baa66ee7..1acd56749cf9 100644
---- a/pkgs/development/cuda-modules/packages/rmm.nix
-+++ b/pkgs/development/cuda-modules/packages/rmm.nix
-@@ -5,10 +5,8 @@
-   cmake,
+diff --git a/pkgs/development/cuda-modules/packages/raft.nix b/pkgs/development/cuda-modules/packages/raft.nix
+index e0ddf7d499a0..d57e6f31561d 100644
+--- a/pkgs/development/cuda-modules/packages/raft.nix
++++ b/pkgs/development/cuda-modules/packages/raft.nix
+@@ -6,10 +6,8 @@
    cuda_cudart,
    cuda_nvcc,
+   cuda_profiler_api,
 -  cudaAtLeast,
    cudaMajorMinorVersion,
    cudaNamePrefix,
 -  cudaOlder,
    fetchFromGitHub,
+   fetchpatch,
    flags,
-   gitUpdater,
-@@ -23,7 +21,7 @@
+@@ -28,7 +26,7 @@
  backendStdenv.mkDerivation (finalAttrs: {
    name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
-   pname = "rmm";
+   pname = "raft";
 -  version = "26.08.00";
 +  version = if cudaMajorMinorVersion == "13.5" then "26.10.00" else "26.08.00";
  
    __structuredAttrs = true;
    strictDeps = true;
-@@ -32,7 +30,10 @@ backendStdenv.mkDerivation (finalAttrs: {
-     owner = "rapidsai";
-     repo = "rmm";
+@@ -37,7 +35,10 @@ backendStdenv.mkDerivation (finalAttrs: {
+     owner = "NVIDIA";
+     repo = "raft";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-NcTUF//6t/1+x2X1X4izPQpeC0BXHnulvgLMn/1ya3M=";
+-    hash = "sha256-ugDqK4ZyfCU1eRkg6FJ/a4Yx/KI93xHyv0M3uOEuBbY=";
 +    hash = lib.getAttr finalAttrs.version {
-+      "26.10.00" = "sha256-DAOKxn/2MtMJyHxH2pL0hAoWGIvu+HtIFDNpPsUco2k=";
-+      "26.08.00" = "sha256-NcTUF//6t/1+x2X1X4izPQpeC0BXHnulvgLMn/1ya3M=";
++      "26.10.00" = "sha256-61bHzgkuZGBYOC7wdQGRUiMouPVYCAA10YISqsOsEWE=";
++      "26.08.00" = "sha256-ugDqK4ZyfCU1eRkg6FJ/a4Yx/KI93xHyv0M3uOEuBbY=";
 +    };
    };
  
-   sourceRoot = "${finalAttrs.src.name}/cpp";
-@@ -93,9 +94,11 @@ backendStdenv.mkDerivation (finalAttrs: {
+   patches = [
+@@ -121,9 +122,11 @@ backendStdenv.mkDerivation (finalAttrs: {
      };
      platformAssertions = [
        {
@@ -66,5 +66,5 @@ index 5a68baa66ee7..1acd56749cf9 100644
 +          "13.5"
 +        ];
        }
-     ];
-   };
+       # https://docs.rapids.ai/install#system-req
+       {
