@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/63] perl: vendor IO-Compress-2.225 and its dependencies
-Date: Mon, 28 Dec 2026 03:13:30 +0000
-Message-ID: <608321.patch.4dbc59f912da@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/63] perlPackages.Clone: 0.46 -> 0.53
+Date: Mon, 28 Dec 2026 03:13:31 +0000
+Message-ID: <608321.patch.549487a39231@nixpkgs.nixlore.dev>
 In-Reply-To: <608321@nixpkgs.nixlore.dev>
 References: <608321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/4dbc59f912da4f9e7e1a3f0abc78054d3ee2cce4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/549487a3923156de96be7869b32c545b48b7c58c
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- .../interpreters/perl/interpreter.nix         | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/perl/interpreter.nix b/pkgs/development/interpreters/perl/interpreter.nix
-index 3e05764b9fdc..3a3264baa036 100644
---- a/pkgs/development/interpreters/perl/interpreter.nix
-+++ b/pkgs/development/interpreters/perl/interpreter.nix
-@@ -148,6 +148,27 @@ let
-         hash = "sha256-rbTolsADzSx8mhsIptlmD0TRKkBYwnRoFfIVMl2j7Lg=";
-       };
-     }
-+    {
-+      path = "cpan/Compress-Raw-Bzip2";
-+      src = fetchurl {
-+        url = "mirror://cpan/authors/id/P/PM/PMQS/Compress-Raw-Bzip2-2.225.tar.gz";
-+        hash = "sha256-VUfdQQFBFjDjP6BOn0Pf2gb1XW88NCDWIH76rHvENjM=";
-+      };
-+    }
-+    {
-+      path = "cpan/Compress-Raw-Zlib";
-+      src = fetchurl {
-+        url = "mirror://cpan/authors/id/P/PM/PMQS/Compress-Raw-Zlib-2.226.tar.gz";
-+        hash = "sha256-gNwQSnM5duukDb6Scs0y6/GDGVIE4L3TDiFKN9KsQss=";
-+      };
-+    }
-+    {
-+      path = "cpan/IO-Compress";
-+      src = fetchurl {
-+        url = "mirror://cpan/authors/id/P/PM/PMQS/IO-Compress-2.225.tar.gz";
-+        hash = "sha256-UkQnm8WqKWN+THf0W15U2byMKeLwfSIYB4PMewbli18=";
-+      };
-+    }
-   ];
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index d77c5e6a4469..02a45fb3c070 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -5701,10 +5701,10 @@ with self;
  
-   replaceVendoredPerlDistributions = lib.concatMapStringsSep "\n" (d: ''
+   Clone = buildPerlPackage {
+     pname = "Clone";
+-    version = "0.46";
++    version = "0.53";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/G/GA/GARU/Clone-0.46.tar.gz";
+-      hash = "sha256-qt7tXkyL1rvfaMDdAGbLUT4Wq55bQ4LcSgqv1ViQaXs=";
++      url = "mirror://cpan/authors/id/A/AT/ATOOMIC/Clone-0.53.tar.gz";
++      hash = "sha256-LKkA1oBvpd8V06kM/kw1UTeMxnifsnLVGo5dUnyJ6iY=";
+     };
+     buildInputs = [ BCOW ];
+     meta = {
