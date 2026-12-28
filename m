@@ -1,15 +1,15 @@
 From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig_0_{15,16}: fix build on Darwin with Clang 23
-Date: Mon, 28 Dec 2026 13:41:25 +0000
-Message-ID: <608337.merged.1798465285@nixpkgs.nixlore.dev>
-In-Reply-To: <608337@nixpkgs.nixlore.dev>
-References: <608337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreqos: pin bindgenHook to llvmPackages_21
+Date: Mon, 28 Dec 2026 13:41:41 +0000
+Message-ID: <608458.merged.1798465301@nixpkgs.nixlore.dev>
+In-Reply-To: <608458@nixpkgs.nixlore.dev>
+References: <608458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608458
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 905aedf0f3e83e844292260dadc452f28fe5094d.
+Merged into master as a07fe8abbbb170b1be6b8c5b5bc9de424d540aa4.
