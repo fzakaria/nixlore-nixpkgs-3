@@ -1,21 +1,22 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "DESPsyched" <DESPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rapidraw: 1.7.3 -> 1.7.5
-Date: Sat, 19 Dec 2026 11:04:11 +0000
-Message-ID: <604608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pyremctl: rename from remctl
+Date: Mon, 28 Dec 2026 06:14:17 +0000
+Message-ID: <608362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604608
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608362
+X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219110411.ChKckj7TJVAPWxLhWcgaAmOopAI_-mgknuHFtdIGYEE@z>
+Message-ID: <20261228061417.EN_Jzna7HVK82KR-3DS3jxlW9uVBwFnXjRg6pqtSZfY@z>
 
-Changelog: [1.7.4](https://github.com/CyberTimon/RapidRAW/releases/tag/v1.7.4), [1.7.5](https://github.com/CyberTimon/RapidRAW/releases/tag/v1.7.5)
+Match upstream's library name.
 
-~Draft for now since this update requires Rust 1.100, which is still in staging. Rebasing this commit onto staging-next does make rapidraw build and run as expected.~
+FWIW, I don't think this package exists on PyPI.
+Its source is here: https://github.com/rra/remctl/tree/-/python
 
-cc @taciturnaxolotl
+Ref. #608011. Thanks for flagging, @Sigmanificient :)
 
 ## Things done
 
@@ -26,7 +27,7 @@ cc @taciturnaxolotl
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -52,5 +53,5 @@ cc @taciturnaxolotl
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604608
-base-commit: 1b133afd5a9591a561795907161fd8448cc75422
+GitHub: https://github.com/NixOS/nixpkgs/pull/608362
+base-commit: 5c0330f0de51ad5c15a952a5757cc5c490208a26
