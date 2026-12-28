@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcxr: added Maintainer, __structuredAttrs, strictDeps,functional jupyter-kernel
+Subject: Re: [PATCH 0/1] cmctl: 2.6.2 -> 2.7.0
 Date: Mon, 28 Dec 2026 21:07:03 +0000
-Message-ID: <432632.merged.1798492023@nixpkgs.nixlore.dev>
-In-Reply-To: <432632@nixpkgs.nixlore.dev>
-References: <432632@nixpkgs.nixlore.dev>
+Message-ID: <608215.merged.1798492023@nixpkgs.nixlore.dev>
+In-Reply-To: <608215@nixpkgs.nixlore.dev>
+References: <608215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432632
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608215
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba6e00ab463a2201a4b42b00956a03306a218f2d.
+Merged into master as 9b148c2d12487fc10a14a679fae9008784f66509.
