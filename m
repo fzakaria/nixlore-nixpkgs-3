@@ -1,19 +1,15 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 7.0.3.10918 -> 7.1.2.11103
-Date: Mon, 28 Dec 2026 19:50:10 +0000
-Message-ID: <606659.r6535631877@nixpkgs.nixlore.dev>
-In-Reply-To: <606659@nixpkgs.nixlore.dev>
-References: <606659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.closest_intent: 0.4.0 -> 0.5.0
+Date: Mon, 28 Dec 2026 19:51:03 +0000
+Message-ID: <608443.merged.1798487463@nixpkgs.nixlore.dev>
+In-Reply-To: <608443@nixpkgs.nixlore.dev>
+References: <608443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606659#pullrequestreview-6535631877
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608443
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks like the darwin failure is preexisting and not from this bump.
-
-Reviewed-by: connor-grady <connor-grady@users.noreply.github.com>
+Merged into master as 6d88f62a2eb1b62b119a614923dade7d5a831eb1.
