@@ -1,34 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/52] python3Packages.panasonic-viera: unpin pycryptodome
-Date: Mon, 28 Dec 2026 20:15:08 +0000
-Message-ID: <608646.patch.42d1b0d72d11@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/52] python3Packages.pybalboa: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:15:09 +0000
+Message-ID: <608646.patch.5cf2efbf9bf2@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/42d1b0d72d11cf020ae8aacfb3657b96eb1e805f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/5cf2efbf9bf26ac1361af8d80c5e29e958a70d48
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228201508.OKsIibW2YVwz2apAOUp-bZdbmH7lKC0VxwPE46YVQbQ@z>
+Message-ID: <20261228201509.U9ksguBw8sdiH6jT3AwsV8osMCqPZsgkfZsLTzsMKxQ@z>
 
 ---
- pkgs/development/python-modules/panasonic-viera/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/pybalboa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/panasonic-viera/default.nix b/pkgs/development/python-modules/panasonic-viera/default.nix
-index 9c850961bc71..3aa99be36e9a 100644
---- a/pkgs/development/python-modules/panasonic-viera/default.nix
-+++ b/pkgs/development/python-modules/panasonic-viera/default.nix
-@@ -22,6 +22,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/pybalboa/default.nix b/pkgs/development/python-modules/pybalboa/default.nix
+index 92e63b6d61fc..02aa23396b71 100644
+--- a/pkgs/development/python-modules/pybalboa/default.nix
++++ b/pkgs/development/python-modules/pybalboa/default.nix
+@@ -5,7 +5,7 @@
+   poetry-core,
+   poetry-dynamic-versioning,
+   pytest-asyncio_0,
+-  pytestCheckHook,
++  pytest9_1CheckHook,
+ }:
  
-   build-system = [ poetry-core ];
+ buildPythonPackage rec {
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
  
-+  pythonRelaxDeps = [
-+    "pycryptodome"
-+  ];
-+
-   dependencies = [
-     aiohttp
-     pycryptodome
+   nativeCheckInputs = [
+     pytest-asyncio_0
+-    pytestCheckHook
++    pytest9_1CheckHook
+   ];
+ 
+   disabledTests = [
