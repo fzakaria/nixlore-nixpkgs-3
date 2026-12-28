@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-text-pthread: 3.0.0 -> 3.0.1
-Date: Mon, 28 Dec 2026 00:20:36 +0000
-Message-ID: <608280.c8134180394@nixpkgs.nixlore.dev>
-In-Reply-To: <608280@nixpkgs.nixlore.dev>
-References: <608280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] gnome: 51.1 -> 51.2
+Date: Mon, 28 Dec 2026 00:20:40 +0000
+Message-ID: <600515.c8134181917@nixpkgs.nixlore.dev>
+In-Reply-To: <600515@nixpkgs.nixlore.dev>
+References: <600515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608280#issuecomment-8134180394
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515#issuecomment-8134181917
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Just noticed that this causes libgsf to break on darwin (iconv-related failures of the new regression tests). Needs investigation or a disable on darwin in case it isn't used much there or upstream doesn't support it.
