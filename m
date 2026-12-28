@@ -1,261 +1,260 @@
 From: "rorosen" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] rke2_1_36: 1.36.6+rke2r1 -> 1.36.8+rke2r1
-Date: Mon, 28 Dec 2026 17:10:14 +0000
-Message-ID: <608586.patch.3e965ac9868c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] rke2_1_37: 1.37.2+rke2r1 -> 1.37.4+rke2r1
+Date: Mon, 28 Dec 2026 17:10:15 +0000
+Message-ID: <608586.patch.652cd5e94925@nixpkgs.nixlore.dev>
 In-Reply-To: <608586@nixpkgs.nixlore.dev>
 References: <608586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608586/commits/3e965ac9868ce248010f711a484ba7280595f63a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608586/commits/652cd5e94925003a10c98e1068663dad09767ea1
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228171014.QzVnjMKolHJWD0TOv4zQ-rfzf3mAE56lMzLhJkgniQw@z>
+Message-ID: <20261228171015.-8_rM7GKm_GRJawRYHAoDapCQhuZP6SRj9Jte-Xrrdw@z>
 
-https://github.com/rancher/rke2/releases/tag/v1.36.8%2Brke2r1
+https://github.com/rancher/rke2/releases/tag/v1.37.4%2Brke2r1
 
-Not-cherry-picked-because: 1.36.7+rke2r1 skipped on release-26.11
+Not-cherry-picked-because: 1.37.3+rke2r1 skipped on release-26.11
 ---
- .../cluster/rke2/1_36/images-versions.json    | 136 +++++++++---------
- .../networking/cluster/rke2/1_36/versions.nix |  18 +--
- 2 files changed, 77 insertions(+), 77 deletions(-)
+ .../cluster/rke2/1_37/images-versions.json    | 134 +++++++++---------
+ .../networking/cluster/rke2/1_37/versions.nix |  18 +--
+ 2 files changed, 76 insertions(+), 76 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/rke2/1_36/images-versions.json b/pkgs/applications/networking/cluster/rke2/1_36/images-versions.json
-index 057ca9138cee..733c3948c5fd 100644
---- a/pkgs/applications/networking/cluster/rke2/1_36/images-versions.json
-+++ b/pkgs/applications/networking/cluster/rke2/1_36/images-versions.json
+diff --git a/pkgs/applications/networking/cluster/rke2/1_37/images-versions.json b/pkgs/applications/networking/cluster/rke2/1_37/images-versions.json
+index cad09ff23fcf..a3f4a6948cac 100644
+--- a/pkgs/applications/networking/cluster/rke2/1_37/images-versions.json
++++ b/pkgs/applications/networking/cluster/rke2/1_37/images-versions.json
 @@ -1,138 +1,138 @@
  {
    "images-calico-linux-amd64-tar-gz": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-calico.linux-amd64.tar.gz",
--    "sha256": "517d85f71233250628aa5fac343cf800f86e56a9e0276bccd2750045e43dd816"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-calico.linux-amd64.tar.gz",
-+    "sha256": "bc11cb68f48c15cc2e1b07a32cbdddcaccadcc93e4555a635ece57c21063bcec"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-calico.linux-amd64.tar.gz",
+-    "sha256": "c2e8b931885d88479b2c764300beafec27989fb0c661f5a1a908b572b3f59442"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-calico.linux-amd64.tar.gz",
++    "sha256": "b2a57fada41b307bdd5ab4275c72ce259be1b8b0cddfe124d7610b4a428c988e"
    },
    "images-calico-linux-amd64-tar-zst": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-calico.linux-amd64.tar.zst",
--    "sha256": "84dcf2bf011f60778709397f82b2aa0840af7ef3a3c8d79d24f187024a38cb63"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-calico.linux-amd64.tar.zst",
-+    "sha256": "6889a5428f6b4a14cbb78156dc730e270180d9e6dc8ed557f646b82a407dfff4"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-calico.linux-amd64.tar.zst",
+-    "sha256": "37c63ca55bd65d3c8fde77e8f3618cd96dc9330318401749752d684fda385b88"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-calico.linux-amd64.tar.zst",
++    "sha256": "73493ffcb28fd84a3a2f235c325e949fcf09d9dd4cde602a51ca3045ca4dafe0"
    },
    "images-calico-linux-arm64-tar-gz": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-calico.linux-arm64.tar.gz",
--    "sha256": "c6fd7cf7c784cf5e841ea65f99b2d92eef9535be5e7fa5d25bfd6bcac7fea766"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-calico.linux-arm64.tar.gz",
-+    "sha256": "6671c89a3999bd0d8f26c8b20967d56720ca960d222ed60809a690fa12b60ac9"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-calico.linux-arm64.tar.gz",
+-    "sha256": "e0214eb6213c8a30fd3b0a0ceaffe96145c21222cc728554cc28888de8bc6b09"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-calico.linux-arm64.tar.gz",
++    "sha256": "f59e5d33b68a9fe710269bac8b88d76391f1f0774abfa30beba8d2f6c5036901"
    },
    "images-calico-linux-arm64-tar-zst": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-calico.linux-arm64.tar.zst",
--    "sha256": "a34f79b51b88d628ffb0c32a5b33208f446ebcd33cff62947d9a69de045011e6"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-calico.linux-arm64.tar.zst",
-+    "sha256": "b4083e2845ccc9f2fedc848be43a64ea69faf338e703eb5bda666b9bd874d141"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-calico.linux-arm64.tar.zst",
+-    "sha256": "65fa8075839580629c18679e1d805918cf13731c76533c0b7954ecbdcec9f9aa"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-calico.linux-arm64.tar.zst",
++    "sha256": "4ad83f64fc1e2081798e6dbdeacbe1a90a0b68ad762cb471c9db005b8e4138d2"
    },
    "images-canal-linux-amd64-tar-gz": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-canal.linux-amd64.tar.gz",
--    "sha256": "e31fcd893574e0e84b6040aacb8d04d3d1adcb7a52d6083dfb59bd9e2f4e8282"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-canal.linux-amd64.tar.gz",
-+    "sha256": "ad7f3b775ed204b16530876c0db9aafe0cd71d40d85a091f7b93c5fe64e409b4"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-canal.linux-amd64.tar.gz",
+-    "sha256": "da3de751cf87853cf0dc050f3466ffad4909e1abca0fe52629a868a464f716de"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-canal.linux-amd64.tar.gz",
++    "sha256": "1b3b10eeb6cd4293cb90e453614a287460ae21a6176e35c1a3f90e342c87543e"
    },
    "images-canal-linux-amd64-tar-zst": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-canal.linux-amd64.tar.zst",
--    "sha256": "40a09eb8460e27e79dc13247517445c9d94461ef5078ef9e4d7fe1f95aced8b0"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-canal.linux-amd64.tar.zst",
-+    "sha256": "efe0790503090387ac95b0ada60b4283b7ead37b66a1c34e804d1f650fa5daa5"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-canal.linux-amd64.tar.zst",
+-    "sha256": "18728448092a4578358910a818ad10f9eb3c1f2e45abd1cdc301633c2d011ee6"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-canal.linux-amd64.tar.zst",
++    "sha256": "afe9ffc7f9ecbaf48fbd4697a231fa406ba29e8ed241c97a685afe7d32a7cd77"
    },
    "images-canal-linux-arm64-tar-gz": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-canal.linux-arm64.tar.gz",
--    "sha256": "c63a98e4c510cda25b5b333e3d6082100cee9bf62f0283915fac025d0038609b"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-canal.linux-arm64.tar.gz",
-+    "sha256": "4e0ed7b2fc1890923001e702fa7d8fea3b2714dcc1cca983ff3b7ecdd2d8b762"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-canal.linux-arm64.tar.gz",
+-    "sha256": "2679000bdf2f1a40be5b6647f200a2940d38d2895190edaba3ec2d16779f689e"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-canal.linux-arm64.tar.gz",
++    "sha256": "040b55136abe96a693742b7663a7634cdb6a19a5352d5ce533c97295c65695ff"
    },
    "images-canal-linux-arm64-tar-zst": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-canal.linux-arm64.tar.zst",
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-canal.linux-arm64.tar.zst",
 -    "sha256": "deb2e4bce4613633897bf4fd41c0941bc73dfee195f04aad96d138a1d186c537"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-canal.linux-arm64.tar.zst",
-+    "sha256": "9f92ea0bb544730ee878d06bd02030143ccedceaaf78452eb9f8efe6bcaa0914"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-canal.linux-arm64.tar.zst",
++    "sha256": "a5f88f71553db7e9cafad3c559dff153a168fea2557ab1712329bbd2f2457587"
    },
    "images-cilium-linux-amd64-tar-gz": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-cilium.linux-amd64.tar.gz",
--    "sha256": "a5757f746a1832e5bc9dcd7d9b169d74490999e16f2f3fef2c341d1ac0a941d7"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-cilium.linux-amd64.tar.gz",
-+    "sha256": "490ef3f1d3a6a7eca14c62f88730437db3099811ba1b2cca63d5581c6a817671"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-cilium.linux-amd64.tar.gz",
+-    "sha256": "34f663db1bc9f9bc45cfe78eecf7958fd283106edb6f4e0e6e81dd699c251995"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-cilium.linux-amd64.tar.gz",
++    "sha256": "a51c484515776ea721bfc47952f92ed6107342e1a681c39c5ca3cfbf3ed6c394"
    },
    "images-cilium-linux-amd64-tar-zst": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-cilium.linux-amd64.tar.zst",
--    "sha256": "04aa045621637a45bbbd4bc86b7aeafbf341ab04172801eb50a7d2e1914295be"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-cilium.linux-amd64.tar.zst",
-+    "sha256": "0188e27f42d9b4dfc9c6a9d743956c828f70a325580b7a7c47220019e369ef93"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-cilium.linux-amd64.tar.zst",
+-    "sha256": "addccfc83d45e824f3d8a2c6b7fead32abb5eace239d9725c9c49fe1e15dd8e3"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-cilium.linux-amd64.tar.zst",
++    "sha256": "f72c0c932996f27fa18c09820d9f05a056f1c1915d4aa528a672baab8c7afb72"
    },
    "images-cilium-linux-arm64-tar-gz": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-cilium.linux-arm64.tar.gz",
--    "sha256": "b09938073f8a4683dafdb09c03f9aef0e998c75a329660a351786a235c7629ba"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-cilium.linux-arm64.tar.gz",
-+    "sha256": "a08e53f8df8fcef878cfa2e00206f2777937ede539d5af9d1ad400d56e56b1ba"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-cilium.linux-arm64.tar.gz",
+-    "sha256": "7c7a137988d07044fa4865fcc07d08463fbe2900314cf5f7b0b61b65142f1f4d"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-cilium.linux-arm64.tar.gz",
++    "sha256": "c49e5ab4b1b9262b0510fd47423f9064b2fd94f0fc2c295c02bf95a02e40741e"
    },
    "images-cilium-linux-arm64-tar-zst": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-cilium.linux-arm64.tar.zst",
--    "sha256": "898496f2146cdc664b3656140ca23a87571c1c969b2323afedfaef02f28dae63"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-cilium.linux-arm64.tar.zst",
-+    "sha256": "a29c8af21d9aaf7e938bca806661fa228f991b735207c4201f6649304c0ff855"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-cilium.linux-arm64.tar.zst",
+-    "sha256": "1bef41dafe75419c6c9528827407550e851b99e2d0b1fc27d1ff16bdd8089371"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-cilium.linux-arm64.tar.zst",
++    "sha256": "c503603dbd4bf64bc8f06f494ccb42fd4ba00d7f2ab82a39bc890d3ceb409388"
    },
    "images-core-linux-amd64-tar-gz": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-core.linux-amd64.tar.gz",
--    "sha256": "f29ef6c5e3ffea44022206441b70c5178ad4a0a2fef76e65702786cd52b91a70"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-core.linux-amd64.tar.gz",
-+    "sha256": "62823b67f32a5e2919bcec112181eaa9afb4e69aa233cc9e74fb9458b7e4c9d5"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-core.linux-amd64.tar.gz",
+-    "sha256": "5c4678c10f71c165f6658a421b982dcd5d030d4d7712b56b76a1583ce19ca6ed"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-core.linux-amd64.tar.gz",
++    "sha256": "381fb1c0d20249c30e65b529f7c7f6357afbfe823e406a54743d61ca82168d55"
    },
    "images-core-linux-amd64-tar-zst": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-core.linux-amd64.tar.zst",
--    "sha256": "58c153e94944039fc05b8e23de9e8f489df049519e55dd33e5790bf5ae19a217"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-core.linux-amd64.tar.zst",
-+    "sha256": "1d9a56a96c92a9683417236c436b06014f25924b39af39b93c7f314f9c01ddac"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-core.linux-amd64.tar.zst",
+-    "sha256": "e517534d66ec29cd67eca8e16b4eb6f9838378e50a55569ecac2c420101aabd6"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-core.linux-amd64.tar.zst",
++    "sha256": "20b21a92787bbaa32024aaf65554b3b2be5927839caf4591834670a382b096e7"
    },
    "images-core-linux-arm64-tar-gz": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-core.linux-arm64.tar.gz",
--    "sha256": "db092e294073ad605ef4afa6dc4d03dfd598a2b8a149c389e468cff7fd6d8b1f"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-core.linux-arm64.tar.gz",
-+    "sha256": "a27d84788730bb3741024dddaa5ce908e7b640c85903f2e466a9dd44e0728ee3"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-core.linux-arm64.tar.gz",
+-    "sha256": "e8c579b17517be07d7573dcdda1ea3e0571de260341e2abc1c7d7fa19d010a9e"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-core.linux-arm64.tar.gz",
++    "sha256": "611de9fc6dc72796e0998919bc0c146593a60662e69a1c4f87d7e2adb7838a14"
    },
    "images-core-linux-arm64-tar-zst": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-core.linux-arm64.tar.zst",
--    "sha256": "ff198bb9d9a0a73d273cf185af30abd03dfd92d5b3b7feec47d7aa34fe0f5563"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-core.linux-arm64.tar.zst",
-+    "sha256": "0db97112099eaf75ba6125c770ab52d1afb390684e9e234ed543b01026798f8f"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-core.linux-arm64.tar.zst",
+-    "sha256": "fd119f9a5ffffd64e7fa9384fc256e17979bf33da5a02a0b72b7438e322b62fe"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-core.linux-arm64.tar.zst",
++    "sha256": "bfd5854d83aa3285dcaaac6eb8dcbd42114b45bd6814c32a3174336d6adb8947"
    },
    "images-flannel-linux-amd64-tar-gz": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-flannel.linux-amd64.tar.gz",
--    "sha256": "d9c6c809096dcba6faf7224cf12ac359787215b0798dfa1e41baf274bfe2f38e"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-flannel.linux-amd64.tar.gz",
-+    "sha256": "4f10835cfc5035e4a6a751eb87d8333aa86a388488b00ea4aab1ba2b4e8d7139"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-flannel.linux-amd64.tar.gz",
+-    "sha256": "759060542376c73cb67a070cc9493ec9c34d1d6f6ecd43458fee53fde4a7799a"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-flannel.linux-amd64.tar.gz",
++    "sha256": "2f203c43a3bba554f2ca2edb123c69b8368f85f18c92bc58b6e6f4401bca3b74"
    },
    "images-flannel-linux-amd64-tar-zst": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-flannel.linux-amd64.tar.zst",
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-flannel.linux-amd64.tar.zst",
 -    "sha256": "78e373b5ccadab4d3ee51716753e35c0e0fe19806a78e248cc9e060d4d2fc281"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-flannel.linux-amd64.tar.zst",
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-flannel.linux-amd64.tar.zst",
 +    "sha256": "c8a4ef9f33d2f6093ed40bf5e84f166e467d4deb17ea0559bd6ed2e65dc25f71"
    },
    "images-flannel-linux-arm64-tar-gz": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-flannel.linux-arm64.tar.gz",
--    "sha256": "27f2c14e511f01d53fdccb5c5bb05113c46d3b798a08a2ca5ad0507a02154411"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-flannel.linux-arm64.tar.gz",
-+    "sha256": "1a5305407f373c90ce80ce3c316f23bba435b440e9cdde1e62c6abf71662bfd2"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-flannel.linux-arm64.tar.gz",
+-    "sha256": "dbeb6281666148fb5caa4cca5564f968fd86bd7b28c63c81b7769263657cd67c"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-flannel.linux-arm64.tar.gz",
++    "sha256": "5d22f89802f519a4d292cc432e6a93785d4d20ade3d4a787eefd3900fab4f1c6"
    },
    "images-flannel-linux-arm64-tar-zst": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-flannel.linux-arm64.tar.zst",
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-flannel.linux-arm64.tar.zst",
 -    "sha256": "dbf281828ed91b662489575bbc1f4516b2ad2038faa269690d563f80e1011796"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-flannel.linux-arm64.tar.zst",
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-flannel.linux-arm64.tar.zst",
 +    "sha256": "2edd5d762ae81e6efa2d559aca869756df997a5aba50153ecca7fbdefeb3255b"
    },
    "images-harvester-linux-amd64-tar-gz": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-harvester.linux-amd64.tar.gz",
--    "sha256": "1606a06cacb752661ee77aafde942e1ba9669d6c500fdfc0ab9c1556f96d1a65"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-harvester.linux-amd64.tar.gz",
-+    "sha256": "4bed53b68f88b7a34e4285fceb73f2116bd36f270152dd10423ea2c5901ae1ad"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-harvester.linux-amd64.tar.gz",
+-    "sha256": "f61d8e62c817745b460b050a3d2503f8d883ae6bf9022199a832d0fc2103fe14"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-harvester.linux-amd64.tar.gz",
++    "sha256": "10781f20f55dce90bca4bc49830609a7668edeeae82e1dc6292b4ca80d332ef9"
    },
    "images-harvester-linux-amd64-tar-zst": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-harvester.linux-amd64.tar.zst",
--    "sha256": "343f7bb5c7209ba06ff5b8cd7805f7bf8097301bacc751aeea0bf53fcc60bcfa"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-harvester.linux-amd64.tar.zst",
-+    "sha256": "27a8a2649bd8972711f02ce9886f03f231496b3b49cd162ca3db6fe324cfa439"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-harvester.linux-amd64.tar.zst",
+-    "sha256": "c4eb47658937fdabb3efbb63a5fe9ea2ca309d74ed2925773933469dc6c89e85"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-harvester.linux-amd64.tar.zst",
++    "sha256": "3e0cce32975ba99bacfb8d7efdced37fc5b0188f65ebb67e7e837f60bfdf1a42"
    },
    "images-harvester-linux-arm64-tar-gz": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-harvester.linux-arm64.tar.gz",
--    "sha256": "342120cd80579e2364bb9df83eac5ece74eeb325981925d0443a6e9b05682309"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-harvester.linux-arm64.tar.gz",
-+    "sha256": "cc7105079de340f649861f9899e2d20dd6dcabdee29b80161accd4e8b74b2066"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-harvester.linux-arm64.tar.gz",
+-    "sha256": "2e3fd69571cd5fc4fa0e52ea2883c877d426d59a595bb45eef929453d2e62793"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-harvester.linux-arm64.tar.gz",
++    "sha256": "7c397eb91533c3be37366850376dc051f18ba9cfd4c5c227a2ac2183723c9189"
    },
    "images-harvester-linux-arm64-tar-zst": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-harvester.linux-arm64.tar.zst",
--    "sha256": "a362d625c2c62996ded04358b65c2aa51bc5f767973669c3aa3da7e0a7aa07d1"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-harvester.linux-arm64.tar.zst",
-+    "sha256": "fd6a905688953af9d96c2c2f02b6ffd01ec73f09fe9f7569f9a89ec5a4ba951e"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-harvester.linux-arm64.tar.zst",
+-    "sha256": "352a38c214d87ccb34463dac9375993bb1dcc1049ec263efc1b8f591aad7766a"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-harvester.linux-arm64.tar.zst",
++    "sha256": "2fb9960dfc651ee516d84d4cd3ae768d9b9a1d60d24d9c4856a84fa5d0d8bf26"
    },
    "images-ingress-nginx-linux-amd64-tar-gz": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-ingress-nginx.linux-amd64.tar.gz",
--    "sha256": "f43e2f489d3172d76475c4084ee7b0fa69c953d5b54c744bd77d0796ed758a1a"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-ingress-nginx.linux-amd64.tar.gz",
-+    "sha256": "22ac87dcc7b8a11993b090668bf80400f951e0cad02a9e268b87d9ed21dd080c"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-ingress-nginx.linux-amd64.tar.gz",
+-    "sha256": "e7addd43b4e5885987870f8dd4a03be96d7b61f95512cf9f9601ea5b7898f7f1"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-ingress-nginx.linux-amd64.tar.gz",
++    "sha256": "219d223ed3bfd539c82d0495d820f04f5e33d03be862db5a36dd3ce3c2797da7"
    },
    "images-ingress-nginx-linux-amd64-tar-zst": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-ingress-nginx.linux-amd64.tar.zst",
--    "sha256": "81fa115487aeab7cfeb01ff20077dc01f6afc1f2a844c41c9efd05502f81bfd2"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-ingress-nginx.linux-amd64.tar.zst",
-+    "sha256": "eee62db74fa50360b3badccd9f2aba1c373b6c2af63665cba359858d517a90dd"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-ingress-nginx.linux-amd64.tar.zst",
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-ingress-nginx.linux-amd64.tar.zst",
+     "sha256": "81fa115487aeab7cfeb01ff20077dc01f6afc1f2a844c41c9efd05502f81bfd2"
    },
    "images-ingress-nginx-linux-arm64-tar-gz": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-ingress-nginx.linux-arm64.tar.gz",
--    "sha256": "1719ad1643484434244f22ed543b7f4c0c0608859264cd35f17e6dd70d5068f5"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-ingress-nginx.linux-arm64.tar.gz",
-+    "sha256": "dfa82e9130fd8f62d15ca6b64e740d8e4a8cb72376fb926cd7b028bb4e5ea790"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-ingress-nginx.linux-arm64.tar.gz",
+-    "sha256": "4fc307dcdca837aaf0c9cd40313e48633379e7e6b2b7d0fc64d7e090a11dd5ff"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-ingress-nginx.linux-arm64.tar.gz",
++    "sha256": "21719ffee080fc9288530cc4372a9eb1bee9ce582f5f974f3e8a007ed0458a25"
    },
    "images-ingress-nginx-linux-arm64-tar-zst": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-ingress-nginx.linux-arm64.tar.zst",
--    "sha256": "363f42d83118e3398e72996f6b42477230000ffd50d93fdda570140ea020539b"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-ingress-nginx.linux-arm64.tar.zst",
-+    "sha256": "ae55e099bc706ff46166843107097f61518d3c0a7832c3f71ba1171e4506d497"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-ingress-nginx.linux-arm64.tar.zst",
+-    "sha256": "ae55e099bc706ff46166843107097f61518d3c0a7832c3f71ba1171e4506d497"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-ingress-nginx.linux-arm64.tar.zst",
++    "sha256": "363f42d83118e3398e72996f6b42477230000ffd50d93fdda570140ea020539b"
    },
    "images-multus-linux-amd64-tar-gz": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-multus.linux-amd64.tar.gz",
--    "sha256": "544769a33e6e6bb1a58fe7deaf3dba77694d68e923ac871b1d62423d89ba675e"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-multus.linux-amd64.tar.gz",
-+    "sha256": "fd13c7051b1e21b5b8efebdf9431e5db91d62c0843d77245c332ece0c711df9e"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-multus.linux-amd64.tar.gz",
+-    "sha256": "c87a4322a6fb5de81646141704cb9c4f8d41878484d86fd70cb62a9e9067463d"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-multus.linux-amd64.tar.gz",
++    "sha256": "7c1c703e40ebbe1685888b1abcf60e851403ee80ca3f8e6dc357f92513e96313"
    },
    "images-multus-linux-amd64-tar-zst": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-multus.linux-amd64.tar.zst",
--    "sha256": "d2d51aff51b71b0149d835e35fc559e99cb8588139ffeb71ca8d7839861c637e"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-multus.linux-amd64.tar.zst",
-+    "sha256": "e9185a0b77a6cbfcd19540dd62f85e4bce9383d55285f93ff2684874c4bc862d"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-multus.linux-amd64.tar.zst",
+-    "sha256": "ba3d35b9ba7806707674aaad60da8b093e272c2948325a62d88461145ba3645c"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-multus.linux-amd64.tar.zst",
++    "sha256": "7c3581d934e5c30486bffc57a5b2911eb2bab3293e37b40a296e01d6b7323b9b"
    },
    "images-multus-linux-arm64-tar-gz": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-multus.linux-arm64.tar.gz",
--    "sha256": "889272971aab973788adfb5714c5bee83065a1c7292288406abfd69590e5e121"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-multus.linux-arm64.tar.gz",
-+    "sha256": "6fee87a9f308c777723a28540a1d0ae4b554940d1889d155d167c5c715a550f6"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-multus.linux-arm64.tar.gz",
+-    "sha256": "8daa1f503317fe1112381799a6eda9d395f2971e3fcbd6e6791f84f099372651"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-multus.linux-arm64.tar.gz",
++    "sha256": "c466303a292ca20980e83ea3e2cbf5fe4bbb232879819cbf876afa2561a66e3e"
    },
    "images-multus-linux-arm64-tar-zst": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-multus.linux-arm64.tar.zst",
--    "sha256": "40bf97c74961f837623e26a0b77c973ad82ea41145849d77629633a53de84d6f"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-multus.linux-arm64.tar.zst",
-+    "sha256": "40b457248cfb42153b50c58a0fe802d6b6ae7d6c278068483a99a48562f86549"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-multus.linux-arm64.tar.zst",
+-    "sha256": "27b787006bf9e2c6c4eac877eea3b66ce10aad91202e118ca9c1f78442823fd4"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-multus.linux-arm64.tar.zst",
++    "sha256": "55a930813b5d6149b2208e4d769798908f1186f7ce71b763642e78e5aefa1c71"
    },
    "images-vsphere-linux-amd64-tar-gz": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-vsphere.linux-amd64.tar.gz",
--    "sha256": "d1d8aff302b22b9f4dad4ccd59950d49483e49b0d155496be696498c96fa11a7"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-vsphere.linux-amd64.tar.gz",
-+    "sha256": "4caef7fb78059dd37e8a48b5ef7a0692714c41047ac8e6245bad6a1ddc880ce6"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-vsphere.linux-amd64.tar.gz",
+-    "sha256": "99053389a7bc05dcd4b30e5c59352908fb09f10c6e58fae39f83c60aef4968d8"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-vsphere.linux-amd64.tar.gz",
++    "sha256": "4d152ce9b9ba842b56b4eba0457bb1aab15a9de7ff36af4c4c5b01d7b90b0384"
    },
    "images-vsphere-linux-amd64-tar-zst": {
--    "url": "https://github.com/rancher/rke2/releases/download/v1.36.6%2Brke2r1/rke2-images-vsphere.linux-amd64.tar.zst",
--    "sha256": "5eb684df1f505d215a0d5633c31001bda8bd48bb0d26373911cd899c89dbba3a"
-+    "url": "https://github.com/rancher/rke2/releases/download/v1.36.8%2Brke2r1/rke2-images-vsphere.linux-amd64.tar.zst",
-+    "sha256": "23ac802c3dcdf1988684372d638c86661d4e1bcea897dc0effeddb5550f838a5"
+-    "url": "https://github.com/rancher/rke2/releases/download/v1.37.2%2Brke2r1/rke2-images-vsphere.linux-amd64.tar.zst",
+-    "sha256": "b248b6c63c23ca58675f9f5700b6f34dfe013c21ecd903516300663d97dc19c4"
++    "url": "https://github.com/rancher/rke2/releases/download/v1.37.4%2Brke2r1/rke2-images-vsphere.linux-amd64.tar.zst",
++    "sha256": "ae51e1160272eddb7f54b54462e3d86f51c1245adc79638420f632dc19aa50e6"
    }
  }
-diff --git a/pkgs/applications/networking/cluster/rke2/1_36/versions.nix b/pkgs/applications/networking/cluster/rke2/1_36/versions.nix
-index bc260ae8f31a..318d04c3ec07 100644
---- a/pkgs/applications/networking/cluster/rke2/1_36/versions.nix
-+++ b/pkgs/applications/networking/cluster/rke2/1_36/versions.nix
+diff --git a/pkgs/applications/networking/cluster/rke2/1_37/versions.nix b/pkgs/applications/networking/cluster/rke2/1_37/versions.nix
+index 77a7c689c75c..f8011a1b24cb 100644
+--- a/pkgs/applications/networking/cluster/rke2/1_37/versions.nix
++++ b/pkgs/applications/networking/cluster/rke2/1_37/versions.nix
 @@ -1,13 +1,13 @@
  {
--  rke2Version = "1.36.6+rke2r1";
--  rke2Commit = "5ee7cd3b0e66d839e5a2dcdca7a5f2020c51ff3c";
--  rke2TarballHash = "sha256-KMMYsNBUj61RFslPEo5GfZs5hOhu2Kl6NRbGiBWDpEU=";
--  rke2VendorHash = "sha256-Uq394zVKm/6uXy3fCx8iOYHqDiwnBhFlj/DeI7TRjjk=";
--  k8sImageTag = "v1.36.6-rke2r1-build20261029";
--  etcdVersion = "v3.6.14-k3s3-build20261020";
-+  rke2Version = "1.36.8+rke2r1";
-+  rke2Commit = "4a4e41249cbaa3a80cf8cf656cd3f09efec7dda3";
-+  rke2TarballHash = "sha256-PGspAkMbCw8jlMS+ezUsHloSG2jTnfz2K53tEse7fSM=";
-+  rke2VendorHash = "sha256-ked5LlKCPTPGSSN0Q/94KZIJy+jJYPizAzKWRLshCME=";
-+  k8sImageTag = "v1.36.8-rke2r1-build20261209";
-+  etcdVersion = "v3.6.17-k3s1-build20261210";
+-  rke2Version = "1.37.2+rke2r1";
+-  rke2Commit = "972ca61add47eabb7088d1304e523b4e8ee8b04b";
+-  rke2TarballHash = "sha256-dcdawWYVDbv9FnW9eXRlVCUy4bdy5MWdwaWf7ZM7LBU=";
+-  rke2VendorHash = "sha256-XIgj/FRW9zB04ma7dELvInhZ92jZt+4ByyKXyQ+iP5A=";
+-  k8sImageTag = "v1.37.2-rke2r1-build20261029";
+-  etcdVersion = "v3.7.1-k3s3-build20261020";
++  rke2Version = "1.37.4+rke2r1";
++  rke2Commit = "d541d07b1bde3a3191a4d1241263deb397765c4c";
++  rke2TarballHash = "sha256-2oJVIgxuqjb8iWQeDIHiwdrwAjL5U4oTKJ9dz/wYgqA=";
++  rke2VendorHash = "sha256-HUioYK9DzvvvxImajesaigFo8iebDNyzRLtNZZWC52E=";
++  k8sImageTag = "v1.37.4-rke2r1-build20261209";
++  etcdVersion = "v3.7.4-k3s1-build20261210";
    pauseVersion = "3.10.2";
--  ccmVersion = "v1.36.6-0.20261016153003-c2fdd7c56c2c-build20261021";
--  dockerizedVersion = "v1.36.6-rke2r1";
+-  ccmVersion = "v1.37.2-0.20261016152943-06368081f0b2-build20261021";
+-  dockerizedVersion = "v1.37.2-rke2r1";
 -  helmJobVersion = "v0.13.3-build20261021";
-+  ccmVersion = "v1.36-r3-build20261210";
-+  dockerizedVersion = "v1.36.8-rke2r1";
++  ccmVersion = "v1.37-r3-build20261210";
++  dockerizedVersion = "v1.37.4-rke2r1";
 +  helmJobVersion = "v0.14.2-build20261207";
    imagesVersions = with builtins; fromJSON (readFile ./images-versions.json);
  }
