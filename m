@@ -1,54 +1,28 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "o-abreu" <o-abreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.galene.stream: reduce sleep usage
-Date: Mon, 28 Dec 2026 12:08:02 +0000
-Message-ID: <608441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.vim-slime-cells: init at 0-unstable-2022-11-17
+Date: Mon, 28 Dec 2026 13:33:32 +0000
+Message-ID: <608485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608441
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608485
+X-GitHub-Login: o-abreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228120802.6bfVAdYJupJzs-D1qm8Q1-xo2y1GGTMZTzKcTQT00Es@z>
-
-This makes it less flaky, as fixed 5s sleeps after pressing F5 and Return could race with Firefox page loads, causing Esc to abort loading and leave a blank screen.
-
-This should help with https://hydra.nixos.org/job/nixos/release-26.11/nixos.tests.galene.stream.aarch64-linux/all
+Message-ID: <20261228133332.YTWR83zOlcevgS2j6m0WQOXgWgekyHcty2QUfI-RoQs@z>
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Adds [vim-slime-cells](https://github.com/Klafyvel/vim-slime-cells), a companion to `vim-slime` that enhances its cell feature (cell-aware sending for REPLs, derived from vim-slime's `SlimeSendCell`).
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+- Generated entry via `vim-plugins-updater add "Klafyvel/vim-slime-cells"`.
+- `dependencies` override: the plugin extends `vim-slime` and is unusable without it.
+- Pure Vimscript (no Lua modules); last upstream revision is from 2022 but it is stable and pinned against vim-slime's stable interface.
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+- Added a NEWS entry? no
+- Tested locally? yes — `nix build .#vimPlugins.vim-slime-cells`
+- Consecutive build succeeded? yes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608441
-base-commit: 2b9cd927bf972ca6ab71ec57e4d35494890e5a7e
+GitHub: https://github.com/NixOS/nixpkgs/pull/608485
+base-commit: 2a3bc6059cce03a1dfc4e30c7d30df0847238486
