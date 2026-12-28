@@ -1,51 +1,40 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.svg-py: pin to flit-core_3
-Date: Mon, 28 Dec 2026 16:29:41 +0000
-Message-ID: <608561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.svg-py: pin to flit-core_3
+Date: Mon, 28 Dec 2026 16:29:42 +0000
+Message-ID: <608561.patch.7f765bb37560@nixpkgs.nixlore.dev>
+In-Reply-To: <608561@nixpkgs.nixlore.dev>
+References: <608561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608561/commits/7f765bb37560564ca097c3f273f416ef99eea476
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking #607761
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608561
-base-commit: 994cba12e066c5f9069758cbaad169bc4b249f28
+ pkgs/development/python-modules/svg-py/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/svg-py/default.nix b/pkgs/development/python-modules/svg-py/default.nix
+index 3c0cb45455cc..41ff46d673a1 100644
+--- a/pkgs/development/python-modules/svg-py/default.nix
++++ b/pkgs/development/python-modules/svg-py/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  flit-core,
++  flit-core_3,
+   pytestCheckHook,
+   pyyaml,
+ }:
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     hash = "sha256-ZbMDjo2p0DnLB5iwQ4J3NIP/zjPsBLq7vKStF9SzF9Y=";
+   };
+ 
+-  build-system = [ flit-core ];
++  build-system = [ flit-core_3 ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
