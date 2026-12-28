@@ -1,15 +1,35 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.90.1 -> 2.90.3
-Date: Mon, 28 Dec 2026 00:23:47 +0000
-Message-ID: <600553.merged.1798417427@nixpkgs.nixlore.dev>
-In-Reply-To: <600553@nixpkgs.nixlore.dev>
-References: <600553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bump sudachi rs 0.6.11 -> 0.7.0
+Date: Mon, 28 Dec 2026 00:23:50 +0000
+Message-ID: <608276.c8134246407@nixpkgs.nixlore.dev>
+In-Reply-To: <608276@nixpkgs.nixlore.dev>
+References: <608276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600553
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608276#issuecomment-8134246407
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 73571d3775ac4b790df9fe797aca4ec9b4934fba.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608276`
+Commit: `e581e98d40a8e67f9da46e19847ee84b3816b687`
+
+---
+### `x86_64-linux`
+
+  ✅ 9 packages built:
+
+- python314Packages.sudachipy
+- python315Packages.sudachipy
+- sudachi-rs
+- python314Packages.pyopenjtalk-plus
+- piper-tts
+- wyoming-piper
+- calibre
+- unbook
+- convertx
