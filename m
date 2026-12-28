@@ -1,17 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia: image suddenly glitched
-Date: Mon, 28 Dec 2026 18:25:36 +0000
-Message-ID: <607952.c8160078095@nixpkgs.nixlore.dev>
-In-Reply-To: <607952@nixpkgs.nixlore.dev>
-References: <607952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-gpu-tools: 2.6 -> 2.7
+Date: Mon, 28 Dec 2026 18:27:32 +0000
+Message-ID: <608475.c8160130771@nixpkgs.nixlore.dev>
+In-Reply-To: <608475@nixpkgs.nixlore.dev>
+References: <608475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607952#issuecomment-8160078095
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608475#issuecomment-8160130771
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's weird then, apparently the function name mapping to an older cart is a coincidence. That card is definitely still supported.
-
-You can try reporting it on the Nvidia developer forum. But we probably can't help you from the Nixos side.
+@NixOS/nixpkgs-merge-bot merge
