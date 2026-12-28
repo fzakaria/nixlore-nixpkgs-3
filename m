@@ -1,64 +1,305 @@
-From: "Sha1rholder" <Sha1rholder@users.noreply.github.com>
+From: "Sha1rholder" <main@sha1.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] deepseek-harness-desktop: init at 0.4.0-rc.1
-Date: Mon, 28 Dec 2026 20:30:10 +0000
-Message-ID: <608649@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] deepseek-harness-desktop: init at 0.4.0-rc.1
+Date: Mon, 28 Dec 2026 20:30:12 +0000
+Message-ID: <608649.patch.d9b0082e065a@nixpkgs.nixlore.dev>
+In-Reply-To: <608649@nixpkgs.nixlore.dev>
+References: <608649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608649/commits/d9b0082e065ab2cafab2f7bed691a801865ffbf2
 X-GitHub-Login: Sha1rholder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228203010.S11_8LzevFg8XHkLKt0qMAlbq29-AfWgz6HVoo7aVKg@z>
 
-Added package `deepseek-harness-desktop`
-
-https://www.deepseek.com/harness/
-
-DSH Desktop is open-source, but I'm not building it from source because the commit recorded in the official AppImage doesn't exist in the public GitHub repo.
-
+Assisted-by: Google Antigravity gemini-neon, OpenAI Codex gpt-6.3-astra
 ---
+ .../de/deepseek-harness-desktop/package.nix   | 279 ++++++++++++++++++
+ 1 file changed, 279 insertions(+)
+ create mode 100644 pkgs/by-name/de/deepseek-harness-desktop/package.nix
 
-[Persistent terminal (deepseek-ai/deepseek-harness#1913)](https://github.com/deepseek-ai/deepseek-harness/discussions/1913): The package replaces the hard-coded `/bin/bash` path in the persistent terminal with Bash from the Nix store.
-
-[Default workspace on minimal Linux installations (deepseek-ai/deepseek-harness#16218)](https://github.com/deepseek-ai/deepseek-harness/discussions/16218): The package supplies `xdg-user-dir` and falls back to `~/Documents` only when `user-dirs.dirs` is absent.
-
-Bundled `libvips-cpp.so*` in `sharp`: The package restores the untouched `libvips-cpp.so*` after `autoPatchelf` in `postFixup`, as `patchelf` corrupts its ELF layout and causes segfaults on `dlopen`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/608649
-base-commit: 8c99c910fcd9ec02195e919afef196e446860e62
+diff --git a/pkgs/by-name/de/deepseek-harness-desktop/package.nix b/pkgs/by-name/de/deepseek-harness-desktop/package.nix
+new file mode 100644
+index 000000000000..01f759b354b0
+--- /dev/null
++++ b/pkgs/by-name/de/deepseek-harness-desktop/package.nix
+@@ -0,0 +1,279 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  appimageTools,
++  asar,
++  autoPatchelfHook,
++  bashInteractive,
++  imagemagick,
++  makeShellWrapper,
++  wrapGAppsHook3,
++  alsa-lib,
++  at-spi2-core,
++  bubblewrap,
++  cairo,
++  cups,
++  dbus,
++  expat,
++  glib,
++  gtk3,
++  libGL,
++  libayatana-appindicator,
++  libgbm,
++  libnotify,
++  libpulseaudio,
++  libsecret,
++  libx11,
++  libxcb,
++  libxcomposite,
++  libxcrypt-legacy,
++  libxdamage,
++  libxext,
++  libxfixes,
++  libxkbcommon,
++  libxrandr,
++  libxscrnsaver,
++  libxtst,
++  nspr,
++  nss,
++  pango,
++  systemdLibs,
++  vulkan-loader,
++  xdg-user-dirs,
++  xdg-utils,
++  zlib,
++  writeShellApplication,
++  writeShellScript,
++  curl,
++  yq-go,
++  common-updater-scripts,
++  testers,
++  commandLineArgs ? "",
++}:
++
++let
++  # Minimal desktops may not initialize user-dirs.dirs. Respect existing
++  # configurations, including an explicitly disabled Documents directory.
++  # Remove this helper and the workspace controller patch once the packaged release
++  # includes a fix for https://github.com/deepseek-ai/deepseek-harness/discussions/16218
++  documentsDirectory = writeShellScript "dsh-documents-directory" ''
++    if [[ -f "''${XDG_CONFIG_HOME:-$HOME/.config}/user-dirs.dirs" ]]; then
++      exec ${lib.getExe' xdg-user-dirs "xdg-user-dir"} DOCUMENTS
++    fi
++    printf '%s\n' "$HOME/Documents"
++  '';
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "deepseek-harness-desktop";
++  version = "0.4.0-rc.1";
++
++  src = fetchurl {
++    url = "https://download.deepseek.com/dsh-desk/bin/linux-x64/stable/deepseek-harness-${finalAttrs.version}-linux-x86_64.AppImage";
++    hash = "sha256-5BQ6lXbTMbATuGtxtWakrHP4+utwXkJebxBZOIIjJPY=";
++  };
++
++  appimageContents = appimageTools.extract {
++    inherit (finalAttrs) pname version src;
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++  dontUnpack = true;
++  dontConfigure = true;
++  dontBuild = true;
++  dontStrip = true;
++  dontWrapGApps = true;
++  dontAutoPatchelf = true;
++
++  nativeBuildInputs = [
++    asar
++    autoPatchelfHook
++    imagemagick
++    makeShellWrapper
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    alsa-lib
++    at-spi2-core
++    cairo
++    cups
++    dbus
++    expat
++    glib
++    gtk3
++    libgbm
++    libx11
++    libxcb
++    libxcomposite
++    libxcrypt-legacy
++    libxdamage
++    libxext
++    libxfixes
++    libxkbcommon
++    libxrandr
++    nspr
++    nss
++    pango
++    stdenv.cc.cc.lib
++    systemdLibs
++    zlib
++  ];
++
++  runtimeDependencies = map lib.getLib [
++    libGL
++    libayatana-appindicator
++    libnotify
++    libpulseaudio
++    libsecret
++    libxscrnsaver
++    libxtst
++    stdenv.cc.cc.lib
++    systemdLibs
++    vulkan-loader
++  ];
++
++  autoPatchelfIgnoreMissingDeps = [
++    # Bundled musl variants of koffi and @deepseek-ai/node-addon-system are unused on glibc systems.
++    "libc.musl-x86_64.so.1"
++    "libc.so"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib/deepseek-harness-desktop $out/bin
++
++    cp -r ${finalAttrs.appimageContents}/. $out/lib/deepseek-harness-desktop/
++    chmod -R u+w $out/lib/deepseek-harness-desktop
++
++    # The persistent PTY shell fails to start on NixOS because it defaults to /bin/bash.
++    # Remove when https://github.com/deepseek-ai/deepseek-harness/discussions/1913 solved.
++    archive=$out/lib/deepseek-harness-desktop/resources/app.asar
++    asar extract "$archive" app
++    substituteInPlace app/dsh/node_modules/@deepseek-ai/dsh-terminal-bash/lib/index.js \
++      --replace-fail 'const DEFAULT_BASH_SHELL = "/bin/bash";' \
++        'const DEFAULT_BASH_SHELL = "${lib.getExe bashInteractive}";'
++
++    substituteInPlace app/dsh/node_modules/@deepseek-ai/dsh-api-workspace-controller/lib/index.js \
++      --replace-fail 'run("xdg-user-dir", ["DOCUMENTS"]' 'run("${documentsDirectory}", []'
++
++    # Preserve executable bits lost across asar extract/pack.
++    while IFS= read -r -d "" file; do
++      chmod +x "app/$file"
++    done < <(cd "${finalAttrs.appimageContents}/resources/app.asar.unpacked" && find . -type f -perm /111 -print0)
++
++    # Keep unpacked packages and native binaries accessible outside the ASAR.
++    unpackedDirs=$(
++      cd "$archive.unpacked"
++      find dsh -type d -exec test -f '{}/package.json' \; -print -prune | sort | paste -sd,
++    )
++    rm -rf "$archive" "$archive.unpacked"
++    unpackDirArg=()
++    if [[ -n "$unpackedDirs" ]]; then
++      if [[ "$unpackedDirs" == *,* ]]; then
++        unpackDirArg=(--unpack-dir "{$unpackedDirs}")
++      else
++        unpackDirArg=(--unpack-dir "$unpackedDirs")
++      fi
++    fi
++    asar pack app "$archive" \
++      "''${unpackDirArg[@]}" \
++      --unpack '{*.node,*.so,*.so.*,rg,landlock-run}'
++
++    # Remove AppImage-specific wrappers, bundled legacy libs, and auto-updater config.
++    # Absent resources/app-update.yml cleanly disables the built-in electron-updater.
++    rm -rf \
++      $out/lib/deepseek-harness-desktop/AppRun \
++      $out/lib/deepseek-harness-desktop/deepseek-harness.desktop \
++      $out/lib/deepseek-harness-desktop/deepseek-harness.png \
++      $out/lib/deepseek-harness-desktop/.DirIcon \
++      $out/lib/deepseek-harness-desktop/usr \
++      $out/lib/deepseek-harness-desktop/resources/app-update.yml
++
++    install -Dm644 ${finalAttrs.appimageContents}/deepseek-harness.desktop \
++      $out/share/applications/deepseek-harness.desktop
++    substituteInPlace $out/share/applications/deepseek-harness.desktop \
++      --replace-fail "Exec=AppRun %U" "Exec=deepseek-harness-desktop %U"
++    sed -i '/^X-AppImage-Version=/d' $out/share/applications/deepseek-harness.desktop
++
++    iconSrc="${finalAttrs.appimageContents}/usr/share/icons/hicolor/1024x1024/apps/deepseek-harness.png"
++    install -Dm644 "$iconSrc" \
++      $out/share/icons/hicolor/1024x1024/apps/deepseek-harness.png
++    for size in 16 24 32 48 64 128 256 512; do
++      mkdir -p $out/share/icons/hicolor/''${size}x''${size}/apps
++      magick "$iconSrc" -resize ''${size}x''${size} \
++        $out/share/icons/hicolor/''${size}x''${size}/apps/deepseek-harness.png
++    done
++
++    runHook postInstall
++  '';
++
++  preFixup = ''
++    addAutoPatchelfSearchPath $out/lib/deepseek-harness-desktop
++    addAutoPatchelfSearchPath $out/lib/deepseek-harness-desktop/resources/runtime/primary-runtime/dependencies/python/lib
++    addAutoPatchelfSearchPath $out/lib/deepseek-harness-desktop/resources/runtime/primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs
++    addAutoPatchelfSearchPath $out/lib/deepseek-harness-desktop/resources/runtime/primary-runtime/dependencies/python/lib/python3.12/site-packages/pillow.libs
++
++    makeShellWrapper $out/lib/deepseek-harness-desktop/deepseek-harness $out/bin/deepseek-harness-desktop \
++      "''${gappsWrapperArgs[@]}" \
++      --suffix PATH : ${
++        lib.makeBinPath [
++          bubblewrap
++          xdg-utils
++        ]
++      } \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}" \
++      ${lib.optionalString (commandLineArgs != "") "--add-flags ${lib.escapeShellArg commandLineArgs}"}
++  '';
++
++  postFixup = ''
++    autoPatchelf -- "$out"
++
++    # patchelf corrupts the prebuilt sharp libvips-cpp shared library's ELF layout,
++    # causing segfaults on dlopen. Restore the untouched library after autoPatchelf
++    # has resolved sharp.node's RPATH; libstdc++/libgcc are loaded via sharp.node and
++    # the host process runtimeDependencies.
++    cp -af \
++      ${finalAttrs.appimageContents}/resources/app.asar.unpacked/dsh/node_modules/sharp/linux-x64/sharp/src/build/Release/libvips-cpp.so* \
++      $out/lib/deepseek-harness-desktop/resources/app.asar.unpacked/dsh/node_modules/sharp/linux-x64/sharp/src/build/Release/
++  '';
++
++  passthru = {
++    updateScript = lib.getExe (writeShellApplication {
++      name = "update-deepseek-harness-desktop";
++      runtimeInputs = [
++        curl
++        yq-go
++        common-updater-scripts
++      ];
++      text = ''
++        feed="$(curl -fsSL https://download.deepseek.com/dsh-desk/feeds/linux-x64/stable-linux.yml)"
++        version="$(yq -e '.["version"]' - <<< "$feed")"
++        update-source-version deepseek-harness-desktop "$version" --ignore-same-version
++      '';
++    });
++    tests.cli-version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++      command = "HOME=$TMPDIR ${finalAttrs.finalPackage}/lib/deepseek-harness-desktop/resources/runtime/cli/bin/dsh --version";
++    };
++  };
++
++  meta = {
++    description = "Official desktop AI agent harness application of Deepseek";
++    longDescription = ''
++      DeepSeek Harness Desktop is the official Electron desktop application for
++      DeepSeek Harness (dsh), bundling the dsh runtime, web workspace UI, and
++      supporting runtimes in a native desktop shell.
++    '';
++    homepage = "https://github.com/deepseek-ai/deepseek-harness";
++    downloadPage = "https://www.deepseek.com/harness/";
++    changelog = "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    mainProgram = "deepseek-harness-desktop";
++    platforms = [ "x86_64-linux" ];
++    maintainers = with lib.maintainers; [ Sha1rholder ];
++  };
++})
