@@ -1,17 +1,19 @@
-From: "MishowHD" <MishowHD@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.angr: 10.0.8 -> 10.0.10
-Date: Mon, 28 Dec 2026 11:41:41 +0000
-Message-ID: <608430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.galene.stream: reduce sleep usage
+Date: Mon, 28 Dec 2026 12:08:02 +0000
+Message-ID: <608441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608430
-X-GitHub-Login: MishowHD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608441
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228114141.Ytm8jDRGPtzOA-OADna4-l4xNgYGqvGdr6rqUfZiGSA@z>
+Message-ID: <20261228120802.6bfVAdYJupJzs-D1qm8Q1-xo2y1GGTMZTzKcTQT00Es@z>
 
-Update angr and it's dependencies and put myself as mantainer.
+This makes it less flaky, as fixed 5s sleeps after pressing F5 and Return could race with Firefox page loads, causing Esc to abort loading and leave a blank screen.
+
+This should help with https://hydra.nixos.org/job/nixos/release-26.11/nixos.tests.galene.stream.aarch64-linux/all
 
 ## Things done
 
@@ -19,11 +21,11 @@ Update angr and it's dependencies and put myself as mantainer.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +50,5 @@ Update angr and it's dependencies and put myself as mantainer.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608430
-base-commit: 310953000f22b59b61974296ee4ebd4d0236a7e0
+GitHub: https://github.com/NixOS/nixpkgs/pull/608441
+base-commit: 2b9cd927bf972ca6ab71ec57e4d35494890e5a7e
