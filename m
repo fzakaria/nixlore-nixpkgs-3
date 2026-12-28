@@ -1,30 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.172.3 -> 0.173.2
-Date: Mon, 28 Dec 2026 08:01:05 +0000
-Message-ID: <608309.c8143614944@nixpkgs.nixlore.dev>
-In-Reply-To: <608309@nixpkgs.nixlore.dev>
-References: <608309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ratspeak: 2.0.2 -> 2.0.3
+Date: Mon, 28 Dec 2026 08:01:18 +0000
+Message-ID: <607370.c8143620347@nixpkgs.nixlore.dev>
+In-Reply-To: <607370@nixpkgs.nixlore.dev>
+References: <607370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608309#issuecomment-8143614944
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607370#issuecomment-8143620347
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MiniHarinn wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: MiniHarinn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: MiniHarinn is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 607370`
+Commit: [`880a49ce1cb36e4eaadf9534727d27cf7789bd65`](https://github.com/NixOS/nixpkgs/commit/880a49ce1cb36e4eaadf9534727d27cf7789bd65) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/880a49ce1cb36e4eaadf9534727d27cf7789bd65..pull/607370/head))
+Merge: [`bae7b0dab156e2d213ef67843fe746dd93451dcf`](https://github.com/NixOS/nixpkgs/commit/bae7b0dab156e2d213ef67843fe746dd93451dcf)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/52246587747/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ratspeak-core
+- ratspeak
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ratspeak-core
+- ratspeak
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
