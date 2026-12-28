@@ -1,53 +1,58 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dumbpipe: 0.39.0 -> 0.40.4
-Date: Mon, 28 Dec 2026 20:03:59 +0000
-Message-ID: <608640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dumbpipe: 0.39.0 -> 0.40.4
+Date: Mon, 28 Dec 2026 20:04:00 +0000
+Message-ID: <608640.patch.3b8f6f5c07c9@nixpkgs.nixlore.dev>
+In-Reply-To: <608640@nixpkgs.nixlore.dev>
+References: <608640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608640/commits/3b8f6f5c07c9e0d43e0ce885a7eafa96adea2363
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/n0-computer/dumbpipe/compare/v0.39.0...v0.40.4
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 Assisted-by: Claude Code (model: Claude Sonnet 5.6)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608640
-base-commit: 4c286f6f0c3eca34e1a1f1318163e9374b06ab42
+ pkgs/by-name/du/dumbpipe/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/du/dumbpipe/package.nix b/pkgs/by-name/du/dumbpipe/package.nix
+index e3133bcde92d..2e70c6f9db80 100644
+--- a/pkgs/by-name/du/dumbpipe/package.nix
++++ b/pkgs/by-name/du/dumbpipe/package.nix
+@@ -3,20 +3,21 @@
+   fetchFromGitHub,
+   rustPlatform,
+   nix-update-script,
++  versionCheckHook,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "dumbpipe";
+-  version = "0.39.0";
++  version = "0.40.4";
+ 
+   src = fetchFromGitHub {
+     owner = "n0-computer";
+     repo = "dumbpipe";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-AoWWFlMjo1bZUq5RY4gjpEMydULHaCKSSxBh45a7pdI=";
++    hash = "sha256-M/+LF1ha3r63Ac+tOElNRsU38bX0B1fvAoOT15HSgRg=";
+   };
+ 
+-  cargoHash = "sha256-je2/GjCCDymYGhho6yf7SNQ3YkLCLQ5nEqHPNdDXjbQ=";
++  cargoHash = "sha256-Lr3rCmYH03o5r00XYOMa/TbEMWFOIl4yrspLq85SSoM=";
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+@@ -35,6 +36,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=unix_socket_tests::unix_socket_roundtrip"
+   ];
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
+   passthru = {
+     updateScript = nix-update-script { };
+   };
