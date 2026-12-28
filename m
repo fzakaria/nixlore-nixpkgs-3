@@ -1,51 +1,44 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [backport staging-next-26.11] python3Packages.asyncssh: backport fix for latest openssl
-Date: Mon, 28 Dec 2026 05:54:09 +0000
-Message-ID: <608358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.asyncssh: backport fix for latest openssl
+Date: Mon, 28 Dec 2026 05:54:10 +0000
+Message-ID: <608358.patch.18d2c14845cc@nixpkgs.nixlore.dev>
+In-Reply-To: <608358@nixpkgs.nixlore.dev>
+References: <608358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608358/commits/18d2c14845cc9101037d52377388cc8ad11fdc64
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit e4df27f130263c6069f5b50d9d1cbcc0863a8187)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608358
-base-commit: 261c22a3b3b08781a30576b96636ee17efcde918
+ pkgs/development/python-modules/asyncssh/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/asyncssh/default.nix b/pkgs/development/python-modules/asyncssh/default.nix
+index 595ef16723a8..3cf3a46f03e4 100644
+--- a/pkgs/development/python-modules/asyncssh/default.nix
++++ b/pkgs/development/python-modules/asyncssh/default.nix
+@@ -4,6 +4,7 @@
+   buildPythonPackage,
+   cryptography,
+   fetchFromGitHub,
++  fetchpatch,
+   fido2,
+   gssapi,
+   ifaddr,
+@@ -65,6 +66,12 @@ buildPythonPackage (finalAttrs: {
+     # However that broke the test on NixOS, failing with
+     # "Operation not permitted"
+     ./fix-sftp-chmod-test-nixos.patch
++
++    # backport patch to fix tests with latest openssl
++    (fetchpatch {
++      url = "https://github.com/ronf/asyncssh/commit/1951b9117abc138f19ef590bbb2b7b7cc8830b9e.diff";
++      hash = "sha256-JOZ4jZnsp4TZ88QjUvCAdyvbCMNJkUCtYOmswlXwL0M=";
++    })
+   ];
+ 
+   disabledTests = [
