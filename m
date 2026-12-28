@@ -1,59 +1,62 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] insomnia: use finalAttrs for appimage
-Date: Mon, 28 Dec 2026 20:11:23 +0000
-Message-ID: <608643.patch.29c7e0182559@nixpkgs.nixlore.dev>
-In-Reply-To: <608643@nixpkgs.nixlore.dev>
-References: <608643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] agent-workspace-linux: init at 0.8.3
+Date: Mon, 28 Dec 2026 20:12:20 +0000
+Message-ID: <608644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608643/commits/29c7e0182559317a2d60017d82a95d046f57e8f9
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608644
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/insomnia/package.nix | 26 ++++++++++----------------
- 1 file changed, 10 insertions(+), 16 deletions(-)
+https://github.com/agent-sh/agent-workspace-linux
 
-diff --git a/pkgs/by-name/in/insomnia/package.nix b/pkgs/by-name/in/insomnia/package.nix
-index cf6600dce61c..dc6ac332304a 100644
---- a/pkgs/by-name/in/insomnia/package.nix
-+++ b/pkgs/by-name/in/insomnia/package.nix
-@@ -60,7 +60,7 @@ if stdenv.hostPlatform.isDarwin then
-     '';
-   }
- else
--  appimageTools.wrapType2 {
-+  appimageTools.wrapType2 (finalAttrs: {
-     inherit
-       pname
-       version
-@@ -68,18 +68,12 @@ else
-       meta
-       ;
- 
--    extraInstallCommands =
--      let
--        appimageContents = appimageTools.extract {
--          inherit pname version src;
--        };
--      in
--      ''
--        # Install XDG Desktop file and its icon
--        install -Dm444 ${appimageContents}/insomnia.desktop -t $out/share/applications
--        install -Dm444 ${appimageContents}/insomnia.png -t $out/share/icons/
--        # Replace wrong exec statement in XDG Desktop file
--        substituteInPlace $out/share/applications/insomnia.desktop \
--            --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=insomnia'
--      '';
--  }
-+    extraInstallCommands = ''
-+      # Install XDG Desktop file and its icon
-+      install -Dm444 ${finalAttrs.contents}/insomnia.desktop -t $out/share/applications
-+      install -Dm444 ${finalAttrs.contents}/insomnia.png -t $out/share/icons/
-+      # Replace wrong exec statement in XDG Desktop file
-+      substituteInPlace $out/share/applications/insomnia.desktop \
-+          --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=insomnia'
-+    '';
-+  })
+https://github.com/agent-sh/agent-workspace-linux/releases/tag/v0.8.3
+
+Assisted-by: OpenAI Codex (GPT-6.3 Astra)
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+```console
+
+$ agent-workspace-linux --version
+
+agent-workspace-linux 0.8.3
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608644
+base-commit: d4f13c3038f5d54b80324efac1cf7f22d94ebb97
