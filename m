@@ -1,75 +1,29 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "rachalaraj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreqos: pin bindgenHook to llvmPackages_21
-Date: Mon, 28 Dec 2026 13:38:10 +0000
-Message-ID: <608458.c8152079892@nixpkgs.nixlore.dev>
-In-Reply-To: <608458@nixpkgs.nixlore.dev>
-References: <608458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nix-software-center: init at 0.5.1
+Date: Mon, 28 Dec 2026 11:53:52 +0000
+Message-ID: <608437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608458#issuecomment-8152079892
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608437
+X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228115352.5eZJ17yO9410j5aBlvZ4s-ErRRXDW1ivnpEUB1PRWUg@z>
 
-## :x: `npb` result for [#608458](https://github.com/NixOS/nixpkgs/pull/608458)
+Adds `nix-software-center` (xinux-org/software-center) and its AppStream metadata dependency `nixos-appstream-data`.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/52298245118/attempts/1
+- `nixos-appstream-data`: AppStream metadata and icons generated from the `update-icons` branch of `bahrom04-lab/nixos-appstream-data-fork`, which is the data source used by the upstream Nix Software Center flake.
+- `nix-software-center`: GTK4/libadwaita software center, built with Meson and Cargo. The AppStream data is referenced directly from `nixos-appstream-data` instead of being copied into the output. The application wrapper provides `gtk3` (`gtk-launch`), `sqlite`, and `gnome-console` on `PATH`, and the Polkit policy points to `nsc-helper` in `$out/libexec`. A small patch fixes the appstream validation flag for appstream 1.2 (`--no-net` instead of `--nonet`) so the test suite passes.
 
-#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 2ce127993f5ef271ca4a711595a7a78c77d6382d → 2ce127993f5ef271ca4a711595a7a78c77d6382d\* (`aarch64-linux`, `x86_64-linux`)
+Testing:
+- `nix-build -A nix-software-center -A nixos-appstream-data`
+- Meson checks (enabled with `doCheck`): `validate-desktop`, `validate-gschema`, and `validate-appdata` all pass
+- `nix-build -A nixos-appstream-data --check`
+- `./ci/nixpkgs-vet.sh master`
 
-Expand this for more info
-
-To reproduce this, run:
-```sh
-npb -s aarch64-linux -s x86_64-linux --base 2ce127993f5ef271ca4a711595a7a78c77d6382d --head 2ce127993f5ef271ca4a711595a7a78c77d6382d --patch /dev/stdin <<'PATCH'
-diff --git a/pkgs/by-name/li/libreqos/package.nix b/pkgs/by-name/li/libreqos/package.nix
-index 1d359dfa54d500146d0021eb82dd5b4dac501db9..d02e6a61074d6b331a81b107d431b3550b82b2d1 100644
---- a/pkgs/by-name/li/libreqos/package.nix
-+++ b/pkgs/by-name/li/libreqos/package.nix
-@@ -8,6 +8,7 @@
-   nixosTests,
-   # bpf
-   llvmPackages,
-+  llvmPackages_21,
-   bpftools,
-   libbpf,
-   elfutils,
-@@ -135,7 +136,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     makeBinaryWrapper
-     pkg-config
-     python3
--    rustPlatform.bindgenHook
-+    # bindgen 0.71.1 fails with libclang >= 22 (generates 1-byte opaque structs)
-+    (rustPlatform.bindgenHook.override { clang = llvmPackages_21.clang; })
-   ];
- 
-   buildInputs = [
-PATCH
-```
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+cc @bahrom04
 
 ---
-### `aarch64-linux`
-
-🚫 → ❌ · 1 package
-- `libreqos.tests.libreqos`
-
-❌ → ✅ · 1 package
-- `libreqos`
-
----
-
----
-### `x86_64-linux`
-
-🚫 → ❌ · 1 package
-- `libreqos.tests.libreqos`
-
-❌ → ✅ · 1 package
-- `libreqos`
+GitHub: https://github.com/NixOS/nixpkgs/pull/608437
+base-commit: d61c38ca78125d3ac1fbe3367852ddf0bc3bb0c4
