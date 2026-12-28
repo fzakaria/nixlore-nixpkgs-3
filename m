@@ -1,15 +1,24 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyscf: fix test broken with libxc-7.2.2
-Date: Mon, 28 Dec 2026 17:08:52 +0000
-Message-ID: <608012.merged.1798477732@nixpkgs.nixlore.dev>
-In-Reply-To: <608012@nixpkgs.nixlore.dev>
-References: <608012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] ocamlPackages.metadata: 0.3.2 -> 0.3.3
+Date: Mon, 28 Dec 2026 17:09:17 +0000
+Message-ID: <608585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608012
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608585
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c401d9ada6526f06ceced63fc36d415e2357deef.
+Bot-based backport to `release-26.11`, triggered by a label in #607012.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608585
+base-commit: 9f28b8e3d0f3446cddae9a0fd8e221b1cc0dc098
