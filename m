@@ -1,40 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/73] python3Packages.aiocentriconnect: use pytest 9.1
-Date: Mon, 28 Dec 2026 20:14:58 +0000
-Message-ID: <608646.patch.44fafd5e65d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/73] python3Packages.aiowaqi: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:14:59 +0000
+Message-ID: <608646.patch.2670646d5436@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/44fafd5e65d95578501671b0b7f42d456b26cd84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/2670646d543609dcb71c16db49a62bff53bc7cd7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiocentriconnect/default.nix | 4 ++--
+ pkgs/development/python-modules/aiowaqi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiocentriconnect/default.nix b/pkgs/development/python-modules/aiocentriconnect/default.nix
-index d1dcd4c93e2e..9721201923b4 100644
---- a/pkgs/development/python-modules/aiocentriconnect/default.nix
-+++ b/pkgs/development/python-modules/aiocentriconnect/default.nix
+diff --git a/pkgs/development/python-modules/aiowaqi/default.nix b/pkgs/development/python-modules/aiowaqi/default.nix
+index 38473486785b..24cae6b24972 100644
+--- a/pkgs/development/python-modules/aiowaqi/default.nix
++++ b/pkgs/development/python-modules/aiowaqi/default.nix
 @@ -8,7 +8,7 @@
-   backoff,
-   aresponses,
+   pyprojectVersionPatchHook,
    pytest-asyncio,
+   pytest-cov-stub,
 -  pytestCheckHook,
 +  pytest9_1CheckHook,
+   syrupy,
+   yarl,
  }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -34,7 +34,7 @@ buildPythonPackage (finalAttrs: {
-   nativeCheckInputs = [
+@@ -40,7 +40,7 @@ buildPythonPackage rec {
      aresponses
      pytest-asyncio
+     pytest-cov-stub
 -    pytestCheckHook
 +    pytest9_1CheckHook
+     syrupy
    ];
  
-   pythonImportsCheck = [ "aiocentriconnect" ];
