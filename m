@@ -1,41 +1,48 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/63] python3Packages.python-hotspring: use pytest 9.1
-Date: Mon, 28 Dec 2026 20:15:31 +0000
-Message-ID: <608646.patch.84ae26dcb02b@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/63] python3Packages.hyperion-py: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:15:32 +0000
+Message-ID: <608646.patch.8e0adfb95229@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/84ae26dcb02bad8e181036ee55b9018f5af9577d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/8e0adfb95229e059352c3b5a616935fcd109b6ce
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228201531.w5CGkm4JUgWBZZXHL_bHAibQEfOg6ApNLOKmOf04cZc@z>
+Message-ID: <20261228201532.jKusB1g4u9sfgYUdFolykrW38Dt4x-B3ttJ0v50Wn_I@z>
 
 ---
- pkgs/development/python-modules/python-hotspring/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hyperion-py/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-hotspring/default.nix b/pkgs/development/python-modules/python-hotspring/default.nix
-index c7a95947fa55..0eb75a16514b 100644
---- a/pkgs/development/python-modules/python-hotspring/default.nix
-+++ b/pkgs/development/python-modules/python-hotspring/default.nix
-@@ -9,7 +9,7 @@
-   pyprojectVersionPatchHook,
-   pytest-asyncio,
+diff --git a/pkgs/development/python-modules/hyperion-py/default.nix b/pkgs/development/python-modules/hyperion-py/default.nix
+index ba97e43fc707..ede541149233 100644
+--- a/pkgs/development/python-modules/hyperion-py/default.nix
++++ b/pkgs/development/python-modules/hyperion-py/default.nix
+@@ -8,7 +8,7 @@
+   pytest-asyncio_0,
    pytest-cov-stub,
+   pytest-timeout,
 -  pytestCheckHook,
 +  pytest9_1CheckHook,
-   python-backoff,
-   syrupy,
-   yarl,
-@@ -42,7 +42,7 @@ buildPythonPackage (finalAttrs: {
-     aresponses
-     pytest-asyncio
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+@@ -29,10 +29,13 @@ buildPythonPackage (finalAttrs: {
+ 
+   nativeCheckInputs = [
+     pytest-asyncio_0
+-    (pytest-aiohttp.override { pytest-asyncio = pytest-asyncio_0; })
++    (pytest-aiohttp.override {
++      pytest-asyncio = pytest-asyncio_0;
++      pytestCheckHook = pytest9_1CheckHook;
++    })
      pytest-cov-stub
+     pytest-timeout
 -    pytestCheckHook
 +    pytest9_1CheckHook
-     syrupy
    ];
  
+   pythonImportsCheck = [ "hyperion" ];
