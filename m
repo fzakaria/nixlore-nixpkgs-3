@@ -1,58 +1,42 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] edk2.mkDerivation: fix structuredAttrs, OVMF: fix structuredAttrs, remove redundant strictDeps
-Date: Mon, 28 Dec 2026 03:14:54 +0000
-Message-ID: <608323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] zfs_2_3: 2.3.9 -> 2.3.10
+Date: Mon, 28 Dec 2026 03:37:27 +0000
+Message-ID: <608322.c8138096246@nixpkgs.nixlore.dev>
+In-Reply-To: <608322@nixpkgs.nixlore.dev>
+References: <608322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608323
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608322#issuecomment-8138096246
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228031454.zHqwmC_J0_9s_QHe5Hd5FsGNHKJkduihhB_qmtTKkcA@z>
 
-https://github.com/NixOS/nixpkgs/pull/607798 enabled `__structuredAttrs` for `edk2.mkDerivation` but didn't expand `buildFlags` properly.
+## `nixpkgs-review` result
 
-OVMF uses `edk2.mkDerivation` but it then also must make its `buildFlags` array compatible with `__structuredAttrs`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-`edk2.mkDerivation` enables `strictDeps` by default as well so we don't need to set it again.
-
-Verified that `OVMFFull` builds again, currently running nixpkgs-review.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 608322 --additional-package zfs_2_3.tests`
+Commit: `d3876f348a35965cf89ea5cdbae5fa7dc1336282`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608323
-base-commit: d6e596669f1d01223ef2774c03cd72f66376eaf0
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- zfs_2_3.tests.series_2_3
+- zfs_2_3.tests.installer
+
+  ✅ 11 packages built:
+
+- python313Packages.pyzfs_2_3
+- python314Packages.pyzfs_2_3
+- zfs_2_3
+- linuxPackages_zen.zfs_2_3 (linuxKernel.packages.linux_zen.zfs_2_3)
+- linuxPackages_xanmod_stable.zfs_2_3 (linuxKernel.packages.linux_xanmod_stable.zfs_2_3, linuxKernel.packages.linux_xanmod_latest.zfs_2_3, linuxPackages_xanmod_latest.zfs_2_3)
+- linuxKernel.packages.linux_6_6.zfs_2_3
+- linuxPackages_xanmod.zfs_2_3 (linuxKernel.packages.linux_xanmod.zfs_2_3)
+- linuxKernel.packages.linux_6_12.zfs_2_3
+- linuxKernel.packages.linux_7_3.zfs_2_3
+- linuxKernel.packages.linux_6_1.zfs_2_3
+- linuxPackages.zfs_2_3 (linuxKernel.packages.linux_6_18.zfs_2_3)
