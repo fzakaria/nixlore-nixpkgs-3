@@ -1,70 +1,15 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.{beetle-saturn,blastem,flycast,puae2021}: enable on darwin
-Date: Mon, 28 Dec 2026 03:53:02 +0000
-Message-ID: <608338.patch.a724d913f7ba@nixpkgs.nixlore.dev>
-In-Reply-To: <608338@nixpkgs.nixlore.dev>
-References: <608338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 3.4.0 -> 3.5.0
+Date: Mon, 28 Dec 2026 03:53:03 +0000
+Message-ID: <608237.merged.1798429983@nixpkgs.nixlore.dev>
+In-Reply-To: <608237@nixpkgs.nixlore.dev>
+References: <608237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608338/commits/a724d913f7ba21adbc9048068685be642d1a2d76
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608237
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix | 1 +
- pkgs/by-name/li/libretroPackages/cores/blastem.nix       | 2 +-
- pkgs/by-name/li/libretroPackages/cores/flycast.nix       | 1 +
- pkgs/by-name/li/libretroPackages/cores/puae2021.nix      | 1 +
- 4 files changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
-index eddfe53324b4..54fd32b4d0f0 100644
---- a/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
-@@ -21,6 +21,7 @@ mkLibretroCore {
-     homepage = "https://github.com/libretro/beetle-saturn-libretro";
-     license = lib.licenses.gpl2Only;
-     platforms = [
-+      "aarch64-darwin"
-       "aarch64-linux"
-       "x86_64-linux"
-     ];
-diff --git a/pkgs/by-name/li/libretroPackages/cores/blastem.nix b/pkgs/by-name/li/libretroPackages/cores/blastem.nix
-index 9d2b950c4545..822d5c393e5f 100644
---- a/pkgs/by-name/li/libretroPackages/cores/blastem.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/blastem.nix
-@@ -22,6 +22,6 @@ mkLibretroCore {
-     description = "Port of BlastEm to libretro";
-     homepage = "https://github.com/libretro/blastem";
-     license = lib.licenses.gpl3Only;
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
- }
-diff --git a/pkgs/by-name/li/libretroPackages/cores/flycast.nix b/pkgs/by-name/li/libretroPackages/cores/flycast.nix
-index e0a71675e9c0..51e4d124939d 100644
---- a/pkgs/by-name/li/libretroPackages/cores/flycast.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/flycast.nix
-@@ -31,6 +31,7 @@ mkLibretroCore {
-     homepage = "https://github.com/flyinghead/flycast";
-     license = lib.licenses.gpl2Only;
-     platforms = [
-+      "aarch64-darwin"
-       "aarch64-linux"
-       "x86_64-linux"
-     ];
-diff --git a/pkgs/by-name/li/libretroPackages/cores/puae2021.nix b/pkgs/by-name/li/libretroPackages/cores/puae2021.nix
-index 8015694a0a09..03a21a9299e8 100644
---- a/pkgs/by-name/li/libretroPackages/cores/puae2021.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/puae2021.nix
-@@ -28,6 +28,7 @@ mkLibretroCore {
-     homepage = "https://github.com/libretro/libretro-uae";
-     license = lib.licenses.gpl2Only;
-     platforms = [
-+      "aarch64-darwin"
-       "aarch64-linux"
-       "x86_64-linux"
-     ];
+Merged into master as 6490ced871fc12291ad061a7d4c5269cdab0b58f.
