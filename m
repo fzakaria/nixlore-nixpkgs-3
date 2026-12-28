@@ -1,46 +1,57 @@
-From: "Eleina Mironia" <ellie@eleina.dev>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] base16-schemes: use stdenvNoCC, enable structuredAttrs, skip configure/build/fixup phases
-Date: Tue, 29 Dec 2026 22:33:15 +0000
-Message-ID: <609179.patch.8e280922be34@nixpkgs.nixlore.dev>
-In-Reply-To: <609179@nixpkgs.nixlore.dev>
-References: <609179@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] openssh: clean up and move to by-name
+Date: Mon, 28 Dec 2026 23:21:27 +0000
+Message-ID: <608718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609179/commits/8e280922be34b424593f37d1b2e43d7e6aea2902
-X-GitHub-Login: eleinah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228232127.NfBQ33L2YX1XxBqnr5Byi-jVANoyZDZBYxDy31faHXQ@z>
+
+Depends on https://github.com/NixOS/nixpkgs/pull/608642
+
+- `openssh:10.7p2:*` is now `openssh:10.7:p2`, the form NVD uses (e.g. `openssh:10.6:p2`). Also sets `product` so HPN and GSSAPI match OpenSSH CVEs.
+- The source URL, patches and ldns flag now follow overridden `version`s. Overriding to 10.6p2 no longer silently skips the 10.6 patches.
+- `opensshPackages` now exposes the top-level packages instead of separate builds without `etcDir` set. Anyone using it will have their `/etc/ssh` config applied, which was silently ignored before.
+- Package tests for HPN and GSSAPI now use their own `ssh` client and initrd `sshd`, instead of the main `openssh`. This also makes it so that the no-openssl and no-PAM servers in the package tests now actually lack openssl and PAM.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ba/base16-schemes/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ba/base16-schemes/package.nix b/pkgs/by-name/ba/base16-schemes/package.nix
-index 5c4bddfc5c40..19fb2f1089ec 100644
---- a/pkgs/by-name/ba/base16-schemes/package.nix
-+++ b/pkgs/by-name/ba/base16-schemes/package.nix
-@@ -1,9 +1,10 @@
- {
-   lib,
--  stdenv,
-+  stdenvNoCC,
-   fetchFromGitHub,
- }:
--stdenv.mkDerivation (finalAttrs: {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  __structuredAttrs = true;
-   pname = "base16-schemes";
-   version = "0-unstable-2026-11-30";
- 
-@@ -14,6 +15,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-aN2/dKjE+lLJN/2z+igmUU17+df9ayfnqeqQqQsw80E=";
-   };
- 
-+  dontConfigure = true;
-+  dontBuild = true;
-+  dontFixup = true;
-+
-   installPhase = ''
-     runHook preInstall
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/608718
+base-commit: c210392b23556cef81f36eb754c4bae766331bd2
