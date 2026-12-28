@@ -1,26 +1,21 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_cc-wrapper:_use_64=E2=80=90bit_file_and_time_ty?= =?utf-8?q?pes_on_32=E2=80=90bit_platforms?=
-Date: Mon, 28 Dec 2026 11:54:26 +0000
-Message-ID: <578642.c8149372328@nixpkgs.nixlore.dev>
-In-Reply-To: <578642@nixpkgs.nixlore.dev>
-References: <578642@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: open-webui 0.14.1
+Date: Mon, 28 Dec 2026 22:05:54 +0000
+Message-ID: <607338.c8165807624@nixpkgs.nixlore.dev>
+In-Reply-To: <607338@nixpkgs.nixlore.dev>
+References: <607338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642#issuecomment-8149372328
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607338#issuecomment-8165807624
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228115426.w5Yc2hUZsNgcPxFz44NwwEw-hiBsdf5iXDpdBlmYUKo@z>
 
-This will break `fex` [(full log)](https://gist.github.com/dramforever/43a856b4c6936382686f32a6ce2700e8).
+> > Then you must extract a reproducer from your setup and paste it here.
+> 
+> How do i do that o.O
 
-```
-ld.lld: error: version script assignment of 'LINUX_2.6' to symbol 'time' failed: symbol not defined
-ld.lld: error: version script assignment of 'LINUX_2.6' to symbol 'gettimeofday' failed: symbol not defined
-ld.lld: error: version script assignment of 'LINUX_2.6' to symbol 'clock_gettime' failed: symbol not defined
-ld.lld: error: version script assignment of 'LINUX_2.6' to symbol 'clock_getres' failed: symbol not defined
-clang++: error: linker command failed with exit code 1 (use -v to see invocation)
-```
+Something like `NIXPKGS_ALLOW_UNFREE=1 nix-build -E 'let nixpkgs = builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957.tar.gz"; pkgs = import nixpkgs { config = {}; overlays = [ YOUR_STUFF ]; }; in pkgs.open-webui'`
 
-Presumably it wants the time32 functions. ~~Currently testing [with patch](https://gist.github.com/dramforever/43a856b4c6936382686f32a6ce2700e8#file-t64-diff) but will take a while for me to get to.~~ (**Update**: It works. see https://github.com/FEX-Emu/FEX/pull/6270)
+(This is based on the issue template.)
