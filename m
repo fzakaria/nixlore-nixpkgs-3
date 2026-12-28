@@ -1,15 +1,17 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mixing-station: add desktop entry and use `stdenvNoCC`
-Date: Mon, 28 Dec 2026 23:27:53 +0000
-Message-ID: <596596.merged.1798500473@nixpkgs.nixlore.dev>
-In-Reply-To: <596596@nixpkgs.nixlore.dev>
-References: <596596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv.test-suite: bf7428801d4911f6 -> 1e402333d90ad8bc
+Date: Mon, 28 Dec 2026 23:28:40 +0000
+Message-ID: <608141.r6537840451@nixpkgs.nixlore.dev>
+In-Reply-To: <608141@nixpkgs.nixlore.dev>
+References: <608141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596596
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608141#pullrequestreview-6537840451
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 246440792dcbfd13a6421a16af1e74cf35c6b4e4.
+Approved.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
