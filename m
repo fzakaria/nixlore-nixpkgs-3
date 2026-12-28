@@ -1,120 +1,160 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] alive2: 22.0 -> 23.0
-Date: Mon, 28 Dec 2026 01:43:16 +0000
-Message-ID: <608292.patch.56958b6cc783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] alive2: 21.0 -> 23.0
+Date: Mon, 28 Dec 2026 04:17:06 +0000
+Message-ID: <608292.c8138872324@nixpkgs.nixlore.dev>
 In-Reply-To: <608292@nixpkgs.nixlore.dev>
 References: <608292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608292/commits/56958b6cc783b4764b5cbe03c68298b621cb3df5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608292#issuecomment-8138872324
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228041706.gBToCNvNAiC-G-gtUn2Xi_KnWUBpIEQ96iSKKb0fiiQ@z>
 
-Assisted-by: Antigravity (Gemini 4 Hydrogen High)
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/al/alive2/package.nix          | 23 ++++++++----
- pkgs/by-name/al/alive2/support-nofree.patch | 40 +++++++++++++++++++++
- 2 files changed, 56 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/by-name/al/alive2/support-nofree.patch
+## :white_check_mark: `npb` result for [#608292](https://github.com/NixOS/nixpkgs/pull/608292)
 
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/52219630599/attempts/1
+
+#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · bd26482d24fcfac3d7e297de9df7768ff70061fe → bd26482d24fcfac3d7e297de9df7768ff70061fe\* (`aarch64-linux`, `x86_64-linux`)
+
+Expand this for more info
+
+To reproduce this, run:
+```sh
+npb -s aarch64-linux -s x86_64-linux --base bd26482d24fcfac3d7e297de9df7768ff70061fe --head bd26482d24fcfac3d7e297de9df7768ff70061fe --patch /dev/stdin <<'PATCH'
 diff --git a/pkgs/by-name/al/alive2/package.nix b/pkgs/by-name/al/alive2/package.nix
-index fa2f39cde72a..5a932db89f56 100644
+index 907b2201746cfacebdd04d1f03380bf43ad296f7..8781f517cc8dc0f1802d8bf978f1a4fe7df5c813 100644
 --- a/pkgs/by-name/al/alive2/package.nix
 +++ b/pkgs/by-name/al/alive2/package.nix
-@@ -1,7 +1,8 @@
+@@ -1,20 +1,33 @@
  {
    lib,
--  llvmPackages_22,
-+  llvmPackages,
+-  clangStdenv,
++  llvmPackages_21,
    fetchFromGitHub,
-+  fetchpatch,
    re2c,
    z3,
    hiredis,
-@@ -11,13 +12,9 @@
-   python3,
+-  llvm,
+   cmake,
+   ninja,
++  perl,
++  python3,
    nix-update-script,
  }:
--let
--  # pin to llvm_22 as alive2 v22 targets LLVM 22
--  llvmPackages = llvmPackages_22;
--in
- llvmPackages.stdenv.mkDerivation (finalAttrs: {
+-
+-clangStdenv.mkDerivation (finalAttrs: {
++let
++  # pin to llvm_21 as alive2 v21 fails tests on llvm >= 22
++  # unpin when updating to a release matching default llvmPackages
++  # when bumping to an unstable commit before the next release:
++  # - for llvm 22: rev 0dc2be5f passes all checks unpatched
++  # - for llvm 23: rev a68009c9 passes all checks with following patches applied:
++  #   - c5619c8a (null splat value conversion fix)
++  #   - the ParamAttrs::NoFree part of 168974ae (omit NoFreeObj as it was added in llvm 24)
++  llvmPackages = llvmPackages_21;
++in
++llvmPackages.stdenv.mkDerivation (finalAttrs: {
    pname = "alive2";
--  version = "22.0";
-+  version = "23.0";
+   version = "21.0";
  
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -26,9 +23,21 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
      owner = "AliveToolkit";
      repo = "alive2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VCI3eO+JrFokSj+Jxohl4CkTyDkzcF5jV2fNaoSsmhg=";
-+    hash = "sha256-Aaktd78j9lwcme8HS6+Ex1vL9++V71q2vt1hYMVMsCI=";
+@@ -27,12 +40,12 @@ clangStdenv.mkDerivation (finalAttrs: {
+     ninja
+     re2c
+   ];
++
+   buildInputs = [
+     z3
+     hiredis
+-    llvm
++    llvmPackages.llvm
+   ];
+-  strictDeps = true;
+ 
+   cmakeFlags = [
+     (lib.cmakeFeature "BUILD_TV" "1")
+@@ -42,24 +55,40 @@ clangStdenv.mkDerivation (finalAttrs: {
+     substituteInPlace CMakeLists.txt \
+       --replace-fail '-Werror' "" \
+       --replace-fail 'find_package(Git REQUIRED)' ""
++    substituteInPlace scripts/alivecc.in \
++      --replace-fail '@LLVM_BINARY_DIR@/bin/clang' '${lib.getExe' llvmPackages.stdenv.cc "clang"}'
++    substituteInPlace scripts/opt-alive.sh.in \
++      --replace-fail '@LLVM_BINARY_DIR@/bin/opt' '${lib.getExe' llvmPackages.llvm "opt"}'
+   '';
+ 
+   env = {
+     ALIVE2_HOME = "$PWD";
+-    LLVM2_HOME = "${llvm}";
++    LLVM2_HOME = "${llvmPackages.llvm}";
+     LLVM2_BUILD = "$LLVM2_HOME/build";
    };
  
-+  patches = [
-+    # Fix value conversion of null splat vectors on LLVM 23
-+    (fetchpatch {
-+      url = "https://github.com/AliveToolkit/alive2/commit/c5619c8a99b3cb9d4adb656e067297ecd8afd3f4.patch";
-+      hash = "sha256-SslwA3PF+FkmroupJMI/gaUqchHOXb6o0TQszav+7WY=";
-+    })
-+    # Support LLVM Attribute::NoFree for LLVM 23 tests. Kept as a local patch
-+    # instead of fetchpatch because upstream's commit (168974ae) also adds
-+    # Attribute::NoFreeObj, which does not exist until LLVM 24.
-+    ./support-nofree.patch
-+  ];
++  preConfigure = ''
++    cmakeFlagsArray+=("-DTEST_NTHREADS=$NIX_BUILD_CORES")
++  '';
 +
-   nativeBuildInputs = [
-     cmake
-     ninja
-diff --git a/pkgs/by-name/al/alive2/support-nofree.patch b/pkgs/by-name/al/alive2/support-nofree.patch
-new file mode 100644
-index 000000000000..fff9d52f202a
---- /dev/null
-+++ b/pkgs/by-name/al/alive2/support-nofree.patch
-@@ -0,0 +1,40 @@
-+diff --git a/ir/attrs.cpp b/ir/attrs.cpp
-+index 92d26456e..7735ea27c 100644
-+--- a/ir/attrs.cpp
-++++ b/ir/attrs.cpp
-+@@ -63,6 +63,8 @@ ostream& operator<<(ostream &os, const ParamAttrs &attr) {
-+   }
-+   if (attr.has(ParamAttrs::Writable))
-+     os << "writable ";
-++  if (attr.has(ParamAttrs::NoFree))
-++    os << "nofree ";
-+   if (!attr.initializes.empty()) {
-+     os << "initializes(";
-+     bool first = true;
-+diff --git a/ir/attrs.h b/ir/attrs.h
-+index 9ba88e959..a992cfcb1 100644
-+--- a/ir/attrs.h
-++++ b/ir/attrs.h
-+@@ -71,6 +71,7 @@ class ParamAttrs final {
-+                    ZeroExt = 1<<13, SignExt = 1<<14, InReg = 1<<15,
-+                    NoFPClass = 1<<16, DeadOnUnwind = 1<<17,
-+                    Writable = 1<<18, DeadOnReturn = 1<<19,
-++                   NoFree = 1<<20,
-+                    IsArg = 1<<31 // used internally to make values as arguments
-+                   };
-+ 
-+diff --git a/llvm_util/llvm2alive.cpp b/llvm_util/llvm2alive.cpp
-+index cdec19fca..8aa75aa82 100644
-+--- a/llvm_util/llvm2alive.cpp
-++++ b/llvm_util/llvm2alive.cpp
-+@@ -1696,6 +1696,10 @@ class llvm2alive_ : public llvm::InstVisitor<llvm2alive_, unique_ptr<Instr>> {
-+         ranges::sort(attrs.initializes);
-+         break;
-+ 
-++      case llvm::Attribute::NoFree:
-++        attrs.set(ParamAttrs::NoFree);
-++        break;
-++
-+       default:
-+         // If it is call site, it should be added at approximation list
-+         if (!is_callsite)
+   preBuild = ''
+     mkdir -p build
+   '';
+ 
++  doCheck = true;
++  checkTarget = "check";
++  nativeCheckInputs = [
++    perl
++    python3
++  ];
++  preCheck = ''
++    patchShebangs opt-alive-test.sh alivecc alive++
++  '';
++
+   installPhase = ''
+     runHook preInstall
+     mkdir -p $out/bin
+-    cp alive $out/bin/
+-    cp alive-jobserver $out/bin/
+-    cp alive-tv $out/bin/
++    cp alive alive-jobserver alive-tv $out/bin/
+     rm -rf $out/bin/CMakeFiles $out/bin/*.o
+     runHook postInstall
+   '';
+@@ -71,8 +100,8 @@ clangStdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/AliveToolkit/alive2";
+     license = lib.licenses.mit;
+     platforms = lib.platforms.all;
++    mainProgram = "alive";
+     maintainers = with lib.maintainers; [ shogo ];
+     teams = [ lib.teams.ngi ];
+-    mainProgram = "alive";
+   };
+ })
+PATCH
+```
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+---
+### `aarch64-linux`
+
+❌ → ✅ · 1 package
+- `alive2`
+
+---
+
+---
+### `x86_64-linux`
+
+❌ → ✅ · 1 package
+- `alive2`
