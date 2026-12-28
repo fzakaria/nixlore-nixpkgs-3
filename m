@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf_{25,27,29,30,31,32}: fix build with clang 22+
-Date: Mon, 28 Dec 2026 02:51:29 +0000
-Message-ID: <607855.reopened.1798426289@nixpkgs.nixlore.dev>
-In-Reply-To: <607855@nixpkgs.nixlore.dev>
-References: <607855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bdcc: init at 0.4.2
+Date: Mon, 28 Dec 2026 02:52:31 +0000
+Message-ID: <608261.r6525424721@nixpkgs.nixlore.dev>
+In-Reply-To: <608261@nixpkgs.nixlore.dev>
+References: <608261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607855
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608261#pullrequestreview-6525424721
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
