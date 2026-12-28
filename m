@@ -1,23 +1,19 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xdg-utils: enable strictDeps, structuredAttrs, use bashNonInteractive
-Date: Mon, 28 Dec 2026 23:21:54 +0000
-Message-ID: <608719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] todoist-electron: 9.20.0 -> 9.37.0
+Date: Mon, 28 Dec 2026 23:17:46 +0000
+Message-ID: <608716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608719
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608716
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228232154.HjezlVy2NVhuc5xx2NkfbM1rkwYVQJ6b2Y0g_tEsnhQ@z>
-
-Only store path changes after the first two commits (when cherry-picked onto master).
-Only store path changes + different shebangs after the third commit.
-All executables can still run (with `--help`)
-
-I did notice that `tests.xdg-mime` is broken: the xenia URLs seem to be broken.
+Message-ID: <20261228231746.LEVrZtLaJeY3I-Uiy5SIV5jeYVEoLc2sPsfoMaPH56w@z>
 
 ## Things done
+- Update `todoist-electron` from 9.20.0 to 9.37.0.
+- Fix #597729 issue by reading timezone info at runtime. Thanks @dastarruer for the idea about the potential solution :)
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -52,5 +48,5 @@ I did notice that `tests.xdg-mime` is broken: the xenia URLs seem to be broken.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608719
-base-commit: 8cf47130718914e60395f3aac155677b2682833b
+GitHub: https://github.com/NixOS/nixpkgs/pull/608716
+base-commit: 8b9cc0b75af10dc12daa031d6cee46b231d3b219
