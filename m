@@ -1,15 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd/dm-verity: add veritysetup slice
-Date: Mon, 28 Dec 2026 01:55:32 +0000
-Message-ID: <605302.merged.1798422932@nixpkgs.nixlore.dev>
-In-Reply-To: <605302@nixpkgs.nixlore.dev>
-References: <605302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irust: 1.77.1 -> 1.77.2
+Date: Mon, 28 Dec 2026 01:56:48 +0000
+Message-ID: <601089.r6525120743@nixpkgs.nixlore.dev>
+In-Reply-To: <601089@nixpkgs.nixlore.dev>
+References: <601089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605302
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601089#pullrequestreview-6525120743
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2e4878537b953d207a15d4aefb2f6d149d64bb6.
+Approved.
+
+Reviewed-by: lelgenio <lelgenio@users.noreply.github.com>
