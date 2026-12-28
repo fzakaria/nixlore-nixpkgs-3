@@ -1,71 +1,56 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "DESPsyched" <DESPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] gitcs: 1.2.2 -> 1.3.0
-Date: Mon, 28 Dec 2026 06:14:14 +0000
-Message-ID: <607923.c8141222176@nixpkgs.nixlore.dev>
-In-Reply-To: <607923@nixpkgs.nixlore.dev>
-References: <607923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyremctl: rename from remctl
+Date: Mon, 28 Dec 2026 06:14:17 +0000
+Message-ID: <608362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607923#issuecomment-8141222176
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608362
+X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `npb` result for [#607923](https://github.com/NixOS/nixpkgs/pull/607923)
+Match upstream's library name.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/52236101894/attempts/1
+FWIW, I don't think this package exists on PyPI.
+Its source is here: https://github.com/rra/remctl/tree/-/python
 
-#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · bac01d3508a1675e5962a6b5d05312901173af82 → bac01d3508a1675e5962a6b5d05312901173af82\* (`aarch64-linux`, `x86_64-linux`)
+Ref. #608011. Thanks for flagging, @Sigmanificient :)
 
-Expand this for more info
+## Things done
 
-To reproduce this, run:
-```sh
-npb -s aarch64-linux -s x86_64-linux --base bac01d3508a1675e5962a6b5d05312901173af82 --head bac01d3508a1675e5962a6b5d05312901173af82 --patch /dev/stdin <<'PATCH'
-diff --git a/pkgs/by-name/gi/gitcs/package.nix b/pkgs/by-name/gi/gitcs/package.nix
-index 40a69773084950adc54ddd1573171eff7b6957d0..cdf6cca6dfece42401afa25fbad4f6075b44cf82 100644
---- a/pkgs/by-name/gi/gitcs/package.nix
-+++ b/pkgs/by-name/gi/gitcs/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gitcs";
--  version = "1.2.2";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "hrtsegv";
-     repo = "gitcs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mRQfW0sY6la8SyO+zDr/HcakDugRShW/Aea9uj6G/gA=";
-+    hash = "sha256-f/wiRE7E57LloRQ6WKRspMjFHrM/zWo7AOg6rGtCNZI=";
-   };
- 
--  vendorHash = "sha256-bG0BaH8yYp8TUiK/7xvghB4T48LcBEvmF1uvY5eYkww=";
-+  vendorHash = "sha256-vavujxInIqpY4tq0qtWUZ4ltM2TVyOIWU8MDrg1Tjrw=";
- 
-   env.CGO_ENABLED = 0;
- 
-PATCH
-```
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-✅ → ✅ · 1 package
-- `gitcs`
-
----
-
----
-### `x86_64-linux`
-
-✅ → ✅ · 1 package
-- `gitcs`
+GitHub: https://github.com/NixOS/nixpkgs/pull/608362
+base-commit: 6f2a807a2f9f17ecc7520ac9a1b87208490976c1
