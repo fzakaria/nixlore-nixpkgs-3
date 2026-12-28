@@ -1,28 +1,58 @@
 From: "rachalaraj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-delta: init at 0.33.0
-Date: Mon, 28 Dec 2026 17:49:46 +0000
-Message-ID: <608373.rc5077007908@nixpkgs.nixlore.dev>
-In-Reply-To: <608373.rc5076593399@nixpkgs.nixlore.dev>
-References: <608373@nixpkgs.nixlore.dev> <608373.rc5076593399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zed-delta: init at 0.33.0
+Date: Mon, 28 Dec 2026 07:29:41 +0000
+Message-ID: <608373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608373#discussion_r5077007908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608373
 X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228174946.5zm0DWWLBHTM-s9p-Yf5HyMVJ9fxqRpnKZUZVVFXJFA@z>
+Message-ID: <20261228072941.2buYHx4kxvWNGdWJdO2hEtz-mqda7QTfpKnj08Br5u0@z>
 
-> diff --git a/pkgs/by-name/ze/zed-delta/package.nix b/pkgs/by-name/ze/zed-delta/package.nix
-> @@ -0,0 +1,204 @@
-> [...]
-> +    cp -a . "$appDir/"
-> +    chmod -R u+w "$appDir"
-> +
-> +    # Nixpkgs' libxkbcommon embeds the matching xkeyboard-config store path;
-> +    # the bundled build expects /usr/share/X11/xkb.
-> +    rm "$appDir/lib/libxkbcommon.so.0" "$appDir/lib/libxkbcommon-x11.so.0"
-> +
-> +    # Keep the shipped libc++, libc++abi, and libunwind ahead of Nix libs.
+Adds [Delta](https://delta.dev), Zed Industries' collaborative AI coding app/CLI, from official Linux binaries for `x86_64-linux` and `aarch64-linux`.
 
-Good catch. The archive does not actually ship libc++/libc++abi, only `libunwind.so.1` so that comment was wrong. I removed the bundled `lib` directory and now resolve those libraries through Nixpkgs (`llvmPackages.libunwind`, `libxcb`, and `libxkbcommon`) instead. The install check verifies with `ldd` that the Nixpkgs copies are used and no dependencies are unresolved; `delta --version`, `delta --help`, and `delta-app --version` pass.
+Named `zed-delta` because `delta` is already used by `git-delta`; marked unfree because Delta is proprietary. Replaces bundled libraries with Nixpkgs' `libunwind`/`libxcb`/`libxkbcommon`, wraps the `delta` CLI and `delta-app`, disables auto-updates, and installs icons and a desktop entry (`Exec=delta open %U`). A custom `updateScript` tracks `releases.delta.dev`.
+
+Verified on `x86_64-linux` (build, install checks, `delta --version`/`--help`, `delta-app --version`), evaluated for `aarch64-linux`, and tested the update script. `./ci/nixpkgs-vet.sh master` passes.
+
+AI assistance disclosure: prepared with OpenCode (DeepSeek V4.1 Flash 1214 Free).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608373
+base-commit: f720ead1c88d7fa9c02da713e7218eee4911f2f8
