@@ -1,33 +1,60 @@
-From: "ikv-ops" <318272516+ikv-ops@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jq: enable LTO
-Date: Mon, 28 Dec 2026 14:12:19 +0000
-Message-ID: <608507.patch.b81b0b47cc7c@nixpkgs.nixlore.dev>
-In-Reply-To: <608507@nixpkgs.nixlore.dev>
-References: <608507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] rare: 1.12.0.237 -> 1.12.0.247
+Date: Mon, 28 Dec 2026 14:12:51 +0000
+Message-ID: <608504.c8153076187@nixpkgs.nixlore.dev>
+In-Reply-To: <608504@nixpkgs.nixlore.dev>
+References: <608504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608507/commits/b81b0b47cc7c358e0ca8792b65e6a6500208c08d
-X-GitHub-Login: ikv-ops
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608504#issuecomment-8153076187
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jq/jq/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/jq/jq/package.nix b/pkgs/by-name/jq/jq/package.nix
-index afd26c2c2aed..d9ea2ee33747 100644
---- a/pkgs/by-name/jq/jq/package.nix
-+++ b/pkgs/by-name/jq/jq/package.nix
-@@ -63,6 +63,10 @@ stdenv.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
-   enableParallelBuilding = true;
- 
-+  env = lib.optionalAttrs stdenv.cc.isGNU {
-+    NIX_CFLAGS_COMPILE = "-flto -ffat-lto-objects -fno-semantic-interposition";
-+  };
-+
-   buildInputs = lib.optionals onigurumaSupport [ oniguruma ];
-   nativeBuildInputs = [
-     removeReferencesTo
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 608504`
+Commit: [`1b38ac527cffbc4e0f72187c5506dc9f3eafd5a6`](https://github.com/NixOS/nixpkgs/commit/1b38ac527cffbc4e0f72187c5506dc9f3eafd5a6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1b38ac527cffbc4e0f72187c5506dc9f3eafd5a6..pull/608504/head))
+Merge: [`a31ba885afa9374ad64c60039387b57311198a82`](https://github.com/NixOS/nixpkgs/commit/a31ba885afa9374ad64c60039387b57311198a82)
+
+Triggered by @VlaDexa (52157081)
+Logs: https://github.com/VlaDexa/nixpkgs-review-gha/actions/runs/52311686889/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://vladexa.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    vladexa.cachix.org-1:ThmpOQRxh92xt3RMgUA5XOEklLhW1pLQa5lPTREozO4=
+  ' \
+  /nix/store/42z6ja5bxxibndnff2hf3pbksvgj4h7v-rare-1.12.0.247 \
+  /nix/store/jip2gb2bmvv0psic3gm4vl31rjaadhr3-rare-1.12.0.247-dist
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://vladexa.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    vladexa.cachix.org-1:ThmpOQRxh92xt3RMgUA5XOEklLhW1pLQa5lPTREozO4=
+  ' \
+  /nix/store/9k1gfvzwf68ra21r37adkw5wvvc2yjqk-rare-1.12.0.247 \
+  /nix/store/c381ijglw7ak05sxmzyl7xp49f46gxdk-rare-1.12.0.247-dist
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- rare
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- rare
