@@ -1,31 +1,39 @@
-From: "Louis Thevenet" <louis.tvnt@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python3Packages.pyscreeze: fix version mismatch
-Date: Mon, 28 Dec 2026 00:55:06 +0000
-Message-ID: <608285.patch.48889a166acb@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python3Packages.aioautomower: 3.2.0 -> 3.2.1
+Date: Mon, 28 Dec 2026 00:55:07 +0000
+Message-ID: <608285.patch.e6fb706a93d2@nixpkgs.nixlore.dev>
 In-Reply-To: <608285@nixpkgs.nixlore.dev>
 References: <608285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/48889a166acbacc2ab4d2e193e97e6d798610ee3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/e6fb706a93d29b1dd40a0bb98320fcdffb675d58
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyscreeze/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/aioautomower/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyscreeze/default.nix b/pkgs/development/python-modules/pyscreeze/default.nix
-index 9d09cdacfb8d..729065a062c0 100644
---- a/pkgs/development/python-modules/pyscreeze/default.nix
-+++ b/pkgs/development/python-modules/pyscreeze/default.nix
-@@ -10,7 +10,7 @@
- }:
- buildPythonPackage {
-   pname = "pyscreeze";
--  version = "0.1.26";
-+  version = "0.1.28";
-   format = "setuptools";
+diff --git a/pkgs/development/python-modules/aioautomower/default.nix b/pkgs/development/python-modules/aioautomower/default.nix
+index a873915510c8..23766e9bd576 100644
+--- a/pkgs/development/python-modules/aioautomower/default.nix
++++ b/pkgs/development/python-modules/aioautomower/default.nix
+@@ -23,14 +23,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "aioautomower";
+-  version = "3.2.0";
++  version = "3.2.1";
+   pyproject = true;
  
    src = fetchFromGitHub {
+     owner = "Thomas55555";
+     repo = "aioautomower";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2M0PhPI8Jor5YOGgqBi9pZzQfyH10H2RGu61QDDE04Q=";
++    hash = "sha256-vMjY3WDIJd22aZqyn4dAazmB5PtYsvjOejqDqQ4nvjE=";
+   };
+ 
+   build-system = [ hatchling ];
