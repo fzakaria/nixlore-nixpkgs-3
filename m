@@ -1,495 +1,425 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] djgpp_{i586,i686}: rename to djgpp-i586 and djgpp-i686
-Date: Tue, 29 Dec 2026 12:47:51 +0000
-Message-ID: <608919.patch.26e8a06fc88d@nixpkgs.nixlore.dev>
-In-Reply-To: <608919@nixpkgs.nixlore.dev>
-References: <608919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mumps: 5.9.1 -> 5.9.2, ezminc: 2.2.00-unstable-2023-10-06 -> 2.2.00-unstable-2025-05-06, castxml: 0.7.0 -> 0.9.1
+Date: Mon, 28 Dec 2026 22:12:37 +0000
+Message-ID: <608518.c8165975517@nixpkgs.nixlore.dev>
+In-Reply-To: <608518@nixpkgs.nixlore.dev>
+References: <608518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608919/commits/26e8a06fc88d665c87812974e88bd67aad9c382b
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608518#issuecomment-8165975517
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228221237.h-izpgoc7qQhBEyj4xf7bxYIB_5FiVkxbFyiQs65utY@z>
 
-- Add alises
-- change pname to djgpp-i586
-- add overrideAttrs to override djgpp-i586 to djgpp-i686 in djgpp-i686
-- add strictDeps and structuredAttrs to satisfy nixpkgs-vet
+Remaining failures are unrelated, exists in hydra, and/or are already taken care of in other open PRs.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608518`
+Commit: `93377c0e3f342d46aa7f64555d1fa6c92c1f356c`
+
 ---
- pkgs/by-name/dj/djgpp-i586/package.nix | 115 +++++++++++++++++++++++++
- pkgs/by-name/dj/djgpp-i586/sources.nix |  82 ++++++++++++++++++
- pkgs/by-name/dj/djgpp-i686/package.nix |  13 +++
- pkgs/by-name/dj/djgpp_i586/package.nix | 108 -----------------------
- pkgs/by-name/dj/djgpp_i586/sources.nix |  82 ------------------
- pkgs/by-name/dj/djgpp_i686/package.nix |  10 ---
- pkgs/top-level/aliases.nix             |   4 +-
- 7 files changed, 213 insertions(+), 201 deletions(-)
- create mode 100644 pkgs/by-name/dj/djgpp-i586/package.nix
- create mode 100644 pkgs/by-name/dj/djgpp-i586/sources.nix
- create mode 100644 pkgs/by-name/dj/djgpp-i686/package.nix
- delete mode 100644 pkgs/by-name/dj/djgpp_i586/package.nix
- delete mode 100644 pkgs/by-name/dj/djgpp_i586/sources.nix
- delete mode 100644 pkgs/by-name/dj/djgpp_i686/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/dj/djgpp-i586/package.nix b/pkgs/by-name/dj/djgpp-i586/package.nix
-new file mode 100644
-index 000000000000..9e945fd0dfcd
---- /dev/null
-+++ b/pkgs/by-name/dj/djgpp-i586/package.nix
-@@ -0,0 +1,115 @@
-+{
-+  bison,
-+  buildPackages,
-+  curl,
-+  fetchFromGitHub,
-+  fetchurl,
-+  file,
-+  flex,
-+  targetArchitecture ? "i586",
-+  lib,
-+  makeWrapper,
-+  perl,
-+  gcc14Stdenv,
-+  texinfo,
-+  unzip,
-+  which,
-+  gcc14,
-+  zlib,
-+}:
-+
-+let
-+  s = import ./sources.nix { inherit fetchurl fetchFromGitHub; };
-+in
-+assert lib.elem targetArchitecture [
-+  "i586"
-+  "i686"
-+];
-+gcc14Stdenv.mkDerivation (finalAttrs: {
-+  pname = "djgpp-i586";
-+  version = s.gccVersion;
-+  src = s.src;
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  patchPhase = ''
-+    runHook prePatch
-+    for f in "build-djgpp.sh" "script/${finalAttrs.version}" "setenv/copyfile.sh"; do
-+      substituteInPlace "$f" --replace '/usr/bin/env' '${buildPackages.coreutils}/bin/env'
-+    done
-+  ''
-+  # i686 patches from https://github.com/andrewwutw/build-djgpp/issues/45#issuecomment-1484010755
-+  # The build script unpacks some files so we can't patch ahead of time, instead patch the script
-+  # to patch after it extracts
-+
-+  + lib.optionalString (targetArchitecture == "i686") ''
-+    sed -i 's/i586/i686/g' setenv/setenv script/${finalAttrs.version}
-+    sed -i '/Building DXE tools./a sed -i "s/i586/i686/g" src/makefile.def src/dxe/makefile.dxe' script/${finalAttrs.version}
-+  ''
-+  + ''
-+    runHook postPatch
-+  '';
-+
-+  env = {
-+    NIX_CFLAGS_COMPILE = "-std=gnu89 -I${lib.getDev zlib}/include";
-+    NIX_LDFLAGS = "-L${lib.getLib zlib}/lib";
-+  };
-+
-+  nativeBuildInputs = [
-+    bison
-+    curl
-+    file
-+    flex
-+    gcc14
-+    makeWrapper
-+    perl
-+    texinfo
-+    unzip
-+    which
-+    zlib
-+  ];
-+
-+  hardeningDisable = [ "format" ];
-+
-+  # stripping breaks static libs, causing this when you attempt to compile a binary:
-+  # error adding symbols: Archive has no index; run ranlib to add one
-+  dontStrip = true;
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    mkdir download; pushd download
-+    ln -s "${s.autoconf}"   "${s.autoconf.name}"
-+    ln -s "${s.automake}"   "${s.automake.name}"
-+    ln -s "${s.binutils}"   "${s.binutils.name}"
-+    ln -s "${s.djcrossgcc}" "${s.djcrossgcc.name}"
-+    ln -s "${s.djcrx}"      "${s.djcrx.name}"
-+    ln -s "${s.djdev}"      "${s.djdev.name}"
-+    ln -s "${s.djlsr}"      "${s.djlsr.name}"
-+    ln -s "${s.gcc}"        "${s.gcc.name}"
-+    ln -s "${s.gmp}"        "${s.gmp.name}"
-+    ln -s "${s.mpc}"        "${s.mpc.name}"
-+    ln -s "${s.mpfr}"       "${s.mpfr.name}"
-+    popd
-+    DJGPP_PREFIX=$out ./build-djgpp.sh ${finalAttrs.version}
-+    runHook postBuild
-+  '';
-+
-+  postInstall = ''
-+    for f in dxegen dxe3gen dxe3res exe2coff stubify; do
-+      cp -v "$out/${targetArchitecture}-pc-msdosdjgpp/bin/$f" "$out/bin"
-+    done
-+
-+    for f in dxegen dxe3gen; do
-+      wrapProgram $out/bin/$f --set DJDIR $out
-+    done
-+  '';
-+
-+  meta = {
-+    description = "Complete 32-bit GNU-based development system for Intel x86 PCs running DOS";
-+    homepage = "https://www.delorie.com/djgpp/";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ hughobrien ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
-diff --git a/pkgs/by-name/dj/djgpp-i586/sources.nix b/pkgs/by-name/dj/djgpp-i586/sources.nix
-new file mode 100644
-index 000000000000..a17e34132506
---- /dev/null
-+++ b/pkgs/by-name/dj/djgpp-i586/sources.nix
-@@ -0,0 +1,82 @@
-+let
-+  # adapted from https://github.com/andrewwutw/build-djgpp/blob/master/script/12.1.0
-+  gccVersion = "12.2.0";
-+  binutilsVersion = "230";
-+  djcrxVersion = "205";
-+  djlsrVersion = "205";
-+  djdevVersion = "205";
-+  gmpVersion = "6.2.1";
-+  mpfrVersion = "4.1.0";
-+  mpcVersion = "1.2.1";
-+  autoconfVersion = "2.69";
-+  automakeVersion = "1.15.1";
-+  djgppFtpMirror = "https://www.mirrorservice.org/sites/ftp.delorie.com/pub";
-+  gnuFtpMirror = "https://www.mirrorservice.org/sites/ftp.gnu.org/gnu";
-+in
-+{ fetchFromGitHub, fetchurl }:
-+{
-+  inherit gccVersion;
-+
-+  src = fetchFromGitHub {
-+    owner = "andrewwutw";
-+    repo = "build-djgpp";
-+    rev = "0dc28365825f853c3cc6ad0d8f10f8570bed5828";
-+    hash = "sha256-L7ROTbnd/Ry/E9cP0N+l0y0cUzkkbC5B2aU9/r3rLQg=";
-+  };
-+
-+  autoconf = fetchurl {
-+    url = "${gnuFtpMirror}/autoconf/autoconf-${autoconfVersion}.tar.xz";
-+    hash = "sha256-ZOvOyfisWySHElqGp3YNJZGsnh09vVlIljP53mKldoQ=";
-+  };
-+
-+  automake = fetchurl {
-+    url = "${gnuFtpMirror}/Automake/automake-${automakeVersion}.tar.xz";
-+    hash = "sha256-r2ujkUIiBofFAPebSqLxgdmyTk+NjsSXzqS6JsZL7a8=";
-+  };
-+
-+  binutils = fetchurl {
-+    url = "${djgppFtpMirror}/djgpp/deleted/v2gnu/bnu${binutilsVersion}s.zip";
-+    hash = "sha256-DSFQyFvswmP5/qYXbesFmUJ9tqEFJpILb0mGclfpXX0=";
-+  };
-+
-+  djcrossgcc = fetchurl {
-+    url = "${djgppFtpMirror}/djgpp/rpms/djcross-gcc-${gccVersion}/djcross-gcc-${gccVersion}.tar.bz2";
-+    hash = "sha256-UL+wkeNv3LCQog0JigShIyBM7qJRqvN58Zitmti/BZM=";
-+  };
-+
-+  djcrx = fetchurl {
-+    url = "${djgppFtpMirror}/djgpp/current/v2/djcrx${djcrxVersion}.zip";
-+    hash = "sha256-IidO2NXuV898zxYfXhaE/RwBkgaHJKfTThveFoBBymA=";
-+  };
-+
-+  djdev = fetchurl {
-+    url = "${djgppFtpMirror}/djgpp/current/v2/djdev${djdevVersion}.zip";
-+    hash = "sha256-RVfftsFh0yZoCuX6cfAJisSUJaGxG5CgILgxYutwXdo=";
-+  };
-+
-+  djlsr = fetchurl {
-+    url = "${djgppFtpMirror}/djgpp/current/v2/djlsr${djlsrVersion}.zip";
-+    hash = "sha256-gGkLbkT/i8bGCB/KH0+uuhWRxEkLdu8OyLNYR7ql3uo=";
-+  };
-+
-+  gcc = fetchurl {
-+    url = "${gnuFtpMirror}/gcc/gcc-${gccVersion}/gcc-${gccVersion}.tar.xz";
-+    hash = "sha256-5UnPnPNZSgDie2WJ1DItcOByDN0hPzm+tBgeBpJiMP8=";
-+  };
-+
-+  gmp = fetchurl {
-+    url = "${gnuFtpMirror}/gmp/gmp-${gmpVersion}.tar.xz";
-+    hash = "sha256-/UgpkSzd0S+EGBw0Ucx1K+IkZD6H+sSXtp7d2txJtPI=";
-+  };
-+
-+  mpc = fetchurl {
-+    url = "${gnuFtpMirror}/mpc/mpc-${mpcVersion}.tar.gz";
-+    hash = "sha256-F1A9LDld/PEGtiLcFCaDwRmUMdCVNnxqrLpu7DA0BFk=";
-+  };
-+
-+  mpfr = fetchurl {
-+    url = "${gnuFtpMirror}/mpfr/mpfr-${mpfrVersion}.tar.xz";
-+    hash = "sha256-DJij8XMv9spOppBVIHnanFl4ctMOluwoQU7iPJVVin8=";
-+  };
-+
-+}
-diff --git a/pkgs/by-name/dj/djgpp-i686/package.nix b/pkgs/by-name/dj/djgpp-i686/package.nix
-new file mode 100644
-index 000000000000..381cf3786a78
---- /dev/null
-+++ b/pkgs/by-name/dj/djgpp-i686/package.nix
-@@ -0,0 +1,13 @@
-+{
-+  lib,
-+  djgpp-i586,
-+}:
-+
-+lib.lowPrio (
-+  (djgpp-i586.override {
-+    targetArchitecture = "i686";
-+  }).overrideAttrs
-+    {
-+      pname = "djgpp-i686";
-+    }
-+)
-diff --git a/pkgs/by-name/dj/djgpp_i586/package.nix b/pkgs/by-name/dj/djgpp_i586/package.nix
-deleted file mode 100644
-index 06732e2ab1ac..000000000000
---- a/pkgs/by-name/dj/djgpp_i586/package.nix
-+++ /dev/null
-@@ -1,108 +0,0 @@
--{
--  bison,
--  buildPackages,
--  curl,
--  fetchFromGitHub,
--  fetchurl,
--  file,
--  flex,
--  targetArchitecture ? "i586",
--  lib,
--  makeWrapper,
--  perl,
--  gcc14Stdenv,
--  texinfo,
--  unzip,
--  which,
--}:
--
--let
--  s = import ./sources.nix { inherit fetchurl fetchFromGitHub; };
--in
--assert lib.elem targetArchitecture [
--  "i586"
--  "i686"
--];
--gcc14Stdenv.mkDerivation (finalAttrs: {
--  pname = "djgpp";
--  version = s.gccVersion;
--  src = s.src;
--
--  patchPhase = ''
--    runHook prePatch
--    for f in "build-djgpp.sh" "script/${finalAttrs.version}" "setenv/copyfile.sh"; do
--      substituteInPlace "$f" --replace '/usr/bin/env' '${buildPackages.coreutils}/bin/env'
--    done
--  ''
--  # i686 patches from https://github.com/andrewwutw/build-djgpp/issues/45#issuecomment-1484010755
--  # The build script unpacks some files so we can't patch ahead of time, instead patch the script
--  # to patch after it extracts
--
--  + lib.optionalString (targetArchitecture == "i686") ''
--    sed -i 's/i586/i686/g' setenv/setenv script/${finalAttrs.version}
--    sed -i '/Building DXE tools./a sed -i "s/i586/i686/g" src/makefile.def src/dxe/makefile.dxe' script/${finalAttrs.version}
--  ''
--  + ''
--    runHook postPatch
--  '';
--
--  env.NIX_CFLAGS_COMPILE = "-std=gnu89";
--
--  nativeBuildInputs = [
--    makeWrapper
--  ];
--
--  buildInputs = [
--    bison
--    curl
--    file
--    flex
--    perl
--    texinfo
--    unzip
--    which
--  ];
--
--  hardeningDisable = [ "format" ];
--
--  # stripping breaks static libs, causing this when you attempt to compile a binary:
--  # error adding symbols: Archive has no index; run ranlib to add one
--  dontStrip = true;
--
--  buildPhase = ''
--    runHook preBuild
--    mkdir download; pushd download
--    ln -s "${s.autoconf}"   "${s.autoconf.name}"
--    ln -s "${s.automake}"   "${s.automake.name}"
--    ln -s "${s.binutils}"   "${s.binutils.name}"
--    ln -s "${s.djcrossgcc}" "${s.djcrossgcc.name}"
--    ln -s "${s.djcrx}"      "${s.djcrx.name}"
--    ln -s "${s.djdev}"      "${s.djdev.name}"
--    ln -s "${s.djlsr}"      "${s.djlsr.name}"
--    ln -s "${s.gcc}"        "${s.gcc.name}"
--    ln -s "${s.gmp}"        "${s.gmp.name}"
--    ln -s "${s.mpc}"        "${s.mpc.name}"
--    ln -s "${s.mpfr}"       "${s.mpfr.name}"
--    popd
--    DJGPP_PREFIX=$out ./build-djgpp.sh ${finalAttrs.version}
--    runHook postBuild
--  '';
--
--  postInstall = ''
--    for f in dxegen dxe3gen dxe3res exe2coff stubify; do
--      cp -v "$out/${targetArchitecture}-pc-msdosdjgpp/bin/$f" "$out/bin"
--    done
--
--    for f in dxegen dxe3gen; do
--      wrapProgram $out/bin/$f --set DJDIR $out
--    done
--  '';
--
--  meta = {
--    description = "Complete 32-bit GNU-based development system for Intel x86 PCs running DOS";
--    homepage = "https://www.delorie.com/djgpp/";
--    license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [ hughobrien ];
--    platforms = lib.platforms.linux ++ lib.platforms.darwin;
--  };
--})
-diff --git a/pkgs/by-name/dj/djgpp_i586/sources.nix b/pkgs/by-name/dj/djgpp_i586/sources.nix
-deleted file mode 100644
-index a17e34132506..000000000000
---- a/pkgs/by-name/dj/djgpp_i586/sources.nix
-+++ /dev/null
-@@ -1,82 +0,0 @@
--let
--  # adapted from https://github.com/andrewwutw/build-djgpp/blob/master/script/12.1.0
--  gccVersion = "12.2.0";
--  binutilsVersion = "230";
--  djcrxVersion = "205";
--  djlsrVersion = "205";
--  djdevVersion = "205";
--  gmpVersion = "6.2.1";
--  mpfrVersion = "4.1.0";
--  mpcVersion = "1.2.1";
--  autoconfVersion = "2.69";
--  automakeVersion = "1.15.1";
--  djgppFtpMirror = "https://www.mirrorservice.org/sites/ftp.delorie.com/pub";
--  gnuFtpMirror = "https://www.mirrorservice.org/sites/ftp.gnu.org/gnu";
--in
--{ fetchFromGitHub, fetchurl }:
--{
--  inherit gccVersion;
--
--  src = fetchFromGitHub {
--    owner = "andrewwutw";
--    repo = "build-djgpp";
--    rev = "0dc28365825f853c3cc6ad0d8f10f8570bed5828";
--    hash = "sha256-L7ROTbnd/Ry/E9cP0N+l0y0cUzkkbC5B2aU9/r3rLQg=";
--  };
--
--  autoconf = fetchurl {
--    url = "${gnuFtpMirror}/autoconf/autoconf-${autoconfVersion}.tar.xz";
--    hash = "sha256-ZOvOyfisWySHElqGp3YNJZGsnh09vVlIljP53mKldoQ=";
--  };
--
--  automake = fetchurl {
--    url = "${gnuFtpMirror}/Automake/automake-${automakeVersion}.tar.xz";
--    hash = "sha256-r2ujkUIiBofFAPebSqLxgdmyTk+NjsSXzqS6JsZL7a8=";
--  };
--
--  binutils = fetchurl {
--    url = "${djgppFtpMirror}/djgpp/deleted/v2gnu/bnu${binutilsVersion}s.zip";
--    hash = "sha256-DSFQyFvswmP5/qYXbesFmUJ9tqEFJpILb0mGclfpXX0=";
--  };
--
--  djcrossgcc = fetchurl {
--    url = "${djgppFtpMirror}/djgpp/rpms/djcross-gcc-${gccVersion}/djcross-gcc-${gccVersion}.tar.bz2";
--    hash = "sha256-UL+wkeNv3LCQog0JigShIyBM7qJRqvN58Zitmti/BZM=";
--  };
--
--  djcrx = fetchurl {
--    url = "${djgppFtpMirror}/djgpp/current/v2/djcrx${djcrxVersion}.zip";
--    hash = "sha256-IidO2NXuV898zxYfXhaE/RwBkgaHJKfTThveFoBBymA=";
--  };
--
--  djdev = fetchurl {
--    url = "${djgppFtpMirror}/djgpp/current/v2/djdev${djdevVersion}.zip";
--    hash = "sha256-RVfftsFh0yZoCuX6cfAJisSUJaGxG5CgILgxYutwXdo=";
--  };
--
--  djlsr = fetchurl {
--    url = "${djgppFtpMirror}/djgpp/current/v2/djlsr${djlsrVersion}.zip";
--    hash = "sha256-gGkLbkT/i8bGCB/KH0+uuhWRxEkLdu8OyLNYR7ql3uo=";
--  };
--
--  gcc = fetchurl {
--    url = "${gnuFtpMirror}/gcc/gcc-${gccVersion}/gcc-${gccVersion}.tar.xz";
--    hash = "sha256-5UnPnPNZSgDie2WJ1DItcOByDN0hPzm+tBgeBpJiMP8=";
--  };
--
--  gmp = fetchurl {
--    url = "${gnuFtpMirror}/gmp/gmp-${gmpVersion}.tar.xz";
--    hash = "sha256-/UgpkSzd0S+EGBw0Ucx1K+IkZD6H+sSXtp7d2txJtPI=";
--  };
--
--  mpc = fetchurl {
--    url = "${gnuFtpMirror}/mpc/mpc-${mpcVersion}.tar.gz";
--    hash = "sha256-F1A9LDld/PEGtiLcFCaDwRmUMdCVNnxqrLpu7DA0BFk=";
--  };
--
--  mpfr = fetchurl {
--    url = "${gnuFtpMirror}/mpfr/mpfr-${mpfrVersion}.tar.xz";
--    hash = "sha256-DJij8XMv9spOppBVIHnanFl4ctMOluwoQU7iPJVVin8=";
--  };
--
--}
-diff --git a/pkgs/by-name/dj/djgpp_i686/package.nix b/pkgs/by-name/dj/djgpp_i686/package.nix
-deleted file mode 100644
-index 06478cc7a8a8..000000000000
---- a/pkgs/by-name/dj/djgpp_i686/package.nix
-+++ /dev/null
-@@ -1,10 +0,0 @@
--{
--  lib,
--  djgpp_i586,
--}:
--
--lib.lowPrio (
--  djgpp_i586.override {
--    targetArchitecture = "i686";
--  }
--)
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 728d84562df5..8a66ea980360 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -779,7 +779,9 @@ mapAliases {
-   disk-inventory-x = throw "disk-inventory-x has been removed as it only supported x86_64-darwin"; # Added 2026-07-12
-   DisnixWebService = warnAlias "'DisnixWebService' has been renamed to 'disnix-web-service'" disnix-web-service; # Added 2026-01-14
-   distant = throw "'distant' has been removed as it is no longer maintained"; # Added 2026-12-21
--  djgpp = warnAlias "'djgpp' has been renamed to 'djgpp_i586'" djgpp_i586; # Added 2026-12-27
-+  djgpp = warnAlias "'djgpp' has been renamed to 'djgpp-i586'" djgpp-i586; # Added 2026-12-27
-+  djgpp_i586 = warnAlias "'djgpp_i586' has been renamed to 'djgpp-i586'" djgpp-i586; # Added 2026-12-27
-+  djgpp_i686 = warnAlias "'djgpp_i686' has been renamed to 'djgpp-i686'" djgpp-i686; # Added 2026-12-27
-   djmount = throw "'djmount' has been removed as it is no longer maintained"; # Added 2026-05-19
-   djvu2pdf = throw "'djvu2pdf' has been removed as it was unmaintained"; # Added 2026-09-20
-   dleyna-connector-dbus = throw "'dleyna-connector-dbus' has been renamed to/replaced by 'dleyna'"; # Converted to throw 2025-10-27
+  ❌ 23 packages failed to build:
+
+- or-tools
+- python314Packages.dicom2nifti
+- openroad
+- librelane
+- python314Packages.gdcm
+- python314Packages.itk
+- python314Packages.fenics-dolfinx
+- python314Packages.firedrake
+- python314Packages.mayavi
+- python314Packages.python-csxcad
+- python315Packages.dicom2nifti
+- python315Packages.gdcm
+- python314Packages.ngff-zarr
+- python315Packages.petsc4py
+- python315Packages.petsctools
+- python314Packages.ortools
+- python315Packages.itk
+- python314Packages.slothy
+- slothy
+- python315Packages.slepc4py
+- python315Packages.python-csxcad
+- python314Packages.multiscale-spatial-image
+- vtk_9_6
+
+  ✅ 124 packages built:
+
+- castxml
+- aligator
+- dartsim
+- bonmin
+- dolfinx
+- elmerfem
+- casadi
+- c3d
+- csxcad
+- exhibit
+- gdcm
+- getdp
+- freecad
+- f3d
+- crocoddyl
+- ants
+- appcsxcad
+- elastix
+- cloudcompare
+- bambuddy
+- ezminc
+- howdy
+- ipopt
+- itk (itk_5)
+- itk_5_2
+- haskellPackages.casadi-bindings-internal
+- linux-enable-ir-emitter
+- mim-solvers
+- mirtk
+- mrtrix
+- mumps
+- mumps-mpi
+- ndcurves
+- ns-3
+- octavePackages.dicom
+- openems
+- openfoam
+- gnuradioPackages.lora_sdr
+- openturns
+- gnuradioPackages.osmosdr
+- gnuradioPackages.bladeRF
+- otb
+- pagmo2
+- paraview
+- parmmg
+- pcl
+- petsc
+- pflotran
+- precice
+- python314Packages.aerosandbox
+- python314Packages.aligator
+- gnuradioPackages.gr-difi
+- pinocchio
+- python314Packages.crocoddyl
+- python314Packages.cyipopt
+- python314Packages.dartsim
+- python314Packages.antspyx
+- python314Packages.emsutil
+- python314Packages.example-robot-data
+- python314Packages.emerge
+- python314Packages.fast-simplification
+- optiland
+- python314Packages.f3d
+- python314Packages.emmiai-noether
+- python314Packages.medpy
+- python314Packages.medvol
+- python314Packages.casadi
+- python314Packages.neuralfoil
+- python314Packages.ndcurves
+- python314Packages.opencv4Full
+- python314Packages.gstools
+- python314Packages.optiland
+- python314Packages.openturns
+- python314Packages.petsc4py
+- python314Packages.petsctools
+- python314Packages.pinocchio
+- python314Packages.pygccxml
+- python314Packages.napari-nifti
+- python314Packages.mim-solvers
+- python314Packages.pyotb
+- python314Packages.pyprecice
+- python314Packages.pyradiomics
+- python314Packages.pyvista
+- python314Packages.simpleitk
+- python314Packages.pygmo
+- python314Packages.slepc4py
+- gnuradioPackages.fosphor
+- python314Packages.tsid
+- gnss-sdr
+- python314Packages.torchio
+- python315Packages.casadi
+- python315Packages.dartsim
+- python315Packages.cyipopt
+- python315Packages.f3d
+- python315Packages.example-robot-data
+- python315Packages.medpy
+- python315Packages.napari-nifti
+- python315Packages.ndcurves
+- python315Packages.pinocchio
+- gnuradio
+- gr-dect2
+- python314Packages.vtk
+- python315Packages.medvol
+- python314Packages.pykrige
+- qcsxcad
+- python315Packages.tsid
+- scipopt-gcg
+- scipopt-scip
+- scipopt-ug
+- simpleitk
+- rtabmap
+- toppra
+- slepc
+- tsid
+- vtk (vtk_9_5)
+- vtk-dicom
+- vtk-full
+- vtkWithQt6
+- trunk-recorder
+- python315Packages.pyotb
+- python315Packages.simpleitk
+- python315Packages.pygccxml
+- qradiolink
+- therion
+
+---
+
+Error logs: `x86_64-linux`
+
+or-tools
+<pre>	 43 - cxx_sat_2d_rectangle_presolve_test (Disabled)
+	 57 - cxx_sat_cp_model_presolve_random_test (Disabled)
+	 58 - cxx_sat_cp_model_presolve_test (Disabled)
+	 59 - cxx_sat_cp_model_search_test (Disabled)
+	 82 - cxx_sat_integer_expr_test (Disabled)
+	157 - cxx_math_opt_cpp_model_test (Disabled)
+	166 - cxx_math_opt_cpp_variable_and_expressions_test (Disabled)
+	189 - cxx_math_opt_solvers_gscip_solver_test (Disabled)
+	191 - cxx_math_opt_solvers_cp_sat_solver_test (Disabled)
+	195 - cxx_math_opt_solvers_highs_solver_test (Disabled)
+
+The following tests FAILED:
+	202 - python_linear_solver_model_builder_test (SEGFAULT)
+	204 - python_pdlp_pdlp_test (SEGFAULT)
+	209 - python_scheduling_rcpsp_test (SEGFAULT)
+	210 - python_set_cover_set_cover_test (SEGFAULT)
+	346 - python_pdlp_simple_pdlp_program (Failed)
+	611 - bzl_py_example_rcpsp_sat_c1510_1_py_test (Failed)
+	612 - bzl_py_example_rcpsp_sat_j301_1_py_test (Failed)
+Errors while running CTest</pre>
+
+python314Packages.gdcm
+<pre>[ 98%] Building CXX object Testing/Source/MediaStorageAndFileFormat/Cxx/CMakeFiles/gdcmMSFFTests.dir/TestImageConverter.cxx.o
+[ 98%] Building CXX object Testing/Source/MediaStorageAndFileFormat/Cxx/CMakeFiles/gdcmMSFFTests.dir/TestJPEGCodec.cxx.o
+[ 99%] Building CXX object Testing/Source/MediaStorageAndFileFormat/Cxx/CMakeFiles/gdcmMSFFTests.dir/TestRAWCodec.cxx.o
+[ 99%] Building CXX object Testing/Source/MediaStorageAndFileFormat/Cxx/CMakeFiles/gdcmMSFFTests.dir/TestDICOMDIR.cxx.o
+[ 99%] Building CXX object Testing/Source/MediaStorageAndFileFormat/Cxx/CMakeFiles/gdcmMSFFTests.dir/TestWaveform.cxx.o
+[ 99%] Building CXX object Testing/Source/MediaStorageAndFileFormat/Cxx/CMakeFiles/gdcmMSFFTests.dir/TestFiducials.cxx.o
+[ 99%] Building CXX object Testing/Source/MediaStorageAndFileFormat/Cxx/CMakeFiles/gdcmMSFFTests.dir/TestEncapsulatedDocument.cxx.o
+[ 99%] Building CXX object Testing/Source/MediaStorageAndFileFormat/Cxx/CMakeFiles/gdcmMSFFTests.dir/TestSpectroscopy.cxx.o
+[ 99%] Linking CXX executable ../../../../bin/gdcmMEXDTests
+[ 99%] Building CXX object Testing/Source/MediaStorageAndFileFormat/Cxx/CMakeFiles/gdcmMSFFTests.dir/TestSurfaceWriter.cxx.o
+[ 99%] Built target gdcmMEXDTests
+[100%] Building CXX object Testing/Source/MediaStorageAndFileFormat/Cxx/CMakeFiles/gdcmMSFFTests.dir/TestSurfaceWriter2.cxx.o
+[100%] Building CXX object Testing/Source/MediaStorageAndFileFormat/Cxx/CMakeFiles/gdcmMSFFTests.dir/TestImageChangeTransferSyntax5.cxx.o
+[100%] Building CXX object Testing/Source/MediaStorageAndFileFormat/Cxx/CMakeFiles/gdcmMSFFTests.dir/TestUIDGenerator2.cxx.o
+make[2]: *** [Wrapping/Python/CMakeFiles/gdcmswig.dir/build.make:79: Wrapping/Python/CMakeFiles/gdcmswig.dir/CMakeFiles/gdcmswig.dir/gdcmswigPYTHON_wrap.cxx.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:2738: Wrapping/Python/CMakeFiles/gdcmswig.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+[100%] Linking CXX executable ../../../../bin/gdcmMSFFTests
+[100%] Built target gdcmMSFFTests
+make: *** [Makefile:166: all] Error 2</pre>
+
+python314Packages.itk
+<pre>[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/opt/lbfgs.c.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/opt/lbfgsb.c.o
+[ 10%] Building CXX object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/linalg/lsqrBase.cxx.o
+[ 10%] Building CXX object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/linalg/lsqrDense.cxx.o
+[ 10%] Building CXX object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/linalg/lsmrBase.cxx.o
+[ 10%] Building CXX object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/linalg/lsmrDense.cxx.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/datapac/camsun.c.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/mathews/simpson.c.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/mathews/trapezod.c.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/sparse/spBuild.c.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/sparse/spAllocate.c.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/sparse/spFactor.c.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/sparse/spSolve.c.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/sparse/spUtils.c.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/sparse/spOutput.c.o
+[ 11%] Linking CXX shared library ../../../../../../../Wrapping/Generators/Python/itk/libitkv3p_netlib-5.4.so
+[ 11%] Built target itkv3p_netlib
+[ 11%] Linking CXX static library ../../../../../../nix/store/rp6djmwdvjfmaf0g4ww6d0ipfj24w06y-itk-5.4.8/lib/libitkgtest-5.4.a
+[ 11%] Built target gtest
+make: *** [Makefile:156: all] Error 2</pre>
+
+python314Packages.fenics-dolfinx
+<pre>FAILED unit/fem/test_assembler.py::test_vertex_integral_rank_1[float32-GhostMode.none-CellType.triangle] - TypeError: absolute tolerance for a scalar value must be an int, float or D...
+FAILED unit/fem/test_assembler.py::test_vertex_integral_rank_1[float32-GhostMode.none-CellType.quadrilateral] - TypeError: absolute tolerance for a scalar value must be an int, float or D...
+FAILED unit/fem/test_assembler.py::test_vertex_integral_rank_1[float32-GhostMode.none-CellType.tetrahedron] - TypeError: absolute tolerance for a scalar value must be an int, float or D...
+FAILED unit/fem/test_assembler.py::test_vertex_integral_rank_1[float32-GhostMode.none-CellType.hexahedron] - TypeError: absolute tolerance for a scalar value must be an int, float or D...
+FAILED unit/fem/test_assembler.py::test_vertex_integral_rank_1[float32-GhostMode.shared_facet-CellType.interval] - TypeError: absolute tolerance for a scalar value must be an int, float or D...
+FAILED unit/fem/test_assembler.py::test_vertex_integral_rank_1[float32-GhostMode.shared_facet-CellType.triangle] - TypeError: absolute tolerance for a scalar value must be an int, float or D...
+FAILED unit/fem/test_assembler.py::test_vertex_integral_rank_1[float32-GhostMode.shared_facet-CellType.quadrilateral] - TypeError: absolute tolerance for a scalar value must be an int, float or D...
+FAILED unit/fem/test_assembler.py::test_vertex_integral_rank_1[float32-GhostMode.shared_facet-CellType.tetrahedron] - TypeError: absolute tolerance for a scalar value must be an int, float or D...
+FAILED unit/fem/test_assembler.py::test_vertex_integral_rank_1[float32-GhostMode.shared_facet-CellType.hexahedron] - TypeError: absolute tolerance for a scalar value must be an int, float or D...
+FAILED unit/fem/test_assembler.py::test_vertex_integral_rank_1[complex64-GhostMode.none-CellType.interval] - TypeError: absolute tolerance for a scalar value must be an int, float or D...
+FAILED unit/fem/test_assembler.py::test_vertex_integral_rank_1[complex64-GhostMode.none-CellType.triangle] - TypeError: absolute tolerance for a scalar value must be an int, float or D...
+FAILED unit/fem/test_assembler.py::test_vertex_integral_rank_1[complex64-GhostMode.none-CellType.quadrilateral] - TypeError: absolute tolerance for a scalar value must be an int, float or D...
+FAILED unit/fem/test_assembler.py::test_vertex_integral_rank_1[complex64-GhostMode.none-CellType.tetrahedron] - TypeError: absolute tolerance for a scalar value must be an int, float or D...
+FAILED unit/fem/test_assembler.py::test_vertex_integral_rank_1[complex64-GhostMode.none-CellType.hexahedron] - TypeError: absolute tolerance for a scalar value must be an int, float or D...
+FAILED unit/fem/test_assembler.py::test_vertex_integral_rank_1[complex64-GhostMode.shared_facet-CellType.interval] - TypeError: absolute tolerance for a scalar value must be an int, float or D...
+FAILED unit/fem/test_assembler.py::test_vertex_integral_rank_1[complex64-GhostMode.shared_facet-CellType.triangle] - TypeError: absolute tolerance for a scalar value must be an int, float or D...
+FAILED unit/fem/test_assembler.py::test_vertex_integral_rank_1[complex64-GhostMode.shared_facet-CellType.quadrilateral] - TypeError: absolute tolerance for a scalar value must be an int, float or D...
+FAILED unit/fem/test_assembler.py::test_vertex_integral_rank_1[complex64-GhostMode.shared_facet-CellType.tetrahedron] - TypeError: absolute tolerance for a scalar value must be an int, float or D...
+FAILED unit/fem/test_assembler.py::test_vertex_integral_rank_1[complex64-GhostMode.shared_facet-CellType.hexahedron] - TypeError: absolute tolerance for a scalar value must be an int, float or D...
+===== 44 failed, 3046 passed, 90 skipped, 27 xfailed in 722.26s (0:12:02) ======</pre>
+
+python314Packages.firedrake
+<pre>E   ImportError: /nix/store/zsh1qjv9fwiiy0j4y7ndck0g2rmk4i97-python3.14-firedrake-2026.4.1/lib/python3.14/site-packages/firedrake/cython/supermeshimpl.cpython-314-x86_64-linux-gnu.so: undefined symbol: _ZN12SpatialIndex5RTree25createAndBulkLoadNewRTreeENS0_14BulkLoadMethodERNS_11IDataStreamERNS_15IStorageManagerERN5Tools11PropertySetERl
+=========================== short test summary info ============================
+ERROR tests/firedrake/supermesh/test_assemble_mixed_mass_matrix.py
+1 error in 0.07s
+ERROR: found no collectors for /nix/store/zsh1qjv9fwiiy0j4y7ndck0g2rmk4i97-python3.14-firedrake-2026.4.1/lib/python3.14/site-packages/firedrake/_check/tests/firedrake/supermesh/test_assemble_mixed_mass_matrix.py::test_assemble_mixed_mass_matrix
+
+Traceback (most recent call last):
+  File &quot;/nix/store/zsh1qjv9fwiiy0j4y7ndck0g2rmk4i97-python3.14-firedrake-2026.4.1/bin/.firedrake-check-wrapped&quot;, line 97, in &lt;module&gt;
+    main()
+    ~~~~^^
+  File &quot;/nix/store/zsh1qjv9fwiiy0j4y7ndck0g2rmk4i97-python3.14-firedrake-2026.4.1/bin/.firedrake-check-wrapped&quot;, line 52, in main
+    run_tests(tests, nprocs, args.mpiexec)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/zsh1qjv9fwiiy0j4y7ndck0g2rmk4i97-python3.14-firedrake-2026.4.1/bin/.firedrake-check-wrapped&quot;, line 93, in run_tests
+    subprocess.run(cmd, cwd=test_dir, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11/lib/python3.14/subprocess.py&quot;, line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command &#x27;[&#x27;/nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11/bin/python3.14&#x27;, &#x27;-m&#x27;, &#x27;pytest&#x27;, &#x27;--quiet&#x27;, &#x27;-p&#x27;, &#x27;no:cacheprovider&#x27;, &#x27;-m&#x27;, &#x27;parallel[1]&#x27;, &#x27;tests/firedrake/regression/test_stokes_mini.py::test_stokes_mini&#x27;, &#x27;tests/firedrake/regression/test_locate_cell.py&#x27;, &#x27;tests/firedrake/supermesh/test_assemble_mixed_mass_matrix.py::test_assemble_mixed_mass_matrix[2-CG-CG-0-0]&#x27;, &#x27;tests/firedrake/regression/test_matrix_free.py::test_fieldsplitting[parameters3-cofunc_rhs-variational]&#x27;, &#x27;tests/firedrake/regression/test_nullspace.py::test_near_nullspace&#x27;]&#x27; returned non-zero exit status 4.</pre>
+
+python314Packages.mayavi
+<pre>Rewriting #!/nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11/bin/python3.14 to #!/nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11
+wrapping `/nix/store/i2y6ng16v7dq81ibg0235hnw8n7c6zw1-python3.14-mayavi-4.9.0/bin/tvtk_doc&#x27;...
+Rewriting #!/nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11/bin/python3.14 to #!/nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11
+wrapping `/nix/store/i2y6ng16v7dq81ibg0235hnw8n7c6zw1-python3.14-mayavi-4.9.0/bin/mayavi2&#x27;...
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: pythonCatchConflictsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: mayavi
+Running phase: pythonMetadataCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonMetadataCheckPhase&quot; }
+Executing pythonMetadataCheckPhase
+The &#x27;mayavi&#x27; derivation has version &#x27;4.9.0&#x27; but .dist-info/METADATA specifies version &#x27;0.0.0&#x27;.
+This usually means that the wrong version is hardcoded in pyproject.toml or setup.{py,cfg}.
+Use the pyprojectVersionPatchHook or patch the version manually so that the project metadata matches the derivation&#x27;s version.</pre>
+
+python314Packages.python-csxcad
+<pre>Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+setting known thread variables to default: 1
+ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMBA_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Running phase: pythonMetadataCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonMetadataCheckPhase&quot; }
+Executing pythonMetadataCheckPhase
+No package metadata was found for python-csxcad
+This usually means that the derivation&#x27;s pname does not correspond to the project name, as found on PyPI, in pyproject.toml, or in setup.{py,cfg}.
+Use the normalized name for the derivation&#x27;s pname and its attribute name in python3Packages.
+See https://packaging.python.org/en/latest/specifications/name-normalization/.</pre>
+
+python315Packages.gdcm
+<pre>[ 99%] Building CXX object Testing/Source/MessageExchangeDefinition/Cxx/CMakeFiles/gdcmMEXDTests.dir/TestEcho.cxx.o
+[ 99%] Building CXX object Testing/Source/MessageExchangeDefinition/Cxx/CMakeFiles/gdcmMEXDTests.dir/TestFind.cxx.o
+/build/source/build/Wrapping/Python/CMakeFiles/gdcmswig.dir/gdcmswigPYTHON_wrap.cxx: In function &#x27;PyObject* _wrap_ImageCodec_GetDimensions(PyObject*, PyObject*)&#x27;:
+/build/source/build/Wrapping/Python/CMakeFiles/gdcmswig.dir/gdcmswigPYTHON_wrap.cxx:102844:21: error: &#x27;PyInt_FromLong&#x27; was not declared in this scope; did you mean &#x27;PyLong_FromLong&#x27;?
+102844 |       PyObject *o = PyInt_FromLong((long) result[i]);
+       |                     ^~~~~~~~~~~~~~
+       |                     PyLong_FromLong
+[ 99%] Building CXX object Testing/Source/MediaStorageAndFileFormat/Cxx/CMakeFiles/gdcmMSFFTests.dir/TestSurfaceWriter.cxx.o
+[100%] Building CXX object Testing/Source/MediaStorageAndFileFormat/Cxx/CMakeFiles/gdcmMSFFTests.dir/TestSurfaceWriter2.cxx.o
+[100%] Building CXX object Testing/Source/MessageExchangeDefinition/Cxx/CMakeFiles/gdcmMEXDTests.dir/TestFindStudyRootQuery.cxx.o
+[100%] Building CXX object Testing/Source/MediaStorageAndFileFormat/Cxx/CMakeFiles/gdcmMSFFTests.dir/TestImageChangeTransferSyntax5.cxx.o
+[100%] Building CXX object Testing/Source/MediaStorageAndFileFormat/Cxx/CMakeFiles/gdcmMSFFTests.dir/TestUIDGenerator2.cxx.o
+[100%] Building CXX object Testing/Source/MessageExchangeDefinition/Cxx/CMakeFiles/gdcmMEXDTests.dir/TestFindPatientRootQuery.cxx.o
+[100%] Linking CXX executable ../../../../bin/gdcmMEXDTests
+[100%] Built target gdcmMEXDTests
+[100%] Linking CXX executable ../../../../bin/gdcmMSFFTests
+[100%] Built target gdcmMSFFTests
+make[2]: *** [Wrapping/Python/CMakeFiles/gdcmswig.dir/build.make:79: Wrapping/Python/CMakeFiles/gdcmswig.dir/CMakeFiles/gdcmswig.dir/gdcmswigPYTHON_wrap.cxx.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:2738: Wrapping/Python/CMakeFiles/gdcmswig.dir/all] Error 2
+make: *** [Makefile:166: all] Error 2</pre>
+
+python315Packages.petsc4py
+<pre>----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;/build/source/src/binding/petsc4py/test/test_mat_py.py&quot;, line 325, in setUp
+    self.assertEqual(getrefcount(context), 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 3
+
+======================================================================
+FAIL: testZeroEntries (test_mat_py.TestScaledIdentity.testZeroEntries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;/build/source/src/binding/petsc4py/test/test_mat_py.py&quot;, line 325, in setUp
+    self.assertEqual(getrefcount(context), 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 3
+
+----------------------------------------------------------------------
+Ran 6456 tests in 17.223s
+
+FAILED (failures=49)</pre>
+
+python315Packages.itk
+<pre>[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/opt/lbfgs.c.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/opt/lbfgsb.c.o
+[ 10%] Building CXX object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/linalg/lsqrBase.cxx.o
+[ 10%] Building CXX object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/linalg/lsqrDense.cxx.o
+[ 10%] Building CXX object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/linalg/lsmrBase.cxx.o
+[ 10%] Building CXX object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/linalg/lsmrDense.cxx.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/datapac/camsun.c.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/mathews/simpson.c.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/mathews/trapezod.c.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/sparse/spAllocate.c.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/sparse/spBuild.c.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/sparse/spFactor.c.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/sparse/spSolve.c.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/sparse/spUtils.c.o
+[ 10%] Building C object Modules/ThirdParty/VNL/src/vxl/v3p/netlib/CMakeFiles/itkv3p_netlib.dir/sparse/spOutput.c.o
+[ 11%] Linking CXX shared library ../../../../../../../Wrapping/Generators/Python/itk/libitkv3p_netlib-5.4.so
+[ 11%] Built target itkv3p_netlib
+[ 11%] Linking CXX static library ../../../../../../nix/store/6hfi7pzcnnwv58slk15w22vpj94gzi8l-itk-5.4.8/lib/libitkgtest-5.4.a
+[ 11%] Built target gtest
+make: *** [Makefile:156: all] Error 2</pre>
+
+vtk_9_6
+<pre>[  6%] Building C object ThirdParty/exodusII/vtkexodusII/CMakeFiles/exodusII.dir/src/ex_put_var_multi_time.c.o
+[  6%] Building C object ThirdParty/exodusII/vtkexodusII/CMakeFiles/exodusII.dir/src/ex_put_variable_name.c.o
+[  6%] Building C object ThirdParty/exodusII/vtkexodusII/CMakeFiles/exodusII.dir/src/ex_put_variable_names.c.o
+[  6%] Building C object ThirdParty/exodusII/vtkexodusII/CMakeFiles/exodusII.dir/src/ex_put_variable_param.c.o
+[  6%] Building C object ThirdParty/exodusII/vtkexodusII/CMakeFiles/exodusII.dir/src/ex_threadsafe.c.o
+[  6%] Building C object ThirdParty/exodusII/vtkexodusII/CMakeFiles/exodusII.dir/src/ex_update.c.o
+/build/VTK-9.6.2/ThirdParty/exodusII/vtkexodusII/src/ex_threadsafe.c:9:9: warning: &#x27;_GNU_SOURCE&#x27; redefined
+    9 | #define _GNU_SOURCE
+      |         ^~~~~~~~~~~
+&lt;command-line&gt;: note: this is the location of the previous definition
+[  6%] Building C object ThirdParty/exodusII/vtkexodusII/CMakeFiles/exodusII.dir/src/ex_utils.c.o
+/build/VTK-9.6.2/ThirdParty/exodusII/vtkexodusII/src/ex_utils.c:14:9: warning: &#x27;_GNU_SOURCE&#x27; redefined
+   14 | #define _GNU_SOURCE
+      |         ^~~~~~~~~~~
+&lt;command-line&gt;: note: this is the location of the previous definition
+[  6%] Linking C shared library ../../../lib/libvtkexodusII.so
+[  6%] Built target exodusII
+[  6%] Linking CXX shared library ../../../lib/libvtkscn.so
+[  6%] Built target scn
+make: *** [Makefile:136: all] Error 2</pre>
