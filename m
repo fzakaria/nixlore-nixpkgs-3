@@ -1,37 +1,120 @@
-From: "rachalaraj" <rachalaraj@users.noreply.github.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zed-delta: init at 0.33.0
-Date: Mon, 28 Dec 2026 07:29:41 +0000
-Message-ID: <608373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/display-managers: treat COSMIC as a systemd-aware session
+Date: Mon, 28 Dec 2026 17:31:57 +0000
+Message-ID: <608590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608373
-X-GitHub-Login: rachalaraj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608590
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228072941.Ys3wY2T2h2A7AneHWTy_Owfkz9arie3PqNlGhP58ic4@z>
+Message-ID: <20261228173157.bjsjJpPnsZhdjG8D_zmKSeCskzpHOITYwPqPPnHfn5c@z>
 
-Adds [Delta](https://delta.dev), Zed Industries' collaborative AI coding app and CLI, using the official Linux binary releases. The package is marked unfree because Delta itself is proprietary. The attribute is named `zed-delta` because `delta` is already provided by `git-delta`.
+Assisted-by: Claude Code Opus 5.6
 
-The package installs version 0.33.0 for `x86_64-linux` and `aarch64-linux`, wraps both the `delta` CLI and the `delta-app` desktop binary with nixpkgs runtime libraries, disables the built-in updater, and installs the bundled icons and desktop entry. Bundled shared libraries are replaced with nixpkgs' `libunwind`, `libxcb`, and `libxkbcommon`, and the desktop entry uses a relative `Exec=delta open %U` (legacy `delta-app` entries are rewritten accordingly). Install checks validate the desktop entry, wrapper environment, and shared-library resolution, including verifying the nixpkgs libraries are loaded. A custom `updateScript` reads the latest release from `releases.delta.dev` and updates both per-system sources with `update-source-version`.
-
-Verified on `x86_64-linux` by building the package, running its install checks and `delta --version`/`--help` and `delta-app --version`, and evaluating/instantiating for `aarch64-linux`. Also tested the update script both when already up to date and in a simulated version bump with both hashes updated. `./ci/nixpkgs-vet.sh master` passes.
-
-AI assistance disclosure: this contribution was prepared with OpenCode using DeepSeek V4.1 Flash 1214 Free.
-
+On this PR's branch
+```
+22:08:17.517692 cosmic-session[924]: got environmental variables from cosmic-comp: [("DISPLAY", ":0"), ("WAYLAND_DISPLAY", "wayland-1")]
+22:08:17.654352 systemd[898]: Reached target Cosmic Session Target.
+22:08:17.655166 systemd[898]: Reached target Current graphical user session.
+22:08:17.800383 systemd[898]: Started Dynamic output configuration.
+22:08:18.944023 systemd[898]: Reached target Startup of XDG autostart applications.
+● kanshi.service - Dynamic output configuration
+     Active: active (running)
+```
+On mainline
+```
+22:08:47.904158 systemd[893]: Reached target Current graphical user session.
+22:08:47.905470 systemd[893]: Reached target Fake graphical-session target for non-systemd-aware sessions.
+22:08:47.910513 systemd[893]: Dynamic output configuration skipped, unmet condition check ConditionEnvironment=WAYLAND_DISPLAY
+22:08:51.277791 cosmic-session[924]: got environmental variables from cosmic-comp: [("WAYLAND_DISPLAY", "wayland-1"), ("DISPLAY", ":0")]
+22:08:51.402199 systemd[893]: Reached target Cosmic Session Target.
+○ kanshi.service - Dynamic output configuration
+     Active: inactive (dead)
+  Condition: start condition unmet
+```
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
+```bash
+$ nix-build nixos --no-out-link -A config.services.displayManager.sessionData.wrapper --arg configuration '{services.desktopManager.cosmic.enable=true;}'
+/nix/store/2nwb3pvifm9ldswrcrs7wvngm4vbl218-xsession-wrapper
+```
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+```bash
+$ grep COSMIC /nix/store/2nwb3pvifm9ldswrcrs7wvngm4vbl218-xsession-wrapper
+      KDE|GNOME|Pantheon|Hyprland|niri|COSMIC|X-Cinnamon|X-NIXOS-SYSTEMD-AWARE) echo "1"; exit; ;;
+```
+```
+22:08:17.517692 cosmic-session[924]: got environmental variables from cosmic-comp: [("DISPLAY", ":0"), ("WAYLAND_DISPLAY", "wayland-1")]
+22:08:17.654352 systemd[898]: Reached target Cosmic Session Target.
+22:08:17.655166 systemd[898]: Reached target Current graphical user session.
+22:08:17.800383 systemd[898]: Started Dynamic output configuration.
+22:08:18.944023 systemd[898]: Reached target Startup of XDG autostart applications.
+● kanshi.service - Dynamic output configuration
+     Active: active (running)
+```
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+```bash
+$ nix run nixpkgs#nixpkgs-review -- pr 608590 -p cosmic-session --no-shell --print-result
+
+================================================================================
+PR #608590: nixos/display-managers: treat COSMIC as a systemd-aware session
+================================================================================
+Author: 81reap
+Branch: 81reap:cosmic-systemd-aware -> NixOS:master
+State: open
+Status: Draft
+
+[...]
+
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/608590
+--------- Report for 'x86_64-linux' ---------
+1 package built:
+cosmic-session
+
+Logs can be found under:
+/home/reap/.cache/nixpkgs-review/pr-608590/logs
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608590 --package cosmic-session`
+Commit: `067c17297fa90cf46b6332b0e8f964174a389b7d`
+
+---
+### `x86_64-linux`
+<details>
+  <summary>✅ 1 package built:</summary>
+  <ul>
+    <li>cosmic-session</li>
+  </ul>
+</details>
+
+
+$ git worktree remove -f /home/reap/.cache/nixpkgs-review/pr-608590/nixpkgs
+```
   - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [NixOS tests] in [nixos/tests].
+```bash
+$ nix-build -A nixosTests.ly --no-out-link
+/nix/store/88plzpnckbhs27r3qx17yzxlrmzpi0p8-vm-test-run-ly
+
+$ nix-build -A nixosTests.cosmic --no-out-link
+/nix/store/f0lg6v9pm0fs8p6ac9kd8adk6xm1qib4-vm-test-run-cosmic
+
+$ nix-build -A nixosTests.cosmic-autologin --no-out-link
+/nix/store/rfb6i55hfhq419d8nkba2azd642mchis-vm-test-run-cosmic-autologin
+```
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -54,5 +137,5 @@ AI assistance disclosure: this contribution was prepared with OpenCode using Dee
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608373
-base-commit: f720ead1c88d7fa9c02da713e7218eee4911f2f8
+GitHub: https://github.com/NixOS/nixpkgs/pull/608590
+base-commit: 4ed08cd7a6a6aebfe9306256b23ed97cf1e8a563
