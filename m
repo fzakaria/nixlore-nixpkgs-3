@@ -1,27 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-delta: init at 0.33.0
-Date: Mon, 28 Dec 2026 17:08:39 +0000
-Message-ID: <608373.rc5076603790@nixpkgs.nixlore.dev>
-In-Reply-To: <608373.patch.6102d213c7f4@nixpkgs.nixlore.dev>
-References: <608373@nixpkgs.nixlore.dev> <608373.patch.6102d213c7f4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.metadata: 0.3.2 -> 0.3.3
+Date: Mon, 28 Dec 2026 17:08:52 +0000
+Message-ID: <607012.merged.1798477732@nixpkgs.nixlore.dev>
+In-Reply-To: <607012@nixpkgs.nixlore.dev>
+References: <607012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608373#discussion_r5076603790
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607012
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zed-delta/package.nix b/pkgs/by-name/ze/zed-delta/package.nix
-> @@ -0,0 +1,204 @@
-> [...]
-> +    for desktopFile in "$appDir"/share/applications/*.desktop; do
-> +      output="$out/share/applications/$(basename "$desktopFile")"
-> +      if grep -q '^Exec=delta-app ' "$desktopFile"; then
-> +        substitute "$desktopFile" "$output" \
-> +          --replace-fail "Exec=delta-app " "Exec=$out/bin/delta open "
-> +      else
-> +        substitute "$desktopFile" "$output" \
-> +          --replace-fail "Exec=delta " "Exec=$out/bin/delta "
-
-See #308324
+Merged into master as cce3e05b77910aad2fe468860481b97694b9b471.
