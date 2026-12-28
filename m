@@ -1,83 +1,147 @@
 From: "Rachala Raj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos-appstream-data: init at 0-unstable-2026-05-27
-Date: Mon, 28 Dec 2026 11:53:53 +0000
-Message-ID: <608437.patch.9268a192c754@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nix-software-center: init at 0.5.1
+Date: Mon, 28 Dec 2026 11:53:54 +0000
+Message-ID: <608437.patch.61542b35fb59@nixpkgs.nixlore.dev>
 In-Reply-To: <608437@nixpkgs.nixlore.dev>
 References: <608437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608437/commits/9268a192c7545d217b9d113b7a9a14049556bba6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608437/commits/61542b35fb59bf832669dfa4b5404539374ea204
 X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228115353.IG8TJinpB5cUl2gdPxEBJ04Dws4D4mYt0bV0XbWLfY0@z>
+Message-ID: <20261228115354.Dwsle4JYDtqs7jrKn97x7JwkuH2BOKoNf6RkD_NURr8@z>
 
 ---
- .../ni/nixos-appstream-data/package.nix       | 57 +++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/ni/nixos-appstream-data/package.nix
+ .../ni/nix-software-center/package.nix        | 121 ++++++++++++++++++
+ 1 file changed, 121 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nix-software-center/package.nix
 
-diff --git a/pkgs/by-name/ni/nixos-appstream-data/package.nix b/pkgs/by-name/ni/nixos-appstream-data/package.nix
+diff --git a/pkgs/by-name/ni/nix-software-center/package.nix b/pkgs/by-name/ni/nix-software-center/package.nix
 new file mode 100644
-index 000000000000..178afdda82fa
+index 000000000000..0bba9dbd8bd1
 --- /dev/null
-+++ b/pkgs/by-name/ni/nixos-appstream-data/package.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/ni/nix-software-center/package.nix
+@@ -0,0 +1,121 @@
 +{
++  adwaita-icon-theme,
 +  appstream,
++  aws-lc,
++  cargo,
++  desktop-file-utils,
 +  fetchFromGitHub,
++  gdk-pixbuf,
++  gettext,
++  glib,
++  gnome-console,
++  gtk3,
++  gtk4,
++  gtksourceview5,
 +  lib,
++  libadwaita,
++  librsvg,
++  meson,
 +  nix-update-script,
++  nixos-appstream-data,
++  ninja,
++  openssl,
++  pkg-config,
++  polkit,
++  rustPlatform,
++  rustc,
++  sqlite,
 +  stdenv,
++  wrapGAppsHook4,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "nixos-appstream-data";
-+  version = "0-unstable-2026-05-27";
++  pname = "nix-software-center";
++  version = "0.5.1";
 +  __structuredAttrs = true;
 +
-+  # The Nix Software Center depends on the update-icons branch of this fork,
-+  # which provides the AppStream catalog layout and icons that it expects.
 +  src = fetchFromGitHub {
-+    owner = "bahrom04-lab";
-+    repo = "nixos-appstream-data-fork";
-+    rev = "a76fc5b7a61bca4f7a0b6890eb1aa22169a692d0";
-+    hash = "sha256-XvfEuWs3XglA8F8pcZJs6Dt2HGTUEOrldkbZ+LKWcaw=";
++    owner = "xinux-org";
++    repo = "software-center";
++    tag = finalAttrs.version;
++    hash = "sha256-eg9IgoRTlb1xe7WOGxCv+/CalTLU9JBh7vIdoU6JKM4=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-Zl+W0e0vt9kLgh3CK8YHttVwzXdof6jJRdolbR6GRU8=";
 +  };
 +
 +  strictDeps = true;
 +
-+  nativeBuildInputs = [ appstream ];
++  nativeBuildInputs = [
++    appstream
++    cargo
++    desktop-file-utils
++    gettext
++    glib
++    gtk4
++    meson
++    ninja
++    pkg-config
++    rustPlatform.cargoSetupHook
++    rustc
++    wrapGAppsHook4
++  ];
 +
-+  dontConfigure = true;
-+  dontBuild = true;
++  buildInputs = [
++    adwaita-icon-theme
++    aws-lc
++    gdk-pixbuf
++    glib
++    gtk4
++    gtksourceview5
++    libadwaita
++    librsvg
++    openssl
++    polkit
++    sqlite
++  ];
 +
-+  installPhase = ''
-+    runHook preInstall
++  postPatch = ''
++    substituteInPlace src/lib.rs \
++      --replace-fail "./result/share/app-info" "${nixos-appstream-data}/share/app-info"
 +
-+    # The script uses the non-POSIX local keyword, so run it with bash.
-+    bash ./updated_build.sh all
-+
-+    install -d $out/share/app-info/{icons/nixos,xmls}
-+    install -m644 dest/*.gz $out/share/app-info/xmls/
-+    cp -r dest/icons/64x64 dest/icons/128x128 $out/share/app-info/icons/nixos/
-+
-+    runHook postInstall
++    # appstream 1.2 uses --no-net rather than the upstream --nonet spelling.
++    substituteInPlace data/meson.build \
++      --replace-fail "--nonet" "--no-net"
 +  '';
 +
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version=branch=update-icons" ];
-+  };
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix PATH : "${
++        lib.makeBinPath [
++          gtk3
++          sqlite
++          gnome-console
++        ]
++      }"
++    )
++  '';
++
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "AppStream metadata and icons for packages in NixOS";
-+    homepage = "https://github.com/bahrom04-lab/nixos-appstream-data-fork";
-+    license = lib.licenses.free; # metadata files are under their respective licenses
++    description = "Software center for Nix built with GTK4 and libadwaita";
++    homepage = "https://github.com/xinux-org/software-center";
++    changelog = "https://github.com/xinux-org/software-center/blob/${finalAttrs.version}/CHANGELOG.md";
++    license = with lib.licenses; [
++      gpl3Plus
++      cc-by-40
++      cc0
++    ];
 +    maintainers = with lib.maintainers; [
 +      bahrom04
-+      vlinkz
++      rachalaraj
 +    ];
++    mainProgram = "nix-software-center";
 +    platforms = lib.platforms.linux;
 +  };
 +})
