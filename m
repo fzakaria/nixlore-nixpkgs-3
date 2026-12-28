@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/34] cudaPackages.nccl-rdma-sharp-plugins: 2.7-unstable-2026-08-11 -> 2.7-unstable-2026-10-29
-Date: Mon, 28 Dec 2026 03:58:31 +0000
-Message-ID: <608339.patch.116f8f6b8f8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/34] cudaPackages_13_5.rapids-cmake: 26.08.00 -> 26.10.00
+Date: Mon, 28 Dec 2026 03:58:32 +0000
+Message-ID: <608339.patch.eeba1185f0ab@nixpkgs.nixlore.dev>
 In-Reply-To: <608339@nixpkgs.nixlore.dev>
 References: <608339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608339/commits/116f8f6b8f8d5e05ea6ec8f382c99e953aa4a074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608339/commits/eeba1185f0ab405ecb09fefcd80510ecfc8698b7
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Freehand (OpenAI gpt-6.3-astra)
 ---
- .../cuda-modules/packages/nccl-rdma-sharp-plugins.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../cuda-modules/packages/rapids-cmake.nix    | 20 +++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+ create mode 100644 pkgs/development/cuda-modules/packages/rapids-cmake.nix
 
-diff --git a/pkgs/development/cuda-modules/packages/nccl-rdma-sharp-plugins.nix b/pkgs/development/cuda-modules/packages/nccl-rdma-sharp-plugins.nix
-index a574df950e09..fc2a819204b2 100644
---- a/pkgs/development/cuda-modules/packages/nccl-rdma-sharp-plugins.nix
-+++ b/pkgs/development/cuda-modules/packages/nccl-rdma-sharp-plugins.nix
-@@ -34,13 +34,13 @@ backendStdenv.mkDerivation (finalAttrs: {
-   name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
-   pname = "nccl-rdma-sharp-plugins";
-   # The last tag (v2.1.0) dates back to 2020; releases are only cut through HPC-X / DOCA-OFED.
--  version = "2.7-unstable-2026-08-11";
-+  version = "2.7-unstable-2026-10-29";
- 
-   src = fetchFromGitHub {
-     owner = "Mellanox";
-     repo = "nccl-rdma-sharp-plugins";
--    rev = "7daa9c64a2c496804c1d7a9284ca55b699716036";
--    hash = "sha256-rgcf/cUyYzuCLC/zJchvl4wP2N2yQxjMZbL/L4+86Dk=";
-+    rev = "fe091ab661fc05c529a16070a673b0987a19daca";
-+    hash = "sha256-+17EAZ0k3Hsq/dVBq7goyBBM4qAI0u4j3A7pMeaa5PU=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/development/cuda-modules/packages/rapids-cmake.nix b/pkgs/development/cuda-modules/packages/rapids-cmake.nix
+new file mode 100644
+index 000000000000..d1b5ed25eddf
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/rapids-cmake.nix
+@@ -0,0 +1,20 @@
++{
++  pkgs,
++  fetchFromGitHub,
++  rapids-logger,
++  cudaMajorMinorVersion,
++}:
++if cudaMajorMinorVersion != "13.5" then
++  pkgs.rapids-cmake
++else
++  (pkgs.rapids-cmake.override { inherit rapids-logger; }).overrideAttrs (
++    finalAttrs: _: {
++      version = "26.10.00";
++      src = fetchFromGitHub {
++        owner = "rapidsai";
++        repo = "rapids-cmake";
++        tag = "v${finalAttrs.version}";
++        hash = "sha256-6w90XfVJPL05pMyVV2AaCi9PRkECfMDz3qM3Lfb3pc0=";
++      };
++    }
++  )
