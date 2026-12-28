@@ -1,17 +1,19 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mopidy-tidal: 0.3.12 -> 0.3.14
-Date: Sun, 27 Dec 2026 15:11:10 +0000
-Message-ID: <608092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/audiobookshelf: harden systemd service
+Date: Mon, 28 Dec 2026 15:03:50 +0000
+Message-ID: <608527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608092
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608527
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227151110.s1JnZkFeiECIvCDd79OJAwBWtbNp2m4_qJ8UICQk0X8@z>
+Message-ID: <20261228150350.UpzAM1OvVJo5XrzxDKIKOvZiMAbUPUlMpKbiQr6ZT5Q@z>
 
-Bump `mopidy-tidal` to `0.3.14`. Needs `tidalapi>=0.9.0` so, I rebased on top of #603509 to run nixpkgs-review.
+Went through `systemd-analyze security audiobookshelf.service` and looked at other modules for inspiration.
+
+Setting `ProtectHome=true` is a potentially breaking change, if users keep library files under `/home`. I've added a release notes entry mentioning this.
 
 ## Things done
 
@@ -24,14 +26,14 @@ Bump `mopidy-tidal` to `0.3.14`. Needs `tidalapi>=0.9.0` so, I rebased on top of
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+  - [x] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -48,5 +50,5 @@ Bump `mopidy-tidal` to `0.3.14`. Needs `tidalapi>=0.9.0` so, I rebased on top of
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608092
-base-commit: d66e6faade5126d450f205f5a84136e1123b5bef
+GitHub: https://github.com/NixOS/nixpkgs/pull/608527
+base-commit: a65b900cf5a1d3ad83c773a8abe0cd3093c4628d
