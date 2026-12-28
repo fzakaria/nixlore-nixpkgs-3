@@ -1,23 +1,22 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [26.11] qmk-udev-rules: 0.27.13 -> 0.1.23
-Date: Sat, 26 Dec 2026 17:53:36 +0000
-Message-ID: <607710@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] openssh: clean up and move to by-name
+Date: Mon, 28 Dec 2026 23:21:27 +0000
+Message-ID: <608718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607710
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226175336.k841HdXYXoxOmk5du9y5DKW4ZwCx_zPbilxs7RsXqpk@z>
+Message-ID: <20261228232127.qiGP3T9_cyVIFgaQM9wsyc0zpH1uKC9SlcwwryWDlTk@z>
 
-Manual backport of the `qmk-udev-rules` update from #517243.
+Depends on https://github.com/NixOS/nixpkgs/pull/608642
 
-On 26.11, `hardware.keyboard.qmk.enable` gives the user of the active session access to every raw HID device of every manufacturer. On keyboards, some of these devices carry key presses, so any process of that user can record what is typed, including passwords. The update opens only QMK-specific interfaces instead. On a Keychron Q6 Max connected over USB, the configuration interface stays accessible and the interfaces that carry key presses do not.
-
-This is a breaking change for anyone whose configuration tool for another device relied on the broad access. That access is the security problem, so the breakage cannot be avoided.
-
-With `hardware.keyboard.qmk.keychronSupport` enabled, `keychron-udev-rules` still exposes key presses of Keychron keyboards. #607658 fixes that on master and I plan to backport it separately.
+- `openssh:10.7p2:*` is now `openssh:10.7:p2`, the form NVD uses (e.g. `openssh:10.6:p2`). Also sets `product` so HPN and GSSAPI match OpenSSH CVEs.
+- The source URL, patches and ldns flag now follow overridden `version`s. Overriding to 10.6p2 no longer silently skips the 10.6 patches.
+- Removed `opensshPackages` since `by-name` doesn't allow `openssh` to be an override of it. Anyone switching to the top-level packages will have their `/etc/ssh` config applied, which was silently ignored before.
+- Package tests for HPN and GSSAPI now use their own `ssh` client and initrd `sshd`, instead of the main `openssh`. This also makes it so that the no-openssl and no-PAM servers in the package tests now actually lack openssl and PAM.
 
 ## Things done
 
@@ -28,16 +27,16 @@ With `hardware.keyboard.qmk.keychronSupport` enabled, `keychron-udev-rules` stil
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
+  - [x] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
+  - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -54,5 +53,5 @@ With `hardware.keyboard.qmk.keychronSupport` enabled, `keychron-udev-rules` stil
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607710
-base-commit: f7caf859004d392f1448b7e6dbd3ef435fc1cc61
+GitHub: https://github.com/NixOS/nixpkgs/pull/608718
+base-commit: 8cf47130718914e60395f3aac155677b2682833b
