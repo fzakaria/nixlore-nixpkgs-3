@@ -1,19 +1,27 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: fix nspawn setup when /var is not writable
-Date: Mon, 28 Dec 2026 08:51:39 +0000
-Message-ID: <608391.r6528021099@nixpkgs.nixlore.dev>
-In-Reply-To: <608391@nixpkgs.nixlore.dev>
-References: <608391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: fix static build
+Date: Mon, 28 Dec 2026 08:52:32 +0000
+Message-ID: <607775.rc5072017345@nixpkgs.nixlore.dev>
+In-Reply-To: <607775.patch.fb1f6e38247c@nixpkgs.nixlore.dev>
+References: <607775@nixpkgs.nixlore.dev> <607775.patch.fb1f6e38247c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608391#pullrequestreview-6528021099
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607775#discussion_r5072017345
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/gn/gnutls/package.nix b/pkgs/by-name/gn/gnutls/package.nix
+> @@ -184,7 +184,13 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    # https://gitlab.com/gnutls/gnutls/-/merge_requests/1925
+> -  disallowedReferences = lib.optional withLeancrypto leancrypto;
+> +  disallowedReferences = lib.optional (withLeancrypto && !stdenv.hostPlatform.isStatic) leancrypto;
+> +
+> +  # TODO: remove static conditional on staging
+> +  outputChecks = lib.optionalAttrs (withLeancrypto && stdenv.hostPlatform.isStatic) {
+> +    out.disallowedReferences = [ leancrypto ];
+> +    dev.disallowedReferences = lib.optional (!stdenv.hostPlatform.isStatic) leancrypto;
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+I don't understand this inner part.  It's conditioned by `isStatic` on the outside and `!isStatic` on the inside, so it never applies.
