@@ -1,41 +1,40 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mumps: 5.9.1 -> 5.9.2
-Date: Mon, 28 Dec 2026 14:40:29 +0000
-Message-ID: <608518.patch.ab6b22f2e9b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ezminc: 2.2.00-unstable-2023-10-06 -> 2.2.00-unstable-2025-05-06
+Date: Mon, 28 Dec 2026 14:40:30 +0000
+Message-ID: <608518.patch.a56fe05d2c0b@nixpkgs.nixlore.dev>
 In-Reply-To: <608518@nixpkgs.nixlore.dev>
 References: <608518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608518/commits/ab6b22f2e9b2ab7301e186565b6fc4957ece7a75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608518/commits/a56fe05d2c0bd0ef25502aa22810538700c322ec
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228144029.pFpt43bzB5wCOgxRHhdImzJbfMyZaZIKklUhd1jvPbI@z>
 
-Changelog: https://mumps-solver.org/index.php?page=dwnld#cl
+for c++17
 ---
- pkgs/by-name/mu/mumps/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ez/ezminc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/mu/mumps/package.nix b/pkgs/by-name/mu/mumps/package.nix
-index 39444a44a5fe..57da88e6b229 100644
---- a/pkgs/by-name/mu/mumps/package.nix
-+++ b/pkgs/by-name/mu/mumps/package.nix
-@@ -49,14 +49,14 @@ let
- in
+diff --git a/pkgs/by-name/ez/ezminc/package.nix b/pkgs/by-name/ez/ezminc/package.nix
+index e2e33b5c5d58..c5e2f38c6850 100644
+--- a/pkgs/by-name/ez/ezminc/package.nix
++++ b/pkgs/by-name/ez/ezminc/package.nix
+@@ -14,13 +14,13 @@
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "mumps";
--  version = "5.9.1";
-+  version = "5.9.2";
+   pname = "EZminc";
+-  version = "2.2.00-unstable-2023-10-06";
++  version = "2.2.00-unstable-2025-05-06";
  
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-   src = fetchzip {
-     url = "https://mumps-solver.org/MUMPS_${finalAttrs.version}.tar.gz";
--    hash = "sha256-DHuOlExYaksyW9UU23ddz8Jbit7nIkMRaHsBmBE+Py8=";
-+    hash = "sha256-I8aq0YzIxs+XZKnK+IpZ0Pwzw0rJx6Z2LlpBMQI3+YQ=";
+   src = fetchFromGitHub {
+     owner = "BIC-MNI";
+     repo = "EZminc";
+-    rev = "5fdf112e837000d155891e423041d7065ea13c3f";
+-    hash = "sha256-0KdFIWRHnIHrau0ysGMVpg3oz01UdIvna1y2I4YEWJw=";
++    rev = "93b347fa88ab2292a6aa557f77e06b3d3aeb8c98"; # ITK5 branch
++    hash = "sha256-oSR5IlAYvBYwnaHRDxnmjkWMXerOITlOPyIgj4nubeU=";
    };
  
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+   postPatch = ''
