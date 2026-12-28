@@ -1,82 +1,24 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnotify: enable structuredAttrs, add pkgConfigModules and test, modernize
-Date: Mon, 28 Dec 2026 22:59:35 +0000
-Message-ID: <608706.patch.1b6340584e20@nixpkgs.nixlore.dev>
-In-Reply-To: <608706@nixpkgs.nixlore.dev>
-References: <608706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/openssh: default to post-quantum key exchange and ECDSA host keys
+Date: Mon, 28 Dec 2026 23:07:20 +0000
+Message-ID: <602306.c8167283159@nixpkgs.nixlore.dev>
+In-Reply-To: <602306@nixpkgs.nixlore.dev>
+References: <602306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608706/commits/1b6340584e20326af82ea795d3febc5ca627b084
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306#issuecomment-8167283159
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228230720.cD0owJsJJAJuvU8qHgK3BvfcB9Ho5s0XU2rxCTyC_NE@z>
 
----
- pkgs/by-name/li/libnotify/package.nix | 23 +++++++++++++++--------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+> However, that's no longer true:
 
-diff --git a/pkgs/by-name/li/libnotify/package.nix b/pkgs/by-name/li/libnotify/package.nix
-index 9d71e6d6a59c..27c109d80821 100644
---- a/pkgs/by-name/li/libnotify/package.nix
-+++ b/pkgs/by-name/li/libnotify/package.nix
-@@ -15,9 +15,10 @@
-     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
-     && stdenv.hostPlatform.emulatorAvailable buildPackages,
-   gobject-introspection,
-+  testers,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libnotify";
-   version = "0.8.9";
- 
-@@ -28,16 +29,16 @@ stdenv.mkDerivation rec {
-   ];
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/libnotify/${lib.versions.majorMinor version}/libnotify-${version}.tar.xz";
-+    url = "mirror://gnome/sources/libnotify/${lib.versions.majorMinor finalAttrs.version}/libnotify-${finalAttrs.version}.tar.xz";
-     hash = "sha256-yQa7CEAn6lEvlKYPv8DMjU8X5LTVJb7TcNB6bYcUySM=";
-   };
- 
-   mesonFlags = [
-     # disable tests as we don't need to depend on GTK 4
--    "-Dtests=false"
--    "-Ddocbook_docs=disabled"
--    "-Dgtk_doc=false"
--    "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
-+    (lib.mesonBool "tests" false)
-+    (lib.mesonEnable "docbook_docs" false)
-+    (lib.mesonBool "gtk_doc" false)
-+    (lib.mesonEnable "introspection" withIntrospection)
-   ];
- 
-   strictDeps = true;
-@@ -61,11 +62,16 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     updateScript = gnome.updateScript {
--      packageName = pname;
-+      packageName = "libnotify";
-       versionPolicy = "none";
-     };
-+    tests.pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Library that sends desktop notifications to a notification daemon";
-     homepage = "https://gitlab.gnome.org/GNOME/libnotify";
-@@ -73,5 +79,6 @@ stdenv.mkDerivation rec {
-     teams = [ lib.teams.gnome ];
-     mainProgram = "notify-send";
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "libnotify" ];
-   };
--}
-+})
+I think it's still in the air. To my understanding the Anthropic result doesn't explain why those seeds were picked, just that they were timestamps (in fact it shows the P-256 and P-224 runs passed over valid curves before reaching the published ones). But it seems to have restored trust for enough people that the ecosystem is converging on p384 anyway
+
+> P-521 is rarely used in practice, slower
+
+When I tried this out of curiosity, I found that P-521 had >2.5x signs/sec and >1.2x verifies/sec compared to P-384 :p (no clue why, I'm probably an outlier)
+
++1 for p384 and mldsa87-p384, though
