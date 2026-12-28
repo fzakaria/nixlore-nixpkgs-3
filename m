@@ -1,56 +1,43 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] home-assistant: 2026.12.3 -> 2026.12.4
-Date: Mon, 28 Dec 2026 20:14:44 +0000
-Message-ID: <608646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.aiohue: 4.9.3 -> 4.9.5
+Date: Mon, 28 Dec 2026 20:14:45 +0000
+Message-ID: <608646.patch.02f74747f27e@nixpkgs.nixlore.dev>
+In-Reply-To: <608646@nixpkgs.nixlore.dev>
+References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/02f74747f27e65b2e7f7d66f83d2e711ee46b5c3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228201444.zJRsLNAx4crjAVy8sVkFxb6ImEj9nlzVPp5zeRdmIRg@z>
+Message-ID: <20261228201445.4nrCrHeC4mQ9XYynZNsbYemj45Z2KqUvgH-myVcWe64@z>
 
-Diff: https://github.com/home-assistant/core/compare/2026.12.3...2026.12.4
+Diff: https://github.com/home-assistant-libs/aiohue/compare/4.9.3...4.9.5
 
-Changelog: https://github.com/home-assistant/core/releases/tag/2026.12.4
-
-closes https://github.com/NixOS/nixpkgs/pull/607685
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/home-assistant-libs/aiohue/releases/tag/4.9.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608646
-base-commit: 848ed9dc0aa0845d9b5297e0156f037aa12f2863
+ pkgs/development/python-modules/aiohue/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiohue/default.nix b/pkgs/development/python-modules/aiohue/default.nix
+index b84aea1acf6c..468ccffd62e9 100644
+--- a/pkgs/development/python-modules/aiohue/default.nix
++++ b/pkgs/development/python-modules/aiohue/default.nix
+@@ -14,14 +14,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "aiohue";
+-  version = "4.9.3";
++  version = "4.9.5";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "home-assistant-libs";
+     repo = "aiohue";
+     tag = finalAttrs.version;
+-    hash = "sha256-sNWNs6tqNrVlojPt8YtMDYRMuh5td0D7Co1zEAKnLAQ=";
++    hash = "sha256-GFxSCJNdRJcazkTpS2GtyckDMyRtXNGAXF27IK5mpS0=";
+   };
+ 
+   postPatch = ''
