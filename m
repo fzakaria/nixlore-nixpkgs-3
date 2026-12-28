@@ -1,58 +1,215 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hmcl: add libstdc++ for Minecraft 26.1
-Date: Mon, 28 Dec 2026 09:49:09 +0000
-Message-ID: <608377.c8146286393@nixpkgs.nixlore.dev>
-In-Reply-To: <608377@nixpkgs.nixlore.dev>
-References: <608377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] alive2: 21.0 -> 23.0
+Date: Mon, 28 Dec 2026 09:49:20 +0000
+Message-ID: <608292.c8146290936@nixpkgs.nixlore.dev>
+In-Reply-To: <608292@nixpkgs.nixlore.dev>
+References: <608292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608377#issuecomment-8146286393
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608292#issuecomment-8146290936
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :white_check_mark: `npb` result for [#608292](https://github.com/NixOS/nixpkgs/pull/608292)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/52265148093/attempts/1
 
-Command: `nixpkgs-review pr 608377`
-Commit: [`915206d1c5b2eb6ad95dee8671c9a7c26a0e6193`](https://github.com/NixOS/nixpkgs/commit/915206d1c5b2eb6ad95dee8671c9a7c26a0e6193) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/915206d1c5b2eb6ad95dee8671c9a7c26a0e6193..pull/608377/head))
-Merge: [`505897fe4cecb2db111ab08af2de4c4bfd0d4cae`](https://github.com/NixOS/nixpkgs/commit/505897fe4cecb2db111ab08af2de4c4bfd0d4cae)
+#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · e73a6a5050e659d2ff6a632cd2bb218002e508a3 → e73a6a5050e659d2ff6a632cd2bb218002e508a3\* (`aarch64-linux`, `x86_64-linux`)
 
-Triggered by @Misaka13514 (54669781)
-Logs: https://github.com/Misaka13514/nixpkgs-review-gha/actions/runs/52269178143/attempts/1
+Expand this for more info
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
-  ' \
-  /nix/store/bxah9dqcbpf8bi758g22pfd3gjw666hn-hmcl-3.17.3
+To reproduce this, run:
+```sh
+npb -s aarch64-linux -s x86_64-linux --base e73a6a5050e659d2ff6a632cd2bb218002e508a3 --head e73a6a5050e659d2ff6a632cd2bb218002e508a3 --patch /dev/stdin <<'PATCH'
+diff --git a/pkgs/by-name/al/alive2/package.nix b/pkgs/by-name/al/alive2/package.nix
+index 907b2201746cfacebdd04d1f03380bf43ad296f7..5a932db89f5688dd5631b3b0639897c66725a090 100644
+--- a/pkgs/by-name/al/alive2/package.nix
++++ b/pkgs/by-name/al/alive2/package.nix
+@@ -1,38 +1,54 @@
+ {
+   lib,
+-  clangStdenv,
++  llvmPackages,
+   fetchFromGitHub,
++  fetchpatch,
+   re2c,
+   z3,
+   hiredis,
+-  llvm,
+   cmake,
+   ninja,
++  perl,
++  python3,
+   nix-update-script,
+ }:
+-
+-clangStdenv.mkDerivation (finalAttrs: {
++llvmPackages.stdenv.mkDerivation (finalAttrs: {
+   pname = "alive2";
+-  version = "21.0";
++  version = "23.0";
++
++  strictDeps = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "AliveToolkit";
+     repo = "alive2";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LL6/Epn6iHQJGKb8PX+U6zvXK/WTlvOIJPr6JuGRsSU=";
++    hash = "sha256-Aaktd78j9lwcme8HS6+Ex1vL9++V71q2vt1hYMVMsCI=";
+   };
+ 
++  patches = [
++    # Fix value conversion of null splat vectors on LLVM 23
++    (fetchpatch {
++      url = "https://github.com/AliveToolkit/alive2/commit/c5619c8a99b3cb9d4adb656e067297ecd8afd3f4.patch";
++      hash = "sha256-SslwA3PF+FkmroupJMI/gaUqchHOXb6o0TQszav+7WY=";
++    })
++    # Support LLVM Attribute::NoFree for LLVM 23 tests. Kept as a local patch
++    # instead of fetchpatch because upstream's commit (168974ae) also adds
++    # Attribute::NoFreeObj, which does not exist until LLVM 24.
++    ./support-nofree.patch
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     ninja
+     re2c
+   ];
++
+   buildInputs = [
+     z3
+     hiredis
+-    llvm
++    llvmPackages.llvm
+   ];
+-  strictDeps = true;
+ 
+   cmakeFlags = [
+     (lib.cmakeFeature "BUILD_TV" "1")
+@@ -42,24 +58,40 @@ clangStdenv.mkDerivation (finalAttrs: {
+     substituteInPlace CMakeLists.txt \
+       --replace-fail '-Werror' "" \
+       --replace-fail 'find_package(Git REQUIRED)' ""
++    substituteInPlace scripts/alivecc.in \
++      --replace-fail '@LLVM_BINARY_DIR@/bin/clang' '${lib.getExe' llvmPackages.stdenv.cc "clang"}'
++    substituteInPlace scripts/opt-alive.sh.in \
++      --replace-fail '@LLVM_BINARY_DIR@/bin/opt' '${lib.getExe' llvmPackages.llvm "opt"}'
+   '';
+ 
+   env = {
+     ALIVE2_HOME = "$PWD";
+-    LLVM2_HOME = "${llvm}";
++    LLVM2_HOME = "${llvmPackages.llvm}";
+     LLVM2_BUILD = "$LLVM2_HOME/build";
+   };
+ 
++  preConfigure = ''
++    appendToVar cmakeFlags "-DTEST_NTHREADS=$NIX_BUILD_CORES"
++  '';
++
+   preBuild = ''
+     mkdir -p build
+   '';
+ 
++  doCheck = true;
++  checkTarget = "check";
++  nativeCheckInputs = [
++    perl
++    python3
++  ];
++  preCheck = ''
++    patchShebangs opt-alive-test.sh alivecc alive++
++  '';
++
+   installPhase = ''
+     runHook preInstall
+     mkdir -p $out/bin
+-    cp alive $out/bin/
+-    cp alive-jobserver $out/bin/
+-    cp alive-tv $out/bin/
++    cp alive alive-jobserver alive-tv $out/bin/
+     rm -rf $out/bin/CMakeFiles $out/bin/*.o
+     runHook postInstall
+   '';
+@@ -71,8 +103,8 @@ clangStdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/AliveToolkit/alive2";
+     license = lib.licenses.mit;
+     platforms = lib.platforms.all;
++    mainProgram = "alive";
+     maintainers = with lib.maintainers; [ shogo ];
+     teams = [ lib.teams.ngi ];
+-    mainProgram = "alive";
+   };
+ })
+diff --git a/pkgs/by-name/al/alive2/support-nofree.patch b/pkgs/by-name/al/alive2/support-nofree.patch
+new file mode 100644
+index 0000000000000000000000000000000000000000..fff9d52f202a2947c962f09dc0c7fc3d276b5911
+--- /dev/null
++++ b/pkgs/by-name/al/alive2/support-nofree.patch
+@@ -0,0 +1,40 @@
++diff --git a/ir/attrs.cpp b/ir/attrs.cpp
++index 92d26456e..7735ea27c 100644
++--- a/ir/attrs.cpp
+++++ b/ir/attrs.cpp
++@@ -63,6 +63,8 @@ ostream& operator<<(ostream &os, const ParamAttrs &attr) {
++   }
++   if (attr.has(ParamAttrs::Writable))
++     os << "writable ";
+++  if (attr.has(ParamAttrs::NoFree))
+++    os << "nofree ";
++   if (!attr.initializes.empty()) {
++     os << "initializes(";
++     bool first = true;
++diff --git a/ir/attrs.h b/ir/attrs.h
++index 9ba88e959..a992cfcb1 100644
++--- a/ir/attrs.h
+++++ b/ir/attrs.h
++@@ -71,6 +71,7 @@ class ParamAttrs final {
++                    ZeroExt = 1<<13, SignExt = 1<<14, InReg = 1<<15,
++                    NoFPClass = 1<<16, DeadOnUnwind = 1<<17,
++                    Writable = 1<<18, DeadOnReturn = 1<<19,
+++                   NoFree = 1<<20,
++                    IsArg = 1<<31 // used internally to make values as arguments
++                   };
++ 
++diff --git a/llvm_util/llvm2alive.cpp b/llvm_util/llvm2alive.cpp
++index cdec19fca..8aa75aa82 100644
++--- a/llvm_util/llvm2alive.cpp
+++++ b/llvm_util/llvm2alive.cpp
++@@ -1696,6 +1696,10 @@ class llvm2alive_ : public llvm::InstVisitor<llvm2alive_, unique_ptr<Instr>> {
++         ranges::sort(attrs.initializes);
++         break;
++ 
+++      case llvm::Attribute::NoFree:
+++        attrs.set(ParamAttrs::NoFree);
+++        break;
+++
++       default:
++         // If it is call site, it should be added at approximation list
++         if (!is_callsite)
+PATCH
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
-  ' \
-  /nix/store/661jbgdyy9ma9damwkgkvlswwfqqcqm3-hmcl-3.17.3
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- hmcl
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- hmcl
+❌ → ✅ · 1 package
+- `alive2`
+
+---
+
+---
+### `x86_64-linux`
+
+❌ → ✅ · 1 package
+- `alive2`
