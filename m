@@ -1,32 +1,34 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/74] python3Packages.yeelight: unpin flit-core
-Date: Mon, 28 Dec 2026 20:14:51 +0000
-Message-ID: <608646.patch.19f87f1a0e3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/74] python3Packages.pyvicare: unpin deprecated
+Date: Mon, 28 Dec 2026 20:14:52 +0000
+Message-ID: <608646.patch.cba2eaa6e3f2@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/19f87f1a0e3d563659acc3992943a35612fee5f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/cba2eaa6e3f21c32976593a3a3bde2254b863e9d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228201451.kkbpGxX_VbDgIa5BmME_GYWKcnsZCkOxjA-iJQxmz-Q@z>
+Message-ID: <20261228201452.4HuFFf_nWTptlOHoL2sLp7yn3_JQpT1WaRC9f1N5zGE@z>
 
 ---
- pkgs/development/python-modules/yeelight/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/pyvicare/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/yeelight/default.nix b/pkgs/development/python-modules/yeelight/default.nix
-index 033e7761114c..1841f826cc71 100644
---- a/pkgs/development/python-modules/yeelight/default.nix
-+++ b/pkgs/development/python-modules/yeelight/default.nix
-@@ -19,6 +19,8 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-TrajX5a67MJhtixjnnCJ4aw5NleNHg0gwAORz0NaXiU=";
-   };
+diff --git a/pkgs/development/python-modules/pyvicare/default.nix b/pkgs/development/python-modules/pyvicare/default.nix
+index c30e9bbca4a5..b2af07a2c243 100644
+--- a/pkgs/development/python-modules/pyvicare/default.nix
++++ b/pkgs/development/python-modules/pyvicare/default.nix
+@@ -27,6 +27,10 @@ buildPythonPackage (finalAttrs: {
  
-+  pythonRelaxBuildSystem = [ "flit-core" ];
+   nativeBuildInputs = [ pyprojectVersionPatchHook ];
+ 
++  pythonRelaxDeps = [
++    "deprecated"
++  ];
 +
-   build-system = [ flit-core ];
- 
-   dependencies = [ ifaddr ];
+   dependencies = [
+     authlib
+     deprecated
