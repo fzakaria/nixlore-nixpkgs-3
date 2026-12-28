@@ -1,140 +1,51 @@
-From: "VTimofeenko" <VTimofeenko@users.noreply.github.com>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python314Packages.aioruckus
-Date: Mon, 28 Dec 2026 18:50:36 +0000
-Message-ID: <608610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/h2o: fix typo in CapabilityBoundingSet
+Date: Mon, 28 Dec 2026 18:50:58 +0000
+Message-ID: <608611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608610
-X-GitHub-Login: VTimofeenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608611
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+`CapabilitiesBoundingSet` isn't a valid systemd config name. I suspect that this was a simple typo.
 
-- Unstable (27.05)
+## Things done
 
-### Steps to reproduce
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-1. `nix build --no-link nixpkgs-unstable#python314Packages.aioruckus`
-2. Observe error in log
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Can Hydra reproduce this build failure?
-
-Hydra is currently rebuilding this package.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-> Executing pythonMetadataCheckPhase
-       > Running phase: pytestCheckPhase
-       > Executing pytestCheckPhase
-       > pytest flags: -m pytest -k not\ \(test_ap_info\)\ and\ not\ \(test_authentication_error\)\ and\ not\ \(test_connect_success\)\ and\ not\ \(test_curr
-ent_active_clients\)\ and\ not\ \(test_mesh_info\)\ and\ not\ \(test_system_info\)\ and\ not\ \(test_r1_connect_no_webserver_error\)
-       > INTERNALERROR> Traceback (most recent call last):
-       > INTERNALERROR>   File "/nix/store/pj1jrpvasywq3wgdjs296hxrrg62iw14-python3.14-pytest-9.2.0/lib/python3.14/site-packages/_pytest/main.py", line 329,
-in wrap_session
-       > INTERNALERROR>     config._do_configure()
-       > INTERNALERROR>     ~~~~~~~~~~~~~~~~~~~~^^
-       > INTERNALERROR>   File "/nix/store/pj1jrpvasywq3wgdjs296hxrrg62iw14-python3.14-pytest-9.2.0/lib/python3.14/site-packages/_pytest/config/__init__.py",
- line 1370, in _do_configure
-       > INTERNALERROR>     self.hook.pytest_configure.call_historic(kwargs=dict(config=self))
-       > INTERNALERROR>     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-       > INTERNALERROR>   File "/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_caller.py", line 222
-, in call_historic
-       > INTERNALERROR>     res = self._hookexec(self.name, self._hookimpls.copy(), kwargs, False)
-       > INTERNALERROR>   File "/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_manager.py", line 18
-3, in _hookexec
-       > INTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
-       > INTERNALERROR>            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-       > INTERNALERROR>   File "/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_execution.py", line
-195, in _multicall
-       > INTERNALERROR>     raise exception
-       > INTERNALERROR>   File "/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_execution.py", line
-147, in _multicall
-       > INTERNALERROR>     res = hook_impl.function(*args)
-       > INTERNALERROR>   File "/nix/store/x9fiih63kvvqszhml7am9xf29calsgav-python3.14-pytest-asyncio-1.5.0/lib/python3.14/site-packages/pytest_asyncio/plugi
-n.py", line 306, in pytest_configure
-       > INTERNALERROR>     warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
-       > INTERNALERROR>     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-       > INTERNALERROR> pytest.PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
-       > INTERNALERROR> The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the
-loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future.
-Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
-```
-
-### Additional context
-
-My home-assistant install pulls in `ruckus_unleashed` component which needs `aioruckus`. Looks like the main error is
-
-    pytest.PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
-
-which (if my understanding is correct) gets promoted to an error due to not matching the [filterwarnings](https://github.com/ms264556/aioruckus/blob/main/pyproject.toml#L81) of `"error"|"ignore::DeprecationWarning:aiohttp.*"`.
-
-Fix that worked for me is adding `"-o" "asyncio_default_fixture_loop_scope=function"` to the `pytestFlags`. Nevermind `doInstallCheck`.
-
-```patch
-{
-   services.home-assistant = {
-     enable = true;
--    package = pkgs-unstable.home-assistant.overrideAttrs { doInstallCheck = false; };
-+    # TODO: drop aioruckus override once nixpkgs fixes pytest-asyncio 1.5.0
-+    # PytestDeprecationWarning (asyncio_default_fixture_loop_scope unset + filterwarnings=error).
-+    package =
-+      (pkgs-unstable.home-assistant.override {
-+        packageOverrides = _self: super: {
-+          aioruckus = super.aioruckus.overridePythonAttrs (old: {
-+            pytestFlags = (old.pytestFlags or [ ]) ++ [
-+              "-o"
-+              "asyncio_default_fixture_loop_scope=function"
-+            ];
-+          });
-+        };
-+      }).overrideAttrs
-+        { doInstallCheck = false; };
-     extraComponents = [
-       "isal"
-       # Components required to complete the onboarding
-```
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.3.9, NixOS, 26.11 (Zokor), 26.11.20261227.6aa7b2c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.6`
- - channels(root): `"nixos"`
- - channels(spacecadet): `"nix-unstable"`
- - nixpkgs: `/nix/store/fz4ln015f32x8dikw3wzak1dl15ig66w-source`
-
-
-### Notify maintainers
-
-@fabaff
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/608610
+GitHub: https://github.com/NixOS/nixpkgs/pull/608611
+base-commit: b6cf786379094f51da76d4b609ef319898adac1b
