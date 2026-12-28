@@ -1,17 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] do-agent: 3.18.17 -> 3.18.18
-Date: Mon, 28 Dec 2026 20:51:53 +0000
-Message-ID: <608188.r6536329042@nixpkgs.nixlore.dev>
-In-Reply-To: <608188@nixpkgs.nixlore.dev>
-References: <608188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: expose Electron channels separately from Phoenix
+Date: Mon, 28 Dec 2026 20:52:29 +0000
+Message-ID: <608133.rc5078726022@nixpkgs.nixlore.dev>
+In-Reply-To: <608133.rc5076903459@nixpkgs.nixlore.dev>
+References: <608133@nixpkgs.nixlore.dev> <608133.rc5076903459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608188#pullrequestreview-6536329042
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608133#discussion_r5078726022
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7624,6 +7624,11 @@ with pkgs;
+>  
+>    inherit (callPackage ../development/tools/devpod { }) devpod devpod-desktop;
+>  
+> +  discord = discord-electron;
+> +  discord-ptb = discord-electron-ptb;
+> +  discord-canary = discord-electron-canary;
+> +  discord-development = discord-electron-development;
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Yea, I'll keep it to master only
