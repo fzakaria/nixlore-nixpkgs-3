@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/63] perlPackages.CGIPSGI: 0.15 -> 0.17
-Date: Mon, 28 Dec 2026 03:12:49 +0000
-Message-ID: <608321.patch.3891f74cd6e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/63] perlPackages.HTTPBody: 1.24_01 -> 1.25
+Date: Mon, 28 Dec 2026 03:12:50 +0000
+Message-ID: <608321.patch.12cd6c48f228@nixpkgs.nixlore.dev>
 In-Reply-To: <608321@nixpkgs.nixlore.dev>
 References: <608321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/3891f74cd6e773ccd151d514da8cf49033606d3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/12cd6c48f228f51e404a9cd8893fc9f92c0fa298
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- pkgs/top-level/perl-packages.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 40bfb770b4ad..8caccaabc197 100644
+index 8caccaabc197..21c15cc37224 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -4711,13 +4711,14 @@ with self;
-     };
-   };
+@@ -16947,10 +16947,10 @@ with self;
  
--  CGIPSGI = buildPerlPackage {
-+  CGIPSGI = buildPerlModule {
-     pname = "CGI-PSGI";
--    version = "0.15";
-+    version = "0.17";
+   HTTPBody = buildPerlPackage {
+     pname = "HTTP-Body";
+-    version = "1.24_01";
++    version = "1.25";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/CGI-PSGI-0.15.tar.gz";
--      hash = "sha256-xQ3LEL+EhqmEO67QMq2J2Hn/L0HJkzQt6tYvlHpZjZE=";
-+      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/CGI-PSGI-0.17.tar.gz";
-+      hash = "sha256-iGuyhz/Dzfu9E0h8/V9SujtkvhW5mj+z3z55NAgkMcM=";
+-      url = "mirror://cpan/authors/id/G/GE/GETTY/HTTP-Body-1.24_01.tar.gz";
+-      hash = "sha256-lvoSm0qQMhz7N1QZcyPgEz3ekYUCkQt2R20HFn3FO2o=";
++      url = "mirror://cpan/authors/id/G/GE/GETTY/HTTP-Body-1.25.tar.gz";
++      hash = "sha256-FgRa6I0x6TVJsUSwmEikgnCNrWjSq0iB7xap4UEbVQU=";
      };
-+    buildInputs = [ ModuleBuildTiny ];
-     propagatedBuildInputs = [ CGI ];
-     meta = {
-       description = "Adapt CGI.pm to the PSGI protocol";
+     buildInputs = [ TestDeep ];
+     propagatedBuildInputs = [ HTTPMessage ];
