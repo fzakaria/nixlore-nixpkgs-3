@@ -1,29 +1,32 @@
-From: "lucperkins" <lucperkins@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/netfoil: fix typo in SystemCallArchitectures
-Date: Mon, 28 Dec 2026 18:56:51 +0000
-Message-ID: <608612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openlogi: add libraries to the agent executable
+Date: Mon, 28 Dec 2026 19:01:38 +0000
+Message-ID: <608614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608612
-X-GitHub-Login: lucperkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608614
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228185651.UoHVAO97Y11qZM-Q267QNwhjSspRQeS4KxqgxZjYjqg@z>
 
-Appears to be a simple typo. Caught by [systemd.nix](https://github.com/lucperkins/systemd.nix).
+OpenLogi per-app profiles currently doesn't work because the agent process can't load the Wayland library:
+```bash
+DEBUG openlogi_hook::linux::foreground::wlr_foreign_toplevel: wlr-foreign-toplevel: no Wayland connection: The wayland library could not be loaded
+```
+This PR wraps `openlogi-agent` with the same wrapper as the desktop app and overlay.
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +51,5 @@ Appears to be a simple typo. Caught by [systemd.nix](https://github.com/lucperki
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608612
-base-commit: 9f1dfc6d38d37fd6a3968aae1247cb414a0acf38
+GitHub: https://github.com/NixOS/nixpkgs/pull/608614
+base-commit: d8c4bce4908340efdbf065493ed18230778b5d6e
