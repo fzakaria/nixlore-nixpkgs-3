@@ -1,31 +1,15 @@
-From: =?utf-8?q?Fr=C3=A9d=C3=A9ric_Christ?= <dev@ntr.li>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-telegram: fix build by disabling pythonMetadataCheckPhase
-Date: Mon, 28 Dec 2026 12:23:55 +0000
-Message-ID: <608445.patch.7cc813eb3563@nixpkgs.nixlore.dev>
-In-Reply-To: <608445@nixpkgs.nixlore.dev>
-References: <608445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rio: 0.5.32 -> 0.6.0
+Date: Mon, 28 Dec 2026 12:29:03 +0000
+Message-ID: <607973.merged.1798460943@nixpkgs.nixlore.dev>
+In-Reply-To: <607973@nixpkgs.nixlore.dev>
+References: <607973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608445/commits/7cc813eb356324002ee4b35da372706eed647a70
-X-GitHub-Login: frederictobiasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607973
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mautrix-telegram/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/ma/mautrix-telegram/package.nix b/pkgs/by-name/ma/mautrix-telegram/package.nix
-index 2f6546a74b33..b723d1ba16a1 100644
---- a/pkgs/by-name/ma/mautrix-telegram/package.nix
-+++ b/pkgs/by-name/ma/mautrix-telegram/package.nix
-@@ -103,6 +103,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
- 
-   # has no tests
-   doCheck = false;
-+  # metadata is broken
-+  dontCheckPythonMetadata = true;
- 
-   meta = {
-     homepage = "https://github.com/mautrix/telegram";
+Merged into master as 48c0d6e4781793d22fb1958df8fd908b1443ee01.
