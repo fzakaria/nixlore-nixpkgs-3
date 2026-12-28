@@ -1,40 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] ipxe: enable structuredAttrs
-Date: Mon, 28 Dec 2026 00:54:44 +0000
-Message-ID: <608285.patch.edc3f88d4d3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] pacemaker: enable structuredAttrs
+Date: Mon, 28 Dec 2026 00:54:45 +0000
+Message-ID: <608285.patch.88c01c1ea92e@nixpkgs.nixlore.dev>
 In-Reply-To: <608285@nixpkgs.nixlore.dev>
 References: <608285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/edc3f88d4d3dd2948f43ae67b543c3e2e02549bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/88c01c1ea92eac9b1719c8e9886058bafb037e10
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ip/ipxe/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/pa/pacemaker/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/ip/ipxe/package.nix b/pkgs/by-name/ip/ipxe/package.nix
-index 4d614d1b019c..8795d24d7eb4 100644
---- a/pkgs/by-name/ip/ipxe/package.nix
-+++ b/pkgs/by-name/ip/ipxe/package.nix
-@@ -163,7 +163,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   # Calling syslinux on a FAT image isn't going to work on Aarch64.
-   postPatch = optionalString isAarch64 ''
--    substituteInPlace src/util/genfsimg --replace-fail "	syslinux " "	true "
-+    substituteInPlace src/util/genfsimg --replace-fail "  syslinux " "  true "
-   '';
- 
-   configurePhase = ''
-@@ -202,6 +202,8 @@ stdenv.mkDerivation (finalAttrs: {
-     updateScript = nix-update-script { };
+diff --git a/pkgs/by-name/pa/pacemaker/package.nix b/pkgs/by-name/pa/pacemaker/package.nix
+index 623acaf141d2..86ed29f4ea3b 100644
+--- a/pkgs/by-name/pa/pacemaker/package.nix
++++ b/pkgs/by-name/pa/pacemaker/package.nix
+@@ -138,6 +138,8 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (nixosTests) pacemaker;
    };
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "Network boot firmware";
-     homepage = "https://ipxe.org/";
+     homepage = "https://clusterlabs.org/pacemaker/";
+     description = "Open source, high availability resource manager suitable for both small and large clusters";
