@@ -1,27 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] cudaPackages: various updates, circa 2026-12-27
-Date: Mon, 28 Dec 2026 03:59:07 +0000
-Message-ID: <608339.r6525780176@nixpkgs.nixlore.dev>
-In-Reply-To: <608339@nixpkgs.nixlore.dev>
-References: <608339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.triton: fix CUDA tool lookup and SM 8.9 GPU checks
+Date: Mon, 28 Dec 2026 16:31:06 +0000
+Message-ID: <608562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608339#pullrequestreview-6525780176
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608562
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228035907.zfBKlbh7mKL-9qNocXCY62ZB7FIG5J7KWO65-mFngC0@z>
+Message-ID: <20261228163106.DzVs3HjFdyWGa8ILRh7MgoS-l_LK7E41iUQ1v9Y0l8o@z>
 
-Thanks for contributing to the documentation.
+https://hydra.nixos-cuda.org/build/1640327
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+https://github.com/triton-lang/triton/pull/11666
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+https://github.com/triton-lang/triton/pull/13010
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+
+## Things done
+
+- Built on platform:
+  - [x] aarch64-linux
+
+Assisted-by: Freehand (OpenAI gpt-6.3-astra)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608562
+base-commit: d92fa4bdfd91082f3a58f5483715dd4e6ed3f696
