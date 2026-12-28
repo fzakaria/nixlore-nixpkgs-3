@@ -1,27 +1,19 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kache: 2.5.1 -> 2.6.1
-Date: Mon, 28 Dec 2026 12:00:16 +0000
-Message-ID: <608438.c8149513038@nixpkgs.nixlore.dev>
-In-Reply-To: <608438@nixpkgs.nixlore.dev>
-References: <608438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: fix build with `pythonSupport = false`
+Date: Mon, 28 Dec 2026 12:00:29 +0000
+Message-ID: <608434.r6530055761@nixpkgs.nixlore.dev>
+In-Reply-To: <608434@nixpkgs.nixlore.dev>
+References: <608434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608438#issuecomment-8149513038
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608434#pullrequestreview-6530055761
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 608438`
-Commit: `30ed9a891a466d5b9d8d1e1091920304cfbe1930`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- kache
+The PR's base branch is set to `master`, but this PR causes 8277 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
