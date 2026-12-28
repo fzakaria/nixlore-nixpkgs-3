@@ -1,35 +1,53 @@
-From: "Cosipa" <Cosipa@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fido2-manage: 0-unstable-2025-06-06 -> 0.2.3
-Date: Mon, 28 Dec 2026 23:47:43 +0000
-Message-ID: <598263.c8168203724@nixpkgs.nixlore.dev>
-In-Reply-To: <598263@nixpkgs.nixlore.dev>
-References: <598263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notemap: switch from libressl to libretls
+Date: Mon, 28 Dec 2026 23:48:51 +0000
+Message-ID: <608732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598263#issuecomment-8168203724
-X-GitHub-Login: Cosipa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608732
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @paepckehh, thanks for working on this!
+LibreTLS is a shim aroud openssl, it is explicitly mentioned upstream: https://git.causal.agency/notemap/about/
 
-As @magicquark already pointed out, I also have an open PR targeting the same release: #585745.
+This PR is motivated by reducing our libressl usage to consolidate used crypto libraries
 
-I've read both our implementations, and here are a few things I am doing differently:
-- In addition to token2-piv-tool, I also expose the three companion CLI utilities (token2-fido2-token, token2-fido2-cred and token2-fido2-assert).
-- I apply both upstream token2 libfido2 patches, including upstream's JSON output support for `token2-fido2-token`, which only makes sense if we include that cli in the final package.
-- I use cargoHash with the existing upstream Cargo.lock, avoiding the need to maintain a separate copy in nixpkgs, not sure what is the better approach tho.
-- I don't exclude the non-hardware PIV test suite `test_parse_key`. I submitted an upstream fix (https://github.com/token2/fido2-manage/pull/70) for the test_parse_key issue, which was merged and included in 0.2.3.
-- The existing unstable package explicitly supports Darwin, which I've attempted to preserve in my implementation. I would appreciate someone with access to macOS verifying the build and runtime.
+## Things done
 
-I like the additional CLI error-handling smoke tests and the exposure of the helper derivations through passthru in your implementation, and would be happy to incorporate those into mine. 
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-I've also noticed some of the review feedback here applies to my implementation as well, particularly the meta.description guidelines and 
-the use of CMake helper functions in libfido2.nix.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Given the overlap, would you be open to consolidating our efforts around #585745? I'd also be happy to add you on the maintainer list if you're interested.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-I'd appreciate your thoughts, as well as those of @SuperSandro2000, @magicquark and @Srylax, on how is the best way to proceed.
-
-Thanks!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608732
+base-commit: a5cf7cd11183bdc67716d69a870cdccd8db5ef6f
