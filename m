@@ -1,30 +1,41 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstPackages: sync with Typst Universe as of 2026-12-27
+Subject: Re: [PATCH 0/1] libretro.mame: fix build on darwin
 Date: Mon, 28 Dec 2026 21:36:53 +0000
-Message-ID: <608472.c8165077780@nixpkgs.nixlore.dev>
-In-Reply-To: <608472@nixpkgs.nixlore.dev>
-References: <608472@nixpkgs.nixlore.dev>
+Message-ID: <608490.c8165077921@nixpkgs.nixlore.dev>
+In-Reply-To: <608490@nixpkgs.nixlore.dev>
+References: <608490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608472#issuecomment-8165077780
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608490#issuecomment-8165077921
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol this needs a revert since this'd block nixos-unstable.
-https://github.com/NixOS/nixpkgs/pull/595040#issuecomment-7296922864
+## `nixpkgs-review` result
 
-```toml
-[zettyp-core."0.1.0"]
-...
-typstDeps = [
-    "zettyp-lsp_0_1_0",
-]
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-[zettyp-lsp."0.1.0"]
-...
-typstDeps = [
-    "zettyp-core_0_1_0",
-]
-```
+Command: `nixpkgs-review pr 608490 --package libretro.mame`
+Commit: `2d95105100609e46bf11be3d8bcef676f89e7abb`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- libretro.mame
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- libretro.mame
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- libretro.mame
