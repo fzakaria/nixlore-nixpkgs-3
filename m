@@ -1,17 +1,15 @@
-From: "noornee" <noornee@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerospace: 0.21.3-Beta -> 0.23.0-Beta
-Date: Mon, 28 Dec 2026 09:17:29 +0000
-Message-ID: <601806.r6528297299@nixpkgs.nixlore.dev>
-In-Reply-To: <601806@nixpkgs.nixlore.dev>
-References: <601806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen: enable structuredAttrs
+Date: Mon, 28 Dec 2026 09:18:34 +0000
+Message-ID: <607807.merged.1798449514@nixpkgs.nixlore.dev>
+In-Reply-To: <607807@nixpkgs.nixlore.dev>
+References: <607807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601806#pullrequestreview-6528297299
-X-GitHub-Login: noornee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607807
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: noornee <noornee@users.noreply.github.com>
+Merged into master as e73a6a5050e659d2ff6a632cd2bb218002e508a3.
