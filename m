@@ -1,29 +1,24 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: disable CoreFoundation in bundled gettext on darwin
-Date: Mon, 28 Dec 2026 11:46:48 +0000
-Message-ID: <565511.c8149187447@nixpkgs.nixlore.dev>
-In-Reply-To: <565511@nixpkgs.nixlore.dev>
-References: <565511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] tagainijisho: fix build with sqlite 3.54
+Date: Mon, 28 Dec 2026 11:46:56 +0000
+Message-ID: <608433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565511#issuecomment-8149187447
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608433
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@booxter I'm sorry for the ping but could you please take a look at this?
-Hydra have been randomly segfaulting darwin builds for some time and this seems related.
+Bot-based backport to `release-26.11`, triggered by a label in #605401.
 
-Some recent failures I noticed:
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-Package | Failed (UTC) | Hydra log
--- | -- | --
-dolphin-emu-primehack | Dec 24, 15:18 | [358691838, step 1](https://hydra.nixos.org/build/358691838/step/1/log/raw)
-gqrx-gr-audio | Dec 27, 14:21 | [358929603, step 1](https://hydra.nixos.org/build/358929603/step/1/log/raw)
-powermanga | Dec 27, 14:21 | [358929965, step 2](https://hydra.nixos.org/build/358929965/step/2/log/raw)
-qalculate-qt | Dec 26, 22:28 | [358920818, step 1](https://hydra.nixos.org/build/358920818/step/1/log/raw)
-supersonic | Dec 28, 06:44 | [358945187, step 1](https://hydra.nixos.org/build/358945187/step/1/log/raw)
-vicinae | Dec 26, 22:39 | [358921171, step 2](https://hydra.nixos.org/build/358921171/step/2/log/raw)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608433
+base-commit: 7ebab07ce50ca5a7c5f43cb7b5c8e483e20cd030
