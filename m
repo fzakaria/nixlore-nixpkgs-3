@@ -1,61 +1,71 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/32] cudaPackages_13_5.cuco: 0-unstable-2026-07-02 -> 0-unstable-2026-09-17
-Date: Mon, 28 Dec 2026 03:58:34 +0000
-Message-ID: <608339.patch.68b21cb939ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/32] cudaPackages_13_5.rmm: 26.08.00 -> 26.10.00
+Date: Mon, 28 Dec 2026 03:58:35 +0000
+Message-ID: <608339.patch.81af060859f1@nixpkgs.nixlore.dev>
 In-Reply-To: <608339@nixpkgs.nixlore.dev>
 References: <608339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608339/commits/68b21cb939ad83fb1ccc2e4076de16bb59aacc54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608339/commits/81af060859f12e62911ac303fb80d2d11c557847
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228035834.-tNEUScpSOaPmbyfQPzh-grJmReZxT0Qb1zT_AYpbgc@z>
+Message-ID: <20261228035835.0ayhTvpjan1pK_e50qHLmFulfifXbJoPlDIdPYx9p2Q@z>
 
 Assisted-by: Freehand (OpenAI gpt-6.3-astra)
 ---
- .../cuda-modules/packages/cuco.nix            | 20 ++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ pkgs/development/cuda-modules/packages/rmm.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/packages/cuco.nix b/pkgs/development/cuda-modules/packages/cuco.nix
-index 78e98661143e..a3b3e5c9baca 100644
---- a/pkgs/development/cuda-modules/packages/cuco.nix
-+++ b/pkgs/development/cuda-modules/packages/cuco.nix
-@@ -16,10 +16,25 @@
-   rapids-cmake,
-   unstableGitUpdater,
- }:
-+let
-+  source =
-+    if cudaMajorMinorVersion == "13.5" then
-+      {
-+        version = "0-unstable-2026-09-17";
-+        rev = "8ed532dc0ba3ba664d1d41027269908ddcde04c8";
-+        hash = "sha256-gzy73Ai9uWXVpCuR46hsYVty6JFD0lM+z1b4i3a2HNU=";
-+      }
-+    else
-+      {
-+        version = "0-unstable-2026-07-02";
-+        rev = "0883368d39296f3bef3a058033141bcc642c5c54";
-+        hash = "sha256-fK7jpF4V5djX/drGabq8YePVm0AevM8W0jvPFtXXKZQ=";
-+      };
-+in
+diff --git a/pkgs/development/cuda-modules/packages/rmm.nix b/pkgs/development/cuda-modules/packages/rmm.nix
+index 5a68baa66ee7..1acd56749cf9 100644
+--- a/pkgs/development/cuda-modules/packages/rmm.nix
++++ b/pkgs/development/cuda-modules/packages/rmm.nix
+@@ -5,10 +5,8 @@
+   cmake,
+   cuda_cudart,
+   cuda_nvcc,
+-  cudaAtLeast,
+   cudaMajorMinorVersion,
+   cudaNamePrefix,
+-  cudaOlder,
+   fetchFromGitHub,
+   flags,
+   gitUpdater,
+@@ -23,7 +21,7 @@
  backendStdenv.mkDerivation (finalAttrs: {
    name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
-   pname = "cuco";
--  version = "0-unstable-2026-07-02"; # no tags :(
-+  inherit (source) version;
+   pname = "rmm";
+-  version = "26.08.00";
++  version = if cudaMajorMinorVersion == "13.5" then "26.10.00" else "26.08.00";
  
    __structuredAttrs = true;
    strictDeps = true;
-@@ -27,8 +42,7 @@ backendStdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "cuCollections";
--    rev = "0883368d39296f3bef3a058033141bcc642c5c54";
--    hash = "sha256-fK7jpF4V5djX/drGabq8YePVm0AevM8W0jvPFtXXKZQ=";
-+    inherit (source) rev hash;
+@@ -32,7 +30,10 @@ backendStdenv.mkDerivation (finalAttrs: {
+     owner = "rapidsai";
+     repo = "rmm";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-NcTUF//6t/1+x2X1X4izPQpeC0BXHnulvgLMn/1ya3M=";
++    hash = lib.getAttr finalAttrs.version {
++      "26.10.00" = "sha256-DAOKxn/2MtMJyHxH2pL0hAoWGIvu+HtIFDNpPsUco2k=";
++      "26.08.00" = "sha256-NcTUF//6t/1+x2X1X4izPQpeC0BXHnulvgLMn/1ya3M=";
++    };
    };
  
-   nativeBuildInputs = [
+   sourceRoot = "${finalAttrs.src.name}/cpp";
+@@ -93,9 +94,11 @@ backendStdenv.mkDerivation (finalAttrs: {
+     };
+     platformAssertions = [
+       {
+-        # rapids-cmake 26.08 finds CCCL with `EXACT`, so the CCCL 3.5.0 shipped with CUDA 13.5 is rejected.
+-        message = "RAPIDS 26.08 requires CCCL 3.4.3, shipped with CUDA 13.4 (found ${cudaMajorMinorVersion})";
+-        assertion = cudaAtLeast "13.4" && cudaOlder "13.5";
++        message = "RAPIDS requires CUDA 13.4 (CCCL 3.4.3) or 13.5 (CCCL 3.5.0) (found ${cudaMajorMinorVersion})";
++        assertion = lib.elem cudaMajorMinorVersion [
++          "13.4"
++          "13.5"
++        ];
+       }
+     ];
+   };
