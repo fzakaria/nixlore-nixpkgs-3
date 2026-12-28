@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helixnotes: 1.3.9 -> 1.4.0
-Date: Mon, 28 Dec 2026 12:49:09 +0000
-Message-ID: <608460.patch.ac6356f07b4b@nixpkgs.nixlore.dev>
-In-Reply-To: <608460@nixpkgs.nixlore.dev>
-References: <608460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systembus-notify: fix conflicts in smartd and earlyoom
+Date: Mon, 28 Dec 2026 12:49:12 +0000
+Message-ID: <608289.merged.1798462152@nixpkgs.nixlore.dev>
+In-Reply-To: <608289@nixpkgs.nixlore.dev>
+References: <608289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608460/commits/ac6356f07b4b14c833b5257358107d591b0f9914
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608289
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/helixnotes/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/he/helixnotes/package.nix b/pkgs/by-name/he/helixnotes/package.nix
-index d07a35c51e7a..ed361920f24c 100644
---- a/pkgs/by-name/he/helixnotes/package.nix
-+++ b/pkgs/by-name/he/helixnotes/package.nix
-@@ -18,17 +18,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "helixnotes";
--  version = "1.3.9";
-+  version = "1.4.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitLab {
-     owner = "ArkHost";
-     repo = "HelixNotes";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-phhxkCJ/ChzDiclSW/opo8pzP3nKx3Z2Y67brffF6Lk=";
-+    hash = "sha256-HTsYAIFbRCDnjZugZlBJIeELc01wBVNHv3yENdFENuw=";
-   };
- 
--  cargoHash = "sha256-lq7TXsKlhqwfh6q3sWk64aHY4bXmOSTDx0mop7tb7c4=";
-+  cargoHash = "sha256-vPBJ1caOhnMLKGYkAL50UlG6JA6aZnLSZE/W0TJjPr4=";
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
+Merged into master as 203dae570aa7fb8a986fb85f8a8a1e917319ca8c.
