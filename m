@@ -1,48 +1,55 @@
-From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.chess: 1.11.2 -> 2.1.0
-Date: Tue, 29 Dec 2026 03:27:52 +0000
-Message-ID: <608791.patch.9a381f938786@nixpkgs.nixlore.dev>
-In-Reply-To: <608791@nixpkgs.nixlore.dev>
-References: <608791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python3Packages.scancode-toolkit: fix build
+Date: Mon, 28 Dec 2026 17:32:38 +0000
+Message-ID: <608591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608791/commits/9a381f93878660653a146fb2e1206c58237b558e
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608591
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228173238.mEjvpoLZrQ2xnjaey7RtKRVM8XhPeR0Ucm8ZttkX1js@z>
+
+Fixing the core dependencies of scancode-toolkit.
+
+https://hydra.nixos.org/build/358643380
+https://hydra.nixos.org/build/358325115
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/chess/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/chess/default.nix b/pkgs/development/python-modules/chess/default.nix
-index a8b162008542..c6b82c2b8f5b 100644
---- a/pkgs/development/python-modules/chess/default.nix
-+++ b/pkgs/development/python-modules/chess/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "chess";
--  version = "1.11.2";
-+  version = "2.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "niklasf";
-     repo = "python-chess";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8LOp4HQI9UOdaj4/jwd79ftdnaO4HtzMVf1cwcYFCiA=";
-+    hash = "sha256-5YY958zPbnkBX8ga93F+8SucPZ5JWXaI+B9/9YhIDMk=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -24,8 +24,6 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  enabledTestPaths = [ "test.py" ];
--
-   meta = {
-     description = "Chess library with move generation, move validation, and support for common formats";
-     homepage = "https://github.com/niklasf/python-chess";
+GitHub: https://github.com/NixOS/nixpkgs/pull/608591
+base-commit: 0f830cd24d11f65a1502a16c798169e62606b015
