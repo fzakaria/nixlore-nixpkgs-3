@@ -1,51 +1,41 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant-matter-hub: 2.1.1 -> 2.2.0
-Date: Mon, 28 Dec 2026 15:45:13 +0000
-Message-ID: <608546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] home-assistant-matter-hub: use nodejs_24
+Date: Mon, 28 Dec 2026 15:45:14 +0000
+Message-ID: <608546.patch.fddcc882b0f4@nixpkgs.nixlore.dev>
+In-Reply-To: <608546@nixpkgs.nixlore.dev>
+References: <608546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608546/commits/fddcc882b0f4729fb12c6f429cdca37c40c19b29
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/RiDDiX/home-assistant-matter-hub/releases/tag/v2.2.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608546
-base-commit: 15ee2ab5d2b557dde4f7246181b4ae9d4c1b6ad9
+ pkgs/by-name/ho/home-assistant-matter-hub/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ho/home-assistant-matter-hub/package.nix b/pkgs/by-name/ho/home-assistant-matter-hub/package.nix
+index a8c676f44b3b..6ddc026f1bc1 100644
+--- a/pkgs/by-name/ho/home-assistant-matter-hub/package.nix
++++ b/pkgs/by-name/ho/home-assistant-matter-hub/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
+-  nodejs,
++  nodejs_24,
+   pnpm_10,
+   pnpmConfigHook,
+   fetchPnpmDeps,
+@@ -10,7 +10,8 @@
+   nix-update-script,
+ }:
+ let
+-  pnpm = pnpm_10;
++  pnpm = pnpm_10.override { nodejs-slim = nodejs; };
++  nodejs = nodejs_24;
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "home-assistant-matter-hub";
