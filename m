@@ -1,62 +1,21 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] spidermonkey: add pkgConfigModules and test
-Date: Mon, 28 Dec 2026 15:59:33 +0000
-Message-ID: <608549.patch.66f2833dca28@nixpkgs.nixlore.dev>
-In-Reply-To: <608549@nixpkgs.nixlore.dev>
-References: <608549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: export CGO_CFLAGS through env
+Date: Mon, 28 Dec 2026 16:19:46 +0000
+Message-ID: <605441.r6533156684@nixpkgs.nixlore.dev>
+In-Reply-To: <605441@nixpkgs.nixlore.dev>
+References: <605441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608549/commits/66f2833dca28fd0f668c7aba8b279e9215890c95
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605441#pullrequestreview-6533156684
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/spidermonkey/common.nix      | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/interpreters/spidermonkey/common.nix b/pkgs/development/interpreters/spidermonkey/common.nix
-index 6b68a1b2df8e..146fbedcd925 100644
---- a/pkgs/development/interpreters/spidermonkey/common.nix
-+++ b/pkgs/development/interpreters/spidermonkey/common.nix
-@@ -27,6 +27,9 @@
-   readline,
-   zlib,
-   libiconv,
-+
-+  # tests
-+  testers,
- }:
- 
- let
-@@ -173,10 +176,17 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   passthru = {
--    tests.run = callPackage ./test.nix {
--      spidermonkey = finalAttrs.finalPackage;
-+    tests = {
-+      run = callPackage ./test.nix {
-+        spidermonkey = finalAttrs.finalPackage;
-+      };
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-     };
--    updateScript = lib.getExe (callPackage ./update.nix { version = lib.versions.major finalAttrs.version; });
-+    updateScript = lib.getExe (
-+      callPackage ./update.nix { version = lib.versions.major finalAttrs.version; }
-+    );
-   };
- 
-   __structuredAttrs = true;
-@@ -190,5 +200,8 @@ stdenv.mkDerivation (finalAttrs: {
-       bobby285271
-     ];
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [
-+      "mozjs-${lib.versions.major finalAttrs.version}"
-+    ];
-   };
- })
+LGTM, thanks.
+
+Can you say why https://github.com/NixOS/nixpkgs/pull/602073 was closed?
+
+Reviewed-by: rorosen <rorosen@users.noreply.github.com>
