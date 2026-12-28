@@ -1,26 +1,93 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "alejandro-angulo" <alejandro-angulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release.nix: restore devenv and cachix as channel blockers
-Date: Wed, 30 Dec 2026 22:31:18 +0000
-Message-ID: <609195.c8236697181@nixpkgs.nixlore.dev>
-In-Reply-To: <609195@nixpkgs.nixlore.dev>
-References: <609195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-roborock: 7.26.1 -> 7.41.0
+Date: Mon, 28 Dec 2026 03:20:01 +0000
+Message-ID: <608326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609195#issuecomment-8236697181
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326
+X-GitHub-Login: alejandro-angulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230223118.txfcJhExZYehqVLr4pn--ZDq8XsmxIgIWzeOB9fy5pQ@z>
+Message-ID: <20261228032001.TFyNkE-KuG3vmvbj7lzgf6ELY2lBwBeWEvQdAQSgXYc@z>
 
-> 1. does not ship a broken package part of release channel that is considered important
+Resolves #608328
 
-I agree and that's what we already have. I don't think your product deserves this level of importance, no offense. I'm sure for lots of people `devenv` is important, but for many others it's completely irrelevant. It's simply not what I would describe as "necessary" to the extent that it blocks channel advancement.
+Diff: https://github.com/Python-roborock/python-roborock/compare/v7.26.1...v7.41.0
 
-EDIT: Okay I really don't want to sound like a prick here, so maybe I'll offer more context.
+Changelog: https://github.com/Python-roborock/python-roborock/blob/v7.41.0/CHANGELOG.md
 
-I respect the work you're doing and I respect the commitment of quality you have to your users to ensure that your product works for them. I think we absolutely should have better infrastructure to make resolving broken packages a bit more discoverable. Right now, the best hope we have is _someone else_ reporting the build failure and pinging the maintainers. Ideally, we'd have an automated system that could make this work faster, giving maintainers an earlier heads-up that something needs their attention.
+Version 7.26.1 was failing to build for me because `pycrptodome` 4 was not supported (see failing build output below). `python-roborock` loosened its `pycryptodome` constraint to accept version 4 in 7.27.0 (see this commit: https://github.com/Python-roborock/python-roborock/commit/aaea7959961f2c5382a4ebf6661ec4b77b31d88a ). I figured I might as well bump to the latest version while I'm in here.
+```
+❯ nix build .#legacyPackages.x86_64-linux.python314Packages.python-roborock
+error: Cannot build '/nix/store/8k39jhv9sgk61b2piiiyqlyx0ws8f4gp-python3.14-python-roborock-7.26.1.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/1007xrlp7wcbk32ym7pdfga65601gy7d-python3.14-python-roborock-7.26.1-dist
+         /nix/store/dmzmw4phknaxqni894ycqhyfg8845xzw-python3.14-python-roborock-7.26.1
+       Last 25 log lines:
+       > Sourcing python-namespaces-hook
+       > Sourcing python-catch-conflicts-hook.sh
+       > Sourcing pytest-check-hook
+       > Using pytestCheckPhase
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/gkrrzbvbwa0w7hycdygi6vg5g4296cxs-source
+       > source root is source
+       > setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/uv.lock"
+       > Running phase: patchPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > no configure script, doing nothing
+       > Running phase: buildPhase
+       > Executing pypaBuildPhase
+       > Creating a wheel...
+       > pypa build flags: --no-isolation --outdir dist/ --wheel
+       > * Getting build dependencies for wheel...
+       > * Building wheel...
+       > Successfully built python_roborock-7.26.1-py3-none-any.whl
+       > Finished creating a wheel...
+       > Finished executing pypaBuildPhase
+       > Running phase: pythonRuntimeDepsCheckHook
+       > Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for python_roborock-7.26.1-py3-none-any.whl
+       >   - pycryptodome~=3.18 not satisfied by version 4.6.0
+       For full logs, run:
+         nix log /nix/store/8k39jhv9sgk61b2piiiyqlyx0ws8f4gp-python3.14-python-roborock-7.26.1.drv
+```
+## Things done
 
-Something cool about Nixpkgs that you're never gonna see somewhere else is the easy rollback of broken packages. If a devenv user updates and realizes it doesn't work, it takes literally the same amount of time to revert their channel advancement/flake update as it did to initially do them. Suddenly they have no more broken devenv.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-With that being said, while I respect your commitment to pushing a working product, I simply don't believe arbitrary packages have any business blocking channel advancement. You might disagree and again, perhaps there is some wiggle room to discuss what packages are "important" enough to block channel advancement, but I'm not sure I see a case for devenv here. It's important to some, it's invisible to others. Maybe those of us who don't use it are missing out. Who knows. I still don't see a strong reason for why devenv gets special treatment to be a blocker when it fails to build.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608326
+base-commit: 8c59c011ccd2262be4678abe6b5d9c9e02e40ac4
