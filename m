@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.alibabacloud-vpc20160428: 7.5.0 -> 7.5.1
-Date: Mon, 28 Dec 2026 22:47:52 +0000
-Message-ID: <603083.closed.1798498072@nixpkgs.nixlore.dev>
-In-Reply-To: <603083@nixpkgs.nixlore.dev>
-References: <603083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shira: drop
+Date: Mon, 28 Dec 2026 22:47:55 +0000
+Message-ID: <608184.merged.1798498075@nixpkgs.nixlore.dev>
+In-Reply-To: <608184@nixpkgs.nixlore.dev>
+References: <608184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603083
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608184
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as fc6b630f6fc9603945f548beb47f5686e92b9b35.
