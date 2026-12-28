@@ -1,31 +1,19 @@
-From: "Daniel Minks" <danielminks1230@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-credential-oauth: 0.18.0 -> 0.19.0
-Date: Mon, 28 Dec 2026 16:59:04 +0000
-Message-ID: <608580.patch.b7e423645352@nixpkgs.nixlore.dev>
-In-Reply-To: <608580@nixpkgs.nixlore.dev>
-References: <608580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.numba-cuda: fix cache compatibility and CUDA IPC serialization
+Date: Mon, 28 Dec 2026 16:59:58 +0000
+Message-ID: <608576.r6533635343@nixpkgs.nixlore.dev>
+In-Reply-To: <608576@nixpkgs.nixlore.dev>
+References: <608576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608580/commits/b7e423645352dcbb139944f7c6e9c7672c150423
-X-GitHub-Login: minksd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608576#pullrequestreview-6533635343
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-credential-oauth/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/gi/git-credential-oauth/package.nix b/pkgs/by-name/gi/git-credential-oauth/package.nix
-index ebe2e241e3c2..169f73045866 100644
---- a/pkgs/by-name/gi/git-credential-oauth/package.nix
-+++ b/pkgs/by-name/gi/git-credential-oauth/package.nix
-@@ -7,7 +7,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "git-credential-oauth";
--  version = "0.18.0";
-+  version = "0.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "hickford";
+DIff LGTM. Let's merge once CI is green.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
