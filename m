@@ -1,65 +1,45 @@
-From: "ZetaArashi" <ZetaArashi@users.noreply.github.com>
+From: "rorosen" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_citrix-workspace_26.08.0.225_=E2=86=92_26.11.0.?= =?utf-8?q?103?=
-Date: Mon, 28 Dec 2026 18:21:59 +0000
-Message-ID: <608598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/tests/rancher: wait until cross-node pings in multi-node test succeed
+Date: Mon, 28 Dec 2026 17:10:11 +0000
+Message-ID: <608586.patch.8c94140e14e2@nixpkgs.nixlore.dev>
+In-Reply-To: <608586@nixpkgs.nixlore.dev>
+References: <608586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608598
-X-GitHub-Login: ZetaArashi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608586/commits/8c94140e14e25dd9192b522d09760d81d547cd1a
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228171011.FvMzuhLr7nnNZDOrtzNFYPHYM8Ho67ddFW2kTgHx43o@z>
 
-### Nixpkgs version
+The test fails sporadically when the daemonset is ready, but the routes
+have not been propagated yet. Adding a minimal timout avoids failing the
+test before routes have been propagated.
 
-- Unstable (27.05)
-
-### Package name
-
-citrix-workspace
-
-### Upstream version
-
-26.11.0.103
-
-### Nixpkgs version
-
-26.08.0.225
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-For reasons that elude me the 2608 release of Citrix Workspace has completely disappeared from the Citrix website. The latest release, 2611, is available, and then the next drops to 2604. At present, the unstable citrix-workspace package can't be built. Requesting an update when you have the time.
-
-Apologies that I'm not knowledgeable enough to submit a fix myself. I'd rather not AI it and not understand what I'm doing.
-
-https://github.com/user-attachments/assets/9933c3b8-5d59-4ea0-9ba3-a5c55c67976c
-
-### Notify maintainers
-
-[Austin Horstman](https://github.com/khaneliman)
-[Jean Lucas](https://github.com/flacks)
-
+(cherry picked from commit 16795cb1e73890955f82eaad1e3f6569defab072)
 ---
+ nixos/tests/rancher/multi-node.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/608598
+diff --git a/nixos/tests/rancher/multi-node.nix b/nixos/tests/rancher/multi-node.nix
+index 35f977e19a22..ad47429903e9 100644
+--- a/nixos/tests/rancher/multi-node.nix
++++ b/nixos/tests/rancher/multi-node.nix
+@@ -238,12 +238,12 @@ in
+ 
+       # Verify each server can ping each pod ip
+       for pod_ip in pod_ips:
+-          server.succeed(f"ping -c 1 {pod_ip}")
+-          server2.succeed(f"ping -c 1 {pod_ip}")
+-          agent.succeed(f"ping -c 1 {pod_ip}")
++          server.wait_until_succeeds(f"ping -c 1 {pod_ip}", timeout=10)
++          server2.wait_until_succeeds(f"ping -c 1 {pod_ip}", timeout=10)
++          agent.wait_until_succeeds(f"ping -c 1 {pod_ip}", timeout=10)
+           # Verify the pods can talk to each other
+           for pod in pods:
+-              resp = server.succeed(f"kubectl exec {pod} -- socat TCP:{pod_ip}:8000 -")
++              resp = server.wait_until_succeeds(f"kubectl exec {pod} -- socat TCP:{pod_ip}:8000 -", timeout=10)
+               t.assertEqual(resp.strip(), "server")
+     '';
+ 
