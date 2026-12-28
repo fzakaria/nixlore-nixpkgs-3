@@ -1,38 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python3Packages.types-jsonschema: 4.26.0.20261006 -> 4.26.0.20261224
-Date: Mon, 28 Dec 2026 00:55:24 +0000
-Message-ID: <608285.patch.12350942137b@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python3Packages.flowjax: 18.0.0 -> 19.2.1
+Date: Mon, 28 Dec 2026 00:55:25 +0000
+Message-ID: <608285.patch.0bb0b2f7e5f1@nixpkgs.nixlore.dev>
 In-Reply-To: <608285@nixpkgs.nixlore.dev>
 References: <608285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/12350942137b6d2d809b1e0e693c1308f137843b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/0bb0b2f7e5f166895d7731e08b064afd3bff7487
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-jsonschema/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/danielward27/flowjax/compare/v18.0.0...v19.2.1
 
-diff --git a/pkgs/development/python-modules/types-jsonschema/default.nix b/pkgs/development/python-modules/types-jsonschema/default.nix
-index 886b07c3accb..227f807bfe47 100644
---- a/pkgs/development/python-modules/types-jsonschema/default.nix
-+++ b/pkgs/development/python-modules/types-jsonschema/default.nix
-@@ -9,13 +9,13 @@
+Changelog: https://github.com/danielward27/flowjax/releases/tag/v19.2.1
+---
+ pkgs/development/python-modules/flowjax/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flowjax/default.nix b/pkgs/development/python-modules/flowjax/default.nix
+index b7d66bd711a6..d02776b68932 100644
+--- a/pkgs/development/python-modules/flowjax/default.nix
++++ b/pkgs/development/python-modules/flowjax/default.nix
+@@ -10,6 +10,7 @@
+   equinox,
+   jax,
+   jaxtyping,
++  lineax,
+   optax,
+   paramax,
+   tqdm,
+@@ -18,19 +19,19 @@
+   beartype,
+   numpyro,
+   pytest-xdist,
+-  pytestCheckHook,
++  pytest9_1CheckHook,
+ }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "types-jsonschema";
--  version = "4.26.0.20261006";
-+  version = "4.26.0.20261224";
+   pname = "flowjax";
+-  version = "18.0.0";
++  version = "19.2.1";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "types_jsonschema";
-     inherit (finalAttrs) version;
--    hash = "sha256-PrfbYbaBnUCt39qscXPnSQcafUqaQ5TwyERZjshLJQA=";
-+    hash = "sha256-MhdA4xgDW5Mh3S7v+I5DFMHIzO3MfzOfYBI5Tu/lRi8=";
+   src = fetchFromGitHub {
+     owner = "danielward27";
+     repo = "flowjax";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-c7KuU5SQe3NIkcYCRHJXk2dkAWUXp6l37nci5qX1s38=";
++    hash = "sha256-9i6MTDi2Iu1RIsFJWnR8xptXWKWn4cPiDh9FUfrY3uA=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [
+@@ -41,6 +42,7 @@ buildPythonPackage (finalAttrs: {
+     equinox
+     jax
+     jaxtyping
++    lineax
+     optax
+     paramax
+     tqdm
+@@ -52,7 +54,9 @@ buildPythonPackage (finalAttrs: {
+     beartype
+     numpyro
+     pytest-xdist
+-    pytestCheckHook
++    # pytest 9.2 breaks pytest.approx with JAX arrays
++    # https://github.com/pytest-dev/pytest/issues/15284
++    pytest9_1CheckHook
+   ];
+ 
+   meta = {
