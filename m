@@ -1,22 +1,15 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: taskwarrior3
-Date: Mon, 28 Dec 2026 20:25:42 +0000
-Message-ID: <608140.c8163264773@nixpkgs.nixlore.dev>
-In-Reply-To: <608140@nixpkgs.nixlore.dev>
-References: <608140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu-primehack: revert migrate override wrapper to by-name
+Date: Mon, 28 Dec 2026 20:27:22 +0000
+Message-ID: <608364.c8163308006@nixpkgs.nixlore.dev>
+In-Reply-To: <608364@nixpkgs.nixlore.dev>
+References: <608364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608140#issuecomment-8163264773
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608364#issuecomment-8163308006
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream seems to build without errors on aarch64-darwin:
-
-```console
-$ rustc --version
-rustc 1.101.0 (4fe83d837 2026-12-22)
-$ build/src/task --version
-3.6.0
-```
+You can preserve the override interface with some hack, see `pkgs/by-name/gr/grub2_efi/package.nix` for an example.
