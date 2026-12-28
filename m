@@ -1,25 +1,25 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] abseil-cpp_202605: add pkgConfigModules/cmakeConfigModules and tests
-Date: Mon, 28 Dec 2026 13:28:58 +0000
-Message-ID: <608481.patch.5dac8fd1aef1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] abseil-cpp_202601: add pkgConfigModules/cmakeConfigModules and tests
+Date: Mon, 28 Dec 2026 13:28:59 +0000
+Message-ID: <608481.patch.a9401c313911@nixpkgs.nixlore.dev>
 In-Reply-To: <608481@nixpkgs.nixlore.dev>
 References: <608481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608481/commits/5dac8fd1aef1a69caa0e1aa6a3e0cc925afca5cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608481/commits/a9401c313911e1d5a21c180ed415e6378f5adbfc
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ab/abseil-cpp_202605/package.nix | 238 ++++++++++++++++++
- 1 file changed, 238 insertions(+)
+ pkgs/by-name/ab/abseil-cpp_202601/package.nix | 230 ++++++++++++++++++
+ 1 file changed, 230 insertions(+)
 
-diff --git a/pkgs/by-name/ab/abseil-cpp_202605/package.nix b/pkgs/by-name/ab/abseil-cpp_202605/package.nix
-index 24389bcac993..fb77ee1e741c 100644
---- a/pkgs/by-name/ab/abseil-cpp_202605/package.nix
-+++ b/pkgs/by-name/ab/abseil-cpp_202605/package.nix
+diff --git a/pkgs/by-name/ab/abseil-cpp_202601/package.nix b/pkgs/by-name/ab/abseil-cpp_202601/package.nix
+index 15d8d2a42a22..1655284c8a6d 100644
+--- a/pkgs/by-name/ab/abseil-cpp_202601/package.nix
++++ b/pkgs/by-name/ab/abseil-cpp_202601/package.nix
 @@ -4,6 +4,7 @@
    fetchFromGitHub,
    cmake,
@@ -45,7 +45,7 @@ index 24389bcac993..fb77ee1e741c 100644
    __structuredAttrs = true;
  
    meta = {
-@@ -48,5 +59,232 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -48,5 +59,224 @@ stdenv.mkDerivation (finalAttrs: {
      license = lib.licenses.asl20;
      platforms = lib.platforms.all;
      maintainers = [ lib.maintainers.GaetanLepage ];
@@ -60,16 +60,15 @@ index 24389bcac993..fb77ee1e741c 100644
 +      "absl_algorithm_container"
 +      "absl_any"
 +      "absl_any_invocable"
-+      "absl_any_span"
 +      "absl_atomic_hook"
 +      "absl_bad_any_cast"
 +      "absl_bad_optional_access"
 +      "absl_bad_variant_access"
 +      "absl_base"
 +      "absl_base_internal"
-+      "absl_bind_back"
 +      "absl_bind_front"
 +      "absl_bits"
++      "absl_borrowed_fixup_buffer"
 +      "absl_bounded_utf8_length_sequence"
 +      "absl_btree"
 +      "absl_charset"
@@ -79,7 +78,6 @@ index 24389bcac993..fb77ee1e741c 100644
 +      "absl_civil_time"
 +      "absl_cleanup"
 +      "absl_cleanup_internal"
-+      "absl_clock_interface"
 +      "absl_common_policy_traits"
 +      "absl_compare"
 +      "absl_compressed_tuple"
@@ -134,7 +132,6 @@ index 24389bcac993..fb77ee1e741c 100644
 +      "absl_function_ref"
 +      "absl_generic_printer_internal"
 +      "absl_graphcycles_internal"
-+      "absl_hardening"
 +      "absl_has_ostream_operator"
 +      "absl_hash"
 +      "absl_hash_container_defaults"
@@ -146,10 +143,10 @@ index 24389bcac993..fb77ee1e741c 100644
 +      "absl_hashtable_debug_hooks"
 +      "absl_hashtable_profiler"
 +      "absl_hashtablez_sampler"
++      "absl_heterogeneous_lookup_testing"
 +      "absl_inlined_vector"
 +      "absl_inlined_vector_internal"
 +      "absl_int128"
-+      "absl_internal_optional_ref"
 +      "absl_iterator_traits_internal"
 +      "absl_iterator_traits_test_helper_internal"
 +      "absl_kernel_timeout_internal"
@@ -230,7 +227,6 @@ index 24389bcac993..fb77ee1e741c 100644
 +      "absl_random_internal_traits"
 +      "absl_random_internal_uniform_helper"
 +      "absl_random_internal_wide_multiply"
-+      "absl_random_mocking_access"
 +      "absl_random_mocking_bit_gen"
 +      "absl_random_random"
 +      "absl_random_seed_gen_exception"
@@ -243,21 +239,17 @@ index 24389bcac993..fb77ee1e741c 100644
 +      "absl_sample_recorder"
 +      "absl_scoped_mock_log"
 +      "absl_scoped_set_env"
-+      "absl_source_location"
 +      "absl_span"
 +      "absl_spinlock_wait"
 +      "absl_spy_hash_state"
 +      "absl_stacktrace"
 +      "absl_status"
-+      "absl_status_builder"
-+      "absl_status_macros"
 +      "absl_status_matchers"
 +      "absl_statusor"
 +      "absl_str_format"
 +      "absl_str_format_internal"
 +      "absl_strerror"
 +      "absl_string_view"
-+      "absl_stringify_stream"
 +      "absl_strings"
 +      "absl_strings_append_and_overwrite"
 +      "absl_strings_internal"
