@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sphinx-click: 6.2.0 -> 6.3.0
-Date: Mon, 28 Dec 2026 04:31:53 +0000
-Message-ID: <608348.patch.972e4d1cadf8@nixpkgs.nixlore.dev>
-In-Reply-To: <608348@nixpkgs.nixlore.dev>
-References: <608348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages: update html5tagger to 2.0.0 and tracerite to 2.6.5
+Date: Mon, 28 Dec 2026 04:32:25 +0000
+Message-ID: <608347.r6525963633@nixpkgs.nixlore.dev>
+In-Reply-To: <608347@nixpkgs.nixlore.dev>
+References: <608347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608348/commits/972e4d1cadf83b045441dd9473c2af8669bbc1d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608347#pullrequestreview-6525963633
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sphinx-click/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/development/python-modules/sphinx-click/default.nix b/pkgs/development/python-modules/sphinx-click/default.nix
-index ea1ab65ae52e..45c51967eec0 100644
---- a/pkgs/development/python-modules/sphinx-click/default.nix
-+++ b/pkgs/development/python-modules/sphinx-click/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "sphinx-click";
--  version = "6.2.0";
-+  version = "6.3.0";
-   pyproject = true;
- 
-   build-system = [
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "sphinx_click";
--    hash = "sha256-/Hi0FUpOUVlGLjbeVbhkN0fabNqGs7Uqi7YiieYDd2w=";
-+    hash = "sha256-K/+LeTyf/WVglAnhWmXx8BnK8CrRYOvog3sfpOG8G8A=";
-   };
- 
-   meta = {
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
