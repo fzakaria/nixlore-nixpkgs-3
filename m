@@ -1,40 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/59] python3Packages.aiopurpleair: use pytest 9.1
-Date: Mon, 28 Dec 2026 20:15:39 +0000
-Message-ID: <608646.patch.5d0e3589d47f@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/59] python3Packages.pyaftership: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:15:40 +0000
+Message-ID: <608646.patch.d15eb585abc5@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/5d0e3589d47f8ff7f91dced72fc09331d7a3cc47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/d15eb585abc55ce7e3c44fbbed70973e448b6f80
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiopurpleair/default.nix | 4 ++--
+ pkgs/development/python-modules/pyaftership/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiopurpleair/default.nix b/pkgs/development/python-modules/aiopurpleair/default.nix
-index 7a0d045a9633..0ed24aa7e089 100644
---- a/pkgs/development/python-modules/aiopurpleair/default.nix
-+++ b/pkgs/development/python-modules/aiopurpleair/default.nix
-@@ -9,7 +9,7 @@
-   pydantic,
-   pytest-aiohttp,
+diff --git a/pkgs/development/python-modules/pyaftership/default.nix b/pkgs/development/python-modules/pyaftership/default.nix
+index 09d8b2d92e08..f45d90fa8724 100644
+--- a/pkgs/development/python-modules/pyaftership/default.nix
++++ b/pkgs/development/python-modules/pyaftership/default.nix
+@@ -5,7 +5,7 @@
+   aiohttp,
+   aresponses,
    pytest-asyncio,
 -  pytestCheckHook,
 +  pytest9_1CheckHook,
  }:
  
  buildPythonPackage rec {
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
      aresponses
-     pytest-aiohttp
      pytest-asyncio
 -    pytestCheckHook
 +    pytest9_1CheckHook
    ];
  
-   disabledTestPaths = [
+   postPatch = ''
