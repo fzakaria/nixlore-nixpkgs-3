@@ -1,35 +1,34 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/59] python3Packages.pykoplenti: unpin pycryptodome
-Date: Mon, 28 Dec 2026 20:15:07 +0000
-Message-ID: <608646.patch.6540add5693f@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/59] python3Packages.panasonic-viera: unpin pycryptodome
+Date: Mon, 28 Dec 2026 20:15:08 +0000
+Message-ID: <608646.patch.42d1b0d72d11@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/6540add5693fd83c6b609029ad5e714c601e0167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/42d1b0d72d11cf020ae8aacfb3657b96eb1e805f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228201507.ty7zDHrdqYvKvQe9eEguOdLBcd9KrQ1-rUowkAnuEHM@z>
+Message-ID: <20261228201508.PenAbF0rDz1VoyLZfn_E09MkqGdrOI055y1lhvbOBrY@z>
 
 ---
- pkgs/development/python-modules/pykoplenti/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/panasonic-viera/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pykoplenti/default.nix b/pkgs/development/python-modules/pykoplenti/default.nix
-index 2dfc5f05b40c..cd1c9e783243 100644
---- a/pkgs/development/python-modules/pykoplenti/default.nix
-+++ b/pkgs/development/python-modules/pykoplenti/default.nix
-@@ -22,7 +22,10 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-ykTM87YP5M839x4XmpcktLtuCRMo0dQzL2TK5OXDDzk=";
-   };
+diff --git a/pkgs/development/python-modules/panasonic-viera/default.nix b/pkgs/development/python-modules/panasonic-viera/default.nix
+index 9c850961bc71..3aa99be36e9a 100644
+--- a/pkgs/development/python-modules/panasonic-viera/default.nix
++++ b/pkgs/development/python-modules/panasonic-viera/default.nix
+@@ -22,6 +22,10 @@ buildPythonPackage rec {
  
--  pythonRelaxDeps = [ "pydantic" ];
+   build-system = [ poetry-core ];
+ 
 +  pythonRelaxDeps = [
 +    "pycryptodome"
-+    "pydantic"
 +  ];
- 
-   build-system = [ hatchling ];
- 
++
+   dependencies = [
+     aiohttp
+     pycryptodome
