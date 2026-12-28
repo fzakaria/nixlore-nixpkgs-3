@@ -1,34 +1,33 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "CommentatorForAll" <CommentatorForAll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mir_2_15: Fix compat with nettle 4.x
-Date: Mon, 28 Dec 2026 02:15:42 +0000
-Message-ID: <608301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] midi-mixer-rs: init at 0.2.0
+Date: Mon, 28 Dec 2026 20:38:03 +0000
+Message-ID: <608650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608301
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608650
+X-GitHub-Login: CommentatorForAll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228021542.eq3-rcJjwW3pE-0zs0MmO4gqUTdh-lZcZnasSN4i010@z>
+Message-ID: <20261228203803.U4xP6XEUuw5F3HzPro9_a6p4MpN0thXMLDE0xrE4uwc@z>
 
-Could pin to `nettle_3`, but the fix seems dead-simple here.
+Adds the midi-mixer-rs project, a tool to use a MIDI device to control the volume of individual or groups of applications.
+Homepage:  https://codeberg.org/rootile/midi-mixer-rs
+This Project (and PR) are [AI:0](https://0rwx.com)
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
-  Everything I do is 100% Human :green_heart:.
-  Please ban LLM-assisted contributions.
-  `#NoAI`
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -51,5 +50,5 @@ Could pin to `nettle_3`, but the fix seems dead-simple here.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608301
-base-commit: 77a4d7c2bae12e5c5eab203393129af9c8c362d5
+GitHub: https://github.com/NixOS/nixpkgs/pull/608650
+base-commit: d28f7d8403f37eb1fa777dd558d823e49e457ea1
