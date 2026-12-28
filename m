@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/63] perl: vendor Module-Load-0.40
-Date: Mon, 28 Dec 2026 03:12:38 +0000
-Message-ID: <608321.patch.bfa64bf6e32b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/63] perlPackages.NetSSLeay: 1.97_01 -> 2.00
+Date: Mon, 28 Dec 2026 03:12:39 +0000
+Message-ID: <608321.patch.b8d96584cbe3@nixpkgs.nixlore.dev>
 In-Reply-To: <608321@nixpkgs.nixlore.dev>
 References: <608321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/bfa64bf6e32b9aaf8c6ccec42fd369de9de443df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/b8d96584cbe3f884f2e4713789e54a38293268ef
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- pkgs/development/interpreters/perl/interpreter.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/top-level/perl-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/interpreters/perl/interpreter.nix b/pkgs/development/interpreters/perl/interpreter.nix
-index 3de8238b8214..b450e7b5ba24 100644
---- a/pkgs/development/interpreters/perl/interpreter.nix
-+++ b/pkgs/development/interpreters/perl/interpreter.nix
-@@ -99,6 +99,13 @@ let
-         hash = "sha256-vhbqnlOygNzcxTkmDt8Dtj2vYpftKVzuYmXIBacUnOI=";
-       };
-     }
-+    {
-+      path = "cpan/Module-Load";
-+      src = fetchurl {
-+        url = "mirror://cpan/authors/id/B/BI/BINGOS/Module-Load-0.40.tar.gz";
-+        hash = "sha256-B6qNa4zurAmOgvZTdkbio5xM/OBRrkO0wOnKXVmKLUU=";
-+      };
-+    }
-   ];
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 525f530d499e..2b33f36bfce4 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -26671,20 +26671,20 @@ with self;
  
-   replaceVendoredPerlDistributions = lib.concatMapStringsSep "\n" (d: ''
+   NetSSLeay = buildPerlPackage {
+     pname = "Net-SSLeay";
+-    version = "1.97_01";
++    version = "2.00";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/C/CH/CHRISN/Net-SSLeay-1.97_01.tar.gz";
+-      hash = "sha256-G2Rj0KW3NuzaOTMQxeS9BVCDFJNxF7f0m0yQ7PGkbN4=";
++      url = "mirror://cpan/authors/id/C/CH/CHRISN/Net-SSLeay-2.00.tar.gz";
++      hash = "sha256-YnaW91Zl2F9q0KG0a74eKuwNTmoZTZtxaMgfR334kj8=";
+     };
+     buildInputs = [
+       pkgs.openssl
+       pkgs.zlib
+     ];
+-    doCheck = false; # Test performs network access.
++    env.PERL_MM_USE_DEFAULT = 1; # Decline external tests.
+     preConfigure = ''
+       mkdir openssl
+       ln -s ${lib.getLib pkgs.openssl}/lib openssl
+-      ln -s ${pkgs.openssl.bin}/bin openssl
++      ln -s ${buildPackages.openssl.bin}/bin openssl
+       ln -s ${pkgs.openssl.dev}/include openssl
+       export OPENSSL_PREFIX=$(realpath openssl)
+     '';
