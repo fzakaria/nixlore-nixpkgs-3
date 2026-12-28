@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zoriya" <zoriya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-zsh: 2026-12-16 -> 2026-12-27
-Date: Mon, 28 Dec 2026 08:25:54 +0000
-Message-ID: <608385.patch.579c5c147ab8@nixpkgs.nixlore.dev>
-In-Reply-To: <608385@nixpkgs.nixlore.dev>
-References: <608385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharpier: 1.4.2 -> 1.4.3
+Date: Mon, 28 Dec 2026 08:25:59 +0000
+Message-ID: <607091.c8144219071@nixpkgs.nixlore.dev>
+In-Reply-To: <607091@nixpkgs.nixlore.dev>
+References: <607091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608385/commits/579c5c147ab807b96340cd54b1ec35298b6b0217
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607091#issuecomment-8144219071
+X-GitHub-Login: zoriya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oh/oh-my-zsh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/oh/oh-my-zsh/package.nix b/pkgs/by-name/oh/oh-my-zsh/package.nix
-index 5299c571d3de..ff459ad9de5f 100644
---- a/pkgs/by-name/oh/oh-my-zsh/package.nix
-+++ b/pkgs/by-name/oh/oh-my-zsh/package.nix
-@@ -19,14 +19,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "2026-12-16";
-+  version = "2026-12-27";
-   pname = "oh-my-zsh";
- 
-   src = fetchFromGitHub {
-     owner = "ohmyzsh";
-     repo = "ohmyzsh";
--    rev = "ca2a9391ab361965a19a4084257cdf9ed0324e8f";
--    sha256 = "sha256-F4FRDXo3FuCX8ghbu0FoAvOXgJRQMUnzhv4zNso9U/c=";
-+    rev = "35520679fe1743d5d32c95d400360c7cae619bc9";
-+    sha256 = "sha256-tdmFR568qGb6rB2ckaF+pH796kIgT+skNki4z0kxSBo=";
-   };
- 
-   strictDeps = true;
+@NixOS/nixpkgs-merge-bot merge
