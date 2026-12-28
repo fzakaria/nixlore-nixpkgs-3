@@ -1,102 +1,61 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx: default value for `configFile` in echConfigurations
-Date: Mon, 28 Dec 2026 21:39:35 +0000
-Message-ID: <608675.patch.399c7c211938@nixpkgs.nixlore.dev>
-In-Reply-To: <608675@nixpkgs.nixlore.dev>
-References: <608675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.xone: 0.5.8 -> 0.6.0
+Date: Mon, 28 Dec 2026 21:40:03 +0000
+Message-ID: <606604.c8165157466@nixpkgs.nixlore.dev>
+In-Reply-To: <606604@nixpkgs.nixlore.dev>
+References: <606604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608675/commits/399c7c211938d36f0ebd8187e836391884963dc1
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606604#issuecomment-8165157466
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: https://github.com/NixOS/nixpkgs/pull/593758#discussion_r5068159291
----
- .../services/web-servers/nginx/default.nix    | 65 ++++++++++---------
- 1 file changed, 35 insertions(+), 30 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index b156d6d844b0..4fe74b3d7c48 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -665,43 +665,48 @@ in
-       echConfigurations = mkOption {
-         default = [ ];
-         type = types.listOf (
--          types.submodule {
--            options = {
--              configFile = mkOption {
--                type = types.pathWith { inStore = false; };
--                example = "/var/lib/nginx/ech-2026.pem";
--                description = ''
--                  Path to the file containing both private key and ECHConfig in PEM
--                  format.
-+          types.submodule (
-+            { config, ... }: {
-+              config = {
-+                configFile = lib.mkIf (config.publicName != null) "/var/lib/nginx/ech-${config.publicName}.pem";
-+              };
-+              options = {
-+                configFile = mkOption {
-+                  type = types.pathWith { inStore = false; };
-+                  defaultText = lib.literalExpression ''mkIf (publicName != null) "/var/lib/nginx/ech-''${publicName}.pem"'';
-+                  description = ''
-+                    Path to the file containing both private key and ECHConfig in PEM
-+                    format.
- 
--                  This file will be generated if it does not exist and
--                  {option}`publicName` is set.
-+                    This file will be generated if it does not exist and
-+                    {option}`publicName` is set.
- 
--                  ::: {.info}
--                  The `ECHConfig` value must be published into a HTTPS resource
--                  record ([RFC 9460]) so clients can retrieve it before setting up
--                  the TLS socket.
--                  :::
-+                    ::: {.info}
-+                    The `ECHConfig` value must be published into a HTTPS resource
-+                    record ([RFC 9460]) so clients can retrieve it before setting up
-+                    the TLS socket.
-+                    :::
- 
--                  [RFC 9460](https://www.rfc-editor.org/info/rfc9460/)
--                '';
--              };
-+                    [RFC 9460](https://www.rfc-editor.org/info/rfc9460/)
-+                  '';
-+                };
- 
--              publicName = mkOption {
--                type = types.nullOr types.str;
--                default = null;
--                example = "ech.example.com";
--                description = ''
--                  Public name advertised in the ECHConfig.
-+                publicName = mkOption {
-+                  type = types.nullOr types.str;
-+                  default = null;
-+                  example = "ech.example.com";
-+                  description = ''
-+                    Public name advertised in the ECHConfig.
- 
--                  This name is visible in the outer ClientHello. This is not
--                  necessarily the hostname of the requested website.
-+                    This name is visible in the outer ClientHello. This is not
-+                    necessarily the hostname of the requested website.
- 
--                  This setting is only required during ECH config generation.
--                '';
-+                    This setting is only required during ECH config generation.
-+                  '';
-+                };
-               };
--            };
--          }
-+            }
-+          )
-         );
-         description = ''
-           List of ECH configurations, in order of preference.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606604`
+Commit: `c969276dcfe7f27e27e68d7730f9324170e6fc66`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- linuxKernel.packages.linux_6_6.xone
+
+  ✅ 7 packages built:
+
+- linuxKernel.packages.linux_6_12.xone
+- linuxPackages_latest.xone (linuxKernel.packages.linux_7_4.xone)
+- linuxPackages.xone (linuxKernel.packages.linux_6_18.xone)
+- linuxPackages_xanmod_latest.xone (linuxKernel.packages.linux_xanmod_latest.xone, linuxPackages_xanmod_stable.xone)
+- linuxKernel.packages.linux_7_3.xone
+- linuxPackages_zen.xone (linuxKernel.packages.linux_zen.xone)
+- linuxPackages_xanmod.xone (linuxKernel.packages.linux_xanmod.xone)
+
+---
+
+linuxKernel.packages.linux_6_6.xone
+<pre>  CC [M]  /build/source/transport/wired.o
+  LD [M]  /build/source/xone_gip_madcatz_strat.o
+  LD [M]  /build/source/xone_gip_madcatz_glam.o
+  LD [M]  /build/source/xone_gip_pdp_jaguar.o
+  LD [M]  /build/source/xone_gip_chatpad.o
+/build/source/transport/dongle.c:2288:10: error: &#x27;struct usb_driver&#x27; has no member named &#x27;drvwrap&#x27;
+ 2288 |         .drvwrap.driver.shutdown = xone_dongle_shutdown,
+      |          ^~~~~~~
+/build/source/transport/dongle.c:2288:36: error: initialization of &#x27;int (*)(struct usb_interface *)&#x27; from incompatible pointer type &#x27;void (*)(struct device *)&#x27; [8;;https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Wincompatible-pointer-types8;;]
+ 2288 |         .drvwrap.driver.shutdown = xone_dongle_shutdown,
+      |                                    ^~~~~~~~~~~~~~~~~~~~
+/build/source/transport/dongle.c:2288:36: note: (near initialization for &#x27;xone_dongle_driver.pre_reset&#x27;)
+/build/source/transport/dongle.c:2150:13: note: &#x27;xone_dongle_shutdown&#x27; declared here
+ 2150 | static void xone_dongle_shutdown(struct device *dev)
+      |             ^~~~~~~~~~~~~~~~~~~~
+make[2]: *** [/nix/store/k3x0vz965w5z4cnxjh37pc2v75i4rysh-linux-6.6.166-dev/lib/modules/6.6.166/source/scripts/Makefile.build:243: /build/source/transport/dongle.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [/nix/store/k3x0vz965w5z4cnxjh37pc2v75i4rysh-linux-6.6.166-dev/lib/modules/6.6.166/source/Makefile:1948: /build/source] Error 2
+make: *** [/nix/store/k3x0vz965w5z4cnxjh37pc2v75i4rysh-linux-6.6.166-dev/lib/modules/6.6.166/source/Makefile:234: __sub-make] Error 2
+make: Leaving directory &#x27;/nix/store/k3x0vz965w5z4cnxjh37pc2v75i4rysh-linux-6.6.166-dev/lib/modules/6.6.166/build&#x27;</pre>
