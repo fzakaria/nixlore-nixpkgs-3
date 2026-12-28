@@ -1,58 +1,98 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "John Rinehart" <johnrichardrinehart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fsend: init at 1.24.1
-Date: Mon, 28 Dec 2026 23:15:48 +0000
-Message-ID: <608713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fsend: init at 1.24.1
+Date: Mon, 28 Dec 2026 23:15:49 +0000
+Message-ID: <608713.patch.0c0c4fd051c9@nixpkgs.nixlore.dev>
+In-Reply-To: <608713@nixpkgs.nixlore.dev>
+References: <608713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608713/commits/0c0c4fd051c948ca061c4b32e7842fe10c8450b1
 X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package [`fsend`](https://github.com/polius/fsend) at `1.24.1`, a zero-configuration peer-to-peer and relayed file transfer CLI using hybrid post-quantum PAKE (`CPaceOQUAKE`) over QUIC (`SecP384r1MLKEM1024`) with BLAKE3 integrity verification.
-
-- Homepage: https://github.com/polius/fsend
-- Changelog: https://github.com/polius/fsend/releases/tag/v1.24.1
-- Installs generated man pages and Bash, Fish, and Zsh shell completions.
-- Runs the upstream Go unit test suite across `./...` (skipping only the three `TestPairOverInternet_*` tests that require a non-loopback network interface unavailable inside the Nix build sandbox) and verifies `--version` via `versionCheckHook`.
-
-AI disclosure: Assisted by Antigravity (Gemini Carbon) for initial derivation scaffolding; all build phases, sandbox test behavior, manpage/completion installation, and runtime peer-to-peer/relay functionality were manually reviewed and verified on NixOS (`x86_64-linux`).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity using Gemini Carbon (High)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608713
-base-commit: 8b9cc0b75af10dc12daa031d6cee46b231d3b219
+ pkgs/by-name/fs/fsend/package.nix | 72 +++++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/fs/fsend/package.nix
+
+diff --git a/pkgs/by-name/fs/fsend/package.nix b/pkgs/by-name/fs/fsend/package.nix
+new file mode 100644
+index 000000000000..c631c5704178
+--- /dev/null
++++ b/pkgs/by-name/fs/fsend/package.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  stdenv,
++  buildGo127Module,
++  fetchFromGitHub,
++  installShellFiles,
++  nix-update-script,
++  versionCheckHook,
++}:
++
++buildGo127Module (finalAttrs: {
++  pname = "fsend";
++  version = "1.24.1";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "polius";
++    repo = "fsend";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-LH3EOtoqP+G40ZyNK9mTkAzG9zarwTlOzEgPjTHA6t0=";
++  };
++
++  vendorHash = "sha256-ETOB3DtDbHBD+haa00AIhbyQUkONX/W7dcszGPWctok=";
++
++  subPackages = [ "cmd/fsend" ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/polius/fsend/internal/version.Version=${finalAttrs.version}"
++  ];
++
++  postBuild = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    go run -tags fsend_man -ldflags "$ldflags" ./cmd/fsend __man manpages
++  '';
++
++  # Run unit tests across all packages (not only subPackages).
++  # Provide writable XDG paths for adrg/xdg init(), and skip the three
++  # TestPairOverInternet_* tests that require a non-loopback interface for
++  # pion/ice host candidate gathering (unavailable in the Nix build sandbox).
++  checkTargets = [ "./..." ];
++  preCheck = ''
++    export HOME="$TMPDIR"
++    export XDG_CONFIG_HOME="$TMPDIR/config"
++    export XDG_CACHE_HOME="$TMPDIR/cache"
++  '';
++  checkFlags = [ "-skip=^TestPairOverInternet_" ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installManPage manpages/*
++    installShellCompletion --cmd fsend \
++      --bash <($out/bin/fsend completion bash) \
++      --fish <($out/bin/fsend completion fish) \
++      --zsh <($out/bin/fsend completion zsh)
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Peer-to-peer, end-to-end encrypted file transfer CLI";
++    homepage = "https://github.com/polius/fsend";
++    changelog = "https://github.com/polius/fsend/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ johnrichardrinehart ];
++    mainProgram = "fsend";
++  };
++})
