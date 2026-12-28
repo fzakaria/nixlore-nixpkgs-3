@@ -1,51 +1,76 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.jamo: cleanup, fix
-Date: Mon, 28 Dec 2026 16:41:01 +0000
-Message-ID: <608568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.jamo: cleanup, fix
+Date: Mon, 28 Dec 2026 16:41:02 +0000
+Message-ID: <608568.patch.a590523aeaa7@nixpkgs.nixlore.dev>
+In-Reply-To: <608568@nixpkgs.nixlore.dev>
+References: <608568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608568/commits/a590523aeaa7cc386c98a653d6701cc7b7ed8796
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228164101.XLRNGk30nb2IByoedFqI3bLQht3av3hg7YPulZk8fYM@z>
-
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261228164102.3Fvs1IQltO4M78_kOmMRyiH5kPUDVU5XBHndhbFixXc@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608568
-base-commit: 2c25cd506f4020b3ff30467900a0c485cad8d622
+ .../python-modules/jamo/default.nix           | 28 +++++++++++++++----
+ 1 file changed, 22 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jamo/default.nix b/pkgs/development/python-modules/jamo/default.nix
+index 0786cb031561..15d8c94e40ee 100644
+--- a/pkgs/development/python-modules/jamo/default.nix
++++ b/pkgs/development/python-modules/jamo/default.nix
+@@ -2,30 +2,46 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # tests
+   pytestCheckHook,
+ }:
+-
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "jamo";
+   version = "0.4.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "JDongian";
+     repo = "python-jamo";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-QHI3Rqf1aQOsW49A/qnIwRnPuerbtyerf+eWIiEvyho=";
+   };
+ 
++  postPatch = ''
++    cat jamo/__init__.py
++    substituteInPlace jamo/__init__.py \
++      --replace-fail \
++        "__version__ = '0.4.2'" \
++        "__version__ = '${finalAttrs.version}'"
++  '';
++
++  build-system = [
++    setuptools
++  ];
++
+   pythonImportsCheck = [ "jamo" ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   meta = {
+-    changelog = "https://github.com/JDongian/python-jamo/releases/tag/v${version}";
+     description = "Hangul syllable decomposition and synthesis using jamo";
+     homepage = "https://github.com/JDongian/python-jamo";
++    changelog = "https://github.com/JDongian/python-jamo/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     teams = [ lib.teams.tts ];
+   };
+-}
++})
