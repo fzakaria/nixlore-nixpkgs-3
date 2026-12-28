@@ -1,45 +1,38 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] libiconvReal: build with bootstrap SDK to avoid infinite recursion on Darwin
-Date: Mon, 28 Dec 2026 15:13:32 +0000
-Message-ID: <608530.patch.fcf8121ed734@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] libiconvReal: add separate dev output
+Date: Mon, 28 Dec 2026 15:13:33 +0000
+Message-ID: <608530.patch.7206f60d5e47@nixpkgs.nixlore.dev>
 In-Reply-To: <608530@nixpkgs.nixlore.dev>
 References: <608530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608530/commits/fcf8121ed734416caab97fc68a3ad89baf5c9069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608530/commits/7206f60d5e474ea4a3600cdc817d50676953280d
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Some packages expect `libiconv.dev` to be an actual output. While they
+should probably be using `lib.getDev` or `lib.getInclude`, it is easier
+to add the output than to correct every usage of `libiconv.dev`. It also
+avoids breaking out of tree users who expect separate outputs.
 ---
- pkgs/development/libraries/libiconv/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libiconv/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/libraries/libiconv/default.nix b/pkgs/development/libraries/libiconv/default.nix
-index afd2d43def66..5604f8f681d4 100644
+index 5604f8f681d4..0cd74039633d 100644
 --- a/pkgs/development/libraries/libiconv/default.nix
 +++ b/pkgs/development/libraries/libiconv/default.nix
-@@ -2,6 +2,7 @@
-   fetchurl,
-   stdenv,
-   lib,
-+  darwin,
-   gperf,
-   updateAutotoolsGnuConfigScriptsHook,
-   enableStatic ? stdenv.hostPlatform.isStatic,
-@@ -11,7 +12,13 @@
- 
- # assert !stdenv.hostPlatform.isLinux || stdenv.hostPlatform != stdenv.buildPlatform; # TODO: improve on cross
- 
--stdenv.mkDerivation (finalAttrs: {
-+let
-+  # libiconv is propagated by the SDK in the stdenv. Avoid an infinite recursion by using a stdenv
-+  # with an SDK that does not try to propagate it.
-+  stdenv' = if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
-+in
-+
-+stdenv'.mkDerivation (finalAttrs: {
+@@ -22,6 +22,11 @@ stdenv'.mkDerivation (finalAttrs: {
    pname = "libiconv";
    version = "1.19";
  
++  outputs = [
++    "out"
++    "dev"
++  ];
++
+   src = fetchurl {
+     url = "mirror://gnu/libiconv/libiconv-${finalAttrs.version}.tar.gz";
+     hash = "sha256-iN2WqMBGTsoUT8eRrmDNMc2O54Mh5nOX4l/AlcShmqY=";
