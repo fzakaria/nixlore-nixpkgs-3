@@ -1,33 +1,76 @@
-From: "Alex James" <git@alextjam.es>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python3Packages.uvloop: re-enable a test on Darwin
-Date: Mon, 28 Dec 2026 03:20:44 +0000
-Message-ID: <608326.patch.b99e547a9833@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] soundtouch: enable strictDeps, __structuredAttrs, modernize
+Date: Mon, 28 Dec 2026 03:20:45 +0000
+Message-ID: <608326.patch.d1f1f627138c@nixpkgs.nixlore.dev>
 In-Reply-To: <608326@nixpkgs.nixlore.dev>
 References: <608326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326/commits/b99e547a98334d7a9ffc25b7612e4cedf0aa36fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326/commits/d1f1f627138c37c123b84c5ba2b7fbbcb44b3af7
 X-GitHub-Login: alejandro-angulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228032044.zJq9WSVqQQlq2338bzPuzRGyMhH5CZFFopQB4CAtBdI@z>
+Message-ID: <20261228032045.ncIgoXoD6alUU4ceF93_qHX-jl9NegH9dNRDg-4pcEU@z>
 
-I no longer see test_create_ssl_server_manual_connection_lost fail.
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/development/python-modules/uvloop/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/so/soundtouch/package.nix | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
-index af09994f1cc4..b788d0a5decb 100644
---- a/pkgs/development/python-modules/uvloop/default.nix
-+++ b/pkgs/development/python-modules/uvloop/default.nix
-@@ -81,8 +81,6 @@ buildPythonPackage rec {
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # Segmentation fault
-     "tests/test_fs_event.py::Test_UV_FS_Event::test_fs_event_rename"
--    # Broken: https://github.com/NixOS/nixpkgs/issues/160904
--    "tests/test_context.py::Test_UV_Context::test_create_ssl_server_manual_connection_lost"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isRiscV64 [
-     # SSL record layer failures & ConnectionResetError
+diff --git a/pkgs/by-name/so/soundtouch/package.nix b/pkgs/by-name/so/soundtouch/package.nix
+index 5042f9087517..2dc1d531e644 100644
+--- a/pkgs/by-name/so/soundtouch/package.nix
++++ b/pkgs/by-name/so/soundtouch/package.nix
+@@ -2,9 +2,8 @@
+   stdenv,
+   lib,
+   fetchFromCodeberg,
+-  autoconf,
+-  automake,
+-  libtool,
++  autoreconfHook,
++  testers,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -14,20 +13,25 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromCodeberg {
+     owner = "soundtouch";
+     repo = "soundtouch";
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     hash = "sha256-srSeFykj6jxAO2OaFCgA8J7SbD2REOKtRp3V17bCFQI=";
+   };
+ 
+-  nativeBuildInputs = [
+-    autoconf
+-    automake
+-    libtool
+-  ];
++  # Upstream forgot to bump the version for 2.4.1
++  postPatch = ''
++    substituteInPlace configure.ac \
++      --replace-fail 'AC_INIT([SoundTouch],[2.4.0]' 'AC_INIT([SoundTouch],[${finalAttrs.version}]'
++  '';
+ 
+-  preConfigure = "./bootstrap";
++  nativeBuildInputs = [ autoreconfHook ];
+ 
+   enableParallelBuilding = true;
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
+   meta = {
+     description = "Program and library for changing the tempo, pitch and playback rate of audio";
+     homepage = "https://www.surina.net/soundtouch/";
+@@ -35,5 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = [ ];
+     mainProgram = "soundstretch";
+     platforms = lib.platforms.all;
++    pkgConfigModules = [ "soundtouch" ];
+   };
+ })
