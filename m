@@ -1,19 +1,74 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.17.6 -> 0.17.8
+Subject: [PATCH 1/2] python3Packages.jsonpath-ng: 1.15.0 -> 1.18.0
 Date: Mon, 28 Dec 2026 01:00:13 +0000
-Message-ID: <608285.r6524832710@nixpkgs.nixlore.dev>
-In-Reply-To: <608285@nixpkgs.nixlore.dev>
-References: <608285@nixpkgs.nixlore.dev>
+Message-ID: <608287.patch.b326ed470426@nixpkgs.nixlore.dev>
+In-Reply-To: <608287@nixpkgs.nixlore.dev>
+References: <608287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285#pullrequestreview-6524832710
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608287/commits/b326ed470426018108871011b21d898a9545d5b6
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Diff: https://github.com/jsonpath-ng/jsonpath-ng/compare/v1.15.0...v1.18.0
 
-The PR's base branch is set to `master`, but this PR causes 1883 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Changelog: https://github.com/jsonpath-ng/jsonpath-ng/blob/v1.18.0/CHANGELOG.rst
+---
+ .../python-modules/jsonpath-ng/default.nix      | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jsonpath-ng/default.nix b/pkgs/development/python-modules/jsonpath-ng/default.nix
+index 1ead1b4840a4..6005b629711e 100644
+--- a/pkgs/development/python-modules/jsonpath-ng/default.nix
++++ b/pkgs/development/python-modules/jsonpath-ng/default.nix
+@@ -2,31 +2,32 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  hatchling,
+   hypothesis,
+-  ply,
++  pyfakefs,
+   pytestCheckHook,
+-  setuptools,
++  pyyaml,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "jsonpath-ng";
+-  version = "1.15.0";
++  version = "1.18.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jsonpath-ng";
+     repo = "jsonpath-ng";
+     tag = "v${version}";
+-    hash = "sha256-VGAIsdPjmOOgRvXbABm6CF/7jQLX+foKCKjAhorNN04=";
++    hash = "sha256-Oufb+rNfDQSmVwQ5FjqFFVQEAyLrnM4Uw/dhQmPGd6w=";
+   };
+ 
+-  build-system = [ setuptools ];
+-
+-  dependencies = [ ply ];
++  build-system = [ hatchling ];
+ 
+   nativeCheckInputs = [
+     hypothesis
++    pyfakefs
+     pytestCheckHook
++    pyyaml
+   ];
+ 
+   disabledTestPaths = [
+@@ -38,7 +39,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "JSONPath implementation";
+     homepage = "https://github.com/jsonpath-ng/jsonpath-ng";
+-    changelog = "https://github.com/jsonpath-ng/jsonpath-ng/blob/v${version}/History.md";
++    changelog = "https://github.com/jsonpath-ng/jsonpath-ng/blob/v${version}/CHANGELOG.rst";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "jsonpath_ng";
