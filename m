@@ -1,29 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vllm: 0.35.0 -> 0.36.0
-Date: Mon, 28 Dec 2026 21:10:07 +0000
-Message-ID: <608277.c8164401357@nixpkgs.nixlore.dev>
-In-Reply-To: <608277@nixpkgs.nixlore.dev>
-References: <608277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.castwide.solargraph: 0.25.0 -> 0.26.0
+Date: Mon, 28 Dec 2026 21:10:39 +0000
+Message-ID: <608210.merged.1798492239@nixpkgs.nixlore.dev>
+In-Reply-To: <608210@nixpkgs.nixlore.dev>
+References: <608210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608277#issuecomment-8164401357
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608210
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 608277 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `5479be0bbf06ef0b0c1ecf189dcce1ba822a665f`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- vllm (python314Packages.vllm)
-- python314Packages.kserve
-- python314Packages.torchrl
+Merged into master as 7bd566bc4dc156d1335a6b725545cff541f8f066.
