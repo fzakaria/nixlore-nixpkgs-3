@@ -1,19 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: add database to systemd Requires
-Date: Mon, 28 Dec 2026 19:40:19 +0000
-Message-ID: <608545.r6535523623@nixpkgs.nixlore.dev>
-In-Reply-To: <608545@nixpkgs.nixlore.dev>
-References: <608545@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: taskwarrior3
+Date: Mon, 28 Dec 2026 19:40:35 +0000
+Message-ID: <608140.c8162094229@nixpkgs.nixlore.dev>
+In-Reply-To: <608140@nixpkgs.nixlore.dev>
+References: <608140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608545#pullrequestreview-6535523623
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608140#issuecomment-8162094229
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This will break with `database.type = postgresql` and a remote DB. `After=` with non-existing units is OK, however `requires` breaks hard.
-
-That being said, is Grafana actually having trouble with stale DB connections? That sounds like an upstream bug.
+Yes, confirmed this breakage was introduced by #586088. My Rust knowledge isn't up to having an opinion on whether the LLM-generated fix is ideal; it's probably worth someone (a) checking if the upstream Taskwarrior folks are aware of and affected by this, and (b) checking how other packages broken by this update have resolved things. I can add that to my backlog, but if someone else can do that bit of digging I'd be very grateful!
