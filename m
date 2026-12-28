@@ -1,32 +1,35 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "gothpony" <373143378+ihatemicroslop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] git-buildpackage: fix pname for MetadataCheck
-Date: Mon, 28 Dec 2026 00:55:33 +0000
-Message-ID: <608285.patch.c7984f8d01b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] fishPlugins.pure: fix vi mode prompt test
+Date: Mon, 28 Dec 2026 00:55:34 +0000
+Message-ID: <608285.patch.208608c4cde4@nixpkgs.nixlore.dev>
 In-Reply-To: <608285@nixpkgs.nixlore.dev>
 References: <608285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/c7984f8d01b7581c953ea6ba5d9b778b37ecd11a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/208608c4cde4b78af71f7d05c144c5d7871e7caf
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ref. #608011
 ---
- pkgs/by-name/gi/git-buildpackage/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/shells/fish/plugins/pure.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/gi/git-buildpackage/package.nix b/pkgs/by-name/gi/git-buildpackage/package.nix
-index 59d5f5a07a16..e46a9e82e861 100644
---- a/pkgs/by-name/gi/git-buildpackage/package.nix
-+++ b/pkgs/by-name/gi/git-buildpackage/package.nix
-@@ -20,7 +20,7 @@
- }:
+diff --git a/pkgs/shells/fish/plugins/pure.nix b/pkgs/shells/fish/plugins/pure.nix
+index 11c48da29dd3..27c7737e2b64 100644
+--- a/pkgs/shells/fish/plugins/pure.nix
++++ b/pkgs/shells/fish/plugins/pure.nix
+@@ -19,6 +19,12 @@ buildFishPlugin (finalAttrs: {
  
- python3Packages.buildPythonApplication (finalAttrs: {
--  pname = "git-buildpackage";
-+  pname = "gbp";
-   version = "0.9.43";
-   pyproject = true;
- 
+   nativeCheckInputs = [ git ];
+   checkPlugins = [ fishtape_3 ];
++
++  postPatch = ''
++    substituteInPlace tests/_pure_prompt_vimode.test.fish \
++      --replace-fail "'[N] '(set_color normal)" "'[N]'(set_color --reset)"
++  '';
++
+   checkPhase = ''
+     rm tests/pure_tools_installer.test.fish
+     rm tests/_pure_uninstall.test.fish
