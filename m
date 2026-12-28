@@ -1,20 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] abseil-cpp_2026*: add {cmake,pkg}ConfigModules and tests
-Date: Mon, 28 Dec 2026 14:45:15 +0000
-Message-ID: <608481.c8153967063@nixpkgs.nixlore.dev>
-In-Reply-To: <608481@nixpkgs.nixlore.dev>
-References: <608481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] wine64: build with LLVM from Nixpkgs instead of a binary distribution
+Date: Mon, 28 Dec 2026 14:45:20 +0000
+Message-ID: <598316.merged.1798469120@nixpkgs.nixlore.dev>
+In-Reply-To: <598316@nixpkgs.nixlore.dev>
+References: <598316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608481#issuecomment-8153967063
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598316
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does it really make sense to hard-code all those module names?
-
-I think it makes as much sense to list a large number of modules as it does a small one.
-In my experience so far there are only a few packages (cloud stuff) that have excessive module counts like this, and I value the consistency of providing them all as valid metadata.
-
-But feel free to close if you think it's not useful enough.
+Merged into master as d8d0ecea1c94c2b4662011b59e8c758a100ae1a1.
