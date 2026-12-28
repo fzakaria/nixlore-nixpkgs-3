@@ -1,19 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codon: drop
-Date: Mon, 28 Dec 2026 16:39:48 +0000
-Message-ID: <607882.r6533381680@nixpkgs.nixlore.dev>
-In-Reply-To: <607882@nixpkgs.nixlore.dev>
-References: <607882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mnemosyne: Fix license and remove dead homepage
+Date: Mon, 28 Dec 2026 16:39:52 +0000
+Message-ID: <605842.merged.1798475992@nixpkgs.nixlore.dev>
+In-Reply-To: <605842@nixpkgs.nixlore.dev>
+References: <605842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607882#pullrequestreview-6533381680
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605842
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Removing a broken package should be quite okay. Thanks for the cleanup :)
-
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Merged into master as 14458cb8a32ec72e791c28f61c9718a1ebc7c43f.
