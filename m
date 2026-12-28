@@ -1,115 +1,356 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] libguestfs-appliance-nix: init
-Date: Thu, 31 Dec 2026 16:29:23 +0000
-Message-ID: <607728.c8259613507@nixpkgs.nixlore.dev>
-In-Reply-To: <607728@nixpkgs.nixlore.dev>
-References: <607728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/taskserver: prevent taskd user from escalating to root
+Date: Mon, 28 Dec 2026 14:15:27 +0000
+Message-ID: <608508.patch.d1219a4735a1@nixpkgs.nixlore.dev>
+In-Reply-To: <608508@nixpkgs.nixlore.dev>
+References: <608508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607728#issuecomment-8259613507
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608508/commits/d1219a4735a1d44ea942a2a9c97a47693014d586
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228141527.Yo3pNILiblXEMm2U5tC2fm9nQQEz52vYG7qJTY4Le0s@z>
 
-I tested on x86_64-linux with KVM. The version bumps and the rename look good, but the Nix appliance doesn't boot there. Blockers:
+Fixes GHSA-cxxf-2hv6-rv66.
 
-`guestfsd: open: /dev/virtio-ports/org.libguestfs.channel.0: No such file or directory`. `CONFIG_VIRTIO_CONSOLE` is `y` on aarch64 but `m` on x86_64, and it isn't in `requiredModules`. udev doesn't load it either: `udevadm trigger` defaults to `action=change`, while eudev's `80-drivers.rules` only handles `add`. `virtio_net` has the same problem, so networking is broken too. Supermin avoids this by putting `virtio*.ko` in its initrd.
+* dataDir is now root-owned with the sticky bit, so taskd can still
+  write there but can no longer rename or replace the root-owned `keys`.
+* `keys` stays under dataDir instead of moving elsewhere, to keep the
+  fix small enough to backport. taskserver-ca migrates the old
+  taskd-owned layout and refuses to start if it finds anything taskd
+  could have planted.
+* nixos-taskserver checks the whole `keys` tree before acting as root,
+  since taskserver-ca is only a soft dependency and the CLI can also be
+  run by hand.
+* Files under `orgs`, which taskd controls, are read and removed as
+  taskd, not as root.
+* Organisation and user names containing `/` are refused, both by the
+  helper and at evaluation. Most of the clients do not properly work
+  with it anyway.
 
-With the modules above added, 16 of 20 attempts failed with `wrong fs type` (Fedora appliance: 0 of 20). libmount built with udev support reads the filesystem type from the udev database, which is still stale right after `mkfs`, and then only tries what is in `/proc/filesystems` (just `ext2` on x86_64). With `util-linuxMinimal` it was 0 of 20. I'd expect this on aarch64 as well for filesystems built as modules, such as xfs and btrfs, but haven't tested that.
-
-Also, `systemd-tmpfiles` and `reboot` are missing. Without systemd-tmpfiles, `/dev/loop-control` isn't created and `mount-loop` fails (`regressions/rhbz1011907-1165785.sh`). Without `reboot`, exiting `virt-rescue` ends in a kernel panic. Adding all of `systemd` left me without `/etc/resolv.conf`, probably because its `resolvconf` gets picked up by dhcpcd.
-
-Other minor issues:
-
-- `virt-builder-repository` also calls `qemu-img` directly and needs the same wrapping as `virt-sparsify`
-- SELinux relabelling is unavailable, unlike in the Fedora appliance. It needs `policycoreutils` in the appliance and `libselinux` in the `buildInputs` of `libguestfs`
-- `f2fs-tools`, `exfatprogs` and `sleuthkit` are on upstream's package list and in nixpkgs, but not in the appliance. Might as well keep them consistent unless there's a reason to exclude.
-- `guestfs-tools` and `virt-v2v` still don't evaluate on aarch64 because they use the Fedora appliance. Can we default to the nix appliance there?
-
-rough patch of fixes:
-
-```diff
-diff --git a/pkgs/by-name/gu/guestfs-tools/package.nix b/pkgs/by-name/gu/guestfs-tools/package.nix
-index 76bd6c8c4576..5408467ff795 100644
---- a/pkgs/by-name/gu/guestfs-tools/package.nix
-+++ b/pkgs/by-name/gu/guestfs-tools/package.nix
-@@ -119,8 +119,10 @@ stdenv.mkDerivation (finalAttrs: {
-         ]
-       }
-
--    wrapProgram $out/bin/virt-sparsify \
--      --prefix PATH : ${lib.makeBinPath [ qemu ]}
-+    for tool in virt-builder-repository virt-sparsify; do
-+      wrapProgram $out/bin/$tool \
-+        --prefix PATH : ${lib.makeBinPath [ qemu ]}
-+    done
-   '';
-
-   passthru.updateScript = gitUpdater {
-diff --git a/pkgs/by-name/li/libguestfs-appliance-nix/package.nix b/pkgs/by-name/li/libguestfs-appliance-nix/package.nix
-index d775717004f4..1263d6c93b24 100644
---- a/pkgs/by-name/li/libguestfs-appliance-nix/package.nix
-+++ b/pkgs/by-name/li/libguestfs-appliance-nix/package.nix
-@@ -30,6 +30,7 @@
-   diffutils,
-   dosfstools,
-   eudev,
-+  systemd,
-   file,
-   findutils,
-   gawk,
-@@ -59,7 +60,7 @@
-   squashfs-tools,
-   strace,
-   syslinux,
--  util-linux,
-+  util-linuxMinimal,
-   xfsprogs,
-   xz,
-   zerofree,
-@@ -90,6 +91,11 @@ let
-     dosfstools
-     e2fsprogs
-     eudev
-+    # used by the init script; all of systemd would shadow resolvconf
-+    (runCommand "libguestfs-appliance-nix-systemd-tools" { } ''
-+      mkdir -p $out/bin
-+      ln -s ${systemd}/bin/{reboot,systemd-tmpfiles} $out/bin/
-+    '')
-     file
-     findutils
-     gawk
-@@ -119,7 +125,9 @@ let
-     scrub
-     squashfs-tools
-     strace
--    util-linux
-+    # without udev support: libmount otherwise reads stale fs types from the
-+    # udev database when mounting right after mkfs
-+    util-linuxMinimal
-     xfsprogs
-     xz
-     zerofree
-@@ -136,6 +144,12 @@ let
-   requiredModules = [
-     # virtio transport
-     "virtio_pci"
-+    # `udevadm trigger` defaults to action=change, so udev does not autoload
-+    # modules for these; supermin puts virtio*.ko in its initrd as well
-+    "virtio_console"
-+    "virtio_net"
-+    "virtio_blk"
-+    "virtio_rng"
-     # root disk
-     "virtio_scsi"
-     "sd_mod"
-```
-
+(cherry picked from commit 318b41de7c93d2899d95ac7cc2f3a03ae3252488)
 ---
+ .../services/misc/taskserver/default.nix      |  62 ++++++++++-
+ .../services/misc/taskserver/helper-tool.py   | 104 ++++++++++++++----
+ 2 files changed, 138 insertions(+), 28 deletions(-)
 
-My concern with the image is that it gets rebuilt whenever any of the 176 store paths in it changes. `linux_6_18` alone was bumped 16 times on master in the last 90 days, and each bump means a new 887 MB image (325 MB with zstd) per architecture. You're right that a 9p share shouldn't expose the whole store, but it doesn't have to. Maybe we can use bwrap to expose only the appliance's closure in a private mount namespace, to QEMU.
-
-I'll open a separate PR for that later, so this doesn't need to block yours.
-
-Disclosure: I used Claude Code (claude-opus-5-6) for the testing, debugging and patch
+diff --git a/nixos/modules/services/misc/taskserver/default.nix b/nixos/modules/services/misc/taskserver/default.nix
+index 8a860ba44142..abd8a3f10e55 100644
+--- a/nixos/modules/services/misc/taskserver/default.nix
++++ b/nixos/modules/services/misc/taskserver/default.nix
+@@ -145,6 +145,7 @@ let
+         cat "${
+           pkgs.replaceVars ./helper-tool.py {
+             inherit taskd certtool;
++            inherit (pkgs) coreutils;
+             inherit (cfg)
+               dataDir
+               user
+@@ -440,6 +441,31 @@ in
+ 
+   config = lib.mkMerge [
+     (lib.mkIf cfg.enable {
++      assertions =
++        let
++          names = lib.concatLists (
++            lib.mapAttrsToList (org: orgCfg: [ org ] ++ orgCfg.users) cfg.organisations
++          );
++          invalidNames = lib.filter (
++            name:
++            lib.elem name [
++              ""
++              "."
++              ".."
++            ]
++            || lib.hasInfix "/" name
++          ) names;
++        in
++        [
++          {
++            assertion = invalidNames == [ ];
++            message = ''
++              services.taskserver.organisations: organisation and user names must not
++              be empty, `.` or `..`, or contain `/`: ${lib.concatStringsSep ", " invalidNames}
++            '';
++          }
++        ];
++
+       environment.systemPackages = [ nixos-taskserver ];
+ 
+       users.users = lib.optionalAttrs (cfg.user == "taskd") {
+@@ -498,8 +524,8 @@ in
+       };
+ 
+       systemd.tmpfiles.rules = [
+-        "d ${cfg.dataDir} 0770 ${cfg.user} ${cfg.group}"
+-        "z ${cfg.dataDir} 0770 ${cfg.user} ${cfg.group}"
++        "d ${cfg.dataDir} 1770 root ${cfg.group}"
++        "z ${cfg.dataDir} 1770 root ${cfg.group}"
+       ];
+ 
+       systemd.services.taskserver-init = {
+@@ -577,8 +603,36 @@ in
+             fi
+           }
+ 
+-          mkdir -m 0700 -p "${cfg.dataDir}/keys"
+-          chown root:root "${cfg.dataDir}/keys"
++          keys="${cfg.dataDir}/keys"
++
++          # systemd-tmpfiles might not have run yet when upgrading.
++          chown root:"${cfg.group}" "${cfg.dataDir}"
++          chmod 1770 "${cfg.dataDir}"
++          mkdir -m 0700 -p "$keys"
++          # Older versions left $keys owned by ${cfg.user}. Once it is owned by
++          # root, the sticky bit on ${cfg.dataDir} prevents it from being
++          # replaced.
++          chown -h --from=${cfg.user} root "$keys"
++          if [ -L "$keys" ] || [ ! -d "$keys" ]; then
++            echo "$keys is not a directory, refusing to continue." >&2
++            exit 1
++          fi
++          check_keys() {
++            unexpected="$(find "$keys" "$@" -printf '%M %u %n %p\n')"
++            if [ -n "$unexpected" ]; then
++              echo "Unexpected entries found in $keys, refusing to continue:" >&2
++              echo "$unexpected" >&2
++              exit 1
++            fi
++          }
++          # Only directories were ever owned by ${cfg.user}.
++          check_keys ! -type d ! -user 0
++          chown -R -h --from=${cfg.user} root "$keys"
++          # Anything created by ${cfg.user} while chown was running is still
++          # owned by it, and anything it made writable before is still
++          # writable by its group.
++          check_keys \( ! \( -type d -o -type f \) -o ! -user 0 -o -perm /022 \
++            -o \( -type f -links +1 \) \)
+ 
+           if [ ! -e "${cfg.dataDir}/keys/ca.key" ]; then
+             silent_certtool -p \
+diff --git a/nixos/modules/services/misc/taskserver/helper-tool.py b/nixos/modules/services/misc/taskserver/helper-tool.py
+index b1eebb07686b..ab6ae81368d5 100644
+--- a/nixos/modules/services/misc/taskserver/helper-tool.py
++++ b/nixos/modules/services/misc/taskserver/helper-tool.py
+@@ -3,6 +3,7 @@ import json
+ import pwd
+ import os
+ import re
++import stat
+ import string
+ import subprocess
+ import sys
+@@ -19,6 +20,7 @@ CERT_BITS = "@certBits@"
+ CLIENT_EXPIRATION = "@clientExpiration@"
+ CRL_EXPIRATION = "@crlExpiration@"
+ 
++COREUTILS = "@coreutils@"
+ TASKD_COMMAND = "@taskd@"
+ TASKD_DATA_DIR = "@dataDir@"
+ TASKD_USER = "@user@"
+@@ -57,10 +59,20 @@ class TaskdError(OSError):
+ def run_as_taskd_user():
+     uid = pwd.getpwnam(TASKD_USER).pw_uid
+     gid = grp.getgrnam(TASKD_GROUP).gr_gid
++    if os.geteuid() == 0:
++        os.setgroups([])
+     os.setgid(gid)
+     os.setuid(uid)
+ 
+ 
++def coreutils_cmd(cmd, *args):
++    return subprocess.check_output(
++        [os.path.join(COREUTILS, "bin", cmd)] + list(args),
++        preexec_fn=run_as_taskd_user,
++        encoding="utf-8",
++    )
++
++
+ def run_as_taskd_group():
+     gid = grp.getgrnam(TASKD_GROUP).gr_gid
+     os.setgid(gid)
+@@ -109,13 +121,23 @@ def mkpath(*args):
+     return os.path.join(TASKD_DATA_DIR, "orgs", *args)
+ 
+ 
++def valid_name(name):
++    return name not in ("", ".", "..") and "/" not in name
++
++
++def check_name(name):
++    if not valid_name(name):
++        raise TaskdError("Invalid name {!r}.".format(name))
++    return name
++
++
+ def mark_imperative(*path):
+     """
+     Mark the specified path as being imperatively managed by creating an empty
+     file called ".imperative", so that it doesn't interfere with the
+     declarative configuration.
+     """
+-    open(os.path.join(mkpath(*path), ".imperative"), 'a').close()
++    coreutils_cmd("touch", os.path.join(mkpath(*path), ".imperative"))
+ 
+ 
+ def is_imperative(*path):
+@@ -132,7 +154,8 @@ def is_imperative(*path):
+ 
+ 
+ def fetch_username(org, key):
+-    for line in open(mkpath(org, "users", key, "config"), "r"):
++    config = coreutils_cmd("cat", mkpath(org, "users", key, "config"))
++    for line in config.splitlines():
+         match = RE_CONFIGUSER.match(line)
+         if match is None:
+             continue
+@@ -160,9 +183,9 @@ def generate_key(org, user):
+         sys.stderr.write(msg.format(user))
+         return
+ 
+-    keysdir = os.path.join(TASKD_DATA_DIR, "keys" )
+-    orgdir  = os.path.join(keysdir       , org    )
+-    userdir = os.path.join(orgdir        , user   )
++    keysdir = os.path.join(TASKD_DATA_DIR, "keys")
++    orgdir = os.path.join(keysdir, check_name(org))
++    userdir = os.path.join(orgdir, check_name(user))
+     if os.path.exists(userdir):
+         raise OSError("Keyfile directory for {} already exists.".format(user))
+ 
+@@ -170,20 +193,18 @@ def generate_key(org, user):
+     pubcert = os.path.join(userdir, "public.cert")
+ 
+     try:
+-        # We change the permissions and the owner ship of the base directories
+-        # so that cfg.group and cfg.user could read the directories' contents.
+-        # See also: https://bugs.python.org/issue42367
++        # Allow cfg.group to read the contents of the key directories, but
++        # keep them owned by root: they must never be writable by cfg.user,
++        # otherwise it could plant symlinks that root would then follow.
++        gid = grp.getgrnam(TASKD_GROUP).gr_gid
+         for bd in [keysdir, orgdir, userdir]:
+-            # Allow cfg.group, but not others to read the contents of this group
+-            os.makedirs(bd, exist_ok=True)
+-            # not using mode= argument to makedirs intentionally - forcing the
+-            # permissions we want
+-            os.chmod(bd, mode=0o750)
+-            os.chown(
+-                bd,
+-                uid=pwd.getpwnam(TASKD_USER).pw_uid,
+-                gid=grp.getgrnam(TASKD_GROUP).gr_gid,
+-            )
++            os.makedirs(bd, mode=0o750, exist_ok=True)
++            fd = os.open(bd, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++            try:
++                os.fchown(fd, 0, gid)
++                os.fchmod(fd, 0o750)
++            finally:
++                os.close(fd)
+ 
+         certtool_cmd("-p", "--bits", CERT_BITS, "--outfile", privkey)
+         os.chmod(privkey, 0o640)
+@@ -206,13 +227,21 @@ def generate_key(org, user):
+                 "--template", template,
+                 "--outfile", pubcert
+             )
++        os.chmod(pubcert, 0o644)
+     except:
+-        rmtree(userdir)
++        rmtree(userdir, ignore_errors=True)
+         raise
+ 
+ 
+ def revoke_key(org, user):
+-    basedir = os.path.join(TASKD_DATA_DIR, "keys", org, user)
++    if not IS_AUTO_CONFIG:
++        msg = "Automatic PKI handling is disabled, you need to " \
++              "manually revoke the client certificate for user {}.\n"
++        sys.stderr.write(msg.format(user))
++        return
++
++    basedir = os.path.join(TASKD_DATA_DIR, "keys", check_name(org),
++                           check_name(user))
+     if not os.path.exists(basedir):
+         raise OSError("Keyfile directory for {} doesn't exist.".format(user))
+ 
+@@ -320,6 +349,7 @@ class Organisation(object):
+         if self.ignore_imperative and is_imperative(self.name):
+             return None
+         if name not in self.users.keys():
++            check_name(name)
+             output = taskd_cmd("add", "user", self.name, name,
+                                capture_stdout=True, encoding='utf-8')
+             key = RE_USERKEY.search(output)
+@@ -344,7 +374,7 @@ class Organisation(object):
+                 return
+ 
+             # Work around https://bug.tasktools.org/browse/TD-40:
+-            rmtree(mkpath(self.name, "users", user.key))
++            coreutils_cmd("rm", "-rf", mkpath(self.name, "users", user.key))
+ 
+             revoke_key(self.name, name)
+             del self._lazy_users[name]
+@@ -383,8 +413,13 @@ class Organisation(object):
+         result = {}
+         for key in os.listdir(mkpath(self.name, "users")):
+             user = fetch_username(self.name, key)
+-            if user is not None:
+-                result[user] = User(self.name, user, key)
++            if user is None:
++                continue
++            if not valid_name(user):
++                sys.stderr.write("Ignoring user {} with invalid name {!r}.\n"
++                                 .format(key, user))
++                continue
++            result[user] = User(self.name, user, key)
+         return result
+ 
+     def get_group(self, name):
+@@ -417,6 +452,7 @@ class Manager(object):
+         exists.
+         """
+         if name not in self.orgs.keys():
++            check_name(name)
+             taskd_cmd("add", "org", name)
+             neworg = Organisation(name, self.ignore_imperative)
+             self._lazy_orgs[name] = neworg
+@@ -468,8 +504,28 @@ def cli(ctx):
+     """
+     Manage Taskserver users and certificates
+     """
++    os.umask(0o022)
+     if not IS_AUTO_CONFIG:
+         return
++    # Keys are handled as root using plain paths, which is only safe as long as
++    # the 'taskd' user can't tamper with the keys directory.
++    try:
++        st = os.stat(TASKD_DATA_DIR)
++    except FileNotFoundError:
++        ctx.fail("Missing data directory {}.".format(TASKD_DATA_DIR))
++    if not stat.S_ISDIR(st.st_mode) or st.st_uid != 0 or \
++       not st.st_mode & stat.S_ISVTX or st.st_mode & stat.S_IWOTH:
++        ctx.fail("{} must be a directory owned by root with the sticky bit"
++                 " set.".format(TASKD_DATA_DIR))
++    keysdir = os.path.join(TASKD_DATA_DIR, "keys")
++    for root, dirs, files in os.walk(keysdir):
++        for path in [root] + [os.path.join(root, n) for n in dirs + files]:
++            st = os.lstat(path)
++            if not (stat.S_ISDIR(st.st_mode) or stat.S_ISREG(st.st_mode)) or \
++               st.st_uid != 0 or \
++               st.st_mode & 0o022 or \
++               (stat.S_ISREG(st.st_mode) and st.st_nlink > 1):
++                ctx.fail("Unexpected entry {}, refusing to continue.".format(path))
+     for path in (CA_KEY, CA_CERT, CRL_FILE):
+         if not os.path.exists(path):
+             msg = "CA setup not done or incomplete, missing file {}."
+@@ -572,7 +628,7 @@ def add_org(name):
+     """
+     Create an organisation with the specified name.
+     """
+-    if os.path.exists(mkpath(name)):
++    if os.path.exists(mkpath(check_name(name))):
+         msg = "Organisation with name {} already exists."
+         sys.exit(msg.format(name))
+ 
