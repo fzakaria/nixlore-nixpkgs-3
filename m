@@ -1,28 +1,27 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zig_0_16: fix build on Darwin with Clang 23
-Date: Mon, 28 Dec 2026 03:52:14 +0000
-Message-ID: <608337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [backport staging-next-26.11] python3Packages.asyncssh: backport fix for latest openssl
+Date: Mon, 28 Dec 2026 05:54:09 +0000
+Message-ID: <608358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608337
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608358
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228035214.m5NWnMtphSoV4928aiRmy9MWGbO8A9MgwP_-T-VHekM@z>
 
-Fixes a Darwin build regression introduced by the LLVM 23 upgrade in #562683.
+(cherry picked from commit e4df27f130263c6069f5b50d9d1cbcc0863a8187)
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] x86_64-linux
+  - [x] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -48,5 +47,5 @@ Fixes a Darwin build regression introduced by the LLVM 23 upgrade in #562683.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608337
-base-commit: 2a4d8914b2ee1efc36327617e86401705ccd8166
+GitHub: https://github.com/NixOS/nixpkgs/pull/608358
+base-commit: 261c22a3b3b08781a30576b96636ee17efcde918
