@@ -1,28 +1,16 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] imgtool: rename from mcuboot-imgtool
-Date: Mon, 28 Dec 2026 11:42:05 +0000
-Message-ID: <608425.c8149073323@nixpkgs.nixlore.dev>
+Date: Mon, 28 Dec 2026 12:09:18 +0000
+Message-ID: <608425.r6530150882@nixpkgs.nixlore.dev>
 In-Reply-To: <608425@nixpkgs.nixlore.dev>
 References: <608425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608425#issuecomment-8149073323
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608425#pullrequestreview-6530150882
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228114205.ykXWZMGqbK0mbCGYGpheTkAXv_nv9DrDhjoB0PPkZHg@z>
+Message-ID: <20261228120918.tzfe_XDYZq5H7Tpb1gAHJ8hbPrfnt5ODdPue0CfVwqc@z>
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 608425`
-Commit: `3bc2a0b14ed74859d5167b8b63b45318ac50e3d3`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- mcuboot-imgtool
+Can we move it to `imgtools`?
