@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.extractcode-libarchive: fix build
-Date: Mon, 28 Dec 2026 17:32:42 +0000
-Message-ID: <608591.patch.570ad64ae1f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.typecode-libmagic: fix metadata version mismatch
+Date: Mon, 28 Dec 2026 17:32:43 +0000
+Message-ID: <608591.patch.51ae8b6db2f6@nixpkgs.nixlore.dev>
 In-Reply-To: <608591@nixpkgs.nixlore.dev>
 References: <608591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608591/commits/570ad64ae1f8590a24b01f7de30b782afdaa90aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608591/commits/51ae8b6db2f6fa135a928aa10a4dfb310185379a
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/development/python-modules/extractcode/libarchive.nix | 5 +++++
+ pkgs/development/python-modules/typecode/libmagic.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/extractcode/libarchive.nix b/pkgs/development/python-modules/extractcode/libarchive.nix
-index 2f7d5a7254d4..974ed6007e0c 100644
---- a/pkgs/development/python-modules/extractcode/libarchive.nix
-+++ b/pkgs/development/python-modules/extractcode/libarchive.nix
-@@ -27,6 +27,11 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/typecode/libmagic.nix b/pkgs/development/python-modules/typecode/libmagic.nix
+index e7869f01b6f6..a82405f3212a 100644
+--- a/pkgs/development/python-modules/typecode/libmagic.nix
++++ b/pkgs/development/python-modules/typecode/libmagic.nix
+@@ -20,6 +20,11 @@ buildPythonPackage (finalAttrs: {
  
-   sourceRoot = "${finalAttrs.src.name}/builtins/extractcode_libarchive-linux";
+   sourceRoot = "${finalAttrs.src.name}/builtins/typecode_libmagic-linux";
  
 +  postPatch = ''
 +    substituteInPlace setup.py \
-+      --replace-fail "version='3.5.1.210531'" "version='${finalAttrs.version}'"
++      --replace-fail "version='5.39.210531'" "version='${finalAttrs.version}'"
 +  '';
 +
-   preBuild = ''
-     pushd src/extractcode_libarchive/lib
+   propagatedBuildInputs = [ plugincode ];
  
+   preBuild = ''
