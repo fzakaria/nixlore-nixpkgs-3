@@ -1,30 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "4jamesccraven" <4jamesccraven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerdp: 3.34.2 -> 3.35.0
+Subject: Re: Build failure: nixd
 Date: Mon, 28 Dec 2026 05:31:30 +0000
-Message-ID: <606008.c8140341500@nixpkgs.nixlore.dev>
-In-Reply-To: <606008@nixpkgs.nixlore.dev>
-References: <606008@nixpkgs.nixlore.dev>
+Message-ID: <607435.c8140341433@nixpkgs.nixlore.dev>
+In-Reply-To: <607435@nixpkgs.nixlore.dev>
+References: <607435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606008#issuecomment-8140341500
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607435#issuecomment-8140341433
+X-GitHub-Login: 4jamesccraven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DeimElias wants to merge this PR.
+I'm not the person you replied to, but I'm subbed to the issue, lol. Here's mine:
+```
+$  nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.4.0, NixOS, 27.05 (Axolotl), 27.05.20261224.c6886d4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.6+1`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/ag0zj82rk55l3r28zvx98dyx9lnzrza2-source`
+```
+If it helps any [here](https://github.com/4jamesccraven/dotfiles/blob/1deaa011192c9bf82ecc34cd0a72a80d619b2855/flake.lock) is my lockfile as well. I'm sure this commit is the broken one for me; I just commented out nixd until a fix is merged.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: DeimElias is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: DeimElias is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Sorry if I'm speaking out of turn 😅
