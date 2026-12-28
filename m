@@ -1,50 +1,45 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.lualogging: 1.8.2-1 -> 1.8.3-1
-Date: Mon, 28 Dec 2026 11:16:33 +0000
-Message-ID: <608420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.lualogging: 1.8.2-1 -> 1.8.3-1
+Date: Mon, 28 Dec 2026 11:16:34 +0000
+Message-ID: <608420.patch.c2945890e944@nixpkgs.nixlore.dev>
+In-Reply-To: <608420@nixpkgs.nixlore.dev>
+References: <608420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608420/commits/c2945890e9449708532b8cccef226c1612d693a5
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608420
-base-commit: f9eb1c1ac6aa588d61ccaaa5cbc9797c66b4ce13
+ pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 8aad3ced7bc4..478d9c19ddac 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -3578,17 +3578,17 @@ final: prev: {
+     }:
+     buildLuarocksPackage {
+       pname = "lualogging";
+-      version = "1.8.2-1";
++      version = "1.8.3-1";
+       knownRockspec =
+         (fetchurl {
+-          url = "mirror://luarocks/lualogging-1.8.2-1.rockspec";
+-          sha256 = "164c4xgwkv2ya8fbb22wm48ywc4gx939b574r6bgl8zqayffdqmx";
++          url = "mirror://luarocks/lualogging-1.8.3-1.rockspec";
++          sha256 = "1sl67qdm885wygcsan0vaymzx475mlyndv5dpgl10rg47ja2c6g3";
+         }).outPath;
+       src = fetchFromGitHub {
+         owner = "lunarmodules";
+         repo = "lualogging";
+-        tag = "v1.8.2";
+-        hash = "sha256-RIblf2C9H6Iajzc9aqnvrK4xq8FAHq9InTO6m3aM5dc=";
++        tag = "v1.8.3";
++        hash = "sha256-4n6mhx6QXEegjovEhQPoWF0D8NwrkpHBHA8yWzfzWqY=";
+       };
+ 
+       propagatedBuildInputs = [ luasocket ];
