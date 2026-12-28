@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcxr: added Maintainer, __structuredAttrs, strictDeps,functional jupyter-kernel
-Date: Mon, 28 Dec 2026 09:24:10 +0000
-Message-ID: <432632.c8145645319@nixpkgs.nixlore.dev>
-In-Reply-To: <432632@nixpkgs.nixlore.dev>
-References: <432632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] clementine: 1.4.9 -> 1.4.11
+Date: Mon, 28 Dec 2026 09:24:23 +0000
+Message-ID: <608365.r6528368266@nixpkgs.nixlore.dev>
+In-Reply-To: <608365@nixpkgs.nixlore.dev>
+References: <608365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432632#issuecomment-8145645319
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608365#pullrequestreview-6528368266
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-in-distress/3604/155
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
