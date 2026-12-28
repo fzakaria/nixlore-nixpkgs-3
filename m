@@ -1,36 +1,42 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreqos: pin BPF clang/llvm to llvmPackages_21
-Date: Mon, 28 Dec 2026 14:44:30 +0000
-Message-ID: <608517.c8153946884@nixpkgs.nixlore.dev>
-In-Reply-To: <608517@nixpkgs.nixlore.dev>
-References: <608517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.redis: 6.3.0 -> 6.4.0
+Date: Mon, 28 Dec 2026 14:44:37 +0000
+Message-ID: <607931.c8153950301@nixpkgs.nixlore.dev>
+In-Reply-To: <607931@nixpkgs.nixlore.dev>
+References: <607931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608517#issuecomment-8153946884
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607931#issuecomment-8153950301
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · de11674b541c6e319600d9c5c51154757bfcd1ee → d6afde7bc14bbcec439bc7a144fe9f94a2f2c09b
+## :white_check_mark: `nixpkgs-review` result
 
-Expand this for more info
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-To reproduce this, run:
-```sh
-npb -s x86_64-linux --base de11674b541c6e319600d9c5c51154757bfcd1ee --head de11674b541c6e319600d9c5c51154757bfcd1ee --patch de11674b541c6e319600d9c5c51154757bfcd1ee...d6afde7bc14bbcec439bc7a144fe9f94a2f2c09b
-```
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Command: `nixpkgs-review pr 607931`
+Commit: [`30c23eb0fbaec74b08dd94457617ec9abd9137c7`](https://github.com/NixOS/nixpkgs/commit/30c23eb0fbaec74b08dd94457617ec9abd9137c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30c23eb0fbaec74b08dd94457617ec9abd9137c7..pull/607931/head))
+Merge: [`3b2848e3b72959fbc7ce16775c01f6ecd980e333`](https://github.com/NixOS/nixpkgs/commit/3b2848e3b72959fbc7ce16775c01f6ecd980e333)
 
+Triggered by @piotrkwiecinski (2151333)
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/52317673943/attempts/1
+
+---
 ### `x86_64-linux`
+:white_check_mark: 4 packages built:
 
-✅ → ✅ · 1 package
-- `libreqos`
+- php83Extensions.redis
+- phpExtensions.redis (php85Extensions.redis)
+- php84Extensions.redis
+- pixelfed
 
-❌ → ✅ · 1 package
-- `libreqos.tests.libreqos`
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- phpExtensions.redis (php85Extensions.redis)
+- php83Extensions.redis
+- php84Extensions.redis
+- pixelfed
