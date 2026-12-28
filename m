@@ -1,95 +1,237 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/32] python3Packages.nemo-relay: 0.11.2 -> 1.0.1
-Date: Mon, 28 Dec 2026 03:58:44 +0000
-Message-ID: <608339.patch.578268d9c558@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/32] python3Packages.cupy: 14.2.0 -> 14.3.0
+Date: Mon, 28 Dec 2026 03:58:45 +0000
+Message-ID: <608339.patch.9fde98a38b11@nixpkgs.nixlore.dev>
 In-Reply-To: <608339@nixpkgs.nixlore.dev>
 References: <608339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608339/commits/578268d9c558d31cfe757b038e194f0a77d63d5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608339/commits/9fde98a38b11fdd2fa176dfdd5066b14f6478795
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228035844.5oX4WRl6AeROmrE-fyuDQUmXMhAZSso2HGRVUgIt4IM@z>
+Message-ID: <20261228035845.AB26_Dwa8GpVjEYl5h5wZIssto29pSjJrdrG91A3fg0@z>
 
 Assisted-by: Freehand (OpenAI gpt-6.3-astra)
 ---
- .../python-modules/nemo-relay/default.nix     | 26 ++++++++++++++-----
- 1 file changed, 19 insertions(+), 7 deletions(-)
+ .../python-modules/cupy/default.nix           | 99 ++++++++++++++-----
+ .../cupy/link-static-libraries.patch          | 14 +--
+ 2 files changed, 79 insertions(+), 34 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nemo-relay/default.nix b/pkgs/development/python-modules/nemo-relay/default.nix
-index 413567dba678..2dcba0a9a08e 100644
---- a/pkgs/development/python-modules/nemo-relay/default.nix
-+++ b/pkgs/development/python-modules/nemo-relay/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   aws-lc,
-+  buildPackages,
-   buildPythonPackage,
+diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
+index 8d68a027f657..7750a6d1b486 100644
+--- a/pkgs/development/python-modules/cupy/default.nix
++++ b/pkgs/development/python-modules/cupy/default.nix
+@@ -5,7 +5,8 @@
    fetchFromGitHub,
-   pkg-config,
-@@ -37,19 +38,27 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "nemo-relay";
--  version = "0.11.2";
-+  version = "1.0.1";
+   # build-system
+-  cython,
++  cython_3_2,
++  packaging,
+   setuptools,
+ 
+   # nativeBuildInputs
+@@ -13,13 +14,31 @@
+   writableTmpDirAsHomeHook,
+ 
+   # dependencies
+-  numpy,
++  cuda-bindings,
++  cuda-core,
+   cuda-pathfinder,
++  numpy,
++  nvmath-python,
+ }:
+-
++let
++  useCudaPython = cudaPackages.cudaAtLeast "13.5" && !nvmath-python.meta.broken;
++  cudaLibraries = lib.mapAttrs (name: pkg: "${lib.getLib pkg}/lib/lib${name}.so") (
++    with cudaPackages;
++    {
++      cublas = libcublas;
++      cusolver = libcusolver;
++      cusparse = libcusparse;
++      curand = libcurand;
++      inherit nccl;
++      cutensor = libcutensor;
++      cutensorMg = libcutensor;
++      cusparseLt = libcusparse_lt;
++    }
++  );
++in
+ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs: {
+   pname = "cupy";
+-  version = "14.2.0";
++  version = "14.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "nemo-relay";
-     tag = finalAttrs.version;
--    hash = "sha256-xP4MTwHVpks4ItKucIvF1ChWdlCOmTZ6kHg489efuoo=";
-+    hash = "sha256-I0TSw9zEK93jO6f66rprNubjZNzSU2icWWExZUu1FQE=";
+@@ -27,7 +46,7 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
+     repo = "cupy";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-EYje+FnIVIsd+rVrCkwXXyLp6jnPTTFpuRRri88XK0k=";
++    hash = "sha256-ZzxP9XeThiiuJLuM7/TluKCig8l2Ofcfib5CqpX3Z6o=";
    };
  
-   postPatch = ''
-     substituteInPlace Cargo.toml \
--      --replace-fail '"0.11.0"' '"${finalAttrs.version}"'
-+      --replace-fail '"1.0.0"' '"${finalAttrs.version}"' \
-+      --replace-fail '"=1.0.0"' '"=${finalAttrs.version}"'
-+    substituteInPlace crates/worker-proto/build.rs \
-+      --replace-fail 'prost.protoc_executable(protoc_bin_vendored::protoc_bin_path()?);' "" \
-+      --replace-fail 'let dependency = validation_dependency()?;' \
-+        'let dependency = std::path::PathBuf::from("${finalAttrs.cargoDeps}/source-registry-0/prost-protovalidate-types-0.6.0/proto");'
-+    sed -i '/^\/\/\/ Export only the locked dependency/,$d' crates/worker-proto/build.rs
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'nemo-relay-cli-bin==1.0.0' 'nemo-relay-cli-bin==${finalAttrs.version}'
-   '';
+   patches = [
+@@ -37,15 +56,8 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
+   ];
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-@@ -58,7 +67,12 @@ buildPythonPackage (finalAttrs: {
-       version
-       src
-       ;
--    hash = "sha256-ng5UYXMXHVA3jG9PRk2L4W9FVM6XAcHoOyeWkMS702I=";
-+    hash = "sha256-KcsTAD858pl8wBbeQBYXOg0EKWRiWiwhpeYrORzeyBM=";
-+  };
+   postPatch =
+-    # Relax cython constraint
+-    ''
+-      substituteInPlace pyproject.toml \
+-        --replace-fail \
+-          '"Cython>=3.2,<3.3",' \
+-          '"Cython>=3.2",'
+-    ''
+     # Inject absolute path to nvcc instead of relying on runtime discovery heuristics
+-    + ''
++    ''
+       substituteInPlace cupy/_environment.py \
+         --replace-fail \
+           "nvcc_path = os.environ.get('NVCC', None)" \
+@@ -53,19 +65,45 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
+     ''
+     # Inject absolute path to CUDA libraries which get disovered at runtime
+     + ''
+-      substituteInPlace cupy/_core/core.pyx \
++      substituteInPlace cupy/_core/core.pyx cupy/cuda/jitify.pyx cupy/fft/_callback.pyx \
+         --replace-fail \
+-          "_cuda_include_dir = find_nvidia_header_directory('cudart')" \
+-          "_cuda_include_dir = '${lib.getInclude cudaPackages.cuda_cudart}/include'"
++          "find_nvidia_header_directory('cudart')" \
++          "'${lib.getInclude cudaPackages.cuda_cudart}/include'"
+ 
+       substituteInPlace cupy/cuda/__init__.py \
+         --replace-fail \
+           "from cuda import pathfinder" \
+           "from ctypes import CDLL" \
++        --replace-fail \
++          'pathfinder.load_nvidia_dynamic_lib("nvrtc")' \
++          'CDLL("${lib.getLib cudaPackages.cuda_nvrtc}/lib/libnvrtc.so")' \
++        --replace-fail \
++          "except pathfinder.DynamicLibNotFoundError as e:" \
++          "except OSError as e:" \
+         --replace-fail \
+           'pathfinder.load_nvidia_dynamic_lib("cufft")' \
+           'CDLL("${lib.getLib cudaPackages.libcufft}/lib/libcufft.so")'
+ 
++      substituteInPlace cupy_backends/cuda/libs/__init__.py \
++        --replace-fail \
++          "from cuda import pathfinder as _pathfinder" \
++          "from ctypes import CDLL as _CDLL" \
++        --replace-fail \
++          "_pathfinder.load_nvidia_dynamic_lib(pathfinder_name)" \
++          'if pathfinder_name in ("cusparse", "cusolver"):
++                          _CDLL("${lib.getLib cudaPackages.libnvjitlink}/lib/libnvJitLink.so")
++                      _CDLL(${builtins.toJSON cudaLibraries}[pathfinder_name])' \
++        --replace-fail \
++          "except _pathfinder.DynamicLibNotFoundError as e:" \
++          "except OSError as e:"
 +
-+  env = {
-+    PROTOC = lib.getExe buildPackages.protobuf;
-+    PROTOC_INCLUDE = "${buildPackages.protobuf.proto}/include";
-   };
++      substituteInPlace cupy/fft/_fft_nvmath.py \
++        --replace-fail \
++          "from nvmath.bindings import cufft as nvmath_cufft" \
++          'from ctypes import CDLL
++      CDLL("${lib.getLib cudaPackages.libcufft}/lib/libcufft.so")
++      from nvmath.bindings import cufft as nvmath_cufft'
++
+       substituteInPlace cupy/cuda/cufft.pyx \
+         --replace-fail \
+           "from cuda import pathfinder" \
+@@ -88,16 +126,15 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
+           "handle = loaded_dl._handle_uint" \
+           "handle = loaded_dl._handle"
  
-   nativeBuildInputs = [
-@@ -111,6 +125,7 @@ buildPythonPackage (finalAttrs: {
-   };
++      substituteInPlace cupy_backends/cuda/libs/{_cnvrtc.pxi,cusolver.pyx,cusparse.pyx} \
++        --replace-fail "from cuda import pathfinder" "from ctypes import CDLL" \
++        --replace-fail "loaded_dl._handle_uint" "loaded_dl._handle"
+       substituteInPlace cupy_backends/cuda/libs/_cnvrtc.pxi \
+-        --replace-fail \
+-          "from cuda import pathfinder" \
+-          "from ctypes import CDLL" \
+-        --replace-fail \
+-          "loaded_dl = pathfinder.load_nvidia_dynamic_lib('nvrtc')" \
+-          "loaded_dl = CDLL('${lib.getLib cudaPackages.cuda_nvrtc}/lib/libnvrtc.so')" \
+-        --replace-fail \
+-          "handle = loaded_dl._handle_uint" \
+-          "handle = loaded_dl._handle"
++        --replace-fail "pathfinder.load_nvidia_dynamic_lib('nvrtc')" "CDLL('${lib.getLib cudaPackages.cuda_nvrtc}/lib/libnvrtc.so')"
++      substituteInPlace cupy_backends/cuda/libs/cusolver.pyx \
++        --replace-fail "pathfinder.load_nvidia_dynamic_lib('cusolver')" "CDLL('${cudaLibraries.cusolver}')"
++      substituteInPlace cupy_backends/cuda/libs/cusparse.pyx \
++        --replace-fail "pathfinder.load_nvidia_dynamic_lib('cusparse')" "CDLL('${cudaLibraries.cusparse}')"
  
-   preCheck = ''
-+    export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
-     rm -r python/nemo_relay
-   '';
+       substituteInPlace cupy/cuda/compiler.py \
+         --replace-fail \
+@@ -106,6 +143,8 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
+     '';
  
-@@ -135,9 +150,6 @@ buildPythonPackage (finalAttrs: {
-     "python/tests/test_public_type_contracts.py"
-     # requires some test fixtures to be set up
-     "python/tests/test_dynamic_plugin_host.py"
--    # failed to build the OTLP exporter: tls.certificate/client_certificate/private_key: invalid TLS trust or client identity
--    "python/tests/test_observability_plugin.py"
--    "python/tests/test_types.py"
+   env = {
++    CUPY_USE_CUDA_PYTHON = if useCudaPython then "1" else "0";
++    CUPY_INCLUDE_PATH = "${lib.getInclude cudaPackages.cuda_cudart}/include";
+     LDFLAGS = toString [
+       # Fake libcuda.so (the real one is deployed impurely)
+       "-L${lib.getOutput "stubs" cudaPackages.cuda_cudart}/lib/stubs"
+@@ -125,7 +164,8 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
+   enableParallelBuilding = true;
+ 
+   build-system = [
+-    cython
++    cython_3_2
++    packaging
+     setuptools
+   ];
+ 
+@@ -157,6 +197,11 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
+   dependencies = [
+     cuda-pathfinder
+     numpy
++  ]
++  ++ lib.optionals useCudaPython [
++    cuda-bindings
++    cuda-core
++    nvmath-python
    ];
  
    pythonImportsCheck = [
+@@ -170,7 +215,7 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
+ 
+   meta = {
+     description = "NumPy-compatible matrix library accelerated by CUDA";
+-    homepage = "https://cupy.chainer.org/";
++    homepage = "https://cupy.dev/";
+     changelog = "https://github.com/cupy/cupy/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     platforms = [
+diff --git a/pkgs/development/python-modules/cupy/link-static-libraries.patch b/pkgs/development/python-modules/cupy/link-static-libraries.patch
+index 6615ba50b3af..a6c2e80a36c6 100644
+--- a/pkgs/development/python-modules/cupy/link-static-libraries.patch
++++ b/pkgs/development/python-modules/cupy/link-static-libraries.patch
+@@ -4,15 +4,15 @@ finds them in the (nix) `buildInputs`.
+ 
+ --- a/install/cupy_builder/cupy_setup_build.py
+ +++ b/install/cupy_builder/cupy_setup_build.py
+-@@ -423,10 +423,7 @@
++@@ -406,10 +406,7 @@
++             continue
+ 
+          s = copy.deepcopy(settings)
+-         if not no_cuda:
+--            s['libraries'] = module.libraries
+--            s['extra_objects'] = [
+--                _find_static_library(name) for name in module.static_libraries
+--            ]
+-+            s['libraries'] = module.static_libraries + module.libraries
++-        s['libraries'] = module.libraries
++-        s['extra_objects'] = [
++-            _find_static_library(name) for name in module.static_libraries
++-        ]
+++        s['libraries'] = module.static_libraries + module.libraries
+ 
+          compile_args = s.setdefault('extra_compile_args', [])
+          link_args = s.setdefault('extra_link_args', [])
