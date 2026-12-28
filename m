@@ -1,48 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gildrb" <gildrb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vue-language-server: 3.3.14 -> 3.4.3
-Date: Mon, 28 Dec 2026 12:26:24 +0000
-Message-ID: <608448.patch.b2b1e2255ae7@nixpkgs.nixlore.dev>
-In-Reply-To: <608448@nixpkgs.nixlore.dev>
-References: <608448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/beszel-hub: support data directories outside /var/lib
+Date: Mon, 28 Dec 2026 12:26:28 +0000
+Message-ID: <608449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608448/commits/b2b1e2255ae71649b5a2d0b3eee0f5a62ac51b90
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608449
+X-GitHub-Login: gildrb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c71faf6f9b579d418ba5e8ee51ebdce3b371495f)
----
- pkgs/by-name/vu/vue-language-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I encountered this Beszel issue while configuring it on my production NixOS server. I keep persistent service data for my self-hosted services under `/srv`.
 
-diff --git a/pkgs/by-name/vu/vue-language-server/package.nix b/pkgs/by-name/vu/vue-language-server/package.nix
-index cc1ec17a3f1c..bfb2e3778718 100644
---- a/pkgs/by-name/vu/vue-language-server/package.nix
-+++ b/pkgs/by-name/vu/vue-language-server/package.nix
-@@ -16,13 +16,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vue-language-server";
--  version = "3.3.14";
-+  version = "3.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "vuejs";
-     repo = "language-tools";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-6u1zxgPJQcUJXn+i+iIvVy3xMwARu1sregrWqFu6gKo=";
-+    hash = "sha256-Tg090DbtSwQtgpMdI8zeeLZSWy9lVuLp8X4Hs0qs+WU=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-ySBaiUj++HqMRQM5b2LSLkwnzDbnxplmg/Lq1dKQqGY=";
-+    hash = "sha256-53ZjsMHpBgpDYPNYI7bM/AdLaOKGoZym8AZXOEbMsfI=";
-   };
- 
-   nativeBuildInputs = [
+The following configuration should work without any systemd overrides:
+
+```nix
+services.beszel.hub = {
+  enable = true;
+  dataDir = "/srv/beszel";
+};
+```
+
+However, the module uses `baseNameOf cfg.dataDir` for `StateDirectory`. Since systemd resolves this relative to `/var/lib`, it provisions `/var/lib/beszel` instead of `/srv/beszel`, leaving the configured working directory unprovisioned.
+
+This change uses a dedicated system user and tmpfiles to provision data directories outside the standard location. The existing behavior (`DynamicUser` and `StateDirectory`) is preserved for directories directly under `/var/lib`.
+
+The NixOS test is extended to verify that the hub starts with a custom data directory, creates its database there, and does not create an unrelated directory under `/var/lib`.
+
+Assisted-by: omp (OpenAI GPT-6.3 Astra) — research, code, testing, PR drafting and editing.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests]: `nix-build -A nixosTests.beszel` (default and custom data directories).
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608449
+base-commit: 87be88c7943e737163f6ea52c061ca6bbbb35ba4
