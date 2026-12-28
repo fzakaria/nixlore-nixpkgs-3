@@ -1,58 +1,140 @@
-From: "o-abreu" <o-abreu@users.noreply.github.com>
+From: "Abreu" <316380489+o-abreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tessen: 2.2.3 -> 2.3.0
-Date: Mon, 28 Dec 2026 12:49:12 +0000
-Message-ID: <608461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tessen: 2.2.3 -> 2.3.0
+Date: Mon, 28 Dec 2026 12:49:13 +0000
+Message-ID: <608461.patch.7efad1519fed@nixpkgs.nixlore.dev>
+In-Reply-To: <608461@nixpkgs.nixlore.dev>
+References: <608461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608461/commits/7efad1519fedf3fe68ec3dbb43bf6b00cb1e3eff
 X-GitHub-Login: o-abreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switches `tessen`'s source to a maintained fork and bumps 2.2.3 → 2.3.0.
+Upstream (git.sr.ht/~ayushnix/tessen and its codeberg/github mirrors) was
+archived on 2025-05-01, so the source switches to a maintained fork that
+carries the preserved upstream history:
+https://github.com/o-abreu/tessen
 
-**Why the source switch:** upstream ([git.sr.ht/~ayushnix/tessen](https://git.sr.ht/~ayushnix/tessen), also mirrored on codeberg and github) was [archived on 2025-05-01](https://git.sr.ht/~ayushnix/tessen/commit/bae2d1cc887fd84bb7dbfbdca8a9804e6a716490) with no possibility of upstream patches. The fork ([o-abreu/tessen](https://github.com/o-abreu/tessen)) carries the **preserved upstream history** (pushed from the Sourcehut clone, tags included) and continues maintenance — v2.3.0 is the first fork release ([release notes](https://github.com/o-abreu/tessen/releases/tag/v2.3.0)).
+v2.3.0 adds the passage backend (the age-based pass fork): backend
+auto-detection now covers pass, gopass and passage, passage files are
+listed as '*.age' under PASSAGE_DIR, and -p/--pass (and the pass_backend
+config key) also accept the path to a backend executable. The detection
+order is unchanged, so nothing moves for pass and gopass users.
 
-**What v2.3.0 adds:**
-
-- **passage backend** (the age-based pass fork): backend auto-detection now covers `pass`, `gopass` and `passage`; passage files are listed as `.age` under `PASSAGE_DIR` (default `$HOME/.passage/store`), and `passage show`/`passage otp` share the pass interfaces. The detection order is unchanged (`pass` → `gopass` → `passage`), so nothing moves for pass/gopass users.
-- **backend executable paths**: `-p/--pass` (and the `pass_backend` config key) now accept the path to a backend executable, e.g. `tessen -p /path/to/passage` — useful for wrapped or non-PATH installs.
-
-**Packaging-time backend/dmenu choice (new override options):**
-
-The programs wrapped into tessen's PATH are now selectable via callPackage overrides, since with auto-detection the wrap list should follow the user's setup:
-
-- `passBackend` (default `pass` — unchanged closure): the store CLI to wrap, e.g. `pkgs.passage`; `null` wraps nothing (rely on the user's PATH or the `-p` flag).
-- `dmenuBackend` (default `bemenu` — unchanged): e.g. `pkgs.fuzzel`; `null` wraps nothing.
-
-Defaults keep today's closure and behavior byte-for-byte.
-
-**Validation:** built all three variants and inspected their wrappers — default (bemenu + pass + wtype + wl-clipboard), `passBackend = pkgs.passage` (bemenu + passage + wtype + wl-clipboard), and both `null` (wtype + wl-clipboard only); `tessen -v` reports 2.3.0 and the man pages/completions install. The fork's end-to-end harness (stub dmenu/clipboard/backends) covered detection, the `-p` path flag, passage show/otp flows, and the pass regression path.
-
-**Maintainer note:** I'm the fork's maintainer and happy to co-maintain the package here if useful; adding myself to the maintainer entry is already happening in #608192, so I left `monaaraj` untouched here to avoid ordering dependencies.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
+The programs wrapped into tessen's PATH are now selectable at packaging
+time via callPackage overrides: passBackend (default: pass; null = wrap
+nothing, rely on the user's PATH or the -p flag) and dmenuBackend
+(default: bemenu; null = same). The defaults keep today's closure and
+behavior unchanged.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608461
-base-commit: 203dae570aa7fb8a986fb85f8a8a1e917319ca8c
+ pkgs/by-name/te/tessen/package.nix | 61 ++++++++++++++++++++++--------
+ 1 file changed, 45 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/te/tessen/package.nix b/pkgs/by-name/te/tessen/package.nix
+index 3aeabcab4117..431efbe052c8 100644
+--- a/pkgs/by-name/te/tessen/package.nix
++++ b/pkgs/by-name/te/tessen/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenvNoCC,
+-  fetchFromSourcehut,
++  fetchFromGitHub,
+   makeWrapper,
+   installShellFiles,
+   wtype,
+@@ -9,17 +9,28 @@
+   pass,
+   bemenu,
+   scdoc,
++  # Packaging-time choice of the programs wrapped into tessen's PATH, e.g.
++  # `tessen.override { passBackend = pkgs.passage; dmenuBackend = pkgs.fuzzel; }`.
++  # Set either to `null` to wrap nothing and let tessen's auto-detection find
++  # them on the user's PATH (or point it at any backend executable with
++  # `tessen -p /path/to/exe`).
++  passBackend ? pass,
++  dmenuBackend ? bemenu,
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "tessen";
+-  version = "2.2.3";
++  version = "2.3.0";
+ 
+-  src = fetchFromSourcehut {
+-    owner = "~ayushnix";
++  # INFO: Upstream (git.sr.ht/~ayushnix/tessen, mirrored on codeberg and
++  #       github) was archived on 2025-05-01. This fork continues maintenance
++  #       on the preserved upstream history; v2.3.0 adds the `passage`
++  #       backend and backend executable paths.
++  src = fetchFromGitHub {
++    owner = "o-abreu";
+     repo = "tessen";
+-    rev = "v${version}";
+-    hash = "sha256-mVGsI1JBG7X8J7gqocdfxWuTVSZpxS23QPGHCUofvV8=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-DjtHdUO0/hw2J1yKkfm6zf02DhxMr3ugb406m9BOtac=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -28,18 +39,23 @@ stdenvNoCC.mkDerivation rec {
+     scdoc
+   ];
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   dontBuild = true;
+ 
+   installPhase = ''
+     runHook preInstall
+     install -D tessen $out/bin/tessen
+     wrapProgram $out/bin/tessen --prefix PATH : ${
+-      lib.makeBinPath [
+-        bemenu
+-        pass
+-        wtype
+-        wl-clipboard
+-      ]
++      lib.makeBinPath (
++        [
++          wtype
++          wl-clipboard
++        ]
++        ++ lib.optional (passBackend != null) passBackend
++        ++ lib.optional (dmenuBackend != null) dmenuBackend
++      )
+     }
+     runHook postInstall
+   '';
+@@ -55,11 +71,24 @@ stdenvNoCC.mkDerivation rec {
+   '';
+ 
+   meta = {
+-    homepage = "https://git.sr.ht/~ayushnix/tessen";
+-    description = "Interactive menu to autotype and copy Pass and GoPass data";
++    homepage = "https://github.com/o-abreu/tessen";
++    changelog = "https://github.com/o-abreu/tessen/releases/tag/v${finalAttrs.version}";
++    description = "Interactive menu to autotype and copy Pass, GoPass and Passage data";
++    longDescription = ''
++      tessen is a bash script that autotypes and copies data from
++      password-store (pass), gopass and passage files on Wayland. The store
++      backend and dmenu are auto-detected, and can be selected at runtime with
++      `-p`/`-d` (including the path to a backend executable, e.g.
++      `tessen -p /path/to/passage`).
++
++      The programs wrapped into tessen's PATH can be chosen at packaging time
++      with `tessen.override { passBackend = pkgs.passage; dmenuBackend =
++      pkgs.fuzzel; }` (or set either to `null` to wrap nothing and rely on the
++      user's PATH).
++    '';
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ monaaraj ];
+     mainProgram = "tessen";
+   };
+-}
++})
