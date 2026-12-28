@@ -1,51 +1,64 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro.mame: fix build on darwin
-Date: Mon, 28 Dec 2026 13:35:14 +0000
-Message-ID: <608490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro.mame: fix build on darwin
+Date: Mon, 28 Dec 2026 13:35:15 +0000
+Message-ID: <608490.patch.2d9510510060@nixpkgs.nixlore.dev>
+In-Reply-To: <608490@nixpkgs.nixlore.dev>
+References: <608490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608490/commits/2d95105100609e46bf11be3d8bcef676f89e7abb
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes `libretro.mame` build on darwin.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608490
-base-commit: 2a3bc6059cce03a1dfc4e30c7d30df0847238486
+ .../li/libretroPackages/cores/mame.nix        | 22 +++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libretroPackages/cores/mame.nix b/pkgs/by-name/li/libretroPackages/cores/mame.nix
+index 7f2c7db752e0..e7d6e4e5181f 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/mame.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/mame.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   mkLibretroCore,
+   python3,
+@@ -19,14 +20,31 @@ mkLibretroCore {
+     fetchSubmodules = true;
+   };
+ 
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # Use the compiler and the deployment target of nixpkgs
++    sed -i 3rdparty/genie/build/gmake.darwin/genie.make \
++      -e 's/gcc$/cc/; s/g++$/c++/; s/ -mmacosx-version-min=[0-9.]*//'
++  '';
++
+   extraNativeBuildInputs = [ python3 ];
+-  extraBuildInputs = [
++  extraBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+     alsa-lib
+     libGLU
+     libGL
+   ];
+   # Setting this is breaking compilation of src/3rdparty/genie for some reason
+-  makeFlags = [ "ARCH=" ];
++  makeFlags = [
++    "ARCH="
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Unset, the overrides below are ignored otherwise
++    "CROSS_BUILD="
++    "OVERRIDE_CC=clang"
++    "OVERRIDE_CXX=clang++"
++    # Build for arm64 instead of x86_64, without the paths of Xcode
++    "CROSS_COMPILE=1"
++    "ARCHOPTS="
++  ];
+ 
+   meta = {
+     description = "Port of MAME to libretro";
