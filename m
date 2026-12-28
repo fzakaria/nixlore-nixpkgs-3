@@ -1,36 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.tencentcloudstack_tencentcloud: 1.83.49 -> 1.83.51
-Date: Mon, 28 Dec 2026 03:45:13 +0000
-Message-ID: <608333.patch.a1bd1ff273e1@nixpkgs.nixlore.dev>
-In-Reply-To: <608333@nixpkgs.nixlore.dev>
-References: <608333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] edk2.mkDerivation: fix structuredAttrs, OVMF*: fix structuredAttrs, remove redundant attributes
+Date: Mon, 28 Dec 2026 03:14:54 +0000
+Message-ID: <608323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608333/commits/a1bd1ff273e1f7eee9972a8f71708235b779f5ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608323
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228031454.3-ZWJAXtf0S_F5hrE4BOCosKg3cA5gRZ5pDPAC3WKIQ@z>
+
+https://github.com/NixOS/nixpkgs/pull/607798 enabled `__structuredAttrs` for `edk2.mkDerivation` but didn't expand `buildFlags` properly.
+
+OVMF uses `edk2.mkDerivation` but it then also must make its `buildFlags` array compatible with `__structuredAttrs`.
+
+`edk2.mkDerivation` enables `strictDeps` by default as well so we don't need to set it again.
+
+Verified that `OVMFFull` builds again, currently running nixpkgs-review.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 94397cc2baad..259dc01e2e54 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1336,11 +1336,11 @@
-     "vendorHash": "sha256-vAq4WDTP4JKjz/5PO0CBeWrkEUaYPGcUuPpE4ZUI+0c="
-   },
-   "tencentcloudstack_tencentcloud": {
--    "hash": "sha256-Oyg8EF/WFx+th+aeQQbYu6VDXXH44WS+Jx2XO69JQa0=",
-+    "hash": "sha256-CGh5JBZkyvCJ4od/uZRN6qiHiOOYAyH6+EIlftwasrI=",
-     "homepage": "https://registry.terraform.io/providers/tencentcloudstack/tencentcloud",
-     "owner": "tencentcloudstack",
-     "repo": "terraform-provider-tencentcloud",
--    "rev": "v1.83.49",
-+    "rev": "v1.83.51",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+GitHub: https://github.com/NixOS/nixpkgs/pull/608323
+base-commit: d6e596669f1d01223ef2774c03cd72f66376eaf0
