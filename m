@@ -1,52 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ihatemicroslop" <ihatemicroslop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upsun: 5.19.1 -> 5.19.2
-Date: Mon, 28 Dec 2026 09:25:09 +0000
-Message-ID: <608397.patch.10c0bbed3060@nixpkgs.nixlore.dev>
-In-Reply-To: <608397@nixpkgs.nixlore.dev>
-References: <608397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitwarden-directory-connector-cli: fix missing native module
+Date: Mon, 28 Dec 2026 09:27:49 +0000
+Message-ID: <608398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608397/commits/10c0bbed30604f7b56d173473ffba05165572446
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608398
+X-GitHub-Login: ihatemicroslop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 134df3c54341b1727f84b909f0dad8f8bacdea51)
----
- pkgs/by-name/up/upsun/versions.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+Resolves #608176 
+build and install the missing native module
 
-diff --git a/pkgs/by-name/up/upsun/versions.json b/pkgs/by-name/up/upsun/versions.json
-index ba4e0e08a3d9..893d97e7b70e 100644
---- a/pkgs/by-name/up/upsun/versions.json
-+++ b/pkgs/by-name/up/upsun/versions.json
-@@ -1,19 +1,19 @@
- {
--  "version": "5.19.1",
-+  "version": "5.19.2",
-   "darwin-amd64": {
--    "hash": "sha256-0AMeJ6g0Gsd2soiwNCKHvQZi8NxtRDc50i01Lv2+MwQ=",
--    "url": "https://github.com/upsun/cli/releases/download/v5.19.1/upsun_5.19.1_darwin_all.tar.gz"
-+    "hash": "sha256-BRhpHgi1oxDr7DqmktMbUu39c9JnCoMbdo9Acw9jlM0=",
-+    "url": "https://github.com/upsun/cli/releases/download/v5.19.2/upsun_5.19.2_darwin_all.tar.gz"
-   },
-   "darwin-arm64": {
--    "hash": "sha256-0AMeJ6g0Gsd2soiwNCKHvQZi8NxtRDc50i01Lv2+MwQ=",
--    "url": "https://github.com/upsun/cli/releases/download/v5.19.1/upsun_5.19.1_darwin_all.tar.gz"
-+    "hash": "sha256-BRhpHgi1oxDr7DqmktMbUu39c9JnCoMbdo9Acw9jlM0=",
-+    "url": "https://github.com/upsun/cli/releases/download/v5.19.2/upsun_5.19.2_darwin_all.tar.gz"
-   },
-   "linux-amd64": {
--    "hash": "sha256-dkVyQtzIa2/ecBEqcD5ANrWAGZSMw8s4EC8hWkxNRck=",
--    "url": "https://github.com/upsun/cli/releases/download/v5.19.1/upsun_5.19.1_linux_amd64.tar.gz"
-+    "hash": "sha256-SrXiZwbtU7C+QOZBBkZXmUSzNKvdCpIx5gGPhuWiGEg=",
-+    "url": "https://github.com/upsun/cli/releases/download/v5.19.2/upsun_5.19.2_linux_amd64.tar.gz"
-   },
-   "linux-arm64": {
--    "hash": "sha256-jQsmW2lnYlSYJoRNP8jAeqOOhfUrNpeBKu1wwTpwuyc=",
--    "url": "https://github.com/upsun/cli/releases/download/v5.19.1/upsun_5.19.1_linux_arm64.tar.gz"
-+    "hash": "sha256-6SWmMQJiftb1x6OVNXGZtWzBS8glAq2OLybBu8pSW08=",
-+    "url": "https://github.com/upsun/cli/releases/download/v5.19.2/upsun_5.19.2_linux_arm64.tar.gz"
-   }
- }
+
+## Things done
+
+
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608398
+base-commit: e6379d581b217ed84d9ff944a37dc81c03edf8d2
