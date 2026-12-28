@@ -1,51 +1,197 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] healthchecks: 5.0.3 -> 5.1
+Subject: [PATCH 1/1] python3Packages.sphinx: support older Python versions
 Date: Mon, 28 Dec 2026 22:45:25 +0000
-Message-ID: <608243.c8166759853@nixpkgs.nixlore.dev>
-In-Reply-To: <608243@nixpkgs.nixlore.dev>
-References: <608243@nixpkgs.nixlore.dev>
+Message-ID: <608698.patch.ee59290df69b@nixpkgs.nixlore.dev>
+In-Reply-To: <608698@nixpkgs.nixlore.dev>
+References: <608698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608243#issuecomment-8166759853
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608698/commits/ee59290df69bb132fb6f2107715f9e77fb3ceaca
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 608243 --include-pr 606231 --package nixosTests.healthchecks`
-Commit: `fcfa70336831b86ab596c6625c17a7e5c6ac21aa`
-
+Assisted-by: codex / gpt-6.3-astra
+Signed-off-by: Ulysses Zhan <UlyssesZhan@gmail.com>
 ---
-### `x86_64-linux`
+ .../python-modules/sphinx/default.nix         | 115 ++++++++++++++++--
+ 1 file changed, 103 insertions(+), 12 deletions(-)
 
-  ❌ 1 package failed to build:
-
-- nixosTests.healthchecks
-
----
-
-nixosTests.healthchecks
-<pre>machine # [  898.802901] manage.py[11501]:   File &quot;/nix/store/vd264fybfks0a8n016dlzns3r8gld4iq-healthchecks-5.1/opt/healthchecks/hc/lib/webauthn.py&quot;, line 8, in &lt;module&gt;
-machine # [  898.807155] manage.py[11501]:     from fido2.server import Fido2Server, reject_cross_origin
-machine # [  898.808684] manage.py[11501]: ImportError: cannot import name &#x27;reject_cross_origin&#x27; from &#x27;fido2.server&#x27; (/nix/store/j1ypxdl4k4cwqgiv91756mmif7h6v5dp-python3.14-fido2-2.2.1/lib/python3.14/site-packages/fido2/server.py)
-machine # [  898.908096] systemd[1]: healthchecks-migration.service: Main process exited, code=exited, status=1/FAILURE
-machine # [  898.910178] systemd[1]: healthchecks-migration.service: Failed with result &#x27;exit-code&#x27;.
-machine # [  898.913681] systemd[1]: Failed to start Healthchecks migrations.
-machine # [  899.141671] systemd[1]: healthchecks-migration.service: Scheduled restart job, restart counter is at 375.
-machine # [  899.148842] systemd[1]: Starting Healthchecks migrations...
-[901.26s] !!! Traceback (most recent call last):
-[901.84s] !!!   File &quot;&lt;string&gt;&quot;, line 2, in &lt;module&gt;
-[901.84s] !!!     machine.wait_for_unit(&quot;healthchecks.target&quot;)
-[901.84s] !!!
-[901.84s] !!! RequestedAssertionFailed: action timed out after 900.15 seconds (timeout=900.0)
-[901.84s] cleanup
-[901.84s] kill QemuMachine (pid 45)
-machine # qemu-system-x86_64: terminating on signal 15 from pid 45 (/nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11/bin/python3.14)
-machine # [2026-12-28T20:16:32Z INFO  virtiofsd] Client disconnected, shutting down
-machine # [2026-12-28T20:16:32Z INFO  virtiofsd] Client disconnected, shutting down
-machine # [2026-12-28T20:16:32Z INFO  virtiofsd] Client disconnected, shutting down
-[901.93s] (finished: cleanup, in 0.09 seconds)</pre>
+diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
+index aa484e77cdfb..52257d068d88 100644
+--- a/pkgs/development/python-modules/sphinx/default.nix
++++ b/pkgs/development/python-modules/sphinx/default.nix
+@@ -4,6 +4,7 @@
+   pythonAtLeast,
+   pythonOlder,
+   fetchFromGitHub,
++  fetchpatch2,
+   isPyPy,
+ 
+   # build-system
+@@ -27,6 +28,7 @@
+   sphinxcontrib-qthelp,
+   sphinxcontrib-serializinghtml,
+   sphinxcontrib-websupport,
++  tomli,
+ 
+   # check phase
+   defusedxml,
+@@ -39,17 +41,58 @@
+   breathe,
+ }:
+ 
+-buildPythonPackage rec {
++let
++  release =
++    if pythonOlder "3.11" then
++      {
++        version = "8.1.3";
++        hash = "sha256-AObNQz2gKoPHfvC5aoefynXfQMe3bnQpEx6KrLNQBoQ=";
++        patches = [
++          # Docutils 0.22 removed docutils.utils.roman.
++          (fetchpatch2 {
++            name = "docutils-roman.patch";
++            url = "https://github.com/sphinx-doc/sphinx/commit/2dfb0b907d54b187b5ddc8d4b6490f106f4d51a9.patch?full_index=1";
++            includes = [ "sphinx/writers/latex.py" ];
++            hash = "sha256-jv/HMu29Gu+GCHAC0Myu/mggnWFw9hp1TWA1Cgqk9pQ=";
++          })
++        ];
++      }
++    else if pythonOlder "3.12" then
++      {
++        version = "9.0.4";
++        hash = "sha256-s8yYk8B2AOtPMriR0oDyZxwyZ48cNUl1224fQhDCUeQ=";
++        patches = [
++          # Support the updated English stemmer in Snowball 3.1.
++          (fetchpatch2 {
++            name = "fix-test-stemmer.patch";
++            url = "https://github.com/sphinx-doc/sphinx/commit/c01b0eb640bbc3dbd8141f3ea08df9edaa78ab2c.patch?full_index=1";
++            hash = "sha256-Zi2WoYMSRg2xvbocj9XhEmXPAEebBokl9XyuSEpDaF0=";
++          })
++        ];
++      }
++    else if pythonOlder "3.13" then
++      {
++        version = "9.1.1";
++        hash = "sha256-0i+g+MGiF18Wibd19WWFgIHL/A5u1KxI9MpPu5tMbDE=";
++      }
++    else
++      {
++        version = "9.2.0";
++        hash = "sha256-+rtGXOc8U2hd0Z1N8Y+ZucdgYFpppequSZ8ph6jB8dA=";
++      };
++in
++buildPythonPackage {
+   pname = "sphinx";
+-  version = "9.2.0";
++  inherit (release) version;
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.13";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchFromGitHub {
+     owner = "sphinx-doc";
+     repo = "sphinx";
+-    tag = "v${version}";
++    tag = "v${release.version}";
++    inherit (release) hash;
+     postFetch = ''
+       # Change ä to æ in file names, since ä can be encoded multiple ways on different
+       # filesystems, leading to different hashes on different platforms.
+@@ -57,9 +100,40 @@ buildPythonPackage rec {
+       mv tests/roots/test-images/{testimäge,testimæge}.png
+       sed -i 's/testimäge/testimæge/g' tests/{test_build*.py,roots/test-images/index.rst}
+     '';
+-    hash = "sha256-+rtGXOc8U2hd0Z1N8Y+ZucdgYFpppequSZ8ph6jB8dA=";
+   };
+ 
++  patches = release.patches or [ ];
++
++  postPatch =
++    if pythonOlder "3.11" then
++      ''
++        # Fix logging of undocumented modules (sphinx-doc/sphinx#13885).
++        substituteInPlace sphinx/ext/coverage.py \
++          --replace-fail 'but were not documented' 'but were not documented: %s'
++
++        # Docutils 0.22 changed figure IDs and directive state (#13610, #13883).
++        substituteInPlace tests/test_util/test_util_docutils_sphinx_directive.py \
++          --replace-fail 'state.parent = None' 'state.parent = state.document' \
++          --replace-fail 'section_level=0,' 'section_level=0, section_bubble_up_kludge=False,'
++        substituteInPlace tests/test_builders/test_build_latex.py \
++          --replace-fail "index:id2}}'" "index:id3}}'" \
++          --replace-fail "index:id1}}'" "index:id2}}'"
++
++        # Pygments 2.19 highlights whitespace after keywords (sphinx-doc/sphinx@5ff3740).
++        substituteInPlace tests/test_builders/test_build_html_code.py \
++          --replace-fail 'def</span> ' 'def</span><span class="w"> </span>'
++        substituteInPlace tests/test_directives/test_directive_code.py \
++          --replace-fail 'class</span> ' 'class</span><span class="w"> </span>'
++        substituteInPlace tests/test_intl/test_intl.py \
++          --replace-fail 'import</span> ' 'import</span><span class="w"> </span>'
++        substituteInPlace tests/test_extensions/test_ext_viewcode.py \
++          --replace-fail 'class</span> ' 'class</span><span> </span>'
++        substituteInPlace tests/test_builders/test_build_latex.py \
++          --replace-fail '\PYG{k}{def} ' '\PYG{k}{def}\PYG{+w}{ }'
++      ''
++    else
++      null;
++
+   build-system = [ flit-core ];
+ 
+   dependencies = [
+@@ -81,7 +155,8 @@ buildPythonPackage rec {
+     sphinxcontrib-serializinghtml
+     # extra[docs]
+     sphinxcontrib-websupport
+-  ];
++  ]
++  ++ lib.optional (pythonOlder "3.11") tomli;
+ 
+   pythonRelaxDeps = [ "docutils" ];
+ 
+@@ -95,13 +170,28 @@ buildPythonPackage rec {
+     writableTmpDirAsHomeHook
+   ];
+ 
++  preCheck =
++    if pythonOlder "3.12" then
++      ''
++        # Pygments 2.21 no longer escapes quotes in HTML (sphinx-doc/sphinx#14611).
++        substituteInPlace \
++          tests/test_builders/test_build_html_code.py \
++          tests/test_extensions/test_ext_viewcode.py \
++          tests/test_highlighting.py \
++          tests/test_intl/test_intl.py \
++          --replace-fail '&quot;' '"'
++        substituteInPlace tests/test_intl/test_intl.py --replace-fail '&#39;' "'"
++      ''
++    else
++      null;
++
+   disabledTestPaths = lib.optionals isPyPy [
+-    # internals are asserted which are sightly different in PyPy
+-    "tests/test_ext_autodoc/test_ext_autodoc.py"
+-    "tests/test_ext_autodoc/test_ext_autodoc_autoclass.py"
+-    "tests/test_ext_autodoc/test_ext_autodoc_autofunction.py"
+-    "tests/test_ext_autodoc/test_ext_autodoc_automodule.py"
+-    "tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py"
++    # PyPy internals differ. Autodoc tests moved in Sphinx 9.
++    "tests/*/test_ext_autodoc.py"
++    "tests/*/test_ext_autodoc_autoclass.py"
++    "tests/*/test_ext_autodoc_autofunction.py"
++    "tests/*/test_ext_autodoc_automodule.py"
++    "tests/*/test_ext_autodoc_preserve_defaults.py"
+     "tests/test_util/test_util_inspect.py"
+     "tests/test_util/test_util_typing.py"
+   ];
+@@ -194,5 +284,6 @@ buildPythonPackage rec {
+     homepage = "https://www.sphinx-doc.org";
+     changelog = "https://www.sphinx-doc.org/en/master/changes.html";
+     license = lib.licenses.bsd3;
++    maintainers = [ lib.maintainers.ulysseszhan ];
+   };
+ }
