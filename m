@@ -1,56 +1,39 @@
-From: "zoriya" <zoriya@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rsstail-py: disable python metadata check
-Date: Mon, 28 Dec 2026 08:26:38 +0000
-Message-ID: <608386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vcluster: 0.38.0 -> 0.38.1
+Date: Mon, 28 Dec 2026 08:27:25 +0000
+Message-ID: <608387.patch.0d958fa8d98e@nixpkgs.nixlore.dev>
+In-Reply-To: <608387@nixpkgs.nixlore.dev>
+References: <608387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608386
-X-GitHub-Login: zoriya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608387/commits/0d958fa8d98ed6fc4ca4194397067fbf148dcbb8
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228082638.UOBgG1T8fq4kKdLFQPJLrEo-6nR_OacnyShmtHn7SY0@z>
-
-Part of https://github.com/NixOS/nixpkgs/issues/608011
-
-We can't rename the package because rsstail is taken by the c version and arguments aren't compatible.
-
-Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261228082725.Cppn7qKXSovcfekIHgIH5jyVCbi-7q6Rl5q8HGXggJY@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608386
-base-commit: 29278ef6c220dac951bc685f9b47b361cd932680
+ pkgs/by-name/vc/vcluster/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vc/vcluster/package.nix b/pkgs/by-name/vc/vcluster/package.nix
+index 3651678f3ba8..0b3bead53bf1 100644
+--- a/pkgs/by-name/vc/vcluster/package.nix
++++ b/pkgs/by-name/vc/vcluster/package.nix
+@@ -13,13 +13,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "vcluster";
+-  version = "0.38.0";
++  version = "0.38.1";
+ 
+   src = fetchFromGitHub {
+     owner = "loft-sh";
+     repo = "vcluster";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-EyYPItwqY+91k8vFD6FO7WC7gU6NHC7VvkoIWOJDLA8=";
++    hash = "sha256-6vM7oTl/6JpH6AqIoSsYfR4n4GGxSWXbXiy9qhG5KSI=";
+   };
+ 
+   vendorHash = null;
