@@ -1,166 +1,57 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clipcat: 0.28.0 -> 0.33.0
-Date: Mon, 28 Dec 2026 01:58:10 +0000
-Message-ID: <608298.patch.1cd5b1cc6d34@nixpkgs.nixlore.dev>
-In-Reply-To: <608298@nixpkgs.nixlore.dev>
-References: <608298@nixpkgs.nixlore.dev>
+Subject: Build failure: dovecot on aarch64-darwin, clang 23.1.7 hangs compiling src/lib-test/test-json-generator.c
+Date: Mon, 28 Dec 2026 01:58:43 +0000
+Message-ID: <608299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608298/commits/1cd5b1cc6d34b4e28da7c1fc19aa3907c4cce28b
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608299
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Set meta.platforms to lib.platforms.linux following upstream dropping macOS support in 0.31.0,
-  and drop writableTmpDirAsHomeHook.
-- Add Linux graphics/X11/Wayland buildInputs and wrapProgram LD_LIBRARY_PATH for clipcat-gui
-  (and Wayland libraries for clipcatd/clipcat-notify).
-- Install shell completions for clipcat-gui and install desktop entry and icon assets on Linux.
-- Update shell completion generation loop to include nushell.
+### Nixpkgs version
 
-Diff: https://github.com/xrelkd/clipcat/compare/v0.28.0...v0.33.0
+- Unstable (nixpkgs-unstable `dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0`, 2026-12-26)
+
+### Steps to reproduce
+
+```
+nix build github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#legacyPackages.aarch64-darwin.dovecot
+```
+
+on aarch64-darwin.
+
+### Can Hydra reproduce this build failure?
+
+Yes: https://hydra.nixos.org/build/358199816 (nixpkgs:unstable `dovecot.aarch64-darwin`, `/nix/store/gwq44qayivgl8gklq2y2ba3px5jz1yqs-dovecot-2.4.5.drv`) timed out after ~3 h.
+
+### What happens
+
+dovecot 2.4.5 never finishes compiling `src/lib-test/test-json-generator.c` with clang 23.1.7, the aarch64-darwin default in current unstable. The clang process stays at 100% CPU indefinitely; locally it ran for over an hour before I stopped it. In the Hydra log, `CC test-json-generator.o` starts and the other `test-json-*` programs are linked, but `CCLD test-json-generator` never appears.
+
+The same dovecot 2.4.5 builds fine with clang 21.1.8:
+
+- Hydra `staging-next-26.11` (clang 21.1.8 on Darwin) built it: https://hydra.nixos.org/build/358716899
+- Locally, `dovecot.override { stdenv = llvmPackages_21.stdenv; }` from the unstable revision above builds successfully.
+
+So this looks like a clang 23 regression (a compiler hang) triggered by this file, not a dovecot change. Linux builds are not affected.
+
+### Workaround
+
+```nix
+pkgs.dovecot.override { stdenv = pkgs.llvmPackages_21.stdenv; }
+```
+
+### System metadata
+
+- system: `aarch64-darwin`
+- host os: macOS 27.2.1
+- clang: 23.1.7 (stdenv default), 21.1.8 works
+
+### Notify maintainers
+
+@dasJ @fpletz @helsinki-Jo @Jappie3 @Prince213
+
 ---
- pkgs/by-name/cl/clipcat/package.nix | 99 +++++++++++++++++++++++------
- 1 file changed, 79 insertions(+), 20 deletions(-)
-
-diff --git a/pkgs/by-name/cl/clipcat/package.nix b/pkgs/by-name/cl/clipcat/package.nix
-index 54ce6c24c12c..f89ce8ea59ec 100644
---- a/pkgs/by-name/cl/clipcat/package.nix
-+++ b/pkgs/by-name/cl/clipcat/package.nix
-@@ -3,14 +3,24 @@
-   stdenv,
-   fetchFromGitHub,
-   rustPlatform,
--  protobuf,
-+  makeBinaryWrapper,
-   installShellFiles,
--  writableTmpDirAsHomeHook,
-+  pkg-config,
-+  protobuf,
-+  dbus,
-+  libGL,
-+  libx11,
-+  libxcb,
-+  libxcursor,
-+  libxi,
-+  libxkbcommon,
-+  libxrandr,
-+  wayland,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "clipcat";
--  version = "0.28.0";
-+  version = "0.33.0";
- 
-   __structuredAttrs = true;
- 
-@@ -18,41 +28,90 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "xrelkd";
-     repo = "clipcat";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xeaMe6bagdCazFAqkEPiYiwNXgIevawJiEccsu6e0js=";
-+    hash = "sha256-dZgpzRZTEs3Fuyule0qPRc6I5Khxn+cGT2dV+5OrNtI=";
-   };
- 
--  cargoHash = "sha256-LW7alk356apul+H+gHxKXeLB3wNb1z4nOw0t4U53Oeg=";
-+  cargoHash = "sha256-CLLkQyxPMK7XxBPe16Q4FN3L5rsTrt164cfypgWHd8g=";
- 
-   nativeBuildInputs = [
-+    pkg-config
-     protobuf
-     installShellFiles
-   ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # fix following error on darwin:
--    # objc/notify.h:1:9: fatal error: could not build module 'Cocoa'
--    writableTmpDirAsHomeHook
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    makeBinaryWrapper
-   ];
- 
--  checkFlags = [
--    # Some test cases interact with X11, skip them
--    "--skip=test_x11_clipboard"
--    "--skip=test_x11_primary"
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    dbus
-+    libGL
-+    libx11
-+    libxcb
-+    libxcursor
-+    libxi
-+    libxkbcommon
-+    libxrandr
-+    wayland
-   ];
- 
--  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    for cmd in clipcatd clipcatctl clipcat-menu clipcat-notify; do
--      installShellCompletion --cmd $cmd \
--        --bash <($out/bin/$cmd completions bash) \
--        --fish <($out/bin/$cmd completions fish) \
--        --zsh  <($out/bin/$cmd completions zsh)
-+  postInstall =
-+    lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      for cmd in clipcatd clipcatctl clipcat-menu clipcat-notify clipcat-gui; do
-+        installShellCompletion --cmd $cmd \
-+          --bash <($out/bin/$cmd completions bash) \
-+          --fish <($out/bin/$cmd completions fish) \
-+          --zsh  <($out/bin/$cmd completions zsh)
-+      done
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isLinux ''
-+      if [ -f assets/desktop/clipcat-gui.desktop ]; then
-+        install -Dm644 assets/desktop/clipcat-gui.desktop \
-+          $out/share/applications/clipcat-gui.desktop
-+        substituteInPlace $out/share/applications/clipcat-gui.desktop \
-+          --replace-fail "Exec=clipcat-gui" "Exec=$out/bin/clipcat-gui"
-+      fi
-+
-+      for size in 16 22 24 32 48 64 128 256 512; do
-+        icon="assets/icons/hicolor/''${size}x''${size}/apps/clipcat.png"
-+        if [ -f "$icon" ]; then
-+          install -Dm644 "$icon" \
-+            "$out/share/icons/hicolor/''${size}x''${size}/apps/clipcat.png"
-+        fi
-+      done
-+
-+      tray_icon="assets/icons/hicolor/scalable/apps/clipcat-tray.svg"
-+      if [ -f "$tray_icon" ]; then
-+        install -Dm644 "$tray_icon" \
-+          "$out/share/icons/hicolor/scalable/apps/clipcat-tray.svg"
-+      fi
-+    '';
-+
-+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    for program in clipcatd clipcat-notify; do
-+      wrapProgram "$out/bin/$program" \
-+        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ wayland ]}"
-     done
-+
-+    wrapProgram "$out/bin/clipcat-gui" \
-+      --prefix LD_LIBRARY_PATH : "${
-+        lib.makeLibraryPath [
-+          libGL
-+          libx11
-+          libxcb
-+          libxcursor
-+          libxi
-+          libxkbcommon
-+          libxrandr
-+          wayland
-+        ]
-+      }"
-   '';
- 
-   meta = {
-     description = "Clipboard Manager written in Rust Programming Language";
-     homepage = "https://github.com/xrelkd/clipcat";
-     license = lib.licenses.gpl3Only;
--    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [
-       xrelkd
-       bot-wxt1221
+GitHub: https://github.com/NixOS/nixpkgs/issues/608299
