@@ -1,44 +1,37 @@
-From: "Nyan" <graphical.target@gmail.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notesnook: 3.4.7 -> 3.4.15
-Date: Mon, 28 Dec 2026 12:42:02 +0000
-Message-ID: <608457.patch.57cbacf48e8a@nixpkgs.nixlore.dev>
-In-Reply-To: <608457@nixpkgs.nixlore.dev>
-References: <608457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] encore: init at 1.0.0
+Date: Mon, 28 Dec 2026 12:42:10 +0000
+Message-ID: <608452.c8150577197@nixpkgs.nixlore.dev>
+In-Reply-To: <608452@nixpkgs.nixlore.dev>
+References: <608452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608457/commits/57cbacf48e8ada3a529d0e2276bb8e4aa8b831dd
-X-GitHub-Login: NyanCatForEver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608452#issuecomment-8150577197
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/notesnook/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/no/notesnook/package.nix b/pkgs/by-name/no/notesnook/package.nix
-index fa55d24c0261..5b1356aa2e7e 100644
---- a/pkgs/by-name/no/notesnook/package.nix
-+++ b/pkgs/by-name/no/notesnook/package.nix
-@@ -9,7 +9,7 @@
- 
- let
-   pname = "notesnook";
--  version = "3.4.7";
-+  version = "3.4.15";
- 
-   inherit (stdenv.hostPlatform) system;
-   throwSystem = throw "Unsupported system: ${system}";
-@@ -26,9 +26,9 @@ let
-     url = "https://github.com/streetwriters/notesnook/releases/download/v${version}/notesnook_${suffix}";
-     hash =
-       {
--        x86_64-linux = "sha256-NwNfhTufJ25wqdZuRXV73aVOHjdqGPQ4jZdMXaW+3vM=";
--        aarch64-linux = "sha256-dAjLOiWvozJoz8O/feKrM4/qE9XS83INA4IC4gWZtg0=";
--        aarch64-darwin = "sha256-aZFiaWA8tr1Nuule/qKTr1hUuQ/9gTs2AJqrojAFeDQ=";
-+        x86_64-linux = "sha256-Fop8Ae41HiZSqTPMqCoXtd8zw7cLqAzEZphPKXcCAsc=";
-+        aarch64-linux = "sha256-SavYWZk0DZdw3oel+pEehpZu2OSqQuB1tfFD8qMmDT4=";
-+        aarch64-darwin = "sha256-h8K8hs2+GSYYKW+jESdVC/0J0pckpHZPk6D3OLk5dTU=";
-       }
-       .${system} or throwSystem;
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 608452`
+Commit: [`57f2ec4d668339f64cd3380157415c2ac87ef9de`](https://github.com/NixOS/nixpkgs/commit/57f2ec4d668339f64cd3380157415c2ac87ef9de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/57f2ec4d668339f64cd3380157415c2ac87ef9de..pull/608452/head))
+Merge: [`f5197b90a2860599061ba660e991cb2d7bdc101a`](https://github.com/NixOS/nixpkgs/commit/f5197b90a2860599061ba660e991cb2d7bdc101a)
+
+Logs: https://github.com/Mistyttm/nixpkgs-review-gha/actions/runs/52295557283/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- encore
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- encore
