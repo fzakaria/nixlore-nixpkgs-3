@@ -1,79 +1,78 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/32] python3Packages.warp-nn: 0.4.1 -> 0.5.0
-Date: Mon, 28 Dec 2026 03:58:39 +0000
-Message-ID: <608339.patch.4231e5f8b66d@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/32] python3Packages.nvmath-python: 1.0.0 -> 1.1.0
+Date: Mon, 28 Dec 2026 03:58:40 +0000
+Message-ID: <608339.patch.970a6ecd94fe@nixpkgs.nixlore.dev>
 In-Reply-To: <608339@nixpkgs.nixlore.dev>
 References: <608339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608339/commits/4231e5f8b66d8b1825470d338a588a6ac5ad10e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608339/commits/970a6ecd94fe174c601a81880eb3b2258089430d
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228035839.dWtR8SCzxy1kFliU3Qp-GQbkpSvpCyACbFMd8Z6cgaE@z>
+Message-ID: <20261228035840.nF9bXpgXJtqSK68SnmGFsnSbW36qPstP5Q-g4s6h41o@z>
 
 Assisted-by: Freehand (OpenAI gpt-6.3-astra)
 ---
- .../python-modules/warp-nn/default.nix            | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ .../python-modules/nvmath-python/default.nix  | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/warp-nn/default.nix b/pkgs/development/python-modules/warp-nn/default.nix
-index 1e17abb7f258..31e7bc08e40f 100644
---- a/pkgs/development/python-modules/warp-nn/default.nix
-+++ b/pkgs/development/python-modules/warp-nn/default.nix
-@@ -11,6 +11,7 @@
-   warp-lang,
+diff --git a/pkgs/development/python-modules/nvmath-python/default.nix b/pkgs/development/python-modules/nvmath-python/default.nix
+index b0650bdd5aaf..8f54b0270057 100644
+--- a/pkgs/development/python-modules/nvmath-python/default.nix
++++ b/pkgs/development/python-modules/nvmath-python/default.nix
+@@ -8,7 +8,6 @@
+   cudaPackages,
+   cython,
+   setuptools,
+-  tomli,
  
-   # tests
-+  gitMinimal,
-   hypothesis,
-   pytestCheckHook,
-   torch,
-@@ -19,14 +20,14 @@
+   # dependencies
+   cuda-bindings,
+@@ -21,29 +20,28 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "warp-nn";
--  version = "0.4.1";
-+  version = "0.5.0";
+ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs: {
+   pname = "nvmath-python";
+-  version = "1.0.0";
++  version = "1.1.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "NVIDIA";
-     repo = "warp-nn";
+     repo = "nvmath-python";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-6wFjPbIQKVupoZu5udMNelUnmQ2VeYykeDiWjoZTBjM=";
-+    hash = "sha256-3cKLPZx+liVzUMvDIC17rcA7PmW7YOPGbqEfEuHzx1Y=";
+-    hash = "sha256-RpgEX6IFBw35TED3mb8ibLc0o15ciMNwX+LuIrlClqg=";
++    hash = "sha256-hCbOJNAabQJoaqKryvqjXLFLUgAT2We3fdZ5dC4mYak=";
    };
  
-   build-system = [
-@@ -40,12 +41,19 @@ buildPythonPackage (finalAttrs: {
-   pythonImportsCheck = [ "warp_nn" ];
- 
-   nativeCheckInputs = [
-+    gitMinimal
-     hypothesis
-     pytestCheckHook
-     torch
-     writableTmpDirAsHomeHook
-   ];
- 
-+  preCheck = ''
-+    git init -q
-+    git add warp_nn
-+    git -c user.name=tests -c user.email=tests@example.invalid commit -qm baseline
+   postPatch = ''
+-    # FIX:
+-    # > ERROR Unmet dependencies (checked against /nix/store/XXX-python3-3.14.6/bin/python3.14):
+-    # >       cuda-toolkit[cudart,nvcc]<14,>=13.1
+-    # >             wanted: <14,>=13.1
+-    # >              found: not installed
+-    sed -i '/cuda-toolkit/d' pyproject.toml
++    substituteInPlace pyproject.toml \
++      --replace-fail '"cuda-toolkit[cudart,nvcc] >=13.1,<14",' ""
 +  '';
 +
-   disabledTests = [
-     # AssertionError: Arrays are not equal
-     "test_boundary_gradients"
-@@ -56,9 +64,6 @@ buildPythonPackage (finalAttrs: {
++  preConfigure = ''
++    export BUILD_NPROC="$NIX_BUILD_CORES"
+   '';
  
-     # AssertionError: Not equal to tolerance rtol=0.005, atol=1e-06
-     "test_extreme_values[cpu-float16-none]"
--
--    # Requires a git repository
--    "test_main_baseline_twice"
+   build-system = [
+     cython
+     setuptools
+-    tomli
    ];
  
-   disabledTestPaths = lib.optionals stdenv.hostPlatform.isAarch64 [
+   dependencies = [
+@@ -68,6 +66,7 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
+   meta = {
+     description = "NVIDIA Math Libraries for the Python Ecosystem";
+     homepage = "https://pypi.org/project/nvmath-python";
++    changelog = "https://docs.nvidia.com/cuda/nvmath-python/${finalAttrs.version}/release-notes.html";
+     license = with lib.licenses; [ asl20 ];
+     maintainers = with lib.maintainers; [ eljamm ];
+     teams = with lib.teams; [
