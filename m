@@ -1,52 +1,44 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] retroarch: don't rebuild cores on retroarch-bare updates
-Date: Mon, 28 Dec 2026 00:55:21 +0000
-Message-ID: <608285.patch.a97e05f3b9ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python3Packages.smartthings-local: 0.1.27 -> 0.1.30
+Date: Mon, 28 Dec 2026 00:55:22 +0000
+Message-ID: <608285.patch.8af84b815ec2@nixpkgs.nixlore.dev>
 In-Reply-To: <608285@nixpkgs.nixlore.dev>
 References: <608285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/a97e05f3b9efa2aad6a845180e8e3812b7c9b8da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/8af84b815ec2110e94d1462c6fff72a67a9839bf
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- pkgs/by-name/re/retroarch-bare/wrapper.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+https://github.com/QuiteYellow/SmartThings-Local/releases/tag/v0.1.28
+https://github.com/QuiteYellow/SmartThings-Local/releases/tag/v0.1.29
+https://github.com/QuiteYellow/SmartThings-Local/releases/tag/v0.1.30
 
-diff --git a/pkgs/by-name/re/retroarch-bare/wrapper.nix b/pkgs/by-name/re/retroarch-bare/wrapper.nix
-index b430db0ccf71..c1a65bee3976 100644
---- a/pkgs/by-name/re/retroarch-bare/wrapper.nix
-+++ b/pkgs/by-name/re/retroarch-bare/wrapper.nix
-@@ -10,6 +10,9 @@
- }:
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+---
+ pkgs/development/python-modules/smartthings-local/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/smartthings-local/default.nix b/pkgs/development/python-modules/smartthings-local/default.nix
+index f3d15de89c69..b314fd8ba6c8 100644
+--- a/pkgs/development/python-modules/smartthings-local/default.nix
++++ b/pkgs/development/python-modules/smartthings-local/default.nix
+@@ -13,14 +13,14 @@
  
- let
-+  # The core launchers are of no use here, and they would make the cores
-+  # rebuild with every retroarch-bare update
-+  coresWithoutLauncher = map (c: c.overrideAttrs { includeRetroArch = false; }) cores;
-   # All cores should be located in the same path after symlinkJoin,
-   # but let's be safe here
-   coresPath = lib.lists.unique (map (c: c.libretroCore) cores);
-@@ -30,7 +33,7 @@ symlinkJoin {
-   pname = "retroarch-with-cores";
-   version = lib.getVersion retroarch-bare;
+ buildPythonPackage (finalAttrs: {
+   pname = "smartthings-local";
+-  version = "0.1.27";
++  version = "0.1.30";
+   pyproject = true;
  
--  paths = [ retroarch-bare ] ++ cores;
-+  paths = [ retroarch-bare ] ++ coresWithoutLauncher;
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
- 
-@@ -41,9 +44,6 @@ symlinkJoin {
+   src = fetchFromGitHub {
+     owner = "QuiteYellow";
+     repo = "SmartThings-Local";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-QeuRcPWSyWuDlj6NYHYjsGw7CD9vn2BZUmJ01JvxKyY=";
++    hash = "sha256-jhyZgjrje0mJHt0dAH7Rw+a1tT9XFHI9Dmi/kUAExMw=";
    };
  
-   postBuild = ''
--    # remove core specific binaries
--    find $out/bin -name 'retroarch-*' -type l -delete
--
-     # Unlike -L <directory>, appended settings survive configuration reloads
-     # when closing content or unloading core/game overrides.
-     mkdir -p $out/share/retroarch
+   build-system = [
