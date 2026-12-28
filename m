@@ -1,15 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flask-dramatiq: fix build
-Date: Mon, 28 Dec 2026 20:50:37 +0000
-Message-ID: <608548.c8163904351@nixpkgs.nixlore.dev>
-In-Reply-To: <608548@nixpkgs.nixlore.dev>
-References: <608548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] forgejo: refactor to ease overriding
+Date: Mon, 28 Dec 2026 20:50:38 +0000
+Message-ID: <340059.c8163904798@nixpkgs.nixlore.dev>
+In-Reply-To: <340059@nixpkgs.nixlore.dev>
+References: <340059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608548#issuecomment-8163904351
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340059#issuecomment-8163904798
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fittrackee fails to build because sqlalchemy 2.1.10 is incompatible with the version of geoalchemy that update (#585233) is blocked on rasterio (#606217). Since fittrackee is already broken let's go ahead with flask-dramatiq.
+It's been more than 2 years since this PR was NACKed and closed, but we just merged #604233, which should cover most override use-cases via `finalAttrs`, which `buildGoModule` did not yet support back then.
