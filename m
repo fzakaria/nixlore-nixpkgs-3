@@ -1,17 +1,15 @@
-From: "Lukezi104" <Lukezi104@users.noreply.github.com>
+From: "0xgsvs" <0xgsvs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rime-wanxiang: split variants
-Date: Mon, 28 Dec 2026 18:44:24 +0000
-Message-ID: <601278.c8160610899@nixpkgs.nixlore.dev>
-In-Reply-To: <601278@nixpkgs.nixlore.dev>
-References: <601278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surfpool: 1.10.0 -> 1.12.0
+Date: Mon, 28 Dec 2026 18:44:30 +0000
+Message-ID: <608595.c8160613771@nixpkgs.nixlore.dev>
+In-Reply-To: <608595@nixpkgs.nixlore.dev>
+References: <608595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601278#issuecomment-8160610899
-X-GitHub-Login: Lukezi104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608595#issuecomment-8160613771
+X-GitHub-Login: 0xgsvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested `de8d6cb` (the default `base` variant) with `fcitx5-rime` on NixOS 26.11, and confirmed it fixes #598597 — both emoji candidates and Simplified → Traditional (通繁/港繁/臺繁) conversion work as expected.
-
-Sorry to bother you, @rc-zb — it seems this PR currently has a merge conflict with `master`. Would you mind rebasing it so this can move forward whenever you have time?
+linux x86-64 and aarch64 pkg builds successfully but i cant test darwin system because gha workflow stops with resource constraints https://github.com/0xgsvs/nixpkgs-review-gha/actions/runs/52354450334
