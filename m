@@ -1,29 +1,63 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: fix nspawn setup when /var is not writable
-Date: Mon, 28 Dec 2026 18:10:53 +0000
-Message-ID: <608391.rc5077213915@nixpkgs.nixlore.dev>
-In-Reply-To: <608391.rc5072696795@nixpkgs.nixlore.dev>
-References: <608391@nixpkgs.nixlore.dev> <608391.rc5072696795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiorpcx: fix build
+Date: Mon, 28 Dec 2026 18:11:00 +0000
+Message-ID: <608067.c8159687879@nixpkgs.nixlore.dev>
+In-Reply-To: <608067@nixpkgs.nixlore.dev>
+References: <608067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608391#discussion_r5077213915
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608067#issuecomment-8159687879
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
-> @@ -272,6 +272,10 @@ def _init_nspawn_environment(self) -> None:
->          # check if /var/run is a symlink to /run
->          if not (os.path.exists("/var/run") and os.path.samefile("/var/run", "/run")):
->              Path("/var").mkdir(parents=True, exist_ok=True)
-> +            # /var is not writable if the Nix daemon created it as the parent
-> +            # of a path in `sandbox-paths`, e.g. /var/cache/ccache
-> +            if not os.access("/var", os.W_OK):
-> +                subprocess.run(["mount", "-t", "tmpfs", "none", "/var"], check=True)
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · f9fdaf85cdddb945ada12e188faee8b9a635082c → cca7ae6d79fe40e828e795d09b4aeeecddf99111
+```sh
+npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base f9fdaf85cdddb945ada12e188faee8b9a635082c --head cca7ae6d79fe40e828e795d09b4aeeecddf99111
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-Good point, you're right.
+### `x86_64-linux`
 
-At the same time, I think it's material for another "list of NixOS UX annoyances" that we're just hiding paths we inject into the sandbox, without any warning.
+🚫 → 🚫 · 2 packages
+- `blockstream-electrs`
+- `electrum`
 
-Have you checked why Nix is doing this in the first place? To me, this kind of seems like a bug.
+🚫 → ✅ · 2 packages
+- `charge-lnd`
+- `python314Packages.electrum-aionostr`
+
+❌ → ✅ · 1 package
+- `python314Packages.aiorpcx`
+
+### `aarch64-linux`
+
+🚫 → 🚫 · 1 package
+- `electrum`
+
+🚫 → ✅ · 2 packages
+- `charge-lnd`
+- `python314Packages.electrum-aionostr`
+
+❌ → ✅ · 1 package
+- `python314Packages.aiorpcx`
+
+### `aarch64-darwin`
+
+🚫 → 🚫 · 1 package
+- `electrum`
+
+🚫 → ✅ · 2 packages
+- `charge-lnd`
+- `python314Packages.electrum-aionostr`
+
+❌ → ✅ · 2 packages
+- `python314Packages.aiorpcx`
+- `python315Packages.aiorpcx`
