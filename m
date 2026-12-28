@@ -1,15 +1,15 @@
-From: "KanagawaMarcos" <KanagawaMarcos@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rayforge: 1.11.2 -> 1.14.0
-Date: Mon, 28 Dec 2026 16:10:59 +0000
-Message-ID: <587263.c8156391968@nixpkgs.nixlore.dev>
-In-Reply-To: <587263@nixpkgs.nixlore.dev>
-References: <587263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei-templates: 10.5.4 -> 10.5.5
+Date: Mon, 28 Dec 2026 16:11:26 +0000
+Message-ID: <607965.merged.1798474286@nixpkgs.nixlore.dev>
+In-Reply-To: <607965@nixpkgs.nixlore.dev>
+References: <607965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587263#issuecomment-8156391968
-X-GitHub-Login: KanagawaMarcos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607965
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review! All addressed: dropped `__structuredAttrs`, switched to `fetchFromGitHub`, removed `cargo`/`rustc` and added `meta.changelog`. Also rebased onto master.
+Merged into master as b792fa7d1860c5941a6c433dfaf918e1c89f50ad.
