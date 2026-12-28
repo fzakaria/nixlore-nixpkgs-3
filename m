@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwproton-bin: dwproton-11.0-19 -> dwproton-11.0-20
+Subject: Re: [PATCH 0/1] wl-clicker: 0.5.2 -> 0.5.3
 Date: Mon, 28 Dec 2026 20:45:29 +0000
-Message-ID: <607870.merged.1798490729@nixpkgs.nixlore.dev>
-In-Reply-To: <607870@nixpkgs.nixlore.dev>
-References: <607870@nixpkgs.nixlore.dev>
+Message-ID: <608236.r6536259136@nixpkgs.nixlore.dev>
+In-Reply-To: <608236@nixpkgs.nixlore.dev>
+References: <608236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607870
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608236#pullrequestreview-6536259136
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 052f55cc447af82e8202046c28a5d0e3c9025fe6.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
