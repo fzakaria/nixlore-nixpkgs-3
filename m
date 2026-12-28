@@ -1,51 +1,278 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro.openlara: fix build on darwin
-Date: Mon, 28 Dec 2026 21:55:41 +0000
-Message-ID: <608681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro.openlara: fix build on darwin
+Date: Mon, 28 Dec 2026 21:55:42 +0000
+Message-ID: <608681.patch.3c263787dd3b@nixpkgs.nixlore.dev>
+In-Reply-To: <608681@nixpkgs.nixlore.dev>
+References: <608681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608681/commits/3c263787dd3b930391402d6f0a9ba1d215406771
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes the build on aarch64-darwin with patch sent upstream
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608681
-base-commit: fe6884d6a156d34d63529c62d275c27dd107a66d
+ .../cores/openlara-fix-macos.patch            | 220 ++++++++++++++++++
+ .../li/libretroPackages/cores/openlara.nix    |   8 +-
+ 2 files changed, 225 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/openlara-fix-macos.patch
+
+diff --git a/pkgs/by-name/li/libretroPackages/cores/openlara-fix-macos.patch b/pkgs/by-name/li/libretroPackages/cores/openlara-fix-macos.patch
+new file mode 100644
+index 000000000000..7ca19f6aea83
+--- /dev/null
++++ b/pkgs/by-name/li/libretroPackages/cores/openlara-fix-macos.patch
+@@ -0,0 +1,220 @@
++From d897e18e3c18a1a69f53c9db81de6d61700dc3a2 Mon Sep 17 00:00:00 2001
++From: Rafael Ieda <git@ieda.me>
++Date: Mon, 28 Dec 2026 16:10:00 -0300
++Subject: [PATCH] libretro: fix macOS build and use an OpenGL core profile
++ there
++
++Assisted-by: Claude Code (claude-opus-5-6)
++---
++ src/gapi/gl.h                                 | 42 +++++++--
++ src/platform/libretro/Makefile                |  2 +-
++ .../include/compat/apple_compat.h             | 88 +++++++++++++++++++
++ src/platform/libretro/main.cpp                |  2 +-
++ 4 files changed, 125 insertions(+), 9 deletions(-)
++ create mode 100644 src/platform/libretro/libretro-common/include/compat/apple_compat.h
++
++diff --git a/src/gapi/gl.h b/src/gapi/gl.h
++index 61b50e9..119e443 100644
++--- a/src/gapi/gl.h
+++++ b/src/gapi/gl.h
++@@ -337,9 +337,15 @@ extern struct retro_hw_render_callback hw_render;
++         //#define GL_COMPARE_REF_TO_TEXTURE   GL_COMPARE_REF_TO_TEXTURE_EXT
++     #else
++         #include <AudioToolbox/AudioQueue.h>
++-        #include <OpenGL/gl3.h>
++-        #include <OpenGL/gl3ext.h>
++-        #include <OpenGL/glext.h>
+++
+++        #ifdef __LIBRETRO__
+++            // glsym already includes gl3.h, and glext.h conflicts with it
+++            #define _GL_CORE_PROFILE
+++        #else
+++            #include <OpenGL/gl3.h>
+++            #include <OpenGL/gl3ext.h>
+++            #include <OpenGL/glext.h>
+++        #endif
++ 
++         // In OpenGL 2.1, the 16-bit RGB565 sized internal format is unavailable
++         // (because macOS doesn't provide the GL_ARB_ES2_compatibility extension),
++@@ -350,9 +356,11 @@ extern struct retro_hw_render_callback hw_render;
++         // In compatibility mode, macOS only provides OpenGL 2.1 (no VAO), but it does
++         // support the Apple-specific VAO extension which is older and in all relevant
++         // parts 100% compatible. So use those functions instead.
++-        #define glGenVertexArrays    glGenVertexArraysAPPLE
++-        #define glDeleteVertexArrays glDeleteVertexArraysAPPLE
++-        #define glBindVertexArray    glBindVertexArrayAPPLE
+++        #ifndef _GL_CORE_PROFILE
+++            #define glGenVertexArrays    glGenVertexArraysAPPLE
+++            #define glDeleteVertexArrays glDeleteVertexArraysAPPLE
+++            #define glBindVertexArray    glBindVertexArrayAPPLE
+++        #endif
++ 
++         #define GL_LUMINANCE 0x1909
++     #endif
++@@ -574,7 +582,11 @@ namespace GAPI {
++     char GLSL_HEADER_VERT[512];
++     char GLSL_HEADER_FRAG[512];
++ 
+++#ifdef _GL_CORE_PROFILE
+++    bool GL_VER_3 = true;
+++#else
++     bool GL_VER_3 = false;
+++#endif
++ 
++ // Shader
++     #ifndef FFP
++@@ -1244,7 +1256,7 @@ namespace GAPI {
++ #endif
++ 
++     bool extSupport(const char *str) {
++-        #if !defined(_GAPI_GLES2) && !_OS_MAC
+++        #if !defined(_GAPI_GLES2) && (!_OS_MAC || defined(_GL_CORE_PROFILE))
++         if (glGetStringi != NULL) {
++             GLint count = 0;
++             glGetIntegerv(GL_NUM_EXTENSIONS, &count); 
++@@ -1431,6 +1443,22 @@ namespace GAPI {
++  
++         support.texHalf        = support.texHalfLinear || extSupport("_texture_half_float");
++ 
+++        #ifdef _GL_CORE_PROFILE // always available, so not listed as extensions
+++            support.VAO            = true;
+++            support.depthTexture   = true;
+++            support.shadowSampler  = true;
+++            support.texNPOT        = true;
+++            support.texRG          = true;
+++            support.texMaxLevel    = true;
+++            support.texBorder      = true;
+++            support.colorFloat     = true;
+++            support.colorHalf      = true;
+++            support.texFloatLinear = true;
+++            support.texFloat       = true;
+++            support.texHalfLinear  = true;
+++            support.texHalf        = true;
+++        #endif
+++
++         #ifdef SDL2_GLES
++             support.shaderBinary  = false; // TODO
++             support.VAO           = false; // TODO
++diff --git a/src/platform/libretro/Makefile b/src/platform/libretro/Makefile
++index 2bad67a..e503a12 100644
++--- a/src/platform/libretro/Makefile
+++++ b/src/platform/libretro/Makefile
++@@ -61,7 +61,7 @@ else ifneq (,$(findstring osx,$(platform)))
++ 	endif
++ 	OSXVER = `sw_vers -productVersion | cut -d. -f 2`
++ 	OSX_LT_MAVERICKS = `(( $(OSXVER) <= 9)) && echo "YES"`
++-	fpic += -mmacosx-version-min=10.1
+++	fpic += -mmacosx-version-min=10.7
++ else ifeq ($(platform), pi)
++    TARGET := $(TARGET_NAME)_libretro.so
++    fpic := -fPIC
++diff --git a/src/platform/libretro/libretro-common/include/compat/apple_compat.h b/src/platform/libretro/libretro-common/include/compat/apple_compat.h
++new file mode 100644
++index 0000000..04947c6
++--- /dev/null
+++++ b/src/platform/libretro/libretro-common/include/compat/apple_compat.h
++@@ -0,0 +1,88 @@
+++/* Copyright  (C) 2010-2020 The RetroArch team
+++ *
+++ * ---------------------------------------------------------------------------------------
+++ * The following license statement only applies to this file (apple_compat.h).
+++ * ---------------------------------------------------------------------------------------
+++ *
+++ * Permission is hereby granted, free of charge,
+++ * to any person obtaining a copy of this software and associated documentation files (the "Software"),
+++ * to deal in the Software without restriction, including without limitation the rights to
+++ * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software,
+++ * and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+++ *
+++ * The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+++ *
+++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+++ * INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+++ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+++ * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+++ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+++ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+++ */
+++
+++#ifndef __APPLE_COMPAT_H
+++#define __APPLE_COMPAT_H
+++#ifdef __MACH__
+++#include <TargetConditionals.h>
+++#endif
+++
+++#ifdef __APPLE__
+++#include <AvailabilityMacros.h>
+++#include <CoreFoundation/CoreFoundation.h>
+++#endif
+++
+++#ifdef __OBJC__
+++
+++#if (MAC_OS_X_VERSION_MAX_ALLOWED <= MAC_OS_X_VERSION_10_4)
+++typedef int NSInteger;
+++typedef unsigned NSUInteger;
+++typedef float CGFloat;
+++#endif
+++
+++#ifndef __has_feature
+++/* Compatibility with non-Clang compilers. */
+++#define __has_feature(x) 0
+++#endif
+++
+++#ifndef CF_RETURNS_RETAINED
+++#if __has_feature(attribute_cf_returns_retained)
+++#define CF_RETURNS_RETAINED __attribute__((cf_returns_retained))
+++#else
+++#define CF_RETURNS_RETAINED
+++#endif
+++#endif
+++
+++#ifndef NS_INLINE
+++#define NS_INLINE inline
+++#endif
+++
+++NS_INLINE CF_RETURNS_RETAINED CFTypeRef CFBridgingRetainCompat(id X)
+++{
+++#if __has_feature(objc_arc)
+++   return (__bridge_retained CFTypeRef)X;
+++#else
+++   return X;
+++#endif
+++}
+++
+++#endif
+++
+++#if TARGET_OS_IPHONE
+++#ifndef __IPHONE_5_0
+++#warning "This project uses features only available in iOS SDK 5.0 and later."
+++#endif
+++
+++#ifdef __OBJC__
+++#import <UIKit/UIKit.h>
+++#import <GLKit/GLKit.h>
+++#import <Foundation/Foundation.h>
+++#endif
+++
+++#else
+++
+++#ifdef __OBJC__
+++#include <objc/objc-runtime.h>
+++#endif
+++#endif
+++
+++#endif
++diff --git a/src/platform/libretro/main.cpp b/src/platform/libretro/main.cpp
++index e2bd38d..8aa44a3 100644
++--- a/src/platform/libretro/main.cpp
+++++ b/src/platform/libretro/main.cpp
++@@ -577,7 +577,7 @@ static bool retro_init_hw_context(void)
++ #else
++ static bool retro_init_hw_context(void)
++ {
++-#if defined(CORE)
+++#if defined(CORE) || defined(OSX)
++    hw_render.context_type = RETRO_HW_CONTEXT_OPENGL_CORE;
++    hw_render.version_major = 3;
++    hw_render.version_minor = 1;
++-- 
++2.56.1
++
+diff --git a/pkgs/by-name/li/libretroPackages/cores/openlara.nix b/pkgs/by-name/li/libretroPackages/cores/openlara.nix
+index b94694d2ba11..da777e1dd3de 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/openlara.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/openlara.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  stdenv,
+   fetchFromGitHub,
+   libGL,
+   libx11,
+@@ -17,6 +16,11 @@ mkLibretroCore {
+     hash = "sha256-rCzRNUhN3kvwfWO4tYcVsKXKeVYHyo68Jc7aXBy6yb8=";
+   };
+ 
++  patches = [
++    # https://github.com/libretro/OpenLara/pull/48
++    ./openlara-fix-macos.patch
++  ];
++
+   extraBuildInputs = [
+     libGL
+     libx11
+@@ -32,7 +36,5 @@ mkLibretroCore {
+       bsd2
+       lgpl21Plus # minimp3
+     ];
+-    # The OpenGL headers of the engine conflict with those of glsym on macOS
+-    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }
