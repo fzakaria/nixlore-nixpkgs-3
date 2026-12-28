@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/74] python3Packages.aioseafile: use pytest 9.1
-Date: Mon, 28 Dec 2026 20:15:43 +0000
-Message-ID: <608646.patch.1dff9b8aafbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/74] python3Packages.tesla-wall-connector: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:15:44 +0000
+Message-ID: <608646.patch.249de5a7cf82@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/1dff9b8aafbd96df32b2f0bb9c74758e77b66885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/249de5a7cf8293051f42cdc32f6e4f72ea2f4838
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228201543.FQHrSrjgJSdgFkCWRqq99tQtJcBufCh9-yviY84nF68@z>
+Message-ID: <20261228201544.0cEAwAjLrnVxRaBFLeM_UatP2uYWXtSC9hdCHAXQWgg@z>
 
 ---
- pkgs/development/python-modules/aioseafile/default.nix | 4 ++--
+ .../python-modules/tesla-wall-connector/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioseafile/default.nix b/pkgs/development/python-modules/aioseafile/default.nix
-index e633bb540de0..1316e763f7e1 100644
---- a/pkgs/development/python-modules/aioseafile/default.nix
-+++ b/pkgs/development/python-modules/aioseafile/default.nix
-@@ -10,7 +10,7 @@
-   pyprojectVersionPatchHook,
-   pytest-asyncio_0,
-   pytest-cov-stub,
+diff --git a/pkgs/development/python-modules/tesla-wall-connector/default.nix b/pkgs/development/python-modules/tesla-wall-connector/default.nix
+index 94d29ab30ef9..7561f8aba759 100644
+--- a/pkgs/development/python-modules/tesla-wall-connector/default.nix
++++ b/pkgs/development/python-modules/tesla-wall-connector/default.nix
+@@ -6,7 +6,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytest-asyncio,
 -  pytestCheckHook,
 +  pytest9_1CheckHook,
-   pythonOlder,
-   syrupy,
-   tenacity,
-@@ -47,7 +47,7 @@ buildPythonPackage (finalAttrs: {
+   uv-build,
+ }:
+ 
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
      aresponses
-     pytest-asyncio_0
-     pytest-cov-stub
+     pytest-asyncio
 -    pytestCheckHook
 +    pytest9_1CheckHook
-     syrupy
    ];
  
+   pythonImportsCheck = [ "tesla_wall_connector" ];
