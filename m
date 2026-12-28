@@ -1,51 +1,182 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pytest-forked: fix with pytest 9.2
-Date: Mon, 28 Dec 2026 12:38:28 +0000
-Message-ID: <608455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pytest-forked: fix with pytest 9.2
+Date: Mon, 28 Dec 2026 12:38:29 +0000
+Message-ID: <608455.patch.725f39e7b086@nixpkgs.nixlore.dev>
+In-Reply-To: <608455@nixpkgs.nixlore.dev>
+References: <608455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608455/commits/725f39e7b0868759238d4982be603eb5a4ae8458
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228123828.HyOMo5ZbDZg4GImP8CKzmW-bQA-a6qtNHuQvJn9m3fs@z>
 
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Opus 5.5, claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608455
-base-commit: a37d11c7d86fc89193913718932f77b67a045f25
+ .../python-modules/pytest-forked/default.nix  |   5 +
+ .../pytest-forked/fix-pytest-9.2.patch        | 139 ++++++++++++++++++
+ 2 files changed, 144 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-forked/fix-pytest-9.2.patch
+
+diff --git a/pkgs/development/python-modules/pytest-forked/default.nix b/pkgs/development/python-modules/pytest-forked/default.nix
+index b880917474f4..03b85efb1c35 100644
+--- a/pkgs/development/python-modules/pytest-forked/default.nix
++++ b/pkgs/development/python-modules/pytest-forked/default.nix
+@@ -21,6 +21,11 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-RPuJAukcfVjZHZQ+a/bxADhY3BJKmSe3S/6eHUG3kYQ=";
+   };
+ 
++  patches = [
++    # https://github.com/pytest-dev/pytest-forked/pull/112
++    ./fix-pytest-9.2.patch
++  ];
++
+   build-system = [
+     setuptools
+     setuptools-scm
+diff --git a/pkgs/development/python-modules/pytest-forked/fix-pytest-9.2.patch b/pkgs/development/python-modules/pytest-forked/fix-pytest-9.2.patch
+new file mode 100644
+index 000000000000..8881350532f6
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-forked/fix-pytest-9.2.patch
+@@ -0,0 +1,139 @@
++From 011c39af6f9adc26ef2881d97b2df7bc77f3ab7d Mon Sep 17 00:00:00 2001
++From: Fish Wang <fishw@asu.edu>
++Date: Wed, 28 Oct 2026 01:55:59 +0000
++Subject: [PATCH] Fix report serialization with pytest 9.2.
++
++pytest 9.2 turned TestReport.nodeid into a property backed by a NodeId
++object. It is not marshalable, so pytest-forked breaks.
++
++- Now serialize_report emits a plain nodeid string.
++- Crash reports use the call phase; pytest 9.2 prints the phase in the
++  short summary, which exposed the ??? placeholder.
++- The forked child writes its traceback to the captured stderr file
++  before exiting with "status 3," so the next similar failure is easier
++  to spot.
++---
++ CHANGELOG.rst                 |  9 ++++++++
++ src/pytest_forked/__init__.py | 19 +++++++++++-----
++ testing/test_boxed.py         | 43 +++++++++++++++++++++++++++++++++++
++ 3 files changed, 65 insertions(+), 6 deletions(-)
++
++diff --git a/CHANGELOG.rst b/CHANGELOG.rst
++index fe6e527..20d76c0 100644
++--- a/CHANGELOG.rst
+++++ b/CHANGELOG.rst
++@@ -1,3 +1,12 @@
+++Unreleased
+++==========
+++
+++* Fix compatibility with pytest 9.2: reports now carry a ``NodeId`` object that
+++  ``marshal`` cannot serialize, which made every forked test exit with status 3.
+++* Report crashes as the ``call`` phase instead of ``???``.
+++* Show the traceback when the forked child fails outside the test itself.
+++
+++
++ v1.7.5
++ ======
++ 
++diff --git a/src/pytest_forked/__init__.py b/src/pytest_forked/__init__.py
++index 6d135cb..2f53266 100644
++--- a/src/pytest_forked/__init__.py
+++++ b/src/pytest_forked/__init__.py
++@@ -13,6 +13,10 @@
++ # copied from xdist remote
++ def serialize_report(rep):
++     d = rep.__dict__.copy()
+++    # pytest >= 9.2 stores a NodeId object in ``_id`` and exposes ``nodeid``
+++    # as a property. convert it to a plain string.
+++    if "_id" in d:
+++        d["nodeid"] = str(d.pop("_id"))
++     if hasattr(rep.longrepr, "toterminal"):
++         d["longrepr"] = str(rep.longrepr)
++     else:
++@@ -97,6 +101,11 @@ def _worker(runforked_fn, stdout_path, stderr_path, retval_path):
++         code = e.code if e.code is not None else 0
++         os._exit(int(code))
++     except Exception:
+++        import traceback
+++
+++        # pytest's capture has restored fd 2 by now; write to the file directly
+++        with open(stderr_path, "a") as f:
+++            traceback.print_exc(file=f)
++         os._exit(EXITSTATUS_EXCEPTION)
++     finally:
++         try:
++@@ -221,12 +230,10 @@ def report_process_crash(item, result):
++ 
++     from _pytest import runner
++ 
++-    # pytest >= 4.1
++-    has_from_call = getattr(runner.CallInfo, "from_call", None) is not None
++-    if has_from_call:
++-        call = runner.CallInfo.from_call(lambda: 0 / 0, "???")
++-    else:
++-        call = runner.CallInfo(lambda: 0 / 0, "???")
+++    # The child died while running the test body, so report it as the
+++    # "call" phase.
+++    # pytest >= 9.2 prints the phase in the short summary; handle it here.
+++    call = runner.CallInfo.from_call(lambda: 0 / 0, "call")
++     call.excinfo = info
++     rep = runner.pytest_runtest_makereport(item, call)
++     if result.out:
++diff --git a/testing/test_boxed.py b/testing/test_boxed.py
++index 3d67a9c..269c2a4 100644
++--- a/testing/test_boxed.py
+++++ b/testing/test_boxed.py
++@@ -1,6 +1,10 @@
+++import marshal
++ import os
++ 
++ import pytest
+++from _pytest.reports import TestReport
+++
+++from pytest_forked import serialize_report
++ 
++ needsfork = pytest.mark.skipif(not hasattr(os, "fork"), reason="os.fork required")
++ 
++@@ -119,3 +123,42 @@ def test_other_module():
++ def test_is_not_boxed_by_default(testdir):
++     config = testdir.parseconfig(testdir.tmpdir)
++     assert not config.option.forked
+++
+++
+++def test_serialize_report_roundtrips_through_marshal():
+++    rep = TestReport(
+++        "test_x.py::test_y",
+++        ("test_x.py", 1, "test_y"),
+++        {},
+++        "passed",
+++        None,
+++        "call",
+++        [],
+++        0.1,
+++        0.0,
+++        0.1,
+++        [],
+++    )
+++    d = marshal.loads(marshal.dumps(serialize_report(rep)))
+++    assert "_id" not in d
+++    rebuilt = TestReport(**d)
+++    assert rebuilt.nodeid == rep.nodeid
+++    assert rebuilt.outcome == "passed"
+++
+++
+++@needsfork
+++def test_child_exception_traceback_is_reported(testdir):
+++    p1 = testdir.makepyfile(
+++        """
+++        def test_function(record_property):
+++            record_property("obj", object())
+++        """
+++    )
+++    result = testdir.runpytest(p1, "--forked")
+++    result.stdout.fnmatch_lines(
+++        [
+++            "*EXITED with status 3*",
+++            "*ValueError: unmarshallable object*",
+++            "*1 failed*",
+++        ]
+++    )
