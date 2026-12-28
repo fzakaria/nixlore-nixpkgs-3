@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] [Backport staging-26.11] llvmPackages_23: 23.1.6 -> 23.1.7 (#599777)
-Date: Thu, 24 Dec 2026 09:42:33 +0000
-Message-ID: <606832.patch.96d15782910d@nixpkgs.nixlore.dev>
-In-Reply-To: <606832@nixpkgs.nixlore.dev>
-References: <606832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-openai: disable test that expects httpx type
+Date: Mon, 28 Dec 2026 00:19:27 +0000
+Message-ID: <608142.merged.1798417167@nixpkgs.nixlore.dev>
+In-Reply-To: <608142@nixpkgs.nixlore.dev>
+References: <608142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/96d15782910d4b26b875354f625aad4efee3383e
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608142
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 96d15782910d4b26b875354f625aad4efee3383e is a merge and has no patch of its own.]
+Merged into master as ff134d17e37602aef48b92bfdbe408b6ee481a8c.
