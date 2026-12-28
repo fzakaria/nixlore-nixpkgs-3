@@ -1,36 +1,30 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "o-abreu" <o-abreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.galene.stream: reduce sleep usage
-Date: Mon, 28 Dec 2026 13:36:55 +0000
-Message-ID: <608441.c8152047086@nixpkgs.nixlore.dev>
-In-Reply-To: <608441@nixpkgs.nixlore.dev>
-References: <608441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] presenterm.nvim: init at 1.5.0-1 (luaPackages + vimPlugins)
+Date: Mon, 28 Dec 2026 13:37:02 +0000
+Message-ID: <608492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608441#issuecomment-8152047086
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608492
+X-GitHub-Login: o-abreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 2b9cd927bf972ca6ab71ec57e4d35494890e5a7e → faf2694ce32b3e7299c30d680062413357f46eef
+## Things done
 
-Expand this for more info
+Adds [presenterm.nvim](https://github.com/Piotr1215/presenterm.nvim), a Neovim integration for the [presenterm](https://github.com/mfontanini/presenterm) terminal presentation tool (live slide preview, navigation, snippet execution).
 
-To reproduce this, run:
-```sh
-npb -p nixosTests.galene.basic -p nixosTests.galene.file-transfer -p nixosTests.galene.stream -p nixosTests.galene.stt -s x86_64-linux --base 2b9cd927bf972ca6ab71ec57e4d35494890e5a7e --head 9a67877fc8176d02307e71eaec64319dd34efc28 --patch 9a67877fc8176d02307e71eaec64319dd34efc28...faf2694ce32b3e7299c30d680062413357f46eef
-```
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+- Packaged via the LuaRocks route per the docs (upstream publishes rockspecs under the \`piotr1215\` namespace):
+  - \`luarocks-packages-updater add presenterm.nvim\` → CSV + generated-packages.nix (current rock: 1.5.0-1; upstream's latest GitHub release is v1.6.0 and will be picked up by the lua updater once published to luarocks)
+  - added to \`luarocksPackageNames\` in \`luaPackagePlugins.nix\` → exposed as \`vimPlugins.presenterm-nvim\`
+- \`runtimeDeps\` override for the \`presenterm\` binary the plugin shells out to.
 
-### `x86_64-linux`
+Related: nix-community/home-manager#10357 (\`programs.presenterm\` module) and nix-community/stylix#2604 (\`targets.presenterm\`) build on this plugin.
 
-✅ → ✅ · 4 packages
-- `nixosTests.galene.basic`
-- `nixosTests.galene.file-transfer`
-- `nixosTests.galene.stream`
-- `nixosTests.galene.stt`
+- Added a NEWS entry? no
+- Tested locally? yes — \`nix build .#vimPlugins.presenterm-nvim\` and \`.#luaPackages.presenterm-nvim\` green; require check passes
+- Consecutive build succeeded? yes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608492
+base-commit: 2a3bc6059cce03a1dfc4e30c7d30df0847238486
