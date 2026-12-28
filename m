@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsoff: 0.1.6 -> 0.1.8
-Date: Mon, 28 Dec 2026 21:17:22 +0000
-Message-ID: <608639.merged.1798492642@nixpkgs.nixlore.dev>
-In-Reply-To: <608639@nixpkgs.nixlore.dev>
-References: <608639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jamo: cleanup, fix
+Date: Mon, 28 Dec 2026 21:17:56 +0000
+Message-ID: <608568.r6536612439@nixpkgs.nixlore.dev>
+In-Reply-To: <608568@nixpkgs.nixlore.dev>
+References: <608568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608639
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608568#pullrequestreview-6536612439
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a558f46bce40bba96915e62299c426b0cc8dd17.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
