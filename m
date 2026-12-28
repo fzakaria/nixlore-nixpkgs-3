@@ -1,32 +1,27 @@
-From: "Anish Pallati" <i@anish.land>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] openssh: fix package used in passthru.tests
-Date: Mon, 28 Dec 2026 23:21:38 +0000
-Message-ID: <608718.patch.b43ba08bbe16@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] openssh: clean up and move to by-name
+Date: Mon, 28 Dec 2026 23:22:22 +0000
+Message-ID: <608718.r6537792647@nixpkgs.nixlore.dev>
 In-Reply-To: <608718@nixpkgs.nixlore.dev>
 References: <608718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718/commits/b43ba08bbe1678fb437ebddfb979027daa68ce62
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718#pullrequestreview-6537792647
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228232222.RlZ3ojM7WYuX4cGlnwGUfmDdoexhsgfNGXQDe9gEK6k@z>
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- pkgs/by-name/op/openssh/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/op/openssh/generic.nix b/pkgs/by-name/op/openssh/generic.nix
-index bd9c9932022d..0a5663c5ba33 100644
---- a/pkgs/by-name/op/openssh/generic.nix
-+++ b/pkgs/by-name/op/openssh/generic.nix
-@@ -293,7 +293,7 @@ stdenv.mkDerivation (finalAttrs: {
-           test:
-           test.extendNixOS {
-             module = {
--              services.openssh.package = lib.mkForce finalAttrs.finalPackage;
-+              programs.ssh.package = lib.mkForce finalAttrs.finalPackage;
-             };
-           };
-       in
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
