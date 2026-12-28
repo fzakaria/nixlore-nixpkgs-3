@@ -1,33 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.coconut: unpin cpyparsing
-Date: Sun, 27 Dec 2026 18:46:02 +0000
-Message-ID: <608167.patch.1530f6a4dd8b@nixpkgs.nixlore.dev>
-In-Reply-To: <608167@nixpkgs.nixlore.dev>
-References: <608167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libx11: enableParallelBuilding = true
+Date: Mon, 28 Dec 2026 05:26:21 +0000
+Message-ID: <606648.merged.1798435581@nixpkgs.nixlore.dev>
+In-Reply-To: <606648@nixpkgs.nixlore.dev>
+References: <606648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608167/commits/1530f6a4dd8baf831edfa97c7c6aa14608077149
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606648
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/coconut/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/python-modules/coconut/default.nix b/pkgs/development/python-modules/coconut/default.nix
-index 27e1419669ea..b6958da90486 100644
---- a/pkgs/development/python-modules/coconut/default.nix
-+++ b/pkgs/development/python-modules/coconut/default.nix
-@@ -34,6 +34,10 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
-+  pythonRelaxDeps = [
-+    "cpyparsing"
-+  ];
-+
-   dependencies = [
-     anyio
-     async-generator
+Merged into staging as b7255ab3d06f83cf4f57309bf51ac5d9af03d574.
