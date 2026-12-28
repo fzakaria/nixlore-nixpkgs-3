@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "seberm" <seberm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreqos: pin bindgenHook to llvmPackages_21
-Date: Mon, 28 Dec 2026 13:41:41 +0000
-Message-ID: <608458.merged.1798465301@nixpkgs.nixlore.dev>
-In-Reply-To: <608458@nixpkgs.nixlore.dev>
-References: <608458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbxplorer: 2.6.25 -> 2.6.26
+Date: Mon, 28 Dec 2026 13:41:58 +0000
+Message-ID: <601169.c8152179340@nixpkgs.nixlore.dev>
+In-Reply-To: <601169@nixpkgs.nixlore.dev>
+References: <601169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608458
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601169#issuecomment-8152179340
+X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a07fe8abbbb170b1be6b8c5b5bc9de424d540aa4.
+I am closing this PR in favour of #608488, which updates nbxplorer to 2.6.27.
