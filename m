@@ -1,37 +1,55 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "Levizor" <Levizor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] encore: init at 1.0.0
-Date: Mon, 28 Dec 2026 12:42:10 +0000
-Message-ID: <608452.c8150577197@nixpkgs.nixlore.dev>
-In-Reply-To: <608452@nixpkgs.nixlore.dev>
-References: <608452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/systembus-notify: fix conflicts in smartd and earlyoom
+Date: Mon, 28 Dec 2026 01:12:18 +0000
+Message-ID: <608289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608452#issuecomment-8150577197
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608289
+X-GitHub-Login: Levizor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228011218.vzvacRtY5UIKmsSUUWZh-NKIq-UEgacNCHzusU8m9Fw@z>
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
+Fixes a conflict when `services.earlyoom` and `services.smartd` are both enabled and only one of them enables `systembus-notify` notifications.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+Previously, both modules unconditionally set `services.systembus-notify.enable` using `mkDefault`, which emmited `mkDefault false` when notifications were disabled and conflicted with `mkDefault true` from the other module (or from user config).
 
-Command: `nixpkgs-review pr 608452`
-Commit: [`57f2ec4d668339f64cd3380157415c2ac87ef9de`](https://github.com/NixOS/nixpkgs/commit/57f2ec4d668339f64cd3380157415c2ac87ef9de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/57f2ec4d668339f64cd3380157415c2ac87ef9de..pull/608452/head))
-Merge: [`f5197b90a2860599061ba660e991cb2d7bdc101a`](https://github.com/NixOS/nixpkgs/commit/f5197b90a2860599061ba660e991cb2d7bdc101a)
+cc @oxalica @Frostman @Samasaur1
 
-Logs: https://github.com/Mistyttm/nixpkgs-review-gha/actions/runs/52295557283/attempts/2
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- encore
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- encore
+GitHub: https://github.com/NixOS/nixpkgs/pull/608289
+base-commit: 9f76efa61f5219206cec369f77af8f67cf3e5a7e
