@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.106.5 -> 1.106.6
-Date: Mon, 28 Dec 2026 23:39:57 +0000
-Message-ID: <603502.c8168031906@nixpkgs.nixlore.dev>
-In-Reply-To: <603502@nixpkgs.nixlore.dev>
-References: <603502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] immich-public-proxy: 3.4.0 -> 4.1.2
+Date: Mon, 28 Dec 2026 23:40:24 +0000
+Message-ID: <579003.rc5080074894@nixpkgs.nixlore.dev>
+In-Reply-To: <579003.patch.43cec18649a3@nixpkgs.nixlore.dev>
+References: <579003@nixpkgs.nixlore.dev> <579003.patch.43cec18649a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603502#issuecomment-8168031906
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579003#discussion_r5080074894
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/services/web-apps/immich-public-proxy.nix b/nixos/modules/services/web-apps/immich-public-proxy.nix
+> @@ -91,7 +114,24 @@ in
+> [...]
+> +    systemd.services.immich-public-proxy-upload = mkIf cfg.upload.enable {
+> +      description = "Immich public proxy upload service for letting visitors add photos to shared links";
+> +      after = [ "network.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      environment = config.systemd.services.immich-public-proxy.environment // {
+> +        IPP_PORT = toString cfg.upload.port;
+> +      };
+> +      # Same hardening as the proxy itself
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.11
-git worktree add -d .worktree/backport-603502-to-release-26.11 origin/release-26.11
-cd .worktree/backport-603502-to-release-26.11
-git switch --create backport-603502-to-release-26.11
-git cherry-pick -x c91df5903ea60e10a9b8332aaf7b40c2a836770b
-```
+Why was this not done? What's the point of putting a proxy in front of something if that proxy is less hardened than the actual thing?
