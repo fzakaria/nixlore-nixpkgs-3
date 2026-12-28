@@ -1,32 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/59] python3Packages.skyboxremote: unpin flit-core
-Date: Mon, 28 Dec 2026 20:14:54 +0000
-Message-ID: <608646.patch.13b503dc2198@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/59] python3Packages.here-routing: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:14:55 +0000
+Message-ID: <608646.patch.c0378ec30cc1@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/13b503dc2198ccfb8eb859d62eb3f2d0f0f5e468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/c0378ec30cc15b684b3a56dcff2eb81ac697a0c6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228201454.Kle-4ApBEJkCPR-ucErQzMechZc-thYOS5CRNuHknyM@z>
+Message-ID: <20261228201455.SIPIbsfpTWif7yU1sN4Ee9jjOqul0pnKmcA4erWAnmE@z>
 
 ---
- pkgs/development/python-modules/skyboxremote/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/here-routing/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/skyboxremote/default.nix b/pkgs/development/python-modules/skyboxremote/default.nix
-index a311e22c7d43..02c7c4bb41de 100644
---- a/pkgs/development/python-modules/skyboxremote/default.nix
-+++ b/pkgs/development/python-modules/skyboxremote/default.nix
-@@ -19,6 +19,8 @@ buildPythonPackage rec {
-     hash = "sha256-GgRUMGnU91UQm9LNctYhHfRmfFujfc8fXc9KSwLrNBM=";
-   };
+diff --git a/pkgs/development/python-modules/here-routing/default.nix b/pkgs/development/python-modules/here-routing/default.nix
+index 4e6290a1adaa..858a10f7bd0d 100644
+--- a/pkgs/development/python-modules/here-routing/default.nix
++++ b/pkgs/development/python-modules/here-routing/default.nix
+@@ -10,7 +10,7 @@
+   pyprojectVersionPatchHook,
+   pytest-asyncio,
+   pytest-cov-stub,
+-  pytestCheckHook,
++  pytest9_1CheckHook,
+ }:
  
-+  pythonRelaxBuildSystem = [ "flit-core" ];
-+
-   build-system = [ flit-core ];
+ buildPythonPackage rec {
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
+     aresponses
+     pytest-asyncio
+     pytest-cov-stub
+-    pytestCheckHook
++    pytest9_1CheckHook
+   ];
  
-   optional-dependencies = {
+   pythonImportsCheck = [ "here_routing" ];
