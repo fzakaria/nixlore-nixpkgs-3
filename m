@@ -1,12 +1,12 @@
 From: "Thomas Murphy" <139811069+thomasmurph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add thomasmurph
-Date: Mon, 28 Dec 2026 16:39:36 +0000
-Message-ID: <608565.patch.3896c2da7e66@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] texassolver: init at 0.2.0-unstable-2026-11-06
+Date: Mon, 28 Dec 2026 16:39:37 +0000
+Message-ID: <608565.patch.8576082cfb23@nixpkgs.nixlore.dev>
 In-Reply-To: <608565@nixpkgs.nixlore.dev>
 References: <608565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608565/commits/3896c2da7e66e388288e5740d14e49cb4031e8b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608565/commits/8576082cfb23aea6c066567aa213e3477ce7eba4
 X-GitHub-Login: thomasmurph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,57 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (GPT-6)
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/te/texassolver/package.nix | 44 +++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/te/texassolver/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 363751a4a22a..6c70c8f98887 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -30458,6 +30458,11 @@
-     githubId = 678511;
-     name = "Thomas Mader";
-   };
-+  thomasmurph = {
-+    github = "thomasmurph";
-+    githubId = 139811069;
-+    name = "Thomas Murphy";
+diff --git a/pkgs/by-name/te/texassolver/package.nix b/pkgs/by-name/te/texassolver/package.nix
+new file mode 100644
+index 000000000000..144aa9cc4d8c
+--- /dev/null
++++ b/pkgs/by-name/te/texassolver/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  qt5,
++}:
++
++stdenv.mkDerivation {
++  pname = "texassolver";
++  version = "0.2.0-unstable-2026-11-06";
++
++  src = fetchFromGitHub {
++    owner = "bupticybee";
++    repo = "TexasSolver";
++    rev = "00f4f16d1c11af53d3b32d04f27432616d50cdde";
++    hash = "sha256-+YlVRnbp8METXEdH50+9CW3lGwjb31IJLRkq19hsMJE=";
 +  };
-   thornoar = {
-     email = "r.a.maksimovich@gmail.com";
-     github = "thornoar";
++
++  nativeBuildInputs = [
++    qt5.qmake
++    qt5.wrapQtAppsHook
++  ];
++
++  buildInputs = [ qt5.qtbase ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 TexasSolverGui -t "$out/bin"
++    install -Dm644 resources/desktop/TexasSolverGui.desktop -t "$out/share/applications"
++    install -Dm644 imgs/texassolver_logo.png -t "$out/share/icons/hicolor/128x128/apps"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Graphical game theory optimal solver for Texas Hold'em and short deck poker";
++    homepage = "https://github.com/bupticybee/TexasSolver";
++    license = lib.licenses.agpl3Only;
++    maintainers = [ lib.maintainers.thomasmurph ];
++    mainProgram = "TexasSolverGui";
++    platforms = lib.platforms.linux;
++  };
++}
