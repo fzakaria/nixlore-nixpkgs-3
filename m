@@ -1,39 +1,82 @@
-From: "gildrb" <gildrb@users.noreply.github.com>
+From: "Gil Rodrigues" <g@gildrb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] allo: init at 1.2.5
-Date: Mon, 28 Dec 2026 10:22:38 +0000
-Message-ID: <608407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] allo: init at 1.2.5
+Date: Mon, 28 Dec 2026 10:22:39 +0000
+Message-ID: <608407.patch.39a9d072b73d@nixpkgs.nixlore.dev>
+In-Reply-To: <608407@nixpkgs.nixlore.dev>
+References: <608407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608407/commits/39a9d072b73d430dccd5958c576bdd184edc6da5
 X-GitHub-Login: gildrb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Init from https://github.com/joshpuckett/allo.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]: packaging drafted with Eukhe (Qwen4-35B-A3B), built and reviewed locally.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Eukhe (Qwen4-35B-A3B)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608407
-base-commit: 72d8250ae26ab597a40102d4f3fb219435baac20
+ maintainers/maintainer-list.nix  |  5 ++++
+ pkgs/by-name/al/allo/package.nix | 39 ++++++++++++++++++++++++++++++++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/al/allo/package.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9245ff4ed7f1..7cf08f6fda04 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10848,6 +10848,11 @@
+       }
+     ];
+   };
++  gildrb = {
++    name = "Gil Rodrigues";
++    github = "gildrb";
++    githubId = 173549478;
++  };
+   gilice = {
+     email = "gilice@proton.me";
+     github = "algorithmiker";
+diff --git a/pkgs/by-name/al/allo/package.nix b/pkgs/by-name/al/allo/package.nix
+new file mode 100644
+index 000000000000..96fef28a41e4
+--- /dev/null
++++ b/pkgs/by-name/al/allo/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  installFonts,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "allo";
++  version = "1.2.5";
++  __structuredAttrs = true;
++
++  outputs = [
++    "out"
++    "webfont"
++  ];
++
++  src = fetchFromGitHub {
++    owner = "joshpuckett";
++    repo = "allo";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-uVcH0rLcOy1HPGP/pRxKk+ViuzDUbmwQcA1yv7ir/kY=";
++  };
++
++  strictDeps = true;
++  nativeBuildInputs = [ installFonts ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Allo typeface";
++    homepage = "https://github.com/joshpuckett/allo";
++    changelog = "https://github.com/joshpuckett/allo/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.ofl;
++    maintainers = [ lib.maintainers.gildrb ];
++    platforms = lib.platforms.all;
++  };
++})
