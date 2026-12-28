@@ -1,34 +1,31 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] flask-dramatiq: fix build
-Date: Mon, 28 Dec 2026 15:58:07 +0000
-Message-ID: <608548.patch.561d820ab583@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fittrackee: fix build
+Date: Mon, 28 Dec 2026 15:58:08 +0000
+Message-ID: <608548.patch.12f90f5bd86f@nixpkgs.nixlore.dev>
 In-Reply-To: <608548@nixpkgs.nixlore.dev>
 References: <608548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608548/commits/561d820ab583c2c72b4ad15c346ff5364f03bfc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608548/commits/12f90f5bd86f51bed115dc501839dc12940848a2
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228155807.2vVz-My9XKqFL0i1PWowycONksgwUMcPJ58V1yB2nCI@z>
 
 ---
- pkgs/development/python-modules/flask-dramatiq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fi/fittrackee/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/flask-dramatiq/default.nix b/pkgs/development/python-modules/flask-dramatiq/default.nix
-index 0b79bd134f3f..e6341830977e 100644
---- a/pkgs/development/python-modules/flask-dramatiq/default.nix
-+++ b/pkgs/development/python-modules/flask-dramatiq/default.nix
-@@ -59,8 +59,8 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/by-name/fi/fittrackee/package.nix b/pkgs/by-name/fi/fittrackee/package.nix
+index 4176082aedb5..bf75e5cd0011 100644
+--- a/pkgs/by-name/fi/fittrackee/package.nix
++++ b/pkgs/by-name/fi/fittrackee/package.nix
+@@ -110,7 +110,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
  
    postgresqlTestSetupPost = ''
-     substituteInPlace config.py \
--      --replace 'SQLALCHEMY_DATABASE_URI = f"postgresql://{PGUSER}:{PGPASSWORD}@{PGHOST}/{PGDATABASE}"' \
--        "SQLALCHEMY_DATABASE_URI = \"postgresql://$PGUSER/$PGDATABASE?host=$PGHOST\""
-+      --replace-fail 'SQLALCHEMY_DATABASE_URI = f"postgresql://{PGUSER}:{PGPASSWORD}@{PGHOST}/{PGDATABASE}"' \
-+        "SQLALCHEMY_DATABASE_URI = \"postgresql+psycopg2://$PGUSER/$PGDATABASE?host=$PGHOST\""
-     python3 ./example.py db upgrade
+     echo "CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" | PGUSER=postgres psql test_db
+-    export DATABASE_TEST_URL=postgresql://$PGUSER/$PGDATABASE?host=$PGHOST
++    export DATABASE_TEST_URL=postgresql+psycopg2://$PGUSER/$PGDATABASE?host=$PGHOST
    '';
  
+   doCheck = !stdenv.hostPlatform.isDarwin; # tests are a bit flaky on darwin
