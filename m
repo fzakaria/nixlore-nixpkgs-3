@@ -1,77 +1,124 @@
-From: "Alex Epelde" <alex@epelde.net>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/audiobookshelf: harden systemd service
-Date: Mon, 28 Dec 2026 15:03:51 +0000
-Message-ID: <608527.patch.b948a6f5ffb8@nixpkgs.nixlore.dev>
-In-Reply-To: <608527@nixpkgs.nixlore.dev>
-References: <608527@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/display-managers: treat COSMIC as a systemd-aware session
+Date: Mon, 28 Dec 2026 17:31:57 +0000
+Message-ID: <608590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608527/commits/b948a6f5ffb87d2e85722ef246da609c647865d4
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608590
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228173157.xQENkAedKoj99gsY3BxGUsZa46XCR8QrYAyW2ccRIv4@z>
+
+Assisted-by: Claude Code Opus 5.6
+
+On this PR's branch
+```
+22:08:17.517692 cosmic-session[924]: got environmental variables from cosmic-comp: [("DISPLAY", ":0"), ("WAYLAND_DISPLAY", "wayland-1")]
+22:08:17.654352 systemd[898]: Reached target Cosmic Session Target.
+22:08:17.655166 systemd[898]: Reached target Current graphical user session.
+22:08:17.800383 systemd[898]: Started Dynamic output configuration.
+22:08:18.944023 systemd[898]: Reached target Startup of XDG autostart applications.
+● kanshi.service - Dynamic output configuration
+     Active: active (running)
+```
+On mainline
+```
+22:08:47.904158 systemd[893]: Reached target Current graphical user session.
+22:08:47.905470 systemd[893]: Reached target Fake graphical-session target for non-systemd-aware sessions.
+22:08:47.910513 systemd[893]: Dynamic output configuration skipped, unmet condition check ConditionEnvironment=WAYLAND_DISPLAY
+22:08:51.277791 cosmic-session[924]: got environmental variables from cosmic-comp: [("WAYLAND_DISPLAY", "wayland-1"), ("DISPLAY", ":0")]
+22:08:51.402199 systemd[893]: Reached target Cosmic Session Target.
+○ kanshi.service - Dynamic output configuration
+     Active: inactive (dead)
+  Condition: start condition unmet
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+```bash
+$ nix run nixpkgs#nixpkgs-review -- pr 608590 -p cosmic-session --no-shell --print-result
+
+================================================================================
+PR #608590: nixos/display-managers: treat COSMIC as a systemd-aware session
+================================================================================
+Author: 81reap
+Branch: 81reap:cosmic-systemd-aware -> NixOS:master
+State: open
+Status: Draft
+
+[...]
+
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/608590
+--------- Report for 'x86_64-linux' ---------
+1 package built:
+cosmic-session
+
+Logs can be found under:
+/home/reap/.cache/nixpkgs-review/pr-608590/logs
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608590 --package cosmic-session`
+Commit: `067c17297fa90cf46b6332b0e8f964174a389b7d`
 
 ---
- .../manual/release-notes/rl-2705.section.md   |  2 ++
- .../services/web-apps/audiobookshelf.nix      | 34 +++++++++++++++++++
- 2 files changed, 36 insertions(+)
+### `x86_64-linux`
+<details>
+  <summary>✅ 1 package built:</summary>
+  <ul>
+    <li>cosmic-session</li>
+  </ul>
+</details>
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 42ffe6d026bf..6f61d6f515db 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -50,6 +50,8 @@
-   - Rebuild existing containers with `--ssh` to authorize the new key, and update scripts that read the key from the old path `/tmp/extra-container-ssh`.
-   - Before rebuilding a container that set `extra.enableSSH = true` and was built without `--ssh`, check it for unknown keys as described in the [changelog](https://github.com/extra-container/extra-container/blob/v1.1.0/CHANGELOG.md).
- 
-+- The [audiobookshelf](#opt-services.audiobookshelf.enable) systemd service has been security hardened. If you are storing/accessing data in `/home`, you will need to adjust the `ProtectHome=` option.
-+
- - `services.wiki-js.package` has been added and must be explicity set if `system.stateVersion` is older than 27.05, otherwise it defaults to `wiki-js_3`
- 
- - `bootvine` was updated to 0.5.0. It now draws with the colours of the terminal it runs on: the keys under `colors` in [](#opt-services.bootvine.settings) take terminal palette indices such as `11`, and `console-palette` was removed. Set the colours themselves with [](#opt-console.colors) or [](#opt-services.kmscon.config). The settings are now written to {file}`/etc/bootvine.toml`, and the units come from the package. `nix run nixpkgs#bootvine -- defaults --format nix` prints every key with its default.
-diff --git a/nixos/modules/services/web-apps/audiobookshelf.nix b/nixos/modules/services/web-apps/audiobookshelf.nix
-index d72bdd95ad60..1ddd99e139c5 100644
---- a/nixos/modules/services/web-apps/audiobookshelf.nix
-+++ b/nixos/modules/services/web-apps/audiobookshelf.nix
-@@ -71,6 +71,40 @@ in
-         WorkingDirectory = "/var/lib/${cfg.dataDir}";
-         ExecStart = "${cfg.package}/bin/audiobookshelf --host ${cfg.host} --port ${toString cfg.port}";
-         Restart = "on-failure";
-+
-+        # Hardening
-+        CapabilityBoundingSet = [ "" ];
-+        DeviceAllow = [ "" ];
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute = false; # required by V8 JIT
-+        NoNewPrivileges = true;
-+        PrivateDevices = true;
-+        PrivateTmp = true;
-+        PrivateUsers = true;
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = "full";
-+        RemoveIPC = true;
-+        RestrictAddressFamilies = [
-+          "AF_UNIX"
-+          "AF_INET"
-+          "AF_INET6"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallErrorNumber = "EPERM";
-+        SystemCallFilter = [
-+          "@system-service"
-+          "~@privileged"
-+        ];
-       };
-     };
- 
+
+$ git worktree remove -f /home/reap/.cache/nixpkgs-review/pr-608590/nixpkgs
+```
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+```bash
+$ nix-build -A nixosTests.ly --no-out-link
+/nix/store/88plzpnckbhs27r3qx17yzxlrmzpi0p8-vm-test-run-ly
+
+$ nix-build -A nixosTests.cosmic --no-out-link
+/nix/store/f0lg6v9pm0fs8p6ac9kd8adk6xm1qib4-vm-test-run-cosmic
+
+$ nix-build -A nixosTests.cosmic-autologin --no-out-link
+/nix/store/rfb6i55hfhq419d8nkba2azd642mchis-vm-test-run-cosmic-autologin
+```
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608590
+base-commit: 4ed08cd7a6a6aebfe9306256b23ed97cf1e8a563
