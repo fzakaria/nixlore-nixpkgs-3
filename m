@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeBinaryWrapper: fix static linking
-Date: Mon, 28 Dec 2026 21:19:18 +0000
-Message-ID: <605770.r6536626392@nixpkgs.nixlore.dev>
-In-Reply-To: <605770@nixpkgs.nixlore.dev>
-References: <605770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] documentation-highlighter: migrate to by-name
+Date: Mon, 28 Dec 2026 21:19:37 +0000
+Message-ID: <605192.merged.1798492777@nixpkgs.nixlore.dev>
+In-Reply-To: <605192@nixpkgs.nixlore.dev>
+References: <605192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605770#pullrequestreview-6536626392
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605192
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Duplicate of #320138, my comments there still apply.
+Merged into master as 3cedab3836d238be8189c426d3094c6bd8c13158.
