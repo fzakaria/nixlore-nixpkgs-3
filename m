@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/59] python3Packages.python-bsblan: use pytest 9.1
-Date: Mon, 28 Dec 2026 20:15:26 +0000
-Message-ID: <608646.patch.0f50f8274c10@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/59] python3Packages.pydaikin: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:15:27 +0000
+Message-ID: <608646.patch.95e141f283b2@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/0f50f8274c10a95539417b83512f32e2b6a65324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/95e141f283b21a8075dc829ba705eceef0ebf8c0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228201526.YmypJollkfe5RdVAp4lU-DWMcXxJMojg47E52j4A4dg@z>
+Message-ID: <20261228201527.uKddBggcM22Hz4Db2ytz6mk2cHQz64GvSTeHQCxief0@z>
 
 ---
- pkgs/development/python-modules/python-bsblan/default.nix | 4 ++--
+ pkgs/development/python-modules/pydaikin/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-bsblan/default.nix b/pkgs/development/python-modules/python-bsblan/default.nix
-index 505dd0e63345..c9f0720f2d57 100644
---- a/pkgs/development/python-modules/python-bsblan/default.nix
-+++ b/pkgs/development/python-modules/python-bsblan/default.nix
-@@ -12,7 +12,7 @@
-   pytest-cov-stub,
-   pytest-mock,
-   pytest-xdist,
+diff --git a/pkgs/development/python-modules/pydaikin/default.nix b/pkgs/development/python-modules/pydaikin/default.nix
+index d65d1bfd1ba8..bfbdd980b8a7 100644
+--- a/pkgs/development/python-modules/pydaikin/default.nix
++++ b/pkgs/development/python-modules/pydaikin/default.nix
+@@ -7,7 +7,7 @@
+   freezegun,
+   psutil,
+   pytest-asyncio,
 -  pytestCheckHook,
 +  pytest9_1CheckHook,
-   yarl,
-   zeroconf,
- }:
-@@ -52,7 +52,7 @@ buildPythonPackage (finalAttrs: {
-     pytest-cov-stub
-     pytest-mock
-     pytest-xdist
+   urllib3,
+   setuptools,
+   tenacity,
+@@ -40,7 +40,7 @@ buildPythonPackage (finalAttrs: {
+     aresponses
+     freezegun
+     pytest-asyncio
 -    pytestCheckHook
 +    pytest9_1CheckHook
-     zeroconf
    ];
  
+   disabledTests = [
