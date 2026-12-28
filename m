@@ -1,30 +1,37 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flask-dramatiq: fix build
-Date: Mon, 28 Dec 2026 15:58:06 +0000
-Message-ID: <608548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openssh: 10.6p2 -> 10.7p2
+Date: Mon, 28 Dec 2026 20:09:13 +0000
+Message-ID: <608642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608548
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608642
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228155806.xZPAD4uICorQ1k9Y6QPvhpacq-_DtWccc5BwKPu0JB0@z>
+Message-ID: <20261228200913.jC8LoesQqV-bwCVIsOgM7cI-1jfLzF3N3WAK5W8k6L4@z>
 
+https://www.openssh.org/txt/release-10.7
+
+Upstream also released 10.7p1 as 10.7p2 on accident (again): https://lists.mindrot.org/pipermail/openssh-unix-dev/2026-December/043044.html.
+
+Last time they did this, they just didn't release a new version (and it was a minor headache because debian's gssapi patch URL tracked it as p1, but the actual version was p2).
+
+Previously: https://github.com/NixOS/nixpkgs/pull/397626
 
 ## Things done
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [X] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -47,5 +54,5 @@ Message-ID: <20261228155806.xZPAD4uICorQ1k9Y6QPvhpacq-_DtWccc5BwKPu0JB0@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608548
-base-commit: a2014698697c63522db1c75761c8ed36abd3a653
+GitHub: https://github.com/NixOS/nixpkgs/pull/608642
+base-commit: f1404f9cf9e70e785a1755eb5ceb3d6d9e0cb55c
