@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/63] perlPackages.EmailSender: 2.603 -> 2.604
-Date: Mon, 28 Dec 2026 03:12:47 +0000
-Message-ID: <608321.patch.978727fe50b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/63] perlPackages.MIMELite: 3.033 -> 3.039
+Date: Mon, 28 Dec 2026 03:12:48 +0000
+Message-ID: <608321.patch.3ce151276a99@nixpkgs.nixlore.dev>
 In-Reply-To: <608321@nixpkgs.nixlore.dev>
 References: <608321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/978727fe50b9ed2c1c3f19b6f89faa2702666eac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/3ce151276a994b6b0f21c3c2d169eff4e6a74acf
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 0ba7a20dea56..12592f905c41 100644
+index 12592f905c41..afd486b5441d 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -12250,10 +12250,10 @@ with self;
+@@ -21964,12 +21964,15 @@ with self;
  
-   EmailSender = buildPerlPackage {
-     pname = "Email-Sender";
--    version = "2.603";
-+    version = "2.604";
+   MIMELite = buildPerlPackage {
+     pname = "MIME-Lite";
+-    version = "3.033";
++    version = "3.039";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-Sender-2.603.tar.gz";
--      hash = "sha256-nW8qShs3TAKFNZmWZz+Rn5rslRnYjFUQBnn4i56+AHU=";
-+      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-Sender-2.604.tar.gz";
-+      hash = "sha256-KMj0B/s4WDl6oBsZ03FqPAKQ2KHVurhondo1sUImNN0=";
+-      url = "mirror://cpan/authors/id/R/RJ/RJBS/MIME-Lite-3.033.tar.gz";
+-      hash = "sha256-eKJ58dLiQlUcNH75ehP8Z1dmYCy4TCqAxWlAD082i6s=";
++      url = "mirror://cpan/authors/id/R/RJ/RJBS/MIME-Lite-3.039.tar.gz";
++      hash = "sha256-jsIWU+ivCcJDJTWrS7AvP/4eRr90UQPhte5TD+JDtd0=";
      };
-     buildInputs = [ CaptureTiny ];
-     propagatedBuildInputs = [
+-    propagatedBuildInputs = [ EmailDateFormat ];
++    propagatedBuildInputs = [
++      CryptSysRandom
++      EmailDateFormat
++    ];
+     meta = {
+       description = "Low-calorie MIME generator (DEPRECATED)";
+       license = with lib.licenses; [
