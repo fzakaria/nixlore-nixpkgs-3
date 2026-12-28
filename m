@@ -1,19 +1,24 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnotify: enable structuredAttrs, add pkgConfigModules and test, modernize
-Date: Mon, 28 Dec 2026 23:05:07 +0000
-Message-ID: <608706.r6537648346@nixpkgs.nixlore.dev>
-In-Reply-To: <608706@nixpkgs.nixlore.dev>
-References: <608706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/openssh: default to post-quantum key exchange and ECDSA host keys
+Date: Mon, 28 Dec 2026 23:14:06 +0000
+Message-ID: <602306.rc5079898113@nixpkgs.nixlore.dev>
+In-Reply-To: <602306.rc5079814784@nixpkgs.nixlore.dev>
+References: <602306@nixpkgs.nixlore.dev> <602306.rc5079814784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608706#pullrequestreview-6537648346
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306#discussion_r5079898113
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228230507.8qAQddXhGlhzjR2CVMcEYmt-CYxEotJUbYr57YAkAig@z>
 
-The PR's base branch is set to `master`, and this PR causes 955 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+> @@ -599,9 +596,6 @@ in
+>                        "mlkem768x25519-sha256"
+>                        "sntrup761x25519-sha512"
+>                        "sntrup761x25519-sha512@openssh.com"
+> -                      "curve25519-sha256"
+> -                      "curve25519-sha256@libssh.org"
+> -                      "diffie-hellman-group-exchange-sha256"
+
++1 to this idea, maybe we should take this opportunity to just align with upstream in general since they are reworking their preferences themselves.
