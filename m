@@ -1,58 +1,47 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] ezminc: patch cmake
-Date: Mon, 28 Dec 2026 14:40:32 +0000
-Message-ID: <608518.patch.981cee465206@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] castxml: 0.7.0 -> 0.9.1
+Date: Mon, 28 Dec 2026 14:40:33 +0000
+Message-ID: <608518.patch.93377c0e3f34@nixpkgs.nixlore.dev>
 In-Reply-To: <608518@nixpkgs.nixlore.dev>
 References: <608518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608518/commits/981cee465206e281ab1d7cbbbac9b0b0aa690758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608518/commits/93377c0e3f342d46aa7f64555d1fa6c92c1f356c
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ref. https://hydra.nixos.org/build/358202126/log/tail:
+Diff: https://github.com/CastXML/CastXML/compare/v0.7.0...v0.9.1
 
+fix https://hydra.nixos.org/build/354629097/log/tail:
 ```
-CMake Error at /nix/store/d9l3aqk5l1v6w78i7v1hz5qs3044wwcw-itk-5.2.1/lib/cmake/ITK-5.2/Modules/ITKHDF5.cmake:15 (find_package):
-  Found package configuration file:
-
-    /nix/store/x2wc1q0bzil1h6ny1pyglh96v086sws8-hdf5-cpp-2.3.0-dev/lib/cmake/hdf5/hdf5-config.cmake
-
-  but it set HDF5_FOUND to FALSE so package "HDF5" is considered to be NOT
-  FOUND.  Reason given by package:
-
-  hdf5::h5diff already exists and does not refer to h5diff.  Another project
-  (possibly CMake's own FindHDF5 module) has claimed a name in the hdf5::
-  namespace.
-
-Call Stack (most recent call first):
-  /nix/store/d9l3aqk5l1v6w78i7v1hz5qs3044wwcw-itk-5.2.1/lib/cmake/ITK-5.2/ITKModuleAPI.cmake:76 (include)
-  /nix/store/d9l3aqk5l1v6w78i7v1hz5qs3044wwcw-itk-5.2.1/lib/cmake/ITK-5.2/ITKModuleAPI.cmake:31 (itk_module_load)
-  /nix/store/d9l3aqk5l1v6w78i7v1hz5qs3044wwcw-itk-5.2.1/lib/cmake/ITK-5.2/ITKModuleAPI.cmake:129 (_itk_module_config_recurse)
-  /nix/store/d9l3aqk5l1v6w78i7v1hz5qs3044wwcw-itk-5.2.1/lib/cmake/ITK-5.2/ITKConfig.cmake:85 (itk_module_config)
-  CMakeLists.txt:22 (FIND_PACKAGE)
+/build/source/build/Wrapping/Generators/Python/PyBase/pyBasePython.cpp:97237:17: error: 'PyInt_FromLong' was not declared in this scope; did you mean 'PyLong_FromLong'?
+97237 |     resultobj = PyInt_FromLong( *result );
+      |                 ^~~~~~~~~~~~~~
+      |                 PyLong_FromLong
 ```
 ---
- pkgs/by-name/ez/ezminc/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ca/castxml/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ez/ezminc/package.nix b/pkgs/by-name/ez/ezminc/package.nix
-index c5e2f38c6850..5eb784351776 100644
---- a/pkgs/by-name/ez/ezminc/package.nix
-+++ b/pkgs/by-name/ez/ezminc/package.nix
-@@ -25,6 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/ca/castxml/package.nix b/pkgs/by-name/ca/castxml/package.nix
+index 491db65d4317..0d56a039b77d 100644
+--- a/pkgs/by-name/ca/castxml/package.nix
++++ b/pkgs/by-name/ca/castxml/package.nix
+@@ -19,13 +19,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "castxml";
+-  version = "0.7.0";
++  version = "0.9.1";
  
-   postPatch = ''
-     patchShebangs scripts/*
-+
-+    # workaround hdf5::h5diff already exists and does not refer to h5diff.
-+    # Another project has claimed a name in the hdf5::namespace.
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+      "set(CMAKE_CXX_STANDARD_REQUIRED ON)" \
-+      "set(CMAKE_CXX_STANDARD_REQUIRED ON)
-+       find_package(ITK REQUIRED)"
-   '';
+   src = fetchFromGitHub {
+     owner = "CastXML";
+     repo = "CastXML";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-nLYh6qb/dc+K1tsCVSm/iBzaJPtKPF1Q66yCpLFM6v4=";
++    hash = "sha256-G0AdUFfB2KbXgKpkMLBn9UKMwTt2yBgmJmlTakh4S6o=";
+   };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ cmake ] ++ lib.optionals (withManual || withHTML) [ sphinx ];
