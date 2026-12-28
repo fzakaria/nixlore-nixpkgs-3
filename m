@@ -1,68 +1,33 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openssh: 10.6p2 -> 10.7p2
-Date: Mon, 28 Dec 2026 20:09:14 +0000
-Message-ID: <608642.patch.312f3a5cd795@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openssh: release-notes: add nixpkgs note for 27.05
+Date: Mon, 28 Dec 2026 20:09:15 +0000
+Message-ID: <608642.patch.291657065158@nixpkgs.nixlore.dev>
 In-Reply-To: <608642@nixpkgs.nixlore.dev>
 References: <608642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608642/commits/312f3a5cd795f1e1b39a00ce6e83f5f6b2f10877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608642/commits/29165706515803c067faa23a798f5c6bcec00c8a
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228200914.mNdAcVQL8G2FefUIiPGZdN7deLytMFQDK79uAvn4Rho@z>
 
 ---
- pkgs/tools/networking/openssh/common.nix  |  3 ++-
- pkgs/tools/networking/openssh/default.nix | 16 +++++++++++++---
- 2 files changed, 15 insertions(+), 4 deletions(-)
+ doc/release-notes/rl-2705.section.md | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-index 74a807716d71..6b6ed765f854 100644
---- a/pkgs/tools/networking/openssh/common.nix
-+++ b/pkgs/tools/networking/openssh/common.nix
-@@ -74,7 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # See discussion in https://github.com/NixOS/nixpkgs/pull/16966
-     ./dont_create_privsep_path.patch
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index ed92d191b638..a78cdf03af35 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -11,7 +11,9 @@
+   Node.js 26 no longer ships Corepack, so `nodejs` no longer provides a `corepack` executable; use the standalone `corepack` package instead.
+ - LLVM has been updated from 21 to 23.
+   This introduces some backwards‐incompatible changes; see the [upstream release notes](https://releases.llvm.org/) for details.
 -
-+  ]
-+  ++ lib.optionals (lib.versions.majorMinor version == "10.6") [
-     # Fix the build with --without-openssl (linkOpenssl = false) in 10.6p2.
-     (fetchpatch {
-       name = "openssh-auth-passwd-include-stdlib.patch";
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index 8c4742c6e764..5299f2971ed6 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -9,16 +9,26 @@ let
-   common = opts: callPackage (import ./common.nix opts) { };
++- OpenSSH has been updated to 10.7p2. This changes the default type of ssh-keygen to P-384, supports hybrid ML-DSA/P-384 certificates,
++  supports the sk-ecdsa-sha2-nistp384@openssh.com FIDO2 algorithm for supported security keys, and fixes several bugs, See the [changelog](https://www.openssh.org/txt/release-10.7)
++  for more details about this change.
  
-   # Gets the OpenSSH mirror URL.
--  urlFor = version: "mirror://openbsd/OpenSSH/portable/openssh-${version}.tar.gz";
-+  urlFor =
-+    version:
-+    let
-+      urlBase = "mirror://openbsd/OpenSSH/portable";
-+    in
-+    {
-+      # Version line is `OpenSSH_10.7p2, OpenSSL 3.5.10 1 Dec 2026`, seems a release mistake:
-+      # https://lists.mindrot.org/pipermail/openssh-unix-dev/2026-December/043044.html
-+      "10.7p2" = "${urlBase}/openssh-10.7p1.tar.gz";
-+    }
-+    .${version} or "${urlBase}/openssh-${version}.tar.gz";
- in
- {
-   openssh = common rec {
-     pname = "openssh";
--    version = "10.6p2";
-+    version = "10.7p2";
+ ## Backward Incompatibilities {#sec-nixpkgs-release-27.05-incompatibilities}
  
-     src = fetchurl {
-       url = urlFor version;
--      hash = "sha256-muRIcgkM8vBrPPn/FH5/FvMJZxNAdj7S+ZJIOYrinVs=";
-+      hash = "sha256-FvkQB64LlzC6+qLV8uzwheA+gV0sQoPDJbS/uyDRJGA=";
-     };
- 
-     extraPatches = [
