@@ -1,23 +1,34 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "c2fc2f" <c2fc2f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: move to finalAttrs and simplify overrideAttrs
-Date: Mon, 28 Dec 2026 18:41:51 +0000
-Message-ID: <604233.r6534847521@nixpkgs.nixlore.dev>
-In-Reply-To: <604233@nixpkgs.nixlore.dev>
-References: <604233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherlock: fix Python metadata check by matching pname to sherlock-project
+Date: Mon, 28 Dec 2026 18:41:55 +0000
+Message-ID: <608465.c8160543657@nixpkgs.nixlore.dev>
+In-Reply-To: <608465@nixpkgs.nixlore.dev>
+References: <608465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604233#pullrequestreview-6534847521
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608465#issuecomment-8160543657
+X-GitHub-Login: c2fc2f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Having `npmDepsHash` in top-level only to inherit it into the `frontend` felt really awkward at first, but looking at the alternatives, this does seem like the lesser evil and I do agree with your rationale.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-And not inheriting every possible patch-related attribute like the currently unused `postPatch` seems fine too, since one can always chain this together and `.overrideAttrs` the `frontend` attribute.
+Command: `nixpkgs-review pr 608465`
+Commit: `7f80c6979b9fbb8feb8fff278125422fafe3e873`
 
-Thanks!
+---
+### `x86_64-linux`
 
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+  ✅ 1 package built:
+
+- sherlock
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- sherlock
