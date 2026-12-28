@@ -1,42 +1,54 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jys1670" <jys1670@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iamdata: 0.1.202612271 -> 0.1.202612281
-Date: Mon, 28 Dec 2026 14:15:38 +0000
-Message-ID: <608509.patch.6faa097a17f5@nixpkgs.nixlore.dev>
-In-Reply-To: <608509@nixpkgs.nixlore.dev>
-References: <608509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sing-box: 1.14.8 -> 1.14.11
+Date: Mon, 28 Dec 2026 14:11:05 +0000
+Message-ID: <608505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608509/commits/6faa097a17f5ae3b5a3fbb950c38ddf4a42de681
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608505
+X-GitHub-Login: jys1670
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228141105.fihgkolS3WytT3ocxODJcWX-y5L0lNpKZwbVENIf7Gc@z>
 
-Diff: https://github.com/act-security-labs/iam-data-python/compare/v0.1.202612271...v0.1.202612281
+usual update, cronet-go stays [the same](https://github.com/SagerNet/sing-box/blob/v1.14.11/.github/CRONET_GO_VERSION) for now
 
-Changelog: https://github.com/act-security-labs/iam-data-python/releases/tag/v0.1.202612281
+default tags were changed upstream: `with_ccm` and `with_ocm` are [removed](https://github.com/SagerNet/sing-box/commit/ff7715f071b5e8dd5c2bfecc8bf3219ff121b546), `http2legacy` is [added](https://github.com/SagerNet/sing-box/commit/5e867275ee397ab234bba0012f093b6bdf692f68) for go 1.27+
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 79ff72a35de4..e3702ba91cd5 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202612271";
-+  version = "0.1.202612281";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "act-security-labs";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KHkDiioS8WWRIFWrjZSQDhr0mtRR8qsR6KVSqQnYrwQ=";
-+    hash = "sha256-Iu+Cl+jFrzTY8pHKU0/SOXC+eyfroXOa/1EgOw90FZU=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/608505
+base-commit: b808f0d70a926a83d872e0ab85fa8dbb4f369fb9
