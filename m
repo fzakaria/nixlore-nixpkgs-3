@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.msoffcrypto-tool: 6.1.0 -> 6.1.1
+Subject: Re: [PATCH 0/1] gowall: 0.2.4 -> 0.2.5
 Date: Mon, 28 Dec 2026 22:46:25 +0000
-Message-ID: <601621.c8166783657@nixpkgs.nixlore.dev>
-In-Reply-To: <601621@nixpkgs.nixlore.dev>
-References: <601621@nixpkgs.nixlore.dev>
+Message-ID: <608697.c8166783879@nixpkgs.nixlore.dev>
+In-Reply-To: <608697@nixpkgs.nixlore.dev>
+References: <608697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601621#issuecomment-8166783657
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608697#issuecomment-8166783879
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #605631 (ef4fb27479)
+@NixOS/nixpkgs-merge-bot merge
