@@ -1,46 +1,51 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lon: 1.0.0 -> 1.1.0
-Date: Mon, 28 Dec 2026 15:49:38 +0000
-Message-ID: <608547.patch.1a0beb2ce209@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lon: install shell completions
+Date: Mon, 28 Dec 2026 15:49:39 +0000
+Message-ID: <608547.patch.93da97f475a8@nixpkgs.nixlore.dev>
 In-Reply-To: <608547@nixpkgs.nixlore.dev>
 References: <608547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608547/commits/1a0beb2ce209501590d03dfb861876a48082807f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608547/commits/93da97f475a86e7a741605409b73e145374bafc1
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228154938.QPjrYmfcyHNqxPXfE41vFBN9JK6SbP3NoIP3DcPealg@z>
 
-Changelog: https://github.com/nikstur/lon/blob/1.1.0/CHANGELOG.md
 ---
- pkgs/by-name/lo/lon/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/lo/lon/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/by-name/lo/lon/package.nix b/pkgs/by-name/lo/lon/package.nix
-index 562b019f4b30..b8476063fa66 100644
+index b8476063fa66..26862d3d001a 100644
 --- a/pkgs/by-name/lo/lon/package.nix
 +++ b/pkgs/by-name/lo/lon/package.nix
-@@ -15,18 +15,18 @@
+@@ -11,6 +11,7 @@
+   nix,
+   nix-update-script,
+   versionCheckHook,
++  installShellFiles,
+ }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lon";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "nikstur";
-     repo = "lon";
-     tag = finalAttrs.version;
--    hash = "sha256-rNQ3RuTYu7gM/pmchuvb/xNeRo/m82M4iZq2g89r3UA=";
-+    hash = "sha256-wiZ3RcuBYnmyFBhoh//aQw7/7O4sRAhg449F5gDvTQA=";
-   };
- 
-   sourceRoot = "source/rust/lon";
- 
--  cargoHash = "sha256-mbGMStrC2GRMpL0+yr5WpLLZRT+vNDwjufymoRZwuIk=";
-+  cargoHash = "sha256-G1RhLCHlUZJBXgiV2hKYzJjFmGJ9HDtMRhsQdc7/sMU=";
+@@ -30,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
    nativeBuildInputs = [
      makeBinaryWrapper
++    installShellFiles
+     pkg-config
+   ];
+ 
+@@ -42,6 +44,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         gitMinimal
+       ]
+     }
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd lon \
++      --bash <(COMPLETE=bash $out/bin/lon) \
++      --fish <(COMPLETE=fish $out/bin/lon) \
++      --zsh <(COMPLETE=zsh $out/bin/lon)
+   '';
+ 
+   nativeCheckInputs = [
