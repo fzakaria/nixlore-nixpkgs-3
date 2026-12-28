@@ -1,35 +1,32 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] undercut-f1: use versionCheckHook instead of a custom install check
-Date: Mon, 28 Dec 2026 03:21:24 +0000
-Message-ID: <608326.patch.fcc35e3c60b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] xdcc-cli: enable version check
+Date: Mon, 28 Dec 2026 03:21:25 +0000
+Message-ID: <608326.patch.31a4bf8aff36@nixpkgs.nixlore.dev>
 In-Reply-To: <608326@nixpkgs.nixlore.dev>
 References: <608326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326/commits/fcc35e3c60b3a26fc0f385aef2d67fd03dd3c13b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326/commits/31a4bf8aff362564c26c637b18e96932aa2ef599
 X-GitHub-Login: alejandro-angulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I73570e75fc3ab81252a7386c753c3c226a6a6964
+Change-Id: If71affb306696797d74264adb68049306a6a6964
 ---
- pkgs/by-name/un/undercut-f1/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/by-name/xd/xdcc-cli/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/un/undercut-f1/package.nix b/pkgs/by-name/un/undercut-f1/package.nix
-index e45dd4d67349..8d7b1bb61782 100644
---- a/pkgs/by-name/un/undercut-f1/package.nix
-+++ b/pkgs/by-name/un/undercut-f1/package.nix
-@@ -86,10 +86,6 @@ buildDotnetModule rec {
+diff --git a/pkgs/by-name/xd/xdcc-cli/package.nix b/pkgs/by-name/xd/xdcc-cli/package.nix
+index 4997f9f44467..14e7ebd0ad6d 100644
+--- a/pkgs/by-name/xd/xdcc-cli/package.nix
++++ b/pkgs/by-name/xd/xdcc-cli/package.nix
+@@ -19,6 +19,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
+   cargoHash = "sha256-qAQkKGyLEUR4Pf5KVjqBsdyFxsgD/docRWKrQsf7KVo=";
+ 
++  doInstallCheck = true;
    nativeInstallCheckInputs = [ versionCheckHook ];
  
--  installCheckPhase = ''
--    $out/bin/undercutf1 --version | grep -q "${version}"
--  '';
--
    passthru.updateScript = nix-update-script { };
- 
-   meta = {
