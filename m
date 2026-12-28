@@ -1,44 +1,49 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "abkein" <abkein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.docling-slim: 2.145.0 -> 2.159.1
-Date: Mon, 28 Dec 2026 16:37:32 +0000
-Message-ID: <605155.rc5076285032@nixpkgs.nixlore.dev>
-In-Reply-To: <605155.rc5008731778@nixpkgs.nixlore.dev>
-References: <605155@nixpkgs.nixlore.dev> <605155.rc5008731778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg: backport upstream mp3 encoder patch
+Date: Mon, 28 Dec 2026 16:38:51 +0000
+Message-ID: <608563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605155#discussion_r5076285032
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608563
+X-GitHub-Login: abkein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/doclang/default.nix b/pkgs/development/python-modules/doclang/default.nix
-> @@ -51,10 +51,29 @@ buildPythonPackage (finalAttrs: {
-> [...]
-> +    "test_cli_migrate_writes_output_file"
-> +    "test_cli_validate_reports_archive_errors"
-> +    "test_documentation_xml_snippets_are_valid"
-> +    "test_validate_valid_document"
-> +  ];
-> +
-> +  disabledTestPaths = [
-> +    "tests/test_migration.py"
+## Things done
 
-yes:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-If you disable it
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-doclang/schematron.py:53: in _default_schematron_validator
-    _require_saxonche_backend()
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-    def _require_saxonche_backend() -> None:
-        """Raise SchematronBackendNotFound when the optional saxonche dependency is missing."""
-        try:
-            import saxonche  # noqa: F401
-        except ImportError as exc:
->           raise SchematronBackendNotFound() from exc
-E           doclang.schematron.SchematronBackendNotFound: Schematron validation requires a backend. Install doclang[schematron-saxon] or pass schematron=YourValidator() to validate().
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608563
+base-commit: df3dbed0574207719c72069a6cbb8d0da02c5b61
