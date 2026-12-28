@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/63] python3Packages.pyopenuv: use pytest 9.1
-Date: Mon, 28 Dec 2026 20:15:16 +0000
-Message-ID: <608646.patch.c81ffd087179@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/63] python3Packages.directv: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:15:17 +0000
+Message-ID: <608646.patch.19e0a40193d4@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/c81ffd0871796b279caa9f625b99de27f3f9ee2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/19e0a40193d415afa1fafd70e57f97a69e5e5676
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228201516.Bs0bZpiRBuf1iA4YpGMB6VqIxxMS3vuyifB1LpPF-KU@z>
+Message-ID: <20261228201517.44qmjcqIk4CtW1LDbxuSQ4j9Bd1QBjHRB8GTw2V330c@z>
 
 ---
- pkgs/development/python-modules/pyopenuv/default.nix | 4 ++--
+ pkgs/development/python-modules/directv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyopenuv/default.nix b/pkgs/development/python-modules/pyopenuv/default.nix
-index 65f4bbbe2187..4b7aae71e392 100644
---- a/pkgs/development/python-modules/pyopenuv/default.nix
-+++ b/pkgs/development/python-modules/pyopenuv/default.nix
-@@ -9,7 +9,7 @@
-   poetry-core,
-   pytest-aiohttp,
+diff --git a/pkgs/development/python-modules/directv/default.nix b/pkgs/development/python-modules/directv/default.nix
+index 3baaef43be4e..027a21195972 100644
+--- a/pkgs/development/python-modules/directv/default.nix
++++ b/pkgs/development/python-modules/directv/default.nix
+@@ -8,7 +8,7 @@
+   yarl,
+   aresponses,
    pytest-asyncio,
 -  pytestCheckHook,
 +  pytest9_1CheckHook,
  }:
  
  buildPythonPackage rec {
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
+@@ -42,7 +42,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
      aresponses
      pytest-asyncio
-     pytest-aiohttp
 -    pytestCheckHook
 +    pytest9_1CheckHook
    ];
  
-   disabledTestPaths = [
+   __darwinAllowLocalNetworking = true;
