@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] opentofu: 1.13.13 -> 1.13.14
-Date: Mon, 28 Dec 2026 21:49:56 +0000
-Message-ID: <608679@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.lame:_0.3.7_=E2=86=92_0.3.8?=
+Date: Mon, 28 Dec 2026 21:49:57 +0000
+Message-ID: <608678.patch.21273fec1bdd@nixpkgs.nixlore.dev>
+In-Reply-To: <608678@nixpkgs.nixlore.dev>
+References: <608678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608678/commits/21273fec1bddfb0e06106684050149fe9875b66f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #608669.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f4eed2e6d15408ac041a3865fdd1c3d4e075100c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608679
-base-commit: b27ad54e49464d770d259ef8b62e3b1df4955f2b
+ pkgs/development/ocaml-modules/lame/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/lame/default.nix b/pkgs/development/ocaml-modules/lame/default.nix
+index 5070cfd9c39d..79a0b196059d 100644
+--- a/pkgs/development/ocaml-modules/lame/default.nix
++++ b/pkgs/development/ocaml-modules/lame/default.nix
+@@ -9,15 +9,13 @@
+ 
+ buildDunePackage (finalAttrs: {
+   pname = "lame";
+-  version = "0.3.7";
+-
+-  minimalOCamlVersion = "4.06";
++  version = "0.3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "savonet";
+     repo = "ocaml-lame";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/ZzoGFQQrBf17TaBPSFDQ1yHaQnva56YLmscOacrKBI=";
++    hash = "sha256-B+eTpr/OtY64xXkxrWEkVLoEZfQ5QT/DvxcJxIhqrdU=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
