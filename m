@@ -1,41 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "unixteletype" <unixteletype@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich-public-proxy: 4.2.0 -> 4.3.1
-Date: Mon, 28 Dec 2026 16:12:09 +0000
-Message-ID: <608552.patch.a18bbbe5bae8@nixpkgs.nixlore.dev>
-In-Reply-To: <608552@nixpkgs.nixlore.dev>
-References: <608552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rift-wm: 0.9.5 -> 0.9.6
+Date: Mon, 28 Dec 2026 16:12:20 +0000
+Message-ID: <608450.r6533069396@nixpkgs.nixlore.dev>
+In-Reply-To: <608450@nixpkgs.nixlore.dev>
+References: <608450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608552/commits/a18bbbe5bae8ba0b1c0dbcdeee66e61887f56bb4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608450#pullrequestreview-6533069396
+X-GitHub-Login: unixteletype
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/immich-public-proxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/im/immich-public-proxy/package.nix b/pkgs/by-name/im/immich-public-proxy/package.nix
-index f2fc898d783e..bfc0190d17b9 100644
---- a/pkgs/by-name/im/immich-public-proxy/package.nix
-+++ b/pkgs/by-name/im/immich-public-proxy/package.nix
-@@ -9,15 +9,15 @@
- }:
- buildNpmPackage rec {
-   pname = "immich-public-proxy";
--  version = "4.2.0";
-+  version = "4.3.1";
-   src = fetchFromGitHub {
-     owner = "alangrainger";
-     repo = "immich-public-proxy";
-     tag = "v${version}";
--    hash = "sha256-T146Sco4D82bWOM+xt+HRMUbjZVWpMWWupHzoj+tLiQ=";
-+    hash = "sha256-e6fzJsWNSwQakc0Vfnk0VrMqC5dXbHdshNGXcBIc16M=";
-   };
- 
--  npmDepsHash = "sha256-P9md3D8Lyya1U+YR8OulguzxGt5+wr9fIpNKnZTeXQA=";
-+  npmDepsHash = "sha256-eLfGCFHLPURpS3Cv+WffSUDO9ebzUWvNWGWDiInrYbQ=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+- Built successfully using nixpkgs-review on aarch64-darwin.
+- Verified version 0.9.6.
+- Tested window tiling and keyboard navigation.
+- No issues encountered.
+
+Reviewed-by: unixteletype <unixteletype@users.noreply.github.com>
