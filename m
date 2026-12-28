@@ -1,56 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant: 2026.12.3 -> 2026.12.4
-Date: Mon, 28 Dec 2026 20:14:44 +0000
-Message-ID: <608646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lux-cli: 0.55.10 -> 0.55.13
+Date: Mon, 28 Dec 2026 20:28:49 +0000
+Message-ID: <608637.c8163344410@nixpkgs.nixlore.dev>
+In-Reply-To: <608637@nixpkgs.nixlore.dev>
+References: <608637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608637#issuecomment-8163344410
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228201444.o3hToJoDEC5SRoTL4_y1d5M5s1aUtyMMKtrTHuxoVK0@z>
 
-Diff: https://github.com/home-assistant/core/compare/2026.12.3...2026.12.4
+## `nixpkgs-review` result
 
-Changelog: https://github.com/home-assistant/core/releases/tag/2026.12.4
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-closes https://github.com/NixOS/nixpkgs/pull/607685
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 608637`
+Commit: `e43887bbafe651384c9675e35b443423f7954bb8`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608646
-base-commit: 848ed9dc0aa0845d9b5297e0156f037aa12f2863
+### `x86_64-linux`
+
+  ✅ 7 packages built:
+
+- lua51Packages.lux-lua
+- lua52Packages.lux-lua
+- lux-cli
+- lua54Packages.lux-lua
+- lua55Packages.lux-lua
+- luajitPackages.lux-lua
+- lua53Packages.lux-lua
