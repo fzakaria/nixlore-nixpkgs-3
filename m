@@ -1,47 +1,30 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] md-tui: 0.13.0 -> 0.13.1
-Date: Mon, 28 Dec 2026 13:39:21 +0000
-Message-ID: <608494.patch.cda8a844360a@nixpkgs.nixlore.dev>
-In-Reply-To: <608494@nixpkgs.nixlore.dev>
-References: <608494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal-cli: 1.10.4 -> 1.11.0
+Date: Mon, 28 Dec 2026 13:40:09 +0000
+Message-ID: <608478.c8152131496@nixpkgs.nixlore.dev>
+In-Reply-To: <608478@nixpkgs.nixlore.dev>
+References: <608478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608494/commits/cda8a844360add9c974be78c7bb5f010a88ed7d3
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608478#issuecomment-8152131496
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/henriklovhaug/md-tui/compare/v0.13.0...v0.13.1
+@jlesquembre wants to merge this PR.
 
-Changelog: https://github.com/henriklovhaug/md-tui/blob/refs/tags/v0.13.1/CHANGELOG.md
----
- pkgs/by-name/md/md-tui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jlesquembre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: jlesquembre is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/md/md-tui/package.nix b/pkgs/by-name/md/md-tui/package.nix
-index 3020d54aef7f..84caefcb818c 100644
---- a/pkgs/by-name/md/md-tui/package.nix
-+++ b/pkgs/by-name/md/md-tui/package.nix
-@@ -10,7 +10,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "md-tui";
--  version = "0.13.0";
-+  version = "0.13.1";
- 
-   __structuredAttrs = true;
- 
-@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "henriklovhaug";
-     repo = "md-tui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aO0OGzHmOf3xRcU3m2nVxie1AdrOHAiJpVjt9tm8sbo=";
-+    hash = "sha256-ptYo3Druco07i0ozn0efGoE41DAATdTPldAmy15VnQ8=";
-   };
- 
--  cargoHash = "sha256-emCLnd+pZFTQbEgA8qceC1zfo1RUt5EXjbo6yE+uhj4=";
-+  cargoHash = "sha256-OB3VxDP3izQOirUGGr/DLMS1jVrJ1l308chkva+0Q4Y=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
