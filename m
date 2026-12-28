@@ -1,52 +1,73 @@
-From: "thomasmurph" <thomasmurph@users.noreply.github.com>
+From: "Thomas Murphy" <139811069+thomasmurph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] texassolver: init at 0.2.0-unstable-2026-11-06
-Date: Mon, 28 Dec 2026 16:39:35 +0000
-Message-ID: <608565@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] texassolver: init at 0.2.0-unstable-2026-11-06
+Date: Mon, 28 Dec 2026 16:39:37 +0000
+Message-ID: <608565.patch.7c00f5a2680f@nixpkgs.nixlore.dev>
+In-Reply-To: <608565@nixpkgs.nixlore.dev>
+References: <608565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608565/commits/7c00f5a2680fe4a5e9176a1a9bc169a7f9de7400
 X-GitHub-Login: thomasmurph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228163935.cHYA2IdkLfMKzDU9nkqDt8Jd0qiIHawa-s_e--p7_Ds@z>
 
-https://github.com/bupticybee/TexasSolver
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608565
-base-commit: 935ee0d185500059dab2dad30efc9ecd42b3cc38
+ pkgs/by-name/te/texassolver/package.nix | 47 +++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/te/texassolver/package.nix
+
+diff --git a/pkgs/by-name/te/texassolver/package.nix b/pkgs/by-name/te/texassolver/package.nix
+new file mode 100644
+index 000000000000..d91dcd984d70
+--- /dev/null
++++ b/pkgs/by-name/te/texassolver/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  qt5,
++}:
++
++stdenv.mkDerivation {
++  pname = "texassolver";
++  version = "0.2.0-unstable-2026-11-06";
++
++  src = fetchFromGitHub {
++    owner = "bupticybee";
++    repo = "TexasSolver";
++    rev = "00f4f16d1c11af53d3b32d04f27432616d50cdde";
++    hash = "sha256-+YlVRnbp8METXEdH50+9CW3lGwjb31IJLRkq19hsMJE=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    qt5.qmake
++    qt5.wrapQtAppsHook
++  ];
++
++  buildInputs = [ qt5.qtbase ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 TexasSolverGui -t "$out/bin"
++    install -Dm644 resources/desktop/TexasSolverGui.desktop -t "$out/share/applications"
++    install -Dm644 imgs/texassolver_logo.png -t "$out/share/icons/hicolor/128x128/apps"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Graphical game theory optimal solver for Texas Hold'em and short deck poker";
++    homepage = "https://github.com/bupticybee/TexasSolver";
++    license = lib.licenses.agpl3Only;
++    maintainers = [ lib.maintainers.thomasmurph ];
++    mainProgram = "TexasSolverGui";
++    platforms = lib.platforms.linux;
++  };
++}
