@@ -1,31 +1,37 @@
-From: "manojmanivannan" <manojmanivannan@users.noreply.github.com>
+From: "Manoj Manivannan" <manojm18@live.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tailremote: init at 2.5.1
-Date: Mon, 28 Dec 2026 19:12:41 +0000
-Message-ID: <608618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add manojmanivannan
+Date: Mon, 28 Dec 2026 19:12:42 +0000
+Message-ID: <608618.patch.5a1c1f556893@nixpkgs.nixlore.dev>
+In-Reply-To: <608618@nixpkgs.nixlore.dev>
+References: <608618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608618/commits/5a1c1f55689385e336e2bce076158fff5656a2db
 X-GitHub-Login: manojmanivannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds tailremote 2.5.1, a native Wayland remote desktop host that streams over
-WebRTC via Tailscale or LAN. Built from upstream's CMake project; installs the
-web UI, a systemd user unit and a desktop entry.
-
-Things done:
-- [x] Follows CONTRIBUTING.md and the automation/AI policy.
-- [x] Built on x86_64-linux.
-- [x] Basic functionality tested: --version, --help, and headless Hub render.
-- [ ] nixpkgs-review not run.
-
-AI assistance: Claude Code (deepseek-v4.1-flash) was used to draft this
-package; the submitter reviewed and tested it. Commits carry an Assisted-by
-trailer.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (deepseek-v4.1-flash)
+Co-Authored-By: Claude Code <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608618
-base-commit: f02081ed694d12e99cb9afce8c75e4f31507a12d
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 014d29277e5e..98706a423d2b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18541,6 +18541,12 @@
+     githubId = 7802795;
+     name = "Manoj Karthick";
+   };
++  manojmanivannan = {
++    email = "manojm18@live.in";
++    github = "manojmanivannan";
++    githubId = 23746043;
++    name = "Manoj Manivannan";
++  };
+   ManUtopiK = {
+     email = "emmanuel.salomon@gmail.com";
+     github = "ManUtopiK";
