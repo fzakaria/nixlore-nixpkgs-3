@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/74] python3Packages.aiomelcloudhome: use pytest 9.1
-Date: Mon, 28 Dec 2026 20:15:36 +0000
-Message-ID: <608646.patch.82c7b494f77f@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/74] python3Packages.python-technove: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:15:37 +0000
+Message-ID: <608646.patch.6d88e5645f08@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/82c7b494f77f06d469cb8b564855b182d2f546f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/6d88e5645f0849c2f1af4a81ab8d896fdc37f117
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228201536.zyAghEBISb1j0N9vERsxsYrL3OSDlxO3YQG8696I5bs@z>
+Message-ID: <20261228201537.bfJCsFisJgkK2sv98xHOnn1H7hGM-rdUeu_W0z_mDt0@z>
 
 ---
- pkgs/development/python-modules/aiomelcloudhome/default.nix | 4 ++--
+ pkgs/development/python-modules/python-technove/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiomelcloudhome/default.nix b/pkgs/development/python-modules/aiomelcloudhome/default.nix
-index 85bafcc481e7..bb74342adc77 100644
---- a/pkgs/development/python-modules/aiomelcloudhome/default.nix
-+++ b/pkgs/development/python-modules/aiomelcloudhome/default.nix
-@@ -8,7 +8,7 @@
-   pydantic,
+diff --git a/pkgs/development/python-modules/python-technove/default.nix b/pkgs/development/python-modules/python-technove/default.nix
+index 0f68ab83a6b7..153fe5e95795 100644
+--- a/pkgs/development/python-modules/python-technove/default.nix
++++ b/pkgs/development/python-modules/python-technove/default.nix
+@@ -10,7 +10,7 @@
    pyprojectVersionPatchHook,
+   pytest-asyncio,
    pytest-cov-stub,
 -  pytestCheckHook,
 +  pytest9_1CheckHook,
-   syrupy,
-   tenacity,
+   python-backoff,
    yarl,
-@@ -40,7 +40,7 @@ buildPythonPackage (finalAttrs: {
-   nativeCheckInputs = [
+ }:
+@@ -43,7 +43,7 @@ buildPythonPackage (finalAttrs: {
      aresponses
+     pytest-asyncio
      pytest-cov-stub
 -    pytestCheckHook
 +    pytest9_1CheckHook
-     syrupy
    ];
  
+   pythonImportsCheck = [ "technove" ];
