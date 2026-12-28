@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jasper: 4.2.9 -> 4.3.0
-Date: Mon, 28 Dec 2026 01:45:23 +0000
-Message-ID: <608295.patch.4bdc65b11472@nixpkgs.nixlore.dev>
-In-Reply-To: <608295@nixpkgs.nixlore.dev>
-References: <608295@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: taskwarrior3
+Date: Mon, 28 Dec 2026 01:45:41 +0000
+Message-ID: <608140.c8135888647@nixpkgs.nixlore.dev>
+In-Reply-To: <608140@nixpkgs.nixlore.dev>
+References: <608140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608295/commits/4bdc65b11472af297acdc4ebaf67feb1e326b769
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608140#issuecomment-8135888647
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jasper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Oh, interesting. Currently running nix-bisect but it takes a while, this sounds almost certainly like the issue.
 
-diff --git a/pkgs/by-name/ja/jasper/package.nix b/pkgs/by-name/ja/jasper/package.nix
-index eafddf6b27f5..5636ce97b8c1 100644
---- a/pkgs/by-name/ja/jasper/package.nix
-+++ b/pkgs/by-name/ja/jasper/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jasper";
--  version = "4.2.9";
-+  version = "4.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "jasper-software";
-     repo = "jasper";
-     rev = "version-${finalAttrs.version}";
--    hash = "sha256-Z3eg3xNGFpvzvDp9ldYwh0JnrqfoaZQ7jc58hcZo+Qo=";
-+    hash = "sha256-vAGn125/J7IeqmtqEXl8Yc35dJ5fGipX+zYmZCWMEbA=";
-   };
- 
-   outputs = [
+I'd seen that behavior change in the rust changelog at some point but didn't click (and didn't immediately note it as a potential nix breakage issue). Makes sense why we have a new build failure with no package updates.
+
+I agree this workaround doesn't exactly resonate as the *right* way to fix this; I don't see any issues upstream but may raise something after I dig around a little more.
