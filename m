@@ -1,70 +1,15 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alps: 1.4.2 -> 1.5.5
-Date: Sun, 27 Dec 2026 04:37:10 +0000
-Message-ID: <607911.patch.d82093ae08fe@nixpkgs.nixlore.dev>
-In-Reply-To: <607911@nixpkgs.nixlore.dev>
-References: <607911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: 2.90.1 -> 2.90.3
+Date: Mon, 28 Dec 2026 00:23:47 +0000
+Message-ID: <600553.merged.1798417427@nixpkgs.nixlore.dev>
+In-Reply-To: <600553@nixpkgs.nixlore.dev>
+References: <600553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607911/commits/d82093ae08fe9c197665badc8f8bdbf21b6f226a
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600553
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/al/alps/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/al/alps/package.nix b/pkgs/by-name/al/alps/package.nix
-index 8a7fc94b0a80..86d8ee3ce509 100644
---- a/pkgs/by-name/al/alps/package.nix
-+++ b/pkgs/by-name/al/alps/package.nix
-@@ -6,17 +6,18 @@
-   nixosTests,
-   util-linux,
-   versionCheckHook,
-+  nix-update-script,
- }:
- buildGoModule (finalAttrs: {
-   pname = "alps";
--  version = "1.4.2";
-+  version = "1.5.5";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "migadu";
-     repo = "alps";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LQlujdU6mJA7y5wqYKX2s8KTul/PPagCWmLtuT81HbM=";
-+    hash = "sha256-5GsSy89+dpFdqhPPC739llVZoypliPCsYOkXk58wRrk=";
-   };
- 
-   postPatch = ''
-@@ -28,7 +29,7 @@ buildGoModule (finalAttrs: {
-     cp -r ${finalAttrs.passthru.frontend} frontend/dist
-   '';
- 
--  vendorHash = "sha256-vsqTMmk9ErLHa0JoiowOtKDjoGMHV3OJnVEE5FQzaAI=";
-+  vendorHash = "sha256-5YXbKhJ4JZXAdh4/RgRG+XO+iHHXQB2FWMYKZRiBlp4=";
- 
-   subPackages = [ "cmd/alps" ];
- 
-@@ -51,7 +52,7 @@ buildGoModule (finalAttrs: {
-       inherit (finalAttrs) version src;
-       sourceRoot = "${finalAttrs'.src.name}/frontend";
- 
--      npmDepsHash = "sha256-UybfjBDE0+QKwvLOclGuasSKN9ZOcpmMaCCoGfVw1dw=";
-+      npmDepsHash = "sha256-7SoaHOqs1dh6Dd4OEH2XA2qPytfY8czFJX152EljW0I=";
- 
-       postPatch = ''
-         rm -r dist
-@@ -67,6 +68,7 @@ buildGoModule (finalAttrs: {
-       '';
-     });
-     tests = { inherit (nixosTests) alps; };
-+    updateScript = nix-update-script { extraArgs = [ "--subpackage=frontend" ]; };
-   };
- 
-   meta = {
+Merged into staging as 73571d3775ac4b790df9fe797aca4ec9b4934fba.
