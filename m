@@ -1,44 +1,28 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "rachalaraj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "stardust-xr-protostar: 0.52.0 -> 0.53.0"
-Date: Mon, 28 Dec 2026 17:52:49 +0000
-Message-ID: <608594.patch.f6e73d844e60@nixpkgs.nixlore.dev>
-In-Reply-To: <608594@nixpkgs.nixlore.dev>
-References: <608594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-delta: init at 0.33.0
+Date: Mon, 28 Dec 2026 17:49:46 +0000
+Message-ID: <608373.rc5077007908@nixpkgs.nixlore.dev>
+In-Reply-To: <608373.rc5076593399@nixpkgs.nixlore.dev>
+References: <608373@nixpkgs.nixlore.dev> <608373.rc5076593399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608594/commits/f6e73d844e60e2e0982c43e2180829a38940e3ce
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608373#discussion_r5077007908
+X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228174946.5zm0DWWLBHTM-s9p-Yf5HyMVJ9fxqRpnKZUZVVFXJFA@z>
 
----
- pkgs/by-name/st/stardust-xr-protostar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ze/zed-delta/package.nix b/pkgs/by-name/ze/zed-delta/package.nix
+> @@ -0,0 +1,204 @@
+> [...]
+> +    cp -a . "$appDir/"
+> +    chmod -R u+w "$appDir"
+> +
+> +    # Nixpkgs' libxkbcommon embeds the matching xkeyboard-config store path;
+> +    # the bundled build expects /usr/share/X11/xkb.
+> +    rm "$appDir/lib/libxkbcommon.so.0" "$appDir/lib/libxkbcommon-x11.so.0"
+> +
+> +    # Keep the shipped libc++, libc++abi, and libunwind ahead of Nix libs.
 
-diff --git a/pkgs/by-name/st/stardust-xr-protostar/package.nix b/pkgs/by-name/st/stardust-xr-protostar/package.nix
-index 417e5ad4eedf..1087a53c78f9 100644
---- a/pkgs/by-name/st/stardust-xr-protostar/package.nix
-+++ b/pkgs/by-name/st/stardust-xr-protostar/package.nix
-@@ -7,18 +7,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stardust-xr-protostar";
--  version = "0.53.0";
-+  version = "0.52.0";
- 
-   src = fetchFromGitHub {
-     owner = "stardustxr";
-     repo = "protostar";
-     rev = finalAttrs.version;
--    hash = "sha256-hsjVesImn5mHZ7ptcGB4yD2rNxgM55ShBkSU8pdp+UU=";
-+    hash = "sha256-0120gB7Rh4RVQx7GeaNn/v81+a8+WymUUvrIP/1oMM0=";
-   };
- 
-   env.STARDUST_RES_PREFIXES = "${finalAttrs.src}/res";
- 
--  cargoHash = "sha256-f/lZ6s6u8xvIiAkS9DnOJFRWnYWru9pVHHE6lrPIRU4=";
-+  cargoHash = "sha256-1p5E+J1Axtan/fMRSlix0/dPCJACVwpdqsmRc29kumE=";
- 
-   __structuredAttrs = true;
- 
+Good catch. The archive does not actually ship libc++/libc++abi, only `libunwind.so.1` so that comment was wrong. I removed the bundled `lib` directory and now resolve those libraries through Nixpkgs (`llvmPackages.libunwind`, `libxcb`, and `libxkbcommon`) instead. The install check verifies with `ldd` that the Nixpkgs copies are used and no dependencies are unresolved; `delta --version`, `delta --help`, and `delta-app --version` pass.
