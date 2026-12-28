@@ -1,43 +1,195 @@
-From: "aij" <aij@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nox
-Date: Mon, 28 Dec 2026 16:32:20 +0000
-Message-ID: <607209.c8156987841@nixpkgs.nixlore.dev>
-In-Reply-To: <607209@nixpkgs.nixlore.dev>
-References: <607209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf_{25,27,29,30,31,32}: fix build with clang 22+
+Date: Mon, 28 Dec 2026 16:32:28 +0000
+Message-ID: <607855.c8156991574@nixpkgs.nixlore.dev>
+In-Reply-To: <607855@nixpkgs.nixlore.dev>
+References: <607855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607209#issuecomment-8156987841
-X-GitHub-Login: aij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607855#issuecomment-8156991574
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce the failure with `nix build .#nox` though I don't really understand why it's failing / what changed yet.
-
-My first attempt at `git bisect` narrowed it down to the staging-next merge:
-
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · f9fdaf85cdddb945ada12e188faee8b9a635082c → 3bfc174d7964edceeb6b3bec96484e3b68e66a3e
+```sh
+npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base f9fdaf85cdddb945ada12e188faee8b9a635082c --head 3bfc174d7964edceeb6b3bec96484e3b68e66a3e
 ```
-$ git bisect log
-# bad: [237243f9ec85d7912548d6419127433a1f81afc8] luculent: use installFonts (#607438)
-# good: [4365aeb21ac258ef204a20bb47ad3c797ffdca85] fcitx5-lotus: 7.1.0 -> 7.1.1 (#606413)
-git bisect start '--first-parent' '237243f9ec85d7912548d6419127433a1f81afc8' '4365aeb21ac258ef204a20bb47ad3c797ffdca85'
-# bad: [57ea0834a569c53f72ffb13f464f093d27966459] python3Packages.awkward: 2.15.1 -> 2.16.0 (#606968)
-git bisect bad 57ea0834a569c53f72ffb13f464f093d27966459
-# bad: [e3d31e77246c1a3b748ccf425c83b264d0f49cbc] python3Packages.ua-generator: 2.1.10 -> 2.1.11 (#606730)
-git bisect bad e3d31e77246c1a3b748ccf425c83b264d0f49cbc
-# bad: [e26c7b709ee74852ec0108e6186da3b9d95d1fe5] tex-fmt: 0.5.7 -> 0.6.0 (#605211)
-git bisect bad e26c7b709ee74852ec0108e6186da3b9d95d1fe5
-# good: [b85da7fb79fc4102c61caaa85b09cf859f65154d] odhcpd: 0-unstable-2026-12-06 -> 0-unstable-2026-12-20 (#606559)
-git bisect good b85da7fb79fc4102c61caaa85b09cf859f65154d
-# bad: [0e55ccce49d3f5fcb0ee86cb51fc335f6fae8bf1] halo: 2.27.4 -> 2.28.0 (#604206)
-git bisect bad 0e55ccce49d3f5fcb0ee86cb51fc335f6fae8bf1
-# bad: [0246c872ce390aecd29c5fde450eddec30de4368] sub-store: 2.44.51 -> 2.45.0 (#606768)
-git bisect bad 0246c872ce390aecd29c5fde450eddec30de4368
-# bad: [2f4da791d2262b5ad13a5d7dc64a2d7cecc7279b] rumdl: 0.4.2 -> 0.4.4 (#606729)
-git bisect bad 2f4da791d2262b5ad13a5d7dc64a2d7cecc7279b
-# bad: [6303457f2fb12eb269851596f8f82b0a5997de1d] staging-next 2026-12-12 (#601400)
-git bisect bad 6303457f2fb12eb269851596f8f82b0a5997de1d
-# good: [cbad8f115b9871f0bf1b5fa494726099056702eb] yggdrasil-ng: 0.3.2 -> 0.3.3 (#606767)
-git bisect good cbad8f115b9871f0bf1b5fa494726099056702eb
-# first 'bad' commit: [6303457f2fb12eb269851596f8f82b0a5997de1d] staging-next 2026-12-12 (#601400)
-```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+❌ → ❌ · 3 packages
+- `interactive-html-bom-inti-cmnb`
+- `ki-ng`
+- `or-tools`
+
+🚫 → 🚫 · 6 packages
+- `kibot`
+- `librelane`
+- `openroad`
+- `python314Packages.ortools`
+- `python314Packages.slothy`
+- `slothy`
+
+✅ → ✅ · 49 packages (45 unique)
+- `anki.tests.anki-sync-server`
+- `anki`
+- `atopile` = `python314Packages.atopile`
+- `dependency-track.tests.dependency-track`
+- `dependency-track`
+- `dino`
+- `dumpyara.tests.requiredTools`
+- `dumpyara`
+- `interactive-html-bom`
+- `kaidan.tests.kaidan`
+- `kaidan`
+- `kicad-small`
+- `kicad-testing-small`
+- `kicad-testing`
+- `kicad-unstable-small`
+- `kicad-unstable`
+- `kicad`
+- `libomemo-c`
+- `mnemosyne`
+- `mysql-shell_9` = `mysql-shell-innovation`
+- `mysql-shell` = `mysql-shell_8`
+- `padne` = `python314Packages.padne`
+- `protobuf_25`
+- `protobuf_27`
+- `protobuf_29`
+- `protobuf_30`
+- `protobuf_31`
+- `protobuf_32`
+- `psi-plus.tests.webengine`
+- `psi-plus`
+- `python314Packages.kiauto`
+- `python314Packages.kicad`
+- `python314Packages.kicadcliwrapper`
+- `python314Packages.protobuf4`
+- `python314Packages.protobuf5`
+- `python314Packages.pyluwen`
+- `python314Packages.tt-flash`
+- `python315Packages.protobuf4`
+- `python315Packages.protobuf5`
+- `python315Packages.pyluwen`
+- `qxmpp`
+- `tt-burnin`
+- `tt-smi`
+- `tt-system-tools`
+- `tt-topology`
+
+### `aarch64-linux`
+
+❌ → ❌ · 3 packages
+- `interactive-html-bom-inti-cmnb`
+- `ki-ng`
+- `or-tools`
+
+🚫 → 🚫 · 6 packages
+- `kibot`
+- `librelane`
+- `openroad`
+- `python314Packages.ortools`
+- `python314Packages.slothy`
+- `slothy`
+
+✅ → ✅ · 49 packages (45 unique)
+- `anki.tests.anki-sync-server`
+- `anki`
+- `atopile` = `python314Packages.atopile`
+- `dependency-track.tests.dependency-track`
+- `dependency-track`
+- `dino`
+- `dumpyara.tests.requiredTools`
+- `dumpyara`
+- `interactive-html-bom`
+- `kaidan.tests.kaidan`
+- `kaidan`
+- `kicad-small`
+- `kicad-testing-small`
+- `kicad-testing`
+- `kicad-unstable-small`
+- `kicad-unstable`
+- `kicad`
+- `libomemo-c`
+- `mnemosyne`
+- `mysql-shell_9` = `mysql-shell-innovation`
+- `mysql-shell` = `mysql-shell_8`
+- `padne` = `python314Packages.padne`
+- `protobuf_25`
+- `protobuf_27`
+- `protobuf_29`
+- `protobuf_30`
+- `protobuf_31`
+- `protobuf_32`
+- `psi-plus.tests.webengine`
+- `psi-plus`
+- `python314Packages.kiauto`
+- `python314Packages.kicad`
+- `python314Packages.kicadcliwrapper`
+- `python314Packages.protobuf4`
+- `python314Packages.protobuf5`
+- `python314Packages.pyluwen`
+- `python314Packages.tt-flash`
+- `python315Packages.protobuf4`
+- `python315Packages.protobuf5`
+- `python315Packages.pyluwen`
+- `qxmpp`
+- `tt-burnin`
+- `tt-smi`
+- `tt-system-tools`
+- `tt-topology`
+
+### `aarch64-darwin`
+
+🚫 → ❌ · 2 packages
+- `ki-ng`
+- `python314Packages.ortools`
+
+❌ → ❌ · 1 package
+- `protobuf_32`
+
+🚫 → 🚫 · 4 packages
+- `librelane`
+- `openroad`
+- `python314Packages.slothy`
+- `slothy`
+
+🚫 → ✅ · 18 packages (16 unique)
+- `anki`
+- `dependency-track`
+- `libomemo-c`
+- `mnemosyne`
+- `mysql-shell_9` = `mysql-shell-innovation`
+- `mysql-shell` = `mysql-shell_8`
+- `or-tools`
+- `python314Packages.protobuf4`
+- `python314Packages.protobuf5`
+- `python314Packages.pyluwen`
+- `python314Packages.tt-flash`
+- `python315Packages.protobuf4`
+- `python315Packages.protobuf5`
+- `python315Packages.pyluwen`
+- `tt-burnin`
+- `tt-topology`
+
+❌ → ✅ · 5 packages
+- `protobuf_25`
+- `protobuf_27`
+- `protobuf_29`
+- `protobuf_30`
+- `protobuf_31`
+
+🚫 → ❔ · 1 package
+- `anki.tests.anki-sync-server`
+
+❔ → ❔ · 1 package
+- `dependency-track.tests.dependency-track`
