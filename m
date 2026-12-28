@@ -1,25 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.drf-standardized-errors: unpin flit-core
-Date: Mon, 28 Dec 2026 21:36:05 +0000
-Message-ID: <608357.r6536804087@nixpkgs.nixlore.dev>
-In-Reply-To: <608357@nixpkgs.nixlore.dev>
-References: <608357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstPackages: sync with Typst Universe as of 2026-12-27
+Date: Mon, 28 Dec 2026 21:36:53 +0000
+Message-ID: <608472.c8165077780@nixpkgs.nixlore.dev>
+In-Reply-To: <608472@nixpkgs.nixlore.dev>
+References: <608472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608357#pullrequestreview-6536804087
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608472#issuecomment-8165077780
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@drupol this needs a revert since this'd block nixos-unstable.
+https://github.com/NixOS/nixpkgs/pull/595040#issuecomment-7296922864
 
-lasuite-drive failure unrelated.
-```
-       > No package metadata was found for lasuite-drive
-       > This usually means that the derivation's pname does not correspond to the project name, as found on PyPI, in pyproject.toml, or in setup.{py,cfg}.
-       > Use the normalized name for the derivation's pname and its attribute name in python3Packages.
-       > See https://packaging.python.org/en/latest/specifications/name-normalization/.
-```
+```toml
+[zettyp-core."0.1.0"]
+...
+typstDeps = [
+    "zettyp-lsp_0_1_0",
+]
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+[zettyp-lsp."0.1.0"]
+...
+typstDeps = [
+    "zettyp-core_0_1_0",
+]
+```
