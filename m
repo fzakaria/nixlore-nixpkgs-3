@@ -1,55 +1,31 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "musjj" <72612857+musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openlogi: add libraries to the agent executable
-Date: Mon, 28 Dec 2026 19:01:38 +0000
-Message-ID: <608614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openlogi: add libraries to the agent executable
+Date: Mon, 28 Dec 2026 19:01:39 +0000
+Message-ID: <608614.patch.348fcc5068d9@nixpkgs.nixlore.dev>
+In-Reply-To: <608614@nixpkgs.nixlore.dev>
+References: <608614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608614/commits/348fcc5068d98c7eafc6f189be98a25435b8e2f8
 X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenLogi per-app profiles currently doesn't work because the agent process can't load the Wayland library:
-```bash
-DEBUG openlogi_hook::linux::foreground::wlr_foreign_toplevel: wlr-foreign-toplevel: no Wayland connection: The wayland library could not be loaded
-```
-This PR wraps `openlogi-agent` with the same wrapper as the desktop app and overlay.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608614
-base-commit: d8c4bce4908340efdbf065493ed18230778b5d6e
+ pkgs/by-name/op/openlogi/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/op/openlogi/package.nix b/pkgs/by-name/op/openlogi/package.nix
+index b4d94d81eacd..f99b47ca43b6 100644
+--- a/pkgs/by-name/op/openlogi/package.nix
++++ b/pkgs/by-name/op/openlogi/package.nix
+@@ -205,7 +205,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # GPUI (Blade) dlopen()s its Vulkan/Wayland/GL backends at runtime, so they
+   # are invisible to the linker and must be on the wrapper's search path.
+   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+-    for program in openlogi-desktop openlogi-overlay; do
++    for program in openlogi-agent openlogi-desktop openlogi-overlay; do
+       wrapProgram "$out/bin/$program" \
+         --suffix LD_LIBRARY_PATH : "${
+           lib.makeLibraryPath [
