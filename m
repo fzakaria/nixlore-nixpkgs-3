@@ -1,52 +1,23 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libnotify: enable structuredAttrs, add pkgConfigModules and test, modernize
-Date: Mon, 28 Dec 2026 22:59:34 +0000
-Message-ID: <608706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/openssh: default to post-quantum key exchange and ECDSA host keys
+Date: Mon, 28 Dec 2026 23:07:20 +0000
+Message-ID: <602306.c8167283159@nixpkgs.nixlore.dev>
+In-Reply-To: <602306@nixpkgs.nixlore.dev>
+References: <602306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608706
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306#issuecomment-8167283159
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228225934.Gv9WgAyp3YFLNYmt4a-_hDd5tCQg1vb_5221lMBWAFM@z>
 
-No change in CA hashes of the outputs (when cherry-picked onto master).
+> However, that's no longer true:
 
-## Things done
+I think it's still in the air. To my understanding the Anthropic result doesn't explain why those seeds were picked, just that they were timestamps (in fact it shows the P-256 and P-224 runs passed over valid curves before reaching the published ones). But it seems to have restored trust for enough people that the ecosystem is converging on p384 anyway
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+> P-521 is rarely used in practice, slower
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+When I tried this out of curiosity, I found that P-521 had >2.5x signs/sec and >1.2x verifies/sec compared to P-385 :p (no clue why, I'm probably an outlier)
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/608706
-base-commit: 34ee1a5f09c9ea120ce89cc591feec4db1f1e418
++1 for p384 and mldsa87-p384, though
