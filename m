@@ -1,36 +1,17 @@
-From: "Levizor" <levizor@disroot.org>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/earlyoom: avoid setting systembus-notify.enable to false
-Date: Mon, 28 Dec 2026 01:12:20 +0000
-Message-ID: <608289.patch.4e753f26def3@nixpkgs.nixlore.dev>
-In-Reply-To: <608289@nixpkgs.nixlore.dev>
-References: <608289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.4.31-1 -> 0.4.32-3
+Date: Mon, 28 Dec 2026 01:13:42 +0000
+Message-ID: <608213.r6524900400@nixpkgs.nixlore.dev>
+In-Reply-To: <608213@nixpkgs.nixlore.dev>
+References: <608213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608289/commits/4e753f26def314a5ab29747a3b46f5e2e00130c8
-X-GitHub-Login: Levizor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608213#pullrequestreview-6524900400
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting `services.systembus-notify.enable` with
-`mkDefault cfg.enableNotifications` emitted `mkDefault false` when
-notifications were disabled, conflicting with other modules that enable
-it with `mkDefault true` (such as `smartd`). Use `mkIf` so the option
-falls back to its default (`false`) when notifications are disabled.
----
- nixos/modules/services/system/earlyoom.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
-index f52c4b4fb4e2..c29f96d5cf0c 100644
---- a/nixos/modules/services/system/earlyoom.nix
-+++ b/nixos/modules/services/system/earlyoom.nix
-@@ -164,7 +164,7 @@ in
-   ];
- 
-   config = mkIf cfg.enable {
--    services.systembus-notify.enable = mkDefault cfg.enableNotifications;
-+    services.systembus-notify.enable = mkIf cfg.enableNotifications (mkDefault true);
- 
-     systemd.packages = [ cfg.package ];
- 
+Reviewed-by: crertel <crertel@users.noreply.github.com>
