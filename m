@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "christo-auer" <christo-auer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osquery: build with the LLVM toolchain from nixpkgs
-Date: Mon, 28 Dec 2026 13:45:02 +0000
-Message-ID: <608495.r6531250629@nixpkgs.nixlore.dev>
-In-Reply-To: <608495@nixpkgs.nixlore.dev>
-References: <608495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eilmeldung: 1.10.1 -> 2.0.1
+Date: Mon, 28 Dec 2026 13:45:22 +0000
+Message-ID: <608181.c8152269355@nixpkgs.nixlore.dev>
+In-Reply-To: <608181@nixpkgs.nixlore.dev>
+References: <608181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608495#pullrequestreview-6531250629
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608181#issuecomment-8152269355
+X-GitHub-Login: christo-auer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Seems like we need an approval if a commiter for this to get through.
