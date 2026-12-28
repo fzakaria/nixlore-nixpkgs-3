@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] rundeck: 6.4.0 -> 6.4.1
-Date: Mon, 28 Dec 2026 10:07:15 +0000
-Message-ID: <608401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rundeck: 6.4.0 -> 6.4.1
+Date: Mon, 28 Dec 2026 10:07:16 +0000
+Message-ID: <608401.patch.fc738a0975db@nixpkgs.nixlore.dev>
+In-Reply-To: <608401@nixpkgs.nixlore.dev>
+References: <608401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608401/commits/fc738a0975db8468e38258e85a79aa32c9a9db85
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #608395.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 350cc6dcc482325b869a7e8e58940132ef85e9bc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608401
-base-commit: 890c3415e4fd85a496ab97db2f8ee40b3c64187c
+ pkgs/by-name/ru/rundeck/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rundeck/package.nix b/pkgs/by-name/ru/rundeck/package.nix
+index 573c65cfb61a..ebee309ae560 100644
+--- a/pkgs/by-name/ru/rundeck/package.nix
++++ b/pkgs/by-name/ru/rundeck/package.nix
+@@ -12,14 +12,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rundeck";
+-  version = "6.4.0-20261209";
++  version = "6.4.1-20261221";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+   src = fetchurl {
+     url = "https://packagecloud.io/pagerduty/rundeck/packages/java/org.rundeck/rundeck-${finalAttrs.version}.war/artifacts/rundeck-${finalAttrs.version}.war/download?distro_version_id=167";
+-    hash = "sha256-/n3UaK4meOvZk0LW8BwFRxMquxMMgqCCu/hNpk+z6KE=";
++    hash = "sha256-TwbfBY/ykUelZ430/pnGjHCTNtSZotsvDYpTjC8H50Q=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
