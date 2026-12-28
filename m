@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "seberm" <seberm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ioquake3: 0-unstable-2026-11-04 -> 0-unstable-2026-12-26
-Date: Mon, 28 Dec 2026 12:01:04 +0000
-Message-ID: <607795.r6530062350@nixpkgs.nixlore.dev>
-In-Reply-To: <607795@nixpkgs.nixlore.dev>
-References: <607795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtl: fix build
+Date: Mon, 28 Dec 2026 12:01:16 +0000
+Message-ID: <608069.c8149538459@nixpkgs.nixlore.dev>
+In-Reply-To: <608069@nixpkgs.nixlore.dev>
+References: <608069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607795#pullrequestreview-6530062350
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608069#issuecomment-8149538459
+X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> can we please add comment why this is needed and link to RTL ...
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+@prusnak I've added a comment witg the upstream links and when to remove it.
