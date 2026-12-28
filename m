@@ -1,42 +1,36 @@
 From: "Giacomo Di Clerico" <giacomodiclerico@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.pyvex: 10.0.8 -> 10.0.10
-Date: Mon, 28 Dec 2026 11:41:44 +0000
-Message-ID: <608430.patch.8f0c5c13707d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.cle: 10.0.8 -> 10.0.10
+Date: Mon, 28 Dec 2026 11:41:45 +0000
+Message-ID: <608430.patch.8637e976d91b@nixpkgs.nixlore.dev>
 In-Reply-To: <608430@nixpkgs.nixlore.dev>
 References: <608430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608430/commits/8f0c5c13707dd4b6d224241f22345b18f35e9f34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608430/commits/8637e976d91be92407e28d28f3ee6a7de95bfbf0
 X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/pyvex/compare/v10.0.8...v10.0.10
+Diff: https://github.com/angr/cle/compare/v10.0.8...v10.0.10
 ---
- .../python-modules/pyvex/default.nix          | 22 +++++++++++++------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/cle/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index 86057714343a..f97402b0cfcf 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -4,11 +4,11 @@
-   bitstring_4,
-   buildPackages,
+diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
+index 3225292d41d2..6fd043889902 100644
+--- a/pkgs/development/python-modules/cle/default.nix
++++ b/pkgs/development/python-modules/cle/default.nix
+@@ -4,6 +4,7 @@
+   arpy,
    buildPythonPackage,
--  cffi,
-   cmake,
+   cart,
++  cffi,
    fetchFromGitHub,
-+  nanobind_3,
-   ninja,
--  pyprojectVersionPatchHook,
-+  python,
-   pytestCheckHook,
-   scikit-build-core,
- }:
-@@ -17,26 +17,25 @@ buildPythonPackage (finalAttrs: {
-   pname = "pyvex";
+   minidump,
+   pefile,
+@@ -22,14 +23,14 @@ buildPythonPackage (finalAttrs: {
+   pname = "cle";
    # Keep angr-management, angr, archinfo, cle, and pyvex in sync.
    # nixpkgs-update: no auto update
 -  version = "10.0.8";
@@ -45,55 +39,31 @@ index 86057714343a..f97402b0cfcf 100644
  
    src = fetchFromGitHub {
      owner = "angr";
-     repo = "pyvex";
+     repo = "cle";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-uBorm371eTLDbjN+wS8+C4SNiy09q5dYLuJLUqW5+rw=";
-+    hash = "sha256-eLtOB729MWpQtpMQptuV2FKWmotmrxG7X+9qvkeMOow=";
-     fetchSubmodules = true;
+-    hash = "sha256-hVBaTS2IeHJRv8f14i2jWCFCG+7x218gbOXiZZ4aQdA=";
++    hash = "sha256-lS/evB2tjMnPFKS4dNVkKT5yjZ2aU3iGcrIQDtPg0hM=";
    };
  
-   build-system = [
--    cffi
-+    nanobind_3
-     scikit-build-core
+   pythonRelaxDeps = [ "arpy" ];
+@@ -55,6 +56,7 @@ buildPythonPackage (finalAttrs: {
+   optional-dependencies.pdb = [ pyxdia ];
+ 
+   nativeCheckInputs = [
++    cffi
+     pytestCheckHook
+     writableTmpDirAsHomeHook
    ];
+@@ -67,7 +69,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "angr";
+     repo = "binaries";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-yB9R2MvnUCgLY61ejvf+qRj65YDDkVSifxvtqRJbYOk=";
++    hash = "sha256-dzj0OFmZNvLaHM8wG7K2l/hE/syNIKppgnhZq0gp0zk=";
+   };
  
-   dependencies = [
-     # pyvex requires bitstring<5 (uses the removed ConstBitStream API)
-     bitstring_4
--    cffi
-   ];
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-@@ -44,11 +43,14 @@ buildPythonPackage (finalAttrs: {
-   nativeBuildInputs = [
-     cmake
-     ninja
--    pyprojectVersionPatchHook
-   ];
- 
-   dontUseCmakeConfigure = true;
- 
-+  cmakeFlags = [
-+    (lib.cmakeFeature "nanobind_DIR" "${nanobind_3}/${python.sitePackages}/nanobind/cmake")
-+  ];
-+
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail 'scikit-build-core ~= 1.0.2' scikit-build-core
-@@ -64,6 +66,11 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  # Force resolving the package from $out so the compiled extension is importable.
-+  preCheck = ''
-+    rm -rf pyvex
-+  '';
-+
-   pythonImportsCheck = [ "pyvex" ];
- 
-   meta = {
-@@ -77,6 +84,7 @@ buildPythonPackage (finalAttrs: {
+   disabledTests = [
+@@ -92,6 +94,7 @@ buildPythonPackage (finalAttrs: {
      maintainers = with lib.maintainers; [
        connornelson
        fab
