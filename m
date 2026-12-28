@@ -1,19 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydantic-ai-harness: 2.54.0 -> 2.79.0
-Date: Mon, 28 Dec 2026 05:29:59 +0000
-Message-ID: <608246.r6526330494@nixpkgs.nixlore.dev>
-In-Reply-To: <608246@nixpkgs.nixlore.dev>
-References: <608246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: 3.34.2 -> 3.35.0
+Date: Mon, 28 Dec 2026 05:31:30 +0000
+Message-ID: <606008.c8140341500@nixpkgs.nixlore.dev>
+In-Reply-To: <606008@nixpkgs.nixlore.dev>
+References: <606008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608246#pullrequestreview-6526330494
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606008#issuecomment-8140341500
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@DeimElias wants to merge this PR.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: DeimElias is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: DeimElias is a maintainer of all touched packages on the master branch.
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
