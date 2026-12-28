@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rare: 1.12.0.237 -> 1.12.0.247
-Date: Mon, 28 Dec 2026 13:30:02 +0000
-Message-ID: <608482.patch.c4e7207a3aa0@nixpkgs.nixlore.dev>
-In-Reply-To: <608482@nixpkgs.nixlore.dev>
-References: <608482@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: prusa-slicer
+Date: Mon, 28 Dec 2026 13:30:20 +0000
+Message-ID: <341632.c8151875517@nixpkgs.nixlore.dev>
+In-Reply-To: <341632@nixpkgs.nixlore.dev>
+References: <341632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608482/commits/c4e7207a3aa0202ebd9dea512b28fc2c4619e48e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341632#issuecomment-8151875517
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rare/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ra/rare/package.nix b/pkgs/by-name/ra/rare/package.nix
-index a95b0d0e3ce5..8a8e33f21ec2 100644
---- a/pkgs/by-name/ra/rare/package.nix
-+++ b/pkgs/by-name/ra/rare/package.nix
-@@ -9,14 +9,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "rare";
--  version = "1.12.0.237";
-+  version = "1.12.0.247";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "RareDevs";
-     repo = "Rare";
-     tag = finalAttrs.version;
--    hash = "sha256-APca/YE3/tDZPxw+sV0CG2s8/zjCMgglBoHQm4YNxK8=";
-+    hash = "sha256-rBysktoCJ2CIxTsi9Yn+pOMIn3IbGXNH4XcOG9R44ws=";
-   };
- 
-   nativeBuildInputs = [
+it stopped to build again....
