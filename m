@@ -1,40 +1,59 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] json-diff: pin nodejs_24
-Date: Mon, 28 Dec 2026 16:20:56 +0000
-Message-ID: <608554.patch.9b732e517be7@nixpkgs.nixlore.dev>
-In-Reply-To: <608554@nixpkgs.nixlore.dev>
-References: <608554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.11] k3s: update all packages
+Date: Mon, 28 Dec 2026 16:21:20 +0000
+Message-ID: <608122.c8156683673@nixpkgs.nixlore.dev>
+In-Reply-To: <608122@nixpkgs.nixlore.dev>
+References: <608122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608554/commits/9b732e517be76624942b3e346650fbcd966b3a70
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608122#issuecomment-8156683673
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/js/json-diff/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/js/json-diff/package.nix b/pkgs/by-name/js/json-diff/package.nix
-index b7746e502721..a7699625584d 100644
---- a/pkgs/by-name/js/json-diff/package.nix
-+++ b/pkgs/by-name/js/json-diff/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   buildNpmPackage,
-+  nodejs_24,
-   fetchFromGitHub,
-   nix-update-script,
- }:
-@@ -16,6 +17,8 @@ buildNpmPackage (finalAttrs: {
-     hash = "sha256-b8CtttEmPUIuFba6yn0DhVsSM1RA8Jsl4+zGvk3EZ2s=";
-   };
- 
-+  nodejs = nodejs_24;
-+
-   npmDepsHash = "sha256-hpnmBD9fyudjc3dzxZ5L5mhkCfRbw7BaAHKGf76qVDU=";
- 
-   npmBuildScript = "test";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608122 --additional-package nixosTests.k3s.all`
+Commit: `0a629a49fc674a07c01554c705c237058e854898`
+
+---
+### `x86_64-linux`
+
+  ⏩ 6 packages marked as broken and skipped:
+
+- nixosTests.k3s.all.configuration-k3s_1_34
+- nixosTests.k3s.all.auto-deploy-k3s_1_34
+- nixosTests.k3s.all.image-upgrade-k3s_1_34
+- nixosTests.k3s.all.etcd-k3s_1_34
+- nixosTests.k3s.all.multi-node-k3s_1_34
+- nixosTests.k3s.all.single-node-k3s_1_34
+
+  ✅ 18 tests built:
+
+- nixosTests.k3s.all.auto-deploy-k3s_1_37
+- nixosTests.k3s.all.auto-deploy-k3s_1_35
+- nixosTests.k3s.all.auto-deploy-k3s_1_36
+- nixosTests.k3s.all.configuration-k3s_1_35
+- nixosTests.k3s.all.configuration-k3s_1_37
+- nixosTests.k3s.all.configuration-k3s_1_36
+- nixosTests.k3s.all.etcd-k3s_1_35
+- nixosTests.k3s.all.etcd-k3s_1_36
+- nixosTests.k3s.all.etcd-k3s_1_37
+- nixosTests.k3s.all.image-upgrade-k3s_1_35
+- nixosTests.k3s.all.image-upgrade-k3s_1_36
+- nixosTests.k3s.all.image-upgrade-k3s_1_37
+- nixosTests.k3s.all.single-node-k3s_1_35
+- nixosTests.k3s.all.single-node-k3s_1_36
+- nixosTests.k3s.all.single-node-k3s_1_37
+- nixosTests.k3s.all.multi-node-k3s_1_35
+- nixosTests.k3s.all.multi-node-k3s_1_36
+- nixosTests.k3s.all.multi-node-k3s_1_37
+
+  ✅ 3 packages built:
+
+- k3s (k3s_1_36)
+- k3s_1_37
+- k3s_1_35
