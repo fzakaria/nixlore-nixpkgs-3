@@ -1,82 +1,66 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.xone: 0.6.0 -> 0.6.2, add changelog link
-Date: Wed, 23 Dec 2026 20:10:00 +0000
-Message-ID: <606604.patch.2bcc7c5db7f2@nixpkgs.nixlore.dev>
-In-Reply-To: <606604@nixpkgs.nixlore.dev>
-References: <606604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] openssh: 10.6p2 -> 10.7p2
+Date: Mon, 28 Dec 2026 20:09:13 +0000
+Message-ID: <608642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606604/commits/2bcc7c5db7f288a7cef90900cbd4b399cfb37fc7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608642
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228200913.iR_wP-qli1MLfRafTkqEi0uanQnNi1JFnyuFESRJIQE@z>
 
-https://github.com/dlundqvist/xone/releases/tag/v0.6.1
-https://github.com/dlundqvist/xone/releases/tag/v0.6.2
+https://www.openssh.org/txt/release-10.7
 
-Changelog link allows r-ryantm to auto-link changelogs when updating
+Upstream also released 10.7p1 as 10.7p2 on accident (again): https://lists.mindrot.org/pipermail/openssh-unix-dev/2026-December/043044.html.
 
-Patch prevents build failures specifically on kernel 6.6
+Last time they did this, they just didn't release a new version (and it was a minor headache because debian's gssapi patch URL tracked it as p1, but the actual version was p2).
+
+Previously: https://github.com/NixOS/nixpkgs/pull/397626
+
+Tested:
+
+- `pkgs.openssh`
+- `pkgs.openssh.tests`
+- `pkgsStatic.openssh`
+- `pkgsStatic.openssh.tests.openssh`
+- `pkgs.openssh.override { withLdns = true; }`
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/os-specific/linux/xone/default.nix     | 12 ++++++++++--
- pkgs/os-specific/linux/xone/linux-6.6.patch | 13 +++++++++++++
- 2 files changed, 23 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/os-specific/linux/xone/linux-6.6.patch
-
-diff --git a/pkgs/os-specific/linux/xone/default.nix b/pkgs/os-specific/linux/xone/default.nix
-index e56a1b86d8f7..163516390003 100644
---- a/pkgs/os-specific/linux/xone/default.nix
-+++ b/pkgs/os-specific/linux/xone/default.nix
-@@ -7,15 +7,22 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xone";
--  version = "0.6.0";
-+  version = "0.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "dlundqvist";
-     repo = "xone";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-arvxHaUL+yWB49eBUOlB4JUhpAFCTSdx5QsLqLl7VkY=";
-+    hash = "sha256-rBGXDXx3PkuN+qSsl/oWJrqsdaUtoxowxe4OB6w3hFw=";
-   };
- 
-+  # The existing version guard catches our kernel 6.6 builds, and this fixes it
-+  # The error:
-+  # /build/source/transport/dongle.c:2288:10: error: 'struct usb_driver' has no member named 'drvwrap'
-+  patches = lib.optionals (lib.versionOlder kernel.version "6.8") [
-+    ./linux-6.6.patch
-+  ];
-+
-   setSourceRoot = ''
-     export sourceRoot=$(pwd)/${finalAttrs.src.name}
-   '';
-@@ -35,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-   installTargets = [ "modules_install" ];
- 
-   meta = {
-+    changelog = "https://github.com/dlundqvist/xone/releases/tag/${finalAttrs.src.tag}";
-     description = "Linux kernel driver for Xbox One and Xbox Series X|S accessories";
-     homepage = "https://github.com/dlundqvist/xone";
-     license = lib.licenses.gpl2Plus;
-diff --git a/pkgs/os-specific/linux/xone/linux-6.6.patch b/pkgs/os-specific/linux/xone/linux-6.6.patch
-new file mode 100644
-index 000000000000..8bf9f85feefb
---- /dev/null
-+++ b/pkgs/os-specific/linux/xone/linux-6.6.patch
-@@ -0,0 +1,13 @@
-+diff --git i/transport/dongle.c w/transport/dongle.c
-+index 156dec2..93682d7 100644
-+--- i/transport/dongle.c
-++++ w/transport/dongle.c
-+@@ -2284,7 +2284,7 @@ static struct usb_driver xone_dongle_driver = {
-+ 	.resume = xone_dongle_resume,
-+ 	.reset_resume = xone_dongle_reset_resume,
-+ 
-+-#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 8, 0)
-++#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 6, 0)
-+ 	.drvwrap.driver.shutdown = xone_dongle_shutdown,
-+ #elif LINUX_VERSION_CODE < KERNEL_VERSION(6, 11, 0)
-+ 	.driver.shutdown = xone_dongle_shutdown,
+GitHub: https://github.com/NixOS/nixpkgs/pull/608642
+base-commit: 93a9d50c148fbea01747a9923e05c62474bf4d83
