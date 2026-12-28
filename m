@@ -1,34 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basalt-llm: 0.9.0 -> 0.11.0
-Date: Mon, 28 Dec 2026 14:33:27 +0000
-Message-ID: <608499.c8153646735@nixpkgs.nixlore.dev>
-In-Reply-To: <608499@nixpkgs.nixlore.dev>
-References: <608499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] abseil-cpp_2026*: add {cmake,pkg}ConfigModules and tests
+Date: Mon, 28 Dec 2026 14:34:31 +0000
+Message-ID: <608481.c8153675780@nixpkgs.nixlore.dev>
+In-Reply-To: <608481@nixpkgs.nixlore.dev>
+References: <608481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608499#issuecomment-8153646735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608481#issuecomment-8153675780
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 608499`
-Commit: `262c81c2ffa232601f7079f1489645f8dad682b4`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- basalt-llm
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- basalt-llm
+Does it really make sense to hard-code all those module names?
