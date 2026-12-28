@@ -1,62 +1,39 @@
-From: "Marc Jakobi" <marc@jakobi.dev>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lux-cli: 0.55.10 -> 0.55.13
+Subject: [PATCH 1/1] ergochat: 2.19.1 -> 2.19.2
 Date: Mon, 28 Dec 2026 20:02:12 +0000
-Message-ID: <608637.patch.e43887bbafe6@nixpkgs.nixlore.dev>
-In-Reply-To: <608637@nixpkgs.nixlore.dev>
-References: <608637@nixpkgs.nixlore.dev>
+Message-ID: <608638.patch.5b9cb741fff2@nixpkgs.nixlore.dev>
+In-Reply-To: <608638@nixpkgs.nixlore.dev>
+References: <608638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608637/commits/e43887bbafe651384c9675e35b443423f7954bb8
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608638/commits/5b9cb741fff29a6f91fd7c59b1dcf8185a1eeb39
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 67727e46645ef2173277b03961a3ef22c72c17eb)
 ---
- pkgs/by-name/lu/lux-cli/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/er/ergochat/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
-index 533df3b20555..9801d27ed06c 100644
---- a/pkgs/by-name/lu/lux-cli/package.nix
-+++ b/pkgs/by-name/lu/lux-cli/package.nix
-@@ -6,7 +6,7 @@
-   gpgme,
-   installShellFiles,
-   lib,
--  libgit2,
-+  libgit2_2,
-   libgpg-error,
-   lua5_5,
-   makeWrapper,
-@@ -21,18 +21,18 @@
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lux-cli";
+diff --git a/pkgs/by-name/er/ergochat/package.nix b/pkgs/by-name/er/ergochat/package.nix
+index 8586579a58d5..cdd09bd44fa6 100644
+--- a/pkgs/by-name/er/ergochat/package.nix
++++ b/pkgs/by-name/er/ergochat/package.nix
+@@ -11,13 +11,13 @@
  
--  version = "0.55.10";
-+  version = "0.55.13";
+ buildGoModule (finalAttrs: {
+   pname = "ergo";
+-  version = "2.19.1";
++  version = "2.19.2";
  
    src = fetchFromGitHub {
-     owner = "lumen-oss";
-     repo = "lux";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ae+qdsVDyP3+YKqX9zqgfuFsKHsXdMcaiGdHuo20Prw=";
-+    hash = "sha256-1gkkezcyNS7UCmcjn7kGtych4HWXw4JJuqDtwwElhB4=";
+     owner = "ergochat";
+     repo = "ergo";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-yzGLOpECalSOv1zBpVkyDlHGaHSsQNsAoNa2jgLpsgM=";
++    sha256 = "sha256-sm90NRqSWGxDuvS6prW+/p+qaNuxpnZFTS6e0jRRGio=";
    };
  
-   buildAndTestSubdir = "lux-cli";
- 
--  cargoHash = "sha256-8gzDKdJv+P08XacQYsXvXgosiyTOBPMAZSIvY/in/yo=";
-+  cargoHash = "sha256-nIaswWvw6zb7bsrdqVZ4YzH10APEngwMYof5f//G5jQ=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
-@@ -50,7 +50,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildInputs = [
-     gnupg
-     gpgme
--    libgit2
-+    libgit2_2
-     libgpg-error
-     openssl
-     zstd
+   tags = [
