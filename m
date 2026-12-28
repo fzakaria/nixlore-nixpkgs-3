@@ -1,45 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] theia-ide: init at 1.78.100
-Date: Mon, 28 Dec 2026 11:18:49 +0000
-Message-ID: <561191.c8148498901@nixpkgs.nixlore.dev>
-In-Reply-To: <561191@nixpkgs.nixlore.dev>
-References: <561191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hackernews-tui: change meta.mainProgram
+Date: Mon, 28 Dec 2026 11:20:08 +0000
+Message-ID: <608422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561191#issuecomment-8148498901
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608422
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Fixes https://github.com/NixOS/nixpkgs/issues/608421
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+## Things done
 
-Command: `nixpkgs-review pr 561191`
-Commit: [`435e985a7b2dd06243fd9b2520cbcbe2e7b85dfa`](https://github.com/NixOS/nixpkgs/commit/435e985a7b2dd06243fd9b2520cbcbe2e7b85dfa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/435e985a7b2dd06243fd9b2520cbcbe2e7b85dfa..pull/561191/head))
-Merge: [`f5796313be8ef87ab27cafff2db74cbc0406d082`](https://github.com/NixOS/nixpkgs/commit/f5796313be8ef87ab27cafff2db74cbc0406d082)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @chvp (42220376)
-Logs: https://github.com/chvp/nixpkgs-review-gha/actions/runs/52264140910/attempts/5
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- theia-ide
-- theia-ide-with-plugins
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- theia-ide
-- theia-ide-with-plugins
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- theia-ide
-- theia-ide-with-plugins
+GitHub: https://github.com/NixOS/nixpkgs/pull/608422
+base-commit: f9eb1c1ac6aa588d61ccaaa5cbc9797c66b4ce13
