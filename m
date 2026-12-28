@@ -1,27 +1,17 @@
 From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] userborn: 1.0.1 -> 1.1.0
-Date: Mon, 28 Dec 2026 10:29:51 +0000
-Message-ID: <608279.rc5072846041@nixpkgs.nixlore.dev>
-In-Reply-To: <608279.rc5070882684@nixpkgs.nixlore.dev>
-References: <608279@nixpkgs.nixlore.dev> <608279.rc5070882684@nixpkgs.nixlore.dev>
+Date: Mon, 28 Dec 2026 10:30:16 +0000
+Message-ID: <608279.r6529078041@nixpkgs.nixlore.dev>
+In-Reply-To: <608279@nixpkgs.nixlore.dev>
+References: <608279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608279#discussion_r5072846041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608279#pullrequestreview-6529078041
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-> @@ -1417,11 +1417,11 @@
-> [...]
->    "turbot_turbot": {
-> -    "hash": "sha256-JozO/SYYGTivt/l3nfAygBuyvHwbbRyrgh6dE62wXiM=",
-> +    "hash": "sha256-LGEIu7um5MnnV3TUv+r656/gc36QSAdTVg6W+nnCq/c=",
->      "homepage": "https://registry.terraform.io/providers/turbot/turbot",
->      "owner": "turbot",
->      "repo": "terraform-provider-turbot",
-> -    "rev": "v1.14.3",
-> +    "rev": "v1.15.0",
+Approved.
 
-I rebased to get rid of the extra commit, it was already on master.
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
