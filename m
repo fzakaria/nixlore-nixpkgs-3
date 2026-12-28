@@ -1,109 +1,93 @@
 From: "alejandro-angulo" <alejandro-angulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python3Packages.python-roborock
-Date: Mon, 28 Dec 2026 03:32:30 +0000
-Message-ID: <608328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-roborock: 7.26.1 -> 7.41.0
+Date: Mon, 28 Dec 2026 03:20:01 +0000
+Message-ID: <608326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326
 X-GitHub-Login: alejandro-angulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228032001.leXICjJV9MIg9mSrZPkKHSiZ_DpYMKPhy6c4zi95QQs@z>
 
-### Nixpkgs version
+Resolves #608328
 
-- Unstable (27.05)
+Diff: https://github.com/Python-roborock/python-roborock/compare/v7.26.1...v7.41.0
 
-### Steps to reproduce
+Changelog: https://github.com/Python-roborock/python-roborock/blob/v7.41.0/CHANGELOG.md
 
-`nix build` fails because the `pycryptodome` dependency cannot be satisfied.
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/358827307
-
-### Relevant log output
-
-```console
-Sourcing python-remove-tests-dir-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing pypa-build-hook
-Using pypaBuildPhase
-Sourcing python-runtime-deps-check-hook
-Using pythonRuntimeDepsCheckHook
-Sourcing pypa-install-hook
-Using pypaInstallPhase
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing python-metadata-check-hook.sh
-Using pythonMetadataCheckPhase
-Sourcing python-namespaces-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing pytest-check-hook
-Using pytestCheckPhase
-Running phase: unpackPhase
-unpacking source archive /nix/store/gkrrzbvbwa0w7hycdygi6vg5g4296cxs-source
-source root is source
-setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/uv.lock"
-Running phase: patchPhase
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-no configure script, doing nothing
-Running phase: buildPhase
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-[1m* Getting build dependencies for wheel...[0m
-[1m* Building wheel...[0m
-[1m[92mSuccessfully built [4mpython_roborock-7.26.1-py3-none-any.whl[0m[1m[92m[0m
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for python_roborock-7.26.1-py3-none-any.whl
-  - pycryptodome~=3.18 not satisfied by version 4.6.0
+Version 7.26.1 was failing to build for me because `pycrptodome` 4 was not supported (see failing build output below). `python-roborock` loosened its `pycryptodome` constraint to accept version 4 in 7.27.0 (see this commit: https://github.com/Python-roborock/python-roborock/commit/aaea7959961f2c5382a4ebf6661ec4b77b31d88a ). I figured I might as well bump to the latest version while I'm in here.
 ```
+❯ nix build .#legacyPackages.x86_64-linux.python314Packages.python-roborock
+error: Cannot build '/nix/store/8k39jhv9sgk61b2piiiyqlyx0ws8f4gp-python3.14-python-roborock-7.26.1.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/1007xrlp7wcbk32ym7pdfga65601gy7d-python3.14-python-roborock-7.26.1-dist
+         /nix/store/dmzmw4phknaxqni894ycqhyfg8845xzw-python3.14-python-roborock-7.26.1
+       Last 25 log lines:
+       > Sourcing python-namespaces-hook
+       > Sourcing python-catch-conflicts-hook.sh
+       > Sourcing pytest-check-hook
+       > Using pytestCheckPhase
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/gkrrzbvbwa0w7hycdygi6vg5g4296cxs-source
+       > source root is source
+       > setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/uv.lock"
+       > Running phase: patchPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > no configure script, doing nothing
+       > Running phase: buildPhase
+       > Executing pypaBuildPhase
+       > Creating a wheel...
+       > pypa build flags: --no-isolation --outdir dist/ --wheel
+       > * Getting build dependencies for wheel...
+       > * Building wheel...
+       > Successfully built python_roborock-7.26.1-py3-none-any.whl
+       > Finished creating a wheel...
+       > Finished executing pypaBuildPhase
+       > Running phase: pythonRuntimeDepsCheckHook
+       > Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for python_roborock-7.26.1-py3-none-any.whl
+       >   - pycryptodome~=3.18 not satisfied by version 4.6.0
+       For full logs, run:
+         nix log /nix/store/8k39jhv9sgk61b2piiiyqlyx0ws8f4gp-python3.14-python-roborock-7.26.1.drv
+```
+## Things done
 
-### Additional context
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-_No response_
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.3.7, NixOS, 27.05 (Axolotl), 27.05.20261215.0e38b80`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.6`
- - nixpkgs: `/nix/store/7h7rlkx7mp8w7v5ga1vpzizh8knmrxkp-source`
-
-### Notify maintainers
-
-@fabaff
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/608328
+GitHub: https://github.com/NixOS/nixpkgs/pull/608326
+base-commit: 7da7c1177762fc60baddae6b8620dd10a6f29d3a
