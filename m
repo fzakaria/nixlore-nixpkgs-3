@@ -1,40 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/73] python3Packages.pylaunches: use pytest 9.1
-Date: Mon, 28 Dec 2026 20:15:21 +0000
-Message-ID: <608646.patch.3a729696423b@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/73] python3Packages.pytile: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:15:22 +0000
+Message-ID: <608646.patch.4c212f1e1936@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/3a729696423bc29529f9e4c33c9610d5b1601732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/4c212f1e193660e2426ac1793b4f8212b85794cd
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylaunches/default.nix | 4 ++--
+ pkgs/development/python-modules/pytile/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylaunches/default.nix b/pkgs/development/python-modules/pylaunches/default.nix
-index 96d739a9a48a..3fb40ce860f3 100644
---- a/pkgs/development/python-modules/pylaunches/default.nix
-+++ b/pkgs/development/python-modules/pylaunches/default.nix
-@@ -5,7 +5,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/pytile/default.nix b/pkgs/development/python-modules/pytile/default.nix
+index 0e4254a3fb54..b8f24023faff 100644
+--- a/pkgs/development/python-modules/pytile/default.nix
++++ b/pkgs/development/python-modules/pytile/default.nix
+@@ -8,7 +8,7 @@
    poetry-core,
+   pytest-aiohttp,
+   pytest-asyncio,
 -  pytestCheckHook,
 +  pytest9_1CheckHook,
-   pytest-asyncio,
+   yarl,
  }:
  
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
      aresponses
+     pytest-aiohttp
+     pytest-asyncio
 -    pytestCheckHook
 +    pytest9_1CheckHook
-     pytest-asyncio
    ];
  
+   disabledTestPaths = [
