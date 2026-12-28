@@ -1,19 +1,29 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Sha1rholder" <Sha1rholder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro.tyrquake: init at 0-unstable-2027-01-01
-Date: Fri, 01 Jan 2027 15:05:22 +0000
-Message-ID: <610184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] deepseek-harness-desktop: init at 0.4.0-rc.2
+Date: Mon, 28 Dec 2026 20:30:10 +0000
+Message-ID: <608649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610184
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608649
+X-GitHub-Login: Sha1rholder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101150522.Dn95GIiwZcxvqsO8Dokd2v2jSX68Hor1mHeV66C4HGM@z>
+Message-ID: <20261228203010.RfRSy_9evao6LI9e3bVVxMY1OkrDHBzIBhvdMPRJXM0@z>
 
-supersedes https://github.com/NixOS/nixpkgs/pull/524934
+Added package `deepseek-harness-desktop`
 
-init [libretro.tyrquake](https://github.com/libretro/tyrquake), Port of TyrQuake to libretro
+https://www.deepseek.com/harness/
+
+DSH Desktop is open-source, but I'm not building it from source because the commit recorded in the official AppImage doesn't exist in the public GitHub repo.
+
+---
+
+[Persistent terminal (deepseek-ai/deepseek-harness#1913)](https://github.com/deepseek-ai/deepseek-harness/discussions/1913): The package replaces the hard-coded `/bin/bash` path in the persistent terminal with Bash from the Nix store.
+
+[Default workspace on minimal Linux installations (deepseek-ai/deepseek-harness#16218)](https://github.com/deepseek-ai/deepseek-harness/discussions/16218): The package supplies `xdg-user-dir` and falls back to `~/Documents` only when `user-dirs.dirs` is absent.
+
+Bundled `libvips-cpp.so*` in `sharp`: The package restores the untouched `libvips-cpp.so*` after `autoPatchelf` in `postFixup`, as `patchelf` corrupts its ELF layout and causes segfaults on `dlopen`.
 
 ## Things done
 
@@ -21,12 +31,12 @@ init [libretro.tyrquake](https://github.com/libretro/tyrquake), Port of TyrQuake
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -50,5 +60,5 @@ init [libretro.tyrquake](https://github.com/libretro/tyrquake), Port of TyrQuake
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610184
+GitHub: https://github.com/NixOS/nixpkgs/pull/608649
 base-commit: 108911158a057d87fa7375acfd745a03d0bc51aa
