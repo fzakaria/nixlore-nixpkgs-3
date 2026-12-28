@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "spk" <spk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Implement automatic DTB selection on boot
-Date: Mon, 28 Dec 2026 09:20:04 +0000
-Message-ID: <608396.r6528323634@nixpkgs.nixlore.dev>
-In-Reply-To: <608396@nixpkgs.nixlore.dev>
-References: <608396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] blackfire: 2026.12.1 -> 2026.12.2
+Date: Mon, 28 Dec 2026 09:20:09 +0000
+Message-ID: <608394.c8145544272@nixpkgs.nixlore.dev>
+In-Reply-To: <608394@nixpkgs.nixlore.dev>
+References: <608394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608396#pullrequestreview-6528323634
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608394#issuecomment-8145544272
+X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+@NixOS/nixpkgs-merge-bot merge
