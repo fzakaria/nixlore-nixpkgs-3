@@ -1,55 +1,78 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] openssh: clean up and move to by-name
-Date: Mon, 28 Dec 2026 23:21:27 +0000
-Message-ID: <608718@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] openssh: 10.6p2 -> 10.7p2
+Date: Mon, 28 Dec 2026 23:21:28 +0000
+Message-ID: <608718.patch.c41e65831871@nixpkgs.nixlore.dev>
+In-Reply-To: <608718@nixpkgs.nixlore.dev>
+References: <608718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718/commits/c41e6583187118799bea40d300cc2d566bd900be
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on https://github.com/NixOS/nixpkgs/pull/608642
-
-- `openssh:10.7p2:*` is now `openssh:10.7:p2`, the form NVD uses (e.g. `openssh:10.6:p2`). Also sets `product` so HPN and GSSAPI match OpenSSH CVEs.
-- The source URL, patches and ldns flag now follow overridden `version`s. Overriding to 10.6p2 no longer silently skips the 10.6 patches.
-- Removed `opensshPackages` since `by-name` doesn't allow `openssh` to be an override of it. Anyone switching to the top-level packages will have their `/etc/ssh` config applied, which was silently ignored before.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608718
-base-commit: 8cf47130718914e60395f3aac155677b2682833b
+ pkgs/tools/networking/openssh/common.nix  |  7 +++++--
+ pkgs/tools/networking/openssh/default.nix | 16 +++++++++++++---
+ 2 files changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+index 74a807716d71..1467c8a060cd 100644
+--- a/pkgs/tools/networking/openssh/common.nix
++++ b/pkgs/tools/networking/openssh/common.nix
+@@ -74,7 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # See discussion in https://github.com/NixOS/nixpkgs/pull/16966
+     ./dont_create_privsep_path.patch
+-
++  ]
++  ++ lib.optionals (lib.versions.majorMinor version == "10.6") [
+     # Fix the build with --without-openssl (linkOpenssl = false) in 10.6p2.
+     (fetchpatch {
+       name = "openssh-auth-passwd-include-stdlib.patch";
+@@ -163,7 +164,9 @@ stdenv.mkDerivation (finalAttrs: {
+   )
+   ++ lib.optional stdenv.hostPlatform.isDarwin "--disable-libutil"
+   ++ lib.optional (!linkOpenssl) "--without-openssl"
+-  ++ lib.optional withLdns "--with-ldns"
++  ++ lib.optional withLdns (
++    if lib.versionAtLeast version "10.7" then "--with-experimental-ldns" else "--with-ldns"
++  )
+   ++ lib.optional stdenv.hostPlatform.isOpenBSD "--with-bsd-auth"
+   ++ lib.optional withLinuxMemlock "--with-linux-memlock-onfault"
+   ++ lib.optional withAudit "--with-audit=linux"
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index 8c4742c6e764..5299f2971ed6 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -9,16 +9,26 @@ let
+   common = opts: callPackage (import ./common.nix opts) { };
+ 
+   # Gets the OpenSSH mirror URL.
+-  urlFor = version: "mirror://openbsd/OpenSSH/portable/openssh-${version}.tar.gz";
++  urlFor =
++    version:
++    let
++      urlBase = "mirror://openbsd/OpenSSH/portable";
++    in
++    {
++      # Version line is `OpenSSH_10.7p2, OpenSSL 3.5.10 1 Dec 2026`, seems a release mistake:
++      # https://lists.mindrot.org/pipermail/openssh-unix-dev/2026-December/043044.html
++      "10.7p2" = "${urlBase}/openssh-10.7p1.tar.gz";
++    }
++    .${version} or "${urlBase}/openssh-${version}.tar.gz";
+ in
+ {
+   openssh = common rec {
+     pname = "openssh";
+-    version = "10.6p2";
++    version = "10.7p2";
+ 
+     src = fetchurl {
+       url = urlFor version;
+-      hash = "sha256-muRIcgkM8vBrPPn/FH5/FvMJZxNAdj7S+ZJIOYrinVs=";
++      hash = "sha256-FvkQB64LlzC6+qLV8uzwheA+gV0sQoPDJbS/uyDRJGA=";
+     };
+ 
+     extraPatches = [
