@@ -1,28 +1,29 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "MishowHD" <MishowHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mcuboot-imgtool: fix pname to match dist metadata
-Date: Mon, 28 Dec 2026 11:32:32 +0000
-Message-ID: <608425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python3Packages.angr: 10.0.8 -> 10.0.10
+Date: Mon, 28 Dec 2026 11:41:41 +0000
+Message-ID: <608430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608425
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608430
+X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228113232.bA4GRvPhXKdF-Abl6m7i3W7EVptsYQ0kS-QMPrnUOm0@z>
+Message-ID: <20261228114141.Owi9SLr2kNtbyo5ybz_GYrF_Y02syox5-8GFDZd5zL4@z>
 
+Update angr and it's dependencies and put myself as mantainer.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -47,5 +48,5 @@ Message-ID: <20261228113232.bA4GRvPhXKdF-Abl6m7i3W7EVptsYQ0kS-QMPrnUOm0@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608425
+GitHub: https://github.com/NixOS/nixpkgs/pull/608430
 base-commit: 310953000f22b59b61974296ee4ebd4d0236a7e0
