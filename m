@@ -1,18 +1,24 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] systemd: set udev /dev/kvm default mode to 0660
-Date: Mon, 10 Aug 2026 19:58:54 +0000
-Message-ID: <550583.c5245289182@nixpkgs.nixlore.dev>
-In-Reply-To: <550583@nixpkgs.nixlore.dev>
-References: <550583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/slskd: avoid colliding ReadWritePaths / ReadOnlyPaths
+Date: Mon, 28 Dec 2026 16:39:20 +0000
+Message-ID: <608564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583#issuecomment-5245289182
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608564
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260810195854.8JDi4IeM4ZKht2jWUw3qQsnDPBLF2f9R4G_OrKqqPhM@z>
+Message-ID: <20261228163920.3DuSBEgng8R3XOh1UlI_qP8pqqBMW6Gcpke8aMQJ7LQ@z>
 
-> Do we know if this will conflict with nixos vm tests?
+Fixes #604215
 
-@LordGrimmauld wanted to test that, hence the explicit review request
+Not tested yet.
+
+Share directories won't be added in ReadOnlyPaths if they're also Incomplete/Download directories.
+
+@melvyn2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608564
+base-commit: 9e346042e360305cbb8f679bd25b9d014e457f8f
