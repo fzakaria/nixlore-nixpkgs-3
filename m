@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] cargo-limit: 0.0.13 -> 0.0.14
-Date: Mon, 28 Dec 2026 10:59:58 +0000
-Message-ID: <608417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-limit: 0.0.13 -> 0.0.14
+Date: Mon, 28 Dec 2026 10:59:59 +0000
+Message-ID: <608417.patch.0d9fb092ecc0@nixpkgs.nixlore.dev>
+In-Reply-To: <608417@nixpkgs.nixlore.dev>
+References: <608417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608417/commits/0d9fb092ecc0c1f6272b4b80e46ab0f61a3ae3c3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #607154.
+Changelog: https://github.com/cargo-limit/cargo-limit/compare/0.0.13...0.0.14
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit e1220bac7854b467f460bf4c2f0d6e7bd646ba6e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608417
-base-commit: c7b7de2e4a02592ac12d3a4b7b9bff74b40954ae
+ pkgs/by-name/ca/cargo-limit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cargo-limit/package.nix b/pkgs/by-name/ca/cargo-limit/package.nix
+index 46a79557c186..cfc653e37d43 100644
+--- a/pkgs/by-name/ca/cargo-limit/package.nix
++++ b/pkgs/by-name/ca/cargo-limit/package.nix
+@@ -7,16 +7,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cargo-limit";
+-  version = "0.0.13";
++  version = "0.0.14";
+ 
+   src = fetchFromGitHub {
+     owner = "cargo-limit";
+     repo = "cargo-limit";
+     tag = finalAttrs.version;
+-    sha256 = "sha256-mtVH+jvB2S/TLv+hpWXlwux13VTI6aKrXwnSbgRPSas=";
++    sha256 = "sha256-H9HGh6nP/MGeSnheGF5PnmIWetS+g4FRgDtTa3I6qfo=";
+   };
+ 
+-  cargoHash = "sha256-FQJ5DpA7vKtviwtYfmmvY50vMY21QsJk+9pi0iX9eWY=";
++  cargoHash = "sha256-AWcmzq949PYNg3f3BdNPVz+OKMo6G23jZlHtorJwaac=";
+ 
+   cargoTestFlags = [
+     "--lib"
