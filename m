@@ -1,17 +1,38 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/journald: add namespaces option
-Date: Mon, 28 Dec 2026 16:21:51 +0000
-Message-ID: <570239.r6533180240@nixpkgs.nixlore.dev>
-In-Reply-To: <570239@nixpkgs.nixlore.dev>
-References: <570239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vllm: 0.35.0 -> 0.36.0
+Date: Mon, 28 Dec 2026 16:22:00 +0000
+Message-ID: <608277.c8156702016@nixpkgs.nixlore.dev>
+In-Reply-To: <608277@nixpkgs.nixlore.dev>
+References: <608277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239#pullrequestreview-6533180240
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608277#issuecomment-8156702016
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: andir <andir@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608277`
+Commit: `5479be0bbf06ef0b0c1ecf189dcce1ba822a665f`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- vllm (python314Packages.vllm)
+- python314Packages.torchrl
+- python314Packages.kserve
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- vllm (python314Packages.vllm)
+- python314Packages.torchrl
+- python314Packages.kserve
