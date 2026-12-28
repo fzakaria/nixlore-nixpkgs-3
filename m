@@ -1,22 +1,34 @@
-From: "KFearsoff" <KFearsoff@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: add database to systemd Requires
-Date: Mon, 28 Dec 2026 22:41:25 +0000
-Message-ID: <608545.c8166666528@nixpkgs.nixlore.dev>
-In-Reply-To: <608545@nixpkgs.nixlore.dev>
-References: <608545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildlauncher: init at 1.20.0
+Date: Mon, 28 Dec 2026 22:41:33 +0000
+Message-ID: <608696.c8166669938@nixpkgs.nixlore.dev>
+In-Reply-To: <608696@nixpkgs.nixlore.dev>
+References: <608696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608545#issuecomment-8166666528
-X-GitHub-Login: KFearsoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608696#issuecomment-8166669938
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This will break with `database.type = postgresql` and a remote DB. `After=` with non-existing units is OK, however `requires` breaks hard.
+## :white_check_mark: `nixpkgs-review` result
 
-Oh, oops ><
-This is a pretty obvious issue that we've somehow overlooked. We'll think of if there is a way to detect locally-running database that isn't ugly-looking, and if there isn't, we suppose we'll close the MR. Thanks for catching it early!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-> That being said, is Grafana actually having trouble with stale DB connections? That sounds like an upstream bug.
+Command: `nixpkgs-review pr 608696`
+Commit: [`29fa95ef6c9ecde43f839c22b056855feae7d724`](https://github.com/NixOS/nixpkgs/commit/29fa95ef6c9ecde43f839c22b056855feae7d724) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/29fa95ef6c9ecde43f839c22b056855feae7d724..pull/608696/head))
+Merge: [`f01ef751baac7a943739e112fafe345e0f033885`](https://github.com/NixOS/nixpkgs/commit/f01ef751baac7a943739e112fafe345e0f033885)
 
-Stale connections are fine; it's more propagation of stop behavior that interests us. When a database is "obviously" down (on the same host and taken down for maintenance), Grafana doesn't really work. Propagating restarts is not strictly necessary we suppose, though might as well, since services are tightly coupled already.
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/52400152338/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- buildlauncher
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
