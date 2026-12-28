@@ -1,40 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/73] python3Packages.skoda-public-api: use pytest 9.1
-Date: Mon, 28 Dec 2026 20:15:45 +0000
-Message-ID: <608646.patch.86e44c232a22@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/73] python3Packages.pytautulli: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:15:46 +0000
+Message-ID: <608646.patch.a77b3c5c0133@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/86e44c232a226e339805402fcf26e5a8e6d5fdba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/a77b3c5c01335bfd1116f06dae94fd7e70196503
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/skoda-public-api/default.nix | 4 ++--
+ pkgs/development/python-modules/pytautulli/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/skoda-public-api/default.nix b/pkgs/development/python-modules/skoda-public-api/default.nix
-index f4764c343653..13aff80e8e00 100644
---- a/pkgs/development/python-modules/skoda-public-api/default.nix
-+++ b/pkgs/development/python-modules/skoda-public-api/default.nix
-@@ -9,7 +9,7 @@
-   pydantic,
-   pygments,
+diff --git a/pkgs/development/python-modules/pytautulli/default.nix b/pkgs/development/python-modules/pytautulli/default.nix
+index 6ebf1dfab5fc..b3e4a4267065 100644
+--- a/pkgs/development/python-modules/pytautulli/default.nix
++++ b/pkgs/development/python-modules/pytautulli/default.nix
+@@ -5,7 +5,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
    pytest-asyncio,
 -  pytestCheckHook,
 +  pytest9_1CheckHook,
-   pyyaml,
    setuptools,
  }:
-@@ -45,7 +45,7 @@ buildPythonPackage (finalAttrs: {
-   nativeCheckInputs = [
-     aresponses
-     pytest-asyncio
--    pytestCheckHook
-+    pytest9_1CheckHook
-   ];
  
-   # These tests call the live Škoda test API.
+@@ -40,7 +40,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   dependencies = [ aiohttp ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [ pytest9_1CheckHook ];
+ 
+   checkInputs = [
+     aresponses
