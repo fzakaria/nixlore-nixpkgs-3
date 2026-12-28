@@ -1,40 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/52] python3Packages.gridnet: use pytest 9.1
-Date: Mon, 28 Dec 2026 20:15:21 +0000
-Message-ID: <608646.patch.34e35876d51c@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/52] python3Packages.pylaunches: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:15:22 +0000
+Message-ID: <608646.patch.f24f451f5a97@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/34e35876d51cd8465d923d7174f1ec832d59c837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/f24f451f5a97a7bb969fa8cd834f87cf399212da
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gridnet/default.nix | 4 ++--
+ pkgs/development/python-modules/pylaunches/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gridnet/default.nix b/pkgs/development/python-modules/gridnet/default.nix
-index 6a784b868760..7ba0e4b7427d 100644
---- a/pkgs/development/python-modules/gridnet/default.nix
-+++ b/pkgs/development/python-modules/gridnet/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/development/python-modules/pylaunches/default.nix b/pkgs/development/python-modules/pylaunches/default.nix
+index 96d739a9a48a..3fb40ce860f3 100644
+--- a/pkgs/development/python-modules/pylaunches/default.nix
++++ b/pkgs/development/python-modules/pylaunches/default.nix
+@@ -5,7 +5,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
    poetry-core,
-   pytest-asyncio,
-   pytest-cov-stub,
 -  pytestCheckHook,
 +  pytest9_1CheckHook,
-   yarl,
+   pytest-asyncio,
  }:
  
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
      aresponses
-     pytest-asyncio
-     pytest-cov-stub
 -    pytestCheckHook
 +    pytest9_1CheckHook
+     pytest-asyncio
    ];
  
-   pythonImportsCheck = [ "gridnet" ];
