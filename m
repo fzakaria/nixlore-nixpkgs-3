@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/63] perlPackages.NetSSLeay: 1.97_01 -> 2.00
-Date: Mon, 28 Dec 2026 03:12:39 +0000
-Message-ID: <608321.patch.b8d96584cbe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/63] perl: vendor CPAN distributions before applying patches
+Date: Mon, 28 Dec 2026 03:12:40 +0000
+Message-ID: <608321.patch.a4cfabbdde02@nixpkgs.nixlore.dev>
 In-Reply-To: <608321@nixpkgs.nixlore.dev>
 References: <608321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/b8d96584cbe3f884f2e4713789e54a38293268ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/a4cfabbdde029d41de4a8b3489471c7586279b17
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- pkgs/top-level/perl-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/interpreters/perl/interpreter.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 525f530d499e..2b33f36bfce4 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -26671,20 +26671,20 @@ with self;
+diff --git a/pkgs/development/interpreters/perl/interpreter.nix b/pkgs/development/interpreters/perl/interpreter.nix
+index 2be556cb801f..7a224116b3bd 100644
+--- a/pkgs/development/interpreters/perl/interpreter.nix
++++ b/pkgs/development/interpreters/perl/interpreter.nix
+@@ -135,6 +135,7 @@ stdenv.mkDerivation (
  
-   NetSSLeay = buildPerlPackage {
-     pname = "Net-SSLeay";
--    version = "1.97_01";
-+    version = "2.00";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/C/CH/CHRISN/Net-SSLeay-1.97_01.tar.gz";
--      hash = "sha256-G2Rj0KW3NuzaOTMQxeS9BVCDFJNxF7f0m0yQ7PGkbN4=";
-+      url = "mirror://cpan/authors/id/C/CH/CHRISN/Net-SSLeay-2.00.tar.gz";
-+      hash = "sha256-YnaW91Zl2F9q0KG0a74eKuwNTmoZTZtxaMgfR334kj8=";
-     };
-     buildInputs = [
-       pkgs.openssl
-       pkgs.zlib
-     ];
--    doCheck = false; # Test performs network access.
-+    env.PERL_MM_USE_DEFAULT = 1; # Decline external tests.
-     preConfigure = ''
-       mkdir openssl
-       ln -s ${lib.getLib pkgs.openssl}/lib openssl
--      ln -s ${pkgs.openssl.bin}/bin openssl
-+      ln -s ${buildPackages.openssl.bin}/bin openssl
-       ln -s ${pkgs.openssl.dev}/include openssl
-       export OPENSSL_PREFIX=$(realpath openssl)
-     '';
+     outputChecks.out.disallowedReferences = [ stdenv.cc ];
+ 
++    prePatch = replaceVendoredPerlDistributions;
+     patches = commonPatches;
+ 
+     # This is not done for native builds because pwd may need to come from
+@@ -153,7 +154,6 @@ stdenv.mkDerivation (
+               --replace "/bin/pwd" "$(type -P pwd)"
+           ''
+       )
+-      + replaceVendoredPerlDistributions
+       + ''
+         # Perl's build system uses the src variable, and its value may end up in
+         # the output in some cases (when cross-compiling).
