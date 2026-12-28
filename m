@@ -1,34 +1,24 @@
-From: "Marc Jakobi" <marc@jakobi.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lux-cli: update description
+Subject: [PATCH 0/1] [Backport release-26.11] ergochat: 2.19.1 -> 2.19.2
 Date: Mon, 28 Dec 2026 20:02:11 +0000
-Message-ID: <608637.patch.b3dd0e92a91f@nixpkgs.nixlore.dev>
-In-Reply-To: <608637@nixpkgs.nixlore.dev>
-References: <608637@nixpkgs.nixlore.dev>
+Message-ID: <608638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608637/commits/b3dd0e92a91fe9f702a3a68dede9f7dccee9eb7c
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608638
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lux-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #608091.
 
-diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
-index a41b8327b52e..533df3b20555 100644
---- a/pkgs/by-name/lu/lux-cli/package.nix
-+++ b/pkgs/by-name/lu/lux-cli/package.nix
-@@ -99,9 +99,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   __darwinAllowLocalNetworking = true;
- 
-   meta = {
--    description = "Luxurious package manager for Lua";
-+    description = "Luxurious package manager for Lua and Luau";
-     longDescription = ''
--      A modern package manager for Lua.
-+      A modern package manager for Lua and Luau.
-       compatible with luarocks.org and the Rockspec specification,
-       with first-class support for Nix and Neovim.
-     '';
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608638
+base-commit: 00f59da4a5c963d39838379b07e7919da5548268
