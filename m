@@ -1,86 +1,47 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "jeremy-albinet" <jeremy-albinet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hdf5plugin: fix sperr test
-Date: Mon, 28 Dec 2026 16:53:33 +0000
-Message-ID: <608550.c8157573850@nixpkgs.nixlore.dev>
-In-Reply-To: <608550@nixpkgs.nixlore.dev>
-References: <608550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] moon: fix build with rust 1.100
+Date: Mon, 28 Dec 2026 16:53:56 +0000
+Message-ID: <608577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608550#issuecomment-8157573850
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608577
+X-GitHub-Login: jeremy-albinet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `npb` result for [#608550](https://github.com/NixOS/nixpkgs/pull/608550)
+moon 2.6.10 fails to build with rustc 1.100:
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/52332113949/attempts/1
+    Compiling git-url-parse v0.6.0
+    error[E0038]: the trait `Parser` is not dyn compatible
+       --> .../git-url-parse-0.6.0/src/types/spec.rs:374:10
+    error: could not compile `git-url-parse` (lib) due to 6 previous errors
 
-#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 6bf0fe1585bfaa1d0254b81b2a3106e955a949ba → 6bf0fe1585bfaa1d0254b81b2a3106e955a949ba\* (`aarch64-linux`, `x86_64-linux`)
+Fix from the open git-url-parse-rs upstream PR: https://github.com/tjtelan/git-url-parse-rs/pull/84.
 
-Expand this for more info
+moon dropped git-url-parse for gix, so moon 3.x will not need the patch.
 
-To reproduce this, run:
-```sh
-npb -s aarch64-linux -s x86_64-linux --base 6bf0fe1585bfaa1d0254b81b2a3106e955a949ba --head 6bf0fe1585bfaa1d0254b81b2a3106e955a949ba --patch /dev/stdin <<'PATCH'
-diff --git a/pkgs/development/python-modules/hdf5plugin/default.nix b/pkgs/development/python-modules/hdf5plugin/default.nix
-index e6129501026710655a661bd00dc7ed94f11f024d..09170821655aa47ae6395bbd109ea4e08b02059a 100644
---- a/pkgs/development/python-modules/hdf5plugin/default.nix
-+++ b/pkgs/development/python-modules/hdf5plugin/default.nix
-@@ -78,6 +78,12 @@ buildPythonPackage (finalAttrs: {
-     # update
-     rm -rf src/H5Z-ZFP
-     cp --recursive --no-preserve=mode ${h5z-zfp.src} src/H5Z-ZFP
-+
-+    # TODO remove once https://github.com/silx-kit/hdf5plugin/pull/414 is avaiable in next release
-+    substituteInPlace src/hdf5plugin/test.py \
-+      --replace-fail \
-+        'elif filter_name in ("sz", "zfp"):' \
-+        'elif filter_name in ("sperr", "sz", "zfp"):'
-   '';
- 
-   # opt-in to use use system libs instead
-PATCH
-```
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 ---
-### `aarch64-linux`
-
-🚫 → ✅ · 10 packages (8 unique)
-- `datalab.tests.full` = `python314Packages.datalab-platform.tests.full`
-- `datalab` = `python314Packages.datalab-platform`
-- `python314Packages.fabio`
-- `python314Packages.nexusformat`
-- `python314Packages.sigimax`
-- `python315Packages.fabio`
-- `python315Packages.nexusformat`
-- `silx`
-
-❌ → ✅ · 2 packages
-- `python314Packages.hdf5plugin`
-- `python315Packages.hdf5plugin`
-
----
-
----
-### `x86_64-linux`
-
-🚫 → ✅ · 10 packages (8 unique)
-- `datalab.tests.full` = `python314Packages.datalab-platform.tests.full`
-- `datalab` = `python314Packages.datalab-platform`
-- `python314Packages.fabio`
-- `python314Packages.nexusformat`
-- `python314Packages.sigimax`
-- `python315Packages.fabio`
-- `python315Packages.nexusformat`
-- `silx`
-
-❌ → ✅ · 2 packages
-- `python314Packages.hdf5plugin`
-- `python315Packages.hdf5plugin`
+GitHub: https://github.com/NixOS/nixpkgs/pull/608577
+base-commit: 115ef020f42ed6b8b55ee317ee6f5144700d5aeb
