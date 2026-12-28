@@ -1,19 +1,52 @@
-From: "abkein" <abkein@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gradio: disable some more flaky tests
-Date: Mon, 28 Dec 2026 05:53:55 +0000
-Message-ID: <608304.c8140798149@nixpkgs.nixlore.dev>
-In-Reply-To: <608304@nixpkgs.nixlore.dev>
-References: <608304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zig_0_16: fix build on Darwin with Clang 23
+Date: Mon, 28 Dec 2026 03:52:14 +0000
+Message-ID: <608337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608304#issuecomment-8140798149
-X-GitHub-Login: abkein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608337
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228035214.m5NWnMtphSoV4928aiRmy9MWGbO8A9MgwP_-T-VHekM@z>
 
-The actual upstream regression is FFmpeg c31a781412 (https://github.com/FFmpeg/FFmpeg/commit/c31a781412a3aa801cc0997ba001177f258f4d80). It splits the MP3 encoder delay across packets, but the muxer records only the first part.
+Fixes a Darwin build regression introduced by the LLVM 23 upgrade in #562683.
 
-Upstream already fixed it in b0b86104 (https://github.com/FFmpeg/FFmpeg/commit/b0b86104e1cfa2fd6c186027cea67e1dfb65f10b).
+## Things done
 
-Could you please fix that actual cause instead? I.e. `fetchpatch2` to ffmpeg, instead of disabling tests.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608337
+base-commit: 2a4d8914b2ee1efc36327617e86401705ccd8166
