@@ -1,30 +1,42 @@
-From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rush-lyrics: 7.5.6 -> 7.6.0
-Date: Mon, 28 Dec 2026 17:31:49 +0000
-Message-ID: <608589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildtorrent: 0.8 -> 0.9.1
+Date: Mon, 28 Dec 2026 17:32:21 +0000
+Message-ID: <598949.c8158648247@nixpkgs.nixlore.dev>
+In-Reply-To: <598949@nixpkgs.nixlore.dev>
+References: <598949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608589
-X-GitHub-Login: Irgendeinwer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598949#issuecomment-8158648247
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228173149.snQZr1lf66uJ4jQWvuY2eTnuZIv2EQ1oM8RBLP1-2pA@z>
 
-Bump Rush to `7.6.0`
-Changelog: https://github.com/shub39/Rush/compare/7.5.6...7.6.0
+## :white_check_mark: `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+Command: `nixpkgs-review pr 598949`
+Commit: [`524ba367e507899a45a616a097a5bf7ef85764b6`](https://github.com/NixOS/nixpkgs/commit/524ba367e507899a45a616a097a5bf7ef85764b6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/524ba367e507899a45a616a097a5bf7ef85764b6..pull/598949/head))
+Merge: [`a70577f64d8a1c02f08e7e365a30e0f56d68a5e6`](https://github.com/NixOS/nixpkgs/commit/a70577f64d8a1c02f08e7e365a30e0f56d68a5e6)
+
+Triggered by @kamadorueda (47480384)
+Logs: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/52345708471/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608589
-base-commit: 4ed08cd7a6a6aebfe9306256b23ed97cf1e8a563
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- buildtorrent
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- buildtorrent
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- buildtorrent
