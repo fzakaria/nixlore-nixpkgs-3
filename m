@@ -1,27 +1,26 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mixing-station: add desktop entry and use `stdenvNoCC`
-Date: Mon, 28 Dec 2026 23:22:11 +0000
-Message-ID: <596596.c8167632467@nixpkgs.nixlore.dev>
-In-Reply-To: <596596@nixpkgs.nixlore.dev>
-References: <596596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] openssh: clean up and move to by-name
+Date: Mon, 28 Dec 2026 23:22:22 +0000
+Message-ID: <608718.r6537792647@nixpkgs.nixlore.dev>
+In-Reply-To: <608718@nixpkgs.nixlore.dev>
+References: <608718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596596#issuecomment-8167632467
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718#pullrequestreview-6537792647
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review pr 596596`
-Commit: `d57d2bfbd591df339c5ad8e5f8ec1f654eb37df9`
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- mixing-station
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
