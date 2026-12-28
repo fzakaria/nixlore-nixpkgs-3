@@ -1,33 +1,60 @@
-From: "Morgan Jones" <me@numin.it>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openssh: release-notes: add nixpkgs note for 27.05
-Date: Mon, 28 Dec 2026 20:09:15 +0000
-Message-ID: <608642.patch.d10a88d43760@nixpkgs.nixlore.dev>
-In-Reply-To: <608642@nixpkgs.nixlore.dev>
-References: <608642@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] insomnia: use finalAttrs for appimage
+Date: Mon, 28 Dec 2026 20:11:23 +0000
+Message-ID: <608643.patch.45c8ee828260@nixpkgs.nixlore.dev>
+In-Reply-To: <608643@nixpkgs.nixlore.dev>
+References: <608643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608642/commits/d10a88d43760572147b2efe473c563d5826c695f
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608643/commits/45c8ee828260a44c7f85b36e8836c263673fb773
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228201123.W2mNd72Dkgvke2zCzs0zoDLZjCo03bvzwdqNefjXnGo@z>
 
 ---
- doc/release-notes/rl-2705.section.md | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/in/insomnia/package.nix | 26 ++++++++++----------------
+ 1 file changed, 10 insertions(+), 16 deletions(-)
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index ed92d191b638..ba5d5168ccb8 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -11,7 +11,9 @@
-   Node.js 26 no longer ships Corepack, so `nodejs` no longer provides a `corepack` executable; use the standalone `corepack` package instead.
- - LLVM has been updated from 21 to 23.
-   This introduces some backwards‐incompatible changes; see the [upstream release notes](https://releases.llvm.org/) for details.
--
-+- OpenSSH has been updated to 10.7p2. This changes the default type of ssh-keygen to P-384, supports hybrid ML-DSA/P-384 certificates,
-+  supports the `sk-ecdsa-sha2-nistp384@openssh.com` FIDO2 algorithm for supported security keys, and fixes several bugs.
-+  See the [changelog](https://www.openssh.org/txt/release-10.7) for more details about the new features in OpenSSH 10.7.
+diff --git a/pkgs/by-name/in/insomnia/package.nix b/pkgs/by-name/in/insomnia/package.nix
+index cf6600dce61c..dc6ac332304a 100644
+--- a/pkgs/by-name/in/insomnia/package.nix
++++ b/pkgs/by-name/in/insomnia/package.nix
+@@ -60,7 +60,7 @@ if stdenv.hostPlatform.isDarwin then
+     '';
+   }
+ else
+-  appimageTools.wrapType2 {
++  appimageTools.wrapType2 (finalAttrs: {
+     inherit
+       pname
+       version
+@@ -68,18 +68,12 @@ else
+       meta
+       ;
  
- ## Backward Incompatibilities {#sec-nixpkgs-release-27.05-incompatibilities}
- 
+-    extraInstallCommands =
+-      let
+-        appimageContents = appimageTools.extract {
+-          inherit pname version src;
+-        };
+-      in
+-      ''
+-        # Install XDG Desktop file and its icon
+-        install -Dm444 ${appimageContents}/insomnia.desktop -t $out/share/applications
+-        install -Dm444 ${appimageContents}/insomnia.png -t $out/share/icons/
+-        # Replace wrong exec statement in XDG Desktop file
+-        substituteInPlace $out/share/applications/insomnia.desktop \
+-            --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=insomnia'
+-      '';
+-  }
++    extraInstallCommands = ''
++      # Install XDG Desktop file and its icon
++      install -Dm444 ${finalAttrs.contents}/insomnia.desktop -t $out/share/applications
++      install -Dm444 ${finalAttrs.contents}/insomnia.png -t $out/share/icons/
++      # Replace wrong exec statement in XDG Desktop file
++      substituteInPlace $out/share/applications/insomnia.desktop \
++          --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=insomnia'
++    '';
++  })
