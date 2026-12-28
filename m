@@ -1,44 +1,34 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] mprisence: 1.10.0 -> 1.10.1
+Subject: [PATCH 1/1] python3Packages.cvxopt: fix darwin build with clang 23
 Date: Mon, 28 Dec 2026 03:08:02 +0000
-Message-ID: <608238.c8137515692@nixpkgs.nixlore.dev>
-In-Reply-To: <608238@nixpkgs.nixlore.dev>
-References: <608238@nixpkgs.nixlore.dev>
+Message-ID: <608318.patch.68e5e0c3f0b4@nixpkgs.nixlore.dev>
+In-Reply-To: <608318@nixpkgs.nixlore.dev>
+References: <608318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608238#issuecomment-8137515692
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608318/commits/68e5e0c3f0b49c077dba2bbcd757fc4dcb300c5f
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
-
-Command: `nixpkgs-review pr 608238`
-Commit: [`501a068877b8c0726b902deee66d5123f2c8e93b`](https://github.com/NixOS/nixpkgs/commit/501a068877b8c0726b902deee66d5123f2c8e93b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/501a068877b8c0726b902deee66d5123f2c8e93b..pull/608238/head))
-Merge: [`97ef50096244de0e9d2b5a4184168e8e15c8341a`](https://github.com/NixOS/nixpkgs/commit/97ef50096244de0e9d2b5a4184168e8e15c8341a)
-
-Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/52189341887/attempts/4
-
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/cvxopt/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-  :white_check_mark: 1 package built:
-
-- mprisence
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mprisence
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- mprisence
+diff --git a/pkgs/development/python-modules/cvxopt/default.nix b/pkgs/development/python-modules/cvxopt/default.nix
+index 7e4176d11644..1cf2bcc31abd 100644
+--- a/pkgs/development/python-modules/cvxopt/default.nix
++++ b/pkgs/development/python-modules/cvxopt/default.nix
+@@ -83,6 +83,11 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+     CVXOPT_BUILD_FFTW = "1";
+     CVXOPT_FFTW_LIB_DIR = "${lib.getLib fftw}/lib";
+     CVXOPT_FFTW_INC_DIR = "${lib.getDev fftw}/include";
++  }
++  // lib.optionalAttrs effectiveStdenv.hostPlatform.isDarwin {
++    # clang 23 makes -Wincompatible-pointer-types an error
++    # src/C/umfpack.c passes Py_ssize_t* (long*) where UMFPACK wants int64_t* (long long*)
++    NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+   };
+ 
+   nativeCheckInputs = [ unittestCheckHook ];
