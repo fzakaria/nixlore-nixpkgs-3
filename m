@@ -1,24 +1,49 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "MishowHD" <MishowHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fido2-manage: 0-unstable-2025-06-06 -> 0.2.3
-Date: Mon, 21 Dec 2026 05:44:20 +0000
-Message-ID: <598263.r6434760774@nixpkgs.nixlore.dev>
-In-Reply-To: <598263@nixpkgs.nixlore.dev>
-References: <598263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python3Packages.angr: 10.0.8 -> 10.0.10
+Date: Mon, 28 Dec 2026 11:41:41 +0000
+Message-ID: <608430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598263#pullrequestreview-6434760774
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608430
+X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221054420.7-IkfH33UTD8IGDBI_houV6EmSeyCcb3RZeGEpraV-I@z>
 
-Changes requested.
+## Things done
 
-I note that there is [another PR](https://github.com/NixOS/nixpkgs/pull/585745) that is simultaneously trying to update this package; it would be ideal to decide which PR is going to be progressed. The other PR also includes the `token2-piv-tool` CLI, which would be good to have included in the final package.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-It might be worth adding a thin module for this package, such as `programs.fido2-manage`, that enables `services.pcscd`, else this warning will pop-up with the wrong instructions for NixOS users.
-https://github.com/user-attachments/assets/e52d8e71-2fab-4294-9092-23e4610867f7
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-I have built this on `x86_64-linux` and tested it with a Solo 2 Security Key with FIDO2/Passkeys using `token2-key-manager` and `fido2-manage`. It works okay, but after changing my pin I could no longer see my passkeys in the GUI, although they remain present. I am assuming this is a bug as `Token2` [states](https://www.token2.com/pages/fido2-token-management-tool-fido2-manage-exe) that it should work with any brand.
-> Any brand: the tool works with FIDO2.1 keys from any manufacturer, not only Token2.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608430
+base-commit: 310953000f22b59b61974296ee4ebd4d0236a7e0
