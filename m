@@ -1,42 +1,17 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "mattkang" <mattkang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s2n-tls: 1.7.14 -> 1.7.17
-Date: Sun, 13 Dec 2026 02:12:28 +0000
-Message-ID: <601637.patch.e125e55b28ef@nixpkgs.nixlore.dev>
-In-Reply-To: <601637@nixpkgs.nixlore.dev>
-References: <601637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mdformat-myst: pin to flit-core_3
+Date: Mon, 28 Dec 2026 02:07:12 +0000
+Message-ID: <608233.r6525175301@nixpkgs.nixlore.dev>
+In-Reply-To: <608233@nixpkgs.nixlore.dev>
+References: <608233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601637/commits/e125e55b28ef2c13a7dd53e34693f70b569ff750
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608233#pullrequestreview-6525175301
+X-GitHub-Login: mattkang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog 1.7.15: https://github.com/aws/s2n-tls/releases/tag/v1.7.15
-changelog 1.7.16: https://github.com/aws/s2n-tls/releases/tag/v1.7.16
-changelog 1.7.17: https://github.com/aws/s2n-tls/releases/tag/v1.7.17
-diff: https://github.com/aws/s2n-tls/compare/v1.7.14...v1.7.17
----
- pkgs/by-name/s2/s2n-tls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/s2/s2n-tls/package.nix b/pkgs/by-name/s2/s2n-tls/package.nix
-index 9fb360fc06f1..42285f4f974b 100644
---- a/pkgs/by-name/s2/s2n-tls/package.nix
-+++ b/pkgs/by-name/s2/s2n-tls/package.nix
-@@ -9,13 +9,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "s2n-tls";
--  version = "1.7.14";
-+  version = "1.7.17";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "s2n-tls";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GkRkhfOZsUn35A7S0EExxNcsVN5nudhdgKuEhfJto+w=";
-+    hash = "sha256-AZ9LLyZeRT75DNszWrtlduDQNXhM3EXDyVREsaGUnFA=";
-   };
- 
-   outputs = [
+Reviewed-by: mattkang <mattkang@users.noreply.github.com>
