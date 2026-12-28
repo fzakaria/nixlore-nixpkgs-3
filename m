@@ -1,38 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost: 11.7.16 -> 11.7.18
-Date: Mon, 28 Dec 2026 23:36:34 +0000
-Message-ID: <608725.patch.6e84a9662fbd@nixpkgs.nixlore.dev>
-In-Reply-To: <608725@nixpkgs.nixlore.dev>
-References: <608725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: 11.7.16 -> 11.7.18
+Date: Mon, 28 Dec 2026 23:36:35 +0000
+Message-ID: <608340.c8167957506@nixpkgs.nixlore.dev>
+In-Reply-To: <608340@nixpkgs.nixlore.dev>
+References: <608340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608725/commits/6e84a9662fbd090c95b4167c36e0ebceef570339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608340#issuecomment-8167957506
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6afcf407d6bb6d06aff3047db29f3e48774ad72d)
----
- pkgs/by-name/ma/mattermost/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-index a88904968823..02e76ae74e5d 100644
---- a/pkgs/by-name/ma/mattermost/package.nix
-+++ b/pkgs/by-name/ma/mattermost/package.nix
-@@ -27,10 +27,10 @@
-     #
-     # Ensure you also check ../mattermostLatest/package.nix.
-     regex = "^v(11\\.7\\.[0-9]+)$";
--    version = "11.7.16";
--    srcHash = "sha256-3a7glTg1AE3VEFyBxr2kbZj3oh+2t+LQsE4NJIdlwWw=";
--    vendorHash = "sha256-X4tuQhPdwh9Fo2AfyyI6bWtWp1HZmk/330r6Kx+6qTs=";
--    npmDepsHash = "sha256-NdZ5EyZnrVQ4xxm/JGCtymuIdkRVj6O27P5tUjvZqKA=";
-+    version = "11.7.18";
-+    srcHash = "sha256-8HgViWdDKCAnaAiJeSixp6iGq8FWZFAXrAayORoLYxU=";
-+    vendorHash = "sha256-Abk3Cj/kwMywtc8MMoHoiql8jwhc4lZNFW24Mo3KfUg=";
-+    npmDepsHash = "sha256-Y1ofzaooz01czA+MVpQjD3VjRE33qJl0hjgH0XsOgiE=";
-     lockfileOverlay = ''
-       .packages["node_modules/rollup"] |= (del(.resolved, .integrity) | .version = "2.80.0")
-     '';
+Successfully created backport PR for `release-26.05`:
+- #608725
