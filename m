@@ -1,15 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pytest-forked: enable tests
-Date: Mon, 28 Dec 2026 12:38:30 +0000
-Message-ID: <608455.patch.c19b90a38fca@nixpkgs.nixlore.dev>
-In-Reply-To: <608455@nixpkgs.nixlore.dev>
-References: <608455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-session: fix build with flit_core 4.2.0
+Date: Mon, 28 Dec 2026 12:44:05 +0000
+Message-ID: <607713.merged.1798461845@nixpkgs.nixlore.dev>
+In-Reply-To: <607713@nixpkgs.nixlore.dev>
+References: <607713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608455/commits/c19b90a38fcafebc63a74edee2d3677446484116
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607713
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c19b90a38fcafebc63a74edee2d3677446484116 is not available, so this message has no patch.]
+Merged into master as ca066ecce09007d49c344126dd361a8ac07d22db.
