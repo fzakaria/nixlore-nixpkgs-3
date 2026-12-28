@@ -1,42 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovsx: init at 1.5.0
-Date: Mon, 28 Dec 2026 11:16:27 +0000
-Message-ID: <573130.c8148436841@nixpkgs.nixlore.dev>
-In-Reply-To: <573130@nixpkgs.nixlore.dev>
-References: <573130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.nominatim: fix build
+Date: Mon, 28 Dec 2026 11:16:30 +0000
+Message-ID: <608419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573130#issuecomment-8148436841
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608419
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Wait for nginx.service and port 80 as api can reach curl before nginx is listening on port 80.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+## Things done
 
-Command: `nixpkgs-review pr 573130`
-Commit: [`1fadbb8ba83d083792d71bf5cc3ef88c62a847a2`](https://github.com/NixOS/nixpkgs/commit/1fadbb8ba83d083792d71bf5cc3ef88c62a847a2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1fadbb8ba83d083792d71bf5cc3ef88c62a847a2..pull/573130/head))
-Merge: [`b1bd9cb727cf84548e77256878e30f889dc9ced3`](https://github.com/NixOS/nixpkgs/commit/b1bd9cb727cf84548e77256878e30f889dc9ced3)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @chvp (42220376)
-Logs: https://github.com/chvp/nixpkgs-review-gha/actions/runs/52263011779/attempts/6
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- ovsx
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- ovsx
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- ovsx
+GitHub: https://github.com/NixOS/nixpkgs/pull/608419
+base-commit: f9eb1c1ac6aa588d61ccaaa5cbc9797c66b4ce13
