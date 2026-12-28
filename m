@@ -1,51 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 7.0.3.10918 -> 7.1.2.11103
-Date: Mon, 28 Dec 2026 19:31:46 +0000
-Message-ID: <606659.c8161864148@nixpkgs.nixlore.dev>
-In-Reply-To: <606659@nixpkgs.nixlore.dev>
-References: <606659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] poetry: 2.5.3 -> 2.5.4
+Date: Mon, 28 Dec 2026 19:33:30 +0000
+Message-ID: <608626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606659#issuecomment-8161864148
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608626
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Diff: https://github.com/python-poetry/poetry/compare/2.5.3...2.5.4
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+Changelog: https://github.com/python-poetry/poetry/blob/2.5.4/CHANGELOG.md
 
-Command: `nixpkgs-review pr 606659 --tests`
-Commit: [`b10fee46aaa4ef673ae56ef56ec7a606d2f92e56`](https://github.com/NixOS/nixpkgs/commit/b10fee46aaa4ef673ae56ef56ec7a606d2f92e56) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b10fee46aaa4ef673ae56ef56ec7a606d2f92e56..pull/606659/head))
-Merge: [`5ddde1bbfa0dda3683aaa56cd0720918e9755f49`](https://github.com/NixOS/nixpkgs/commit/5ddde1bbfa0dda3683aaa56cd0720918e9755f49)
+## Things done
 
-Triggered by @connor-grady (50903811)
-Logs: https://github.com/connor-grady/nixpkgs-review-gha/actions/runs/52362571808/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 test built:
-
-- radarr.tests.radarr
-:white_check_mark: 1 package built:
-
-- radarr
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- radarr
-:grey_question: 1 package not supported on this runner:
-
-- radarr.tests.radarr
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- radarr
-:grey_question: 1 package not supported on this runner:
-
-- radarr.tests.radarr
+GitHub: https://github.com/NixOS/nixpkgs/pull/608626
+base-commit: be060dfaf3b33c39b83b18f2cac84a008e134783
