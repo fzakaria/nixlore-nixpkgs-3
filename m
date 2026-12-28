@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/36] python3Packages.aiocentriconnect: use pytest 9.1
-Date: Mon, 28 Dec 2026 20:14:59 +0000
-Message-ID: <608646.patch.1ee37ff77f59@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/36] python3Packages.aiowaqi: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:15:00 +0000
+Message-ID: <608646.patch.84a2d366090e@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/1ee37ff77f59b00c67f72e0d8129de24d47055a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/84a2d366090ea14bf952596f0b84853bc52de331
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228201459.HxsYnIBuLFEODG0HAIYWHmqWmfW-DJeLG62mcIgkfiM@z>
+Message-ID: <20261228201500.yleeHDiLGAgTeAyube5F0rLzGzOqW6OsY0hLc-xkdOY@z>
 
 ---
- pkgs/development/python-modules/aiocentriconnect/default.nix | 4 ++--
+ pkgs/development/python-modules/aiowaqi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiocentriconnect/default.nix b/pkgs/development/python-modules/aiocentriconnect/default.nix
-index d1dcd4c93e2e..9721201923b4 100644
---- a/pkgs/development/python-modules/aiocentriconnect/default.nix
-+++ b/pkgs/development/python-modules/aiocentriconnect/default.nix
+diff --git a/pkgs/development/python-modules/aiowaqi/default.nix b/pkgs/development/python-modules/aiowaqi/default.nix
+index 38473486785b..24cae6b24972 100644
+--- a/pkgs/development/python-modules/aiowaqi/default.nix
++++ b/pkgs/development/python-modules/aiowaqi/default.nix
 @@ -8,7 +8,7 @@
-   backoff,
-   aresponses,
+   pyprojectVersionPatchHook,
    pytest-asyncio,
+   pytest-cov-stub,
 -  pytestCheckHook,
 +  pytest9_1CheckHook,
+   syrupy,
+   yarl,
  }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -34,7 +34,7 @@ buildPythonPackage (finalAttrs: {
-   nativeCheckInputs = [
+@@ -40,7 +40,7 @@ buildPythonPackage rec {
      aresponses
      pytest-asyncio
+     pytest-cov-stub
 -    pytestCheckHook
 +    pytest9_1CheckHook
+     syrupy
    ];
  
-   pythonImportsCheck = [ "aiocentriconnect" ];
