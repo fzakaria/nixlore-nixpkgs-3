@@ -1,15 +1,15 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitos: init at 0.4.0
-Date: Mon, 28 Dec 2026 07:10:15 +0000
-Message-ID: <576743.c8142466100@nixpkgs.nixlore.dev>
-In-Reply-To: <576743@nixpkgs.nixlore.dev>
-References: <576743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ratspeak: 2.0.2 -> 2.0.3
+Date: Mon, 28 Dec 2026 07:13:44 +0000
+Message-ID: <607370.c8142546337@nixpkgs.nixlore.dev>
+In-Reply-To: <607370@nixpkgs.nixlore.dev>
+References: <607370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-8142466100
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607370#issuecomment-8142546337
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have updated this PR to 0.4.0. Please have a look at it and report some issues.
+Do you mind running nixpkgs-review-gha yourself as well ?
