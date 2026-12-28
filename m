@@ -1,34 +1,24 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-keep: init at 1.0.2
-Date: Mon, 28 Dec 2026 18:25:06 +0000
-Message-ID: <587904.c8160064376@nixpkgs.nixlore.dev>
-In-Reply-To: <587904@nixpkgs.nixlore.dev>
-References: <587904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] ocamlPackages.mad: 0.5.3 -> 0.5.4
+Date: Mon, 28 Dec 2026 18:25:09 +0000
+Message-ID: <608599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587904#issuecomment-8160064376
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608599
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #607011.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 587904`
-Commit: `46c00c14bb855a5bcdd23433cc660dea54cf6550`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- stalwart-keep
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- stalwart-keep
+GitHub: https://github.com/NixOS/nixpkgs/pull/608599
+base-commit: 0f5b65be7c303103049a2807c10eeaea380fa8ff
