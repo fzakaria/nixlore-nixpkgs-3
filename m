@@ -1,30 +1,32 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sparse: 0.6.5-rc1-unstable-2025-12-18 -> 0.6.5-rc1-unstable-2026-12-29
-Date: Sat, 02 Jan 2027 06:16:01 +0000
-Message-ID: <610448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rift-wm: 0.9.5 -> 0.9.6
+Date: Mon, 28 Dec 2026 12:26:34 +0000
+Message-ID: <608450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610448
-X-GitHub-Login: ethorsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608450
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102061601.8jVquZJanqGxavtDkEh5ma9cWIo8PX-6y0Mkjj4aI2o@z>
+Message-ID: <20261228122634.SfW-aGNZHi2RLRJFbtn6LM4UgzIEk3GFl2CYfGRfm3Q@z>
 
-This fixes the build in nixos-unstable.
+Diff: https://github.com/acsandmann/rift/compare/v0.9.5...v0.9.6
+
+Changelog: https://github.com/acsandmann/rift/releases/tag/v0.9.6
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -48,5 +50,5 @@ This fixes the build in nixos-unstable.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610448
-base-commit: da658f17fadd5c23f057c05236fee05251fa1c1b
+GitHub: https://github.com/NixOS/nixpkgs/pull/608450
+base-commit: 53bff2cd5a6e158ab667f57e3be62a7b56ff8ca0
