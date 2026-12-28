@@ -1,38 +1,15 @@
-From: "Anish Pallati" <i@anish.land>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] openssh: refresh locale_archive.patch
-Date: Mon, 28 Dec 2026 19:56:34 +0000
-Message-ID: <608634.patch.689d3bb21d20@nixpkgs.nixlore.dev>
-In-Reply-To: <608634@nixpkgs.nixlore.dev>
-References: <608634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] do-agent: 3.18.17 -> 3.18.18
+Date: Mon, 28 Dec 2026 21:16:46 +0000
+Message-ID: <608188.merged.1798492606@nixpkgs.nixlore.dev>
+In-Reply-To: <608188@nixpkgs.nixlore.dev>
+References: <608188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608634/commits/689d3bb21d208525dfac58c0ecfb7fbfe2771d30
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608188
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- pkgs/tools/networking/openssh/locale_archive.patch | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/networking/openssh/locale_archive.patch b/pkgs/tools/networking/openssh/locale_archive.patch
-index 3fe4a21ea47e..cfb27ffaa5b0 100644
---- a/pkgs/tools/networking/openssh/locale_archive.patch
-+++ b/pkgs/tools/networking/openssh/locale_archive.patch
-@@ -1,10 +1,10 @@
- diff --git i/session.c w/session.c
--index 58826db1..658dd911 100644
-+index e32c35c3..da3594ec 100644
- --- i/session.c
- +++ w/session.c
--@@ -1053,6 +1053,10 @@ do_setup_env(struct ssh *ssh, Session *s, const char *shell)
-- 	if (getenv("TZ"))
-- 		child_set_env(&env, &envsize, "TZ", getenv("TZ"));
-+@@ -1057,6 +1057,10 @@ do_setup_env(struct ssh *ssh, Session *s, const char *shell)
-+ 		    auth_sock_name);
-+ 
-  
- +	/* NixOS path to the glibc locale archive, to be set in the systemd job */
- +	if (getenv("LOCALE_ARCHIVE"))
+Merged into release-26.11 as b27ad54e49464d770d259ef8b62e3b1df4955f2b.
