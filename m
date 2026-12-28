@@ -1,54 +1,38 @@
-From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
+From: "Boosted-Bonobo" <243080157+Boosted-Bonobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] libtorrent-rasterbar-1_2_x: 1.2.19 -> 1.2.20; switch to cmake build
-Date: Mon, 28 Dec 2026 14:46:22 +0000
-Message-ID: <608520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libtorrent-rasterbar-1_2_x: add patch file
+Date: Mon, 28 Dec 2026 14:46:23 +0000
+Message-ID: <608520.patch.ea7b01ed65e9@nixpkgs.nixlore.dev>
+In-Reply-To: <608520@nixpkgs.nixlore.dev>
+References: <608520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608520/commits/ea7b01ed65e97c2200c91fe5537452db5c518c9a
 X-GitHub-Login: Boosted-Bonobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Assisted-by: ChatGPT-6.3
-
-@iedame I have build upon your https://github.com/NixOS/nixpkgs/pull/592180
-@pbsds I have been able to make it build with qbittorrent. Tested downloading something with it.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608520
-base-commit: d8d0ecea1c94c2b4662011b59e8c758a100ae1a1
+ .../libtorrent-rasterbar-1_2_x/python-destdir.patch | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+ create mode 100644 pkgs/by-name/li/libtorrent-rasterbar-1_2_x/python-destdir.patch
+
+diff --git a/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/python-destdir.patch b/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/python-destdir.patch
+new file mode 100644
+index 000000000000..d1965bd1fa7a
+--- /dev/null
++++ b/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/python-destdir.patch
+@@ -0,0 +1,13 @@
++diff --git a/bindings/python/CMakeLists.txt b/bindings/python/CMakeLists.txt
++index 4e8ee816b..ff1981d84 100644
++--- a/bindings/python/CMakeLists.txt
+++++ b/bindings/python/CMakeLists.txt
++@@ -106,7 +106,7 @@ endif()
++ message(STATUS "Python 3 site packages: ${_PYTHON3_SITE_ARCH}")
++ message(STATUS "Python 3 extension suffix: ${Python3_SOABI}")
++ 
++-install(TARGETS python-libtorrent DESTINATION "${_PYTHON3_SITE_ARCH}")
+++install(TARGETS python-libtorrent DESTINATION "\$ENV{DESTDIR}${_PYTHON3_SITE_ARCH}")
++ 
++ if (python-egg-info)
++ 	set(SETUP_PY_IN "${CMAKE_CURRENT_SOURCE_DIR}/setup.py.cmake.in")
