@@ -1,39 +1,21 @@
-From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/river: init; nixos/river-classic: river -> river-classic
-Date: Mon, 28 Dec 2026 20:51:03 +0000
-Message-ID: <602184.c8163916522@nixpkgs.nixlore.dev>
-In-Reply-To: <602184@nixpkgs.nixlore.dev>
-References: <602184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaction-plugins.reaction-plugin-ipset: pin to llvmPackages_21
+Date: Mon, 28 Dec 2026 20:51:04 +0000
+Message-ID: <608584.r6536320824@nixpkgs.nixlore.dev>
+In-Reply-To: <608584@nixpkgs.nixlore.dev>
+References: <608584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602184#issuecomment-8163916522
-X-GitHub-Login: OulipianSummer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608584#pullrequestreview-6536320824
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@evanwporter Just checked out this PR and it worked just fine for me to launch `rhine`. I disabled my old `init` script so that this module could step in and do whatever it wants.
+Approved.
 
-Using the following, rhine shows up as valid desktop session (which is something I've struggled to get set up for some time) and it launches my existing `rhine` config.
+Thanks for your attention and for the solution.
 
-``` nix
-programs.river = {
-  enable = true;
-  windowManager = pkgs.rhine;
-};
-```
+bindgen is so brittle... I'd hope for a more robust FFI solution.
 
-One thing that would be kind of nice (probably for a future release), is the ability to add extra commands to the end of the river init script, that way I can launch things like a shell or a bar all from the same location. I currently use my existing `~/.config/river/init` script so I can launch DMS, for example. 
-
-It's not strictly required as I can use my existing `river.rh` to do the same, but it could be useful to someone.
-
-From my current `config.rh`
-
-```
-startup [
-    dbus-update-activation-environment --all --systemd
-    dms run
-    channel
-    swayidle -w timeout 300 'dms ipc lock lock' before-sleep 'dms ipc lock lock'
-]
-```
+Reviewed-by: ppom0 <ppom0@users.noreply.github.com>
