@@ -1,56 +1,17 @@
-From: "Pouya Abbassi" <abbassi.pouya@gmail.com>
+From: "zoriya" <zoriya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] v2raya: 2.5.16 -> 2.5.18
-Date: Thu, 26 Nov 2026 01:30:25 +0000
-Message-ID: <593383.patch.9db69c9cd672@nixpkgs.nixlore.dev>
-In-Reply-To: <593383@nixpkgs.nixlore.dev>
-References: <593383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharpier: 1.4.2 -> 1.4.3
+Date: Mon, 28 Dec 2026 08:25:45 +0000
+Message-ID: <607091.r6527773770@nixpkgs.nixlore.dev>
+In-Reply-To: <607091@nixpkgs.nixlore.dev>
+References: <607091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593383/commits/9db69c9cd67284ec5aba42768edbf2483f898732
-X-GitHub-Login: pouya-abbassi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607091#pullrequestreview-6527773770
+X-GitHub-Login: zoriya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/v2/v2raya/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/v2/v2raya/package.nix b/pkgs/by-name/v2/v2raya/package.nix
-index 178fc1662975..489c345b7b12 100644
---- a/pkgs/by-name/v2/v2raya/package.nix
-+++ b/pkgs/by-name/v2/v2raya/package.nix
-@@ -14,13 +14,13 @@
- }:
- let
-   pname = "v2raya";
--  version = "2.5.16";
-+  version = "2.5.18";
- 
-   src = fetchFromGitHub {
-     owner = "v2rayA";
-     repo = "v2rayA";
-     tag = "v${version}";
--    hash = "sha256-+nqGhb3cOH/gwdRl41FQ6nsYTiS4uia960MKDox3QaQ=";
-+    hash = "sha256-3YRyIh4k1WFBH/VD3O8Naa+DekoWbtKd+CObqfbjPdQ=";
-   };
- 
-   core = buildGoModule {
-@@ -29,7 +29,7 @@ let
- 
-     sourceRoot = "${src.name}/core";
- 
--    vendorHash = "sha256-0jMl0unNB5Atau+yKO7n4bR/Y1qzOKSG16S0Cu4lDz8=";
-+    vendorHash = "sha256-+qPqtsLScL0UafNnwQK2+bS5g+4KzkabU/Q0kOCpnU8=";
- 
-     subPackages = [ "./main" ];
- 
-@@ -54,7 +54,7 @@ let
-     offlineCache = fetchYarnDeps {
-       yarnLock = "${src}/gui/yarn.lock";
-       mirrorUrl = "https://registry.npmjs.org/";
--      hash = "sha256-7HAmziWqrJ3uASgN/CCMdBHxBAOk6O30z3KJ3QCNMM8=";
-+      hash = "sha256-vxvvB4xvOiACX3kgY8DEVtnNo3CNoLOtpoouPFTCZ68=s";
-     };
- 
-     env.OUTPUT_DIR = placeholder "out";
+Reviewed-by: zoriya <zoriya@users.noreply.github.com>
