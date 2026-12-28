@@ -1,44 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devcontainer: 0.92.0 -> 0.93.0
-Date: Mon, 28 Dec 2026 12:24:33 +0000
-Message-ID: <608446.patch.612818e628df@nixpkgs.nixlore.dev>
-In-Reply-To: <608446@nixpkgs.nixlore.dev>
-References: <608446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wrappers: Fix build for systems without PIE support (armv7l 32 bit)
+Date: Mon, 28 Dec 2026 12:23:46 +0000
+Message-ID: <607723.rc5073828379@nixpkgs.nixlore.dev>
+In-Reply-To: <607723.patch.0296ec1751fb@nixpkgs.nixlore.dev>
+References: <607723@nixpkgs.nixlore.dev> <607723.patch.0296ec1751fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608446/commits/612818e628df837b7f0f319383578a5943f613ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607723#discussion_r5073828379
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/devcontainer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/security/wrappers/wrapper.nix b/nixos/modules/security/wrappers/wrapper.nix
+> @@ -30,14 +33,28 @@ stdenv.mkDerivation {
+> [...]
+>        mkdir -p $out/bin
+>        $CC $CFLAGS ${./wrapper.c} -I${unsecvars} -o $out/bin/security-wrapper
+>      '';
+> +  # PAM, sudo and friends execve these wrappers by path, so a wrapper with a
+> +  # PT_INTERP that does not exist on NixOS fails with ENOENT and takes all
+> +  # password authentication down with it. That is silent at build time, so
+> +  # check for it rather than shipping a broken setuid binary.
+> +  doInstallCheckPhase = stdenv.hostPlatform.isStatic;
 
-diff --git a/pkgs/by-name/de/devcontainer/package.nix b/pkgs/by-name/de/devcontainer/package.nix
-index a526d24612d1..41120a247124 100644
---- a/pkgs/by-name/de/devcontainer/package.nix
-+++ b/pkgs/by-name/de/devcontainer/package.nix
-@@ -16,18 +16,18 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "devcontainer";
--  version = "0.92.0";
-+  version = "0.93.0";
- 
-   src = fetchFromGitHub {
-     owner = "devcontainers";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bCMWFmwcnje9JrBZVxOkw6JEkgpEPw6+zXN1bcw/ATA=";
-+    hash = "sha256-AJ+ZJVlshlVP6Kei58FQLcqXFFxftzv0oBuwZ+Cbx8Y=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-iWbaBlly/1L8Jz+s5bTcdeN4vld9SnrGqVQqrJIkUZw=";
-+    hash = "sha256-gJ8mNHxiJuNMcCdDlh72VDo5+VLSzNkqWZmoJVzQ56Y=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+  doInstallCheck = stdenv.hostPlatform.isStatic;
+```
+Wrong variable
