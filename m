@@ -1,15 +1,20 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: anki
+Subject: Re: [PATCH 0/3] lightum: fix version, refactor
 Date: Mon, 28 Dec 2026 00:57:18 +0000
-Message-ID: <608259.closed.1798419438@nixpkgs.nixlore.dev>
-In-Reply-To: <608259@nixpkgs.nixlore.dev>
-References: <608259@nixpkgs.nixlore.dev>
+Message-ID: <608263.c8134921118@nixpkgs.nixlore.dev>
+In-Reply-To: <608263@nixpkgs.nixlore.dev>
+References: <608263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608259
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608263#issuecomment-8134921118
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608263`
+Commit: `263f4ce8ef9d817f0e675c58c0d2429adbc735f7`
