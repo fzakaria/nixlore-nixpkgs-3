@@ -1,32 +1,24 @@
-From: "nwf" <nwf@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.compiler-rt-libc: disable arm optimized fp
-Date: Sun, 27 Dec 2026 19:36:59 +0000
-Message-ID: <607760.c8128755708@nixpkgs.nixlore.dev>
-In-Reply-To: <607760@nixpkgs.nixlore.dev>
-References: <607760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] bdcc: init at 0.4.2
+Date: Mon, 28 Dec 2026 08:43:37 +0000
+Message-ID: <608390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607760#issuecomment-8128755708
-X-GitHub-Login: nwf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608390
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227193659.8FiJTrMVMtLOWZEiBrX6_iaTXXmEBKgCfeH7rXn2oVA@z>
 
-FWIW, another option might be to use LLVM to compile.  I suspect this works only for cross-compilation as spelled, but it does work for me:
+Bot-based backport to `release-26.11`, triggered by a label in #608261.
 
-```diff
-diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-index 0f7eac7fffdd..b21bf7973bc1 100644
---- a/pkgs/development/compilers/llvm/common/default.nix
-+++ b/pkgs/development/compilers/llvm/common/default.nix
-@@ -418,6 +418,8 @@ makeScopeWithSplicing' {
-               overrideCC darwin.bootstrapStdenv buildLlvmPackages.clangWithLibcAndBasicRtAndLibcxx
-             else if args.stdenv.hostPlatform.useLLVM or false then
-               overrideCC args.stdenv buildLlvmPackages.clangWithLibcAndBasicRtAndLibcxx
-+            else if args.stdenv.hostPlatform.isAarch32 or false then
-+              overrideCC args.stdenv buildLlvmPackages.clangWithLibcAndBasicRtAndLibcxx
-             else
-               args.stdenv;
-         in
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608390
+base-commit: c0e0185d28c3e3e945c9a937dc59cc1f7ea5c684
