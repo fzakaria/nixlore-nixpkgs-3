@@ -1,33 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/73] python3Packages.pyvicare: unpin deprecated
-Date: Mon, 28 Dec 2026 20:14:51 +0000
-Message-ID: <608646.patch.90d388c1ae79@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/73] python3Packages.aioskybell: use pytest 9.1
+Date: Mon, 28 Dec 2026 20:14:52 +0000
+Message-ID: <608646.patch.aa393a6dcb52@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/90d388c1ae79a6ca7523861474366727d6548e5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/aa393a6dcb52bad8664f8d234b4d712518fb3463
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyvicare/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/aioskybell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvicare/default.nix b/pkgs/development/python-modules/pyvicare/default.nix
-index c30e9bbca4a5..b2af07a2c243 100644
---- a/pkgs/development/python-modules/pyvicare/default.nix
-+++ b/pkgs/development/python-modules/pyvicare/default.nix
-@@ -27,6 +27,10 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/aioskybell/default.nix b/pkgs/development/python-modules/aioskybell/default.nix
+index 5f8f65031432..3ac4d667e3bd 100644
+--- a/pkgs/development/python-modules/aioskybell/default.nix
++++ b/pkgs/development/python-modules/aioskybell/default.nix
+@@ -8,7 +8,7 @@
+   fetchFromGitHub,
+   pytest-asyncio,
+   pytest-freezegun,
+-  pytestCheckHook,
++  pytest9_1CheckHook,
+   setuptools,
+ }:
  
-   nativeBuildInputs = [ pyprojectVersionPatchHook ];
+@@ -41,7 +41,7 @@ buildPythonPackage (finalAttrs: {
+     aresponses
+     pytest-asyncio
+     pytest-freezegun
+-    pytestCheckHook
++    pytest9_1CheckHook
+   ];
  
-+  pythonRelaxDeps = [
-+    "deprecated"
-+  ];
-+
-   dependencies = [
-     authlib
-     deprecated
+   disabledTests = [
