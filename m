@@ -1,37 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3altlayout: 0.3 -> 1.1.5
-Date: Fri, 19 Jan 2024 05:05:19 +0000
-Message-ID: <281959.patch.95dae52b625b@nixpkgs.nixlore.dev>
-In-Reply-To: <281959@nixpkgs.nixlore.dev>
-References: <281959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odin2: 2.4.1 -> 2.4.2
+Date: Mon, 28 Dec 2026 00:36:11 +0000
+Message-ID: <606932.c8134496017@nixpkgs.nixlore.dev>
+In-Reply-To: <606932@nixpkgs.nixlore.dev>
+References: <606932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281959/commits/95dae52b625b086535c74fbd48b39303f37d0090
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606932#issuecomment-8134496017
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/i3/i3altlayout/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@magnetophon wants to merge this PR.
 
-diff --git a/pkgs/by-name/i3/i3altlayout/package.nix b/pkgs/by-name/i3/i3altlayout/package.nix
-index 752b3a6bd9f1..31abdbf9bf64 100644
---- a/pkgs/by-name/i3/i3altlayout/package.nix
-+++ b/pkgs/by-name/i3/i3altlayout/package.nix
-@@ -6,12 +6,12 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "i3altlayout";
--  version = "0.3";
-+  version = "1.1.5";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-DhOYeSCxKthr2fEMGMBXjUYeCJjj6AV4d05So4eDF8A=";
-+    hash = "sha256-LB5EdVaTB2Z6L6z9REk6QTL22qlKDPoa+OEWksUs8gc=";
-   };
- 
-   build-system = with python3Packages; [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: magnetophon is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
