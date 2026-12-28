@@ -1,19 +1,17 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk: split dev output
-Date: Mon, 28 Dec 2026 21:29:25 +0000
-Message-ID: <568868.r6536736249@nixpkgs.nixlore.dev>
-In-Reply-To: <568868@nixpkgs.nixlore.dev>
-References: <568868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sngrep: 1.10.0 -> 1.10.1
+Date: Mon, 28 Dec 2026 21:29:34 +0000
+Message-ID: <608296.r6536737604@nixpkgs.nixlore.dev>
+In-Reply-To: <608296@nixpkgs.nixlore.dev>
+References: <608296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568868#pullrequestreview-6536736249
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608296#pullrequestreview-6536737604
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-nice, thanks !
-
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
