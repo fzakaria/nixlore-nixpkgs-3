@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgproxy: 4.0.27 -> 4.0.28
+Subject: Re: [PATCH 0/2] python3Packages.reprshed: adjust pname + switch to finalAttrs
 Date: Mon, 28 Dec 2026 21:37:05 +0000
-Message-ID: <608528.merged.1798493825@nixpkgs.nixlore.dev>
-In-Reply-To: <608528@nixpkgs.nixlore.dev>
-References: <608528@nixpkgs.nixlore.dev>
+Message-ID: <608632.merged.1798493825@nixpkgs.nixlore.dev>
+In-Reply-To: <608632@nixpkgs.nixlore.dev>
+References: <608632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608528
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608632
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ffa132d0eb33077f12af653ced023e81595cb2c.
+Merged into master as 9bd7581673f78c4773fa1a2159d7f6980f1f7a77.
