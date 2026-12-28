@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nix-du
-Date: Mon, 28 Dec 2026 00:48:59 +0000
-Message-ID: <608218.closed.1798418939@nixpkgs.nixlore.dev>
-In-Reply-To: <608218@nixpkgs.nixlore.dev>
-References: <608218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-initrd: drop redundant initrd-switch-root deps
+Date: Mon, 28 Dec 2026 00:50:53 +0000
+Message-ID: <600011.c8134794389@nixpkgs.nixlore.dev>
+In-Reply-To: <600011@nixpkgs.nixlore.dev>
+References: <600011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608218
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600011#issuecomment-8134794389
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+> which are already available through DefaultEnvironment = "PATH=/bin:/sbin"
+
+I don't know what this means, these paths don't mean anything on NixOS.
