@@ -1,32 +1,34 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] openssh: fix package used in passthru.tests
-Date: Mon, 28 Dec 2026 23:21:38 +0000
-Message-ID: <608718.patch.1aedb38aeac6@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] common-updater/list-directory-versions: support patch levels like "p1" in versions
+Date: Mon, 28 Dec 2026 23:21:39 +0000
+Message-ID: <608718.patch.8b5bc8807424@nixpkgs.nixlore.dev>
 In-Reply-To: <608718@nixpkgs.nixlore.dev>
 References: <608718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718/commits/1aedb38aeac61df3ea2cb2e35bd2a5b70e1fcb30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718/commits/8b5bc8807424891d077404c756a516c1f480bc74
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+These are used by sudo, openntpd, opensmtpd, xfractint, and openssh.
+
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/op/openssh/generic.nix | 2 +-
+ pkgs/common-updater/scripts/list-directory-versions | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/op/openssh/generic.nix b/pkgs/by-name/op/openssh/generic.nix
-index 617fecc77614..8c21d8e3b1c4 100644
---- a/pkgs/by-name/op/openssh/generic.nix
-+++ b/pkgs/by-name/op/openssh/generic.nix
-@@ -287,7 +287,7 @@ stdenv.mkDerivation (finalAttrs: {
-           test:
-           test.extendNixOS {
-             module = {
--              services.openssh.package = lib.mkForce finalAttrs.finalPackage;
-+              programs.ssh.package = lib.mkForce finalAttrs.finalPackage;
-             };
-           };
-       in
+diff --git a/pkgs/common-updater/scripts/list-directory-versions b/pkgs/common-updater/scripts/list-directory-versions
+index 99f6f7dabadb..2b8e34460304 100755
+--- a/pkgs/common-updater/scripts/list-directory-versions
++++ b/pkgs/common-updater/scripts/list-directory-versions
+@@ -62,7 +62,7 @@ if __name__ == "__main__":
+         link_url = link.get("href", None)
+         if link_url is not None:
+             match = re.fullmatch(
+-                rf"(.*/)?{args.pname}[-_]({args.rev_prefix or ""}[\d.]+?(-[\d\w.-]+?)?)(\.tar)?(\.[^.]*)",
++                rf"(.*/)?{args.pname}[-_]({args.rev_prefix or ""}[\d.]+?(?:p\d+)?(-[\d\w.-]+?)?)(\.tar)?(\.[^.]*)",
+                 link_url
+             )
+             if match:
