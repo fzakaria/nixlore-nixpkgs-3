@@ -1,12 +1,12 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] spidermonkey: enable strictDeps
-Date: Mon, 28 Dec 2026 15:59:30 +0000
-Message-ID: <608549.patch.8c908ce33826@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] spidermonkey: enable structuredAttrs
+Date: Mon, 28 Dec 2026 15:59:31 +0000
+Message-ID: <608549.patch.4a9921cf9924@nixpkgs.nixlore.dev>
 In-Reply-To: <608549@nixpkgs.nixlore.dev>
 References: <608549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608549/commits/8c908ce33826b27552c41cab343dba546eec7852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608549/commits/4a9921cf99244697acb4768a05e7a6777e8483c3
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/interpreters/spidermonkey/common.nix b/pkgs/development/interpreters/spidermonkey/common.nix
-index 623c977fbfd3..3621597ef75b 100644
+index 3621597ef75b..41433649ea9d 100644
 --- a/pkgs/development/interpreters/spidermonkey/common.nix
 +++ b/pkgs/development/interpreters/spidermonkey/common.nix
-@@ -98,6 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
-     buildPackages.stdenv.cc
-   ];
+@@ -179,6 +179,8 @@ stdenv.mkDerivation (finalAttrs: {
+     updateScript = lib.getExe (callPackage ./update.nix { version = lib.versions.major version; });
+   };
  
-+  strictDeps = true;
++  __structuredAttrs = true;
 +
-   setOutputFlags = false; # Configure script only understands --includedir
- 
-   configureFlags = [
+   meta = {
+     changelog = "https://www.firefox.com/en-US/firefox/${version}/releasenotes/";
+     description = "Mozilla's JavaScript engine written in C/C++";
