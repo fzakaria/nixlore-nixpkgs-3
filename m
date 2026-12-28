@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] openpgp-card-tools: 0.11.16 -> 0.11.17
-Date: Mon, 28 Dec 2026 00:55:01 +0000
-Message-ID: <608285.patch.ac41c99a3e79@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] libhttpserver: 2.0.1 -> 2.0.2
+Date: Mon, 28 Dec 2026 00:55:02 +0000
+Message-ID: <608285.patch.ceb24768ac62@nixpkgs.nixlore.dev>
 In-Reply-To: <608285@nixpkgs.nixlore.dev>
 References: <608285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/ac41c99a3e791d6ff11cddae05ecddcc498a66c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/ceb24768ac62084ec26eaaa70550d8ddfb30c46a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openpgp-card-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libhttpserver/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/openpgp-card-tools/package.nix b/pkgs/by-name/op/openpgp-card-tools/package.nix
-index a3589ce1f98c..2ca728a513a3 100644
---- a/pkgs/by-name/op/openpgp-card-tools/package.nix
-+++ b/pkgs/by-name/op/openpgp-card-tools/package.nix
-@@ -14,16 +14,16 @@
+diff --git a/pkgs/by-name/li/libhttpserver/package.nix b/pkgs/by-name/li/libhttpserver/package.nix
+index 9b6fa0d75d98..caf04b8874e5 100644
+--- a/pkgs/by-name/li/libhttpserver/package.nix
++++ b/pkgs/by-name/li/libhttpserver/package.nix
+@@ -11,13 +11,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "openpgp-card-tools";
--  version = "0.11.16";
-+  version = "0.11.17";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libhttpserver";
+-  version = "2.0.1";
++  version = "2.0.2";
  
-   src = fetchFromCodeberg {
-     owner = "openpgp-card";
-     repo = "openpgp-card-tools";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-JxWCLJcxYVJ85OqJQUjCqmaUuTzcuVVVLBURC16X/Yw=";
-+    hash = "sha256-L2564O9WSa1jjd84vgfz0OfX5wLS0feyvKGnQamZFYw=";
+   src = fetchFromGitHub {
+     owner = "etr";
+     repo = "libhttpserver";
+     rev = finalAttrs.version;
+-    hash = "sha256-OhFDG4Ppu1J3YPfyW9/3pfI0K31h49pTRHooJaZFkNo=";
++    hash = "sha256-VXWyT4zSh4IHvnakSmwkRUfFK470Zm3H2pzVirmj5QY=";
    };
  
--  cargoHash = "sha256-VbFPduOLLrAvmsBWGU1SfTYsGLwTero7hNavU32S5kU=";
-+  cargoHash = "sha256-6+bVVFYtHMIdJl1p5DYU71ltO2JnN+PBJQ7fTvFMYJ8=";
- 
    nativeBuildInputs = [
-     installShellFiles
