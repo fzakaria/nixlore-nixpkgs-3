@@ -1,34 +1,33 @@
-From: "VuiMuich" <vuimuich@quantentunnel.de>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] tlrender: add vuimuich to maintainers
-Date: Mon, 28 Dec 2026 00:55:43 +0000
-Message-ID: <608285.patch.2d3d4f21d59c@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python3Packages.langchain-openai: disable test that expects httpx type but gets httpx2
+Date: Mon, 28 Dec 2026 00:55:44 +0000
+Message-ID: <608285.patch.066deb5a39b2@nixpkgs.nixlore.dev>
 In-Reply-To: <608285@nixpkgs.nixlore.dev>
 References: <608285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/2d3d4f21d59caf6cb16a1174aecf1473cfa9e8d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/066deb5a39b20fb1dd16cc1a0bfe225a20ebdda1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tl/tlrender/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/langchain-openai/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/tl/tlrender/package.nix b/pkgs/by-name/tl/tlrender/package.nix
-index 01610dd7c6cb..2957a4aeabb3 100644
---- a/pkgs/by-name/tl/tlrender/package.nix
-+++ b/pkgs/by-name/tl/tlrender/package.nix
-@@ -130,7 +130,10 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     homepage = "https://github.com/grizzlypeak3d/tlRender";
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ yzx9 ];
-+    maintainers = with lib.maintainers; [
-+      yzx9
-+      vuimuich
-+    ];
-     platforms = with lib.platforms; linux ++ darwin;
-   };
- })
+diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
+index b1f39e40edf8..cd44dcd3e686 100644
+--- a/pkgs/development/python-modules/langchain-openai/default.nix
++++ b/pkgs/development/python-modules/langchain-openai/default.nix
+@@ -94,6 +94,10 @@ buildPythonPackage (finalAttrs: {
+     "test_loads_openai_chat"
+     "test_load_openai_chat"
+     "test_format_message_content"
++
++    # Triggers a timeout and expects a specific httpx type in return. We have httpx2.
++    # TypeError: Invalid timeout: expected a number, `None`, a tuple or `httpx2.T...
++    "test_openai_client_caching"
+   ];
+ 
+   pythonImportsCheck = [ "langchain_openai" ];
