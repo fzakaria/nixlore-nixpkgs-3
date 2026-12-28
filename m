@@ -1,32 +1,35 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/36] python3Packages.pysmarlaapi: unpin flit-core
-Date: Mon, 28 Dec 2026 20:15:06 +0000
-Message-ID: <608646.patch.20186cd20b71@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/36] python3Packages.pykoplenti: unpin pycryptodome
+Date: Mon, 28 Dec 2026 20:15:07 +0000
+Message-ID: <608646.patch.6540add5693f@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/20186cd20b7118aa92b8be6a7a098125efe14e19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/6540add5693fd83c6b609029ad5e714c601e0167
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228201506.dlTWrHWQ3KjmLU6h8xxxc02e8_aNMjRE_Lxw1qON_OI@z>
+Message-ID: <20261228201507.Mww3WJTmZeZccZpmaj4sQuFQHt79da5UZYoFxsJi_hI@z>
 
 ---
- pkgs/development/python-modules/pysmarlaapi/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/pykoplenti/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pysmarlaapi/default.nix b/pkgs/development/python-modules/pysmarlaapi/default.nix
-index 0dd8b76cdba3..43c90ff95242 100644
---- a/pkgs/development/python-modules/pysmarlaapi/default.nix
-+++ b/pkgs/development/python-modules/pysmarlaapi/default.nix
-@@ -20,6 +20,8 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-teRdxYe9thM22tZ09FHxOxxzy4gcfJBAylgpk34ISTk=";
+diff --git a/pkgs/development/python-modules/pykoplenti/default.nix b/pkgs/development/python-modules/pykoplenti/default.nix
+index 2dfc5f05b40c..cd1c9e783243 100644
+--- a/pkgs/development/python-modules/pykoplenti/default.nix
++++ b/pkgs/development/python-modules/pykoplenti/default.nix
+@@ -22,7 +22,10 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-ykTM87YP5M839x4XmpcktLtuCRMo0dQzL2TK5OXDDzk=";
    };
  
-+  pythonRelaxBuildSystem = [ "flit-core" ];
-+
-   build-system = [ flit-core ];
+-  pythonRelaxDeps = [ "pydantic" ];
++  pythonRelaxDeps = [
++    "pycryptodome"
++    "pydantic"
++  ];
  
-   pythonRelaxDeps = true;
+   build-system = [ hatchling ];
+ 
