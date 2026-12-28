@@ -1,51 +1,62 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnutls: unconditionalize static fixes
-Date: Mon, 28 Dec 2026 14:59:52 +0000
-Message-ID: <608524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnutls: unconditionalize static fixes
+Date: Mon, 28 Dec 2026 14:59:53 +0000
+Message-ID: <608524.patch.c0482f5b4aac@nixpkgs.nixlore.dev>
+In-Reply-To: <608524@nixpkgs.nixlore.dev>
+References: <608524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608524/commits/c0482f5b4aacec99db8762ce2bb21265d00261e1
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See fb1f6e38247c397bedb3a494df5bbd4ad4f455b2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608524
-base-commit: 735a75188c5f0f324d33422c492e1911723e383e
+ pkgs/by-name/gn/gnutls/package.nix | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gnutls/package.nix b/pkgs/by-name/gn/gnutls/package.nix
+index 252bd86b9080..7be4c91d7fcf 100644
+--- a/pkgs/by-name/gn/gnutls/package.nix
++++ b/pkgs/by-name/gn/gnutls/package.nix
+@@ -184,13 +184,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # We use static linking, as it leads to smaller runtime closure in a simple way.
+   # GnuTLS only pulls a small part of leancrypto functionality and only temporarily:
+   # https://gitlab.com/gnutls/gnutls/-/merge_requests/1925
+-  disallowedReferences = lib.optional (withLeancrypto && !stdenv.hostPlatform.isStatic) leancrypto;
+-
+-  # TODO: remove static conditional on staging
+-  outputChecks = lib.optionalAttrs (withLeancrypto && stdenv.hostPlatform.isStatic) {
+-    out.disallowedReferences = [ leancrypto ];
+-    dev.disallowedReferences = lib.optional (!stdenv.hostPlatform.isStatic) leancrypto;
+-  };
++  outputChecks.out.disallowedReferences = lib.optional withLeancrypto leancrypto;
+ 
+   strictDeps = true;
+ 
+@@ -199,7 +193,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # Also empty files won't work, and we want to avoid potentially impure /etc/
+   preCheck = "NIX_SSL_CERT_FILE=${./dummy.crt}";
+ 
+-  # Fixup broken libtool and pkg-config files
++  # Fixup broken pkg-config files
+   preFixup =
+     lib.optionalString (!isDarwin) ''
+       sed ${lib.optionalString tpmSupport "-e 's,-ltspi,-L${trousers}/lib -ltspi,'"} \
+@@ -208,13 +202,8 @@ stdenv.mkDerivation (finalAttrs: {
+           -e 's,-lgmp,-L${gmp.out}/lib -lgmp,' \
+           -i $out/lib/*.la "$dev/lib/pkgconfig/gnutls.pc"
+     ''
++    # libgnutls.la would reference leancrypto in static builds
+     + ''
+-      # It seems only useful for static linking but basically noone does that.
+-      substituteInPlace "$out/lib/libgnutls.la" \
+-        --replace "-lunistring" ""
+-    ''
+-    # TODO: make unconditional on staging
+-    + lib.optionalString stdenv.hostPlatform.isStatic ''
+       rm $out/lib/libgnutls.la
+     '';
+ 
