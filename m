@@ -1,28 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] userborn: 1.0.1 -> 1.1.0
-Date: Mon, 28 Dec 2026 06:10:31 +0000
-Message-ID: <608279.rc5070882684@nixpkgs.nixlore.dev>
-In-Reply-To: <608279@nixpkgs.nixlore.dev>
-References: <608279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmcl: add libstdc++ for Minecraft 26.1
+Date: Mon, 28 Dec 2026 10:29:36 +0000
+Message-ID: <608377.r6529071564@nixpkgs.nixlore.dev>
+In-Reply-To: <608377@nixpkgs.nixlore.dev>
+References: <608377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608279#discussion_r5070882684
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608377#pullrequestreview-6529071564
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228061031.E3shfmXCIrb6rvWfcBrkQ2n4NGeUpO9J_rhmeZpoLzc@z>
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-> @@ -1417,11 +1417,11 @@
-> [...]
->    "turbot_turbot": {
-> -    "hash": "sha256-JozO/SYYGTivt/l3nfAygBuyvHwbbRyrgh6dE62wXiM=",
-> +    "hash": "sha256-LGEIu7um5MnnV3TUv+r656/gc36QSAdTVg6W+nnCq/c=",
->      "homepage": "https://registry.terraform.io/providers/turbot/turbot",
->      "owner": "turbot",
->      "repo": "terraform-provider-turbot",
-> -    "rev": "v1.14.3",
-> +    "rev": "v1.15.0",
+@arch-fan Could you share the exact error log and which JDK you used?
 
-Is this an unrelated change that accidentally got included here?
+I tested Minecraft 26.1 directly with `hmcl` 3.17.3 (without this PR) on NixOS 26.11 `x86_64-linux`. Even though the bundled `org.lwjgl:lwjgl-openal:3.4.1:natives-linux` (`libopenal.so`) has `NEEDED:
+[libstdc++.so.6]` with no `RPATH`/`RUNPATH`, and `gcc-*-lib/lib` is not in `LD_LIBRARY_PATH`, it initializes fine with the nixpkgs OpenJDK 25 bundled in `hmcl`:
+
+`latest.log`:
+```
+[19:23:55] [Render thread/INFO]: OpenAL initialized on device Dummy Output
+[19:23:55] [Render thread/INFO]: Sound engine started
+```
+`/proc/<pid>/maps` shows both the bundled `~/.minecraft/versions/26.1/natives-linux-x86_64/libopenal.so` and `/nix/store/...-gcc-16.2.0-lib/lib/libstdc++.so.6.0.36` loaded (because `libjvm.so` in nixpkgs' OpenJDK 21/25 already dynamically links `libstdc++.so.6`).
+
+If you hit this with an external/non-nixpkgs JDK that doesn't dynamically link `libstdc++.so.6`, adding `lib.getLib stdenv.cc.cc` makes sense. In that case, it might be worth noting that in the comment/PR description.
