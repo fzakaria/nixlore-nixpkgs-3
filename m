@@ -1,41 +1,61 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eaves-dropper" <eaves-dropper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epub-thumbnailer: 0.0.1-unstable-2026-11-10 -> 0.0.1-unstable-2026-12-20
-Date: Mon, 28 Dec 2026 16:45:02 +0000
-Message-ID: <608471.c8157338044@nixpkgs.nixlore.dev>
-In-Reply-To: <608471@nixpkgs.nixlore.dev>
-References: <608471@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_claude-code_2.1.336_=E2=86=92_2.1.358?=
+Date: Mon, 28 Dec 2026 16:45:06 +0000
+Message-ID: <608570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608471#issuecomment-8157338044
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608570
+X-GitHub-Login: eaves-dropper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (27.05)
 
-Command: `nixpkgs-review pr 608471`
-Commit: `e6db1a3af7d0ad8c47c78fb02f9ef87fc1f7409d`
+### Package name
+
+claude-code
+
+### Upstream version
+
+2.1.358
+
+### Nixpkgs version
+
+2.1.336
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
 
 ---
-### `x86_64-linux`
 
-  ✅ 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- epub-thumbnailer
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- epub-thumbnailer
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- epub-thumbnailer
+GitHub: https://github.com/NixOS/nixpkgs/issues/608570
