@@ -1,16 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] ocamlPackages.lame: 0.3.7 -> 0.3.8
+Subject: [PATCH 0/1] [Backport release-26.11] opentofu: 1.13.13 -> 1.13.14
 Date: Mon, 28 Dec 2026 21:49:56 +0000
-Message-ID: <608678@nixpkgs.nixlore.dev>
+Message-ID: <608679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608679
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #607008.
+Bot-based backport to `release-26.11`, triggered by a label in #608669.
 
 **Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
@@ -20,5 +20,5 @@ Even as a non-committer, if you find that it is not acceptable, leave a comment.
 > If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608678
+GitHub: https://github.com/NixOS/nixpkgs/pull/608679
 base-commit: b27ad54e49464d770d259ef8b62e3b1df4955f2b
