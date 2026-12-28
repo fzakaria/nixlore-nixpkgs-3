@@ -1,17 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-webencodings: 0.6.0.20261104 -> 0.6.0.20261223
-Date: Mon, 28 Dec 2026 20:12:33 +0000
-Message-ID: <607846.r6535876358@nixpkgs.nixlore.dev>
-In-Reply-To: <607846@nixpkgs.nixlore.dev>
-References: <607846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytest-forked: fix with pytest 9.2
+Date: Mon, 28 Dec 2026 20:12:47 +0000
+Message-ID: <608455.rc5078348018@nixpkgs.nixlore.dev>
+In-Reply-To: <608455.patch.c19b90a38fca@nixpkgs.nixlore.dev>
+References: <608455@nixpkgs.nixlore.dev> <608455.patch.c19b90a38fca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607846#pullrequestreview-6535876358
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608455#discussion_r5078348018
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pytest-forked/default.nix b/pkgs/development/python-modules/pytest-forked/default.nix
+> @@ -21,15 +22,21 @@ buildPythonPackage (finalAttrs: {
+>      hash = "sha256-RPuJAukcfVjZHZQ+a/bxADhY3BJKmSe3S/6eHUG3kYQ=";
+>    };
+>  
+> +  patches = [
+> +    # https://github.com/pytest-dev/pytest-forked/pull/112
+> +    (fetchpatch {
+> +      url = "https://github.com/pytest-dev/pytest-forked/commit/011c39af6f9adc26ef2881d97b2df7bc77f3ab7d.patch";
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Patches from unmerged PRs must be vendored.
