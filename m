@@ -1,27 +1,52 @@
-From: "otakutyrant" <otakutyrant@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipcat: 0.28.0 -> 0.33.0
-Date: Mon, 28 Dec 2026 10:53:41 +0000
-Message-ID: <608298.rc5073053893@nixpkgs.nixlore.dev>
-In-Reply-To: <608298.patch.1cd5b1cc6d34@nixpkgs.nixlore.dev>
-References: <608298@nixpkgs.nixlore.dev> <608298.patch.1cd5b1cc6d34@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libretro.pcsx2: switch to libretro/parallel-ps2, enable on aarch64 and darwin
+Date: Mon, 28 Dec 2026 10:53:55 +0000
+Message-ID: <608413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608298#discussion_r5073053893
-X-GitHub-Login: otakutyrant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608413
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clipcat/package.nix b/pkgs/by-name/cl/clipcat/package.nix
-> @@ -3,56 +3,115 @@
-> [...]
-> -        --zsh  <($out/bin/$cmd completions zsh)
-> +  postInstall =
-> +    lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-> +      for cmd in clipcatd clipcatctl clipcat-menu clipcat-notify clipcat-gui; do
-> +        installShellCompletion --cmd $cmd \
-> +          --bash <($out/bin/$cmd completions bash) \
-> +          --fish <($out/bin/$cmd completions fish) \
-> +          --zsh  <($out/bin/$cmd completions zsh)
+`libretro/ps2` was renamed to `libretro/parallel-ps2` and is C only now.
+I kept the name `libretro.pcsx2`, because upstream still calls the core file `pcsx2_libretro`.
 
-Did you forgot to add nushell?
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608413
+base-commit: 218a3718d8a0ed7eddb33557a5b9d1132f067600
