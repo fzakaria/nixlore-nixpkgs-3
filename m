@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.numba-cuda: share source stamps with Numba 0.68
-Date: Mon, 28 Dec 2026 16:52:22 +0000
-Message-ID: <608576.patch.9d5ff79d0a59@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.numba-cuda: serialize opaque CUDA IPC handles
+Date: Mon, 28 Dec 2026 16:52:23 +0000
+Message-ID: <608576.patch.6f15da0bafb2@nixpkgs.nixlore.dev>
 In-Reply-To: <608576@nixpkgs.nixlore.dev>
 References: <608576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608576/commits/9d5ff79d0a59a9ecdf4148d5eba191351907983f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608576/commits/6f15da0bafb256ce22998e9b0711651e022b1db9
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,81 +15,116 @@ Content-Transfer-Encoding: 8bit
 Assisted-by: Freehand (OpenAI gpt-6.3-astra)
 ---
  .../python-modules/numba-cuda/default.nix     |  2 +
- .../numba-cuda/shared-cache-stamps.patch      | 55 +++++++++++++++++++
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/numba-cuda/shared-cache-stamps.patch
+ .../numba-cuda/opaque-ipc-handle.patch        | 90 +++++++++++++++++++
+ 2 files changed, 92 insertions(+)
+ create mode 100644 pkgs/development/python-modules/numba-cuda/opaque-ipc-handle.patch
 
 diff --git a/pkgs/development/python-modules/numba-cuda/default.nix b/pkgs/development/python-modules/numba-cuda/default.nix
-index 6428a264e7d0..78c311f35f97 100644
+index 78c311f35f97..a94840e30273 100644
 --- a/pkgs/development/python-modules/numba-cuda/default.nix
 +++ b/pkgs/development/python-modules/numba-cuda/default.nix
-@@ -63,6 +63,8 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
-   };
- 
+@@ -65,6 +65,8 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
    patches = [
-+    # https://github.com/NVIDIA/numba-cuda/pull/941
-+    ./shared-cache-stamps.patch
+     # https://github.com/NVIDIA/numba-cuda/pull/941
+     ./shared-cache-stamps.patch
++    # https://github.com/NVIDIA/numba-cuda/pull/942
++    ./opaque-ipc-handle.patch
      # Resolve the CUDA components from the store instead of walking a toolkit root, which nixpkgs
      # does not have. Mirrors `cuda-bindings`' `patch-nvidia-libs-paths_*.patch`.
      (replaceVars ./nvidia-libs-paths.patch {
-diff --git a/pkgs/development/python-modules/numba-cuda/shared-cache-stamps.patch b/pkgs/development/python-modules/numba-cuda/shared-cache-stamps.patch
+diff --git a/pkgs/development/python-modules/numba-cuda/opaque-ipc-handle.patch b/pkgs/development/python-modules/numba-cuda/opaque-ipc-handle.patch
 new file mode 100644
-index 000000000000..c6ae12fec8cd
+index 000000000000..cf008e58ad23
 --- /dev/null
-+++ b/pkgs/development/python-modules/numba-cuda/shared-cache-stamps.patch
-@@ -0,0 +1,55 @@
-+From f4966356c83a303a1c8aa02277a532b41ac14d3a Mon Sep 17 00:00:00 2001
-+From: isVoid <13521008+isVoid@users.noreply.github.com>
-+Date: Thu, 1 Oct 2026 22:10:22 +0000
-+Subject: [PATCH] Fix shared cache source stamps with Numba 0.68
++++ b/pkgs/development/python-modules/numba-cuda/opaque-ipc-handle.patch
+@@ -0,0 +1,90 @@
++diff --git a/numba_cuda/numba/cuda/api.py b/numba_cuda/numba/cuda/api.py
++index 31688d6..6201513 100644
++--- a/numba_cuda/numba/cuda/api.py
+++++ b/numba_cuda/numba/cuda/api.py
++@@ -276,11 +276,7 @@ def open_ipc_array(handle, shape, dtype, strides=None, offset=0):
++     dtype = np.dtype(dtype)
++     # compute size
++     size = np.prod(shape) * dtype.itemsize
++-    # manually recreate the IPC mem handle
++-    driver_handle = driver.binding.CUipcMemHandle()
++-    driver_handle.reserved = handle
++-    # use *IpcHandle* to open the IPC memory
++-    ipchandle = driver.IpcHandle(None, driver_handle, size, offset=offset)
+++    ipchandle = driver.IpcHandle._rebuild(handle, size, None, offset)
++     yield ipchandle.open_array(
++         current_context(), shape=shape, strides=strides, dtype=dtype
++     )
++diff --git a/numba_cuda/numba/cuda/cudadrv/driver.py b/numba_cuda/numba/cuda/cudadrv/driver.py
++index a981d61..4023cb2 100644
++--- a/numba_cuda/numba/cuda/cudadrv/driver.py
+++++ b/numba_cuda/numba/cuda/cudadrv/driver.py
++@@ -1578,12 +1578,19 @@ class IpcHandle:
++         self._impl.close()
++         self._impl = None
 +
-+---
-+ numba_cuda/numba/cuda/core/caching.py | 22 ++++++++--------------
-+ 1 file changed, 8 insertions(+), 14 deletions(-)
+++    def __bytes__(self):
+++        handle = self.handle
+++        if isinstance(handle, binding.CUipcMemHandle):
+++            return ctypes.string_at(handle.getPtr(), binding.CU_IPC_HANDLE_SIZE)
+++        data = bytes(memoryview(getattr(handle, "reserved", handle)))
+++        if len(data) != binding.CU_IPC_HANDLE_SIZE:
+++            raise ValueError("Invalid CUDA IPC handle size")
+++        return data
+++
++     def __reduce__(self):
++-        # Preprocess the IPC handle, which is defined as a byte array.
++-        preprocessed_handle = self.handle.reserved
++         args = (
++             self.__class__,
++-            preprocessed_handle,
+++            bytes(self),
++             self.size,
++             self.source_info,
++             self.offset,
++@@ -1592,8 +1599,13 @@ class IpcHandle:
 +
-+diff --git a/numba_cuda/numba/cuda/core/caching.py b/numba_cuda/numba/cuda/core/caching.py
-+index 549a0ce..ad1e8a0 100644
-+--- a/numba_cuda/numba/cuda/core/caching.py
-++++ b/numba_cuda/numba/cuda/core/caching.py
-+@@ -16,4 +16,5 @@ import tempfile
-+ import sys
++     @classmethod
++     def _rebuild(cls, handle_ary, size, source_info, offset):
+++        if len(handle_ary) != binding.CU_IPC_HANDLE_SIZE:
+++            raise ValueError("Invalid CUDA IPC handle size")
+++        data = bytes(x + 256 if -128 <= x < 0 else x for x in handle_ary)
+++        if len(data) != binding.CU_IPC_HANDLE_SIZE:
+++            raise ValueError("Invalid CUDA IPC handle size")
++         handle = binding.CUipcMemHandle()
++-        handle.reserved = handle_ary
+++        ctypes.memmove(handle.getPtr(), data, len(data))
++         return cls(
++             base=None,
++             handle=handle,
++diff --git a/numba_cuda/numba/cuda/tests/cudapy/test_ipc.py b/numba_cuda/numba/cuda/tests/cudapy/test_ipc.py
++index f22eec2..d843d86 100644
++--- a/numba_cuda/numba/cuda/tests/cudapy/test_ipc.py
+++++ b/numba_cuda/numba/cuda/tests/cudapy/test_ipc.py
++@@ -93,7 +93,7 @@ class TestIpcMemory(CUDAIpcTestCase):
++         ipch = ctx.get_ipc_handle(devarr.gpu_data)
 +
-++from numba.core import caching as numba_caching
-+ from numba.cuda.misc.appdirs import AppDirs
-+ from pathlib import Path
-+@@ -421,11 +422,6 @@ class _SourceFileBackedLocatorMixin:
++         # manually prepare for serialization as bytes
++-        handle_bytes = ipch.handle.reserved
+++        handle_bytes = bytes(ipch)
++         size = ipch.size
 +
-+     def get_source_stamp(self):
-+-        if getattr(sys, "frozen", False):
-+-            st = os.stat(sys.executable)
-+-        else:
-+-            st = os.stat(self._py_file)
-+-        # We use both timestamp and size as some filesystems only have second
-+-        # granularity.
-+-        return st.st_mtime, st.st_size
-++        upstream_mixin = numba_caching._SourceFileBackedLocatorMixin
-++        return upstream_mixin.get_source_stamp(self)
++         # spawn new process for testing
++@@ -131,7 +131,7 @@ class TestIpcMemory(CUDAIpcTestCase):
++         self.assertIs(ipch_recon.base, None)
++         self.assertEqual(ipch_recon.size, ipch.size)
 +
-+     def get_disambiguator(self):
-+@@ -470,11 +466,6 @@ class _SourceFileBackedLocatorMixin:
++-        self.assertEqual(ipch_recon.handle.reserved, ipch.handle.reserved)
+++        self.assertEqual(bytes(ipch_recon), bytes(ipch))
 +
-+     def get_source_stamp(self):
-+-        if getattr(sys, "frozen", False):
-+-            st = os.stat(sys.executable)
-+-        else:
-+-            st = os.stat(self._py_file)
-+-        # We use both timestamp and size as some filesystems only have second
-+-        # granularity.
-+-        return st.st_mtime, st.st_size
-++        upstream_mixin = numba_caching._SourceFileBackedLocatorMixin
-++        return upstream_mixin.get_source_stamp(self)
++         # spawn new process for testing
++         fut = self.exe.submit(
++@@ -220,7 +220,7 @@ class TestIpcStaged(CUDAIpcTestCase):
++         buf = pickle.dumps(ipch)
++         ipch_recon = pickle.loads(buf)
++         self.assertIs(ipch_recon.base, None)
++-        self.assertEqual(ipch_recon.handle.reserved, ipch.handle.reserved)
+++        self.assertEqual(bytes(ipch_recon), bytes(ipch))
++         self.assertEqual(ipch_recon.size, ipch.size)
 +
-+     def get_disambiguator(self):
-+@@ -661,4 +652,7 @@ class _ZipCacheLocator(_SourceFileBackedLocatorMixin, _CacheLocator):
-+
-+     def get_source_stamp(self):
-++        upstream_locator = getattr(numba_caching, "ZipCacheLocator", None)
-++        if upstream_locator is not None:
-++            return upstream_locator.get_source_stamp(self)
-+         st = os.stat(self._zip_path)
-+         return st.st_mtime, st.st_size
++         # Test on every CUDA devices
