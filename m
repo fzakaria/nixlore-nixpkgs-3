@@ -1,10 +1,12 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opentofu: 1.13.13 -> 1.13.14
-Date: Mon, 28 Dec 2026 21:26:10 +0000
-Message-ID: <608669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opentofu: 1.13.13 -> 1.13.14
+Date: Mon, 28 Dec 2026 21:26:11 +0000
+Message-ID: <608669.patch.ffbad8cc4ca7@nixpkgs.nixlore.dev>
+In-Reply-To: <608669@nixpkgs.nixlore.dev>
+References: <608669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608669/commits/ffbad8cc4ca796057842e90919283f4931421be3
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,27 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/opentofu/opentofu/compare/v1.13.13...v1.13.14
 
 Changelog: https://github.com/opentofu/opentofu/blob/v1.13.14/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608669
-base-commit: d678a20c7faa56c79bd1b1838fc903278fae37be
+ pkgs/by-name/op/opentofu/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/op/opentofu/package.nix b/pkgs/by-name/op/opentofu/package.nix
+index 990b731ceedf..62f666f94ee4 100644
+--- a/pkgs/by-name/op/opentofu/package.nix
++++ b/pkgs/by-name/op/opentofu/package.nix
+@@ -16,13 +16,13 @@
+ let
+   package = buildGoModule (finalAttrs: {
+     pname = "opentofu";
+-    version = "1.13.13";
++    version = "1.13.14";
+ 
+     src = fetchFromGitHub {
+       owner = "opentofu";
+       repo = "opentofu";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-I+FujHhIL5Os749Ax0HaqoEM2XKdln0WkFHMW5G60IA=";
++      hash = "sha256-HJQ76TM2+H0O4hDpYF4JsyFrWSKNV1f83ZfgyI6/jA0=";
+     };
+ 
+     vendorHash = "sha256-N9ZaS/6VvIdPPm5U6K+sTqh3PpRvV8KmKJo7dxL56hI=";
