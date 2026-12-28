@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] retroarch-assets: 1.22.0-unstable-2026-12-13 -> 1.22.0-unstable-2026-12-16
-Date: Mon, 28 Dec 2026 14:04:17 +0000
-Message-ID: <608501.patch.af75332740c9@nixpkgs.nixlore.dev>
-In-Reply-To: <608501@nixpkgs.nixlore.dev>
-References: <608501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/taskserver: prevent taskd user from escalating to root
+Date: Mon, 28 Dec 2026 14:04:46 +0000
+Message-ID: <608502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608501/commits/af75332740c9c1d9fdbcc34d9bc1ce43f5da8476
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608502
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/retroarch-assets/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes GHSA-cxxf-2hv6-rv66.
 
-diff --git a/pkgs/by-name/re/retroarch-assets/package.nix b/pkgs/by-name/re/retroarch-assets/package.nix
-index e745b1477390..9768ba1c2c12 100644
---- a/pkgs/by-name/re/retroarch-assets/package.nix
-+++ b/pkgs/by-name/re/retroarch-assets/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "retroarch-assets";
--  version = "1.22.0-unstable-2026-12-13";
-+  version = "1.22.0-unstable-2026-12-16";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "retroarch-assets";
--    rev = "db933ee9290ddb6d4c599d9aa7240643292413a7";
--    hash = "sha256-3NOuBcNhO4nQUG1rRo+2yelLfLEo48O4cRRqgpbnnU0=";
-+    rev = "dd61d066d981ee34a7dc9ca56d98b78dcaa30855";
-+    hash = "sha256-92lqziyDDu1SIenM2gvMqN4VGiF+DEZ8cGpdzhiZLLk=";
-   };
- 
-   makeFlags = [
+* dataDir is now root-owned with the sticky bit, so taskd can still write there but can no longer rename or replace the root-owned `keys`.
+* `keys` stays under dataDir instead of moving elsewhere, to keep the fix small enough to backport. taskserver-ca migrates the old taskd-owned layout and refuses to start if it finds anything taskd could have planted.
+* nixos-taskserver checks the whole `keys` tree before acting as root, since taskserver-ca is only a soft dependency and the CLI can also be run by hand.
+* Files under `orgs`, which taskd controls, are read and removed as taskd, not as root.
+* Organisation and user names containing `/` are refused, both by the helper and at evaluation. Most of the clients do not properly work with it anyway.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608502
+base-commit: c4761e97a7a1219b83355ea42658cecc5f6d9b40
