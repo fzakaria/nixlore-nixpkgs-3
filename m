@@ -1,27 +1,27 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] odin4: init at 7.3.1
-Date: Mon, 28 Dec 2026 19:46:48 +0000
-Message-ID: <593936.rc5078112127@nixpkgs.nixlore.dev>
-In-Reply-To: <593936.rc4906373429@nixpkgs.nixlore.dev>
-References: <593936@nixpkgs.nixlore.dev> <593936.rc4906373429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fhirpy: relax flit-core
+Date: Mon, 28 Dec 2026 19:47:12 +0000
+Message-ID: <608538.c8162265678@nixpkgs.nixlore.dev>
+In-Reply-To: <608538@nixpkgs.nixlore.dev>
+References: <608538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593936#discussion_r5078112127
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608538#issuecomment-8162265678
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/od/odin4/package.nix b/pkgs/by-name/od/odin4/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin/ $out/lib/udev/rules.d
-> +    cp -v ${finalAttrs.pname} $out/bin
-> +    cp -v ${finalAttrs.pname}-gui $out/bin
-> +    cp -v ${finalAttrs.src}/udev/60-${finalAttrs.pname}.rules $out/lib/udev/rules.d
+## `nixpkgs-review` result
 
- using the $src is preferable I think
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608538`
+Commit: `86c167e294d7e8d7a04291e0caf951b5ce0dcd01`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- python314Packages.fhirpy
