@@ -1,41 +1,56 @@
-From: "Anton Kesy" <anton@kesy.de>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/test-driver: fix nspawn setup when /var is not writable
-Date: Mon, 28 Dec 2026 08:46:14 +0000
-Message-ID: <608391.patch.aadf6a221c54@nixpkgs.nixlore.dev>
-In-Reply-To: <608391@nixpkgs.nixlore.dev>
-References: <608391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alive2: fix build and enable checks
+Date: Mon, 28 Dec 2026 01:43:13 +0000
+Message-ID: <608292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608391/commits/aadf6a221c5443506ac402c3d5f98997e0912073
-X-GitHub-Login: antonkesy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608292
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228014313.yZrxSfBUZawYidWLOxa2JMLPRr7clCwFTodNzO3jYCA@z>
 
-If `sandbox-paths` contains a path below /var, the Nix daemon creates
-/var in the sandbox and the build user cannot write to it. The driver
-then failed to create the /var/run symlink. Mount a tmpfs over /var in
-that case, as is already done for /run.
+https://hydra.nixos.org/build/358183397/log
 
-Fixes #608249
+Failed due to update of llvm
 
-Assisted-by: Claude Code 2.1.358 (claude-opus-5-6)
+I used LLM to determine possible commits for v22 and v23 as the upstream hasn't tagged new releases for a while. And I opened https://github.com/AliveToolkit/alive2/issues/1485 for requesting new releases.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/lib/test-driver/src/test_driver/driver.py | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
-index 47ed6c1c0715..124723f399a2 100644
---- a/nixos/lib/test-driver/src/test_driver/driver.py
-+++ b/nixos/lib/test-driver/src/test_driver/driver.py
-@@ -272,6 +272,10 @@ class Driver:
-         # check if /var/run is a symlink to /run
-         if not (os.path.exists("/var/run") and os.path.samefile("/var/run", "/run")):
-             Path("/var").mkdir(parents=True, exist_ok=True)
-+            # /var is not writable if the Nix daemon created it as the parent
-+            # of a path in `sandbox-paths`, e.g. /var/cache/ccache
-+            if not os.access("/var", os.W_OK):
-+                subprocess.run(["mount", "-t", "tmpfs", "none", "/var"], check=True)
-             subprocess.run(["ln", "-s", "/run", "/var/run"], check=True)
- 
-         # check if /sys/fs/cgroup is mounted as cgroup2
+GitHub: https://github.com/NixOS/nixpkgs/pull/608292
+base-commit: 9a67877fc8176d02307e71eaec64319dd34efc28
