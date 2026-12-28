@@ -1,36 +1,36 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "steve0-t" <steve0-t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprhrd: switch from unused mbedtls to openssl
-Date: Mon, 28 Dec 2026 15:22:26 +0000
-Message-ID: <608529.c8155016728@nixpkgs.nixlore.dev>
-In-Reply-To: <608529@nixpkgs.nixlore.dev>
-References: <608529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] helium-bin: init at 0.23.4.1
+Date: Mon, 28 Dec 2026 15:22:45 +0000
+Message-ID: <605069.c8155025508@nixpkgs.nixlore.dev>
+In-Reply-To: <605069@nixpkgs.nixlore.dev>
+References: <605069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608529#issuecomment-8155016728
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605069#issuecomment-8155025508
+X-GitHub-Login: steve0-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@ippyaku here you go, its not that extensive though.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+**Table 1 - Observations**
+| Graphics driver | WebGL | WebGL2 | Rendering |
+|---|---|---|---|
+| Freedreno (OpenGL ES) | ok | ok | ok |
+| Turnip (Vulkan) | ok | ok | ok but see T.2 |
+| Zink (OpenGL over Vulkan) | ok | ok | ok |
 
-Command: `nixpkgs-review pr 608529`
-Commit: [`740f5931508897a8eb8408cd111ebefe848025a9`](https://github.com/NixOS/nixpkgs/commit/740f5931508897a8eb8408cd111ebefe848025a9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/740f5931508897a8eb8408cd111ebefe848025a9..pull/608529/head))
-Merge: [`c6a136f2f169d259a807eaa8ed992c0002bfa34d`](https://github.com/NixOS/nixpkgs/commit/c6a136f2f169d259a807eaa8ed992c0002bfa34d)
+**Table 2 - Performance observations**
+| Graphics backend | Sustained FPS at 30k fish |
+|---|---:|
+| Freedreno (OpenGL ES) | ~120 |
+| Zink (OpenGL over Vulkan) | ~120 |
+| Turnip (Vulkan via ANGLE) | ~60 |
 
-Triggered by @Letgamer (62446107)
-Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/52323400559/attempts/1
+Results are from testing [webglsamples.org/aquarium](https://webglsamples.org/aquarium/aquarium.html)
+Frame rates scaled with the number of fish, suggesting a
+workload-dependent performance difference rather than a fixed
+frame rate limitation.
 
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- hyperhdr
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- hyperhdr
+However, this is not really packaging related.
