@@ -1,19 +1,17 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.closest_intent: 0.4.0 -> 0.5.0
-Date: Mon, 28 Dec 2026 12:36:10 +0000
-Message-ID: <608443.r6530419623@nixpkgs.nixlore.dev>
-In-Reply-To: <608443@nixpkgs.nixlore.dev>
-References: <608443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.petl: 1.8.1 -> 1.8.2
+Date: Mon, 28 Dec 2026 12:36:14 +0000
+Message-ID: <604976.r6530420350@nixpkgs.nixlore.dev>
+In-Reply-To: <604976@nixpkgs.nixlore.dev>
+References: <604976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608443#pullrequestreview-6530419623
-X-GitHub-Login: charludo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604976#pullrequestreview-6530420350
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks. I'll look into bumping deps to avoid the legacy hook for the next version.
-
-Reviewed-by: charludo <charludo@users.noreply.github.com>
+Reviewed-by: alapshin <alapshin@users.noreply.github.com>
