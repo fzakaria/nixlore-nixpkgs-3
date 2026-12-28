@@ -1,78 +1,30 @@
-From: "Anton Kesy" <anton@kesy.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] handbrake: add Intel Quick Sync support
-Date: Mon, 28 Dec 2026 14:59:55 +0000
-Message-ID: <608525.patch.5c7b0e50d853@nixpkgs.nixlore.dev>
-In-Reply-To: <608525@nixpkgs.nixlore.dev>
-References: <608525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netwatch: 1.0.2 -> 1.1.0
+Date: Mon, 28 Dec 2026 14:59:56 +0000
+Message-ID: <608131.c8154371493@nixpkgs.nixlore.dev>
+In-Reply-To: <608131@nixpkgs.nixlore.dev>
+References: <608131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608525/commits/5c7b0e50d85328d38078623758e5207f9473e2a1
-X-GitHub-Login: antonkesy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608131#issuecomment-8154371493
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pass --enable-qsv and link libvpl, libva and libdrm on x86_64-linux.
-The new useQsv argument turns it off.
+@tomasriveral wants to merge this PR.
 
-Assisted-by: Claude Code 2.1.358 (claude-opus-5-6)
----
- pkgs/by-name/ha/handbrake/package.nix | 26 +++++++++++++++++++++++---
- 1 file changed, 23 insertions(+), 3 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tomasriveral is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: tomasriveral is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/ha/handbrake/package.nix b/pkgs/by-name/ha/handbrake/package.nix
-index 2fea659d1fd2..442338ae80cf 100644
---- a/pkgs/by-name/ha/handbrake/package.nix
-+++ b/pkgs/by-name/ha/handbrake/package.nix
-@@ -82,6 +82,11 @@
-   udev,
-   libgudev,
-   hicolor-icon-theme,
-+  # Intel Quick Sync Video
-+  useQsv ? stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64,
-+  libdrm,
-+  libva,
-+  libvpl,
-   # FDK
-   useFdk ? false,
-   fdk_aac,
-@@ -313,6 +318,11 @@ let
-       libnotify
-       udev
-     ]
-+    ++ optionals useQsv [
-+      libdrm
-+      libva
-+      libvpl
-+    ]
-     ++ optional useFdk fdk_aac
-     # NOTE: 2018-12-27: Handbrake supports nv-codec-headers for Linux only,
-     # look at ./make/configure.py search "enable_nvenc"
-@@ -323,14 +333,24 @@ let
-       "--disable-df-verify"
-     ]
-     ++ optional (!useGtk) "--disable-gtk"
-+    ++ optional useQsv "--enable-qsv"
-     ++ optional useFdk "--enable-fdk-aac"
-     ++ optional stdenv.hostPlatform.isDarwin "--disable-xcode"
-     ++ optional stdenv.hostPlatform.isx86 "--harden";
- 
-     # NOTE: 2018-12-27: Check NixOS HandBrake test if changing
--    env.NIX_LDFLAGS = toString [
--      "-lx265"
--    ];
-+    env.NIX_LDFLAGS = toString (
-+      [
-+        "-lx265"
-+      ]
-+      ++ optionals useQsv [
-+        "-lva"
-+        "-lva-drm"
-+        "-lvpl"
-+      ]
-+    );
-+    # libavutil/hwcontext_qsv.h includes <mfxvideo.h> without the vpl/ prefix
-+    env.NIX_CFLAGS_COMPILE = optionalString useQsv "-I${lib.getDev libvpl}/include/vpl";
- 
-     # meson/ninja are used only for the subprojects, not the toplevel
-     dontUseMesonConfigure = true;
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
