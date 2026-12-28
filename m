@@ -1,54 +1,36 @@
-From: "Levizor" <Levizor@users.noreply.github.com>
+From: "Levizor" <levizor@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix systembus-notify.enable conflicts in smartd and earlyoom
-Date: Mon, 28 Dec 2026 01:12:18 +0000
-Message-ID: <608289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/smartd: avoid setting systembus-notify.enable to false
+Date: Mon, 28 Dec 2026 01:12:19 +0000
+Message-ID: <608289.patch.a94498688105@nixpkgs.nixlore.dev>
+In-Reply-To: <608289@nixpkgs.nixlore.dev>
+References: <608289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608289/commits/a944986881052506ca535945cc9adf1453388e27
 X-GitHub-Login: Levizor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Fixes a conflict when `services.earlyoom` and `services.smartd` are both enabled and only one of them enables `systembus-notify` notifications.
-
-Previously, both modules unconditionally set `services.systembus-notify.enable` using `mkDefault`, which emmited `mkDefault false` when notifications were disabled and conflicted with `mkDefault true` from the other module (or from user config).
-
-cc @oxalica @Frostman @Samasaur1
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Setting `services.systembus-notify.enable` with `lib.mkDefault ns.enable`
+emitted `mkDefault false` when notifications were disabled, conflicting
+with other modules that enable it with `mkDefault true` (such as
+`earlyoom`). Use `lib.mkIf` so the option falls back to its default
+(`false`) when notifications are disabled.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608289
-base-commit: 9f76efa61f5219206cec369f77af8f67cf3e5a7e
+ nixos/modules/services/monitoring/smartd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/monitoring/smartd.nix b/nixos/modules/services/monitoring/smartd.nix
+index 4eaf17be76d1..0ca86a8272f9 100644
+--- a/nixos/modules/services/monitoring/smartd.nix
++++ b/nixos/modules/services/monitoring/smartd.nix
+@@ -290,7 +290,7 @@ in
+       };
+     };
+ 
+-    services.systembus-notify.enable = lib.mkDefault ns.enable;
++    services.systembus-notify.enable = lib.mkIf ns.enable (lib.mkDefault true);
+ 
+   };
+ 
