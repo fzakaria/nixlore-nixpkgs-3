@@ -1,61 +1,53 @@
-From: "kpbaks" <kristoffer.pbs@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] envdiff: 0.2.1 -> 1.1.0
-Date: Mon, 28 Dec 2026 13:26:45 +0000
-Message-ID: <608479.patch.db3710190a64@nixpkgs.nixlore.dev>
-In-Reply-To: <608479@nixpkgs.nixlore.dev>
-References: <608479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] naja: 0.4.1 -> 0.8.14
+Date: Mon, 28 Dec 2026 13:00:01 +0000
+Message-ID: <608469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608479/commits/db3710190a64146c50df9731dea7884bb6381a10
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608469
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228130001.cQm-d2I_9SSbZaK6KHqLzXFWZMf7xLcF09ocbP0p8Bc@z>
+
+No changelog: https://github.com/keplertech/naja/releases/tag/v0.8.14
+Diff: https://github.com/keplertech/naja/compare/v0.4.1...v0.8.14
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/en/envdiff/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/en/envdiff/package.nix b/pkgs/by-name/en/envdiff/package.nix
-index 7bff10a821c7..4d2077bc0bc2 100644
---- a/pkgs/by-name/en/envdiff/package.nix
-+++ b/pkgs/by-name/en/envdiff/package.nix
-@@ -6,11 +6,12 @@
-   nix-update-script,
-   versionCheckHook,
-   installShellFiles,
-+  installAgentSkills,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "envdiff";
--  version = "0.2.1";
-+  version = "1.1.0";
- 
-   __structuredAttrs = true;
- 
-@@ -18,10 +19,10 @@ buildGoModule (finalAttrs: {
-     owner = "GBerghoff";
-     repo = "envdiff";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0XOUk9C5xOM+4530HoU43yfAnSW/Uw1MMln8DJI/fWc=";
-+    hash = "sha256-qCqINti4fzChHbJY3AtjYaOJEOEJiLBCzTnSqoAb53g=";
-   };
- 
--  vendorHash = "sha256-FQBp6kd/rOKdfleOrfW/gEbyTjGQhdDKhkFvLFFqyq0=";
-+  vendorHash = "sha256-PbfqBThOKDTsfU/mAPWbp10Vspzn5wLsU2YkMKFi19Q=";
- 
-   ldflags = [
-     "-s"
-@@ -34,7 +35,10 @@ buildGoModule (finalAttrs: {
-     "-skip=^TestSystemCollector_Collect$"
-   ];
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+    installAgentSkills
-+  ];
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd envdiff \
+GitHub: https://github.com/NixOS/nixpkgs/pull/608469
+base-commit: 9d95f32d8b54947c45ff7607a07f986dada08c0c
