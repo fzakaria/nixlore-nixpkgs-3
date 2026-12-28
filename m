@@ -1,24 +1,70 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.26.2, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Fri, 25 Dec 2026 20:49:35 +0000
-Message-ID: <574920.c8076115584@nixpkgs.nixlore.dev>
-In-Reply-To: <574920@nixpkgs.nixlore.dev>
-References: <574920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] container: 1.5.0 -> 1.8.0
+Date: Mon, 28 Dec 2026 22:28:48 +0000
+Message-ID: <608693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-8076115584
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608693
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225204935.AzHQ00vZdZCV3FnYxax8CuxypYRhuLOwvpn1_jmbFDo@z>
+Message-ID: <20261228222848.PXwJBzZ9M-0cAqknbgfmmqzFrIt9aDtQ-yypQyLlVJo@z>
 
-> As a rule of thumb unmaintained upstream packages are dropped with an alias that explains the reason for dropping, I believe the same principle can be applied here.
 
-I tried to add it to the `mapAliases` in `aliases.nix` like this
+## Things done
 
-```nix
-bulwark-plugins.openpgp = throw "'bulwark-plugins-openpgp' has been removed as it has been archived upstream.";
-```
+- Minimum macOS version supported is now macOS 26.
 
-but I get told that `bulwark-plugins` is still in `all-packages.nix`.
+- Update list of plugins.
+
+  New "build" and "builder" plugins are annoyingly named "container-build" and "container-builder" in build directory.
+
+  "cluster" plugin has a `cluster-shim` binary in official release, but it cannot be built as it requires to have the container service running, because [it is built in a container][0].
+
+[0]: https://github.com/apple/container/blob/1.8.0/BUILDING.md#building-cluster-shim
+
+Releases:
+
+- https://github.com/apple/container/releases#release-1.6.0
+- https://github.com/apple/container/releases#release-1.6.1
+- https://github.com/apple/container/releases#release-1.7.1
+- https://github.com/apple/container/releases#release-1.8.0
+
+---
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608693
+base-commit: c54e7f4b32befdc1645e31acc327b26f65a75f75
