@@ -1,34 +1,15 @@
-From: "kainctl" <kainctl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Spam-Link under services.immichframe
-Date: Mon, 28 Dec 2026 16:42:09 +0000
-Message-ID: <608569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-update: 22.1.7 -> 22.1.8
+Date: Mon, 28 Dec 2026 16:43:04 +0000
+Message-ID: <608382.merged.1798476184@nixpkgs.nixlore.dev>
+In-Reply-To: <608382@nixpkgs.nixlore.dev>
+References: <608382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608569
-X-GitHub-Login: kainctl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608382
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey,
-
-I have found a spam link under
-
-- <https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/web-apps/immichframe.nix>
-
-pointing to
-
-- <https://immichframe.online/docs/getting-started/configuration>
-
-which seems to resolve to different sites. One time I landed on a casino site.
-
-It should be:
-
-- <https://immichframe.dev/docs/getting-started/configuration>
-
-PS: I wasn't sure under which issue template I should file it under, so I used the blank one.
-
-Thanks!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/608569
+Merged into master as 935ee0d185500059dab2dad30efc9ecd42b3cc38.
