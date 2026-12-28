@@ -1,34 +1,36 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python3Packages.vulners: substituteInPlace -> pythonRelaxBuildSystem for uv_build
-Date: Mon, 28 Dec 2026 03:20:54 +0000
-Message-ID: <608326.patch.c6505c007e52@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.weblate-fonts: substituteInPlace -> pythonRelaxBuildSystem for uv_build
+Date: Mon, 28 Dec 2026 03:20:55 +0000
+Message-ID: <608326.patch.d643dbb4a555@nixpkgs.nixlore.dev>
 In-Reply-To: <608326@nixpkgs.nixlore.dev>
 References: <608326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326/commits/c6505c007e52f7df4974d5092d5f326ebf646a78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326/commits/d643dbb4a5553fc4d5d1cc304018fa60e773579f
 X-GitHub-Login: alejandro-angulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vulners/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/development/python-modules/weblate-fonts/default.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vulners/default.nix b/pkgs/development/python-modules/vulners/default.nix
-index 404c9fb6debf..dfb9d697c3af 100644
---- a/pkgs/development/python-modules/vulners/default.nix
-+++ b/pkgs/development/python-modules/vulners/default.nix
-@@ -34,10 +34,7 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-2KIPpxRYtKHFKia91G/EIcz9/Mu08fTqM6omgyP244U=";
+diff --git a/pkgs/development/python-modules/weblate-fonts/default.nix b/pkgs/development/python-modules/weblate-fonts/default.nix
+index 16ebaa69bdbc..c48f4fb2c0da 100644
+--- a/pkgs/development/python-modules/weblate-fonts/default.nix
++++ b/pkgs/development/python-modules/weblate-fonts/default.nix
+@@ -19,12 +19,7 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-JFnLi7ezme3yNo8e0Xjmvf/ejSaeTzzaJD5CMK4I9QM=";
    };
  
 -  postPatch = ''
 -    substituteInPlace pyproject.toml \
--      --replace-fail "uv_build>=0.13.1,<0.14" "uv_build"
+-      --replace-fail \
+-        "uv_build>=0.9.15,<0.10.0" \
+-        "uv_build"
 -  '';
 +  pythonRelaxBuildSystem = [ "uv_build" ];
  
-   pythonRelaxDeps = [
-     "brotli"
+   build-system = [
+     uv-build
