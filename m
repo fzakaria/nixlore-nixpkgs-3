@@ -1,79 +1,51 @@
-From: "Abreu" <316380489+o-abreu@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.nvim-prose: init at 0-unstable-2026-11-12
-Date: Mon, 28 Dec 2026 13:35:02 +0000
-Message-ID: <608489.patch.1c714f61710f@nixpkgs.nixlore.dev>
-In-Reply-To: <608489@nixpkgs.nixlore.dev>
-References: <608489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libretro.mame: fix build on darwin
+Date: Mon, 28 Dec 2026 13:35:14 +0000
+Message-ID: <608490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608489/commits/1c714f61710f03d3574dbd9fed3537e0ebec3bab
-X-GitHub-Login: o-abreu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608490
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/skwee357/nvim-prose
----
- .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
- .../applications/editors/vim/plugins/overrides.nix | 10 ++++++++++
- .../editors/vim/plugins/vim-plugin-names           |  1 +
- 3 files changed, 25 insertions(+)
+Fixes `libretro.mame` build on darwin.
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 471707a3fa9c..9074e6960ea2 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -13775,6 +13775,20 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  nvim-prose = buildVimPlugin {
-+    pname = "nvim-prose";
-+    version = "0-unstable-2026-11-12";
-+    src = fetchFromGitHub {
-+      owner = "skwee357";
-+      repo = "nvim-prose";
-+      rev = "f146a8f9a66eef539b4b16def6b4a2c3e5d45f4a";
-+      hash = "sha256-55lsETK1d2Jn/0VkZuo1dHk/eP4KTg5oNPp09ivPquM=";
-+    };
-+    meta.homepage = "https://github.com/skwee357/nvim-prose/";
-+    meta.license = getLicenseFromSpdxId "MIT";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   nvim-remote-containers = buildVimPlugin {
-     pname = "nvim-remote-containers";
-     version = "0-unstable-2023-12-22";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index d1e3aaac203b..ff85b211bc98 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -3556,6 +3556,16 @@ assertNoAdditions {
-     };
-   });
- 
-+  nvim-prose = super.nvim-prose.overrideAttrs {
-+    nvimSkipModules = [
-+      # Optional lualine integration components; they extend
-+      # lualine.component at the top level and are only usable with
-+      # lualine-nvim on the runtimepath.
-+      "lualine.components.prose_reading_time"
-+      "lualine.components.prose_word_count"
-+    ];
-+  };
-+
-   nvim-remote-containers = super.nvim-remote-containers.overrideAttrs (old: {
-     meta = old.meta // {
-       license = lib.licenses.unfree;
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index e83c3876ee90..09863f7e3a05 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -983,6 +983,7 @@ https://github.com/julienvincent/nvim-paredit/,,
- https://github.com/gpanders/nvim-parinfer/,,
- https://github.com/gennaro-tedesco/nvim-peekup/,,
- https://github.com/yorickpeterse/nvim-pqf/,,
-+https://github.com/skwee357/nvim-prose/,,
- https://github.com/jamestthompson3/nvim-remote-containers/,,
- https://github.com/olrtg/nvim-rename-state/,,
- https://github.com/duane9/nvim-rg/,,
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608490
+base-commit: 2a3bc6059cce03a1dfc4e30c7d30df0847238486
