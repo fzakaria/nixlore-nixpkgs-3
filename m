@@ -1,12 +1,12 @@
 From: "hz2" <hz2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/systemd-boot: write EFI boot entries with the real partition
-Date: Mon, 28 Dec 2026 12:54:19 +0000
-Message-ID: <608466.patch.739034ab22c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.systemd-boot.update: check the EFI boot entries
+Date: Mon, 28 Dec 2026 12:54:20 +0000
+Message-ID: <608466.patch.098cb9fd935a@nixpkgs.nixlore.dev>
 In-Reply-To: <608466@nixpkgs.nixlore.dev>
 References: <608466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608466/commits/739034ab22c0a081f719875810bbab05f10f692f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608466/commits/098cb9fd935aaff263fdc2358ddfd16c878c31f6
 X-GitHub-Login: hz2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-6)
 ---
- .../systemd-boot/systemd-boot-builder.py      | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ nixos/tests/systemd-boot.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-index 8b6fb5414265..0dacb92d9a4e 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -247,15 +247,9 @@ def bootctl_varlink_call(method: str, parameters: dict[str, Any]) -> dict[str, A
-     # Spawn bootctl as a Varlink server on stdio, mirroring what varlinkctl
-     # does when given an executable path. We cannot talk to a running
-     # systemd-bootctl.socket because that would use bootctl from the booted
--    # system rather than the closure we are switching to, does not let us set
--    # SYSTEMD_ESP_PATH/SYSTEMD_XBOOTLDR_PATH, and is unavailable inside
--    # nixos-enter anyway.
--    env = os.environ | {
--        "SYSTEMD_VARLINK_LISTEN": "-",
--        "SYSTEMD_ESP_PATH": str(EFI_SYS_MOUNT_POINT),
--    }
--    if BOOT_MOUNT_POINT != EFI_SYS_MOUNT_POINT:
--        env["SYSTEMD_XBOOTLDR_PATH"] = str(BOOT_MOUNT_POINT)
-+    # system rather than the closure we are switching to, and is unavailable
-+    # inside nixos-enter anyway.
-+    env = os.environ | {"SYSTEMD_VARLINK_LISTEN": "-"}
+diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
+index 24605b6b7eea..fe0f9636ffa1 100644
+--- a/nixos/tests/systemd-boot.nix
++++ b/nixos/tests/systemd-boot.nix
+@@ -482,6 +482,13 @@ in
+           assert 'to "/boot/EFI/systemd/systemd-bootx64.efi"' in output, "systemd-boot not copied to to /boot/EFI/systemd/systemd-bootx64.efi"
+           assert 'to "/boot/EFI/BOOT/BOOTX64.EFI"' in output, "systemd-boot not copied to to /boot/EFI/BOOT/BOOTX64.EFI"
  
-     proc = subprocess.Popen(
-         [f"{SYSTEMD}/bin/bootctl"],
-@@ -516,7 +510,12 @@ def install_bootloader(args: argparse.Namespace) -> None:
-         # Let bootctl compare versions itself. Over Varlink, an already
-         # current binary comes back as an io.systemd.System error carrying
-         # ESTALE, which we can tell apart from real failures.
--        params: dict[str, Any] = {"operation": "update"}
-+        params: dict[str, Any] = {
-+            "operation": "update",
-+            "espPath": str(EFI_SYS_MOUNT_POINT),
-+        }
-+        if BOOT_MOUNT_POINT != EFI_SYS_MOUNT_POINT:
-+            params["xbootldrPath"] = str(BOOT_MOUNT_POINT)
-         if not CAN_TOUCH_EFI_VARIABLES:
-             params["touchVariables"] = False
-         if GRACEFUL:
++          with subtest("Test that the EFI boot entries point at the ESP"):
++              esp = machine.succeed(
++                  "lsblk --noheadings --output PARTUUID $(findmnt --noheadings --types vfat --output SOURCE /boot)"
++              ).strip()
++              entries = machine.succeed("efibootmgr | grep 'Linux Boot Manager'")
++              assert all(esp in entry for entry in entries.splitlines()), f"Expected all entries on {esp}:\n{entries}"
++
+           with subtest("Test that updating works with lowercase bootx64.efi"):
+               machine.succeed(
+                   # Move to tmp file name first, otherwise mv complains the new location is the same
