@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/63] perlPackages.CryptX: 0.089 -> 0.093
-Date: Mon, 28 Dec 2026 03:13:06 +0000
-Message-ID: <608321.patch.26d364f6aa94@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/63] perlPackages.CPAN: 2.36 -> 2.43
+Date: Mon, 28 Dec 2026 03:13:07 +0000
+Message-ID: <608321.patch.217a6023cbfb@nixpkgs.nixlore.dev>
 In-Reply-To: <608321@nixpkgs.nixlore.dev>
 References: <608321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/26d364f6aa9476c50e7a5550470011dd2684539c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/217a6023cbfb873971229bda42607582060643e3
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,20 +18,20 @@ Assisted-by: OpenAI Codex (GPT-6)
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index adbee8bf2bbd..ec2a42218e7f 100644
+index 2e078f3ea99a..48b2063a3927 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8269,10 +8269,10 @@ with self;
+@@ -6744,10 +6744,10 @@ with self;
  
-   CryptX = buildPerlPackage {
-     pname = "CryptX";
--    version = "0.089";
-+    version = "0.093";
+   CPAN = buildPerlPackage {
+     pname = "CPAN";
+-    version = "2.36";
++    version = "2.43";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MI/MIK/CryptX-0.089.tar.gz";
--      hash = "sha256-8Od8few5ZxqFnzjfJdK/8wARvPVfLZ0PIMJrekR8n7Q=";
-+      url = "mirror://cpan/authors/id/M/MI/MIK/CryptX-0.093.tar.gz";
-+      hash = "sha256-SS5IjoU2aFyiVByAxO3gPrAjiFRt8chbeJWuoT78vlY=";
+-      url = "mirror://cpan/authors/id/A/AN/ANDK/CPAN-2.36.tar.gz";
+-      hash = "sha256-HXKl60DliOPBDx88hckC6HGxaDdH1ncjOvd3yCv8kJ4=";
++      url = "mirror://cpan/authors/id/A/AN/ANDK/CPAN-2.43.tar.gz";
++      hash = "sha256-YTK4GJbI10d0vay07cpsHt77GqlylWz5bgStQmx38gw=";
      };
-     meta = {
-       description = "Cryptographic toolkit";
+     propagatedBuildInputs = [
+       ArchiveZip
