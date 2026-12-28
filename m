@@ -1,46 +1,24 @@
-From: "LCS-Dev" <xtremexspc@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_23.lldb: fix build on darwin
-Date: Sat, 26 Sep 2026 00:15:38 +0000
-Message-ID: <567008.patch.fd7886b1d834@nixpkgs.nixlore.dev>
-In-Reply-To: <567008@nixpkgs.nixlore.dev>
-References: <567008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] glib: 2.90.1 -> 2.90.3
+Date: Mon, 28 Dec 2026 00:24:15 +0000
+Message-ID: <608282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567008/commits/fd7886b1d8340fd5bc33534cc603cd37d674afab
-X-GitHub-Login: LCS-Dev-Ergos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608282
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLDB 23 always ad-hoc signs the lldb driver on Apple platforms, even without a codesigning identity, and does so through `xcrun codesign`, which is not available in the sandbox. Provide sigtool's codesign and point CMake at it directly.
+Bot-based backport to `staging-26.11`, triggered by a label in #600553.
 
-Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
-Co-authored-by: Michael Daniels <mdaniels5757@gmail.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/development/compilers/llvm/common/lldb/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/compilers/llvm/common/lldb/default.nix b/pkgs/development/compilers/llvm/common/lldb/default.nix
-index ec43ac177fce..c6e16ede2527 100644
---- a/pkgs/development/compilers/llvm/common/lldb/default.nix
-+++ b/pkgs/development/compilers/llvm/common/lldb/default.nix
-@@ -94,6 +94,9 @@ stdenv.mkDerivation (
-       makeWrapper
-       lua5_3
-     ]
-+    ++ lib.optionals (stdenv.hostPlatform.isDarwin && lib.versionAtLeast release_version "23") [
-+      darwin.sigtool
-+    ]
-     ++ lib.optionals enableManpages [
-       python3.pkgs.sphinx
-       python3.pkgs.myst-parser
-@@ -130,6 +133,9 @@ stdenv.mkDerivation (
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       (lib.cmakeBool "LLDB_USE_SYSTEM_DEBUGSERVER" true)
-     ]
-+    ++ lib.optionals (stdenv.hostPlatform.isDarwin && lib.versionAtLeast release_version "23") [
-+      (lib.cmakeFeature "CMAKE_CODESIGN" (lib.getExe' darwin.sigtool "codesign"))
-+    ]
-     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-       (lib.cmakeFeature "LLDB_CODESIGN_IDENTITY" "") # codesigning makes nondeterministic
-     ]
+GitHub: https://github.com/NixOS/nixpkgs/pull/608282
+base-commit: cc1cd4569042e8f811ba25e9d6283ffe6e8a7cad
