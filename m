@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: nix-du
-Date: Mon, 28 Dec 2026 00:48:41 +0000
-Message-ID: <608218.closed.1798418921@nixpkgs.nixlore.dev>
+Date: Mon, 28 Dec 2026 00:48:59 +0000
+Message-ID: <608218.closed.1798418939@nixpkgs.nixlore.dev>
 In-Reply-To: <608218@nixpkgs.nixlore.dev>
 References: <608218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as a duplicate.
