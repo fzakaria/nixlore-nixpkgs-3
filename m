@@ -1,15 +1,17 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strata-cli: 0.2.40 -> 0.2.44
-Date: Mon, 28 Dec 2026 15:53:13 +0000
-Message-ID: <608030.c8155875509@nixpkgs.nixlore.dev>
-In-Reply-To: <608030@nixpkgs.nixlore.dev>
-References: <608030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basalt-llm: 0.9.0 -> 0.11.0
+Date: Mon, 28 Dec 2026 15:53:14 +0000
+Message-ID: <608499.r6532829990@nixpkgs.nixlore.dev>
+In-Reply-To: <608499@nixpkgs.nixlore.dev>
+References: <608499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608030#issuecomment-8155875509
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608499#pullrequestreview-6532829990
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
