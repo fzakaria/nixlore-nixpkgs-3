@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onatustun" <onatustun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lens: 2026.11.261430 -> 2026.12.180832
-Date: Mon, 28 Dec 2026 16:09:26 +0000
-Message-ID: <608551.patch.bb938bdc6d54@nixpkgs.nixlore.dev>
-In-Reply-To: <608551@nixpkgs.nixlore.dev>
-References: <608551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambuddy: 1.3.2 -> 1.4.0
+Date: Mon, 28 Dec 2026 16:09:27 +0000
+Message-ID: <604312.r6533037358@nixpkgs.nixlore.dev>
+In-Reply-To: <604312@nixpkgs.nixlore.dev>
+References: <604312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608551/commits/bb938bdc6d54b496a088c6a33a82fe7f299ff1ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604312#pullrequestreview-6533037358
+X-GitHub-Login: onatustun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lens/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/le/lens/package.nix b/pkgs/by-name/le/lens/package.nix
-index 8df533e6c74b..e539d41af734 100644
---- a/pkgs/by-name/le/lens/package.nix
-+++ b/pkgs/by-name/le/lens/package.nix
-@@ -8,16 +8,16 @@
- let
- 
-   pname = "lens-desktop";
--  version = "2026.11.261430";
-+  version = "2026.12.180832";
- 
-   sources = {
-     x86_64-linux = {
-       url = "https://api.k8slens.dev/binaries/Lens-${version}-latest.x86_64.AppImage";
--      hash = "sha512-n9RUlYffMKDjZrIGjBsru4/+LFgp/bVi9tVWnYl0/mS6YGYLNaPGAZi0GYZeNxaji7PmRi2fLwWetzQ5KTKa8g==";
-+      hash = "sha512-d8URNpx58VhBEKe8O2kqG5d+/o6/RxMd3vIIvGuqkbVRTgGO3USIcfwcPtWverNA3elFiJtJ5ARL/v3xWgO5sw==";
-     };
-     aarch64-darwin = {
-       url = "https://api.k8slens.dev/binaries/Lens-${version}-latest-arm64.dmg";
--      hash = "sha512-MSNWiCfmdRZz8o6rSz5PsS6IgfBdvyyRn/aOEBVx2ZZBEZ3SUsQaICp9BfdKYQieWudEy72AShUSNugOmYjwaA==";
-+      hash = "sha512-0lD60BX5xfDLDjUVcj7yoBdfx2W3Xba7fTxa6IFrUXdEBIoFQfiCmnGkJaougp3qHzR5cSELQDZmbQNAElgOIg==";
-     };
-   };
- 
+Reviewed-by: onatustun <onatustun@users.noreply.github.com>
