@@ -1,15 +1,15 @@
-From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnomeExtensions.battery-health-charging: "Please install polkit from extension settings" error
-Date: Mon, 28 Dec 2026 13:16:42 +0000
-Message-ID: <270434.closed.1798463802@nixpkgs.nixlore.dev>
-In-Reply-To: <270434@nixpkgs.nixlore.dev>
-References: <270434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helixnotes: 1.3.9 -> 1.4.0
+Date: Mon, 28 Dec 2026 13:17:07 +0000
+Message-ID: <608460.c8151519655@nixpkgs.nixlore.dev>
+In-Reply-To: <608460@nixpkgs.nixlore.dev>
+References: <608460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270434
-X-GitHub-Login: edgar-vincent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608460#issuecomment-8151519655
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
