@@ -1,35 +1,51 @@
-From: "KFears" <kfearsoff@gmail.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/grafana: add database to systemd Requires
-Date: Mon, 28 Dec 2026 15:44:13 +0000
-Message-ID: <608545.patch.40fc49c4389e@nixpkgs.nixlore.dev>
-In-Reply-To: <608545@nixpkgs.nixlore.dev>
-References: <608545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] home-assistant-matter-hub: 2.1.1 -> 2.2.0
+Date: Mon, 28 Dec 2026 15:45:13 +0000
+Message-ID: <608546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608545/commits/40fc49c4389ed4f3966483bf20b7549b243a52d9
-X-GitHub-Login: KFearsoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608546
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ensures a few things: database is started if Grafana is, and
-restarts and stops by systemd to database are propagated to Grafana, so
-that Grafana won't keep running while the database is down.
+Changelog: https://github.com/RiDDiX/home-assistant-matter-hub/releases/tag/v2.2.0
 
-Signed-off-by: KFears <kfearsoff@gmail.com>
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/modules/services/monitoring/grafana.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index 8cc904869e24..56b0947d0f27 100644
---- a/nixos/modules/services/monitoring/grafana.nix
-+++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -2089,6 +2089,7 @@ in
-       ]
-       ++ lib.optional usePostgresql "postgresql.target"
-       ++ lib.optional useMysql "mysql.service";
-+      requires = lib.optional usePostgresql "postgresql.target" ++ lib.optional useMysql "mysql.service";
-       serviceConfig = {
-         ExecStartPre = [
-           "${lib.getExe' pkgs.coreutils "ln"} -fs ${cfg.package}/share/grafana/conf ${cfg.dataDir}"
+GitHub: https://github.com/NixOS/nixpkgs/pull/608546
+base-commit: 15ee2ab5d2b557dde4f7246181b4ae9d4c1b6ad9
