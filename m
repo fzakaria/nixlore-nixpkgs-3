@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] gnome: 51.1 -> 51.2
-Date: Mon, 28 Dec 2026 00:20:40 +0000
-Message-ID: <600515.c8134181917@nixpkgs.nixlore.dev>
-In-Reply-To: <600515@nixpkgs.nixlore.dev>
-References: <600515@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Mon, 28 Dec 2026 00:20:56 +0000
+Message-ID: <562905.c8134187563@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515#issuecomment-8134181917
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-8134187563
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just noticed that this causes libgsf to break on darwin (iconv-related failures of the new regression tests). Needs investigation or a disable on darwin in case it isn't used much there or upstream doesn't support it.
+Periodic merge from `master staging` into [`haskell-updates`](https://github.com/NixOS/nixpkgs/tree/haskell-updates) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/52193667112).
