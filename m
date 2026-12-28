@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] libretro.citra: fix build on darwin
-Date: Mon, 28 Dec 2026 02:52:55 +0000
-Message-ID: <608313.patch.04bc725e712f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] libretro.melondsds: fix build on darwin
+Date: Mon, 28 Dec 2026 02:52:56 +0000
+Message-ID: <608313.patch.f7a5eb652afd@nixpkgs.nixlore.dev>
 In-Reply-To: <608313@nixpkgs.nixlore.dev>
 References: <608313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608313/commits/04bc725e712f2023a36c0fe6c40534a1ed0d98c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608313/commits/f7a5eb652afd2f00e0724a8c9a45fb9f581445dd
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,49 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-6)
 ---
- pkgs/by-name/li/libretroPackages/cores/citra.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libretroPackages/cores/melondsds.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/citra.nix b/pkgs/by-name/li/libretroPackages/cores/citra.nix
-index 76d645047233..aa0e81d8b76b 100644
---- a/pkgs/by-name/li/libretroPackages/cores/citra.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/citra.nix
-@@ -1,11 +1,14 @@
- {
-   lib,
-+  stdenv,
-   cmake,
-+  darwin,
-   fetchFromGitHub,
-   libGL,
-   libGLU,
-   libx11,
-   mkLibretroCore,
-+  moltenvk,
- }:
- mkLibretroCore {
-   core = "citra";
-@@ -25,9 +28,13 @@ mkLibretroCore {
-     libGL
-     libGLU
-     libx11
--  ];
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ moltenvk ];
+diff --git a/pkgs/by-name/li/libretroPackages/cores/melondsds.nix b/pkgs/by-name/li/libretroPackages/cores/melondsds.nix
+index 5574af699225..52b2b496b80b 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/melondsds.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/melondsds.nix
+@@ -73,6 +73,10 @@ mkLibretroCore rec {
  
--  extraNativeBuildInputs = [ cmake ];
-+  extraNativeBuildInputs = [
-+    cmake
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.bootstrap_cmds ];
+     substituteInPlace src/libretro/CMakeLists.txt \
+       --replace-fail "include(embed-binaries)" "include(${embed-binaries-src}/cmake/embed-binaries.cmake)"
++
++    # Directories copied from the store are read-only, and macOS can't rename those
++    substituteInPlace cmake/libslirp.cmake \
++      --replace-fail 'DESTINATION "''${libslirp_BINARY_DIR}/include")' 'DESTINATION "''${libslirp_BINARY_DIR}/include" NO_SOURCE_PERMISSIONS)'
+   '';
  
-   # https://github.com/libretro/citra/blob/a0483e9abe8134ae6b290cdca7d49cb77689f05b/.gitlab-ci.yml#L6
-   cmakeFlags = with lib.strings; [
-@@ -41,6 +48,7 @@ mkLibretroCore {
-     (cmakeBool "ENABLE_LIBUSB" false)
-     (cmakeBool "CITRA_ENABLE_BUNDLE_TARGET" false)
-     (cmakeBool "CITRA_WARNINGS_AS_ERRORS" false)
-+    (cmakeBool "USE_SYSTEM_MOLTENVK" true)
-     # glslang's SPIR-V optimizer needs SPIRV-Tools, which is not vendored
-     (cmakeBool "ENABLE_OPT" false)
-     # Workaround the following error:
+   makefile = "";
