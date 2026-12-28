@@ -1,40 +1,15 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mumps: 5.9.1 -> 5.9.2
-Date: Mon, 28 Dec 2026 14:40:29 +0000
-Message-ID: <608518.patch.ab6b22f2e9b2@nixpkgs.nixlore.dev>
-In-Reply-To: <608518@nixpkgs.nixlore.dev>
-References: <608518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex-dlls: init at 2612
+Date: Mon, 28 Dec 2026 14:41:05 +0000
+Message-ID: <596488.c8153854658@nixpkgs.nixlore.dev>
+In-Reply-To: <596488@nixpkgs.nixlore.dev>
+References: <596488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608518/commits/ab6b22f2e9b2ab7301e186565b6fc4957ece7a75
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-8153854658
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://mumps-solver.org/index.php?page=dwnld#cl
----
- pkgs/by-name/mu/mumps/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/mu/mumps/package.nix b/pkgs/by-name/mu/mumps/package.nix
-index 39444a44a5fe..57da88e6b229 100644
---- a/pkgs/by-name/mu/mumps/package.nix
-+++ b/pkgs/by-name/mu/mumps/package.nix
-@@ -49,14 +49,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mumps";
--  version = "5.9.1";
-+  version = "5.9.2";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-   src = fetchzip {
-     url = "https://mumps-solver.org/MUMPS_${finalAttrs.version}.tar.gz";
--    hash = "sha256-DHuOlExYaksyW9UU23ddz8Jbit7nIkMRaHsBmBE+Py8=";
-+    hash = "sha256-I8aq0YzIxs+XZKnK+IpZ0Pwzw0rJx6Z2LlpBMQI3+YQ=";
-   };
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+LLVM 23 is now the default on master, and https://github.com/NixOS/nixpkgs/pull/598316 is merged. Is there anything else preventing this from moving forward? (The UCRT change could be kept, but it would be nice to drop if it since it’s apparently not required.)
