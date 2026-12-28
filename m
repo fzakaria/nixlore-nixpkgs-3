@@ -1,101 +1,115 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vwsfriend: drop
-Date: Mon, 28 Dec 2026 23:26:51 +0000
-Message-ID: <608721.patch.66fc44411d0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.weconnect-mqtt: drop
+Date: Mon, 28 Dec 2026 23:26:52 +0000
+Message-ID: <608721.patch.8f74d7326b6c@nixpkgs.nixlore.dev>
 In-Reply-To: <608721@nixpkgs.nixlore.dev>
 References: <608721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608721/commits/66fc44411d0d2309bec7b74b06a3a7900f112bb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608721/commits/8f74d7326b6cea2566cc377613882e3e9e572ee0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vw/vwsfriend/package.nix | 63 ---------------------------
- pkgs/top-level/aliases.nix            |  1 +
- 2 files changed, 1 insertion(+), 63 deletions(-)
- delete mode 100644 pkgs/by-name/vw/vwsfriend/package.nix
+ .../python-modules/weconnect-mqtt/default.nix | 63 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 65 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/weconnect-mqtt/default.nix
 
-diff --git a/pkgs/by-name/vw/vwsfriend/package.nix b/pkgs/by-name/vw/vwsfriend/package.nix
+diff --git a/pkgs/development/python-modules/weconnect-mqtt/default.nix b/pkgs/development/python-modules/weconnect-mqtt/default.nix
 deleted file mode 100644
-index 8e2ebf5931b3..000000000000
---- a/pkgs/by-name/vw/vwsfriend/package.nix
+index 2a482e76f8cc..000000000000
+--- a/pkgs/development/python-modules/weconnect-mqtt/default.nix
 +++ /dev/null
 @@ -1,63 +0,0 @@
 -{
 -  lib,
--  python3,
+-  buildPythonPackage,
 -  fetchFromGitHub,
+-  paho-mqtt,
+-  pytest-cov-stub,
+-  pytestCheckHook,
+-  python-dateutil,
+-  setuptools,
+-  weconnect,
 -}:
 -
--python3.pkgs.buildPythonApplication (finalAttrs: {
--  pname = "vwsfriend";
--  version = "0.24.10";
+-buildPythonPackage (finalAttrs: {
+-  pname = "weconnect-mqtt";
+-  version = "0.49.5";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
 -    owner = "tillsteinbach";
--    repo = "VWsFriend";
+-    repo = "WeConnect-mqtt";
 -    tag = "v${finalAttrs.version}";
--    hash = "sha256-k2LHPjV6ndYpPemLlDBp8oi5ner9LG123FwKTRgqNsM=";
+-    hash = "sha256-69p7lAO7W+odrm1kLhvB8v4kNKx6IWBUSOQKgrxVCCY=";
 -  };
--
--  sourceRoot = "${finalAttrs.src.name}/vwsfriend";
 -
 -  postPatch = ''
--    # we don't need pytest-runner, pylint, etc.
--    true > setup_requirements.txt
--
+-    substituteInPlace weconnect_mqtt/__version.py \
+-      --replace-fail "0.0.0dev" "${finalAttrs.version}"
 -    substituteInPlace requirements.txt \
--      --replace-fail psycopg2-binary psycopg2
+-      --replace-fail "weconnect[Images]~=" "weconnect>="
+-    substituteInPlace pytest.ini \
+-      --replace-fail "required_plugins = pytest-cov" ""
 -  '';
 -
--  build-system = with python3.pkgs; [ setuptools ];
+-  pythonRelaxDeps = [
+-    "paho-mqtt"
+-    "python-dateutil"
+-  ];
 -
--  pythonRelaxDeps = true;
+-  build-system = [ setuptools ];
 -
--  dependencies =
--    with python3.pkgs;
--    [
--      weconnect
--      hap-python
--      pypng
--      sqlalchemy
--      psycopg2
--      requests
--      werkzeug
--      flask
--      flask-login
--      flask-caching
--      wtforms
--      flask-wtf
--      flask-sqlalchemy
--      alembic
--      haversine
--    ]
--    ++ weconnect.optional-dependencies.Images
--    ++ hap-python.optional-dependencies.QRCode;
+-  dependencies = [
+-    paho-mqtt
+-    python-dateutil
+-    weconnect
+-  ]
+-  ++ weconnect.optional-dependencies.Images;
+-
+-  nativeCheckInputs = [
+-    pytest-cov-stub
+-    pytestCheckHook
+-  ];
+-
+-  pythonImportsCheck = [ "weconnect_mqtt" ];
 -
 -  meta = {
--    changelog = "https://github.com/tillsteinbach/VWsFriend/blob/${finalAttrs.src.rev}/CHANGELOG.md";
--    description = "VW WeConnect visualization and control";
--    homepage = "https://github.com/tillsteinbach/VWsFriend";
+-    description = "Python client that publishes data from Volkswagen WeConnect";
+-    homepage = "https://github.com/tillsteinbach/WeConnect-mqtt";
+-    changelog = "https://github.com/tillsteinbach/WeConnect-mqtt/releases/tag/v${finalAttrs.src.tag}";
 -    license = lib.licenses.mit;
--    mainProgram = "vwsfriend";
--    maintainers = with lib.maintainers; [ dotlambda ];
+-    maintainers = with lib.maintainers; [ fab ];
+-    mainProgram = "weconnect-mqtt";
 -  };
 -})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 7f04f03469da..408d486d31b0 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -3040,6 +3040,7 @@ mapAliases {
-   vtk_9_withQt5 = throw "'vtk_9_withQt5' has been removed, Consider using 'vtkWithQt6' instead."; # Added 2025-07-18
-   vtkWithQt5 = throw "'vtkWithQt5' has been removed. Consider using 'vtkWithQt6' instead."; # Added 2025-09-06
-   vwm = throw "'vwm' was removed as it is broken and not maintained upstream"; # Added 2025-05-17
-+  vwsfriend = "'vwsfriend' has been removed because access to the WeConnect API was restricted"; # add 2026-12-28
-   w_scan = throw "'w_scan' has been removed due to lack of upstream maintenance"; # Added 2025-08-29
-   waifu2x-converter-cpp = throw "'waifu2x-converter-cpp' has been removed as it is unmaintained upstream"; # Added 2026-09-20
-   waitron = throw "'waitron' has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-01
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 4591f2d7162b..32f43c59faae 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -907,6 +907,7 @@ mapAliases {
+   Wand = throw "'Wand' has been renamed to/replaced by 'wand'"; # Converted to throw 2025-10-29
+   WazeRouteCalculator = throw "'WazeRouteCalculator' has been renamed to/replaced by 'wazeroutecalculator'"; # Converted to throw 2025-10-29
+   websocket_client = throw "'websocket_client' has been renamed to/replaced by 'websocket-client'"; # Converted to throw 2025-10-29
++  weconnect-mqtt = throw "'weconnect-mqtt' has been removed because access to the WeConnect API was restricted"; # add 2026-12-28
+   wgnlpy = throw "'wgnlpy' has been removed, as the upstream repository was unmaintained for several years"; # Converted to throw 2025-11-24
+   whois = throw "'whois' has been removed because it is no longer supported upstream. Consider using whoisdomain instead."; # Added 2026-11-14
+   worldengine = throw "worldengine has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-04
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5c34845ec436..2de6b4fd9ad6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -23164,8 +23164,6 @@ self: super: with self; {
+ 
+   weconnect = callPackage ../development/python-modules/weconnect { };
+ 
+-  weconnect-mqtt = callPackage ../development/python-modules/weconnect-mqtt { };
+-
+   weheat = callPackage ../development/python-modules/weheat { };
+ 
+   werkzeug = callPackage ../development/python-modules/werkzeug { };
