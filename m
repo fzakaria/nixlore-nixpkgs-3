@@ -1,121 +1,28 @@
-From: "Otavio Salvador" <otavio@ossystems.tech>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] imgtool: rename from mcuboot-imgtool
-Date: Mon, 28 Dec 2026 11:32:34 +0000
-Message-ID: <608425.patch.58f93daadaab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcuboot-imgtool: fix pname to match dist metadata
+Date: Mon, 28 Dec 2026 11:42:05 +0000
+Message-ID: <608425.c8149073323@nixpkgs.nixlore.dev>
 In-Reply-To: <608425@nixpkgs.nixlore.dev>
 References: <608425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608425/commits/58f93daadaab81fcfbadb7b11e71067c469d5d32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608425#issuecomment-8149073323
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228114205.52NEBVecgS0aarCBBcHr4wfo42RUkn1fFL2zGdcbT7Q@z>
 
-Assisted-by: Claude Code (Opus 5.5, claude-opus-5-5)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608425`
+Commit: `3bc2a0b14ed74859d5167b8b63b45318ac50e3d3`
+
 ---
- pkgs/by-name/im/imgtool/package.nix         | 37 +++++++++++++++++++++
- pkgs/by-name/mc/mcuboot-imgtool/package.nix | 37 ---------------------
- pkgs/top-level/aliases.nix                  |  1 +
- 3 files changed, 38 insertions(+), 37 deletions(-)
- create mode 100644 pkgs/by-name/im/imgtool/package.nix
- delete mode 100644 pkgs/by-name/mc/mcuboot-imgtool/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/im/imgtool/package.nix b/pkgs/by-name/im/imgtool/package.nix
-new file mode 100644
-index 000000000000..601cee4ac683
---- /dev/null
-+++ b/pkgs/by-name/im/imgtool/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  fetchPypi,
-+  python3Packages,
-+  nix-update-script,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "imgtool";
-+  version = "2.5.2";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-iHyGn5wkN2xjp8PGT1U8PQ+2n7pWhCdPwm2H5ANj7HQ=";
-+  };
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  nativeBuildInputs = with python3Packages; [ setuptools ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    cbor2
-+    click
-+    cryptography
-+    intelhex
-+    pyyaml
-+  ];
-+
-+  meta = {
-+    description = "MCUboot's image signing and key management";
-+    homepage = "https://github.com/mcu-tools/mcuboot/tree/main/scripts";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ otavio ];
-+    mainProgram = "imgtool";
-+  };
-+})
-diff --git a/pkgs/by-name/mc/mcuboot-imgtool/package.nix b/pkgs/by-name/mc/mcuboot-imgtool/package.nix
-deleted file mode 100644
-index 601cee4ac683..000000000000
---- a/pkgs/by-name/mc/mcuboot-imgtool/package.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{
--  lib,
--  fetchPypi,
--  python3Packages,
--  nix-update-script,
--}:
--
--python3Packages.buildPythonApplication (finalAttrs: {
--  pname = "imgtool";
--  version = "2.5.2";
--  pyproject = true;
--
--  src = fetchPypi {
--    inherit (finalAttrs) pname version;
--    hash = "sha256-iHyGn5wkN2xjp8PGT1U8PQ+2n7pWhCdPwm2H5ANj7HQ=";
--  };
--
--  passthru.updateScript = nix-update-script { };
--
--  nativeBuildInputs = with python3Packages; [ setuptools ];
--
--  propagatedBuildInputs = with python3Packages; [
--    cbor2
--    click
--    cryptography
--    intelhex
--    pyyaml
--  ];
--
--  meta = {
--    description = "MCUboot's image signing and key management";
--    homepage = "https://github.com/mcu-tools/mcuboot/tree/main/scripts";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ otavio ];
--    mainProgram = "imgtool";
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 432e0c485cbd..da24dd88466c 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1899,6 +1899,7 @@ mapAliases {
-   mbedtls_2 = throw "'mbedtls_2' has been removed as it reached its end of life. Migrate to 'mbedtls'.";
-   mcomix3 = throw "'mcomix3' has been renamed to/replaced by 'mcomix'"; # Converted to throw 2025-10-27
-   mcphost = throw "'mcphost' has been removed as it was marked discontinued upstream"; # Added 2026-07-08
-+  mcuboot-imgtool = warnAlias "'mcuboot-imgtool' has been renamed to 'imgtool'" imgtool; # Added 2026-12-28
-   mdbook-alerts = throw "'mdbook-alerts' has been removed because it is deprecated and natively supported by mdbook since version 0.5.0"; # Added 2026-01-07
-   mdbook-linkcheck = throw "'mdbook-linkcheck' has been removed and replaced by 'mdbook-linkcheck2' due to incompatibility with mdbook version 0.5.0+"; # Added 2026-03-03
-   mdt = throw "'mdt' has been renamed to/replaced by 'md-tui'"; # Converted to throw 2025-10-27
+  ✅ 1 package built:
+
+- mcuboot-imgtool
