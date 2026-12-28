@@ -1,15 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] upsun: 5.19.1 -> 5.19.2
-Date: Mon, 28 Dec 2026 11:06:11 +0000
-Message-ID: <608397.merged.1798455971@nixpkgs.nixlore.dev>
-In-Reply-To: <608397@nixpkgs.nixlore.dev>
-References: <608397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-26.11] python3Packages.oelint-parser: 8.14.0 -> 8.14.1, oelint-adv: 9.16.0 -> 9.16.1
+Date: Mon, 28 Dec 2026 11:06:25 +0000
+Message-ID: <608416.c8148185132@nixpkgs.nixlore.dev>
+In-Reply-To: <608416@nixpkgs.nixlore.dev>
+References: <608416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608397
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608416#issuecomment-8148185132
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as ea41918bf7830a2af698a8fbb2f69c0f80d7098f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608416`
+Commit: `481078c95d022a85fe538b3d29dfe44d521d731e`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- python314Packages.oelint-parser
+- python314Packages.oelint-data
+- oelint-adv
+- bitbake-language-server
+- python313Packages.oelint-parser
+- python313Packages.oelint-data
