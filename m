@@ -1,265 +1,28 @@
-From: "Rachala Raj" <rachalaraj@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-delta: init at 0.33.0
-Date: Mon, 28 Dec 2026 07:29:42 +0000
-Message-ID: <608373.patch.91207e133451@nixpkgs.nixlore.dev>
-In-Reply-To: <608373@nixpkgs.nixlore.dev>
-References: <608373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-delta: init at 0.33.0
+Date: Mon, 28 Dec 2026 17:07:36 +0000
+Message-ID: <608373.rc5076593399@nixpkgs.nixlore.dev>
+In-Reply-To: <608373.patch.91207e133451@nixpkgs.nixlore.dev>
+References: <608373@nixpkgs.nixlore.dev> <608373.patch.91207e133451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608373/commits/91207e133451fea25712651038ec2a4e52ca5fa4
-X-GitHub-Login: rachalaraj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608373#discussion_r5076593399
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228170736.b2sguHtO1JsJeLUxbfWNYVqlx6UA_G8tHywOSdT8wGc@z>
 
-Assisted-by: OpenCode (DeepSeek V4.1 Flash 1214 Free)
----
- pkgs/by-name/ze/zed-delta/package.nix | 207 ++++++++++++++++++++++++++
- pkgs/by-name/ze/zed-delta/update.sh   |  24 +++
- 2 files changed, 231 insertions(+)
- create mode 100644 pkgs/by-name/ze/zed-delta/package.nix
- create mode 100755 pkgs/by-name/ze/zed-delta/update.sh
+> diff --git a/pkgs/by-name/ze/zed-delta/package.nix b/pkgs/by-name/ze/zed-delta/package.nix
+> @@ -0,0 +1,204 @@
+> [...]
+> +    cp -a . "$appDir/"
+> +    chmod -R u+w "$appDir"
+> +
+> +    # Nixpkgs' libxkbcommon embeds the matching xkeyboard-config store path;
+> +    # the bundled build expects /usr/share/X11/xkb.
+> +    rm "$appDir/lib/libxkbcommon.so.0" "$appDir/lib/libxkbcommon-x11.so.0"
+> +
+> +    # Keep the shipped libc++, libc++abi, and libunwind ahead of Nix libs.
 
-diff --git a/pkgs/by-name/ze/zed-delta/package.nix b/pkgs/by-name/ze/zed-delta/package.nix
-new file mode 100644
-index 000000000000..87142f370a98
---- /dev/null
-+++ b/pkgs/by-name/ze/zed-delta/package.nix
-@@ -0,0 +1,207 @@
-+{
-+  lib,
-+  stdenv,
-+  stdenvNoCC,
-+  fetchurl,
-+  makeWrapper,
-+  patchelf,
-+  desktop-file-utils,
-+  glibc,
-+  versionCheckHook,
-+
-+  # Runtime libraries
-+  llvmPackages,
-+  vulkan-loader,
-+  libglvnd,
-+  wayland,
-+  libxkbcommon,
-+  libx11,
-+  libxcb,
-+  libxcb-util,
-+  libxcb-cursor,
-+  libxcb-image,
-+  libxcb-keysyms,
-+  libxcb-render-util,
-+  libxcb-wm,
-+  libxcursor,
-+  libxrandr,
-+  libxi,
-+  libxext,
-+  libxrender,
-+  libxfixes,
-+  fontconfig,
-+  freetype,
-+  openssl,
-+  zlib,
-+  alsa-lib,
-+}:
-+
-+let
-+  runtimeLibs = [
-+    stdenv.cc.cc.lib
-+    llvmPackages.libunwind
-+    vulkan-loader
-+    libglvnd
-+    wayland
-+    libxkbcommon
-+    libx11
-+    libxcb
-+    libxcb-util
-+    libxcb-cursor
-+    libxcb-image
-+    libxcb-keysyms
-+    libxcb-render-util
-+    libxcb-wm
-+    libxcursor
-+    libxrandr
-+    libxi
-+    libxext
-+    libxrender
-+    libxfixes
-+    fontconfig
-+    freetype
-+    openssl
-+    zlib
-+    alsa-lib
-+  ];
-+  runtimeLibraryPath = lib.makeLibraryPath runtimeLibs;
-+in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "delta";
-+  version = "0.33.0";
-+
-+  src =
-+    finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system}
-+      or (throw "zed-delta: unsupported system: ${stdenvNoCC.hostPlatform.system}");
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    patchelf
-+  ];
-+
-+  nativeInstallCheckInputs = [
-+    desktop-file-utils
-+    glibc.bin
-+    versionCheckHook
-+  ];
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+  dontStrip = true;
-+  # Generic fixup would shrink RPATHs needed by dlopen'd libraries.
-+  dontPatchELF = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    appDir="$out/opt/delta"
-+    mkdir -p "$appDir" "$out/bin" "$out/share/applications"
-+    cp -a . "$appDir/"
-+    chmod -R u+w "$appDir"
-+
-+    # Drop the bundled shared libraries (libunwind, libxcb, libxkbcommon, and
-+    # their dependencies) in favor of the Nixpkgs copies in runtimeLibs.
-+    # Nixpkgs' libxkbcommon also embeds the matching xkeyboard-config store
-+    # path, whereas the bundled build expects /usr/share/X11/xkb.
-+    rm -rf "$appDir/lib"
-+
-+    rpath="${runtimeLibraryPath}"
-+    find "$appDir" -type f \( -perm -0100 -o -name '*.so' -o -name '*.so.*' \) -print0 |
-+    while IFS= read -r -d "" elf; do
-+      if patchelf --print-rpath "$elf" >/dev/null 2>&1; then
-+        patchelf --set-rpath "$rpath" "$elf"
-+        if patchelf --print-interpreter "$elf" >/dev/null 2>&1; then
-+          patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" "$elf"
-+        fi
-+      fi
-+    done
-+
-+    # Transitive dlopen calls (including the Vulkan ICD chain) also need
-+    # LD_LIBRARY_PATH, not only the executable's RPATH.
-+    makeWrapper "$appDir/bin/delta" "$out/bin/delta" \
-+      --prefix LD_LIBRARY_PATH : "${runtimeLibraryPath}" \
-+      --set DELTA_UPDATE_EXPLANATION \
-+        "Delta is managed by Nix; update Nixpkgs to install a newer release."
-+    if [ -x "$appDir/bin/delta-app" ]; then
-+      makeWrapper "$appDir/bin/delta-app" "$out/bin/delta-app" \
-+        --prefix LD_LIBRARY_PATH : "${runtimeLibraryPath}" \
-+        --set DELTA_UPDATE_EXPLANATION \
-+          "Delta is managed by Nix; update Nixpkgs to install a newer release."
-+    fi
-+
-+    cp -a "$appDir/share/icons" "$out/share/icons"
-+
-+    # Route legacy app entries through the CLI so URLs reach the app.
-+    # CLI entries already carry the arguments appropriate to their release.
-+    for desktopFile in "$appDir"/share/applications/*.desktop; do
-+      output="$out/share/applications/$(basename "$desktopFile")"
-+      if grep -q '^Exec=delta-app ' "$desktopFile"; then
-+        substitute "$desktopFile" "$output" \
-+          --replace-fail "Exec=delta-app " "Exec=delta open "
-+      else
-+        install -Dm644 "$desktopFile" "$output"
-+      fi
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    desktop-file-validate "$out/share/applications/"*.desktop
-+    grep -F "DELTA_UPDATE_EXPLANATION" "$out/bin/delta"
-+    if [ -x "$out/bin/delta-app" ]; then
-+      grep -F "DELTA_UPDATE_EXPLANATION" "$out/bin/delta-app"
-+      for desktopFile in "$out"/share/applications/*.desktop; do
-+        grep -Fx "Exec=delta open %U" "$desktopFile"
-+      done
-+    fi
-+
-+    find "$out/opt/delta" -type f \( -perm -0100 -o -name '*.so' -o -name '*.so.*' \) -print0 |
-+    while IFS= read -r -d "" elf; do
-+      if patchelf --print-rpath "$elf" >/dev/null 2>&1; then
-+        ldd "$elf"
-+      fi
-+    done > ldd.log
-+
-+    if grep -q 'not found' ldd.log; then
-+      echo "unresolved shared-library dependencies remain" >&2
-+      exit 1
-+    fi
-+    grep -F "${lib.getLib libxkbcommon}/lib/libxkbcommon.so.0" ldd.log
-+    grep -F "${lib.getLib libxkbcommon}/lib/libxkbcommon-x11.so.0" ldd.log
-+    grep -F "${lib.getLib llvmPackages.libunwind}/lib/libunwind.so.1" ldd.log
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru = {
-+    sources = {
-+      aarch64-linux = fetchurl {
-+        url = "https://releases.delta.dev/releases/stable/${finalAttrs.version}/delta-linux-aarch64.tar.gz";
-+        hash = "sha256-4Gxv9RrEF9BRUrLr+0QKLBcvyp1QYVH7iXU8Rz6o86I=";
-+      };
-+      x86_64-linux = fetchurl {
-+        url = "https://releases.delta.dev/releases/stable/${finalAttrs.version}/delta-linux-x86_64.tar.gz";
-+        hash = "sha256-lZADQhEOUdw2aoD2AzhtepsNyj1Lz11h8A31sk9JM/A=";
-+      };
-+    };
-+    updateScript = ./update.sh;
-+  };
-+
-+  meta = {
-+    description = "Collaborative AI coding app and CLI";
-+    homepage = "https://delta.dev";
-+    downloadPage = "https://delta.dev/download";
-+    license = lib.licenses.unfree;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    maintainers = with lib.maintainers; [ rachalaraj ];
-+    mainProgram = "delta";
-+    platforms = lib.attrNames finalAttrs.passthru.sources;
-+  };
-+})
-diff --git a/pkgs/by-name/ze/zed-delta/update.sh b/pkgs/by-name/ze/zed-delta/update.sh
-new file mode 100755
-index 000000000000..9178fa7b00e4
---- /dev/null
-+++ b/pkgs/by-name/ze/zed-delta/update.sh
-@@ -0,0 +1,24 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -I nixpkgs=./. -i bash -p common-updater-scripts curl jq nix
-+
-+set -euo pipefail
-+
-+# The package is unfree, so evaluating its sources requires allowing unfree
-+# packages.
-+export NIXPKGS_ALLOW_UNFREE=1
-+
-+version=$(curl -fsSL https://releases.delta.dev/releases/stable/latest.json \
-+  | jq -er '.version | select(type == "string" and test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))')
-+
-+currentVersion=$(nix-instantiate --eval --strict -E 'with import ./. {}; zed-delta.version' | tr -d '"')
-+
-+if [[ "$version" == "$currentVersion" ]]; then
-+  echo "zed-delta: $version is already up to date"
-+  exit 0
-+fi
-+
-+for platform in aarch64-linux x86_64-linux; do
-+  update-source-version zed-delta "$version" \
-+    --source-key="sources.$platform" \
-+    --ignore-same-version
-+done
+This seems unusual to me. Are you sure this works fine?
