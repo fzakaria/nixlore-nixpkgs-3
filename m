@@ -1,51 +1,40 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] libcaca: add pkgConfigModules and test
-Date: Mon, 28 Dec 2026 22:51:11 +0000
-Message-ID: <608701.patch.1ae9ea790bf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] libcaca: use tag / lib.enableFeature
+Date: Mon, 28 Dec 2026 22:51:12 +0000
+Message-ID: <608701.patch.a5da5dc3627f@nixpkgs.nixlore.dev>
 In-Reply-To: <608701@nixpkgs.nixlore.dev>
 References: <608701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608701/commits/1ae9ea790bf3e997caaf629aaaf41f81f100c0be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608701/commits/a5da5dc3627f785fcf9916447ae3942818f7735a
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libcaca/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/li/libcaca/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/li/libcaca/package.nix b/pkgs/by-name/li/libcaca/package.nix
-index 4101a095ee19..fb46b6223672 100644
+index fb46b6223672..4301a948305c 100644
 --- a/pkgs/by-name/li/libcaca/package.nix
 +++ b/pkgs/by-name/li/libcaca/package.nix
-@@ -9,6 +9,7 @@
-   libx11,
-   ncurses,
-   pkg-config,
-+  testers,
-   zlib,
-   x11Support ? !stdenv.hostPlatform.isDarwin,
- }:
-@@ -72,6 +73,10 @@ stdenv.mkDerivation (finalAttrs: {
-     mv $bin/bin/caca-config $dev/bin/caca-config
-   '';
- 
-+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
-+    package = finalAttrs.finalPackage;
-+  };
-+
-   __structuredAttrs = true;
- 
-   meta = {
-@@ -96,5 +101,9 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.wtfpl;
-     maintainers = [ ];
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [
-+      "caca"
-+      "caca++"
-+    ];
+@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "cacalabs";
+     repo = "libcaca";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-N0Lfi0d4kjxirEbIjdeearYWvStkKMyV6lgeyNKXcVw=";
    };
- })
+ 
+@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   configureFlags = [
+-    (if x11Support then "--enable-x11" else "--disable-x11")
++    (lib.enableFeature x11Support "x11")
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # Suppresses a build failure building Cocoa support due to accessing private ivar `_running`,
