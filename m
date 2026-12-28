@@ -1,20 +1,40 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskell.compiler.ghc9103DebianBinary: init
-Date: Fri, 25 Dec 2026 23:32:34 +0000
-Message-ID: <607234.c8079109984@nixpkgs.nixlore.dev>
+Date: Mon, 28 Dec 2026 14:42:25 +0000
+Message-ID: <607234.r6531954981@nixpkgs.nixlore.dev>
 In-Reply-To: <607234@nixpkgs.nixlore.dev>
 References: <607234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607234#issuecomment-8079109984
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607234#pullrequestreview-6531954981
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225233234.cW6G1jGYpCP2t2Wx19owpInBUItu2pKtMu6xvLSiekM@z>
+Message-ID: <20261228144225.MPMEGFtQANQVjmAsYZt6xPmIqteIJRmdbeSgBcskbIA@z>
 
-Looks like this needs a few updates (for example, 18 -> 21 on loongarch64-linux, at least):
+Changes requested.
 
-https://github.com/NixOS/nixpkgs/blob/b8956a0a2daa7cd651bf8ebb4eed39e1e63857a1/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix#L273-L280
+```patch
+diff --git a/pkgs/development/compilers/ghc/9.10.3-debian-binary.nix b/pkgs/development/compilers/ghc/9.10.3-debian-binary.nix
+index 2ce28d3a6638..69dcac14eb15 100644
+--- a/pkgs/development/compilers/ghc/9.10.3-debian-binary.nix
++++ b/pkgs/development/compilers/ghc/9.10.3-debian-binary.nix
+@@ -272,11 +272,11 @@ stdenv.mkDerivation (finalAttrs: {
+       substituteInPlace $out/lib/ghc/lib/settings \
+         --replace-fail ${debUsed.toolPrefix}gcc gcc \
+         --replace-fail ${debUsed.toolPrefix}g++ g++ \
+-        --replace-fail ${debUsed.toolPrefix}ld ld \
++        --replace-fail /usr/bin/${debUsed.toolPrefix}ld ld \
+         --replace-fail ${debUsed.toolPrefix}ar ar \
+         --replace-fail ${debUsed.toolPrefix}ranlib ranlib \
+-        --replace-fail llc-18 llc \
+-        --replace-fail opt-18 opt
++        --replace-fail llc-21 llc \
++        --replace-fail opt-21 opt
+     ''; 
+ 
+   # On Linux, use patchelf to modify the executables so that they can 
+```
 
-However, `/nix/store/q1bz6sk1gg8g16rwrnlrphz3l1m9lv3n-ghc-debian-binary-9.10.3/bin/ghc` segfaults on my loongarch64-linux machine, and I have no idea why. I'll probably have a look when I get back from holidays...
+powerpc64-linux: With the above, building up to `haskell.compiler.ghc9103` works.
