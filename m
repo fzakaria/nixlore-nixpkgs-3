@@ -1,32 +1,31 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pyremctl: rename from remctl
-Date: Mon, 28 Dec 2026 08:54:29 +0000
-Message-ID: <608362.rc5072033083@nixpkgs.nixlore.dev>
+Date: Mon, 28 Dec 2026 09:07:12 +0000
+Message-ID: <608362.rc5072141321@nixpkgs.nixlore.dev>
 In-Reply-To: <608362.patch.7b5e3c56e7c5@nixpkgs.nixlore.dev>
 References: <608362@nixpkgs.nixlore.dev> <608362.patch.7b5e3c56e7c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608362#discussion_r5072033083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608362#discussion_r5072141321
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228085429.MIyCQ4JCggy5Oq50_GScM7v44RnhLiACdLyJ7K7r0bk@z>
+Message-ID: <20261228090712.FCDMA9xCbY0fL-TPybqK5f30L2r1GMkpHjpyZ-z-Cas@z>
 
 > diff --git a/pkgs/development/python-modules/pyremctl/default.nix b/pkgs/development/python-modules/pyremctl/default.nix
-> @@ -4,10 +4,11 @@
->  }:
->  
->  buildPythonPackage {
-> +  pname = "pyremctl";
->    format = "setuptools";
 
-Can you migrate into `pyproject`?
-- https://github.com/NixOS/nixpkgs/issues/515974
-
+So nice additions:
 
 ```suggestion
-  pyproject = true;
+  buildInputs = [ remctl-c ];
+  
+  pythonImportsCheck = [ "remctl" ];
 
-  build-system = [ setuptools ];
+  nativeCheckInputs = [ unittestCheckHook ];
+
+  unittestFlags = [
+    "--pattern=*_test.py"
+    "-v"
+  ];
 ```
