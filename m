@@ -1,67 +1,149 @@
-From: "shgew" <shgew@users.noreply.github.com>
+From: "Hleb Shauchenka" <me@marleb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] container: 1.5.0 -> 1.8.0
-Date: Mon, 28 Dec 2026 13:10:44 +0000
-Message-ID: <608473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] container: 1.5.0 -> 1.8.0
+Date: Mon, 28 Dec 2026 13:10:45 +0000
+Message-ID: <608473.patch.ca3c9c6e0b68@nixpkgs.nixlore.dev>
+In-Reply-To: <608473@nixpkgs.nixlore.dev>
+References: <608473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608473/commits/ca3c9c6e0b689073aa08dc36f6da54e85f6e38eb
 X-GitHub-Login: shgew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228131044.uh8IgCNn12IC-iVKP7XeBsfhYQT6qSV5Y_qwefUiuHE@z>
 
-Updates `container` from 1.5.0 to 1.8.0, still built from source.
+Since 1.5.0 upstream renamed the k8s plugin to cluster and added the build, builder,
+container-core-clusters and cluster-hoststore plugins. The executables of build and builder have
+different names from their plugins, so each plugin now lists its executable and source directory.
 
-Changelogs: [1.6.0](https://github.com/apple/container/releases/tag/1.6.0), [1.6.1](https://github.com/apple/container/releases/tag/1.6.1), [1.7.1](https://github.com/apple/container/releases/tag/1.7.1), [1.8.0](https://github.com/apple/container/releases/tag/1.8.0). 1.6.0 and 1.8.0 contain security fixes, including digest verification for pulled images and several EXT4 parsing bugs.
+Upstream supports only macOS 26 and later, so raise the minimum version from 15.0.
 
-This builds on #581500, which stops at 1.6.1. I kept its plugin layout, credited its author in the commit, and added the two plugins introduced since: `container-core-clusters` and `cluster-hoststore`.
+Fixes GHSA-vgrw-36j7-r93w, GHSA-fqxg-rrf3-358v and the 1.8.0 EXT4 advisories.
 
-Known limitation: `cluster-shim` is not included. It is a static Linux binary that upstream builds inside a container. Only `container cluster create --shared-image-store` needs it, and that command stops with a clear error without it. It is the only file under `libexec` missing compared with Apple's signed package.
+Changelog: https://github.com/apple/container/releases/tag/1.8.0
 
-Tested on macOS 27.3 with a separate `--app-root`:
-
-- `container system start`, running an Alpine container with working DNS, `container build` and running the result.
-- `container cluster create`: the node became ready and a pod ran to completion.
-- `container machine create` and running a command in the machine.
-- `container registry login`, then `container image push` and `container image pull` against a local HTTPS registry that requires a password. After `container registry logout` the same push fails with 401. Apple's signed 1.8.0 build behaves the same. #581500 reports that this push hangs with 1.6.1; I could not reproduce that with 1.8.0. The registry used a test certificate, so I set `SSL_CERT_FILE` for the image service.
-
-AI disclosure: this change and description were prepared with an LLM-based coding agent, which also ran the build and tests. I reviewed the diff.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Co-authored-by: Onni Hakala <onni@flaky.build>
+Assisted-by: oh-my-pi (Claude Opus 5.6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608473
-base-commit: fab5beb4fd782bc3bd4dbd2d036e8b5eced1910d
+ doc/release-notes/rl-2705.section.md  |  2 +
+ pkgs/by-name/co/container/package.nix | 62 +++++++++++++++++++++------
+ 2 files changed, 50 insertions(+), 14 deletions(-)
+
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index ed92d191b638..98b3b4f16dad 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -42,6 +42,8 @@
+   The `i7` command no longer exists upstream; use `inform7` to compile projects and `inblorb` to package releases.
+   See the [upstream release notes](https://github.com/ganelson/inform/releases/tag/v10.1.2).
+ 
++- `container` has been updated from 1.5.0 to 1.8.0 and now requires macOS 26 or later, the oldest version upstream supports.
++
+ - `rauthy` has been updated from 0.37 to 0.38, which contains breaking changes. See the [upstream changelog](https://github.com/sebadob/rauthy/releases/tag/v0.38.0) for more details.
+ 
+ - `rea` has been updated from 7.1.0 to 7.2.0. The `--filter-output` option now requires decimal slice bounds, and several tools return different result schemas. See the [upstream release notes](https://github.com/morluto/rea/releases/tag/rea-agents-7.2.0) for migration details.
+diff --git a/pkgs/by-name/co/container/package.nix b/pkgs/by-name/co/container/package.nix
+index b9abb47b07dd..111becde2e6e 100644
+--- a/pkgs/by-name/co/container/package.nix
++++ b/pkgs/by-name/co/container/package.nix
+@@ -20,23 +20,57 @@
+ }:
+ 
+ let
++  # Plugin directory name -> SwiftPM executable and source directory under Sources/Plugins,
++  # matching the layout of upstream's `make install`. The cluster plugin lacks cluster-shim, a static
++  # Linux binary that upstream builds in a container; only `--shared-image-store` needs it.
+   plugins = {
+-    container-runtime-linux = "RuntimeLinux";
+-    container-network-vmnet = "NetworkVmnet";
+-    container-core-images = "CoreImages";
+-    machine-apiserver = "MachineAPIServer";
+-    k8s = "K8s";
++    container-runtime-linux = {
++      executable = "container-runtime-linux";
++      source = "RuntimeLinux";
++    };
++    container-network-vmnet = {
++      executable = "container-network-vmnet";
++      source = "NetworkVmnet";
++    };
++    container-core-clusters = {
++      executable = "container-core-clusters";
++      source = "CoreClusters";
++    };
++    container-core-images = {
++      executable = "container-core-images";
++      source = "CoreImages";
++    };
++    machine-apiserver = {
++      executable = "machine-apiserver";
++      source = "MachineAPIServer";
++    };
++    cluster = {
++      executable = "cluster";
++      source = "Cluster";
++    };
++    cluster-hoststore = {
++      executable = "cluster-hoststore";
++      source = "ClusterHostStore";
++    };
++    build = {
++      executable = "container-build";
++      source = "ContainerBuild";
++    };
++    builder = {
++      executable = "container-builder";
++      source = "ContainerBuilder";
++    };
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "container";
+-  version = "1.5.0";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "apple";
+     repo = "container";
+     tag = finalAttrs.version;
+-    hash = "sha256-RJBtzWD/jTobi5VmwivInxpRFDAQ7MrHW2e3CNUxE1k=";
++    hash = "sha256-058N0Wbp2nYaRo8Ba14+6O0ncgjoehrSuXaxsbbqJw0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -49,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     apple-sdk_26
+-    (darwinMinVersionHook "15.0")
++    (darwinMinVersionHook "26.0")
+     libarchive
+     zlib
+     bzip2
+@@ -59,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   swiftpmDeps = fetchSwiftPMDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-pKk4/AGmtumu/+JZmTIIqXiGw3zRGD79duIgteIVS+4=";
++    hash = "sha256-fJtEVHFpHHeQh3ZaFJ961RKVjzAv0g89j906T+aOnF0=";
+   };
+ 
+   # Sources/Plugins/MachineAPIServer/Resources/{init,create-user.sh}
+@@ -81,12 +115,12 @@ stdenv.mkDerivation (finalAttrs: {
+     install -Dm755 "$binPath/container" "$out/bin/container"
+     install -Dm755 "$binPath/container-apiserver" "$out/bin/container-apiserver"
+     ${lib.concatStringsSep "\n" (
+-      lib.mapAttrsToList (name: directory: ''
++      lib.mapAttrsToList (name: plugin: ''
+         pluginDir="$out/libexec/container/plugins/${name}"
+-        install -Dm755 "$binPath/${name}" "$pluginDir/bin/${name}"
+-        install -Dm644 Sources/Plugins/${directory}/config.toml "$pluginDir/config.toml"
+-        if [ -d Sources/Plugins/${directory}/Resources ]; then
+-          cp -R Sources/Plugins/${directory}/Resources "$pluginDir/resources"
++        install -Dm755 "$binPath/${plugin.executable}" "$pluginDir/bin/${name}"
++        install -Dm644 Sources/Plugins/${plugin.source}/config.toml "$pluginDir/config.toml"
++        if [ -d Sources/Plugins/${plugin.source}/Resources ]; then
++          cp -R Sources/Plugins/${plugin.source}/Resources "$pluginDir/resources"
+         fi
+       '') plugins
+     )}
