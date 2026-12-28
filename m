@@ -1,17 +1,15 @@
-From: "DESPsyched" <DESPsyched@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyremctl: rename from remctl
-Date: Mon, 28 Dec 2026 10:00:27 +0000
-Message-ID: <608362.rc5072601903@nixpkgs.nixlore.dev>
-In-Reply-To: <608362.rc5072141321@nixpkgs.nixlore.dev>
-References: <608362@nixpkgs.nixlore.dev> <608362.rc5072141321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb_123: init at 12.3.4
+Date: Mon, 28 Dec 2026 10:01:16 +0000
+Message-ID: <534850.merged.1798452076@nixpkgs.nixlore.dev>
+In-Reply-To: <534850@nixpkgs.nixlore.dev>
+References: <534850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608362#discussion_r5072601903
-X-GitHub-Login: DESPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534850
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyremctl/default.nix b/pkgs/development/python-modules/pyremctl/default.nix
-
-It would be roughly 30 lines of setup code, including declaring config files like `krb5.conf` and `kdc.conf`. But I'm not sure if it's worth maintaining. I've explicitly disabled for now.
+Merged into master as 81f4cb32b950b0ad0382b6459043da5ceb9a2e39.
