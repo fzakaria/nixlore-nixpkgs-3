@@ -1,30 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: 0.4.31-1 -> 0.4.32-3
-Date: Mon, 28 Dec 2026 01:22:39 +0000
-Message-ID: <608213.c8135429054@nixpkgs.nixlore.dev>
-In-Reply-To: <608213@nixpkgs.nixlore.dev>
-References: <608213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tensordict: 0.15.7 -> 0.16.2
+Date: Mon, 28 Dec 2026 01:25:31 +0000
+Message-ID: <607634.c8135485397@nixpkgs.nixlore.dev>
+In-Reply-To: <607634@nixpkgs.nixlore.dev>
+References: <607634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608213#issuecomment-8135429054
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607634#issuecomment-8135485397
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@crertel wants to merge this PR.
+## :x: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: crertel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: crertel is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 607634`
+Commit: [`0f9017e771309f94186df6c3687b1528e0b7a3ec`](https://github.com/NixOS/nixpkgs/commit/0f9017e771309f94186df6c3687b1528e0b7a3ec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0f9017e771309f94186df6c3687b1528e0b7a3ec..pull/607634/head))
+Merge: [`58ee3dde67c165bcd0c5ec4b4a5ea7f8535d3333`](https://github.com/NixOS/nixpkgs/commit/58ee3dde67c165bcd0c5ec4b4a5ea7f8535d3333)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/52193445032/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- python314Packages.torchrl
+:white_check_mark: 2 packages built:
+
+- python314Packages.tensordict
+- python314Packages.rsl-rl-lib
+
+---
+### `aarch64-linux`
+:x: 3 packages failed to build:
+
+- python314Packages.tensordict
+- python314Packages.rsl-rl-lib
+- python314Packages.torchrl
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- python314Packages.rsl-rl-lib
+:white_check_mark: 1 package built:
+
+- python314Packages.tensordict
