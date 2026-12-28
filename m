@@ -1,38 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vllm: 0.35.0 -> 0.36.0
-Date: Mon, 28 Dec 2026 16:22:00 +0000
-Message-ID: <608277.c8156702016@nixpkgs.nixlore.dev>
-In-Reply-To: <608277@nixpkgs.nixlore.dev>
-References: <608277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprmon: 0.0.17 -> 0.0.18
+Date: Mon, 28 Dec 2026 16:22:21 +0000
+Message-ID: <608018.merged.1798474941@nixpkgs.nixlore.dev>
+In-Reply-To: <608018@nixpkgs.nixlore.dev>
+References: <608018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608277#issuecomment-8156702016
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608018
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 608277`
-Commit: `5479be0bbf06ef0b0c1ecf189dcce1ba822a665f`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- vllm (python314Packages.vllm)
-- python314Packages.torchrl
-- python314Packages.kserve
-
----
-### `aarch64-linux`
-
-  ✅ 3 packages built:
-
-- vllm (python314Packages.vllm)
-- python314Packages.torchrl
-- python314Packages.kserve
+Merged into master as 47895919b5459118ffeccfe4dc6daca74862a7a1.
