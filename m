@@ -1,36 +1,40 @@
 From: "steve0-t" <steve0-t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] helium-bin: init at 0.23.4.1
-Date: Mon, 28 Dec 2026 15:22:45 +0000
-Message-ID: <605069.c8155025508@nixpkgs.nixlore.dev>
+Date: Mon, 28 Dec 2026 14:00:23 +0000
+Message-ID: <605069.c8152708143@nixpkgs.nixlore.dev>
 In-Reply-To: <605069@nixpkgs.nixlore.dev>
 References: <605069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605069#issuecomment-8155025508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605069#issuecomment-8152708143
 X-GitHub-Login: steve0-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228140023.MHsrkTW3qrg1KUSfMiB2Tb9xpGAXH4gdgj_Q1J3pN54@z>
 
-@ippyaku here you go, its not that extensive though.
+Hello, did some tests on native aarch64-linux hardware.
 
-**Table 1 - Observations**
-| Graphics driver | WebGL | WebGL2 | Rendering |
-|---|---|---|---|
-| Freedreno (OpenGL ES) | ok | ok | ok |
-| Turnip (Vulkan) | ok | ok | ok but see T.2 |
-| Zink (OpenGL over Vulkan) | ok | ok | ok |
+Environment:
+- Asus Zenbook A16
+- Snapdragon X2E-94-100
+- NixOS 26.11
+- Linux 7.3.6-glymur custom build
+- MangoWM (Wayland)
+- PR commit c12193ddae9405505744d8f4d71d325cb950081e
 
-**Table 2 - Performance observations**
-| Graphics backend | Sustained FPS at 30k fish |
-|---|---:|
-| Freedreno (OpenGL ES) | ~120 |
-| Zink (OpenGL over Vulkan) | ~120 |
-| Turnip (Vulkan via ANGLE) | ~60 |
+Tested:
+- package build
+- browser launch
+- general browsing
+- copy/paste to clipboard
+- video playback at 4k with audio
+- camera and audio recording
+- screen-sharing tabs, windows and screen
+- file upload and download
+- pdf preview
+- browser sandbox through firejail
 
-Results are from testing [webglsamples.org/aquarium](https://webglsamples.org/aquarium/aquarium.html)
-Frame rates scaled with the number of fish, suggesting a
-workload-dependent performance difference rather than a fixed
-frame rate limitation.
-
-However, this is not really packaging related.
+Also did some performance testing so if you want I can share the results.
+No packaging-related issues encountered.
+Generally did not encounter any issues as well.
