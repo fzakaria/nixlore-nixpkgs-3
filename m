@@ -1,19 +1,15 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: 4.3.418 -> 4.3.462
-Date: Mon, 28 Dec 2026 18:48:40 +0000
-Message-ID: <608447.r6534921927@nixpkgs.nixlore.dev>
-In-Reply-To: <608447@nixpkgs.nixlore.dev>
-References: <608447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pybugz: fix build
+Date: Mon, 28 Dec 2026 18:48:43 +0000
+Message-ID: <607752.merged.1798483723@nixpkgs.nixlore.dev>
+In-Reply-To: <607752@nixpkgs.nixlore.dev>
+References: <607752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608447#pullrequestreview-6534921927
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607752
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: zh4ngx <zh4ngx@users.noreply.github.com>
+Merged into master as b6cf786379094f51da76d4b609ef319898adac1b.
