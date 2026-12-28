@@ -1,55 +1,36 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.scancode-toolkit: fix build
-Date: Mon, 28 Dec 2026 17:32:38 +0000
-Message-ID: <608591@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.typecode-libmagic: fix metadata version mismatch
+Date: Mon, 28 Dec 2026 17:32:41 +0000
+Message-ID: <608591.patch.1f289659226a@nixpkgs.nixlore.dev>
+In-Reply-To: <608591@nixpkgs.nixlore.dev>
+References: <608591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608591/commits/1f289659226a6bfdc7bba6c74801097a9cd357ef
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228173238.0T1UZMAaAh-jkXHK0HOm-sfy4sYiibdmmafIyZYtx_k@z>
+Message-ID: <20261228173241.efqaA-XQFgvLlg_D25xiShc7KzFz3P7HSpon_tFdkWs@z>
 
-Core dependency of scancode-toolkit.
-
-https://hydra.nixos.org/build/358643380
-https://hydra.nixos.org/build/358325115
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608591
-base-commit: 4ed08cd7a6a6aebfe9306256b23ed97cf1e8a563
+ pkgs/development/python-modules/typecode/libmagic.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/typecode/libmagic.nix b/pkgs/development/python-modules/typecode/libmagic.nix
+index e7869f01b6f6..a82405f3212a 100644
+--- a/pkgs/development/python-modules/typecode/libmagic.nix
++++ b/pkgs/development/python-modules/typecode/libmagic.nix
+@@ -20,6 +20,11 @@ buildPythonPackage (finalAttrs: {
+ 
+   sourceRoot = "${finalAttrs.src.name}/builtins/typecode_libmagic-linux";
+ 
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "version='5.39.210531'" "version='${finalAttrs.version}'"
++  '';
++
+   propagatedBuildInputs = [ plugincode ];
+ 
+   preBuild = ''
