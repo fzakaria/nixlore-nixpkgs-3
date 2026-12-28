@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/63] perlPackages.MIMELite: 3.033 -> 3.039
-Date: Mon, 28 Dec 2026 03:12:48 +0000
-Message-ID: <608321.patch.3ce151276a99@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/63] perlPackages.CGIPSGI: 0.15 -> 0.17
+Date: Mon, 28 Dec 2026 03:12:49 +0000
+Message-ID: <608321.patch.3891f74cd6e7@nixpkgs.nixlore.dev>
 In-Reply-To: <608321@nixpkgs.nixlore.dev>
 References: <608321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/3ce151276a994b6b0f21c3c2d169eff4e6a74acf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/3891f74cd6e773ccd151d514da8cf49033606d3d
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- pkgs/top-level/perl-packages.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 12592f905c41..afd486b5441d 100644
+index 40bfb770b4ad..8caccaabc197 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -21964,12 +21964,15 @@ with self;
- 
-   MIMELite = buildPerlPackage {
-     pname = "MIME-Lite";
--    version = "3.033";
-+    version = "3.039";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/R/RJ/RJBS/MIME-Lite-3.033.tar.gz";
--      hash = "sha256-eKJ58dLiQlUcNH75ehP8Z1dmYCy4TCqAxWlAD082i6s=";
-+      url = "mirror://cpan/authors/id/R/RJ/RJBS/MIME-Lite-3.039.tar.gz";
-+      hash = "sha256-jsIWU+ivCcJDJTWrS7AvP/4eRr90UQPhte5TD+JDtd0=";
+@@ -4711,13 +4711,14 @@ with self;
      };
--    propagatedBuildInputs = [ EmailDateFormat ];
-+    propagatedBuildInputs = [
-+      CryptSysRandom
-+      EmailDateFormat
-+    ];
+   };
+ 
+-  CGIPSGI = buildPerlPackage {
++  CGIPSGI = buildPerlModule {
+     pname = "CGI-PSGI";
+-    version = "0.15";
++    version = "0.17";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/CGI-PSGI-0.15.tar.gz";
+-      hash = "sha256-xQ3LEL+EhqmEO67QMq2J2Hn/L0HJkzQt6tYvlHpZjZE=";
++      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/CGI-PSGI-0.17.tar.gz";
++      hash = "sha256-iGuyhz/Dzfu9E0h8/V9SujtkvhW5mj+z3z55NAgkMcM=";
+     };
++    buildInputs = [ ModuleBuildTiny ];
+     propagatedBuildInputs = [ CGI ];
      meta = {
-       description = "Low-calorie MIME generator (DEPRECATED)";
-       license = with lib.licenses; [
+       description = "Adapt CGI.pm to the PSGI protocol";
