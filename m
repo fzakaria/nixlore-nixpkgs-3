@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 14.20.1 -> 14.24.0
-Date: Mon, 28 Dec 2026 16:21:32 +0000
-Message-ID: <608002.merged.1798474892@nixpkgs.nixlore.dev>
-In-Reply-To: <608002@nixpkgs.nixlore.dev>
-References: <608002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.11] k3s: update all packages
+Date: Mon, 28 Dec 2026 16:21:34 +0000
+Message-ID: <608122.r6533176966@nixpkgs.nixlore.dev>
+In-Reply-To: <608122@nixpkgs.nixlore.dev>
+References: <608122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608002
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608122#pullrequestreview-6533176966
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f74abfcb4c36a45ff48f6ae16214fb38c5f9146a.
+Approved.
+
+Reviewed-by: rorosen <rorosen@users.noreply.github.com>
