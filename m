@@ -1,30 +1,15 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.triton: fix CUDA tool lookup and SM 8.9 GPU checks
-Date: Mon, 28 Dec 2026 16:31:06 +0000
-Message-ID: <608562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.triton: fix CUDA tool lookup and SM 8.9 GPU checks
+Date: Mon, 28 Dec 2026 17:03:46 +0000
+Message-ID: <608562.reopened.1798477426@nixpkgs.nixlore.dev>
+In-Reply-To: <608562@nixpkgs.nixlore.dev>
+References: <608562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608562
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228163106.ZV2GTSr_KBKCtEPyasJLF62IlYVHa7M7fTXtrGMIXis@z>
 
-https://hydra.nixos-cuda.org/build/1640327
-
-https://github.com/triton-lang/triton/pull/11666
-
-https://github.com/triton-lang/triton/pull/13010
-
-
-## Things done
-
-- Built on platform:
-  - [x] aarch64-linux
-
-Assisted-by: Freehand (OpenAI gpt-6.3-astra)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/608562
-base-commit: d92fa4bdfd91082f3a58f5483715dd4e6ed3f696
+Reopened.
