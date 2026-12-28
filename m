@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python3Packages.ha-garmin: 0.2.2 -> 0.3.0
-Date: Mon, 28 Dec 2026 00:55:11 +0000
-Message-ID: <608285.patch.ef9a6cc58109@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] obs-studio-plugins.obs-ptz: use GitHub releases in updateScript
+Date: Mon, 28 Dec 2026 00:55:12 +0000
+Message-ID: <608285.patch.93d3169e6f95@nixpkgs.nixlore.dev>
 In-Reply-To: <608285@nixpkgs.nixlore.dev>
 References: <608285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/ef9a6cc58109d0b4a935660418a5f46c1222ec2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/93d3169e6f95b0dee67af5206978c4f13550742d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
- pkgs/development/python-modules/ha-garmin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../ob/obs-studio-plugin-set/plugins/obs-ptz/package.nix        | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/ha-garmin/default.nix b/pkgs/development/python-modules/ha-garmin/default.nix
-index 8a043fa4f98a..de2e06b9cddd 100644
---- a/pkgs/development/python-modules/ha-garmin/default.nix
-+++ b/pkgs/development/python-modules/ha-garmin/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-ptz/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-ptz/package.nix
+index 9476614e256b..bab0058c3b9a 100644
+--- a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-ptz/package.nix
++++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-ptz/package.nix
+@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "ENABLE_JOYSTICK" true)
+   ];
  
- buildPythonPackage (finalAttrs: {
-   pname = "ha-garmin";
--  version = "0.2.2";
-+  version = "0.3.0";
-   pyproject = true;
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
  
-   src = fetchFromGitHub {
-     owner = "cyberjunky";
-     repo = "ha-garmin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IDb7bmXcMzTDKFoGjt1eFTeOjHoIRmhNOa7tewhEZXo=";
-+    hash = "sha256-nvJjtrX/S74YGSW1CTb4V3Kuie2bMLp1MnXHRIEan70=";
-   };
- 
-   build-system = [ setuptools ];
+   meta = {
+     description = "Plugin for OBS Studio to control pan, tilt and zoom cameras";
