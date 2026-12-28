@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silverbullet: 2.12.1 -> 3.0.1
-Date: Mon, 28 Dec 2026 14:19:44 +0000
-Message-ID: <603455.merged.1798467584@nixpkgs.nixlore.dev>
-In-Reply-To: <603455@nixpkgs.nixlore.dev>
-References: <603455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.ha-mcp: allow local networking on darwin,python3Packages.ha-mcp: disable busy port tests on darwin
+Date: Mon, 28 Dec 2026 14:21:16 +0000
+Message-ID: <605524.merged.1798467676@nixpkgs.nixlore.dev>
+In-Reply-To: <605524@nixpkgs.nixlore.dev>
+References: <605524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603455
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605524
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 482757560013351ea2be0232357de95f75c5bed1.
+Merged into master as 465e5b66b41bce4e9debf133eff4ee92c7da08ae.
