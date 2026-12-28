@@ -1,32 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lasuite-docs: don't check Python metadata
-Date: Mon, 28 Dec 2026 05:21:36 +0000
-Message-ID: <608354.patch.4f6ac6dc26aa@nixpkgs.nixlore.dev>
-In-Reply-To: <608354@nixpkgs.nixlore.dev>
-References: <608354@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sequoia-chameleon-gnupg
+Date: Mon, 28 Dec 2026 05:21:40 +0000
+Message-ID: <607215.c8140141036@nixpkgs.nixlore.dev>
+In-Reply-To: <607215@nixpkgs.nixlore.dev>
+References: <607215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608354/commits/4f6ac6dc26aa6ee029e01be62acc0a9ae264495a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607215#issuecomment-8140141036
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lasuite-docs/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/la/lasuite-docs/package.nix b/pkgs/by-name/la/lasuite-docs/package.nix
-index 6a8fae5ebd9e..6ed5977f3fd5 100644
---- a/pkgs/by-name/la/lasuite-docs/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs/package.nix
-@@ -186,6 +186,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       cp -r impress/configuration $out/${python3.sitePackages}/impress/configuration
-     '';
- 
-+  # project name is impress, not lasuite-docs
-+  dontCheckPythonMetadata = true;
-+
-   passthru.tests = {
-     login-and-create-doc = nixosTests.lasuite-docs;
-   };
+Fixed in #607479
