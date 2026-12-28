@@ -1,15 +1,17 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/52] nixos/journald: add namespaces option
-Date: Mon, 28 Dec 2026 15:45:48 +0000
-Message-ID: <570239.reopened.1798472748@nixpkgs.nixlore.dev>
-In-Reply-To: <570239@nixpkgs.nixlore.dev>
-References: <570239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shira: drop
+Date: Mon, 28 Dec 2026 15:46:13 +0000
+Message-ID: <608184.r6532745444@nixpkgs.nixlore.dev>
+In-Reply-To: <608184@nixpkgs.nixlore.dev>
+References: <608184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239
-X-GitHub-Login: lennartmueh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608184#pullrequestreview-6532745444
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
