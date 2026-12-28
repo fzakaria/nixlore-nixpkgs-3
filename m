@@ -1,47 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "alejandro-angulo" <alejandro-angulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] azurite: fix unpatched shebang
-Date: Mon, 28 Dec 2026 03:21:28 +0000
-Message-ID: <608326.patch.9e5a0f088bf5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_088/100]_treewide:_substituteInPlace_->_pythonRelaxBuild?= =?utf-8?q?System_for_uv=5Fbuild_(#=E2=80=A6?=
+Date: Mon, 28 Dec 2026 03:21:29 +0000
+Message-ID: <608326.patch.57b9ced23726@nixpkgs.nixlore.dev>
 In-Reply-To: <608326@nixpkgs.nixlore.dev>
 References: <608326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326/commits/9e5a0f088bf556df059972b6a1cd59722e6caf49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326/commits/57b9ced23726866bf6f136828ffe05813f67815a
 X-GitHub-Login: alejandro-angulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azurite/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/az/azurite/package.nix b/pkgs/by-name/az/azurite/package.nix
-index 832b30979256..0ea199623d7d 100644
---- a/pkgs/by-name/az/azurite/package.nix
-+++ b/pkgs/by-name/az/azurite/package.nix
-@@ -5,6 +5,7 @@
-   clang_20,
-   fetchFromGitHub,
-   libsecret,
-+  bashNonInteractive,
-   nodejs-slim,
-   pkg-config,
- }:
-@@ -28,9 +29,13 @@ buildNpmPackage (finalAttrs: {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ clang_20 ]; # clang_21 breaks @vscode/vsce's optional dependency keytar
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
--    libsecret
--  ];
-+  buildInputs =
-+    lib.optionals stdenv.hostPlatform.isLinux [
-+      libsecret
-+    ]
-+    ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) [
-+      bashNonInteractive # for azurite-cli.sh
-+    ];
- 
-   # @vscode/vsce-sign's postinstall script fails on exotic architectures.
-   # We ignore the scripts, and this does not change the output.
+[nixlore: commit 57b9ced23726866bf6f136828ffe05813f67815a is a merge and has no patch of its own.]
