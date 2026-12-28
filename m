@@ -1,46 +1,23 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.cattrs: fix tests with tomlkit 0.15.3
-Date: Wed, 25 Nov 2026 22:44:07 +0000
-Message-ID: <593327.patch.321a4a755689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tomlkit: 0.15.2 -> 0.15.3
+Date: Mon, 28 Dec 2026 21:22:27 +0000
+Message-ID: <593327.c8164715571@nixpkgs.nixlore.dev>
 In-Reply-To: <593327@nixpkgs.nixlore.dev>
 References: <593327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593327/commits/321a4a755689b8e554b42d2fab6470f0aff8894c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593327#issuecomment-8164715571
+X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228212227.Rsgxkb2ga6WytPxrCujg94rBzcZLE5uUQuQ1aXbsCPk@z>
 
----
- pkgs/development/python-modules/cattrs/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+@dotlambda This could work without the fix in cattrs. The failures in python-attrs/cattrs#842 come from a tomlkit 0.15.3 regression with str subclasses, which is already fixed upstream but not released: python-poetry/tomlkit#726.
 
-diff --git a/pkgs/development/python-modules/cattrs/default.nix b/pkgs/development/python-modules/cattrs/default.nix
-index d09d5c06b954..249553a5adf7 100644
---- a/pkgs/development/python-modules/cattrs/default.nix
-+++ b/pkgs/development/python-modules/cattrs/default.nix
-@@ -4,6 +4,7 @@
-   buildPythonPackage,
-   cbor2,
-   fetchFromGitHub,
-+  fetchpatch,
-   hatchling,
-   hatch-vcs,
-   hypothesis,
-@@ -35,6 +36,15 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-MgG6Plq/IPIRpiQ6Uk1VqS0FV9++jBjiFeakQTeuMuA=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-string-enum-serialization-with-tomlkit-0.15.3.patch";
-+      url = "https://github.com/python-attrs/cattrs/pull/843.patch";
-+      excludes = [ "HISTORY.md" ];
-+      hash = "sha256-PLSun+CdM0Rvla6HyXyVEmdygO3yaE2tSR/FAadifSs=";
-+    })
-+  ];
-+
-   postPatch = ''
-     sed -i "/--benchmark-/d" pyproject.toml
-   '';
+I tested that commit as a patch on 0.15.3 (aarch64-darwin, Python 3.14.11):
+- cattrs with plain 0.15.3: test_tomlkit and test_tomlkit_converter fail, 985 pass
+- cattrs with 0.15.3 + the patch: all 987 pass
+- remarshal and tomlkit's own tests also pass with the patch
+
+fetchpatch causes infinite recursion in the tomlkit package, so the patch would need to be vendored
