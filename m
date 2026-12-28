@@ -1,28 +1,24 @@
-From: "otakutyrant" <otakutyrant@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipcat: 0.28.0 -> 0.33.0
-Date: Mon, 28 Dec 2026 10:53:41 +0000
-Message-ID: <608298.rc5073053893@nixpkgs.nixlore.dev>
-In-Reply-To: <608298.patch.20f970b1dde2@nixpkgs.nixlore.dev>
-References: <608298@nixpkgs.nixlore.dev> <608298.patch.20f970b1dde2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-26.11] python3Packages.oelint-parser: 8.14.0 -> 8.14.1, oelint-adv: 9.16.0 -> 9.16.1
+Date: Mon, 28 Dec 2026 10:59:51 +0000
+Message-ID: <608416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608298#discussion_r5073053893
-X-GitHub-Login: otakutyrant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608416
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228105341.nR7HN2Z-AdnwuHNvD8IIqrhU27MVwCBEU6VbfU2NDco@z>
 
-> diff --git a/pkgs/by-name/cl/clipcat/package.nix b/pkgs/by-name/cl/clipcat/package.nix
-> @@ -3,56 +3,115 @@
-> [...]
-> -        --zsh  <($out/bin/$cmd completions zsh)
-> +  postInstall =
-> +    lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-> +      for cmd in clipcatd clipcatctl clipcat-menu clipcat-notify clipcat-gui; do
-> +        installShellCompletion --cmd $cmd \
-> +          --bash <($out/bin/$cmd completions bash) \
-> +          --fish <($out/bin/$cmd completions fish) \
-> +          --zsh  <($out/bin/$cmd completions zsh)
+Bot-based backport to `release-26.11`, triggered by a label in #607970.
 
-Did you forget to add Nushell?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608416
+base-commit: c7b7de2e4a02592ac12d3a4b7b9bff74b40954ae
