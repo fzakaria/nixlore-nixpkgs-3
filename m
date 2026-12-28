@@ -1,32 +1,17 @@
-From: "Luc Perkins" <lucperkins@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/h2o: fix typo in CapabilityBoundingSet
-Date: Mon, 28 Dec 2026 18:50:59 +0000
-Message-ID: <608611.patch.11288ed9ed2b@nixpkgs.nixlore.dev>
-In-Reply-To: <608611@nixpkgs.nixlore.dev>
-References: <608611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nexus: fix typo in SystemCallArchitectures
+Date: Mon, 28 Dec 2026 18:51:19 +0000
+Message-ID: <608602.r6534950915@nixpkgs.nixlore.dev>
+In-Reply-To: <608602@nixpkgs.nixlore.dev>
+References: <608602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608611/commits/11288ed9ed2b03b9f713d6d2c6eaffc1674e50ca
-X-GitHub-Login: lucperkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608602#pullrequestreview-6534950915
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.6)
----
- nixos/modules/services/web-servers/h2o/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/web-servers/h2o/default.nix b/nixos/modules/services/web-servers/h2o/default.nix
-index 981531dc2ea7..b16e8a89bd92 100644
---- a/nixos/modules/services/web-servers/h2o/default.nix
-+++ b/nixos/modules/services/web-servers/h2o/default.nix
-@@ -482,7 +482,7 @@ in
-         RemoveIPC = true;
-         PrivateMounts = true;
-         AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
--        CapabilitiesBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
-+        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
-       };
-     };
- 
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
