@@ -1,72 +1,74 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] openssh: drop redundant inputs
-Date: Mon, 28 Dec 2026 23:21:31 +0000
-Message-ID: <608718.patch.7c2a551159cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] openssh: share ssh-keysign patch between variants
+Date: Mon, 28 Dec 2026 23:21:32 +0000
+Message-ID: <608718.patch.d36cc69c5644@nixpkgs.nixlore.dev>
 In-Reply-To: <608718@nixpkgs.nixlore.dev>
 References: <608718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718/commits/7c2a551159cfa55d241cbcc23d72759ec9a3debb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718/commits/d36cc69c564409054c8e55635b116ada9e0b15a4
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228232131.6Nf5FCQwl8RMXlI2wKkKd3eEtBFN8sKvu8mnW55I_yM@z>
+Message-ID: <20261228232132.SlgkaIKPMwYXL3YaLAkcCxHmRsvr_ARoxhRZgfgtv-s@z>
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/tools/networking/openssh/common.nix  | 4 +---
- pkgs/tools/networking/openssh/default.nix | 5 -----
- 2 files changed, 1 insertion(+), 8 deletions(-)
+ pkgs/tools/networking/openssh/common.nix  |  6 ++++++
+ pkgs/tools/networking/openssh/default.nix | 11 -----------
+ 2 files changed, 6 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-index 6eb97973deed..7a03ef558477 100644
+index 7a03ef558477..1f1d314b9ba4 100644
 --- a/pkgs/tools/networking/openssh/common.nix
 +++ b/pkgs/tools/networking/openssh/common.nix
-@@ -4,7 +4,6 @@
-   hash,
-   extraDesc ? "",
-   extraPatches ? [ ],
--  extraNativeBuildInputs ? [ ],
-   extraConfigureFlags ? [ ],
-   extraMeta ? { },
- }:
-@@ -108,8 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # This is not the same as the krb5 from the inputs! pkgs.krb5 is
-   # needed here to access krb5-config in order to cross compile. See:
-   # https://github.com/NixOS/nixpkgs/pull/107606
--  ++ lib.optional withKerberos pkgs.krb5
--  ++ extraNativeBuildInputs;
-+  ++ lib.optional withKerberos pkgs.krb5;
-   buildInputs = [
-     zlib
-     libedit
+@@ -78,6 +78,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # See discussion in https://github.com/NixOS/nixpkgs/pull/16966
+     ./dont_create_privsep_path.patch
++
++    # Use ssh-keysign from PATH
++    # ssh-keysign is used for host-based authentication, and is designed to be used
++    # as SUID-root program. OpenSSH defaults to referencing it from libexec, which
++    # cannot be made SUID in Nix.
++    ./ssh-keysign-8.5.patch
+   ]
+   ++ lib.optionals (lib.versions.majorMinor finalAttrs.version == "10.6") [
+     # Fix the build with --without-openssl (linkOpenssl = false) in 10.6p2.
 diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index 737ba4c24967..bafdfd6617da 100644
+index bafdfd6617da..1bb3b6733c17 100644
 --- a/pkgs/tools/networking/openssh/default.nix
 +++ b/pkgs/tools/networking/openssh/default.nix
-@@ -2,7 +2,6 @@
-   callPackage,
-   lib,
-   fetchpatch,
--  autoreconfHook,
- }:
- let
-   common = opts: callPackage (import ./common.nix opts) { };
-@@ -72,8 +71,6 @@ in
-         })
-       ];
+@@ -12,13 +12,6 @@ in
+     version = "10.7p2";
+     hash = "sha256-FvkQB64LlzC6+qLV8uzwheA+gV0sQoPDJbS/uyDRJGA=";
  
--    extraNativeBuildInputs = [ autoreconfHook ];
--
-     extraConfigureFlags = [ "--with-hpn" ];
+-    extraPatches = [
+-      # Use ssh-keysign from PATH
+-      # ssh-keysign is used for host-based authentication, and is designed to be used
+-      # as SUID-root program. OpenSSH defaults to referencing it from libexec, which
+-      # cannot be made SUID in Nix.
+-      ./ssh-keysign-8.5.patch
+-    ];
      extraMeta = {
-       maintainers = with lib.maintainers; [ abbe ];
-@@ -95,7 +92,5 @@ in
-         hash = "sha256-/gxGxXHyXo4xJXdoZiGSvKfej3Uws1vuzZUZXgZ2UwY=";
-       })
-     ];
+       maintainers = with lib.maintainers; [
+         das_j
+@@ -42,8 +35,6 @@ in
+         hpnPatch = "${urlBase}/extra-patch-hpn";
+       in
+       [
+-        ./ssh-keysign-8.5.patch
 -
--    extraNativeBuildInputs = [ autoreconfHook ];
-   };
- }
+         # the blocklistd patch from FreeBSD ports is now required for HPN,
+         # unless we apply this HPN glue patch
+         (fetchpatch {
+@@ -84,8 +75,6 @@ in
+     extraDesc = " with GSSAPI support";
+ 
+     extraPatches = [
+-      ./ssh-keysign-8.5.patch
+-
+       (fetchpatch {
+         name = "gssapi.patch";
+         url = "https://salsa.debian.org/ssh-team/openssh-gssapi/raw/debian/1%2510.6p1-1/debian/patches/gssapi.patch";
