@@ -1,133 +1,32 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alive2: fix build and enable checks
-Date: Mon, 28 Dec 2026 01:43:14 +0000
-Message-ID: <608292.patch.3c967d61122d@nixpkgs.nixlore.dev>
-In-Reply-To: <608292@nixpkgs.nixlore.dev>
-References: <608292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alive2: fix build and enable checks
+Date: Mon, 28 Dec 2026 07:26:43 +0000
+Message-ID: <608292.rc5071372707@nixpkgs.nixlore.dev>
+In-Reply-To: <608292.patch.3c967d61122d@nixpkgs.nixlore.dev>
+References: <608292@nixpkgs.nixlore.dev> <608292.patch.3c967d61122d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608292/commits/3c967d61122dc18dbb7fc1ba0c661c55b5663012
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608292#discussion_r5071372707
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228072643.d63wIFiD1_VFmJ7Ne_WIhvwC0cF90lejYs4kLj73Vlg@z>
 
-Co-authored-by: Fedi Jamoussi <Fedi.Jamoussi@protonmail.ch>
-Assisted-by: Antigravity (Gemini 4 Hydrogen High)
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/al/alive2/package.nix | 51 +++++++++++++++++++++++-------
- 1 file changed, 40 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/by-name/al/alive2/package.nix b/pkgs/by-name/al/alive2/package.nix
+> @@ -42,24 +55,40 @@ clangStdenv.mkDerivation (finalAttrs: {
+> [...]
+>      ALIVE2_HOME = "$PWD";
+> -    LLVM2_HOME = "${llvm}";
+> +    LLVM2_HOME = "${llvmPackages.llvm}";
+>      LLVM2_BUILD = "$LLVM2_HOME/build";
+>    };
+>  
+> +  preConfigure = ''
+> +    cmakeFlagsArray+=("-DTEST_NTHREADS=$NIX_BUILD_CORES")
 
-diff --git a/pkgs/by-name/al/alive2/package.nix b/pkgs/by-name/al/alive2/package.nix
-index 907b2201746c..4095b8db06eb 100644
---- a/pkgs/by-name/al/alive2/package.nix
-+++ b/pkgs/by-name/al/alive2/package.nix
-@@ -1,20 +1,33 @@
- {
-   lib,
--  clangStdenv,
-+  llvmPackages_21,
-   fetchFromGitHub,
-   re2c,
-   z3,
-   hiredis,
--  llvm,
-   cmake,
-   ninja,
-+  perl,
-+  python3,
-   nix-update-script,
- }:
--
--clangStdenv.mkDerivation (finalAttrs: {
-+let
-+  # pin to llvm_21 as alive2 v21 fails tests on llvm >= 22
-+  # unpin when updating to a release matching default llvmPackages
-+  # when bumping to an unstable commit before the next release:
-+  # - for llvm 22: rev 0dc2be5f passes all checks unpatched
-+  # - for llvm 23: rev a68009c9 passes all checks with following patches applied:
-+  #   - c5619c8a (null splat value conversion fix)
-+  #   - the ParamAttrs::NoFree part of 168974ae (omit NoFreeObj as it was added in llvm 24)
-+  llvmPackages = llvmPackages_21;
-+in
-+llvmPackages.stdenv.mkDerivation (finalAttrs: {
-   pname = "alive2";
-   version = "21.0";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "AliveToolkit";
-     repo = "alive2";
-@@ -27,12 +40,12 @@ clangStdenv.mkDerivation (finalAttrs: {
-     ninja
-     re2c
-   ];
-+
-   buildInputs = [
-     z3
-     hiredis
--    llvm
-+    llvmPackages.llvm
-   ];
--  strictDeps = true;
- 
-   cmakeFlags = [
-     (lib.cmakeFeature "BUILD_TV" "1")
-@@ -42,24 +55,40 @@ clangStdenv.mkDerivation (finalAttrs: {
-     substituteInPlace CMakeLists.txt \
-       --replace-fail '-Werror' "" \
-       --replace-fail 'find_package(Git REQUIRED)' ""
-+    substituteInPlace scripts/alivecc.in \
-+      --replace-fail '@LLVM_BINARY_DIR@/bin/clang' '${lib.getExe' llvmPackages.stdenv.cc "clang"}'
-+    substituteInPlace scripts/opt-alive.sh.in \
-+      --replace-fail '@LLVM_BINARY_DIR@/bin/opt' '${lib.getExe' llvmPackages.llvm "opt"}'
-   '';
- 
-   env = {
-     ALIVE2_HOME = "$PWD";
--    LLVM2_HOME = "${llvm}";
-+    LLVM2_HOME = "${llvmPackages.llvm}";
-     LLVM2_BUILD = "$LLVM2_HOME/build";
-   };
- 
-+  preConfigure = ''
-+    appendToVar cmakeFlags "-DTEST_NTHREADS=$NIX_BUILD_CORES"
-+  '';
-+
-   preBuild = ''
-     mkdir -p build
-   '';
- 
-+  doCheck = true;
-+  checkTarget = "check";
-+  nativeCheckInputs = [
-+    perl
-+    python3
-+  ];
-+  preCheck = ''
-+    patchShebangs opt-alive-test.sh alivecc alive++
-+  '';
-+
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out/bin
--    cp alive $out/bin/
--    cp alive-jobserver $out/bin/
--    cp alive-tv $out/bin/
-+    cp alive alive-jobserver alive-tv $out/bin/
-     rm -rf $out/bin/CMakeFiles $out/bin/*.o
-     runHook postInstall
-   '';
-@@ -71,8 +100,8 @@ clangStdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/AliveToolkit/alive2";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.all;
-+    mainProgram = "alive";
-     maintainers = with lib.maintainers; [ shogo ];
-     teams = [ lib.teams.ngi ];
--    mainProgram = "alive";
-   };
- })
+**non-blocking:** we can do this since `__structuredAttrs` is enabled:
+
+```suggestion
+    appendToVar cmakeFlags "-DTEST_NTHREADS=$NIX_BUILD_CORES"
+```
