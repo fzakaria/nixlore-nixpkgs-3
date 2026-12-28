@@ -1,36 +1,32 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.typecode-libmagic: fix metadata version mismatch
-Date: Mon, 28 Dec 2026 17:32:43 +0000
-Message-ID: <608591.patch.51ae8b6db2f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] cyclonedx-python: fix build
+Date: Mon, 28 Dec 2026 17:32:44 +0000
+Message-ID: <608591.patch.2d4e8e573e0f@nixpkgs.nixlore.dev>
 In-Reply-To: <608591@nixpkgs.nixlore.dev>
 References: <608591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608591/commits/51ae8b6db2f6fa135a928aa10a4dfb310185379a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608591/commits/2d4e8e573e0fffa76a39590229d37d33f0b7597b
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228173243.neUjcsc0yHXgmtxJbGdhUaCjnlxdTggqHjSpEgdiZsw@z>
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/development/python-modules/typecode/libmagic.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/cy/cyclonedx-python/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/typecode/libmagic.nix b/pkgs/development/python-modules/typecode/libmagic.nix
-index e7869f01b6f6..a82405f3212a 100644
---- a/pkgs/development/python-modules/typecode/libmagic.nix
-+++ b/pkgs/development/python-modules/typecode/libmagic.nix
-@@ -20,6 +20,11 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/by-name/cy/cyclonedx-python/package.nix b/pkgs/by-name/cy/cyclonedx-python/package.nix
+index c387253ae3c7..8bcf66fa85e1 100644
+--- a/pkgs/by-name/cy/cyclonedx-python/package.nix
++++ b/pkgs/by-name/cy/cyclonedx-python/package.nix
+@@ -5,7 +5,7 @@
+ }:
  
-   sourceRoot = "${finalAttrs.src.name}/builtins/typecode_libmagic-linux";
+ python3Packages.buildPythonApplication (finalAttrs: {
+-  pname = "cyclonedx-python";
++  pname = "cyclonedx-bom";
+   version = "9.0.2";
+   pyproject = true;
  
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "version='5.39.210531'" "version='${finalAttrs.version}'"
-+  '';
-+
-   propagatedBuildInputs = [ plugincode ];
- 
-   preBuild = ''
