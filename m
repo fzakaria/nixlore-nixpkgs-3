@@ -1,41 +1,33 @@
-From: "alingenhag" <alingenhag@users.noreply.github.com>
+From: "Andreas Lingenhag" <11538311+alingenhag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hledger-fmt: fix man page installation
-Date: Mon, 28 Dec 2026 08:31:09 +0000
-Message-ID: <608388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hledger-fmt: fix man page installation
+Date: Mon, 28 Dec 2026 08:31:10 +0000
+Message-ID: <608388.patch.1f6cbd982b1a@nixpkgs.nixlore.dev>
+In-Reply-To: <608388@nixpkgs.nixlore.dev>
+References: <608388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608388/commits/1f6cbd982b1aff2ed1bf49f86544dcd7671a571e
 X-GitHub-Login: alingenhag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-install: cannot stat 'target/x86_64-unknown-linux-gnu/assets/example.1': No such file or directory
-```
-
-Similar breakage: #607727 (lsd)
-
-AI disclosure: Claude Code (Claude Opus 5.6) was used to diagnose the failure, write the change and test the build.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
+Assisted-by: Claude Code (Claude Opus 5.6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608388
-base-commit: 29278ef6c220dac951bc685f9b47b361cd932680
+ pkgs/by-name/hl/hledger-fmt/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/hl/hledger-fmt/package.nix b/pkgs/by-name/hl/hledger-fmt/package.nix
+index e61553502f53..96cb5f938234 100644
+--- a/pkgs/by-name/hl/hledger-fmt/package.nix
++++ b/pkgs/by-name/hl/hledger-fmt/package.nix
+@@ -36,8 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   postInstall = ''
+-    installManPage --name hledger-fmt.1 \
+-      "target/${stdenv.hostPlatform.rust.rustcTargetSpec}/assets/example.1"
++    installManPage --name hledger-fmt.1 "$releaseDir/assets/example.1"
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
