@@ -1,15 +1,19 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keymapp: 1.3.7 -> 2.2.3
-Date: Mon, 28 Dec 2026 10:09:56 +0000
-Message-ID: <606232.c8146804814@nixpkgs.nixlore.dev>
-In-Reply-To: <606232@nixpkgs.nixlore.dev>
-References: <606232@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Discord's move from Electron to Rust (Discord Phoenix)
+Date: Mon, 28 Dec 2026 10:10:22 +0000
+Message-ID: <583381.c8146815457@nixpkgs.nixlore.dev>
+In-Reply-To: <583381@nixpkgs.nixlore.dev>
+References: <583381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606232#issuecomment-8146804814
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583381#issuecomment-8146815457
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I noticed now that the supported systems seems to list aarch64-linux, but zsa does not ship builds for that. So we should exclude those
+Looks like this one's on me, so I'll go ahead with the plan above: move the Electron client to `pkgs.discord-electron{,-ptb,-canary,-development}` and make the existing `pkgs.discord{,-*}` attrs aliases for their corresponding Electron packages for now, `pkgs.discord-phoenix{,-*}` will stay as is
+
+That keeps existing configs working and gives users who rely on Electron-only mods an explicit attr to switch to before we point the aliases at Phoenix, once it becomes upstream's default
+
+I made PR for it: https://github.com/NixOS/nixpkgs/pull/608133
