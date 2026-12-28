@@ -1,79 +1,52 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.skyemu: init at 0-unstable-2026-12-20
-Date: Mon, 28 Dec 2026 04:58:51 +0000
-Message-ID: <608352.patch.df6334f3e21e@nixpkgs.nixlore.dev>
-In-Reply-To: <608352@nixpkgs.nixlore.dev>
-References: <608352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libretro.skyemu: init at 0-unstable-2026-12-20
+Date: Mon, 28 Dec 2026 04:58:50 +0000
+Message-ID: <608352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608352/commits/df6334f3e21e90e77c75a48c7765a446db7e92d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608352
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228045850.5rO9qSX-CyF9_A3YqetbMWOc4OGrTAoBmIfa0k-c0YI@z>
 
-Assisted-by: Claude Code (claude-opus-5-6)
+init [libretro.skyemu](https://github.com/skylersaleh/SkyEmu), Game Boy, Game Boy Color, Game Boy Advance and DS emulator core for libretro.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../li/libretroPackages/cores/skyemu.nix      | 39 +++++++++++++++++++
- pkgs/by-name/li/libretroPackages/packages.nix |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/li/libretroPackages/cores/skyemu.nix
-
-diff --git a/pkgs/by-name/li/libretroPackages/cores/skyemu.nix b/pkgs/by-name/li/libretroPackages/cores/skyemu.nix
-new file mode 100644
-index 000000000000..ff736fbddc02
---- /dev/null
-+++ b/pkgs/by-name/li/libretroPackages/cores/skyemu.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  stdenv,
-+  cmake,
-+  fetchFromGitHub,
-+  mkLibretroCore,
-+}:
-+mkLibretroCore (finalAttrs: {
-+  core = "skyemu";
-+  version = "0-unstable-2026-12-20";
-+
-+  src = fetchFromGitHub {
-+    owner = "skylersaleh";
-+    repo = "SkyEmu";
-+    rev = "c40cef7797143a37ae57dc771cd32899e02191f9";
-+    hash = "sha256-F4jlPW76Nc7LNAUlA0NF5nT72ockaM52CcYUQUmALYM=";
-+  };
-+
-+  extraNativeBuildInputs = [ cmake ];
-+  makefile = "Makefile";
-+  makeFlags = [ "skyemu_libretro" ];
-+  cmakeFlags = [
-+    (lib.cmakeBool "RETRO_CORE_ONLY" true)
-+    # Otherwise read with git, the core reports "(Modified Local Build)"
-+    (lib.cmakeFeature "GIT_COMMIT_HASH" (lib.substring 0 7 finalAttrs.src.rev))
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    (lib.cmakeFeature "CMAKE_OSX_ARCHITECTURES" stdenv.hostPlatform.darwinArch)
-+  ];
-+
-+  meta = {
-+    description = "Game Boy, Game Boy Color, Game Boy Advance and DS emulator core for libretro";
-+    homepage = "https://github.com/skylersaleh/SkyEmu";
-+    license = with lib.licenses; [
-+      mit
-+      bsd2 # DraStic BIOS
-+    ];
-+  };
-+})
-diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
-index 376b7427ed50..d030862e2ed5 100644
---- a/pkgs/by-name/li/libretroPackages/packages.nix
-+++ b/pkgs/by-name/li/libretroPackages/packages.nix
-@@ -197,6 +197,8 @@ lib.makeScope newScope (self: {
- 
-   scummvm = self.callPackage ./cores/scummvm.nix { };
- 
-+  skyemu = self.callPackage ./cores/skyemu.nix { };
-+
-   smsplus-gx = self.callPackage ./cores/smsplus-gx.nix { };
- 
-   snes9x = self.callPackage ./cores/snes9x.nix { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/608352
+base-commit: 3b880363b7f4955f97f3c700e675ad9145f1bd44
