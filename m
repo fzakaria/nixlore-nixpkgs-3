@@ -1,15 +1,17 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/audiobookshelf: harden systemd service
-Date: Mon, 28 Dec 2026 17:32:53 +0000
-Message-ID: <608527.c8158662851@nixpkgs.nixlore.dev>
-In-Reply-To: <608527@nixpkgs.nixlore.dev>
-References: <608527@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: open-webui 0.14.1
+Date: Mon, 28 Dec 2026 17:33:22 +0000
+Message-ID: <607338.c8158676260@nixpkgs.nixlore.dev>
+In-Reply-To: <607338@nixpkgs.nixlore.dev>
+References: <607338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608527#issuecomment-8158662851
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607338#issuecomment-8158676260
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested it on my own audiobookshelf setup and it works. I’d add a release notes entry for the ProtectHome bit.
+> On which nixpkgs git commit was this failure observed?
+
+Hm, doesn't the issue template ask for a reproducer (with explicit nixpkgs revision)? Did you skip that? Why?
