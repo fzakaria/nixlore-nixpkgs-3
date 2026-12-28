@@ -1,55 +1,74 @@
-From: "LeoVasanko" <LeoVasanko@users.noreply.github.com>
+From: "Leo Vasanko" <git@vasanko.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.parse-torrent-title: init at 2.8.2
-Date: Mon, 28 Dec 2026 22:13:26 +0000
-Message-ID: <608690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.parse-torrent-title: init at 2.8.2
+Date: Mon, 28 Dec 2026 22:13:27 +0000
+Message-ID: <608690.patch.96a1391ae4bb@nixpkgs.nixlore.dev>
+In-Reply-To: <608690@nixpkgs.nixlore.dev>
+References: <608690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608690/commits/96a1391ae4bbdbccb210e2e00b63b4f342694476
 X-GitHub-Login: LeoVasanko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added new Python package parse-torrent-title 2.8.2 https://pypi.org/project/parse-torrent-title/
-
-PyPI lists at least three name parsers based on the same original JS library, but this is the one actively maintained. Not to be confused with `python3Packages.torrent-parser` that performs torrent file parsing, not name parsing.
-
-I am packaging a media server that depends on this module.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608690
-base-commit: 1bc93128ac64d507cd210563f8ef1f197a6b7293
+ .../parse-torrent-title/default.nix           | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/parse-torrent-title/default.nix
+
+diff --git a/pkgs/development/python-modules/parse-torrent-title/default.nix b/pkgs/development/python-modules/parse-torrent-title/default.nix
+new file mode 100644
+index 000000000000..4dc25e41ec3c
+--- /dev/null
++++ b/pkgs/development/python-modules/parse-torrent-title/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  hatchling,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "parse-torrent-title";
++  version = "2.8.2";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "parse_torrent_title";
++    inherit version;
++    hash = "sha256-/DXI6Ekb9dzppGZxMAMBOyo6J2dHkvxk46Q+t8Sy2AU=";
++  };
++
++  build-system = [ hatchling ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  # Test data generator
++  disabledTestPaths = [ "tests/test_generator.py" ];
++
++  pythonImportsCheck = [ "PTN" ];
++
++  meta = {
++    description = "Extract media information from torrent-like filename";
++    homepage = "https://github.com/platelminto/parse-torrent-title";
++    license = lib.licenses.mit;
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5c34845ec436..aeba43858c30 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13603,6 +13603,8 @@ self: super: with self; {
+ 
+   parse-crontab = callPackage ../development/python-modules/parse-crontab { };
+ 
++  parse-torrent-title = callPackage ../development/python-modules/parse-torrent-title { };
++
+   parse-type = callPackage ../development/python-modules/parse-type { };
+ 
+   parsedatetime = callPackage ../development/python-modules/parsedatetime { };
