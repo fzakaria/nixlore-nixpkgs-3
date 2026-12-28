@@ -1,29 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fetchPnpmCache: init
-Date: Mon, 28 Dec 2026 06:57:48 +0000
-Message-ID: <531657.rc5071180559@nixpkgs.nixlore.dev>
-In-Reply-To: <531657.rc5021017358@nixpkgs.nixlore.dev>
-References: <531657@nixpkgs.nixlore.dev> <531657.rc5021017358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fastrpc: init at 1.0.10
+Date: Mon, 28 Dec 2026 06:59:16 +0000
+Message-ID: <595228.rc5071189709@nixpkgs.nixlore.dev>
+In-Reply-To: <595228.rc5031883851@nixpkgs.nixlore.dev>
+References: <595228@nixpkgs.nixlore.dev> <595228.rc5031883851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r5071180559
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595228#discussion_r5071189709
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -501,6 +478,136 @@ Version 3 is the minimum supported value. Versions 1 and 2 were removed in the 2
+> diff --git a/nixos/modules/services/hardware/fastrpc.nix b/nixos/modules/services/hardware/fastrpc.nix
+> @@ -0,0 +1,244 @@
 > [...]
-> +  ];
-> +
-> +  mitmCache = fetchPnpmCache {
-> +    # You may also pass patches, postPatch and more!
-> +    inherit (finalAttrs) pname src;
-> +    hash = "...";
-> +  };
-> +
+> +        assertion = cfg.boardPackage != null;
+> +        message = "services.fastrpc.boardPackage must be set when FastRPC is enabled.";
+> +      }
+> +      {
+> +        assertion = configurationFile != null;
+> +        message = ''
+> +          FastRPC requires services.fastrpc.machineName or an explicit
+> +          hardware.deviceTree.name with hardware.deviceTree.enable.
 
-I'd say using symlinkJoin is perfectly valid here. mitm-cache needs a single directory tree for its cache, so we can't really do much here.
-
-Regarding nix-update, we could probably implement this case upstream? Alternatively we could encourage a convention that exposes mitmCache attributes individually somehow, making building these FODs individually easier.
+i'll create PR with automatic DTB selection (ubuntu's stubble variant) today
