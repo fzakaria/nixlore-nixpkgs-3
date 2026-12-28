@@ -1,28 +1,98 @@
-From: "o-abreu" <o-abreu@users.noreply.github.com>
+From: "Abreu" <316380489+o-abreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] markdown-plus.nvim: init at 2.3.0-1 (luaPackages + vimPlugins)
-Date: Mon, 28 Dec 2026 13:35:53 +0000
-Message-ID: <608491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.markdown-plus-nvim: init at 2.3.0-1
+Date: Mon, 28 Dec 2026 13:35:54 +0000
+Message-ID: <608491.patch.8ff2cc2500ca@nixpkgs.nixlore.dev>
+In-Reply-To: <608491@nixpkgs.nixlore.dev>
+References: <608491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608491/commits/8ff2cc2500ca34c6545e8d7781a85533aefa6bf1
 X-GitHub-Login: o-abreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Adds [markdown-plus.nvim](https://github.com/YousefHadder/markdown-plus.nvim), a full Markdown editing experience for Neovim (footnotes, callouts, code blocks, TOC, lists, ...). 302 stars, actively maintained (latest release v2.3.0).
-
-- Packaged via the LuaRocks route per the docs (upstream publishes rockspecs under the \`yousefhadder\` namespace, current at 2.3.0-1):
-  - \`luarocks-packages-updater add markdown-plus.nvim\` → CSV + generated-packages.nix
-  - added to \`luarocksPackageNames\` in \`luaPackagePlugins.nix\` → exposed as \`vimPlugins.markdown-plus-nvim\`
-- No overrides needed: all external requires (\`plenary\`, \`mini.pairs\`) are pcall-guarded by the plugin's health check / docs, and the require check passes on the shipped modules.
-
-- Added a NEWS entry? no
-- Tested locally? yes — \`nix build .#vimPlugins.markdown-plus-nvim\` and \`.#luaPackages.markdown-plus-nvim\` equivalent build green
-- Consecutive build succeeded? yes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608491
-base-commit: 2a3bc6059cce03a1dfc4e30c7d30df0847238486
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../editors/vim/plugins/luaPackagePlugins.nix |  1 +
+ .../lua-modules/generated-packages.nix        | 43 +++++++++++++++++++
+ 3 files changed, 45 insertions(+)
+
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index a6d91c2a715f..3a65e3e55efc 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -127,6 +127,7 @@ lzextras,,,,,,birdee
+ lzn-auto-require,,,,,,mrcjkb
+ magick,,,,,5.1,donovanglover
+ markdown,,,,,,
++markdown-plus.nvim,,,,,,
+ md5,,,,,,
+ mediator_lua,,,,,,
+ mega.cmdparse,,,,,,
+diff --git a/pkgs/applications/editors/vim/plugins/luaPackagePlugins.nix b/pkgs/applications/editors/vim/plugins/luaPackagePlugins.nix
+index 4ec5208f9ef4..c23925647786 100644
+--- a/pkgs/applications/editors/vim/plugins/luaPackagePlugins.nix
++++ b/pkgs/applications/editors/vim/plugins/luaPackagePlugins.nix
+@@ -26,6 +26,7 @@ let
+     "lze"
+     "lzextras"
+     "lzn-auto-require"
++    "markdown-plus-nvim"
+     "mega-cmdparse"
+     "mega-logging"
+     "middleclass"
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 8aad3ced7bc4..fe99a4297604 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -4753,6 +4753,49 @@ final: prev: {
+     }
+   ) { };
+ 
++  markdown-plus-nvim = callPackage (
++    {
++      buildLuarocksPackage,
++      fetchurl,
++      fetchzip,
++      luaOlder,
++    }:
++    buildLuarocksPackage {
++      pname = "markdown-plus.nvim";
++      version = "2.3.0-1";
++      knownRockspec =
++        (fetchurl {
++          url = "mirror://luarocks/markdown-plus.nvim-2.3.0-1.rockspec";
++          sha256 = "0fj97kkm0vvdmsma5sbb6x5adnky40cn7sky3hkxldzr69jy2m26";
++        }).outPath;
++      src = fetchzip {
++        url = "https://github.com/YousefHadder/markdown-plus.nvim/archive/v2.3.0.zip";
++        sha256 = "1b3badyj4kikv3j8ivvvn9bfq63fqclrq80259rykjkcs70nhnq0";
++      };
++
++      disabled = luaOlder "5.1";
++
++      meta = {
++        homepage = "https://github.com/YousefHadder/markdown-plus.nvim";
++        license = lib.licenses.mit;
++        description = "Modern Markdown editing for Neovim";
++        longDescription = ''
++          A comprehensive Neovim plugin that provides modern markdown editing
++          capabilities, implementing features found in popular editors like Typora,
++          Mark Text, and Obsidian.
++          Features:
++          - Smart list management with auto-continuation and renumbering
++          - Text formatting (bold, italic, strikethrough, inline code)
++          - Header navigation and promotion/demotion
++          - Table of contents generation with GitHub-compatible slugs
++          - Link management and reference-style conversion
++          - Full <Plug> mapping support for customization
++          - vim.g configuration support for Vimscript compatibility
++          - Works with any filetype, not just markdown'';
++      };
++    }
++  ) { };
++
+   md5 = callPackage (
+     {
+       buildLuarocksPackage,
