@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mojo-bin: 1.2.0 -> 1.3.0
-Date: Mon, 28 Dec 2026 17:33:40 +0000
-Message-ID: <608477.merged.1798479220@nixpkgs.nixlore.dev>
-In-Reply-To: <608477@nixpkgs.nixlore.dev>
-References: <608477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemrb: 0.9.5 -> 0.9.6
+Date: Mon, 28 Dec 2026 17:34:22 +0000
+Message-ID: <608264.r6534063387@nixpkgs.nixlore.dev>
+In-Reply-To: <608264@nixpkgs.nixlore.dev>
+References: <608264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608477
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608264#pullrequestreview-6534063387
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2070fe1eb19843de507a5e4dbf22801dba2bd60c.
+Approved.
+
+Reviewed-by: peterhoeg <peterhoeg@users.noreply.github.com>
