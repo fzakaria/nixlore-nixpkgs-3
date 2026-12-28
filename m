@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.svg-py: pin to flit-core_3
-Date: Mon, 28 Dec 2026 18:03:54 +0000
-Message-ID: <608561.merged.1798481034@nixpkgs.nixlore.dev>
-In-Reply-To: <608561@nixpkgs.nixlore.dev>
-References: <608561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: update to 20261201_a and remove patches
+Date: Mon, 28 Dec 2026 18:04:13 +0000
+Message-ID: <596058.c8159504967@nixpkgs.nixlore.dev>
+In-Reply-To: <596058@nixpkgs.nixlore.dev>
+References: <596058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608561
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596058#issuecomment-8159504967
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 064a612eebf600368ce5a7ffae59a6c31564bf74.
+Thanks for the contribution @smaret and the review @bzizou!
