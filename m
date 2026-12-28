@@ -1,36 +1,36 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] abseil-cpp: add pkgConfigModules/cmakeConfigModules and tests
-Date: Mon, 28 Dec 2026 13:28:57 +0000
-Message-ID: <608481.patch.90343a67d214@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] abseil-cpp_202605: add pkgConfigModules/cmakeConfigModules and tests
+Date: Mon, 28 Dec 2026 13:28:58 +0000
+Message-ID: <608481.patch.5dac8fd1aef1@nixpkgs.nixlore.dev>
 In-Reply-To: <608481@nixpkgs.nixlore.dev>
 References: <608481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608481/commits/90343a67d214de68e9500fb0ae9553a292d67239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608481/commits/5dac8fd1aef1a69caa0e1aa6a3e0cc925afca5cf
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ab/abseil-cpp_202608/package.nix | 238 ++++++++++++++++++
+ pkgs/by-name/ab/abseil-cpp_202605/package.nix | 238 ++++++++++++++++++
  1 file changed, 238 insertions(+)
 
-diff --git a/pkgs/by-name/ab/abseil-cpp_202608/package.nix b/pkgs/by-name/ab/abseil-cpp_202608/package.nix
-index 891b8c557dc2..bacc352e7853 100644
---- a/pkgs/by-name/ab/abseil-cpp_202608/package.nix
-+++ b/pkgs/by-name/ab/abseil-cpp_202608/package.nix
-@@ -5,6 +5,7 @@
+diff --git a/pkgs/by-name/ab/abseil-cpp_202605/package.nix b/pkgs/by-name/ab/abseil-cpp_202605/package.nix
+index 24389bcac993..fb77ee1e741c 100644
+--- a/pkgs/by-name/ab/abseil-cpp_202605/package.nix
++++ b/pkgs/by-name/ab/abseil-cpp_202605/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
    cmake,
-   fixDarwinDylibNames,
    gtest,
 +  testers,
    static ? stdenv.hostPlatform.isStatic,
    cxxStandard ? null,
  }:
-@@ -54,6 +55,16 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -39,6 +40,16 @@ stdenv.mkDerivation (finalAttrs: {
  
-   outputChecks.out.disallowedRequisites = [ gtest ];
+   buildInputs = [ gtest ];
  
 +  passthru.tests = {
 +    pkg-config = testers.hasPkgConfigModules {
@@ -45,7 +45,7 @@ index 891b8c557dc2..bacc352e7853 100644
    __structuredAttrs = true;
  
    meta = {
-@@ -63,5 +74,232 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -48,5 +59,232 @@ stdenv.mkDerivation (finalAttrs: {
      license = lib.licenses.asl20;
      platforms = lib.platforms.all;
      maintainers = [ lib.maintainers.GaetanLepage ];
@@ -66,7 +66,6 @@ index 891b8c557dc2..bacc352e7853 100644
 +      "absl_bad_optional_access"
 +      "absl_bad_variant_access"
 +      "absl_base"
-+      "absl_base_cpu_detect"
 +      "absl_base_internal"
 +      "absl_bind_back"
 +      "absl_bind_front"
@@ -101,6 +100,7 @@ index 891b8c557dc2..bacc352e7853 100644
 +      "absl_core_headers"
 +      "absl_crc32c"
 +      "absl_crc_cord_state"
++      "absl_crc_cpu_detect"
 +      "absl_crc_internal"
 +      "absl_debugging"
 +      "absl_debugging_internal"
