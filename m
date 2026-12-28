@@ -1,28 +1,32 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluez-headers: 5.87 -> 5.88
-Date: Sun, 22 Nov 2026 20:37:33 +0000
-Message-ID: <591835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/i2c: add displays.enable option, use it in dux-shell and ddccontrol
+Date: Mon, 28 Dec 2026 22:33:09 +0000
+Message-ID: <608695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591835
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608695
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261122203733.PfDO9Kod2ig6AZK5gIRQSaaU7kQ0hLwKXN76f8KhD5U@z>
 
-Updates bluez-headers (and therefore bluez) to v5.88.
+Programs that control external monitors, such as `ddcutil`, only need the i2c buses that monitors are connected to. However, `hardware.i2c.enable` opens every i2c bus to locally logged-in users. This can include the SMBus that the memory modules are connected to. The manual of `i2cset` warns that a wrong write there can leave the system unbootable.[^1]
 
-Closes #606504 (out of bound writes)
+[^1]: https://manpages.debian.org/unstable/i2c-tools/i2cset.8.en.html#WARNING
 
-Created with the help of an LLM.
+This PR adds an option that only opens the buses of PCI graphics cards:
+```nix
+hardware.i2c.displays.enable = true;
 ```
-Changelog: https://git.kernel.org/pub/scm/bluetooth/bluez.git/tree/ChangeLog?h=5.88
+The option installs the udev rule shipped by `ddcutil`, which gives access to locally logged-in users. `hardware.i2c.enable` is unchanged and still needed for SSH users, non-root daemons and other buses.
 
-- Drop the UUID discovery segfault patch, it is included in this release
-- Refresh lreadline.patch
-- Stop installing gatttool, which was removed upstream in https://git.kernel.org/pub/scm/bluetooth/bluez.git/commit/?id=a7da60ed45e9
-```
+`programs.dux-shell` and `services.ddccontrol` now enable this option instead of `hardware.i2c.enable`, since they use i2c only to control monitors.
+
+I tested the following on an `x86_64-linux` laptop with Intel graphics:
+
+- The rule opens the 14 buses of the graphics card but not the SMBus or the bus of the touchpad.
+- With only those 14 buses accessible, `dms`, `ddcutil`, `ddcutil-service` and `ddccontrol` without its daemon find an external monitor and read its brightness.
+
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
@@ -32,7 +36,7 @@ Changelog: https://git.kernel.org/pub/scm/bluetooth/bluez.git/tree/ChangeLog?h=5
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -41,7 +45,7 @@ Changelog: https://git.kernel.org/pub/scm/bluetooth/bluez.git/tree/ChangeLog?h=5
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+  - [x] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -58,5 +62,5 @@ Changelog: https://git.kernel.org/pub/scm/bluetooth/bluez.git/tree/ChangeLog?h=5
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591835
-base-commit: 6dbaae0aa79b997f0f9ca71dd130a6d4c6356db8
+GitHub: https://github.com/NixOS/nixpkgs/pull/608695
+base-commit: c54e7f4b32befdc1645e31acc327b26f65a75f75
