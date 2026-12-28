@@ -1,51 +1,52 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/32] cudaPackages_13_5.libcublasmp: 0.11.0 -> 0.12.0
-Date: Mon, 28 Dec 2026 03:58:19 +0000
-Message-ID: <608339.patch.f7acf24467e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/32] cudaPackages.libcutensor: add 2.9.0 and check the NCCL ABI
+Date: Mon, 28 Dec 2026 03:58:20 +0000
+Message-ID: <608339.patch.1e0059e00ff0@nixpkgs.nixlore.dev>
 In-Reply-To: <608339@nixpkgs.nixlore.dev>
 References: <608339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608339/commits/f7acf24467e213c9b0e52ffc07f5e1eb97d9b2d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608339/commits/1e0059e00ff0187ce848bef74e9d3568a427e7ae
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228035819.a8hc-7o2XHngEDnPsItPlkbj-_yufRt0o9AHQHmx2EI@z>
+Message-ID: <20261228035820.fFuSf10BFUafzh7z2XdT2M3cp_V1EbZAr4B2-uR_09c@z>
 
 Assisted-by: Freehand (OpenAI gpt-6.3-astra)
 ---
- .../manifests/cublasmp/redistrib_0.12.0.json  | 41 +++++++++++++++++++
- .../cuda-modules/packages/libcublasmp.nix     | 37 ++++++++++++-----
- pkgs/top-level/cuda-packages.nix              |  2 +-
- 3 files changed, 68 insertions(+), 12 deletions(-)
- create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cublasmp/redistrib_0.12.0.json
+ .../manifests/cutensor/redistrib_2.9.0.json   | 57 +++++++++++++++++++
+ .../cuda-modules/packages/libcutensor.nix     | 23 +++++++-
+ 2 files changed, 78 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cutensor/redistrib_2.9.0.json
 
-diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cublasmp/redistrib_0.12.0.json b/pkgs/development/cuda-modules/_cuda/manifests/cublasmp/redistrib_0.12.0.json
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cutensor/redistrib_2.9.0.json b/pkgs/development/cuda-modules/_cuda/manifests/cutensor/redistrib_2.9.0.json
 new file mode 100644
-index 000000000000..87aae3d16805
+index 000000000000..0b031dea1906
 --- /dev/null
-+++ b/pkgs/development/cuda-modules/_cuda/manifests/cublasmp/redistrib_0.12.0.json
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/cuda-modules/_cuda/manifests/cutensor/redistrib_2.9.0.json
+@@ -0,0 +1,57 @@
 +{
-+    "release_date": "2026-12-02",
-+    "release_label": "0.12.0",
-+    "release_product": "cublasmp",
-+    "libcublasmp": {
-+        "name": "NVIDIA cuBLASMP library",
-+        "version": "0.12.0.5952",
++    "release_date": "2026-12-07",
++    "release_label": "2.9.0",
++    "release_product": "cutensor",
++    "libcutensor": {
++        "name": "NVIDIA cuTENSOR",
++        "license": "cuTensor",
++        "license_path": "libcutensor/LICENSE.txt",
++        "version": "2.9.0.5",
 +        "linux-x86_64": {
 +            "cuda12": {
-+                "relative_path": "libcublasmp/linux-x86_64/libcublasmp-linux-x86_64-0.12.0.5952_cuda12-archive.tar.xz",
-+                "sha256": "f2aa2875a795c50c9c742b086ee0c8ec3db42edfd9959398c0d3980a294d62b8",
-+                "md5": "c4901cf3db1e34e04132691259a6151d",
-+                "size": "19408260"
++                "relative_path": "libcutensor/linux-x86_64/libcutensor-linux-x86_64-2.9.0.5_cuda12-archive.tar.xz",
++                "sha256": "f2beabafdbc4e7a62d5aeaad959224d26c410d4c43ddc85c08dbaeac3e4437b7",
++                "md5": "453db2d2bc08f973d03d58843a10909f",
++                "size": "537624848"
 +            },
 +            "cuda13": {
-+                "relative_path": "libcublasmp/linux-x86_64/libcublasmp-linux-x86_64-0.12.0.5952_cuda13-archive.tar.xz",
-+                "sha256": "6b856d6a648d5aeddda91ac27b652134b2564e7a8ebeaa3664b4106eb71eccdf",
-+                "md5": "4bbdaab7bb1f400c6e51b603b68410b4",
-+                "size": "12601000"
++                "relative_path": "libcutensor/linux-x86_64/libcutensor-linux-x86_64-2.9.0.5_cuda13-archive.tar.xz",
++                "sha256": "599abc0813f6df370142afab548bb221700b5556af43a5acaca54a7a6e9fcde3",
++                "md5": "ab570fa11e86f3f094992c7623da928f",
++                "size": "480253548"
 +            }
 +        },
 +        "cuda_variant": [
@@ -54,100 +55,80 @@ index 000000000000..87aae3d16805
 +        ],
 +        "linux-sbsa": {
 +            "cuda12": {
-+                "relative_path": "libcublasmp/linux-sbsa/libcublasmp-linux-sbsa-0.12.0.5952_cuda12-archive.tar.xz",
-+                "sha256": "7a7760a3343a6bfb12ae8ef3ff3bd0bdc977e258fbfae8c005bb23dfdfd74790",
-+                "md5": "ef5c768cf0fde561936425862d2e8863",
-+                "size": "19314308"
++                "relative_path": "libcutensor/linux-sbsa/libcutensor-linux-sbsa-2.9.0.5_cuda12-archive.tar.xz",
++                "sha256": "ae2d91ac86092a4f12414de5acbf662d850a1cfed6a478ed00ac4a32b682bf3c",
++                "md5": "81bf1b470760486ddf7d56537a5404e2",
++                "size": "537597532"
 +            },
 +            "cuda13": {
-+                "relative_path": "libcublasmp/linux-sbsa/libcublasmp-linux-sbsa-0.12.0.5952_cuda13-archive.tar.xz",
-+                "sha256": "7a15e1cc8594418de1c4091d1635b34f5bd2c928774f8fdbc522e8b6e05fad2f",
-+                "md5": "4091b734d2fd84d073049aef58d91446",
-+                "size": "12463972"
++                "relative_path": "libcutensor/linux-sbsa/libcutensor-linux-sbsa-2.9.0.5_cuda13-archive.tar.xz",
++                "sha256": "91c8931e6cc4caf0990f5f7a91fd50277bafa5288463074376c05eaa78622e48",
++                "md5": "f32190b3d16943da3529a2489f2dcb8e",
++                "size": "478585984"
++            }
++        },
++        "windows-x86_64": {
++            "cuda12": {
++                "relative_path": "libcutensor/windows-x86_64/libcutensor-windows-x86_64-2.9.0.5_cuda12-archive.zip",
++                "sha256": "e5a5c2d72b81b1fcb8dbf6ea88e67fad5234b7233c99bd7028df444a1ee47f0d",
++                "md5": "0f87bc662f62509f4eda8f8095811aec",
++                "size": "293905374"
++            },
++            "cuda13": {
++                "relative_path": "libcutensor/windows-x86_64/libcutensor-windows-x86_64-2.9.0.5_cuda13-archive.zip",
++                "sha256": "583e235bda685445556ef567d6fead2ea8ce39d0629f3cdb0db3ccd40a39d49d",
++                "md5": "764fd8bdd14e545a1765f1e536296cb0",
++                "size": "196913237"
 +            }
 +        }
 +    }
 +}
 \ No newline at end of file
-diff --git a/pkgs/development/cuda-modules/packages/libcublasmp.nix b/pkgs/development/cuda-modules/packages/libcublasmp.nix
-index fb171c29d039..bae93e0524ba 100644
---- a/pkgs/development/cuda-modules/packages/libcublasmp.nix
-+++ b/pkgs/development/cuda-modules/packages/libcublasmp.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/development/cuda-modules/packages/libcutensor.nix b/pkgs/development/cuda-modules/packages/libcutensor.nix
+index 5c4fe80a9204..fd2acee2f022 100644
+--- a/pkgs/development/cuda-modules/packages/libcutensor.nix
++++ b/pkgs/development/cuda-modules/packages/libcutensor.nix
+@@ -1,8 +1,8 @@
+ {
+-  _cuda,
    backendStdenv,
    buildRedist,
-   cudaAtLeast,
-+  cudaMajorMinorPatchVersion,
-   cudaMajorVersion,
+   cuda_cudart,
++  cuda_nvrtc,
    lib,
    libcublas,
-@@ -12,6 +13,12 @@ buildRedist (
-   let
-     inherit (backendStdenv) cudaCapabilities;
-     cublasmpAtLeast = lib.versionAtLeast finalAttrs.version;
-+    incompatibleCuda =
-+      cudaMajorVersion == "13"
-+      && (
-+        lib.versionOlder cudaMajorMinorPatchVersion "13.0.2" || lib.versionOlder libcublas.version "13.1"
-+      );
-+    incompatibleNccl = lib.versionOlder nccl.version "2.29.2" || lib.versions.major nccl.version != "2";
-   in
-   {
-     redistName = "cublasmp";
-@@ -53,17 +60,6 @@ buildRedist (
-         }
-       ];
+   nccl,
+@@ -31,7 +31,11 @@ buildRedist (finalAttrs: {
+     [ (lib.getLib cuda_cudart) ] ++ lib.optionals nccl.meta.available [ (lib.getLib nccl) ]
+   );
  
--    # NOTE: The requirement was raised to NCCL 2.29.2 when cuBLASMp 0.8.0 replaced NVSHMEM with NCCL symmetric memory:
--    # https://web.archive.org/web/20260215220513/https://docs.nvidia.com/cuda/cublasmp/getting_started/index.html
--    brokenAssertions = [
--      {
--        message =
--          "cuBLASMp releases since 0.8.0 (found ${finalAttrs.version})"
--          + " require NCCL 2.29.2 or newer (found ${nccl.version})";
--        assertion = cublasmpAtLeast "0.8" -> lib.versionAtLeast nccl.version "2.29.2";
--      }
--    ];
--
-     meta = {
-       description = "High-performance, multi-process, GPU-accelerated library for distributed basic dense linear algebra";
-       longDescription = ''
-@@ -75,6 +71,25 @@ buildRedist (
-       homepage = "https://docs.nvidia.com/cuda/cublasmp";
-       changelog = "https://docs.nvidia.com/cuda/cublasmp/release_notes";
-       license = lib.licenses.nvidiaMath_sdk_sla;
+-  # NCCL is not available on all platforms (e.g., Jetson Orin); libcutensorMp is unusable without it.
++  appendRunpaths = lib.optionals (lib.versionAtLeast finalAttrs.version "2.9") [
++    "${lib.getLib cuda_nvrtc}/lib"
++  ];
 +
-+      # NOTE: The requirement was raised to NCCL 2.29.2 when cuBLASMp 0.8.0 replaced NVSHMEM with NCCL symmetric memory:
-+      # https://web.archive.org/web/20260215220513/https://docs.nvidia.com/cuda/cublasmp/getting_started/index.html
-+      problems =
-+        lib.optionalAttrs (cublasmpAtLeast "0.12" && incompatibleCuda) {
-+          incompatible-cuda = {
-+            kind = "broken";
-+            message = ''
-+              cuBLASMp ${finalAttrs.version} for CUDA 13 requires CUDA 13.0 Update 2 or newer with cuBLAS 13.1 or newer.
-+              Found CUDA ${cudaMajorMinorPatchVersion} with cuBLAS ${libcublas.version}.
-+            '';
-+          };
-+        }
-+        // lib.optionalAttrs (cublasmpAtLeast "0.8" && incompatibleNccl) {
++  # NCCL is not available on all platforms; libcutensorMp is unusable without it.
+   autoPatchelfIgnoreMissingDeps = lib.optionals (!nccl.meta.available) [ "libnccl.so.2" ];
+ 
+   # https://docs.nvidia.com/cuda/cutensor/latest/release_notes.html
+@@ -63,5 +67,20 @@ buildRedist (finalAttrs: {
+     changelog = "https://docs.nvidia.com/cuda/cutensor/latest/release_notes.html";
+ 
+     license = lib.licenses.nvidiaCutensor;
++
++    # https://docs.nvidia.com/cuda/cutensor/latest/index.html#prerequisites
++    problems =
++      lib.optionalAttrs
++        (
++          lib.versionAtLeast finalAttrs.version "2.4"
++          && nccl.meta.available
++          && lib.versions.major nccl.version != "2"
++        )
++        {
 +          incompatible-nccl = {
 +            kind = "broken";
-+            message = "cuBLASMp ${finalAttrs.version} requires NCCL >= 2.29.2 with libnccl.so.2 (found ${nccl.version}).";
++            message = "cuTENSORMp requires libnccl.so.2 (found NCCL ${nccl.version}).";
 +          };
 +        };
-     };
-   }
- )
-diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-index c48543fe31fb..6ff656257448 100644
---- a/pkgs/top-level/cuda-packages.nix
-+++ b/pkgs/top-level/cuda-packages.nix
-@@ -224,7 +224,7 @@ let
- 
-   cudaPackages_13_5 = mkCudaPackages {
-     cublasdx = "26.10.0";
--    cublasmp = "0.11.0";
-+    cublasmp = "0.12.0";
-     cuda = "13.5.1";
-     cudnn = "9.29.0";
-     cudss = "1.0.0";
+   };
+ })
