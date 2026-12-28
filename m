@@ -1,36 +1,61 @@
 From: "Red Earth" <redearth@50335033.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add redearth
-Date: Mon, 28 Dec 2026 12:54:55 +0000
-Message-ID: <608467.patch.079ab78a5845@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dnspyre: init at 3.12.0
+Date: Mon, 28 Dec 2026 12:54:56 +0000
+Message-ID: <608467.patch.0f2525d79361@nixpkgs.nixlore.dev>
 In-Reply-To: <608467@nixpkgs.nixlore.dev>
 References: <608467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608467/commits/079ab78a5845ed57f4a00c411307f45f7fcbe210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608467/commits/0f2525d79361c2847bbf310f625086e5c5f27003
 X-GitHub-Login: redelfive0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/dn/dnspyre/package.nix | 36 +++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/dn/dnspyre/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c833439fbe4b..a42a77de55a9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -25345,6 +25345,13 @@
-     github = "recutita";
-     githubId = 137286929;
-   };
-+  redearth = {
-+    email = "redearth@50335033.xyz";
-+    github = "redelfive0";
-+    githubId = 268142594;
-+    name = "Red Earth";
-+    keys = [ { fingerprint = "40CD 564E 0DE0 4DD7 A3AC 50B2 706C FB96 FD4D B26A"; } ];
+diff --git a/pkgs/by-name/dn/dnspyre/package.nix b/pkgs/by-name/dn/dnspyre/package.nix
+new file mode 100644
+index 000000000000..ed5c9f32f8f6
+--- /dev/null
++++ b/pkgs/by-name/dn/dnspyre/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  stdenv,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "dnspyre";
++  version = "3.12.0";
++
++  src = fetchFromGitHub {
++    owner = "Tantalor93";
++    repo = "dnspyre";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-gHKT/MKdWedwDm7aVVZdS/F2ukhup1JTDu94Pq1VDoA=";
 +  };
-   redfish64 = {
-     email = "engler@gmail.com";
-     github = "redfish64";
++
++  vendorHash = "sha256-dcr7I8G8BJd/4nlvy+Ig1So2S4PmVX/KthcPiPFP1Gg=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X"
++    "github.com/tantalor93/dnspyre/v3/cmd.Version=${finalAttrs.version}-${stdenv.hostPlatform.go.GOOS}-${stdenv.hostPlatform.go.GOARCH}"
++  ];
++
++  meta = {
++    description = "CLI tool for a high QPS DNS benchmark";
++    changelog = "https://github.com/Tantalor93/dnspyre/releases/tag/v${finalAttrs.version}";
++    homepage = "https://tantalor93.github.io/dnspyre/";
++    license = lib.licenses.mit;
++    mainProgram = "dnspyre";
++    maintainers = with lib.maintainers; [ redearth ];
++  };
++})
