@@ -1,62 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] spidermonkey: add pkgConfigModules and test
-Date: Mon, 28 Dec 2026 15:59:33 +0000
-Message-ID: <608549.patch.f0c987336302@nixpkgs.nixlore.dev>
-In-Reply-To: <608549@nixpkgs.nixlore.dev>
-References: <608549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/journald: add namespaces option
+Date: Mon, 28 Dec 2026 16:21:51 +0000
+Message-ID: <570239.r6533180240@nixpkgs.nixlore.dev>
+In-Reply-To: <570239@nixpkgs.nixlore.dev>
+References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608549/commits/f0c98733630246d28f85cbfd275a25dc4d7c4baf
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239#pullrequestreview-6533180240
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/spidermonkey/common.nix      | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/interpreters/spidermonkey/common.nix b/pkgs/development/interpreters/spidermonkey/common.nix
-index 6b68a1b2df8e..146fbedcd925 100644
---- a/pkgs/development/interpreters/spidermonkey/common.nix
-+++ b/pkgs/development/interpreters/spidermonkey/common.nix
-@@ -27,6 +27,9 @@
-   readline,
-   zlib,
-   libiconv,
-+
-+  # tests
-+  testers,
- }:
- 
- let
-@@ -173,10 +176,17 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   passthru = {
--    tests.run = callPackage ./test.nix {
--      spidermonkey = finalAttrs.finalPackage;
-+    tests = {
-+      run = callPackage ./test.nix {
-+        spidermonkey = finalAttrs.finalPackage;
-+      };
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-     };
--    updateScript = lib.getExe (callPackage ./update.nix { version = lib.versions.major finalAttrs.version; });
-+    updateScript = lib.getExe (
-+      callPackage ./update.nix { version = lib.versions.major finalAttrs.version; }
-+    );
-   };
- 
-   __structuredAttrs = true;
-@@ -190,5 +200,8 @@ stdenv.mkDerivation (finalAttrs: {
-       bobby285271
-     ];
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [
-+      "mozjs-${lib.versions.major finalAttrs.version}"
-+    ];
-   };
- })
+Reviewed-by: andir <andir@users.noreply.github.com>
