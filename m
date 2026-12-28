@@ -1,34 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grok-build: 1.0.112 -> 1.0.116
-Date: Mon, 28 Dec 2026 22:13:54 +0000
-Message-ID: <608560.c8166006755@nixpkgs.nixlore.dev>
-In-Reply-To: <608560@nixpkgs.nixlore.dev>
-References: <608560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] ergochat: 2.19.1 -> 2.19.2
+Date: Mon, 28 Dec 2026 22:14:36 +0000
+Message-ID: <608638.c8166024031@nixpkgs.nixlore.dev>
+In-Reply-To: <608638@nixpkgs.nixlore.dev>
+References: <608638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608560#issuecomment-8166006755
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608638#issuecomment-8166024031
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@crertel wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: crertel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: crertel is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-:x: Pull Request could not be merged: CI has failed (#305350).
+Command: `nixpkgs-review pr 608638`
+Commit: [`5b9cb741fff29a6f91fd7c59b1dcf8185a1eeb39`](https://github.com/NixOS/nixpkgs/commit/5b9cb741fff29a6f91fd7c59b1dcf8185a1eeb39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5b9cb741fff29a6f91fd7c59b1dcf8185a1eeb39..pull/608638/head))
+Merge: [`ad2b3d776d906ce125a07d6a9bb0fd4a96b8fb08`](https://github.com/NixOS/nixpkgs/commit/ad2b3d776d906ce125a07d6a9bb0fd4a96b8fb08)
 
-> [!TIP]
-> PRs cannot be merged while CI is failing.
-> Once CI is passing, comment `@NixOS/nixpkgs-merge-bot merge` again.
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/52396267392/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- ergochat
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ergochat
