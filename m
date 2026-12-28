@@ -1,15 +1,21 @@
-From: "Yethal" <Yethal@users.noreply.github.com>
+From: "74k1" <74k1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.hcl: 0.117.0 -> 0.118.0
-Date: Mon, 28 Dec 2026 08:24:02 +0000
-Message-ID: <608003.c8144172660@nixpkgs.nixlore.dev>
-In-Reply-To: <608003@nixpkgs.nixlore.dev>
-References: <608003@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: waytator
+Date: Mon, 28 Dec 2026 08:25:03 +0000
+Message-ID: <607771.c8144196814@nixpkgs.nixlore.dev>
+In-Reply-To: <607771@nixpkgs.nixlore.dev>
+References: <607771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608003#issuecomment-8144172660
-X-GitHub-Login: Yethal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607771#issuecomment-8144196814
+X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.118.0 was released a few days ago, there should already be a pr open by r-ryantm with a version bump
+Hey, thanks for the issue!
+
+This was a gifski problem, and it seems like https://github.com/NixOS/nixpkgs/pull/607770 fixed this already.
+
+If you're on unstable, you'll have to wait or use an override like `waytator.override { gifski = <nixpkgs master>.gifski; }`.
+
+feel free to close this issue if that helped you.
