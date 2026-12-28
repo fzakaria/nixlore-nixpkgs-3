@@ -1,31 +1,16 @@
-From: "Connor Baker" <ConnorBaker01@gmail.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.triton.gpuCheck: run pytest only once
-Date: Mon, 28 Dec 2026 16:31:08 +0000
-Message-ID: <608562.patch.a143cbfeceb6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.triton: fix CUDA tool lookup and SM 8.9 GPU checks
+Date: Mon, 28 Dec 2026 16:58:58 +0000
+Message-ID: <608562.closed.1798477138@nixpkgs.nixlore.dev>
 In-Reply-To: <608562@nixpkgs.nixlore.dev>
 References: <608562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608562/commits/a143cbfeceb6ac44c1c992148712925a314415f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608562
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228165858.hscl0o8V0yy0lRqq6_IP2fZx-MNOMe6P4HDfmls-gCA@z>
 
-Assisted-by: Freehand (OpenAI gpt-6.3-astra)
----
- pkgs/development/python-modules/triton/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
-index 74a996c14718..82366eff831d 100644
---- a/pkgs/development/python-modules/triton/default.nix
-+++ b/pkgs/development/python-modules/triton/default.nix
-@@ -376,6 +376,7 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
-         "python/test/unit"
-       ];
- 
-+      dontUsePytestCheck = true;
-       checkPhase = "pytestCheckPhase";
- 
-       installPhase = "touch $out";
+Closed without merging.
