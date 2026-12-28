@@ -1,43 +1,24 @@
-From: "Otavio Salvador" <otavio@ossystems.tech>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] oelint-adv: 9.16.0 -> 9.16.1
-Date: Mon, 28 Dec 2026 10:59:56 +0000
-Message-ID: <608416.patch.481078c95d02@nixpkgs.nixlore.dev>
-In-Reply-To: <608416@nixpkgs.nixlore.dev>
-References: <608416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] cargo-limit: 0.0.13 -> 0.0.14
+Date: Mon, 28 Dec 2026 10:59:58 +0000
+Message-ID: <608417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608416/commits/481078c95d022a85fe538b3d29dfe44d521d731e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608417
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.16.1
+Bot-based backport to `release-26.11`, triggered by a label in #607154.
 
-Assisted-by: Claude Code (claude-opus-5-5)
-(cherry picked from commit e7dccb25eb3b84e293c367c812cbbbcef45b3d4f)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/oe/oelint-adv/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/oe/oelint-adv/package.nix b/pkgs/by-name/oe/oelint-adv/package.nix
-index 83de10ce8b28..5f8b0d8f35cb 100644
---- a/pkgs/by-name/oe/oelint-adv/package.nix
-+++ b/pkgs/by-name/oe/oelint-adv/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "oelint-adv";
--  version = "9.16.0";
-+  version = "9.16.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "priv-kweihmann";
-     repo = "oelint-adv";
-     tag = finalAttrs.version;
--    hash = "sha256-xiw2fTmF+dGm4oSAYrc9tfx4ynff7W+b1KFYSIJsMHE=";
-+    hash = "sha256-qOtUjUbn8WSOzRR7PMA6pLlJ5/GGxK8/7C7+Bu/uNlU=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/608417
+base-commit: c7b7de2e4a02592ac12d3a4b7b9bff74b40954ae
