@@ -1,71 +1,23 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fatrop: modernize
-Date: Mon, 28 Dec 2026 02:31:29 +0000
-Message-ID: <608305.patch.979f21238c7b@nixpkgs.nixlore.dev>
-In-Reply-To: <608305@nixpkgs.nixlore.dev>
-References: <608305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-initrd: drop redundant initrd-switch-root deps
+Date: Mon, 28 Dec 2026 02:32:43 +0000
+Message-ID: <600011.c8136821738@nixpkgs.nixlore.dev>
+In-Reply-To: <600011@nixpkgs.nixlore.dev>
+References: <600011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608305/commits/979f21238c7b072feae3b2480acf3138b1d158a7
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600011#issuecomment-8136821738
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fatrop/package.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+> I don't know what this means, these paths don't mean anything on NixOS.
 
-diff --git a/pkgs/by-name/fa/fatrop/package.nix b/pkgs/by-name/fa/fatrop/package.nix
-index bdc2dae58589..0e912e3233cb 100644
---- a/pkgs/by-name/fa/fatrop/package.nix
-+++ b/pkgs/by-name/fa/fatrop/package.nix
-@@ -9,11 +9,15 @@
-   llvmPackages,
-   gtest,
-   ctestCheckHook,
-+  testers,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fatrop";
-   version = "1.2.0";
-+  __structuredAttrs = true;
-+  strictDeps = true;
- 
-   src = fetchFromGitHub {
-     owner = "meco-group";
-@@ -23,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [
-+  propagatedBuildInputs = [
-     blasfeo
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ llvmPackages.openmp ];
-@@ -41,6 +45,15 @@ stdenv.mkDerivation (finalAttrs: {
-     "LUFactorizationTest.transposedLUFactorization"
-   ];
- 
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests = {
-+      cmake-config = testers.hasCmakeConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-+    };
-+  };
-+
-   meta = {
-     description = "Nonlinear optimal control problem solver that aims to be fast, support a broad class of optimal control problems and achieve a high numerical robustness";
-     homepage = "https://github.com/meco-group/fatrop";
-@@ -49,5 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
-       epl20
-     ];
-     maintainers = with lib.maintainers; [ nim65s ];
-+    cmakeConfigModules = [ "fatrop" ];
-+    platforms = lib.platforms.unix ++ lib.platforms.windows;
-   };
- })
+In stage 1, `/bin` and `/sbin` get symlinked to `initrdBinEnv`, which gets placed at `/usr/bin`:
+
+https://github.com/NixOS/nixpkgs/blob/2edfb40b15f36a10c920a30aac80fe8c5c09c3bf/nixos/modules/system/boot/systemd/initrd.nix#L175-L179
+
+So `DefaultEnvironment` makes them available on the service $PATH already:
+
+https://github.com/NixOS/nixpkgs/blob/2edfb40b15f36a10c920a30aac80fe8c5c09c3bf/nixos/modules/system/boot/systemd/initrd.nix#L567
