@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/63] perlPackages.HTTPBody: 1.24_01 -> 1.25
-Date: Mon, 28 Dec 2026 03:12:50 +0000
-Message-ID: <608321.patch.12cd6c48f228@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/63] perlPackages.TemplateToolkit: 3.106 -> 3.107
+Date: Mon, 28 Dec 2026 03:12:51 +0000
+Message-ID: <608321.patch.a3338f4bf778@nixpkgs.nixlore.dev>
 In-Reply-To: <608321@nixpkgs.nixlore.dev>
 References: <608321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/12cd6c48f228f51e404a9cd8893fc9f92c0fa298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/a3338f4bf77896c4477df5624f9a50de5d9ab31b
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8caccaabc197..21c15cc37224 100644
+index c0fcb9dc559a..bf8e9569c97d 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -16947,10 +16947,10 @@ with self;
+@@ -33427,11 +33427,15 @@ with self;
  
-   HTTPBody = buildPerlPackage {
-     pname = "HTTP-Body";
--    version = "1.24_01";
-+    version = "1.25";
+   TemplateToolkit = buildPerlPackage {
+     pname = "Template-Toolkit";
+-    version = "3.106";
++    version = "3.107";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/G/GE/GETTY/HTTP-Body-1.24_01.tar.gz";
--      hash = "sha256-lvoSm0qQMhz7N1QZcyPgEz3ekYUCkQt2R20HFn3FO2o=";
-+      url = "mirror://cpan/authors/id/G/GE/GETTY/HTTP-Body-1.25.tar.gz";
-+      hash = "sha256-FgRa6I0x6TVJsUSwmEikgnCNrWjSq0iB7xap4UEbVQU=";
+-      url = "mirror://cpan/authors/id/T/TO/TODDR/Template-Toolkit-3.106.tar.gz";
+-      hash = "sha256-x0dAUL6AIB8ftV8KVpucCrbBw/DOu9fmAb2ptARu7IU=";
++      url = "mirror://cpan/authors/id/A/AT/ATOOMIC/Template-Toolkit-3.107.tar.gz";
++      hash = "sha256-v2/SHAE5Zfy9hV3+slNLB063XkTguxoX//ecezgndfA=";
      };
-     buildInputs = [ TestDeep ];
-     propagatedBuildInputs = [ HTTPMessage ];
++    preConfigure = lib.optionalString stdenv.hostPlatform.isLinux ''
++      # The Linux sandbox forbids setting the setuid bit.
++      rm t/ttree_preserve_mode.t
++    '';
+     doCheck = !stdenv.hostPlatform.isDarwin;
+     propagatedBuildInputs = [ AppConfig ];
+     buildInputs = [
