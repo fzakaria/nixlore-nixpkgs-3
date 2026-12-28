@@ -1,16 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssh: 10.6p2 -> 10.7p2
-Date: Mon, 28 Dec 2026 20:23:09 +0000
-Message-ID: <608642.c8163200009@nixpkgs.nixlore.dev>
-In-Reply-To: <608642@nixpkgs.nixlore.dev>
-References: <608642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librelp: 2.0.0 -> 2.0.1
+Date: Mon, 28 Dec 2026 20:28:55 +0000
+Message-ID: <608355.merged.1798489735@nixpkgs.nixlore.dev>
+In-Reply-To: <608355@nixpkgs.nixlore.dev>
+References: <608355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608642#issuecomment-8163200009
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608355
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228202309.jXKSXQ7DtJLLRbYNnrxTt3jYu43j1zjFphjnlC-XaLY@z>
 
-Once this is merged, I will manually backport to staging-26.11. There are a couple minor drv changes that have gone in, in the meantime, that will need to be included.
+Merged into master as a2014698697c63522db1c75761c8ed36abd3a653.
