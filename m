@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyremctl: rename from remctl
-Date: Mon, 28 Dec 2026 09:08:10 +0000
-Message-ID: <608362.r6528032178@nixpkgs.nixlore.dev>
-In-Reply-To: <608362@nixpkgs.nixlore.dev>
-References: <608362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] htp: init at 1.19
+Date: Mon, 28 Dec 2026 09:08:31 +0000
+Message-ID: <608082.c8145246230@nixpkgs.nixlore.dev>
+In-Reply-To: <608082@nixpkgs.nixlore.dev>
+References: <608082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608362#pullrequestreview-6528032178
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608082#issuecomment-8145246230
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's take time to fixup this derivation a bit
+I have nothing against either the contributor or the author of `htp`, but I do wonder whether it's a good idea to add software to `nixpkgs` that hasn't been updated in over a decade, particularly from a security perspective.
+
+While the maintenance burden is likely to be minimal given the lack of upstream activity, and although `htp` is also available in the Arch Linux AUR (https://aur.archlinux.org/packages/htp), I think it's still worth raising the question.
+
+@vsannier, what's your motivation behind this PR? Is there a particular use case for `htp`?
