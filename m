@@ -1,15 +1,25 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove bleetube
-Date: Mon, 28 Dec 2026 21:35:44 +0000
-Message-ID: <608664.merged.1798493744@nixpkgs.nixlore.dev>
-In-Reply-To: <608664@nixpkgs.nixlore.dev>
-References: <608664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.drf-standardized-errors: unpin flit-core
+Date: Mon, 28 Dec 2026 21:36:05 +0000
+Message-ID: <608357.r6536804087@nixpkgs.nixlore.dev>
+In-Reply-To: <608357@nixpkgs.nixlore.dev>
+References: <608357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608664
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608357#pullrequestreview-6536804087
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f4bcd9877fc6713e1a7a130d51b6b4a918f7470.
+Approved.
+
+lasuite-drive failure unrelated.
+```
+       > No package metadata was found for lasuite-drive
+       > This usually means that the derivation's pname does not correspond to the project name, as found on PyPI, in pyproject.toml, or in setup.{py,cfg}.
+       > Use the normalized name for the derivation's pname and its attribute name in python3Packages.
+       > See https://packaging.python.org/en/latest/specifications/name-normalization/.
+```
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
