@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "VlaDexa" <VlaDexa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cutlass: fix CMake 4.5 FindCUDAToolkit alias regression
-Date: Mon, 28 Dec 2026 14:17:36 +0000
-Message-ID: <603108.merged.1798467456@nixpkgs.nixlore.dev>
-In-Reply-To: <603108@nixpkgs.nixlore.dev>
-References: <603108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] rare: add changelog entry
+Date: Mon, 28 Dec 2026 14:17:38 +0000
+Message-ID: <608513.c8153210546@nixpkgs.nixlore.dev>
+In-Reply-To: <608513@nixpkgs.nixlore.dev>
+References: <608513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603108
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608513#issuecomment-8153210546
+X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 25cf30f770c51ad587b9b36e498ce1efe2dc1de5.
+@NixOS/nixpkgs-merge-bot merge
