@@ -1,15 +1,15 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyrefly: 1.4.1 -> 1.5.2
-Date: Mon, 28 Dec 2026 19:47:16 +0000
-Message-ID: <595980.c8162267145@nixpkgs.nixlore.dev>
-In-Reply-To: <595980@nixpkgs.nixlore.dev>
-References: <595980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] peergos: 1.46.0 -> 1.50.0
+Date: Mon, 28 Dec 2026 19:48:03 +0000
+Message-ID: <605389.c8162287913@nixpkgs.nixlore.dev>
+In-Reply-To: <605389@nixpkgs.nixlore.dev>
+References: <605389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595980#issuecomment-8162267145
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605389#issuecomment-8162287913
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'm sorry, i need help. i don't know what's happening. i tried building it on CI, failed; locally, failed; tried with the suggested (on the Pyrefly Discord) patch of `opt-level = 1` for debug builds, checks never finish. idk what to do about this anymore... 😢
+LGTM
