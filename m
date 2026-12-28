@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "VTimofeenko" <VTimofeenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nexus: fix typo in SystemCallArchitectures
-Date: Mon, 28 Dec 2026 18:57:54 +0000
-Message-ID: <608602.merged.1798484274@nixpkgs.nixlore.dev>
-In-Reply-To: <608602@nixpkgs.nixlore.dev>
-References: <608602@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python314Packages.aioruckus
+Date: Mon, 28 Dec 2026 18:59:01 +0000
+Message-ID: <608610.c8160997583@nixpkgs.nixlore.dev>
+In-Reply-To: <608610@nixpkgs.nixlore.dev>
+References: <608610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608602
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608610#issuecomment-8160997583
+X-GitHub-Login: VTimofeenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8c4bce4908340efdbf065493ed18230778b5d6e.
+Looks like upstream fixed this in [v0.50](https://github.com/ms264556/aioruckus/blob/v0.50/pyproject.toml#L77-L78)
