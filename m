@@ -1,43 +1,26 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "o-abreu" <o-abreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] basalt-llm: 0.9.0 -> 0.11.0
-Date: Mon, 28 Dec 2026 14:01:09 +0000
-Message-ID: <608499.patch.262c81c2ffa2@nixpkgs.nixlore.dev>
-In-Reply-To: <608499@nixpkgs.nixlore.dev>
-References: <608499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.crazy-coverage-nvim: init at 2.4.0
+Date: Mon, 28 Dec 2026 14:01:42 +0000
+Message-ID: <608500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608499/commits/262c81c2ffa232601f7079f1489645f8dad682b4
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608500
+X-GitHub-Login: o-abreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jesdga95/basalt/compare/v0.9.0...v0.11.0
+## Things done
 
-Changelog: https://github.com/jesdga95/basalt/releases/tag/v0.11.0
+Adds [crazy-coverage.nvim](https://github.com/mr-u0b0dy/crazy-coverage.nvim), a Neovim plugin for displaying code coverage inline: parses cobertura/lcov/gcov/llvm/tarpaulin/python-coverage formats, renders hit counts and highlights uncovered lines, with neo-tree/nvim-tree integration.
+
+- Generated entry via `vim-plugins-updater add "mr-u0b0dy/crazy-coverage.nvim"`.
+- No overrides needed: all requires are the plugin's own `crazy-coverage.*` modules; the coverage toolchain binaries (`lcov`, `llvm-profdata`/`llvm-cov`, ...) are per-format user tools invoked at runtime, not build dependencies.
+
+- Added a NEWS entry? no
+- Tested locally? yes — `nix build .#vimPlugins.crazy-coverage-nvim` (neovimRequireCheckHook passes)
+- Consecutive build succeeded? yes
+
 ---
- pkgs/by-name/ba/basalt-llm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ba/basalt-llm/package.nix b/pkgs/by-name/ba/basalt-llm/package.nix
-index 40408db13adc..59c4d2458296 100644
---- a/pkgs/by-name/ba/basalt-llm/package.nix
-+++ b/pkgs/by-name/ba/basalt-llm/package.nix
-@@ -41,7 +41,7 @@ let
- in
- backendStdenv.mkDerivation (finalAttrs: {
-   pname = "basalt-llm";
--  version = "0.9.0";
-+  version = "0.11.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -50,7 +50,7 @@ backendStdenv.mkDerivation (finalAttrs: {
-     owner = "jesdga95";
-     repo = "basalt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pVc6uPl8KPRC6PIdchGhMiiU0kIm5lKJccZl5Tof8s4=";
-+    hash = "sha256-SBGgMr8dFqjpqv6jgAZiVTG3oJzPfXgNJAOaTzDZ9BY=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/608500
+base-commit: c4761e97a7a1219b83355ea42658cecc5f6d9b40
