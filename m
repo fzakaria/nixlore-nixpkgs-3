@@ -1,17 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.docling-slim: 2.145.0 -> 2.159.1
-Date: Mon, 28 Dec 2026 17:08:37 +0000
-Message-ID: <605155.r6533746976@nixpkgs.nixlore.dev>
-In-Reply-To: <605155@nixpkgs.nixlore.dev>
-References: <605155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-delta: init at 0.33.0
+Date: Mon, 28 Dec 2026 17:08:39 +0000
+Message-ID: <608373.rc5076603790@nixpkgs.nixlore.dev>
+In-Reply-To: <608373.patch.6102d213c7f4@nixpkgs.nixlore.dev>
+References: <608373@nixpkgs.nixlore.dev> <608373.patch.6102d213c7f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605155#pullrequestreview-6533746976
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608373#discussion_r5076603790
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ze/zed-delta/package.nix b/pkgs/by-name/ze/zed-delta/package.nix
+> @@ -0,0 +1,204 @@
+> [...]
+> +    for desktopFile in "$appDir"/share/applications/*.desktop; do
+> +      output="$out/share/applications/$(basename "$desktopFile")"
+> +      if grep -q '^Exec=delta-app ' "$desktopFile"; then
+> +        substitute "$desktopFile" "$output" \
+> +          --replace-fail "Exec=delta-app " "Exec=$out/bin/delta open "
+> +      else
+> +        substitute "$desktopFile" "$output" \
+> +          --replace-fail "Exec=delta " "Exec=$out/bin/delta "
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+See #308324
