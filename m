@@ -1,126 +1,52 @@
-From: "Jeremy Albinet" <3602453+jeremy-albinet@users.noreply.github.com>
+From: "thomasmurph" <thomasmurph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moon: fix build with rust 1.100
-Date: Mon, 28 Dec 2026 16:53:57 +0000
-Message-ID: <608577.patch.92fc641bc6a6@nixpkgs.nixlore.dev>
-In-Reply-To: <608577@nixpkgs.nixlore.dev>
-References: <608577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] texassolver: init at 0.2.0-unstable-2026-11-06
+Date: Mon, 28 Dec 2026 16:39:35 +0000
+Message-ID: <608565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608577/commits/92fc641bc6a6307697839f624471db8b0cc3e695
-X-GitHub-Login: jeremy-albinet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608565
+X-GitHub-Login: thomasmurph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228163935.UFKqZTzN39WJ9GH26UxGVUL7ZUqp3RzZH0nbSRehSWw@z>
 
-git-url-parse 0.6.0 does not compile with rustc 1.100, which rejects the
-`<dyn Parser<..> as Parser<..>>::Output` types in src/types/spec.rs with
-E0038 (the trait `Parser` is not dyn compatible). moon pins rustc 1.99.0 in
-rust-toolchain.toml, so upstream CI does not hit this.
+https://github.com/bupticybee/TexasSolver
 
-Patch the vendored crate with the upstream fix from
-https://github.com/tjtelan/git-url-parse-rs/pull/84, which is still open.
-moon 3.x drops git-url-parse in favour of gix and will not need this.
+## Things done
 
-Assisted-by: Claude Code, claude-opus-5
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../mo/moon/git-url-parse-dyn-parser.patch    | 74 +++++++++++++++++++
- pkgs/by-name/mo/moon/package.nix              |  5 ++
- 2 files changed, 79 insertions(+)
- create mode 100644 pkgs/by-name/mo/moon/git-url-parse-dyn-parser.patch
-
-diff --git a/pkgs/by-name/mo/moon/git-url-parse-dyn-parser.patch b/pkgs/by-name/mo/moon/git-url-parse-dyn-parser.patch
-new file mode 100644
-index 000000000000..67908e6e3ae1
---- /dev/null
-+++ b/pkgs/by-name/mo/moon/git-url-parse-dyn-parser.patch
-@@ -0,0 +1,74 @@
-+diff --git a/src/types/spec.rs b/src/types/spec.rs
-+index 5ec76cb..aa5bdd2 100644
-+--- a/src/types/spec.rs
-++++ b/src/types/spec.rs
-+@@ -370,14 +370,8 @@ impl UrlSpecParser {
-+     }
-+ 
-+     /// RFC 3986 path-abempty
-+-    fn path_abempty_parser<'url>(
-+-    ) -> impl Parser<
-+-        &'url str,
-+-        Output = <dyn Parser<&'url str, Output = &'url str, Error = nom::error::Error<&'url str>> as Parser<
-+-            &'url str,
-+-        >>::Output,
-+-        Error = nom::error::Error<&'url str>,
-+-    >{
-++    fn path_abempty_parser<'url>()
-++    -> impl Parser<&'url str, Output = &'url str, Error = nom::error::Error<&'url str>> {
-+         #[cfg(feature = "log")]
-+         {
-+             debug!("parsing abempty path");
-+@@ -394,14 +388,8 @@ impl UrlSpecParser {
-+     }
-+ 
-+     /// Not part of RFC 3986 - ssh-based url path
-+-    fn path_ssh_parser<'url>(
-+-    ) -> impl Parser<
-+-        &'url str,
-+-        Output = <dyn Parser<&'url str, Output = &'url str, Error = nom::error::Error<&'url str>> as Parser<
-+-            &'url str,
-+-        >>::Output,
-+-        Error = nom::error::Error<&'url str>,
-+-    >{
-++    fn path_ssh_parser<'url>()
-++    -> impl Parser<&'url str, Output = &'url str, Error = nom::error::Error<&'url str>> {
-+         #[cfg(feature = "log")]
-+         {
-+             debug!("Parsing ssh path");
-+@@ -418,14 +406,8 @@ impl UrlSpecParser {
-+     }
-+ 
-+     /// RFC 3986 path-rootless
-+-    fn path_rootless_parser<'url>(
-+-    ) -> impl Parser<
-+-        &'url str,
-+-        Output = <dyn Parser<&'url str, Output = &'url str, Error = nom::error::Error<&'url str>> as Parser<
-+-            &'url str,
-+-        >>::Output,
-+-        Error = nom::error::Error<&'url str>,
-+-    >{
-++    fn path_rootless_parser<'url>()
-++    -> impl Parser<&'url str, Output = &'url str, Error = nom::error::Error<&'url str>> {
-+         #[cfg(feature = "log")]
-+         {
-+             debug!("Parsing rootless path");
-+@@ -441,15 +423,9 @@ impl UrlSpecParser {
-+     }
-+ 
-+     /// consuming parser for `git:` (short git) as scheme for normalizing
-+-    fn short_git_scheme_parser<'url>() -> impl Parser<
-+-        &'url str,
-+-        Output = <dyn Parser<
-+-            &'url str,
-+-            Output = Option<&'url str>,
-+-            Error = nom::error::Error<&'url str>,
-+-        > as Parser<&'url str>>::Output,
-+-        Error = nom::error::Error<&'url str>,
-+-    > {
-++    fn short_git_scheme_parser<'url>()
-++    -> impl Parser<&'url str, Output = Option<&'url str>, Error = nom::error::Error<&'url str>>
-++    {
-+         #[cfg(feature = "log")]
-+         {
-+             debug!("Parsing short git scheme");
-diff --git a/pkgs/by-name/mo/moon/package.nix b/pkgs/by-name/mo/moon/package.nix
-index b29a2633c0df..ffb784319a80 100644
---- a/pkgs/by-name/mo/moon/package.nix
-+++ b/pkgs/by-name/mo/moon/package.nix
-@@ -28,6 +28,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-+HrtqqHrOwH5qEreqH+xHDBgNX5xyUXZGIAIKpdWtu0=";
- 
-+  # Fix build with rust >= 1.100, backport of https://github.com/tjtelan/git-url-parse-rs/pull/84
-+  postPatch = ''
-+    patch -p1 -d $cargoDepsCopy/*/git-url-parse-0.6.0 < ${./git-url-parse-dyn-parser.patch}
-+  '';
-+
-   env = {
-     RUSTFLAGS = "-C strip=symbols";
-     OPENSSL_NO_VENDOR = 1;
+GitHub: https://github.com/NixOS/nixpkgs/pull/608565
+base-commit: 935ee0d185500059dab2dad30efc9ecd42b3cc38
