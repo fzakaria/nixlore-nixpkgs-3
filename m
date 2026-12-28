@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-26.11] python3Packages.oelint-parser: 8.14.0 -> 8.14.1, oelint-adv: 9.16.0 -> 9.16.1
-Date: Mon, 28 Dec 2026 10:59:51 +0000
-Message-ID: <608416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.oelint-parser: relax deprecated
+Date: Mon, 28 Dec 2026 10:59:52 +0000
+Message-ID: <608416.patch.6c943332f00a@nixpkgs.nixlore.dev>
+In-Reply-To: <608416@nixpkgs.nixlore.dev>
+References: <608416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608416/commits/6c943332f00ac83ca9fb5cb2cf8b770b06c6eac0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #607970.
+Upstream pins Deprecated ~= 1.2, but nixpkgs now has deprecated 3.0.1
+and the runtime dependency check fails. oelint-parser declares the
+dependency but does not import it.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit 5d984d1f546a075cf58762d87254bd8317f8d126)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608416
-base-commit: c7b7de2e4a02592ac12d3a4b7b9bff74b40954ae
+ pkgs/development/python-modules/oelint-parser/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/oelint-parser/default.nix b/pkgs/development/python-modules/oelint-parser/default.nix
+index b3faccd6e05c..b2b862150d2c 100644
+--- a/pkgs/development/python-modules/oelint-parser/default.nix
++++ b/pkgs/development/python-modules/oelint-parser/default.nix
+@@ -23,7 +23,10 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-J3c4JNCEeHCwgPddbGUl+LFI0CU3YQd5esqfYCp6dEw=";
+   };
+ 
+-  pythonRelaxDeps = [ "regex" ];
++  pythonRelaxDeps = [
++    "deprecated"
++    "regex"
++  ];
+ 
+   build-system = [ setuptools ];
+ 
