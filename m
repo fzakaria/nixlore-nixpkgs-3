@@ -1,33 +1,15 @@
-From: =?utf-8?q?Cl=C3=A9ment?= <git@drawbu.dev>
+From: "spk" <spk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oterm: fix race when generating shell completions
-Date: Sun, 27 Dec 2026 22:29:50 +0000
-Message-ID: <608250.patch.b54b16230cac@nixpkgs.nixlore.dev>
-In-Reply-To: <608250@nixpkgs.nixlore.dev>
-References: <608250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] upsun: 5.19.1 -> 5.19.2
+Date: Mon, 28 Dec 2026 10:58:45 +0000
+Message-ID: <608397.c8147990438@nixpkgs.nixlore.dev>
+In-Reply-To: <608397@nixpkgs.nixlore.dev>
+References: <608397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608250/commits/b54b16230cacee02f2446ccc63341482dc1fc95b
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608397#issuecomment-8147990438
+X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ot/oterm/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/ot/oterm/package.nix b/pkgs/by-name/ot/oterm/package.nix
-index 6559ca5c4560..6f94c19f9876 100644
---- a/pkgs/by-name/ot/oterm/package.nix
-+++ b/pkgs/by-name/ot/oterm/package.nix
-@@ -82,6 +82,10 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-   '';
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    # The completions are generated in parallel and race to create config.json,
-+    # so create it beforehand
-+    $out/bin/oterm --version
-+
-     installShellCompletion --cmd oterm \
-       --bash <(_OTERM_COMPLETE=source_bash $out/bin/oterm) \
-       --fish <(_OTERM_COMPLETE=source_fish $out/bin/oterm) \
+@NixOS/nixpkgs-merge-bot merge
