@@ -1,61 +1,66 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.xone: 0.5.8 -> 0.6.0
-Date: Mon, 28 Dec 2026 21:40:03 +0000
-Message-ID: <606604.c8165157466@nixpkgs.nixlore.dev>
-In-Reply-To: <606604@nixpkgs.nixlore.dev>
-References: <606604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] openssh: 10.6p2 -> 10.7p2
+Date: Mon, 28 Dec 2026 20:09:13 +0000
+Message-ID: <608642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606604#issuecomment-8165157466
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608642
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228200913.5Hn8D--INw8m4WckkcmkGlM2DsZhG0HghjIPL3DX8qA@z>
 
-## `nixpkgs-review` result
+https://www.openssh.org/txt/release-10.7
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Upstream also released 10.7p1 as 10.7p2 on accident (again): https://lists.mindrot.org/pipermail/openssh-unix-dev/2026-December/043044.html.
 
-Command: `nixpkgs-review pr 606604`
-Commit: `c969276dcfe7f27e27e68d7730f9324170e6fc66`
+Last time they did this, they just didn't release a new version (and it was a minor headache because debian's gssapi patch URL tracked it as p1, but the actual version was p2).
+
+Previously: https://github.com/NixOS/nixpkgs/pull/397626
+
+Tested:
+
+- `pkgs.openssh`
+- `pkgs.openssh.tests`
+- `pkgsStatic.openssh`
+- `pkgsStatic.openssh.tests.openssh`
+- `pkgs.openssh.override { withLdns = true; }`
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- linuxKernel.packages.linux_6_6.xone
-
-  ✅ 7 packages built:
-
-- linuxKernel.packages.linux_6_12.xone
-- linuxPackages_latest.xone (linuxKernel.packages.linux_7_4.xone)
-- linuxPackages.xone (linuxKernel.packages.linux_6_18.xone)
-- linuxPackages_xanmod_latest.xone (linuxKernel.packages.linux_xanmod_latest.xone, linuxPackages_xanmod_stable.xone)
-- linuxKernel.packages.linux_7_3.xone
-- linuxPackages_zen.xone (linuxKernel.packages.linux_zen.xone)
-- linuxPackages_xanmod.xone (linuxKernel.packages.linux_xanmod.xone)
-
----
-
-linuxKernel.packages.linux_6_6.xone
-<pre>  CC [M]  /build/source/transport/wired.o
-  LD [M]  /build/source/xone_gip_madcatz_strat.o
-  LD [M]  /build/source/xone_gip_madcatz_glam.o
-  LD [M]  /build/source/xone_gip_pdp_jaguar.o
-  LD [M]  /build/source/xone_gip_chatpad.o
-/build/source/transport/dongle.c:2288:10: error: &#x27;struct usb_driver&#x27; has no member named &#x27;drvwrap&#x27;
- 2288 |         .drvwrap.driver.shutdown = xone_dongle_shutdown,
-      |          ^~~~~~~
-/build/source/transport/dongle.c:2288:36: error: initialization of &#x27;int (*)(struct usb_interface *)&#x27; from incompatible pointer type &#x27;void (*)(struct device *)&#x27; [8;;https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Wincompatible-pointer-types8;;]
- 2288 |         .drvwrap.driver.shutdown = xone_dongle_shutdown,
-      |                                    ^~~~~~~~~~~~~~~~~~~~
-/build/source/transport/dongle.c:2288:36: note: (near initialization for &#x27;xone_dongle_driver.pre_reset&#x27;)
-/build/source/transport/dongle.c:2150:13: note: &#x27;xone_dongle_shutdown&#x27; declared here
- 2150 | static void xone_dongle_shutdown(struct device *dev)
-      |             ^~~~~~~~~~~~~~~~~~~~
-make[2]: *** [/nix/store/k3x0vz965w5z4cnxjh37pc2v75i4rysh-linux-6.6.166-dev/lib/modules/6.6.166/source/scripts/Makefile.build:243: /build/source/transport/dongle.o] Error 1
-make[2]: *** Waiting for unfinished jobs....
-make[1]: *** [/nix/store/k3x0vz965w5z4cnxjh37pc2v75i4rysh-linux-6.6.166-dev/lib/modules/6.6.166/source/Makefile:1948: /build/source] Error 2
-make: *** [/nix/store/k3x0vz965w5z4cnxjh37pc2v75i4rysh-linux-6.6.166-dev/lib/modules/6.6.166/source/Makefile:234: __sub-make] Error 2
-make: Leaving directory &#x27;/nix/store/k3x0vz965w5z4cnxjh37pc2v75i4rysh-linux-6.6.166-dev/lib/modules/6.6.166/build&#x27;</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/608642
+base-commit: 93a9d50c148fbea01747a9923e05c62474bf4d83
