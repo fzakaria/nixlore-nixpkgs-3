@@ -1,81 +1,48 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] OVMF-cloud-hypervisor: fix buildFlags for structuredAttrs, remove redundant attrs
-Date: Mon, 28 Dec 2026 03:14:59 +0000
-Message-ID: <608323.patch.49c71bb87e5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] OVMF-inteltdx: fix buildFlags for structuredAttrs, remove redundant attrs
+Date: Mon, 28 Dec 2026 03:15:00 +0000
+Message-ID: <608323.patch.dfc5744d6619@nixpkgs.nixlore.dev>
 In-Reply-To: <608323@nixpkgs.nixlore.dev>
 References: <608323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608323/commits/49c71bb87e5b59ec7d93b26d0db79cb154f3682a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608323/commits/dfc5744d66190beb1d785c3b3209b7027d3123df
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ov/OVMF-cloud-hypervisor/package.nix      | 45 ++++++++++---------
- 1 file changed, 25 insertions(+), 20 deletions(-)
+ pkgs/by-name/ov/OVMF-inteltdx/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix b/pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix
-index aa0e71380764..7ca06663a8b5 100644
---- a/pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix
-+++ b/pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix
-@@ -80,8 +80,6 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
-     llvmPackages.llvm
-   ];
+diff --git a/pkgs/by-name/ov/OVMF-inteltdx/package.nix b/pkgs/by-name/ov/OVMF-inteltdx/package.nix
+index a061aebec071..8e1a2a9378b5 100644
+--- a/pkgs/by-name/ov/OVMF-inteltdx/package.nix
++++ b/pkgs/by-name/ov/OVMF-inteltdx/package.nix
+@@ -11,8 +11,6 @@ edk2.mkDerivation "OvmfPkg/IntelTdx/IntelTdxX64.dsc" (finalAttrs: {
+   pname = "OVMF-inteltdx";
+   version = lib.getVersion edk2;
  
--  strictDeps = true;
+-  __structuredAttrs = true;
 -
+   outputs = [
+     "out"
+     "fd"
+@@ -23,7 +21,6 @@ edk2.mkDerivation "OvmfPkg/IntelTdx/IntelTdxX64.dsc" (finalAttrs: {
+     nasm
+     acpica-tools
+   ];
+-  strictDeps = true;
+ 
    hardeningDisable = [
      "format"
-     "stackprotector"
-@@ -90,24 +88,31 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
+@@ -31,7 +28,7 @@ edk2.mkDerivation "OvmfPkg/IntelTdx/IntelTdxX64.dsc" (finalAttrs: {
+     "fortify"
    ];
  
-   buildFlags =
--    # IPv6 has no reason to be disabled.
--    [ "-D NETWORK_IP6_ENABLE=TRUE" ]
--    ++ lib.optionals debug [ "-D DEBUG_ON_SERIAL_PORT=TRUE" ]
--    ++ lib.optionals sourceDebug [ "-D SOURCE_DEBUG_ENABLE=TRUE" ]
--    ++ lib.optionals secureBoot [ "-D SECURE_BOOT_ENABLE=TRUE" ]
--    ++ lib.optionals systemManagementModeRequired [ "-D SMM_REQUIRE=TRUE" ]
--    ++ lib.optionals fdSize2MB [ "-D FD_SIZE_2MB" ]
--    ++ lib.optionals fdSize4MB [ "-D FD_SIZE_4MB" ]
--    ++ lib.optionals httpSupport [
--      "-D NETWORK_HTTP_ENABLE=TRUE"
--      "-D NETWORK_HTTP_BOOT_ENABLE=TRUE"
--    ]
--    ++ lib.optionals tlsSupport [ "-D NETWORK_TLS_ENABLE=TRUE" ]
--    ++ lib.optionals tpmSupport [
--      "-D TPM_ENABLE"
--      "-D TPM2_ENABLE"
--      "-D TPM2_CONFIG_ENABLE"
--    ];
-+    lib.concatMap
-+      (f: [
-+        "-D"
-+        f
-+      ])
-+      (
-+        # IPv6 has no reason to be disabled.
-+        [ "NETWORK_IP6_ENABLE=TRUE" ]
-+        ++ lib.optionals debug [ "DEBUG_ON_SERIAL_PORT=TRUE" ]
-+        ++ lib.optionals sourceDebug [ "SOURCE_DEBUG_ENABLE=TRUE" ]
-+        ++ lib.optionals secureBoot [ "SECURE_BOOT_ENABLE=TRUE" ]
-+        ++ lib.optionals systemManagementModeRequired [ "SMM_REQUIRE=TRUE" ]
-+        ++ lib.optionals fdSize2MB [ "FD_SIZE_2MB" ]
-+        ++ lib.optionals fdSize4MB [ "FD_SIZE_4MB" ]
-+        ++ lib.optionals httpSupport [
-+          "NETWORK_HTTP_ENABLE=TRUE"
-+          "NETWORK_HTTP_BOOT_ENABLE=TRUE"
-+        ]
-+        ++ lib.optionals tlsSupport [ "NETWORK_TLS_ENABLE=TRUE" ]
-+        ++ lib.optionals tpmSupport [
-+          "TPM_ENABLE"
-+          "TPM2_ENABLE"
-+          "TPM2_CONFIG_ENABLE"
-+        ]
-+      );
- 
+-  buildFlags = lib.optionals debug [ "-D DEBUG_ON_SERIAL_PORT=TRUE" ];
++  buildFlags = lib.optionals debug [ "-D" "DEBUG_ON_SERIAL_PORT=TRUE" ];
    buildConfig = if debug then "DEBUG" else "RELEASE";
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Qunused-arguments";
+ 
+   # Only ship the unified firmware image: TDX attests the initial guest
