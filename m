@@ -1,15 +1,16 @@
-From: "pouya-abbassi" <pouya-abbassi@users.noreply.github.com>
+From: "74k1" <74k1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] v2raya: 2.2.7.5 -> 2.5.18
-Date: Mon, 28 Dec 2026 08:26:02 +0000
-Message-ID: <593383.c8144220366@nixpkgs.nixlore.dev>
-In-Reply-To: <593383@nixpkgs.nixlore.dev>
-References: <593383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] waytator: 1.6.0 -> 1.7.0, only English OCR data; waytator-minimal: init at 1.7.0
+Date: Mon, 28 Dec 2026 08:26:36 +0000
+Message-ID: <595779.c8144233822@nixpkgs.nixlore.dev>
+In-Reply-To: <595779@nixpkgs.nixlore.dev>
+References: <595779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593383#issuecomment-8144220366
-X-GitHub-Login: pouya-abbassi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595779#issuecomment-8144233822
+X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed.
+Hey, thanks for the PR! It seems like you released 1.8.0 recently. Do you mind bumping this PR as well? :)
+In regards to merging, we'll have to wait until someone with merge-rights will merge this.
