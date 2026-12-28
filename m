@@ -1,30 +1,42 @@
-From: "xqtc161" <xqtc161@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.tsme-test: fix build on Linux >=7.2
+Subject: [PATCH 1/2] surge-xt: fix updateScript
 Date: Mon, 28 Dec 2026 20:13:13 +0000
-Message-ID: <605817.c8162942005@nixpkgs.nixlore.dev>
-In-Reply-To: <605817@nixpkgs.nixlore.dev>
-References: <605817@nixpkgs.nixlore.dev>
+Message-ID: <608645.patch.d2e7e17b454c@nixpkgs.nixlore.dev>
+In-Reply-To: <608645@nixpkgs.nixlore.dev>
+References: <608645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605817#issuecomment-8162942005
-X-GitHub-Login: xqtc161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608645/commits/d2e7e17b454ceb4afb4a7af9c391efde9f0f5586
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 605817`
-Commit: `6e9acace229d2232ff7f8d3dd431cfcc89515f85`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/su/surge-xt/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-  ✅ 4 packages built:
-
-- linuxKernel.packages.linux_7_3.tsme-test
-- linuxPackages_xanmod_stable.tsme-test (linuxKernel.packages.linux_xanmod_latest.tsme-test, linuxPackages_xanmod_latest.tsme-test, linuxKernel.packages.linux_xanmod_stable.tsme-test)
-- linuxPackages_zen.tsme-test (linuxKernel.packages.linux_zen.tsme-test)
-- linuxPackages_latest.tsme-test (linuxKernel.packages.linux_7_4.tsme-test)
+diff --git a/pkgs/by-name/su/surge-xt/package.nix b/pkgs/by-name/su/surge-xt/package.nix
+index b1d6fdc1c7ea..ea282230ec9f 100644
+--- a/pkgs/by-name/su/surge-xt/package.nix
++++ b/pkgs/by-name/su/surge-xt/package.nix
+@@ -2,7 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
+-  gitUpdater,
++  nix-update-script,
+   cmake,
+   pkg-config,
+   alsa-lib,
+@@ -87,7 +87,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "-lXrandr"
+   ];
+ 
+-  passthru.updateScript = gitUpdater { };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--use-github-releases" ];
++  };
+ 
+   meta = {
+     description = "LV2, VST3 & CLAP synthesizer plug-in (previously released as Vember Audio Surge)";
