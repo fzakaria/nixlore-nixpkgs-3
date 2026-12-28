@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "rachalaraj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/64] Merge master into staging-nixos
-Date: Thu, 24 Dec 2026 09:07:04 +0000
-Message-ID: <606823.patch.a993d998b1f2@nixpkgs.nixlore.dev>
-In-Reply-To: <606823@nixpkgs.nixlore.dev>
-References: <606823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpak: 2.14.20 -> 2.14.26
+Date: Mon, 28 Dec 2026 06:13:42 +0000
+Message-ID: <603090.c8141211035@nixpkgs.nixlore.dev>
+In-Reply-To: <603090@nixpkgs.nixlore.dev>
+References: <603090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/a993d998b1f22939aa134b19726178dfa943f165
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603090#issuecomment-8141211035
+X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a993d998b1f22939aa134b19726178dfa943f165 is a merge and has no patch of its own.]
+@NixOS/nixpkgs-merge-bot merge
