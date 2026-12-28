@@ -1,417 +1,789 @@
 From: "Dmitry Alekhine" <dmfr2021y@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/device-tree: add automatic UEFI selection
-Date: Mon, 28 Dec 2026 09:19:13 +0000
-Message-ID: <608396.patch.d65915caa92c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests: add automatic DTB selection coverage
+Date: Mon, 28 Dec 2026 09:19:14 +0000
+Message-ID: <608396.patch.abbde4ed26d0@nixpkgs.nixlore.dev>
 In-Reply-To: <608396@nixpkgs.nixlore.dev>
 References: <608396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608396/commits/d65915caa92c2fb38be51afd1e922bf5b73fae94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608396/commits/abbde4ed26d0b9b11618b1ad8057a9452c573e85
 X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Embed candidate DTBs and hardware IDs in UKIs, use automatic selection for systemd-boot entries, and enable it on the AArch64 installation CD.
+Cover systemd-boot, hardware IDs, signed UKIs, Secure Boot, installer ISOs, and verity images. Fix f-string escaping in the existing systemd-boot DTB assertion.
 
 Assisted-By: kimi-k3.1-pro
 Signed-off-by: Dmitry Alekhine <dmfr2021y@gmail.com>
 ---
- nixos/modules/hardware/device-tree.nix        | 130 +++++++++++++++---
- .../installer/cd-dvd/installation-cd-base.nix |   1 +
- nixos/modules/installer/cd-dvd/iso-image.nix  |  38 +++--
- .../systemd-boot/systemd-boot-builder.py      |   8 +-
- .../boot/loader/systemd-boot/systemd-boot.nix |   4 +
- nixos/modules/system/boot/uki.nix             |  65 +++++++--
- 6 files changed, 208 insertions(+), 38 deletions(-)
+ .../manual/release-notes/rl-2705.section.md   |   2 +
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/device-tree-auto.nix              | 719 ++++++++++++++++++
+ nixos/tests/systemd-boot.nix                  |   2 +-
+ 4 files changed, 723 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/device-tree-auto.nix
 
-diff --git a/nixos/modules/hardware/device-tree.nix b/nixos/modules/hardware/device-tree.nix
-index 3ba99cefcb20..ed0e7385c7b1 100644
---- a/nixos/modules/hardware/device-tree.nix
-+++ b/nixos/modules/hardware/device-tree.nix
-@@ -81,6 +81,20 @@ let
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index ff718959e39f..238b9970efc1 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -121,6 +121,8 @@
  
-   filteredDTBs = filterDTBs cfg.dtbSource;
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
-+  autoEnabled = cfg.enable && cfg.autoSelect.enable && cfg.name == null;
++- UEFI boot can now automatically select a DTB using [](#opt-hardware.deviceTree.autoSelect.enable). Candidate DTBs and SMBIOS hardware IDs are embedded in the kernel image for `systemd-boot`, full UKIs, and the AArch64 installation CD, where automatic selection is enabled by default. [](#opt-hardware.deviceTree.name) takes precedence when set; [](#opt-hardware.deviceTree.autoSelect.hwidDatabase) and [](#opt-hardware.deviceTree.autoSelect.dtbs) customize selection.
 +
-+  selectedDTBPaths =
-+    if cfg.autoSelect.dtbs != null then
-+      pkgs.writeText "device-tree-auto-paths" (lib.concatMapStrings (dtb: "${dtb}\n") cfg.autoSelect.dtbs)
-+    else if cfg.enable && cfg.package != null && cfg.autoSelect.hwidDatabase != null then
-+      pkgs.runCommand "device-tree-auto-paths" { } ''
-+        ${pkgs.buildPackages.stubble}/share/stubble/finddtbs.py ${cfg.package} ${cfg.autoSelect.hwidDatabase} \
-+          | LC_ALL=C sort -u > $out
-+        test -s $out
-+      ''
-+    else
-+      pkgs.emptyFile;
-+
-   # Fill in `dtboFile` for each overlay if not set already.
-   # Existence of one of these is guarded by assertion below
-   withDTBOs =
-@@ -186,6 +200,55 @@ in
-         '';
-       };
+ - [](#opt-services.bootvine.kmscon.enable) runs bootvine inside kmscon in the initrd, in stage 2 and at shutdown, so it draws with a TrueType font from [](#opt-services.kmscon.config) and [](#opt-fonts.packages). It defaults to [](#opt-services.kmscon.enable).
  
-+      autoSelect = {
-+        enable = lib.mkEnableOption ''
-+          automatic device tree selection during UEFI boot.
+ - Cinnamon has been updated to 6.8, please check the [upstream announcement](https://www.linuxmint.com/rel_adrien_whatsnew.php) for more details.
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7a49c26188bd..4e3a1ec02174 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -554,6 +554,7 @@ in
+   deluge = runTest ./deluge.nix;
+   dendrite = runTest ./matrix/dendrite.nix;
+   dependency-track = runTest ./dependency-track.nix;
++  device-tree-auto = import ./device-tree-auto.nix { inherit runTestOn lib; };
+   devpi-server = runTest ./devpi-server.nix;
+   dex-oidc = runTest ./dex-oidc.nix;
+   dictd = runTest ./dictd.nix;
+diff --git a/nixos/tests/device-tree-auto.nix b/nixos/tests/device-tree-auto.nix
+new file mode 100644
+index 000000000000..3b92049f54e0
+--- /dev/null
++++ b/nixos/tests/device-tree-auto.nix
+@@ -0,0 +1,719 @@
++{
++  runTestOn,
++  lib,
++}:
 +
-+          This embeds candidate DTBs and hardware IDs in an EFI kernel image.
-+          The EFI stub selects a candidate using the firmware device tree's
-+          compatible string or SMBIOS hardware IDs before starting the kernel.
-+          An explicit {option}`hardware.deviceTree.name` takes precedence over
-+          automatic selection. If no candidate matches, the firmware-provided
-+          hardware description remains in use.
-+
-+          Each additional candidate increases the size of the full
-+          `system.build.uki` and the compatibility
-+          `system.build.deviceTreeAutoKernel`. The latter is used by GRUB and
-+          `systemd-boot` Type #1 entries and retains their external initrd and
-+          kernel command line. Sign the final image within Nix so the DTBs and
-+          mapping data are covered by its signature and TPM measurements.
-+        '';
-+
-+        hwidDatabase = lib.mkOption {
-+          type = lib.types.nullOr lib.types.path;
-+          default = "${pkgs.buildPackages.stubble}/share/stubble/hwids";
-+          defaultText = lib.literalExpression ''"''${pkgs.buildPackages.stubble}/share/stubble/hwids"'';
-+          example = lib.literalExpression "./hwids";
-+          description = ''
-+            Directory containing ukify-compatible hardware ID JSON files.
-+            Set to `null` to disable SMBIOS hardware ID matching and use only
-+            firmware device tree compatible matching. Automatic DTB discovery
-+            requires a database.
-+          '';
-+        };
-+
-+        dtbs = lib.mkOption {
-+          type = lib.types.nullOr (lib.types.listOf lib.types.path);
-+          default = null;
-+          example = lib.literalExpression ''
-+            [
-+              "''${config.boot.kernelPackages.kernel}/dtbs/qcom/x1e78100-lenovo-thinkpad-t14s.dtb"
-+            ]
-+          '';
-+          description = ''
-+            Explicit DTB candidates to embed for automatic selection. When
-+            `null`, candidates are discovered from
-+            {option}`hardware.deviceTree.package` using `hwidDatabase`.
-+            Explicit candidates preserve their order and bypass discovery.
-+          '';
-+        };
-+      };
-+
-       filter = lib.mkOption {
-         type = lib.types.nullOr lib.types.str;
-         default = null;
-@@ -229,25 +292,54 @@ in
-     };
-   };
- 
--  config = lib.mkIf (cfg.enable) {
-+  config = lib.mkMerge [
-+    (lib.mkIf cfg.enable {
-+      assertions =
-+        let
-+          invalidOverlay = o: (o.dtsFile == null) && (o.dtsText == null) && (o.dtboFile == null);
-+        in
-+        lib.singleton {
-+          assertion = lib.all (o: !invalidOverlay o) cfg.overlays;
-+          message = ''
-+            deviceTree overlay needs one of dtsFile, dtsText or dtboFile set.
-+            Offending overlay(s):
-+            ${toString (map (o: o.name) (builtins.filter invalidOverlay cfg.overlays))}
-+          '';
-+        };
- 
--    assertions =
--      let
--        invalidOverlay = o: (o.dtsFile == null) && (o.dtsText == null) && (o.dtboFile == null);
--      in
--      lib.singleton {
--        assertion = lib.all (o: !invalidOverlay o) cfg.overlays;
--        message = ''
--          deviceTree overlay needs one of dtsFile, dtsText or dtboFile set.
--          Offending overlay(s):
--          ${toString (map (o: o.name) (builtins.filter invalidOverlay cfg.overlays))}
--        '';
--      };
-+      hardware.deviceTree.package =
-+        if (cfg.overlays != [ ]) then
-+          pkgs.deviceTree.applyOverlays filteredDTBs (withDTBOs cfg.overlays)
-+        else
-+          filteredDTBs;
-+    })
- 
--    hardware.deviceTree.package =
--      if (cfg.overlays != [ ]) then
--        pkgs.deviceTree.applyOverlays filteredDTBs (withDTBOs cfg.overlays)
--      else
--        filteredDTBs;
--  };
-+    (lib.mkIf (cfg.autoSelect.enable && cfg.name == null) {
-+      assertions = [
-+        {
-+          assertion = cfg.enable && cfg.package != null;
-+          message = "hardware.deviceTree.autoSelect requires hardware.deviceTree.enable and a DTB package";
-+        }
-+        {
-+          assertion = cfg.autoSelect.hwidDatabase != null || cfg.autoSelect.dtbs != null;
-+          message = "hardware.deviceTree.autoSelect requires hwidDatabase for DTB discovery or an explicit dtbs list";
-+        }
-+        {
-+          assertion = cfg.autoSelect.dtbs == null || cfg.autoSelect.dtbs != [ ];
-+          message = "hardware.deviceTree.autoSelect.dtbs must contain at least one candidate when set";
-+        }
-+        {
-+          assertion = (config.boot.kernelPackages.kernel.features or { efiBootStub = true; }) ? efiBootStub;
-+          message = "hardware.deviceTree.autoSelect requires a kernel with EFI boot stub support";
-+        }
-+      ];
-+    })
-+
-+    (lib.mkIf autoEnabled {
-+      system.build.deviceTreeAuto = {
-+        inherit selectedDTBPaths;
-+        inherit (cfg.autoSelect) hwidDatabase;
-+      };
-+    })
++let
++  testSystems = [
++    "x86_64-linux"
++    "aarch64-linux"
 +  ];
- }
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
-index 48aabadb16a8..4e8fc117a1ce 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-base.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
-@@ -17,6 +17,7 @@
-   ];
- 
-   hardware.enableAllHardware = true;
-+  hardware.deviceTree.autoSelect.enable = lib.mkDefault pkgs.stdenv.hostPlatform.isAarch64;
- 
-   # Adds terminus_font for people with HiDPI displays
-   console.packages = options.console.packages.default ++ [ pkgs.terminus_font ];
-diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index ff3277de9409..efadc3b7af2d 100644
---- a/nixos/modules/installer/cd-dvd/iso-image.nix
-+++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -9,6 +9,18 @@
-   ...
- }:
- let
-+  rawBootKernel = cfg: cfg.boot.kernelPackages.kernel + "/" + cfg.system.boot.loader.kernelFile;
 +
-+  bootKernel =
-+    cfg:
-+    let
-+      dtAuto = cfg.hardware.deviceTree;
-+    in
-+    if dtAuto.enable && dtAuto.autoSelect.enable && dtAuto.name == null then
-+      cfg.system.build.deviceTreeAutoKernel + "/" + cfg.system.boot.loader.kernelFile
-+    else
-+      rawBootKernel cfg;
++  commonTest = pkgs: {
++    node.pkgsReadOnly = false;
++    nodeDefaults.nixpkgs = {
++      buildPlatform = pkgs.stdenv.buildPlatform.system;
++      hostPlatform = "aarch64-linux";
++    };
++    requiredFeatures.kvm = false;
++  };
 +
-   # Builds a single menu entry
-   menuBuilderGrub2 =
-     {
-@@ -45,7 +57,7 @@ let
-           (lib.optionalString (cfg.isoImage.configurationName != null) (" " + cfg.isoImage.configurationName))
-         ];
-         params = "init=${cfg.system.build.toplevel}/init ${toString cfg.boot.kernelParams} ${toString params}";
--        image = "/boot/${cfg.boot.kernelPackages.kernel + "/" + cfg.system.boot.loader.kernelFile}";
-+        image = "/boot/${bootKernel cfg}";
-         initrd = "/boot/${cfg.system.build.initialRamdisk + "/" + cfg.system.boot.loader.initrdFile}";
-         class = "installer";
-       };
-@@ -913,16 +925,22 @@ in
-       let
-         cfgFiles =
-           cfg:
--          lib.optionals cfg.isoImage.showConfiguration [
--            {
--              source = cfg.boot.kernelPackages.kernel + "/" + cfg.system.boot.loader.kernelFile;
--              target = "/boot/" + cfg.boot.kernelPackages.kernel + "/" + cfg.system.boot.loader.kernelFile;
--            }
--            {
--              source = cfg.system.build.initialRamdisk + "/" + cfg.system.boot.loader.initrdFile;
--              target = "/boot/" + cfg.system.build.initialRamdisk + "/" + cfg.system.boot.loader.initrdFile;
-+          lib.optionals cfg.isoImage.showConfiguration (
-+            [
-+              {
-+                source = bootKernel cfg;
-+                target = "/boot/" + bootKernel cfg;
-+              }
-+              {
-+                source = cfg.system.build.initialRamdisk + "/" + cfg.system.boot.loader.initrdFile;
-+                target = "/boot/" + cfg.system.build.initialRamdisk + "/" + cfg.system.boot.loader.initrdFile;
-+              }
-+            ]
-+            ++ lib.optional (cfg.isoImage.makeBiosBootable && bootKernel cfg != rawBootKernel cfg) {
-+              source = rawBootKernel cfg;
-+              target = "/boot/" + rawBootKernel cfg;
-             }
--          ]
-+          )
-           ++ lib.concatLists (
-             lib.mapAttrsToList (_: { configuration, ... }: cfgFiles configuration) cfg.specialisation
-           );
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-index 8b6fb5414265..7ba21e42397d 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -54,6 +54,7 @@ class BootSpec:
-     specialisations: dict[str, "BootSpec"]
-     sortKey: str  # noqa: N815
-     devicetree: Path | None = None  # noqa: N815
-+    efiKernel: Path | None = None  # noqa: N815
-     initrdSecrets: str | None = None  # noqa: N815
- 
- 
-@@ -350,6 +351,7 @@ def bootspec_from_json(bootspec_json: dict[str, Any]) -> BootSpec:
-     systemdBootExtension = bootspec_json.get("org.nixos.systemd-boot", {})
-     sortKey = systemdBootExtension.get("sortKey", "nixos")
-     devicetree = systemdBootExtension.get("devicetree")
-+    efiKernel = systemdBootExtension.get("efiKernel")
- 
-     extraInitrdExtension = bootspec_json.get("org.nixos.extra-initrd.v1", {})
-     extraInitrdPaths = list(
-@@ -358,6 +360,8 @@ def bootspec_from_json(bootspec_json: dict[str, Any]) -> BootSpec:
- 
-     if devicetree:
-         devicetree = Path(devicetree)
-+    if efiKernel:
-+        efiKernel = Path(efiKernel)
- 
-     main_json = bootspec_json["org.nixos.bootspec.v1"]
-     for attr in ("kernel", "initrd", "toplevel"):
-@@ -368,6 +372,7 @@ def bootspec_from_json(bootspec_json: dict[str, Any]) -> BootSpec:
-         specialisations=specialisations,
-         sortKey=sortKey,
-         devicetree=devicetree,
-+        efiKernel=efiKernel,
-         extraInitrdPaths=extraInitrdPaths,
-     )
- 
-@@ -391,7 +396,8 @@ def boot_file(
- ) -> tuple[BootFileList, str]:
-     if specialisation:
-         bootspec = bootspec.specialisations[specialisation]
--    kernel = BootFile.from_source(bootspec.kernel)
-+    kernel_source = bootspec.efiKernel if bootspec.efiKernel is not None else bootspec.kernel
-+    kernel = BootFile.from_source(kernel_source)
-     initrd = BootFile.from_initrd(
-         generation,
-         bootspec.initrd,
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-index 31590bb1101b..fca93dff19e7 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-@@ -12,6 +12,9 @@ let
- 
-   efi = config.boot.loader.efi;
- 
-+  dtAuto = config.hardware.deviceTree;
-+  dtAutoEnabled = dtAuto.enable && dtAuto.autoSelect.enable && dtAuto.name == null;
-+
-   # We check the source code in a derivation that does not depend on the
-   # system configuration so that most users don't have to redo the check and require
-   # the necessary dependencies.
-@@ -647,6 +650,7 @@ in
-     boot.bootspec.extensions."org.nixos.systemd-boot" = {
-       inherit (config.boot.loader.systemd-boot) sortKey;
-       devicetree = lib.mkIf cfg.installDeviceTree "${config.hardware.deviceTree.package}/${config.hardware.deviceTree.name}";
-+      efiKernel = lib.mkIf dtAutoEnabled "${config.system.build.deviceTreeAutoKernel}/${config.system.boot.loader.kernelFile}";
-     };
- 
-     system = {
-diff --git a/nixos/modules/system/boot/uki.nix b/nixos/modules/system/boot/uki.nix
-index 79f7a909dc36..144b712e880d 100644
---- a/nixos/modules/system/boot/uki.nix
-+++ b/nixos/modules/system/boot/uki.nix
-@@ -13,7 +13,25 @@ let
- 
-   format = pkgs.formats.ini { };
- 
--  ukiSettings = lib.filterAttrsRecursive (_: v: v != null) cfg.settings;
-+  dtAuto = config.hardware.deviceTree;
-+  dtAutoEnabled = dtAuto.enable && dtAuto.autoSelect.enable && dtAuto.name == null;
-+
-+  ukiSettings = lib.filterAttrsRecursive (_: v: v != null) (
-+    lib.recursiveUpdate cfg.settings (
-+      lib.optionalAttrs dtAutoEnabled {
-+        UKI = {
-+          DeviceTreeAuto = "@deviceTreeAuto@";
-+          HWIDs = config.system.build.deviceTreeAuto.hwidDatabase;
-+        };
++  dtbs =
++    pkgs: compatible: marker:
++    pkgs.runCommand "dtbs-auto-${marker}"
++      {
++        nativeBuildInputs = [
++          pkgs.buildPackages.dtc
++          pkgs.qemu
++        ];
 +      }
-+    )
++      ''
++        mkdir -p $out/vendor
++        qemu-system-aarch64 \
++          -machine virt,gic-version=max,accel=tcg,acpi=off,dumpdtb=$out/vendor/board.dtb \
++          -cpu max \
++          -display none -serial none
++        fdtput -t s $out/vendor/board.dtb / compatible "${compatible}"
++        fdtput -t s $out/vendor/board.dtb / nixos-test "${marker}"
++      '';
++
++  hwids =
++    pkgs: compatible: hardwareId: filename:
++    pkgs.writeTextDir filename (
++      builtins.toJSON {
++        type = "devicetree";
++        name = "QEMU automatic DTB selection test";
++        inherit compatible;
++        hwids = [ hardwareId ];
++      }
++    );
++
++  autopenPrivateKey =
++    pkgs:
++    pkgs.runCommand "autopen-test-private-key.pem" { nativeBuildInputs = [ pkgs.openssl ]; } ''
++      dd if=${pkgs.autopen.testSigningKey} bs=1 skip=72 count=1769 status=none \
++        | openssl rsa -inform DER -outform PEM -out $out
++    '';
++
++  automatic =
++    {
++      package,
++      database ? null,
++      priority ? 50,
++      dtbs ? [ "${package}/vendor/board.dtb" ],
++    }:
++    {
++      enable = true;
++      name = lib.mkOverride priority null;
++      package = lib.mkOverride priority package;
++      autoSelect = {
++        enable = true;
++        dtbs = lib.mkOverride priority dtbs;
++        hwidDatabase = lib.mkOverride priority database;
++      };
++    };
++
++in
++{
++  systemdBoot = runTestOn testSystems (
++    { pkgs, ... }:
++    let
++      compatible = "linux,dummy-virt";
++      packageA = pkgs.runCommand "dtbs-auto-discovered" { } ''
++        mkdir -p $out/vendor
++        cp ${unmatchedPackage}/vendor/board.dtb $out/vendor/00-unmatched.dtb
++        cp ${dtbs pkgs compatible "a"}/vendor/board.dtb $out/vendor/99-matching.dtb
++      '';
++      packageB = dtbs pkgs compatible "b";
++      fixedPackage = dtbs pkgs compatible "fixed";
++      unmatchedPackage = dtbs pkgs "vendor,unmatched" "unmatched";
++      database = pkgs.symlinkJoin {
++        name = "device-tree-auto-test-hwids";
++        paths = [
++          (hwids pkgs compatible "01234567-89ab-5def-8123-456789abcdef" "matching.json")
++          (hwids pkgs "vendor,unmatched" "12345678-89ab-5def-8123-456789abcdef" "unmatched.json")
++        ];
++      };
++    in
++    {
++      name = "device-tree-auto-systemd-boot";
++      imports = [ (commonTest pkgs) ];
++      meta.teams = [ lib.teams.boot-security ];
++
++      nodes.machine =
++        {
++          config,
++          lib,
++          pkgs,
++          ...
++        }:
++        let
++          diskImage = import ../lib/make-disk-image.nix {
++            inherit config lib pkgs;
++            label = "nixos";
++            format = "qcow2";
++            partitionTableType = "efi";
++            touchEFIVars = true;
++            installBootLoader = true;
++            bootSize = "512M";
++            copyChannel = false;
++          };
++        in
++        {
++          virtualisation = {
++            useBootLoader = lib.mkForce false;
++            directBoot.enable = false;
++            useEFIBoot = true;
++            efi.variables = "${diskImage}/efi-vars.fd";
++            qemu.options = [
++              "-machine"
++              "virt,acpi=off"
++            ];
++          };
++          system.build.diskImage = diskImage;
++          boot.loader = {
++            systemd-boot.enable = true;
++            efi.canTouchEfiVariables = true;
++            timeout = 0;
++          };
++          environment.systemPackages = [ pkgs.dtc ];
++          environment.etc."machine-id".text = "1234567890abcdef1234567890abcdef\n";
++          nix.enable = true;
++          system.switch.enable = true;
++
++          hardware.deviceTree = automatic {
++            package = packageA;
++            inherit database;
++            dtbs = null;
++          };
++          specialisation.other.configuration.hardware.deviceTree = automatic {
++            package = packageB;
++            inherit database;
++            priority = 0;
++          };
++          specialisation.fixed.configuration.hardware.deviceTree =
++            automatic {
++              package = fixedPackage;
++              priority = 0;
++            }
++            // {
++              name = lib.mkOverride 0 "vendor/board.dtb";
++            };
++          specialisation.unmatched.configuration.hardware.deviceTree = automatic {
++            package = unmatchedPackage;
++            priority = 0;
++          };
++        };
++
++      testScript =
++        { nodes, ... }:
++        let
++          kernelFile = nodes.machine.system.boot.loader.kernelFile;
++          autoKernel = nodes.machine.system.build.deviceTreeAutoKernel;
++        in
++        ''
++          import json
++          import os
++          import subprocess
++          import tempfile
++
++          def inspect_uki(path):
++              output = subprocess.check_output([
++                  "${pkgs.buildPackages.systemdUkify}/lib/systemd/ukify",
++                  "--json=short",
++                  "inspect",
++                  path,
++              ], text=True)
++              return json.loads(output)
++
++          def check_marker(expected):
++              marker = machine.succeed("fdtget /sys/firmware/fdt / nixos-test").strip()
++              assert marker == expected, f"expected {expected}, got {marker}"
++
++          def select_specialisation(name):
++              entries = machine.succeed(
++                  f"grep --files-with-matches --fixed-strings 'title NixOS ({name})' /boot/loader/entries/nixos-*.conf"
++              ).strip().splitlines()
++              assert len(entries) == 1, entries
++              entry = os.path.basename(entries[0])
++              machine.succeed(f"sed -i 's/^default .*/default {entry}/' /boot/loader/loader.conf")
++
++          sections = inspect_uki("${autoKernel}/${kernelFile}")
++          assert ".linux" in sections, sections.keys()
++          assert ".dtbauto" in sections, sections.keys()
++          assert ".hwids" in sections, sections.keys()
++          assert ".cmdline" not in sections, sections.keys()
++          assert ".initrd" not in sections, sections.keys()
++
++          with open("${nodes.machine.system.build.deviceTreeAuto.selectedDTBPaths}") as f:
++              discovered_dtbs = f.read().splitlines()
++          assert discovered_dtbs == [
++              "${packageA}/vendor/00-unmatched.dtb",
++              "${packageA}/vendor/99-matching.dtb",
++          ], discovered_dtbs
++
++          with open("${nodes.machine.system.build.toplevel}/boot.json") as f:
++              bootspec = json.load(f)
++          assert bootspec["org.nixos.systemd-boot"]["efiKernel"] == "${autoKernel}/${kernelFile}"
++
++          with open("${nodes.machine.specialisation.fixed.configuration.system.build.toplevel}/boot.json") as f:
++              fixed_bootspec = json.load(f)
++          fixed_extension = fixed_bootspec["org.nixos.systemd-boot"]
++          assert "efiKernel" not in fixed_extension
++          assert fixed_extension["devicetree"] == "${fixedPackage}/vendor/board.dtb"
++
++          tmp_disk_image = tempfile.NamedTemporaryFile()
++          subprocess.run([
++              "${lib.getExe' nodes.machine.virtualisation.qemu.package "qemu-img"}",
++              "create",
++              "-f",
++              "qcow2",
++              "-b",
++              "${nodes.machine.system.build.diskImage}/nixos.qcow2",
++              "-F",
++              "qcow2",
++              tmp_disk_image.name,
++          ], check=True)
++          os.environ["NIX_DISK_IMAGE"] = tmp_disk_image.name
++
++          machine.start()
++          machine.wait_for_unit("multi-user.target")
++          check_marker("a")
++
++          select_specialisation("other")
++          machine.shutdown()
++          machine.start()
++          machine.wait_for_unit("multi-user.target")
++          check_marker("b")
++
++          select_specialisation("fixed")
++          machine.shutdown()
++          machine.start()
++          machine.wait_for_unit("multi-user.target")
++          check_marker("fixed")
++
++          select_specialisation("unmatched")
++          machine.shutdown()
++          machine.start()
++          machine.wait_for_unit("multi-user.target")
++          machine.fail("fdtget /sys/firmware/fdt / nixos-test")
++        '';
++    }
 +  );
 +
-+  baseConfigFile = format.generate "ukify.conf" ukiSettings;
-+  autoConfigFile = pkgs.runCommand "ukify-auto.conf" { } ''
-+    substitute ${baseConfigFile} $out --subst-var-by deviceTreeAuto \
-+      "$(paste -sd ' ' ${config.system.build.deviceTreeAuto.selectedDTBPaths})"
-+  '';
- in
- 
- {
-@@ -96,7 +114,9 @@ in
-           };
-     };
- 
--    boot.uki.configFile = lib.mkOptionDefault (format.generate "ukify.conf" ukiSettings);
-+    boot.uki.configFile = lib.mkOptionDefault (
-+      if dtAutoEnabled then autoConfigFile else baseConfigFile
-+    );
- 
-     system.boot.loader.ukiFile =
-       let
-@@ -107,12 +127,41 @@ in
-       in
-       name + versionInfix + triesInfix + ".efi";
- 
--    system.build.uki = pkgs.runCommand config.system.boot.loader.ukiFile { } ''
--      mkdir -p $out
--      ${pkgs.buildPackages.systemdUkify}/lib/systemd/ukify build \
--        --config=${cfg.configFile} \
--        --output="$out/${config.system.boot.loader.ukiFile}"
--    '';
-+    system.build = {
-+      uki = pkgs.runCommand config.system.boot.loader.ukiFile { } ''
-+        mkdir -p $out
-+        ${pkgs.buildPackages.systemdUkify}/lib/systemd/ukify build \
-+          --config=${cfg.configFile} \
-+          --output="$out/${config.system.boot.loader.ukiFile}"
++  # QEMU TCG resets when a DTB is installed in an ACPI-mode guest.
++  hwid = runTestOn [ "aarch64-linux" ] (
++    { pkgs, ... }:
++    let
++      package = dtbs pkgs "vendor,hwid-only" "hwid";
++      # CHID for manufacturer "NixOS" and product "DTBAutoTest".
++      database = hwids pkgs "vendor,hwid-only" "4706856a-1d4b-546c-b2bb-3b363b6fa06b" "qemu.json";
++    in
++    {
++      name = "device-tree-auto-hwid";
++      meta.teams = [ lib.teams.boot-security ];
++
++      nodes.machine =
++        { pkgs, ... }:
++        {
++          virtualisation = {
++            useBootLoader = true;
++            useEFIBoot = true;
++            qemu.options = [
++              "-machine"
++              "virt,acpi=on"
++              "-smbios"
++              "type=1,manufacturer=NixOS,product=DTBAutoTest"
++            ];
++          };
++          boot.loader = {
++            systemd-boot.enable = true;
++            efi.canTouchEfiVariables = true;
++            timeout = 0;
++          };
++          environment.systemPackages = [ pkgs.dtc ];
++          environment.etc."machine-id".text = "1234567890abcdef1234567890abcdef\n";
++          nix.enable = true;
++          system.switch.enable = true;
++
++          hardware.deviceTree = automatic {
++            inherit package database;
++          };
++        };
++
++      testScript = ''
++        machine.start()
++        machine.wait_for_unit("multi-user.target")
++        chids = machine.succeed("systemd-analyze chid")
++        assert "4706856a-1d4b-546c-b2bb-3b363b6fa06b" in chids.lower(), chids
++        marker = machine.succeed("fdtget /sys/firmware/fdt / nixos-test").strip()
++        assert marker == "hwid", marker
 +      '';
 +    }
-+    // lib.optionalAttrs dtAutoEnabled {
-+      deviceTreeAutoKernel = pkgs.runCommand "device-tree-auto-kernel" { } ''
-+        mkdir -p $out
-+        args=(
-+          build
-+          --linux=${config.boot.kernelPackages.kernel}/${config.system.boot.loader.kernelFile}
-+          --stub=${config.systemd.package}/lib/systemd/boot/efi/linux${efiArch}.efi.stub
-+          --efi-arch=${efiArch}
-+          --os-release=
-+          --output=$out/${config.system.boot.loader.kernelFile}
-+        )
-+        while IFS= read -r dtb; do
-+          args+=(--devicetree-auto="$dtb")
-+        done < ${config.system.build.deviceTreeAuto.selectedDTBPaths}
-+        ${
-+          if config.system.build.deviceTreeAuto.hwidDatabase != null then
-+            ''
-+              args+=(--hwids=${config.system.build.deviceTreeAuto.hwidDatabase})
-+            ''
-+          else
-+            ''
-+              args+=(--hwids=)
-+            ''
-+        }
-+        ${pkgs.buildPackages.systemdUkify}/lib/systemd/ukify "''${args[@]}"
++  );
++
++  fullUkiSecureBoot = runTestOn testSystems (
++    { pkgs, ... }:
++    let
++      compatible = "linux,dummy-virt";
++      package = dtbs pkgs compatible "uki";
++      changedPackage = dtbs pkgs compatible "changed";
++      database = hwids pkgs compatible "01234567-89ab-5def-8123-456789abcdef" "qemu.json";
++      rootPartitionLabel = "root";
++    in
++    {
++      name = "device-tree-auto-full-uki-secure-boot";
++      imports = [ (commonTest pkgs) ];
++      meta.teams = [ lib.teams.boot-security ];
++
++      nodes.machine =
++        {
++          config,
++          lib,
++          pkgs,
++          ...
++        }:
++        let
++          certificate = pkgs.autopen.x509.mkSelfSignedCertificate {
++            name = "insecure-test-uefi-certificate-long-lived";
++            signingKey = pkgs.autopen.testSigningKey;
++            certificateParams = {
++              purpose = "code-signing";
++              commonName = "INSECURE TEST CERTIFICATE, DO NOT TRUST";
++              notBefore = "1970-01-01T00:00:00Z";
++              lifetimeDays = 365;
++            };
++            meta.description = "Insecure long-lived test UEFI Secure Boot certificate";
++          };
++          signedUki = pkgs.autopen.authenticode.mkSignedPe {
++            pname = "nixos-auto-signed";
++            version = "1";
++            signingKey = pkgs.autopen.testSigningKey;
++            inherit certificate;
++            peFile = "${config.system.build.uki}/${config.system.boot.loader.ukiFile}";
++            meta.description = "Automatic-DTB NixOS UKI signed with the autopen test key";
++          };
++          checkedUki =
++            pkgs.runCommand "checked-auto-signed-uki"
++              {
++                nativeBuildInputs = [ pkgs.authenticodeCheckHook ];
++                authenticodeCertificate = certificate;
++              }
++              ''
++                mkdir -p $out
++                cp ${signedUki} $out/${config.system.boot.loader.ukiFile}
++              '';
++        in
++        {
++          imports = [ ../modules/image/repart.nix ];
++
++          virtualisation = {
++            directBoot.enable = false;
++            mountHostNixStore = false;
++            useEFIBoot = true;
++            qemu.options = [
++              "-machine"
++              "virt,acpi=off"
++            ];
++          };
++          boot.loader.grub.enable = false;
++
++          system.image.id = "nixos-auto-dtb";
++          system.image.version = "1";
++          virtualisation.fileSystems = lib.mkForce {
++            "/" = {
++              device = "/dev/disk/by-partlabel/${rootPartitionLabel}";
++              fsType = "ext4";
++            };
++          };
++
++          hardware.deviceTree = automatic {
++            inherit package database;
++          };
++          environment.systemPackages = with pkgs; [
++            dtc
++            openssl
++            sbctl
++          ];
++
++          image.repart = {
++            enable = true;
++            name = "device-tree-auto-uki";
++            sectorSize = 512;
++            partitions = {
++              esp = {
++                contents = {
++                  "/EFI/BOOT/BOOT${lib.toUpper config.nixpkgs.hostPlatform.efiArch}.EFI".source =
++                    "${checkedUki}/${config.system.boot.loader.ukiFile}";
++                };
++                repartConfig = {
++                  Type = "esp";
++                  Format = "vfat";
++                  SizeMinBytes = "128M";
++                };
++              };
++              root = {
++                storePaths = [
++                  config.system.build.toplevel
++                  certificate
++                  (autopenPrivateKey pkgs)
++                ];
++                repartConfig = {
++                  Type = "root";
++                  Format = "ext4";
++                  Label = rootPartitionLabel;
++                  Minimize = "guess";
++                };
++              };
++            };
++          };
++        };
++
++      testScript =
++        { nodes, ... }:
++        let
++          certificate = pkgs.autopen.x509.mkSelfSignedCertificate {
++            name = "insecure-test-uefi-certificate-long-lived";
++            signingKey = pkgs.autopen.testSigningKey;
++            certificateParams = {
++              purpose = "code-signing";
++              commonName = "INSECURE TEST CERTIFICATE, DO NOT TRUST";
++              notBefore = "1970-01-01T00:00:00Z";
++              lifetimeDays = 365;
++            };
++            meta.description = "Insecure long-lived test UEFI Secure Boot certificate";
++          };
++          privateKey = autopenPrivateKey pkgs;
++          changedConfig = pkgs.runCommand "ukify-auto-changed.conf" { } ''
++            cp ${nodes.machine.boot.uki.configFile} $out
++            chmod +w $out
++            substituteInPlace $out --replace-fail \
++              ${package}/vendor/board.dtb ${changedPackage}/vendor/board.dtb
++          '';
++          kernelFile = nodes.machine.system.boot.loader.kernelFile;
++          autoKernel = nodes.machine.system.build.deviceTreeAutoKernel;
++          uki = nodes.machine.system.build.uki;
++          ukiFile = nodes.machine.system.boot.loader.ukiFile;
++        in
++        ''
++          import json
++          import os
++          import subprocess
++          import tempfile
++
++          def inspect_uki(path):
++              output = subprocess.check_output([
++                  "${pkgs.buildPackages.systemdUkify}/lib/systemd/ukify",
++                  "--json=short",
++                  "inspect",
++                  path,
++              ], text=True)
++              return json.loads(output)
++
++          def check_marker(expected):
++              marker = machine.succeed("fdtget /sys/firmware/fdt / nixos-test").strip()
++              assert marker == expected, f"expected {expected}, got {marker}"
++
++          def calculate_measurements(config):
++              output = subprocess.check_output([
++                  "${pkgs.buildPackages.systemdUkify}/lib/systemd/ukify",
++                  "build",
++                  "--config=" + config,
++                  "--measure",
++                  "--pcr-banks=sha256",
++                  "--json=short",
++                  "--output=/dev/null",
++              ], text=True)
++              return json.loads(output)
++
++          expected_measurements = calculate_measurements("${nodes.machine.boot.uki.configFile}")
++          changed_measurements = calculate_measurements("${changedConfig}")
++          assert expected_measurements["sha256"][0]["phase"] == "enter-initrd"
++          assert expected_measurements["sha256"][0]["pcr"] == 11
++          assert expected_measurements["sha256"][0]["hash"] != changed_measurements["sha256"][0]["hash"]
++
++          compatibility_sections = inspect_uki("${autoKernel}/${kernelFile}")
++          assert ".cmdline" not in compatibility_sections, compatibility_sections.keys()
++          assert ".initrd" not in compatibility_sections, compatibility_sections.keys()
++
++          full_sections = inspect_uki("${uki}/${ukiFile}")
++          assert ".linux" in full_sections, full_sections.keys()
++          assert ".dtbauto" in full_sections, full_sections.keys()
++          assert ".hwids" in full_sections, full_sections.keys()
++          assert ".cmdline" in full_sections, full_sections.keys()
++          assert ".initrd" in full_sections, full_sections.keys()
++
++          tmp_disk_image = tempfile.NamedTemporaryFile()
++          subprocess.run([
++              "${lib.getExe' nodes.machine.virtualisation.qemu.package "qemu-img"}",
++              "create",
++              "-f",
++              "qcow2",
++              "-b",
++              "${nodes.machine.system.build.image}/${nodes.machine.image.filePath}",
++              "-F",
++              "raw",
++              tmp_disk_image.name,
++          ], check=True)
++          os.environ["NIX_DISK_IMAGE"] = tmp_disk_image.name
++
++          machine.start(allow_reboot=True)
++          machine.wait_for_unit("multi-user.target")
++          check_marker("uki")
++
++          machine.succeed("sbctl create-keys")
++          machine.succeed(
++              "openssl x509 -inform DER -in ${certificate} -outform PEM -out /tmp/autopen.pem"
++          )
++          for hierarchy in ["PK", "KEK", "db"]:
++              machine.succeed(f"install -Dm600 ${privateKey} /var/lib/sbctl/keys/{hierarchy}/{hierarchy}.key")
++              machine.succeed(f"install -Dm644 /tmp/autopen.pem /var/lib/sbctl/keys/{hierarchy}/{hierarchy}.pem")
++          machine.succeed("sbctl enroll-keys --yes-this-might-brick-my-machine")
++
++          machine.reboot()
++          machine.wait_for_unit("multi-user.target")
++          check_marker("uki")
++          bootctl_status = machine.succeed("bootctl status")
++          assert "Secure Boot: enabled" in bootctl_status, bootctl_status
++        '';
++    }
++  );
++
++  installerIso = runTestOn testSystems (
++    { pkgs, ... }:
++    let
++      compatible = "linux,dummy-virt";
++      package = dtbs pkgs compatible "iso";
++      specialPackage = dtbs pkgs compatible "special";
++      database = hwids pkgs compatible "01234567-89ab-5def-8123-456789abcdef" "qemu.json";
++      guestPkgs =
++        if pkgs.stdenv.hostPlatform.isAarch64 then pkgs else pkgs.pkgsCross.aarch64-multiplatform;
++      mkIso =
++        specialOnly:
++        import ../lib/eval-config.nix {
++          system = null;
++          modules = [
++            ../modules/installer/cd-dvd/installation-cd-minimal.nix
++            ../modules/testing/test-instrumentation.nix
++            {
++              nixpkgs = {
++                buildPlatform = pkgs.stdenv.buildPlatform.system;
++                hostPlatform = "aarch64-linux";
++              };
++              isoImage.showConfiguration = lib.mkDefault (!specialOnly);
++              hardware.deviceTree = automatic {
++                inherit package database;
++              };
++              specialisation.other.configuration = {
++                isoImage.showConfiguration = specialOnly;
++                hardware.deviceTree = automatic {
++                  package = specialPackage;
++                  inherit database;
++                  priority = 0;
++                };
++              };
++            }
++            (
++              { pkgs, ... }:
++              {
++                environment.systemPackages = [ pkgs.dtc ];
++              }
++            )
++          ];
++        };
++      iso = mkIso false;
++      specialIso = mkIso true;
++      startCommand =
++        image:
++        let
++          ovmf = guestPkgs.OVMF;
++        in
++        lib.concatStringsSep " " [
++          "${lib.getExe' pkgs.qemu_test "qemu-system-aarch64"}"
++          "-machine virt,gic-version=max,accel=tcg,acpi=off"
++          "-cpu max"
++          "-m 2048"
++          "-netdev user,id=net0"
++          "-device virtio-net-pci,netdev=net0"
++          "-cdrom ${image.config.system.build.isoImage}/iso/${image.config.system.build.isoImage.isoName}"
++          "-drive if=pflash,format=raw,unit=0,readonly=on,file=${ovmf.firmware}"
++          "-drive if=pflash,format=raw,unit=1,readonly=on,file=${ovmf.variables}"
++        ];
++    in
++    {
++      name = "device-tree-auto-installer-iso";
++      imports = [ (commonTest pkgs) ];
++      meta.teams = [ lib.teams.boot-security ];
++      nodes = { };
++      testScript = ''
++        special_kernel = "/boot/${specialIso.config.specialisation.other.configuration.system.build.deviceTreeAutoKernel}/${specialIso.config.specialisation.other.configuration.system.boot.loader.kernelFile}"
++
++        base_machine = create_machine("${startCommand iso}", name="base")
++        base_machine.start()
++        base_machine.wait_for_unit("multi-user.target")
++        marker = base_machine.succeed("fdtget /sys/firmware/fdt / nixos-test").strip()
++        assert marker == "iso", marker
++        base_machine.shutdown()
++
++        special_machine = create_machine("${startCommand specialIso}", name="special")
++        special_machine.start()
++        special_machine.wait_for_unit("multi-user.target")
++        marker = special_machine.succeed("fdtget /sys/firmware/fdt / nixos-test").strip()
++        assert marker == "special", marker
++        grub_config = special_machine.succeed("cat /iso/EFI/BOOT/grub.cfg")
++        assert special_kernel in grub_config, grub_config
++        special_machine.succeed(f"test -f /iso{special_kernel}")
++        special_machine.shutdown()
 +      '';
-+    };
-   };
- 
-   meta.maintainers = with lib.maintainers; [ nikstur ];
++    }
++  );
++
++  verityUki = runTestOn testSystems (
++    { pkgs, ... }:
++    let
++      compatible = "linux,dummy-virt";
++      package = dtbs pkgs compatible "verity";
++      database = hwids pkgs compatible "01234567-89ab-5def-8123-456789abcdef" "qemu.json";
++    in
++    {
++      name = "device-tree-auto-verity-uki";
++      imports = [ (commonTest pkgs) ];
++      meta.teams = [ lib.teams.boot-security ];
++
++      nodes.machine =
++        {
++          config,
++          lib,
++          pkgs,
++          ...
++        }:
++        {
++          imports = [ ../modules/image/repart.nix ];
++
++          virtualisation = {
++            directBoot.enable = false;
++            mountHostNixStore = false;
++            useEFIBoot = true;
++            qemu.options = [
++              "-machine"
++              "virt,acpi=off"
++            ];
++            fileSystems = lib.mkVMOverride { };
++          };
++          fileSystems."/" = {
++            fsType = "tmpfs";
++            options = [ "mode=0755" ];
++          };
++          boot.loader.grub.enable = false;
++
++          hardware.deviceTree = automatic {
++            inherit package database;
++          };
++          environment.systemPackages = [ pkgs.dtc ];
++
++          image.repart = {
++            enable = true;
++            verityStore = {
++              enable = true;
++              ukiPath = "/EFI/BOOT/BOOT${lib.toUpper config.nixpkgs.hostPlatform.efiArch}.EFI";
++            };
++            name = "device-tree-auto-verity";
++            partitions.${config.image.repart.verityStore.partitionIds.esp}.repartConfig = {
++              Type = "esp";
++              Format = "vfat";
++              SizeMinBytes = "128M";
++            };
++          };
++        };
++
++      testScript =
++        { nodes, ... }:
++        ''
++          import os
++          import subprocess
++          import tempfile
++
++          tmp_disk_image = tempfile.NamedTemporaryFile()
++          subprocess.run([
++              "${lib.getExe' nodes.machine.virtualisation.qemu.package "qemu-img"}",
++              "create",
++              "-f",
++              "qcow2",
++              "-b",
++              "${nodes.machine.system.build.image}/${nodes.machine.image.filePath}",
++              "-F",
++              "raw",
++              tmp_disk_image.name,
++          ], check=True)
++          os.environ["NIX_DISK_IMAGE"] = tmp_disk_image.name
++
++          machine.start()
++          machine.wait_for_unit("multi-user.target")
++          marker = machine.succeed("fdtget /sys/firmware/fdt / nixos-test").strip()
++          assert marker == "verity", marker
++          verity_info = machine.succeed("dmsetup info --target verity usr")
++          assert "ACTIVE" in verity_info, verity_info
++        '';
++    }
++  );
++}
+diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
+index 24605b6b7eea..f50dcc905f4d 100644
+--- a/nixos/tests/systemd-boot.nix
++++ b/nixos/tests/systemd-boot.nix
+@@ -403,7 +403,7 @@ in
+             #python
+             ''
+               machine.succeed(
+-                  fr"grep 'devicetree /EFI/nixos/[a-z0-9]\{32\}.*dummy' {" ".join(conf_files)}"
++                  fr"grep 'devicetree /EFI/nixos/[a-z0-9]\{{32\}}.*dummy' {" ".join(conf_files)}"
+               )
+             ''
+           }
