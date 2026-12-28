@@ -1,15 +1,15 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RetroArch falls back to an older core, not referenced by the package
-Date: Mon, 28 Dec 2026 10:40:53 +0000
-Message-ID: <348881.closed.1798454453@nixpkgs.nixlore.dev>
-In-Reply-To: <348881@nixpkgs.nixlore.dev>
-References: <348881@nixpkgs.nixlore.dev>
+Subject: Re: RetroArch / Libretro Bios loading does not seem to work.
+Date: Mon, 28 Dec 2026 10:42:20 +0000
+Message-ID: <255505.c8147599192@nixpkgs.nixlore.dev>
+In-Reply-To: <255505@nixpkgs.nixlore.dev>
+References: <255505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255505#issuecomment-8147599192
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Unable to reproduce and no further replies from author so I am closing this stale issue. Please feel free to re-open or start a new one if the problem persists.
