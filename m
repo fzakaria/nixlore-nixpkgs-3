@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/63] perlPackages.EmailSimple: 2.218 -> 2.220
-Date: Mon, 28 Dec 2026 03:12:44 +0000
-Message-ID: <608321.patch.108656daf2eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/63] perlPackages.EmailMIMEContentType: 1.028 -> 1.029
+Date: Mon, 28 Dec 2026 03:12:45 +0000
+Message-ID: <608321.patch.03de17f7de7c@nixpkgs.nixlore.dev>
 In-Reply-To: <608321@nixpkgs.nixlore.dev>
 References: <608321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/108656daf2eb8bc0f731fd4ac27afc8226b6b3e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/03de17f7de7c3259a8d02233ca8e0c71d8d26193
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,20 +18,20 @@ Assisted-by: OpenAI Codex (GPT-6)
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index bf8e9569c97d..e77d70d2d1ec 100644
+index e77d70d2d1ec..fd3a85d96a06 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -12282,10 +12282,10 @@ with self;
+@@ -12161,10 +12161,10 @@ with self;
  
-   EmailSimple = buildPerlPackage {
-     pname = "Email-Simple";
--    version = "2.218";
-+    version = "2.220";
+   EmailMIMEContentType = buildPerlPackage {
+     pname = "Email-MIME-ContentType";
+-    version = "1.028";
++    version = "1.029";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-Simple-2.218.tar.gz";
--      hash = "sha256-Lc4daP3pnVPbnKQ+IRtpsWm6Lvrs+HpVyzOpM2BHyW0=";
-+      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-Simple-2.220.tar.gz";
-+      hash = "sha256-p1p3rbISS8mwfc++5WYfcHPjUJXAFFEag4aCQ7VktwI=";
+-      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-MIME-ContentType-1.028.tar.gz";
+-      hash = "sha256-55UCRkM/ftbD5P1N8iJ+DyNBE3w8qxmJAY/DcPWBRcQ=";
++      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-MIME-ContentType-1.029.tar.gz";
++      hash = "sha256-c+ycW8Swhi+Xa2ltCDaclarV3Udj5+73BxsYTC62NR8=";
      };
-     propagatedBuildInputs = [ EmailDateFormat ];
+     propagatedBuildInputs = [ TextUnidecode ];
      meta = {
