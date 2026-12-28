@@ -1,77 +1,29 @@
-From: "Esteve Fernandez" <esteve@apache.org>
+From: "o-abreu" <o-abreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] knotless-claude-review: init at 0.22.0
-Date: Tue, 15 Dec 2026 14:52:50 +0000
-Message-ID: <602799.patch.dabf668f35c9@nixpkgs.nixlore.dev>
-In-Reply-To: <602799@nixpkgs.nixlore.dev>
-References: <602799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.sshfs-nvim: init at 2.1.1
+Date: Mon, 28 Dec 2026 13:32:45 +0000
+Message-ID: <608483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602799/commits/dabf668f35c93bd543f8cf0c0dc8761a7f4063f8
-X-GitHub-Login: esteve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608483
+X-GitHub-Login: o-abreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228133245.dRV0km0gHF5ieY-KiyEQoGOyXGuBwFkEZSMmzCuFrRc@z>
 
-Signed-off-by: Esteve Fernandez <esteve@apache.org>
+## Things done
+
+Adds [sshfs.nvim](https://github.com/uhs-robert/sshfs.nvim), a Neovim SSHFS/SSH integration: mounts hosts from `~/.ssh/config` with ControlMaster-based auth, multi-mount support, and auto-detected picker integrations (snacks/telescope/fzf-lua/mini/oil/yazi/nnn/ranger/lf/neo-tree/nvim-tree/netrw).
+
+- Generated entry via `vim-plugins-updater add "uhs-robert/sshfs.nvim"`.
+- `runtimeDeps` override for the `sshfs` binary (checked by the plugin's `:checkhealth sshfs`).
+- Not to be confused with the already-packaged `remote-sshfs-nvim` (nosduco) — a distinct plugin from a different author with a different architecture (SSH-first ControlMaster auth, multi-mount, zero Lua dependencies).
+
+- Added a NEWS entry? no
+- Tested locally? yes — `nix build .#vimPlugins.sshfs-nvim` (neovimRequireCheckHook passes for all `sshfs.*` modules)
+- Consecutive build succeeded? yes
+- Tested basic functionality? yes — in daily use via a local flake input packaging of the same revision
+
 ---
- .../kn/knotless-claude-review/package.nix     | 51 +++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/kn/knotless-claude-review/package.nix
-
-diff --git a/pkgs/by-name/kn/knotless-claude-review/package.nix b/pkgs/by-name/kn/knotless-claude-review/package.nix
-new file mode 100644
-index 000000000000..e8ff7fb11d18
---- /dev/null
-+++ b/pkgs/by-name/kn/knotless-claude-review/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  knotless,
-+  makeBinaryWrapper,
-+  nodejs,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "knotless-claude-review";
-+  inherit (knotless) version src;
-+
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+  ];
-+
-+  buildInputs = [
-+    nodejs
-+  ];
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  # As upstream's deploy/build-client.sh ships it, with the knotless-mcp
-+  # it reads pulls through from the same release
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 crates/knotless-agent/claude-review $out/libexec/knotless-claude-review
-+    patchShebangs --host $out/libexec/knotless-claude-review
-+    makeWrapper $out/libexec/knotless-claude-review $out/bin/knotless-claude-review \
-+      --set-default KNOTLESS_MCP ${lib.getExe' knotless "knotless-mcp"}
-+
-+    runHook postInstall
-+  '';
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  meta = {
-+    description = "Review knotless pulls with Claude Code, for knotless-agent";
-+    longDescription = ''
-+      The command `knotless-agent review --command knotless-claude-review`
-+      runs to review a pull with Claude Code. It needs `claude` on PATH, or
-+      named by the CLAUDE environment variable.
-+    '';
-+    inherit (knotless.meta) homepage changelog license;
-+    maintainers = [ lib.maintainers.esteve ];
-+    mainProgram = "knotless-claude-review";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/608483
+base-commit: 2a3bc6059cce03a1dfc4e30c7d30df0847238486
