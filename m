@@ -1,15 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lue: 0.5.0 -> 0.6.0
-Date: Mon, 28 Dec 2026 03:29:52 +0000
-Message-ID: <605278.merged.1798428592@nixpkgs.nixlore.dev>
-In-Reply-To: <605278@nixpkgs.nixlore.dev>
-References: <605278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tempora_lgc: use installFonts
+Date: Mon, 28 Dec 2026 03:30:49 +0000
+Message-ID: <608257.rc5070083033@nixpkgs.nixlore.dev>
+In-Reply-To: <608257.patch.f7318119566b@nixpkgs.nixlore.dev>
+References: <608257@nixpkgs.nixlore.dev> <608257.patch.f7318119566b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605278
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608257#discussion_r5070083033
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a4d8914b2ee1efc36327617e86401705ccd8166.
+> diff --git a/pkgs/by-name/te/tempora_lgc/package.nix b/pkgs/by-name/te/tempora_lgc/package.nix
+> @@ -22,17 +28,10 @@ let
+> [...]
+> -  inherit nativeBuildInputs;
+> -  inherit srcs;
+> -  installPhase = ''
+> -    mkdir -p "$out/share/fonts/opentype/public"
+> -    cp ${toString srcs} "$out/share/fonts/opentype/public"
+> -  '';
+> +
+> +
+
+Apparently, `nixfmt` doesn't allow double empty lines?
