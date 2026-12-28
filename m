@@ -1,25 +1,29 @@
-From: "gabrielaguiar96" <gabrielaguiar96@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.xone: 0.5.8 -> 0.6.0
-Date: Sun, 27 Dec 2026 11:36:15 +0000
-Message-ID: <606604.c8119355551@nixpkgs.nixlore.dev>
-In-Reply-To: <606604@nixpkgs.nixlore.dev>
-References: <606604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: support darwin
+Date: Mon, 28 Dec 2026 19:57:20 +0000
+Message-ID: <604033.rc5078206827@nixpkgs.nixlore.dev>
+In-Reply-To: <604033.patch.c4b9caa87565@nixpkgs.nixlore.dev>
+References: <604033@nixpkgs.nixlore.dev> <604033.patch.c4b9caa87565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606604#issuecomment-8119355551
-X-GitHub-Login: gabrielaguiar96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#discussion_r5078206827
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227113615.zxX3oy7EnddfWojCzUMPPeXkJuvIEIfJxGlakQ4Zp78@z>
 
-I help maintain xone. Could this go straight to 0.6.1? It fixes a [regression in 0.6.0](https://github.com/dlundqvist/xone/releases/tag/v0.6.1): with the first-generation adapter (`045e:02e6`), paired controllers didn't reconnect after a reboot.
+> diff --git a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
+> @@ -18,30 +19,35 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+> -    python-mpv-jsonipc
+> -    requests
+> +  dependencies =
+> +    with python3Packages;
+> +    [
+> +      jellyfin-apiclient-python
+> +      python3Packages.mpv
+> +      pillow
 
-```nix
-version = "0.6.1";
-hash = "sha256-fSxR+lW9yH1CElmBn95wKSxJcXIxQgpsTzxrglc09rU=";
+```suggestion
 ```
-
-I calculated the hash from the tag with a script that also gives the right hashes for 0.5.8 and 0.6.0, but I haven't built the Nix package.
-
-Updating to 0.6.0 or later also fixes `linuxKernel.packages.linux_7_4.xone`: 0.5.8 [doesn't build](https://hydra.nixos.org/build/358253379) on Linux 7.4, which removed `snd_card_free_on_error()`.
+nit
