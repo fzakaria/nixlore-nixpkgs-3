@@ -1,18 +1,15 @@
-From: "tulku" <tulku@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] authentik: 2026.5.6 -> 2026.8.7
-Date: Sun, 27 Dec 2026 15:33:11 +0000
-Message-ID: <580618.c8123906104@nixpkgs.nixlore.dev>
-In-Reply-To: <580618@nixpkgs.nixlore.dev>
-References: <580618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-gmessages: 26.12 -> 0.2612.0
+Date: Mon, 28 Dec 2026 17:59:18 +0000
+Message-ID: <608428.c8159372528@nixpkgs.nixlore.dev>
+In-Reply-To: <608428@nixpkgs.nixlore.dev>
+References: <608428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580618#issuecomment-8123906104
-X-GitHub-Login: tulku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608428#issuecomment-8159372528
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227153311.4fsdNAdvt-Ws_LsIM3NYhPXWOFKmL8F0eo3aW_kLe5c@z>
 
-Thanks! 2026.8 doesn't depend on OpenTelemetry, so it isn't blocked by the logfire update. It may still be worth merging this PR on 2026.8.x (2026.8.7 is the latest) with the no-FIPS patch.
-
-authentik has to be upgraded one major release at a time (https://docs.goauthentik.io/install-config/upgrade/), so users on 2026.5 need a 2026.8 step in nixpkgs before 2026.11 anyway.
+#607095
