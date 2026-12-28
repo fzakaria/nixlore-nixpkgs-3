@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.11] python3Packages.oelint-parser: 8.14.0 -> 8.14.1, oelint-adv: 9.16.0 -> 9.16.1
-Date: Mon, 28 Dec 2026 11:13:48 +0000
-Message-ID: <608416.merged.1798456428@nixpkgs.nixlore.dev>
-In-Reply-To: <608416@nixpkgs.nixlore.dev>
-References: <608416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] papertracker: init at 7.5.1.1348
+Date: Mon, 28 Dec 2026 11:13:50 +0000
+Message-ID: <585602.c8148370678@nixpkgs.nixlore.dev>
+In-Reply-To: <585602@nixpkgs.nixlore.dev>
+References: <585602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608416
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585602#issuecomment-8148370678
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 7430178d36ce3548ab683c239f97b9414262bcbe.
+Seems like a good package for @NixOS/xr to take a look at
