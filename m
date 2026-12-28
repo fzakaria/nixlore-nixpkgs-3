@@ -1,63 +1,50 @@
-From: "Alex Epelde" <alex@epelde.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/unpackerr: harden systemd unit
+Subject: [PATCH 0/1] python3Packages.jamo: cleanup, fix
 Date: Mon, 28 Dec 2026 16:41:01 +0000
-Message-ID: <608567.patch.2057099975ae@nixpkgs.nixlore.dev>
-In-Reply-To: <608567@nixpkgs.nixlore.dev>
-References: <608567@nixpkgs.nixlore.dev>
+Message-ID: <608568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608567/commits/2057099975aee9564a3908d9bc4f428f3b481082
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608568
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/unpackerr.nix | 34 +++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
 
-diff --git a/nixos/modules/services/misc/unpackerr.nix b/nixos/modules/services/misc/unpackerr.nix
-index 710c44346b66..6dcae61a16cf 100644
---- a/nixos/modules/services/misc/unpackerr.nix
-+++ b/nixos/modules/services/misc/unpackerr.nix
-@@ -82,6 +82,40 @@ in
-           ];
-           Restart = "always";
-           RestartSec = 10;
-+
-+          # Hardening
-+          CapabilityBoundingSet = [ "" ];
-+          DeviceAllow = [ "" ];
-+          LockPersonality = true;
-+          MemoryDenyWriteExecute = true;
-+          NoNewPrivileges = true;
-+          PrivateDevices = true;
-+          PrivateTmp = true;
-+          PrivateUsers = true;
-+          ProtectClock = true;
-+          ProtectControlGroups = true;
-+          ProtectHome = true;
-+          ProtectHostname = true;
-+          ProtectKernelLogs = true;
-+          ProtectKernelModules = true;
-+          ProtectKernelTunables = true;
-+          ProtectProc = "invisible";
-+          ProtectSystem = "full";
-+          RemoveIPC = true;
-+          RestrictAddressFamilies = [
-+            "AF_UNIX"
-+            "AF_INET"
-+            "AF_INET6"
-+          ];
-+          RestrictNamespaces = true;
-+          RestrictRealtime = true;
-+          RestrictSUIDSGID = true;
-+          SystemCallArchitectures = "native";
-+          SystemCallErrorNumber = "EPERM";
-+          SystemCallFilter = [
-+            "@system-service"
-+            "~@privileged"
-+          ];
-         };
-       };
-     };
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608568
+base-commit: 2c25cd506f4020b3ff30467900a0c485cad8d622
