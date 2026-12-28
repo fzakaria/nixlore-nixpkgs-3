@@ -1,16 +1,24 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtl: fix build
-Date: Mon, 28 Dec 2026 11:58:26 +0000
-Message-ID: <608069.c8149469628@nixpkgs.nixlore.dev>
-In-Reply-To: <608069@nixpkgs.nixlore.dev>
-References: <608069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] phpPackages.phan: 6.0.11 -> 6.1.1
+Date: Mon, 28 Dec 2026 12:51:39 +0000
+Message-ID: <608463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608069#issuecomment-8149469628
-X-GitHub-Login: seberm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608463
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228115826.D0pdi_OPxdy66nlUhfFf-w7DXH5ekupBzYhKurlNI-I@z>
 
-@mdaniels5757 The aarch64-linux failure may be a flaky test, which failed on Hydra's aarch64-linux before (https://hydra.nixos.org/build/352530216). I pushed a fix: https://github.com/NixOS/nixpkgs/pull/608069/changes/128eb317ba6bf996a3e302c13d1619b551443d53. Could you please re-run aarch64-linux? If it still fails, could you share the log? Thanks!
+Bot-based backport to `release-26.11`, triggered by a label in #608351.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608463
+base-commit: 5f0ecc14c7ae00f019d8ac4bbbeceb94c380d430
