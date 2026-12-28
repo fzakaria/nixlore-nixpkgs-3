@@ -1,16 +1,20 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.ghc9103DebianBinary: init
-Date: Mon, 28 Dec 2026 14:44:26 +0000
-Message-ID: <607234.c8153945004@nixpkgs.nixlore.dev>
-In-Reply-To: <607234@nixpkgs.nixlore.dev>
-References: <607234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] abseil-cpp_2026*: add {cmake,pkg}ConfigModules and tests
+Date: Mon, 28 Dec 2026 14:45:15 +0000
+Message-ID: <608481.c8153967063@nixpkgs.nixlore.dev>
+In-Reply-To: <608481@nixpkgs.nixlore.dev>
+References: <608481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607234#issuecomment-8153945004
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608481#issuecomment-8153967063
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228144426.3NrYcb16m3lk3FsiIIVgD0Xl-uJaab-ghSa3xNuGEf4@z>
 
-(there's some things that could *really* be improved about the derivation, but the issues i'm thinking of are also present in the current `haskell.compiler.ghc966DebianBinary`, so better to nitpick away at that after this is merged)
+> Does it really make sense to hard-code all those module names?
+
+I think it makes as much sense to list a large number of modules as it does a small one.
+In my experience so far there are only a few packages (cloud stuff) that have excessive module counts like this, and I value the consistency of providing them all as valid metadata.
+
+But feel free to close if you think it's not useful enough.
