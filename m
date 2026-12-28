@@ -1,50 +1,16 @@
-From: "thomas-zahner" <thomas-zahner@users.noreply.github.com>
+From: "lucsoft" <lucsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update lychee 0.25.0
-Date: Mon, 28 Dec 2026 11:42:46 +0000
-Message-ID: <608431@nixpkgs.nixlore.dev>
+Subject: Re: Bottle Bug again: "winegstreamer: failed to create decodebin, are 64-bit GStreamer "base" plugins installed?" Seeing this error with Bottles when running a game
+Date: Mon, 28 Dec 2026 12:13:50 +0000
+Message-ID: <551802.c8149856955@nixpkgs.nixlore.dev>
+In-Reply-To: <551802@nixpkgs.nixlore.dev>
+References: <551802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608431
-X-GitHub-Login: thomas-zahner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551802#issuecomment-8149856955
+X-GitHub-Login: lucsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228114246.SqnzwhrANVDFoBlpBG7DeDb40tDbbi9pQ76k9-ELSIU@z>
+Message-ID: <20261228121350.4zer7_YXfQdWCLJ3oUueH4AizeZJCe_WHsSNYCJi2Hk@z>
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/608431
-base-commit: aaa1c6131b5e3ce85edb6c22142eb6cdc6de3bc0
+Looks like I have the same problem, but with a different game (Industry Giant 2, no MP3 music). My workaround is simply to set `GST_PLUGIN_SYSTEM_PATH_1_0=/usr/lib/gstreamer-1.0:/usr/lib32/gstreamer-1.0`, then it works. The problem seems to be that Bottles limits the system environment and therefore doesn't find it, and we would need to patch Bottles for this, to add it to the list by default.
