@@ -1,73 +1,19 @@
-From: "Thomas Murphy" <139811069+thomasmurph@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] texassolver: init at 0.2.0-unstable-2026-11-06
-Date: Mon, 28 Dec 2026 16:39:37 +0000
-Message-ID: <608565.patch.7c00f5a2680f@nixpkgs.nixlore.dev>
-In-Reply-To: <608565@nixpkgs.nixlore.dev>
-References: <608565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: backport upstream mp3 encoder patch
+Date: Mon, 28 Dec 2026 16:44:41 +0000
+Message-ID: <608563.r6533437762@nixpkgs.nixlore.dev>
+In-Reply-To: <608563@nixpkgs.nixlore.dev>
+References: <608563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608565/commits/7c00f5a2680fe4a5e9176a1a9bc169a7f9de7400
-X-GitHub-Login: thomasmurph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608563#pullrequestreview-6533437762
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6)
----
- pkgs/by-name/te/texassolver/package.nix | 47 +++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/te/texassolver/package.nix
+Changes requested.
 
-diff --git a/pkgs/by-name/te/texassolver/package.nix b/pkgs/by-name/te/texassolver/package.nix
-new file mode 100644
-index 000000000000..d91dcd984d70
---- /dev/null
-+++ b/pkgs/by-name/te/texassolver/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  qt5,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "texassolver";
-+  version = "0.2.0-unstable-2026-11-06";
-+
-+  src = fetchFromGitHub {
-+    owner = "bupticybee";
-+    repo = "TexasSolver";
-+    rev = "00f4f16d1c11af53d3b32d04f27432616d50cdde";
-+    hash = "sha256-+YlVRnbp8METXEdH50+9CW3lGwjb31IJLRkq19hsMJE=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    qt5.qmake
-+    qt5.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [ qt5.qtbase ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 TexasSolverGui -t "$out/bin"
-+    install -Dm644 resources/desktop/TexasSolverGui.desktop -t "$out/share/applications"
-+    install -Dm644 imgs/texassolver_logo.png -t "$out/share/icons/hicolor/128x128/apps"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Graphical game theory optimal solver for Texas Hold'em and short deck poker";
-+    homepage = "https://github.com/bupticybee/TexasSolver";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = [ lib.maintainers.thomasmurph ];
-+    mainProgram = "TexasSolverGui";
-+    platforms = lib.platforms.linux;
-+  };
-+}
+The PR's base branch is set to `master`, but this PR causes 8033 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
