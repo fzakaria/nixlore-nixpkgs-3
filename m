@@ -1,15 +1,15 @@
-From: "kabiroberai" <kabiroberai@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-apple-macros: 1.4.1 -> 1.5.0
-Date: Mon, 28 Dec 2026 15:12:17 +0000
-Message-ID: <606792.c8154727575@nixpkgs.nixlore.dev>
-In-Reply-To: <606792@nixpkgs.nixlore.dev>
-References: <606792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.optiland: 0.7.0 -> 0.7.1
+Date: Mon, 28 Dec 2026 15:12:28 +0000
+Message-ID: <606405.merged.1798470748@nixpkgs.nixlore.dev>
+In-Reply-To: <606405@nixpkgs.nixlore.dev>
+References: <606405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606792#issuecomment-8154727575
-X-GitHub-Login: kabiroberai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606405
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@reckenrode indeed, you should be good to exclude FoundationMacros on Darwin hosts. Think they’re still needed on Linux for the xtool derivation.
+Merged into master as c6cc4e4900d483ce4d6ac2b0cfa51cc1ecf7c35f.
