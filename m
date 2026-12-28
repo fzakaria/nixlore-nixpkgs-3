@@ -1,49 +1,40 @@
-From: "MarlinMr" <MarlinMr@users.noreply.github.com>
+From: "MarlinMr" <51798819+MarlinMr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vim: 9.2.1252 -> 9.2.1611
-Date: Mon, 28 Dec 2026 11:39:35 +0000
-Message-ID: <608429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vim: 9.2.1252 -> 9.2.1611
+Date: Mon, 28 Dec 2026 11:39:36 +0000
+Message-ID: <608429.patch.671072930613@nixpkgs.nixlore.dev>
+In-Reply-To: <608429@nixpkgs.nixlore.dev>
+References: <608429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608429/commits/67107293061312326e60d44bbb12c6ae6aca4d23
 X-GitHub-Login: MarlinMr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608429
-base-commit: 310953000f22b59b61974296ee4ebd4d0236a7e0
+ pkgs/applications/editors/vim/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
+index fcf1ebcab064..ed209502611d 100644
+--- a/pkgs/applications/editors/vim/common.nix
++++ b/pkgs/applications/editors/vim/common.nix
+@@ -4,7 +4,7 @@
+   stdenv,
+ }:
+ rec {
+-  version = "9.2.1252";
++  version = "9.2.1611";
+ 
+   outputs = [
+     "out"
+@@ -15,7 +15,7 @@ rec {
+     owner = "vim";
+     repo = "vim";
+     rev = "v${version}";
+-    hash = "sha256-k5Na69KYXb7kxajpJFv9+vBymApaio7TwHrETudAGrk=";
++    hash = "sha256-tQCYrjRXctailxTlWv6udPcjF8iYyqFEYxY7DC8E148=";
+   };
+ 
+   enableParallelBuilding = true;
