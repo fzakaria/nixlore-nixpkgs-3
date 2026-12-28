@@ -1,42 +1,27 @@
-From: "Anish Pallati" <i@anish.land>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] openssh_gssapi: 10.6p2 -> 10.7p2
-Date: Mon, 28 Dec 2026 23:21:39 +0000
-Message-ID: <608718.patch.94d371a3f7c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] openssh: clean up and move to by-name
+Date: Mon, 28 Dec 2026 23:22:22 +0000
+Message-ID: <608718.r6537792647@nixpkgs.nixlore.dev>
 In-Reply-To: <608718@nixpkgs.nixlore.dev>
 References: <608718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718/commits/94d371a3f7c7b7b9a5d1ea5c2763dcea66542822
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718#pullrequestreview-6537792647
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228232222.3LY0IfSA34QboRY3ETApD9WcnAQkUN6FeG1BkE6ZrVc@z>
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- pkgs/by-name/op/openssh/gssapi.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/op/openssh/gssapi.nix b/pkgs/by-name/op/openssh/gssapi.nix
-index 2a1736022141..63292adccb69 100644
---- a/pkgs/by-name/op/openssh/gssapi.nix
-+++ b/pkgs/by-name/op/openssh/gssapi.nix
-@@ -1,14 +1,14 @@
- import ./generic.nix {
-   pname = "openssh-with-gssapi";
--  version = "10.6p2";
--  hash = "sha256-muRIcgkM8vBrPPn/FH5/FvMJZxNAdj7S+ZJIOYrinVs=";
-+  version = "10.7p2";
-+  hash = "sha256-FvkQB64LlzC6+qLV8uzwheA+gV0sQoPDJbS/uyDRJGA=";
-   extraDesc = " with GSSAPI support";
- 
-   extraPatches = fetchpatch: [
-     (fetchpatch {
-       name = "gssapi.patch";
--      url = "https://salsa.debian.org/ssh-team/openssh-gssapi/raw/debian/1%2510.6p1-1/debian/patches/gssapi.patch";
--      hash = "sha256-/gxGxXHyXo4xJXdoZiGSvKfej3Uws1vuzZUZXgZ2UwY=";
-+      url = "https://salsa.debian.org/ssh-team/openssh-gssapi/raw/debian/1%2510.7p2-1/debian/patches/gssapi.patch";
-+      hash = "sha256-WdXBUczGGSmM2fmr72+2wUtOEB2/1PpSbORoCzMxzvY=";
-     })
-   ];
- }
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
