@@ -1,18 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] surrealdb: 3.0.0 -> 3.3.5; surrealdb-surrealkv: 3.0.0 -> 4.0.0
-Date: Sat, 07 Nov 2026 00:30:44 +0000
-Message-ID: <584181.c6699613388@nixpkgs.nixlore.dev>
-In-Reply-To: <584181@nixpkgs.nixlore.dev>
-References: <584181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nixos/journald: add namespaces option
+Date: Mon, 28 Dec 2026 01:45:10 +0000
+Message-ID: <570239.r6525061591@nixpkgs.nixlore.dev>
+In-Reply-To: <570239@nixpkgs.nixlore.dev>
+References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584181#issuecomment-6699613388
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239#pullrequestreview-6525061591
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261107003044.HzFDWgCs4sH18eQKE-216Yh4fi37HgXG5IxXrFFmkVY@z>
+Message-ID: <20261228014510.gESZtb4z7vUhLdyGH4FjgfalWFL_EvR7sJOFl0lyTQo@z>
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/overrideattrs-with-callpackage-does-not-respect-module-args/81008/5
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>
