@@ -1,47 +1,34 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "manojmanivannan" <manojmanivannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 1.19.2 -> 1.20.0
-Date: Tue, 29 Dec 2026 15:42:14 +0000
-Message-ID: <605561.c8190905136@nixpkgs.nixlore.dev>
-In-Reply-To: <605561@nixpkgs.nixlore.dev>
-References: <605561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tailremote: init at 2.5.1
+Date: Mon, 28 Dec 2026 19:12:41 +0000
+Message-ID: <608618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605561#issuecomment-8190905136
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608618
+X-GitHub-Login: manojmanivannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228191241.KExBxDPlG3ABwjBvJOc9DX0grIZpdfTYXiVER1CG6l4@z>
 
-@llakala 
-I've had a test fail one time on `aarch64-darwin` but after that I couldn't replicate it again (I do have the sandbox disabled I think as it currently is broken for me). Do I disable that one as well?
+Adds tailremote 2.5.1, a native Wayland remote desktop host that streams over
+WebRTC via Tailscale or LAN. Built from upstream's CMake project; installs the
+web UI, a systemd user unit and a desktop entry.
 
-```sh
-error: builder for '/nix/store/2w95sggdgn6fvplhzqxq54xir9apjqmz-gleam-1.20.0-rc3.drv' failed with exit code 101;
-       last 25 log lines:
-       > test tests::escript_without_main_function ... ok
-       > test tests::export_package_interface_generates_file_at_given_path ... ok
-       >    Compiled in 0.80s
-       > test tests::escript_with_wrong_arity_main_function ... ok
-       > test tests::test_deno_specific_configuration ... ok
-       > Hello, Joe!
-       > test tests::escript_success ... ok
-       >     Checked in 0.37s
-       > test tests::package_interface ... ok
-       >
-       > failures:
-       >
-       > ---- tests::unicode_path stdout ----
-       >
-       > thread 'tests::unicode_path' (4808990) panicked at test-commands/src/tests.rs:339:6:
-       > called `Result::unwrap()` on an `Err` value: Error { kind: NotFound, message: "Path \"/nix/var/nix/b/5gjw8yclcl98qczlcgbbsnrvyb/source/test-commands/packages/hello_joe/build/prod/erlang/hello_joe/ebin/hello_joe@@main.bea#\" does not exist or you don't have access!" }
-       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-       >
-       >
-       > failures:
-       >     tests::unicode_path
-       >
-       > test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 1.15s
-       >
-       > error: test failed, to rerun pass `-p test-commands --lib`
-       For full logs, run:
-             nix log /nix/store/2w95sggdgn6fvplhzqxq54xir9apjqmz-gleam-1.20.0-rc3.drv```
+Things done:
+- [x] Follows CONTRIBUTING.md and the automation/AI policy.
+- [x] Built on x86_64-linux.
+- [x] Basic functionality tested: --version, --help, and headless Hub render.
+- [x] Tested connection from macos tailremote client
+- [ ] nixpkgs-review not run.
+
+AI assistance: Claude Code (deepseek-v4.1-flash) was used to draft this
+package; the submitter reviewed and tested it. Commits carry an Assisted-by
+trailer.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+Reviewed by Human
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608618
+base-commit: be060dfaf3b33c39b83b18f2cac84a008e134783
