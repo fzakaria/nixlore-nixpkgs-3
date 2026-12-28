@@ -1,123 +1,55 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] geargrafx: init at 1.9.1
-Date: Wed, 30 Dec 2026 18:26:31 +0000
-Message-ID: <609523.patch.9cd6372bce1e@nixpkgs.nixlore.dev>
-In-Reply-To: <609523@nixpkgs.nixlore.dev>
-References: <609523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] naja: 0.4.1 -> 0.8.15
+Date: Mon, 28 Dec 2026 13:00:01 +0000
+Message-ID: <608469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609523/commits/9cd6372bce1e05edb2b002eed41025c55f862036
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608469
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228130001.-UYXQLBROwdcXTbBDV0dFUkk1wO_fHupAtnYj2HRCwo@z>
 
-Assisted-by: Claude Code (Claude Opus 5.6)
+No changelog: https://github.com/keplertech/naja/releases/tag/v0.8.15
+Diff: https://github.com/keplertech/naja/compare/v0.4.1...v0.8.15
+
+This solves previously existing error in #588231
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ge/geargrafx/package.nix | 97 +++++++++++++++++++++++++++
- 1 file changed, 97 insertions(+)
- create mode 100644 pkgs/by-name/ge/geargrafx/package.nix
-
-diff --git a/pkgs/by-name/ge/geargrafx/package.nix b/pkgs/by-name/ge/geargrafx/package.nix
-new file mode 100644
-index 000000000000..cc49c076c6d0
---- /dev/null
-+++ b/pkgs/by-name/ge/geargrafx/package.nix
-@@ -0,0 +1,97 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  libGL,
-+  makeBinaryWrapper,
-+  nix-update-script,
-+  pkg-config,
-+  sdl3,
-+  versionCheckHook,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "geargrafx";
-+  version = "1.9.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "drhelius";
-+    repo = "Geargrafx";
-+    tag = finalAttrs.version;
-+    hash = "sha256-oJqVRlMgaeBvuyVNEEjpm2HD4I/q2e3EbLvW6ic+d9k=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  postPatch = ''
-+    substituteInPlace platforms/linux/debian/geargrafx.desktop \
-+      --replace-fail /usr/games/geargrafx geargrafx
-+  '';
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    pkg-config
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ makeBinaryWrapper ];
-+
-+  buildInputs = [ sdl3 ] ++ lib.optionals stdenv.hostPlatform.isLinux [ libGL ];
-+
-+  makeFlags = [
-+    "-C"
-+    "platforms/${if stdenv.hostPlatform.isDarwin then "macos" else "linux"}"
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+    "CXX=${stdenv.cc.targetPrefix}c++"
-+    "GIT_VERSION=${finalAttrs.version}"
-+  ];
-+
-+  # Tests involve copyrighted ROMs
-+  doCheck = false;
-+
-+  installPhase = ''
-+    runHook preInstall
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+    install -Dm755 platforms/linux/geargrafx -t $out/lib/geargrafx
-+    install -Dm644 platforms/shared/gamecontrollerdb.txt -t $out/lib/geargrafx
-+    cp -r platforms/shared/desktop/shaders $out/lib/geargrafx/
-+    mkdir -p $out/lib/geargrafx/mcp $out/bin
-+    cp -r platforms/shared/desktop/mcp/resources $out/lib/geargrafx/mcp/
-+    ln -s ../lib/geargrafx/geargrafx $out/bin/geargrafx
-+
-+    install -Dm644 platforms/linux/debian/geargrafx.desktop -t $out/share/applications
-+    install -Dm644 platforms/linux/debian/geargrafx.xml -t $out/share/mime/packages
-+    for size in 16 24 32 48 64 128 256 512; do
-+      install -Dm644 platforms/shared/desktop/icons/geargrafx-$size.png \
-+        $out/share/icons/hicolor/''${size}x''${size}/apps/geargrafx.png
-+    done
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    make "''${makeFlags[@]}" bundle
-+    mkdir -p $out/Applications
-+    cp -r platforms/macos/Geargrafx.app $out/Applications/
-+    makeWrapper $out/Applications/Geargrafx.app/Contents/MacOS/geargrafx $out/bin/geargrafx
-+  ''
-+  + ''
-+    installManPage platforms/linux/debian/geargrafx.6
-+
-+    runHook postInstall
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  enableParallelBuilding = true;
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "PC Engine, TurboGrafx-16, SuperGrafx and CD-ROM² emulator and debugger";
-+    homepage = "https://github.com/drhelius/Geargrafx";
-+    changelog = "https://github.com/drhelius/Geargrafx/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ keenanweaver ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    mainProgram = "geargrafx";
-+    mainDarwinApp = "Geargrafx.app";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/608469
+base-commit: afc62e43e1e0d5c33c89284d32995a94268d79fa
