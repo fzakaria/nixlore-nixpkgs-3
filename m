@@ -1,19 +1,31 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xvfb: miscellaneous cleanup
-Date: Mon, 28 Dec 2026 23:54:27 +0000
-Message-ID: <606994.r6538033695@nixpkgs.nixlore.dev>
-In-Reply-To: <606994@nixpkgs.nixlore.dev>
-References: <606994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.11] keychron-udev-rules: stop exposing key presses through hidraw
+Date: Mon, 28 Dec 2026 23:54:37 +0000
+Message-ID: <608730.c8168355224@nixpkgs.nixlore.dev>
+In-Reply-To: <608730@nixpkgs.nixlore.dev>
+References: <608730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606994#pullrequestreview-6538033695
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608730#issuecomment-8168355224
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-built cherry-picked onto master on all three major platforms. diff looks good and diffoscope reports no differences from dropping the unused inputs. thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+Command: `nixpkgs-review pr 608730 --tests --skip-package nixos-install-tools`
+Commit: `eb4febdb272f303667cbfcf3dbf7378694040c7c`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  ✅ 1 package built:
+
+- keychron-udev-rules
