@@ -1,12 +1,12 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libcaca: enable strictDeps
-Date: Mon, 28 Dec 2026 22:51:09 +0000
-Message-ID: <608701.patch.f65a8dc6fb01@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] libcaca: enable structuredAttrs
+Date: Mon, 28 Dec 2026 22:51:10 +0000
+Message-ID: <608701.patch.7348f0c02f85@nixpkgs.nixlore.dev>
 In-Reply-To: <608701@nixpkgs.nixlore.dev>
 References: <608701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608701/commits/f65a8dc6fb01ae4c2525de06574e4dc79d0cf175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608701/commits/7348f0c02f85aecd157a3b92db9c1d8ce7cfcb9e
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/li/libcaca/package.nix b/pkgs/by-name/li/libcaca/package.nix
-index d233cdabfe87..aa87eaae3377 100644
+index aa87eaae3377..4101a095ee19 100644
 --- a/pkgs/by-name/li/libcaca/package.nix
 +++ b/pkgs/by-name/li/libcaca/package.nix
-@@ -47,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
-     libxext
-   ];
+@@ -72,6 +72,8 @@ stdenv.mkDerivation (finalAttrs: {
+     mv $bin/bin/caca-config $dev/bin/caca-config
+   '';
  
-+  strictDeps = true;
++  __structuredAttrs = true;
 +
-   outputs = [
-     "bin"
-     "dev"
+   meta = {
+     homepage = "http://caca.zoy.org/wiki/libcaca";
+     description = "Graphics library that outputs text instead of pixels";
