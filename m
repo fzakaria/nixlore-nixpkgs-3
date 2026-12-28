@@ -1,37 +1,30 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvaf: pin to llvmPackages_22
-Date: Mon, 28 Dec 2026 17:02:20 +0000
-Message-ID: <608581.patch.686d3c109c1d@nixpkgs.nixlore.dev>
-In-Reply-To: <608581@nixpkgs.nixlore.dev>
-References: <608581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.triton: fix CUDA tool lookup and SM 8.9 GPU checks
+Date: Mon, 28 Dec 2026 16:31:06 +0000
+Message-ID: <608562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608581/commits/686d3c109c1d3d07bd94f8b80eab1be294a355dd
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608562
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228163106.ZV2GTSr_KBKCtEPyasJLF62IlYVHa7M7fTXtrGMIXis@z>
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+https://hydra.nixos-cuda.org/build/1640327
+
+https://github.com/triton-lang/triton/pull/11666
+
+https://github.com/triton-lang/triton/pull/13010
+
+
+## Things done
+
+- Built on platform:
+  - [x] aarch64-linux
+
+Assisted-by: Freehand (OpenAI gpt-6.3-astra)
+
 ---
- pkgs/by-name/op/openvaf/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/op/openvaf/package.nix b/pkgs/by-name/op/openvaf/package.nix
-index 5eed8cc47f9f..82801879b972 100644
---- a/pkgs/by-name/op/openvaf/package.nix
-+++ b/pkgs/by-name/op/openvaf/package.nix
-@@ -3,9 +3,12 @@
-   rustPlatform,
-   fetchFromGitHub,
-   nix-update-script,
--  llvmPackages,
-+  llvmPackages_22,
- }:
- 
-+let
-+  llvmPackages = llvmPackages_22;
-+in
- rustPlatform.buildRustPackage.override { inherit (llvmPackages) stdenv; } (finalAttrs: {
-   pname = "openvaf";
-   version = "24.0.2";
+GitHub: https://github.com/NixOS/nixpkgs/pull/608562
+base-commit: d92fa4bdfd91082f3a58f5483715dd4e6ed3f696
