@@ -1,21 +1,17 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "gildrb" <gildrb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/movim: finalPackage pattern + canonicalScheme + fixups
-Date: Mon, 28 Dec 2026 19:11:25 +0000
-Message-ID: <591174.c8161330702@nixpkgs.nixlore.dev>
-In-Reply-To: <591174@nixpkgs.nixlore.dev>
-References: <591174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/beszel-hub: support data directories outside /var/lib
+Date: Mon, 28 Dec 2026 19:11:27 +0000
+Message-ID: <608449.c8161331713@nixpkgs.nixlore.dev>
+In-Reply-To: <608449@nixpkgs.nixlore.dev>
+References: <608449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#issuecomment-8161330702
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608449#issuecomment-8161331713
+X-GitHub-Login: gildrb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```console
-$ nix-build --no-out-link -A nixosTests.movim
-/nix/store/2j3im6kz6cw1fxf9629ml16857x6bcjl-vm-test-run-movim-ejabberd-h2o
-/nix/store/rssvrrqrc40g976awj5vg3cv8b4nclwj-vm-test-run-movim-prosody-nginx
-```
+> Please do not modify the PR template
 
-Tests build & I am running this patchset on my production machine.
+Apologies, I am sorry. Will not happen again.
