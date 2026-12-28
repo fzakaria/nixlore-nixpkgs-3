@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3altlayout: 0.3 -> 1.1.5
-Date: Mon, 28 Dec 2026 12:25:19 +0000
-Message-ID: <281959.merged.1798460719@nixpkgs.nixlore.dev>
-In-Reply-To: <281959@nixpkgs.nixlore.dev>
-References: <281959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wrappers: Fix build for systems without PIE support (armv7l 32 bit)
+Date: Mon, 28 Dec 2026 12:25:29 +0000
+Message-ID: <607723.r6530294565@nixpkgs.nixlore.dev>
+In-Reply-To: <607723@nixpkgs.nixlore.dev>
+References: <607723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281959
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607723#pullrequestreview-6530294565
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a895706bb8fa29fa9f949a07448a71eae84a6d20.
+Changes requested.
