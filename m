@@ -1,24 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] blackfire: 2026.12.1 -> 2026.12.2
-Date: Mon, 28 Dec 2026 09:06:23 +0000
-Message-ID: <608394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blackfire: 2026.12.1 -> 2026.12.2
+Date: Mon, 28 Dec 2026 09:06:24 +0000
+Message-ID: <608394.patch.b02ef59987f7@nixpkgs.nixlore.dev>
+In-Reply-To: <608394@nixpkgs.nixlore.dev>
+References: <608394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608394/commits/b02ef59987f73aa14f7f726c0776458460b0adf8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #606866.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d88fb800b7564fa1e26f0727c55b7d0ecf17231d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608394
-base-commit: 9cf21ee891d83b19f89dcf146318652a17431b0e
+ pkgs/by-name/bl/blackfire/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/bl/blackfire/package.nix b/pkgs/by-name/bl/blackfire/package.nix
+index 945c67210a7b..8c228a0bf9b6 100644
+--- a/pkgs/by-name/bl/blackfire/package.nix
++++ b/pkgs/by-name/bl/blackfire/package.nix
+@@ -11,7 +11,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "blackfire";
+-  version = "2026.12.1";
++  version = "2026.12.2";
+ 
+   src =
+     passthru.sources.${stdenv.hostPlatform.system}
+@@ -60,19 +60,19 @@ stdenv.mkDerivation rec {
+     sources = {
+       "x86_64-linux" = fetchurl {
+         url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire/blackfire_${version}_amd64.deb";
+-        hash = "sha256-aIfLbkqHfWsuJJ9lPa6GlVsd94hX5USGIwcuM1PPBcM=";
++        hash = "sha256-t9oXcHYApeZ1fIdJ75QunzlrHsaz1VBAr41GmnPT8bA=";
+       };
+       "i686-linux" = fetchurl {
+         url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire/blackfire_${version}_i386.deb";
+-        hash = "sha256-2z2eXDabhho2gCh3jEOxH9WNQ0PQluoZ3bnHI8FY+5s=";
++        hash = "sha256-d1osYbL3Vep0XX+mN7rwMRfRYdvNfmVm4lLtLfMYlos=";
+       };
+       "aarch64-linux" = fetchurl {
+         url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire/blackfire_${version}_arm64.deb";
+-        hash = "sha256-Gkpe0ZDBATYwItzFsyLqmVLFTWjdOM63Ia/Gc/DTAlA=";
++        hash = "sha256-k1YyxX25YRSojKBCpz3hqpoH4JsmhcdDwde4YGAKyt4=";
+       };
+       "aarch64-darwin" = fetchurl {
+         url = "https://packages.blackfire.io/blackfire/${version}/blackfire-darwin_arm64.pkg.tar.gz";
+-        hash = "sha256-co5IxGc5KiDzDhG2nPd1NzCEXb0r3//zuwc8ZIXWTV0=";
++        hash = "sha256-V3Kix50/hKqkUGNdi8BkV7KbWKRuxnwLPvvdUKQPrLw=";
+       };
+     };
+ 
