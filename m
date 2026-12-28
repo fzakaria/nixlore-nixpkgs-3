@@ -1,58 +1,33 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openssh: 10.6p2 -> 10.7p2
-Date: Mon, 28 Dec 2026 20:09:13 +0000
-Message-ID: <608642@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openssh: release-notes: add nixpkgs note for 27.05
+Date: Mon, 28 Dec 2026 20:09:15 +0000
+Message-ID: <608642.patch.d10a88d43760@nixpkgs.nixlore.dev>
+In-Reply-To: <608642@nixpkgs.nixlore.dev>
+References: <608642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608642/commits/d10a88d43760572147b2efe473c563d5826c695f
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228200913.dnkx7t1b8kkGrJShAgMtXO2Ug89lgvfdCUXUbsZH7ag@z>
-
-https://www.openssh.org/txt/release-10.7
-
-Upstream also released 10.7p1 as 10.7p2 on accident (again): https://lists.mindrot.org/pipermail/openssh-unix-dev/2026-December/043044.html.
-
-Last time they did this, they just didn't release a new version (and it was a minor headache because debian's gssapi patch URL tracked it as p1, but the actual version was p2).
-
-Previously: https://github.com/NixOS/nixpkgs/pull/397626
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608642
-base-commit: 93a9d50c148fbea01747a9923e05c62474bf4d83
+ doc/release-notes/rl-2705.section.md | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index ed92d191b638..ba5d5168ccb8 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -11,7 +11,9 @@
+   Node.js 26 no longer ships Corepack, so `nodejs` no longer provides a `corepack` executable; use the standalone `corepack` package instead.
+ - LLVM has been updated from 21 to 23.
+   This introduces some backwards‐incompatible changes; see the [upstream release notes](https://releases.llvm.org/) for details.
+-
++- OpenSSH has been updated to 10.7p2. This changes the default type of ssh-keygen to P-384, supports hybrid ML-DSA/P-384 certificates,
++  supports the `sk-ecdsa-sha2-nistp384@openssh.com` FIDO2 algorithm for supported security keys, and fixes several bugs.
++  See the [changelog](https://www.openssh.org/txt/release-10.7) for more details about the new features in OpenSSH 10.7.
+ 
+ ## Backward Incompatibilities {#sec-nixpkgs-release-27.05-incompatibilities}
+ 
