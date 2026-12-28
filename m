@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python3Packages.qdrant-client: 1.20.1 -> 1.21.0
-Date: Mon, 28 Dec 2026 00:55:32 +0000
-Message-ID: <608285.patch.35a4ff52af85@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] git-buildpackage: fix pname for MetadataCheck
+Date: Mon, 28 Dec 2026 00:55:33 +0000
+Message-ID: <608285.patch.c7984f8d01b7@nixpkgs.nixlore.dev>
 In-Reply-To: <608285@nixpkgs.nixlore.dev>
 References: <608285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/35a4ff52af857b552f305a36948553f0f8ed94e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/c7984f8d01b7581c953ea6ba5d9b778b37ecd11a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ref. #608011
 ---
- pkgs/development/python-modules/qdrant-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gi/git-buildpackage/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/qdrant-client/default.nix b/pkgs/development/python-modules/qdrant-client/default.nix
-index e19ed8ee272b..ed4bddf7611a 100644
---- a/pkgs/development/python-modules/qdrant-client/default.nix
-+++ b/pkgs/development/python-modules/qdrant-client/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/by-name/gi/git-buildpackage/package.nix b/pkgs/by-name/gi/git-buildpackage/package.nix
+index 59d5f5a07a16..e46a9e82e861 100644
+--- a/pkgs/by-name/gi/git-buildpackage/package.nix
++++ b/pkgs/by-name/gi/git-buildpackage/package.nix
+@@ -20,7 +20,7 @@
+ }:
  
- buildPythonPackage rec {
-   pname = "qdrant-client";
--  version = "1.20.1";
-+  version = "1.21.0";
+ python3Packages.buildPythonApplication (finalAttrs: {
+-  pname = "git-buildpackage";
++  pname = "gbp";
+   version = "0.9.43";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "qdrant";
-     repo = "qdrant-client";
-     tag = "v${version}";
--    hash = "sha256-8N6v//bS5SbY3D9kEriLhBYbPbJVqBn2IHNR9IYn/J8=";
-+    hash = "sha256-jg7Vm/kTTz0jYMiSCUP7NqobncldLWj0B2R3jkIJ7ow=";
-   };
- 
-   build-system = [ poetry-core ];
