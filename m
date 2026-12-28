@@ -1,27 +1,19 @@
-From: "shaunren" <shaunren@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tinyauth: set 'NO_COLOR'
-Date: Mon, 28 Dec 2026 16:00:36 +0000
-Message-ID: <606381.c8156095698@nixpkgs.nixlore.dev>
-In-Reply-To: <606381@nixpkgs.nixlore.dev>
-References: <606381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keymapp: 1.3.7 -> 2.2.3
+Date: Mon, 28 Dec 2026 16:00:38 +0000
+Message-ID: <606232.r6532932718@nixpkgs.nixlore.dev>
+In-Reply-To: <606232@nixpkgs.nixlore.dev>
+References: <606232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606381#issuecomment-8156095698
-X-GitHub-Login: shaunren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606232#pullrequestreview-6532932718
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Happy to report that keymapp version 2.2.3 built and run from this PR works as expected on Darwin.
 
-Command: `nixpkgs-review pr 606381 --package nixosTests.tinyauth`
-Commit: `6a6eb774ab295eb72b651439eef37552723c7174`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- nixosTests.tinyauth
+Reviewed-by: afh <afh@users.noreply.github.com>
