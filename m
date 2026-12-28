@@ -1,30 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Anton Kesy" <anton@kesy.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netwatch: 1.0.2 -> 1.1.0
+Subject: [PATCH 2/5] maintainers: add antonkesy
 Date: Mon, 28 Dec 2026 14:59:56 +0000
-Message-ID: <608131.c8154371493@nixpkgs.nixlore.dev>
-In-Reply-To: <608131@nixpkgs.nixlore.dev>
-References: <608131@nixpkgs.nixlore.dev>
+Message-ID: <608525.patch.9f731183ae38@nixpkgs.nixlore.dev>
+In-Reply-To: <608525@nixpkgs.nixlore.dev>
+References: <608525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608131#issuecomment-8154371493
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608525/commits/9f731183ae380ceed6b86341561f6e817ac1e7a6
+X-GitHub-Login: antonkesy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tomasriveral wants to merge this PR.
+---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: tomasriveral is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: tomasriveral is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 363751a4a22a..e0a445714772 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2278,6 +2278,12 @@
+     githubId = 20933385;
+     name = "Anton Latukha";
+   };
++  antonkesy = {
++    email = "antonkesy@gmail.com";
++    github = "antonkesy";
++    githubId = 25124866;
++    name = "Anton Kesy";
++  };
+   antonmosich = {
+     email = "anton@mosich.at";
+     github = "antonmosich";
