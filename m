@@ -1,64 +1,124 @@
-From: "shgew" <shgew@users.noreply.github.com>
+From: "Hleb Shauchenka" <me@marleb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] container: 1.5.0 -> 1.8.0
-Date: Mon, 28 Dec 2026 13:10:44 +0000
-Message-ID: <608473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] container: 1.5.0 -> 1.8.0
+Date: Mon, 28 Dec 2026 13:10:45 +0000
+Message-ID: <608473.patch.47ca00cd2d06@nixpkgs.nixlore.dev>
+In-Reply-To: <608473@nixpkgs.nixlore.dev>
+References: <608473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608473/commits/47ca00cd2d06e1a0e47ec726ea7cd5095a8f9d22
 X-GitHub-Login: shgew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates `container` from 1.5.0 to 1.8.0, still built from source.
+Since 1.5.0 upstream renamed the k8s plugin to cluster and added the build, builder,
+container-core-clusters and cluster-hoststore plugins. The executables of build and builder have
+different names from their plugins, so each plugin now lists its executable and source directory.
 
-Changelogs: [1.6.0](https://github.com/apple/container/releases/tag/1.6.0), [1.6.1](https://github.com/apple/container/releases/tag/1.6.1), [1.7.1](https://github.com/apple/container/releases/tag/1.7.1), [1.8.0](https://github.com/apple/container/releases/tag/1.8.0). 1.6.0 and 1.8.0 contain security fixes, including digest verification for pulled images and several EXT4 parsing bugs.
+Fixes GHSA-vgrw-36j7-r93w, GHSA-fqxg-rrf3-358v and the 1.8.0 EXT4 advisories.
 
-This builds on #581500, which stops at 1.6.1. I kept its plugin layout, credited its author in the commit, and added the two plugins introduced since: `container-core-clusters` and `cluster-hoststore`.
+Changelog: https://github.com/apple/container/releases/tag/1.8.0
 
-Known limitations:
-
-- `cluster-shim` is not included. It is a static Linux binary that upstream builds inside a container. Only `container cluster create --shared-image-store` needs it, and that command stops with a clear error without it. It is the only file under `libexec` missing compared with Apple's signed package.
-- #581500 reports that pushing to a registry after `container registry login` hangs with ad-hoc signatures. I have not tested that with 1.8.0.
-
-Tested on macOS 27.3 with a separate `--app-root`: `container system start`, running an Alpine container with working DNS, `container build` and running the result, `container cluster ls` and `container machine ls`. I did not create a cluster or a machine.
-
-AI disclosure: this change and description were prepared with an LLM-based coding agent, which also ran the build and tests. I reviewed the diff.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Co-authored-by: Onni Hakala <onni@flaky.build>
+Assisted-by: oh-my-pi (Claude Opus 5.6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608473
-base-commit: 9d95f32d8b54947c45ff7607a07f986dada08c0c
+ pkgs/by-name/co/container/package.nix | 60 +++++++++++++++++++++------
+ 1 file changed, 47 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/co/container/package.nix b/pkgs/by-name/co/container/package.nix
+index b9abb47b07dd..17e5147557d5 100644
+--- a/pkgs/by-name/co/container/package.nix
++++ b/pkgs/by-name/co/container/package.nix
+@@ -20,23 +20,57 @@
+ }:
+ 
+ let
++  # Plugin directory name -> SwiftPM executable and source directory under Sources/Plugins,
++  # matching the layout of upstream's `make install`. The cluster plugin lacks cluster-shim, a static
++  # Linux binary that upstream builds in a container; only `--shared-image-store` needs it.
+   plugins = {
+-    container-runtime-linux = "RuntimeLinux";
+-    container-network-vmnet = "NetworkVmnet";
+-    container-core-images = "CoreImages";
+-    machine-apiserver = "MachineAPIServer";
+-    k8s = "K8s";
++    container-runtime-linux = {
++      executable = "container-runtime-linux";
++      source = "RuntimeLinux";
++    };
++    container-network-vmnet = {
++      executable = "container-network-vmnet";
++      source = "NetworkVmnet";
++    };
++    container-core-clusters = {
++      executable = "container-core-clusters";
++      source = "CoreClusters";
++    };
++    container-core-images = {
++      executable = "container-core-images";
++      source = "CoreImages";
++    };
++    machine-apiserver = {
++      executable = "machine-apiserver";
++      source = "MachineAPIServer";
++    };
++    cluster = {
++      executable = "cluster";
++      source = "Cluster";
++    };
++    cluster-hoststore = {
++      executable = "cluster-hoststore";
++      source = "ClusterHostStore";
++    };
++    build = {
++      executable = "container-build";
++      source = "ContainerBuild";
++    };
++    builder = {
++      executable = "container-builder";
++      source = "ContainerBuilder";
++    };
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "container";
+-  version = "1.5.0";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "apple";
+     repo = "container";
+     tag = finalAttrs.version;
+-    hash = "sha256-RJBtzWD/jTobi5VmwivInxpRFDAQ7MrHW2e3CNUxE1k=";
++    hash = "sha256-058N0Wbp2nYaRo8Ba14+6O0ncgjoehrSuXaxsbbqJw0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -59,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   swiftpmDeps = fetchSwiftPMDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-pKk4/AGmtumu/+JZmTIIqXiGw3zRGD79duIgteIVS+4=";
++    hash = "sha256-fJtEVHFpHHeQh3ZaFJ961RKVjzAv0g89j906T+aOnF0=";
+   };
+ 
+   # Sources/Plugins/MachineAPIServer/Resources/{init,create-user.sh}
+@@ -81,12 +115,12 @@ stdenv.mkDerivation (finalAttrs: {
+     install -Dm755 "$binPath/container" "$out/bin/container"
+     install -Dm755 "$binPath/container-apiserver" "$out/bin/container-apiserver"
+     ${lib.concatStringsSep "\n" (
+-      lib.mapAttrsToList (name: directory: ''
++      lib.mapAttrsToList (name: plugin: ''
+         pluginDir="$out/libexec/container/plugins/${name}"
+-        install -Dm755 "$binPath/${name}" "$pluginDir/bin/${name}"
+-        install -Dm644 Sources/Plugins/${directory}/config.toml "$pluginDir/config.toml"
+-        if [ -d Sources/Plugins/${directory}/Resources ]; then
+-          cp -R Sources/Plugins/${directory}/Resources "$pluginDir/resources"
++        install -Dm755 "$binPath/${plugin.executable}" "$pluginDir/bin/${name}"
++        install -Dm644 Sources/Plugins/${plugin.source}/config.toml "$pluginDir/config.toml"
++        if [ -d Sources/Plugins/${plugin.source}/Resources ]; then
++          cp -R Sources/Plugins/${plugin.source}/Resources "$pluginDir/resources"
+         fi
+       '') plugins
+     )}
