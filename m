@@ -1,15 +1,15 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] papertracker: init at 7.5.1.1348
-Date: Mon, 28 Dec 2026 11:13:50 +0000
-Message-ID: <585602.c8148370678@nixpkgs.nixlore.dev>
-In-Reply-To: <585602@nixpkgs.nixlore.dev>
-References: <585602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ankiAddons.local-audio-yomichan: fix darwin db init
+Date: Mon, 28 Dec 2026 11:14:18 +0000
+Message-ID: <600400.merged.1798456458@nixpkgs.nixlore.dev>
+In-Reply-To: <600400@nixpkgs.nixlore.dev>
+References: <600400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585602#issuecomment-8148370678
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600400
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like a good package for @NixOS/xr to take a look at
+Merged into master as f9eb1c1ac6aa588d61ccaaa5cbc9797c66b4ce13.
