@@ -1,15 +1,16 @@
-From: "bodharma" <bodharma@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fhirpy: relax flit-core
-Date: Mon, 28 Dec 2026 19:39:59 +0000
-Message-ID: <608538.c8162079207@nixpkgs.nixlore.dev>
-In-Reply-To: <608538@nixpkgs.nixlore.dev>
-References: <608538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] odin4: init at 7.3.1
+Date: Mon, 28 Dec 2026 19:40:07 +0000
+Message-ID: <593936.c8162082502@nixpkgs.nixlore.dev>
+In-Reply-To: <593936@nixpkgs.nixlore.dev>
+References: <593936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608538#issuecomment-8162079207
-X-GitHub-Login: bodharma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593936#issuecomment-8162082502
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated as you wish
+Just came across this PR and saw that v7.6.0 came out
+https://github.com/Llucs/odin4/releases/tag/v7.6.0
