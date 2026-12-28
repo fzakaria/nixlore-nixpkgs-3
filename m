@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] userborn: 1.0.1 -> 1.1.0
-Date: Mon, 28 Dec 2026 10:40:31 +0000
-Message-ID: <608279.merged.1798454431@nixpkgs.nixlore.dev>
-In-Reply-To: <608279@nixpkgs.nixlore.dev>
-References: <608279@nixpkgs.nixlore.dev>
+Subject: Re: RetroArch falls back to an older core, not referenced by the package
+Date: Mon, 28 Dec 2026 10:40:52 +0000
+Message-ID: <348881.c8147562872@nixpkgs.nixlore.dev>
+In-Reply-To: <348881@nixpkgs.nixlore.dev>
+References: <348881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608279
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348881#issuecomment-8147562872
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 218a3718d8a0ed7eddb33557a5b9d1132f067600.
+This was fixed by https://github.com/NixOS/nixpkgs/pull/588627, so I am closing this issue. Please feel free to reopen or start a new one if the problem persists.
