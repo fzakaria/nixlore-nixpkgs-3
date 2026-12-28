@@ -1,52 +1,89 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/63] [staging] perlPackages: security updates, 28 dec 2026
-Date: Mon, 28 Dec 2026 03:12:28 +0000
-Message-ID: <608321@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/63] perlPackages.{SerealDecoder,SerealEncoder,Sereal}: 5.006 -> 5.012
+Date: Mon, 28 Dec 2026 03:13:18 +0000
+Message-ID: <608321.patch.bc3229236912@nixpkgs.nixlore.dev>
+In-Reply-To: <608321@nixpkgs.nixlore.dev>
+References: <608321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/bc32292369128662017d2a8b0b26c9060f9e8b31
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228031228.cEjytnW-i9gqp0f70ijOaHcYr-AAMgbSyijS4oPyxYI@z>
+Message-ID: <20261228031318.cWjg3UF3sSZyJeUxj1gQPxaPLbgWeKH0nNx2MBCttT0@z>
 
-Updates to `perl` and several `perlPackages` to address security vulnerabilities
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: OpenAI Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608321
-base-commit: 55d2b2ba685b036e5b45604fd7438738565220a3
+ pkgs/top-level/perl-packages.nix | 24 +++++++++++++-----------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 7fb239e26248..3adee4eecbe1 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -30878,10 +30878,10 @@ with self;
+ 
+   SerealDecoder = buildPerlPackage {
+     pname = "Sereal-Decoder";
+-    version = "5.006";
++    version = "5.012";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-Decoder-5.006.tar.gz";
+-      hash = "sha256-eZGFXpGBo3nJsBIv6PwvaONEnJFhaow1eSbxFh9oR2g=";
++      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-Decoder-5.012.tar.gz";
++      hash = "sha256-ZvKBOvCSqQ/PjFvwHbyLHwB8Gx+UPLTvANGEF6KWpxk=";
+     };
+     buildInputs = [
+       TestDeep
+@@ -30889,7 +30889,7 @@ with self;
+       TestLongString
+       TestWarn
+     ];
+-    preBuild = "ls";
++    makeFlags = [ "AR=${stdenv.cc.targetPrefix}ar" ];
+     meta = {
+       description = "Fast, compact, powerful binary deserialization";
+       homepage = "https://github.com/Sereal/Sereal";
+@@ -30903,18 +30903,19 @@ with self;
+ 
+   SerealEncoder = buildPerlPackage {
+     pname = "Sereal-Encoder";
+-    version = "5.006";
++    version = "5.012";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-Encoder-5.006.tar.gz";
+-      hash = "sha256-kLQsyHdZgq4MdJno9ZLOeu+ug0M1g+EKWtVxKBHRcK0=";
++      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-Encoder-5.012.tar.gz";
++      hash = "sha256-UEIui5SgCyCsVY6jrSWU/nn6doGUtf43EM5UHYNBr7k=";
+     };
+     buildInputs = [
+-      SerealDecoder
+       TestDeep
+       TestDifferences
+       TestLongString
+       TestWarn
+     ];
++    propagatedBuildInputs = [ SerealDecoder ];
++    makeFlags = [ "AR=${stdenv.cc.targetPrefix}ar" ];
+     meta = {
+       description = "Fast, compact, powerful binary serialization";
+       homepage = "https://github.com/Sereal/Sereal";
+@@ -30928,13 +30929,14 @@ with self;
+ 
+   Sereal = buildPerlPackage {
+     pname = "Sereal";
+-    version = "5.006";
++    version = "5.012";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-5.006.tar.gz";
+-      hash = "sha256-uwXnY+1ry+pEx5IX/vCy05GKwVRxlHIwOMbER+5vWd4=";
++      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-5.012.tar.gz";
++      hash = "sha256-E7AS1oB7Y3llQFADcJb5/EmzES3x1fzg3ydHTh/0TVU=";
+     };
+     buildInputs = [
+       TestDeep
++      TestDifferences
+       TestLongString
+       TestWarn
+     ];
