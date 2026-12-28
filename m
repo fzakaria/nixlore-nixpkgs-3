@@ -1,37 +1,50 @@
-From: "hz2" <hz2@users.noreply.github.com>
+From: "redelfive0" <redelfive0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.systemd-boot.update: check the EFI boot entries
-Date: Mon, 28 Dec 2026 12:54:20 +0000
-Message-ID: <608466.patch.098cb9fd935a@nixpkgs.nixlore.dev>
-In-Reply-To: <608466@nixpkgs.nixlore.dev>
-References: <608466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dnspyre: init at 3.12.0
+Date: Mon, 28 Dec 2026 12:54:54 +0000
+Message-ID: <608467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608466/commits/098cb9fd935aaff263fdc2358ddfd16c878c31f6
-X-GitHub-Login: hz2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608467
+X-GitHub-Login: redelfive0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- nixos/tests/systemd-boot.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+CLI tool for a high QPS DNS benchmark
+## Things done
 
-diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
-index 24605b6b7eea..fe0f9636ffa1 100644
---- a/nixos/tests/systemd-boot.nix
-+++ b/nixos/tests/systemd-boot.nix
-@@ -482,6 +482,13 @@ in
-           assert 'to "/boot/EFI/systemd/systemd-bootx64.efi"' in output, "systemd-boot not copied to to /boot/EFI/systemd/systemd-bootx64.efi"
-           assert 'to "/boot/EFI/BOOT/BOOTX64.EFI"' in output, "systemd-boot not copied to to /boot/EFI/BOOT/BOOTX64.EFI"
- 
-+          with subtest("Test that the EFI boot entries point at the ESP"):
-+              esp = machine.succeed(
-+                  "lsblk --noheadings --output PARTUUID $(findmnt --noheadings --types vfat --output SOURCE /boot)"
-+              ).strip()
-+              entries = machine.succeed("efibootmgr | grep 'Linux Boot Manager'")
-+              assert all(esp in entry for entry in entries.splitlines()), f"Expected all entries on {esp}:\n{entries}"
-+
-           with subtest("Test that updating works with lowercase bootx64.efi"):
-               machine.succeed(
-                   # Move to tmp file name first, otherwise mv complains the new location is the same
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608467
+base-commit: 441968f6ca1b72a1260b87512bbef45321fa2aba
