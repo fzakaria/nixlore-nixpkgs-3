@@ -1,17 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retroarch-assets: 1.22.0-unstable-2026-12-13 -> 1.22.0-unstable-2026-12-16
-Date: Mon, 28 Dec 2026 14:09:49 +0000
-Message-ID: <608501.r6531571822@nixpkgs.nixlore.dev>
-In-Reply-To: <608501@nixpkgs.nixlore.dev>
-References: <608501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recomplauncher-unwrapped: 0.95.0-beta.2 -> 0.95.0-beta.3
+Date: Mon, 28 Dec 2026 14:10:01 +0000
+Message-ID: <608116.r6531574166@nixpkgs.nixlore.dev>
+In-Reply-To: <608116@nixpkgs.nixlore.dev>
+References: <608116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608501#pullrequestreview-6531571822
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608116#pullrequestreview-6531574166
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+LGTM
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
