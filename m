@@ -1,20 +1,26 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/userborn: fix ordering cycle with a separate /var
-Date: Mon, 28 Dec 2026 00:16:28 +0000
-Message-ID: <591255.r6524614824@nixpkgs.nixlore.dev>
-In-Reply-To: <591255@nixpkgs.nixlore.dev>
-References: <591255@nixpkgs.nixlore.dev>
+Date: Mon, 28 Dec 2026 07:33:09 +0000
+Message-ID: <591255.rc5071415077@nixpkgs.nixlore.dev>
+In-Reply-To: <591255.rc5069236633@nixpkgs.nixlore.dev>
+References: <591255@nixpkgs.nixlore.dev> <591255.rc5069236633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591255#pullrequestreview-6524614824
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591255#discussion_r5071415077
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228001628.8AbvY5ndvORpr4MJrsJebdhghcWLlo4eUXg9hIRNn8I@z>
+Message-ID: <20261228073309.pP9b3EtdDUmHZ5wq7oR7hQMel9fJ8eGLIfF4y_t5ciE@z>
 
-Approved.
+> diff --git a/pkgs/by-name/us/userborn-import-legacy/src/main.rs b/pkgs/by-name/us/userborn-import-legacy/src/main.rs
+> @@ -87,11 +86,9 @@ fn run() -> Result<()> {
+>      import_ids(&args)?;
+>      import_subids(&args)?;
+> 
+> -    // Creating userborn's state directory marks the import as done. Only
+> -    // create it after a successful import so failed runs are retried on
+> -    // the next boot.
+> -    create_dir_recursive(Path::new(USERBORN_STATE), 0o755)?;
 
-Thanks!
-
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+This is now the same dir as line 84 above here, so we only need to create one dir.
