@@ -1,26 +1,45 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "teheidoma" <teheidoma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chrome-devtools: init at 1.17.0
-Date: Mon, 28 Dec 2026 04:04:40 +0000
-Message-ID: <608342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signoz-mcp-server: init at 1.3.0
+Date: Mon, 28 Dec 2026 04:11:44 +0000
+Message-ID: <608345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608342
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608345
+X-GitHub-Login: teheidoma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228040440.dTEmRUve-zyuXxGaU17XCa33NgEL6io9PJSihbQ2UHM@z>
+Message-ID: <20261228041144.c0AeohSZlG-1HzxEDLGyvoYuObWJRf6UT7uAzr2DtRY@z>
 
-AI-disclosure: Implemented with the Pi agent using GLM 5.3 Flash.
+
+Adds [signoz-mcp-server](https://github.com/SigNoz/signoz-mcp-server): MCP server for SigNoz observability platform.
+
+Release 1.3.0: https://github.com/SigNoz/signoz-mcp-server/releases/tag/v1.3.0
 
 ## Things done
+
+Had to override ldflags for check stage, due to tests expecting "dev"
+
+
+
+Tested binary with:
+```
+nix-shell -I nixpkgs=. -p signoz-mcp-server --run 'signoz-mcp-server --version'
+signoz-mcp-server version v1.3.0
+
+nix-shell -I nixpkgs=. -p signoz-mcp-server --run 'SIGNOZ_API_KEY=stub SIGNOZ_URL=http://stub.com signoz-mcp-server'
+{"timestamp":"2026-12-28T06:06:11.383429286+02:00","level":"INFO","code":{"function":"main.runServer","file":"github.com/SigNoz/signoz-mcp-server/cmd/server/main.go","line":73},"msg":"Starting SigNoz MCP Server","service.version":"v1.3.0","log_level":"info","transport_mode":"stdio"}
+
+nix-shell -I nixpkgs=. -p signoz-mcp-server --run 'SIGNOZ_API_KEY=stub SIGNOZ_URL=http://stub.com TRANSPORT_MODE=http signoz-mcp-server'
+{"timestamp":"2026-12-28T06:07:56.59981698+02:00","level":"INFO","code":{"function":"github.com/SigNoz/signoz-mcp-server/internal/mcp-server.(*MCPServer).buildHTTP","file":"github.com/SigNoz/signoz-mcp-server/internal/mcp-server/server.go","line":1582},"msg":"Listening for MCP clients","service.version":"v1.3.0","addr":":9000","mcp_endpoint":"/mcp"}
+```
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -48,5 +67,5 @@ AI-disclosure: Implemented with the Pi agent using GLM 5.3 Flash.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608342
-base-commit: 44ba04e6d1e86b2fd59908b6e15ae9dc67504fd0
+GitHub: https://github.com/NixOS/nixpkgs/pull/608345
+base-commit: 88e280c41e6266f8de8bc416c75b76b74bced508
