@@ -1,355 +1,134 @@
-From: "gregorywaynepower" <gregorywaynepower@users.noreply.github.com>
+From: "VTimofeenko" <VTimofeenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: josm: Request to add GDK_SCALE as option
-Date: Mon, 28 Dec 2026 18:53:17 +0000
-Message-ID: <607932.c8160845998@nixpkgs.nixlore.dev>
-In-Reply-To: <607932@nixpkgs.nixlore.dev>
-References: <607932@nixpkgs.nixlore.dev>
+Subject: Build failure: python314Packages.aioruckus
+Date: Mon, 28 Dec 2026 18:50:36 +0000
+Message-ID: <608610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607932#issuecomment-8160845998
-X-GitHub-Login: gregorywaynepower
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608610
+X-GitHub-Login: VTimofeenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228185036.1lRHemXyddr3kdXIiOQ_n6aABLd7HCqyWwYCcRKkDSg@z>
 
-@sikmir Thank you for the suggestion! It unfortunately does not compile in the `nixos-unstable` branch.
+### Nixpkgs version
 
-Here's what I get from the full stack trace:
+- Unstable (27.05)
+
+### Steps to reproduce
+
+1. `nix build --no-link nixpkgs-unstable#python314Packages.aioruckus`
+2. Observe error in log
+
+### Can Hydra reproduce this build failure?
+
+Hydra is currently rebuilding this package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+       > Executing pythonMetadataCheckPhase
+       > Running phase: pytestCheckPhase
+       > Executing pytestCheckPhase
+       > pytest flags: -m pytest -k not\ \(test_ap_info\)\ and\ not\ \(test_authentication_error\)\ and\ not\ \(test_connect_success\)\ and\ not\ \(test_current_active_clients\)\ and\ not\ \(test_mesh_info\)\ and\ not\ \(test_system_info\)\ and\ not\ \(test_r1_connect_no_webserver_error\)
+       > INTERNALERROR> Traceback (most recent call last):
+       > INTERNALERROR>   File "/nix/store/pj1jrpvasywq3wgdjs296hxrrg62iw14-python3.14-pytest-9.2.0/lib/python3.14/site-packages/_pytest/main.py", line 329, in wrap_session
+       > INTERNALERROR>     config._do_configure()
+       > INTERNALERROR>     ~~~~~~~~~~~~~~~~~~~~^^
+       > INTERNALERROR>   File "/nix/store/pj1jrpvasywq3wgdjs296hxrrg62iw14-python3.14-pytest-9.2.0/lib/python3.14/site-packages/_pytest/config/__init__.py", line 1370, in _do_configure
+       > INTERNALERROR>     self.hook.pytest_configure.call_historic(kwargs=dict(config=self))
+       > INTERNALERROR>     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+       > INTERNALERROR>   File "/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_caller.py", line 222, in call_historic
+       > INTERNALERROR>     res = self._hookexec(self.name, self._hookimpls.copy(), kwargs, False)
+       > INTERNALERROR>   File "/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_manager.py", line 183, in _hookexec
+       > INTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+       > INTERNALERROR>            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       > INTERNALERROR>   File "/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_execution.py", line 195, in _multicall
+       > INTERNALERROR>     raise exception
+       > INTERNALERROR>   File "/nix/store/nphqahjndjjkf246j94lxqbh32aydz5l-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_execution.py", line 147, in _multicall
+       > INTERNALERROR>     res = hook_impl.function(*args)
+       > INTERNALERROR>   File "/nix/store/x9fiih63kvvqszhml7am9xf29calsgav-python3.14-pytest-asyncio-1.5.0/lib/python3.14/site-packages/pytest_asyncio/plugin.py", line 306, in pytest_configure
+       > INTERNALERROR>     warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+       > INTERNALERROR>     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       > INTERNALERROR> pytest.PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+       > INTERNALERROR> The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+       For full logs, run:
+         nix log /nix/store/xz4v2j5xqirx52lmwyg1v8ffc01igy2m-python3.14-aioruckus-0.49.drv
+
 ```
-error:
-       … while calling the 'derivationStrict' builtin
-         at «nix-internal»/derivation-internal.nix:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
 
-       … while evaluating derivation 'nixos-system-bonobo-ws-27.05.20261216.23bf328'
-         whose name attribute is located at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/pkgs/stdenv/generic/make-derivation.nix:651:11
+### Additional context
 
-       … while evaluating attribute 'buildCommand' of derivation 'nixos-system-bonobo-ws-27.05.20261216.23bf328'
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/nixos/modules/system/activation/top-level.nix:64:7:
-           63|       # We handle assertions here so that merely evaluating the name attribute (e.g. in `nix flake show`) doesn't trigger heavy instantiations.
-           64|       buildCommand = lib.asserts.checkAssertWarn config.assertions config.warnings systemBuilder;
-             |       ^
-           65|
+My home-assistant install pulls in `ruckus_unleashed` component which needs `aioruckus`. Looks like the main error is
 
-       … from call site
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/nixos/modules/system/activation/top-level.nix:64:22:
-           63|       # We handle assertions here so that merely evaluating the name attribute (e.g. in `nix flake show`) doesn't trigger heavy instantiations.
-           64|       buildCommand = lib.asserts.checkAssertWarn config.assertions config.warnings systemBuilder;
-             |                      ^
-           65|
+    pytest.PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
 
-       … while calling 'checkAssertWarn'
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/asserts.nix:196:27:
-          195|   checkAssertWarn =
-          196|     assertions: warnings: val:
-             |                           ^
-          197|     let
+which (if my understanding is correct) gets promoted to an error due to not matching the [filterwarnings](https://github.com/ms264556/aioruckus/blob/main/pyproject.toml#L81) of `"error"|"ignore::DeprecationWarning:aiohttp.*"`.
 
-       … from call site
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/asserts.nix:203:7:
-          202|     else
-          203|       showWarnings warnings val;
-             |       ^
-          204|
+Fix that worked for me is adding `"-o" "asyncio_default_fixture_loop_scope=function"` to the `pytestFlags`. Nevermind `doInstallCheck`.
 
-       … while calling 'showWarnings'
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/trivial.nix:1051:28:
-         1050|
-         1051|   showWarnings = warnings: res: foldr warn res warnings;
-             |                            ^
-         1052|
-
-       … from call site
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/trivial.nix:1051:33:
-         1050|
-         1051|   showWarnings = warnings: res: foldr warn res warnings;
-             |                                 ^
-         1052|
-
-       … while calling 'foldr'
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/lists.nix:138:14:
-          137|   foldr =
-          138|     op: nul: list:
-             |              ^
-          139|     let
-
-       … from call site
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/lists.nix:143:5:
-          142|     in
-          143|     fold' 0;
-             |     ^
-          144|
-
-       … while calling 'fold''
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/lists.nix:141:15:
-          140|       len = length list;
-          141|       fold' = n: if n == len then nul else op (elemAt list n) (fold' (n + 1));
-             |               ^
-          142|     in
-
-       … while calling the 'derivationStrict' builtin
-         at «nix-internal»/derivation-internal.nix:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
-
-       … while evaluating derivation 'etc'
-         whose name attribute is located at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/pkgs/stdenv/generic/make-derivation.nix:651:11
-
-       … while evaluating attribute 'buildCommand' of derivation 'etc'
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/pkgs/build-support/trivial-builders/default.nix:88:9:
-           87|         inherit name;
-           88|         buildCommand = lib.toFunction buildCommand finalAttrs;
-             |         ^
-           89|         passAsFile = defaultPassAsFile ++ (userAttrs.passAsFile or [ ]);
-
-       … from call site
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/pkgs/build-support/trivial-builders/default.nix:88:24:
-           87|         inherit name;
-           88|         buildCommand = lib.toFunction buildCommand finalAttrs;
-             |                        ^
-           89|         passAsFile = defaultPassAsFile ++ (userAttrs.passAsFile or [ ]);
-
-       … while calling 'toFunction'
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/trivial.nix:1236:16:
-         1235|   */
-         1236|   toFunction = v: if isFunction v then v else k: v;
-             |                ^
-         1237|
-
-       … while evaluating a branch condition
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/trivial.nix:1236:19:
-         1235|   */
-         1236|   toFunction = v: if isFunction v then v else k: v;
-             |                   ^
-         1237|
-
-       … from call site
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/trivial.nix:1236:22:
-         1235|   */
-         1236|   toFunction = v: if isFunction v then v else k: v;
-             |                      ^
-         1237|
-
-       … while calling anonymous lambda
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/trivial.nix:1144:5:
-         1143|     in
-         1144|     f:
-             |     ^
-         1145|     # Equivalent to `isLambda f || (f ? __functor && isFunction f.__functor && isFunction (f.__functor f))`
-
-       … in the left operand of the OR (||) operator
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/trivial.nix:1148:5:
-         1147|     isLambda f
-         1148|     || (
-             |     ^
-         1149|       f ? __functor
-
-       … while calling the 'isFunction' builtin
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/trivial.nix:1147:5:
-         1146|     # but faster when `f.__functor` and `f.__functor f` are both lambdas.
-         1147|     isLambda f
-             |     ^
-         1148|     || (
-
-       … from call site
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/nixos/modules/system/etc/etc.nix:56:11:
-           55|         mkdir -p "$out/etc"
-           56|         ${lib.concatMapStringsSep "\n" (
-             |           ^
-           57|           etcEntry:
-
-       … while calling 'concatMapStringsSep'
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/strings.nix:283:13:
-          282|   concatMapStringsSep =
-          283|     sep: f: list:
-             |             ^
-          284|     concatStringsSep sep (map f list);
-
-       … while calling the 'concatStringsSep' builtin
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/strings.nix:284:5:
-          283|     sep: f: list:
-          284|     concatStringsSep sep (map f list);
-             |     ^
-          285|
-
-       … while calling anonymous lambda
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/nixos/modules/system/etc/etc.nix:57:11:
-           56|         ${lib.concatMapStringsSep "\n" (
-           57|           etcEntry:
-             |           ^
-           58|           lib.escapeShellArgs [
-
-       … from call site
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/nixos/modules/system/etc/etc.nix:58:11:
-           57|           etcEntry:
-           58|           lib.escapeShellArgs [
-             |           ^
-           59|             "makeEtcEntry"
-
-       … while calling 'concatMapStringsSep'
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/strings.nix:283:13:
-          282|   concatMapStringsSep =
-          283|     sep: f: list:
-             |             ^
-          284|     concatStringsSep sep (map f list);
-
-       … while calling the 'concatStringsSep' builtin
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/strings.nix:284:5:
-          283|     sep: f: list:
-          284|     concatStringsSep sep (map f list);
-             |     ^
-          285|
-
-       … while calling anonymous lambda
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/strings.nix:1257:5:
-         1256|     in
-         1257|     arg:
-             |     ^
-         1258|     let
-
-       … while evaluating a branch condition
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/strings.nix:1268:5:
-         1267|     in
-         1268|     if alreadyEscaped string == null then "'${escapeQuotes string}'" else string;
-             |     ^
-         1269|
-
-       … while calling the 'match' builtin
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/strings.nix:1268:8:
-         1267|     in
-         1268|     if alreadyEscaped string == null then "'${escapeQuotes string}'" else string;
-             |        ^
-         1269|
-
-       … while evaluating the second argument passed to builtins.match
-
-       … while evaluating a branch condition
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/strings.nix:1266:9:
-         1265|         # dependency on the entire original source.
-         1266|         if isPath arg && !isStorePath arg then "${arg}" else toString arg;
-             |         ^
-         1267|     in
-
-       … in the left operand of the AND (&&) operator
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/strings.nix:1266:23:
-         1265|         # dependency on the entire original source.
-         1266|         if isPath arg && !isStorePath arg then "${arg}" else toString arg;
-             |                       ^
-         1267|     in
-
-       … while calling the 'isPath' builtin
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/strings.nix:1266:12:
-         1265|         # dependency on the entire original source.
-         1266|         if isPath arg && !isStorePath arg then "${arg}" else toString arg;
-             |            ^
-         1267|     in
-
-       … while calling the 'derivationStrict' builtin
-         at «nix-internal»/derivation-internal.nix:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
-
-       … while evaluating derivation 'dbus-1'
-         whose name attribute is located at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/pkgs/stdenv/generic/make-derivation.nix:651:11
-
-       … while evaluating attribute 'serviceDirectories' of derivation 'dbus-1'
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/pkgs/by-name/ma/makeDBusConf/package.nix:19:13:
-           18|   {
-           19|     inherit serviceDirectories suidHelper apparmor;
-             |             ^
-           20|     preferLocalBuild = true;
-
-       … while calling the 'derivationStrict' builtin
-         at «nix-internal»/derivation-internal.nix:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
-
-       … while evaluating derivation 'system-path'
-         whose name attribute is located at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/pkgs/stdenv/generic/make-derivation.nix:651:11
-
-       … while evaluating attribute 'chosenOutputs' of derivation 'system-path'
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/pkgs/build-support/buildenv/default.nix:113:9:
-          112|
-          113|         chosenOutputs = map (drv: {
-             |         ^
-          114|           paths =
-
-       … while evaluating list element at index 42
-
-       … while evaluating attribute 'paths'
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/pkgs/build-support/buildenv/default.nix:114:11:
-          113|         chosenOutputs = map (drv: {
-          114|           paths =
-             |           ^
-          115|             # First add the usual output(s): respect if user has chosen explicitly,
-
-       … while evaluating a branch condition
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/pkgs/build-support/buildenv/default.nix:120:15:
-          119|             (
-          120|               if
-             |               ^
-          121|                 (!drv ? outputSpecified || !drv.outputSpecified) && drv.meta.outputsToInstall or null != null
-
-       … in the left operand of the AND (&&) operator
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/pkgs/build-support/buildenv/default.nix:121:66:
-          120|               if
-          121|                 (!drv ? outputSpecified || !drv.outputSpecified) && drv.meta.outputsToInstall or null != null
-             |                                                                  ^
-          122|               then
-
-       … in the left operand of the OR (||) operator
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/pkgs/build-support/buildenv/default.nix:121:41:
-          120|               if
-          121|                 (!drv ? outputSpecified || !drv.outputSpecified) && drv.meta.outputsToInstall or null != null
-             |                                         ^
-          122|               then
-
-       … in the argument of the not operator
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/pkgs/build-support/buildenv/default.nix:121:19:
-          120|               if
-          121|                 (!drv ? outputSpecified || !drv.outputSpecified) && drv.meta.outputsToInstall or null != null
-             |                   ^
-          122|               then
-
-       … from call site
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/pkgs/build-support/buildenv/default.nix:121:19:
-          120|               if
-          121|                 (!drv ? outputSpecified || !drv.outputSpecified) && drv.meta.outputsToInstall or null != null
-             |                   ^
-          122|               then
-
-       … while calling anonymous lambda
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/types.nix:1061:26:
-         1060|             headError = checkDefsForError check loc defs;
-         1061|             value = map (x: x.optionalValue.value or x.mergedValue) evals;
-             |                          ^
-         1062|             valueMeta.list = map (v: v.checkedAndMerged.valueMeta) evals;
-
-       … while evaluating the attribute 'optionalValue.value'
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/modules.nix:1494:41:
-         1493|
-         1494|     optionalValue = if isDefined then { value = mergedValue; } else { };
-             |                                         ^
-         1495|   };
-
-       … while calling the 'throw' builtin
-         at «github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6?narHash=sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE%3D»/lib/modules.nix:1443:11:
-         1442|           in
-         1443|           throw "A definition for option `${showOption loc}' is not of type `${type.description}'. Definition values:${showDefs allInvalid}"
-             |           ^
-         1444|       else if type.emptyValue ? value then
-
-       error: A definition for option `environment.systemPackages."[definition 1-entry 43]"' is not of type `package'. Definition values:
-       - In `/nix/store/rn7grzby0l4bc36lvqayk3j0rhj7b4y1-source/configuration.nix': <function, args: {extraJavaOpts?, fetchsvn, fetchurl, gtk3, jre, lib, libxxf86vm, makeWrapper, stdenv, unzip}>
-╺━ Exited with 1 Nix error(s) after 8s
-Error: Command exited with status ExitStatus(Exited(1))
+```patch
+{
+   services.home-assistant = {
+     enable = true;
+-    package = pkgs-unstable.home-assistant.overrideAttrs { doInstallCheck = false; };
++    # TODO: drop aioruckus override once nixpkgs fixes pytest-asyncio 1.5.0
++    # PytestDeprecationWarning (asyncio_default_fixture_loop_scope unset + filterwarnings=error).
++    package =
++      (pkgs-unstable.home-assistant.override {
++        packageOverrides = _self: super: {
++          aioruckus = super.aioruckus.overridePythonAttrs (old: {
++            pytestFlags = (old.pytestFlags or [ ]) ++ [
++              "-o"
++              "asyncio_default_fixture_loop_scope=function"
++            ];
++          });
++        };
++      }).overrideAttrs
++        { doInstallCheck = false; };
+     extraComponents = [
+       "isal"
+       # Components required to complete the onboarding
 ```
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.3.9, NixOS, 26.11 (Zokor), 26.11.20261227.6aa7b2c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.6`
+ - channels(root): `"nixos"`
+ - channels(spacecadet): `"nix-unstable"`
+ - nixpkgs: `/nix/store/fz4ln015f32x8dikw3wzak1dl15ig66w-source`
+
+
+### Notify maintainers
+
+@fabaff
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/608610
