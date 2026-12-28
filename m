@@ -1,38 +1,92 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] libiconvReal: add separate dev output
-Date: Mon, 28 Dec 2026 15:13:33 +0000
-Message-ID: <608530.patch.7206f60d5e47@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] libiconvReal: make default on Darwin
+Date: Mon, 28 Dec 2026 15:13:34 +0000
+Message-ID: <608530.patch.dd408be2e213@nixpkgs.nixlore.dev>
 In-Reply-To: <608530@nixpkgs.nixlore.dev>
 References: <608530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608530/commits/7206f60d5e474ea4a3600cdc817d50676953280d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608530/commits/dd408be2e213515787e09815e23f5781418e1e32
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some packages expect `libiconv.dev` to be an actual output. While they
-should probably be using `lib.getDev` or `lib.getInclude`, it is easier
-to add the output than to correct every usage of `libiconv.dev`. It also
-avoids breaking out of tree users who expect separate outputs.
+The Darwin libiconv tries to be compatible with GNU libiconv, but it’s
+not. Recent versions of Autoconf and gnulib include checks for issues in
+Darwin’s libiconv implementation, which has effectively turned
+`autoreconfHook` into `autoBreakDarwinHook` due to failing to link
+libiconv. Instead of continuing to work around it, make GNU libiconv the
+default. With the UTF-8-MAC patch, it should be a drop-in replacement.
 ---
- pkgs/development/libraries/libiconv/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/stdenv/darwin/default.nix  | 8 +++-----
+ pkgs/top-level/all-packages.nix | 2 --
+ 2 files changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/libiconv/default.nix b/pkgs/development/libraries/libiconv/default.nix
-index 5604f8f681d4..0cd74039633d 100644
---- a/pkgs/development/libraries/libiconv/default.nix
-+++ b/pkgs/development/libraries/libiconv/default.nix
-@@ -22,6 +22,11 @@ stdenv'.mkDerivation (finalAttrs: {
-   pname = "libiconv";
-   version = "1.19";
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 5b27be4f2494..6edd2b0403eb 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -196,6 +196,7 @@ let
+       ed
+       expat
+       flex
++      gperf
+       groff
+       jq
+       kyua
+@@ -275,6 +276,7 @@ let
+     inherit (prevStage)
+       bashNonInteractive
+       gettext
++      libiconvReal
+       libpng
+       libxml2
+       libxo
+@@ -288,7 +290,6 @@ let
+     inherit (prevStage.darwin)
+       adv_cmds
+       copyfile
+-      libiconv
+       libresolv
+       libsbuf
+       libutil
+@@ -554,9 +555,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+         # Use this stage’s CF to build CMake. It’s required but can’t be included in the stdenv.
+         cmake = self.cmakeMinimal;
  
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-   src = fetchurl {
-     url = "mirror://gnu/libiconv/libiconv-${finalAttrs.version}.tar.gz";
-     hash = "sha256-iN2WqMBGTsoUT8eRrmDNMc2O54Mh5nOX4l/AlcShmqY=";
+-        # Use libiconvReal with gettext to break an infinite recursion.
+-        gettext = super.gettext.override { libiconv = super.libiconvReal; };
+-
+         # Disable grep’s tests for now due to impure locale updates in
+         # macOS 15.4 breaking them in the bootstrap.
+         gnugrep = super.gnugrep.overrideAttrs { doCheck = false; };
+@@ -1044,6 +1042,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+               ld64.out
+               libedit.out
+               libffi.out
++              libiconv.out
+               libxml2.out
+               ncurses.dev
+               ncurses.man
+@@ -1069,7 +1068,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+             binutils
+             binutils.bintools
+             libcxx
+-            libiconv.out
+             libresolv.out
+             libsbuf.out
+             libSystem
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 692fad42e43f..8426a7f8be8a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5525,8 +5525,6 @@ with pkgs;
+       ]
+     then
+       libcIconv pkgs.libc
+-    else if stdenv.hostPlatform.isDarwin then
+-      darwin.libiconv
+     else
+       libiconvReal;
+ 
