@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: logseq
-Date: Mon, 28 Dec 2026 01:00:42 +0000
-Message-ID: <607814.c8134986709@nixpkgs.nixlore.dev>
-In-Reply-To: <607814@nixpkgs.nixlore.dev>
-References: <607814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commitizen: 4.19.4 -> 4.21.1
+Date: Mon, 28 Dec 2026 01:00:58 +0000
+Message-ID: <607918.c8134991895@nixpkgs.nixlore.dev>
+In-Reply-To: <607918@nixpkgs.nixlore.dev>
+References: <607918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607814#issuecomment-8134986709
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607918#issuecomment-8134991895
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails on Hydra as well: https://hydra.nixos.org/build/358705238/step/1/log/tail
+Looks like 4.21.2 is out, can you bump to that?
