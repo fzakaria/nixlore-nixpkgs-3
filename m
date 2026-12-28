@@ -1,27 +1,26 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcxr: added Maintainer, __structuredAttrs, strictDeps,functional jupyter-kernel
-Date: Mon, 28 Dec 2026 09:19:40 +0000
-Message-ID: <432632.rc5072247311@nixpkgs.nixlore.dev>
-In-Reply-To: <432632.rc5063039317@nixpkgs.nixlore.dev>
-References: <432632@nixpkgs.nixlore.dev> <432632.rc5063039317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Implement automatic DTB selection on boot
+Date: Mon, 28 Dec 2026 09:20:04 +0000
+Message-ID: <608396.r6528323634@nixpkgs.nixlore.dev>
+In-Reply-To: <608396@nixpkgs.nixlore.dev>
+References: <608396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432632#discussion_r5072247311
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608396#pullrequestreview-6528323634
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ev/evcxr/package.nix b/pkgs/by-name/ev/evcxr/package.nix
-> @@ -86,15 +101,87 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +              if "text" in o:
-> +                  t = o["text"]
-> +                  text += "".join(t) if isinstance(t, list) else t
-> +              if "data" in o:
-> +                  for v in o["data"].values():
-> +                      text += "".join(v) if isinstance(v, list) else str(v)
-> +          assert "5" in text, outputs
-> +          PY
+Thanks for contributing to the documentation.
 
-done
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
