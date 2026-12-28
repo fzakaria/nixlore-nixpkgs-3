@@ -1,59 +1,44 @@
-From: "NyanCatForEver" <NyanCatForEver@users.noreply.github.com>
+From: "Nyan" <graphical.target@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notesnook: 3.4.7 -> 3.4.15
-Date: Mon, 28 Dec 2026 12:42:01 +0000
-Message-ID: <608457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notesnook: 3.4.7 -> 3.4.15
+Date: Mon, 28 Dec 2026 12:42:02 +0000
+Message-ID: <608457.patch.57cbacf48e8a@nixpkgs.nixlore.dev>
+In-Reply-To: <608457@nixpkgs.nixlore.dev>
+References: <608457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608457/commits/57cbacf48e8ada3a529d0e2276bb8e4aa8b831dd
 X-GitHub-Login: NyanCatForEver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-https://notesnook.com/blog/notesnook-desktop-v3.4.8
-https://notesnook.com/blog/notesnook-desktop-v3.4.9
-https://notesnook.com/blog/notesnook-desktop-v3.4.10
-https://notesnook.com/blog/notesnook-desktop-v3.4.11
-https://notesnook.com/blog/notesnook-desktop-v3.4.12
-https://notesnook.com/blog/notesnook-desktop-v3.4.13
-https://notesnook.com/blog/notesnook-desktop-v3.4.14
-https://notesnook.com/blog/notesnook-desktop-v3.4.15
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608457
-base-commit: 53bff2cd5a6e158ab667f57e3be62a7b56ff8ca0
+ pkgs/by-name/no/notesnook/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/no/notesnook/package.nix b/pkgs/by-name/no/notesnook/package.nix
+index fa55d24c0261..5b1356aa2e7e 100644
+--- a/pkgs/by-name/no/notesnook/package.nix
++++ b/pkgs/by-name/no/notesnook/package.nix
+@@ -9,7 +9,7 @@
+ 
+ let
+   pname = "notesnook";
+-  version = "3.4.7";
++  version = "3.4.15";
+ 
+   inherit (stdenv.hostPlatform) system;
+   throwSystem = throw "Unsupported system: ${system}";
+@@ -26,9 +26,9 @@ let
+     url = "https://github.com/streetwriters/notesnook/releases/download/v${version}/notesnook_${suffix}";
+     hash =
+       {
+-        x86_64-linux = "sha256-NwNfhTufJ25wqdZuRXV73aVOHjdqGPQ4jZdMXaW+3vM=";
+-        aarch64-linux = "sha256-dAjLOiWvozJoz8O/feKrM4/qE9XS83INA4IC4gWZtg0=";
+-        aarch64-darwin = "sha256-aZFiaWA8tr1Nuule/qKTr1hUuQ/9gTs2AJqrojAFeDQ=";
++        x86_64-linux = "sha256-Fop8Ae41HiZSqTPMqCoXtd8zw7cLqAzEZphPKXcCAsc=";
++        aarch64-linux = "sha256-SavYWZk0DZdw3oel+pEehpZu2OSqQuB1tfFD8qMmDT4=";
++        aarch64-darwin = "sha256-h8K8hs2+GSYYKW+jESdVC/0J0pckpHZPk6D3OLk5dTU=";
+       }
+       .${system} or throwSystem;
+   };
