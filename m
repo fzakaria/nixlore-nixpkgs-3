@@ -1,27 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/userborn: fix ordering cycle with a separate /var
-Date: Sat, 21 Nov 2026 12:06:14 +0000
-Message-ID: <591255.r6005075892@nixpkgs.nixlore.dev>
-In-Reply-To: <591255@nixpkgs.nixlore.dev>
-References: <591255@nixpkgs.nixlore.dev>
+Date: Mon, 28 Dec 2026 00:14:10 +0000
+Message-ID: <591255.rc5069236633@nixpkgs.nixlore.dev>
+In-Reply-To: <591255.patch.ee1c3de64210@nixpkgs.nixlore.dev>
+References: <591255@nixpkgs.nixlore.dev> <591255.patch.ee1c3de64210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591255#pullrequestreview-6005075892
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591255#discussion_r5069236633
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261121120614.Uk3CPoekpHl9tYaob2tG7eTAfQu33b1CcM2tOlcDZZ0@z>
+Message-ID: <20261228001410.Y601stbYdDBYzPGasm-Pf6VjWxP_RfI2qWjbEmnUcBE@z>
 
-Thanks for contributing to the documentation.
+> diff --git a/pkgs/by-name/us/userborn-import-legacy/src/main.rs b/pkgs/by-name/us/userborn-import-legacy/src/main.rs
+> @@ -87,11 +86,9 @@ fn run() -> Result<()> {
+>      import_ids(&args)?;
+>      import_subids(&args)?;
+> 
+> -    // Creating userborn's state directory marks the import as done. Only
+> -    // create it after a successful import so failed runs are retried on
+> -    // the next boot.
+> -    create_dir_recursive(Path::new(USERBORN_STATE), 0o755)?;
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+I think we might want to keep this around if the user configures another location than /etc to store the password files.
