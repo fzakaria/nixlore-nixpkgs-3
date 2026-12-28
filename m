@@ -1,40 +1,98 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.wapiti-swagger: 0.2.0 -> 0.3.1
-Date: Mon, 28 Dec 2026 23:14:10 +0000
-Message-ID: <608712.patch.d1eb139ed969@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] wapiti: 3.3.2 -> 3.3.8
+Date: Mon, 28 Dec 2026 23:14:11 +0000
+Message-ID: <608712.patch.024d208391af@nixpkgs.nixlore.dev>
 In-Reply-To: <608712@nixpkgs.nixlore.dev>
 References: <608712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608712/commits/d1eb139ed969ea5cd830756aa8f2840a5b8c1b48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608712/commits/024d208391afbff752e03f09272d30e499063dee
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228231410.hhMlHaWVnVkvoAh8K0cZjZtPoZ5ufuP2TRwP_quF7hM@z>
 
+Diff: https://github.com/wapiti-scanner/wapiti/compare/3.3.2...3.3.8
+
+Changelog: https://github.com/wapiti-scanner/wapiti/blob/3.3.8/doc/ChangeLog_Wapiti
 ---
- pkgs/development/python-modules/wapiti-swagger/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/wa/wapiti/package.nix | 31 +++++++++++++++---------------
+ 1 file changed, 15 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wapiti-swagger/default.nix b/pkgs/development/python-modules/wapiti-swagger/default.nix
-index 58237edf8494..08e8ad8601b2 100644
---- a/pkgs/development/python-modules/wapiti-swagger/default.nix
-+++ b/pkgs/development/python-modules/wapiti-swagger/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/by-name/wa/wapiti/package.nix b/pkgs/by-name/wa/wapiti/package.nix
+index f77506c4a8d3..d47fecfca43d 100644
+--- a/pkgs/by-name/wa/wapiti/package.nix
++++ b/pkgs/by-name/wa/wapiti/package.nix
+@@ -11,46 +11,40 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "wapiti-swagger";
--  version = "0.2.0";
-+  version = "0.3.1";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "wapiti";
+-  version = "3.3.2";
++  version = "3.3.8";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "wapiti-scanner";
-     repo = "wapiti_swagger";
+     repo = "wapiti";
      tag = finalAttrs.version;
--    hash = "sha256-TB0nxzAIeroYP2LjgIP2PzJNFem8Rw1ao7wTlPBHCfE=";
-+    hash = "sha256-QE0XFU2sxmXc/2kUxtADyrlMzF7u5GrpMuDYybAJ5qM=";
+-    hash = "sha256-gnZdNm6XZ2QiSppFAyCqbnpMiy06+qofVnWyUIEwDMI=";
++    hash = "sha256-H3SqWMdx4e2/5t1yosaVVq7zB2quA+LnWw1ol9mRV1A=";
    };
  
-   build-system = [
+   pythonRelaxDeps = true;
+ 
++  # The distribution is named wapiti3 upstream, but the package and command are named wapiti.
++  dontCheckPythonMetadata = true;
++
+   build-system = with python3Packages; [ setuptools ];
+ 
+   dependencies = with python3Packages; [
+-    aiocache
+-    aiohttp
+     aiosqlite
+     beautifulsoup4
+-    browser-cookie3
++    brotli
++    cryptography
+     dnspython
+     h11
+     httpcore
+     httpx
+     httpx-ntlm
+-    humanize
+-    loguru
++    idna
+     mako
+-    markupsafe
+-    mitmproxy
+-    msgpack
+     packaging
+     playwright
+-    pyasn1
++    socksio
+     sqlalchemy
+     tld
+-    typing-extensions
+-    urwid
+-    yaswfp
+-    wapiti-arsenic
+     wapiti-swagger
+   ];
+ 
+@@ -66,10 +60,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     ]
+     ++ [
+       php
+-      versionCheckHook
+       writableTmpDirAsHomeHook
+     ];
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  doInstallCheck = true;
++
+   disabledTests = [
+     # Tests requires network access
+     "test_attr"
