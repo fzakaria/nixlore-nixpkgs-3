@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/63] perlPackages.MailDMARC: 1.20230215 -> 2.20261227
-Date: Mon, 28 Dec 2026 03:13:18 +0000
-Message-ID: <608321.patch.c42181f71217@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/63] perlPackages.{SerealDecoder,SerealEncoder,Sereal}: 5.006 -> 5.012
+Date: Mon, 28 Dec 2026 03:13:19 +0000
+Message-ID: <608321.patch.bc3229236912@nixpkgs.nixlore.dev>
 In-Reply-To: <608321@nixpkgs.nixlore.dev>
 References: <608321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/c42181f7121725d23ab28f1f9be30eb361556d62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321/commits/bc32292369128662017d2a8b0b26c9060f9e8b31
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +14,75 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- pkgs/top-level/perl-packages.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/top-level/perl-packages.nix | 24 +++++++++++++-----------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 56a5ed1c49fb..f4b1f4dc3d31 100644
+index 7fb239e26248..3adee4eecbe1 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -20678,19 +20678,17 @@ with self;
+@@ -30878,10 +30878,10 @@ with self;
  
-   MailDMARC = buildPerlPackage {
-     pname = "Mail-DMARC";
--    version = "1.20230215";
-+    version = "2.20261227";
+   SerealDecoder = buildPerlPackage {
+     pname = "Sereal-Decoder";
+-    version = "5.006";
++    version = "5.012";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-DMARC-1.20230215.tar.gz";
--      hash = "sha256-V9z1R1nLkkSOVukUE0D2E0QnTFjZ3WWqkKqczw5+uQM=";
-+      url = "mirror://cpan/authors/id/M/MS/MSIMERSON/Mail-DMARC-2.20261227.tar.gz";
-+      hash = "sha256-p7X5+sTpC9x/LOvq1S0bX0lbE41pc/bdGcIlqF1oqRM=";
+-      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-Decoder-5.006.tar.gz";
+-      hash = "sha256-eZGFXpGBo3nJsBIv6PwvaONEnJFhaow1eSbxFh9oR2g=";
++      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-Decoder-5.012.tar.gz";
++      hash = "sha256-ZvKBOvCSqQ/PjFvwHbyLHwB8Gx+UPLTvANGEF6KWpxk=";
      };
      buildInputs = [
-       ExtUtilsMakeMaker
-       FileShareDirInstall
+       TestDeep
+@@ -30889,7 +30889,7 @@ with self;
+       TestLongString
+       TestWarn
      ];
--    doCheck = false; # uses actual DNS at runtime
-     checkInputs = [
--      XMLSAX
--      XMLValidatorSchema
-+      NetDNSResolverMock
-       TestException
-       TestFileShareDir
-       TestMore
-@@ -20702,6 +20700,7 @@ with self;
-       DBIxSimple
-       EmailMIME
-       EmailSender
-+      EmailSimple
-       Encode
-       FileShareDir
-       GetoptLong
+-    preBuild = "ls";
++    makeFlags = [ "AR=${stdenv.cc.targetPrefix}ar" ];
+     meta = {
+       description = "Fast, compact, powerful binary deserialization";
+       homepage = "https://github.com/Sereal/Sereal";
+@@ -30903,18 +30903,19 @@ with self;
+ 
+   SerealEncoder = buildPerlPackage {
+     pname = "Sereal-Encoder";
+-    version = "5.006";
++    version = "5.012";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-Encoder-5.006.tar.gz";
+-      hash = "sha256-kLQsyHdZgq4MdJno9ZLOeu+ug0M1g+EKWtVxKBHRcK0=";
++      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-Encoder-5.012.tar.gz";
++      hash = "sha256-UEIui5SgCyCsVY6jrSWU/nn6doGUtf43EM5UHYNBr7k=";
+     };
+     buildInputs = [
+-      SerealDecoder
+       TestDeep
+       TestDifferences
+       TestLongString
+       TestWarn
+     ];
++    propagatedBuildInputs = [ SerealDecoder ];
++    makeFlags = [ "AR=${stdenv.cc.targetPrefix}ar" ];
+     meta = {
+       description = "Fast, compact, powerful binary serialization";
+       homepage = "https://github.com/Sereal/Sereal";
+@@ -30928,13 +30929,14 @@ with self;
+ 
+   Sereal = buildPerlPackage {
+     pname = "Sereal";
+-    version = "5.006";
++    version = "5.012";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-5.006.tar.gz";
+-      hash = "sha256-uwXnY+1ry+pEx5IX/vCy05GKwVRxlHIwOMbER+5vWd4=";
++      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-5.012.tar.gz";
++      hash = "sha256-E7AS1oB7Y3llQFADcJb5/EmzES3x1fzg3ydHTh/0TVU=";
+     };
+     buildInputs = [
+       TestDeep
++      TestDifferences
+       TestLongString
+       TestWarn
+     ];
