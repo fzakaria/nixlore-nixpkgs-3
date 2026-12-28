@@ -1,19 +1,17 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: support darwin
-Date: Mon, 28 Dec 2026 20:18:12 +0000
-Message-ID: <604033.r6535709070@nixpkgs.nixlore.dev>
-In-Reply-To: <604033@nixpkgs.nixlore.dev>
-References: <604033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.parsedatetime: 2.6 -> 2.8
+Date: Mon, 28 Dec 2026 20:18:44 +0000
+Message-ID: <607907.rc5078412022@nixpkgs.nixlore.dev>
+In-Reply-To: <607907.patch.c7c269aeb8f2@nixpkgs.nixlore.dev>
+References: <607907@nixpkgs.nixlore.dev> <607907.patch.c7c269aeb8f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#pullrequestreview-6535709070
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607907#discussion_r5078412022
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/parsedatetime/default.nix b/pkgs/development/python-modules/parsedatetime/default.nix
 
-Tiny nit. Otherwise LGTM.
-
-Reviewed-by: connor-grady <connor-grady@users.noreply.github.com>
+These issues have been fixed?
