@@ -1,15 +1,15 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.mad:_0.5.3_=E2=86=92_0.5.4?=
-Date: Thu, 24 Dec 2026 19:53:52 +0000
-Message-ID: <607011.patch.698882528095@nixpkgs.nixlore.dev>
-In-Reply-To: <607011@nixpkgs.nixlore.dev>
-References: <607011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cvxopt: fix darwin build with clang 23
+Date: Mon, 28 Dec 2026 17:47:58 +0000
+Message-ID: <608318.c8159072970@nixpkgs.nixlore.dev>
+In-Reply-To: <608318@nixpkgs.nixlore.dev>
+References: <608318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607011/commits/698882528095586748ae87808b1c57f6876b8b12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608318#issuecomment-8159072970
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 698882528095586748ae87808b1c57f6876b8b12 is not available, so this message has no patch.]
+I don't think the failing builds above are this PR's fault/they seem unrelated to cvxopt.
