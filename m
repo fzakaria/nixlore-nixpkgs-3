@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/73] python3Packages.aiohue: 4.9.3 -> 4.9.5
-Date: Mon, 28 Dec 2026 20:14:45 +0000
-Message-ID: <608646.patch.5d5eddfc3e52@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/73] python3Packages.total-connect-client: 2026.9 -> 2026.12
+Date: Mon, 28 Dec 2026 20:14:46 +0000
+Message-ID: <608646.patch.e2bc07d1dff4@nixpkgs.nixlore.dev>
 In-Reply-To: <608646@nixpkgs.nixlore.dev>
 References: <608646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/5d5eddfc3e527d39c49620432a8d8a86ff359c9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608646/commits/e2bc07d1dff4967970eeff1c739d5035802f7b5c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/aiohue/compare/4.9.3...4.9.5
+Diff: https://github.com/craigjmidwinter/total-connect-client/compare/2026.9...2026.12
 
-Changelog: https://github.com/home-assistant-libs/aiohue/releases/tag/4.9.5
+Changelog: https://github.com/craigjmidwinter/total-connect-client/releases/tag/2026.12
 ---
- pkgs/development/python-modules/aiohue/default.nix | 4 ++--
+ .../python-modules/total-connect-client/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohue/default.nix b/pkgs/development/python-modules/aiohue/default.nix
-index b84aea1acf6c..468ccffd62e9 100644
---- a/pkgs/development/python-modules/aiohue/default.nix
-+++ b/pkgs/development/python-modules/aiohue/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/total-connect-client/default.nix b/pkgs/development/python-modules/total-connect-client/default.nix
+index a5157f478ac5..43517c84f28a 100644
+--- a/pkgs/development/python-modules/total-connect-client/default.nix
++++ b/pkgs/development/python-modules/total-connect-client/default.nix
+@@ -13,14 +13,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "aiohue";
--  version = "4.9.3";
-+  version = "4.9.5";
+ buildPythonPackage rec {
+   pname = "total-connect-client";
+-  version = "2026.9";
++  version = "2026.12";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "aiohue";
-     tag = finalAttrs.version;
--    hash = "sha256-sNWNs6tqNrVlojPt8YtMDYRMuh5td0D7Co1zEAKnLAQ=";
-+    hash = "sha256-GFxSCJNdRJcazkTpS2GtyckDMyRtXNGAXF27IK5mpS0=";
+     owner = "craigjmidwinter";
+     repo = "total-connect-client";
+     tag = version;
+-    hash = "sha256-MUJEpkbgsAVND13wL0/kOGZ+HfsWby4qSRNIIDCCFN8=";
++    hash = "sha256-bRkObdGEGp9RAAaxSiblmqdA/nwknEO0+dHdcqdNEeI=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];
