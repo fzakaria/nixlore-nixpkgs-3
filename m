@@ -1,30 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wrappers: Fix build for systems without PIE support (armv7l 32 bit)
-Date: Mon, 28 Dec 2026 12:23:46 +0000
-Message-ID: <607723.rc5073828379@nixpkgs.nixlore.dev>
-In-Reply-To: <607723.patch.0296ec1751fb@nixpkgs.nixlore.dev>
-References: <607723@nixpkgs.nixlore.dev> <607723.patch.0296ec1751fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libretro.pcsx2: switch to libretro/parallel-ps2, enable on aarch64 and darwin
+Date: Mon, 28 Dec 2026 12:24:16 +0000
+Message-ID: <608413.rc5073832288@nixpkgs.nixlore.dev>
+In-Reply-To: <608413.patch.1ca669e2a20e@nixpkgs.nixlore.dev>
+References: <608413@nixpkgs.nixlore.dev> <608413.patch.1ca669e2a20e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607723#discussion_r5073828379
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608413#discussion_r5073832288
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/wrappers/wrapper.nix b/nixos/modules/security/wrappers/wrapper.nix
-> @@ -30,14 +33,28 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/by-name/li/libretroPackages/cores/pcsx2.nix b/pkgs/by-name/li/libretroPackages/cores/pcsx2.nix
+> @@ -1,62 +1,40 @@
 > [...]
->        mkdir -p $out/bin
->        $CC $CFLAGS ${./wrapper.c} -I${unsecvars} -o $out/bin/security-wrapper
->      '';
-> +  # PAM, sudo and friends execve these wrappers by path, so a wrapper with a
-> +  # PT_INTERP that does not exist on NixOS fails with ENOENT and takes all
-> +  # password authentication down with it. That is silent at build time, so
-> +  # check for it rather than shipping a broken setuid binary.
-> +  doInstallCheckPhase = stdenv.hostPlatform.isStatic;
+>  
+> -  extraNativeBuildInputs = [
+> -    cmake
+> -    pkg-config
+> -  ];
+> +  postPatch = ''
+> +    substituteInPlace cmake/BuildParameters.cmake \
+> +      --replace-fail '"''${GIT_VERSION}"' '"${builtins.substring 0 7 finalAttrs.src.rev}"'
 
-```suggestion
-  doInstallCheck = stdenv.hostPlatform.isStatic;
-```
-Wrong variable
+Can't we set this via `makeFlags` or something instead?
