@@ -1,20 +1,28 @@
-From: "sini" <sini@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lib.types, nixos/autorandr: fix merging of matrixOf types
-Date: Sun, 27 Dec 2026 18:21:32 +0000
-Message-ID: <589721.c8127282300@nixpkgs.nixlore.dev>
-In-Reply-To: <589721@nixpkgs.nixlore.dev>
-References: <589721@nixpkgs.nixlore.dev>
+Date: Mon, 28 Dec 2026 16:27:09 +0000
+Message-ID: <589721.rc5076186774@nixpkgs.nixlore.dev>
+In-Reply-To: <589721.patch.ff1e00bbf350@nixpkgs.nixlore.dev>
+References: <589721@nixpkgs.nixlore.dev> <589721.patch.ff1e00bbf350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721#issuecomment-8127282300
-X-GitHub-Login: sini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721#discussion_r5076186774
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227182132.3BiwgKDq-235gGFg8KgA8XyqU42Tpqx8ExpHlpLx24Y@z>
+Message-ID: <20261228162709.xi9YC6gK22Gfx1sXY_ETKgqI63Slagx_AE5qkrqK2hs@z>
 
-I've reworked this PR and updated the title and description, it now targets the types directly instead of just isolating it to the affected autorandr module. 
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -98,18 +98,24 @@ let
+> [...]
+> +      inherit name type payload;
+>        binOp =
+>          a: b:
+>          let
+>            merged = a.elemType.typeMerge b.elemType.functor;
+>          in
+> -        if merged == null then null else { elemType = merged; };
+> +        # Parameters other than elemType have no merge operation, so they must agree.
 
-It now adds elemTypeFunctorWith to lib.types; merging keeps a type's other parameters and returns null if they differ. matrixOf uses it for n and m, so a 3×3 and a 2×3 no longer merge.
-
-@hsjobeki How does this look now?
+overclaiming a bit here. They may well have a valid merge operation, but this function doesn't have a way of knowing it, as of yet.
