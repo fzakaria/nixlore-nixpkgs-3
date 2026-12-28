@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ifstate: 2.5.4 -> 2.5.5
-Date: Mon, 28 Dec 2026 16:48:23 +0000
-Message-ID: <608573.patch.61bc14baa62e@nixpkgs.nixlore.dev>
-In-Reply-To: <608573@nixpkgs.nixlore.dev>
-References: <608573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.redis: 6.3.0 -> 6.4.0
+Date: Mon, 28 Dec 2026 16:48:45 +0000
+Message-ID: <607931.merged.1798476525@nixpkgs.nixlore.dev>
+In-Reply-To: <607931@nixpkgs.nixlore.dev>
+References: <607931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608573/commits/61bc14baa62ee1c9fcc6d7327600e1f07c660f26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607931
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/if/ifstate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/if/ifstate/package.nix b/pkgs/by-name/if/ifstate/package.nix
-index 85ffb37520c4..f7f8b647dd04 100644
---- a/pkgs/by-name/if/ifstate/package.nix
-+++ b/pkgs/by-name/if/ifstate/package.nix
-@@ -17,12 +17,12 @@
- }:
- 
- let
--  version = "2.5.4";
-+  version = "2.5.5";
-   src = fetchFromCodeberg {
-     owner = "routerkit";
-     repo = "ifstate";
-     tag = version;
--    hash = "sha256-vE/Ic3KwjnMzvnweyXwPcU4tHQ6BuXjQkAwFzZCyTKs=";
-+    hash = "sha256-h3jc/rcXX1/TpQIuZk0DuSW9p0QR1C2bOeF6KjtVU+Q=";
-   };
-   mainProgram = "ifstatecli";
- 
+Merged into master as 84e5a0c65cf392aa4bcd5e20f2880dbadee9a14c.
