@@ -1,15 +1,15 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skytemple: Make it compatible with pillow 13.0.0
-Date: Mon, 28 Dec 2026 16:15:38 +0000
-Message-ID: <590094.c8156523317@nixpkgs.nixlore.dev>
-In-Reply-To: <590094@nixpkgs.nixlore.dev>
-References: <590094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.validate-pyproject-schema-store: 2026.12.24 -> 2026.12.27
+Date: Mon, 28 Dec 2026 16:15:47 +0000
+Message-ID: <603081.merged.1798474547@nixpkgs.nixlore.dev>
+In-Reply-To: <603081@nixpkgs.nixlore.dev>
+References: <603081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590094#issuecomment-8156523317
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603081
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to https://github.com/NixOS/nixpkgs/pull/607796 being merge  which fix the skyemple-files half of the code, I'll need to fix this PR to only fix skytemple. In a few days.
+Merged into master as 6c78748d268bdce3a07ae00238e28a0dd160bfe4.
