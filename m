@@ -1,54 +1,39 @@
-From: "nolight132" <nolight132@users.noreply.github.com>
+From: "nolight132" <contact@nolight.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vicinae: 0.31.2 -> 0.31.3
-Date: Mon, 28 Dec 2026 23:49:55 +0000
-Message-ID: <608733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] numen: 0.7.0 -> 0.10.0
+Date: Mon, 28 Dec 2026 23:49:56 +0000
+Message-ID: <608733.patch.453c20b4a72d@nixpkgs.nixlore.dev>
+In-Reply-To: <608733@nixpkgs.nixlore.dev>
+References: <608733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608733/commits/453c20b4a72d8e8aed9f0786d270541d8047ba7a
 X-GitHub-Login: nolight132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vicinaehq/vicinae/compare/v0.31.2...v0.31.3
-Changelog: https://github.com/vicinaehq/vicinae/releases/tag/v0.31.3
-
-numen: https://github.com/vicinaehq/numen/compare/v0.7.0...v0.10.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Diff: https://github.com/vicinaehq/numen/compare/v0.7.0...v0.10.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608733
-base-commit: a5cf7cd11183bdc67716d69a870cdccd8db5ef6f
+ pkgs/by-name/nu/numen/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/nu/numen/package.nix b/pkgs/by-name/nu/numen/package.nix
+index d8a0cfa3c7de..1417dcb2dd00 100644
+--- a/pkgs/by-name/nu/numen/package.nix
++++ b/pkgs/by-name/nu/numen/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "numen";
+-  version = "0.7.0";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "vicinaehq";
+     repo = "numen";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+mz4dMdNgEx/GfGophP2B1WCrWonBrFFM1cF+pEz2h8=";
++    hash = "sha256-iY5VXN5j9/+aLs7Eu9zeKeTVRCc/MhdBzCv+GAIcikc=";
+   };
+ 
+   __structuredAttrs = true;
