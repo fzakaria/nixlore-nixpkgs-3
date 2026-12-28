@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperweight: init at 1.2.1
+Subject: Re: [PATCH 0/1] libretro.theodore: 0-unstable-2026-08-17 -> 0-unstable-2026-12-18
 Date: Mon, 28 Dec 2026 10:35:51 +0000
-Message-ID: <600016.c8147438262@nixpkgs.nixlore.dev>
-In-Reply-To: <600016@nixpkgs.nixlore.dev>
-References: <600016@nixpkgs.nixlore.dev>
+Message-ID: <604416.reopened.1798454151@nixpkgs.nixlore.dev>
+In-Reply-To: <604416@nixpkgs.nixlore.dev>
+References: <604416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600016#issuecomment-8147438262
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604416
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8286
+Reopened.
