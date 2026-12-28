@@ -1,19 +1,27 @@
-From: "Luz" <Luz@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-firmware: ath11k wifi broken (affecting a lot of AMD Thinkpads)
-Date: Mon, 28 Dec 2026 17:19:48 +0000
-Message-ID: <608412.c8158304067@nixpkgs.nixlore.dev>
-In-Reply-To: <608412@nixpkgs.nixlore.dev>
-References: <608412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Servarr additional systemd hardening
+Date: Mon, 28 Dec 2026 16:57:52 +0000
+Message-ID: <594773.rc5076490720@nixpkgs.nixlore.dev>
+In-Reply-To: <594773.patch.ff7eb19ab73e@nixpkgs.nixlore.dev>
+References: <594773@nixpkgs.nixlore.dev> <594773.patch.ff7eb19ab73e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608412#issuecomment-8158304067
-X-GitHub-Login: Luz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594773#discussion_r5076490720
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot, the fix works for me!
+> diff --git a/nixos/modules/services/misc/servarr/lidarr.nix b/nixos/modules/services/misc/servarr/lidarr.nix
+> @@ -70,6 +70,37 @@ in
+> [...]
+> +        RestrictAddressFamilies = [
+> +          "AF_INET" # ipv4
+> +          "AF_INET6" # ipv6
+> +        ];
+> +        SystemCallFilter = [
+> +          "@system-service"
+> +        ];
+> +
 
-Short summary to others:
-- Copy his [workaround](https://github.com/NixOS/nixpkgs/issues/608412#issuecomment-8147691759) to your `configuration.nix`
-- Do a _strong_ power cycle, according to the upstream link: `systemctl poweroff # wait some seconds, turn laptop on, a reboot is not sufficient`
+For easier maintenance, I think it'd be better to copy the hardening options used by sonarr/radarr verbatim, e.g. here's sonarr: https://github.com/NixOS/nixpkgs/blob/115ef020f42ed6b8b55ee317ee6f5144700d5aeb/nixos/modules/services/misc/servarr/sonarr.nix#L90-L122
