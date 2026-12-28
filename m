@@ -1,30 +1,36 @@
-From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rush-lyrics: 7.5.6 -> 7.6.0
-Date: Mon, 28 Dec 2026 17:31:49 +0000
-Message-ID: <608589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rush-lyrics: 7.5.6 -> 7.6.0
+Date: Mon, 28 Dec 2026 17:40:01 +0000
+Message-ID: <608589.c8158859392@nixpkgs.nixlore.dev>
+In-Reply-To: <608589@nixpkgs.nixlore.dev>
+References: <608589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608589
-X-GitHub-Login: Irgendeinwer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608589#issuecomment-8158859392
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228173149.YMo-Pkf6cI4ear3-6i8NROsFVWQuqgIm4JKOzU1TjSo@z>
 
-Bump Rush to `7.6.0`
-Changelog: https://github.com/shub39/Rush/compare/7.5.6...7.6.0
+## :white_check_mark: `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+Command: `nixpkgs-review pr 608589`
+Commit: [`a6e40874f09ac25c781aebcc7939073a310541f6`](https://github.com/NixOS/nixpkgs/commit/a6e40874f09ac25c781aebcc7939073a310541f6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a6e40874f09ac25c781aebcc7939073a310541f6..pull/608589/head))
+Merge: [`add1fcbddb6276eac3a3a92e9a5cf353ef726b2a`](https://github.com/NixOS/nixpkgs/commit/add1fcbddb6276eac3a3a92e9a5cf353ef726b2a)
+
+Triggered by @Irgendeinwer (175053643)
+Logs: https://github.com/Irgendeinwer/nixpkgs-review-gha/actions/runs/52348532174/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608589
-base-commit: 4ed08cd7a6a6aebfe9306256b23ed97cf1e8a563
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- rush-lyrics
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- rush-lyrics
