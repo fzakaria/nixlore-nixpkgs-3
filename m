@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-update: 22.1.7 -> 22.1.8
-Date: Mon, 28 Dec 2026 16:36:39 +0000
-Message-ID: <608382.c8157107941@nixpkgs.nixlore.dev>
-In-Reply-To: <608382@nixpkgs.nixlore.dev>
-References: <608382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swappy: 1.8.0 -> 1.9.0
+Date: Mon, 28 Dec 2026 16:36:40 +0000
+Message-ID: <608440.c8157108401@nixpkgs.nixlore.dev>
+In-Reply-To: <608440@nixpkgs.nixlore.dev>
+References: <608440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608382#issuecomment-8157107941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608440#issuecomment-8157108401
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
