@@ -11,5 +11,6 @@ X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261228203617.U4qdEhr_b2lHTgNTVDPy3yWBZTdflanR9WlDrJaXv34@z>
 
-We could have a stable [self-signed certificates](https://gregoryszorc.com/docs/apple-codesign/stable/apple_codesign_certificate_management.html#using-a-self-signed-certificate) in Nixpkgs, or potentially deterministically generate one.
+We could have a stable [self-signed certificate](https://gregoryszorc.com/docs/apple-codesign/stable/apple_codesign_certificate_management.html#using-a-self-signed-certificate) in Nixpkgs, or potentially deterministically generate one.
