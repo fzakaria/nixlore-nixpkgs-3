@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/34] nvidia-modprobe: 615.71.09 -> 620.85.02
-Date: Mon, 28 Dec 2026 03:58:26 +0000
-Message-ID: <608339.patch.b7bdc065bf2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/34] python3Packages.hpccm: 26.1.0 -> 26.5.0
+Date: Mon, 28 Dec 2026 03:58:27 +0000
+Message-ID: <608339.patch.0067c55ffdad@nixpkgs.nixlore.dev>
 In-Reply-To: <608339@nixpkgs.nixlore.dev>
 References: <608339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608339/commits/b7bdc065bf2de4c7845eac6d54bbfe3047607c23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608339/commits/0067c55ffdadb3dfd5ab51a6e74593de38bca9f6
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Freehand (OpenAI gpt-6.3-astra)
 ---
- pkgs/by-name/nv/nvidia-modprobe/package.nix | 4 ++--
+ pkgs/development/python-modules/hpccm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/nv/nvidia-modprobe/package.nix b/pkgs/by-name/nv/nvidia-modprobe/package.nix
-index 70d353da38cf..708a51e5a350 100644
---- a/pkgs/by-name/nv/nvidia-modprobe/package.nix
-+++ b/pkgs/by-name/nv/nvidia-modprobe/package.nix
-@@ -8,13 +8,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nvidia-modprobe";
--  version = "615.71.09";
-+  version = "620.85.02";
+diff --git a/pkgs/development/python-modules/hpccm/default.nix b/pkgs/development/python-modules/hpccm/default.nix
+index 5c3d2a23a176..413acb86cf26 100644
+--- a/pkgs/development/python-modules/hpccm/default.nix
++++ b/pkgs/development/python-modules/hpccm/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "hpccm";
+-  version = "26.1.0";
++  version = "26.5.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "NVIDIA";
-     repo = "nvidia-modprobe";
-     tag = finalAttrs.version;
--    hash = "sha256-aj8GeAdRqX5/zSHkaqfETjklbphVR7EH1oEqABQIlOs=";
-+    hash = "sha256-RgiTZbB9YJDztAMEOS7EDLg6uoEZPHWgaC2Q2txuTkA=";
+     repo = "hpc-container-maker";
+     tag = "v${version}";
+-    hash = "sha256-ITmq031/I4nKU4te9hio/H03Kz1IAfqTejDWUfsGL+g=";
++    hash = "sha256-VH5hA9VEOfuUgvQG0aAdyvLslRkg3KV6wlzWnCQhGKE=";
    };
  
-   patches = [
+   build-system = [ setuptools ];
