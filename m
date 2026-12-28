@@ -1,52 +1,37 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.gradio: elaborate on ffmpeg-related flaky tests
-Date: Mon, 28 Dec 2026 14:17:17 +0000
-Message-ID: <608512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gradio: elaborate on ffmpeg-related flaky tests
+Date: Mon, 28 Dec 2026 14:17:18 +0000
+Message-ID: <608512.patch.efdc41e9aa31@nixpkgs.nixlore.dev>
+In-Reply-To: <608512@nixpkgs.nixlore.dev>
+References: <608512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608512/commits/efdc41e9aa3113a56b1745188543dad109b978bb
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228141717.xXHaBxkVD2DaS_1dy-55HZuWDk5_YJuvIZB-WYUV2xg@z>
 
 See discussion in https://github.com/NixOS/nixpkgs/pull/608304.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608512
-base-commit: 465e5b66b41bce4e9debf133eff4ee92c7da08ae
+ pkgs/development/python-modules/gradio/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
+index 982a8a33918c..7888cdfb91a8 100644
+--- a/pkgs/development/python-modules/gradio/default.nix
++++ b/pkgs/development/python-modules/gradio/default.nix
+@@ -243,8 +243,12 @@ buildPythonPackage (finalAttrs: {
+     "test_should_warn_url_not_having_version"
+ 
+     # Flaky, unknown reason
+-    "test_audio_to_file_float32_non_wav[mp3]"
+     "test_in_interface"
++
++    # Flaky, due to ffmpeg, known prolematic on ffmpeg 9.1
++    # Possible fixes in:
++    # https://github.com/FFmpeg/FFmpeg/commit/b0b86104e1cfa2fd6c186027cea67e1dfb65f10b
++    "test_audio_to_file_float32_non_wav[mp3]"
+     "test_the_first_segment_s_padding_stays_inside_the_lead_tolerance[22050]"
+ 
+     # shap is too often broken in nixpkgs
