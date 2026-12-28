@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: 10.6p2 -> 10.7p2
-Date: Mon, 28 Dec 2026 20:23:09 +0000
-Message-ID: <608642.c8163200009@nixpkgs.nixlore.dev>
-In-Reply-To: <608642@nixpkgs.nixlore.dev>
-References: <608642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] alist: 3.69.0 -> 3.70.0
+Date: Mon, 28 Dec 2026 20:23:27 +0000
+Message-ID: <608356.r6536026200@nixpkgs.nixlore.dev>
+In-Reply-To: <608356@nixpkgs.nixlore.dev>
+References: <608356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608642#issuecomment-8163200009
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608356#pullrequestreview-6536026200
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once this is merged, I will manually backport to staging-26.11. There are a couple minor drv changes that have gone in, in the meantime, that will need to be included.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
