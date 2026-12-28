@@ -1,20 +1,33 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "manojmanivannan" <manojmanivannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] v2raya: 2.2.7.5 -> 2.5.18
-Date: Mon, 28 Dec 2026 08:45:29 +0000
-Message-ID: <593383.r6527958538@nixpkgs.nixlore.dev>
-In-Reply-To: <593383@nixpkgs.nixlore.dev>
-References: <593383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tailremote: init at 2.5.1
+Date: Mon, 28 Dec 2026 19:12:41 +0000
+Message-ID: <608618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593383#pullrequestreview-6527958538
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608618
+X-GitHub-Login: manojmanivannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228084529.0LWG4KgnsqY0nvBWiANF_Ydt9_noaioGQCvKVMSuvD0@z>
+Message-ID: <20261228191241._x60k9xsIn8fftpn932KxfLyBgKi5JsBB4VEuCrhAIg@z>
 
-Approved.
+Adds tailremote 2.5.1, a native Wayland remote desktop host that streams over
+WebRTC via Tailscale or LAN. Built from upstream's CMake project; installs the
+web UI, a systemd user unit and a desktop entry.
 
-These changes read reasonable as an update to me
+Things done:
+- [x] Follows CONTRIBUTING.md and the automation/AI policy.
+- [x] Built on x86_64-linux.
+- [x] Basic functionality tested: --version, --help, and headless Hub render.
+- [ ] nixpkgs-review not run.
 
-Reviewed-by: toastal <toastal@users.noreply.github.com>
+AI assistance: Claude Code (deepseek-v4.1-flash) was used to draft this
+package; the submitter reviewed and tested it. Commits carry an Assisted-by
+trailer.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+Reviewed by Human
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608618
+base-commit: f02081ed694d12e99cb9afce8c75e4f31507a12d
