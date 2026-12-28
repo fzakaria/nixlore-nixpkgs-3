@@ -1,62 +1,17 @@
-From: "Eric Rodrigues Pires" <eric@eric.dev.br>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] freehand: init at 0.2.1
-Date: Sat, 05 Dec 2026 20:42:42 +0000
-Message-ID: <598095.patch.90d9183cbbca@nixpkgs.nixlore.dev>
-In-Reply-To: <598095@nixpkgs.nixlore.dev>
-References: <598095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] maintainers/teams: add xr team
+Date: Mon, 28 Dec 2026 11:37:02 +0000
+Message-ID: <606966.r6529819391@nixpkgs.nixlore.dev>
+In-Reply-To: <606966@nixpkgs.nixlore.dev>
+References: <606966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598095/commits/90d9183cbbca77f71cd26fc1cb338adecc3b72d8
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606966#pullrequestreview-6529819391
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freehand/package.nix | 37 ++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/fr/freehand/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/fr/freehand/package.nix b/pkgs/by-name/fr/freehand/package.nix
-new file mode 100644
-index 000000000000..9b72f28146b7
---- /dev/null
-+++ b/pkgs/by-name/fr/freehand/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3Packages,
-+  versionCheckHook,
-+}:
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "freehand";
-+  version = "0.2.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "microsoft";
-+    repo = "FreeHand";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-n+oRhY0WNkGKYyriPGnq0i6Kh4jJxECVYbnAVgxsaRc=";
-+  };
-+
-+  build-system = with python3Packages; [ setuptools ];
-+
-+  dependencies = with python3Packages; [
-+    anthropic_1
-+    pillow
-+    prompt-toolkit
-+    rich
-+  ];
-+
-+  meta = {
-+    description = "Agent harness that leaves the decisions to the model";
-+    mainProgram = "freehand";
-+    homepage = "https://microsoft.github.io/FreeHand/";
-+    changelog = "https://github.com/microsoft/FreeHand/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ EpicEric ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+Reviewed-by: ShyAssassin <ShyAssassin@users.noreply.github.com>
