@@ -1,46 +1,38 @@
-From: "ivann" <ivann@0xf.re>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] koito: 0.3.2 -> 0.3.3
-Date: Mon, 28 Dec 2026 00:55:14 +0000
-Message-ID: <608285.patch.655f6241edab@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] kitex: 0.16.4 -> 0.17.0
+Date: Mon, 28 Dec 2026 00:55:15 +0000
+Message-ID: <608285.patch.4fcbca219fde@nixpkgs.nixlore.dev>
 In-Reply-To: <608285@nixpkgs.nixlore.dev>
 References: <608285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/655f6241edab353b4e2177dc788144f42bad974a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608285/commits/4fcbca219fdeec60a267590245fb8a484c54c1c8
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ko/koito/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ki/kitex/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ko/koito/package.nix b/pkgs/by-name/ko/koito/package.nix
-index ccc6f402ec7d..35d71fedcae9 100644
---- a/pkgs/by-name/ko/koito/package.nix
-+++ b/pkgs/by-name/ko/koito/package.nix
-@@ -12,12 +12,12 @@
- }:
+diff --git a/pkgs/by-name/ki/kitex/package.nix b/pkgs/by-name/ki/kitex/package.nix
+index 58ca4f914647..defb6e9e772a 100644
+--- a/pkgs/by-name/ki/kitex/package.nix
++++ b/pkgs/by-name/ki/kitex/package.nix
+@@ -8,13 +8,13 @@
+ 
  buildGoModule (finalAttrs: {
-   pname = "koito";
--  version = "0.3.2";
-+  version = "0.3.3";
+   pname = "kitex";
+-  version = "0.16.4";
++  version = "0.17.0";
+ 
    src = fetchFromGitHub {
-     owner = "gabehf";
-     repo = "koito";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-z0HeuPYQwkyKkt8K7PKUYseECz2p1C/6UO5sUSxopBQ=";
-+    hash = "sha256-vFTTmtdkmh9ZBlZGSzJg+xJNKzWGysRd5GJAhPtQw6Q=";
- 
-     # Remove when upstream updates to Yarn 4.15
-     # https://github.com/gabehf/Koito/blob/main/client/package.json#L44
-@@ -32,7 +32,7 @@ buildGoModule (finalAttrs: {
+     owner = "cloudwego";
+     repo = "kitex";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-VfNN8k4+rjKyWASLKW4oPDOTpPjWR854s+R2ZGn4wB8=";
++    hash = "sha256-iJTeb20Q61baOjlP8UIDFysmsu6Dli+V8iXmL3mpuGM=";
    };
-   __structuredAttrs = true;
  
--  vendorHash = "sha256-W/+ByBlEPd4yIUD/E28q93fz6wYgvhwyBvJL8Fm1lNY=";
-+  vendorHash = "sha256-sBFZYvYYcQXl+CQetwzwg7nSpSpPcMM3yx+5J1Wihto=";
- 
-   nativeBuildInputs = [
-     pkg-config
+   vendorHash = "sha256-E69Fc23Yc2pJdFcKL5USoZCFeIkBUcSaGVbZ4ohjTIQ=";
