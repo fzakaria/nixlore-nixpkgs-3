@@ -1,27 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Lukezi104" <Lukezi104@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rime-wanxiang: split variants, -> 18.4.3
-Date: Sat, 12 Dec 2026 11:45:53 +0000
-Message-ID: <601278.r6312677401@nixpkgs.nixlore.dev>
+Date: Mon, 28 Dec 2026 18:44:24 +0000
+Message-ID: <601278.c8160610899@nixpkgs.nixlore.dev>
 In-Reply-To: <601278@nixpkgs.nixlore.dev>
 References: <601278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601278#pullrequestreview-6312677401
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601278#issuecomment-8160610899
+X-GitHub-Login: Lukezi104
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212114553.dTJAv9zG5uJsRgmnVDA1XLU_BVNZEGQLwa19WzAoUA4@z>
+Message-ID: <20261228184424.Rvow5ExpE0fdFe5t1SWl_w1ucmrS0vqIohmynyD1n4g@z>
 
-Thanks for contributing to the documentation.
+Tested `de8d6cb` (the default `base` variant) with `fcitx5-rime` on NixOS 26.11, and confirmed it fixes #598597 — both emoji candidates and Simplified → Traditional (通繁/港繁/臺繁) conversion work as expected.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Sorry to bother you, @rc-zb — it seems this PR currently has a merge conflict with `master`. Would you mind rebasing it so this can move forward whenever you have time?
