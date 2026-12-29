@@ -11,8 +11,8 @@ X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229064519.CVOQCcVrVHNzbiRW9BEwo6Z3RJjFGfADzHmLS8S-xMs@z>
+Message-ID: <20261229064519.cf70iCE8FEqLvFcaA2zlf3WjpYOTRGADlTVFVgR2L2Y@z>
 
-Sorry! The updated prowlarr version pinned a newer sdk version that was on main but hadn't reached stable yet.
+Sorry! The updated Prowlarr version pinned a newer SDK that was on master but hadn't reached stable yet.
 
 This is fixed by #603818, which is merged into release-26.11 and should be hitting nixos-26.11 soon.
