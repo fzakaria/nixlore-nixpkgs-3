@@ -1,55 +1,86 @@
-From: "Merded" <Merded@users.noreply.github.com>
+From: "Sergey" <merdedok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.paperwm: init at 51.0.0
-Date: Tue, 29 Dec 2026 22:27:17 +0000
-Message-ID: <609175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.paperwm: init at 51.0.0
+Date: Tue, 29 Dec 2026 22:27:18 +0000
+Message-ID: <609175.patch.969b24ce8023@nixpkgs.nixlore.dev>
+In-Reply-To: <609175@nixpkgs.nixlore.dev>
+References: <609175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609175/commits/969b24ce8023d595ab1ee1b59bd5560d0bef4efe
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/587794
-
-Since the extension hasn't been updated on extensions.gnome.org to support GNOME 51, I manually packaged it
-
-Because NixOS 26.11 uses GNOME 51 and the current version of extension doesn't support it, it may make sense to backport this change to 26.11
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609175
-base-commit: 23afa85221fd2c944a91200b88255258707fceed
+ .../gnome/extensions/manuallyPackaged.nix     |  1 +
+ .../gnome/extensions/paperwm/default.nix      | 50 +++++++++++++++++++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/desktops/gnome/extensions/paperwm/default.nix
+
+diff --git a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
+index c815bf760c39..3beaa8981575 100644
+--- a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
++++ b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
+@@ -14,4 +14,5 @@
+   "systemd-manager@hardpixel.eu" = callPackage ./systemd-manager { };
+   "unite@hardpixel.eu" = callPackage ./unite { };
+   "valent@andyholmes.ca" = callPackage ./valent { };
++  "paperwm@paperwm.github.com" = callPackage ./paperwm { };
+ }
+diff --git a/pkgs/desktops/gnome/extensions/paperwm/default.nix b/pkgs/desktops/gnome/extensions/paperwm/default.nix
+new file mode 100644
+index 000000000000..32a157890992
+--- /dev/null
++++ b/pkgs/desktops/gnome/extensions/paperwm/default.nix
+@@ -0,0 +1,50 @@
++{
++  stdenvNoCC,
++  fetchFromGitHub,
++  glib,
++  nix-update-script,
++  lib,
++  bash,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "paperwm";
++  version = "51.0.0";
++
++  src = fetchFromGitHub {
++    owner = "paperwm";
++    repo = "PaperWM";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-m01roFOC/iGHWlKer6X/Qn+MWDl6NJ1YG0KPz3IiqH4=";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++    make schemas/gschemas.compiled
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p "$out/share/gnome-shell/extensions/${finalAttrs.passthru.extensionUuid}"
++    cp -r *.js *.json *.css *.ui schemas/ resources/ config/ "$out/share/gnome-shell/extensions/${finalAttrs.passthru.extensionUuid}"
++    runHook postInstall
++  '';
++
++  nativeBuildInputs = [ glib ];
++  makeFlags = [ "SHELL=${lib.getExe bash}" ];
++
++  passthru = {
++    extensionUuid = "paperwm@paperwm.github.com";
++    extensionPortalSlug = "paperwm";
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Tiled scrollable window management for GNOME Shell";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ Merded ];
++    platforms = lib.platforms.linux;
++    homepage = "https://github.com/paperwm/PaperWM";
++  };
++})
