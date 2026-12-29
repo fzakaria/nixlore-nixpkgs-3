@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amnezia-vpn: strip trailing newline from AGW public keys
-Date: Tue, 29 Dec 2026 20:31:44 +0000
-Message-ID: <585071.merged.1798576304@nixpkgs.nixlore.dev>
-In-Reply-To: <585071@nixpkgs.nixlore.dev>
-References: <585071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: 19.8.15 -> 19.8.16
+Date: Tue, 29 Dec 2026 20:31:51 +0000
+Message-ID: <609054.c8198985301@nixpkgs.nixlore.dev>
+In-Reply-To: <609054@nixpkgs.nixlore.dev>
+References: <609054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585071
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609054#issuecomment-8198985301
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f45ff425db004ddb65dcc1439774b4107e2e3c2.
+So let's wait for them? or you wanna bruteforce anyway?
