@@ -1,26 +1,56 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rPackages.Rhdf5lib: avoid vendored libraries
-Date: Tue, 29 Dec 2026 22:16:23 +0000
-Message-ID: <609123.r6552181092@nixpkgs.nixlore.dev>
-In-Reply-To: <609123@nixpkgs.nixlore.dev>
-References: <609123@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] bitwarden-directory-connector{,-cli}: 2026.6.1 -> 2026.11.0, add darwin support
+Date: Tue, 29 Dec 2026 22:17:11 +0000
+Message-ID: <609168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609123#pullrequestreview-6552181092
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609168
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229221623.s-qWPEzFlI85ZqCI2dnQ3njgfIHwCM0iOmXKzh_wpfc@z>
 
-Approved.
+Depends on #608865
 
-After a fun brainstorm on Matrix
+- Moves to `pkgs/by-name` and adds NixOS tests
+- Adds macOS support and a desktop entry
 
-- This is a good solution, all the dependent packages are fixed, and the hdf5 from nixpkgs is propagated to them. It is also used to compile Rhdf5lib.
-- The apiVersion is fixed to 1.14. This may break in the future when Rhdf5lib changes the version requirement. We could set apiVersion from a source file, but that would be IFD, and that's a bad idea.
-- The tests are currently not run, but if they were, they would fail. A test is checking the hdf5 library version instead of the API version.
+See commit titles for the remaining changes
 
-Good to go.
+## Things done
 
-Reviewed-by: Kupac <Kupac@users.noreply.github.com>
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609168
+base-commit: 3bbca27acb6d0783ee65475844168de165982f8d
