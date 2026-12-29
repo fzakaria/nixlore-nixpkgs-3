@@ -1,36 +1,36 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] paseo: 0.20.3 -> 0.21.1
-Date: Tue, 29 Dec 2026 02:43:33 +0000
-Message-ID: <608784.patch.4536a5635dd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] paseo: 0.21.1 -> 0.21.3
+Date: Tue, 29 Dec 2026 02:43:34 +0000
+Message-ID: <608784.patch.8fab46e7cb49@nixpkgs.nixlore.dev>
 In-Reply-To: <608784@nixpkgs.nixlore.dev>
 References: <608784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608784/commits/4536a5635dd08cc3e0a2e3b0b72112c634132997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608784/commits/8fab46e7cb49a422f0664d10df28adad2569c2e0
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/getpaseo/paseo/compare/v0.20.3...v0.21.1
+Diff: https://github.com/getpaseo/paseo/compare/v0.21.1...v0.21.3
 
-Changelog: https://github.com/getpaseo/paseo/blob/refs/tags/v0.21.1/CHANGELOG.md
+Changelog: https://github.com/getpaseo/paseo/blob/refs/tags/v0.21.3/CHANGELOG.md
 
-(cherry picked from commit 9dc2ddccac233c74e0ade75fe44aed45364e8e44)
+(cherry picked from commit c4a4e423e6a81d9e44e3f5a4a9641136d623a3df)
 ---
  pkgs/by-name/pa/paseo/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/pa/paseo/package.nix b/pkgs/by-name/pa/paseo/package.nix
-index 2d3d304089f9..2a46bf4ef402 100644
+index 2a46bf4ef402..30d9e36c9c05 100644
 --- a/pkgs/by-name/pa/paseo/package.nix
 +++ b/pkgs/by-name/pa/paseo/package.nix
 @@ -14,7 +14,7 @@
  
  buildNpmPackage (finalAttrs: {
    pname = "paseo";
--  version = "0.20.3";
-+  version = "0.21.1";
+-  version = "0.21.1";
++  version = "0.21.3";
  
    __structuredAttrs = true;
    strictDeps = true;
@@ -38,15 +38,15 @@ index 2d3d304089f9..2a46bf4ef402 100644
      owner = "getpaseo";
      repo = "paseo";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-4DkUx2/CtXIFj1meyvE6OOHlTHArQSOBmSFc9LkL4Lo=";
-+    hash = "sha256-Cm/ZcsHvMEnJLBOz0CMY3e4I87odjjBEFo8KctQZBqM=";
+-    hash = "sha256-Cm/ZcsHvMEnJLBOz0CMY3e4I87odjjBEFo8KctQZBqM=";
++    hash = "sha256-mFcIvPrga7uQy8DCYXMCYx5Cn5HBoZEaVPnbFikZza4=";
    };
  
    nodejs = nodejs_26;
  
    npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-VYcDowURgEphAw+/eUW5dZvo+rWb8oR+cCdSLa4dPgQ=";
-+  npmDepsHash = "sha256-0WZjMAqJFtpfnIPSFVC7DUAZNgBCVFOJZv2NZoF3PLE=";
+-  npmDepsHash = "sha256-0WZjMAqJFtpfnIPSFVC7DUAZNgBCVFOJZv2NZoF3PLE=";
++  npmDepsHash = "sha256-49pKElP1j7KV/HbTSo6anLHRvrSGDEg1A3QyE6j8oEo=";
  
    npmRebuildFlags = [ "--ignore-scripts" ];
  
