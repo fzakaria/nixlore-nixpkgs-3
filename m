@@ -1,36 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnsutils: 0.1.1 -> 0.1.2
-Date: Tue, 29 Dec 2026 01:10:26 +0000
-Message-ID: <608759.patch.8e8d3fa049eb@nixpkgs.nixlore.dev>
-In-Reply-To: <608759@nixpkgs.nixlore.dev>
-References: <608759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] eigen_5: enable strictDeps, structuredAttrs, clean doc; eigen{,_5}: add *ConfigModules and tests
+Date: Tue, 29 Dec 2026 01:02:28 +0000
+Message-ID: <608758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608759/commits/8e8d3fa049eb0994929c0defce24d93d15e6a418
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608758
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229010228.RCXVJDk-96drMapkCi9xy_STfckpcqRFScDKuBCY8y4@z>
+
+No change in CA hash of `$out` of `eigen_5`.
+
+I tried to diffoscope `$doc` but it barfed on a bunch of files, which is how I found that there are a lot of build artifacts in that output. Removing `CMakeFiles` dirs saves ~100MB and brings it down to ~240MB.
+
+With the build time of the "docs" (lots of small programs) and size of the output I'm not sure sure that `withDoc ? true` as a default is the most sensible choice here.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/li/libnsutils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libnsutils/package.nix b/pkgs/by-name/li/libnsutils/package.nix
-index 919998f82079..b1f0b490f7ba 100644
---- a/pkgs/by-name/li/libnsutils/package.nix
-+++ b/pkgs/by-name/li/libnsutils/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libnsutils";
--  version = "0.1.1";
-+  version = "0.1.2";
- 
-   src = fetchurl {
-     url = "https://download.netsurf-browser.org/libs/releases/libnsutils-${finalAttrs.version}-src.tar.gz";
--    hash = "sha256-VpS0Um5FjtAAQTzmAnWJy+EKJXp+zwZaAUIdxymd6pI=";
-+    hash = "sha256-whSk92libEX0V2fliTVI2tgT/w0GqOJ0fBKVFFeTJ+o=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/608758
+base-commit: 96841ec859b16e6ffd3c956c53425dad5c330e40
