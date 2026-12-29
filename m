@@ -1,46 +1,20 @@
-From: "Racci" <me@racci.dev>
+From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lycheeslicer: extract icon for desktop file
-Date: Tue, 15 Dec 2026 12:39:30 +0000
-Message-ID: <602754.patch.8fa380332d1d@nixpkgs.nixlore.dev>
-In-Reply-To: <602754@nixpkgs.nixlore.dev>
-References: <602754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lycheeslicer: 7.6.6 -> 8.0.8
+Date: Tue, 29 Dec 2026 16:27:26 +0000
+Message-ID: <602754.rc5088274618@nixpkgs.nixlore.dev>
+In-Reply-To: <602754.patch.8fa380332d1d@nixpkgs.nixlore.dev>
+References: <602754@nixpkgs.nixlore.dev> <602754.patch.8fa380332d1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602754/commits/8fa380332d1dc4d3f37c526f9d1838e61ed730c4
-X-GitHub-Login: DaRacci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602754#discussion_r5088274618
+X-GitHub-Login: Jerryx0709
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229162726.1tk6J0kL2X1utEy0baHPll63vag0RG-JhrudgkyPlxg@z>
 
----
- pkgs/by-name/ly/lycheeslicer/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/by-name/ly/lycheeslicer/package.nix b/pkgs/by-name/ly/lycheeslicer/package.nix
 
-diff --git a/pkgs/by-name/ly/lycheeslicer/package.nix b/pkgs/by-name/ly/lycheeslicer/package.nix
-index 5e74c373fefe..1265ee830e60 100644
---- a/pkgs/by-name/ly/lycheeslicer/package.nix
-+++ b/pkgs/by-name/ly/lycheeslicer/package.nix
-@@ -21,6 +21,7 @@ let
-     genericName = "Resin Slicer";
-     comment = "All-in-one 3D slicer for Resin and Filament";
-     desktopName = "LycheeSlicer";
-+    icon = "LycheeSlicer";
-     noDisplay = false;
-     exec = "lycheeslicer %U";
-     terminal = false;
-@@ -36,12 +37,15 @@ let
-     ];
-   };
- 
-+  appimageContents = appimageTools.extract { inherit pname version src; };
- in
- appimageTools.wrapType2 {
-   inherit pname version src;
- 
-   extraInstallCommands = ''
-     install -Dm444 -t $out/share/applications ${desktopItem}/share/applications/*
-+    install -Dm444 ${appimageContents}/usr/share/icons/hicolor/scalable/apps/LycheeSlicer.svg \
-+      $out/share/icons/hicolor/scalable/apps/LycheeSlicer.svg
-   '';
- 
-   extraBwrapArgs = [
+```suggestion
+    install -Dm444 ${finalAttrs.contents}/usr/share/icons/hicolor/scalable/apps/LycheeSlicer.svg \
+```
