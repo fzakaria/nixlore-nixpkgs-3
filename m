@@ -1,17 +1,17 @@
 From: "martintrojer" <martintrojer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vtmux: init at 3.8a-1
-Date: Tue, 29 Dec 2026 08:29:45 +0000
-Message-ID: <608843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mdroots: init at 0.4.2
+Date: Tue, 29 Dec 2026 10:05:27 +0000
+Message-ID: <608867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608867
 X-GitHub-Login: martintrojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229082945.uhKNyIsa6wE9r5ZmAx3mSWb_ML0-ufBY0UMcus4BX7Y@z>
+Message-ID: <20261229100527.EucHKw5gpX-YSnXis27XASA0PKzpeM-U0dIqqtT0ZCk@z>
 
-Upstream: https://github.com/martintrojer/vtmux
+Upstream: https://github.com/martintrojer/mdroots
 
 ## Things done
 
@@ -41,5 +41,5 @@ Upstream: https://github.com/martintrojer/vtmux
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608843
+GitHub: https://github.com/NixOS/nixpkgs/pull/608867
 base-commit: 22e101932eec5491a12524f36d599375941c9fd1
