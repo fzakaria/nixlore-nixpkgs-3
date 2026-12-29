@@ -1,88 +1,91 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/20] bitwarden-directory-connector{,-cli}: reduce closure size
-Date: Tue, 29 Dec 2026 09:56:27 +0000
-Message-ID: <608865.patch.9229f60b80ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/20] bitwarden-directory-connector-cli: fix missing native module
+Date: Tue, 29 Dec 2026 09:56:28 +0000
+Message-ID: <608865.patch.133af707baa2@nixpkgs.nixlore.dev>
 In-Reply-To: <608865@nixpkgs.nixlore.dev>
 References: <608865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608865/commits/9229f60b80ed5ca4622247591049b3b527f64023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608865/commits/133af707baa24d9ab7da523b3d1b03d0f7f2da39
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229095627.6cDLTQdqtsPSZKr7AdSS4OKW421vQ-ue0Je8nmnTW0A@z>
+Message-ID: <20261229095628.6dpGAznUc77zX4a5mMJI7HzwBdJoADcPBm3dA2cVuic@z>
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- .../bitwarden-directory-connector/default.nix     | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ .../bitwarden-directory-connector/default.nix | 28 +++++++++++++++----
+ 1 file changed, 23 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/tools/security/bitwarden-directory-connector/default.nix b/pkgs/tools/security/bitwarden-directory-connector/default.nix
-index e45235fbd5cd..372e913afb8c 100644
+index 372e913afb8c..feced1dcf0de 100644
 --- a/pkgs/tools/security/bitwarden-directory-connector/default.nix
 +++ b/pkgs/tools/security/bitwarden-directory-connector/default.nix
-@@ -5,7 +5,7 @@
-   electron,
-   fetchFromGitHub,
-   libsecret,
--  nodejs_24,
-+  nodejs-slim_24,
-   pkg-config,
+@@ -10,6 +10,8 @@
    python3,
    rustc,
-@@ -22,7 +22,7 @@ let
+   rustPlatform,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ let
+@@ -18,6 +20,8 @@ let
+       name,
+       npmBuildScript,
+       installPhase,
++      postBuild ? "",
++      doInstallCheck ? false,
+     }:
      buildNpmPackage (finalAttrs: {
        pname = name;
-       version = "2026.6.1";
--      nodejs = nodejs_24;
-+      nodejs = nodejs-slim_24;
+@@ -64,12 +68,23 @@ let
+       env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
  
-       src = fetchFromGitHub {
-         owner = "bitwarden";
-@@ -42,6 +42,9 @@ let
+       makeCacheWritable = true;
+-      inherit npmBuildScript installPhase;
++      inherit
++        npmBuildScript
++        postBuild
++        installPhase
++        doInstallCheck
++        ;
  
-         substituteInPlace electron-builder.json \
-           --replace-fail '"afterSign": "scripts/notarize.mjs",' ""
-+
-+        substituteInPlace webpack.cli.mjs \
-+          --replace-fail '"source-map"' false
+       preBuild = ''
+         ln -s ../node_modules native/node_modules
        '';
  
-       npmDepsFetcherVersion = 2;
-@@ -73,6 +76,7 @@ let
- 
-       nativeBuildInputs = [
-         cargo
-+        finalAttrs.nodejs.npm
-         (python3.withPackages (ps: with ps; [ setuptools ]))
-         pkg-config
-         rustc
-@@ -99,14 +103,17 @@ in
++      nativeInstallCheckInputs = [
++        versionCheckHook
++        writableTmpDirAsHomeHook
++      ];
++      versionCheckKeepEnvironment = [ "HOME" ];
++
+       buildInputs = [
+         libsecret
+       ];
+@@ -128,16 +143,19 @@ in
+   bitwarden-directory-connector-cli = common {
+     name = "bitwarden-directory-connector-cli";
+     npmBuildScript = "build:cli:prod";
++    postBuild = ''
++      npm run build:native:release
++      npm run copy:native:build-cli
++    '';
++    doInstallCheck = true;
      installPhase = ''
        runHook preInstall
  
-+      rm -r native/target
-+
-       npm exec electron-builder -- \
-         --dir \
-         -c.electronDist=${electron.dist} \
-         -c.electronVersion=${electron.version} \
-+        -c.files='!node_modules/!(dc-native)/**' \
-         -c.npmRebuild=false
- 
-       mkdir -p $out/share/bitwarden-directory-connector $out/bin
--      cp -r dist/*-unpacked/{locales,resources{,.pak}} $out/share/bitwarden-directory-connector
-+      cp -r dist/*-unpacked/resources $out/share/bitwarden-directory-connector
- 
-       makeWrapper ${lib.getExe electron} $out/bin/bitwarden-directory-connector \
-         --add-flags $out/share/bitwarden-directory-connector/resources/app.asar \
-@@ -125,7 +132,7 @@ in
-       runHook preInstall
- 
        mkdir -p $out/libexec/bitwarden-directory-connector
--      cp -R build-cli native node_modules $out/libexec/bitwarden-directory-connector
-+      cp -R build-cli $out/libexec/bitwarden-directory-connector
+       cp -R build-cli $out/libexec/bitwarden-directory-connector
  
-       # needs to be wrapped with nodejs so that it can be executed
-       chmod +x $out/libexec/bitwarden-directory-connector/build-cli/bwdc.js
+-      # needs to be wrapped with nodejs so that it can be executed
+-      chmod +x $out/libexec/bitwarden-directory-connector/build-cli/bwdc.js
+-      mkdir -p $out/bin
+-      ln -s $out/libexec/bitwarden-directory-connector/build-cli/bwdc.js $out/bin/bitwarden-directory-connector-cli
++      makeWrapper ${lib.getExe nodejs-slim_24} $out/bin/bitwarden-directory-connector-cli \
++        --add-flags $out/libexec/bitwarden-directory-connector/build-cli/bwdc.js
+ 
+       runHook postInstall
+     '';
