@@ -1,20 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdbusmenu{,-gtk3}: enable strictDeps, structuredAttrs, use --replace-fail
-Date: Tue, 29 Dec 2026 13:50:37 +0000
-Message-ID: <608934.r6545807534@nixpkgs.nixlore.dev>
-In-Reply-To: <608934@nixpkgs.nixlore.dev>
-References: <608934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.71.1 -> 0.74.1
+Date: Tue, 29 Dec 2026 13:50:44 +0000
+Message-ID: <597683.merged.1798552244@nixpkgs.nixlore.dev>
+In-Reply-To: <597683@nixpkgs.nixlore.dev>
+References: <597683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608934#pullrequestreview-6545807534
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597683
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, and this PR causes 568 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Merged into master as f5eb97767535d089bad4e42767e09d63332d4f0e.
