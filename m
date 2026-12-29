@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/23] nixos/bitwarden-directory-connector-cli: fix outdated config layout
-Date: Tue, 29 Dec 2026 22:17:19 +0000
-Message-ID: <609169.patch.03fe13354c15@nixpkgs.nixlore.dev>
-In-Reply-To: <609169@nixpkgs.nixlore.dev>
-References: <609169@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] bitwarden-directory-connector: fail on unsupported Node versions
+Date: Tue, 29 Dec 2026 22:17:20 +0000
+Message-ID: <609168.patch.7d9569b9ec3a@nixpkgs.nixlore.dev>
+In-Reply-To: <609168@nixpkgs.nixlore.dev>
+References: <609168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609169/commits/03fe13354c15d6916260f3ef2a1d4bc805e638d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609168/commits/7d9569b9ec3ae272d5c5fc74ac0879598772031a
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- .../security/bitwarden-directory-connector-cli.nix         | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/by-name/bi/bitwarden-directory-connector/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-index 57decbcb521d..f562c636392f 100644
---- a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-+++ b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-@@ -308,10 +308,9 @@ in
-           export BW_CLIENTSECRET="$(< ${escapeShellArg cfg.secrets.bitwarden.client_path_secret})"
-           ${lib.getExe cfg.package} login
+diff --git a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
+index 4b430ec4fe92..6f93d186f11b 100644
+--- a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
++++ b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
+@@ -58,6 +58,7 @@ buildNpmPackage (finalAttrs: {
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
  
--          jq '.authenticatedAccounts[0] as $account
--            | .[$account].directoryConfigurations.ldap |= $ldap_data
--            | .[$account].directorySettings.organizationId |= $orgID
--            | .[$account].directorySettings.sync |= $sync_data' \
-+          jq '.directoryLdap |= $ldap_data
-+            | .organizationId |= $orgID
-+            | .sync |= $sync_data' \
-             --argjson ldap_data ${escapeShellArg cfg.ldap.finalJSON} \
-             --arg orgID "''${BW_CLIENTID//organization.}" \
-             --argjson sync_data ${escapeShellArg cfg.sync.finalJSON} \
+   makeCacheWritable = true;
++  npmFlags = [ "--engine-strict" ];
+   npmBuildScript = if cli then "build:cli:prod" else "build:dist";
+ 
+   preBuild = ''
