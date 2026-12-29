@@ -1,82 +1,15 @@
-From: "socatlolmeow" <socatlol@proton.me>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] driftmusic: 1.7.0 -> 1.8.0
-Date: Sat, 26 Dec 2026 16:05:17 +0000
-Message-ID: <607686.patch.09e8eea55047@nixpkgs.nixlore.dev>
-In-Reply-To: <607686@nixpkgs.nixlore.dev>
-References: <607686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fast-array-utils: 1.6.0 -> 1.7.0
+Date: Tue, 29 Dec 2026 19:45:10 +0000
+Message-ID: <608941.merged.1798573510@nixpkgs.nixlore.dev>
+In-Reply-To: <608941@nixpkgs.nixlore.dev>
+References: <608941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607686/commits/09e8eea55047eb91ae8dd42639d95ad403950444
-X-GitHub-Login: socatlolmeow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608941
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/driftmusic/package.nix | 27 ++++++++++++++++++++------
- 1 file changed, 21 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/dr/driftmusic/package.nix b/pkgs/by-name/dr/driftmusic/package.nix
-index 8121e40aee23..1af57ff5bfee 100644
---- a/pkgs/by-name/dr/driftmusic/package.nix
-+++ b/pkgs/by-name/dr/driftmusic/package.nix
-@@ -3,26 +3,35 @@
-   rustPlatform,
-   fetchFromGitHub,
-   makeBinaryWrapper,
-+  installShellFiles,
-+  pkg-config,
-+  aws-lc,
-   mpv,
-   yt-dlp,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "driftmusic";
--  version = "1.7.0";
-+  version = "1.8.0";
- 
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
--    owner = "socatlolmeow";
-+    owner = "drift-hq";
-     repo = "drift";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GAKe6EFF5s3i5wkiCLddqxvliKN9IzHghlmpBnUGi5I=";
-+    hash = "sha256-qmtLlb+4If/+UzHEKYoF3OvylyNonwTHnC039Q6ZHwI=";
-   };
- 
--  cargoHash = "sha256-otMU12RyrNCFNcyYox5EVjFLsXiZpbwIX8NXQWI6DIU=";
-+  cargoHash = "sha256-z76gEWz1oFeQ7YSnhl6DJuSRSx90IAsY+nUGgmVZgKQ=";
- 
--  nativeBuildInputs = [ makeBinaryWrapper ];
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+    installShellFiles
-+    pkg-config
-+  ];
-+
-+  buildInputs = [ aws-lc ];
- 
-   postInstall = ''
-     wrapProgram $out/bin/drift \
-@@ -32,11 +41,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-           yt-dlp
-         ]
-       }
-+
-+    installShellCompletion --cmd drift \
-+      --bash <($out/bin/drift --completions bash) \
-+      --zsh <($out/bin/drift --completions zsh) \
-+      --fish <($out/bin/drift --completions fish)
-   '';
- 
-   meta = {
-     description = "Music streaming client for YouTube Music with Vim keybinds";
--    homepage = "https://github.com/socatlolmeow/drift";
-+    homepage = "https://github.com/drift-hq/drift";
-+    changelog = "https://github.com/drift-hq/drift/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl3Plus;
-     mainProgram = "drift";
-     maintainers = with lib.maintainers; [ socat ];
+Merged into master as c082e87475f69bc3f6b3cd95b9a70715d7d91cbe.
