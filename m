@@ -1,34 +1,45 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "martintrojer" <martintrojer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/wrappers: adopt, add more tests
-Date: Sat, 26 Dec 2026 18:23:15 +0000
-Message-ID: <605470.rc5062128951@nixpkgs.nixlore.dev>
-In-Reply-To: <605470.patch.47144db14e4b@nixpkgs.nixlore.dev>
-References: <605470@nixpkgs.nixlore.dev> <605470.patch.47144db14e4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] swaywardgreet: init at 26.10.0-beta.2
+Date: Tue, 29 Dec 2026 12:58:02 +0000
+Message-ID: <608922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470#discussion_r5062128951
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608922
+X-GitHub-Login: martintrojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226182315.wbn59nZXmEPsvTBNlz8sqxmESrO1MCDoz7d-lMmY6Uc@z>
+Message-ID: <20261229125802.27Cy0CUMBOnkly1xHOIJCdO-0YvH1rBWIfePCRELM-8@z>
 
-> diff --git a/nixos/tests/wrappers.nix b/nixos/tests/wrappers.nix
-> @@ -121,6 +123,13 @@ in
-> [...]
->        machine.fail(cmd_as_regular('/run/wrappers/bin/capsh_with_chown --has-p=CAP_SYS_ADMIN'))
->  
-> +    # see https://github.com/NixOS/nixpkgs/pull/597236
-> +    with subtest("wrapper is static pie"):
-> +      elf_header = machine.succeed('readelf -h /run/wrappers/bin/suid_root_busybox')
-> +      t.assertIn("Position-Independent Executable", elf_header)
-> +      program_header = machine.succeed('readelf -l /run/wrappers/bin/suid_root_busybox')
-> +      t.assertNotIn("INTERP", program_header)
+Upstream: https://github.com/swayward-wm/swaywardgreet
 
-Static PIEs are not supported on all platforms out there. See:
+## Things done
 
-- https://github.com/NixOS/nixpkgs/issues/606625
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 
-Hence, I'd strongly suggest to draft this PR, and merge quickly this PR first (will introduce merge conflicts with this one):
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- https://github.com/NixOS/nixpkgs/pull/607723
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608922
+base-commit: d1aefa98432cf36e54aac257badafbb045f3639a
