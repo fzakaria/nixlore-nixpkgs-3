@@ -1,78 +1,28 @@
-From: "Martin Trojer" <martin.trojer@gmail.com>
+From: "martintrojer" <martintrojer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mdroots: init at 0.4.4
-Date: Tue, 29 Dec 2026 10:05:29 +0000
-Message-ID: <608867.patch.083d83ea2bf5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdroots: init at 0.4.4
+Date: Tue, 29 Dec 2026 10:27:58 +0000
+Message-ID: <608867.c8182434513@nixpkgs.nixlore.dev>
 In-Reply-To: <608867@nixpkgs.nixlore.dev>
 References: <608867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608867/commits/083d83ea2bf53ccfcf121a2c80ae24a92cbb84ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608867#issuecomment-8182434513
 X-GitHub-Login: martintrojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229102758.6C4d2ZDqMwq2MAXEnLuJbiU1YWo2ZopqG_q5lDJsLUM@z>
 
-Assisted-by: pi (Gemini 4 Neon)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608867`
+Commit: `f95dd16838000a2131800d1fe70d3defc61877f8`
+
 ---
- pkgs/by-name/md/mdroots/package.nix | 52 +++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/md/mdroots/package.nix
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/md/mdroots/package.nix b/pkgs/by-name/md/mdroots/package.nix
-new file mode 100644
-index 000000000000..2d318b6094ab
---- /dev/null
-+++ b/pkgs/by-name/md/mdroots/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  rustPlatform,
-+  sqlite,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "mdroots";
-+  version = "0.4.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "martintrojer";
-+    repo = "mdroots";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-KZNq8iDM4Ct7uoLD9hkNnTiTtu/yneFWimSdaTA4sqM=";
-+  };
-+
-+  cargoHash = "sha256-0TcY4Ve4b2DIdsSQ71RK5fXGUGr1ZJi8skg7jRNb3RY=";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  buildInputs = [ sqlite ];
-+
-+  cargoBuildFlags = [
-+    "--package"
-+    "mdroots-cli"
-+    "--bin"
-+    "mdroots"
-+  ];
-+
-+  # Integration tests write large filesystem fixtures and spawn git; full suite runs in upstream CI.
-+  doCheck = false;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Markdown and org language server and CLI with zero-config root discovery";
-+    homepage = "https://github.com/martintrojer/mdroots";
-+    changelog = "https://github.com/martintrojer/mdroots/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ martintrojer ];
-+    mainProgram = "mdroots";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+  ✅ 1 package built:
+
+- mdroots
