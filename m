@@ -1,39 +1,27 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.Rhdf5lib: avoid vendored libraries
-Date: Tue, 29 Dec 2026 21:11:26 +0000
-Message-ID: <609123.patch.f637df17dd28@nixpkgs.nixlore.dev>
-In-Reply-To: <609123@nixpkgs.nixlore.dev>
-References: <609123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/neovim: add user documentation
+Date: Tue, 29 Dec 2026 21:11:28 +0000
+Message-ID: <608981.rc5091184968@nixpkgs.nixlore.dev>
+In-Reply-To: <608981.rc5088809317@nixpkgs.nixlore.dev>
+References: <608981@nixpkgs.nixlore.dev> <608981.rc5088809317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609123/commits/f637df17dd289dcd757768a7b904ecee104f080d
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608981#discussion_r5091184968
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build system upstream was reworked and our previous patches are no
-longer sufficient to avoid using the vendored libraries.
----
- pkgs/development/r-modules/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/nixos/doc/manual/configuration/neovim.section.md b/nixos/doc/manual/configuration/neovim.section.md
+> @@ -0,0 +1,82 @@
+> [...]
+> +Plugins added here are loaded and known to Neovim. But they may still require initialization, depending on the plugin. For example, initialize the `nvim-tree-lua` like so:
+> +```lua
+> +require('nvim-tree').setup()
+> +```
+> +
+> +The respective initialization of each plugin is out of scope of this manual, please refer to the documentation of the upstream plugin.
+> +
+> +See the plugin's upstream documentation for its setup options.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 65f592449404..5fa7793aa973 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -2588,6 +2588,14 @@ let
-         ];
-         patches = [ ./patches/Rhdf5lib.patch ];
-         passthru.hdf5 = hdf5;
-+        postPatch = ''
-+          echo > tools/hdf5_setup.R
-+          echo > tools/libaec_setup.R
-+          substituteInPlace R/zzz.R \
-+            --replace-fail \
-+              'settings_file <- system.file("lib", "libhdf5.settings", package="Rhdf5lib", mustWork=TRUE)' \
-+              'settings_file <- "${lib.getLib hdf5}/lib/libhdf5.settings"'
-+        '';
-       });
- 
-     Rhisat2 = old.Rhisat2.overrideAttrs (attrs: {
+Plugins without `plugin`/`ftplugin` scripts that are installed using Neovim's built-in plugin manager need manual initialisation too. That's not specific to NixOS. If we did something magic under the hood, we would document that.
