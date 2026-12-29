@@ -1,51 +1,38 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "socatlolmeow" <socatlolmeow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nightjar: 8.1.7 -> 8.2.0
-Date: Tue, 29 Dec 2026 20:10:13 +0000
-Message-ID: <609087.patch.9b56c54d93b5@nixpkgs.nixlore.dev>
-In-Reply-To: <609087@nixpkgs.nixlore.dev>
-References: <609087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] driftmusic: 1.7.0 -> 1.8.0
+Date: Tue, 29 Dec 2026 20:10:34 +0000
+Message-ID: <607686.c8198420471@nixpkgs.nixlore.dev>
+In-Reply-To: <607686@nixpkgs.nixlore.dev>
+References: <607686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609087/commits/9b56c54d93b5148d8d558426b7ea1410e84b81c1
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607686#issuecomment-8198420471
+X-GitHub-Login: socatlolmeow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/RamazanKara/nightjar/releases/tag/v8.2.0
-Diff: https://github.com/RamazanKara/nightjar/compare/v8.1.7...v8.2.0
----
- pkgs/by-name/ni/nightjar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ni/nightjar/package.nix b/pkgs/by-name/ni/nightjar/package.nix
-index 0f0b91b26dd0..a2c618c2c1a6 100644
---- a/pkgs/by-name/ni/nightjar/package.nix
-+++ b/pkgs/by-name/ni/nightjar/package.nix
-@@ -74,7 +74,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nightjar";
--  version = "8.1.7";
-+  version = "8.2.0";
- 
-   __structuredAttrs = true;
- 
-@@ -82,7 +82,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "RamazanKara";
-     repo = "nightjar";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-b33PA9Mz23y7aG5T2QPVkEb5MgZPjtko3AkwJO0ewAQ=";
-+    hash = "sha256-SwUKrZ7C1EZv0Nus6IJ3gfnbDtm+gzZJnW1RspSgrM8=";
-     # patched SDL, can't use sdl3 from nixpkgs
-     fetchSubmodules = true;
-   };
-@@ -130,7 +130,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ]
-   ++ dlopenLibs;
- 
--  cargoHash = "sha256-/jvuEymnDXSYe9g1KZTjNynw/Jd1MtoDrOYZueg6j5M=";
-+  cargoHash = "sha256-GTpkHk7wPqFuAnnHuHCawDJze0EkESZX6U5wZoMPwYU=";
- 
-   nativeCheckInputs = [
-     util-linux
+> I'm hitting a test failure that might be related to the discussion above but unfortunately I haven't had the energy to get into why that happens, just gonna post the log:
+>
+> ```
+> driftmusic> test ui::tests::layouts::panel_layout_survives_any_size ... ok
+> driftmusic> test integrations::hooks::tests::passes_arguments_and_environment ... ok
+> driftmusic> test ui::tests::playlists::open_playlist_renders ... ok
+> driftmusic> test media::cover::tests::keeps_dark_art_without_bars ... ok
+> driftmusic> test data::history::tests::persistence_and_repeated_save_do_not_double_count ... ok
+> driftmusic> test media::ytdlp::tests::output_with_timeout_kills_hung_process ... ok
+> driftmusic> test app::tests::playlist_drill_in ... FAILED
+> driftmusic> failures:
+> driftmusic> ---- app::tests::playlist_drill_in stdout ----
+> driftmusic> thread '<unnamed>' (2965) panicked at /build/driftmusic-1.8.0-vendor/source-registry-0/souvlaki-0.9.3/src/platform/mpris/zbus.rs:100:22:
+> driftmusic> called `Result::unwrap()` on an `Err` value: Connection(Os { code: 2, kind: NotFound, message: "No such file or directory" }, Address { guid: None, transport: Unix(Unix { path: File("/run/user/1000/bus") }) })
+> driftmusic> note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+> driftmusic> thread 'app::tests::playlist_drill_in' (2955) panicked at src/app/tests/mod.rs:143:5:
+> driftmusic> assertion failed: saved.contains("aaaaaaaaaaa") && !saved.contains("bbbbbbbbbbb")
+> driftmusic> failures:
+> driftmusic>     app::tests::playlist_drill_in
+> driftmusic> test result: FAILED. 176 passed; 1 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.27s
+> driftmusic> error: test failed, to rerun pass `--bin drift`
+> ```
+I already explained this error, quote:
+"this happens because of the config environment, this doesn't happen anywhere else. tests pass on my machine and CI. everything is functional and works with no issues. as said, the CI passes with all tests pass."
