@@ -1,27 +1,15 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lib.options: add `optionToDoc`
+Subject: Re: [PATCH 0/1] miller: 6.24.0 -> 6.25.0
 Date: Tue, 29 Dec 2026 02:29:31 +0000
-Message-ID: <553364.rc5081179690@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4584731192@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4584731192@nixpkgs.nixlore.dev>
+Message-ID: <605908.merged.1798511371@nixpkgs.nixlore.dev>
+In-Reply-To: <605908@nixpkgs.nixlore.dev>
+References: <605908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5081179690
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605908
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -564,66 +575,480 @@ rec {
-> [...]
-> +          else if hasInfix "float" name || hasInfix "number" name then
-> +            mkLeaf {
-> +              type = "number";
-> +            }
-> +          else if
-> +            hasInfix "str" name
-> +            || elem name [
-> +              "lines"
-
-yeah true, `package` and `path` don't round-trip cleanly through json without extra glue on the consumer side (and we already leave `functionTo` unconstrained `{}` for the same reason). mapping `lines`/`path`/`package` to `string` is a best-effort fallback rather than claiming stock form output directly evaluates back to nix - maybe we should document that limitation explicitly (or leave `package` unconstrained like `functionTo`?)
+Merged into master as 0bbab34d36201958e302bf3cb5b1b715248c56de.
