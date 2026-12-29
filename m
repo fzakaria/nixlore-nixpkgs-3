@@ -1,17 +1,31 @@
-From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python314Packages.nkdfu
-Date: Tue, 29 Dec 2026 13:33:29 +0000
-Message-ID: <608762.c8187215486@nixpkgs.nixlore.dev>
-In-Reply-To: <608762@nixpkgs.nixlore.dev>
-References: <608762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.14.1 -> 0.14.3
+Date: Tue, 29 Dec 2026 13:33:52 +0000
+Message-ID: <606374.c8187225737@nixpkgs.nixlore.dev>
+In-Reply-To: <606374@nixpkgs.nixlore.dev>
+References: <606374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608762#issuecomment-8187215486
-X-GitHub-Login: liamthexpl0rer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606374#issuecomment-8187225737
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @secretmango,
-it looks like your issue is only affected by the build of pynitrokey.
-I don't know how I can assist here because I'm only maintaining the nitrokey-udev-rules (recently adopted this package due to an inactive maintainer). :)
+```
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index 787d7793bd..16036ae2f4 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -199,7 +199,7 @@ python3Packages'.buildPythonApplication (finalAttrs: {
+     ++ sqlalchemy.optional-dependencies.asyncio
+     ++ starsessions.optional-dependencies.redis;
+ 
+-  optional-dependencies = with python3Packages; {
++  optional-dependencies = with python3Packages'; {
+     postgres = [
+       pgvector
+       psycopg2-binary
+```
+
+is enough to fix the tests
