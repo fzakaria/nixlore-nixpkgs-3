@@ -1,45 +1,36 @@
-From: "martintrojer" <martintrojer@users.noreply.github.com>
+From: "Martin Trojer" <martin.trojer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] swayward: init at 26.10.0-beta.5
-Date: Tue, 29 Dec 2026 13:03:33 +0000
-Message-ID: <608924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add martintrojer
+Date: Tue, 29 Dec 2026 13:03:34 +0000
+Message-ID: <608924.patch.7211d0b3253d@nixpkgs.nixlore.dev>
+In-Reply-To: <608924@nixpkgs.nixlore.dev>
+References: <608924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608924/commits/7211d0b3253d2287adb8d505f3d9f79114764d70
 X-GitHub-Login: martintrojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229130333.Z1UrpycVlQn45xyHyOjtlwtteronMSoxRUwAYyh4BZE@z>
 
-Upstream: https://github.com/swayward-wm/swayward
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: pi (Gemini 4 Neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608924
-base-commit: 22e101932eec5491a12524f36d599375941c9fd1
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ba1c9b8ff973..8d7e433047cc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18786,6 +18786,12 @@
+     githubId = 31626748;
+     name = "Martin Ramm";
+   };
++  martintrojer = {
++    email = "martin.trojer@gmail.com";
++    github = "martintrojer";
++    githubId = 1161940;
++    name = "Martin Trojer";
++  };
+   marzipankaiser = {
+     email = "nixos@gaisseml.de";
+     github = "marzipankaiser";
