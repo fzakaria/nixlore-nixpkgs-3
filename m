@@ -1,16 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "p-alik" <p-alik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ionosctl: init at 6.10.5
-Date: Fri, 25 Jul 2025 07:23:23 +0000
-Message-ID: <428115.c3116713057@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 05:27:45 +0000
+Message-ID: <428115.c8175463217@nixpkgs.nixlore.dev>
 In-Reply-To: <428115@nixpkgs.nixlore.dev>
 References: <428115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428115#issuecomment-3116713057
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428115#issuecomment-8175463217
+X-GitHub-Login: p-alik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20250725072323.gDQgAWFawBwreVUhGu0ljp2R-Gh_YKFcQ0dXlICER5E@z>
 
-Sorry.
+Rebased onto current master and updated to 6.10.5. I also added a version check and an update script. @ryand56 @Bot-wxt1221, could you please take another look?
