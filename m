@@ -1,32 +1,54 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "saveriogzz" <saveriogzz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fraunces: set __structuredAttrs, strictDeps
-Date: Tue, 29 Dec 2026 22:53:55 +0000
-Message-ID: <609187.patch.2c818d656f25@nixpkgs.nixlore.dev>
-In-Reply-To: <609187@nixpkgs.nixlore.dev>
-References: <609187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ioskeley-mono: v2.1.0 -> 2.2.0
+Date: Tue, 29 Dec 2026 21:44:52 +0000
+Message-ID: <609143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609187/commits/2c818d656f2537ecaee09f961bed2505dbff5f04
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609143
+X-GitHub-Login: saveriogzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229214452.xF7_MeVaa9GPS6En19dR_bSGEhLIUn0RRhK5qUn1gEA@z>
+
+Assisted-by: Claude Code (Claude Opus 5.5)
+
+## Things done
+
+Bumped ioskeley-mono to new version 2.2.0
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/fr/fraunces/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/fr/fraunces/package.nix b/pkgs/by-name/fr/fraunces/package.nix
-index 9a13e91db8d1..61bb48b22dd4 100644
---- a/pkgs/by-name/fr/fraunces/package.nix
-+++ b/pkgs/by-name/fr/fraunces/package.nix
-@@ -9,6 +9,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "fraunces";
-   version = "1.000";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchzip {
-     url = "https://github.com/undercasetype/Fraunces/releases/download/${finalAttrs.version}/UnderCaseType_Fraunces_${finalAttrs.version}.zip";
-     hash = "sha256-hu2G4Fs2I3TMEy/EBFnc88Pv3c8Mpc5rm3OwVvol7gQ=";
+GitHub: https://github.com/NixOS/nixpkgs/pull/609143
+base-commit: cf6c6417e84674642cc824aaca7bcf778f52fd29
