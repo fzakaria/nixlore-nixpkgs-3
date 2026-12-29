@@ -1,28 +1,15 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: 2.4.0 -> 2.5.0
-Date: Tue, 29 Dec 2026 00:53:38 +0000
-Message-ID: <608736.rc5080554869@nixpkgs.nixlore.dev>
-In-Reply-To: <608736.patch.c91513f3507b@nixpkgs.nixlore.dev>
-References: <608736@nixpkgs.nixlore.dev> <608736.patch.c91513f3507b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/websurfx: fix missing options
+Date: Tue, 29 Dec 2026 09:09:34 +0000
+Message-ID: <530794.merged.1798535374@nixpkgs.nixlore.dev>
+In-Reply-To: <530794@nixpkgs.nixlore.dev>
+References: <530794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608736#discussion_r5080554869
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530794
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229005338.b-dU2z0Hn6RAfiGVqzKCukTSnTiBNhjBrgjTVooeXmk@z>
 
-> diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
-> @@ -30,30 +28,19 @@
-> [...]
-> -  version = "2.4.0";
-> -  devenvNixVersion = "2.35";
-> -  devenvNixRev = "2a2ff1045ef7361212d7eac0c062534538968de6";
-> +  version = "2.5.0";
->  
-> -  # Patch the source directly to keep Nix's version parseable by nix-bindings.
-> -  devenvNixSrc = applyPatches {
-> +  # Keep the Nix fork in sync with devenv's flake.lock.
-
-not blocking, but seems like a good candidate for `_experimental-update-script-combinators`
+Merged into master as d70616bd76975e0a6f9d34c511bfc0903dc8e367.
