@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switchres: 2.2.2 -> 2.2.3
-Date: Tue, 29 Dec 2026 13:02:29 +0000
-Message-ID: <608615.reopened.1798549349@nixpkgs.nixlore.dev>
-In-Reply-To: <608615@nixpkgs.nixlore.dev>
-References: <608615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balena-cli: 25.2.44 -> 26.3.3
+Date: Tue, 29 Dec 2026 13:02:49 +0000
+Message-ID: <598480.merged.1798549369@nixpkgs.nixlore.dev>
+In-Reply-To: <598480@nixpkgs.nixlore.dev>
+References: <598480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608615
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598480
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as bc7fff1bd7a92bc226f5ccf4e2297430d2124af7.
