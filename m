@@ -1,35 +1,32 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.datalad: remove unused postFetch
-Date: Tue, 29 Dec 2026 19:50:30 +0000
-Message-ID: <609080.patch.ca357f3bbd68@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.datalad: defer shell integration to module
+Date: Tue, 29 Dec 2026 19:50:31 +0000
+Message-ID: <609080.patch.073009a9a656@nixpkgs.nixlore.dev>
 In-Reply-To: <609080@nixpkgs.nixlore.dev>
 References: <609080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609080/commits/ca357f3bbd68243b909fb478c4ede21100771132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609080/commits/073009a9a656d6c12cfbb013b76deee5073cf08b
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/datalad/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/development/python-modules/datalad/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/datalad/default.nix b/pkgs/development/python-modules/datalad/default.nix
-index b86b45e06fa9..63d808f59c02 100644
+index 63d808f59c02..168744897115 100644
 --- a/pkgs/development/python-modules/datalad/default.nix
 +++ b/pkgs/development/python-modules/datalad/default.nix
-@@ -58,12 +58,6 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-+iw9zRL8eyOGwlyHed8hyDkSJ91/DQZ2zwQ8Yj80sWM=";
+@@ -115,9 +115,6 @@ buildPythonPackage (finalAttrs: {
    };
  
--  # Hash variance between Darwin and Linux
--  postFetch = ''
--    rm -rf docs
--    rm CLAUDE.md
--  '';
--
-   postPatch = ''
-     # Remove vendorized versioneer.py
-     rm versioneer.py
+   postInstall = ''
+-    installShellCompletion --cmd datalad \
+-      --bash <($out/bin/datalad shell-completion) \
+-      --zsh  <($out/bin/datalad shell-completion)
+     wrapProgram $out/bin/datalad \
+       --prefix PATH : "${git-annex}/bin" \
+       --prefix PYTHONPATH : "$PYTHONPATH"
