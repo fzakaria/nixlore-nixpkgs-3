@@ -1,32 +1,52 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.checkedDerivation: init
-Date: Tue, 17 Nov 2026 14:03:38 +0000
-Message-ID: <533770.rc4600629737@nixpkgs.nixlore.dev>
-In-Reply-To: <533770.patch.4d5935f2c3c2@nixpkgs.nixlore.dev>
-References: <533770@nixpkgs.nixlore.dev> <533770.patch.4d5935f2c3c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/teamviewer: fix LogsDirectory
+Date: Tue, 29 Dec 2026 16:09:14 +0000
+Message-ID: <608987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533770#discussion_r4600629737
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608987
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261117140338.Vwe4cuUmLzB7elnNvCs_fuseXbDDE1itJVqKTJNcuC8@z>
+Message-ID: <20261229160914.UaDqJ4FRT35PPmtbjaFGaNNvQmIx-kOJL7HlrcOaah4@z>
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -377,10 +377,104 @@ rec {
-> [...]
-> +      ...
-> +    }:
-> +    let
-> +      strict = derivationStrict drvAttrs;
-> +      commonAttrs =
-> +        drvAttrs
-> +        // (
-> +          if !drvAttrs ? outputs || outputs == defaultOutputs then
+As revealed by [systemd.nix](https://github.com/lucperkins/systemd.nix), this appears to be a simple typo.
 
-I think this is redundant.
+## Things done
 
-```suggestion
-          if outputs == defaultOutputs then
-```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests]. (`teamviewer`)
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608987
+base-commit: 6ed7fb7e7d20f39b8f22c4eb2c8aaf14b26484c2
