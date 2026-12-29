@@ -1,28 +1,16 @@
-From: "martintrojer" <martintrojer@users.noreply.github.com>
+From: "telans" <telans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swayward: init at 26.10.0-beta.5
-Date: Tue, 29 Dec 2026 13:12:20 +0000
-Message-ID: <608924.c8186636125@nixpkgs.nixlore.dev>
-In-Reply-To: <608924@nixpkgs.nixlore.dev>
-References: <608924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sonarr, radarr, prowlarr: let Nix handle updates
+Date: Tue, 29 Dec 2026 13:34:45 +0000
+Message-ID: <604374.c8187252731@nixpkgs.nixlore.dev>
+In-Reply-To: <604374@nixpkgs.nixlore.dev>
+References: <604374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608924#issuecomment-8186636125
-X-GitHub-Login: martintrojer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374#issuecomment-8187252731
+X-GitHub-Login: telans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229131220.rQmTR8FR8T5g5vDRj8icW_yvgDzRvNMdpf4pI1HEAlI@z>
+Message-ID: <20261229133445.e4bRSdAE3im8Oni5pZLnVZ4dmvWYAx94mjQW9o1QOHI@z>
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 608924`
-Commit: `4b65a538285a48f6d06d280d3505cbc2930fdd8f`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- swayward
+Tested and this PR sets everything to "External" for me. The module can already set `UPDATE__MECHANISM=external` but *arr apps ignore it due to requiring a case-sensitive "External". It's a bug for sure, but not sure what should happen to that variable when this lands.
