@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] bitwarden-directory-connector: add desktop entry and icons
+Subject: [PATCH 11/23] bitwarden-directory-connector: remove unused dependencies and workarounds
 Date: Tue, 29 Dec 2026 22:17:27 +0000
-Message-ID: <609168.patch.9617e9d91a48@nixpkgs.nixlore.dev>
-In-Reply-To: <609168@nixpkgs.nixlore.dev>
-References: <609168@nixpkgs.nixlore.dev>
+Message-ID: <609169.patch.a378fed658f9@nixpkgs.nixlore.dev>
+In-Reply-To: <609169@nixpkgs.nixlore.dev>
+References: <609169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609168/commits/9617e9d91a483773a818edbe32a68b4babdf765f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609169/commits/a378fed658f913f0bc39f278674035f463a44284
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,62 +14,56 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- .../bitwarden-directory-connector/package.nix | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ .../bi/bitwarden-directory-connector/package.nix | 16 ----------------
+ 1 file changed, 16 deletions(-)
 
 diff --git a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-index a096ba4944fd..462323670a69 100644
+index 548e09b3a36d..23f1440f73a9 100644
 --- a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
 +++ b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-@@ -2,9 +2,11 @@
-   lib,
-   buildNpmPackage,
+@@ -4,12 +4,9 @@
    cargo,
-+  copyDesktopItems,
-   darwin,
    electron,
    fetchFromGitHub,
-+  makeDesktopItem,
+-  libsecret,
    nix-update-script,
    nixosTests,
    nodejs-slim_26,
-@@ -106,6 +108,11 @@ buildNpmPackage (finalAttrs: {
-         mkdir -p $out/share/bitwarden-directory-connector
-         cp -r dist/*-unpacked/resources $out/share/bitwarden-directory-connector
+-  pkg-config,
+-  python3,
+   rustc,
+   rustPlatform,
+   versionCheckHook,
+@@ -57,16 +54,9 @@ buildNpmPackage (finalAttrs: {
+     hash = "sha256-1YcdUuAAIFevZJg4dY9xEBw0TLsUFoMGoMW7ZPKbqjQ=";
+   };
  
-+        for icon in resources/icons/*.png; do
-+          install -Dm444 "$icon" \
-+            "$out/share/icons/hicolor/$(basename "$icon" .png)/apps/bitwarden-directory-connector.png"
-+        done
-+
-         makeWrapper ${lib.getExe electron} $out/bin/bitwarden-directory-connector \
-           --add-flags $out/share/bitwarden-directory-connector/resources/app.asar \
-           --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-@@ -124,6 +131,17 @@ buildNpmPackage (finalAttrs: {
-         runHook postInstall
-       '';
+-  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+-
+-  makeCacheWritable = true;
+   npmFlags = [ "--engine-strict" ];
+   npmBuildScript = if cli then "build:cli:prod" else "build:dist";
  
-+  desktopItems = lib.optionals (!cli) [
-+    (makeDesktopItem {
-+      name = "bitwarden-directory-connector";
-+      desktopName = "Bitwarden Directory Connector";
-+      comment = finalAttrs.meta.description;
-+      exec = "bitwarden-directory-connector";
-+      icon = "bitwarden-directory-connector";
-+      categories = [ "Utility" ];
-+    })
-+  ];
-+
-   doInstallCheck = cli;
-   nativeInstallCheckInputs = [
-     versionCheckHook
-@@ -136,6 +154,9 @@ buildNpmPackage (finalAttrs: {
+-  preBuild = ''
+-    ln -s ../node_modules native/node_modules
+-  '';
+-
+   postBuild = lib.optionalString cli ''
+     npm run build:native:release
+     npm run copy:native:build-cli
+@@ -117,15 +107,9 @@ buildNpmPackage (finalAttrs: {
+   ];
+   versionCheckKeepEnvironment = [ "HOME" ];
+ 
+-  buildInputs = [
+-    libsecret
+-  ];
+-
+   nativeBuildInputs = [
+     cargo
      finalAttrs.nodejs.npm
+-    (python3.withPackages (ps: with ps; [ setuptools ]))
+-    pkg-config
      rustc
      rustPlatform.cargoSetupHook
-+  ]
-+  ++ lib.optionals (!cli && stdenv.hostPlatform.isLinux) [
-+    copyDesktopItems
    ];
- 
-   passthru = {
