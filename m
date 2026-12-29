@@ -1,77 +1,17 @@
-From: "Martin Trojer" <mtrojer@meta.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mdroots: init at 0.4.2
-Date: Tue, 29 Dec 2026 10:05:29 +0000
-Message-ID: <608867.patch.a927ad6db39d@nixpkgs.nixlore.dev>
-In-Reply-To: <608867@nixpkgs.nixlore.dev>
-References: <608867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muvm: Detect NixOS by checking /run/current-system instead
+Date: Tue, 29 Dec 2026 10:06:18 +0000
+Message-ID: <608838.c8181888158@nixpkgs.nixlore.dev>
+In-Reply-To: <608838@nixpkgs.nixlore.dev>
+References: <608838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608867/commits/a927ad6db39d37563f4b5a845e6838e6d6f47fcb
-X-GitHub-Login: martintrojer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608838#issuecomment-8181888158
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdroots/package.nix | 52 +++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/md/mdroots/package.nix
+> Is that a recent change? All of my machines still have /etc/NIXOS, and when I enter a shell in muvm, that file carries over so the detection works as expected. Can you point me to where nixpkgs removed /etc/NIXOS or when muvm stopped just overlaying on top of /etc and started constructing its own?
 
-diff --git a/pkgs/by-name/md/mdroots/package.nix b/pkgs/by-name/md/mdroots/package.nix
-new file mode 100644
-index 000000000000..97a261ca900d
---- /dev/null
-+++ b/pkgs/by-name/md/mdroots/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  rustPlatform,
-+  sqlite,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "mdroots";
-+  version = "0.4.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "martintrojer";
-+    repo = "mdroots";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-W+iscm+Doytsl4jlU6tyiVEyb8OFZDYO/S6HcTOuGFs=";
-+  };
-+
-+  cargoHash = "sha256-uYJr3V962ofVgSMxa97pQqIY4sdNsdbk+Vxi8aUBi8Q=";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  buildInputs = [ sqlite ];
-+
-+  cargoBuildFlags = [
-+    "--package"
-+    "mdroots-cli"
-+    "--bin"
-+    "mdroots"
-+  ];
-+
-+  # Integration tests write large filesystem fixtures and spawn git; full suite runs in upstream CI.
-+  doCheck = false;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Markdown and org language server and CLI with zero-config root discovery";
-+    homepage = "https://github.com/martintrojer/mdroots";
-+    changelog = "https://github.com/martintrojer/mdroots/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ martintrojer ];
-+    mainProgram = "mdroots";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+The file is not present by default when you use the experimental etc overlay functionality. This is something you need to explicitly enable.
