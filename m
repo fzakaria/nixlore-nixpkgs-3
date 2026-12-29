@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] retroarch-bare: add libretro-database to the wrapper
-Date: Tue, 29 Dec 2026 18:42:19 +0000
-Message-ID: <609029.merged.1798569739@nixpkgs.nixlore.dev>
-In-Reply-To: <609029@nixpkgs.nixlore.dev>
-References: <609029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] treewide: fix meta.mainProgram values
+Date: Tue, 29 Dec 2026 18:42:31 +0000
+Message-ID: <608806.c8196026727@nixpkgs.nixlore.dev>
+In-Reply-To: <608806@nixpkgs.nixlore.dev>
+References: <608806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609029
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608806#issuecomment-8196026727
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b59fabb3a901d8a646a072fa1cfff20abdf6cfdd.
+check https://github.com/NixOS/nixpkgs/issues/298509#issuecomment-8196000256; there's more programs that need to be looked at.
