@@ -1,37 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray-domain-list-community: 20261212083538 -> 20261229083857
-Date: Thu, 17 Dec 2026 08:32:13 +0000
-Message-ID: <603577.patch.419c5a51bd53@nixpkgs.nixlore.dev>
-In-Reply-To: <603577@nixpkgs.nixlore.dev>
-References: <603577@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/35] treewide: fix meta.mainProgram values
+Date: Tue, 29 Dec 2026 04:55:54 +0000
+Message-ID: <608806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603577/commits/419c5a51bd53d2553afd95e0e127333d96cacc52
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608806
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229045554.Q2pRkFlavmL9k8yiEHy11YczShrrpmAN0NyH29sZGd0@z>
+
+Fix `meta.mainProgram` values tracked in #298509 so they point to installed executables, omit it where packages only provide multiple peer tools, and cover platform- or feature-dependent variants.
+
+Note: `libgpg-error` is intentionally excluded because changing its `meta.mainProgram` caused mass rebuild
+
+## Validation
+
+```ShellSession
+$ nix-instantiate --eval --strict --json --expr 'let p = import ./. {}; in { open-scq30 = p.open-scq30.meta.mainProgram; connmanMinimal = p.connmanMinimal.meta.mainProgram or null; ktls-utils = p.ktls-utils.meta.mainProgram or null; certi = p.certi.meta.mainProgram; }'
+{"certi":"certi.py","connmanMinimal":"connmand","ktls-utils":"tlshd","open-scq30":"openscq30-gui"}
+$ nixfmt --check $(git diff --name-only master...HEAD -- '*.nix')
+$ nix-instantiate --parse $(git diff --name-only master...HEAD -- '*.nix') >/dev/null
+```
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+AI disclosure: pi (DeepSeek V4.1 Flash)
 
 ---
- pkgs/by-name/v2/v2ray-domain-list-community/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/v2/v2ray-domain-list-community/package.nix b/pkgs/by-name/v2/v2ray-domain-list-community/package.nix
-index e0cdb811f11d..d63b93d29d4e 100644
---- a/pkgs/by-name/v2/v2ray-domain-list-community/package.nix
-+++ b/pkgs/by-name/v2/v2ray-domain-list-community/package.nix
-@@ -9,12 +9,12 @@
- let
-   generator = pkgsBuildBuild.buildGoModule rec {
-     pname = "v2ray-domain-list-community";
--    version = "20261212083538";
-+    version = "20261229083857";
-     src = fetchFromGitHub {
-       owner = "v2fly";
-       repo = "domain-list-community";
-       rev = version;
--      hash = "sha256-GjyGmmZgaBINC/8mNL1td811xnJznCaFIhKFnUaxlKQ=";
-+      hash = "sha256-zrSICTb/urix3QvFsH0RNle9NZ4nytKQ+iWZ0aygk70=";
-     };
-     vendorHash = "sha256-sxmdef7HYrzwDRRkrazYatODKU1KM7Te1HXKN+IrHV0=";
-     __structuredAttrs = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/608806
+base-commit: bb73b0dfd6ad8874f55d29c8953f91cea4420590
