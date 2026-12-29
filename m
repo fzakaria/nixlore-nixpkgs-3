@@ -1,55 +1,36 @@
-From: "zrbx9803" <zrbx9803@users.noreply.github.com>
+From: "zrbx9803" <zrbx9803@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] omniwm: 0.9.5 -> 0.9.7
-Date: Tue, 29 Dec 2026 07:45:25 +0000
-Message-ID: <608836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] omniwm: 0.9.5 -> 0.9.7
+Date: Tue, 29 Dec 2026 07:45:26 +0000
+Message-ID: <608836.patch.6fb8f65a50e7@nixpkgs.nixlore.dev>
+In-Reply-To: <608836@nixpkgs.nixlore.dev>
+References: <608836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608836/commits/6fb8f65a50e7b15fbd54ca242e5132e64afb8721
 X-GitHub-Login: zrbx9803
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update OmniWM from 0.9.5 to 0.9.7
-
-changelog:
-- https://github.com/OmniNull/OmniWM/releases/tag/v0.9.6
-- https://github.com/OmniNull/OmniWM/releases/tag/v0.9.7
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608836
-base-commit: 599f4a2ee229ad267bcdf68fda3b43d3a505fb17
+ pkgs/by-name/om/omniwm/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/om/omniwm/package.nix b/pkgs/by-name/om/omniwm/package.nix
+index d44cb84e36fd..956bbef1fb78 100644
+--- a/pkgs/by-name/om/omniwm/package.nix
++++ b/pkgs/by-name/om/omniwm/package.nix
+@@ -7,11 +7,11 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "omniwm";
+-  version = "0.9.5";
++  version = "0.9.7";
+ 
+   src = fetchurl {
+     url = "https://github.com/OmniNull/OmniWM/releases/download/v${finalAttrs.version}/OmniWM-v${finalAttrs.version}.zip";
+-    hash = "sha256-f7HbyJ6BhFk+6u7UY2YZU7uaQ2Gq/Kvq+9B3i5IZJC4=";
++    hash = "sha256-EzzOEka6YlP/NpgUCiP9Hvt9tIA2FyQTb8kyjh3eeAg=";
+   };
+ 
+   sourceRoot = "OmniWM.app";
