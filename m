@@ -1,31 +1,33 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bash-kernel: relax flit-core build-system
-Date: Tue, 29 Dec 2026 17:11:53 +0000
-Message-ID: <609020.patch.5f5a5cdba0b2@nixpkgs.nixlore.dev>
-In-Reply-To: <609020@nixpkgs.nixlore.dev>
-References: <609020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fred-tv: init at 1.9.2
+Date: Tue, 29 Dec 2026 17:11:54 +0000
+Message-ID: <604361.rc5088757263@nixpkgs.nixlore.dev>
+In-Reply-To: <604361.patch.d931def62036@nixpkgs.nixlore.dev>
+References: <604361@nixpkgs.nixlore.dev> <604361.patch.d931def62036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609020/commits/5f5a5cdba0b29747357361a326196236131a0b1a
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604361#discussion_r5088757263
+X-GitHub-Login: Jerryx0709
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bash-kernel/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/fr/fred-tv/package.nix b/pkgs/by-name/fr/fred-tv/package.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +    })
+> +  '';
+> +
+> +  meta = {
+> +    description = "IPTV client with M3U and Xtream Codes support";
+> +    homepage = "https://github.com/Fredolx/open-tv";
+> +    changelog = "https://github.com/Fredolx/open-tv/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.gpl2Only;
 
-diff --git a/pkgs/development/python-modules/bash-kernel/default.nix b/pkgs/development/python-modules/bash-kernel/default.nix
-index 68bdbd190951..82ccb922347f 100644
---- a/pkgs/development/python-modules/bash-kernel/default.nix
-+++ b/pkgs/development/python-modules/bash-kernel/default.nix
-@@ -32,6 +32,8 @@ buildPythonPackage rec {
- 
-   build-system = [ flit-core ];
- 
-+  pythonRelaxBuildSystem = [ "flit-core" ];
-+
-   dependencies = [
-     filetype
-     ipykernel
+```suggestion
+    license = with lib.licenses; AND [
+      gpl2Only
+      asl20
+    ];
+```
+The software bundles roboto fonts which are licensed under Apache 2.0.
