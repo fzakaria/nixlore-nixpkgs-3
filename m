@@ -1,32 +1,38 @@
-From: "Socat" <socatlol@proton.me>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/by-name/dr/driftmusic/package.nix
-Date: Sat, 26 Dec 2026 16:05:18 +0000
-Message-ID: <607686.patch.d817e493a20d@nixpkgs.nixlore.dev>
-In-Reply-To: <607686@nixpkgs.nixlore.dev>
-References: <607686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] driftmusic: 1.7.0 -> 1.8.0
+Date: Tue, 29 Dec 2026 20:05:11 +0000
+Message-ID: <607686.rc5090545258@nixpkgs.nixlore.dev>
+In-Reply-To: <607686.patch.d817e493a20d@nixpkgs.nixlore.dev>
+References: <607686@nixpkgs.nixlore.dev> <607686.patch.d817e493a20d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607686/commits/d817e493a20d05983b9f6afd7a277e6ec1f6ef73
-X-GitHub-Login: socatlolmeow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607686#discussion_r5090545258
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229200511.X98V04hmKk02Guxq3hCv5EpYo6TIpcxDuC9udA1T9tA@z>
 
-Co-authored-by: poz <poz@poz.pet>
----
- pkgs/by-name/dr/driftmusic/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/dr/driftmusic/package.nix b/pkgs/by-name/dr/driftmusic/package.nix
+> @@ -32,11 +41,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>            yt-dlp
+>          ]
+>        }
+> +
+> +    installShellCompletion --cmd drift \
+> +      --bash <($out/bin/drift --completions bash) \
+> +      --zsh <($out/bin/drift --completions zsh) \
+> +      --fish <($out/bin/drift --completions fish)
 
-diff --git a/pkgs/by-name/dr/driftmusic/package.nix b/pkgs/by-name/dr/driftmusic/package.nix
-index 26eacd5ba7ed..183bb53c4fc7 100644
---- a/pkgs/by-name/dr/driftmusic/package.nix
-+++ b/pkgs/by-name/dr/driftmusic/package.nix
-@@ -48,6 +48,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --fish <($out/bin/drift --completions fish) \
-       --powershell <($out/bin/drift --completions powershell)
-   '';
-+  
-+  dontUseCargoParallelTests = true;
- 
-   meta = {
-     description = "Music streaming client for YouTube Music with Vim keybinds";
+according to your changelog:
+```
+- Shell completions: `drift --completions <shell>` prints a completion script
+  for bash, zsh, fish, elvish or powershell.
+```
+and in nixpkgs, when grepping for `installShellCompletion(` we find:
+```
+# installShellCompletion [--cmd <name>] ([--bash|--fish|--nushell|--powershell|--zsh] [--name <name>] <path>)...
+```
+while I'm not sure how the function works with shells not listed there, powershell is missing so it would be nice to add it
+
+there's no `--elvish` in nixpkgs so I'm assuming it's best not to add that
