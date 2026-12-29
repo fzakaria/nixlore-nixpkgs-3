@@ -1,23 +1,56 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "YUBIZ" <YUBIZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] FreshRSS simplify package
-Date: Tue, 29 Dec 2026 07:18:26 +0000
-Message-ID: <608703.c8177849929@nixpkgs.nixlore.dev>
-In-Reply-To: <608703@nixpkgs.nixlore.dev>
-References: <608703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-generate-config: add LUKS devices of swap
+Date: Tue, 29 Dec 2026 07:18:30 +0000
+Message-ID: <608831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608703#issuecomment-8177849929
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608831
+X-GitHub-Login: YUBIZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, 
+When generating the hardware configuration on a LUKS setup, the LUKS entry for swap was not generated. This change fixes that by generating it for swap as well.
 
-Thanks for your first PR. 
+Original (Korean)
+LUKS 구성 후 하드웨어 구성 생성 시 스왑의 LUKS 항목이 생성되지 않는 문제가 있었습니다. 스왑도 생성되도록 하여 해당 문제를 해결하였습니다.
 
-Your commit message and PR title does not follow the practices in use in this project, please fix. 
+Automation disclosure: description machine-translated from Korean by Claude Code (claude-opus-5-6); code written and tested with the same tool.
 
-Do not close the PR and do not create a new one, everything can be done within this one. 
+## Things done
 
-Thank you.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608831
+base-commit: 6dc5a0e638e766b0b2ea05139fbb853299b8d9e0
