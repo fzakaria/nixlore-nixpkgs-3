@@ -1,27 +1,17 @@
-From: "martintrojer" <martintrojer@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vtmux: init at 3.8a-1
-Date: Tue, 29 Dec 2026 09:08:26 +0000
-Message-ID: <608843.c8180440028@nixpkgs.nixlore.dev>
-In-Reply-To: <608843@nixpkgs.nixlore.dev>
-References: <608843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.auto-accent-colour: fix gjs runtime path
+Date: Tue, 29 Dec 2026 09:08:35 +0000
+Message-ID: <548346.r6542557752@nixpkgs.nixlore.dev>
+In-Reply-To: <548346@nixpkgs.nixlore.dev>
+References: <548346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608843#issuecomment-8180440028
-X-GitHub-Login: martintrojer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548346#pullrequestreview-6542557752
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 608843`
-Commit: `00b20b2a4b979d6699cd417c947e1ab46dfaacec`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- vtmux
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
