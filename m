@@ -9,11 +9,11 @@ X-GitHub-Login: ihatemicroslop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229184450.LFMfzgKYUUZ75QUPysxlU8W1w3Nu73b9zPWSaLcjGCc@z>
+Message-ID: <20261229184450.6-yD2n_FRyMyjCL8oltSMy3EtFc29_u48BT_WfJirj8@z>
 
 Resolves #608983
 sockseek 3.1.0 -> 4.1.0.
-move to net .11.
+move to net .11
 refresh dependencies in deps.json.
 skip generated nix settings and webui builds during the nix build.
 disable deterministic source paths for the helpgenerator build.
