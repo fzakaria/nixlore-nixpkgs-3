@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "faetalize" <faetalize@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wrappers: Fix build for systems without PIE support (armv7l 32 bit)
-Date: Tue, 29 Dec 2026 18:04:26 +0000
-Message-ID: <607723.merged.1798567466@nixpkgs.nixlore.dev>
-In-Reply-To: <607723@nixpkgs.nixlore.dev>
-References: <607723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] waytator: 1.6.0 -> 1.7.0, only English OCR data; waytator-minimal: init at 1.7.0
+Date: Tue, 29 Dec 2026 18:04:34 +0000
+Message-ID: <595779.c8194987132@nixpkgs.nixlore.dev>
+In-Reply-To: <595779@nixpkgs.nixlore.dev>
+References: <595779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607723
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595779#issuecomment-8194987132
+X-GitHub-Login: faetalize
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as e063346517cc5a515046c14131dcab65d6644e8c.
+sure thing.
