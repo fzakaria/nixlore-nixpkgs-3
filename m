@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.environs: 15.3.0 -> 15.3.1
-Date: Tue, 29 Dec 2026 23:46:45 +0000
-Message-ID: <608971.merged.1798588005@nixpkgs.nixlore.dev>
-In-Reply-To: <608971@nixpkgs.nixlore.dev>
-References: <608971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starlark: 0-unstable-2026-12-16 -> 0-unstable-2026-12-21
+Date: Tue, 29 Dec 2026 23:47:30 +0000
+Message-ID: <608942.merged.1798588050@nixpkgs.nixlore.dev>
+In-Reply-To: <608942@nixpkgs.nixlore.dev>
+References: <608942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608971
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608942
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c51c002b90f4fef23fb006df3a7823392ab747e1.
+Merged into master as 89bda1d9c06607645979de4945bed8942ffbc427.
