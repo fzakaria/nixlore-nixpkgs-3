@@ -1,44 +1,27 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sympa: fix static_content copy
-Date: Tue, 29 Dec 2026 17:34:15 +0000
-Message-ID: <565203.r6548798594@nixpkgs.nixlore.dev>
-In-Reply-To: <565203@nixpkgs.nixlore.dev>
-References: <565203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] userborn: 1.0.1 -> 1.1.0
+Date: Tue, 29 Dec 2026 17:34:57 +0000
+Message-ID: <608279.rc5088995424@nixpkgs.nixlore.dev>
+In-Reply-To: <608279.rc5088964882@nixpkgs.nixlore.dev>
+References: <608279@nixpkgs.nixlore.dev> <608279.rc5088964882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565203#pullrequestreview-6548798594
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608279#discussion_r5088995424
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/system/userborn.nix b/nixos/modules/services/system/userborn.nix
+> @@ -12,6 +12,15 @@ let
+> [...]
+> +      min = config.security.loginDefs.settings.UID_MIN;
+> +      max = config.security.loginDefs.settings.UID_MAX;
+> +    };
+> +    normalGidRange = {
+> +      min = config.security.loginDefs.settings.GID_MIN;
+> +      max = config.security.loginDefs.settings.GID_MAX;
+> +    };
+> +
 
-I can confirm the bug on `master` and that the PR fixes it.
-
-I also tried a pair of `R` and `C` rules for each packaged directory, but that list would need an update whenever Sympa adds one. I think the approach in this PR is better.
-
-Here is a regression test that fails on `master` and passes with your change. Feel free to add it to this PR:
-
-```diff
-diff --git a/nixos/tests/sympa.nix b/nixos/tests/sympa.nix
-index 2d95497a3891..a57c16cbaeeb 100644
---- a/nixos/tests/sympa.nix
-+++ b/nixos/tests/sympa.nix
-@@ -32,5 +32,13 @@
-     assert "Mailing lists service" in machine.succeed(
-         "curl --fail --insecure -L http://localhost/"
-     )
-+
-+    with subtest("Packaged static content is refreshed without deleting pictures"):
-+        static_content = "/var/lib/sympa/static_content"
-+        machine.succeed(f"echo outdated > {static_content}/js/sympa.js")
-+        machine.succeed(f"touch {static_content}/pictures/uploaded.png")
-+        machine.succeed("systemctl restart systemd-tmpfiles-resetup.service")
-+        machine.succeed(f"cmp {static_content}/js/sympa.js ${pkgs.sympa}/var/lib/sympa/static_content/js/sympa.js")
-+        machine.succeed(f"test -e {static_content}/pictures/uploaded.png")
-   '';
- }
-```
-
-Reviewed-by: ilkecan <ilkecan@users.noreply.github.com>
+I guess the issue is that the "nixos" user here is not in /etc/passwd (it was removed well before I was ever using userborn) but it's present in /var/lib/nixos/auto-subuid-map and /var/lib/nixos/uid-map. So one of those is how it's getting revived.
