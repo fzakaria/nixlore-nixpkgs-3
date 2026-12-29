@@ -1,17 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: fix cross compilation
-Date: Tue, 29 Dec 2026 09:21:48 +0000
-Message-ID: <607805.c8180779800@nixpkgs.nixlore.dev>
-In-Reply-To: <607805@nixpkgs.nixlore.dev>
-References: <607805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] orca-slicer: 2.5.3 -> 2.5.5
+Date: Tue, 29 Dec 2026 09:22:23 +0000
+Message-ID: <608542.r6542703939@nixpkgs.nixlore.dev>
+In-Reply-To: <608542@nixpkgs.nixlore.dev>
+References: <608542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607805#issuecomment-8180779800
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608542#pullrequestreview-6542703939
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Merging this as-is to master then dropping the condition in a change to staging wouldn't be to hard either…
+Approved.
 
-I'll send a PR dropping the condition after this change will reach staging
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>
