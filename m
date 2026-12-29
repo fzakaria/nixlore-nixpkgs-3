@@ -1,91 +1,37 @@
-From: "realhackcraft" <realhackcraft@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: but
-Date: Tue, 29 Dec 2026 01:26:43 +0000
-Message-ID: <608766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-findutils: fix build
+Date: Tue, 29 Dec 2026 01:27:19 +0000
+Message-ID: <608761.c8170443853@nixpkgs.nixlore.dev>
+In-Reply-To: <608761@nixpkgs.nixlore.dev>
+References: <608761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608766
-X-GitHub-Login: realhackcraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608761#issuecomment-8170443853
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229012643.zPsl3TBGxG9CpRQ48h6N3x7McLVRN9F9Rua0sAN_LMo@z>
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (27.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 608761`
+Commit: [`37333310f8a97246a96f5816f2a2735f89183640`](https://github.com/NixOS/nixpkgs/commit/37333310f8a97246a96f5816f2a2735f89183640) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/37333310f8a97246a96f5816f2a2735f89183640..pull/608761/head))
+Merge: [`5e19ae357a818711924c8aaf816556cea39617c9`](https://github.com/NixOS/nixpkgs/commit/5e19ae357a818711924c8aaf816556cea39617c9)
 
-Building it fails unit tests involving the UI:
-```
-       > failures:
-       >     command::legacy::status::tui::tests::branch_tests::pick_and_switch_prioritizes_cursor_branch
-       >     command::legacy::status::tui::tests::branch_tests::pick_and_switch_to_branches
-       >     command::legacy::status::tui::tests::branch_tests::pick_and_switch_to_stacked_branches
-       >     command::legacy::status::tui::tests::branch_tests::switch_branch
-       >     command::legacy::status::tui::tests::branch_tests::switching_to_workspace
-       >     command::legacy::status::tui::tests::stack_tests::applying_stacks
-```
-### Can Hydra reproduce this build failure?
-
-Please select the Hydra Status.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-```console
-but-0.23.7>   25      -     <text x="546 554 562" y="60" style="fill:#FFFFFF;font-weight:bold;">26y</text>
-but-0.23.7>        25 +     <text x="546 554 562" y="60" style="fill:#FFFFFF;font-weight:bold;">27y</text>
-
-
-       > failures:
-       >     command::legacy::status::tui::tests::branch_tests::pick_and_switch_prioritizes_cursor_branch
-       >     command::legacy::status::tui::tests::branch_tests::pick_and_switch_to_branches
-       >     command::legacy::status::tui::tests::branch_tests::pick_and_switch_to_stacked_branches
-       >     command::legacy::status::tui::tests::branch_tests::switch_branch
-       >     command::legacy::status::tui::tests::branch_tests::switching_to_workspace
-       >     command::legacy::status::tui::tests::stack_tests::applying_stacks
-```
-### Additional context
-
-These failures all have to do with the time (26y vs 27y).
-
-I cannot check the hydra status, the website crashes when I tried to search.
-
-### System metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 27.0.0, macOS 27.0`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.35.6+1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/7mif9hgdllxrigj31n33611p52vzl536-source`
-
-### Notify maintainers
-
-@Parry-97
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/52424045669/attempts/1
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- uutils-findutils
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/608766
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uutils-findutils
