@@ -1,54 +1,38 @@
-From: "georgesleen" <georgesleen@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dosfstools: fix fsck.fat overwriting unrelated files
-Date: Tue, 29 Dec 2026 03:55:43 +0000
-Message-ID: <608796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dosbox-staging: 0.82.2 -> 0.83.1; nuked-sc55-clap: init at 0.12.0
+Date: Tue, 29 Dec 2026 04:00:12 +0000
+Message-ID: <608795.c8173654798@nixpkgs.nixlore.dev>
+In-Reply-To: <608795@nixpkgs.nixlore.dev>
+References: <608795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608796
-X-GitHub-Login: georgesleen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608795#issuecomment-8173654798
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229035543.7UkIL842jDJcTbNFB27qagFUHuNMcxKgREsPyHfhQDE@z>
 
-It overwrote the boot loader and a kernel on my /boot mount.
+## :white_check_mark: `nixpkgs-review` result
 
-Upstream: dosfstools/dosfstools#233, dosfstools/dosfstools#234
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-## Things done
+Command: `nixpkgs-review pr 608795`
+Commit: [`0419eacac7bb2af6366277b1c8d17e3643e6b3eb`](https://github.com/NixOS/nixpkgs/commit/0419eacac7bb2af6366277b1c8d17e3643e6b3eb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0419eacac7bb2af6366277b1c8d17e3643e6b3eb..pull/608795/head))
+Merge: [`9cc18a85edb459657666b91f1d8748693f4fe6cb`](https://github.com/NixOS/nixpkgs/commit/9cc18a85edb459657666b91f1d8748693f4fe6cb)
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/52443974232/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608796
-base-commit: c8ba5c244dc811f2717486a72a498c56e2ca1270
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- nuked-sc55-clap
+- dosbox-staging
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- nuked-sc55-clap
+- dosbox-staging
