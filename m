@@ -1,25 +1,19 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] retroarch: 1.22.2 -> 1.22.2-unstable-2026-12-28, add darwin support
-Date: Tue, 29 Dec 2026 02:12:53 +0000
-Message-ID: <608778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vkd3d-proton: fix header race in build
+Date: Tue, 29 Dec 2026 03:43:49 +0000
+Message-ID: <608793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608793
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229021253.D-ZulcBGJidRl0NKc-BR8gBb3in3qUS2XBYS64upEXc@z>
+Message-ID: <20261229034349.npggggGKncmTL6fKxj0D6WvgDsqFMjfG2oApjxdAZWM@z>
 
-The last release is from 2025-11-20, and on darwin it can only be built with Xcode. Unstable has various fixes and can build the darwin app from source with `make bundle`.
+Hydra log: https://hydra.nixos.org/build/358709791/log
 
-The `retroarch-<core>` launcher made every core rebuild with each RetroArch update. This is a follow-up to #608085, which disabled it only for darwin. It can be turned back on with `overrideAttrs { includeRetroArch = true; }`.
-
-`kodi-retroarch-advanced-launchers` is the only launcher user in nixpkgs, a release note is added.
-
-Tested by playing games with the `snes9x`, `gambatte` and `pcsx-rearmed` cores on `x86_64-linux` and `aarch64-darwin`, and `openlara` on `x86_64-linux`.
-
-On darwin, `retroarch-free` and `retroarch-full` still need #608225, #608490 and #608681. `retroarch.withCores` works with the other cores.
+Fixes race with patch submitted upstream https://github.com/HansKristian-Work/vkd3d-proton/pull/3605
 
 ## Things done
 
@@ -27,11 +21,11 @@ On darwin, `retroarch-free` and `retroarch-full` still need #608225, #608490 and
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -56,5 +50,5 @@ On darwin, `retroarch-free` and `retroarch-full` still need #608225, #608490 and
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608778
-base-commit: a65b900cf5a1d3ad83c773a8abe0cd3093c4628d
+GitHub: https://github.com/NixOS/nixpkgs/pull/608793
+base-commit: 56c3a8a3dbe406c8b0eb532b461b03827f578298
