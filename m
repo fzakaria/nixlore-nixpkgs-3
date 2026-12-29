@@ -1,18 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyelftools: 0.32 -> 0.33
-Date: Tue, 29 Dec 2026 07:27:00 +0000
-Message-ID: <608833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zig_0_14: fix build on Darwin with Clang 23
+Date: Tue, 29 Dec 2026 06:23:02 +0000
+Message-ID: <608823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608833
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608823
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229072700.Hu0u7qUsWuU0ystk2MIHfl-7BCnjtAHi579PZSuloFE@z>
+Message-ID: <20261229062302.lXpcn17N1cYl1Wm3FOvn_cY7YT6zFUUuS4RAcsEBCyA@z>
 
-https://github.com/eliben/pyelftools/releases/tag/v0.33
-Diff: https://github.com/eliben/pyelftools/compare/v0.32...v0.33
+See https://hydra.nixos.org/build/358959271
+
+Same as https://github.com/NixOS/nixpkgs/pull/608337
 
 ## Things done
 
@@ -21,9 +22,9 @@ Diff: https://github.com/eliben/pyelftools/compare/v0.32...v0.33
 - Built on platform:
   - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -49,5 +50,5 @@ Diff: https://github.com/eliben/pyelftools/compare/v0.32...v0.33
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608833
-base-commit: a37d11c7d86fc89193913718932f77b67a045f25
+GitHub: https://github.com/NixOS/nixpkgs/pull/608823
+base-commit: 060cb18a61fdd3569a330ce3caff61c8dc76af71
