@@ -1,64 +1,56 @@
-From: =?utf-8?q?Cl=C3=A9ment?= <git@drawbu.dev>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy-tidal: 0.3.12 -> 0.3.14
-Date: Sun, 27 Dec 2026 15:11:11 +0000
-Message-ID: <608092.patch.e130f6b9aff9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tidalapi: 0.8.11 -> 0.9.0; mopidy-tidal: 0.3.12 -> 0.3.14
+Date: Tue, 29 Dec 2026 09:39:20 +0000
+Message-ID: <608092.c8181217968@nixpkgs.nixlore.dev>
 In-Reply-To: <608092@nixpkgs.nixlore.dev>
 References: <608092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608092/commits/e130f6b9aff9dc2a69d6abaa4bf10186c4c8c9f4
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608092#issuecomment-8181217968
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229093920.wzeCUoIUB7ok8KivKD53Pudvmv0IyZCzzC7paTG4aEo@z>
+
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 608092`
+Commit: [`b28d6170a6226d4307b31a03b90005173ca6820d`](https://github.com/NixOS/nixpkgs/commit/b28d6170a6226d4307b31a03b90005173ca6820d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b28d6170a6226d4307b31a03b90005173ca6820d..pull/608092/head))
+Merge: [`1c74c8ff7f9e29ea3eedd5218697ed1495891af8`](https://github.com/NixOS/nixpkgs/commit/1c74c8ff7f9e29ea3eedd5218697ed1495891af8)
+
+Triggered by @drawbu (69208565)
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/52490589846/attempts/1
 
 ---
- pkgs/applications/audio/mopidy/tidal.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 5 packages built:
 
-diff --git a/pkgs/applications/audio/mopidy/tidal.nix b/pkgs/applications/audio/mopidy/tidal.nix
-index 7d52906b9b5f..a23e4e3fc6a4 100644
---- a/pkgs/applications/audio/mopidy/tidal.nix
-+++ b/pkgs/applications/audio/mopidy/tidal.nix
-@@ -7,17 +7,17 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "Mopidy-Tidal";
--  version = "0.3.12";
-+  version = "0.3.14";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "EbbLabs";
-     repo = "mopidy-tidal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1u1MMLtVNZkVhmUr5DW34TlJ2s/YGRKXjqi+SrtClR4=";
-+    hash = "sha256-eJq9sm5J8tJ4qg8PZxDKCLSnccl2KVpIhsPehiP6RT0=";
-   };
- 
--  build-system = [ python3Packages.poetry-core ];
-+  build-system = [ python3Packages.uv-build ];
- 
-   dependencies = [
-     mopidy
-@@ -25,10 +25,19 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   ];
- 
-   nativeCheckInputs = with python3Packages; [
--    pytestCheckHook
-+    httpx
-+    pytest-asyncio
-+    pytest-cases
-+    pytest-cov-stub
-+    pytest-httpserver
-     pytest-mock
-+    pytestCheckHook
-+    trustme
-   ];
- 
-+  # the playback proxy tests bind to localhost
-+  __darwinAllowLocalNetworking = true;
-+
-   enabledTestPaths = [ "tests/" ];
- 
-   meta = {
+- mopidy-tidal (mopidyPackages.mopidy-tidal)
+- python314Packages.tidalapi
+- python315Packages.tidalapi
+- high-tide
+- tauon
+
+---
+### `aarch64-linux`
+:white_check_mark: 5 packages built:
+
+- mopidy-tidal (mopidyPackages.mopidy-tidal)
+- python314Packages.tidalapi
+- python315Packages.tidalapi
+- high-tide
+- tauon
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- tauon
+:white_check_mark: 3 packages built:
+
+- mopidy-tidal (mopidyPackages.mopidy-tidal)
+- python314Packages.tidalapi
+- python315Packages.tidalapi
