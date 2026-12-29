@@ -1,17 +1,18 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytest-remotedata: 0.4.2 -> 0.4.3
-Date: Mon, 28 Dec 2026 22:59:13 +0000
-Message-ID: <608705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] omp: 19.8.15 -> 19.8.16
+Date: Tue, 29 Dec 2026 18:39:30 +0000
+Message-ID: <609054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608705
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609054
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228225913.iSILjACo2EGk9ID9w-BKQPaunnm-4slKtKFGnpyaE9M@z>
 
-This PR updates pytest-remotedata to the latest upstream.
+Diff: https://github.com/can1357/oh-my-pi/compare/v19.8.15...v19.8.16
+
+Changelog: https://github.com/can1357/oh-my-pi/releases/tag/v19.8.16
 
 ## Things done
 
@@ -19,8 +20,8 @@ This PR updates pytest-remotedata to the latest upstream.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -48,5 +49,5 @@ This PR updates pytest-remotedata to the latest upstream.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608705
-base-commit: 6ede9fe0f281cb9c1903f23395d86fb6d8580dfe
+GitHub: https://github.com/NixOS/nixpkgs/pull/609054
+base-commit: 8e618f2327b708a28e74dd064c20abcdd21f3533
