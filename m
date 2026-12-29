@@ -1,29 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zeversolar: 0.4.0 -> 0.5.0
-Date: Tue, 29 Dec 2026 23:09:18 +0000
-Message-ID: <609147.c8202914345@nixpkgs.nixlore.dev>
-In-Reply-To: <609147@nixpkgs.nixlore.dev>
-References: <609147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] openssh: clean up and move to by-name
+Date: Tue, 29 Dec 2026 23:09:41 +0000
+Message-ID: <608718.rc5092186730@nixpkgs.nixlore.dev>
+In-Reply-To: <608718.rc5090668007@nixpkgs.nixlore.dev>
+References: <608718@nixpkgs.nixlore.dev> <608718.rc5090668007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609147#issuecomment-8202914345
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718#discussion_r5092186730
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/openssh/generic.nix b/pkgs/by-name/op/openssh/generic.nix
+> @@ -58,7 +58,13 @@ assert withAudit -> stdenv.hostPlatform.isLinux;
+>  assert withFIDO -> withSecurityKey;
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+> -  inherit pname version src;
+> +  inherit pname version;
+> +  pos = builtins.unsafeGetAttrPos "version" args;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609147`
-Commit: `5c6e11c61482d4af82ed2707dfcead31f292a618`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python314Packages.zeversolar
-- python315Packages.zeversolar
-- tests.home-assistant-components.zeversolar
+Oh interesting, did not know. Makes sense, though.
