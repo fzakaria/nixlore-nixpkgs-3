@@ -1,23 +1,22 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] treewide: fix dead homepages
-Date: Tue, 29 Dec 2026 04:37:51 +0000
-Message-ID: <608802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] treewide: fix meta.mainProgram values
+Date: Tue, 29 Dec 2026 04:55:54 +0000
+Message-ID: <608806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608806
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229043751.hQZufSkUIXVmlXA7h8knXmLw7wOtPr4G7r5EoHG8u6g@z>
 
-Fix remaining dead or incorrect homepage metadata from #565116.
+Fix `meta.mainProgram` values tracked in #298509 so they point to installed executables, omit it where packages only provide multiple peer tools, and cover platform- or feature-dependent variants.
 
 ## Validation
 
 ```ShellSession
-$ nix-instantiate --eval --strict --json --expr 'let p = import ./. {}; in { gyp = p.python3Packages.gyp.meta.homepage or null; glibmm = p.glibmm_2_68.meta.homepage or null; omegat = p.omegat.meta.homepage or null; tcl = p.tcl.meta.homepage or null; }'
-{"glibmm":"https://gitlab.gnome.org/GNOME/glibmm","gyp":"https://chromium.googlesource.com/external/gyp","omegat":"https://sourceforge.net/projects/omegat/","tcl":"https://github.com/tcltk/tcl"}
+$ nix-instantiate --eval --strict --json --expr 'let p = import ./. {}; in { open-scq30 = p.open-scq30.meta.mainProgram; connmanMinimal = p.connmanMinimal.meta.mainProgram or null; ktls-utils = p.ktls-utils.meta.mainProgram or null; certi = p.certi.meta.mainProgram; }'
+{"certi":"certi.py","connmanMinimal":"connmand","ktls-utils":"tlshd","open-scq30":"openscq30-gui"}
 $ nixfmt --check $(git diff --name-only master...HEAD -- '*.nix')
 $ nix-instantiate --parse $(git diff --name-only master...HEAD -- '*.nix') >/dev/null
 ```
@@ -59,5 +58,5 @@ $ nix-instantiate --parse $(git diff --name-only master...HEAD -- '*.nix') >/dev
 AI disclosure: pi (DeepSeek V4.1 Flash)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608802
+GitHub: https://github.com/NixOS/nixpkgs/pull/608806
 base-commit: 7f945f577ade9e33d89e4d2b7a05e34c44f2d456
