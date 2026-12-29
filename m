@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osdlyrics: 0.6.1 -> 0.6.2
-Date: Tue, 29 Dec 2026 19:07:23 +0000
-Message-ID: <609067.patch.d00cc5d5cc43@nixpkgs.nixlore.dev>
-In-Reply-To: <609067@nixpkgs.nixlore.dev>
-References: <609067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swaywardgreet: init at 26.12.0
+Date: Tue, 29 Dec 2026 19:07:37 +0000
+Message-ID: <608922.r6549958687@nixpkgs.nixlore.dev>
+In-Reply-To: <608922@nixpkgs.nixlore.dev>
+References: <608922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609067/commits/d00cc5d5cc437cc7c86c5155600e815cf06e8570
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608922#pullrequestreview-6549958687
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osdlyrics/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/os/osdlyrics/package.nix b/pkgs/by-name/os/osdlyrics/package.nix
-index 9e10ca0fabb9..3759e2b69775 100644
---- a/pkgs/by-name/os/osdlyrics/package.nix
-+++ b/pkgs/by-name/os/osdlyrics/package.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "osdlyrics";
--  version = "0.6.1";
-+  version = "0.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "osdlyrics";
-     repo = "osdlyrics";
-     tag = finalAttrs.version;
--    hash = "sha256-POQMCNjVIG4iuOKPteIp0pPmT6MMLyQifoXyn3dav68=";
-+    hash = "sha256-3t6CrjFe0Z5PU9+oaiUjpsJomlnL7kRWOaJgoBVD6wk=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
