@@ -1,19 +1,15 @@
-From: "giorgiga" <giorgiga@users.noreply.github.com>
+From: "telans" <telans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchexec: 2.5.1 -> 2.10.0
-Date: Tue, 29 Dec 2026 13:34:41 +0000
-Message-ID: <594731.c8187250852@nixpkgs.nixlore.dev>
-In-Reply-To: <594731@nixpkgs.nixlore.dev>
-References: <594731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sonarr, radarr, prowlarr: let Nix handle updates
+Date: Tue, 29 Dec 2026 13:34:45 +0000
+Message-ID: <604374.c8187252731@nixpkgs.nixlore.dev>
+In-Reply-To: <604374@nixpkgs.nixlore.dev>
+References: <604374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594731#issuecomment-8187250852
-X-GitHub-Login: giorgiga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374#issuecomment-8187252731
+X-GitHub-Login: telans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has released 2.10, so... back to square one :)
-
-This time all tests seem to pass (don't ask me why), so I removed the `--skip`s.
-
-@smancill Tthanks for reviewing the PR! Can you please check it again on darwin? (I only have linux on hand)
+Tested and this PR sets everything to "External" for me. The module already sets `UPDATE__MECHANISM=external` but *arr apps ignore it due to requiring a case-sensitive "External". It's a bug for sure, but not sure what should happen to that variable when this lands.
