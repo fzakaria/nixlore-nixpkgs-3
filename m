@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.14.7 -> 1.14.8
-Date: Tue, 29 Dec 2026 05:00:26 +0000
-Message-ID: <598244.c8174881747@nixpkgs.nixlore.dev>
-In-Reply-To: <598244@nixpkgs.nixlore.dev>
-References: <598244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: fix meta.mainProgram values
+Date: Tue, 29 Dec 2026 05:01:28 +0000
+Message-ID: <608806.r6540274470@nixpkgs.nixlore.dev>
+In-Reply-To: <608806@nixpkgs.nixlore.dev>
+References: <608806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598244#issuecomment-8174881747
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608806#pullrequestreview-6540274470
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #608808
+Changes requested.
+
+The PR's base branch is set to `master`, but this PR causes 3197 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
