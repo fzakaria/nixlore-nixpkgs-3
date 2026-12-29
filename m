@@ -1,30 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 33.4.1 -> 33.6.1
-Date: Tue, 29 Dec 2026 20:35:52 +0000
-Message-ID: <598272.c8199090348@nixpkgs.nixlore.dev>
-In-Reply-To: <598272@nixpkgs.nixlore.dev>
-References: <598272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.117.0 -> 0.118.0
+Date: Tue, 29 Dec 2026 20:02:45 +0000
+Message-ID: <605348.c8198211197@nixpkgs.nixlore.dev>
+In-Reply-To: <605348@nixpkgs.nixlore.dev>
+References: <605348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598272#issuecomment-8199090348
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605348#issuecomment-8198211197
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229200245.a7oeiE2r1YkgteZEbrLPAINqkSeuYSpDkfW1Z7tZyLE@z>
 
-@olillin wants to merge this PR.
+To solve merge conflict https://github.com/NixOS/nixpkgs/commit/2c1feed32d4ef85c62e4298c448a2056e8caae94 needs to be reverted.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: olillin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: olillin is a maintainer of all touched packages on the master branch.
+~~What is the better approach:~~
+~~- some committer pushing to this PR~~
+~~- opening a new PR superseding the current one~~
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+~~I could do the latter if that's the desired route.~~
+
+While having a closer look I noticed there is one more obsolete patch and a tiny style lint `nib` pointed out, so I'll go ahead and prepare a PR to solve the conflict.
