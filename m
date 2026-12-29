@@ -1,15 +1,15 @@
-From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] plus42: 1.5.5 -> 1.5.7
-Date: Tue, 29 Dec 2026 12:36:38 +0000
-Message-ID: <608902.c8185687140@nixpkgs.nixlore.dev>
-In-Reply-To: <608902@nixpkgs.nixlore.dev>
-References: <608902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/javascript: move buildNpmPackage and fetchNpmDeps to reference
+Date: Tue, 29 Dec 2026 12:36:42 +0000
+Message-ID: <608571.merged.1798547802@nixpkgs.nixlore.dev>
+In-Reply-To: <608571@nixpkgs.nixlore.dev>
+References: <608571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608902#issuecomment-8185687140
-X-GitHub-Login: elfenermarcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608571
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as a79679fefaadbf9c2d2cda92235162d5a7f480b4.
