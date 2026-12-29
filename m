@@ -1,41 +1,46 @@
-From: "fliiiix" <hi@l33t.name>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darkice: 1.6 -> 1.8
-Date: Tue, 29 Dec 2026 07:35:45 +0000
-Message-ID: <608835.patch.3b6dcbcdc466@nixpkgs.nixlore.dev>
-In-Reply-To: <608835@nixpkgs.nixlore.dev>
-References: <608835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphest: 1.9.1 -> 2.6.2
+Date: Tue, 29 Dec 2026 07:36:02 +0000
+Message-ID: <608773.c8178249742@nixpkgs.nixlore.dev>
+In-Reply-To: <608773@nixpkgs.nixlore.dev>
+References: <608773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608835/commits/3b6dcbcdc466b7de3bc16584db56eb23ba1ff38b
-X-GitHub-Login: fliiiix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608773#issuecomment-8178249742
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/darkice/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/da/darkice/package.nix b/pkgs/by-name/da/darkice/package.nix
-index 6561f537bb3e..19af54c917d1 100644
---- a/pkgs/by-name/da/darkice/package.nix
-+++ b/pkgs/by-name/da/darkice/package.nix
-@@ -17,15 +17,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "darkice";
--  version = "1.6";
-+  version = "1.8";
- 
-   src = fetchFromGitHub {
-     owner = "rafael2k";
-     repo = "darkice";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-THsw7N80hkcKQmU3spUhTEuCHbGw+pkh3MPp5Isnk7c=";
-+    sha256 = "sha256-QOb77OcS+Nv0HeCAMBCtPJn1ynmx4PV3KOJUkE7Jr7o=";
-   };
--  sourceRoot = "source/darkice/trunk";
-+  sourceRoot = "source/darkice";
- 
-   nativeBuildInputs = [
-     autoreconfHook
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 608773`
+Commit: [`93997d68860cfbaed3196f8d91e6f746c75ed8ad`](https://github.com/NixOS/nixpkgs/commit/93997d68860cfbaed3196f8d91e6f746c75ed8ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93997d68860cfbaed3196f8d91e6f746c75ed8ad..pull/608773/head))
+Merge: [`fff88a012f6e0c95deb8ab602614dc7540e98d3d`](https://github.com/NixOS/nixpkgs/commit/fff88a012f6e0c95deb8ab602614dc7540e98d3d)
+
+Triggered by @UlyssesZh (26196187)
+Logs: https://github.com/UlyssesZh/nixpkgs-review-gha/actions/runs/52469169960/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- graphest
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- graphest
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- graphest
