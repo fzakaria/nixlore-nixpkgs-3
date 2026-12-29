@@ -1,45 +1,55 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_fex:_Add_patch_for_compat_with_64=E2=80=90bit_time_?= =?utf-8?q?types_on_x86-32?=
-Date: Tue, 29 Dec 2026 10:51:38 +0000
-Message-ID: <608875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.linear-operator: skip failing test on aarch64-linux
+Date: Tue, 29 Dec 2026 10:52:06 +0000
+Message-ID: <608870.c8183042932@nixpkgs.nixlore.dev>
+In-Reply-To: <608870@nixpkgs.nixlore.dev>
+References: <608870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608875
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608870#issuecomment-8183042932
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229105138.wo4v6FLyPimUYTcnHWk6EzS1eGfjZey2xpzkrgjGD44@z>
 
-Will be broken by #578642. Draft because upstream seems active, so pending merge of https://github.com/FEX-Emu/FEX/pull/6270 and this can be converted to `fetchpatch`. (We can wait because #578642 needs to go to staging.)
+## `nixpkgs-review` result
 
-cc @K900 not sure what you want to do about this.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`. (Ran Steam and some games in muvm+fex with time64 stuff and this, works)
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 608870`
+Commit: `abce0d3991ab771f5b8e67e303ef00e6aab684cd`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608875
-base-commit: 931b2a18dc6f17bed84adbfc8945e13918635073
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- python314Packages.linear-operator
+- python314Packages.gpytorch
+- python314Packages.botorch
+- python314Packages.ax-platform
+- python314Packages.syne-tune
+- python314Packages.optuna-dashboard
+
+---
+### `aarch64-linux`
+
+  ✅ 6 packages built:
+
+- python314Packages.linear-operator
+- python314Packages.gpytorch
+- python314Packages.botorch
+- python314Packages.ax-platform
+- python314Packages.syne-tune
+- python314Packages.optuna-dashboard
+
+---
+### `aarch64-darwin`
+
+  ❌ 1 package failed to build:
+
+- python314Packages.gpytorch
+
+  ✅ 1 package built:
+
+- python314Packages.linear-operator
