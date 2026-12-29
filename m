@@ -1,118 +1,59 @@
-From: "vMohammad24" <git@vmohammad.dev>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] framr: init at 0.18.2
-Date: Thu, 20 Aug 2026 18:53:21 +0000
-Message-ID: <554784.patch.fda107b03585@nixpkgs.nixlore.dev>
-In-Reply-To: <554784@nixpkgs.nixlore.dev>
-References: <554784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mas: build from source
+Date: Tue, 29 Dec 2026 00:56:19 +0000
+Message-ID: <573304.c8169769315@nixpkgs.nixlore.dev>
+In-Reply-To: <573304@nixpkgs.nixlore.dev>
+References: <573304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554784/commits/fda107b03585ea7edc2faf27fbf642388afb7011
-X-GitHub-Login: vMohammad24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573304#issuecomment-8169769315
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229005619.5ZDkaZO7UVfQD5I3u-vbV4_vZMgtMGHYzFwWaSVBTTE@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573304`
+Commit: `d462366aaaa6f4567c76cb9e8648057cd37b2813`
 
 ---
- pkgs/by-name/fr/framr/package.nix | 93 +++++++++++++++++++++++++++++++
- 1 file changed, 93 insertions(+)
- create mode 100644 pkgs/by-name/fr/framr/package.nix
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/fr/framr/package.nix b/pkgs/by-name/fr/framr/package.nix
-new file mode 100644
-index 000000000000..752916961f91
---- /dev/null
-+++ b/pkgs/by-name/fr/framr/package.nix
-@@ -0,0 +1,93 @@
-+{
-+  lib,
-+  stdenv,
-+  testers,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  installShellFiles,
-+  nix-update-script,
-+  dbus,
-+  wayland,
-+  libxkbcommon,
-+  cairo,
-+  pango,
-+  libxcursor,
-+  mesa,
-+  libgbm,
-+  libdrm,
-+  libva-minimal,
-+  ffmpeg-headless,
-+  alsa-lib,
-+  pipewire,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "framr";
-+  version = "0.18.2";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "vMohammad24";
-+    repo = "framr";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-B6kr+9DRbQPkqP7KJ+7iMXrNsToV5noTZP5ZzU/34b4=";
-+  };
-+
-+  cargoHash = "sha256-7wGe0qGszP8G7OLFFjP3mp8m8p0oB7YNJcPccW53hCI=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.bindgenHook
-+    installShellFiles
-+  ];
-+
-+  buildInputs = [
-+    alsa-lib
-+    cairo
-+    dbus
-+    ffmpeg-headless
-+    libdrm
-+    libgbm
-+    libva-minimal
-+    libxcursor
-+    libxkbcommon
-+    mesa
-+    pango
-+    pipewire
-+    wayland
-+  ];
-+
-+  postInstall = ''
-+    install -Dm644 assets/framr-handler.desktop \
-+      $out/share/applications/framr-handler.desktop
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+
-+    installShellCompletion --cmd framr \
-+      --bash <($out/bin/framr completions bash) \
-+      --zsh <($out/bin/framr completions zsh) \
-+      --fish <($out/bin/framr completions fish)
-+
-+    $out/bin/framr man man-pages
-+    installManPage man-pages/*.1
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+      version = "v${finalAttrs.version}";
-+    };
-+  };
-+
-+  meta = {
-+    description = "Wayland screenshot, annotation and screen recording tool with ShareX-compatible uploads";
-+    homepage = "https://github.com/vMohammad24/framr";
-+    changelog = "https://github.com/vMohammad24/framr/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ vmohammad ];
-+    mainProgram = "framr";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+  ❌ 1 package failed to build:
+
+- mas
+
+---
+
+mas
+<pre>error: Cannot build '/nix/store/c376vn76sfa97q2ligrnzc4ycr8bi5i5-mas-7.0.0.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/hxs7mnl21ay20w7imws8xqx1izzka5sv-mas-7.0.0
+       Last 25 log lines:
+       > [484 / 489]
+       > error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /nix/var/nix/builds/nix-92191-3330248670
+       >
+       > [485 / 489] mas-product
+       > /nix/var/nix/builds/nix-92191-3330248670/source/Sources/mas/Commands/MAS.Config.swift:50:4: error: no unsafe operations occur within 'unsafe' expression [#UnnecessaryEffectMarker::UnnecessaryUnsafe]
+       >  48 |     var info = utsname()
+       >  49 |      return unsafe uname(&info) == 0
+       >  50 |   ? unsafe withUnsafePointer(to: &info.machine) { pointer in // swiftformat:disable indent
+       >     |    `- error: no unsafe operations occur within 'unsafe' expression [#UnnecessaryEffectMarker::UnnecessaryUnsafe]
+       >  51 |           unsafe pointer.withMemoryRebound(
+       >  52 |                         to: CChar.self,
+       >
+       > /nix/var/nix/builds/nix-92191-3330248670/source/Sources/mas/Utilities/Output/Printer.swift:119:3: error: no unsafe operations occur within 'unsafe' expression [#UnnecessaryEffectMarker::UnnecessaryUnsafe]
+       > 117 |
+       > 118 |        private func print(_ items: [String], separator: String, terminator: String, to fileHandle: FileHandle) {
+       > 119 |                 unsafe items.joined(separator: separator)
+       >     |   `- error: no unsafe operations occur within 'unsafe' expression [#UnnecessaryEffectMarker::UnnecessaryUnsafe]
+       > 120 |                   .appending(terminator)
+       > 121 |                    .utf8
+       >
+       > [#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+       > [#UnnecessaryUnsafe]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-unsafe></pre>
