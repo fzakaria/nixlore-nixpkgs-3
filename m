@@ -1,28 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emulsion: remove
-Date: Tue, 29 Dec 2026 13:55:33 +0000
-Message-ID: <608938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libretro.noods: init at 0-unstable-2026-06-28
+Date: Tue, 29 Dec 2026 13:56:13 +0000
+Message-ID: <608939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608938
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608939
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229135533.5qyLsonBr0c4nZmJMd4XJAaN6ofU9fcZ39nIWU7ZKT8@z>
 
-it doesn't build anymore and has been discontinued upstream
+init [libretro-noods](https://github.com/jonian/libretro-noods), Port of NooDS to libretro
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -48,5 +47,5 @@ it doesn't build anymore and has been discontinued upstream
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608938
+GitHub: https://github.com/NixOS/nixpkgs/pull/608939
 base-commit: 2a423e655ee54d5e898f0e41c013caa8d9b17038
