@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lzbench: 2.4 -> 2.5
+Subject: Re: [PATCH 0/1] nvimpager: 0.14.0 -> 0.15.0
 Date: Tue, 29 Dec 2026 21:39:57 +0000
-Message-ID: <608975.merged.1798580397@nixpkgs.nixlore.dev>
-In-Reply-To: <608975@nixpkgs.nixlore.dev>
-References: <608975@nixpkgs.nixlore.dev>
+Message-ID: <609000.merged.1798580397@nixpkgs.nixlore.dev>
+In-Reply-To: <609000@nixpkgs.nixlore.dev>
+References: <609000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608975
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609000
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d22cb4578dbdc42d4790e28de2c297fe0895f6b2.
+Merged into master as c6dca0b903f21c29dc3e218f1c7cd3be5fb2b694.
