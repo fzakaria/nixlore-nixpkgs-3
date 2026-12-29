@@ -1,27 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] blint: 4.0.1 -> 4.2.2
-Date: Tue, 29 Dec 2026 15:51:04 +0000
-Message-ID: <608839.rc5087881812@nixpkgs.nixlore.dev>
-In-Reply-To: <608839.rc5087022495@nixpkgs.nixlore.dev>
-References: <608839@nixpkgs.nixlore.dev> <608839.rc5087022495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netbird: keep routes and routing policy rules under systemd-networkd
+Date: Tue, 29 Dec 2026 15:51:37 +0000
+Message-ID: <605664.c8191176389@nixpkgs.nixlore.dev>
+In-Reply-To: <605664@nixpkgs.nixlore.dev>
+References: <605664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608839#discussion_r5087881812
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605664#issuecomment-8191176389
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blint/package.nix b/pkgs/by-name/bl/blint/package.nix
-> @@ -48,26 +60,61 @@ python3Packages.buildPythonApplication (finalAttrs: {
-> [...]
-> +    # cache. Substitute Nixpkgs equivalents so they run in the Darwin sandbox.
-> +    substituteInPlace tests/test_binary.py \
-> +      --replace-fail '"/bin/ls"' '"${lib.getExe' coreutils "ls"}"' \
-> +      --replace-fail '"/usr/lib/libgmalloc.dylib"' '"${lib.getLib curl}/lib/libcurl.dylib"' \
-> +      --replace-fail '"/usr/bin/curl"' '"${lib.getExe curl}"' \
-> +      --replace-fail '"/usr/bin/git"' '"${lib.getExe curl}"'
-> +    substituteInPlace tests/test_cache.py tests/test_determinism.py \
-> +      --replace-fail '"/usr/bin/git"' '"${lib.getExe curl}"'
-
-I reworded it, hope this works.
+Fix: https://github.com/NixOS/nixpkgs/pull/608982
