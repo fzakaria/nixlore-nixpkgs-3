@@ -1,19 +1,22 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Itsusinn" <Itsusinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fraunces: use installFonts, finalAttrs
-Date: Tue, 29 Dec 2026 22:53:53 +0000
-Message-ID: <609187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clash-rs: 0.12.0 -> 0.14.1
+Date: Tue, 29 Dec 2026 22:58:08 +0000
+Message-ID: <609189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609187
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609189
+X-GitHub-Login: Itsusinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229225353.Y6NhePUvyzqMKnhzihiOZEco2qoS70aAWWeRDmm8dUQ@z>
+
+AI-disclosure: Assisted by Antigravity (Gemini).
+
+- Changelog: https://github.com/oxi-proxy/clash-rs/compare/v0.12.0...v0.14.1
+- Releases: https://github.com/oxi-proxy/clash-rs/releases/tag/v0.14.1
+- Related: #601629, #602710
 
 ## Things done
-
-- https://github.com/NixOS/nixpkgs/issues/495640
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -22,7 +25,7 @@ Message-ID: <20261229225353.Y6NhePUvyzqMKnhzihiOZEco2qoS70aAWWeRDmm8dUQ@z>
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -48,5 +51,5 @@ Message-ID: <20261229225353.Y6NhePUvyzqMKnhzihiOZEco2qoS70aAWWeRDmm8dUQ@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609187
-base-commit: 861b5be17430215b674a8665b0cc41ba3327db89
+GitHub: https://github.com/NixOS/nixpkgs/pull/609189
+base-commit: 6ded22a638ca10b1e99f2ec86accb28a8a8d0f34
