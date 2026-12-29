@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bahrom04" <bahrom04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spruce: 1.35.31 -> 1.35.32
-Date: Tue, 29 Dec 2026 04:47:41 +0000
-Message-ID: <608805.patch.4e2c606bde87@nixpkgs.nixlore.dev>
-In-Reply-To: <608805@nixpkgs.nixlore.dev>
-References: <608805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: fix dead homepages
+Date: Tue, 29 Dec 2026 04:48:31 +0000
+Message-ID: <608802.rc5082003022@nixpkgs.nixlore.dev>
+In-Reply-To: <608802.patch.ea4638a83941@nixpkgs.nixlore.dev>
+References: <608802@nixpkgs.nixlore.dev> <608802.patch.ea4638a83941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608805/commits/4e2c606bde87e9ab927c5ef50bead265220b8886
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608802#discussion_r5082003022
+X-GitHub-Login: bahrom04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spruce/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/e-/e-imzo/package.nix b/pkgs/by-name/e-/e-imzo/package.nix
+> @@ -46,7 +46,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>      description = "For uzbek state web identity proving & key signing";
+>      mainProgram = "e-imzo";
+>      platforms = with lib.platforms; linux ++ darwin;
+> -    homepage = "https://e-imzo.soliq.uz";
 
-diff --git a/pkgs/by-name/sp/spruce/package.nix b/pkgs/by-name/sp/spruce/package.nix
-index fc215bac80ce..470ad7591402 100644
---- a/pkgs/by-name/sp/spruce/package.nix
-+++ b/pkgs/by-name/sp/spruce/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "spruce";
--  version = "1.35.31";
-+  version = "1.35.32";
- 
-   src = fetchFromGitHub {
-     owner = "geofffranks";
-     repo = "spruce";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-LOpgixWrXP1AH1xPxVSaFk3/hBM6Yr1vbF7kKRK3rEo=";
-+    hash = "sha256-zQHPf2zOZI/2el9Y7gbCXtwArz4jDOW0OW2AVugTXgA=";
-   };
- 
-   vendorHash = null;
+This link is working? 
+
+![image](https://github.com/user-attachments/assets/b85d7bd2-65b5-4df8-bde9-28cc5cb218b0)
