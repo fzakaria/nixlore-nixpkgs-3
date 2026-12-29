@@ -1,32 +1,24 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mon16: set __structuredAttrs, strictDeps
-Date: Tue, 29 Dec 2026 22:58:29 +0000
-Message-ID: <609190.patch.5f0d8885ce97@nixpkgs.nixlore.dev>
-In-Reply-To: <609190@nixpkgs.nixlore.dev>
-References: <609190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] collision: 3.14.0 -> 3.14.1
+Date: Tue, 29 Dec 2026 22:58:44 +0000
+Message-ID: <609191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609190/commits/5f0d8885ce97861d061291603a9b044cde51e278
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609191
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mn/mno16/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #594029.
 
-diff --git a/pkgs/by-name/mn/mno16/package.nix b/pkgs/by-name/mn/mno16/package.nix
-index 7f68ef817924..5715afa49482 100644
---- a/pkgs/by-name/mn/mno16/package.nix
-+++ b/pkgs/by-name/mn/mno16/package.nix
-@@ -9,6 +9,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "mno16";
-   version = "1.0";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchzip {
-     url = "https://github.com/sevmeyer/mno16/releases/download/${finalAttrs.version}/mno16-${finalAttrs.version}.zip";
-     stripRoot = false;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609191
+base-commit: 98f27b1973ce7c64b52ef5279b443ac8ce8a93b1
