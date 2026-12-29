@@ -1,49 +1,37 @@
-From: =?utf-8?q?Richard_Tich=C3=BD?= <tichy@artify.zone>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openttd{,-jgrpp}: fix license meta
-Date: Tue, 29 Dec 2026 03:08:08 +0000
-Message-ID: <608788.patch.4732d348e4eb@nixpkgs.nixlore.dev>
-In-Reply-To: <608788@nixpkgs.nixlore.dev>
-References: <608788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] keyguard: 3.11.0 -> 4.1.0
+Date: Tue, 29 Dec 2026 14:46:09 +0000
+Message-ID: <604029.c8189264622@nixpkgs.nixlore.dev>
+In-Reply-To: <604029@nixpkgs.nixlore.dev>
+References: <604029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608788/commits/4732d348e4ebcecd05af17d41fd74eaac2f9e16d
-X-GitHub-Login: ArtifyCZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604029#issuecomment-8189264622
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229144609.W2ZV-nlu5UE4N8PyURZwxtqqhtj_TwLuLJfjeQypDvU@z>
 
-Changes the simplified GPLv2-only licensing to what the README.md file
-actually states.
+## :x: `nixpkgs-review` result
 
-https://github.com/OpenTTD/OpenTTD/tree/c86acf0b05839aa7b973bef5f8591a60caa8a13a#30-licensing
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 604029`
+Commit: [`93fd0f39bd64e7049894f47c6fbf09b6eb1b3f72`](https://github.com/NixOS/nixpkgs/commit/93fd0f39bd64e7049894f47c6fbf09b6eb1b3f72) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93fd0f39bd64e7049894f47c6fbf09b6eb1b3f72..pull/604029/head))
+Merge: [`22e128207b994c9b9780c8326643a0e6f997db88`](https://github.com/NixOS/nixpkgs/commit/22e128207b994c9b9780c8326643a0e6f997db88)
+
+Triggered by @DarkGuibrine (112888817)
+Logs: https://github.com/DarkGuibrine/nixpkgs-review-gha/actions/runs/52543681414/attempts/1
+
 ---
- pkgs/by-name/op/openttd/package.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+### `x86_64-linux`
+:x: 1 package failed to build:
 
-diff --git a/pkgs/by-name/op/openttd/package.nix b/pkgs/by-name/op/openttd/package.nix
-index 87c9431b8520..abd25a127a5c 100644
---- a/pkgs/by-name/op/openttd/package.nix
-+++ b/pkgs/by-name/op/openttd/package.nix
-@@ -187,7 +187,21 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     homepage = "https://www.openttd.org/";
-     changelog = "https://cdn.openttd.org/openttd-releases/${finalAttrs.version}/changelog.md";
--    license = lib.licenses.gpl2Only;
-+    license =
-+      with lib.licenses;
-+      AND [
-+        # Multiple licenses apply at once, mostly due to dependency vendoring
-+        gpl2Only # the applied license, with some exceptions
-+        zlib # src/3rdparty/squirrel, src/3rdparty/md5
-+        mit # src/3rdparty/fmt, src/3rdparty/nlohmann, src/3rdparty/opengl, src/3rdparty/openttd_social_integration_api
-+        boost # src/3rdparty/catch2
-+        unicodeTOU # src/3rdparty/icu
-+        (OR [
-+          bsd2
-+          cc0
-+        ]) # src/3rdparty/monocypher
-+        asl20 # src/3rdparty/llvm/CheckAtomic.cmake
-+      ];
-     maintainers = with lib.maintainers; [
-       artifycz
-       jcumming
+- keyguard
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- keyguard
