@@ -1,45 +1,39 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/tests/lix: add failing test
-Date: Tue, 29 Dec 2026 10:32:12 +0000
-Message-ID: <608871.patch.228b2c48c875@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/lix-remote-build: mkForce the builders to override the default null
+Date: Tue, 29 Dec 2026 10:32:13 +0000
+Message-ID: <608871.patch.a852534b41e9@nixpkgs.nixlore.dev>
 In-Reply-To: <608871@nixpkgs.nixlore.dev>
 References: <608871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608871/commits/228b2c48c8756f05cdacfa2cb80ca3fac85c94d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608871/commits/a852534b41e9b0f3a2c23b70555035ed8ee9bea3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 543bcc83fdb7deff195cd683ea3213a30cde3787)
+(cherry picked from commit 345f9fd3dc199e699250068bef6664bf1471d035)
 ---
- nixos/tests/lix.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ nixos/modules/config/lix-remote-build.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/lix.nix b/nixos/tests/lix.nix
-index 3cc46d9c7778..6277dff30b5b 100644
---- a/nixos/tests/lix.nix
-+++ b/nixos/tests/lix.nix
-@@ -22,6 +22,21 @@
-       nix.package = lib.mkForce pkgs.lixPackageSets.lix_2_96.lix;
-     };
+diff --git a/nixos/modules/config/lix-remote-build.nix b/nixos/modules/config/lix-remote-build.nix
+index 76f785617978..c30278770157 100644
+--- a/nixos/modules/config/lix-remote-build.nix
++++ b/nixos/modules/config/lix-remote-build.nix
+@@ -25,6 +25,7 @@ let
+     optionalString
+     types
+     versionAtLeast
++    mkForce
+     ;
+ 
+   cfg = config.lix;
+@@ -215,6 +216,6 @@ in
+         }
+       ];
+ 
+-    nix.settings.builders = "@${configFile}";
++    nix.settings.builders = mkForce "@${configFile}";
    };
-+
-+  nodes.build-machines = { pkgs, ... }: {
-+    nix.enable = true;
-+
-+    nix.package = pkgs.lix;
-+
-+    lix.buildMachines.machines.simple = {
-+      enable = true;
-+      jobs = 1;
-+      uri = "ssh-ng://0.0.0.0:2922";
-+      system-types = [ "x86_64-linux" ];
-+      ssh-public-host-key = "ssh-ed25519 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
-+    };
-+  };
-+
-   testScript = ''
-     start_all()
-     machine.wait_for_unit("sockets.target")
+ }
