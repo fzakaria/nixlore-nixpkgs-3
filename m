@@ -1,69 +1,15 @@
-From: "AStephan" <alex.stephan@usd.de>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esdm: switch from botan3 to openssl and remove the crypto options
-Date: Tue, 29 Dec 2026 01:28:24 +0000
-Message-ID: <608767.patch.b4152666ae38@nixpkgs.nixlore.dev>
-In-Reply-To: <608767@nixpkgs.nixlore.dev>
-References: <608767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vendir: 0.46.3 -> 0.47.0
+Date: Tue, 29 Dec 2026 01:29:00 +0000
+Message-ID: <594459.merged.1798507740@nixpkgs.nixlore.dev>
+In-Reply-To: <594459@nixpkgs.nixlore.dev>
+References: <594459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608767/commits/b4152666ae389127e98608cd674f62ec5762f94a
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594459
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/es/esdm/package.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/es/esdm/package.nix b/pkgs/by-name/es/esdm/package.nix
-index 1aa9271c98b5..6a642c0d4867 100644
---- a/pkgs/by-name/es/esdm/package.nix
-+++ b/pkgs/by-name/es/esdm/package.nix
-@@ -9,7 +9,6 @@
-   ninja,
-   libselinux,
-   jitterentropy,
--  botan3,
-   openssl,
-   libkcapi,
- 
-@@ -22,7 +21,6 @@
-   fips140 ? false, # enable FIPS 140 checksum support
-   ais2031 ? true, # set the seeding strategy to be compliant with AIS 20/31
-   sp80090c ? true, # set compliance with NIST SP800-90C
--  cryptoBackend ? "botan", # set backend for hash and drbg operations
-   linuxDevFiles ? true, # enable linux /dev/random and /dev/urandom support
-   linuxGetRandom ? true, # enable linux getrandom support
-   openSSLRandProvider ? true, # build ESDM provider for OpenSSL 3.x
-@@ -64,8 +62,6 @@
-   linuxKernelReseedEntropyRate ? 512, # how many bits to account on kernel (re-)seeding
- }:
- 
--assert cryptoBackend == "openssl" || cryptoBackend == "botan";
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "esdm";
-   version = "1.2.3";
-@@ -83,9 +79,9 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-   ];
- 
--  buildInputs =
--    lib.optional (cryptoBackend == "botan") botan3
--    ++ lib.optional (cryptoBackend == "openssl" || openSSLRandProvider) openssl
-+  buildInputs = [
-+    openssl
-+  ]
-     ++ lib.optional selinux libselinux
-     ++ lib.optional esJitterRng jitterentropy
-     ++ lib.optional linuxDevFiles fuse3
-@@ -101,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.mesonEnable "node" true) # multiple DRNGs
-     (lib.mesonEnable "systemd" true) # systemd notify and socket support
-     (lib.mesonOption "threading_max_worker_threads" (toString maxThreads))
--    (lib.mesonOption "crypto_backend" cryptoBackend)
-+    (lib.mesonOption "crypto_backend" "openssl")
-     (lib.mesonEnable "linux-devfiles" linuxDevFiles)
-     (lib.mesonEnable "linux-getrandom" linuxGetRandom)
-     (lib.mesonEnable "es_jent" esJitterRng)
+Merged into master as 55230812e75cde60e69eb76671a6c6a439b115da.
