@@ -1,19 +1,20 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "zrbx9803" <zrbx9803@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zig_0_14: fix build on Darwin with Clang 23
-Date: Tue, 29 Dec 2026 06:23:02 +0000
-Message-ID: <608823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] omniwm: 0.9.5 -> 0.9.7
+Date: Tue, 29 Dec 2026 07:45:25 +0000
+Message-ID: <608836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608823
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608836
+X-GitHub-Login: zrbx9803
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229062302.lXpcn17N1cYl1Wm3FOvn_cY7YT6zFUUuS4RAcsEBCyA@z>
 
-See https://hydra.nixos.org/build/358959271
+update OmniWM from 0.9.5 to 0.9.7
 
-Same as https://github.com/NixOS/nixpkgs/pull/608337
+changelog:
+- https://github.com/OmniNull/OmniWM/releases/tag/v0.9.6
+- https://github.com/OmniNull/OmniWM/releases/tag/v0.9.7
 
 ## Things done
 
@@ -22,10 +23,10 @@ Same as https://github.com/NixOS/nixpkgs/pull/608337
 - Built on platform:
   - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +51,5 @@ Same as https://github.com/NixOS/nixpkgs/pull/608337
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608823
-base-commit: 060cb18a61fdd3569a330ce3caff61c8dc76af71
+GitHub: https://github.com/NixOS/nixpkgs/pull/608836
+base-commit: 599f4a2ee229ad267bcdf68fda3b43d3a505fb17
