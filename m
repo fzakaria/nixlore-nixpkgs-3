@@ -1,17 +1,22 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lln-libparse: 0-unstable-2025-08-30 -> 0-unstable-2026-11-03
-Date: Tue, 29 Dec 2026 17:08:07 +0000
-Message-ID: <588993.c8193381663@nixpkgs.nixlore.dev>
-In-Reply-To: <588993@nixpkgs.nixlore.dev>
-References: <588993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] python3Packages.{langchain,langgraph,langsmith}: update and fixes
+Date: Tue, 29 Dec 2026 17:08:27 +0000
+Message-ID: <606194.rc5088722512@nixpkgs.nixlore.dev>
+In-Reply-To: <606194.rc5048151796@nixpkgs.nixlore.dev>
+References: <606194@nixpkgs.nixlore.dev> <606194.rc5048151796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588993#issuecomment-8193381663
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194#discussion_r5088722512
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `or-tools` is broken on `master`.
+> diff --git a/pkgs/by-name/gd/gdal/package.nix b/pkgs/by-name/gd/gdal/package.nix
+> @@ -308,6 +308,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      "test_rda_download_queue"
+>      # https://github.com/OSGeo/gdal/commit/fa0ac7544af837613e9831d4d2841dd6bf735e1f
+>      "test_ogr_gpkg_arrow_stream_huge_array"
+> +    # AssertionError: assert '4326\\ --' in '\nERROR ret code = -5'
 
-https://github.com/NixOS/nixpkgs/pull/607341 fixes it.
+`gdal` no longer shows up in nixpkgs-review on darwin, so I've dropped it from this PR.
