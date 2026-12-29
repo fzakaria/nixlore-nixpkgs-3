@@ -1,19 +1,34 @@
-From: "DarshanCode2005" <DarshanCode2005@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calibre-web: 0.6.27 -> 0.6.28
-Date: Tue, 29 Dec 2026 08:40:19 +0000
-Message-ID: <605945.c8179755299@nixpkgs.nixlore.dev>
-In-Reply-To: <605945@nixpkgs.nixlore.dev>
-References: <605945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-tar: 0-unstable-2026-11-09 -> 0-unstable-2026-12-27
+Date: Tue, 29 Dec 2026 08:40:23 +0000
+Message-ID: <608744.c8179756983@nixpkgs.nixlore.dev>
+In-Reply-To: <608744@nixpkgs.nixlore.dev>
+References: <608744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605945#issuecomment-8179755299
-X-GitHub-Login: DarshanCode2005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608744#issuecomment-8179756983
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this eligible for a backport to 26.11?
+## `nixpkgs-review` result
 
-Yes. `release-26.11` still has calibre-web 0.6.27, and 0.6.28 is a patch release that fixes the authorization bypasses in #599280 (CVE-2026-142260, CVE-2026-142261, CVE-2026-142262). This is not a version only bump, though. 0.6.28 needs `flask-themes2` restored, `psutil` instead of `netifaces-plus`, and the rebased patches from this PR. 26.11 also still has the older dependency set (`bleach`, `iso-639`, `netifaces-plus`), because #600486 was not backported, so a cherry-pick of this PR will conflict and needs a manual backport.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I cannot add the "backport release-26.11" label. If a maintainer wants this on 26.11, I can open a manual backport PR.
+Command: `nixpkgs-review pr 608744`
+Commit: `8c3df323332e2d05c24b2a5c342c11527172e4df`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- uutils-tar
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- uutils-tar
