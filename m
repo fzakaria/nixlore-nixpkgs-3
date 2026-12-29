@@ -1,42 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proto: 0.64.0 -> 0.65.2
-Date: Tue, 29 Dec 2026 05:04:29 +0000
-Message-ID: <608809.patch.af7a82ca7eb0@nixpkgs.nixlore.dev>
-In-Reply-To: <608809@nixpkgs.nixlore.dev>
-References: <608809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] treewide: fix meta.mainProgram values
+Date: Tue, 29 Dec 2026 04:55:54 +0000
+Message-ID: <608806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608809/commits/af7a82ca7eb02ae3ec398e7096afba25ec335c81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608806
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229045554.2pHT1FaB98d5r5xc_Ag1s3btQFx0Sp48gWnBEAz2C3o@z>
+
+Fix `meta.mainProgram` values tracked in #298509 so they point to installed executables, omit it where packages only provide multiple peer tools, and cover platform- or feature-dependent variants.
+
+Note: `libgpg-error` is intentionally excluded because changing its `meta.mainProgram` caused mass rebuild
+
+## Validation
+
+```ShellSession
+$ nix-instantiate --eval --strict --json --expr 'let p = import ./. {}; in { open-scq30 = p.open-scq30.meta.mainProgram; connmanMinimal = p.connmanMinimal.meta.mainProgram or null; ktls-utils = p.ktls-utils.meta.mainProgram or null; certi = p.certi.meta.mainProgram; }'
+{"certi":"certi.py","connmanMinimal":"connmand","ktls-utils":"tlshd","open-scq30":"openscq30-gui"}
+$ nixfmt --check $(git diff --name-only master...HEAD -- '*.nix')
+$ nix-instantiate --parse $(git diff --name-only master...HEAD -- '*.nix') >/dev/null
+```
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+AI disclosure: pi (DeepSeek V4.1 Flash)
 
 ---
- pkgs/by-name/pr/proto/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pr/proto/package.nix b/pkgs/by-name/pr/proto/package.nix
-index 8353bd3f0d40..0aac52031112 100644
---- a/pkgs/by-name/pr/proto/package.nix
-+++ b/pkgs/by-name/pr/proto/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "proto";
--  version = "0.64.0";
-+  version = "0.65.2";
- 
-   src = fetchFromGitHub {
-     owner = "moonrepo";
-     repo = "proto";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-XnydyEquTRxCMq8fCkddMwg3ZJrrqPOSFF/eU3iSAQQ=";
-+    hash = "sha256-DhtYzdq5bN6Z+RKGAjgWc8FksdYHnIQ3qfOhbnc0Mjo=";
-   };
- 
--  cargoHash = "sha256-oz2VEsq0ZMSVIFhlsI9v5sobptLJnVucNfqk+vRDmlU=";
-+  cargoHash = "sha256-xvR7c/m5S7j7D8WTOPxH2gbAJnYL0BOhzgS4G+RR62E=";
- 
-   buildInputs = [
-     aws-lc
+GitHub: https://github.com/NixOS/nixpkgs/pull/608806
+base-commit: 7f945f577ade9e33d89e4d2b7a05e34c44f2d456
