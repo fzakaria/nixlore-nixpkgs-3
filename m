@@ -1,24 +1,18 @@
-From: "ihatemicroslop" <ihatemicroslop@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ha-mcp: 9.1.0 -> 10.0.0
-Date: Tue, 29 Dec 2026 12:37:58 +0000
-Message-ID: <608916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] djgpp_{i586,i686}: rename to djgpp-i586 and djgpp-i686 and add aliases
+Date: Tue, 29 Dec 2026 12:47:50 +0000
+Message-ID: <608919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608916
-X-GitHub-Login: ihatemicroslop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608919
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229123758.ccrWz74NGPqVy_-WcGoIXdJUbnvG7T9roTbUSf4ZSOE@z>
 
-resolves 607439
-bump ha-mcp 9.1.0 -> 10.0.0
-added email-validator and ulid-transform because new ver wouldn't build without them
-disabled tests (doCheck = false)
+rename attributes to `djgpp-i586` and `djgpp-i686` change pname to djgpp-i586, add overrideAttrs in djgpp-i686
 
 ## Things done
-
-<!--
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -28,7 +22,7 @@ disabled tests (doCheck = false)
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -53,5 +47,5 @@ disabled tests (doCheck = false)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608916
-base-commit: a79679fefaadbf9c2d2cda92235162d5a7f480b4
+GitHub: https://github.com/NixOS/nixpkgs/pull/608919
+base-commit: 13a85c7ad547c7cf573803686a1192145e5f8259
