@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] omniroute: 3.8.55 -> 3.8.56
-Date: Tue, 29 Dec 2026 11:07:35 +0000
-Message-ID: <608879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] omniroute: 3.8.55 -> 3.8.56
+Date: Tue, 29 Dec 2026 11:07:36 +0000
+Message-ID: <608879.patch.e90e4842978d@nixpkgs.nixlore.dev>
+In-Reply-To: <608879@nixpkgs.nixlore.dev>
+References: <608879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608879/commits/e90e4842978d9eb42d4196617bf9ed1d46cd1c35
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #608799.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cc1ca7eecb9c4ebc30df6fb91d66c140d2eac43d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608879
-base-commit: 969319c2f4db3168bf201f302beef8bd9cf978d3
+ pkgs/by-name/om/omniroute/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/om/omniroute/package.nix b/pkgs/by-name/om/omniroute/package.nix
+index 0db62cb6bcde..515cd868c788 100644
+--- a/pkgs/by-name/om/omniroute/package.nix
++++ b/pkgs/by-name/om/omniroute/package.nix
+@@ -20,7 +20,7 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "omniroute";
+-  version = "3.8.55";
++  version = "3.8.56";
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+@@ -28,7 +28,7 @@ buildNpmPackage (finalAttrs: {
+     owner = "cheaper-inference";
+     repo = "OmniRoute";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ULyE2q7+6APWARF1CQC5l96l+NwVx0P7mAKI69cR4j0=";
++    hash = "sha256-iVgZFtiBl9RItHH2tGC0fyhXYQF9MLr3z8tSpvmPK8Q=";
+   };
+ 
+   patches = [
+@@ -42,7 +42,7 @@ buildNpmPackage (finalAttrs: {
+   ];
+ 
+   npmDepsFetcherVersion = 2;
+-  npmDepsHash = "sha256-uJKnbCggiV2EJHNdFLZfVTtlglfmThgSAD/JrmZghBU=";
++  npmDepsHash = "sha256-hpYQ5VxUFe3Y9UK2x2dYzVAhcNDUs6oaMLsNBTqXVzc=";
+ 
+   env = {
+     # Prevent onnxruntime-node to download GPU support files
