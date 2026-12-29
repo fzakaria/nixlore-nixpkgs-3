@@ -1,42 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sebsgent" <sebsgent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iamdata: 0.1.202612281 -> 0.1.202612291
-Date: Tue, 29 Dec 2026 09:39:31 +0000
-Message-ID: <608856.patch.968f17c34a14@nixpkgs.nixlore.dev>
-In-Reply-To: <608856@nixpkgs.nixlore.dev>
-References: <608856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clboss: 0.17.3 -> 0.17.4
+Date: Tue, 29 Dec 2026 09:39:58 +0000
+Message-ID: <608857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608856/commits/968f17c34a14b1029962e8b390f004f88f1c223a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608857
+X-GitHub-Login: sebsgent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/act-security-labs/iam-data-python/compare/v0.1.202612281...v0.1.202612291
+Release notes: https://github.com/ksedgwic/clboss/releases/tag/v0.17.4
+Diff: https://github.com/ksedgwic/clboss/compare/v0.17.3...v0.17.4
 
-Changelog: https://github.com/act-security-labs/iam-data-python/releases/tag/v0.1.202612291
+From the release notes:
+
+> A fee limit for swap services is on by default.  The option `clboss-swap-max-provider-fee-ppm` defaults to 20000, 2% of the amount sent; nothing limited it before.
+
+> With the default settings SATS Routing and Middle Way are used next to `boltz.exchange`, and the fee limit of 2% applies.
+
+> Upgrade the `xrebalance` plugin to v0.4.11 or later.  v0.4.11 has a security fix, and the README names it as the minimum version.
+
+Upstream `make check` (x86_64-linux, `NIX_CFLAGS_COMPILE=-Wno-error=array-bounds`, see https://github.com/ksedgwic/clboss/issues/413):
+
+    # TOTAL: 127   # PASS: 127   # FAIL: 0
+    # TOTAL: 3     # PASS: 3     # FAIL: 0
+    # TOTAL: 2     # PASS: 2     # FAIL: 0
+
+Assisted-by: Claude Code (Claude Opus 5.6)
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index e3702ba91cd5..b78f6077cf1e 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202612281";
-+  version = "0.1.202612291";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "act-security-labs";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Iu+Cl+jFrzTY8pHKU0/SOXC+eyfroXOa/1EgOw90FZU=";
-+    hash = "sha256-ppCUwYaGYXOu0nE401n1BpBMuXTEXAw7lbig6mreFl4=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/608857
+base-commit: 01d876537f5166b10bfed10b389eb2051fa50e38
