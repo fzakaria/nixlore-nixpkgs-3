@@ -1,17 +1,17 @@
 From: "martintrojer" <martintrojer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] swaywardgreet: init at 26.10.0-beta.2
-Date: Tue, 29 Dec 2026 12:58:02 +0000
-Message-ID: <608922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] swaywardlock: init at 26.10.0-beta.4
+Date: Tue, 29 Dec 2026 13:00:01 +0000
+Message-ID: <608923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608923
 X-GitHub-Login: martintrojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229125802.RE6jaPxYbu0M5c4Wa81Qr0bQstSCVq_bgLoxkkutxyM@z>
+Message-ID: <20261229130001.uA3DxCr0sxLZsvRYd4-9vO01VDzJQ7PL7dPuY_UJzAY@z>
 
-Upstream: https://github.com/swayward-wm/swaywardgreet
+Upstream: https://github.com/swayward-wm/swaywardlock
 
 ## Things done
 
@@ -41,5 +41,5 @@ Upstream: https://github.com/swayward-wm/swaywardgreet
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608922
+GitHub: https://github.com/NixOS/nixpkgs/pull/608923
 base-commit: 22e101932eec5491a12524f36d599375941c9fd1
