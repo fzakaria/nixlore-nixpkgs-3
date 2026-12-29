@@ -1,64 +1,49 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "adibhanna" <adibhanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stencila: disable LTO to avoid build timeouts
+Subject: [PATCH 0/1] zennotes-desktop: 2.102.1 -> 2.103.0
 Date: Tue, 29 Dec 2026 17:13:31 +0000
-Message-ID: <608961.c8193536875@nixpkgs.nixlore.dev>
-In-Reply-To: <608961@nixpkgs.nixlore.dev>
-References: <608961@nixpkgs.nixlore.dev>
+Message-ID: <609021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608961#issuecomment-8193536875
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609021
+X-GitHub-Login: adibhanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `npb` result for [#608961](https://github.com/NixOS/nixpkgs/pull/608961)
+Update `zennotes-desktop` from 2.102.1 to 2.103.0. This updates the version, npm dependency hash and source hash.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/52559816713/attempts/1
+[Release notes](https://github.com/ZenNotes/zennotes/releases/tag/v2.103.0)
 
-#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · b3e6624abfeb3d70eedc1e331b1d35842e24246e → b3e6624abfeb3d70eedc1e331b1d35842e24246e\* (`aarch64-linux`, `x86_64-linux`)
+## Verification
 
-Expand this for more info
+- I reproduced the 2.102.1 source hash on master by computing the NAR hash of the unpacked GitHub tag archive. The same script returned `sha256-6jNwrPPubVPu6tW0rdmzWCyHGp66sVCMR51zHCmUo+Y=` for 2.103.0.
+- Copied `npmDepsHash` from [release-data.json](https://github.com/ZenNotes/zennotes/blob/e7b924c31aaffe4470443b3e95dc4c94a0096b53/packaging/nix/release-data.json) after the [hash update build](https://github.com/ZenNotes/zennotes/actions/runs/52571358810) passed.
+- The [upstream package build](https://github.com/ZenNotes/zennotes/actions/runs/52571820776) passed on x86_64 Linux.
+- The exact nixpkgs derivation still needs nixpkgs CI verification.
 
-To reproduce this, run:
-```sh
-npb -s aarch64-linux -s x86_64-linux --base b3e6624abfeb3d70eedc1e331b1d35842e24246e --head b3e6624abfeb3d70eedc1e331b1d35842e24246e --patch /dev/stdin <<'PATCH'
-diff --git a/pkgs/by-name/st/stencila/package.nix b/pkgs/by-name/st/stencila/package.nix
-index 6189658a4de310bfbfcdb555494c65680194dbc2..9c2ae1cc315a790be69d2768bccab8ab55206b76 100644
---- a/pkgs/by-name/st/stencila/package.nix
-+++ b/pkgs/by-name/st/stencila/package.nix
-@@ -41,6 +41,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--bin=stencila"
-   ];
- 
-+  # Upstream enables thin LTO, whose phase is silent and may exceed build
-+  # timeouts. Disabling it showed no measurable runtime difference.
-+  env.CARGO_PROFILE_RELEASE_LTO = "false";
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-PATCH
-```
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+- Built on platform (exact nixpkgs derivation):
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and core functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other contributing docs.
+- [x] Upstream desktop package build-verified on x86_64-linux.
 
----
-### `aarch64-linux`
-
-✅ → ✅ · 2 packages
-- `stencila.tests.basic`
-- `stencila`
+[NixOS tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
 
 ---
-
----
-### `x86_64-linux`
-
-✅ → ✅ · 2 packages
-- `stencila.tests.basic`
-- `stencila`
+GitHub: https://github.com/NixOS/nixpkgs/pull/609021
+base-commit: 41569195fdf8c41e6620968f5df4b965c9b92e51
