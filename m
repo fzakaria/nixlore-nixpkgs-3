@@ -1,20 +1,15 @@
-From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lycheeslicer: 7.6.6 -> 8.0.7
-Date: Tue, 29 Dec 2026 16:34:42 +0000
-Message-ID: <602754.rc5088355334@nixpkgs.nixlore.dev>
-In-Reply-To: <602754.patch.701610fd2ed6@nixpkgs.nixlore.dev>
-References: <602754@nixpkgs.nixlore.dev> <602754.patch.701610fd2ed6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovi-tool: 2.3.4 -> 2.3.5
+Date: Tue, 29 Dec 2026 16:35:10 +0000
+Message-ID: <608667.merged.1798562110@nixpkgs.nixlore.dev>
+In-Reply-To: <608667@nixpkgs.nixlore.dev>
+References: <608667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602754#discussion_r5088355334
-X-GitHub-Login: Jerryx0709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608667
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ly/lycheeslicer/package.nix b/pkgs/by-name/ly/lycheeslicer/package.nix
-
-```suggestion
-    url = "https://mango-lychee.nyc3.cdn.digitaloceanspaces.com/LycheeSlicer-${version}-linux-x86_64.AppImage";
-```
-.GLIBC-235 was removed from the url in 8.0.8
+Merged into master as ad7405cb83b109b74a197db4e0988e992478ce93.
