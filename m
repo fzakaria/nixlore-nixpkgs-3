@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 82/82] Merge master into staging-nixos
-Date: Thu, 24 Dec 2026 09:07:22 +0000
-Message-ID: <606823.patch.6a11d0bb46ea@nixpkgs.nixlore.dev>
-In-Reply-To: <606823@nixpkgs.nixlore.dev>
-References: <606823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lerobot: 0.7.0 -> 0.7.1
+Date: Tue, 29 Dec 2026 18:06:39 +0000
+Message-ID: <609017.merged.1798567599@nixpkgs.nixlore.dev>
+In-Reply-To: <609017@nixpkgs.nixlore.dev>
+References: <609017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/6a11d0bb46ea07afb6bbf5a9a8897eb00f1645bb
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609017
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6a11d0bb46ea07afb6bbf5a9a8897eb00f1645bb is a merge and has no patch of its own.]
+Merged into master as 146f1d37f5f7a949ec06d89febbc10dfdcb91550.
