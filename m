@@ -1,15 +1,17 @@
-From: "olillin" <olillin@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 33.4.1 -> 33.6.1
-Date: Tue, 29 Dec 2026 20:24:55 +0000
-Message-ID: <598272.c8198803308@nixpkgs.nixlore.dev>
-In-Reply-To: <598272@nixpkgs.nixlore.dev>
-References: <598272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amnezia-vpn: strip trailing newline from AGW public keys
+Date: Tue, 29 Dec 2026 20:25:32 +0000
+Message-ID: <585071.r6550946188@nixpkgs.nixlore.dev>
+In-Reply-To: <585071@nixpkgs.nixlore.dev>
+References: <585071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598272#issuecomment-8198803308
-X-GitHub-Login: olillin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585071#pullrequestreview-6550946188
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
