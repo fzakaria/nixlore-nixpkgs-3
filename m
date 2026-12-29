@@ -1,17 +1,19 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.45.2/0.66b2
+Subject: Re: [PATCH 0/1] gfxstream: fix build on Darwin
 Date: Tue, 29 Dec 2026 16:22:46 +0000
-Message-ID: <585167.c8192076452@nixpkgs.nixlore.dev>
-In-Reply-To: <585167@nixpkgs.nixlore.dev>
-References: <585167@nixpkgs.nixlore.dev>
+Message-ID: <607718.r6547861132@nixpkgs.nixlore.dev>
+In-Reply-To: <607718@nixpkgs.nixlore.dev>
+References: <607718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167#issuecomment-8192076452
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607718#pullrequestreview-6547861132
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can rebase it and bump all the way to `1.46.2/0.67b2`, which is two weeks old now.
+Approved.
 
-As far as I am aware, the OpenTelemetry Python API is relatively stable, and the individual instrumentation packages are not something you would interact with directly anyway. So it should be safe to upgrade, even if it means relaxing some deps. But it causes massive rebuilds so it needs to go through staging.
+Successfully built on aarch64-darwin.
+
+Reviewed-by: amarshall <amarshall@users.noreply.github.com>
