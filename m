@@ -1,52 +1,57 @@
-From: "MuntasirSZN" <MuntasirSZN@users.noreply.github.com>
+From: "Muntasir Mahmud" <muntasir.joypurhat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zapfast: 0.22.1 -> 0.23.0
-Date: Tue, 29 Dec 2026 15:15:42 +0000
-Message-ID: <608968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zapfast: 0.22.1 -> 0.23.0
+Date: Tue, 29 Dec 2026 15:15:43 +0000
+Message-ID: <608968.patch.eadce9e283a6@nixpkgs.nixlore.dev>
+In-Reply-To: <608968@nixpkgs.nixlore.dev>
+References: <608968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608968/commits/eadce9e283a6098467ae2426da6261eb44c32193
 X-GitHub-Login: MuntasirSZN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229151542.QvrvrZrFYi64GCkcz3V_KDF2OZZOOho-VRY3rHtNZnA@z>
 
-Update to latest zapfast
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Muntasir Mahmud <muntasir.joypurhat@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608968
-base-commit: 398eaa1f55ba5d7f82e2dd9189508ff4a4f8c1d7
+ pkgs/by-name/za/zapfast/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/za/zapfast/package.nix b/pkgs/by-name/za/zapfast/package.nix
+index c88f2a3f23a8..a64d1e31a0ef 100644
+--- a/pkgs/by-name/za/zapfast/package.nix
++++ b/pkgs/by-name/za/zapfast/package.nix
+@@ -38,7 +38,7 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zapfast";
+-  version = "0.22.1";
++  version = "0.23.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -46,10 +46,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "crmne";
+     repo = "zapfast";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GA9QSy29+A/u3WLThqxdho9PXUhh98iuIBEv6TYP+KE=";
++    hash = "sha256-oUB3L4yrrJ993sN0a3VMqZ0oYh3xzbSAb6cisDtLH00=";
+   };
+ 
+-  cargoHash = "sha256-EzY1wE6pRH1Q18vw0F4s/UGsnZ7m6qHSEsWxtMhZZKg=";
++  cargoHash = "sha256-gHyB9t8kIpOZhspygapiU6zXVmTkeXEEpaZHrc2EFCg=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -85,6 +85,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # skips "--test" "macos_menu", AppKit menus test fails in build sandbox
+   ];
+ 
++  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    # The sandbox prevents spawning /usr/bin/xattr.
++    "--skip=downloaded::tests::a_marked_picture_carries_the_mark_and_still_opens"
++  ];
++
+   postFixup =
+     lib.optionalString stdenv.hostPlatform.isLinux ''
+       wrapProgram $out/bin/zapfast \
