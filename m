@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Benjamin Lovering" <benjaminlovering1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] pureref: fix fetching pinned version
-Date: Tue, 29 Dec 2026 20:29:10 +0000
-Message-ID: <609094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pureref: fix fetching pinned version
+Date: Tue, 29 Dec 2026 20:29:11 +0000
+Message-ID: <609094.patch.41455254c14d@nixpkgs.nixlore.dev>
+In-Reply-To: <609094@nixpkgs.nixlore.dev>
+References: <609094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609094/commits/41455254c14d7baa4d37ac67f7ebcd48dd297a14
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #590021.
+When a new version of pureref is released the download url ignores version and redirects to the latest version. Instead of following the redirect the version and download key is directly added to the cdn URL.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit 2e72af79203bb1de36221fae2f12df81a8c37fe0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609094
-base-commit: 6b74742d2134d656cdaa6a875717b4055320c0df
+ pkgs/by-name/pu/pureref/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pu/pureref/package.nix b/pkgs/by-name/pu/pureref/package.nix
+index 2546855ac010..464b62eb3a36 100644
+--- a/pkgs/by-name/pu/pureref/package.nix
++++ b/pkgs/by-name/pu/pureref/package.nix
+@@ -32,7 +32,9 @@ let
+       }
+       ''
+         key="$(${downloadKeyCmd})"
+-        curl -L "${archiveUrl version "$key"}" --output $out
++        redirect="$(${kindCurl} -o /dev/null -w '%{redirect_url}' "${archiveUrl version "$key"}")"
++        cdnKey="$(echo "$redirect" | sed 's/.*key=//')"
++        ${kindCurl} --fail -L "https://cdn.pureref.dev/build.php?build=LINUX64.Appimage&version=${version}&key=$cdnKey" --output $out
+       '';
+ 
+   archive = appimageTools.extract { inherit pname version src; };
