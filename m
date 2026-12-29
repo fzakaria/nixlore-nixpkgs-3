@@ -1,15 +1,31 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] gnome: 51.1 -> 51.2
+Subject: [PATCH 14/23] bitwarden-directory-connector{,-cli}: add anish as maintainer
 Date: Tue, 29 Dec 2026 22:17:30 +0000
-Message-ID: <600515.merged.1798582650@nixpkgs.nixlore.dev>
-In-Reply-To: <600515@nixpkgs.nixlore.dev>
-References: <600515@nixpkgs.nixlore.dev>
+Message-ID: <609169.patch.51795eb3bca0@nixpkgs.nixlore.dev>
+In-Reply-To: <609169@nixpkgs.nixlore.dev>
+References: <609169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609169/commits/51795eb3bca0c0ffdc4dc82806805e1d0a4ab87d
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb1569af549292ac7108212452fcdaacfad113c5.
+Signed-off-by: Anish Pallati <i@anish.land>
+---
+ pkgs/by-name/bi/bitwarden-directory-connector/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
+index 4580e83a6ddb..99f037ce88d2 100644
+--- a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
++++ b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
+@@ -153,6 +153,7 @@ buildNpmPackage (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       Silver-Golden
+       SuperSandro2000
++      anish
+     ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     mainProgram = finalAttrs.pname;
