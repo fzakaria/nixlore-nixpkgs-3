@@ -1,17 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Stzx" <Stzx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: fix dead homepages
-Date: Tue, 29 Dec 2026 10:43:29 +0000
-Message-ID: <608802.r6543609385@nixpkgs.nixlore.dev>
-In-Reply-To: <608802@nixpkgs.nixlore.dev>
-References: <608802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-gtk-theme: 2025-04-17 -> 2026-12-26
+Date: Tue, 29 Dec 2026 10:44:27 +0000
+Message-ID: <608864.c8182849888@nixpkgs.nixlore.dev>
+In-Reply-To: <608864@nixpkgs.nixlore.dev>
+References: <608864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608802#pullrequestreview-6543609385
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608864#issuecomment-8182849888
+X-GitHub-Login: Stzx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229104329.67de7L1nAVmoYRl0fjaBaXEwbwbnMr5uJDEOavMmRaI@z>
 
-- Can we not put changes to completely unrelated packages in the same commit? ("glibmm, gyp, omegat, selinux-refpolicy")
-- Reviewing the glibmm changes: https://gtkmm.org/ is technically not a dead link (anymore?), so the commit message shouldn't say it is imo. Although some subpages seem to have been replaced by some "pay to see an archived version of the old site" crap, so I definitely wouldn't oppose switching the link over to GitLab
+LGTM
