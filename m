@@ -1,15 +1,15 @@
-From: "Borgvall" <Borgvall@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vkd3d-proton: fix header race in build
-Date: Tue, 29 Dec 2026 07:09:42 +0000
-Message-ID: <608793.c8177646092@nixpkgs.nixlore.dev>
-In-Reply-To: <608793@nixpkgs.nixlore.dev>
-References: <608793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taze: 21.3.0 -> 21.4.0
+Date: Tue, 29 Dec 2026 07:12:13 +0000
+Message-ID: <608623.c8177703572@nixpkgs.nixlore.dev>
+In-Reply-To: <608623@nixpkgs.nixlore.dev>
+References: <608623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608793#issuecomment-8177646092
-X-GitHub-Login: Borgvall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608623#issuecomment-8177703572
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iedame Can you link the upstream bug report please?
+@NixOS/nixpkgs-merge-bot merge
