@@ -1,31 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.validate-pyproject-schema-store?= =?utf-8?q?:_2026.12.27_->_2026.1=E2=80=A6?=
-Date: Tue, 29 Dec 2026 23:06:16 +0000
-Message-ID: <609146.c8202843406@nixpkgs.nixlore.dev>
-In-Reply-To: <609146@nixpkgs.nixlore.dev>
-References: <609146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] release.nix: restore devenv and cachix as channel blockers
+Date: Tue, 29 Dec 2026 23:07:28 +0000
+Message-ID: <609195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609146#issuecomment-8202843406
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609195
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- #588573 (release.nix: clean up channel blockers and add reasons)
+- #606560 (Build failure: devenv)
+- #607650 (devenv: fix build)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Assisted-by: Codex (GPT-6)
 
-Command: `nixpkgs-review pr 609146`
-Commit: `1588ace8cfb6f23dec5bf3779bc690db3744c2aa`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux (`nix-build pkgs/top-level/release.nix -A tested`)
+- Tested, as applicable:
+  - [x] `nixfmt --check pkgs/top-level/release.nix`
+  - [x] `nix-instantiate --eval --strict --json pkgs/top-level/release.nix -A tested.constituents`
+  - [x] `nix-instantiate --eval --strict --json nixos/release-combined.nix -A nixpkgs.tested.constituents`
+  - [x] `cachix --version` (`1.15.0`), `devenv version` (`2.5.0`) on `x86_64-linux`
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 
 ---
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- python314Packages.validate-pyproject-schema-store
-- python314Packages.validate-pyproject
-- python315Packages.validate-pyproject-schema-store
-- python315Packages.validate-pyproject
-- python314Packages.ini2toml
+GitHub: https://github.com/NixOS/nixpkgs/pull/609195
+base-commit: 3c7269ed8b2e7ac4587640ffd38fc3038c63cd19
