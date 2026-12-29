@@ -1,56 +1,52 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.chess: 1.11.2 -> 2.1.0
-Date: Tue, 29 Dec 2026 03:27:50 +0000
-Message-ID: <608791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.chess: modernize
+Date: Tue, 29 Dec 2026 03:27:51 +0000
+Message-ID: <608791.patch.9bb022e36850@nixpkgs.nixlore.dev>
+In-Reply-To: <608791@nixpkgs.nixlore.dev>
+References: <608791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608791/commits/9bb022e36850d5804c257f0c7fd3fe4062bcf4bd
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Changelogs:
-
-- https://github.com/niklasf/python-chess/releases/tag/v2.0.0
-- https://github.com/niklasf/python-chess/releases/tag/v2.1.0
-
 ---
+ pkgs/development/python-modules/chess/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/608791
-base-commit: 56c3a8a3dbe406c8b0eb532b461b03827f578298
+diff --git a/pkgs/development/python-modules/chess/default.nix b/pkgs/development/python-modules/chess/default.nix
+index c02828fc7c02..a8b162008542 100644
+--- a/pkgs/development/python-modules/chess/default.nix
++++ b/pkgs/development/python-modules/chess/default.nix
+@@ -6,15 +6,15 @@
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "chess";
+   version = "1.11.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "niklasf";
+-    repo = "python-${pname}";
+-    tag = "v${version}";
++    repo = "python-chess";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-8LOp4HQI9UOdaj4/jwd79ftdnaO4HtzMVf1cwcYFCiA=";
+   };
+ 
+@@ -29,8 +29,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Chess library with move generation, move validation, and support for common formats";
+     homepage = "https://github.com/niklasf/python-chess";
+-    changelog = "https://github.com/niklasf/python-chess/blob/${src.tag}/CHANGELOG.rst";
++    changelog = "https://github.com/niklasf/python-chess/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ smancill ];
+   };
+-}
++})
