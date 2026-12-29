@@ -1,15 +1,56 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gonzo: 0.5.1 -> 0.5.2
-Date: Wed, 30 Dec 2026 16:53:17 +0000
-Message-ID: <609444.c8228057787@nixpkgs.nixlore.dev>
-In-Reply-To: <609444@nixpkgs.nixlore.dev>
-References: <609444@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.numba: enable to build with Numpy 2.6.0
+Date: Tue, 29 Dec 2026 10:50:54 +0000
+Message-ID: <608874.patch.d9d75c6edc1a@nixpkgs.nixlore.dev>
+In-Reply-To: <608874@nixpkgs.nixlore.dev>
+References: <608874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609444#issuecomment-8228057787
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608874/commits/d9d75c6edc1a9aacc680c26b992597ecfb38c5c5
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+---
+ .../python-modules/numba/default.nix          | 20 ++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+index 6fc793f46ad1..156017e0339d 100644
+--- a/pkgs/development/python-modules/numba/default.nix
++++ b/pkgs/development/python-modules/numba/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   buildPythonPackage,
+   replaceVars,
+ 
+@@ -75,7 +76,24 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-HGPXdaGtX9sNU9UsLUenazGyf9oUTzD1ocrG+DID+6w=";
+   };
+ 
+-  patches = lib.optionals cudaSupport [
++  patches = [
++    # NumPy's upper bound exists only on upstream's release branches, never on
++    # `main`, where it is injected by the release pinning commit reverted here.
++    # Numba 0.68.x refuses NumPy >= 2.6 at import time and in its metadata,
++    # even though nothing is known to be broken. `meta.yaml` is left out of the
++    # revert - it is the conda recipe.
++    (fetchpatch {
++      name = "numba-unpin-numpy-upper-bound.patch";
++      url = "https://github.com/numba/numba/commit/e9d304e57a15240de8ab48b00dad4ca981c6c265.patch?full_index=1";
++      includes = [
++        "numba/__init__.py"
++        "setup.py"
++      ];
++      revert = true;
++      hash = "sha256-vxUj5Bvd5zlIWWcgb8QSeMr70iN4DJHCAeLx+zh16g0=";
++    })
++  ]
++  ++ lib.optionals cudaSupport [
+     # Hardcode the paths of the NVIDIA libraries which numba looks up at runtime, instead of
+     # relying on its discovery heuristics (conda environment, `CUDA_HOME`, `/usr/local/cuda`, ...)
+     (replaceVars ./nvidia-libs-paths.patch {
