@@ -1,26 +1,26 @@
 From: "martintrojer" <martintrojer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mdroots: init at 0.4.2
-Date: Tue, 29 Dec 2026 10:05:27 +0000
-Message-ID: <608867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] swaywardgreet: init at 26.10.0-beta.2
+Date: Tue, 29 Dec 2026 12:58:02 +0000
+Message-ID: <608922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608922
 X-GitHub-Login: martintrojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229100527.EucHKw5gpX-YSnXis27XASA0PKzpeM-U0dIqqtT0ZCk@z>
+Message-ID: <20261229125802.RE6jaPxYbu0M5c4Wa81Qr0bQstSCVq_bgLoxkkutxyM@z>
 
-Upstream: https://github.com/martintrojer/mdroots
+Upstream: https://github.com/swayward-wm/swaywardgreet
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -41,5 +41,5 @@ Upstream: https://github.com/martintrojer/mdroots
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608867
+GitHub: https://github.com/NixOS/nixpkgs/pull/608922
 base-commit: 22e101932eec5491a12524f36d599375941c9fd1
