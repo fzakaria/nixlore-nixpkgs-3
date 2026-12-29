@@ -1,15 +1,15 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] container: 1.5.0 -> 1.8.0
-Date: Tue, 29 Dec 2026 01:06:36 +0000
-Message-ID: <608693.closed.1798506396@nixpkgs.nixlore.dev>
-In-Reply-To: <608693@nixpkgs.nixlore.dev>
-References: <608693@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 01:08:07 +0000
+Message-ID: <608473.c8170026535@nixpkgs.nixlore.dev>
+In-Reply-To: <608473@nixpkgs.nixlore.dev>
+References: <608473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608473#issuecomment-8170026535
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think the `darwinMinVersionHook` should be bumped to `26.0`, as the README explicitly says now that only macOS 26+ is supported.
