@@ -1,50 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omniroute: 3.8.55 -> 3.8.56
-Date: Tue, 29 Dec 2026 11:07:36 +0000
-Message-ID: <608879.patch.e90e4842978d@nixpkgs.nixlore.dev>
-In-Reply-To: <608879@nixpkgs.nixlore.dev>
-References: <608879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] abseil-cpp_2026*: add {cmake,pkg}ConfigModules and tests
+Date: Tue, 29 Dec 2026 11:07:37 +0000
+Message-ID: <608481.c8183436361@nixpkgs.nixlore.dev>
+In-Reply-To: <608481@nixpkgs.nixlore.dev>
+References: <608481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608879/commits/e90e4842978d9eb42d4196617bf9ed1d46cd1c35
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608481#issuecomment-8183436361
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc1ca7eecb9c4ebc30df6fb91d66c140d2eac43d)
----
- pkgs/by-name/om/omniroute/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > Does it really make sense to hard-code all those module names?
+> 
+> I think it makes as much sense to list a large number of modules as it does a small one. In my experience so far there are only a few packages (cloud stuff) that have excessive module counts like this, and I value the consistency of providing them all as valid metadata.
+> 
+> But feel free to close if you think it's not useful enough.
 
-diff --git a/pkgs/by-name/om/omniroute/package.nix b/pkgs/by-name/om/omniroute/package.nix
-index 0db62cb6bcde..515cd868c788 100644
---- a/pkgs/by-name/om/omniroute/package.nix
-+++ b/pkgs/by-name/om/omniroute/package.nix
-@@ -20,7 +20,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "omniroute";
--  version = "3.8.55";
-+  version = "3.8.56";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -28,7 +28,7 @@ buildNpmPackage (finalAttrs: {
-     owner = "cheaper-inference";
-     repo = "OmniRoute";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ULyE2q7+6APWARF1CQC5l96l+NwVx0P7mAKI69cR4j0=";
-+    hash = "sha256-iVgZFtiBl9RItHH2tGC0fyhXYQF9MLr3z8tSpvmPK8Q=";
-   };
- 
-   patches = [
-@@ -42,7 +42,7 @@ buildNpmPackage (finalAttrs: {
-   ];
- 
-   npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-uJKnbCggiV2EJHNdFLZfVTtlglfmThgSAD/JrmZghBU=";
-+  npmDepsHash = "sha256-hpYQ5VxUFe3Y9UK2x2dYzVAhcNDUs6oaMLsNBTqXVzc=";
- 
-   env = {
-     # Prevent onnxruntime-node to download GPU support files
+I agree it has some value. It's just that if we don't have any system to keep them synced (the problem is only of new ones are added) it will inevitability drift.
