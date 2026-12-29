@@ -1,47 +1,69 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rocmPackages_10.hipblas: enable __structuredAttrs and strictDeps
-Date: Tue, 29 Dec 2026 21:27:55 +0000
-Message-ID: <609130.patch.3aa0c85710d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rocmPackages_10.hipblas: cleanup cmake flags
+Date: Tue, 29 Dec 2026 21:27:56 +0000
+Message-ID: <609130.patch.b8ce3f997fea@nixpkgs.nixlore.dev>
 In-Reply-To: <609130@nixpkgs.nixlore.dev>
 References: <609130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609130/commits/3aa0c85710d086f4d98d45f88d3d74eea2734049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609130/commits/b8ce3f997feabd25e7a50be1789194fabe70f9b5
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: OpenCode (Mistral 5 Flash)
 ---
- pkgs/development/rocm-modules/10/hipblas/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../rocm-modules/10/hipblas/default.nix       | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/hipblas/default.nix b/pkgs/development/rocm-modules/10/hipblas/default.nix
-index cde4c0f2318d..584bac5c7567 100644
+index 584bac5c7567..22916685c1ab 100644
 --- a/pkgs/development/rocm-modules/10/hipblas/default.nix
 +++ b/pkgs/development/rocm-modules/10/hipblas/default.nix
-@@ -29,6 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "hipblas";
-   version = "10.0";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   outputs = [
-     "out"
-   ]
-@@ -60,11 +63,12 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   nativeBuildInputs = [
--    cmake
--    rocm-cmake
-     clr
-+    cmake
-     gfortran
-     pkg-config
-+    python3
-+    rocm-cmake
+@@ -90,31 +90,31 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
-   propagatedBuildInputs = [ hipblas-common ];
+   cmakeFlags = [
+-    "-DCMAKE_CXX_COMPILER=${lib.getExe' clr "amdclang++"}"
++    (lib.cmakeFeature "CMAKE_CXX_COMPILER" (lib.getExe' clr "amdclang++"))
+     # Manually define CMAKE_INSTALL_<DIR>
+     # See: https://github.com/NixOS/nixpkgs/pull/197838
+-    "-DCMAKE_INSTALL_BINDIR=bin"
+-    "-DCMAKE_INSTALL_LIBDIR=lib"
+-    "-DCMAKE_INSTALL_INCLUDEDIR=include"
+-    "-DBUILD_WITH_SOLVER=ON"
+-    "-DGPU_TARGETS=${rocblas.amdgpu_targets}"
++    (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
++    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
++    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
++    (lib.cmakeBool "BUILD_WITH_SOLVER" true)
++    (lib.cmakeFeature "GPU_TARGETS" rocblas.amdgpu_targets)
+   ]
+   ++ lib.optionals (buildTests || buildBenchmarks) [
+-    "-DBLA_PREFER_PKGCONFIG=ON"
+-    "-DBLA_PKGCONFIG_BLAS=openblas"
+-    "-DBLA_PKGCONFIG_LAPACK=openblas"
++    (lib.cmakeBool "BLA_PREFER_PKGCONFIG" true)
++    (lib.cmakeFeature "BLA_PKGCONFIG_BLAS" "openblas")
++    (lib.cmakeFeature "BLA_PKGCONFIG_LAPACK" "openblas")
+     # test cmake doesn't seem to propagate these flags
+-    "-DCMAKE_C_FLAGS=-I${openblas.dev}/include"
+-    "-DCMAKE_CXX_FLAGS=-I${openblas.dev}/include"
++    (lib.cmakeFeature "CMAKE_C_FLAGS" "-I${lib.getDev openblas}/include")
++    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-I${lib.getDev openblas}/include")
+   ]
+   ++ lib.optionals buildTests [
+-    "-DBUILD_CLIENTS_TESTS=ON"
++    (lib.cmakeBool "BUILD_CLIENTS_TESTS" true)
+   ]
+   ++ lib.optionals buildBenchmarks [
+-    "-DBUILD_CLIENTS_BENCHMARKS=ON"
++    (lib.cmakeBool "BUILD_CLIENTS_BENCHMARKS" true)
+   ]
+   ++ lib.optionals buildSamples [
+-    "-DBUILD_CLIENTS_SAMPLES=ON"
++    (lib.cmakeBool "BUILD_CLIENTS_SAMPLES" true)
+   ];
+ 
+   postInstall =
