@@ -1,36 +1,34 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] omp: 19.8.15 -> 19.8.16
-Date: Tue, 29 Dec 2026 18:39:30 +0000
-Message-ID: <609054@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport staging-26.11] openssh: 10.6p2 -> 10.7p2; pull in structuredAttrs and tests for other allocators
+Date: Tue, 29 Dec 2026 21:04:44 +0000
+Message-ID: <609116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609054
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609116
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229183930.0IL-QZi-vGy8s6l-FfNWzG8wiPPdGHCkOiu4L7CoDxM@z>
+Message-ID: <20261229210444.krbt_qwa96y9ocneIu71EgQwkrmo-PTtHAqrtTIqaKI@z>
 
-Diff: https://github.com/can1357/oh-my-pi/compare/v19.8.15...v19.8.16
-
-Changelog: https://github.com/can1357/oh-my-pi/releases/tag/v19.8.16
+From #608642.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
+  - [x] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
@@ -50,5 +48,5 @@ Changelog: https://github.com/can1357/oh-my-pi/releases/tag/v19.8.16
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609054
-base-commit: 8e618f2327b708a28e74dd064c20abcdd21f3533
+GitHub: https://github.com/NixOS/nixpkgs/pull/609116
+base-commit: 6f452e345c791d2a6286ad3134f6c16160bb3e29
