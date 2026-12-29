@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lan-mouse: 0.11.0 -> 0.12.0
-Date: Tue, 29 Dec 2026 23:14:32 +0000
-Message-ID: <607057.c8203037212@nixpkgs.nixlore.dev>
-In-Reply-To: <607057@nixpkgs.nixlore.dev>
-References: <607057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osdlyrics: 0.6.1 -> 0.6.2
+Date: Tue, 29 Dec 2026 23:14:33 +0000
+Message-ID: <609067.c8203037637@nixpkgs.nixlore.dev>
+In-Reply-To: <609067@nixpkgs.nixlore.dev>
+References: <609067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607057#issuecomment-8203037212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609067#issuecomment-8203037637
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
