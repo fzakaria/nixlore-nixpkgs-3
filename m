@@ -1,17 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "crschnick" <crschnick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] sing-box: 1.14.8 -> 1.14.12
-Date: Tue, 29 Dec 2026 06:24:13 +0000
-Message-ID: <608821.r6540932639@nixpkgs.nixlore.dev>
-In-Reply-To: <608821@nixpkgs.nixlore.dev>
-References: <608821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpipe: 24.15 -> 25.4
+Date: Tue, 29 Dec 2026 06:24:54 +0000
+Message-ID: <606719.c8176665696@nixpkgs.nixlore.dev>
+In-Reply-To: <606719@nixpkgs.nixlore.dev>
+References: <606719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608821#pullrequestreview-6540932639
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606719#issuecomment-8176665696
+X-GitHub-Login: crschnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+I would prefer merging https://github.com/NixOS/nixpkgs/pull/601676 before this
