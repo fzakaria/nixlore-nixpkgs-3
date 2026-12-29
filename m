@@ -1,39 +1,41 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] retroarch-bare: add libretro-database to the wrapper
-Date: Tue, 29 Dec 2026 17:25:42 +0000
-Message-ID: <609029.patch.5507c3d16170@nixpkgs.nixlore.dev>
-In-Reply-To: <609029@nixpkgs.nixlore.dev>
-References: <609029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.emuscv: fix build on darwin
+Date: Tue, 29 Dec 2026 17:26:28 +0000
+Message-ID: <609024.c8193911776@nixpkgs.nixlore.dev>
+In-Reply-To: <609024@nixpkgs.nixlore.dev>
+References: <609024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609029/commits/5507c3d161700613f8d409f871f33dff5164479d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609024#issuecomment-8193911776
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- pkgs/by-name/re/retroarch-bare/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/retroarch-bare/package.nix b/pkgs/by-name/re/retroarch-bare/package.nix
-index 87a2ea1dbb7a..21627e76c92a 100644
---- a/pkgs/by-name/re/retroarch-bare/package.nix
-+++ b/pkgs/by-name/re/retroarch-bare/package.nix
-@@ -41,6 +41,7 @@
-   # wrapper deps
-   libretro,
-   libretro-core-info,
-+  libretro-database,
-   retroarch-assets,
-   retroarch-bare,
-   retroarch-joypad-autoconfig,
-@@ -174,6 +175,7 @@ stdenv.mkDerivation (finalAttrs: {
-           ;
-         settings = {
-           assets_directory = "${retroarch-assets}/share/retroarch/assets";
-+          content_database_path = "${libretro-database}/share/libretro/database/rdb";
-           joypad_autoconfig_dir = "${retroarch-joypad-autoconfig}/share/libretro/autoconfig";
-           libretro_info_path = "${libretro-core-info}/share/retroarch/cores";
-         }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609024 --package libretro.emuscv`
+Commit: `1786ebf1ee4e2b5332481005ce2443f0b1851621`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- libretro.emuscv
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- libretro.emuscv
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- libretro.emuscv
