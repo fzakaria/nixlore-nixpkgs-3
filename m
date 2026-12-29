@@ -1,36 +1,60 @@
 From: "llamato" <tguessbacher@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: Add llamato
-Date: Tue, 29 Dec 2026 19:09:18 +0000
-Message-ID: <609068.patch.dd08f8b7061b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] serial-tether: Init at 2.9.4
+Date: Tue, 29 Dec 2026 19:09:19 +0000
+Message-ID: <609068.patch.34f3b052c7bf@nixpkgs.nixlore.dev>
 In-Reply-To: <609068@nixpkgs.nixlore.dev>
 References: <609068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609068/commits/dd08f8b7061b020cefa75e0315500a4f732962f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609068/commits/34f3b052c7bf1bc2ef8cd9d1d9618472ba20a630
 X-GitHub-Login: Llamato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/se/serial-tether/package.nix | 35 +++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/se/serial-tether/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1a35da390bb2..66763601cbfc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17439,6 +17439,13 @@
-     githubId = 78693624;
-     name = "llakala";
-   };
-+  llamato = {
-+    email = "tguessbacher@gmx.de";
-+    github = "llamato";
-+    githubId = 7943059;
-+    name = "llamato";
-+    keys = [ { fingerprint = "5B27 0167 DF91 4022 28CA C1F2 9683 C220 A49A 0E99"; } ];
+diff --git a/pkgs/by-name/se/serial-tether/package.nix b/pkgs/by-name/se/serial-tether/package.nix
+new file mode 100644
+index 000000000000..16b11f7e0f6e
+--- /dev/null
++++ b/pkgs/by-name/se/serial-tether/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++}:
++let
++  pname = "serial-tether";
++  version = "0.11.0";
++in
++rustPlatform.buildRustPackage {
++  inherit pname version;
++  
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "hulryung";
++    repo = pname;
++    tag = "v${version}";
++    hash = "sha256-rSZxVZmZ7riuMgRd9Iwpei3cwQfe17bXoeGTzX4mjH8";
 +  };
-   llehouerou = {
-     email = "laurent@lehouerou.net";
-     github = "llehouerou";
++  cargoHash = "sha256-g2rjbPrGLFFbn+K0SvTquwAXvTarOW2RVqyE7yLzk9E=";
++  doCheck = false;
++  meta = {
++    description = "Daemon and CLI for sharing a single serial device between multiple clients";
++    homepage = "https://hulryung.github.io/serial-tether/";
++    license = with lib.licenses; [
++      mit
++      asl20
++    ];
++    mainProgram = "tether";
++    maintainers = with lib.maintainers; [ llamato ];
++    platforms = lib.platforms.unix;
++  };
++}
