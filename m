@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-colab-cli: init at 0.8.1
-Date: Tue, 29 Dec 2026 12:12:56 +0000
-Message-ID: <592096.c8185076097@nixpkgs.nixlore.dev>
-In-Reply-To: <592096@nixpkgs.nixlore.dev>
-References: <592096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/activation: warn about deprecated activation scripts
+Date: Tue, 29 Dec 2026 12:13:27 +0000
+Message-ID: <557322.rc5085613811@nixpkgs.nixlore.dev>
+In-Reply-To: <557322.rc5065884022@nixpkgs.nixlore.dev>
+References: <557322@nixpkgs.nixlore.dev> <557322.rc5065884022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592096#issuecomment-8185076097
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557322#discussion_r5085613811
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/system/activation/restrict-activation-scripts.nix b/nixos/modules/system/activation/restrict-activation-scripts.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +{ config, lib, ... }:
+> +
+> +let
+> +  exemptions = [
+> +    "binsh"
+> +    "etc"
+> +    "modprobe"
+> +    "specialfs"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8293
+Yeah but I think we need a merge of staging-nixos first still.
