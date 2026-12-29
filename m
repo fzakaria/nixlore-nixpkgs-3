@@ -1,64 +1,54 @@
-From: "LRFLEW" <LRFLEW@aol.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] framework-settings: add LRFLEW and nolith as maintainers
-Date: Tue, 29 Dec 2026 09:29:48 +0000
-Message-ID: <608854.patch.bd293c8e7b76@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] framework-settings: 1.0.0 -> 1.1.0
+Date: Tue, 29 Dec 2026 09:29:49 +0000
+Message-ID: <608854.patch.5958ee2a365f@nixpkgs.nixlore.dev>
 In-Reply-To: <608854@nixpkgs.nixlore.dev>
 References: <608854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608854/commits/bd293c8e7b762e0604622b195194f53e33c74f87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608854/commits/5958ee2a365ff4fb7e9a4f50896101384307c666
 X-GitHub-Login: nolith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2d43f0cf43fc006efc1e296bfd01dbd06c036129)
+(cherry picked from commit 754fd85a5f1f84d72ce2cc5fb139fb93a16acd8a)
 ---
- nixos/modules/programs/framework-settings.nix     | 5 +++++
- pkgs/by-name/fr/framework-settings/frameworkd.nix | 4 ++++
- pkgs/by-name/fr/framework-settings/package.nix    | 4 ++++
- 3 files changed, 13 insertions(+)
+ pkgs/by-name/fr/framework-settings/frameworkd.nix | 2 +-
+ pkgs/by-name/fr/framework-settings/package.nix    | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/programs/framework-settings.nix b/nixos/modules/programs/framework-settings.nix
-index 15f6714ba79b..f5c38a148337 100644
---- a/nixos/modules/programs/framework-settings.nix
-+++ b/nixos/modules/programs/framework-settings.nix
-@@ -21,4 +21,9 @@ in
-     # Reapply write-only hardware settings after reboot.
-     systemd.services.frameworkd.wantedBy = [ "multi-user.target" ];
-   };
-+
-+  meta.maintainers = with lib.maintainers; [
-+    LRFLEW
-+    nolith
-+  ];
- }
 diff --git a/pkgs/by-name/fr/framework-settings/frameworkd.nix b/pkgs/by-name/fr/framework-settings/frameworkd.nix
-index 90b6ea0e7417..4585ac6e5755 100644
+index 4585ac6e5755..ce6d8d2ffb35 100644
 --- a/pkgs/by-name/fr/framework-settings/frameworkd.nix
 +++ b/pkgs/by-name/fr/framework-settings/frameworkd.nix
-@@ -31,5 +31,9 @@ rustPlatform.buildRustPackage {
-     license = lib.licenses.gpl3Plus;
-     mainProgram = "frameworkd";
-     platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [
-+      LRFLEW
-+      nolith
-+    ];
-   };
- }
+@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage {
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+-  cargoHash = "sha256-9ij55dKL6GAcSB+Dh5GsorjF5GWYvdeF1FHMKmT3R+8=";
++  cargoHash = "sha256-E0VWW/43c/qT/bYUjputx03w5vdl7cM4XM3+/LdjSbI=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
 diff --git a/pkgs/by-name/fr/framework-settings/package.nix b/pkgs/by-name/fr/framework-settings/package.nix
-index 07750757a26d..5549ba891d41 100644
+index 5549ba891d41..63abc7e671e8 100644
 --- a/pkgs/by-name/fr/framework-settings/package.nix
 +++ b/pkgs/by-name/fr/framework-settings/package.nix
-@@ -82,6 +82,10 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/flamingspaz/framework-settings";
-     license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [
-+      LRFLEW
-+      nolith
-+    ];
-   }
-   // lib.optionalAttrs withGui {
-     mainProgram = "framework-settings";
+@@ -14,14 +14,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "framework-settings";
+-  version = "1.0.0";
++  version = "1.1.0";
+   dontWrapQtApps = !withGui;
+ 
+   src = fetchFromGitHub {
+     owner = "flamingspaz";
+     repo = "framework-settings";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HreJQwrk1g6KpA6NTeIEph6ijHNd3jqov1wV2Vb7uh8=";
++    hash = "sha256-PT16m6qaNsqelpAjKGDgI5BekYbYiqoXu2xeBfhm9y8=";
+   };
+ 
+   __structuredAttrs = true;
