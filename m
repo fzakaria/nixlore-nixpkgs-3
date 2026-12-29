@@ -1,18 +1,18 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] openssh: clean up and move to by-name
-Date: Tue, 29 Dec 2026 20:19:42 +0000
-Message-ID: <608718.rc5090697613@nixpkgs.nixlore.dev>
-In-Reply-To: <608718.rc5090672284@nixpkgs.nixlore.dev>
-References: <608718@nixpkgs.nixlore.dev> <608718.rc5090672284@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 21:15:48 +0000
+Message-ID: <608718.c8200123876@nixpkgs.nixlore.dev>
+In-Reply-To: <608718@nixpkgs.nixlore.dev>
+References: <608718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718#discussion_r5090697613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718#issuecomment-8200123876
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229201942.T0-vmOIEbye73k2sfOloWMyPWcBd535IsyMHua_WePU@z>
+Message-ID: <20261229211548.BqIf2ZdSIutqTSP_L_VwnYPhUVBJTLogZzhDi2Vf8zI@z>
 
-> diff --git a/pkgs/by-name/op/openssh/locale_archive.patch b/pkgs/by-name/op/openssh/locale_archive.patch
+I think we'll prioritize this one, and then I'll build one on top of this updating [gssapi](https://salsa.debian.org/ssh-team/openssh-gssapi/) and [hpn](https://github.com/freebsd/freebsd-ports/tree/main/security/openssh-portable) which just kicked over.
 
-Actually it probably will be fine if we refresh the patch and get it into the next staging cycle anyway. (So, ignore me here)
+(Alternatively, if you want to update them here, go ahead :smiley:)
