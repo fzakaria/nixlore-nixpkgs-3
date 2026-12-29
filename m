@@ -1,17 +1,17 @@
 From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos-enter: provide temporary users before the first boot
-Date: Tue, 29 Dec 2026 11:40:56 +0000
-Message-ID: <608893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd-boot: fix installation with an immutable /etc
+Date: Tue, 29 Dec 2026 11:41:00 +0000
+Message-ID: <608894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608894
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229114056.Qi2Xk0XRem5ng68FuGOuDUsG7683F-HFOqfG207C95w@z>
+Message-ID: <20261229114100.fPUjCYu0GxEI8VerqZcBXUQyenNt0CRgsw0BolV_TIM@z>
 
-This fixes installation with userborn, which otherwise couldn't work correctly.
+This currently crashes otherwise, making it very cumbersome to install a new machine with an immutable /etc.
 
 ## Things done
 
@@ -24,7 +24,7 @@ This fixes installation with userborn, which otherwise couldn't work correctly.
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -48,5 +48,5 @@ This fixes installation with userborn, which otherwise couldn't work correctly.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608893
+GitHub: https://github.com/NixOS/nixpkgs/pull/608894
 base-commit: 433df30abc8fac2398709c4174475d165a6e59ea
