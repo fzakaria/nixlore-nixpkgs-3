@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] cargo-feature-combinations: 0.10.0 -> 0.11.0
-Date: Tue, 29 Dec 2026 20:23:56 +0000
-Message-ID: <609091.patch.55ac7cedc0d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] dcp: 0.27.5 -> 0.28.0
+Date: Tue, 29 Dec 2026 20:23:57 +0000
+Message-ID: <609091.patch.7e5f557c221f@nixpkgs.nixlore.dev>
 In-Reply-To: <609091@nixpkgs.nixlore.dev>
 References: <609091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609091/commits/55ac7cedc0d95f76fdbf40022e69af68cdbf4d2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609091/commits/7e5f557c221f2da3468d025d6332a732acbdc79f
 X-GitHub-Login: charmoniumQ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-feature-combinations/package.nix | 6 +++---
+ pkgs/by-name/dc/dcp/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-feature-combinations/package.nix b/pkgs/by-name/ca/cargo-feature-combinations/package.nix
-index 36792adb0add..020952a91a6e 100644
---- a/pkgs/by-name/ca/cargo-feature-combinations/package.nix
-+++ b/pkgs/by-name/ca/cargo-feature-combinations/package.nix
-@@ -9,16 +9,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   __structuredAttrs = true;
+diff --git a/pkgs/by-name/dc/dcp/package.nix b/pkgs/by-name/dc/dcp/package.nix
+index d521a1c3d8a9..6a6ce0af0a8f 100644
+--- a/pkgs/by-name/dc/dcp/package.nix
++++ b/pkgs/by-name/dc/dcp/package.nix
+@@ -15,16 +15,16 @@
  
-   pname = "cargo-feature-combinations";
--  version = "0.10.0";
-+  version = "0.11.0";
+ buildGoModule (finalAttrs: {
+   pname = "dcp";
+-  version = "0.27.5";
++  version = "0.28.0";
  
    src = fetchFromGitHub {
-     owner = "romnn";
-     repo = "cargo-feature-combinations";
+     owner = "microsoft";
+     repo = "dcp";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-AUZS8HxgR97JQenjTqTUy+u7Qb1Kt+XKCpp+B51tkE8=";
-+    hash = "sha256-VHJlFIZqM7ASij1rtzvrfUYnTiciJwt0z5SAR0w+jFc=";
+-    hash = "sha256-ppAiDrX5XNj2tmvKcDKQsG+Lt6fFW0BE65gJRmDZucg=";
++    hash = "sha256-Woiz4qdxpURws7UvRWej5VaAHDmHgEYIBQCFzr+Ggls=";
    };
  
--  cargoHash = "sha256-iHpQH4B6UKr++1lP1KPq/UNTUFY22W+WMUrjfwU1vbo=";
-+  cargoHash = "sha256-lsXAnS71uMmaemDD42TB6Kvd2DiFu7KPC6Q7EgySmFk=";
+-  vendorHash = "sha256-Aq7yj3CJ9OiyEi7rEHWpOn9nkshcWrCMASzt5a2lvsI=";
++  vendorHash = "sha256-TdMq0wLBJCjfv2ov/cl2ZIViPNIbmMLxbenR5ULpSUE=";
  
-   passthru.updateScript = nix-update-script { };
- 
+   # This is required so we:
+   # - Delete an inconsistent vendor directory from upstream
