@@ -1,17 +1,17 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fetchPnpmCache: init
-Date: Tue, 29 Dec 2026 10:18:40 +0000
-Message-ID: <531657.c8182201636@nixpkgs.nixlore.dev>
-In-Reply-To: <531657@nixpkgs.nixlore.dev>
-References: <531657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: remove scp support via libssh2
+Date: Tue, 29 Dec 2026 10:21:29 +0000
+Message-ID: <608572.c8182271607@nixpkgs.nixlore.dev>
+In-Reply-To: <608572@nixpkgs.nixlore.dev>
+References: <608572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#issuecomment-8182201636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608572#issuecomment-8182271607
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Parsing workspaces is significantly more complex. We would have to build the dependency tree ourselves as we would have to get all dependencies of the selected workspace plus all other workspaces it depends on.
+> I think it makes sense to keep libssh2 support for `pkgs.curlFull`, and just remove it from `pkgs.curl`
 
-Not impossible but could also cause issues if not done correctly :/
+I agree. A naive search I did yesterday revealed at least one consumer with no easy way to disable SCP/SFTP support: https://github.com/systemd/casync/blob/b4b7e5606f785572b78a43626a27a45fe3df2fbd/src/casync-http.c#L452-L457
