@@ -1,15 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eigenmath: 351 -> 352
-Date: Tue, 29 Dec 2026 03:12:16 +0000
-Message-ID: <601504.merged.1798513936@nixpkgs.nixlore.dev>
-In-Reply-To: <601504@nixpkgs.nixlore.dev>
-References: <601504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] various: use finalAttrs for appimage, cleanup pname and Exec=$out/bin
+Date: Tue, 29 Dec 2026 03:12:27 +0000
+Message-ID: <608643.r6539508284@nixpkgs.nixlore.dev>
+In-Reply-To: <608643@nixpkgs.nixlore.dev>
+References: <608643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601504
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608643#pullrequestreview-6539508284
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a5590542c091a6b97b1bf052b951116e77f55e6.
+Approved.
+
+Reviewed-by: Princemachiavelli <Princemachiavelli@users.noreply.github.com>
