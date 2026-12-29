@@ -1,44 +1,19 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "LRFLEW" <LRFLEW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale: 1.106.6 -> 1.106.7
-Date: Tue, 29 Dec 2026 02:59:10 +0000
-Message-ID: <608787.patch.753c705683c9@nixpkgs.nixlore.dev>
-In-Reply-To: <608787@nixpkgs.nixlore.dev>
-References: <608787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinx: support older Python versions
+Date: Tue, 29 Dec 2026 03:00:13 +0000
+Message-ID: <608698.c8172408855@nixpkgs.nixlore.dev>
+In-Reply-To: <608698@nixpkgs.nixlore.dev>
+References: <608698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608787/commits/753c705683c9c844c5423ce3066f4e19d88035fe
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608698#issuecomment-8172408855
+X-GitHub-Login: LRFLEW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tailscale/tailscale/compare/v1.106.6...v1.106.7
-Changelog: https://tailscale.com/changelog#client
+~~Nixpkgs dropped support for Python 3.10 with 26.05, AFAIK, so all of the handling for `pythonOlder "3.11"` and sphinx 8 are probably unnecessary.~~ TIL about PyPy, which apparently still has a Python 3.10 version in nixpkgs. I'm not sure it's worth supporting sphinx 8 for it, though, especially since I'm not even certain sphinx supports PyPy. Also, #584977 is already looking to drop 3.10 support with PyPy, so it's a lot of work here to support something that's probably about to be removed anyways. I'd drop all of the `pythonOlder "3.11"` and sphinx 8 handling from this PR, personally.
 
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
----
- pkgs/by-name/ta/tailscale/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Otherwise, this *looks* ok. I can try testing this locally with a nixpkgs overlay to make sure it all works, though.
 
-diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index 346f0d52f3f9..e3791d330d16 100644
---- a/pkgs/by-name/ta/tailscale/package.nix
-+++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -28,7 +28,7 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "tailscale";
--  version = "1.106.6";
-+  version = "1.106.7";
- 
-   outputs = [
-     "out"
-@@ -39,7 +39,7 @@ buildGo127Module (finalAttrs: {
-     owner = "tailscale";
-     repo = "tailscale";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9FwvTcQmyuQhXzEMC9PjOkUShcbxQOZ1Bntwi40AAtg=";
-+    hash = "sha256-0fFPkP7hytkOu9AYaIQ+3AgLQ5Bxn+7mk3fOWh9bnlQ=";
-   };
- 
-   vendorHash = "sha256-PDsbDN69ydj47TglvkmNDVDIqYGZP3FRLUtTd4ou+kk=";
+Side note: I was thinking about this, and had also noticed that there seems to be a few other packages with similar problems (eg. `python311Packages.numpy` doesn't work), and I'm wondering if it would be worth it to add functionality to `buildPythonPackage` / `buildPythonApplication` to make it easier to add this sort of thing (eg. a new `versions` parameter). It's not an issue for *this* PR, but something that might be worth thinking about for a future PR.
