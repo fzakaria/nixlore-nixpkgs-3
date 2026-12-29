@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openssh: 10.6p2 -> 10.7p2
-Date: Tue, 29 Dec 2026 19:58:59 +0000
-Message-ID: <608642.c8198107678@nixpkgs.nixlore.dev>
-In-Reply-To: <608642@nixpkgs.nixlore.dev>
-References: <608642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git: support building from source repositories
+Date: Tue, 29 Dec 2026 19:59:35 +0000
+Message-ID: <570813.merged.1798574375@nixpkgs.nixlore.dev>
+In-Reply-To: <570813@nixpkgs.nixlore.dev>
+References: <570813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608642#issuecomment-8198107678
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570813
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Debian and FreeBSD Ports have updated as of today, I'll do those in a separate PR. In the meantime, merged.
+Merged into staging as c21936df3ac8b0e726a40fd252d27bbf7fdafd79.
