@@ -1,21 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lan-mouse: 0.11.0 -> 0.12.0
-Date: Tue, 29 Dec 2026 23:05:26 +0000
-Message-ID: <607057.r6552663270@nixpkgs.nixlore.dev>
-In-Reply-To: <607057@nixpkgs.nixlore.dev>
-References: <607057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avdl: 0.1.10+1.12.1 -> 0.1.11+1.12.2
+Date: Tue, 29 Dec 2026 23:05:49 +0000
+Message-ID: <609186.merged.1798585549@nixpkgs.nixlore.dev>
+In-Reply-To: <609186@nixpkgs.nixlore.dev>
+References: <609186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607057#pullrequestreview-6552663270
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609186
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Based on the Cargo.toml alone, this looks safe to merge.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+Merged into master as 3c7269ed8b2e7ac4587640ffd38fc3038c63cd19.
