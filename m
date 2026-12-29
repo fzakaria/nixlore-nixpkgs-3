@@ -1,24 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] kanidm: fix shell completions
-Date: Tue, 29 Dec 2026 14:48:47 +0000
-Message-ID: <608955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kanidm: fix shell completions
+Date: Tue, 29 Dec 2026 14:48:48 +0000
+Message-ID: <608955.patch.6f37175369cd@nixpkgs.nixlore.dev>
+In-Reply-To: <608955@nixpkgs.nixlore.dev>
+References: <608955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608955/commits/6f37175369cd8680011132790871974a5a5f3889
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #608800.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d596508e04993bd9d87b5257e1943b09d460c018)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608955
-base-commit: 2a6117b041e513791107a8986677c477099a4871
+ pkgs/servers/kanidm/generic.nix | 26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/servers/kanidm/generic.nix b/pkgs/servers/kanidm/generic.nix
+index 101558ac7b8f..e5a477a653ac 100644
+--- a/pkgs/servers/kanidm/generic.nix
++++ b/pkgs/servers/kanidm/generic.nix
+@@ -128,17 +128,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # A bunch of the tests break due to the sandboxing.
+   doCheck = false;
+ 
+-  preFixup = ''
+-    installShellCompletion \
+-      --bash $releaseDir/build/completions/*.bash \
+-      --zsh $releaseDir/build/completions/_* \
+-      --fish $releaseDir/build/completions/*.fish
+-  ''
+-  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-    # PAM and NSS need fix library names
+-    mv $out/lib/libnss_kanidm.so $out/lib/libnss_kanidm.so.2
+-    mv $out/lib/libpam_kanidm.so $out/lib/pam_kanidm.so
+-  '';
++  preFixup =
++    let
++      completions = "$releaseDir/build/{daemon,kanidm_tools,kanidm_unix_int}/completions";
++    in
++    ''
++      installShellCompletion \
++        --bash ${completions}/*.bash \
++        --zsh ${completions}/_* \
++        --fish ${completions}/*.fish
++    ''
++    + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++      # PAM and NSS need fix library names
++      mv $out/lib/libnss_kanidm.so $out/lib/libnss_kanidm.so.2
++      mv $out/lib/libpam_kanidm.so $out/lib/pam_kanidm.so
++    '';
+ 
+   passthru = {
+     tests = {
