@@ -1,40 +1,18 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "kdeldycke" <kdeldycke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 1.19.2 -> 1.20.0
-Date: Sun, 27 Dec 2026 23:28:00 +0000
-Message-ID: <605561.c8133182017@nixpkgs.nixlore.dev>
-In-Reply-To: <605561@nixpkgs.nixlore.dev>
-References: <605561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meta-package-manager: 8.3.1 -> 8.4.0
+Date: Tue, 29 Dec 2026 16:59:28 +0000
+Message-ID: <606043.c8193132813@nixpkgs.nixlore.dev>
+In-Reply-To: <606043@nixpkgs.nixlore.dev>
+References: <606043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605561#issuecomment-8133182017
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606043#issuecomment-8193132813
+X-GitHub-Login: kdeldycke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227232800.bDDgs_NzS6X4qMiDdjk7blNi8EDevkKavKYMX1gf8CE@z>
+Message-ID: <20261229165928.uwpqTtBcSEqd2dm8y-pMzAFIP44O28Ze0IFzam2Q2lg@z>
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 605561`
-Commit: `651182c7249c16d78006034d7cee1e65867cee6d`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- gleam
-
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- gleam
-
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- gleam
+This is waiting on 2 other PRs to be merged:
+- https://github.com/NixOS/nixpkgs/pull/605972
+- https://github.com/NixOS/nixpkgs/pull/605976
