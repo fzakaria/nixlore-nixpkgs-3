@@ -1,43 +1,39 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/23] gnome-shell: 51.1 -> 51.2
-Date: Tue, 29 Dec 2026 22:18:23 +0000
-Message-ID: <609170.patch.973cba71b46c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/23] gnome-software: 51.0 -> 51.1
+Date: Tue, 29 Dec 2026 22:18:24 +0000
+Message-ID: <609170.patch.7ac86dd6038c@nixpkgs.nixlore.dev>
 In-Reply-To: <609170@nixpkgs.nixlore.dev>
 References: <609170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609170/commits/973cba71b46cfa033e4fc8b8f0cc28101259e813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609170/commits/7ac86dd6038c09994622d2cc4d0440493aca18b9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-shell/-/compare/51.1...51.2
+https://gitlab.gnome.org/GNOME/gnome-software/-/compare/51.0...51.1
 
-(cherry picked from commit e3c1661370710ef24c49be35f85da6e2413b281a)
+(cherry picked from commit 2f90a36af5a4e289ccfad5338bee605b6b766ef3)
 ---
- pkgs/by-name/gn/gnome-shell/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-software/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-shell/package.nix b/pkgs/by-name/gn/gnome-shell/package.nix
-index c7c76bbde594..dcaba2ffc7ed 100644
---- a/pkgs/by-name/gn/gnome-shell/package.nix
-+++ b/pkgs/by-name/gn/gnome-shell/package.nix
-@@ -73,7 +73,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-shell";
--  version = "51.1";
-+  version = "51.2";
+diff --git a/pkgs/by-name/gn/gnome-software/package.nix b/pkgs/by-name/gn/gnome-software/package.nix
+index 75ccce9aec17..4a3cdb215546 100644
+--- a/pkgs/by-name/gn/gnome-software/package.nix
++++ b/pkgs/by-name/gn/gnome-software/package.nix
+@@ -49,11 +49,11 @@ in
  
-   outputs = [
-     "out"
-@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-software";
+-  version = "51.0";
++  version = "51.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-shell/${lib.versions.major finalAttrs.version}/gnome-shell-${finalAttrs.version}.tar.xz";
--    hash = "sha256-wesI2WUaVn7V2bJ5E3HxiY5lfPRedeHYit77q4B5d9Y=";
-+    hash = "sha256-cMlDnY8ZVqyvqS4wHD2V9PETdX2ywSc1YdBG0utfU5k=";
+     url = "mirror://gnome/sources/gnome-software/${lib.versions.major finalAttrs.version}/gnome-software-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-g0tgNeYeNt1yM56z4V0pm0cq4LOTRnpbs2uwBF4LoSM=";
++    hash = "sha256-ZQGx1+SZv7gAnwjvozOcpjabw47jNcw9+2faeyq3Eok=";
    };
  
    patches = [
