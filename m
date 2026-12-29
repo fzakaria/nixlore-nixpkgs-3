@@ -1,17 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] brutalmaze: unpin Python 3.12, fix build, modernize
-Date: Tue, 29 Dec 2026 14:32:15 +0000
-Message-ID: <608869.r6546360749@nixpkgs.nixlore.dev>
-In-Reply-To: <608869@nixpkgs.nixlore.dev>
-References: <608869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swayward: init at 26.10.0-beta.5
+Date: Tue, 29 Dec 2026 14:32:19 +0000
+Message-ID: <608924.r6546105097@nixpkgs.nixlore.dev>
+In-Reply-To: <608924@nixpkgs.nixlore.dev>
+References: <608924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608869#pullrequestreview-6546360749
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608924#pullrequestreview-6546105097
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+A some beginner mistakes, I’d say. Definitely need to be addressed.
