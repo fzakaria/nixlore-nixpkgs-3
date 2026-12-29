@@ -1,42 +1,217 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crush: 1.0.0 -> 1.2.1
-Date: Tue, 29 Dec 2026 21:13:10 +0000
-Message-ID: <609125.patch.590d20dfcaf9@nixpkgs.nixlore.dev>
-In-Reply-To: <609125@nixpkgs.nixlore.dev>
-References: <609125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/blocky: fix network resolution
+Date: Tue, 29 Dec 2026 21:13:58 +0000
+Message-ID: <573252.c8200075982@nixpkgs.nixlore.dev>
+In-Reply-To: <573252@nixpkgs.nixlore.dev>
+References: <573252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609125/commits/590d20dfcaf92086a0f491ddb6bac89346646811
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573252#issuecomment-8200075982
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crush/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I've tried it and it doesn't seem to fix the issue. Blocky is able to launch, but the blocklists aren't fetched.
+> 
+> Logs (click to expand)
+> ```
+> Dec 03 13:31:25 pi3b blocky[577]: [2026-12-03 13:31:25]  WARN upstream: initial resolver test failed error=test query to example.com failed: failed to resolve upstream IPs for tcp-tls:dns.quad9.net: could not resolve IPs for upstream dns.quad9.net: failed to resolve >
+> Dec 03 13:31:25 pi3b blocky[577]:         * DNS query failed for dns.quad9.net (type A): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can'>
+> Dec 03 13:31:25 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:25 pi3b blocky[577]:         * DNS query failed for dns.quad9.net (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: c>
+> Dec 03 13:31:25 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:25 pi3b blocky[577]:  upstream=tcp-tls:dns.quad9.net
+> Dec 03 13:31:25 pi3b blocky[577]: [2026-12-03 13:31:25]  WARN upstream: initial resolver test failed error=test query to example.com failed: failed to resolve upstream IPs for tcp-tls:dot.ffmuc.net: could not resolve IPs for upstream dot.ffmuc.net: failed to resolve >
+> Dec 03 13:31:25 pi3b blocky[577]:         * DNS query failed for dot.ffmuc.net (type A): resolution failed: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can'>
+> Dec 03 13:31:25 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't resolve request via upstream server tcp-tls:dns.quad9.net (9.9.9.9:853):>
+> Dec 03 13:31:25 pi3b blocky[577]:         * DNS query failed for dot.ffmuc.net (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: c>
+> Dec 03 13:31:25 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:25 pi3b blocky[577]:  upstream=tcp-tls:dot.ffmuc.net
+> Dec 03 13:31:25 pi3b blocky[577]: [2026-12-03 13:31:25] ERROR bootstrap: resolve error: failed to resolve big.oisd.nl: 2 errors occurred:
+> Dec 03 13:31:25 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't >
+> Dec 03 13:31:25 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't resolve request via upstream server tcp-tls:dns.quad9.net (9.9.9.9:853):>
+> Dec 03 13:31:25 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can>
+> Dec 03 13:31:25 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't resolve request via upstream server tcp-tls:dns.quad9.net (9.9.9.9:853):>
+> Dec 03 13:31:25 pi3b blocky[577]:  addr=big.oisd.nl:443 network=tcp
+> Dec 03 13:31:25 pi3b blocky[577]: [2026-12-03 13:31:25]  WARN list_cache: Can't download file: HTTP request to 'https://big.oisd.nl/domainswild' failed: Get "https://big.oisd.nl/domainswild": failed to resolve host 'big.oisd.nl' via bootstrap DNS: failed to resolve b>
+> Dec 03 13:31:25 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't >
+> Dec 03 13:31:25 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't resolve request via upstream server tcp-tls:dns.quad9.net (9.9.9.9:853):>
+> Dec 03 13:31:25 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can>
+> Dec 03 13:31:25 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't resolve request via upstream server tcp-tls:dns.quad9.net (9.9.9.9:853):>
+> Dec 03 13:31:25 pi3b blocky[577]:  attempt=1/3 link=https://big.oisd.nl/domainswild
+> Dec 03 13:31:26 pi3b blocky[577]: [2026-12-03 13:31:26] ERROR bootstrap: resolve error: failed to resolve big.oisd.nl: 2 errors occurred:
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't >
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can>
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:  addr=big.oisd.nl:443 network=tcp
+> Dec 03 13:31:26 pi3b blocky[577]: [2026-12-03 13:31:26]  WARN list_cache: Can't download file: HTTP request to 'https://big.oisd.nl/domainswild' failed: Get "https://big.oisd.nl/domainswild": failed to resolve host 'big.oisd.nl' via bootstrap DNS: failed to resolve b>
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't >
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can>
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:  attempt=2/3 link=https://big.oisd.nl/domainswild
+> Dec 03 13:31:26 pi3b blocky[577]: [2026-12-03 13:31:26] ERROR bootstrap: resolve error: failed to resolve big.oisd.nl: 2 errors occurred:
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't >
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can>
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:  addr=big.oisd.nl:443 network=tcp
+> Dec 03 13:31:26 pi3b blocky[577]: [2026-12-03 13:31:26]  WARN list_cache: Can't download file: HTTP request to 'https://big.oisd.nl/domainswild' failed: Get "https://big.oisd.nl/domainswild": failed to resolve host 'big.oisd.nl' via bootstrap DNS: failed to resolve b>
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't >
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can>
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:  attempt=3/3 link=https://big.oisd.nl/domainswild
+> Dec 03 13:31:26 pi3b blocky[577]: [2026-12-03 13:31:26] ERROR list_cache: cannot open source: failed to download file from 'https://big.oisd.nl/domainswild': failed to download file from 'https://big.oisd.nl/domainswild': HTTP request to 'https://big.oisd.nl/domainsw>
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't >
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can>
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:  count=0 source=https://big.oisd.nl/domainswild
+> Dec 03 13:31:26 pi3b blocky[577]: [2026-12-03 13:31:26]  WARN list_cache: Populating of group cache failed, cache will be empty until refresh succeeds group=ads total_count=0
+> Dec 03 13:31:26 pi3b blocky[577]: [2026-12-03 13:31:26] ERROR bootstrap: resolve error: failed to resolve cdn.jsdelivr.net: 2 errors occurred:
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can>
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:  addr=big.oisd.nl:443 network=tcp
+> Dec 03 13:31:26 pi3b blocky[577]: [2026-12-03 13:31:26]  WARN list_cache: Can't download file: HTTP request to 'https://big.oisd.nl/domainswild' failed: Get "https://big.oisd.nl/domainswild": failed to resolve host 'big.oisd.nl' via bootstrap DNS: failed to resolve b>
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't >
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can>
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:  attempt=2/3 link=https://big.oisd.nl/domainswild
+> Dec 03 13:31:26 pi3b blocky[577]: [2026-12-03 13:31:26] ERROR bootstrap: resolve error: failed to resolve big.oisd.nl: 2 errors occurred:
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't >
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can>
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:  addr=big.oisd.nl:443 network=tcp
+> Dec 03 13:31:26 pi3b blocky[577]: [2026-12-03 13:31:26]  WARN list_cache: Can't download file: HTTP request to 'https://big.oisd.nl/domainswild' failed: Get "https://big.oisd.nl/domainswild": failed to resolve host 'big.oisd.nl' via bootstrap DNS: failed to resolve b>
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't >
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can>
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:  attempt=3/3 link=https://big.oisd.nl/domainswild
+> Dec 03 13:31:26 pi3b blocky[577]: [2026-12-03 13:31:26] ERROR list_cache: cannot open source: failed to download file from 'https://big.oisd.nl/domainswild': failed to download file from 'https://big.oisd.nl/domainswild': HTTP request to 'https://big.oisd.nl/domainsw>
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't >
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can>
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:  count=0 source=https://big.oisd.nl/domainswild
+> Dec 03 13:31:26 pi3b blocky[577]: [2026-12-03 13:31:26]  WARN list_cache: Populating of group cache failed, cache will be empty until refresh succeeds group=ads total_count=0
+> Dec 03 13:31:26 pi3b blocky[577]: [2026-12-03 13:31:26] ERROR bootstrap: resolve error: failed to resolve cdn.jsdelivr.net: 2 errors occurred:
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for cdn.jsdelivr.net (type A): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: c>
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for cdn.jsdelivr.net (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed>
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:  addr=cdn.jsdelivr.net:443 network=tcp
+> Dec 03 13:31:26 pi3b blocky[577]: [2026-12-03 13:31:26]  WARN list_cache: Can't download file: HTTP request to 'https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/gambling.txt' failed: Get "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildc>
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for cdn.jsdelivr.net (type A): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: c>
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:         * DNS query failed for cdn.jsdelivr.net (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed>
+> Dec 03 13:31:26 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:26 pi3b blocky[577]:  attempt=1/3 link=https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/gambling.txt
+> Dec 03 13:31:27 pi3b blocky[577]: [2026-12-03 13:31:27] ERROR bootstrap: resolve error: failed to resolve cdn.jsdelivr.net: 2 errors occurred:
+> Dec 03 13:31:27 pi3b blocky[577]:         * DNS query failed for cdn.jsdelivr.net (type A): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: c>
+> Dec 03 13:31:27 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:27 pi3b blocky[577]:         * DNS query failed for cdn.jsdelivr.net (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed>
+> Dec 03 13:31:27 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't resolve request via upstream server tcp-tls:dns.quad9.net (9.9.9.9:853):>
+> Dec 03 13:31:27 pi3b blocky[577]:  addr=cdn.jsdelivr.net:443 network=tcp
+> Dec 03 13:31:27 pi3b blocky[577]: [2026-12-03 13:31:27]  WARN list_cache: Can't download file: HTTP request to 'https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/gambling.txt' failed: Get "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildc>
+> Dec 03 13:31:27 pi3b blocky[577]:         * DNS query failed for cdn.jsdelivr.net (type A): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: c>
+> Dec 03 13:31:27 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:27 pi3b blocky[577]:         * DNS query failed for cdn.jsdelivr.net (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed>
+> Dec 03 13:31:27 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't resolve request via upstream server tcp-tls:dns.quad9.net (9.9.9.9:853):>
+> Dec 03 13:31:27 pi3b blocky[577]:  attempt=2/3 link=https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/gambling.txt
+> Dec 03 13:31:27 pi3b blocky[577]: [2026-12-03 13:31:27] ERROR bootstrap: resolve error: failed to resolve cdn.jsdelivr.net: 2 errors occurred:
+> Dec 03 13:31:27 pi3b blocky[577]:         * DNS query failed for cdn.jsdelivr.net (type A): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: c>
+> Dec 03 13:31:27 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:27 pi3b blocky[577]:         * DNS query failed for cdn.jsdelivr.net (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed>
+> Dec 03 13:31:27 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:27 pi3b blocky[577]:  addr=cdn.jsdelivr.net:443 network=tcp
+> Dec 03 13:31:27 pi3b blocky[577]: [2026-12-03 13:31:27]  WARN list_cache: Can't download file: HTTP request to 'https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/gambling.txt' failed: Get "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildc>
+> Dec 03 13:31:27 pi3b blocky[577]:         * DNS query failed for cdn.jsdelivr.net (type A): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: c>
+> Dec 03 13:31:27 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:27 pi3b blocky[577]:         * DNS query failed for cdn.jsdelivr.net (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed>
+> Dec 03 13:31:27 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:27 pi3b blocky[577]:  attempt=3/3 link=https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/gambling.txt
+> Dec 03 13:31:27 pi3b blocky[577]: [2026-12-03 13:31:27] ERROR list_cache: cannot open source: failed to download file from 'https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/gambling.txt': failed to download file from 'https://cdn.jsdelivr.net/gh/hage>
+> Dec 03 13:31:27 pi3b blocky[577]:         * DNS query failed for cdn.jsdelivr.net (type A): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: c>
+> Dec 03 13:31:27 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:27 pi3b blocky[577]:         * DNS query failed for cdn.jsdelivr.net (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed>
+> Dec 03 13:31:27 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:27 pi3b blocky[577]:  count=0 source=https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/gambling.txt
+> Dec 03 13:31:27 pi3b blocky[577]: [2026-12-03 13:31:27]  WARN list_cache: Populating of group cache failed, cache will be empty until refresh succeeds group=gambling total_count=0
+> Dec 03 13:31:27 pi3b blocky[577]: [2026-12-03 13:31:27] ERROR bootstrap: resolve error: failed to resolve nsfw.oisd.nl: 2 errors occurred:
+> Dec 03 13:31:27 pi3b blocky[577]:         * DNS query failed for nsfw.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't>
+> Dec 03 13:31:27 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't resolve request via upstream server tcp-tls:dns.quad9.net (9.9.9.9:853):>
+> Dec 03 13:31:27 pi3b blocky[577]:         * DNS query failed for nsfw.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: ca>
+> Dec 03 13:31:27 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't resolve request via upstream server tcp-tls:dns.quad9.net (9.9.9.9:853):>
+> Dec 03 13:31:27 pi3b blocky[577]:  addr=nsfw.oisd.nl:443 network=tcp
+> Dec 03 13:31:27 pi3b blocky[577]: [2026-12-03 13:31:27]  WARN list_cache: Can't download file: HTTP request to 'https://nsfw.oisd.nl/domainswild' failed: Get "https://nsfw.oisd.nl/domainswild": failed to resolve host 'nsfw.oisd.nl' via bootstrap DNS: failed to resolv>
+> Dec 03 13:31:27 pi3b blocky[577]:         * DNS query failed for nsfw.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't>
+> Dec 03 13:31:27 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't resolve request via upstream server tcp-tls:dns.quad9.net (9.9.9.9:853):>
+> Dec 03 13:31:27 pi3b blocky[577]:         * DNS query failed for nsfw.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: ca>
+> Dec 03 13:31:27 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't resolve request via upstream server tcp-tls:dns.quad9.net (9.9.9.9:853):>
+> Dec 03 13:31:27 pi3b blocky[577]:  attempt=1/3 link=https://nsfw.oisd.nl/domainswild
+> Dec 03 13:31:28 pi3b blocky[577]: [2026-12-03 13:31:28] ERROR bootstrap: resolve error: failed to resolve nsfw.oisd.nl: 2 errors occurred:
+> Dec 03 13:31:28 pi3b blocky[577]:         * DNS query failed for nsfw.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't>
+> Dec 03 13:31:28 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't resolve request via upstream server tcp-tls:dns.quad9.net (9.9.9.9:853):>
+> Dec 03 13:31:28 pi3b blocky[577]:         * DNS query failed for nsfw.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: ca>
+> Dec 03 13:31:28 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:28 pi3b blocky[577]:  addr=nsfw.oisd.nl:443 network=tcp
+> Dec 03 13:31:28 pi3b blocky[577]: [2026-12-03 13:31:28]  WARN list_cache: Can't download file: HTTP request to 'https://nsfw.oisd.nl/domainswild' failed: Get "https://nsfw.oisd.nl/domainswild": failed to resolve host 'nsfw.oisd.nl' via bootstrap DNS: failed to resolv>
+> Dec 03 13:31:28 pi3b blocky[577]:         * DNS query failed for nsfw.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't>
+> Dec 03 13:31:28 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't resolve request via upstream server tcp-tls:dns.quad9.net (9.9.9.9:853):>
+> Dec 03 13:31:28 pi3b blocky[577]:         * DNS query failed for nsfw.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: ca>
+> Dec 03 13:31:28 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:28 pi3b blocky[577]:  attempt=2/3 link=https://nsfw.oisd.nl/domainswild
+> Dec 03 13:31:28 pi3b blocky[577]: [2026-12-03 13:31:28] ERROR bootstrap: resolve error: failed to resolve nsfw.oisd.nl: 2 errors occurred:
+> Dec 03 13:31:28 pi3b blocky[577]:         * DNS query failed for nsfw.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't>
+> Dec 03 13:31:28 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't resolve request via upstream server tcp-tls:dns.quad9.net (9.9.9.9:853):>
+> Dec 03 13:31:28 pi3b blocky[577]:         * DNS query failed for nsfw.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: ca>
+> Dec 03 13:31:28 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:28 pi3b blocky[577]:  addr=nsfw.oisd.nl:443 network=tcp
+> Dec 03 13:31:28 pi3b blocky[577]: [2026-12-03 13:31:28]  WARN list_cache: Can't download file: HTTP request to 'https://nsfw.oisd.nl/domainswild' failed: Get "https://nsfw.oisd.nl/domainswild": failed to resolve host 'nsfw.oisd.nl' via bootstrap DNS: failed to resolv>
+> Dec 03 13:31:28 pi3b blocky[577]:         * DNS query failed for nsfw.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't>
+> Dec 03 13:31:28 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't resolve request via upstream server tcp-tls:dns.quad9.net (9.9.9.9:853):>
+> Dec 03 13:31:28 pi3b blocky[577]:         * DNS query failed for nsfw.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: ca>
+> Dec 03 13:31:28 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:28 pi3b blocky[577]:  attempt=3/3 link=https://nsfw.oisd.nl/domainswild
+> Dec 03 13:31:28 pi3b blocky[577]: [2026-12-03 13:31:28] ERROR list_cache: cannot open source: failed to download file from 'https://nsfw.oisd.nl/domainswild': failed to download file from 'https://nsfw.oisd.nl/domainswild': HTTP request to 'https://nsfw.oisd.nl/domai>
+> Dec 03 13:31:28 pi3b blocky[577]:         * DNS query failed for nsfw.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't>
+> Dec 03 13:31:28 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't resolve request via upstream server tcp-tls:dns.quad9.net (9.9.9.9:853):>
+> Dec 03 13:31:28 pi3b blocky[577]:         * DNS query failed for nsfw.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: ca>
+> Dec 03 13:31:28 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:28 pi3b blocky[577]:  count=0 source=https://nsfw.oisd.nl/domainswild
+> Dec 03 13:31:28 pi3b blocky[577]: [2026-12-03 13:31:28]  WARN list_cache: Populating of group cache failed, cache will be empty until refresh succeeds group=porn total_count=0
+> Dec 03 13:31:28 pi3b blocky[577]: [2026-12-03 13:31:28] ERROR list_cache: could not init denylist error=failed to refresh denylist list cache: failed to create cache for group ads: failed to parse any entries for group ads: producer error(s): failed to open list sour>
+> Dec 03 13:31:28 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't >
+> Dec 03 13:31:28 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:28 pi3b blocky[577]:         * DNS query failed for big.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can>
+> Dec 03 13:31:28 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:28 pi3b blocky[577]: failed to create cache for group gambling: failed to parse any entries for group gambling: producer error(s): failed to open list source https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/gambling.txt: failed to downlo>
+> Dec 03 13:31:28 pi3b blocky[577]:         * DNS query failed for cdn.jsdelivr.net (type A): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: c>
+> Dec 03 13:31:28 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:28 pi3b blocky[577]:         * DNS query failed for cdn.jsdelivr.net (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed>
+> Dec 03 13:31:28 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> Dec 03 13:31:28 pi3b blocky[577]: failed to create cache for group porn: failed to parse any entries for group porn: producer error(s): failed to open list source https://nsfw.oisd.nl/domainswild: failed to download file from 'https://nsfw.oisd.nl/domainswild': faile>
+> Dec 03 13:31:28 pi3b blocky[577]:         * DNS query failed for nsfw.oisd.nl (type A): resolution failed: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't>
+> Dec 03 13:31:28 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: can't resolve request via upstream server tcp-tls:dns.quad9.net (9.9.9.9:853):>
+> Dec 03 13:31:28 pi3b blocky[577]:         * DNS query failed for nsfw.oisd.nl (type AAAA): resolution failed: resolver: "upstream 'tcp-tls:dns.quad9.net'" error: upstream 'tcp-tls:dns.quad9.net': all 3 attempts to resolve via upstream tcp-tls:dns.quad9.net failed: ca>
+> Dec 03 13:31:28 pi3b blocky[577]: resolver: "upstream 'tcp-tls:dot.ffmuc.net'" error: upstream 'tcp-tls:dot.ffmuc.net': all 3 attempts to resolve via upstream tcp-tls:dot.ffmuc.net failed: can't resolve request via upstream server tcp-tls:dot.ffmuc.net (5.1.66.255:85>
+> ```
+> 
+> Later query (should be blocked):
+> 
+> ```
+> [dani@pi3b:~]$ resolvectl query pornhub.com
+> pornhub.com: 66.254.114.41                     -- link: wg0
+> 
+> -- Information acquired via protocol DNS in 6.1ms.
+> -- Data is authenticated: no; Data was acquired via local or encrypted transport: no
+> -- Data from: network
+> ```
 
-diff --git a/pkgs/by-name/cr/crush/package.nix b/pkgs/by-name/cr/crush/package.nix
-index c1595ce633dd..a6cc35c50a43 100644
---- a/pkgs/by-name/cr/crush/package.nix
-+++ b/pkgs/by-name/cr/crush/package.nix
-@@ -13,16 +13,16 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "crush";
--  version = "1.0.0";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "charmbracelet";
-     repo = "crush";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WKKrlJgNKlQKR2Z3tD1A3vF1s3Wx6YwywNa6pwGPzvc=";
-+    hash = "sha256-ZJlETzt2vtiFf2j71K1qEpmDFp7YsDrykxA8D9os7m0=";
-   };
- 
--  vendorHash = "sha256-V/F6aH04Kgvp9r6cvKjy4ght6ocDhk2zsgpvUL176iM=";
-+  vendorHash = "sha256-GxAC/bST//dly9bZw2KJm0fij6PClZrk2IP/hhM5z/E=";
- 
-   ldflags = [
-     "-s"
+I feel like I have seen something similar before... Could you post some of your blocky config?
