@@ -1,33 +1,30 @@
-From: "dramforever" <dramforever@live.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] muvm: Detect NixOS by checking /run/current-system instead
-Date: Tue, 29 Dec 2026 07:59:36 +0000
-Message-ID: <608838.patch.83df37053822@nixpkgs.nixlore.dev>
-In-Reply-To: <608838@nixpkgs.nixlore.dev>
-References: <608838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: fix build with rust 1.100
+Date: Tue, 29 Dec 2026 08:01:05 +0000
+Message-ID: <608577.c8178814547@nixpkgs.nixlore.dev>
+In-Reply-To: <608577@nixpkgs.nixlore.dev>
+References: <608577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608838/commits/83df3705382242c02a0b70faa24f5e14749996f2
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608577#issuecomment-8178814547
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The /etc/NIXOS file does not exist with etc-overlay. Detect the more
-relevant /run/muvm-host/run/current-system instead.
----
- pkgs/by-name/mu/muvm/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@maxence-lefebvre wants to merge this PR.
 
-diff --git a/pkgs/by-name/mu/muvm/package.nix b/pkgs/by-name/mu/muvm/package.nix
-index d96a391a9b7f..9bbff667f792 100644
---- a/pkgs/by-name/mu/muvm/package.nix
-+++ b/pkgs/by-name/mu/muvm/package.nix
-@@ -25,7 +25,7 @@ let
-       coreutils
-     ];
-     text = ''
--      if [[ -f /etc/NIXOS ]]; then
-+      if [[ -d /run/muvm-host/run/current-system ]]; then
-         ln -s /run/muvm-host/run/current-system /run/current-system
-         if [[ -d /run/muvm-host/run/opengl-driver ]]; then
-            ln -s /run/muvm-host/run/opengl-driver /run/opengl-driver
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: maxence-lefebvre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: maxence-lefebvre is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
