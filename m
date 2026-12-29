@@ -1,60 +1,17 @@
-From: "llamato" <tguessbacher@gmx.de>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] serial-tether: Init at 2.9.4
-Date: Tue, 29 Dec 2026 19:09:19 +0000
-Message-ID: <609068.patch.8ff4aadd1ef0@nixpkgs.nixlore.dev>
-In-Reply-To: <609068@nixpkgs.nixlore.dev>
-References: <609068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.45.2/0.66b2
+Date: Tue, 29 Dec 2026 19:14:43 +0000
+Message-ID: <585167.c8196907204@nixpkgs.nixlore.dev>
+In-Reply-To: <585167@nixpkgs.nixlore.dev>
+References: <585167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609068/commits/8ff4aadd1ef0e5237181a0fa49cc9a8b30633058
-X-GitHub-Login: Llamato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167#issuecomment-8196907204
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/serial-tether/package.nix | 35 +++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/se/serial-tether/package.nix
+The cyclic dependency is caused by `mocket` being used for OTEL tests. `opentelemetry-api` already moves tests to `passthru` to fix this, and the newly introduced packages & dependencies will need two similar fixes to break the cycle.
 
-diff --git a/pkgs/by-name/se/serial-tether/package.nix b/pkgs/by-name/se/serial-tether/package.nix
-new file mode 100644
-index 000000000000..9726b32d9f83
---- /dev/null
-+++ b/pkgs/by-name/se/serial-tether/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
-+let
-+  pname = "serial-tether";
-+  version = "0.11.0";
-+in
-+rustPlatform.buildRustPackage {
-+  inherit pname version;
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "hulryung";
-+    repo = pname;
-+    tag = "v${version}";
-+    hash = "sha256-rSZxVZmZ7riuMgRd9Iwpei3cwQfe17bXoeGTzX4mjH8";
-+  };
-+  cargoHash = "sha256-g2rjbPrGLFFbn+K0SvTquwAXvTarOW2RVqyE7yLzk9E=";
-+  doCheck = false;
-+  meta = {
-+    description = "Daemon and CLI for sharing a single serial device between multiple clients";
-+    homepage = "https://hulryung.github.io/serial-tether/";
-+    license = with lib.licenses; [
-+      mit
-+      asl20
-+    ];
-+    mainProgram = "tether";
-+    maintainers = with lib.maintainers; [ llamato ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
+It might be cleaner to instead move the tests to passthrough in `mocket` instead, and keep the OTEL packages `passthru`-free, but I don't want to include that refactor here, so I'll instead move the OTEL tests to `passthru` here.
