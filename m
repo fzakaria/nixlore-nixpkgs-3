@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] nethack: Fix cross compiling and various updates
-Date: Tue, 29 Dec 2026 12:36:19 +0000
-Message-ID: <608911.c8185679219@nixpkgs.nixlore.dev>
-In-Reply-To: <608911@nixpkgs.nixlore.dev>
-References: <608911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.mongodb: 2.5.10 -> 2.6.0
+Date: Tue, 29 Dec 2026 12:36:20 +0000
+Message-ID: <608812.c8185679613@nixpkgs.nixlore.dev>
+In-Reply-To: <608812@nixpkgs.nixlore.dev>
+References: <608812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608911#issuecomment-8185679219
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608812#issuecomment-8185679613
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OldUser101 wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: OldUser101 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: OldUser101 is a maintainer of all touched packages on the release-26.11 branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
+Command: `nixpkgs-review pr 608812`
+Commit: [`308537785f5570bc2de41710fa777fc9ab8b04c6`](https://github.com/NixOS/nixpkgs/commit/308537785f5570bc2de41710fa777fc9ab8b04c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/308537785f5570bc2de41710fa777fc9ab8b04c6..pull/608812/head))
+Merge: [`66d6e6c2b8c5be032824cb3140474629bb103aa2`](https://github.com/NixOS/nixpkgs/commit/66d6e6c2b8c5be032824cb3140474629bb103aa2)
+
+Triggered by @piotrkwiecinski (2151333)
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/52521051937/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
+
+- php83Extensions.mongodb
+- php86Extensions.mongodb
+- php84Extensions.mongodb
+- phpExtensions.mongodb (php85Extensions.mongodb)
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- php83Extensions.mongodb
+- php86Extensions.mongodb
+- php84Extensions.mongodb
+- phpExtensions.mongodb (php85Extensions.mongodb)
