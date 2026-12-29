@@ -1,15 +1,24 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: handle empty /etc/machine-id
-Date: Tue, 29 Dec 2026 12:40:09 +0000
-Message-ID: <605193.c8185777683@nixpkgs.nixlore.dev>
-In-Reply-To: <605193@nixpkgs.nixlore.dev>
-References: <605193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] proton-ge-bin: GE-Proton11-19 -> GE-Proton11-20
+Date: Tue, 29 Dec 2026 12:40:21 +0000
+Message-ID: <608918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605193#issuecomment-8185777683
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608918
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, fix looks good but I think it doesn't fix the underlying issue completely. `nixos-install` with an immutable /etc still fails: without a machine ID, bootctl install tries to write /etc/kernel/entry-token and hits the read-only /etc.
+Bot-based backport to `release-26.11`, triggered by a label in #608369.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608918
+base-commit: c21c0623226c2f035d06b08114a7976dd5db8673
