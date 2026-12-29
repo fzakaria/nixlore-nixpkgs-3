@@ -1,55 +1,22 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.urllib3-future: 2.25.912 -> 2.26.900
-Date: Tue, 29 Dec 2026 17:45:06 +0000
-Message-ID: <609038.patch.51b45ba17357@nixpkgs.nixlore.dev>
-In-Reply-To: <609038@nixpkgs.nixlore.dev>
-References: <609038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepseek-harness: 0.3.0-rc.4 -> 0.4.0-rc.1
+Date: Tue, 29 Dec 2026 18:18:30 +0000
+Message-ID: <607731.c8195371924@nixpkgs.nixlore.dev>
+In-Reply-To: <607731@nixpkgs.nixlore.dev>
+References: <607731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609038/commits/51b45ba173573b48fccd48ade331d59f35f03a37
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607731#issuecomment-8195371924
+X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229181830.yKAessAIiuUG0qNB5LJdRMR03OF0ioyZjycOfsnZtqQ@z>
 
-Diff: https://github.com/jawah/urllib3.future/compare/2.25.912...2.26.900
+I'd gladly take this but neither package maintainer has commit access. Given it's holidays I don't really want to bother a maintainer with commit access to get the final approval unless there were important security fixes involved.
 
-Changelog: https://github.com/jawah/urllib3.future/blob/2.26.900/CHANGES.rst
----
- .../python-modules/urllib3-future/default.nix            | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/urllib3-future/default.nix b/pkgs/development/python-modules/urllib3-future/default.nix
-index 962b9674068e..c52b482123bc 100644
---- a/pkgs/development/python-modules/urllib3-future/default.nix
-+++ b/pkgs/development/python-modules/urllib3-future/default.nix
-@@ -26,14 +26,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "urllib3-future";
--  version = "2.25.912";
-+  version = "2.26.900";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "urllib3.future";
-     tag = finalAttrs.version;
--    hash = "sha256-CAUPX74XfHn2V1rgvJ7VYlZr5k4Of414w5b69Ppea/E=";
-+    hash = "sha256-eVxI3s27wBMzivzphmUa2J7iAvZ1lEUUkSnI61XS0Ko=";
-   };
- 
-   postPatch = ''
-@@ -87,11 +87,8 @@ buildPythonPackage (finalAttrs: {
-   ]
-   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
- 
--  pytestFlags = [
--    "-Wignore::pytest.PytestRemovedIn10Warning"
--  ];
--
-   disabledTestPaths = [
-+    "test/contrib/test_masque.py::test_invalid_proxy"
-     # test connects to the internet
-     "test/contrib/test_resolver.py::test_url_resolver"
-     # https://github.com/jawah/urllib3.future/issues/437
+Currently we rely on the @r-ryantm bot running automated updates ([configured here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/de/deepseek-harness/package.nix#L115-L120)). It works alright. I think it'd work faster if the org had loads of money to spend in CI, but I'd assume that's not the case and the generous donations on compute and money are simply not enough to keep all the packages fresh and cached.
+
+
+The package sits 5223rd in the [queue](https://nixpkgs-update-logs.nixos.org/~supervisor/queue.html) and it gets a chance of being updated every 12.3 days if I'm interpreting that cycle time properly.
