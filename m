@@ -1,15 +1,15 @@
-From: "mattchrist" <mattchrist@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] FreshRSS simplify package
-Date: Tue, 29 Dec 2026 00:01:38 +0000
-Message-ID: <608703.c8168528868@nixpkgs.nixlore.dev>
-In-Reply-To: <608703@nixpkgs.nixlore.dev>
-References: <608703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xvfb: miscellaneous cleanup
+Date: Tue, 29 Dec 2026 00:01:46 +0000
+Message-ID: <606994.merged.1798502506@nixpkgs.nixlore.dev>
+In-Reply-To: <606994@nixpkgs.nixlore.dev>
+References: <606994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608703#issuecomment-8168528868
-X-GitHub-Login: mattchrist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606994
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All the nixos tests, including the extensions one, pass. Looks good to me.
+Merged into staging as 7c71fb6ef05cabef60b9502a977e31eb901fac81.
