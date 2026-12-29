@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-json-languageserver: 1.151.0 -> 1.151.1
-Date: Tue, 29 Dec 2026 05:54:45 +0000
-Message-ID: <608818.patch.902c2c2e6625@nixpkgs.nixlore.dev>
-In-Reply-To: <608818@nixpkgs.nixlore.dev>
-References: <608818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/h2o: fix typo in CapabilityBoundingSet
+Date: Tue, 29 Dec 2026 05:55:07 +0000
+Message-ID: <608611.c8176026809@nixpkgs.nixlore.dev>
+In-Reply-To: <608611@nixpkgs.nixlore.dev>
+References: <608611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608818/commits/902c2c2e662558bb37e18515095847455bbe9b86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608611#issuecomment-8176026809
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vs/vscode-json-languageserver/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/vs/vscode-json-languageserver/package.nix b/pkgs/by-name/vs/vscode-json-languageserver/package.nix
-index 646099000f67..21e441e2130c 100644
---- a/pkgs/by-name/vs/vscode-json-languageserver/package.nix
-+++ b/pkgs/by-name/vs/vscode-json-languageserver/package.nix
-@@ -19,13 +19,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vscode-json-languageserver";
--  version = "1.151.0";
-+  version = "1.151.1";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "vscode";
-     tag = finalAttrs.version;
--    hash = "sha256-qoab07xOqJYPA8OUUTD8/nuc67XXk2rbUr5X48epXbE=";
-+    hash = "sha256-dZ2EQqYCRFInpN/PFLYSmT/YiWDlRf1DyKDvpWCQXBQ=";
-   };
- 
-   # pnpm installs the workspace root's dependencies even with `--filter`
+Anyone checking out this, please also look at https://github.com/NixOS/nixpkgs/pull/598618
