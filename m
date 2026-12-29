@@ -1,77 +1,15 @@
-From: "Martin Trojer" <mtrojer@meta.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mdroots: init at 0.4.2
-Date: Tue, 29 Dec 2026 10:05:29 +0000
-Message-ID: <608867.patch.f95dd1683800@nixpkgs.nixlore.dev>
-In-Reply-To: <608867@nixpkgs.nixlore.dev>
-References: <608867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderkittens: 0-unstable-2026-09-12 -> 0-unstable-2026-12-22
+Date: Tue, 29 Dec 2026 10:23:28 +0000
+Message-ID: <608849.merged.1798539808@nixpkgs.nixlore.dev>
+In-Reply-To: <608849@nixpkgs.nixlore.dev>
+References: <608849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608867/commits/f95dd16838000a2131800d1fe70d3defc61877f8
-X-GitHub-Login: martintrojer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608849
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdroots/package.nix | 52 +++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/md/mdroots/package.nix
-
-diff --git a/pkgs/by-name/md/mdroots/package.nix b/pkgs/by-name/md/mdroots/package.nix
-new file mode 100644
-index 000000000000..97a261ca900d
---- /dev/null
-+++ b/pkgs/by-name/md/mdroots/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  rustPlatform,
-+  sqlite,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "mdroots";
-+  version = "0.4.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "martintrojer";
-+    repo = "mdroots";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-W+iscm+Doytsl4jlU6tyiVEyb8OFZDYO/S6HcTOuGFs=";
-+  };
-+
-+  cargoHash = "sha256-uYJr3V962ofVgSMxa97pQqIY4sdNsdbk+Vxi8aUBi8Q=";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  buildInputs = [ sqlite ];
-+
-+  cargoBuildFlags = [
-+    "--package"
-+    "mdroots-cli"
-+    "--bin"
-+    "mdroots"
-+  ];
-+
-+  # Integration tests write large filesystem fixtures and spawn git; full suite runs in upstream CI.
-+  doCheck = false;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Markdown and org language server and CLI with zero-config root discovery";
-+    homepage = "https://github.com/martintrojer/mdroots";
-+    changelog = "https://github.com/martintrojer/mdroots/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ martintrojer ];
-+    mainProgram = "mdroots";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+Merged into master as 7e4b861677acacd1e977c242db595adb3ff457b7.
