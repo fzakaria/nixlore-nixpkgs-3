@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gitwatch: escape shell args, nixos/tests/gitwatch: init
-Date: Tue, 29 Dec 2026 23:54:51 +0000
-Message-ID: <561894.r6553151968@nixpkgs.nixlore.dev>
-In-Reply-To: <561894@nixpkgs.nixlore.dev>
-References: <561894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-gtk-theme: 2025-04-17 -> 2026-12-26
+Date: Tue, 29 Dec 2026 23:55:43 +0000
+Message-ID: <608864.r6553158735@nixpkgs.nixlore.dev>
+In-Reply-To: <608864@nixpkgs.nixlore.dev>
+References: <608864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561894#pullrequestreview-6553151968
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608864#pullrequestreview-6553158735
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Reviewed-by: romildo <romildo@users.noreply.github.com>
