@@ -9,14 +9,14 @@ X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229154507.-npwuNxRGtvEqQdc9HHLH_3rxboa6hDD4OfmLv2yYaw@z>
+Message-ID: <20261229154507.GMnmOkjYRWvx9webkx5ueO3ZJx96JbF4c2S4iWCKIDA@z>
 
 As revealed by [systemd.nix](https://github.com/lucperkins/systemd.nix), this is what systemd will see currently:
 ```
 SecureBits=noroot
 SecureBits=noroot-locked
 ```
-And only the second one will count.
+And only the second one will count. Other directives do merge properly, like `SystemCallFilter`, but `SecureBits` doesn't.
 
 This PR updates it this:
 ```
