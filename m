@@ -1,51 +1,317 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/pounce: init
-Date: Tue, 29 Dec 2026 12:05:24 +0000
-Message-ID: <608903@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/pounce: init
+Date: Tue, 29 Dec 2026 12:05:26 +0000
+Message-ID: <608903.patch.b86ffccd8704@nixpkgs.nixlore.dev>
+In-Reply-To: <608903@nixpkgs.nixlore.dev>
+References: <608903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608903/commits/b86ffccd8704ebca204d76ee48d4ce92f956af91
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229120524.kqGrHRvJE8WAE_DJaD4XGDjEh5AcYKlYkpJ4z8uwF_w@z>
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608903
-base-commit: 23afa85221fd2c944a91200b88255258707fceed
+ doc/manpage-urls.json                         |   1 +
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/networking/pounce/default.nix    | 122 ++++++++++++++++++
+ .../services/networking/pounce/format.nix     |  60 +++++++++
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/pounce.nix                        |  54 ++++++++
+ 6 files changed, 239 insertions(+)
+ create mode 100644 nixos/modules/services/networking/pounce/default.nix
+ create mode 100644 nixos/modules/services/networking/pounce/format.nix
+ create mode 100644 nixos/tests/pounce.nix
+
+diff --git a/doc/manpage-urls.json b/doc/manpage-urls.json
+index 4533ec2743f7..89c41c0c7c75 100644
+--- a/doc/manpage-urls.json
++++ b/doc/manpage-urls.json
+@@ -96,6 +96,7 @@
+   "passwd(5)": "https://man.archlinux.org/man/passwd.5",
+   "portablectl(1)": "https://www.freedesktop.org/software/systemd/man/portablectl.html",
+   "portals.conf(5)": "https://github.com/flatpak/xdg-desktop-portal/blob/1.18.1/doc/portals.conf.rst.in",
++  "pounce(1)": "https://git.causal.agency/pounce/about/pounce.1",
+   "poweroff(8)": "https://www.freedesktop.org/software/systemd/man/poweroff.html",
+   "pstore.conf(5)": "https://www.freedesktop.org/software/systemd/man/pstore.conf.html",
+   "pstore.conf.d(5)": "https://www.freedesktop.org/software/systemd/man/pstore.conf.d.html",
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 27a7e6fa98b7..6a87f0661979 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1440,6 +1440,7 @@
+   ./services/networking/pleroma.nix
+   ./services/networking/portmaster.nix
+   ./services/networking/porxie.nix
++  ./services/networking/pounce/default.nix
+   ./services/networking/powerdns.nix
+   ./services/networking/pppd.nix
+   ./services/networking/pptpd.nix
+diff --git a/nixos/modules/services/networking/pounce/default.nix b/nixos/modules/services/networking/pounce/default.nix
+new file mode 100644
+index 000000000000..2f4397273712
+--- /dev/null
++++ b/nixos/modules/services/networking/pounce/default.nix
+@@ -0,0 +1,122 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++let
++  inherit (lib)
++    getExe
++    mapAttrs'
++    mapAttrsToList
++    mkEnableOption
++    mkIf
++    mkOption
++    mkPackageOption
++    types
++    ;
++
++  format = import ./format.nix { inherit lib pkgs; };
++
++  instanceSettingsModule = types.submodule {
++    freeformType = format.type;
++    options = {
++      host = mkOption {
++        type = types.str;
++        description = ''
++          Connect to host.
++        '';
++      };
++      local-port = mkOption {
++        type = types.port;
++        default = 6697;
++        description = ''
++          Bind to port.
++        '';
++        example = 6767;
++      };
++    };
++  };
++
++  instanceModule = types.submodule {
++    options = {
++      openFirewall = mkOption {
++        default = false;
++        description = ''
++          Whether to open this instance's listen port on the firewall.
++        '';
++        example = true;
++        type = types.bool;
++      };
++
++      settings = mkOption {
++        default = { };
++        description = ''
++          Configuration for the pounce instance.
++
++          See {manpage}`pounce(1)` for available options.
++        '';
++        type = instanceSettingsModule;
++      };
++    };
++  };
++
++  cfg = config.services.pounce;
++in
++{
++  options.services.pounce = {
++    enable = mkEnableOption "pounce an IRC bouncer";
++
++    package = mkPackageOption pkgs "pounce" { };
++
++    instances = mkOption {
++      type = types.attrsOf instanceModule;
++      default = { };
++      description = ''
++        Attribute set of pounce instances.
++      '';
++      example = {
++        libera = {
++          settings = {
++            host = "irc.libera.chat";
++            port = 6697;
++            nick = "pouncer";
++          };
++        };
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = cfg.instances != { };
++        message = "pounce: Instances must be configured in services.pounce.instances";
++      }
++    ]
++    ++ mapAttrsToList (name: cfg': {
++      assertion = cfg'.settings ? host;
++      message = "pounce: services.pounce.instances.\"${name}\".settings.host is required but not set.";
++    }) cfg.instances;
++
++    networking.firewall.allowedTCPPorts = mapAttrsToList (
++      _: cfg': mkIf cfg'.openFirewall cfg'.settings.local-port
++    ) cfg.instances;
++
++    systemd.services = mapAttrs' (
++      name: cfg':
++      lib.nameValuePair "pounce-${name}" {
++        description = "Pounce, IRC bouncer; ${name}";
++        after = [ "network.target" ];
++        wantedBy = [ "multi-user.target" ];
++        serviceConfig = {
++          ExecStart = "${getExe cfg.package} ${format.generate "pounce-${name}.conf" cfg'.settings}";
++          StateDirectory = "pounce";
++          Environment = [ "HOME=/var/lib/pounce" ];
++          DynamicUser = true;
++          Restart = "on-failure";
++        };
++      }
++    ) cfg.instances;
++  };
++}
+diff --git a/nixos/modules/services/networking/pounce/format.nix b/nixos/modules/services/networking/pounce/format.nix
+new file mode 100644
+index 000000000000..a04fdcb8fd71
+--- /dev/null
++++ b/nixos/modules/services/networking/pounce/format.nix
+@@ -0,0 +1,60 @@
++{ lib, pkgs, ... }:
++let
++  inherit (lib)
++    concatLines
++    concatStringsSep
++    types
++    mapAttrsToList
++    pipe
++    ;
++  inherit (types)
++    attrsOf
++    bool
++    either
++    int
++    listOf
++    oneOf
++    path
++    str
++    ;
++
++  scalar =
++    oneOf [
++      str
++      path
++      int
++      bool
++    ]
++    // {
++      description = "pounce value (string, path, int or bool)";
++    };
++
++  vector = listOf scalar // {
++    description = "list of ${scalar.description}";
++  };
++
++  type = attrsOf (either scalar vector);
++
++  serializeBool = k: v: if v then k else null;
++  serializeList = k: v: serializeKeyVal k (concatStringsSep "," v);
++  serializeKeyVal = k: v: "${k} = ${toString v}";
++
++  generate =
++    name: attrs:
++    pipe attrs [
++      (mapAttrsToList (
++        k: v:
++        if builtins.isBool v then
++          serializeBool k v
++        else if builtins.isList v then
++          serializeList k v
++        else
++          serializeKeyVal k v
++      ))
++      concatLines
++      (pkgs.writeText name)
++    ];
++in
++{
++  inherit type generate;
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7a49c26188bd..5a6c76a07956 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1552,6 +1552,7 @@ in
+     pkgs = pkgsLinux;
+   };
+   postgrest = runTest ./postgrest.nix;
++  pounce = runTest ./pounce.nix;
+   power-profiles-daemon = runTest ./power-profiles-daemon.nix;
+   powerdns = runTest ./powerdns.nix;
+   powerdns-admin = handleTest ./powerdns-admin.nix { };
+diff --git a/nixos/tests/pounce.nix b/nixos/tests/pounce.nix
+new file mode 100644
+index 000000000000..796cba8fca78
+--- /dev/null
++++ b/nixos/tests/pounce.nix
+@@ -0,0 +1,54 @@
++{ lib, ... }:
++let
++  certs = import ./common/acme/server/snakeoil-certs.nix;
++  domain = certs.domain;
++  # import certificate and key into store to allow impure builds to work
++  cert = builtins.path {
++    path = certs."${domain}".cert;
++  };
++  key = builtins.path {
++    path = certs."${domain}".key;
++  };
++in
++{
++  name = "pounce";
++
++  meta = with lib.maintainers; {
++    maintainers = [ Scrumplex ];
++  };
++
++  nodes = {
++    irc = {
++      networking.firewall.allowedTCPPorts = [ 6697 ];
++
++      services.ergochat = {
++        enable = true;
++        settings.server.listeners.":6697".tls = {
++          inherit cert key;
++        };
++      };
++    };
++    machine = { nodes, ... }: {
++      networking.hosts."${nodes.irc.networking.primaryIPAddress}" = [ domain ];
++      security.pki.certificateFiles = [ certs.ca.cert ];
++
++      services.pounce = {
++        enable = true;
++        instances.local.settings = {
++          host = domain;
++          nick = "foo";
++          local-cert = cert;
++          local-priv = key;
++        };
++      };
++    };
++  };
++
++  testScript = ''
++    irc.start()
++    irc.wait_for_unit("ergochat.service")
++
++    start_all()
++    machine.wait_for_unit("pounce-local.service")
++  '';
++}
