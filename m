@@ -1,56 +1,90 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] blint: 4.0.1 -> 4.2.2
-Date: Tue, 29 Dec 2026 08:10:21 +0000
-Message-ID: <608839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] blint: fix build on darwin
+Date: Tue, 29 Dec 2026 08:10:22 +0000
+Message-ID: <608839.patch.b2f8c483f086@nixpkgs.nixlore.dev>
+In-Reply-To: <608839@nixpkgs.nixlore.dev>
+References: <608839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608839/commits/b2f8c483f086de1c73829410162118eeb523955c
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **python3Packages.appthreat-nyxstone: init at 0.3.5**
-- **blint: 4.0.1 -> 4.2.2**
-
-Requires
-- https://github.com/nixos/nixpkgs/pull/608792
-- https://github.com/NixOS/nixpkgs/pull/608833
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608839
-base-commit: de89754303fda6afb90678e9bd93cb9053b118e1
+ pkgs/by-name/bl/blint/package.nix | 47 +++++++++++++++++++++++++------
+ 1 file changed, 39 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/bl/blint/package.nix b/pkgs/by-name/bl/blint/package.nix
+index 17263c7cecfa..b8891bfc9a81 100644
+--- a/pkgs/by-name/bl/blint/package.nix
++++ b/pkgs/by-name/bl/blint/package.nix
+@@ -8,6 +8,8 @@
+   # tests
+   runCommand,
+   jq,
++  coreutils,
++  curl,
+ }:
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+@@ -54,20 +56,49 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "blint"
+   ];
+ 
+-  nativeCheckInputs = with python3Packages; [
+-    pytestCheckHook
+-    pytest-cov-stub
+-    writableTmpDirAsHomeHook
+-  ];
++  nativeCheckInputs =
++    with python3Packages;
++    [
++      pytestCheckHook
++      pytest-cov-stub
++      writableTmpDirAsHomeHook
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      coreutils
++      curl
++    ];
++
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # These tests only verify general Mach-O behavior (`macho_filetype`, SDK
++    # attribution, determinism) using arbitrary host binaries; `/usr/lib/libgmalloc.dylib`
++    # was just picked by upstream as an on-disk dylib outside the dyld shared
++    # cache. Substitute Nixpkgs equivalents so they run in the Darwin sandbox.
++    substituteInPlace tests/test_binary.py \
++      --replace-fail '"/bin/ls"' '"${lib.getExe' coreutils "ls"}"' \
++      --replace-fail '"/usr/lib/libgmalloc.dylib"' '"${lib.getLib curl}/lib/libcurl.dylib"' \
++      --replace-fail '"/usr/bin/curl"' '"${lib.getExe curl}"' \
++      --replace-fail '"/usr/bin/git"' '"${lib.getExe curl}"'
++    substituteInPlace tests/test_cache.py tests/test_determinism.py \
++      --replace-fail '"/usr/bin/git"' '"${lib.getExe curl}"'
++    # Upstream bug: line 275 drops existing PYTHONPATH entries needed outside a venv
++    substituteInPlace tests/test_determinism.py \
++      --replace-fail \
++        'env={**os.environ, "PYTHONPATH": str(REPO_ROOT)},' \
++        'env={**os.environ, "PYTHONPATH": str(REPO_ROOT) + os.pathsep + os.environ.get("PYTHONPATH", "")},'
++  '';
+ 
+   disabledTests = [
+     # only runs on windows and fails, obviously
+     "test_demangle"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    # `/bin/ls` and `/usr/lib/libgmalloc.dylib` are not available when testing
+-    # inside the sandbox
+-    "test_macho_metadata_exposes_filetype"
++    # Requires optional `nyxstone` disassembler (not packaged in Nixpkgs)
++    "test_real_macho_disassembly_keys_are_not_double_rebased"
++
++    # Apple-proprietary host bundles / tools (`/System/Library/...`, `dyld_info`,
++    # `xcrun`, `codesign`) are not available inside the sandbox
++    "test_real_airplay_driver_is_a_platform_binary_system_plugin"
++    "test_index_confirms_the_binds_dyld_reports_for_a_real_binary"
+ 
+     # The test expects Apple's `strip`, whereas in Nixpkgs it's `llvm-strip`,
+     # so the results differ and it fails
