@@ -1,50 +1,116 @@
-From: "martintrojer" <martintrojer@users.noreply.github.com>
+From: "Martin Trojer" <martin.trojer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vtmux: init at 3.8a-1
-Date: Tue, 29 Dec 2026 08:29:45 +0000
-Message-ID: <608843@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vtmux: init at 3.8a-1
+Date: Tue, 29 Dec 2026 08:29:47 +0000
+Message-ID: <608843.patch.00b20b2a4b97@nixpkgs.nixlore.dev>
+In-Reply-To: <608843@nixpkgs.nixlore.dev>
+References: <608843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608843/commits/00b20b2a4b979d6699cd417c947e1ab46dfaacec
 X-GitHub-Login: martintrojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229082945.IRhPCB8seP6BUCf2p6ZHNaiiwcI4staqM3PgUBLTTcQ@z>
-
-Adds [vtmux](https://github.com/martintrojer/vtmux) (`3.8a-1`), a drop-in tmux 3.8a replacement in Rust on Ghostty's `libghostty-vt`, and adds `martintrojer` to `maintainers/maintainer-list.nix`.
-
-Packaging notes:
-- `vtmux` links a patched `libghostty-vt` 1.1.0 statically (41 patches adding tmux-compatible grid/reflow/C-API behaviour and raw page export for live upgrades), so it cannot use an unpatched system `libghostty-vt`. Both official release tarballs (`libghostty-vt-1.1.0.tar.gz` and `libghostty-vt-1.1.0-deps.tar.gz`, SHA-256 verified by `build.rs` and built offline via `zig build --system`) are fetched with `fetchurl`.
-- `doCheck = false` because the integration and oracle test suites require a reference `tmux 3.8a` build; `versionCheckHook` verifies `vtmux -V`.
-- Installs `bin/vtmux` only (no `bin/tmux` symlink) so it does not conflict with `pkgs.tmux`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608843
-base-commit: 5c7128c06a4d147b0c935b85d606a89137a351bd
+ pkgs/by-name/vt/vtmux/package.nix | 91 +++++++++++++++++++++++++++++++
+ 1 file changed, 91 insertions(+)
+ create mode 100644 pkgs/by-name/vt/vtmux/package.nix
+
+diff --git a/pkgs/by-name/vt/vtmux/package.nix b/pkgs/by-name/vt/vtmux/package.nix
+new file mode 100644
+index 000000000000..68986314f856
+--- /dev/null
++++ b/pkgs/by-name/vt/vtmux/package.nix
+@@ -0,0 +1,91 @@
++{
++  lib,
++  cctools,
++  fetchFromGitHub,
++  fetchurl,
++  gitMinimal,
++  nix-update-script,
++  rustPlatform,
++  stdenv,
++  versionCheckHook,
++  zig_0_17,
++}:
++
++let
++  # Must match GHOSTTY_VERSION and GHOSTTY_*_SHA256 in
++  # third_party/libghostty-rs/libghostty-vt-sys/build.rs.
++  ghosttyVersion = "1.1.0";
++
++  ghosttySourceTarball = fetchurl {
++    url = "https://release.files.ghostty.org/libghostty-vt/${ghosttyVersion}/libghostty-vt-${ghosttyVersion}.tar.gz";
++    hash = "sha256-5rx/Epm1fHTGH7+NigXMECl00KhIcx2uVou3o2Lu5XA=";
++  };
++
++  ghosttyDepsTarball = fetchurl {
++    url = "https://release.files.ghostty.org/libghostty-vt/${ghosttyVersion}/libghostty-vt-${ghosttyVersion}-deps.tar.gz";
++    hash = "sha256-pBZaOtFhk6B0Drd9GxN51Dz9kPQtQqib90ziF5TrWsg=";
++  };
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "vtmux";
++  version = "3.8a-1";
++
++  src = fetchFromGitHub {
++    owner = "martintrojer";
++    repo = "vtmux";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-EuJGptAy7hjEqt+wO7KK0/vawIv36TiqCowDoMcV9pQ=";
++  };
++
++  cargoHash = "sha256-iPU8nvtYg/tD/thXdF002OlB5FkqkzYl69SS44FzJrQ=";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    gitMinimal
++    zig_0_17
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    cctools
++  ];
++
++  # Zig's setup hook overrides configure/build/check/install phases; Cargo
++  # drives Zig via vtmux-ghostty-vt-sys's build.rs instead.
++  dontUseZigConfigure = true;
++  dontUseZigBuild = true;
++  dontUseZigCheck = true;
++  dontUseZigInstall = true;
++
++  cargoBuildFlags = [
++    "--package"
++    "vtmux"
++  ];
++
++  # The integration and oracle test suites require a reference tmux 3.8a build.
++  doCheck = false;
++
++  env = {
++    GHOSTTY_SOURCE_TARBALL = ghosttySourceTarball;
++    GHOSTTY_DEPS_TARBALL = ghosttyDepsTarball;
++  };
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "-V";
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Drop-in tmux 3.8a replacement in Rust on Ghostty's libghostty-vt";
++    homepage = "https://github.com/martintrojer/vtmux";
++    changelog = "https://github.com/martintrojer/vtmux/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = [
++      lib.licenses.isc
++      lib.licenses.mit
++    ];
++    maintainers = with lib.maintainers; [ martintrojer ];
++    mainProgram = "vtmux";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++})
