@@ -1,52 +1,27 @@
-From: "jasonfen" <jasonfen@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terminal-space-program: 0.75.2 -> 1.0.0
-Date: Tue, 29 Dec 2026 20:36:28 +0000
-Message-ID: <609099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd-notification: 0.9.4 -> 0.10.0
+Date: Tue, 29 Dec 2026 20:37:13 +0000
+Message-ID: <609097.c8199125188@nixpkgs.nixlore.dev>
+In-Reply-To: <609097@nixpkgs.nixlore.dev>
+References: <609097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609099
-X-GitHub-Login: jasonfen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609097#issuecomment-8199125188
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229203628.zAtS4hu8M07Rt_5EyBR9sQ5rlUB8_iqM1c6wytRXJxw@z>
 
-Changelog: https://github.com/jasonfen/terminal-space-program/blob/v1.0.0/docs/version-history.md
+## `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 609097`
+Commit: `53c017ca6401cf84fd53f1c647e053de3bd109dd`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609099
-base-commit: ff3dab16cd79c881fe9b669fc336be9eed87eb91
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- mpd-notification
