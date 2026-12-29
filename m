@@ -1,23 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] treewide: fix dead homepages
-Date: Tue, 29 Dec 2026 04:57:59 +0000
-Message-ID: <608802.rc5082062488@nixpkgs.nixlore.dev>
-In-Reply-To: <608802.rc5082003022@nixpkgs.nixlore.dev>
-References: <608802@nixpkgs.nixlore.dev> <608802.rc5082003022@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 10:43:29 +0000
+Message-ID: <608802.r6543609385@nixpkgs.nixlore.dev>
+In-Reply-To: <608802@nixpkgs.nixlore.dev>
+References: <608802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608802#discussion_r5082062488
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608802#pullrequestreview-6543609385
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229045759.9kfvQIZ_AsA4idTdodTmUb3BcDyfmylnXz3qUW7ZNHc@z>
+Message-ID: <20261229104329.XTpR8YbtCsq0fgtX3TU0QVpF1oLwc_Kz_LDUguDgitE@z>
 
-> diff --git a/pkgs/by-name/e-/e-imzo/package.nix b/pkgs/by-name/e-/e-imzo/package.nix
-> @@ -46,7 +46,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->      description = "For uzbek state web identity proving & key signing";
->      mainProgram = "e-imzo";
->      platforms = with lib.platforms; linux ++ darwin;
-> -    homepage = "https://e-imzo.soliq.uz";
-
-It seems to hang for me, so I thought it was broken. Will add back, but I just tried another from a different geography and same issue.
+- Can we not put changes to completely unrelated packages in the same commit? ("glibmm, gyp, omegat, selinux-refpolicy")
+- Reviewing the glibmm changes: https://gtkmm.org/ is technically not a dead link (anymore?), so the commit message shouldn't say it is imo. Although some subpages seem to have been replaced by some "pay to see an archived version of the old site" crap, so I definitely wouldn't oppose switching the link over to GitLab
