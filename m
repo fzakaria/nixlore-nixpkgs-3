@@ -1,28 +1,22 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/nixpkgs: split stdenv chapter into files
-Date: Mon, 28 Dec 2026 11:45:30 +0000
-Message-ID: <608432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/pounce: init
+Date: Tue, 29 Dec 2026 12:05:24 +0000
+Message-ID: <608903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608432
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608903
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228114530.0SX9yftCqIzc8UD9ktW-tQpsNQRAsdh0GiPftYPTFxY@z>
 
-Split the stdenv into multiple files.
-
-I tried to split the file into topics that belong together so we can do more focused rewrites of the smaller pieces.
-
-In the new docs every file is rendered as one page. So splitting helps to break the long single page pieces into digestable understandable units.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -52,5 +46,5 @@ In the new docs every file is rendered as one page. So splitting helps to break 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608432
-base-commit: d61c38ca78125d3ac1fbe3367852ddf0bc3bb0c4
+GitHub: https://github.com/NixOS/nixpkgs/pull/608903
+base-commit: b0a98838b8dfaf43a7aa8a6d2859a641134e96ec
