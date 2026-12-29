@@ -1,15 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] nixos/tinyauth: set 'NO_COLOR' (#606381)
-Date: Sat, 21 Nov 2026 12:33:00 +0000
-Message-ID: <591265.patch.f02081ed694d@nixpkgs.nixlore.dev>
-In-Reply-To: <591265@nixpkgs.nixlore.dev>
-References: <591265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: 2.4.0 -> 2.5.0
+Date: Tue, 29 Dec 2026 00:53:38 +0000
+Message-ID: <608736.rc5080554869@nixpkgs.nixlore.dev>
+In-Reply-To: <608736.patch.16a6fe205e93@nixpkgs.nixlore.dev>
+References: <608736@nixpkgs.nixlore.dev> <608736.patch.16a6fe205e93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/f02081ed694d12e99cb9afce8c75e4f31507a12d
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608736#discussion_r5080554869
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f02081ed694d12e99cb9afce8c75e4f31507a12d is a merge and has no patch of its own.]
+> diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
+> @@ -30,30 +28,19 @@
+> [...]
+> -  version = "2.4.0";
+> -  devenvNixVersion = "2.35";
+> -  devenvNixRev = "2a2ff1045ef7361212d7eac0c062534538968de6";
+> +  version = "2.5.0";
+>  
+> -  # Patch the source directly to keep Nix's version parseable by nix-bindings.
+> -  devenvNixSrc = applyPatches {
+> +  # Keep the Nix fork in sync with devenv's flake.lock.
+
+not blocking, but seems like a good candidate for `_experimental-update-script-combinators`
