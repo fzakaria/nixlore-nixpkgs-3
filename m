@@ -1,10 +1,10 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocmPackages_10.hipsparse: cleanup cmake flags
+Subject: [PATCH 0/2] rocmPackages_10.hipblas: enable __structuredAttrs and strictDeps
 Date: Tue, 29 Dec 2026 21:27:54 +0000
-Message-ID: <609129@nixpkgs.nixlore.dev>
+Message-ID: <609130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609130
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -48,5 +48,5 @@ Content-Transfer-Encoding: 8bit
 Assisted-by: OpenCode (Mistral 5 Flash)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609129
+GitHub: https://github.com/NixOS/nixpkgs/pull/609130
 base-commit: dd6470adcc430362b9ac403353389be8962e2e92
