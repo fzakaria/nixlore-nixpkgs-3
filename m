@@ -1,46 +1,45 @@
 From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] rocmPackages_10.rocminfo: 7.2.4 -> 10.0
-Date: Tue, 29 Dec 2026 20:22:51 +0000
-Message-ID: <609091.patch.4612ade63299@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] rocmPackages_10.hip-common: 7.2.4 -> 10.0
+Date: Tue, 29 Dec 2026 20:22:52 +0000
+Message-ID: <609091.patch.5ba00ebdaed5@nixpkgs.nixlore.dev>
 In-Reply-To: <609091@nixpkgs.nixlore.dev>
 References: <609091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609091/commits/4612ade632994d5fb26163ee0694d26df622a992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609091/commits/5ba00ebdaed5ba9ed9bcddb9518e899d923dfc0b
 X-GitHub-Login: charmoniumQ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/rocm-modules/10/default.nix          | 2 +-
- pkgs/development/rocm-modules/10/rocminfo/default.nix | 6 +++---
+ pkgs/development/rocm-modules/10/default.nix            | 2 +-
+ pkgs/development/rocm-modules/10/hip-common/default.nix | 6 +++---
  2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index fb45a28b95ea..6a7c212f9fea 100644
+index 6a7c212f9fea..ebfde23f937f 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -51,7 +51,7 @@ let
+@@ -67,7 +67,7 @@ let
  
-       rocm-core = self.callPackage ./rocm-core { stdenv = origStdenv; };
+       #  roctracer = self.callPackage ./roctracer { };
  
--      #  rocminfo = self.callPackage ./rocminfo { stdenv = origStdenv; };
-+      rocminfo = self.callPackage ./rocminfo { stdenv = origStdenv; };
+-      #  hip-common = self.callPackage ./hip-common { };
++      hip-common = self.callPackage ./hip-common { };
  
-       rocprofiler-register = self.callPackage ./rocprofiler-register {
-         inherit (llvm) clang;
-diff --git a/pkgs/development/rocm-modules/10/rocminfo/default.nix b/pkgs/development/rocm-modules/10/rocminfo/default.nix
-index 1cfbe4ddc9b7..639e98ef411a 100644
---- a/pkgs/development/rocm-modules/10/rocminfo/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocminfo/default.nix
-@@ -12,18 +12,18 @@
- }:
+       #  clr = self.callPackage ./clr { };
+     }
+diff --git a/pkgs/development/rocm-modules/10/hip-common/default.nix b/pkgs/development/rocm-modules/10/hip-common/default.nix
+index f2415ab549c3..973fd6fd11a1 100644
+--- a/pkgs/development/rocm-modules/10/hip-common/default.nix
++++ b/pkgs/development/rocm-modules/10/hip-common/default.nix
+@@ -7,17 +7,17 @@
  
  stdenv.mkDerivation (finalAttrs: {
+   pname = "hip-common";
 -  version = "7.2.4";
 +  version = "10.0";
-   pname = "rocminfo";
  
    src = fetchFromGitHub {
      owner = "ROCm";
@@ -48,11 +47,11 @@ index 1cfbe4ddc9b7..639e98ef411a 100644
 -    tag = "rocm-${finalAttrs.version}";
 +    tag = "therock-${finalAttrs.version}";
      sparseCheckout = [
-       "projects/rocminfo"
+       "projects/hip"
        "shared"
      ];
--    hash = "sha256-0esRBEXVibC2uzyonpc0ABNNHQ2NAWZrBmmg6p1zP0c=";
-+    hash = "sha256-GC2KKk8WBwAetGyxoy16bQXi2o+NeETyH7rK+RleNGg=";
+-    hash = "sha256-orfTXKjcZJ5E73cmXEyltZVYhCQo8FLExVHM3J/rqUM=";
++    hash = "sha256-v30H6y9zgB5B2AzlxJsKu0mbJMxpi3q45bc3+pbbB8M=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/rocminfo";
+   sourceRoot = "${finalAttrs.src.name}/projects/hip";
  
