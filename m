@@ -1,25 +1,24 @@
-From: "lucperkins" <lucperkins@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/librespeed: fix secrets option
-Date: Tue, 29 Dec 2026 17:11:10 +0000
-Message-ID: <609019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.bottombar: relax flit-core build-system
+Date: Tue, 29 Dec 2026 17:16:10 +0000
+Message-ID: <609025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609019
-X-GitHub-Login: lucperkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609025
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229171110.J-Cy6p2bGd6k53JtnO7ThszVenIn5uik9P8-vDk3jD0@z>
-
-This PR fixes a variety of issues caught by [systemd.nix](https://github.com/lucperkins/systemd.nix), including `ExecStart` being defined outside `serviceConfig`.
 
 ## Things done
+
+- Tracking: https://github.com/NixOS/nixpkgs/issues/607761
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
@@ -48,5 +47,5 @@ This PR fixes a variety of issues caught by [systemd.nix](https://github.com/luc
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609019
-base-commit: 398eaa1f55ba5d7f82e2dd9189508ff4a4f8c1d7
+GitHub: https://github.com/NixOS/nixpkgs/pull/609025
+base-commit: 41569195fdf8c41e6620968f5df4b965c9b92e51
