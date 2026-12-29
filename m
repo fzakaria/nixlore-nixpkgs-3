@@ -1,17 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "kdeldycke" <kdeldycke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{distrax,rlax}: relax flit-core build-system
-Date: Tue, 29 Dec 2026 16:59:04 +0000
-Message-ID: <608998.c8193121787@nixpkgs.nixlore.dev>
-In-Reply-To: <608998@nixpkgs.nixlore.dev>
-References: <608998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] meta-package-manager: 8.3.1 -> 8.4.0
+Date: Tue, 29 Dec 2026 16:59:28 +0000
+Message-ID: <606043.c8193132813@nixpkgs.nixlore.dev>
+In-Reply-To: <606043@nixpkgs.nixlore.dev>
+References: <606043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608998#issuecomment-8193121787
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606043#issuecomment-8193132813
+X-GitHub-Login: kdeldycke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/ab6ae1ae-7e2b-49fe-8075-0b62c25e154f
-
-rip, didn't make it in time :sweat_smile:
+This is waiting on 2 other PRs to be merged:
+- https://github.com/NixOS/nixpkgs/pull/605972
+- https://github.com/NixOS/nixpkgs/pull/605976
