@@ -1,27 +1,26 @@
-From: "GirardR1006" <GirardR1006@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] captum: 0.8.0 -> 0.9.0
-Date: Tue, 29 Dec 2026 15:11:27 +0000
-Message-ID: <608962.c8189993711@nixpkgs.nixlore.dev>
-In-Reply-To: <608962@nixpkgs.nixlore.dev>
-References: <608962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/perl: Add a note about shifted line numbers
+Date: Tue, 29 Dec 2026 15:11:46 +0000
+Message-ID: <608966.r6546906258@nixpkgs.nixlore.dev>
+In-Reply-To: <608966@nixpkgs.nixlore.dev>
+References: <608966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608962#issuecomment-8189993711
-X-GitHub-Login: GirardR1006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608966#pullrequestreview-6546906258
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review pr 608962`
-Commit: `c5356f4b9ac561c78b0c5c30adee6aa39c321456`
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- python314Packages.captum
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
