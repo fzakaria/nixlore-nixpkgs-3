@@ -1,41 +1,25 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.imagesize: run tests
-Date: Wed, 30 Dec 2026 03:34:38 +0000
-Message-ID: <609260.patch.59f5aa2fc2f2@nixpkgs.nixlore.dev>
-In-Reply-To: <609260@nixpkgs.nixlore.dev>
-References: <609260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] clion: 2026.3.2 -> 2026.3.2.1
+Date: Tue, 29 Dec 2026 14:29:01 +0000
+Message-ID: <608948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609260/commits/59f5aa2fc2f2f791065ef9ce8ea2cc0eba313f8c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608948
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229142901.9EvUgKkXSJl_GK282vcryzltSvMHLXYFzWISlFX7IGY@z>
+
+Bot-based backport to `release-26.11`, triggered by a label in #606756.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
- pkgs/development/python-modules/imagesize/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/python-modules/imagesize/default.nix b/pkgs/development/python-modules/imagesize/default.nix
-index c9061854d9b1..6d6be062630e 100644
---- a/pkgs/development/python-modules/imagesize/default.nix
-+++ b/pkgs/development/python-modules/imagesize/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  pytestCheckHook,
-   setuptools,
- }:
- 
-@@ -21,6 +22,10 @@ buildPythonPackage (finalAttrs: {
- 
-   pythonImportsCheck = [ "imagesize" ];
- 
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-   meta = {
-     description = "Getting image size from png/jpeg/jpeg2000/gif file";
-     homepage = "https://github.com/shibukawa/imagesize_py";
+GitHub: https://github.com/NixOS/nixpkgs/pull/608948
+base-commit: a7543f9f9b56e7896f83f52c10704baeda6b1dd9
