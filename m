@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.select-undo-nvim: init at 0-unstable-2026-07-05
-Date: Tue, 29 Dec 2026 23:20:22 +0000
-Message-ID: <609184.merged.1798586422@nixpkgs.nixlore.dev>
-In-Reply-To: <609184@nixpkgs.nixlore.dev>
-References: <609184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastapi-mail: 1.6.8 -> 1.6.9
+Date: Tue, 29 Dec 2026 23:20:59 +0000
+Message-ID: <609140.merged.1798586459@nixpkgs.nixlore.dev>
+In-Reply-To: <609140@nixpkgs.nixlore.dev>
+References: <609140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609184
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609140
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5154a60db244781e2a0150308c52d724e58eda36.
+Merged into master as 6f27201eb4e5a8929db2ea238dc8118e56aa4e0b.
