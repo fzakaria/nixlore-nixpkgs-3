@@ -1,27 +1,15 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lib.options: add `optionToDoc`
+Subject: Re: [PATCH 0/3] libretro.{melonds,np2kai}: fix loading and darwin build
 Date: Tue, 29 Dec 2026 02:29:01 +0000
-Message-ID: <553364.rc5081176862@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4585319000@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4585319000@nixpkgs.nixlore.dev>
+Message-ID: <608225.merged.1798511341@nixpkgs.nixlore.dev>
+In-Reply-To: <608225@nixpkgs.nixlore.dev>
+References: <608225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5081176862
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608225
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -564,66 +575,480 @@ rec {
-> [...]
-> +          doc: subDocs: opt:
->            let
-> -            ss = opt.type.getSubOptions opt.loc;
-> +            tRes = typeToSchema' [ ] opt.type subDocs;
-> +            schema =
-> +              removeAttrs doc (nonStandardKeys ++ optional (doc.description == null) "description")
-> +              // tRes.schema
-> +              // optionalAttrs (opt ? default && isJsonValue opt.default) { default = opt.default; }
-
-Fixed in b220ba6abc34426cb2515844adeedea6e0e8e0b7
+Merged into master as 8c75857a9b626fbe06cdb78cf3e1d2bdbded4f08.
