@@ -1,22 +1,17 @@
-From: "SimplyMao" <SimplyMao@users.noreply.github.com>
+From: "id3v1669" <id3v1669@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niri: 26.04 -> 26.12
-Date: Tue, 29 Dec 2026 14:21:05 +0000
-Message-ID: <608936.rc5086890396@nixpkgs.nixlore.dev>
-In-Reply-To: <608936.patch.c1582503e7ba@nixpkgs.nixlore.dev>
-References: <608936@nixpkgs.nixlore.dev> <608936.patch.c1582503e7ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayshot: remove otakutyrant from maintainers
+Date: Tue, 29 Dec 2026 14:22:18 +0000
+Message-ID: <608852.r6546235428@nixpkgs.nixlore.dev>
+In-Reply-To: <608852@nixpkgs.nixlore.dev>
+References: <608852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608936#discussion_r5086890396
-X-GitHub-Login: SimplyMao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608852#pullrequestreview-6546235428
+X-GitHub-Login: id3v1669
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
-> @@ -77,11 +77,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      ++ lib.optional withSystemd "systemd";
->    buildNoDefaultFeatures = true;
->  
-> +  desktopItems = [ "${finalAttrs.src}/resources/rs.bxt.niri.desktop" ];
+Approved.
 
-share/applications/rs.bxt.niri.desktop is missing from the output. desktopItems needs copyDesktopItems in nativeBuildInputs.
+Reviewed-by: id3v1669 <id3v1669@users.noreply.github.com>
