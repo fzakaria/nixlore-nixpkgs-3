@@ -1,34 +1,15 @@
-From: "Luc Perkins" <lucperkins@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/meme-bingo-web: remove misspelled RestrictFilesystems
-Date: Tue, 29 Dec 2026 17:26:40 +0000
-Message-ID: <609030.patch.83acbba9de37@nixpkgs.nixlore.dev>
-In-Reply-To: <609030@nixpkgs.nixlore.dev>
-References: <609030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librepaper: init at 0.0.106
+Date: Tue, 29 Dec 2026 17:27:49 +0000
+Message-ID: <608691.c8193949847@nixpkgs.nixlore.dev>
+In-Reply-To: <608691@nixpkgs.nixlore.dev>
+References: <608691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609030/commits/83acbba9de37c8e603b87f4b450b5ecba0d18a81
-X-GitHub-Login: lucperkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608691#issuecomment-8193949847
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.6)
----
- nixos/modules/services/web-apps/meme-bingo-web.nix | 4 ----
- 1 file changed, 4 deletions(-)
-
-diff --git a/nixos/modules/services/web-apps/meme-bingo-web.nix b/nixos/modules/services/web-apps/meme-bingo-web.nix
-index 83d9bbdc04e9..f325f8cdc3c5 100644
---- a/nixos/modules/services/web-apps/meme-bingo-web.nix
-+++ b/nixos/modules/services/web-apps/meme-bingo-web.nix
-@@ -109,10 +109,6 @@ in
-           "AF_INET"
-           "AF_INET6"
-         ];
--        RestrictFilesystems = [
--          "@basic-api"
--          "~sysfs"
--        ];
-         RestrictNamespaces = true;
-         RestrictRealtime = true;
-         SystemCallArchitectures = "native";
+@vincentarelbundock Heya ! It would be nice to have your feedback about this, let me know if you can have a look.
