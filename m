@@ -1,63 +1,63 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: Git v3 breaking changes planning
-Date: Mon, 28 Sep 2026 15:40:12 +0000
-Message-ID: <567918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/grub: only load efi_uga on x86
+Date: Tue, 29 Dec 2026 21:10:45 +0000
+Message-ID: <609121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567918
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609121
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260928154012.pwQ5PsTZgV_wWHMl-pQ6_z-a14QZ3eNhaXFWsb9_G4g@z>
+Message-ID: <20261229211045.Y8Kz2skv40SeAbxkE7S-FC0pgezSkvyfq6yfnEDmj0g@z>
 
-Git v3.0 is coming. As of 28 September 2026, Git upstream have not agreed or committed to any particular date, but spring 2027 has been proposed. This version will introduce a bunch of breaking changes for _a lot_ of the Nixpkgs ecosystem, especially `fetchgit`, so I'm raising this issue to track what those are and how we're resolving them.
+nixos/grub: only load efi_uga on x86
 
-More context and background
-Quoting Johannes Schindelin's summary from the Git Contributor Summit <https://lore.kernel.org/git/5cc325c6-579e-4fed-7071-a3ff98d51ccb@gmx.de>:
+This was found via auditing Aurora Linux and determining this is a pretty
+clear bug and easy fix. 'efi_uga' is not built and cannot be built for
+aarch64-linux.
 
-> The proposed target is spring 2027: v2.56 in September 2026, v2.98 in December, then v2.99 and v3.0 next spring. The jump in version numbers is intended to signal the approaching breaking changes. March and April were both mentioned; the precise timing is not settled.
->
-> There was agreement on releasing v2.99.1 and v3.0 together, differing only in the BREAKING_CHANGES (v3.0 switches them on). That keeps the transition separate from another round of feature development.
-
-The v2.99 version provides an escape hatch if we need it, and it seems likely that someone in the OSS community will keep providing support and patches for v2.99 for at least several years. I expect Nixpkgs will want to provide `git2` packages once v3.0 comes out. Nonetheless, I'd prefer us to stay on the fully supported upstream release as much as possible, which means working out how we deal with all the breaking changes.
-
-I'll raise separate issues for separate problems / decision points / &c, and try to keep this top-level issue updated with links and references as appropriate. If you find a problem, feel free to note it here and/or raise a separate issue.
-
-This is my first attempt at running this sort of big project in Nixpkgs. I'm very happy to take hints and suggestions on how to handle things if you think there's anything I'm missing! Feel free to comment here or reach out to me privately.
-
-## Critical fixes
-
-* [x] Rust support: #567405 (@winterqt)
-* [ ] Build failures:
-    * [ ] `test.fetchgit` + `fetchgit { leaveDotGit = true; ... }`: #571319
-    * [x] `python3Packages.dunamai`: #571330 / #574373
-    * [ ] `git-lfs`: #571745  / #587608
-    * [ ] `nix`/`nix-functional-tests`: #571765
-    * [ ] `python3Packages.dulwich`: #574788
-    * [x] `flutter`: #575366 / #575372
-    * [ ] `python3Packages.uv-dynamic-versioning`: #587100
-    * [ ] `fetchgit` with upstream default hash format change: #589545
-* [ ] External dependencies:
-    * [x] `nix` flakes lack support for git with sha256: NixOS/nix#9980 / NixOS/nix#14526
-
-## Optional extras
-
-* [x] Allow building Git v2 packages with breaking features enabled: #567771 (@me-and)
-* [x] Ensure Rust support: #572076
-* [ ] Support fetching sha256-based Git repositories: #584087
-
-## Decisions / planning / philosophy
-
-* [ ] Scheduling and release planning: #570457
-* [ ] Identify blocking problems: #571767
-* [ ] Handling build failures in `pkgsArocc`: #574360 (might move to "critical fixes" or "optional extras" depending on discussions in that issue)
-
-Tagging relevant parties:
-
-* Git maintainers: @wmertens @kashw2 @me-and @philiptaron @zivarah
-* fetchgit: ...?
-* Others: @winterqt, ...?
+Assisted-by: Claude Code (Claude Opus 5.6)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/567918
+
+I don't think docs updates are warranted, this mostly constitutes a correctness
+fix, and was otherwise basically broken.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609121
+base-commit: 6a11d0bb46ea07afb6bbf5a9a8897eb00f1645bb
