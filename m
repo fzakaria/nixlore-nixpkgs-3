@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "pranav-sivaraman" <pranav-sivaraman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agent-browser: 0.41.1 -> 0.45.0
-Date: Tue, 29 Dec 2026 14:28:58 +0000
-Message-ID: <598260.merged.1798554538@nixpkgs.nixlore.dev>
-In-Reply-To: <598260@nixpkgs.nixlore.dev>
-References: <598260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-boot: handle empty /etc/machine-id
+Date: Tue, 29 Dec 2026 14:29:01 +0000
+Message-ID: <605193.c8188777283@nixpkgs.nixlore.dev>
+In-Reply-To: <605193@nixpkgs.nixlore.dev>
+References: <605193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598260
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605193#issuecomment-8188777283
+X-GitHub-Login: pranav-sivaraman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96e164cfcd1c06c34c8572f81518478ba7d342e4.
+>  bootctl install tries to write /etc/kernel/entry-token and hits the read-only /etc
+
+So after applying this fix I did hit this and there was a fix in `systemd` that handled this edge case https://github.com/systemd/systemd/pull/44843. Current version of `systemd` in nixpkgs does not have this patch, but I have verified that patching `systemd` will then fix this issue.
