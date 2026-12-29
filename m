@@ -1,28 +1,38 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.mypyllant: 0.9.27 -> 0.9.28
+Subject: [PATCH 1/2] python3Packages.alibabacloud-tea-openapi: 0.4.9 -> 0.4.10
 Date: Tue, 29 Dec 2026 22:06:54 +0000
-Message-ID: <609101.c8201421785@nixpkgs.nixlore.dev>
-In-Reply-To: <609101@nixpkgs.nixlore.dev>
-References: <609101@nixpkgs.nixlore.dev>
+Message-ID: <609157.patch.68f168791aab@nixpkgs.nixlore.dev>
+In-Reply-To: <609157@nixpkgs.nixlore.dev>
+References: <609157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609101#issuecomment-8201421785
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609157/commits/68f168791aab8c6233c02aad190a179dee3e24a2
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609101`
-Commit: `a29f562ca4ca60eb11076ea9f310ca82179ca57b`
-
 ---
-### `x86_64-linux`
+ .../python-modules/alibabacloud-tea-openapi/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  ✅ 2 packages built:
-
-- python314Packages.mypyllant
-- home-assistant-custom-components.mypyllant
+diff --git a/pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix b/pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix
+index 9a4766be1fac..879eac3fb4b7 100644
+--- a/pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix
++++ b/pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix
+@@ -12,13 +12,13 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "alibabacloud-tea-openapi";
+-  version = "0.4.9";
++  version = "0.4.10";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "alibabacloud_tea_openapi";
+     inherit (finalAttrs) version;
+-    hash = "sha256-sf9ZwH5lGH1cvjYQ7jT6T5yaElZGSv0r8f7y0WcBpYs=";
++    hash = "sha256-BPEXU6K12b3YkYTNV0c5ewAE+ewInjy/+ALNAwvhADY=";
+   };
+ 
+   pythonRelaxDeps = [ "cryptography" ];
