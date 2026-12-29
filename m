@@ -1,30 +1,35 @@
 From: "samuelskovbakke" <samuel@skovbakke.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fetch: remove ghastrum as maintainer
-Date: Tue, 29 Dec 2026 12:21:28 +0000
-Message-ID: <608908.patch.5590d4c47bd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: remove ghastrum
+Date: Tue, 29 Dec 2026 12:21:29 +0000
+Message-ID: <608908.patch.3f00f84bf750@nixpkgs.nixlore.dev>
 In-Reply-To: <608908@nixpkgs.nixlore.dev>
 References: <608908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608908/commits/5590d4c47bd6e399eeccee5b926ae267e3232f64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608908/commits/3f00f84bf7502f8b190db0ee87310a075726e079
 X-GitHub-Login: samuelskovbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fe/fetch/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ maintainers/maintainer-list.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/by-name/fe/fetch/package.nix b/pkgs/by-name/fe/fetch/package.nix
-index ef692c623502..d2e5312a9133 100644
---- a/pkgs/by-name/fe/fetch/package.nix
-+++ b/pkgs/by-name/fe/fetch/package.nix
-@@ -39,7 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/areofyl/fetch/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.isc;
-     maintainers = with lib.maintainers; [
--      ghastrum
-       samuelskovbakke
-     ];
-     mainProgram = "fetch";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ba1c9b8ff973..c0e499e2401c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10774,12 +10774,6 @@
+     githubId = 3217744;
+     name = "Peter Ferenczy";
+   };
+-  ghastrum = {
+-    name = "Dennis Malmin";
+-    email = "dennis.malmin@tuta.com";
+-    github = "Ghastrum";
+-    githubId = 276720856;
+-  };
+   ghostbuster91 = {
+     name = "Kasper Kondzielski";
+     email = "kghost0@gmail.com";
