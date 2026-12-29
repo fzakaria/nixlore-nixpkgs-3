@@ -1,15 +1,15 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] heaptrack: 1.5.0-unstable-2025-07-21 -> 1.5.0-unstable-2026-12-19
-Date: Tue, 29 Dec 2026 19:08:13 +0000
-Message-ID: <606759.c8196727399@nixpkgs.nixlore.dev>
-In-Reply-To: <606759@nixpkgs.nixlore.dev>
-References: <606759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] voxtype: add OSD frontends, fix PATH wrapping, enable upstream features
+Date: Tue, 29 Dec 2026 19:08:24 +0000
+Message-ID: <542882.c8196732340@nixpkgs.nixlore.dev>
+In-Reply-To: <542882@nixpkgs.nixlore.dev>
+References: <542882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606759#issuecomment-8196727399
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542882#issuecomment-8196732340
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! That was quick
+they also cleaned up their fork so i guess yes
