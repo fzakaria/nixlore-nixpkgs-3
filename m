@@ -1,15 +1,17 @@
-From: "haansn08" <haansn08@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] canon-cups-ufr2: symlink driver into FHS wrapper instead of copying
-Date: Tue, 29 Dec 2026 16:40:19 +0000
-Message-ID: <605090.c8192581095@nixpkgs.nixlore.dev>
-In-Reply-To: <605090@nixpkgs.nixlore.dev>
-References: <605090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.azahar: init at 2127.1.1
+Date: Tue, 29 Dec 2026 16:40:56 +0000
+Message-ID: <608889.r6548091623@nixpkgs.nixlore.dev>
+In-Reply-To: <608889@nixpkgs.nixlore.dev>
+References: <608889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605090#issuecomment-8192581095
-X-GitHub-Login: haansn08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608889#pullrequestreview-6548091623
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
