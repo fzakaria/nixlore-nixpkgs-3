@@ -1,63 +1,44 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.numpy: 2.5.5 -> 2.6.0
-Date: Tue, 29 Dec 2026 10:50:51 +0000
-Message-ID: <608874.patch.e688a4eb0d40@nixpkgs.nixlore.dev>
-In-Reply-To: <608874@nixpkgs.nixlore.dev>
-References: <608874@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_fex:_Add_patch_for_compat_with_64=E2=80=90bit_time_?= =?utf-8?q?types_on_x86-32?=
+Date: Tue, 29 Dec 2026 10:51:38 +0000
+Message-ID: <608875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608874/commits/e688a4eb0d40b4fae678e85ac30e386564938aa2
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608875
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/numpy/numpy/compare/v2.5.5...v2.6.0
+Will be broken by #578642. Draft because upstream seems active, so pending conversion to `fetchpatch`. (We can wait because #578642 needs to go to staging.)
 
-Changelog: https://github.com/numpy/numpy/releases/tag/v2.6.0
+cc @K900 not sure what you want to do about this.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`. (Ran Steam and some games in muvm+fex with time64 stuff and this, works)
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/numpy/default.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
-
-diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-index 31d968466728..cfe79f3bff5f 100644
---- a/pkgs/development/python-modules/numpy/default.nix
-+++ b/pkgs/development/python-modules/numpy/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   python,
-   buildPythonPackage,
-   writeTextFile,
-@@ -41,7 +40,7 @@ assert blas.isILP64 == lapack.isILP64;
- 
- buildPythonPackage (finalAttrs: {
-   pname = "numpy";
--  version = "2.5.5";
-+  version = "2.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -49,19 +48,9 @@ buildPythonPackage (finalAttrs: {
-     repo = "numpy";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-I7miNrY1occ/HcT2Ib55kVw3PS2GyfrE3t1M0JEXgv0=";
-+    hash = "sha256-tUsbMmPYITUJTkoCcD7sSckmZvUnQXYnlDJIYiyjO4E=";
-   };
- 
--  patches = [
--    # Fix for test failure on i686. Remove with next release.
--    # Upstream report: https://github.com/numpy/numpy/issues/32060
--    # Upstream PR: https://github.com/numpy/numpy/pull/32064
--    (fetchpatch {
--      url = "https://github.com/numpy/numpy/commit/0e1dce62e27f79be9d6552487787a19b7f95cfbf.patch";
--      hash = "sha256-mQjf6y/mLSgx9+G70/r9U3VJg5zIrl/6ANQhpP2LGmg=";
--    })
--  ];
--
-   postPatch = ''
-     # remove needless reference to full Python path stored in built wheel
-     substituteInPlace numpy/meson.build \
+GitHub: https://github.com/NixOS/nixpkgs/pull/608875
+base-commit: 931b2a18dc6f17bed84adbfc8945e13918635073
