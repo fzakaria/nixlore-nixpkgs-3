@@ -1,43 +1,36 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "v-lnrs" <v-lnrs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gsd: replace with opengsd 1.24.2
-Date: Tue, 29 Dec 2026 11:54:33 +0000
-Message-ID: <581972.c8184609436@nixpkgs.nixlore.dev>
-In-Reply-To: <581972@nixpkgs.nixlore.dev>
-References: <581972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mox: 0.0.17 -> 0.0.18
+Date: Tue, 29 Dec 2026 11:54:50 +0000
+Message-ID: <608901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581972#issuecomment-8184609436
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608901
+X-GitHub-Login: v-lnrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Minor version bump with security fixes [source](https://github.com/mjl-/mox/releases/tag/v0.0.18)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 581972 --checkout commit --package opengsd`
-Commit: `6113f432f51db09f74ab9acc4f0f0f06a5301259`
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- opengsd
-
-Package checks from this review result, tested on x86_64-linux only:
-```console
-$ /home/otavio/.cache/nixpkgs-review/pr-581972-4/results/opengsd-x86_64-linux/bin/gsd --version
-1.24.2
-$ /home/otavio/.cache/nixpkgs-review/pr-581972-4/results/opengsd-x86_64-linux/bin/gsd --help
-GSD v1.24.2 — Git Ship Done
-https://opengsd.net
-
-Usage: gsd [options] [message...]
-```
-The help command printed all options and exited 0. The `gsd` alias evaluates to `opengsd`; no passthru tests are defined. Node.js is 26.15.1. `git diff --check` passed.
-
-The checkout log and report both identify head `6113f432f51db09f74ab9acc4f0f0f06a5301259`. The 27.05 release notes now describe the replacement, alias, and relevant configuration changes.
-
-Assisted-by: Codex (gpt-6.1-sol)
+GitHub: https://github.com/NixOS/nixpkgs/pull/608901
+base-commit: 433df30abc8fac2398709c4174475d165a6e59ea
