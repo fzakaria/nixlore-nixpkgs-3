@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pixelmatch: use fetchFromGitHub
-Date: Tue, 29 Dec 2026 03:02:27 +0000
-Message-ID: <608308.merged.1798513347@nixpkgs.nixlore.dev>
-In-Reply-To: <608308@nixpkgs.nixlore.dev>
-References: <608308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libserdes: 8.3.0 -> 8.4.1
+Date: Tue, 29 Dec 2026 03:03:02 +0000
+Message-ID: <593741.c8172469147@nixpkgs.nixlore.dev>
+In-Reply-To: <593741@nixpkgs.nixlore.dev>
+References: <593741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608308
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593741#issuecomment-8172469147
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7407b9cfd1f2cade76d01672691dd1d0b775c905.
+https://github.com/confluentinc/libserdes/issues/68
