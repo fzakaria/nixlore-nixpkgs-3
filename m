@@ -1,27 +1,27 @@
-From: "sini" <sini@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.types, nixos/autorandr: fix merging of matrixOf types
-Date: Tue, 29 Dec 2026 15:51:57 +0000
-Message-ID: <589721.rc5087891727@nixpkgs.nixlore.dev>
-In-Reply-To: <589721.rc5085333809@nixpkgs.nixlore.dev>
-References: <589721@nixpkgs.nixlore.dev> <589721.rc5085333809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cuda-core.gpuCheck: limit mocked fstat failures to the cache file
+Date: Tue, 29 Dec 2026 15:52:40 +0000
+Message-ID: <608558.c8191206395@nixpkgs.nixlore.dev>
+In-Reply-To: <608558@nixpkgs.nixlore.dev>
+References: <608558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721#discussion_r5087891727
-X-GitHub-Login: sini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608558#issuecomment-8191206395
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -98,18 +98,24 @@ let
-> [...]
->        binOp =
->          a: b:
->          let
->            merged = a.elemType.typeMerge b.elemType.functor;
->          in
-> -        if merged == null then null else { elemType = merged; };
-> +        # This helper cannot merge parameters other than elemType, so it requires them to be equal.
-> +        if removeAttrs a [ "elemType" ] != removeAttrs b [ "elemType" ] || merged == null then
+## `nixpkgs-review` result
 
-I've restored `binOp` to its previous shape. `matrixOf` now overrides it and compares n and m itself.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608558 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python3Packages.cuda-core.gpuCheck`
+Commit: `c05ad5b60407652f48cf11d19f57c7ca1f8e5f06`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- python3Packages.cuda-core.gpuCheck
