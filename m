@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] bitwarden-directory-connector{,-cli}: add anish as maintainer
+Subject: [PATCH 09/23] bitwarden-directory-connector: fail on unsupported Node versions
 Date: Tue, 29 Dec 2026 22:17:25 +0000
-Message-ID: <609168.patch.51795eb3bca0@nixpkgs.nixlore.dev>
-In-Reply-To: <609168@nixpkgs.nixlore.dev>
-References: <609168@nixpkgs.nixlore.dev>
+Message-ID: <609169.patch.7d9569b9ec3a@nixpkgs.nixlore.dev>
+In-Reply-To: <609169@nixpkgs.nixlore.dev>
+References: <609169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609168/commits/51795eb3bca0c0ffdc4dc82806805e1d0a4ab87d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609169/commits/7d9569b9ec3ae272d5c5fc74ac0879598772031a
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,14 +18,14 @@ Signed-off-by: Anish Pallati <i@anish.land>
  1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-index 4580e83a6ddb..99f037ce88d2 100644
+index 4b430ec4fe92..6f93d186f11b 100644
 --- a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
 +++ b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-@@ -153,6 +153,7 @@ buildNpmPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       Silver-Golden
-       SuperSandro2000
-+      anish
-     ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     mainProgram = finalAttrs.pname;
+@@ -58,6 +58,7 @@ buildNpmPackage (finalAttrs: {
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+ 
+   makeCacheWritable = true;
++  npmFlags = [ "--engine-strict" ];
+   npmBuildScript = if cli then "build:cli:prod" else "build:dist";
+ 
+   preBuild = ''
