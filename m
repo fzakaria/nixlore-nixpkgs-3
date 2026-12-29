@@ -1,42 +1,52 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] sing-box: 1.14.7 -> 1.14.8
-Date: Tue, 29 Dec 2026 06:00:51 +0000
-Message-ID: <608808.c8176144471@nixpkgs.nixlore.dev>
-In-Reply-To: <608808@nixpkgs.nixlore.dev>
-References: <608808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blint: fix build on darwin
+Date: Tue, 29 Dec 2026 03:38:35 +0000
+Message-ID: <608792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608808#issuecomment-8176144471
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608792
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229033835.tfhNDdVdIMlWEspmCbq_PI9yXRno4JtSrKaxpCXgTR4@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Fixing the build https://hydra.nixos.org/build/358188486
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+## Things done
 
-Command: `nixpkgs-review pr 608808 --tests`
-Commit: [`1c0bc3f834f35d84977c0855ab048d2de42e4240`](https://github.com/NixOS/nixpkgs/commit/1c0bc3f834f35d84977c0855ab048d2de42e4240) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1c0bc3f834f35d84977c0855ab048d2de42e4240..pull/608808/head))
-Merge: [`ef502e702dcd9a54076444e485f38eef4ee6eee4`](https://github.com/NixOS/nixpkgs/commit/ef502e702dcd9a54076444e485f38eef4ee6eee4)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @Prince213 (25235514)
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/52459965761/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 test built:
-
-- sing-box.tests.sing-box
-:white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- sing-box
-:grey_question: 1 package not supported on this runner:
-
-- sing-box.tests.sing-box
+GitHub: https://github.com/NixOS/nixpkgs/pull/608792
+base-commit: ee1394c2db38df628588ca0fc39e5d17fc73247d
