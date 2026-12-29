@@ -1,34 +1,34 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] blint: fix build on darwin
-Date: Tue, 29 Dec 2026 05:37:10 +0000
-Message-ID: <608792.c8175657462@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 06:13:35 +0000
+Message-ID: <608792.c8176421125@nixpkgs.nixlore.dev>
 In-Reply-To: <608792@nixpkgs.nixlore.dev>
 References: <608792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608792#issuecomment-8175657462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608792#issuecomment-8176421125
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229053710.VJI7oTAhBU6Rsqltu35axX6SpMk0UtJ9rYDeN5A0VsY@z>
+Message-ID: <20261229061335.HWqL3VaoNX6Y0fYgItZEdKJprNnYSV8XJzgwKs8WNng@z>
 
-## :x: `npb` result for [#608792](https://github.com/NixOS/nixpkgs/pull/608792)
+## :white_check_mark: `npb` result for [#608792](https://github.com/NixOS/nixpkgs/pull/608792)
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/52456450921/attempts/1
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/52461138952/attempts/1
 
-#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · c2698eb1935d3a8a4fa753ff23287dd7b7cafdd9 → c2698eb1935d3a8a4fa753ff23287dd7b7cafdd9\* (`aarch64-linux`, `x86_64-linux`)
+#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · ee1394c2db38df628588ca0fc39e5d17fc73247d → ee1394c2db38df628588ca0fc39e5d17fc73247d\* (`aarch64-linux`, `x86_64-linux`)
 
 Expand this for more info
 
 To reproduce this, run:
 ```sh
-npb -s aarch64-linux -s x86_64-linux --base c2698eb1935d3a8a4fa753ff23287dd7b7cafdd9 --head c2698eb1935d3a8a4fa753ff23287dd7b7cafdd9 --patch /dev/stdin <<'PATCH'
+npb -s aarch64-linux -s x86_64-linux --base ee1394c2db38df628588ca0fc39e5d17fc73247d --head ee1394c2db38df628588ca0fc39e5d17fc73247d --patch /dev/stdin <<'PATCH'
 diff --git a/pkgs/by-name/bl/blint/package.nix b/pkgs/by-name/bl/blint/package.nix
-index 17263c7cecfaec2a6aa0604c6079a6139826e3e7..20e59dd2459ce36d16c6a1cfd4625e0270103af4 100644
+index 17263c7cecfaec2a6aa0604c6079a6139826e3e7..b8891bfc9a81b97b6cfc1cfd3221abd6981094ec 100644
 --- a/pkgs/by-name/bl/blint/package.nix
 +++ b/pkgs/by-name/bl/blint/package.nix
-@@ -8,18 +8,20 @@
+@@ -8,6 +8,8 @@
    # tests
    runCommand,
    jq,
@@ -37,20 +37,6 @@ index 17263c7cecfaec2a6aa0604c6079a6139826e3e7..20e59dd2459ce36d16c6a1cfd4625e02
  }:
  
  python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "blint";
--  version = "4.0.1";
-+  version = "4.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "owasp-dep-scan";
-     repo = "blint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bNPJjH3L0r4KXrKA4nVhykRe3arKCxPZVYtPvKVwR60=";
-+    hash = "sha256-GRQuX+XOJuEF1kJpJDaCChQnHNGlgwRNG92veITATBc=";
-   };
- 
-   build-system = [
 @@ -54,20 +56,49 @@ python3Packages.buildPythonApplication (finalAttrs: {
      "blint"
    ];
@@ -121,19 +107,15 @@ PATCH
 ---
 ### `aarch64-linux`
 
-✅ → ❌ · 1 package
-- `blint`
-
-✅ → 🚫 · 1 package
+✅ → ✅ · 2 packages
 - `blint.tests`
+- `blint`
 
 ---
 
 ---
 ### `x86_64-linux`
 
-✅ → ❌ · 1 package
-- `blint`
-
-✅ → 🚫 · 1 package
+✅ → ✅ · 2 packages
 - `blint.tests`
+- `blint`
