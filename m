@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "mirdukkkkk" <mirdukkkkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnomeExtensions.auto-accent-colour: Missing `gjs` runtime dependency
-Date: Tue, 29 Dec 2026 09:14:43 +0000
-Message-ID: <547995.closed.1798535683@nixpkgs.nixlore.dev>
-In-Reply-To: <547995@nixpkgs.nixlore.dev>
-References: <547995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iloader: 2.4.5 -> 2.4.8
+Date: Tue, 29 Dec 2026 09:15:05 +0000
+Message-ID: <608841.r6542625724@nixpkgs.nixlore.dev>
+In-Reply-To: <608841@nixpkgs.nixlore.dev>
+References: <608841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547995
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608841#pullrequestreview-6542625724
+X-GitHub-Login: mirdukkkkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: mirdukkkkk <mirdukkkkk@users.noreply.github.com>
