@@ -1,18 +1,17 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/niri: support oo7 as secret service
-Date: Tue, 29 Dec 2026 19:16:27 +0000
-Message-ID: <608972.r6550069137@nixpkgs.nixlore.dev>
-In-Reply-To: <608972@nixpkgs.nixlore.dev>
-References: <608972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.11] qq: 3.2.34-2026-09-24/7.0.2-2026-09-24 -> 3.2.36-2026-12-16/7.0.6-2026-12-16
+Date: Tue, 29 Dec 2026 19:49:23 +0000
+Message-ID: <607286.c8197849975@nixpkgs.nixlore.dev>
+In-Reply-To: <607286@nixpkgs.nixlore.dev>
+References: <607286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608972#pullrequestreview-6550069137
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607286#issuecomment-8197849975
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229191627.c9FYZ5iGMGtThn_nQszGgH2jFfSiV3v4tjn2atEnj40@z>
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: repparw <repparw@users.noreply.github.com>
+https://discourse.nixos.org/t/nixpkgs-monorepo-maintenance-is-overloaded-proposal-to-move-regular-applications-to-nur-style-maintainer-namespaces/82024/1
