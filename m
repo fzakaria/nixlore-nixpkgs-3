@@ -1,15 +1,28 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] execline: prepend target triple to pkg-config calls when cross
-Date: Mon, 14 Dec 2026 16:51:53 +0000
-Message-ID: <560025.c7706793337@nixpkgs.nixlore.dev>
-In-Reply-To: <560025@nixpkgs.nixlore.dev>
-References: <560025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.options: add `optionToDoc`
+Date: Tue, 29 Dec 2026 02:28:59 +0000
+Message-ID: <553364.rc5081176670@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4585490827@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4585490827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560025#issuecomment-7706793337
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5081176670
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229022859.drFM_6cOE7hFBp1akVDIM5mbNAteAarzt9QX9Pj1c0k@z>
 
-@telent do you plan to progress this PR?
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -564,66 +575,480 @@ rec {
+> [...]
+> +            anyOf = flattenAnyOf (map (r: r.schema) results);
+> +          };
+> +          referenced = concatMap (r: r.referenced) results;
+> +          defs = foldl' (acc: r: acc // r.defs) { } results;
+> +        };
+> +
+> +        base =
+> +          if hasInfix "int" name then
+
+Fixed in b8604bf5f45cb0e19e9fa8723130b6897cd1156a
