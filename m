@@ -1,15 +1,27 @@
-From: "RealDaroche" <RealDaroche@users.noreply.github.com>
+From: "bodharma" <bodharma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/minecraft-server: systemd hardening may be too restrictive
-Date: Tue, 29 Dec 2026 16:38:30 +0000
-Message-ID: <601486.closed.1798562310@nixpkgs.nixlore.dev>
-In-Reply-To: <601486@nixpkgs.nixlore.dev>
-References: <601486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/k3s: preserve string types in YAML manifests
+Date: Tue, 29 Dec 2026 16:38:53 +0000
+Message-ID: <608946.rc5088398496@nixpkgs.nixlore.dev>
+In-Reply-To: <608946.rc5088199695@nixpkgs.nixlore.dev>
+References: <608946@nixpkgs.nixlore.dev> <608946.rc5088199695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601486
-X-GitHub-Login: RealDaroche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608946#discussion_r5088398496
+X-GitHub-Login: bodharma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/cluster/rancher/default.nix b/nixos/modules/services/cluster/rancher/default.nix
+> @@ -30,7 +30,22 @@ let
+> [...]
+> +          in
+> +          format
+> +          // {
+> +            generate =
+> +              name: value:
+> +              pkgs.runCommand name { } ''
+> +                # K3s cannot parse the YAML 1.1 version directive.
+> +                sed '1{/^%YAML 1\.1$/d;}' ${format.generate name value} > "$out"
+
+sure, sir, working on it
