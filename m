@@ -1,52 +1,40 @@
-From: "sebsgent" <sebsgent@users.noreply.github.com>
+From: "sebsgent" <sebsgent@seberm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clboss: 0.17.3 -> 0.17.4
-Date: Tue, 29 Dec 2026 09:39:58 +0000
-Message-ID: <608857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clboss: 0.17.3 -> 0.17.4
+Date: Tue, 29 Dec 2026 09:39:59 +0000
+Message-ID: <608857.patch.7df59b428b41@nixpkgs.nixlore.dev>
+In-Reply-To: <608857@nixpkgs.nixlore.dev>
+References: <608857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608857/commits/7df59b428b419e90e4a69015b526504edb89a660
 X-GitHub-Login: sebsgent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/ksedgwic/clboss/releases/tag/v0.17.4
-Diff: https://github.com/ksedgwic/clboss/compare/v0.17.3...v0.17.4
-
-From the release notes:
-
-> A fee limit for swap services is on by default.  The option `clboss-swap-max-provider-fee-ppm` defaults to 20000, 2% of the amount sent; nothing limited it before.
-
-> With the default settings SATS Routing and Middle Way are used next to `boltz.exchange`, and the fee limit of 2% applies.
-
-> Upgrade the `xrebalance` plugin to v0.4.11 or later.  v0.4.11 has a security fix, and the README names it as the minimum version.
-
-Upstream `make check` (x86_64-linux, `NIX_CFLAGS_COMPILE=-Wno-error=array-bounds`, see https://github.com/ksedgwic/clboss/issues/413):
-
-    # TOTAL: 127   # PASS: 127   # FAIL: 0
-    # TOTAL: 3     # PASS: 3     # FAIL: 0
-    # TOTAL: 2     # PASS: 2     # FAIL: 0
+Changelog: https://github.com/ksedgwic/clboss/releases/tag/v0.17.4
 
 Assisted-by: Claude Code (Claude Opus 5.6)
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608857
-base-commit: 01d876537f5166b10bfed10b389eb2051fa50e38
+ pkgs/by-name/cl/clboss/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cl/clboss/package.nix b/pkgs/by-name/cl/clboss/package.nix
+index 948567cfd779..ee7c459259a4 100644
+--- a/pkgs/by-name/cl/clboss/package.nix
++++ b/pkgs/by-name/cl/clboss/package.nix
+@@ -13,12 +13,12 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "clboss";
+-  version = "0.17.3";
++  version = "0.17.4";
+ 
+   # The release tarball includes the pre-generated file `commit_hash.h` that is required for building
+   src = fetchzip {
+     url = "https://github.com/ksedgwic/clboss/releases/download/v${finalAttrs.version}/clboss-v${finalAttrs.version}.tar.gz";
+-    hash = "sha256-KAe9E1C68afnwKYyvPJubcKHNhJiIAqPH4/hQxk9Ugw=";
++    hash = "sha256-T27Klmb2ngqItRQmPSjT1KqCjO5EdYuD3KP+8nf8hX8=";
+   };
+ 
+   strictDeps = true;
