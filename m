@@ -1,53 +1,98 @@
-From: "greyxp1" <greyxp1@users.noreply.github.com>
+From: "greyxp1" <greyxp999@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/yazi: add shell integration wrapper
-Date: Tue, 29 Dec 2026 19:22:18 +0000
-Message-ID: <609073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/yazi: add shell integration wrapper
+Date: Tue, 29 Dec 2026 19:22:19 +0000
+Message-ID: <609073.patch.e43970dc17b3@nixpkgs.nixlore.dev>
+In-Reply-To: <609073@nixpkgs.nixlore.dev>
+References: <609073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609073/commits/e43970dc17b3199a32de01a66298f187b33e1e95
 X-GitHub-Login: greyxp1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wanted the `y` shell wrapper that changes directory when Yazi exits.
-
-`programs.yazi` now has `enableBashIntegration`, `enableFishIntegration`, `enableZshIntegration`, and `shellWrapperName` (defaulting to `"y"`), matching the wrapper recommended by Yazi's docs. They default to `true` like `programs.zoxide`, though let me know if you'd rather have them default to `false`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609073
-base-commit: c7b3bc850f18161e5bd7914e8f7a3b4902c38d74
+ nixos/modules/programs/yazi.nix | 55 +++++++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+
+diff --git a/nixos/modules/programs/yazi.nix b/nixos/modules/programs/yazi.nix
+index ffab1747d991..ee01f9dd6398 100644
+--- a/nixos/modules/programs/yazi.nix
++++ b/nixos/modules/programs/yazi.nix
+@@ -16,6 +16,21 @@ let
+     "keymap"
+     "vfs"
+   ];
++
++  bashIntegration = ''
++    function ${cfg.shellWrapperName}() {
++      local tmp cwd yazi_status
++      tmp="$(mktemp -t yazi-cwd.XXXXXX)" || return
++      command yazi "$@" --cwd-file="$tmp"
++      yazi_status=$?
++      IFS= read -r -d "" cwd < "$tmp" || :
++      if [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && [ -d "$cwd" ]; then
++        builtin cd -- "$cwd"
++      fi
++      command rm -f -- "$tmp"
++      return "$yazi_status"
++    }
++  '';
+ in
+ {
+   options.programs.yazi = {
+@@ -97,6 +112,27 @@ in
+       '';
+     };
+ 
++    enableBashIntegration = lib.mkEnableOption "Bash integration for Yazi" // {
++      default = true;
++    };
++
++    enableFishIntegration = lib.mkEnableOption "Fish integration for Yazi" // {
++      default = true;
++    };
++
++    enableZshIntegration = lib.mkEnableOption "Zsh integration for Yazi" // {
++      default = true;
++    };
++
++    shellWrapperName = lib.mkOption {
++      type = lib.types.str;
++      default = "y";
++      example = "yy";
++      description = ''
++        Name of the shell function that changes directory when Yazi exits.
++      '';
++    };
++
+   };
+ 
+   config = lib.mkIf cfg.enable {
+@@ -110,6 +146,25 @@ in
+           ;
+       })
+     ];
++
++    programs = {
++      bash.interactiveShellInit = lib.mkIf cfg.enableBashIntegration bashIntegration;
++      zsh.interactiveShellInit = lib.mkIf cfg.enableZshIntegration bashIntegration;
++      fish.shellFunctions.${cfg.shellWrapperName} = lib.mkIf cfg.enableFishIntegration {
++        modifiers.wraps = "yazi";
++        body = ''
++          set -l tmp (mktemp -t yazi-cwd.XXXXXX); or return
++          command yazi $argv --cwd-file="$tmp"
++          set -l yazi_status $status
++          set -l cwd
++          if read -z cwd < "$tmp"; and test "$cwd" != "$PWD"; and test -d "$cwd"
++            builtin cd -- "$cwd"
++          end
++          command rm -f -- "$tmp"
++          return $yazi_status
++        '';
++      };
++    };
+   };
+ 
+   meta = {
