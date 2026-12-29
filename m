@@ -1,12 +1,12 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/35] xcode-install: add meta.mainProgram
-Date: Tue, 29 Dec 2026 04:56:18 +0000
-Message-ID: <608806.patch.088ecd7ae515@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/35] python3Packages.inscriptis: fix meta.mainProgram
+Date: Tue, 29 Dec 2026 04:56:19 +0000
+Message-ID: <608806.patch.13e9e3976150@nixpkgs.nixlore.dev>
 In-Reply-To: <608806@nixpkgs.nixlore.dev>
 References: <608806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608806/commits/088ecd7ae515a3ea7f33d9de6b2f6ef51a632780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608806/commits/13e9e39761508067fffa56bfaba5e9812e278565
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: pi (DeepSeek V4.1 Flash)
 ---
- pkgs/by-name/xc/xcode-install/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/inscriptis/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/xc/xcode-install/package.nix b/pkgs/by-name/xc/xcode-install/package.nix
-index 04aeb82b1b11..7820e5bd7d04 100644
---- a/pkgs/by-name/xc/xcode-install/package.nix
-+++ b/pkgs/by-name/xc/xcode-install/package.nix
-@@ -12,6 +12,7 @@ bundlerApp {
-   passthru.updateScript = bundlerUpdateScript "xcode-install";
+diff --git a/pkgs/development/python-modules/inscriptis/default.nix b/pkgs/development/python-modules/inscriptis/default.nix
+index 3fb1e747349c..3a28a5dbac36 100644
+--- a/pkgs/development/python-modules/inscriptis/default.nix
++++ b/pkgs/development/python-modules/inscriptis/default.nix
+@@ -43,7 +43,7 @@ buildPythonPackage rec {
  
    meta = {
-+    mainProgram = "xcversion";
-     description = "Install and update your Xcodes automatically";
-     homepage = "https://github.com/xcpretty/xcode-install";
-     platforms = lib.platforms.unix;
+     description = "HTML to text converter";
+-    mainProgram = "inscript.py";
++    mainProgram = "inscript";
+     homepage = "https://github.com/weblyzard/inscriptis";
+     changelog = "https://github.com/weblyzard/inscriptis/releases/tag/${src.tag}";
+     license = lib.licenses.asl20;
