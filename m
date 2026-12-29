@@ -1,56 +1,56 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ihatemicroslop" <ihatemicroslop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-roborock: 7.26.1 -> 7.41.0
-Date: Mon, 28 Dec 2026 04:02:49 +0000
-Message-ID: <608326.c8138586523@nixpkgs.nixlore.dev>
-In-Reply-To: <608326@nixpkgs.nixlore.dev>
-References: <608326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.triton-cpu: init at 3.8.0
+Date: Tue, 29 Dec 2026 00:07:02 +0000
+Message-ID: <608739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326#issuecomment-8138586523
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608739
+X-GitHub-Login: ihatemicroslop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228040249.FZtgZcpxf3nVbC757pWgcqUQp8lOH0bGJmt89W8hH98@z>
+Message-ID: <20261229000702.BgGfdSWkeOYPW0baWPnrlDCcCAcNnjmxnwNpUbC8GxY@z>
 
-## `nixpkgs-review` result
+Assisted-by: Opencode / Deepseek v4,1 flash 1214
+adds pkgs/development/python-modules/triton-cpu/default.nix
+resolves #605750
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 608326`
-Commit: `e03a092c8a816384075d89fea58a5a7dac716325`
+
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- tests.home-assistant-components.roborock
-
-  ✅ 1 package built:
-
-- python314Packages.python-roborock
-
----
-
-tests.home-assistant-components.roborock
-<pre>    request[KEY_HASS_USER] = refresh_token.user
-
-tests/components/roborock/test_diagnostics.py::test_diagnostics
-  /build/source/homeassistant/components/http/auth.py:148: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
-  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
-    request[KEY_HASS_REFRESH_TOKEN_ID] = refresh_token.id
-
-tests/components/roborock/test_diagnostics.py::test_diagnostics
-  /build/source/homeassistant/components/http/auth.py:250: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
-  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
-    request[KEY_AUTHENTICATED] = authenticated
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
---------------------------- snapshot report summary ----------------------------
-1 snapshot failed. 140 snapshots passed. 121 snapshots unused.
-
-Re-run pytest with --snapshot-update to delete unused snapshots.
-=========================== short test summary info ============================
-FAILED tests/components/roborock/test_sensor.py::test_sensors - AssertionError: assert [+ received] == [- snapshot]
-=========== 1 failed, 312 passed, 2463 warnings in 97.73s (0:01:37) ============</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/608739
+base-commit: bdbafcd543caa80b3093dd1a93b5ee76d5f8fb86
