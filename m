@@ -1,17 +1,16 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: preserve string types in YAML manifests
-Date: Tue, 29 Dec 2026 16:31:13 +0000
-Message-ID: <608946.r6547831682@nixpkgs.nixlore.dev>
-In-Reply-To: <608946@nixpkgs.nixlore.dev>
-References: <608946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ilspycmd: fix version scripts and enable tests
+Date: Tue, 29 Dec 2026 16:31:27 +0000
+Message-ID: <596145.c8192325018@nixpkgs.nixlore.dev>
+In-Reply-To: <596145@nixpkgs.nixlore.dev>
+References: <596145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608946#pullrequestreview-6547831682
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596145#issuecomment-8192325018
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-To be honest, that suggestion for improvement is a bit old-fashioned. You could come up with something more modern.
+@tbaldwin-dev reminder :3
+I've been running nixpkgs with this patch since this PR was opened and I've had no issues
