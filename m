@@ -1,33 +1,54 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/neovim: add user documentation
-Date: Tue, 29 Dec 2026 17:19:05 +0000
-Message-ID: <608981.rc5088830565@nixpkgs.nixlore.dev>
-In-Reply-To: <608981.patch.559a09e9dd32@nixpkgs.nixlore.dev>
-References: <608981@nixpkgs.nixlore.dev> <608981.patch.559a09e9dd32@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.unicode: fix build by renaming from unicode-paracode
+Date: Tue, 29 Dec 2026 17:28:51 +0000
+Message-ID: <609031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608981#discussion_r5088830565
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609031
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229171905.FG3Rp2aza8bZy_CFesGMPopc5Iv_Me6MC3tOEsFmXSc@z>
+Message-ID: <20261229172851.aRZGGKh3TC7Cn0OcGf3oT-9tMCC26u-4fuTbm0Fy7nQ@z>
 
-> diff --git a/nixos/doc/manual/configuration/neovim.section.md b/nixos/doc/manual/configuration/neovim.section.md
-> @@ -0,0 +1,82 @@
-> +# Neovim {#sec-neovim}
-> +
-> +*This section documents how to configure Neovim as a user. For information on how to package plugins and lower-level details, see the [Neovim section of the Nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#neovim).*
-> +
-> +## Install Neovim {#sec-neovim-install}
-> +
-> +Neovim is best managed through its [`programs.neovim` options](https://search.nixos.org/options?query=neovim&type=options)
+Fixes "No package metadata was found for unicode-paracode" build failure due to `pythonMetadataCheckHook`.
 
-quibble: That's a matter of personal preference.
+See https://github.com/NixOS/nixpkgs/issues/608011
 
-suggestion:
+## Things done
 
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-```suggestion
-Neovim can be managed through its [`programs.neovim` options](https://search.nixos.org/options?query=neovim&type=options)
-```
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609031
+base-commit: 0b66095f02d3051735ac401476a9043e8a6e5381
