@@ -1,67 +1,85 @@
-From: "dezige131" <dezige131@users.noreply.github.com>
+From: "dezige131" <103154870+dezige131@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] piliplus: install upstream desktop entry
-Date: Tue, 29 Dec 2026 06:27:42 +0000
-Message-ID: <608824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] piliplus: install upstream desktop entry
+Date: Tue, 29 Dec 2026 06:27:43 +0000
+Message-ID: <608824.patch.c893d88d8570@nixpkgs.nixlore.dev>
+In-Reply-To: <608824@nixpkgs.nixlore.dev>
+References: <608824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608824/commits/c893d88d8570155df5980b4e3d0d3483f0007c0b
 X-GitHub-Login: dezige131
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229062742.hANsVQwmvJ5-jl_atXZ2zBEs4JIXakaUwTFRK0XkkqA@z>
+Message-ID: <20261229062743.6xNNIYFO-24EJhcIFgQ3ej3Jl5N2VXD8bqn4eLDavqY@z>
 
-Upstream `assets/linux/com.example.piliplus.desktop` (`217fb54f51f6764176319bbdedab2a7522d75401`):
-https://github.com/bggRGjQaUbCoE/PiliPlus/blob/217fb54f51f6764176319bbdedab2a7522d75401/assets/linux/com.example.piliplus.desktop
-
-```ini
-[Desktop Entry]
-Type=Application
-Name=PiliPlus
-Comment=A third-party Bilibili Client developed in Flutter
-Comment[zh_CN]=使用 Flutter 开发的 BiliBili 第三方客户端
-Exec=piliplus %u
-Icon=piliplus
-Terminal=false
-StartupWMClass=com.example.piliplus
-Categories=Video;AudioVideo;Player;
-MimeType=x-scheme-handler/bilibili;
-```
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Gemini)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608824
-base-commit: 01d876537f5166b10bfed10b389eb2051fa50e38
+ pkgs/by-name/pi/piliplus/package.nix | 23 ++++-------------------
+ 1 file changed, 4 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/by-name/pi/piliplus/package.nix b/pkgs/by-name/pi/piliplus/package.nix
+index 698ce537ac14..fe37427e78d3 100644
+--- a/pkgs/by-name/pi/piliplus/package.nix
++++ b/pkgs/by-name/pi/piliplus/package.nix
+@@ -2,8 +2,6 @@
+   lib,
+   fetchFromGitHub,
+   flutter347,
+-  makeDesktopItem,
+-  copyDesktopItems,
+   buildPackages,
+   gitMinimal,
+   powershell,
+@@ -18,7 +16,6 @@
+ let
+   flutter = flutter347;
+   srcInfo = lib.importJSON ./src-info.json;
+-  description = "Third-party Bilibili client developed in Flutter";
+   version = "2.2.1";
+ in
+ flutter.buildFlutterApplication {
+@@ -46,7 +43,6 @@ flutter.buildFlutterApplication {
+   nativeBuildInputs = [
+     gitMinimal # used extensively in lib/scripts/patch.ps1
+     powershell
+-    copyDesktopItems
+   ];
+ 
+   buildInputs = [
+@@ -127,6 +123,9 @@ flutter.buildFlutterApplication {
+   ];
+ 
+   postInstall = ''
++    install -Dm644 assets/linux/com.example.piliplus.desktop \
++      -t "$out/share/applications"
++
+     declare -A sizes=(
+       [mdpi]=128
+       [hdpi]=192
+@@ -141,24 +140,10 @@ flutter.buildFlutterApplication {
+     done
+   '';
+ 
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "piliplus";
+-      exec = "piliplus";
+-      icon = "piliplus";
+-      desktopName = "PiliPlus";
+-      categories = [
+-        "Video"
+-        "AudioVideo"
+-      ];
+-      comment = description;
+-    })
+-  ];
+-
+   passthru.updateScript = ./update.rb;
+ 
+   meta = {
+-    inherit description;
++    description = "Third-party Bilibili client developed in Flutter";
+     homepage = "https://github.com/bggRGjQaUbCoE/PiliPlus";
+     changelog = "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/${version}";
+     license = lib.licenses.gpl3Plus;
