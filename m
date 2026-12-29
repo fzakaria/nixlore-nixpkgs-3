@@ -1,32 +1,19 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.furo.passthru.web: enable strictDeps, enable structuredAttrs
-Date: Tue, 29 Dec 2026 20:40:53 +0000
-Message-ID: <609103.patch.4717c1fdcf2c@nixpkgs.nixlore.dev>
-In-Reply-To: <609103@nixpkgs.nixlore.dev>
-References: <609103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] collision: 3.14.0 -> 3.14.1
+Date: Tue, 29 Dec 2026 20:40:57 +0000
+Message-ID: <594029.r6551110978@nixpkgs.nixlore.dev>
+In-Reply-To: <594029@nixpkgs.nixlore.dev>
+References: <594029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609103/commits/4717c1fdcf2cf74c78985258ec5146ab2ec06b33
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594029#pullrequestreview-6551110978
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/furo/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/furo/default.nix b/pkgs/development/python-modules/furo/default.nix
-index 1ad0b5b936e4..df0a2a55580c 100644
---- a/pkgs/development/python-modules/furo/default.nix
-+++ b/pkgs/development/python-modules/furo/default.nix
-@@ -75,6 +75,9 @@ let
-       cp -rv scripts styles $out/
-       popd
-     '';
-+
-+    strictDeps = true;
-+    __structuredAttrs = true;
-   };
- 
-   web = if useWebNative then web-native else web-bin;
+@jon-garmilla-dev in future please keep PR template
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
