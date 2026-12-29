@@ -1,24 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.11] datagrip,intellij-idea,pycharm: 2026.3.* -> 2026.3.2
-Date: Tue, 29 Dec 2026 17:42:46 +0000
-Message-ID: <609036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] datagrip: 2026.3.0.1 -> 2026.3.2
+Date: Tue, 29 Dec 2026 17:42:47 +0000
+Message-ID: <609036.patch.492a4ffea9c1@nixpkgs.nixlore.dev>
+In-Reply-To: <609036@nixpkgs.nixlore.dev>
+References: <609036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609036/commits/492a4ffea9c1a7e5e6d8ed08d228a26121a53732
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #606647.
+Addresses the following CVEs:
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+- CVE-2026-154229
+- CVE-2026-152687
+- CVE-2026-152702
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c88c23cc8e0bb5c9a1e4044cf765a439fea774f6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609036
-base-commit: df8b4ebf108cd0bd9c0076fc630cf30f501189e5
+ pkgs/by-name/da/datagrip/version.json | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/da/datagrip/version.json b/pkgs/by-name/da/datagrip/version.json
+index c788b4b4613a..4807187f977e 100644
+--- a/pkgs/by-name/da/datagrip/version.json
++++ b/pkgs/by-name/da/datagrip/version.json
+@@ -1,18 +1,18 @@
+ {
+-  "version": "2026.3.0.1",
+-  "buildNumber": "263.7307.336",
++  "version": "2026.3.2",
++  "buildNumber": "263.9005.88",
+   "urls": {
+     "x86_64-linux": {
+-      "url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.0.1.tar.gz",
+-      "hash": "sha256-WLamC3kfTlm7J+yS7UsJgVpyxUhipFZ0m5Yzrmh5V7c="
++      "url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.2.tar.gz",
++      "hash": "sha256-Ba23J6jo/A7XRsDimRUAvDLvKNUmoFAYEK6E2PI+mT4="
+     },
+     "aarch64-linux": {
+-      "url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.0.1-aarch64.tar.gz",
+-      "hash": "sha256-grjwZ+luYH+QGJvAaJWQGkGVbUT8UNwC2ZlMTyhOtKc="
++      "url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.2-aarch64.tar.gz",
++      "hash": "sha256-LKXUlCUl2tM6rZ3ZxGPziJW0zWLyPTZZ8S+ri04knPY="
+     },
+     "aarch64-darwin": {
+-      "url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.0.1-aarch64.dmg",
+-      "hash": "sha256-pge/YltUumhGq9w7UCGnODEHB7sayk2V5q8YV+8NAvg="
++      "url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.2-aarch64.dmg",
++      "hash": "sha256-m9phfhFi9zS59ezFxg6okBTc+dJhhE+MOnbuZngyDQI="
+     }
+   }
+ }
