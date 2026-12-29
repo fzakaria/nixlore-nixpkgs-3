@@ -1,24 +1,51 @@
-From: "j-a-sunny" <j-a-sunny@users.noreply.github.com>
+From: "thislooksfun" <thislooksfun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-firmware: ath11k wifi broken (affecting a lot of AMD Thinkpads)
-Date: Tue, 29 Dec 2026 05:48:04 +0000
-Message-ID: <608412.c8175880934@nixpkgs.nixlore.dev>
-In-Reply-To: <608412@nixpkgs.nixlore.dev>
-References: <608412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/calibre-web: add options.logLevel
+Date: Tue, 29 Dec 2026 05:48:28 +0000
+Message-ID: <608816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608412#issuecomment-8175880934
-X-GitHub-Login: j-a-sunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608816
+X-GitHub-Login: thislooksfun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also affected on HP EliteBook 845 14 inch G9 (AMD).
+While it is possible to change the log level via the web interface, doing so requires the web interface to be reachable, and for the settings to be saveable, which might not be the case if you are trying to get to the debug logs. Also it isn't declarative.
 
-- Wi-Fi: Qualcomm QCNFA765 / WCN6855 hw2.1 (`17cb:1103`)
-- Kernel: 7.3.9
-- NixOS: unstable (27.05, build 20261216)
-- linux-firmware: 20261224 (broken), 20261124 works
-- Symptom: `ath11k_pci` fails with `failed to power up mhi: -110`, no wlan interface
-- Workaround: pinning `linux-firmware` to the 20261124 release restores Wi-Fi
+## Things done
 
-Confirming this is not kernel-version dependent (also reproduced on 6.x per upstream reports); downgrading only the firmware package fixes it.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608816
+base-commit: c2698eb1935d3a8a4fa753ff23287dd7b7cafdd9
