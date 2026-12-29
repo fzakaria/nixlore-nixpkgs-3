@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "thislooksfun" <thislooksfun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.email-validator: 2.3.0 -> 2.4.0
-Date: Tue, 29 Dec 2026 04:56:22 +0000
-Message-ID: <608803.merged.1798520182@nixpkgs.nixlore.dev>
-In-Reply-To: <608803@nixpkgs.nixlore.dev>
-References: <608803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre-web: 0.6.27 -> 0.6.28
+Date: Tue, 29 Dec 2026 04:57:11 +0000
+Message-ID: <605945.c8174817040@nixpkgs.nixlore.dev>
+In-Reply-To: <605945@nixpkgs.nixlore.dev>
+References: <605945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608803
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605945#issuecomment-8174817040
+X-GitHub-Login: thislooksfun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a8d951aa2894185b9fa0f8953d8637346c4d0f46.
+Is this eligible for a backport to 26.11?
