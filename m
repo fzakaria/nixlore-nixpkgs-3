@@ -1,113 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: flit-core 4 related build failures
-Date: Sat, 26 Dec 2026 20:33:24 +0000
-Message-ID: <607761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pymongo: 4.19.0 -> 4.20.3
+Date: Tue, 29 Dec 2026 17:17:44 +0000
+Message-ID: <606098.c8193657535@nixpkgs.nixlore.dev>
+In-Reply-To: <606098@nixpkgs.nixlore.dev>
+References: <606098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607761
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606098#issuecomment-8193657535
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226203324.qgL2skZk-5iI6ZxWlRwmLlKdThV44442SmN0XLzoMxY@z>
 
-Most of the failure can be dealt with `pythonRelaxBuildSystem = [ "flit-core" ];` or using `flit-core_3`
+> Checked upstream changes, built this (cherry-picked onto master) and the passthru tests. Only failure is in moto (thus reverse dependency celery)
+> 
+> ```
+>        > FAILED tests/test_ssm/test_ssm_ec2_integration.py::test_ssm_get_latest_ami_by_path - botocore.exceptions.ClientError: An error occurred (InvalidAMIID.NotFound) ...
+>        > = 1 failed, 12563 passed, 47 skipped, 2 xfailed, 37 warnings in 169.04s (0:02:49) =
+>        For full logs, run:
+>          nix log /nix/store/lvcrn7q483w1pd045jjn5v4hlpx37hfq-python3.14-moto-5.2.7.drv
+> ```
 
-- [ ] `apio`
-- [ ] `cambrinary`
-- [x] `circus` #607744
-- [x] `doitlive` #607507
-- [x] `h5glance` #607749
-- [ ] `pip-audit`
-- [x] `pybugz` #607752
-- [x] `python3Packages.aiohttp-remotes` #591462
-- [ ] `python3Packages.aioprocessing`
-- [ ] `python3Packages.apeye`
-- [ ] `python3Packages.apispec-webframeworks` #609014
-- [x] `python3Packages.arviz-plots` #608081
-- [ ] `python3Packages.asgineer`
-- [ ] `python3Packages.bash-kernel` #609020
-- [ ] `python3Packages.bottombar`
-- [ ] `python3Packages.castepxbin`
-- [ ] `python3Packages.conda-package-streaming`
-- [ ] `python3Packages.construct-classes` #607741
-- [ ] `python3Packages.deep-chainmap`
-- [x] `python3Packages.distrax` https://github.com/NixOS/nixpkgs/pull/608998
-- [ ] `python3Packages.django-health-check`
-- [x] `python3Packages.drf-standardized-errors` https://github.com/NixOS/nixpkgs/pull/608357
-- [x] `python3Packages.esper` #607427
-- [x] `python3Packages.fhirpy` #608538
-- [ ] `python3Packages.flake8-length`
-- [x] `python3Packages.flask-admin` #607917
-- [x] `python3Packages.flask-dance` #607230
-- [x] `python3Packages.flask-principal` #607175
-- [x] `python3Packages.flask-session` #607713
-- [ ] `python3Packages.formbox`
-- [ ] `python3Packages.gidgethub`
-- [x] `python3Packages.gspread` #607197
-- [x] `python3Packages.hid-parser` #607160
-- [ ] `python3Packages.ipfshttpclient`
-- [ ] `python3Packages.ipwhl`
-- [ ] `python3Packages.itemdb`
-- [ ] `python3Packages.jupyter-cache`
-- [ ] `python3Packages.kantoku`
-- [x] `python3Packages.loca` #608869
-- [ ] `python3Packages.marshmallow-oneofschema`
-- [ ] `python3Packages.mdformat-admon`
-- [x] `python3Packages.mdformat-footnote` #607625
-- [x] `python3Packages.mdformat-frontmatter` #607819
-- [x] `python3Packages.mdformat-gfm-alerts` #604387
-- [x] `python3Packages.mdformat-myst` #608233
-- [ ] `python3Packages.mdformat-simple-breaks`
-- [ ] `python3Packages.measurement`
-- [ ] `python3Packages.mkdocs-awesome-nav`
-- [ ] `python3Packages.mopidyapi`
-- [x] `python3Packages.orbax-export` https://github.com/NixOS/nixpkgs/pull/608877
-- [ ] `python3Packages.pallets-sphinx-themes`
-- [x] `python3Packages.perfplot` #607755
-- [ ] `python3Packages.pkgutil-resolve-name`
-- [ ] `python3Packages.pynetdicom`
-- [ ] `python3Packages.pypdf2`
-- [ ] `python3Packages.pysmarlaapi`
-- [ ] `python3Packages.pytest-cid`
-- [ ] `python3Packages.pytest-notebook`
-- [ ] `python3Packages.qpsolvers`
-- [ ] `python3Packages.requests-download`
-- [ ] `python3Packages.rich-argparse-plus`
-- [ ] `python3Packages.robot-descriptions`
-- [x] `python3Packages.seekpath` #607893
-- [ ] `python3Packages.sigstore-protobuf-specs`
-- [ ] `python3Packages.skyboxremote`
-- [ ] `python3Packages.sphinx-jupyterbook-latex`
-- [ ] `python3Packages.sphinx-mdinclude`
-- [ ] `python3Packages.sphinx-tippy`
-- [ ] `python3Packages.sphinxcontrib-confluencebuilder`
-- [x] `python3Packages.ssdp` #607691
-- [ ] `python3Packages.stm32loader`
-- [ ] `python3Packages.stringly`
-- [x] `python3Packages.svg-py` #608561
-- [ ] `python3Packages.taxi`
-- [ ] `python3Packages.textblob`
-- [ ] `python3Packages.turnt`
-- [ ] `python3Packages.tweepy`
-- [ ] `python3Packages.ufmt`
-- [ ] `python3Packages.undefined`
-- [ ] `python3Packages.unique-log-filter`
-- [ ] `python3Packages.utitools` #607462
-- [ ] `python3Packages.vaa`
-- [ ] `python3Packages.validobj`
-- [ ] `python3Packages.virtual-glob`
-- [x] `python3Packages.webargs` #607756
-- [ ] `python3Packages.wikitextparser`
-- [x] `python3Packages.xclim` #607482
-- [x] `python3Packages.yeelight` #608777
-- [x] `rivalcfg` #607451
-- [ ] `spf-engine`
-- [ ] `theharvester`
-- [ ] `trueseeing`
-- [ ] `typstwriter`
-- [ ] `user-scanner`
-- [ ] `yle-dl`
+The error (bad AWS ID) is coming from `botocore` when called indirectly from a mock. I haven't been able to reproduce this. 
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/607761
+I see that `awscli` is now out of sync with `boto3`/`botocore` and that's not supposed to happen.
