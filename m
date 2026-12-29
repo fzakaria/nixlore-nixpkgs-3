@@ -1,90 +1,52 @@
-From: "realhackcraft" <realhackcraft@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: but
-Date: Tue, 29 Dec 2026 01:26:43 +0000
-Message-ID: <608766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchexec: 2.5.1 -> 2.8.0
+Date: Tue, 29 Dec 2026 01:26:48 +0000
+Message-ID: <594731.c8170432886@nixpkgs.nixlore.dev>
+In-Reply-To: <594731@nixpkgs.nixlore.dev>
+References: <594731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608766
-X-GitHub-Login: realhackcraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594731#issuecomment-8170432886
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (27.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 594731`
+Commit: `4bfae2fdc82672bc5a97a44647f198ad7a411d67`
 
-Building it fails unit tests involving the UI:
-```
-       > failures:
-       >     command::legacy::status::tui::tests::branch_tests::pick_and_switch_prioritizes_cursor_branch
-       >     command::legacy::status::tui::tests::branch_tests::pick_and_switch_to_branches
-       >     command::legacy::status::tui::tests::branch_tests::pick_and_switch_to_stacked_branches
-       >     command::legacy::status::tui::tests::branch_tests::switch_branch
-       >     command::legacy::status::tui::tests::branch_tests::switching_to_workspace
-       >     command::legacy::status::tui::tests::stack_tests::applying_stacks
-```
-### Can Hydra reproduce this build failure?
+---
+### `aarch64-darwin`
 
-Please select the Hydra Status.
+  ❌ 2 packages failed to build:
 
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-```console
-but-0.23.7>   25      -     <text x="546 554 562" y="60" style="fill:#FFFFFF;font-weight:bold;">26y</text>
-but-0.23.7>        25 +     <text x="546 554 562" y="60" style="fill:#FFFFFF;font-weight:bold;">27y</text>
-
-
-       > failures:
-       >     command::legacy::status::tui::tests::branch_tests::pick_and_switch_prioritizes_cursor_branch
-       >     command::legacy::status::tui::tests::branch_tests::pick_and_switch_to_branches
-       >     command::legacy::status::tui::tests::branch_tests::pick_and_switch_to_stacked_branches
-       >     command::legacy::status::tui::tests::branch_tests::switch_branch
-       >     command::legacy::status::tui::tests::branch_tests::switching_to_workspace
-       >     command::legacy::status::tui::tests::stack_tests::applying_stacks
-```
-### Additional context
-
-These failures all have to do with the time.
-
-I cannot check the hydra status, the website crashes when I tried to search.
-
-### System metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 27.0.0, macOS 27.0`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.35.6+1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/7mif9hgdllxrigj31n33611p52vzl536-source`
-
-### Notify maintainers
-
-@Parry-97
+- watchexec
+- devmode
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+watchexec
+<pre>
 
-### I assert that this issue is relevant for Nixpkgs
+failures:
+    configured_root_is_reacquired_after_delete_and_recreate
+    dangling_symlink_is_not_reported_as_a_scan_error
+    directories_created_or_moved_in_after_readiness_are_covered
+    explicit_file_root_can_be_replaced_by_a_directory
+    explicit_file_root_survives_repeated_replacement
+    explicit_nonrecursive_root_does_not_report_grandchildren
+    explicit_symlink_root_receives_target_events
+    follow_symlinks_controls_watching_external_directory_targets
+    initially_missing_nonrecursive_root_reports_later_children
+    path_local_scan_error_is_reported_without_stopping_worker
+    recursive_filter_prunes_ignored_subtree
+    removing_overlapping_parent_root_keeps_explicit_child_root_active
+    replacing_filterer_live_prunes_and_discovers_existing_subtrees
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+test result: FAILED. 1 passed; 13 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.06s
 
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/608766
+error: test failed, to rerun pass `-p watchexec --test fs_worker_real`</pre>
