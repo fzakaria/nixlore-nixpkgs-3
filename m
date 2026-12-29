@@ -1,51 +1,58 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/pounce: init
-Date: Tue, 29 Dec 2026 12:05:24 +0000
-Message-ID: <608903@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pounce: add NixOS test to passthru
+Date: Tue, 29 Dec 2026 12:05:27 +0000
+Message-ID: <608903.patch.bd16bd2c5ad9@nixpkgs.nixlore.dev>
+In-Reply-To: <608903@nixpkgs.nixlore.dev>
+References: <608903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608903/commits/bd16bd2c5ad944506db3f2ef1cf54a1672785aab
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229120524.JNHuWkgchgWowwkulaKtVkBWHcIgVm1lxjCDbSeHuCM@z>
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608903
-base-commit: 97dbf1ab43aface2b29229a129b2b0ba75d963c2
+ nixos/modules/services/networking/pounce/default.nix | 4 ++--
+ pkgs/by-name/po/pounce/package.nix                   | 5 +++++
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/pounce/default.nix b/nixos/modules/services/networking/pounce/default.nix
+index 2f4397273712..f92ae54cef0a 100644
+--- a/nixos/modules/services/networking/pounce/default.nix
++++ b/nixos/modules/services/networking/pounce/default.nix
+@@ -111,8 +111,8 @@ in
+         wantedBy = [ "multi-user.target" ];
+         serviceConfig = {
+           ExecStart = "${getExe cfg.package} ${format.generate "pounce-${name}.conf" cfg'.settings}";
+-          StateDirectory = "pounce";
+-          Environment = [ "HOME=/var/lib/pounce" ];
++          StateDirectory = "pounce/${name}";
++          Environment = [ "HOME=/var/lib/pounce/${name}" ];
+           DynamicUser = true;
+           Restart = "on-failure";
+         };
+diff --git a/pkgs/by-name/po/pounce/package.nix b/pkgs/by-name/po/pounce/package.nix
+index a75a20d04953..e0f96d43b675 100644
+--- a/pkgs/by-name/po/pounce/package.nix
++++ b/pkgs/by-name/po/pounce/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   libretls,
++  nixosTests,
+   openssl,
+   fetchzip,
+   pkg-config,
+@@ -39,6 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "PREFIX=$(out)"
+   ];
+ 
++  passthru.tests = {
++    nixos = nixosTests.pounce;
++  };
++
+   meta = {
+     homepage = "https://code.causal.agency/june/pounce";
+     description = "Simple multi-client TLS-only IRC bouncer";
