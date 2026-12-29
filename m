@@ -1,41 +1,20 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/23] evolution: 3.62.0 -> 3.62.2
-Date: Thu, 10 Dec 2026 21:53:25 +0000
-Message-ID: <600515.patch.1b7e8c23ceb6@nixpkgs.nixlore.dev>
-In-Reply-To: <600515@nixpkgs.nixlore.dev>
-References: <600515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex: build DLLs for ARM64 Wine
+Date: Tue, 29 Dec 2026 15:34:14 +0000
+Message-ID: <596488.c8190662920@nixpkgs.nixlore.dev>
+In-Reply-To: <596488@nixpkgs.nixlore.dev>
+References: <596488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515/commits/1b7e8c23ceb6a6541b61d7abc01f10e739167763
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-8190662920
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229153414.Lw3d9MwO6njP1mdD85lvTGv22_bZwiWkN89qjeyMJGQ@z>
 
-https://gitlab.gnome.org/GNOME/evolution/-/compare/3.62.0...3.62.2
----
- pkgs/by-name/ev/evolution/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> One thing I would like to note about [andre4ik3@3c2ae7e](https://github.com/andre4ik3/nixpkgs/commit/3c2ae7e85b0c2a6df3339f89665e81cbfee49ab9) is we can use `llvmPackages` because LLVM 23 is the default now. It’s preferred not to pin the LLVM version unless it’s _required_ to build something (typically because the package links against libclang or libLLVM and doesn’t support the newer version).
 
-diff --git a/pkgs/by-name/ev/evolution/package.nix b/pkgs/by-name/ev/evolution/package.nix
-index dc044755a25b..5d236ff352da 100644
---- a/pkgs/by-name/ev/evolution/package.nix
-+++ b/pkgs/by-name/ev/evolution/package.nix
-@@ -49,7 +49,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "evolution";
--  version = "3.62.0";
-+  version = "3.62.2";
- 
-   outputs = [
-     "out"
-@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/evolution/${lib.versions.majorMinor finalAttrs.version}/evolution-${finalAttrs.version}.tar.xz";
--    hash = "sha256-f8LMQOFpm/cGtc/PAlVlD8RiO5ntvHLFrQJs6iWHo9Y=";
-+    hash = "sha256-eUDz5GVXTmXOjjI1op1TwOVJNB4WpqghdPJV4z0Yz6c=";
-   };
- 
-   nativeBuildInputs = [
+Yep that's an old commit, in my [tip](https://github.com/andre4ik3/nixpkgs/commit/bc7273feff6d421a3aba3edc1162f85d0e37337d) I changed it to unpinned. I made that 2 weeks ago before LLVM 23 was default in master
+
+Also, should I make separate PR for https://github.com/andre4ik3/nixpkgs/commit/0106d1db5424a65d84903799e7734321bfcb1831 or @reckenrode you could put it into https://github.com/NixOS/nixpkgs/pull/596152? tbh it can just be `$out/lib/wine/aarch64-unix/wine.app` instead of a for-loop with `*`
