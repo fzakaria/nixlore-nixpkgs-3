@@ -1,17 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "martintrojer" <martintrojer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: restore wrapper flags dropped by #596428
-Date: Tue, 29 Dec 2026 10:27:37 +0000
-Message-ID: <598925.r6543437390@nixpkgs.nixlore.dev>
-In-Reply-To: <598925@nixpkgs.nixlore.dev>
-References: <598925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdroots: init at 0.4.2
+Date: Tue, 29 Dec 2026 10:27:58 +0000
+Message-ID: <608867.c8182434513@nixpkgs.nixlore.dev>
+In-Reply-To: <608867@nixpkgs.nixlore.dev>
+References: <608867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598925#pullrequestreview-6543437390
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608867#issuecomment-8182434513
+X-GitHub-Login: martintrojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608867`
+Commit: `f95dd16838000a2131800d1fe70d3defc61877f8`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- mdroots
