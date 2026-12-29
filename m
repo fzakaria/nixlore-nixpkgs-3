@@ -1,31 +1,20 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] ompl: adjust homepage
-Date: Tue, 29 Dec 2026 20:24:24 +0000
-Message-ID: <609091.patch.e770d1a54c60@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.parso: 0.8.7 -> 0.8.8
+Date: Tue, 29 Dec 2026 20:28:58 +0000
+Message-ID: <609091.r6550983303@nixpkgs.nixlore.dev>
 In-Reply-To: <609091@nixpkgs.nixlore.dev>
 References: <609091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609091/commits/e770d1a54c60c2f174db371e8fd401bf8d257d60
-X-GitHub-Login: charmoniumQ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609091#pullrequestreview-6550983303
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229202858.zzbZ7VfHzDS0QHftQUcPLom1iGSAmIf3pbB0F_aWlPs@z>
 
----
- pkgs/by-name/om/ompl/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/om/ompl/package.nix b/pkgs/by-name/om/ompl/package.nix
-index e6afdaba7f93..14351ccddd0d 100644
---- a/pkgs/by-name/om/ompl/package.nix
-+++ b/pkgs/by-name/om/ompl/package.nix
-@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "Library of sampling-based motion algorithms for robotics";
--    homepage = "https://github.com/ompl/ompl";
-+    homepage = "https://ompl.kavrakilab.org/";
-     changelog = "https://github.com/ompl/ompl/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = lib.licenses.bsd3;
-     maintainers = [ lib.maintainers.evanwporter ];
+The PR's base branch is set to `master`, but this PR causes 13394 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
