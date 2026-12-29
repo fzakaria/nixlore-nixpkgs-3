@@ -1,15 +1,20 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quassel: 0.14.0-unstable-2026-08-09 -> 0.14.0-unstable-2026-12-29
-Date: Tue, 29 Dec 2026 16:50:37 +0000
-Message-ID: <609008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] faugus-launcher: 2.7.2 -> 2.7.3
+Date: Tue, 29 Dec 2026 16:52:48 +0000
+Message-ID: <609011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609008
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609011
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229165037.8z9Bf-A-JkCyIrcVDXEQfFY3Yfa_Sa0P6BZkO3uBK54@z>
+
+Diff: https://github.com/Faugus/faugus-launcher/compare/2.7.2...2.7.3
+
+Changelog: https://github.com/Faugus/faugus-launcher/releases/tag/2.7.3
+
+Merge after https://github.com/NixOS/nixpkgs/pull/608932
 
 ## Things done
 
@@ -17,7 +22,7 @@ Message-ID: <20261229165037.8z9Bf-A-JkCyIrcVDXEQfFY3Yfa_Sa0P6BZkO3uBK54@z>
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
@@ -46,5 +51,5 @@ Message-ID: <20261229165037.8z9Bf-A-JkCyIrcVDXEQfFY3Yfa_Sa0P6BZkO3uBK54@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609008
-base-commit: e6910d3bb307cb59bd272b091c6b15dc3a518aa5
+GitHub: https://github.com/NixOS/nixpkgs/pull/609011
+base-commit: 147fda9e72a90c81d9e898a7edff177520836135
