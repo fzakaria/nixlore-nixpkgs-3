@@ -1,32 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] basalt-llm: 0.11.0 -> 0.12.0
-Date: Tue, 29 Dec 2026 09:50:03 +0000
-Message-ID: <608862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] brutalmaze: unpin Python 3.12, fix build, modernize
+Date: Tue, 29 Dec 2026 10:23:44 +0000
+Message-ID: <608869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608862
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608869
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229095003.wrBUpvdOCNrm8Uw8zSX_i8wvTzikZ9DMnwSRmci2lXQ@z>
+Message-ID: <20261229102344.mPJ2pqQTHIe6NOjnWXkV9WIdWyTi-JPMNp5JEldJpjA@z>
 
+`brutalmaze` no longer evaluated on master, because `pygame-ce` needs Sphinx to build and Sphinx 9.2 doesn't support Python 3.12.
 
-Diff: https://github.com/jesdga95/basalt/compare/v0.11.0...v0.12.0
-Changelog: https://github.com/jesdga95/basalt/releases/tag/v0.12.0
-
-cc @ConnorBaker @SomeoneSerge @YorikSar @samuela @81reap @ethancedwards8
+Those changes allow us to use Python 3.14 and also modernizes the touched packages. I have a branch enabling darwin support that bases on this, I will open a follow up PR to keep review manageable.
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -52,5 +50,5 @@ cc @ConnorBaker @SomeoneSerge @YorikSar @samuela @81reap @ethancedwards8
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608862
-base-commit: a65b900cf5a1d3ad83c773a8abe0cd3093c4628d
+GitHub: https://github.com/NixOS/nixpkgs/pull/608869
+base-commit: 7e4b861677acacd1e977c242db595adb3ff457b7
