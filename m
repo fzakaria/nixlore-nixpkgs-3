@@ -1,15 +1,18 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icloudpd: 1.36.2 -> 1.37.1
-Date: Sun, 27 Dec 2026 16:02:13 +0000
-Message-ID: <608113.patch.4bc282aa98ad@nixpkgs.nixlore.dev>
-In-Reply-To: <608113@nixpkgs.nixlore.dev>
-References: <608113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/meson: Drop properties.bindgen_clang_arguments
+Date: Tue, 29 Dec 2026 15:31:42 +0000
+Message-ID: <608973.r6547169900@nixpkgs.nixlore.dev>
+In-Reply-To: <608973@nixpkgs.nixlore.dev>
+References: <608973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608113/commits/4bc282aa98ad9c92aa943d643d468ec294813f46
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608973#pullrequestreview-6547169900
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229153142.h6dwHKreIhrKRmD44aZHNh2psw7qmEYgMeT8MulNASQ@z>
 
-[nixlore: commit 4bc282aa98ad9c92aa943d643d468ec294813f46 is not available, so this message has no patch.]
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
