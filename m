@@ -1,59 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] eigen_5: add {pkg,cmake}ConfigModules and tests
-Date: Tue, 29 Dec 2026 01:02:30 +0000
-Message-ID: <608758.patch.b2f80325132e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] eigen_5: enable strictDeps
+Date: Tue, 29 Dec 2026 01:02:31 +0000
+Message-ID: <608758.patch.2f4cea7304fc@nixpkgs.nixlore.dev>
 In-Reply-To: <608758@nixpkgs.nixlore.dev>
 References: <608758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608758/commits/b2f80325132e920e2c900ee866690a7f6ce3f073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608758/commits/2f4cea7304fc6d8476ccfb013d1a360feaa0a5ab
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ei/eigen_5/package.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ pkgs/by-name/ei/eigen_5/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/ei/eigen_5/package.nix b/pkgs/by-name/ei/eigen_5/package.nix
-index a3af1ffc779a..3fee03d6846c 100644
+index 3fee03d6846c..420b17cce159 100644
 --- a/pkgs/by-name/ei/eigen_5/package.nix
 +++ b/pkgs/by-name/ei/eigen_5/package.nix
-@@ -11,6 +11,9 @@
-   cmake,
-   graphviz,
+@@ -50,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
+     graphviz
+   ];
  
-+  # passthru
-+  testers,
++  strictDeps = true;
 +
-   withDoc ? true, # upstream disable for cross, even if it seems to build fine
- }:
- 
-@@ -61,7 +64,17 @@ stdenv.mkDerivation (finalAttrs: {
-   # tests are super long and mostly flaky
-   doCheck = false;
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests = {
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-+      cmake-config = testers.hasCmakeConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-+    };
-+  };
- 
-   meta = {
-     homepage = "https://libeigen.gitlab.io/";
-@@ -74,5 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
-       raskin
-     ];
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "eigen3" ];
-+    cmakeConfigModules = [ "Eigen3" ];
-   };
- })
+   cmakeFlags = [
+     (lib.cmakeBool "EIGEN_BUILD_DOC" withDoc)
+   ];
