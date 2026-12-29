@@ -1,27 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fex: build DLLs for ARM64 Wine
-Date: Tue, 29 Dec 2026 16:18:17 +0000
-Message-ID: <596488.rc5088174630@nixpkgs.nixlore.dev>
-In-Reply-To: <596488.patch.582d20965f5a@nixpkgs.nixlore.dev>
-References: <596488@nixpkgs.nixlore.dev> <596488.patch.582d20965f5a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hdf5plugin: fix sperr test
+Date: Tue, 29 Dec 2026 16:18:47 +0000
+Message-ID: <608550.c8191961074@nixpkgs.nixlore.dev>
+In-Reply-To: <608550@nixpkgs.nixlore.dev>
+References: <608550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#discussion_r5088174630
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608550#issuecomment-8191961074
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
-> @@ -194,41 +225,67 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    ++ lib.optionals isLinux [
-> +      xxhash
-> +      fmt
-> +      libxml2
-> +      openssl
-> +      range-v3
-> +      pkgsCross64.buildPackages.clang
-> +      pkgsCross32.buildPackages.clang
-
-Does fex really require both *_64 and *_32 types of clang to build?
+thanks!
