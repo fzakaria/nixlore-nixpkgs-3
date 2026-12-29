@@ -1,57 +1,62 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.chess: 1.11.2 -> 2.1.0
-Date: Tue, 29 Dec 2026 03:27:50 +0000
-Message-ID: <608791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rapidraw: 1.7.3 -> 1.7.5
+Date: Tue, 29 Dec 2026 03:38:35 +0000
+Message-ID: <604608.c8173213849@nixpkgs.nixlore.dev>
+In-Reply-To: <604608@nixpkgs.nixlore.dev>
+References: <604608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608791
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604608#issuecomment-8173213849
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229032750.tftgMtYMKBfAR2UR-XZ82i5QWDRT-fJHMuINZiYH7-g@z>
 
-## Things done
+I think we could do it a bit more simply with a table!
 
-Changelogs:
-
-- https://github.com/niklasf/python-chess/releases/tag/v2.0.0
-- https://github.com/niklasf/python-chess/releases/tag/v2.1.0
-
----
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/608791
-base-commit: 56c3a8a3dbe406c8b0eb532b461b03827f578298
+```diff
+--- a/pkgs/by-name/ra/rapidraw/package.nix
++++ b/pkgs/by-name/ra/rapidraw/package.nix
+@@ -48,16 +48,20 @@
+ }:
+ 
+ let
++  inherit (stdenv.hostPlatform) system;
++  os = if stdenv.hostPlatform.isDarwin then "macos" else "linux";
+   arch = stdenv.hostPlatform.parsed.cpu.name;
++  ext = stdenv.hostPlatform.extensions.sharedLibrary;
+   # Use upstreams pre-build webgpu plugin, since it is not packaged in nixpkgs yet (requires packaging Dawn first)
+   webgpuPlugin = fetchurl {
+-    url = "https://huggingface.co/CyberTimon/RapidRAW-Models/resolve/fd3a8ffa6e67a693832eb728dfa5e4f5f27af3e8/onnxruntimes-v1.24.4/libonnxruntime-providers-webgpu-linux-${arch}.so";
++    url = "https://huggingface.co/CyberTimon/RapidRAW-Models/resolve/16c1e0f0a03839bfba2fae0553400440500df561/onnxruntimes-v1.24.4/libonnxruntime-providers-webgpu-${os}-${arch}${ext}";
+     hash =
+       {
+-        x86_64 = "sha256-W3Ebnc7OzC0I/7M9OEffTH0kgEwtH/k6om0tEYkcmRY=";
+-        aarch64 = "sha256-+IMJTmgvOFF3zB/1NgBRZtGN6oZH2us9SuDQMPD85lk=";
++        x86_64-linux = "sha256-W3Ebnc7OzC0I/7M9OEffTH0kgEwtH/k6om0tEYkcmRY=";
++        aarch64-linux = "sha256-+IMJTmgvOFF3zB/1NgBRZtGN6oZH2us9SuDQMPD85lk=";
++        aarch64-darwin = "sha256-WlLrqjVszuHjzhFXk0ZoOVceqQa0s3y8aK71efRGR5I=";
+       }
+-      .${arch};
++      .${system};
+   };
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -178,6 +182,7 @@
+       # The app also dlopen()s libonnxruntime.dylib at a hardcoded path inside the bundle
+       mkdir -p "$out/Applications/RapidRAW.app/Contents/Resources/resources"
+       ln -sf ${onnxruntime}/lib/libonnxruntime.dylib "$out/Applications/RapidRAW.app/Contents/Resources/resources/libonnxruntime.dylib"
++      ln -s ${webgpuPlugin} "$out/Applications/RapidRAW.app/Contents/Resources/resources/libonnxruntime_providers_webgpu.dylib"
+     '';
+ 
+   postFixup =
+@@ -201,7 +206,7 @@
+     license = lib.licenses.agpl3Only;
+     sourceProvenance = with lib.sourceTypes; [
+       fromSource
+-      binaryNativeCode # WebGPU plugin for linux
++      binaryNativeCode # WebGPU plugin
+     ];
+     mainProgram = "rapidraw";
+     maintainers = with lib.maintainers; [
+```
