@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dshatz" <dshatz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libwapcaplet: 0.4.3 -> 0.4.4
-Date: Tue, 29 Dec 2026 01:23:51 +0000
-Message-ID: <608765.patch.a6887356e2a1@nixpkgs.nixlore.dev>
-In-Reply-To: <608765@nixpkgs.nixlore.dev>
-References: <608765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-auth: 2.57.0 -> 2.63.7
+Date: Tue, 29 Dec 2026 01:24:09 +0000
+Message-ID: <584613.c8170376915@nixpkgs.nixlore.dev>
+In-Reply-To: <584613@nixpkgs.nixlore.dev>
+References: <584613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608765/commits/a6887356e2a199eeae30ff9343269599c018a70c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584613#issuecomment-8170376915
+X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libwapcaplet/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libwapcaplet/package.nix b/pkgs/by-name/li/libwapcaplet/package.nix
-index 583db36daf59..50c67ece90a8 100644
---- a/pkgs/by-name/li/libwapcaplet/package.nix
-+++ b/pkgs/by-name/li/libwapcaplet/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libwapcaplet";
--  version = "0.4.3";
-+  version = "0.4.4";
- 
-   src = fetchurl {
-     url = "https://download.netsurf-browser.org/libs/releases/libwapcaplet-${finalAttrs.version}-src.tar.gz";
--    hash = "sha256-myqh3W1mRfjpkrNpf9vYfwwOHaVyH6VO0ptITRMWDFw=";
-+    hash = "sha256-2cs1hVBMMGMmUiaRe9PBfUnxMUjnCfI2gQvufxM0a2E=";
-   };
- 
-   buildInputs = [ netsurf-buildsystem ];
+Updated to 2.63.7
