@@ -1,32 +1,52 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kochi-substitute: set __structuredAttrs, strictDeps
-Date: Tue, 29 Dec 2026 22:50:28 +0000
-Message-ID: <609185.patch.4e334c62a784@nixpkgs.nixlore.dev>
-In-Reply-To: <609185@nixpkgs.nixlore.dev>
-References: <609185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] writers.writeXML: init
+Date: Tue, 29 Dec 2026 22:37:35 +0000
+Message-ID: <609180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609185/commits/4e334c62a7845d58a73d1d68e7c4d2945afdae82
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609180
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229223735.qDzUqPCEunzFwIYJSGT2TuzzoqcGnSnpWZ_yIq_yoLQ@z>
+
+## Things done
+
+added a nix-writer for xml
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ko/kochi-substitute/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/ko/kochi-substitute/package.nix b/pkgs/by-name/ko/kochi-substitute/package.nix
-index f75d0338cd6f..10c56bc0aca7 100644
---- a/pkgs/by-name/ko/kochi-substitute/package.nix
-+++ b/pkgs/by-name/ko/kochi-substitute/package.nix
-@@ -10,6 +10,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "kochi-substitute";
-   version = "20030809";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchurl {
-     url = "mirror://debian/pool/main/t/ttf-kochi/ttf-kochi-gothic_${finalAttrs.version}-15_all.deb";
-     sha256 = "6e2311cd8e880a9328e4d3eef34a1c1f024fc87fba0dce177a0e1584a7360fea";
+GitHub: https://github.com/NixOS/nixpkgs/pull/609180
+base-commit: cf6c6417e84674642cc824aaca7bcf778f52fd29
