@@ -1,28 +1,52 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/90] nixos/wrappers: adopt, add more tests
-Date: Sat, 26 Dec 2026 21:19:37 +0000
-Message-ID: <605470.rc5062855213@nixpkgs.nixlore.dev>
-In-Reply-To: <605470.rc5062128951@nixpkgs.nixlore.dev>
-References: <605470@nixpkgs.nixlore.dev> <605470.rc5062128951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.triton: fix gpu tests
+Date: Tue, 29 Dec 2026 16:18:08 +0000
+Message-ID: <608995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470#discussion_r5062855213
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608995
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226211937.EhXgsxNzMTkt6NaFDjGjWRKVtetW5aXbrkj61J7H1aQ@z>
+Message-ID: <20261229161808.APdPO7cqyLP3dgAAG4kvpPEJpT8SiZE6x-VZl8e0p0U@z>
 
-> diff --git a/nixos/tests/wrappers.nix b/nixos/tests/wrappers.nix
-> @@ -121,6 +123,13 @@ in
-> [...]
->        machine.fail(cmd_as_regular('/run/wrappers/bin/capsh_with_chown --has-p=CAP_SYS_ADMIN'))
->  
-> +    # see https://github.com/NixOS/nixpkgs/pull/597236
-> +    with subtest("wrapper is static pie"):
-> +      elf_header = machine.succeed('readelf -h /run/wrappers/bin/suid_root_busybox')
-> +      t.assertIn("Position-Independent Executable", elf_header)
-> +      program_header = machine.succeed('readelf -l /run/wrappers/bin/suid_root_busybox')
-> +      t.assertNotIn("INTERP", program_header)
+cc @nixos/cuda-maintainers
 
-Because my PR performs pretty much equivalent readelf tests in the `postInstall` phase of the wrappers' build, not in a `nixosTests.` attribute that Hydra runs before updating the channels. This has the advantage that these `readelf` tests are performed for any system, by the user trying to deploy a system, and not only by Hydra, for the 3 full-tier support systems of Nixpkgs.
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608995
+base-commit: 6dc5531f0bce23ca0eaa34ed0dfee77651c7f0b5
