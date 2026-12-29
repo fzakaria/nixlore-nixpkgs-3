@@ -1,77 +1,67 @@
 From: "vitalikr2x3" <vitalikr2x3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lyrics-term: init at 4.0.0
-Date: Tue, 29 Dec 2026 11:27:01 +0000
-Message-ID: <608886.patch.8917f9d8d31b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lyrics-term: format
+Date: Tue, 29 Dec 2026 11:27:02 +0000
+Message-ID: <608886.patch.841560c2b647@nixpkgs.nixlore.dev>
 In-Reply-To: <608886@nixpkgs.nixlore.dev>
 References: <608886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608886/commits/8917f9d8d31bb0d7d8912b1e72b4df0cfcf78217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608886/commits/841560c2b647d2142c81981e93bf6da9d534174b
 X-GitHub-Login: vitalikr2x3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ly/lyrics-term/package.nix | 52 +++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/ly/lyrics-term/package.nix
+ pkgs/by-name/ly/lyrics-term/package.nix | 34 ++++++++++++++++---------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/by-name/ly/lyrics-term/package.nix b/pkgs/by-name/ly/lyrics-term/package.nix
-new file mode 100644
-index 000000000000..6858674c9578
---- /dev/null
+index 6858674c9578..446b28ea43c0 100644
+--- a/pkgs/by-name/ly/lyrics-term/package.nix
 +++ b/pkgs/by-name/ly/lyrics-term/package.nix
-@@ -0,0 +1,52 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, meson
-+, ninja
-+, pkg-config
-+, curl
-+, freetype
-+, dbus
-+, nlohmann_json
-+}:
-+
-+let
-+  # ckdl is fetched as a source and copied into subprojects/ (the build has no network access)
-+  ckdl = fetchFromGitHub {
-+    owner = "tjol";
-+    repo = "ckdl";
-+    rev = "c9c33fe64446287215e80705545139d92a48f829";
-+    hash = "sha256-B1M6QBgsmV80ltyyoW4TrWRyo/dkx+U5hee2Ynn6spg=";
-+  };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "lyrics-term";
-+  version = "4.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "vitalikr2x3";
-+    repo = "lyrics-term";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-x7Kai8IEy76B1KLBzfNBlALkqonynrQLLIRBUvf9UN8=";
-+  };
-+
-+  postPatch = ''
-+    mkdir -p subprojects
-+    cp -r --no-preserve=mode ${ckdl} subprojects/ckdl
-+    cp subprojects/packagefiles/ckdl/meson.build subprojects/ckdl/meson.build
-+  '';
-+
-+  nativeBuildInputs = [ meson ninja pkg-config ];
-+  buildInputs = [ curl freetype dbus nlohmann_json ];
-+
-+  mesonFlags = [ "-Dspicy=false" ];
-+
-+  meta = {
-+    description = "Terminal synced lyrics for MPRIS players and the Windows media session";
-+    homepage = "https://github.com/vitalikr2x3/lyrics-term";
-+    changelog = "https://github.com/vitalikr2x3/lyrics-term/blob/main/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    mainProgram = "lyrics-term";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+@@ -1,13 +1,14 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, meson
+-, ninja
+-, pkg-config
+-, curl
+-, freetype
+-, dbus
+-, nlohmann_json
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  curl,
++  freetype,
++  dbus,
++  nlohmann_json,
+ }:
+ 
+ let
+@@ -36,8 +37,17 @@ stdenv.mkDerivation (finalAttrs: {
+     cp subprojects/packagefiles/ckdl/meson.build subprojects/ckdl/meson.build
+   '';
+ 
+-  nativeBuildInputs = [ meson ninja pkg-config ];
+-  buildInputs = [ curl freetype dbus nlohmann_json ];
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++  buildInputs = [
++    curl
++    freetype
++    dbus
++    nlohmann_json
++  ];
+ 
+   mesonFlags = [ "-Dspicy=false" ];
+ 
