@@ -1,74 +1,17 @@
-From: "Victor Payno" <vpayno.oss@gmail.com>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.openafs: sign kernel module
-Date: Tue, 22 Dec 2026 03:41:59 +0000
-Message-ID: <605838.patch.3bf7c73ab710@nixpkgs.nixlore.dev>
-In-Reply-To: <605838@nixpkgs.nixlore.dev>
-References: <605838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intune-portal: add libfido2 to runtime library path
+Date: Tue, 29 Dec 2026 18:24:09 +0000
+Message-ID: <603111.r6549430800@nixpkgs.nixlore.dev>
+In-Reply-To: <603111@nixpkgs.nixlore.dev>
+References: <603111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605838/commits/3bf7c73ab71032edfa38af953a8fdbaba3dc0407
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603111#pullrequestreview-6549430800
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/575192
+Approved.
 
-- before PR:
-
-```text
-./result
-└── lib
-    └── modules
-        └── 6.18.70
-            └── extra
-                └── openafs
-                    └── libafs.ko.xz
-```
-
-- after PR:
-
-```text
-./result
-└── lib
-    └── modules
-        └── 6.18.70
-            └── extra
-                └── openafs
-                    ├── libafs.ko.cer
-                    └── libafs.ko.xz
-```
----
- pkgs/by-name/op/openafs/module.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/op/openafs/module.nix b/pkgs/by-name/op/openafs/module.nix
-index 9a27ad87cc77..7c99b8fa102e 100644
---- a/pkgs/by-name/op/openafs/module.nix
-+++ b/pkgs/by-name/op/openafs/module.nix
-@@ -12,6 +12,7 @@
-   libtool_2,
-   libkrb5,
-   nixosTests,
-+  kmodigest,
- }:
- 
- let
-@@ -37,6 +38,7 @@ stdenv.mkDerivation {
-     perl
-     which
-     bison
-+    kmodigest
-   ]
-   ++ kernel.moduleBuildDependencies;
- 
-@@ -64,7 +66,8 @@ stdenv.mkDerivation {
-   installPhase = ''
-     mkdir -p ${modDestDir}
-     cp src/libafs/MODLOAD-*/libafs-${kernel.modDirVersion}.* ${modDestDir}/libafs.ko
--    xz -f ${modDestDir}/libafs.ko
-+    kmodigest ${modDestDir}/libafs.ko
-+    xz ${modDestDir}/libafs.ko
-   '';
- 
-   passthru.tests = { inherit (nixosTests) openafs; };
+Reviewed-by: rhysmdnz <rhysmdnz@users.noreply.github.com>
