@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-feature-combinations: 0.10.0 -> 0.11.0
-Date: Tue, 29 Dec 2026 19:32:33 +0000
-Message-ID: <608884.c8197406279@nixpkgs.nixlore.dev>
-In-Reply-To: <608884@nixpkgs.nixlore.dev>
-References: <608884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tally: 1.0.83 -> 1.0.87
+Date: Tue, 29 Dec 2026 19:32:34 +0000
+Message-ID: <609072.c8197406681@nixpkgs.nixlore.dev>
+In-Reply-To: <609072@nixpkgs.nixlore.dev>
+References: <609072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608884#issuecomment-8197406279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609072#issuecomment-8197406681
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
