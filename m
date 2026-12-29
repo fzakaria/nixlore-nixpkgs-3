@@ -1,15 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LRFLEW" <LRFLEW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uv-build: 0.13.9 -> 0.14.0
-Date: Tue, 29 Dec 2026 12:26:46 +0000
-Message-ID: <608905.reopened.1798547206@nixpkgs.nixlore.dev>
-In-Reply-To: <608905@nixpkgs.nixlore.dev>
-References: <608905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [26.11] framework-settings: 1.0.0 -> 1.2.0
+Date: Tue, 29 Dec 2026 12:26:59 +0000
+Message-ID: <608854.r6544774964@nixpkgs.nixlore.dev>
+In-Reply-To: <608854@nixpkgs.nixlore.dev>
+References: <608854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608905
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608854#pullrequestreview-6544774964
+X-GitHub-Login: LRFLEW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Backporting the maintainers change makes complete sense, and I 100% support it.
+
+Backporting the updates is one of those things that, as I understand the policy, needs to be considered carefully. However, since this package is not a dependency of any other project (even outside of nixpkgs, as far as I'm aware), this should be a relatively safe change. Since it does address significant bugs, it makes sense to me to backport it.
+
+:+1: LGTM
+
+Reviewed-by: LRFLEW <LRFLEW@users.noreply.github.com>
