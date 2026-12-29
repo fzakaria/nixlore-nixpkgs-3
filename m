@@ -1,31 +1,51 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.bottombar: relax flit-core build-system
-Date: Tue, 29 Dec 2026 17:16:11 +0000
-Message-ID: <609025.patch.4e73213f2f7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.bottombar: use finalAttrs
+Date: Tue, 29 Dec 2026 17:16:12 +0000
+Message-ID: <609025.patch.662721b7398e@nixpkgs.nixlore.dev>
 In-Reply-To: <609025@nixpkgs.nixlore.dev>
 References: <609025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609025/commits/4e73213f2f7f6c61bd06b72709a0f5ed28fe054a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609025/commits/662721b7398e3a797c2ae986fb5f7861287d80e8
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bottombar/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/bottombar/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/bottombar/default.nix b/pkgs/development/python-modules/bottombar/default.nix
-index 39d5e092373d..99aee0075bf7 100644
+index 99aee0075bf7..3216126ba22b 100644
 --- a/pkgs/development/python-modules/bottombar/default.nix
 +++ b/pkgs/development/python-modules/bottombar/default.nix
-@@ -19,6 +19,8 @@ buildPythonPackage rec {
+@@ -5,7 +5,7 @@
+   flit-core,
+ }:
  
-   nativeBuildInputs = [ flit-core ];
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "bottombar";
+   version = "2.1";
+   pyproject = true;
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "evalf";
+     repo = "bottombar";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-W+Cbcgb664nVT/nsFdDruT688JWG2NZnF5hDDezTgnw=";
+   };
  
-+  pythonRelaxBuildSystem = [ "flit-core" ];
-+
-   # The package only has some "interactive" tests where a user must check for
-   # the correct output and hit enter after every check
-   doCheck = false;
+@@ -29,8 +29,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Context manager that prints a status line at the bottom of a terminal window";
+     homepage = "https://github.com/evalf/bottombar";
+-    changelog = "https://github.com/evalf/bottombar/releases/tag/v${version}";
++    changelog = "https://github.com/evalf/bottombar/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ conni2461 ];
+   };
+-}
++})
