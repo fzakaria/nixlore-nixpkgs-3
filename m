@@ -1,46 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] knotless, knotless-claude-review: init at 0.22.0
-Date: Sat, 19 Dec 2026 09:40:22 +0000
-Message-ID: <602799.c7864793274@nixpkgs.nixlore.dev>
-In-Reply-To: <602799@nixpkgs.nixlore.dev>
-References: <602799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchexec: 2.5.1 -> 2.10.0
+Date: Tue, 29 Dec 2026 21:49:52 +0000
+Message-ID: <594731.c8200992347@nixpkgs.nixlore.dev>
+In-Reply-To: <594731@nixpkgs.nixlore.dev>
+References: <594731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602799#issuecomment-7864793274
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594731#issuecomment-8200992347
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219094022.20Xpor3O0iupRkWuSGravdQoxriCgD8GJrL4aax9Tbk@z>
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 602799`
-Commit: [`0d19ca542a3ba29abe8dcbc3a624364d4fbea375`](https://github.com/NixOS/nixpkgs/commit/0d19ca542a3ba29abe8dcbc3a624364d4fbea375) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0d19ca542a3ba29abe8dcbc3a624364d4fbea375..pull/602799/head))
-Merge: [`0a656d6eddf3f6b84c0013e5bfeb96c59b725695`](https://github.com/NixOS/nixpkgs/commit/0a656d6eddf3f6b84c0013e5bfeb96c59b725695)
-
-Triggered by @esteve (33620)
-Logs: https://github.com/esteve/nixpkgs-review-gha/actions/runs/50468969174/attempts/1
+Command: `nixpkgs-review pr 594731`
+Commit: `510208758ba43b1b41478cafb43257dde96f0cd8`
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
+### `aarch64-darwin`
 
-- knotless
-- knotless-claude-review
+  ❌ 2 packages failed to build:
 
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- knotless
-- knotless-claude-review
+- watchexec
+- devmode
 
 ---
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 2 packages built:
 
-- knotless
-- knotless-claude-review
+watchexec
+<pre>
+---- sources::fs::tests::initial_paths_are_reported_once_before_readiness stdout ----
+
+thread &#x27;sources::fs::tests::initial_paths_are_reported_once_before_readiness&#x27; (1528850) panicked at crates/lib/src/sources/fs.rs:1535:26:
+first reconciliation should finish: Elapsed(())
+
+---- sources::fs::tests::initial_snapshot_precedes_prequeued_ordinary_delivery stdout ----
+
+thread &#x27;sources::fs::tests::initial_snapshot_precedes_prequeued_ordinary_delivery&#x27; (1528851) panicked at crates/lib/src/sources/fs.rs:1484:26:
+ordinary delivery should follow initial reconciliation: Elapsed(())
+
+failures:
+    sources::fs::backend::tests::native_batch_watches_the_paths_around_a_missing_one
+    sources::fs::tests::initial_paths_are_reported_once_before_readiness
+    sources::fs::tests::initial_snapshot_precedes_prequeued_ordinary_delivery
+
+test result: FAILED. 123 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.02s
+
+error: test failed, to rerun pass `-p watchexec --lib`</pre>
