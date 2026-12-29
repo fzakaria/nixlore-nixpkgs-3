@@ -1,17 +1,15 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "gesperon" <gesperon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] picocrypt-ng: fix build with go 1.27
-Date: Tue, 29 Dec 2026 11:38:52 +0000
-Message-ID: <608858.r6544228618@nixpkgs.nixlore.dev>
-In-Reply-To: <608858@nixpkgs.nixlore.dev>
-References: <608858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.keeper_secrets_manager_core: init at 17.0.0
+Date: Tue, 29 Dec 2026 11:40:00 +0000
+Message-ID: <460389.closed.1798544400@nixpkgs.nixlore.dev>
+In-Reply-To: <460389@nixpkgs.nixlore.dev>
+References: <460389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608858#pullrequestreview-6544228618
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460389
+X-GitHub-Login: gesperon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tbutter <tbutter@users.noreply.github.com>
+Closed without merging.
