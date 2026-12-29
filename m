@@ -1,18 +1,26 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] gnome: 51.1 -> 51.2
-Date: Tue, 29 Dec 2026 22:09:12 +0000
-Message-ID: <600515.r6552110267@nixpkgs.nixlore.dev>
-In-Reply-To: <600515@nixpkgs.nixlore.dev>
-References: <600515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.utitools: fix build
+Date: Tue, 29 Dec 2026 22:09:13 +0000
+Message-ID: <607462.rc5091713050@nixpkgs.nixlore.dev>
+In-Reply-To: <607462.rc5090812535@nixpkgs.nixlore.dev>
+References: <607462@nixpkgs.nixlore.dev> <607462.rc5090812535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515#pullrequestreview-6552110267
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607462#discussion_r5091713050
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 504 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+> diff --git a/pkgs/development/python-modules/utitools/default.nix b/pkgs/development/python-modules/utitools/default.nix
+> @@ -22,6 +22,11 @@ buildPythonPackage (finalAttrs: {
+>      hash = "sha256-mx9vcMCeDTJyWJKm0Ci9IEAPCNfx9NvPGC8cuNYnH1M=";
+>    };
+> 
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail "flit_core >=3.2,<4" "flit_core"
+> +  '';
+> +
+
+oh yeah it was made b4 the tracking ahah
