@@ -1,12 +1,12 @@
 From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] lib.options: add `optionToDoc`
-Date: Tue, 29 Dec 2026 02:29:24 +0000
-Message-ID: <553364.rc5081179007@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4584625027@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4584625027@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 02:29:26 +0000
+Message-ID: <553364.rc5081179138@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4584903008@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4584903008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5081179007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5081179138
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/lib/options.nix b/lib/options.nix
 > @@ -564,66 +575,480 @@ rec {
 > [...]
-> +        }
-> +      else
-> +        base;
-> +
-> +  typeToSchema = typeToSchema' [ ];
-> +
-> +  /**
-> +    Generate documentation template as a JSON Schema compatible attribute set preserving module option structure.
+> +              };
+> +            }
+> +          else if name == "attrs" then
+> +            mkLeaf {
+> +              type = "object";
+> +              additionalProperties = true;
+> +            }
+> +          else if name == "submodule" then
 
-yeah same as https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4591652776 - `lib/tests` has to stay pure nix without node/python deps, so running `ajv` or `check-jsonschema` against the output would belong in `pkgs/test/` (fwiw i ran `check-jsonschema --check-metaschema` against the output locally and it passes)
+if you mean plain nested option sets (like `options.boot.enable`), `onAttrSet` turns each intermediate attrset into `{ type = "object"; properties = ...; }`
+
+if you mean `types.attrs` / `types.attrsOf`, those emit `{ type = "object"; additionalProperties = ...; }` (and `types.submodule { freeformType = ...; }` maps `freeformType` to `additionalProperties`)
