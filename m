@@ -1,48 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcpc: 0.8.0 -> 0.9.0
-Date: Tue, 29 Dec 2026 04:15:34 +0000
-Message-ID: <608798.patch.6a834d32ae0d@nixpkgs.nixlore.dev>
-In-Reply-To: <608798@nixpkgs.nixlore.dev>
-References: <608798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwjs: 0.120.0 -> 0.123.0
+Date: Tue, 29 Dec 2026 04:16:24 +0000
+Message-ID: <608677.r6539954397@nixpkgs.nixlore.dev>
+In-Reply-To: <608677@nixpkgs.nixlore.dev>
+References: <608677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608798/commits/6a834d32ae0d11493f82c409ae19f9b6e4e76c15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608677#pullrequestreview-6539954397
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcpc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mc/mcpc/package.nix b/pkgs/by-name/mc/mcpc/package.nix
-index 410c862935b8..155bdd4cab7a 100644
---- a/pkgs/by-name/mc/mcpc/package.nix
-+++ b/pkgs/by-name/mc/mcpc/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "mcpc";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -22,14 +22,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "apify";
-     repo = "mcpc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jFuvJuSRrWaw9I6axZVqQ5S0LRpVbu3avsEFV3XR2+Q=";
-+    hash = "sha256-daAbyQIEaP3mGKR77ap0U0s+nDun9JCBH4KcqC342MU=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 5;
--    hash = "sha256-EwlILfwggh6JDafbEb5frVzn3qnWVElaUGOmTpA7SqA=";
-+    hash = "sha256-+9ivm61t0DPDNxZb3prEvn8DJnu2ID7eQvGPeF/FfxY=";
-   };
- 
-   nativeBuildInputs = [
+## `nixpkgs-review` result for [#608677](https://github.com/NixOS/nixpkgs/pull/608677)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 608677`
+Commit: [`095299e3d4e53d0ca471eda156a2d5b442756f93`](https://github.com/NixOS/nixpkgs/commit/095299e3d4e53d0ca471eda156a2d5b442756f93) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/095299e3d4e53d0ca471eda156a2d5b442756f93..pull/608677/head))
+Merge: [`d5388e04286b37b06c5f3ad667c38b7fa9a13a25`](https://github.com/NixOS/nixpkgs/commit/d5388e04286b37b06c5f3ad667c38b7fa9a13a25)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/52446976352
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- emuflight-configurator
+- gridtracker
+- icestudio
+- nwjs
+- nwjs-sdk
+- onlykey
+- pinegrow
+- pinegrow6
+- piskel
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- emuflight-configurator
+- gridtracker
+- icestudio
+- nwjs
+- nwjs-sdk
+- onlykey
+- piskel
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
