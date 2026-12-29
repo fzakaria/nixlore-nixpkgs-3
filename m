@@ -1,23 +1,27 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: fix dead homepages
-Date: Tue, 29 Dec 2026 18:21:52 +0000
-Message-ID: <608802.rc5089479231@nixpkgs.nixlore.dev>
-In-Reply-To: <608802.patch.9558d13261bc@nixpkgs.nixlore.dev>
-References: <608802@nixpkgs.nixlore.dev> <608802.patch.9558d13261bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/neovim: add user documentation
+Date: Tue, 29 Dec 2026 18:22:21 +0000
+Message-ID: <608981.rc5089484049@nixpkgs.nixlore.dev>
+In-Reply-To: <608981.rc5088707519@nixpkgs.nixlore.dev>
+References: <608981@nixpkgs.nixlore.dev> <608981.rc5088707519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608802#discussion_r5089479231
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608981#discussion_r5089484049
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
-> @@ -192,7 +192,7 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    meta = {
->      description = "Tcl scripting language";
-> -    homepage = "https://www.tcl-lang.org/";
-> +    homepage = "https://github.com/tcltk/tcl";
+> diff --git a/nixos/doc/manual/configuration/neovim.section.md b/nixos/doc/manual/configuration/neovim.section.md
+> @@ -0,0 +1,82 @@
+> [...]
+> +
+> +Tip: use `lib.fileContents` to keep your VimScript or Lua neatly in a separate file:
+> +```nix
+> +{ lib, ... }:
+> +{
+> +  programs.neovim.configure.customLuaRC = lib.fileContents ./neovim.lua;
+> +}
+> +```
 
-What? _Why_?? Github isn't even the main repo. Can we _please_ check LLM-generated code before opening PRs?
+Sure
