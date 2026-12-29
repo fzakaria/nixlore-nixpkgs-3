@@ -1,42 +1,59 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ihatemicroslop" <ihatemicroslop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] funzzy: 1.5.0 -> 2.0.1
-Date: Wed, 30 Dec 2026 08:00:58 +0000
-Message-ID: <604052.c8214347454@nixpkgs.nixlore.dev>
-In-Reply-To: <604052@nixpkgs.nixlore.dev>
-References: <604052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sockseek: 3.1.0 -> 4.1.0
+Date: Tue, 29 Dec 2026 18:44:50 +0000
+Message-ID: <609058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604052#issuecomment-8214347454
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609058
+X-GitHub-Login: ihatemicroslop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229184450.LFMfzgKYUUZ75QUPysxlU8W1w3Nu73b9zPWSaLcjGCc@z>
 
-## :x: `nixpkgs-review` result
+Resolves #608983
+sockseek 3.1.0 -> 4.1.0.
+move to net .11.
+refresh dependencies in deps.json.
+skip generated nix settings and webui builds during the nix build.
+disable deterministic source paths for the helpgenerator build.
+force nuget restore evaluation for nested builds.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+i used deepseek for writing a script to fetch the hashes.
+## Things done
 
-Command: `nixpkgs-review pr 604052`
-Commit: [`18ebaa71d5e41c904dff3fdd4272ff7d62b4245a`](https://github.com/NixOS/nixpkgs/commit/18ebaa71d5e41c904dff3fdd4272ff7d62b4245a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/18ebaa71d5e41c904dff3fdd4272ff7d62b4245a..pull/604052/head))
-Merge: [`858689fa087306a3716d1a9c3877c94df2b1e612`](https://github.com/NixOS/nixpkgs/commit/858689fa087306a3716d1a9c3877c94df2b1e612)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @kamadorueda (47480384)
-Logs: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/52705470854/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- funzzy
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- funzzy
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- funzzy
+GitHub: https://github.com/NixOS/nixpkgs/pull/609058
+base-commit: 194fa5aec8f6e3e185bb45e8cac8b9d526d4b10d
