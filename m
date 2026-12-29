@@ -1,74 +1,42 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/23] gnome: 51.1 -> 51.2
-Date: Thu, 10 Dec 2026 21:53:02 +0000
-Message-ID: <600515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gyre-fonts: 2.501 -> 2.609
+Date: Tue, 29 Dec 2026 22:10:54 +0000
+Message-ID: <606582.c8201521808@nixpkgs.nixlore.dev>
+In-Reply-To: <606582@nixpkgs.nixlore.dev>
+References: <606582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606582#issuecomment-8201521808
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210215302.YesHk2J4ck03PmeOwXSe1G8aLrO6e-BVr1EB3AqoVlE@z>
 
-- Announcement: https://discourse.gnome.org/t/gnome-51-2-is-released/40751
-- Changelog: https://download.gnome.org/sources/gnome-build-meta/51/gnome-build-meta-51.2.news
+## :white_check_mark: `nixpkgs-review` result
 
-Some of the necessary updates are already on `staging` and/or `master`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
-Package updates that are handled separately as they need to go through staging:
+Command: `nixpkgs-review pr 606582`
+Commit: [`8cbc8320682bd91124f30363200fc309d689582f`](https://github.com/NixOS/nixpkgs/commit/8cbc8320682bd91124f30363200fc309d689582f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8cbc8320682bd91124f30363200fc309d689582f..pull/606582/head))
+Merge: [`9a05132d6966ea0dbedd8719733489d586a2956e`](https://github.com/NixOS/nixpkgs/commit/9a05132d6966ea0dbedd8719733489d586a2956e)
 
-- https://github.com/NixOS/nixpkgs/pull/600536
-- https://github.com/NixOS/nixpkgs/pull/600538
-- https://github.com/NixOS/nixpkgs/pull/600553
-- https://github.com/NixOS/nixpkgs/pull/600556
-- https://github.com/NixOS/nixpkgs/pull/591847
-- https://github.com/NixOS/nixpkgs/pull/600561
-
-Related issues:
-
-- https://github.com/NixOS/nixpkgs/issues/566438
-- https://github.com/NixOS/nixpkgs/issues/575925
-
-Previous GNOME update:
-
-- https://github.com/NixOS/nixpkgs/pull/584116
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-    - Verified basic functionality of GNOME in a VM.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`. — For `evolution-data-server`, `libglycin`, `glycin-loaders`, `glycin-thumbnailer`, `mutter`
-  - [x] [NixOS tests] in [nixos/tests]. — `nixosTests.gnome{,-extensions}`
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Triggered by @kamadorueda (47480384)
+Logs: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/52622427003/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600515
-base-commit: da4e9f3209ccdee2510f3af65ee13ca7183447d8
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- gyre-fonts
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- gyre-fonts
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- gyre-fonts
