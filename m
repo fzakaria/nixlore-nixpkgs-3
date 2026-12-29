@@ -1,30 +1,15 @@
-From: "Anish Pallati" <i@anish.land>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/23] nixos/bitwarden-directory-connector-cli: inherit maintainers from package
-Date: Tue, 29 Dec 2026 22:17:29 +0000
-Message-ID: <609169.patch.f9885159823a@nixpkgs.nixlore.dev>
-In-Reply-To: <609169@nixpkgs.nixlore.dev>
-References: <609169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] gnome: 51.1 -> 51.2
+Date: Tue, 29 Dec 2026 22:17:30 +0000
+Message-ID: <600515.merged.1798582650@nixpkgs.nixlore.dev>
+In-Reply-To: <600515@nixpkgs.nixlore.dev>
+References: <600515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609169/commits/f9885159823a238e92df2d649c759c5e8953c04f
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- .../services/security/bitwarden-directory-connector-cli.nix     | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-index f562c636392f..c0d72fbc07b9 100644
---- a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-+++ b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-@@ -334,5 +334,5 @@ in
-     };
-   };
- 
--  meta.maintainers = with maintainers; [ Silver-Golden ];
-+  meta = { inherit (pkgs.bitwarden-directory-connector-cli.meta) maintainers; };
- }
+Merged into master as cb1569af549292ac7108212452fcdaacfad113c5.
