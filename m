@@ -1,12 +1,12 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] e-imzo, libdlcr, meterbridge: remove dead homepages
-Date: Tue, 29 Dec 2026 04:37:53 +0000
-Message-ID: <608802.patch.ea4638a83941@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] tcl, tk, tclvfs: use GitHub project mirrors for homepage
+Date: Tue, 29 Dec 2026 04:37:54 +0000
+Message-ID: <608802.patch.84d090812222@nixpkgs.nixlore.dev>
 In-Reply-To: <608802@nixpkgs.nixlore.dev>
 References: <608802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608802/commits/ea4638a8394105583b869c937fe9555ea3170b2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608802/commits/84d0908122227f4eca8b783a759f88865a90d55e
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,44 +14,47 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: pi (DeepSeek V4.1 Flash)
 ---
- pkgs/by-name/e-/e-imzo/package.nix      | 1 -
- pkgs/by-name/li/libdlcr/package.nix     | 1 -
- pkgs/by-name/me/meterbridge/package.nix | 1 -
- 3 files changed, 3 deletions(-)
+ pkgs/development/interpreters/tcl/generic.nix              | 2 +-
+ pkgs/development/libraries/tk/generic.nix                  | 2 +-
+ pkgs/development/tcl-modules/by-name/tc/tclvfs/package.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/e-/e-imzo/package.nix b/pkgs/by-name/e-/e-imzo/package.nix
-index e423398390c0..92423724ee50 100644
---- a/pkgs/by-name/e-/e-imzo/package.nix
-+++ b/pkgs/by-name/e-/e-imzo/package.nix
-@@ -46,7 +46,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     description = "For uzbek state web identity proving & key signing";
-     mainProgram = "e-imzo";
-     platforms = with lib.platforms; linux ++ darwin;
--    homepage = "https://e-imzo.soliq.uz";
-     license = lib.licenses.unfree;
-     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-     maintainers = with lib.maintainers; [
-diff --git a/pkgs/by-name/li/libdlcr/package.nix b/pkgs/by-name/li/libdlcr/package.nix
-index 549e16ffbc67..2f7caad7775b 100644
---- a/pkgs/by-name/li/libdlcr/package.nix
-+++ b/pkgs/by-name/li/libdlcr/package.nix
-@@ -36,7 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
+index 9e6736a169d1..fa739e6c8246 100644
+--- a/pkgs/development/interpreters/tcl/generic.nix
++++ b/pkgs/development/interpreters/tcl/generic.nix
+@@ -192,7 +192,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    meta = {
-     description = "Dragon Labs CR-8 Host Driver and Utilities";
--    homepage = "https://dragnlabs.com/";
-     license = lib.licenses.lgpl3;
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ noderyos ];
-diff --git a/pkgs/by-name/me/meterbridge/package.nix b/pkgs/by-name/me/meterbridge/package.nix
-index ffcfeb7b142d..af7d5f6bc073 100644
---- a/pkgs/by-name/me/meterbridge/package.nix
-+++ b/pkgs/by-name/me/meterbridge/package.nix
-@@ -33,7 +33,6 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Tcl scripting language";
+-    homepage = "https://www.tcl-lang.org/";
++    homepage = "https://github.com/tcltk/tcl";
+     license = lib.licenses.tcltk;
+     platforms = lib.platforms.all;
+     mainProgram = "tclsh";
+diff --git a/pkgs/development/libraries/tk/generic.nix b/pkgs/development/libraries/tk/generic.nix
+index 1074bd526067..18e5d57485fd 100644
+--- a/pkgs/development/libraries/tk/generic.nix
++++ b/pkgs/development/libraries/tk/generic.nix
+@@ -103,7 +103,7 @@ tcl.mkTclDerivation {
  
    meta = {
-     description = "Various meters (VU, PPM, DPM, JF, SCO) for Jack Audio Connection Kit";
--    homepage = "http://plugin.org.uk/meterbridge/";
-     license = lib.licenses.gpl2;
-     platforms = lib.platforms.linux;
-     maintainers = [ lib.maintainers.nico202 ];
+     description = "Widget toolkit that provides a library of basic elements for building a GUI in many different programming languages";
+-    homepage = "https://www.tcl-lang.org/";
++    homepage = "https://github.com/tcltk/tk";
+     license = lib.licenses.tcltk;
+     platforms = lib.platforms.all;
+     mainProgram = "wish";
+diff --git a/pkgs/development/tcl-modules/by-name/tc/tclvfs/package.nix b/pkgs/development/tcl-modules/by-name/tc/tclvfs/package.nix
+index cad767f9e3a9..3f55782e8330 100644
+--- a/pkgs/development/tcl-modules/by-name/tc/tclvfs/package.nix
++++ b/pkgs/development/tcl-modules/by-name/tc/tclvfs/package.nix
+@@ -15,7 +15,7 @@ mkTclDerivation {
+ 
+   meta = {
+     description = "Tcl extension that exposes Tcl's Virtual File System (VFS) subsystem to the script level";
+-    homepage = "https://www.tcl-lang.org/";
++    homepage = "https://github.com/tcl-mirror/tclvfs";
+     license = lib.licenses.tcltk;
+     longDescription = ''
+       The TclVfs project aims to provide an extension to the Tcl language which
