@@ -1,15 +1,15 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.openafs: sign kernel module
-Date: Tue, 29 Dec 2026 14:12:04 +0000
-Message-ID: <605838.c8188292073@nixpkgs.nixlore.dev>
-In-Reply-To: <605838@nixpkgs.nixlore.dev>
-References: <605838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.lln-libparse: 0-unstable-2025-08-30 -> 0-unstable-2026-11-03
+Date: Tue, 29 Dec 2026 14:14:37 +0000
+Message-ID: <588993.merged.1798553677@nixpkgs.nixlore.dev>
+In-Reply-To: <588993@nixpkgs.nixlore.dev>
+References: <588993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605838#issuecomment-8188292073
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588993
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andersk should I add the xz args `--check=crc32 --lzma2=dict=1MiB` to this PR?
+Merged into master as fce3103e1f3b1fdf2e0d33304e37ced625ea1e65.
