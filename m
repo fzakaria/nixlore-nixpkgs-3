@@ -1,26 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-enter: provide temporary users before the first boot
-Date: Tue, 29 Dec 2026 11:41:44 +0000
-Message-ID: <608893.r6544257898@nixpkgs.nixlore.dev>
-In-Reply-To: <608893@nixpkgs.nixlore.dev>
-References: <608893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib1305: init at 20250415
+Date: Tue, 29 Dec 2026 11:42:32 +0000
+Message-ID: <608891.c8184312167@nixpkgs.nixlore.dev>
+In-Reply-To: <608891@nixpkgs.nixlore.dev>
+References: <608891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608893#pullrequestreview-6544257898
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608891#issuecomment-8184312167
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 433df30abc8fac2398709c4174475d165a6e59ea → bfe7697b70800de8785b4d961e642cfcdd3e55f7
+```sh
+npb -s aarch64-darwin --base 433df30abc8fac2398709c4174475d165a6e59ea --head 714c8468bac9c9e97fc4c22066d64d9c598d031c --patch 714c8468bac9c9e97fc4c22066d64d9c598d031c...bfe7697b70800de8785b4d961e642cfcdd3e55f7
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+### `aarch64-darwin`
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+➖ → ✅ · 1 package
+- `lib1305`
