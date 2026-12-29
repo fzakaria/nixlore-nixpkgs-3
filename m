@@ -1,18 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.furo.passthru.web: enable strictDeps, enable structuredAttrs
-Date: Tue, 29 Dec 2026 20:46:27 +0000
-Message-ID: <609103.r6551170171@nixpkgs.nixlore.dev>
-In-Reply-To: <609103@nixpkgs.nixlore.dev>
-References: <609103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openssh: 10.6p2 -> 10.7p2
+Date: Tue, 29 Dec 2026 20:55:18 +0000
+Message-ID: <608642.rc5091034711@nixpkgs.nixlore.dev>
+In-Reply-To: <608642.rc5079081724@nixpkgs.nixlore.dev>
+References: <608642@nixpkgs.nixlore.dev> <608642.rc5079081724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609103#pullrequestreview-6551170171
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608642#discussion_r5091034711
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229204627.Y2IsPl55kjw21jtOI-Ma82_pWig1WKVmJkCDkhpKnKc@z>
 
-The PR's base branch is set to `master`, but this PR causes 6584 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+
+In that case you could also rename the nix option to `withExperimentalLdns` to make sure users are put on notice without annoying anyone too much.
