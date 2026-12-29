@@ -1,19 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: systemd -> systemdLibs
-Date: Tue, 29 Dec 2026 20:19:40 +0000
-Message-ID: <609066.r6550882523@nixpkgs.nixlore.dev>
-In-Reply-To: <609066@nixpkgs.nixlore.dev>
-References: <609066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] openssh: clean up and move to by-name
+Date: Tue, 29 Dec 2026 20:19:42 +0000
+Message-ID: <608718.rc5090697613@nixpkgs.nixlore.dev>
+In-Reply-To: <608718.rc5090672284@nixpkgs.nixlore.dev>
+References: <608718@nixpkgs.nixlore.dev> <608718.rc5090672284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609066#pullrequestreview-6550882523
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718#discussion_r5090697613
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/openssh/locale_archive.patch b/pkgs/by-name/op/openssh/locale_archive.patch
 
-lgtm. systemd support should only be for socket and notify, e.g. no binaries needed.
-
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+Actually it probably will be fine if we refresh the patch and get it into the next staging cycle anyway.
