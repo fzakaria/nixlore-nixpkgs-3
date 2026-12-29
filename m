@@ -1,17 +1,15 @@
-From: "KaiStarkk" <KaiStarkk@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] retroarch: 1.22.2 -> 1.22.2-unstable-2026-12-28, add darwin support
-Date: Tue, 29 Dec 2026 11:41:03 +0000
-Message-ID: <608778.r6544250665@nixpkgs.nixlore.dev>
-In-Reply-To: <608778@nixpkgs.nixlore.dev>
-References: <608778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plus42: 1.5.5 -> 1.5.7
+Date: Tue, 29 Dec 2026 11:41:05 +0000
+Message-ID: <608822.reopened.1798544465@nixpkgs.nixlore.dev>
+In-Reply-To: <608822@nixpkgs.nixlore.dev>
+References: <608822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608778#pullrequestreview-6544250665
-X-GitHub-Login: KaiStarkk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608822
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: KaiStarkk <KaiStarkk@users.noreply.github.com>
+Reopened.
