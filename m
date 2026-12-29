@@ -1,50 +1,50 @@
-From: =?utf-8?q?Richard_Tich=C3=BD?= <tichy@artify.zone>
+From: "ArtifyCZ" <ArtifyCZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openttd{,-jgrpp}: fix license meta
-Date: Tue, 29 Dec 2026 03:08:08 +0000
-Message-ID: <608788.patch.2a196d7ea201@nixpkgs.nixlore.dev>
-In-Reply-To: <608788@nixpkgs.nixlore.dev>
-References: <608788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Openttd license & add myself as maintainer
+Date: Tue, 29 Dec 2026 03:08:06 +0000
+Message-ID: <608788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608788/commits/2a196d7ea201c5637df08eb083270483f95e9f06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608788
 X-GitHub-Login: ArtifyCZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229030806.DNpF7BwhsWfSK43_L7EW7vEtoq-7D02AXH4PshOsy-g@z>
 
-Changes the simplified GPLv2-only licensing to what the README.md file
-actually states.
+## Things done
 
-https://github.com/OpenTTD/OpenTTD/tree/c86acf0b05839aa7b973bef5f8591a60caa8a13a#30-licensing
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/op/openttd/package.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/op/openttd/package.nix b/pkgs/by-name/op/openttd/package.nix
-index 87c9431b8520..03369babbc41 100644
---- a/pkgs/by-name/op/openttd/package.nix
-+++ b/pkgs/by-name/op/openttd/package.nix
-@@ -187,7 +187,22 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     homepage = "https://www.openttd.org/";
-     changelog = "https://cdn.openttd.org/openttd-releases/${finalAttrs.version}/changelog.md";
--    license = lib.licenses.gpl2Only;
-+    license =
-+      with lib.licenses;
-+      AND [
-+        # Multiple licenses apply at once, mostly due to dependency vendoring
-+        gpl2Only # the applied license, with some exceptions
-+        zlib # src/3rdparty/squirrel, src/3rdparty/md5
-+        mit # src/3rdparty/fmt, src/3rdparty/nlohmann, src/3rdparty/opengl, src/3rdparty/openttd_social_integration_api
-+        boost # src/3rdparty/catch2
-+        unicodeTOU # src/3rdparty/icu
-+        OR
-+        [
-+          bsd2
-+          cc0
-+        ] # src/3rdparty/monocypher
-+        asl20 # src/3rdparty/llvm/CheckAtomic.cmake
-+      ];
-     maintainers = with lib.maintainers; [
-       artifycz
-       jcumming
+GitHub: https://github.com/NixOS/nixpkgs/pull/608788
+base-commit: 0f830cd24d11f65a1502a16c798169e62606b015
