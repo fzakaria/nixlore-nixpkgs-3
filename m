@@ -1,18 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omp: 19.8.15 -> 19.8.16
-Date: Tue, 29 Dec 2026 20:38:55 +0000
-Message-ID: <609054.c8199169721@nixpkgs.nixlore.dev>
-In-Reply-To: <609054@nixpkgs.nixlore.dev>
-References: <609054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] torch-mlir: init at 0-unstable-2026-12-28
+Date: Tue, 29 Dec 2026 20:59:42 +0000
+Message-ID: <608658.c8199704290@nixpkgs.nixlore.dev>
+In-Reply-To: <608658@nixpkgs.nixlore.dev>
+References: <608658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609054#issuecomment-8199169721
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608658#issuecomment-8199704290
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229203855.VLhHDgRTQAeh1oSN1lCl2ujcT_dravv9haPVubHbLAs@z>
 
-they're consistently using pre-release rust, so i'm not sure waiting on them will get us what we want.
+## `nixpkgs-review` result
 
-i'm working on a fix.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608658`
+Commit: `1fdd806710a021958c3687b224223b2bbf639d11`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- torch-mlir (python314Packages.torch-mlir)
