@@ -1,47 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] f5_6: use installFonts
-Date: Tue, 29 Dec 2026 23:00:38 +0000
-Message-ID: <609192.patch.fa2e45cc8f7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] f5_6: set __structuredAttrs, strictDeps
+Date: Tue, 29 Dec 2026 23:00:39 +0000
+Message-ID: <609192.patch.706cb963725e@nixpkgs.nixlore.dev>
 In-Reply-To: <609192@nixpkgs.nixlore.dev>
 References: <609192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609192/commits/fa2e45cc8f7a7b78cb71f7e7a23cb3a282b8836b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609192/commits/706cb963725e4225f207219656891936b274bef6
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/f5/f5_6/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/f5/f5_6/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/f5/f5_6/package.nix b/pkgs/by-name/f5/f5_6/package.nix
-index 4c72fd55c8b4..0976af7b6815 100644
+index 0976af7b6815..1ee5af2c3b8e 100644
 --- a/pkgs/by-name/f5/f5_6/package.nix
 +++ b/pkgs/by-name/f5/f5_6/package.nix
-@@ -1,4 +1,5 @@
- {
-+  installFonts,
-   lib,
-   stdenvNoCC,
-   fetchzip,
-@@ -18,13 +19,12 @@ stdenvNoCC.mkDerivation {
-     stripRoot = false;
-   };
+@@ -13,6 +13,9 @@ stdenvNoCC.mkDerivation {
+   pname = "f5_6";
+   version = "${majorVersion}.${minorVersion}";
  
--  installPhase = ''
--    runHook preInstall
-+  outputs = [
-+    "out"
-+    "webfont"
-+  ];
- 
--    install -D -m444 -t $out/share/fonts/opentype $src/*.otf
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     homepage = "https://dotcolon.net/font/f5_6/";
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   src = fetchzip {
+     url = "https://dotcolon.net/files/fonts/f5_6_${majorVersion}${minorVersion}.zip";
+     hash = "sha256-FeCU+mzR0iO5tixI72XUnhvpGj+WRfKyT3mhBtud3uE=";
