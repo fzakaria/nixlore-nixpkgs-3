@@ -1,25 +1,29 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] openssh: clean up and move to by-name
-Date: Tue, 29 Dec 2026 22:40:10 +0000
-Message-ID: <608718.rc5091961483@nixpkgs.nixlore.dev>
-In-Reply-To: <608718.rc5091292681@nixpkgs.nixlore.dev>
-References: <608718@nixpkgs.nixlore.dev> <608718.rc5091292681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastgit: 0.1.6 -> 0.1.9
+Date: Tue, 29 Dec 2026 22:40:19 +0000
+Message-ID: <609139.c8202233760@nixpkgs.nixlore.dev>
+In-Reply-To: <609139@nixpkgs.nixlore.dev>
+References: <609139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718#discussion_r5091961483
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609139#issuecomment-8202233760
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openssh/generic.nix b/pkgs/by-name/op/openssh/generic.nix
-> @@ -29,7 +29,7 @@
->    pkg-config,
->    pam,
->    libredirect,
-> -  etcDir ? null,
-> +  etcDir ? "/etc/ssh",
->    withKerberos ? false,
->    withLdns ? false,
+## `nixpkgs-review` result
 
-Added with a warning on `withLdns`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609139`
+Commit: `e812ca53934f7b39bb96c793d3e799fe7bd498b4`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.fastgit
+- python315Packages.fastgit
+- python314Packages.nbdev
