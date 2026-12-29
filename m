@@ -1,85 +1,27 @@
-From: "Saverio Guzzo" <saveriog@spotify.com>
+From: "Allsimon" <Allsimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ioskeley-mono: v2.1.0 -> v2.2.0
-Date: Tue, 29 Dec 2026 21:44:53 +0000
-Message-ID: <609143.patch.06de7159d836@nixpkgs.nixlore.dev>
-In-Reply-To: <609143@nixpkgs.nixlore.dev>
-References: <609143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-roborock: 7.26.1 -> 7.41.0
+Date: Tue, 29 Dec 2026 23:08:25 +0000
+Message-ID: <608326.rc5092177609@nixpkgs.nixlore.dev>
+In-Reply-To: <608326.rc5080283065@nixpkgs.nixlore.dev>
+References: <608326@nixpkgs.nixlore.dev> <608326.rc5080283065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609143/commits/06de7159d836ecb3c2b02d07f493c7b7a1d472f9
-X-GitHub-Login: saveriogzz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326#discussion_r5092177609
+X-GitHub-Login: Allsimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/ioskeley-mono/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+> @@ -215,6 +215,12 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>      # Upstream PR: https://github.com/home-assistant/core/pull/198171
+>      ./patches/pyotp-2.12.patch
+> +
+> +    # python-roborock 7.41.0 added new state/error/mode codes that the status
+> +    # sensor exposes as enum options. HA 2026.12.3 pins python-roborock==7.26.1,
+> +    # so this is a downstream compatibility patch. Remove once HA pins
+> +    # python-roborock >= 7.41.0.
+> +    ./patches/roborock-python-7.41-snapshot.patch
 
-diff --git a/pkgs/data/fonts/ioskeley-mono/default.nix b/pkgs/data/fonts/ioskeley-mono/default.nix
-index 675f037b1075..05a484ccaef4 100644
---- a/pkgs/data/fonts/ioskeley-mono/default.nix
-+++ b/pkgs/data/fonts/ioskeley-mono/default.nix
-@@ -9,7 +9,7 @@
- }:
- 
- let
--  version = "v2.1.0";
-+  version = "2.2.0";
- 
-   mkFont =
-     {
-@@ -34,7 +34,7 @@ let
-       inherit pname version;
- 
-       src = fetchzip {
--        url = "https://github.com/ahatem/IoskeleyMono/releases/download/${version}/${fileName}";
-+        url = "https://github.com/ahatem/IoskeleyMono/releases/download/v${version}/${fileName}";
-         stripRoot = false;
-         inherit hash;
-       };
-@@ -57,38 +57,38 @@ in
- {
-   # Standard
-   standard = mkFont {
--    hash = "sha256-1WGAPwbfSG3fpssUTnHCTVI8eKNHSHWHdfdq4JUQ9ls=";
-+    hash = "sha256-kZjfHO6jgTxvoO8IY1vbVOfwfyOK+G7yMvBHAbWQJTA=";
-   };
- 
-   # Term
-   term = mkFont {
-     variant = "Term";
--    hash = "sha256-Ei6cRAMC9C62X8coHsTMvfPZfloiUp+A4HeT89df3pk=";
-+    hash = "sha256-YBEV7pIOzc0zbmjnAEL0EXJ1/X0J/BOBsIyP3lP484A=";
-   };
- 
-   # Term Nerd Font
-   term-nf = mkFont {
-     variant = "Term";
-     isNF = true;
--    hash = "sha256-joAhNADErBErDqTrNelJ0ulGZCN/OUZ1SMYyU++7l6U=";
-+    hash = "sha256-5rEQuzmTEW35FxGdPCnqtZGzdXltxQVdRp2F6LAMI74=";
-   };
- 
-   # NL
-   nl = mkFont {
-     variant = "NL";
--    hash = "sha256-3zqO7W23Zcdz7L8cO0A8oAH0PQqYUNwKiKnAmN/Ja8s=";
-+    hash = "sha256-hENSJWqYBRhISIxTs5+fff1mzMbBhCZcdkzn3hqOoC4=";
-   };
- 
-   # NL Nerd Font
-   nl-nf = mkFont {
-     variant = "NL";
-     isNF = true;
--    hash = "sha256-3eTVqMlLx/AF3aoTbQ68Qzhr5nQzWIKt4HWZZsH2yE0=";
-+    hash = "sha256-liQriPHtNy0gPDNu6sw2cO3MrMy9aDAa5Qj7beNMuns=";
-   };
- 
-   # Nerd Font Standard
-   nf = mkFont {
-     isNF = true;
--    hash = "sha256-b0mqhLeDT+uYPYiOKB+cxc5M1TtFkICKAmlcmW3IjDg=";
-+    hash = "sha256-58wKG9DnaGKBdqjhue3hd9QEIHTBB6u4vExKCFKTt5g=";
-   };
- }
+I opened https://github.com/home-assistant/core/pull/200440
