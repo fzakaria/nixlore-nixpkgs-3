@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libunwind: 1.8.3 -> 1.10.0
-Date: Tue, 29 Dec 2026 15:31:48 +0000
-Message-ID: <608976.patch.8509941fdea4@nixpkgs.nixlore.dev>
-In-Reply-To: <608976@nixpkgs.nixlore.dev>
-References: <608976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conveyorbelt: init at 1.2.2
+Date: Tue, 29 Dec 2026 15:32:21 +0000
+Message-ID: <608100.c8190606573@nixpkgs.nixlore.dev>
+In-Reply-To: <608100@nixpkgs.nixlore.dev>
+References: <608100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608976/commits/8509941fdea40bc1a86175dbcc94d05e84ffcc18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608100#issuecomment-8190606573
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libunwind/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
-index b14a0040c43e..7d01d239a696 100644
---- a/pkgs/development/libraries/libunwind/default.nix
-+++ b/pkgs/development/libraries/libunwind/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libunwind";
--  version = "1.8.3";
-+  version = "1.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "libunwind";
-     repo = "libunwind";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ed+FUPApDxNHxznXMhiTeNr8yRxRDSCyJJdIhouGNho=";
-+    hash = "sha256-b9S6agHTIqb+6VnoQJPJTfJbSN0DJLInjPKwPLYp3oo=";
-   };
- 
-   postPatch =
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608100`
+Commit: `3c413c98c98cc136e98c3bc228d0b3e5f851c6f4`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- conveyorbelt
