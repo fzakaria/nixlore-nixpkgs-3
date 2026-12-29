@@ -1,19 +1,21 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.odep: add (0.2.2)
-Date: Tue, 29 Dec 2026 20:02:04 +0000
-Message-ID: <525689.r6550661216@nixpkgs.nixlore.dev>
-In-Reply-To: <525689@nixpkgs.nixlore.dev>
-References: <525689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.117.0 -> 0.118.0
+Date: Tue, 29 Dec 2026 20:02:45 +0000
+Message-ID: <605348.c8198211197@nixpkgs.nixlore.dev>
+In-Reply-To: <605348@nixpkgs.nixlore.dev>
+References: <605348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525689#pullrequestreview-6550661216
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605348#issuecomment-8198211197
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+To solve merge conflict https://github.com/NixOS/nixpkgs/commit/2c1feed32d4ef85c62e4298c448a2056e8caae94 needs to be reverted.
 
-You may want to rephrase the commit message so as to comply with guidelines.
+What is the better approach:
+- some committer pushing to this PR
+- opening a new PR superseding the current one
 
-Reviewed-by: vbgl <vbgl@users.noreply.github.com>
+I could do the latter if that's the desired route.
