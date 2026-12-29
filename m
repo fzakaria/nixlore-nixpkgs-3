@@ -1,28 +1,28 @@
-From: "martintrojer" <martintrojer@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] swaywardlock: init at 26.12.1
-Date: Tue, 29 Dec 2026 13:09:30 +0000
-Message-ID: <608923.c8186553028@nixpkgs.nixlore.dev>
-In-Reply-To: <608923@nixpkgs.nixlore.dev>
-References: <608923@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 14:35:12 +0000
+Message-ID: <608923.rc5087036140@nixpkgs.nixlore.dev>
+In-Reply-To: <608923.r6546399268@nixpkgs.nixlore.dev>
+References: <608923@nixpkgs.nixlore.dev> <608923.r6546399268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608923#issuecomment-8186553028
-X-GitHub-Login: martintrojer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608923#discussion_r5087036140
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229130930.UZn30QmKU68XA8sULBv-yf_LEPAbG5YQ2vgHVppYJ4g@z>
+Message-ID: <20261229143512.P42J8MaEqup_STjHl3axrMU3lPMcA-8SWIgIPy0TK3I@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sw/swaywardlock/package.nix b/pkgs/by-name/sw/swaywardlock/package.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +  pango,
+> +  pkg-config,
+> +  python3,
+> +  rustPlatform,
+> +  scdoc,
+> +  versionCheckHook,
+> +  wayland,
+> +}:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 608923`
-Commit: `4d8b46188fc88fee7e7a25238a876594010966f3`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- swaywardlock
+Please some structure. Same as in #608924
