@@ -1,39 +1,24 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/grub: only load efi_uga on x86
-Date: Tue, 29 Dec 2026 21:10:46 +0000
-Message-ID: <609121.patch.e746a189ab2c@nixpkgs.nixlore.dev>
-In-Reply-To: <609121@nixpkgs.nixlore.dev>
-References: <609121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] lidarr: fix connections to Jellyfin 12+
+Date: Tue, 29 Dec 2026 21:10:57 +0000
+Message-ID: <609122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609121/commits/e746a189ab2cb80242cf30785f001255e6568fa3
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609122
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was found via auditing Aurora Linux and determining this is a pretty
-clear bug and easy fix. This module is not built and can't be built for
-aarch64-linux.
+Bot-based backport to `release-26.11`, triggered by a label in #602548.
 
-Assisted-by: Claude Code (Claude Opus 5.6)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- nixos/modules/system/boot/loader/grub/install-grub.pl | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-index f61c91f02db8..7a48ab816eba 100644
---- a/nixos/modules/system/boot/loader/grub/install-grub.pl
-+++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
-@@ -337,7 +337,10 @@ $conf .= "
-     # Setup the graphics stack for bios and efi systems
-     if [ \"\${grub_platform}\" = \"efi\" ]; then
-       insmod efi_gop
--      insmod efi_uga
-+      # UGA only exists on x86.
-+      if [ \"\${grub_cpu}\" = \"i386\" -o \"\${grub_cpu}\" = \"x86_64\" ]; then
-+        insmod efi_uga
-+      fi
-     else
-       insmod vbe
-     fi
+GitHub: https://github.com/NixOS/nixpkgs/pull/609122
+base-commit: 6b74742d2134d656cdaa6a875717b4055320c0df
