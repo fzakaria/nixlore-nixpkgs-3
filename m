@@ -1,17 +1,21 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openssh: 10.6p2 -> 10.7p2
-Date: Tue, 29 Dec 2026 08:46:57 +0000
-Message-ID: <608642.rc5083734725@nixpkgs.nixlore.dev>
-In-Reply-To: <608642.rc5079081724@nixpkgs.nixlore.dev>
-References: <608642@nixpkgs.nixlore.dev> <608642.rc5079081724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notion-desktop: (linux) init at 7.49.0
+Date: Tue, 29 Dec 2026 08:49:16 +0000
+Message-ID: <606855.c8179970120@nixpkgs.nixlore.dev>
+In-Reply-To: <606855@nixpkgs.nixlore.dev>
+References: <606855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608642#discussion_r5083734725
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606855#issuecomment-8179970120
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+Thanks for catching this and for the precise diagnosis!
 
-You may want to add an eval-time warning (there's a build-time warning but most nix users won't see that). But it's not default anymore so this probably doesn't matter
+Instead of renaming the `.desktop` file, I set `"desktopName": "com.notion.app.desktop.notion.desktop"` in `app.asar`'s `package.json` (via `asar` + `jq` in `installPhase`), keeping the shipped desktop entry and icon names unchanged.
+
+I checked with Notion's Linux/Flathub maintainer in `https://github.com/flathub/com.notion.app.desktop.notion/issues/2`, and `@jasonbot` confirmed that upstream will ship this exact `desktopName` in an upcoming release. Following his advice to choose whatever causes the least maintenance, aligning with upstream now avoids renaming churn for users (taskbar pins, `mimeapps.list`) later, and we can simply drop the temporary `asar`/`jq` step once the official fix lands.
+
+I verified locally under `xvfb-run` that `notion://` links now register properly and reach the running instance. If you have a moment, could you give it another try with `nix run` on KDE Wayland? Thanks again!
