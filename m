@@ -1,21 +1,34 @@
-From: "fractuscontext" <fractuscontext@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fex-dlls: init at 2612
-Date: Tue, 29 Dec 2026 12:34:44 +0000
-Message-ID: <596488.c8185638534@nixpkgs.nixlore.dev>
-In-Reply-To: <596488@nixpkgs.nixlore.dev>
-References: <596488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyoxigraph: merge definitions with oxigraph package
+Date: Tue, 29 Dec 2026 12:35:16 +0000
+Message-ID: <529198.c8185652277@nixpkgs.nixlore.dev>
+In-Reply-To: <529198@nixpkgs.nixlore.dev>
+References: <529198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-8185638534
-X-GitHub-Login: fractuscontext
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529198#issuecomment-8185652277
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also the name "fex-dlls" is weird in general. It's the DLLs output of fex, which really sounds like it belongs on the main derivation
+## `nixpkgs-review` result
 
-@andre4ik3 I agree that it is a weird name. The only thing I was thinking about is that `fex` is the Linux emulator, and `fex-dlls` is a Wine component that happens to be built from the same source. 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-One of my rationale to keep the versions/packages independent is that a `fex` update for Linux can't break Wine, e.g. in FEX 26.12 crashed Wine on macOS (https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-7591685578) until https://github.com/FEX-Emu/FEX/pull/6230
+Command: `nixpkgs-review pr 529198`
+Commit: `f9c508e1bfc92ad1ace4f8c72fae225a5ae678af`
 
-Anyway, it depends on how does @reckenrode's https://github.com/NixOS/nixpkgs/pull/596152 want to import the packages
+---
+### `x86_64-linux`
+
+  ✅ 8 packages built:
+
+- oxigraph
+- python314Packages.pyoxigraph
+- python315Packages.pyoxigraph
+- python314Packages.pyshacl
+- python314Packages.shacl2code
+- python314Packages.spdx-python-model
+- sbom-cve-check
+- python314Packages.spdx3-validate
