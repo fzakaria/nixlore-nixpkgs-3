@@ -1,15 +1,17 @@
-From: "darrenmeehan" <darrenmeehan@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pi-bolt: init at 1.7.3
-Date: Tue, 29 Dec 2026 17:53:55 +0000
-Message-ID: <586143.c8194691695@nixpkgs.nixlore.dev>
-In-Reply-To: <586143@nixpkgs.nixlore.dev>
-References: <586143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unicode: fix build by renaming from unicode-paracode
+Date: Tue, 29 Dec 2026 17:53:56 +0000
+Message-ID: <609031.r6549061532@nixpkgs.nixlore.dev>
+In-Reply-To: <609031@nixpkgs.nixlore.dev>
+References: <609031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586143#issuecomment-8194691695
-X-GitHub-Login: darrenmeehan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609031#pullrequestreview-6549061532
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pi-bolt
+Changes requested.
+
+Please change your commit and rename all occurrences (this is why ci fails)
