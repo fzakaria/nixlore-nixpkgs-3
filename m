@@ -1,52 +1,55 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "Ali Rizvi" <contact@frontear.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iloader: 2.4.5 -> 2.4.8
-Date: Tue, 29 Dec 2026 08:16:28 +0000
-Message-ID: <608841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iloader: 2.4.5 -> 2.4.9
+Date: Tue, 29 Dec 2026 08:16:29 +0000
+Message-ID: <608841.patch.78520661d378@nixpkgs.nixlore.dev>
+In-Reply-To: <608841@nixpkgs.nixlore.dev>
+References: <608841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608841/commits/78520661d378b28d2adbbd5ca47fa304065fe0a0
 X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229081628.7VvNjiyV6AfrwW9CwX_HPo-mIy0L06NBzde3zkmbaoE@z>
-
-Apple recently changed their sign-in API which breaks iLoader's sign-in process. This has been fixed in 2.4.8.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608841
-base-commit: fcaad4e922f595294be782b8828490fb4f55d107
+ pkgs/by-name/il/iloader/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/il/iloader/package.nix b/pkgs/by-name/il/iloader/package.nix
+index e58951003911..b06766535c0f 100644
+--- a/pkgs/by-name/il/iloader/package.nix
++++ b/pkgs/by-name/il/iloader/package.nix
+@@ -24,13 +24,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   pname = "iloader";
+-  version = "2.4.5";
++  version = "2.4.9";
+ 
+   src = fetchFromGitHub {
+     owner = "nab138";
+     repo = "iloader";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-SRm/9ruq25yREaurbCgB5MTkUfISLAGAONbSFdAwHeM=";
++    sha256 = "sha256-0ydSpQESOdyj2ukm40CQQ01U5ADXFQbRy9TkYDzdxsI=";
+   };
+ 
+   nodeModules = stdenv.mkDerivation {
+@@ -66,14 +66,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       runHook postInstall
+     '';
+ 
+-    outputHash = "sha256-/RygNjOd+O1dZsyuU/1zabcXoeDzgI9Eka1X0jjDEAw=";
++    outputHash = "sha256-Y1EIr9RL3kMe2TQyPgZVyeod466fQ3Df2rklAb9LaGU=";
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+   };
+ 
+   cargoRoot = "src-tauri";
+   buildAndTestSubdir = "src-tauri";
+-  cargoHash = "sha256-6DfYuR102Bu/+Eyca8urd/65jIHytvlqZYwsTrf+4Pk=";
++  cargoHash = "sha256-3P2cr/+kKi0R983Owbdci5y8+HT85DlEqxOVD4yiRTc=";
+ 
+   doCheck = false;
+ 
