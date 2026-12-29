@@ -1,25 +1,20 @@
 From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] openssh: clean up and move to by-name
-Date: Tue, 29 Dec 2026 22:41:54 +0000
-Message-ID: <608718.rc5091975032@nixpkgs.nixlore.dev>
-In-Reply-To: <608718.rc5090668007@nixpkgs.nixlore.dev>
-References: <608718@nixpkgs.nixlore.dev> <608718.rc5090668007@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 22:44:45 +0000
+Message-ID: <608718.c8202338467@nixpkgs.nixlore.dev>
+In-Reply-To: <608718@nixpkgs.nixlore.dev>
+References: <608718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718#discussion_r5091975032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718#issuecomment-8202338467
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229224154.u1eOoUurqQUd35TpNtip06rFVfPqzOpKDocJtkqFw7k@z>
+Message-ID: <20261229224445.lkw7SsnsFZ2OeEFg7rcK9O_ottgvxd6x2-j6629MfcY@z>
 
-> diff --git a/pkgs/by-name/op/openssh/generic.nix b/pkgs/by-name/op/openssh/generic.nix
-> @@ -58,7 +58,13 @@ assert withAudit -> stdenv.hostPlatform.isLinux;
->  assert withFIDO -> withSecurityKey;
->  
->  stdenv.mkDerivation (finalAttrs: {
-> -  inherit pname version src;
-> +  inherit pname version;
-> +  pos = builtins.unsafeGetAttrPos "version" args;
+> I think we'll prioritize this one, and then I'll build one on top of this updating [gssapi](https://salsa.debian.org/ssh-team/openssh-gssapi/) and [hpn](https://github.com/freebsd/freebsd-ports/tree/main/security/openssh-portable) which just kicked over.
+> 
+> (Alternatively, if you want to update them here, go ahead 😃)
 
-It seems to get ignored in `passthru`, but it should be fine because it doesn't end up in the derivation. `mkDerivation` uses it for `meta.position` which is read by the update script
+Updated GSSAPI here, but it seems like FreeBSD [dropped the HPN patch](https://github.com/freebsd/freebsd-ports/commit/ab11549f987e3fdd12f14614cf89539998acd039) for being unmaintained. The [last revision](https://github.com/freebsd/freebsd-ports/commit/d238b2ef69a0084534ebf3a33c4b96a489e87453) still applies, but should we just drop `openssh_hpn`?
