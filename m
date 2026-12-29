@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.appthreat-nyxstone: init at 0.3.5
-Date: Tue, 29 Dec 2026 08:10:23 +0000
-Message-ID: <608839.patch.2a32e0a135ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] blint: 4.0.1 -> 4.2.2
+Date: Tue, 29 Dec 2026 08:10:24 +0000
+Message-ID: <608839.patch.df7ee9b180db@nixpkgs.nixlore.dev>
 In-Reply-To: <608839@nixpkgs.nixlore.dev>
 References: <608839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608839/commits/2a32e0a135efd773a4fbeaca2c767fec6f041a3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608839/commits/df7ee9b180db94ac844907eaa39f9f3ed036e34c
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,106 +14,86 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- .../appthreat-nyxstone/default.nix            | 76 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  5 ++
- 2 files changed, 81 insertions(+)
- create mode 100644 pkgs/development/python-modules/appthreat-nyxstone/default.nix
+ pkgs/by-name/bl/blint/package.nix | 28 ++++++++++++++++++++++------
+ 1 file changed, 22 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/appthreat-nyxstone/default.nix b/pkgs/development/python-modules/appthreat-nyxstone/default.nix
-new file mode 100644
-index 000000000000..ae282e26d0eb
---- /dev/null
-+++ b/pkgs/development/python-modules/appthreat-nyxstone/default.nix
-@@ -0,0 +1,76 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  libxml2,
-+  llvmPackages,
-+  nanobind_3,
-+  pytestCheckHook,
-+  python,
-+  setuptools,
-+  zlib,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "appthreat-nyxstone";
-+  version = "0.3.5";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "AppThreat";
-+    repo = "nyxstone";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ySOmQGo+XVIKUbIiVzpjsTVhYHzB32205QCYycRRob0=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/bindings/python";
-+
+diff --git a/pkgs/by-name/bl/blint/package.nix b/pkgs/by-name/bl/blint/package.nix
+index b8891bfc9a81..671934f91e68 100644
+--- a/pkgs/by-name/bl/blint/package.nix
++++ b/pkgs/by-name/bl/blint/package.nix
+@@ -14,14 +14,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "blint";
+-  version = "4.0.1";
++  version = "4.2.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "owasp-dep-scan";
+     repo = "blint";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-bNPJjH3L0r4KXrKA4nVhykRe3arKCxPZVYtPvKVwR60=";
++    hash = "sha256-GRQuX+XOJuEF1kJpJDaCChQnHNGlgwRNG92veITATBc=";
+   };
+ 
+   build-system = [
+@@ -31,6 +31,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   dependencies = with python3Packages; [
+     apkinspector
+     appdirs
++    appthreat-nyxstone
+     apsw
+     ar
+     custom-json-diff
+@@ -41,6 +42,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     oras
+     orjson
+     packageurl-python
++    # blint >= 4.2.2 requires pyelftools >= 0.33 for DWARF 5 normalization
++    # Requires https://github.com/NixOS/nixpkgs/pull/608833
++    (pyelftools.overridePythonAttrs (old: {
++      version = "0.33";
++      src = old.src.override {
++        tag = "v0.33";
++        hash = "sha256-NqF5A6PRl4uncwNS9j44fIV7ovlljiucvV2Msv0LK/w=";
++      };
++    }))
+     pydantic
+     pyyaml
+     rich
+@@ -50,6 +60,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   pythonRelaxDeps = [
+     "apsw"
++    "oras"
+   ];
+ 
+   pythonImportsCheck = [
+@@ -68,7 +79,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       curl
+     ];
+ 
+-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
 +  postPatch = ''
-+    # setuptools rejects absolute paths in Extension(sources=...)
-+    substituteInPlace setup.py \
++    # Subprocess tests overwrite PYTHONPATH instead of prepending REPO, dropping
++    # wrapped runtime dependencies outside a virtualenv
++    substituteInPlace tests/test_memsafe_outputs.py \
 +      --replace-fail \
-+        'NANOBIND_LIB = os.path.join(nanobind.source_dir(), "nb_combined.cpp")' \
-+        'NANOBIND_LIB = "nanobind-src/nb_combined.cpp"'
-+  '';
-+
-+  preBuild = ''
-+    cp -rL "$(${python.pythonOnBuildForHost.interpreter} -c 'import nanobind; print(nanobind.source_dir())')" nanobind-src
-+  '';
-+
-+  build-system = [
-+    nanobind_3
-+    setuptools
-+  ];
-+
-+  nativeBuildInputs = [
-+    llvmPackages.llvm.dev
-+  ];
-+
-+  buildInputs = [
-+    libxml2
-+    llvmPackages.llvm
-+    zlib
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  postCheck = ''
-+    ${python.interpreter} tests/smoke.py
-+    ${python.interpreter} tests/test.py
-+  '';
-+
-+  pythonImportsCheck = [
-+    "nyxstone"
-+    "nyxstone_cpp"
-+  ];
-+
-+  meta = {
-+    description = "Python bindings for the nyxstone assembler and disassembler with structured disassembly";
-+    homepage = "https://github.com/AppThreat/nyxstone";
-+    changelog = "https://github.com/AppThreat/nyxstone/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    teams = with lib.teams; [ ngi ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9d0d2e7f7884..b3c1d576ed59 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1289,6 +1289,11 @@ self: super: with self; {
- 
-   approvaltests = callPackage ../development/python-modules/approvaltests { };
- 
-+  appthreat-nyxstone = callPackage ../development/python-modules/appthreat-nyxstone {
-+    inherit (pkgs) libxml2;
-+    llvmPackages = pkgs.llvmPackages_23;
-+  };
-+
-   appthreat-vulnerability-db =
-     callPackage ../development/python-modules/appthreat-vulnerability-db
-       { };
++        '"PYTHONPATH": str(REPO)' \
++        '"PYTHONPATH": str(REPO) + os.pathsep + env.get("PYTHONPATH", "")'
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     # These tests only verify general Mach-O behavior (`macho_filetype`, SDK
+     # attribution, determinism) using arbitrary host binaries; `/usr/lib/libgmalloc.dylib`
+     # was just picked by upstream as an on-disk dylib outside the dyld shared
+@@ -92,9 +111,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "test_demangle"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    # Requires optional `nyxstone` disassembler (not packaged in Nixpkgs)
+-    "test_real_macho_disassembly_keys_are_not_double_rebased"
+-
+     # Apple-proprietary host bundles / tools (`/System/Library/...`, `dyld_info`,
+     # `xcrun`, `codesign`) are not available inside the sandbox
+     "test_real_airplay_driver_is_a_platform_binary_system_plugin"
