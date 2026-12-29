@@ -1,24 +1,26 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sage: 10.9 -> 10.10
-Date: Thu, 03 Dec 2026 14:27:08 +0000
-Message-ID: <597062.rc4786161897@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 22:51:17 +0000
+Message-ID: <597062.rc5092049127@nixpkgs.nixlore.dev>
 In-Reply-To: <597062.patch.0884539c7874@nixpkgs.nixlore.dev>
 References: <597062@nixpkgs.nixlore.dev> <597062.patch.0884539c7874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597062#discussion_r4786161897
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597062#discussion_r5092049127
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203142708.h_hEmVxSWODQLeW2fT6pYl-yXEil9nHLtTiO1C14FW0@z>
+Message-ID: <20261229225117.EEogALqntlJ0XZJ1rpOeA83gNqhwLWhqXWtexp6IcIU@z>
 
-> diff --git a/pkgs/by-name/sa/sage/sage-tests.nix b/pkgs/by-name/sa/sage/sage-tests.nix
-> @@ -67,6 +69,6 @@ stdenv.mkDerivation {
->      export GLIBC_TUNABLES=glibc.malloc.arena_max=4
->  
->      echo "Running sage tests with arguments ${timeSpecifier} ${patienceSpecifier} ${testArgs}"
-> -    "sage" -t --timeout=0 --nthreads "$NIX_BUILD_CORES" --optional=sage ${timeSpecifier} ${patienceSpecifier} ${testArgs}
-> +    "sage" -t --timeout=0 --nthreads "$NIX_BUILD_CORES" --random-seed 5 --optional=sage ${timeSpecifier} ${patienceSpecifier} ${testArgs}
+> diff --git a/pkgs/by-name/sa/sage/sagedoc.nix b/pkgs/by-name/sa/sage/sagedoc.nix
+> @@ -28,8 +28,8 @@ stdenv.mkDerivation rec {
+>      # Tools needed for meson to run the bootstrap script
+>      cp -r "${src}/tools/bootstrap-docs.py" "$SAGE_DOC_SRC_OVERRIDE"
+>      cp -r "${src}/build/sage_bootstrap" "$SAGE_DOC_SRC_OVERRIDE"
+> +    cp -r "${src}/src/sage_docbuild/generate-references.py" "$SAGE_DOC_SRC_OVERRIDE"
+>      chmod -R 755 "$SAGE_DOC_SRC_OVERRIDE/sage_bootstrap/env.py"
 
-Let's not do this, please. It's better to disable the test, if it's failing often.
+```suggestion
+```
+Is this line needed anymore?
