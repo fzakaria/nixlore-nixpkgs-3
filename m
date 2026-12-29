@@ -1,27 +1,15 @@
-From: "fractuscontext" <fractuscontext@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fex: build DLLs for ARM64 Wine
-Date: Tue, 29 Dec 2026 16:02:17 +0000
-Message-ID: <596488.rc5088004391@nixpkgs.nixlore.dev>
-In-Reply-To: <596488.rc5087613165@nixpkgs.nixlore.dev>
-References: <596488@nixpkgs.nixlore.dev> <596488.rc5087613165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmate-sh: 1.0.2 -> 1.0.3
+Date: Tue, 29 Dec 2026 16:02:57 +0000
+Message-ID: <608474.c8191502413@nixpkgs.nixlore.dev>
+In-Reply-To: <608474@nixpkgs.nixlore.dev>
+References: <608474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#discussion_r5088004391
-X-GitHub-Login: fractuscontext
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608474#issuecomment-8191502413
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
-> @@ -194,41 +225,67 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
-> [...]
->      (lib.cmakeFeature "X86_DEV_ROOTFS" "${devRootFS}")
-> +  ]
-> +  ++ lib.optionals isWindows [
-> +    (lib.cmakeFeature "CMAKE_DLLTOOL" "${stdenv.cc.targetPrefix}dlltool")
-> +    (lib.cmakeFeature "CMAKE_SHARED_LINKER_FLAGS_INIT" "-static -Wl,--file-alignment=4096,/mllvm:-align-loops=1")
-> +    # The DLLs link FEX's own CRT
-> +    (lib.cmakeFeature "CMAKE_C_STANDARD_LIBRARIES" "")
-> +    (lib.cmakeFeature "CMAKE_CXX_STANDARD_LIBRARIES" "")
-
-I'll look into this tomorrow-ish, it's 2am in my tz
+slop :melting_face:
