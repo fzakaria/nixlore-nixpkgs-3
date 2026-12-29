@@ -1,17 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] orca-slicer: 2.5.3 -> 2.5.5
-Date: Tue, 29 Dec 2026 09:22:23 +0000
-Message-ID: <608542.r6542703939@nixpkgs.nixlore.dev>
-In-Reply-To: <608542@nixpkgs.nixlore.dev>
-References: <608542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxyman: 26.4.0 -> 26.6.0
+Date: Tue, 29 Dec 2026 09:23:02 +0000
+Message-ID: <607042.merged.1798536182@nixpkgs.nixlore.dev>
+In-Reply-To: <607042@nixpkgs.nixlore.dev>
+References: <607042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608542#pullrequestreview-6542703939
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607042
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: liberodark <liberodark@users.noreply.github.com>
+Merged into master as 57197925a9e882a7b2f2b24ce4b3f1b0d24154ff.
