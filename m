@@ -1,17 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] openssh: clean up and move to by-name
-Date: Tue, 29 Dec 2026 20:19:42 +0000
-Message-ID: <608718.rc5090697613@nixpkgs.nixlore.dev>
-In-Reply-To: <608718.rc5090672284@nixpkgs.nixlore.dev>
-References: <608718@nixpkgs.nixlore.dev> <608718.rc5090672284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] lnd: 0.20.8-beta -> 0.22.0-beta
+Date: Tue, 29 Dec 2026 20:19:52 +0000
+Message-ID: <609069.r6550885188@nixpkgs.nixlore.dev>
+In-Reply-To: <609069@nixpkgs.nixlore.dev>
+References: <609069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718#discussion_r5090697613
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609069#pullrequestreview-6550885188
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openssh/locale_archive.patch b/pkgs/by-name/op/openssh/locale_archive.patch
+Approved.
 
-Actually it probably will be fine if we refresh the patch and get it into the next staging cycle anyway.
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
