@@ -11,7 +11,8 @@ X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229182510.ySmtGVjB71E16bCLsMfl1C2PR7XbGH5-1ZiTNi9FO-o@z>
 
 ok, reverted back to a943e0e462ff984a4b8ff4ae0c9107a107cabc9f
 
-I didn't know those options were being set via `XZ_OPTS`.
+I didn't know `--check=crc32` option was being set via `XZ_OPTS`.
