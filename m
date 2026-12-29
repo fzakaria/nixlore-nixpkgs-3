@@ -1,28 +1,30 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] swaywardlock: init at 26.12.0
-Date: Tue, 29 Dec 2026 14:35:12 +0000
-Message-ID: <608923.rc5087036140@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 14:36:20 +0000
+Message-ID: <608923.rc5087047519@nixpkgs.nixlore.dev>
 In-Reply-To: <608923.patch.8d746a232bbe@nixpkgs.nixlore.dev>
 References: <608923@nixpkgs.nixlore.dev> <608923.patch.8d746a232bbe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608923#discussion_r5087036140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608923#discussion_r5087047519
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229143512.vq_g92s4oIVgM0F0ujnz_z9upO5JNdXWwduI_pZ8KXI@z>
+Message-ID: <20261229143620.3TIYtPGnxKQpHygogGMbqocDTvrfo_0nkb_aXlUFJKU@z>
 
 > diff --git a/pkgs/by-name/sw/swaywardlock/package.nix b/pkgs/by-name/sw/swaywardlock/package.nix
 > @@ -0,0 +1,111 @@
 > [...]
-> +  pango,
-> +  pkg-config,
-> +  python3,
-> +  rustPlatform,
-> +  scdoc,
-> +  versionCheckHook,
-> +  wayland,
-> +}:
+> +      "swaywardlock-v(.*)"
+> +    ];
+> +  };
+> +
+> +  meta = {
+> +    description = "Wayland screen locker for the swayward-wm family";
+> +    homepage = "https://github.com/swayward-wm/swaywardlock";
+> +    changelog = "https://github.com/swayward-wm/swaywardlock/releases/tag/swaywardlock-v${finalAttrs.version}";
 
-Please some structure. Same as in #608924
+```suggestion
+    changelog = "https://github.com/swayward-wm/swaywardlock/releases/tag/swaywardlock-${finalAttrs.src.tag}";
+``` same as in #608924
