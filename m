@@ -1,19 +1,27 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s2n-tls: 1.7.14 -> 1.7.17
-Date: Tue, 29 Dec 2026 22:56:50 +0000
-Message-ID: <601637.r6552574974@nixpkgs.nixlore.dev>
-In-Reply-To: <601637@nixpkgs.nixlore.dev>
-References: <601637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.logfire: 4.41.0 -> 5.6.0
+Date: Tue, 29 Dec 2026 22:56:51 +0000
+Message-ID: <585287.c8202621432@nixpkgs.nixlore.dev>
+In-Reply-To: <585287@nixpkgs.nixlore.dev>
+References: <585287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601637#pullrequestreview-6552574974
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585287#issuecomment-8202621432
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+OK so I'll attempt the following.
 
-Skimmed through the diff, looks fine. All direct deps pass fine (nix-serve-ng(s) from lixPackageSets were already broken before).
+- Update `logfire` reverse dependencies to depend on the SDK instead
+  - Test only dependencyes:
+    - `fastapi`
+    - `mcp`
+    - `codecarbon`
+  - Optional dependencies:
+    - `agent-client-protocol`
+    - `pydantic-ai-slim`
+  - `logfire-sdk` to be standalone
 
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Then drop `logfire` and update `logfire-sdk` to the latest version. This should also unblock #585167.
