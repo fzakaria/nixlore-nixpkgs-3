@@ -1,19 +1,43 @@
-From: "Gordon01" <Gordon01@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_doublecmd:_fix_drive_mounting_by_using_store_pa?= =?utf-8?q?ths_for_libudev_and_li=E2=80=A6?=
-Date: Tue, 29 Dec 2026 16:07:48 +0000
-Message-ID: <608607.c8191643995@nixpkgs.nixlore.dev>
-In-Reply-To: <608607@nixpkgs.nixlore.dev>
-References: <608607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.emuscv: init at 0-unstable-2026-10-14
+Date: Tue, 29 Dec 2026 15:55:39 +0000
+Message-ID: <537214.c8191291227@nixpkgs.nixlore.dev>
+In-Reply-To: <537214@nixpkgs.nixlore.dev>
+References: <537214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608607#issuecomment-8191643995
-X-GitHub-Login: Gordon01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537214#issuecomment-8191291227
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229155539.eJhZLKTjGTBypC6iIbUvQPOjBSmd3bqTaItPUtX3wEg@z>
 
-Hello, @thomX75 
+darwin compiles two helper programs with a hardcoded `gcc` and `g++` and fails build with `gcc: command not found`, the following diff fixed it for me and now builds and loads on all platforms:
 
-I'm on a little vacation and have limited time to work, hope you understand. Also I don't have access to linux PC since I shut it down when leaving :)
-
-Does this make sense on MacOS?
+```diff
+--- a/pkgs/by-name/li/libretroPackages/cores/emuscv.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/emuscv.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  buildPackages,
+   fetchFromGitLab,
+   mkLibretroCore,
+   stdenv,
+@@ -15,8 +16,12 @@
+     hash = "sha256-TuhEeKAKZym4bUlKfhWCdZIqdOrynd3eut1qcTaBgvk=";
+   };
+ 
+-  # Uses gcc by default, which doesn't link libstdc++
+-  makeFlags = [ "CXX=${stdenv.cc.targetPrefix}c++" ];
++  # Hardcodes gcc, which doesn't link libstdc++ on Linux and doesn't exist on darwin
++  makeFlags = [
++    "CXX=${stdenv.cc.targetPrefix}c++"
++    "HOSTCC=${buildPackages.stdenv.cc}/bin/cc"
++    "HOSTCXX=${buildPackages.stdenv.cc}/bin/c++"
++  ];
+ 
+   meta = {
+     description = "Epoch/Yeno Super Cassette Vision emulator core for libretro";
+```
