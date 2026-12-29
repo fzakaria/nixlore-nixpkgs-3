@@ -9,7 +9,7 @@ X-GitHub-Login: georgesleen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229035543.B6lce2ONX9mdjCRBIbmNqRRkgrvNEUzAMg8-4QULWeM@z>
+Message-ID: <20261229035543.7UkIL842jDJcTbNFB27qagFUHuNMcxKgREsPyHfhQDE@z>
 
 It overwrote the boot loader and a kernel on my /boot mount.
 
@@ -21,7 +21,7 @@ Upstream: dosfstools/dosfstools#233, dosfstools/dosfstools#234
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
