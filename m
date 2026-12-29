@@ -1,34 +1,41 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.cvxopt: fix build on darwin
-Date: Tue, 29 Dec 2026 23:12:25 +0000
-Message-ID: <609197.patch.04213101c2b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.control: fix build on darwin
+Date: Tue, 29 Dec 2026 23:12:26 +0000
+Message-ID: <609197.patch.05719d4a5cbd@nixpkgs.nixlore.dev>
 In-Reply-To: <609197@nixpkgs.nixlore.dev>
 References: <609197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609197/commits/04213101c2b42bd0e690ce594fa8d89a24f0a1d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609197/commits/05719d4a5cbdf6ab3efc9ee3bf19b3879d85ec6b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cvxopt/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/control/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cvxopt/default.nix b/pkgs/development/python-modules/cvxopt/default.nix
-index 7e4176d11644..1cf2bcc31abd 100644
---- a/pkgs/development/python-modules/cvxopt/default.nix
-+++ b/pkgs/development/python-modules/cvxopt/default.nix
-@@ -83,6 +83,11 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
-     CVXOPT_BUILD_FFTW = "1";
-     CVXOPT_FFTW_LIB_DIR = "${lib.getLib fftw}/lib";
-     CVXOPT_FFTW_INC_DIR = "${lib.getDev fftw}/include";
-+  }
-+  // lib.optionalAttrs effectiveStdenv.hostPlatform.isDarwin {
-+    # clang 23 makes -Wincompatible-pointer-types an error
-+    # src/C/umfpack.c passes Py_ssize_t* (long*) where UMFPACK wants int64_t* (long long*)
-+    NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
-   };
+diff --git a/pkgs/development/python-modules/control/default.nix b/pkgs/development/python-modules/control/default.nix
+index 599d6f68c0ce..dfbd5152580b 100644
+--- a/pkgs/development/python-modules/control/default.nix
++++ b/pkgs/development/python-modules/control/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   cvxopt,
+   fetchFromGitHub,
+@@ -63,6 +64,11 @@ buildPythonPackage rec {
+   ]
+   ++ lib.concatAttrValues optional-dependencies;
  
-   nativeCheckInputs = [ unittestCheckHook ];
++  # Use a headless matplotlib backend on Darwin
++  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    export MPLBACKEND=agg
++  '';
++
+   pythonImportsCheck = [ "control" ];
+ 
+   disabledTestPaths = [
