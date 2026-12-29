@@ -1,26 +1,24 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] retroarch: 1.22.2 -> 1.22.2-unstable-2026-12-28, add darwin support
-Date: Tue, 29 Dec 2026 12:52:38 +0000
-Message-ID: <608778.rc5085981287@nixpkgs.nixlore.dev>
-In-Reply-To: <608778.rc5085344039@nixpkgs.nixlore.dev>
-References: <608778@nixpkgs.nixlore.dev> <608778.rc5085344039@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 14:00:31 +0000
+Message-ID: <608778.rc5086672085@nixpkgs.nixlore.dev>
+In-Reply-To: <608778.patch.830d234e8e3e@nixpkgs.nixlore.dev>
+References: <608778@nixpkgs.nixlore.dev> <608778.patch.830d234e8e3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608778#discussion_r5085981287
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608778#discussion_r5086672085
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229125238.L16oUV_dJeGu-VQe-lvyxOz97JyMegeTkMLWjMNxAug@z>
+Message-ID: <20261229140031.PMa2ZkDahescEHCMA6jN5SFarlBfkoQiTDvLWXtLFHE@z>
 
-> diff --git a/pkgs/by-name/li/libretroPackages/mkLibretroCore.nix b/pkgs/by-name/li/libretroPackages/mkLibretroCore.nix
-> @@ -38,8 +38,8 @@ lib.extendMkDerivation {
->        ## Setting `normalizeCore` to `true` will convert `-` to `_` on the core filename
->        normalizeCore ? true,
->        ## Whether to include a wrapper script which launches this core with RetroArch
-> -      ## Off on darwin, where retroarch-bare is broken
-> -      includeRetroArch ? !stdenv.hostPlatform.isDarwin,
-> +      ## Off by default, it makes the core rebuild with every retroarch-bare update
-> +      includeRetroArch ? false,
+> diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+> @@ -42,6 +42,9 @@
+>    The `i7` command no longer exists upstream; use `inform7` to compile projects and `inblorb` to package releases.
+>    See the [upstream release notes](https://github.com/ganelson/inform/releases/tag/v10.1.2).
+> 
+> +- `libretro` cores no longer include a `retroarch-<core>` launcher, and the `includeRetroArch` option has been removed.
+> +  Use `retroarch.withCores (cores: [ cores.mgba ])` instead, or run `${lib.getExe retroarch-bare} -L ${libretro.mgba}/lib/retroarch/cores/${libretro.mgba.coreFilename}`.
 
-Makes sense, the launcher was just a shortcut for the workaround in the release notes and the code is simpler now. Done in a separate commit so it is easier to reference later if needed, thanks.
+Could we expose this as a `passthru.standalone` or something? This way in case someone really just wants to quickly test a core without wrapping it first it would be easier, and we could also use it in Kodi.
