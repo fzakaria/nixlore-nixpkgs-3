@@ -1,15 +1,17 @@
-From: "raj46943122-ux" <raj46943122-ux@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: airgorah
-Date: Tue, 29 Dec 2026 14:07:10 +0000
-Message-ID: <340591.c8188150999@nixpkgs.nixlore.dev>
-In-Reply-To: <340591@nixpkgs.nixlore.dev>
-References: <340591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/overlays: drop section wording
+Date: Tue, 29 Dec 2026 14:07:20 +0000
+Message-ID: <608930.r6546034900@nixpkgs.nixlore.dev>
+In-Reply-To: <608930@nixpkgs.nixlore.dev>
+References: <608930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340591#issuecomment-8188150999
-X-GitHub-Login: raj46943122-ux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608930#pullrequestreview-6546034900
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wifi password hack
+Approved.
+
+Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
