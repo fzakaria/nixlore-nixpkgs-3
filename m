@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] bitwarden-directory-connector{,-cli}: limit platforms to supported architectures
+Subject: [PATCH 10/23] bitwarden-directory-connector: enable __structuredAttrs
 Date: Tue, 29 Dec 2026 22:17:26 +0000
-Message-ID: <609168.patch.6da6d1b35a30@nixpkgs.nixlore.dev>
-In-Reply-To: <609168@nixpkgs.nixlore.dev>
-References: <609168@nixpkgs.nixlore.dev>
+Message-ID: <609169.patch.751df07be2ae@nixpkgs.nixlore.dev>
+In-Reply-To: <609169@nixpkgs.nixlore.dev>
+References: <609169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609168/commits/6da6d1b35a305ae2beacb41abfa9bae984546132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609169/commits/751df07be2ae1fd744efaaea77c6f3dc85ff31b4
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/bi/bitwarden-directory-connector/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/bi/bitwarden-directory-connector/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-index 99f037ce88d2..a096ba4944fd 100644
+index 6f93d186f11b..548e09b3a36d 100644
 --- a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
 +++ b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-@@ -155,7 +155,11 @@ buildNpmPackage (finalAttrs: {
-       SuperSandro2000
-       anish
-     ];
--    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ]
-+    ++ lib.platforms.darwin;
-     mainProgram = finalAttrs.pname;
-   }
-   // lib.optionalAttrs (!cli) {
+@@ -29,6 +29,8 @@ buildNpmPackage (finalAttrs: {
+     hash = "sha256-45hQxQHkMPlVa4FkR9USpuL3ShQXcHvuZ3OVo6i9DyA=";
+   };
+ 
++  __structuredAttrs = true;
++
+   postPatch = ''
+     substituteInPlace package.json \
+       --replace-fail '"preinstall": "npm run sub:init",' "" \
