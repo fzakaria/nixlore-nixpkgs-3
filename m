@@ -1,17 +1,27 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "martintrojer" <martintrojer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: fix dead homepages
-Date: Tue, 29 Dec 2026 13:06:38 +0000
-Message-ID: <608802.c8186470272@nixpkgs.nixlore.dev>
-In-Reply-To: <608802@nixpkgs.nixlore.dev>
-References: <608802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaywardgreet: init at 26.10.0-beta.2
+Date: Tue, 29 Dec 2026 13:06:39 +0000
+Message-ID: <608922.c8186470402@nixpkgs.nixlore.dev>
+In-Reply-To: <608922@nixpkgs.nixlore.dev>
+References: <608922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608802#issuecomment-8186470272
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608922#issuecomment-8186470402
+X-GitHub-Login: martintrojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thunze The gtkmm domain was hijacked after upstream stopped renewing it. I confirmed this with upstream a while back, see https://github.com/NixOS/nixpkgs/pull/582372
+## `nixpkgs-review` result
 
-I missed glibmm back then.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608922`
+Commit: `fd62061dbd037094efb47f71df1bd3f719e2c111`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- swaywardgreet
