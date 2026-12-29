@@ -1,38 +1,32 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] retroarch: 1.22.2 -> 1.22.2-unstable-2026-12-28, add darwin support
-Date: Tue, 29 Dec 2026 02:12:53 +0000
-Message-ID: <608778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/languages-frameworks: add bash.section.md
+Date: Tue, 29 Dec 2026 15:17:47 +0000
+Message-ID: <608969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608778
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608969
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229021253.uE1ymZsQtNDw8v9TjeVf-H_zz3SBgSInVtBTwKAZagE@z>
 
-The last release is from 2025-11-20, and on darwin it can only be built with Xcode. Unstable has various fixes and can build the darwin app from source with `make bundle`.
+This adds documentation on how to package bash scripts. So far, there was no good documentation for it in nixpkgs. I used (my) blog post [0] as inspiration but adjusted it to the latest nixpkgs standards.
 
-The `retroarch-<core>` launcher made every core rebuild with each RetroArch update. This is a follow-up to #608085, which disabled it only for darwin.
+**This was created at the NixOS Documentation Workshop at 40C3 in Hamburg.** 🎉
 
-`kodi-retroarch-advanced-launchers` is the only launcher user in nixpkgs and now uses `standalone`, a release note is added.
-`libretro.<core>.standalone` replaces it, as a separate package, so cores don't rebuild with RetroArch.
-
-Tested by playing games with the `snes9x`, `gambatte` and `pcsx-rearmed` cores on `x86_64-linux` and `aarch64-darwin`, and `openlara` on `x86_64-linux`.
-
-On darwin, `retroarch-free` and `retroarch-full` still need #608681. `retroarch.withCores` works with the other cores.
+[0] https://phip1611.de/blog/nix-how-to-package-a-shell-script/
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -57,5 +51,5 @@ On darwin, `retroarch-free` and `retroarch-full` still need #608681. `retroarch.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608778
-base-commit: a65b900cf5a1d3ad83c773a8abe0cd3093c4628d
+GitHub: https://github.com/NixOS/nixpkgs/pull/608969
+base-commit: c0eafb79b26b6750abc8e131123b2c407ecdcc4b
