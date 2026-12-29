@@ -1,17 +1,45 @@
-From: "fractuscontext" <fractuscontext@users.noreply.github.com>
+From: "Muntasir Mahmud" <muntasir.joypurhat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fex: build DLLs for ARM64 Wine
+Subject: [PATCH 1/1] zapfast: 0.22.1 -> 0.23.0
 Date: Tue, 29 Dec 2026 15:15:43 +0000
-Message-ID: <596488.c8190118718@nixpkgs.nixlore.dev>
-In-Reply-To: <596488@nixpkgs.nixlore.dev>
-References: <596488@nixpkgs.nixlore.dev>
+Message-ID: <608968.patch.07d539fb769a@nixpkgs.nixlore.dev>
+In-Reply-To: <608968@nixpkgs.nixlore.dev>
+References: <608968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-8190118718
-X-GitHub-Login: fractuscontext
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608968/commits/07d539fb769ae62cdf9adca59a01073ae598410d
+X-GitHub-Login: MuntasirSZN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@reckenrode @andre4ik3
+Signed-off-by: Muntasir Mahmud <muntasir.joypurhat@gmail.com>
+---
+ pkgs/by-name/za/zapfast/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-I've reworked the PR; Added https://github.com/FEX-Emu/FEX/pull/6230 as patch; The original fex-dlls can be now called as passthru.dlls
+diff --git a/pkgs/by-name/za/zapfast/package.nix b/pkgs/by-name/za/zapfast/package.nix
+index c88f2a3f23a8..6b4c2090d604 100644
+--- a/pkgs/by-name/za/zapfast/package.nix
++++ b/pkgs/by-name/za/zapfast/package.nix
+@@ -38,7 +38,7 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zapfast";
+-  version = "0.22.1";
++  version = "0.23.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -46,10 +46,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "crmne";
+     repo = "zapfast";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GA9QSy29+A/u3WLThqxdho9PXUhh98iuIBEv6TYP+KE=";
++    hash = "sha256-oUB3L4yrrJ993sN0a3VMqZ0oYh3xzbSAb6cisDtLH00=";
+   };
+ 
+-  cargoHash = "sha256-EzY1wE6pRH1Q18vw0F4s/UGsnZ7m6qHSEsWxtMhZZKg=";
++  cargoHash = "sha256-gHyB9t8kIpOZhspygapiU6zXVmTkeXEEpaZHrc2EFCg=";
+ 
+   nativeBuildInputs = [
+     pkg-config
