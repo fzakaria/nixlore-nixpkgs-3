@@ -1,34 +1,22 @@
-From: "sebsgent" <sebsgent@users.noreply.github.com>
+From: "martintrojer" <martintrojer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clboss: 0.17.3 -> 0.17.4
-Date: Tue, 29 Dec 2026 09:39:58 +0000
-Message-ID: <608857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mdroots: init at 0.4.2
+Date: Tue, 29 Dec 2026 10:05:27 +0000
+Message-ID: <608867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608857
-X-GitHub-Login: sebsgent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608867
+X-GitHub-Login: martintrojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229093958.Rgc2uV6frT4CRYRUcHxUUzSnbaojx9rEv_Z2bxDmXKg@z>
+Message-ID: <20261229100527.RVw2LXTfLzCwIt8Q8s8uYX5WCGu5dYLEmC1nNefEhhI@z>
 
-Release notes: https://github.com/ksedgwic/clboss/releases/tag/v0.17.4
-Diff: https://github.com/ksedgwic/clboss/compare/v0.17.3...v0.17.4
+Adds [mdroots](https://github.com/martintrojer/mdroots) (`0.4.2`), a markdown and org language server and CLI with zero-config root discovery, and includes the `martintrojer` entry in `maintainers/maintainer-list.nix` (same entry as #608843; happy to drop that commit once #608843 merges).
 
-From the release notes:
-
-> A fee limit for swap services is on by default.  The option `clboss-swap-max-provider-fee-ppm` defaults to 20000, 2% of the amount sent; nothing limited it before.
-
-> With the default settings SATS Routing and Middle Way are used next to `boltz.exchange`, and the fee limit of 2% applies.
-
-> Upgrade the `xrebalance` plugin to v0.4.11 or later.  v0.4.11 has a security fix, and the README names it as the minimum version.
-
-Upstream `make check` (x86_64-linux, `NIX_CFLAGS_COMPILE=-Wno-error=array-bounds`, see https://github.com/ksedgwic/clboss/issues/413):
-
-    # TOTAL: 127   # PASS: 127   # FAIL: 0
-    # TOTAL: 3     # PASS: 3     # FAIL: 0
-    # TOTAL: 2     # PASS: 2     # FAIL: 0
-
-Assisted-by: Claude Code (Claude Opus 5.6)
+Packaging notes:
+- Uses `cargoBuildFlags = [ "--package" "mdroots-cli" "--bin" "mdroots" ]` so only the `mdroots` binary is built and installed (excluding internal workspace tools).
+- Links against `sqlite` (`buildInputs = [ sqlite ]`).
+- `doCheck = false` because the integration test suite writes large filesystem fixtures and spawns `git`; `versionCheckHook` verifies `mdroots --version`.
 
 ## Things done
 
@@ -36,18 +24,27 @@ Assisted-by: Claude Code (Claude Opus 5.6)
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
 [automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
 [maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608857
-base-commit: 01d876537f5166b10bfed10b389eb2051fa50e38
+GitHub: https://github.com/NixOS/nixpkgs/pull/608867
+base-commit: cc4853de12aba7811dfa4959607c123731fbace2
