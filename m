@@ -1,17 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpc: 0.35 -> 0.36
-Date: Tue, 29 Dec 2026 02:54:03 +0000
-Message-ID: <600984.r6539379213@nixpkgs.nixlore.dev>
-In-Reply-To: <600984@nixpkgs.nixlore.dev>
-References: <600984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.87.1 -> 0.87.2
+Date: Tue, 29 Dec 2026 02:54:14 +0000
+Message-ID: <608776.merged.1798512854@nixpkgs.nixlore.dev>
+In-Reply-To: <608776@nixpkgs.nixlore.dev>
+References: <608776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600984#pullrequestreview-6539379213
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608776
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+Merged into master as 08af76ed2fae78e2e5956c54e4d87b001aed79a5.
