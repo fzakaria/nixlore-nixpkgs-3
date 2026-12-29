@@ -1,28 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiortm: 0.20.1 -> 0.25.1
+Subject: [PATCH 18/18] bitwarden-directory-connector{,-cli}: fix description
 Date: Tue, 29 Dec 2026 22:17:29 +0000
-Message-ID: <609161.c8201685100@nixpkgs.nixlore.dev>
-In-Reply-To: <609161@nixpkgs.nixlore.dev>
-References: <609161@nixpkgs.nixlore.dev>
+Message-ID: <609168.patch.781d40086d52@nixpkgs.nixlore.dev>
+In-Reply-To: <609168@nixpkgs.nixlore.dev>
+References: <609168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609161#issuecomment-8201685100
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609168/commits/781d40086d52c4aaaa01d3d94d9354777c7f5549
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609161`
-Commit: `bd3085318fee05952d7e3cefe72d389159fa8142`
-
+Signed-off-by: Anish Pallati <i@anish.land>
 ---
-### `x86_64-linux`
+ pkgs/by-name/bi/bitwarden-directory-connector/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-  ✅ 2 packages built:
-
-- python314Packages.aiortm
-- tests.home-assistant-components.remember_the_milk
+diff --git a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
+index 7bcf42f80fad..09a6fec352d1 100644
+--- a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
++++ b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
+@@ -176,7 +176,7 @@ buildNpmPackage (finalAttrs: {
+   };
+ 
+   meta = {
+-    description = "LDAP connector for Bitwarden";
++    description = "Sync users and groups from LDAP, Entra ID, and other directories to Bitwarden";
+     homepage = "https://github.com/bitwarden/directory-connector";
+     changelog = "https://github.com/bitwarden/directory-connector/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl3Only;
