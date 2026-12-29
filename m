@@ -1,42 +1,31 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.dask-histogram: 2026.2.0 -> 2026.12.0
-Date: Tue, 29 Dec 2026 14:39:19 +0000
-Message-ID: <608952.patch.f00e3d511083@nixpkgs.nixlore.dev>
-In-Reply-To: <608952@nixpkgs.nixlore.dev>
-References: <608952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cockpit: do not clean certificates in ws-certs.d
+Date: Tue, 29 Dec 2026 14:39:40 +0000
+Message-ID: <601551.rc5087082251@nixpkgs.nixlore.dev>
+In-Reply-To: <601551.patch.c4fb35c43a17@nixpkgs.nixlore.dev>
+References: <601551@nixpkgs.nixlore.dev> <601551.patch.c4fb35c43a17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608952/commits/f00e3d511083d94924fb8a0a95e3507d91477d77
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601551#discussion_r5087082251
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dask-contrib/dask-histogram/compare/2026.2.0...2026.12.0
+> diff --git a/nixos/tests/cockpit.nix b/nixos/tests/cockpit.nix
+> @@ -225,6 +225,11 @@ in
+>      # Port open is not enough: cockpit-ws may still be finishing startup.
+>      server.wait_until_succeeds("curl -k https://127.0.0.1:7890 -o /dev/null")
+>  
+> +    with subtest("certificates in /etc/cockpit/ws-certs.d are not cleaned up"):
+> +        server.succeed("touch /etc/cockpit/ws-certs.d/0-test.cert")
+> +        server.succeed("systemd-tmpfiles --clean")
+> +        server.succeed("test -e /etc/cockpit/ws-certs.d/0-test.cert")
 
-Changelog: https://github.com/dask-contrib/dask-histogram/releases/tag/2026.12.0
----
- pkgs/development/python-modules/dask-histogram/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Why not check the generated certificate instead:
+```suggestion
+        server.succeed("systemd-tmpfiles --clean")
+        server.succeed("test -e /etc/cockpit/ws-certs.d/0-self-signed.cert")
+```
 
-diff --git a/pkgs/development/python-modules/dask-histogram/default.nix b/pkgs/development/python-modules/dask-histogram/default.nix
-index c48cc6a79c9b..55f5fc0ff5ba 100644
---- a/pkgs/development/python-modules/dask-histogram/default.nix
-+++ b/pkgs/development/python-modules/dask-histogram/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "dask-histogram";
--  version = "2026.2.0";
-+  version = "2026.12.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dask-contrib";
-     repo = "dask-histogram";
-     tag = finalAttrs.version;
--    hash = "sha256-F48mFKP3XLYOn4TuiU3HGHTd089kPk0dF2XnJot5s+I=";
-+    hash = "sha256-fBIM4eSvbBN/oTaoLsxF3eV7gyJk6ZPxZfhRy/Iw6AI=";
-   };
- 
-   build-system = [
+Because `0-test.cert` would be left in place, which sorts after `0-self-signed.cert`. `cockpit` would then select it the next time it starts and fail because there is no `0-test.key`.
