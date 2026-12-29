@@ -1,49 +1,27 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdbusmenu{,-gtk3}: enable strictDeps, structuredAttrs, use --replace-fail
-Date: Tue, 29 Dec 2026 13:45:04 +0000
-Message-ID: <608934.patch.6781f3aed7a5@nixpkgs.nixlore.dev>
-In-Reply-To: <608934@nixpkgs.nixlore.dev>
-References: <608934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] portmod: 2.9.2 -> 2.9.3, modernize
+Date: Tue, 29 Dec 2026 14:07:39 +0000
+Message-ID: <608937.c8188164753@nixpkgs.nixlore.dev>
+In-Reply-To: <608937@nixpkgs.nixlore.dev>
+References: <608937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608934/commits/6781f3aed7a5cb74d21093a15e33c8a6d80884b2
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608937#issuecomment-8188164753
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libdbusmenu/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libdbusmenu/package.nix b/pkgs/by-name/li/libdbusmenu/package.nix
-index 91b28c8bfb2b..0960995fdbac 100644
---- a/pkgs/by-name/li/libdbusmenu/package.nix
-+++ b/pkgs/by-name/li/libdbusmenu/package.nix
-@@ -42,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optional withGtk3 gtk3;
- 
-+  strictDeps = true;
-+
-   patches = [
-     ./requires-glib.patch
-   ];
-@@ -49,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     for f in {configure,ltmain.sh,m4/libtool.m4}; do
-       substituteInPlace $f \
--        --replace /usr/bin/file ${file}/bin/file
-+        --replace-fail /usr/bin/file ${file}/bin/file
-     done
-   '';
- 
-@@ -78,6 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Library for passing menu structures across DBus";
-     homepage = "https://launchpad.net/dbusmenu";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608937`
+Commit: `fd74db5006cbcf5e59c7edff55d5cc3b0a134544`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- portmod
