@@ -1,25 +1,60 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] retroarch: 1.22.2 -> 1.22.2-unstable-2026-12-28, add darwin support
-Date: Tue, 29 Dec 2026 12:52:38 +0000
-Message-ID: <608778.rc5085981287@nixpkgs.nixlore.dev>
-In-Reply-To: <608778.rc5085344039@nixpkgs.nixlore.dev>
-References: <608778@nixpkgs.nixlore.dev> <608778.rc5085344039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] retroarch: 1.22.2 -> 1.22.2-unstable-2026-12-28, add darwin support
+Date: Tue, 29 Dec 2026 02:12:53 +0000
+Message-ID: <608778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608778#discussion_r5085981287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608778
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229021253.ZU-s2TQ3fVTF86nDUnEOnjMN4gwPBFb9S4gJ-6HX9Bw@z>
 
-> diff --git a/pkgs/by-name/li/libretroPackages/mkLibretroCore.nix b/pkgs/by-name/li/libretroPackages/mkLibretroCore.nix
-> @@ -38,8 +38,8 @@ lib.extendMkDerivation {
->        ## Setting `normalizeCore` to `true` will convert `-` to `_` on the core filename
->        normalizeCore ? true,
->        ## Whether to include a wrapper script which launches this core with RetroArch
-> -      ## Off on darwin, where retroarch-bare is broken
-> -      includeRetroArch ? !stdenv.hostPlatform.isDarwin,
-> +      ## Off by default, it makes the core rebuild with every retroarch-bare update
-> +      includeRetroArch ? false,
+The last release is from 2025-11-20, and on darwin it can only be built with Xcode. Unstable has various fixes and can build the darwin app from source with `make bundle`.
 
-Makes sense, the launcher was just a shortcut for the workaround in the release notes and the code is simpler now. Done in a separate commit so it is easier to reference later if needed, thanks.
+The `retroarch-<core>` launcher made every core rebuild with each RetroArch update. This is a follow-up to #608085, which disabled it only for darwin.
+
+`kodi-retroarch-advanced-launchers` is the only launcher user in nixpkgs, a release note is added.
+
+Tested by playing games with the `snes9x`, `gambatte` and `pcsx-rearmed` cores on `x86_64-linux` and `aarch64-darwin`, and `openlara` on `x86_64-linux`.
+
+On darwin, `retroarch-free` and `retroarch-full` still need #608225, #608490 and #608681. `retroarch.withCores` works with the other cores.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608778
+base-commit: a65b900cf5a1d3ad83c773a8abe0cd3093c4628d
