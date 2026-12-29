@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] ollama: 0.40.19 -> 0.40.21
-Date: Tue, 29 Dec 2026 15:05:17 +0000
-Message-ID: <608944.merged.1798556717@nixpkgs.nixlore.dev>
-In-Reply-To: <608944@nixpkgs.nixlore.dev>
-References: <608944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixel: 4.1.0 -> 5.1.1 + Add Update Script
+Date: Tue, 29 Dec 2026 15:05:57 +0000
+Message-ID: <369124.c8189833990@nixpkgs.nixlore.dev>
+In-Reply-To: <369124@nixpkgs.nixlore.dev>
+References: <369124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608944
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369124#issuecomment-8189833990
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 0dadaa69af7f37ebc4cf737a9d77823f091bd482.
+Superseded by #575389 (1cc1f966e9)
