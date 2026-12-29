@@ -1,52 +1,74 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.triton: fix gpu tests
-Date: Tue, 29 Dec 2026 16:18:08 +0000
-Message-ID: <608995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.triton: fix gpu tests
+Date: Tue, 29 Dec 2026 16:18:09 +0000
+Message-ID: <608995.patch.03ecdf9bd0c0@nixpkgs.nixlore.dev>
+In-Reply-To: <608995@nixpkgs.nixlore.dev>
+References: <608995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608995/commits/03ecdf9bd0c0a622b52dc3d9bb6542f64fbce043
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229161808.APdPO7cqyLP3dgAAG4kvpPEJpT8SiZE6x-VZl8e0p0U@z>
-
-cc @nixos/cuda-maintainers
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608995
-base-commit: 6dc5531f0bce23ca0eaa34ed0dfee77651c7f0b5
+ .../python-modules/triton/default.nix         | 30 +++++++++++++++++--
+ 1 file changed, 28 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
+index 70b22145bebd..cc5833100f20 100644
+--- a/pkgs/development/python-modules/triton/default.nix
++++ b/pkgs/development/python-modules/triton/default.nix
+@@ -285,7 +285,23 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+ 
+       doCheck = true;
+ 
++      # Use the host driver and NVIDIA tools from Nixpkgs. The compiler wrapper
++      # must allow the non-store driver path for runtime JIT builds.
++      env = {
++        NIX_ENFORCE_PURITY = "0";
++        # cuobjdump looks up nvdisasm independently of Triton's knobs.
++        NVDISASM_PATH = "${cudaPackages.cuda_nvdisasm}/bin";
++        TRITON_CUOBJDUMP_PATH = lib.getExe' cudaPackages.cuda_cuobjdump "cuobjdump";
++        TRITON_LIBCUDA_PATH = "${addDriverRunpath.driverLink}/lib";
++        TRITON_NVDISASM_PATH = lib.getExe' cudaPackages.cuda_nvdisasm "nvdisasm";
++        TRITON_PTXAS_PATH = lib.getExe' cudaPackages.cuda_nvcc "ptxas";
++      };
++
+       disabledTests = [
++        # Nixpkgs builds AMD codegen as a standalone library, so the default path
++        # intentionally differs from the in-tree location asserted by this test.
++        "test_amd_codegen_path_override"
++
+         # triton.runtime.errors.OutOfResources: out of resource: shared memory,
+         # Required: 131072, Hardware limit: 101376. Reducing block sizes or `num_stages` may help.
+         "test_gather"
+@@ -343,8 +359,16 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+         # Triton Error [CUDA]: \n
+         "python/test/unit/tools/test_aot.py"
+ 
+-        # ptxas fatal   : Unknown option 'sass'
+-        "python/test/unit/tools/test_disasm.py"
++        # ValueError: 'sm89' is not a valid TranslatorTarget on Ada.
++        "python/test/unit/tools/test_triton_to_gluon.py::test_atomic_add"
++        "python/test/unit/tools/test_triton_to_gluon.py::test_cat"
++        "python/test/unit/tools/test_triton_to_gluon.py::test_cat_translation"
++        "python/test/unit/tools/test_triton_to_gluon.py::test_extrema_reduction"
++        "python/test/unit/tools/test_triton_to_gluon.py::test_num_threads"
++        "python/test/unit/tools/test_triton_to_gluon.py::test_reduce_to_scalar"
++        "python/test/unit/tools/test_triton_to_gluon.py::test_simple_kernel"
++        "python/test/unit/tools/test_triton_to_gluon.py::test_split"
++        "python/test/unit/tools/test_triton_to_gluon.py::test_triton_reshape_trans"
+ 
+         # assert 'mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32' in ptx
+         # AssertionError: assert 'mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32' in ...
+@@ -363,6 +387,8 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+         "python/test/unit"
+       ];
+ 
++      # Avoid running pytest again from the hook's preDistPhases.
++      dontUsePytestCheck = true;
+       checkPhase = "pytestCheckPhase";
+ 
+       installPhase = "touch $out";
