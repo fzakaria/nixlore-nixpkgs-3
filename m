@@ -1,115 +1,19 @@
-From: "Martin Trojer" <martin.trojer@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vtmux: init at 3.8a-1
-Date: Tue, 29 Dec 2026 08:29:47 +0000
-Message-ID: <608843.patch.57215f9e07fe@nixpkgs.nixlore.dev>
-In-Reply-To: <608843@nixpkgs.nixlore.dev>
-References: <608843@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware: ath11k wifi broken (affecting a lot of AMD Thinkpads)
+Date: Tue, 29 Dec 2026 08:31:24 +0000
+Message-ID: <608412.c8179542206@nixpkgs.nixlore.dev>
+In-Reply-To: <608412@nixpkgs.nixlore.dev>
+References: <608412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608843/commits/57215f9e07fe954050fc3f017d2a5aeddf31e612
-X-GitHub-Login: martintrojer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608412#issuecomment-8179542206
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vt/vtmux/package.nix | 90 +++++++++++++++++++++++++++++++
- 1 file changed, 90 insertions(+)
- create mode 100644 pkgs/by-name/vt/vtmux/package.nix
+just hit this (ie. no wifi card on boot) and found the workaround on arch forums before finding this thread. 
 
-diff --git a/pkgs/by-name/vt/vtmux/package.nix b/pkgs/by-name/vt/vtmux/package.nix
-new file mode 100644
-index 000000000000..5be0009976b7
---- /dev/null
-+++ b/pkgs/by-name/vt/vtmux/package.nix
-@@ -0,0 +1,90 @@
-+{
-+  lib,
-+  darwin,
-+  fetchFromGitHub,
-+  fetchurl,
-+  gitMinimal,
-+  nix-update-script,
-+  rustPlatform,
-+  stdenv,
-+  versionCheckHook,
-+  zig_0_17,
-+}:
-+
-+let
-+  # Must match GHOSTTY_VERSION and GHOSTTY_*_SHA256 in
-+  # third_party/libghostty-rs/libghostty-vt-sys/build.rs.
-+  ghosttyVersion = "1.1.0";
-+
-+  ghosttySourceTarball = fetchurl {
-+    url = "https://release.files.ghostty.org/libghostty-vt/${ghosttyVersion}/libghostty-vt-${ghosttyVersion}.tar.gz";
-+    hash = "sha256-5rx/Epm1fHTGH7+NigXMECl00KhIcx2uVou3o2Lu5XA=";
-+  };
-+
-+  ghosttyDepsTarball = fetchurl {
-+    url = "https://release.files.ghostty.org/libghostty-vt/${ghosttyVersion}/libghostty-vt-${ghosttyVersion}-deps.tar.gz";
-+    hash = "sha256-pBZaOtFhk6B0Drd9GxN51Dz9kPQtQqib90ziF5TrWsg=";
-+  };
-+in
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "vtmux";
-+  version = "3.8a-1";
-+
-+  src = fetchFromGitHub {
-+    owner = "martintrojer";
-+    repo = "vtmux";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-EuJGptAy7hjEqt+wO7KK0/vawIv36TiqCowDoMcV9pQ=";
-+  };
-+
-+  cargoHash = "sha256-iPU8nvtYg/tD/thXdF002OlB5FkqkzYl69SS44FzJrQ=";
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    gitMinimal
-+    zig_0_17
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    darwin.cctools
-+  ];
-+
-+  # Zig's setup hook overrides configure/build/check/install phases; Cargo
-+  # drives Zig via vtmux-ghostty-vt-sys's build.rs instead.
-+  dontUseZigConfigure = true;
-+  dontUseZigBuild = true;
-+  dontUseZigCheck = true;
-+  dontUseZigInstall = true;
-+
-+  cargoBuildFlags = [
-+    "--package"
-+    "vtmux"
-+  ];
-+
-+  # The integration and oracle test suites require a reference tmux 3.8a build.
-+  doCheck = false;
-+
-+  env = {
-+    GHOSTTY_SOURCE_TARBALL = ghosttySourceTarball;
-+    GHOSTTY_DEPS_TARBALL = ghosttyDepsTarball;
-+  };
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "-V";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Drop-in tmux 3.8a replacement in Rust on Ghostty's libghostty-vt";
-+    homepage = "https://github.com/martintrojer/vtmux";
-+    changelog = "https://github.com/martintrojer/vtmux/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = [
-+      lib.licenses.isc
-+      lib.licenses.mit
-+    ];
-+    maintainers = with lib.maintainers; [ martintrojer ];
-+    mainProgram = "vtmux";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+As noted in https://github.com/NixOS/nixpkgs/issues/608412#issuecomment-8158304067, a simple reboot wont work, you need to cut off power for a while before rebooting (not sure why: capacitors holding on value ?).
+
+I dont know how this type of bug is usually handled (i.e., the new firmware may bring fixes to other platforms while giving headaches to many thinkpad/atheros users) but maybe it's worth reverting https://github.com/NixOS/nixpkgs/commit/4689f9c4bd6b00b086f27b90c6d172dc90b54d86, at least on stable  (or provide it as linux-firmware-latest so users can use it)
