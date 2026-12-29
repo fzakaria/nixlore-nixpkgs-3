@@ -1,41 +1,15 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.verilogae: fix build
-Date: Tue, 29 Dec 2026 16:01:33 +0000
-Message-ID: <608985.patch.6a4d4a52cc41@nixpkgs.nixlore.dev>
-In-Reply-To: <608985@nixpkgs.nixlore.dev>
-References: <608985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/netbird: more networkd-related fixups
+Date: Tue, 29 Dec 2026 16:01:50 +0000
+Message-ID: <608982.merged.1798560110@nixpkgs.nixlore.dev>
+In-Reply-To: <608982@nixpkgs.nixlore.dev>
+References: <608982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608985/commits/6a4d4a52cc4110b99f2b998dc5d6e7bd3b50b354
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608982
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/development/python-modules/verilogae/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/verilogae/default.nix b/pkgs/development/python-modules/verilogae/default.nix
-index b94dc0a15dc2..92645ca23277 100644
---- a/pkgs/development/python-modules/verilogae/default.nix
-+++ b/pkgs/development/python-modules/verilogae/default.nix
-@@ -8,12 +8,15 @@
-   cargo,
-   rustc,
-   pkg-config,
--  llvmPackages,
-+  llvmPackages_22,
-   libxml2,
-   ncurses,
-   zlib,
- }:
--
-+let
-+  # pin to llvmPackages_22 because it errors with 23, https://hydra.nixos.org/build/358330535/log
-+  llvmPackages = llvmPackages_22;
-+in
- buildPythonPackage.override { stdenv = llvmPackages.stdenv; } rec {
-   pname = "verilogae";
-   version = "24.0.2mob-unstable-2026-12-02";
+Merged into master as 95b4f6af9831a30296892d067a2773d727d9fb56.
