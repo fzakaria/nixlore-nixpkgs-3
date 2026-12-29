@@ -1,77 +1,54 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "thomX75" <thomX75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schismtracker: 20260524 -> 20261217
-Date: Fri, 06 Nov 2026 04:08:31 +0000
-Message-ID: <582678.c6676616507@nixpkgs.nixlore.dev>
-In-Reply-To: <582678@nixpkgs.nixlore.dev>
-References: <582678@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_doublecmd:_fix_drive_mounting_by_using_store_pa?= =?utf-8?q?ths_for_libudev_and_li=E2=80=A6?=
+Date: Tue, 29 Dec 2026 16:54:15 +0000
+Message-ID: <608607.c8192984029@nixpkgs.nixlore.dev>
+In-Reply-To: <608607@nixpkgs.nixlore.dev>
+References: <608607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582678#issuecomment-6676616507
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608607#issuecomment-8192984029
+X-GitHub-Login: thomX75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261106040831.8bW2QDQLU2nh5cmET9oyA1LVG1fp7qZkz_jWHYd0JFg@z>
+Message-ID: <20261229165415.UKo7wmHtpZWAu_nseTk44o6B_91LFpKGLLBvQE-A6SA@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Hi Gordon01,
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
+No worries, I'm using module to have all this patches added so I can wait, however you asked for patch so sent it again for never version.
+I guessing you mean nixpkgs on MacOS and unfortunately I'm not sure but I don't really think so.
+MacOS would be dealing with all of this not nixpkgs on it.
 
-Command: `nixpkgs-review pr 582678`
-Commit: [`28eb9768bafd8597e24288294d0ebba621fe56d1`](https://github.com/NixOS/nixpkgs/commit/28eb9768bafd8597e24288294d0ebba621fe56d1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/28eb9768bafd8597e24288294d0ebba621fe56d1..pull/582678/head))
-Merge: [`399244e66445aa3861874bce28e339f244b48366`](https://github.com/NixOS/nixpkgs/commit/399244e66445aa3861874bce28e339f244b48366)
+Have great time.
+Tom
+--
+Secured with Tuta Mail:
+https://tuta.com/free-email
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42160068238/attempts/1
+Dec 29, 2026, 16:08 by ***@***.***:
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/3b0xgykj3wa02rjfzh67g2vynfcb6lif-schismtracker-20261102
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/3d6ksv6znr0bjhkzmiamzn2ny4hcgsqb-schismtracker-20261102
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/yyixcppw34z278xih3vr31slw6wi69pp-schismtracker-20261102
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- schismtracker
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- schismtracker
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- schismtracker
+> Gordon01>  left a comment > (NixOS/nixpkgs#608607) <https://github.com/NixOS/nixpkgs/pull/608607#issuecomment-8191643995>
+>
+> Hello, > @thomX75 <https://github.com/thomX75>
+>
+>
+> I'm on a little vacation and have limited time to work, hope you understand. Also I don't have access to linux PC since I shut it down when leaving :)
+>
+>
+> Does this make sense on MacOS?
+>
+>
+>
+>
+> —
+> Reply to this email directly, > view it on GitHub <https://github.com/NixOS/nixpkgs/pull/608607?email_source=notifications_mention_author&email_token=BE74WMGV4WP47WLQUMC3EFD6APJGZBFGORXXA2LDOOJYFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3TGMZZHA3DGNRQGKSHI6LQMWSWS43TOVSYFJLWMFWHKZNKGYYTANBUGM4TSNZYUR2HS4DFVRYHK3DML5ZGK4LVMVZXJKTBOR2HE2LCOV2GK44YQKSXMYLMOVS2I5DSOVS2I3TBNVS3W5DIOJSWCZC7OBQXE5DJMNUXAYLOORPWCY3UNF3GS5DZQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNMOB2WY3C7OJSXC5LFON2KI3TBNVS2W5DIOJSWCZC7OR4XAZMCUV3GC3DVMWTTIOJZGY4DGNFENZQW2ZNIMFRXI33SL5UWJAVFOZQWY5LFVE3TGMJXGMZTSMRTURXGC3LFVFUGC427NRQWEZLMQKSXMYLMOVS2SNZTG43DIMRSGYZKI3TBNVS2S2DBONPWYYLCMVWIFJLWMFWHKZNKGE4TKNJQGU4DANJUURXGC3LFVFUGC427NRQWEZLMQKSXMYLMOVS2WMJRGU2DIOJWGE4DOOFENZQW2ZNJNBQXGX3MMFRGK3FMON2WE2TFMN2F65DZOBS2YSLTON2WKQ3PNVWWK3TUU52HE2LHM5SXFJTDOJSWC5DF&notification_id=%2FNixOS%2Fnixpkgs%2Fpull%2F608607%23issuecomment-8191643995#issuecomment-8191643995>>  or > unsubscribe <https://github.com/notifications/unsubscribe-auth/BE74WMDUAXMXH6JFG2WOX236APJGZBFGORXXA2LDOOJYFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3TGMZZHA3DGNRQGKSHI6LQMWSWS43TOVSYFJLWMFWHKZNKGYYTANBUGM4TSNZYUR2HS4DFVRYHK3DML5ZGK4LVMVZXJKTBOR2HE2LCOV2GK44YQKSXMYLMOVS2I5DSOVS2I3TBNVS3W5DIOJSWCZC7OBQXE5DJMNUXAYLOORPWCY3UNF3GS5DZQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNMOB2WY3C7OJSXC5LFON2KI3TBNVS2W5DIOJSWCZC7OR4XAZMCUV3GC3DVMWTTIOJZGY4DGNFENZQW2ZNIMFRXI33SL5UWJAVFOZQWY5LFVE3TGMJXGMZTSMRTURXGC3LFVFUGC427NRQWEZLMQKSXMYLMOVS2SNZTG43DIMRSGYZKI3TBNVS2S2DBONPWYYLCMVWIFJLWMFWHKZNKGE4TKNJQGU4DANJUURXGC3LFVFUGC427NRQWEZLMQKSXMYLMOVS2WMJRGU2DIOJWGE4DOOFENZQW2ZNJNBQXGX3MMFRGK3FMON2WE2TFMN2F65DZOBS2YSLTON2WKQ3PNVWWK3TUU52HE2LHM5SXFJTDOJSWC5DF>> .
+> You are receiving this email because you were mentioned.
+>
+>
+>
+>
+> Triage notifications on the go with GitHub Mobile for > iOS <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>>  or > Android <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>> .
+>
+>
+>                                                            
+>
