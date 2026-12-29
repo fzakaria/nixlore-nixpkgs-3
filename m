@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cuda-core.gpuCheck: limit mocked fstat failures to the cache file
-Date: Tue, 29 Dec 2026 15:52:46 +0000
-Message-ID: <608558.r6547457929@nixpkgs.nixlore.dev>
-In-Reply-To: <608558@nixpkgs.nixlore.dev>
-References: <608558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper-desktop: 2.13.0 -> 3.3.0
+Date: Tue, 29 Dec 2026 15:54:26 +0000
+Message-ID: <590265.c8191257078@nixpkgs.nixlore.dev>
+In-Reply-To: <590265@nixpkgs.nixlore.dev>
+References: <590265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608558#pullrequestreview-6547457929
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590265#issuecomment-8191257078
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+why is this draft?
