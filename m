@@ -1,42 +1,39 @@
-From: "guicybercode" <euguigom@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quodlibet: skip the python metadata check for the variant pnames
-Date: Tue, 29 Dec 2026 22:31:23 +0000
-Message-ID: <609177.patch.5eed9976cfcc@nixpkgs.nixlore.dev>
-In-Reply-To: <609177@nixpkgs.nixlore.dev>
-References: <609177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.alibabacloud-tea-openapi: 0.4.9 -> 0.4.10, python3Packages.alibabacloud-sas20181203: 12.3.4 -> 12.4.0
+Date: Tue, 29 Dec 2026 22:31:46 +0000
+Message-ID: <609157.c8202031124@nixpkgs.nixlore.dev>
+In-Reply-To: <609157@nixpkgs.nixlore.dev>
+References: <609157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609177/commits/5eed9976cfcc0cc763c4ed91889decd56c92751c
-X-GitHub-Login: guicybercode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609157#issuecomment-8202031124
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-quodlibet-full, quodlibet-xine-full, quodlibet-xine and
-quodlibet-without-gst-plugins add a suffix to pname, while the Python
-distribution is called quodlibet. pythonMetadataCheckPhase looks up the
-distribution by pname and fails with "No package metadata was found for
-quodlibet-full".
+## `nixpkgs-review` result
 
-Set dontCheckPythonMetadata when a tag is used, as the other packages with
-variant pnames do. The check still runs for the base package.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Fixes #609077
+Command: `nixpkgs-review pr 609157`
+Commit: `9f6f5ba182084fa8d688e721f12e9c86d3632cbf`
+
 ---
- pkgs/applications/audio/quodlibet/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
-index 6169917a7d09..d71528d2bbdd 100644
---- a/pkgs/applications/audio/quodlibet/default.nix
-+++ b/pkgs/applications/audio/quodlibet/default.nix
-@@ -50,6 +50,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-   version = "4.7.1";
-   pyproject = true;
- 
-+  # the Python distribution is called quodlibet, only the derivation pname carries the variant suffix
-+  dontCheckPythonMetadata = tag != "";
-+
-   outputs = [
-     "out"
-     "doc"
+  ✅ 13 packages built:
+
+- python314Packages.alibabacloud-sas20181203
+- python314Packages.alibabacloud-gateway-pop
+- python314Packages.alibabacloud-actiontrail20200706
+- python314Packages.alibabacloud-tea-openapi
+- python314Packages.alibabacloud-vpc20160428
+- python314Packages.alibabacloud-ram20150501
+- python314Packages.alibabacloud-cs20151215
+- python314Packages.alibabacloud-oss20190517
+- python314Packages.alibabacloud-sls20201230
+- python314Packages.alibabacloud-rds20140815
+- python314Packages.alibabacloud-sts20150401
+- python314Packages.alibabacloud-ecs20140526
+- prowler
