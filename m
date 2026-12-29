@@ -1,53 +1,58 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rocmPackages_10.hipblas: enable __structuredAttrs and strictDeps
-Date: Tue, 29 Dec 2026 21:27:54 +0000
-Message-ID: <609130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rocmPackages_10.hipblas: enable __structuredAttrs and strictDeps
+Date: Tue, 29 Dec 2026 21:27:55 +0000
+Message-ID: <609130.patch.a9c6105745b7@nixpkgs.nixlore.dev>
+In-Reply-To: <609130@nixpkgs.nixlore.dev>
+References: <609130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609130/commits/a9c6105745b7e68dbc72dacb58c139624c52c7b8
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229212754.R0yCicAsBu6oxY0UXGrDhWNPk1QA0b13A3Ao4QVc1jg@z>
-
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-Assisted-by: OpenCode (Mistral 5 Flash)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609130
-base-commit: 3bb2b246c4523ace424a95fad236b6d906d992ab
+ pkgs/development/rocm-modules/10/hipblas/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/rocm-modules/10/hipblas/default.nix b/pkgs/development/rocm-modules/10/hipblas/default.nix
+index cde4c0f2318d..1eeeaaf5a67d 100644
+--- a/pkgs/development/rocm-modules/10/hipblas/default.nix
++++ b/pkgs/development/rocm-modules/10/hipblas/default.nix
+@@ -29,6 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "hipblas";
+   version = "10.0";
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   outputs = [
+     "out"
+   ]
+@@ -60,21 +63,22 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   nativeBuildInputs = [
+-    cmake
+-    rocm-cmake
+     clr
++    cmake
+     gfortran
+     pkg-config
++    python3
+   ];
+ 
+   propagatedBuildInputs = [ hipblas-common ];
+ 
+   buildInputs = [
++    clr
+     rocblas
+     rocprim
+     rocsparse
+     rocsolver
+-    python3
++    rocm-cmake
+     openmp
+   ]
+   ++ lib.optionals buildTests [
