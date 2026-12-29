@@ -1,28 +1,15 @@
-From: "giorgiga" <giorgiga@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchexec: 2.5.1 -> 2.10.0
-Date: Tue, 29 Dec 2026 13:32:46 +0000
-Message-ID: <594731.c8187196315@nixpkgs.nixlore.dev>
-In-Reply-To: <594731@nixpkgs.nixlore.dev>
-References: <594731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] ocamlPackages.lame: 0.3.7 -> 0.3.8
+Date: Tue, 29 Dec 2026 13:32:49 +0000
+Message-ID: <608678.merged.1798551169@nixpkgs.nixlore.dev>
+In-Reply-To: <608678@nixpkgs.nixlore.dev>
+References: <608678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594731#issuecomment-8187196315
-X-GitHub-Login: giorgiga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608678
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 594731`
-Commit: `510208758ba43b1b41478cafb43257dde96f0cd8`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- watchexec
-- devmode
+Merged into release-26.11 as ff852af3aa722480e9561f45236c422ecfe6371e.
