@@ -1,15 +1,41 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_unsure:_0.5.0-unstable-2026-11-12_=E2=86=92_0.6?= =?utf-8?q?.0?=
-Date: Tue, 29 Dec 2026 22:11:55 +0000
-Message-ID: <605756.merged.1798582315@nixpkgs.nixlore.dev>
-In-Reply-To: <605756@nixpkgs.nixlore.dev>
-References: <605756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-slime-cells: init at 0-unstable-2022-11-17
+Date: Tue, 29 Dec 2026 22:12:31 +0000
+Message-ID: <608485.c8201562259@nixpkgs.nixlore.dev>
+In-Reply-To: <608485@nixpkgs.nixlore.dev>
+References: <608485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605756
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608485#issuecomment-8201562259
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57a060b660a2af73e945bbcd563a9a1a37519d8d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608485 --package vimPlugins.vim-slime-cells`
+Commit: `87a2eff4b300438a148f6be6420b27dccc313b31`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.vim-slime-cells
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.vim-slime-cells
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- vimPlugins.vim-slime-cells
