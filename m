@@ -1,56 +1,41 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] portmod: 2.9.2 -> 2.9.3, modernize
-Date: Tue, 29 Dec 2026 13:51:49 +0000
-Message-ID: <608937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] portmod: 2.9.2 -> 2.9.3
+Date: Tue, 29 Dec 2026 13:51:50 +0000
+Message-ID: <608937.patch.c96e6748703b@nixpkgs.nixlore.dev>
+In-Reply-To: <608937@nixpkgs.nixlore.dev>
+References: <608937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608937/commits/c96e6748703b47f6eb1b3c0c566d1b8002b18279
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://gitlab.com/portmod/portmod/-/compare/v2.9.2...v2.9.3
+
 Changelog: https://gitlab.com/portmod/portmod/-/blob/v2.9.3/CHANGELOG.md
-
-- Bump to latest
-- Modernize
-- Fix openmw detection
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608937
-base-commit: f5eb97767535d089bad4e42767e09d63332d4f0e
+ pkgs/by-name/po/portmod/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/po/portmod/package.nix b/pkgs/by-name/po/portmod/package.nix
+index 997ceff752a6..ba33e49553aa 100644
+--- a/pkgs/by-name/po/portmod/package.nix
++++ b/pkgs/by-name/po/portmod/package.nix
+@@ -17,13 +17,13 @@
+ }:
+ 
+ let
+-  version = "2.9.2";
++  version = "2.9.3";
+ 
+   src = fetchFromGitLab {
+     owner = "portmod";
+     repo = "Portmod";
+     tag = "v${version}";
+-    hash = "sha256-/cO+NrGJwHj0S6Ubo8uXaIx/Qw+6V71mhLPLYIcscZI=";
++    hash = "sha256-H5Y+oSGiPFLOUORVsI6xW7P4REA6oGYKNqxBp5BLgGQ=";
+   };
+ 
+   portmod-rust = rustPlatform.buildRustPackage {
