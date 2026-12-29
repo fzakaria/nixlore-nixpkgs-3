@@ -1,50 +1,36 @@
-From: "martintrojer" <martintrojer@users.noreply.github.com>
+From: "Martin Trojer" <martin.trojer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vtmux: init at 3.8a-1
-Date: Tue, 29 Dec 2026 08:29:45 +0000
-Message-ID: <608843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add martintrojer
+Date: Tue, 29 Dec 2026 08:29:46 +0000
+Message-ID: <608843.patch.46f52c0abcdf@nixpkgs.nixlore.dev>
+In-Reply-To: <608843@nixpkgs.nixlore.dev>
+References: <608843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608843/commits/46f52c0abcdf69e89f68323921359c63ef95f38c
 X-GitHub-Login: martintrojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229082945.K-6pbRsn_gfJqBStCP57aro4Rudph7cmsXvJvRT6aog@z>
 
-Adds [vtmux](https://github.com/martintrojer/vtmux) (`3.8a-1`), a drop-in tmux 3.8a replacement in Rust on Ghostty's `libghostty-vt`, and adds `martintrojer` to `maintainers/maintainer-list.nix`.
-
-Packaging notes:
-- `vtmux` links a patched `libghostty-vt` 1.1.0 statically (41 patches adding tmux-compatible grid/reflow/C-API behaviour and raw page export for live upgrades), so it cannot use an unpatched system `libghostty-vt`. Both official release tarballs (`libghostty-vt-1.1.0.tar.gz` and `libghostty-vt-1.1.0-deps.tar.gz`, SHA-256 verified by `build.rs` and built offline via `zig build --system`) are fetched with `fetchurl`.
-- `doCheck = false` because the integration and oracle test suites require a reference `tmux 3.8a` build; `versionCheckHook` verifies `vtmux -V`.
-- Installs `bin/vtmux` only (no `bin/tmux` symlink) so it does not conflict with `pkgs.tmux`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: pi (Gemini 4 Neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608843
-base-commit: 22e101932eec5491a12524f36d599375941c9fd1
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ba1c9b8ff973..8d7e433047cc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18786,6 +18786,12 @@
+     githubId = 31626748;
+     name = "Martin Ramm";
+   };
++  martintrojer = {
++    email = "martin.trojer@gmail.com";
++    github = "martintrojer";
++    githubId = 1161940;
++    name = "Martin Trojer";
++  };
+   marzipankaiser = {
+     email = "nixos@gaisseml.de";
+     github = "marzipankaiser";
