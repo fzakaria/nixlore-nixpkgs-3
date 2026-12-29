@@ -1,18 +1,16 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.11] surrealdb: 3.0.0 -> 3.3.5; surrealdb-surrealkv: 3.0.0 -> 4.0.2; surrealdb-rocksdb: init at 11.0.0-4-unstable-2026-04-27
-Date: Tue, 29 Dec 2026 21:31:14 +0000
-Message-ID: <609133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] surrealdb: 3.0.0 -> 3.3.5; surrealdb-surrealkv: 3.0.0 -> 4.0.2
+Date: Tue, 29 Dec 2026 21:31:15 +0000
+Message-ID: <609133.patch.a2be39b0f671@nixpkgs.nixlore.dev>
+In-Reply-To: <609133@nixpkgs.nixlore.dev>
+References: <609133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609133/commits/a2be39b0f6716db395e4130edea934033f1ce5a0
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Manual backport of #584181. Needed to amend release notes for 26.11
-
----
 
 As part of the `4.0.0` release, upstream has removed alternative on-disk
 storage engines such as rocksdb [1]. surrealdb 4 will automatically
@@ -36,72 +34,121 @@ schedule.
     meta.problems.broken will remove it from evaluation entirely
     and does not accurately represent the problem
   ```
+
 [1] https://surrealdb.com/releases/4.0#4-0-0--one-storage-engine-from-server-to-browser
 
-Supersedes: https://github.com/NixOS/nixpkgs/pull/492466
+Supersedes: #492466
 
 The following `security` issues will be resolved after backport is
 completed:
 
-Resolves: https://github.com/NixOS/nixpkgs/issues/543958
-Resolves: https://github.com/NixOS/nixpkgs/issues/544119
-Resolves: https://github.com/NixOS/nixpkgs/issues/544121
-Resolves: https://github.com/NixOS/nixpkgs/issues/544120
-Resolves: https://github.com/NixOS/nixpkgs/issues/573514
-Resolves: https://github.com/NixOS/nixpkgs/issues/583080
-Resolves: https://github.com/NixOS/nixpkgs/issues/594104
-
+Resolves: NixOS/nixpkgs#543958
+Resolves: NixOS/nixpkgs#544119
+Resolves: NixOS/nixpkgs#544121
+Resolves: NixOS/nixpkgs#544120
+Resolves: NixOS/nixpkgs#573514
+Resolves: NixOS/nixpkgs#583080
+Resolves: NixOS/nixpkgs#594104
+(cherry picked from commit 667b4bf29ebd5db226748d3257d7b8838ab93003)
 ---
+ .../su/surrealdb-surrealkv/package.nix        | 19 ++++++++++++++-----
+ pkgs/by-name/su/surrealdb/package.nix         | 15 ++++++++++-----
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 24 insertions(+), 12 deletions(-)
 
-surrealdb-rocksdb: init at 11.0.0-4-unstable-2026-04-27
-
-`surrealdb` with the rocksdb backend no longer builds/compiles with the
-official releases of `rocksdb` since `surrealdb@3.1.0` [1].
-
-Discovered upstream added custom bindings to support "UDT-aware range delete
-bindings" [2], which is only found in their fork of `rocksdb`. Specifically,
-in the `cloud/11.0.0-4` branch [3,4].
-
-Related to:
-  [1] https://github.com/surrealdb/surrealdb/blob/v3.1.0/Cargo.lock#L7349
-  [2] https://github.com/surrealdb/rust-rocksdb/pull/8
-  [3] https://github.com/surrealdb/rocksdb/commit/c61f6b921d6f1db0bfa1d6f5490f942ebd8ee286
-  [4] https://github.com/surrealdb/rocksdb/pull/1
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/609133
-base-commit: 6b74742d2134d656cdaa6a875717b4055320c0df
+diff --git a/pkgs/by-name/su/surrealdb-surrealkv/package.nix b/pkgs/by-name/su/surrealdb-surrealkv/package.nix
+index fcbd76ec604d..c036e9e31023 100644
+--- a/pkgs/by-name/su/surrealdb-surrealkv/package.nix
++++ b/pkgs/by-name/su/surrealdb-surrealkv/package.nix
+@@ -1,7 +1,16 @@
+ {
+-  _surrealdbPackage,
+-  callPackage,
++  fetchFromGitHub,
++
++  surrealdb,
+ }:
+-callPackage _surrealdbPackage {
+-  backend = "surrealkv";
+-}
++(surrealdb.override { backend = "surrealkv"; }).overrideAttrs (
++  finalAttrs: previousAttrs: {
++    version = "4.0.2";
++    src = fetchFromGitHub {
++      inherit (previousAttrs.src) owner repo;
++      tag = "v${finalAttrs.version}";
++      hash = "sha256-xHSDT7UCWcv4KdVpDyPGoxlwCY6XecfxgBsRoMnZE+k=";
++    };
++    cargoHash = "sha256-GuFirWm1n+GUWFv9UgFElnThL4KV1K17udspXGJxjvY=";
++  }
++)
+diff --git a/pkgs/by-name/su/surrealdb/package.nix b/pkgs/by-name/su/surrealdb/package.nix
+index f12ebd200af6..f6209730d578 100644
+--- a/pkgs/by-name/su/surrealdb/package.nix
++++ b/pkgs/by-name/su/surrealdb/package.nix
+@@ -2,16 +2,20 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++
++  aws-lc,
+   pkg-config,
+   openssl,
+-  rocksdb,
+   rust-jemalloc-sys,
+-  testers,
++  surrealdb-rocksdb,
+   zstd,
++  testers,
+   protobuf,
++
+   backend ? "rocksdb",
+ }:
+ let
++  rocksdb = surrealdb-rocksdb;
+   hasRocksDB = backend == "rocksdb";
+ in
+ assert lib.assertMsg (builtins.elem backend [
+@@ -20,7 +24,7 @@ assert lib.assertMsg (builtins.elem backend [
+ ]) "surrealdb: backend must be one of [ \"rocksdb\" \"surrealkv\" ]";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = if hasRocksDB then "surrealdb" else "surrealdb-surrealkv";
+-  version = "3.0.0";
++  version = "3.3.5";
+ 
+   __structuredAttrs = true;
+ 
+@@ -28,10 +32,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "surrealdb";
+     repo = "surrealdb";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KDVc5BTkJ5OwxANeXOBnerJihnKU6y72Dw8h1ARcj3U=";
++    hash = "sha256-Wsv/cs1CDcJgGNX0GaOQkMgQ8yD+u44kw/WfQUPlwQ4=";
+   };
+ 
+-  cargoHash = "sha256-yemnwhcC5CsQgO29Qiau39QAVbGnrNsOG1dNen987HM=";
++  cargoHash = "sha256-ESfY5tdilbC1Ix6fjjxLyuwl5fsgrBkAJqY36RLZ/tc=";
+ 
+   # Upstream hard-codes `aarch64-linux-gnu-gcc` in `.cargo/config.toml`.
+   # Remove it so Cargo uses nixpkgs' wrapped C toolchain instead.
+@@ -66,6 +70,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    aws-lc
+     openssl
+     rust-jemalloc-sys
+     zstd
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d1832062839d..d0a13582d7e7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6697,8 +6697,6 @@ with pkgs;
+     }
+   );
+ 
+-  _surrealdbPackage = ../by-name/su/surrealdb/package.nix;
+-
+   icingaweb2 = callPackage ../servers/icingaweb2 { };
+   icingaweb2Modules = recurseIntoAttrs {
+     theme-april = callPackage ../servers/icingaweb2/theme-april { };
