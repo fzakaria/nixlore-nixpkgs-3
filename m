@@ -1,18 +1,18 @@
 From: "martintrojer" <martintrojer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] swaywardlock: init at 26.12.0
-Date: Tue, 29 Dec 2026 13:00:01 +0000
-Message-ID: <608923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] swayward: init at 26.12.0
+Date: Tue, 29 Dec 2026 13:03:33 +0000
+Message-ID: <608924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608924
 X-GitHub-Login: martintrojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229130001.3QIG7Wk6gaul3k1FwjCTVFl2wbW26F6iWRSn0lHjzrw@z>
+Message-ID: <20261229130333.zhZD5RgTPSQBtH1SnIb4cx7ULzRGdskPCzXZjKMyRwc@z>
 
-Upstream: https://github.com/swayward-wm/swaywardlock
-Release: https://github.com/swayward-wm/swaywardlock/releases/tag/swaywardlock-v26.12.0
+Upstream: https://github.com/swayward-wm/swayward
+Release: https://github.com/swayward-wm/swayward/releases/tag/swayward-v26.12.0
 
 ## Things done
 
@@ -42,5 +42,5 @@ Release: https://github.com/swayward-wm/swaywardlock/releases/tag/swaywardlock-v
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608923
+GitHub: https://github.com/NixOS/nixpkgs/pull/608924
 base-commit: d1aefa98432cf36e54aac257badafbb045f3639a
