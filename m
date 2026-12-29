@@ -1,26 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/perl: Add a note about shifted line numbers
-Date: Tue, 29 Dec 2026 15:11:46 +0000
-Message-ID: <608966.r6546906258@nixpkgs.nixlore.dev>
-In-Reply-To: <608966@nixpkgs.nixlore.dev>
-References: <608966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] retroarch: 1.22.2 -> 1.22.2-unstable-2026-12-28, add darwin support
+Date: Tue, 29 Dec 2026 15:13:02 +0000
+Message-ID: <608778.rc5087459697@nixpkgs.nixlore.dev>
+In-Reply-To: <608778.rc5086672085@nixpkgs.nixlore.dev>
+References: <608778@nixpkgs.nixlore.dev> <608778.rc5086672085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608966#pullrequestreview-6546906258
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608778#discussion_r5087459697
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+> @@ -42,6 +42,9 @@
+>    The `i7` command no longer exists upstream; use `inform7` to compile projects and `inblorb` to package releases.
+>    See the [upstream release notes](https://github.com/ganelson/inform/releases/tag/v10.1.2).
+> 
+> +- `libretro` cores no longer include a `retroarch-<core>` launcher, and the `includeRetroArch` option has been removed.
+> +  Use `retroarch.withCores (cores: [ cores.mgba ])` instead, or run `${lib.getExe retroarch-bare} -L ${libretro.mgba}/lib/retroarch/cores/${libretro.mgba.coreFilename}`.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Good idea, that works well. Done, thanks!
