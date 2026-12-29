@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swiftPackages.swift-crypto: 5.3.0 -> 5.4.0
-Date: Tue, 29 Dec 2026 05:41:49 +0000
-Message-ID: <608813.patch.62c3d8782003@nixpkgs.nixlore.dev>
-In-Reply-To: <608813@nixpkgs.nixlore.dev>
-References: <608813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enpass-mac: 6.12.7.2787 -> 6.14.0.2915
+Date: Tue, 29 Dec 2026 05:41:56 +0000
+Message-ID: <608814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608813/commits/62c3d878200324506b9639761133a4aad599d22d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608814
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/swift/by-name/sw/swift-crypto/package.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update Enpass: https://www.enpass.io/release-notes/macos-website-ver/#:~:text=Version%206.14.0%20(2915)
 
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-crypto/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-crypto/package.nix
-index 88332407ae7f..067657623ff9 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift-crypto/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-crypto/package.nix
-@@ -20,7 +20,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "swift-crypto";
--  version = "5.3.0";
-+  version = "5.4.0";
- 
-   outputs = [
-     "out"
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "apple";
-     repo = "swift-crypto";
-     tag = finalAttrs.version;
--    hash = "sha256-ad1TWBNFLj8zMJAhGqbclz7RrLn1OrV7CAnJHYJ0e9A=";
-+    hash = "sha256-lQl8eHt5hJyGo+jrwVBGFInLAcSTuPLsmNX9LcL4t8o=";
-   };
- 
-   patches = [
+https://github.com/user-attachments/assets/cbacc068-38d4-430a-bfc3-b894addd65d1
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608814
+base-commit: c2698eb1935d3a8a4fa753ff23287dd7b7cafdd9
