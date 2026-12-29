@@ -1,45 +1,51 @@
-From: "SINGH-RAJVEER" <SINGH-RAJVEER@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixbox: init at 0.5.5
-Date: Wed, 23 Dec 2026 03:49:55 +0000
-Message-ID: <606263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-iam-authenticator: drop srhb as maintainer
+Date: Tue, 29 Dec 2026 06:30:11 +0000
+Message-ID: <608826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606263
-X-GitHub-Login: SINGH-RAJVEER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608826
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223034955.XICWwvOCb_SvLFoQiAzK5wTE8Wfys_eBtNury7Jf-U0@z>
 
-[NixBox v0.5.5](https://github.com/SINGH-RAJVEER/nixbox/releases/tag/v0.5.5)
-
-[Previous review](https://github.com/NixOS/nixpkgs/pull/556671) · [NUR listing](https://nur.nix-community.org/repos/rajveer/)
-
-- `nur.repos.rajveer.nixbox` (GUI)
-- `nur.repos.rajveer.nixbox-tui` (TUI)
-- `nur.repos.rajveer.nixbox-cli` (CLI)
-
-## Nixpkgs packages
-
-- `nixbox` → `nixbox-gui` (also added to the user's desktop)
-- `nixbox-tui` → `nixbox`
-- `nixbox-cli` → `nixbox-cli`, `nb`
+I no longer use AWS, so this is cumbersome for me to test.
 
 ## Things done
 
-- [x] `nix-build -A nixbox-tui` (`x86_64-linux`, 59 tests passed)
-- [x] `nixbox --help` and `nixbox --version`
-- [x] End-to-end NixOS rebuild from the TUI
-- [x] Contributor self-review
-- [x] `nix-build -A nixbox` (`x86_64-linux`, 36 tests passed)
-- [x] `nix-build -A nixbox-cli` (`x86_64-linux`, 33 tests passed)
-- [x] `nixbox-gui --software-rendering` (Xvfb, NixBox window opened)
-- [x] `nixbox-cli` and `nb` help and version checks
-- [x] `nixpkgs-vet`
-- [x] Contributor self-review of the GUI and CLI package recipes
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Automation disclosure: package recipe, build verification, and draft checklist prepared with Codex (gpt-6.3-Astra).
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606263
-base-commit: 43c2179c498c936670d476c0de23e63d54593fbf
+GitHub: https://github.com/NixOS/nixpkgs/pull/608826
+base-commit: 060cb18a61fdd3569a330ce3caff61c8dc76af71
