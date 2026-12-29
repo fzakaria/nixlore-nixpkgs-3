@@ -1,33 +1,35 @@
-From: "wanderer" <wanderer@users.noreply.github.com>
+From: "sebsgent" <sebsgent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eigenwallet: 5.0.2 -> 5.3.2 and fix build
-Date: Fri, 11 Dec 2026 07:43:39 +0000
-Message-ID: <600656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoin: 32.1 -> 32.2
+Date: Tue, 29 Dec 2026 11:47:36 +0000
+Message-ID: <608898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600656
-X-GitHub-Login: wanderer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608898
+X-GitHub-Login: sebsgent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211074339.6kHleCGMggF_HtPFozcYpRroNoMhw-OXR4Urb-fYFT4@z>
 
-libgit2-sys 0.17 (pulled in by vergen-git2) requires libgit2 1.8.x, which is older than pkgs.libgit2, so override cargoSetupHook's LIBGIT2_NO_VENDOR=1 and use the vendored copy.
+benthecarman's v32.2 release signature was made with the old key, so the guix.sigs isn't pinned to HEAD (https://github.com/bitcoin-core/guix.sigs/pull/2896, replaces benthecarman's key).
 
-Also add sqlite to buildInputs: libsqlite3-sys (via sqlx) emits a bare -lsqlite3 when pkg-config cannot find SQLite, which fails at link time.
+Release notes: https://github.com/bitcoin/bitcoin/blob/master/doc/release-notes/release-notes-32.2.md
+
+The `meta.changelog` link will not return 404 after this is merged: https://github.com/bitcoin-core/bitcoincore.org/pull/1321.
 
 ## Things done
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [X] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -50,5 +52,5 @@ Also add sqlite to buildInputs: libsqlite3-sys (via sqlx) emits a bare -lsqlite3
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600656
+GitHub: https://github.com/NixOS/nixpkgs/pull/608898
 base-commit: 433df30abc8fac2398709c4174475d165a6e59ea
