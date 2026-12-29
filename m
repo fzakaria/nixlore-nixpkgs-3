@@ -1,17 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osc: install shell completions
-Date: Tue, 29 Dec 2026 01:35:42 +0000
-Message-ID: <582132.r6538783490@nixpkgs.nixlore.dev>
-In-Reply-To: <582132@nixpkgs.nixlore.dev>
-References: <582132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] concord-tui: 2.7.4 -> 2.8.2
+Date: Tue, 29 Dec 2026 01:36:37 +0000
+Message-ID: <608666.merged.1798508197@nixpkgs.nixlore.dev>
+In-Reply-To: <608666@nixpkgs.nixlore.dev>
+References: <608666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582132#pullrequestreview-6538783490
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608666
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+Merged into master as b4334821de7b44f34b6356c3172da149124375e7.
