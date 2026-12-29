@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.45.2/0.66b2
-Date: Fri, 13 Nov 2026 16:41:27 +0000
-Message-ID: <585167.rc4566029160@nixpkgs.nixlore.dev>
-In-Reply-To: <585167.patch.847a197139e0@nixpkgs.nixlore.dev>
-References: <585167@nixpkgs.nixlore.dev> <585167.patch.847a197139e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] picocrypt-ng: fix build with go 1.27
+Date: Tue, 29 Dec 2026 17:45:53 +0000
+Message-ID: <608858.c8194467577@nixpkgs.nixlore.dev>
+In-Reply-To: <608858@nixpkgs.nixlore.dev>
+References: <608858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167#discussion_r4566029160
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608858#issuecomment-8194467577
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261113164127.LFYJKV1G_WK-71kDdSSeOSJNdsUwh6N4yjchjadyLd8@z>
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -12914,10 +12918,6 @@ self: super: with self; {
->      callPackage ../development/python-modules/opentelemetry-instrumentation-asgi
->        { };
->  
-> -  opentelemetry-instrumentation-botocore =
-
-Please add an alias entry
+@NixOS/nixpkgs-merge-bot merge
