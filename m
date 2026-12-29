@@ -1,32 +1,56 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.tf-keras: pin to 2.22.0 as 2.22.1 was not released
-Date: Sun, 27 Dec 2026 00:45:52 +0000
-Message-ID: <607834.patch.fcf699f76909@nixpkgs.nixlore.dev>
-In-Reply-To: <607834@nixpkgs.nixlore.dev>
-References: <607834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] retroarch: 1.22.2 -> 1.22.2-unstable-2026-12-28, add darwin support
+Date: Tue, 29 Dec 2026 10:13:03 +0000
+Message-ID: <608778.c8182060188@nixpkgs.nixlore.dev>
+In-Reply-To: <608778@nixpkgs.nixlore.dev>
+References: <608778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607834/commits/fcf699f769091c281465c8f38363b2f673b7488c
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608778#issuecomment-8182060188
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tf-keras/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/tf-keras/default.nix b/pkgs/development/python-modules/tf-keras/default.nix
-index bbcc54a9e22d..9c4618bd15d0 100644
---- a/pkgs/development/python-modules/tf-keras/default.nix
-+++ b/pkgs/development/python-modules/tf-keras/default.nix
-@@ -18,7 +18,8 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tf-keras";
--  inherit (tensorflow) version;
-+  # inherit (tensorflow) version;
-+  version = "2.22.0"; # TODO: no tags yet for 2.22.1
-   pyproject = true;
- 
-   src = fetchPypi {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608778 --package retroarch-bare --package retroarch --package ludo --package libretro.mgba --package libretro.gambatte --package kodi-retroarch-advanced-launchers`
+Commit: `1d7b2f9686030eefa28f8e4d985ddfaf74144fe2`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- kodi-retroarch-advanced-launchers
+- libretro.gambatte
+- libretro.mgba
+- ludo
+- retroarch
+- retroarch-bare
+
+---
+### `aarch64-linux`
+
+  ✅ 6 packages built:
+
+- kodi-retroarch-advanced-launchers
+- libretro.gambatte
+- libretro.mgba
+- ludo
+- retroarch-bare
+- retroarch
+
+---
+### `aarch64-darwin`
+
+  ✅ 6 packages built:
+
+- kodi-retroarch-advanced-launchers
+- libretro.gambatte
+- libretro.mgba
+- ludo
+- retroarch-bare
+- retroarch
