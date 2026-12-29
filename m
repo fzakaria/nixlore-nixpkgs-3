@@ -1,31 +1,28 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] headroom: set dontCheckPythonMetadata = true
-Date: Tue, 29 Dec 2026 17:25:34 +0000
-Message-ID: <609028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] retroarch-bare: add libretro-database to the wrapper
+Date: Tue, 29 Dec 2026 17:25:40 +0000
+Message-ID: <609029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609028
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609029
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229172534.2QFnhqpIhWfrtKkZcv0Zv0-7rk70mcZw9OtGwiBrjRc@z>
+
+`retroarch` can recognise games when scanning a folder with this, and unstable `retroarch` displays a warning if the database is missing, so let's include it.
 
 ## Things done
-
-Ignore the metadata check for `headroom`: the Python package is named `headroom-ai`, while the Python module and the main binary is named `headroom`.
-
-Part of #608011.
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +47,5 @@ Part of #608011.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609028
+GitHub: https://github.com/NixOS/nixpkgs/pull/609029
 base-commit: 41569195fdf8c41e6620968f5df4b965c9b92e51
