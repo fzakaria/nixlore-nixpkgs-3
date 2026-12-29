@@ -1,15 +1,15 @@
-From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
+From: "ytausch" <ytausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] plus42: 1.5.5 -> 1.5.7
-Date: Tue, 29 Dec 2026 12:11:08 +0000
-Message-ID: <608902.reopened.1798546268@nixpkgs.nixlore.dev>
-In-Reply-To: <608902@nixpkgs.nixlore.dev>
-References: <608902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octo-sts: 0.14.4 -> 0.15.0
+Date: Tue, 29 Dec 2026 12:11:40 +0000
+Message-ID: <605816.c8185044099@nixpkgs.nixlore.dev>
+In-Reply-To: <605816@nixpkgs.nixlore.dev>
+References: <605816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608902
-X-GitHub-Login: elfenermarcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605816#issuecomment-8185044099
+X-GitHub-Login: ytausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@NixOS/nixpkgs-merge-bot merge
