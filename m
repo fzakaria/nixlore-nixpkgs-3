@@ -1,17 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "typeparameter" <typeparameter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] openssh: clean up and move to by-name
-Date: Tue, 29 Dec 2026 00:09:22 +0000
-Message-ID: <608718.c8168726241@nixpkgs.nixlore.dev>
-In-Reply-To: <608718@nixpkgs.nixlore.dev>
-References: <608718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2026-12-16 -> 2026-12-27
+Date: Tue, 29 Dec 2026 00:09:23 +0000
+Message-ID: <608385.r6538147968@nixpkgs.nixlore.dev>
+In-Reply-To: <608385@nixpkgs.nixlore.dev>
+References: <608385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718#issuecomment-8168726241
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608385#pullrequestreview-6538147968
+X-GitHub-Login: typeparameter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Removed opensshPackages since by-name doesn't allow openssh to be an override of it.
+Approved.
 
-Check `pkgs/os-specific/linux/selinux/default.nix` for an example of how we moved all of SELinux to by-name, but still maintain selinuxPackages. We just expose it from the toplevel attributes
+Reviewed-by: typeparameter <typeparameter@users.noreply.github.com>
