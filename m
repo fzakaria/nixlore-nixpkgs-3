@@ -1,27 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] retroarch: 1.22.2 -> 1.22.2-unstable-2026-12-28, add darwin support
-Date: Tue, 29 Dec 2026 02:13:41 +0000
-Message-ID: <608778.r6539091285@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 02:35:38 +0000
+Message-ID: <608778.c8171891812@nixpkgs.nixlore.dev>
 In-Reply-To: <608778@nixpkgs.nixlore.dev>
 References: <608778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608778#pullrequestreview-6539091285
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608778#issuecomment-8171891812
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229021341.X5r_3PGFvQKcldwCd4X7vnPLB0QidDbOB6L0G76T_FU@z>
+Message-ID: <20261229023538.DKhyMFpgKjIf2HYOzuJKJyDyOPDZ0UavFP1bF6IWsXc@z>
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 608778 --package ludo --package retroarch-bare --package retroarch --package libretro.mgba --package libretro.gambatte`
+Commit: `ba5a7767f1f9fc133ff57dcbe150c7bd8c25b627`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- libretro.gambatte
+- libretro.mgba
+- ludo
+- retroarch-bare
+- retroarch
+
+---
+### `aarch64-linux`
+
+  ✅ 5 packages built:
+
+- libretro.gambatte
+- libretro.mgba
+- retroarch-bare
+- ludo
+- retroarch
+
+---
+### `aarch64-darwin`
+
+  ✅ 5 packages built:
+
+- libretro.gambatte
+- libretro.mgba
+- ludo
+- retroarch-bare
+- retroarch
