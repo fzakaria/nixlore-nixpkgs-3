@@ -1,15 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.panda3ds: init at 0-unstable-2026-12-11
-Date: Tue, 29 Dec 2026 18:43:20 +0000
-Message-ID: <609018.merged.1798569800@nixpkgs.nixlore.dev>
-In-Reply-To: <609018@nixpkgs.nixlore.dev>
-References: <609018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/90] nixos/wrappers: adopt, add more tests
+Date: Tue, 29 Dec 2026 18:44:07 +0000
+Message-ID: <605470.r6549666315@nixpkgs.nixlore.dev>
+In-Reply-To: <605470@nixpkgs.nixlore.dev>
+References: <605470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609018
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470#pullrequestreview-6549666315
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6dc5531f0bce23ca0eaa34ed0dfee77651c7f0b5.
+Changes requested.
+
+The PR's base branch is set to `master`, but 81 commits from the `staging-nixos` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging-nixos` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging-nixos HEAD)
+  git rebase --onto b167fe89916110f80ddf972d28848dd83697b78e e063346517cc5a515046c14131dcab65d6644e8c
+  git push --force-with-lease
+  ```
