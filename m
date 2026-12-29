@@ -1,15 +1,24 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picocrypt-ng: fix build with go 1.27
-Date: Tue, 29 Dec 2026 09:40:08 +0000
-Message-ID: <592998.merged.1798537208@nixpkgs.nixlore.dev>
-In-Reply-To: <592998@nixpkgs.nixlore.dev>
-References: <592998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] picocrypt-ng: fix build with go 1.27
+Date: Tue, 29 Dec 2026 09:40:33 +0000
+Message-ID: <608858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592998
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608858
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d66e6faade5126d450f205f5a84136e1123b5bef.
+Bot-based backport to `release-26.11`, triggered by a label in #592998.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608858
+base-commit: 2b3e32f383b898dd2d63f0133062d3f176925674
