@@ -1,18 +1,16 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hyperhdr: switch from unused mbedtls to openssl
-Date: Tue, 29 Dec 2026 10:07:11 +0000
-Message-ID: <608529.c8181911038@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 10:09:01 +0000
+Message-ID: <608529.c8181957848@nixpkgs.nixlore.dev>
 In-Reply-To: <608529@nixpkgs.nixlore.dev>
 References: <608529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608529#issuecomment-8181911038
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608529#issuecomment-8181957848
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229100711.C3ISv-jX-1lrgQCzXBg-xnQxM3jimmCM9vs9HIRM0Xk@z>
+Message-ID: <20261229100901.1em7fUFtJkHrSdBSyTQM8EGw-auNo3rBQTwkQyC1PIY@z>
 
-The commit message and PR title don't match the package name :sweat_smile: 
-
-`hypr` -> `hyper`
+And `hrd` -> `hdr`.
