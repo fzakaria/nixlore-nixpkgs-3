@@ -1,15 +1,37 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: zwave-js-server
-Date: Tue, 29 Dec 2026 20:06:08 +0000
-Message-ID: <608629.c8198302398@nixpkgs.nixlore.dev>
-In-Reply-To: <608629@nixpkgs.nixlore.dev>
-References: <608629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] driftmusic: 1.7.0 -> 1.8.0
+Date: Tue, 29 Dec 2026 20:06:22 +0000
+Message-ID: <607686.r6550697437@nixpkgs.nixlore.dev>
+In-Reply-To: <607686@nixpkgs.nixlore.dev>
+References: <607686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608629#issuecomment-8198302398
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607686#pullrequestreview-6550697437
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With some LLM help, looks like a node 26 incompatibility with yargs; I think upstream yargs fixed this wit 17.7.3 here: https://github.com/yargs/yargs/pull/2514 but zwave-js-server is [still pinned to 17.7.2](https://github.com/zwave-js/zwave-js-server/blob/8bf4a1efac0423f4c266b92c3a77e5c62cbf3e1f/package-lock.json#L4617).
+Changes requested.
+
+I'm hitting a test failure that might be related to the discussion above but unfortunately I haven't had the energy to get into why that happens, just gonna post the log:
+```
+driftmusic> test ui::tests::layouts::panel_layout_survives_any_size ... ok
+driftmusic> test integrations::hooks::tests::passes_arguments_and_environment ... ok
+driftmusic> test ui::tests::playlists::open_playlist_renders ... ok
+driftmusic> test media::cover::tests::keeps_dark_art_without_bars ... ok
+driftmusic> test data::history::tests::persistence_and_repeated_save_do_not_double_count ... ok
+driftmusic> test media::ytdlp::tests::output_with_timeout_kills_hung_process ... ok
+driftmusic> test app::tests::playlist_drill_in ... FAILED
+driftmusic> failures:
+driftmusic> ---- app::tests::playlist_drill_in stdout ----
+driftmusic> thread '<unnamed>' (2965) panicked at /build/driftmusic-1.8.0-vendor/source-registry-0/souvlaki-0.9.3/src/platform/mpris/zbus.rs:100:22:
+driftmusic> called `Result::unwrap()` on an `Err` value: Connection(Os { code: 2, kind: NotFound, message: "No such file or directory" }, Address { guid: None, transport: Unix(Unix { path: File("/run/user/1000/bus") }) })
+driftmusic> note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+driftmusic> thread 'app::tests::playlist_drill_in' (2955) panicked at src/app/tests/mod.rs:143:5:
+driftmusic> assertion failed: saved.contains("aaaaaaaaaaa") && !saved.contains("bbbbbbbbbbb")
+driftmusic> failures:
+driftmusic>     app::tests::playlist_drill_in
+driftmusic> test result: FAILED. 176 passed; 1 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.27s
+driftmusic> error: test failed, to rerun pass `--bin drift`
+```
