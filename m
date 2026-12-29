@@ -1,42 +1,44 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aurelia: 0.7.1 -> 0.8.0
-Date: Tue, 29 Dec 2026 03:08:56 +0000
-Message-ID: <608779.c8172594156@nixpkgs.nixlore.dev>
-In-Reply-To: <608779@nixpkgs.nixlore.dev>
-References: <608779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymc: 6.5.0 -> 6.5.1
+Date: Tue, 29 Dec 2026 03:09:03 +0000
+Message-ID: <608275.c8172596651@nixpkgs.nixlore.dev>
+In-Reply-To: <608275@nixpkgs.nixlore.dev>
+References: <608275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608779#issuecomment-8172594156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608275#issuecomment-8172596651
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-Command: `nixpkgs-review pr 608779`
-Commit: [`9dab1e8b3dc9f17b42a97e86e9581df0a3a321b5`](https://github.com/NixOS/nixpkgs/commit/9dab1e8b3dc9f17b42a97e86e9581df0a3a321b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9dab1e8b3dc9f17b42a97e86e9581df0a3a321b5..pull/608779/head))
-Merge: [`064a31dbf3eab75df8370ddaa2d98f4df3030d93`](https://github.com/NixOS/nixpkgs/commit/064a31dbf3eab75df8370ddaa2d98f4df3030d93)
+Command: `nixpkgs-review pr 608275`
+Commit: [`c62690fae82379a5e66c87fa145bce39caf883b5`](https://github.com/NixOS/nixpkgs/commit/c62690fae82379a5e66c87fa145bce39caf883b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c62690fae82379a5e66c87fa145bce39caf883b5..pull/608275/head))
+Merge: [`411a119e127c50077553e8d4ba291cb2cb6f9116`](https://github.com/NixOS/nixpkgs/commit/411a119e127c50077553e8d4ba291cb2cb6f9116)
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/52431598282/attempts/1
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/52382613597/attempts/2
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 4 packages built:
+:x: 1 package failed to build:
 
-- aurelia
-- irori-unwrapped
-- faugus-launcher
-- irori
+- python314Packages.bambi
+:white_check_mark: 2 packages built:
+
+- python314Packages.pymc
+- python314Packages.nutpie
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 4 packages built:
+:x: 1 package failed to build:
 
-- aurelia
-- irori-unwrapped
-- irori
-- faugus-launcher
+- python314Packages.bambi
+:white_check_mark: 2 packages built:
+
+- python314Packages.pymc
+- python314Packages.nutpie
