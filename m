@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "martintrojer" <martintrojer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] f2: 2.2.2 -> 2.3.1
-Date: Tue, 29 Dec 2026 13:08:20 +0000
-Message-ID: <608731.merged.1798549700@nixpkgs.nixlore.dev>
-In-Reply-To: <608731@nixpkgs.nixlore.dev>
-References: <608731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaywardlock: init at 26.10.0-beta.4
+Date: Tue, 29 Dec 2026 13:09:30 +0000
+Message-ID: <608923.c8186553028@nixpkgs.nixlore.dev>
+In-Reply-To: <608923@nixpkgs.nixlore.dev>
+References: <608923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608731
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608923#issuecomment-8186553028
+X-GitHub-Login: martintrojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad45f737f3fbc6d7921219c860332c4a37f5edae.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608923`
+Commit: `4d8b46188fc88fee7e7a25238a876594010966f3`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- swaywardlock
