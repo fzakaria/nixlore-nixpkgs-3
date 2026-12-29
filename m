@@ -1,23 +1,50 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: fix CUDA build
-Date: Tue, 29 Dec 2026 10:28:27 +0000
-Message-ID: <608174.c8182446220@nixpkgs.nixlore.dev>
-In-Reply-To: <608174@nixpkgs.nixlore.dev>
-References: <608174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.linear-operator: skip failing test on aarch64-linux
+Date: Tue, 29 Dec 2026 10:29:13 +0000
+Message-ID: <608870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608174#issuecomment-8182446220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608870
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> just kinda annoyed it's not patched yet, one of the reasons i like unstable is that it's less prone to nvidia problems but i guess now it's just a waiting game
 
-So, the time a PR merged in `master` takes to propagate to the unstable channels (especially `nixos-unstable`) is not something we can do much about. Specific jobsets need to succeed before the channel is bumped and there's not an easy way to speed things up.
+## Things done
 
-Now, on how long it took us to submit and merge the PR, well, this is also how it is. The NixOS CUDA team is ~3 core volunteer contributors who do their best to keep a lot of packages working and updated.
-Also, it kind of was Christmas WE, so our availability was lower than usual.
-When you face such an issue, feel free to report it in the nixos-cuda matrix channel and/or submit a PR if you feel like it. Any help is appreciated.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Sorry again for the disruption. Let's keep working together to make the whole ecosystem better.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608870
+base-commit: 7e4b861677acacd1e977c242db595adb3ff457b7
