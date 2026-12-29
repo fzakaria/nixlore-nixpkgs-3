@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] bitwarden-directory-connector{,-cli}: fix description
-Date: Tue, 29 Dec 2026 22:17:34 +0000
-Message-ID: <609169.patch.781d40086d52@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] nixos/bitwarden-directory-connector-cli: keep state between runs
+Date: Tue, 29 Dec 2026 22:17:35 +0000
+Message-ID: <609169.patch.f7742c5a2eab@nixpkgs.nixlore.dev>
 In-Reply-To: <609169@nixpkgs.nixlore.dev>
 References: <609169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609169/commits/781d40086d52c4aaaa01d3d94d9354777c7f5549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609169/commits/f7742c5a2eabcadd855f194a0432eded14d7441b
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,141 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/bi/bitwarden-directory-connector/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../bitwarden-directory-connector-cli.nix     | 35 ++++++++++---------
+ .../bitwarden-directory-connector-cli.nix     | 23 +++++++++++-
+ 2 files changed, 40 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-index 7bcf42f80fad..09a6fec352d1 100644
---- a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-+++ b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-@@ -176,7 +176,7 @@ buildNpmPackage (finalAttrs: {
-   };
+diff --git a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
+index c0d72fbc07b9..2826bd31c734 100644
+--- a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
++++ b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
+@@ -7,6 +7,13 @@
+ with lib;
+ let
+   cfg = config.services.bitwarden-directory-connector-cli;
++
++  settings = pkgs.writeText "bitwarden-directory-connector-cli-settings.json" (
++    builtins.toJSON {
++      directoryLdap = builtins.fromJSON cfg.ldap.finalJSON;
++      sync = builtins.fromJSON cfg.sync.finalJSON;
++    }
++  );
+ in
+ {
+   options.services.bitwarden-directory-connector-cli = {
+@@ -289,36 +296,26 @@ in
+         path = [ pkgs.jq ];
  
-   meta = {
--    description = "LDAP connector for Bitwarden";
-+    description = "Sync users and groups from LDAP, Entra ID, and other directories to Bitwarden";
-     homepage = "https://github.com/bitwarden/directory-connector";
-     changelog = "https://github.com/bitwarden/directory-connector/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl3Only;
+         environment = {
+-          BITWARDENCLI_CONNECTOR_APPDATA_DIR = "/tmp";
++          BITWARDENCLI_CONNECTOR_APPDATA_DIR = "%S/bitwarden-directory-connector-cli";
+           BITWARDENCLI_CONNECTOR_PLAINTEXT_SECRETS = "true";
+         };
+ 
+         preStart = ''
+           set -eo pipefail
+ 
+-          # create the config file
+-          ${lib.getExe cfg.package} data-file
+-          touch /tmp/data.json.tmp
+-          chmod 600 /tmp/data.json{,.tmp}
+-
+           ${lib.getExe cfg.package} config server ${cfg.domain}
+ 
++          jq -s "add
++            | del(.accessToken)  # the API key may have changed, get a new token
++            | del(.lastUserSync) # re-fetch unchanged AD users, they may now match the filter
++          " data.json ${settings} > data.json.tmp
++          mv -f data.json.tmp data.json
++
+           # now login to set credentials
+           export BW_CLIENTID="$(< ${escapeShellArg cfg.secrets.bitwarden.client_path_id})"
+           export BW_CLIENTSECRET="$(< ${escapeShellArg cfg.secrets.bitwarden.client_path_secret})"
+           ${lib.getExe cfg.package} login
+ 
+-          jq '.directoryLdap |= $ldap_data
+-            | .organizationId |= $orgID
+-            | .sync |= $sync_data' \
+-            --argjson ldap_data ${escapeShellArg cfg.ldap.finalJSON} \
+-            --arg orgID "''${BW_CLIENTID//organization.}" \
+-            --argjson sync_data ${escapeShellArg cfg.sync.finalJSON} \
+-            /tmp/data.json \
+-            > /tmp/data.json.tmp
+-
+-          mv -f /tmp/data.json.tmp /tmp/data.json
+-
+           # final config
+           ${lib.getExe cfg.package} config directory 0
+           ${lib.getExe cfg.package} config ldap.password --secretfile ${cfg.secrets.ldap}
+@@ -328,6 +325,10 @@ in
+           Type = "oneshot";
+           User = "${cfg.user}";
+           PrivateTmp = true;
++          StateDirectory = "bitwarden-directory-connector-cli";
++          StateDirectoryMode = "0700";
++          UMask = "0077";
++          WorkingDirectory = "%S/bitwarden-directory-connector-cli";
+           ExecStart = "${lib.getExe cfg.package} sync";
+         };
+       };
+diff --git a/nixos/tests/bitwarden-directory-connector-cli.nix b/nixos/tests/bitwarden-directory-connector-cli.nix
+index 9217ce11410b..fdec1fb109ee 100644
+--- a/nixos/tests/bitwarden-directory-connector-cli.nix
++++ b/nixos/tests/bitwarden-directory-connector-cli.nix
+@@ -89,6 +89,7 @@ in
+           users = true;
+           groups = true;
+           memberAttribute = "member";
++          revisionDateAttribute = "modifyTimestamp"; # Simulate AD
+         };
+         secrets = {
+           ldap = "${pkgs.writeText "ldap-password" ldapPassword}";
+@@ -99,6 +100,10 @@ in
+         };
+       };
+ 
++      specialisation.filtered.configuration = {
++        services.bitwarden-directory-connector-cli.sync.userFilter = "(cn=snoopy)";
++      };
++
+       networking.firewall.allowedTCPPorts = [
+         389
+         vaultwardenPort
+@@ -147,6 +152,12 @@ in
+           return json.loads(server.succeed(shlex.join(command)))
+ 
+ 
++      def sync() -> str:
++          unit = "bitwarden-directory-connector-cli.service"
++          server.succeed(f"systemctl start {unit}", "journalctl --sync")
++          return server.succeed(f"journalctl --invocation=0 -u {unit}")
++
++
+       start_all()
+       server.wait_for_unit("openldap.service")
+       server.wait_for_unit("vaultwarden.service")
+@@ -210,7 +221,7 @@ in
+       )
+ 
+       with subtest("Sync users and groups from OpenLDAP to Vaultwarden"):
+-          server.succeed("systemctl start bitwarden-directory-connector-cli.service")
++          sync()
+ 
+           group_names = {
+               group["id"]: group["name"]
+@@ -254,5 +265,15 @@ in
+           data = client.succeed(f"cat {data_file}")
+           t.assertNotIn(secret, data)
+           t.assertNotIn("${ldapPassword}", data)
++
++      # Catch upstream changes to the config schema used in the module
++      with subtest("Keep state between runs"):
++          t.assertIn("Synced 0 group(s) and 0 user(s).", sync())
++
++      with subtest("Sync unchanged users that match a new filter"):
++          server.succeed("/run/current-system/specialisation/filtered/bin/switch-to-configuration test")
++          t.assertIn("Synced 1 group(s) and 1 user(s).", sync())
++          server.succeed("/run/booted-system/bin/switch-to-configuration test")
++          t.assertIn("Synced 1 group(s) and 2 user(s).", sync())
+     '';
+ }
