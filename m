@@ -1,30 +1,19 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] raxml: Add Darwin and introduce AVX and AVX2 builds
-Date: Tue, 29 Dec 2026 00:45:02 +0000
-Message-ID: <504364.rc5080490755@nixpkgs.nixlore.dev>
-In-Reply-To: <504364.patch.445ba6c6c02c@nixpkgs.nixlore.dev>
-References: <504364@nixpkgs.nixlore.dev> <504364.patch.445ba6c6c02c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex-dlls: init at 2612
+Date: Tue, 29 Dec 2026 00:45:28 +0000
+Message-ID: <596488.c8169535531@nixpkgs.nixlore.dev>
+In-Reply-To: <596488@nixpkgs.nixlore.dev>
+References: <596488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504364#discussion_r5080490755
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-8169535531
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/raxml/package.nix b/pkgs/by-name/ra/raxml/package.nix
-> @@ -19,38 +23,40 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    maintainers = [ lib.maintainers.unode ];
-> +    maintainers = with lib.maintainers; [
-> +      unode
-> +    ];
->      platforms = [
-> -      "i686-linux"
->        "x86_64-linux"
-> +      "x86_64-darwin"
+> LLVM 23 is now the default on master, and https://github.com/NixOS/nixpkgs/pull/598316 is merged. Is there anything else preventing this from moving forward? (The UCRT change could be kept, but it would be nice to drop if it since it’s apparently not required.)
 
-```suggestion
-```
+Personally I'm a bit skeptical of how it is its own package, it looks quite similar, too similar to the fex package. For example it would need to be updated independently. I'm also not sure how to feel about the package having two totally different definitions depending on the platform (the real derivation on Windows platforms vs a recursive symlinkJoin of itself on other platforms cross compiled for Windows). I feel like that is much better done in e.g. a nix-darwin module or something.
 
-Use `lib.platforms.darwin`.
+I am not gonna lie, I had this PR to review in my notifications for a while but had tons of other stuff to do 😅 So I am sorry for only replying now (the GitHub notification was a great reminder), but I did manage to make an alternate version that makes it part of the existing fex package, [here](https://github.com/andre4ik3/nixpkgs/commit/3c2ae7e85b0c2a6df3339f89665e81cbfee49ab9). Also the wine derivation in the wine PR strips the entitlement codesigning in the fixup phase, but that's unrelated to this PR, (coincidentally I have, for a completely unrelated thing, been working on [a tool to declaratively manage AMFI exceptions](https://github.com/andre4ik3/amfi), but it needs proper entitlements preserved on the binary)
