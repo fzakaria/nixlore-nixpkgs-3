@@ -1,15 +1,27 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "jannickr2j1" <jannickr2j1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.attn-gym: 0.0.21 -> 0.0.22
-Date: Tue, 29 Dec 2026 21:25:35 +0000
-Message-ID: <609128.patch.7159da5a13ef@nixpkgs.nixlore.dev>
-In-Reply-To: <609128@nixpkgs.nixlore.dev>
-References: <609128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fred-tv: init at 1.9.2
+Date: Tue, 29 Dec 2026 21:25:43 +0000
+Message-ID: <604361.c8200380952@nixpkgs.nixlore.dev>
+In-Reply-To: <604361@nixpkgs.nixlore.dev>
+References: <604361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609128/commits/7159da5a13ef7869cb80b74455c5d9b72eb2d2e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604361#issuecomment-8200380952
+X-GitHub-Login: jannickr2j1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7159da5a13ef7869cb80b74455c5d9b72eb2d2e0 is not available, so this message has no patch.]
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604361 --package fred-tv`
+Commit: `ad38baea24605caa345d2700068771c5c69165fd`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- fred-tv
