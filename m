@@ -1,155 +1,139 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/22] nixos/bitwarden-directory-connector-cli: keep state between runs
-Date: Tue, 29 Dec 2026 09:56:44 +0000
-Message-ID: <608865.patch.c3e67ec6a39c@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/22] nixos/bitwarden-directory-connector-cli: add Entra ID support
+Date: Tue, 29 Dec 2026 09:56:45 +0000
+Message-ID: <608865.patch.0ceb006132c0@nixpkgs.nixlore.dev>
 In-Reply-To: <608865@nixpkgs.nixlore.dev>
 References: <608865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608865/commits/c3e67ec6a39c0a94e45a2a4a3063458d691e8550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608865/commits/0ceb006132c01d0902311018276e704b754018ce
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229095644.82i7YBAo8GdRKo7nQPSjFmtTfFBea5USoIBa9rbReVA@z>
+Message-ID: <20261229095645.XUsDIwnpchaMkbATvLTUEu8J45QW7bmftFKb7w8fZVI@z>
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- .../bitwarden-directory-connector-cli.nix     | 35 ++++++++++---------
- .../bitwarden-directory-connector-cli.nix     | 23 +++++++++++-
- 2 files changed, 40 insertions(+), 18 deletions(-)
+ .../bitwarden-directory-connector-cli.nix     | 65 ++++++++++++++++---
+ 1 file changed, 57 insertions(+), 8 deletions(-)
 
 diff --git a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-index c0d72fbc07b9..2826bd31c734 100644
+index 2826bd31c734..15eed5b60c03 100644
 --- a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
 +++ b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-@@ -7,6 +7,13 @@
- with lib;
+@@ -8,11 +8,23 @@ with lib;
  let
    cfg = config.services.bitwarden-directory-connector-cli;
+ 
+-  settings = pkgs.writeText "bitwarden-directory-connector-cli-settings.json" (
+-    builtins.toJSON {
+-      directoryLdap = builtins.fromJSON cfg.ldap.finalJSON;
+-      sync = builtins.fromJSON cfg.sync.finalJSON;
++  directory =
++    {
++      ldap = {
++        type = 0;
++        settings.directoryLdap = builtins.fromJSON cfg.ldap.finalJSON;
++        secret = "ldap.password";
++      };
++      entra = {
++        type = 1;
++        settings.directoryEntra = cfg.entra;
++        secret = "entra.key";
++      };
+     }
++    .${cfg.directory};
 +
 +  settings = pkgs.writeText "bitwarden-directory-connector-cli-settings.json" (
-+    builtins.toJSON {
-+      directoryLdap = builtins.fromJSON cfg.ldap.finalJSON;
-+      sync = builtins.fromJSON cfg.sync.finalJSON;
-+    }
-+  );
++    builtins.toJSON (directory.settings // { sync = builtins.fromJSON cfg.sync.finalJSON; })
+   );
  in
  {
-   options.services.bitwarden-directory-connector-cli = {
-@@ -289,36 +296,26 @@ in
-         path = [ pkgs.jq ];
+@@ -39,6 +51,15 @@ in
+       description = "The interval when to run the connector. This uses systemd's OnCalendar syntax.";
+     };
  
-         environment = {
--          BITWARDENCLI_CONNECTOR_APPDATA_DIR = "/tmp";
-+          BITWARDENCLI_CONNECTOR_APPDATA_DIR = "%S/bitwarden-directory-connector-cli";
-           BITWARDENCLI_CONNECTOR_PLAINTEXT_SECRETS = "true";
-         };
- 
-         preStart = ''
-           set -eo pipefail
- 
--          # create the config file
--          ${lib.getExe cfg.package} data-file
--          touch /tmp/data.json.tmp
--          chmod 600 /tmp/data.json{,.tmp}
--
-           ${lib.getExe cfg.package} config server ${cfg.domain}
- 
-+          jq -s "add
-+            | del(.accessToken)  # the API key may have changed, get a new token
-+            | del(.lastUserSync) # re-fetch unchanged AD users, they may now match the filter
-+          " data.json ${settings} > data.json.tmp
-+          mv -f data.json.tmp data.json
++    directory = mkOption {
++      type = types.enum [
++        "ldap"
++        "entra"
++      ];
++      default = "ldap";
++      description = "The type of directory to sync from.";
++    };
 +
-           # now login to set credentials
-           export BW_CLIENTID="$(< ${escapeShellArg cfg.secrets.bitwarden.client_path_id})"
-           export BW_CLIENTSECRET="$(< ${escapeShellArg cfg.secrets.bitwarden.client_path_secret})"
-           ${lib.getExe cfg.package} login
+     ldap = mkOption {
+       description = ''
+         Options to configure the LDAP connection.
+@@ -119,6 +140,29 @@ in
+       );
+     };
  
--          jq '.directoryLdap |= $ldap_data
--            | .organizationId |= $orgID
--            | .sync |= $sync_data' \
--            --argjson ldap_data ${escapeShellArg cfg.ldap.finalJSON} \
--            --arg orgID "''${BW_CLIENTID//organization.}" \
--            --argjson sync_data ${escapeShellArg cfg.sync.finalJSON} \
--            /tmp/data.json \
--            > /tmp/data.json.tmp
--
--          mv -f /tmp/data.json.tmp /tmp/data.json
--
-           # final config
-           ${lib.getExe cfg.package} config directory 0
-           ${lib.getExe cfg.package} config ldap.password --secretfile ${cfg.secrets.ldap}
-@@ -328,6 +325,10 @@ in
-           Type = "oneshot";
-           User = "${cfg.user}";
-           PrivateTmp = true;
-+          StateDirectory = "bitwarden-directory-connector-cli";
-+          StateDirectoryMode = "0700";
-+          UMask = "0077";
-+          WorkingDirectory = "%S/bitwarden-directory-connector-cli";
-           ExecStart = "${lib.getExe cfg.package} sync";
-         };
-       };
-diff --git a/nixos/tests/bitwarden-directory-connector-cli.nix b/nixos/tests/bitwarden-directory-connector-cli.nix
-index 9217ce11410b..be4608e35c14 100644
---- a/nixos/tests/bitwarden-directory-connector-cli.nix
-+++ b/nixos/tests/bitwarden-directory-connector-cli.nix
-@@ -89,6 +89,7 @@ in
-           users = true;
-           groups = true;
-           memberAttribute = "member";
-+          revisionDateAttribute = "modifyTimestamp"; # Sync incrementally
-         };
-         secrets = {
-           ldap = "${pkgs.writeText "ldap-password" ldapPassword}";
-@@ -99,6 +100,10 @@ in
-         };
-       };
- 
-+      specialisation.filtered.configuration = {
-+        services.bitwarden-directory-connector-cli.sync.userFilter = "(cn=snoopy)";
++    entra = {
++      tenant = mkOption {
++        type = types.str;
++        description = "The Entra ID tenant to sync from.";
++        example = "example.onmicrosoft.com";
 +      };
 +
-       networking.firewall.allowedTCPPorts = [
-         389
-         vaultwardenPort
-@@ -147,6 +152,12 @@ in
-           return json.loads(server.succeed(shlex.join(command)))
- 
- 
-+      def sync() -> str:
-+          unit = "bitwarden-directory-connector-cli.service"
-+          server.succeed(f"systemctl start {unit}", "journalctl --sync")
-+          return server.succeed(f"journalctl --invocation=0 -u {unit}")
++      applicationId = mkOption {
++        type = types.str;
++        description = "Application (client) ID of the app registration to authenticate as.";
++        example = "00000000-0000-0000-0000-000000000000";
++      };
 +
++      identityAuthority = mkOption {
++        type = types.enum [
++          "login.microsoftonline.com"
++          "login.microsoftonline.us"
++        ];
++        default = "login.microsoftonline.com";
++        description = "The host to authenticate with.";
++      };
++    };
 +
-       start_all()
-       server.wait_for_unit("openldap.service")
-       server.wait_for_unit("vaultwarden.service")
-@@ -210,7 +221,7 @@ in
-       )
+     sync = mkOption {
+       description = ''
+         Options to configure what gets synced.
+@@ -216,7 +260,7 @@ in
+             };
+             userFilter = mkOption {
+               type = types.str;
+-              description = "LDAP filter for users.";
++              description = "LDAP or [Entra ID](https://bitwarden.com/help/microsoft-entra-id/#specify-sync-filters) filter for users.";
+               example = "(memberOf=cn=sales,ou=groups,dc=example,dc=com)";
+               default = "";
+             };
+@@ -243,7 +287,7 @@ in
+             };
+             groupFilter = mkOption {
+               type = types.str;
+-              description = "LDAP filter for groups.";
++              description = "LDAP or [Entra ID](https://bitwarden.com/help/microsoft-entra-id/#specify-sync-filters) filter for groups.";
+               example = "(cn=sales)";
+               default = "";
+             };
+@@ -258,6 +302,11 @@ in
+         description = "Path to file that contains LDAP password for user in {option}`ldap.username";
+       };
  
-       with subtest("Sync users and groups from OpenLDAP to Vaultwarden"):
--          server.succeed("systemctl start bitwarden-directory-connector-cli.service")
-+          sync()
++      entra = mkOption {
++        type = types.str;
++        description = "Path to file that contains the client secret of the Entra ID app registration.";
++      };
++
+       bitwarden = {
+         client_path_id = mkOption {
+           type = types.str;
+@@ -317,8 +366,8 @@ in
+           ${lib.getExe cfg.package} login
  
-           group_names = {
-               group["id"]: group["name"]
-@@ -254,5 +265,15 @@ in
-           data = client.succeed(f"cat {data_file}")
-           t.assertNotIn(secret, data)
-           t.assertNotIn("${ldapPassword}", data)
-+
-+      # Catch upstream changes to the config schema used in the module
-+      with subtest("Keep state between runs"):
-+          t.assertIn("Synced 0 group(s) and 0 user(s).", sync())
-+
-+      with subtest("Sync unchanged users that match a new filter"):
-+          server.succeed("/run/current-system/specialisation/filtered/bin/switch-to-configuration test")
-+          t.assertIn("Synced 1 group(s) and 1 user(s).", sync())
-+          server.succeed("/run/booted-system/bin/switch-to-configuration test")
-+          t.assertIn("Synced 1 group(s) and 2 user(s).", sync())
-     '';
- }
+           # final config
+-          ${lib.getExe cfg.package} config directory 0
+-          ${lib.getExe cfg.package} config ldap.password --secretfile ${cfg.secrets.ldap}
++          ${lib.getExe cfg.package} config directory ${toString directory.type}
++          ${lib.getExe cfg.package} config ${directory.secret} --secretfile ${cfg.secrets.${cfg.directory}}
+         '';
+ 
+         serviceConfig = {
