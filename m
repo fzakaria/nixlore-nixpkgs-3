@@ -1,40 +1,59 @@
-From: "Adib Hanna" <adibhanna@gmail.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zennotes-desktop: 2.102.1 -> 2.103.0
-Date: Tue, 29 Dec 2026 17:13:32 +0000
-Message-ID: <609021.patch.59ef65281438@nixpkgs.nixlore.dev>
-In-Reply-To: <609021@nixpkgs.nixlore.dev>
-References: <609021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fx-cast-bridge: unpin nodejs, modernize
+Date: Tue, 29 Dec 2026 17:14:37 +0000
+Message-ID: <609022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609021/commits/59ef65281438ffb7cfbc01dad3c2e660c0571f0a
-X-GitHub-Login: adibhanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609022
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zennotes-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Big cleanup of this package. Fixes in no real order:
 
-diff --git a/pkgs/by-name/ze/zennotes-desktop/package.nix b/pkgs/by-name/ze/zennotes-desktop/package.nix
-index 67be9f34a0b4..c52eafff49d0 100644
---- a/pkgs/by-name/ze/zennotes-desktop/package.nix
-+++ b/pkgs/by-name/ze/zennotes-desktop/package.nix
-@@ -13,14 +13,14 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "zennotes-desktop";
--  version = "2.102.1";
--  npmDepsHash = "sha256-HeIxZVePBguYtUlsTep7Lqzv0XBtDKdFlzygfc9KLao=";
-+  version = "2.103.0";
-+  npmDepsHash = "sha256-meByfWIcrhTQbW5XEkEeNycYJfTAJnwDu8JEt/+rNM4=";
- 
-   src = fetchFromGitHub {
-     owner = "ZenNotes";
-     repo = "zennotes";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hN8yE6IWsnVClVRmsRKITJFf/SgQglOStqjOd5MYtIc=";
-+    hash = "sha256-6jNwrPPubVPu6tW0rdmzWCyHGp66sVCMR51zHCmUo+Y=";
-   };
- 
-   npmWorkspace = "apps/desktop";
+* unpin nodejs from 22, Tracking: #581880
+* `rec` -> `finalAttrs`
+* Allow using `npmInstallHook` instead of an overcomplicated `installPhase`, by way of a custom patch that adds a few things to the package's `package.json` and one fix to
+`package-lock.json`(tiny-typed-emitter was in `devDependencies`, needed to be moved to standard `dependencies` as it's used at runtime
+* Ensure we rebuild the `dns_sd` node-gyp module, and use `node-gyp` from nixpkgs instead of pulling in python explicitly, as that's a bit cleaner
+* Adds support for aarch64-darwin and aarch64-linux, builds fine on darwin but I don't have access to an arm64 linux machine to build/test on. I have not tested the darwin binary but it builds against system `dns_sd.h` so I assume it works, testers welcome though. Upstream's latest commit as of writing is adding aarch64-linux support which is why I added it.
+* tested on x86_64-linux and works fine, including device discovery which was the main worry since that's a native module and thus more prone to breakage.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609022
+base-commit: 41569195fdf8c41e6620968f5df4b965c9b92e51
