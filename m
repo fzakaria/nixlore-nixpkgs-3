@@ -1,34 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "laczek14" <laczek14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderkittens: 0-unstable-2026-09-12 -> 0-unstable-2026-12-22
-Date: Tue, 29 Dec 2026 10:17:08 +0000
-Message-ID: <608849.c8182163346@nixpkgs.nixlore.dev>
-In-Reply-To: <608849@nixpkgs.nixlore.dev>
-References: <608849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: fix CUDA build
+Date: Tue, 29 Dec 2026 10:17:23 +0000
+Message-ID: <608174.c8182169404@nixpkgs.nixlore.dev>
+In-Reply-To: <608174@nixpkgs.nixlore.dev>
+References: <608174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608849#issuecomment-8182163346
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608174#issuecomment-8182169404
+X-GitHub-Login: laczek14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks!
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+>This very PR will propagate to all the unstable channels. It just takes some time.
+You can follow the status here: https://nixpk.gs/pr-tracker.html?pr=608174
 
-Command: `nixpkgs-review pr 608849`
-Commit: `7c3bedddea95cb94e581b5b5cf53c9e1b45499f4`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- thunderkittens
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- thunderkittens
+just kinda annoyed it's not patched yet, one of the reasons i like unstable is that it's less prone to nvidia problems but i guess now it's just a waiting game
