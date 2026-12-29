@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.momonga: 0.7.0 -> 0.8.0
-Date: Thu, 31 Dec 2026 01:14:51 +0000
-Message-ID: <609244.merged.1798679691@nixpkgs.nixlore.dev>
-In-Reply-To: <609244@nixpkgs.nixlore.dev>
-References: <609244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-26.11 iteration 2 - 2026-12-24
+Date: Tue, 29 Dec 2026 06:10:07 +0000
+Message-ID: <606832.c8176343823@nixpkgs.nixlore.dev>
+In-Reply-To: <606832@nixpkgs.nixlore.dev>
+References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609244
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832#issuecomment-8176343823
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229061007.cbl8MqK9R6QKvXKh5BDqpa-AUWwrq17S-iWInM3Ecgo@z>
 
-Merged into master as 4536ae4944f72ce9155d0e54d4580cce24725c95.
+- [x] `harfbuzz` fails a test on darwin (only; and retrying won't help)
+  https://hydra.nixos.org/build/358722705#tabs-buildsteps
+  Maintainers: @Chaostheorie
+  ~10k jobs has been blocked by that
+  #609566
