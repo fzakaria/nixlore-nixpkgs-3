@@ -1,38 +1,28 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fixup! blint: 4.0.1 -> 4.2.2
-Date: Tue, 29 Dec 2026 03:38:38 +0000
-Message-ID: <608792.patch.59febdccbd20@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] blint: fix build on darwin
+Date: Tue, 29 Dec 2026 05:22:24 +0000
+Message-ID: <608792.c8175351460@nixpkgs.nixlore.dev>
 In-Reply-To: <608792@nixpkgs.nixlore.dev>
 References: <608792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608792/commits/59febdccbd202254f0724be467647800a0fa7405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608792#issuecomment-8175351460
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229052224.BNRdyKaWvUft3ednPotVGijJD9Wy9p0432919CA7WmU@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608792`
+Commit: `b2f8c483f086de1c73829410162118eeb523955c`
 
 ---
- pkgs/by-name/bl/blint/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/bl/blint/package.nix b/pkgs/by-name/bl/blint/package.nix
-index 20e59dd2459c..6362feb229b7 100644
---- a/pkgs/by-name/bl/blint/package.nix
-+++ b/pkgs/by-name/bl/blint/package.nix
-@@ -41,6 +41,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     oras
-     orjson
-     packageurl-python
-+    pyelftools
-     pydantic
-     pyyaml
-     rich
-@@ -50,6 +51,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   pythonRelaxDeps = [
-     "apsw"
-+    "oras"
-   ];
- 
-   pythonImportsCheck = [
+  ✅ 1 package built:
+
+- blint
