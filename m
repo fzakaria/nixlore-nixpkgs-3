@@ -1,61 +1,15 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_seamly2d_2025.8.4.217_=E2=86=92_2026.12.28.131?=
-Date: Tue, 29 Dec 2026 20:08:33 +0000
-Message-ID: <609086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matcha: 1.7.0 -> 1.9.0
+Date: Tue, 29 Dec 2026 20:09:09 +0000
+Message-ID: <609010.merged.1798574949@nixpkgs.nixlore.dev>
+In-Reply-To: <609010@nixpkgs.nixlore.dev>
+References: <609010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/609086
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609010
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (27.05)
-
-### Package name
-
-seamly2d
-
-### Upstream version
-
-2026.12.28.131
-
-### Nixpkgs version
-
-2025.8.4.217
-
-### Changelog
-
-https://github.com/FashionFreedom/Seamly2D/releases/tag/v2026.12.28.131
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@WhittlesJr 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/609086
+Merged into master as 089d4675b79bdbfa8cc70027399c4961c556b2e2.
