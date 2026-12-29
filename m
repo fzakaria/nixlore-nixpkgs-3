@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.validate-pyproject-schema-store?= =?utf-8?q?:_2026.12.27_->_2026.1=E2=80=A6?=
+Subject: Re: [PATCH 0/1] python3Packages.zeversolar: 0.4.0 -> 0.5.0
 Date: Tue, 29 Dec 2026 23:27:08 +0000
-Message-ID: <609146.merged.1798586828@nixpkgs.nixlore.dev>
-In-Reply-To: <609146@nixpkgs.nixlore.dev>
-References: <609146@nixpkgs.nixlore.dev>
+Message-ID: <609147.merged.1798586828@nixpkgs.nixlore.dev>
+In-Reply-To: <609147@nixpkgs.nixlore.dev>
+References: <609147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609147
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b84b94065195f437fe8b41106b716b09d5644363.
+Merged into master as bc2dfce208f3d4f48dc77cb64eff97de4ff83e88.
