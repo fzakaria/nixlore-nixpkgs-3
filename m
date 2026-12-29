@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpc: 0.35 -> 0.36
-Date: Tue, 29 Dec 2026 03:00:19 +0000
-Message-ID: <600984.merged.1798513219@nixpkgs.nixlore.dev>
-In-Reply-To: <600984@nixpkgs.nixlore.dev>
-References: <600984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pixelmatch: use fetchFromGitHub
+Date: Tue, 29 Dec 2026 03:02:27 +0000
+Message-ID: <608308.merged.1798513347@nixpkgs.nixlore.dev>
+In-Reply-To: <608308@nixpkgs.nixlore.dev>
+References: <608308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600984
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608308
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ee8dd19962f9b2f5e2b115f0353c78d278fb71d.
+Merged into master as 7407b9cfd1f2cade76d01672691dd1d0b775c905.
