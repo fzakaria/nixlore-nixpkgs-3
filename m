@@ -1,26 +1,29 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] openssh: clean up and move to by-name
-Date: Tue, 29 Dec 2026 21:23:24 +0000
-Message-ID: <608718.rc5091292681@nixpkgs.nixlore.dev>
-In-Reply-To: <608718.patch.4c871d3a6779@nixpkgs.nixlore.dev>
-References: <608718@nixpkgs.nixlore.dev> <608718.patch.4c871d3a6779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xknxproject: 3.12.0 -> 3.12.1
+Date: Tue, 29 Dec 2026 22:34:25 +0000
+Message-ID: <609152.c8202094900@nixpkgs.nixlore.dev>
+In-Reply-To: <609152@nixpkgs.nixlore.dev>
+References: <609152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718#discussion_r5091292681
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609152#issuecomment-8202094900
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229212324.IqRbMhPYA8G1MZwmtx_1WGgqbJR1XAByQmABqD2Kxk0@z>
 
-> diff --git a/pkgs/by-name/op/openssh/generic.nix b/pkgs/by-name/op/openssh/generic.nix
-> @@ -29,7 +29,7 @@
->    pkg-config,
->    pam,
->    libredirect,
-> -  etcDir ? null,
-> +  etcDir ? "/etc/ssh",
->    withKerberos ? false,
->    withLdns ? false,
+## `nixpkgs-review` result
 
-One recommendation from #608642 was to rename this to `withExperimentalLdns` to accurately reflect its status as a feature (see also, #571725).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609152`
+Commit: `fa589c45db48f50364583e6c7b75b1c9919ef8f1`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.xknxproject
+- python315Packages.xknxproject
+- tests.home-assistant-components.knx
