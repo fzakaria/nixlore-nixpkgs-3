@@ -1,15 +1,27 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-findutils: fix build
-Date: Tue, 29 Dec 2026 01:15:36 +0000
-Message-ID: <608761.patch.37333310f8a9@nixpkgs.nixlore.dev>
-In-Reply-To: <608761@nixpkgs.nixlore.dev>
-References: <608761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leo-lang: 3.4.0 -> 4.4.6
+Date: Tue, 29 Dec 2026 01:15:37 +0000
+Message-ID: <588521.rc5080694697@nixpkgs.nixlore.dev>
+In-Reply-To: <588521.patch.96e4b2226f77@nixpkgs.nixlore.dev>
+References: <588521@nixpkgs.nixlore.dev> <588521.patch.96e4b2226f77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608761/commits/37333310f8a97246a96f5816f2a2735f89183640
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588521#discussion_r5080694697
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 37333310f8a97246a96f5816f2a2735f89183640 is not available, so this message has no patch.]
+> diff --git a/pkgs/by-name/le/leo-lang/package.nix b/pkgs/by-name/le/leo-lang/package.nix
+> @@ -12,23 +13,34 @@
+> [...]
+> +    openssl
+> +  ]
+> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [ curl ];
+>  
+> -  buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ curl ];
+> +  preCheck = ''
+> +    export RUST_LOG=debug
+> +    export HOME=$TMPDIR
+
+There is `writableTmpDirAsHomeHook`.
