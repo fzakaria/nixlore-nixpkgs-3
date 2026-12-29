@@ -1,17 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone: 2.28.2 -> 2.28.3
-Date: Tue, 29 Dec 2026 01:55:22 +0000
-Message-ID: <593912.r6538939851@nixpkgs.nixlore.dev>
-In-Reply-To: <593912@nixpkgs.nixlore.dev>
-References: <593912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.relaxBuildSystemRequiresHook: init
+Date: Tue, 29 Dec 2026 01:55:24 +0000
+Message-ID: <331315.c8171043107@nixpkgs.nixlore.dev>
+In-Reply-To: <331315@nixpkgs.nixlore.dev>
+References: <331315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593912#pullrequestreview-6538939851
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331315#issuecomment-8171043107
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/590048 was merged and does the same thing. Thanks for your effort regardless
