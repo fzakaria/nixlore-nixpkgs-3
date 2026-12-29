@@ -1,33 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.rlax: relax flit-core build-system
-Date: Tue, 29 Dec 2026 16:27:11 +0000
-Message-ID: <608998.patch.f72175d75503@nixpkgs.nixlore.dev>
-In-Reply-To: <608998@nixpkgs.nixlore.dev>
-References: <608998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.noods: init at 0-unstable-2026-06-28
+Date: Tue, 29 Dec 2026 16:47:51 +0000
+Message-ID: <608939.merged.1798562871@nixpkgs.nixlore.dev>
+In-Reply-To: <608939@nixpkgs.nixlore.dev>
+References: <608939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608998/commits/f72175d75503c486993dc775d4f367dd7109f8d2
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608939
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: https://github.com/NixOS/nixpkgs/issues/607761
----
- pkgs/development/python-modules/rlax/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/python-modules/rlax/default.nix b/pkgs/development/python-modules/rlax/default.nix
-index 26534a560899..37d881fb70b7 100644
---- a/pkgs/development/python-modules/rlax/default.nix
-+++ b/pkgs/development/python-modules/rlax/default.nix
-@@ -34,6 +34,9 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-CDHoRY6QcgedudojID4Cxw7RWb/LCT5FvZ1dOVDWGMA=";
-   };
- 
-+  pythonRelaxBuildSystem = [
-+    "flit-core"
-+  ];
-   build-system = [
-     flit-core
-   ];
+Merged into master as 332285ac1819c72581fb9e2b7ea65032a3fa4f70.
