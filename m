@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/23] bitwarden-directory-connector: fail on unsupported Node versions
-Date: Tue, 29 Dec 2026 22:17:25 +0000
-Message-ID: <609169.patch.7d9569b9ec3a@nixpkgs.nixlore.dev>
-In-Reply-To: <609169@nixpkgs.nixlore.dev>
-References: <609169@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/18] bitwarden-directory-connector{,-cli}: limit platforms to supported architectures
+Date: Tue, 29 Dec 2026 22:17:26 +0000
+Message-ID: <609168.patch.6da6d1b35a30@nixpkgs.nixlore.dev>
+In-Reply-To: <609168@nixpkgs.nixlore.dev>
+References: <609168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609169/commits/7d9569b9ec3ae272d5c5fc74ac0879598772031a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609168/commits/6da6d1b35a305ae2beacb41abfa9bae984546132
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/bi/bitwarden-directory-connector/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/bi/bitwarden-directory-connector/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-index 4b430ec4fe92..6f93d186f11b 100644
+index 99f037ce88d2..a096ba4944fd 100644
 --- a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
 +++ b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-@@ -58,6 +58,7 @@ buildNpmPackage (finalAttrs: {
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
-   makeCacheWritable = true;
-+  npmFlags = [ "--engine-strict" ];
-   npmBuildScript = if cli then "build:cli:prod" else "build:dist";
- 
-   preBuild = ''
+@@ -155,7 +155,11 @@ buildNpmPackage (finalAttrs: {
+       SuperSandro2000
+       anish
+     ];
+-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ]
++    ++ lib.platforms.darwin;
+     mainProgram = finalAttrs.pname;
+   }
+   // lib.optionalAttrs (!cli) {
