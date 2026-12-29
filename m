@@ -1,40 +1,18 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] blint: 4.0.1 -> 4.2.2
-Date: Tue, 29 Dec 2026 03:38:37 +0000
-Message-ID: <608792.patch.908f962a82fa@nixpkgs.nixlore.dev>
-In-Reply-To: <608792@nixpkgs.nixlore.dev>
-References: <608792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjxl: make encoding ~1.5x faster by enabling AVX-512
+Date: Tue, 29 Dec 2026 05:17:23 +0000
+Message-ID: <608462.c8175248182@nixpkgs.nixlore.dev>
+In-Reply-To: <608462@nixpkgs.nixlore.dev>
+References: <608462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608792/commits/908f962a82faa26003a4e1a9e9ee4fb5e31e7d0b
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608462#issuecomment-8175248182
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229051723.TAwNm5LhIKsHLaya1xwOj3voMldpOXp2ZsqFvXMkg_Q@z>
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/bl/blint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+How is this supposed to work on older CPUs without AVX-512 instructions? Should `lib.systems.architectures.predicates.avx512Support` be used? By default Nixpkgs supports the lowest common denominator for the broadest compatibility which usually means no optimizations like this… (for better or worse since the cache size could/would get massive supporting all combinations)
 
-diff --git a/pkgs/by-name/bl/blint/package.nix b/pkgs/by-name/bl/blint/package.nix
-index b8891bfc9a81..20e59dd2459c 100644
---- a/pkgs/by-name/bl/blint/package.nix
-+++ b/pkgs/by-name/bl/blint/package.nix
-@@ -14,14 +14,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "blint";
--  version = "4.0.1";
-+  version = "4.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "owasp-dep-scan";
-     repo = "blint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bNPJjH3L0r4KXrKA4nVhykRe3arKCxPZVYtPvKVwR60=";
-+    hash = "sha256-GRQuX+XOJuEF1kJpJDaCChQnHNGlgwRNG92veITATBc=";
-   };
- 
-   build-system = [
+This is why I heave personally compiled for years a lot of these AV formats for my CPU on NixOS so I understand the desire.
