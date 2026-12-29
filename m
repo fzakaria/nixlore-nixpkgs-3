@@ -1,17 +1,17 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/pounce: init
-Date: Tue, 29 Dec 2026 21:41:24 +0000
-Message-ID: <608903.r6551776975@nixpkgs.nixlore.dev>
-In-Reply-To: <608903@nixpkgs.nixlore.dev>
-References: <608903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] bitwarden-directory-connector{,-cli}: 2026.6.1 -> 2026.11.0, fix CLI, add darwin support
+Date: Tue, 29 Dec 2026 21:48:30 +0000
+Message-ID: <608865.r6551864021@nixpkgs.nixlore.dev>
+In-Reply-To: <608865@nixpkgs.nixlore.dev>
+References: <608865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608903#pullrequestreview-6551776975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608865#pullrequestreview-6551864021
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229214124.ESMrdgsDsPbmPe-mw6B1kF4cbUrRnHJ21VFLj_JgvIQ@z>
+Message-ID: <20261229214830.qIXazkaDhFdc84ZK3cXhVJIeLmYjY3y0G8wcj0uIXPI@z>
 
 Thanks for contributing to the documentation.
 
