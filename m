@@ -1,24 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] nwjs: 0.120.0 -> 0.123.0
-Date: Tue, 29 Dec 2026 04:35:02 +0000
-Message-ID: <608801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nwjs: 0.120.0 -> 0.123.0
+Date: Tue, 29 Dec 2026 04:35:03 +0000
+Message-ID: <608801.patch.8192d0ca51fa@nixpkgs.nixlore.dev>
+In-Reply-To: <608801@nixpkgs.nixlore.dev>
+References: <608801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608801/commits/8192d0ca51fafce6c1ae3413d2a07326696e8584
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #608677.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 095299e3d4e53d0ca471eda156a2d5b442756f93)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608801
-base-commit: f4c8b0f02ae4a283975a45fdcb38ba2b2dd53110
+ pkgs/by-name/nw/nwjs/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/nw/nwjs/package.nix b/pkgs/by-name/nw/nwjs/package.nix
+index c28d5675fd77..118fceea53d2 100644
+--- a/pkgs/by-name/nw/nwjs/package.nix
++++ b/pkgs/by-name/nw/nwjs/package.nix
+@@ -114,7 +114,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nwjs";
+-  version = "0.120.0";
++  version = "0.123.0";
+ 
+   src =
+     let
+@@ -183,19 +183,19 @@ stdenv.mkDerivation (finalAttrs: {
+       {
+         normal-arm64 = fetchurl {
+           url = mkUrl "normal" "arm64";
+-          hash = "sha256-ItV8H4ARgevqMNJP/1c61X2K5JiryPfTRsxhcoTcjns=";
++          hash = "sha256-BQSwEY7HiCZbz6FKJBXCRvL+UwCaI26S9Ksm/m8dOsw=";
+         };
+         normal-x64 = fetchurl {
+           url = mkUrl "normal" "x64";
+-          hash = "sha256-p1AsJInaVzHQIPMuD4zcT5a5IBLeU6og2gWtgquP2/U=";
++          hash = "sha256-aeBwrTzlYRa++EFGM2tCRA0HWPgzcNMIZjTBjWKNLjs=";
+         };
+         sdk-arm64 = fetchurl {
+           url = mkUrl "sdk" "arm64";
+-          hash = "sha256-hUsz4wkJaO76/18HwZVRmqPuIvSGdptGgXBjQdjKXkA=";
++          hash = "sha256-Aup2iT64F2bPO5wUQighWrNnNUiq3QAf5p0Ds0LrrR4=";
+         };
+         sdk-x64 = fetchurl {
+           url = mkUrl "sdk" "x64";
+-          hash = "sha256-l7rvsXldwXo7jkXrwDYXZ93VKqM5oBXGJ6Q4HWlF/p8=";
++          hash = "sha256-cdrgA9UF1RHjgiLPsBhJmqfTtBwg1Dap9HYr5hBa724=";
+         };
+       };
+ 
