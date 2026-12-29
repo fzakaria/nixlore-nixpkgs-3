@@ -1,39 +1,20 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/grub: only load efi_uga on x86
-Date: Tue, 29 Dec 2026 21:10:46 +0000
-Message-ID: <609121.patch.ca854744f6c0@nixpkgs.nixlore.dev>
-In-Reply-To: <609121@nixpkgs.nixlore.dev>
-References: <609121@nixpkgs.nixlore.dev>
+Subject: Re: mcp-nixos: Build is broken
+Date: Tue, 29 Dec 2026 21:23:21 +0000
+Message-ID: <607352.c8200317430@nixpkgs.nixlore.dev>
+In-Reply-To: <607352@nixpkgs.nixlore.dev>
+References: <607352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609121/commits/ca854744f6c0eb8f0164b4226a84ae36fd34795c
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607352#issuecomment-8200317430
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was found via auditing Aurora Linux and determining this is a pretty
-clear bug and easy fix. This module is not built and can't be built for
-aarch64-linux.
+Reproduces at c4761e97a7a1. Single failing test in python3.14-fastmcp-3.4.7 (1 failed, 5787 passed):
 
-Assisted-by: Claude Code (Claude Opus 5.6)
----
- nixos/modules/system/boot/loader/grub/install-grub.pl | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+tests/server/auth/test_oauth_proxy_storage.py::TestOAuthProxyStorage::test_storage_data_structure
+AssertionError: Left contains 1 more item: {'issuer': None}
 
-diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-index f61c91f02db8..7a48ab816eba 100644
---- a/nixos/modules/system/boot/loader/grub/install-grub.pl
-+++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
-@@ -337,7 +337,10 @@ $conf .= "
-     # Setup the graphics stack for bios and efi systems
-     if [ \"\${grub_platform}\" = \"efi\" ]; then
-       insmod efi_gop
--      insmod efi_uga
-+      # UGA only exists on x86.
-+      if [ \"\${grub_cpu}\" = \"i386\" -o \"\${grub_cpu}\" = \"x86_64\" ]; then
-+        insmod efi_uga
-+      fi
-     else
-       insmod vbe
-     fi
+Related PRs: #563493 (fastmcp 3.4.7 -> 4.0.10) and #602602 (mcp-nixos 3.0.2 -> 3.1.2, blocked on #563493). Upstream also has fastmcp v3.4.18 if 3.x stays around.
