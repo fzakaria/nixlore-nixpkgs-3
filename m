@@ -1,55 +1,51 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/23] libgsf: 1.14.60 -> 1.14.61
-Date: Tue, 29 Dec 2026 22:18:27 +0000
-Message-ID: <609170.patch.db0a0b6e50d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/23] libgtop: 2.41.3 -> 2.41.5
+Date: Tue, 29 Dec 2026 22:18:28 +0000
+Message-ID: <609170.patch.5fc804446044@nixpkgs.nixlore.dev>
 In-Reply-To: <609170@nixpkgs.nixlore.dev>
 References: <609170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609170/commits/db0a0b6e50d38294ad40b0417f5d85d65c0a79e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609170/commits/5fc8044460445537e6f478267a20d3a2945b93d3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libgsf/-/compare/LIBGSF_1_14_60...LIBGSF_1_14_61
+https://gitlab.gnome.org/GNOME/libgtop/-/compare/2.41.3...2.41.5
 
-(cherry picked from commit b7c796c78d130b8f2f94d6620e200292b9f7c6a5)
+(cherry picked from commit aa2e0bded67f68092171ab79044ab4cdc9266e4e)
 ---
- pkgs/by-name/li/libgsf/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libgtop/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libgsf/package.nix b/pkgs/by-name/li/libgsf/package.nix
-index b7c21dfb3c60..06b4cd01e172 100644
---- a/pkgs/by-name/li/libgsf/package.nix
-+++ b/pkgs/by-name/li/libgsf/package.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/by-name/li/libgtop/package.nix b/pkgs/by-name/li/libgtop/package.nix
+index 0d41ee8bcee2..11beeca42d03 100644
+--- a/pkgs/by-name/li/libgtop/package.nix
++++ b/pkgs/by-name/li/libgtop/package.nix
+@@ -14,7 +14,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libgsf";
--  version = "1.14.60";
-+  version = "1.14.61";
+   pname = "libgtop";
+-  version = "2.41.3";
++  version = "2.41.5";
  
    outputs = [
      "out"
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "GNOME";
-     repo = "libgsf";
-     tag = "LIBGSF_${lib.replaceString "." "_" finalAttrs.version}";
--    hash = "sha256-URMXRIcsRn7Hi+ZhCqY+thBdLG6k4wPynuJR325Q0+Q=";
-+    hash = "sha256-0Xkbe8GFIKm743t1Gh/zTs16ce+dD6ShLZtBFGVuWCM=";
+@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/libgtop/${lib.versions.majorMinor finalAttrs.version}/libgtop-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-d1Z235WOLqJFL3Vo8osupYEGPTEnc91cC3Ykwbmy2ow=";
++    hash = "sha256-4j5YNFyM1NuZE4yk/WjqkDD49o90zKnVqI3UgOXUJII=";
    };
  
-   postPatch = ''
-@@ -40,6 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace configure.ac \
-       --replace "AC_PATH_PROG(PKG_CONFIG, pkg-config, no)" \
-                 "PKG_PROG_PKG_CONFIG"
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    # https://gitlab.gnome.org/GNOME/libgsf/-/work_items/58
-+    substituteInPlace tests/Makefile.am \
-+      --replace-fail "test-regress-iconv" ""
-   '';
+   nativeBuildInputs = [
+@@ -43,7 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = "libgtop";
+-      versionPolicy = "odd-unstable";
+     };
+   };
  
-   strictDeps = true;
