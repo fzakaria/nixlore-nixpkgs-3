@@ -1,22 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: fix dead homepages
-Date: Tue, 29 Dec 2026 04:57:59 +0000
-Message-ID: <608802.rc5082062488@nixpkgs.nixlore.dev>
-In-Reply-To: <608802.rc5082003022@nixpkgs.nixlore.dev>
-References: <608802@nixpkgs.nixlore.dev> <608802.rc5082003022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] cosh: 0.4.2 -> 0.4.3
+Date: Tue, 29 Dec 2026 04:58:27 +0000
+Message-ID: <608620.merged.1798520307@nixpkgs.nixlore.dev>
+In-Reply-To: <608620@nixpkgs.nixlore.dev>
+References: <608620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608802#discussion_r5082062488
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608620
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/e-/e-imzo/package.nix b/pkgs/by-name/e-/e-imzo/package.nix
-> @@ -46,7 +46,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->      description = "For uzbek state web identity proving & key signing";
->      mainProgram = "e-imzo";
->      platforms = with lib.platforms; linux ++ darwin;
-> -    homepage = "https://e-imzo.soliq.uz";
-
-It seems to hang for me
+Merged into release-26.11 as 9f4375965805cbc82727969e2018ec40cd0f99ac.
