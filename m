@@ -1,32 +1,49 @@
-From: "Luc Perkins" <lucperkins@gmail.com>
+From: "lucc" <lucc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/librenms: fix PIDFile
-Date: Tue, 29 Dec 2026 16:27:11 +0000
-Message-ID: <608999.patch.87f4bec37315@nixpkgs.nixlore.dev>
-In-Reply-To: <608999@nixpkgs.nixlore.dev>
-References: <608999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvimpager: 0.14.0 -> 0.15.0
+Date: Tue, 29 Dec 2026 16:27:15 +0000
+Message-ID: <609000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608999/commits/87f4bec37315daf2eed2cc6d6bca8ebd7a983ffd
-X-GitHub-Login: lucperkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609000
+X-GitHub-Login: lucc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.6)
----
- nixos/modules/services/monitoring/librenms.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/nixos/modules/services/monitoring/librenms.nix b/nixos/modules/services/monitoring/librenms.nix
-index 8c931b3f627c..837026119b7c 100644
---- a/nixos/modules/services/monitoring/librenms.nix
-+++ b/nixos/modules/services/monitoring/librenms.nix
-@@ -511,7 +511,7 @@ in
-         Group = cfg.group;
-         LimitNOFILE = 16384;
-         RuntimeDirectory = "rrdcached";
--        PidFile = "/run/rrdcached/rrdcached.pid";
-+        PIDFile = "/run/rrdcached/rrdcached.pid";
-         # rrdcached params from https://docs.librenms.org/Extensions/Distributed-Poller/#config-sample
-         ExecStart = "${pkgs.rrdtool}/bin/rrdcached -l 0:42217 -R -j ${cfg.dataDir}/rrdcached-journal/ -F -b ${cfg.dataDir}/rrd -B -w 1800 -z 900 -p /run/rrdcached/rrdcached.pid";
-       };
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609000
+base-commit: e0ac71e41891a4ae05334b667e491eb2a63735b2
