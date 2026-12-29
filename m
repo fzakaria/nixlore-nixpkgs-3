@@ -1,138 +1,45 @@
-From: "Martin Trojer" <martin.trojer@gmail.com>
+From: "martintrojer" <martintrojer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] swaywardlock: init at 26.10.0-beta.4
-Date: Tue, 29 Dec 2026 13:00:03 +0000
-Message-ID: <608923.patch.673b5ffb2b5a@nixpkgs.nixlore.dev>
-In-Reply-To: <608923@nixpkgs.nixlore.dev>
-References: <608923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] swayward: init at 26.10.0-beta.5
+Date: Tue, 29 Dec 2026 13:03:33 +0000
+Message-ID: <608924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608923/commits/673b5ffb2b5a5a90bb9b9aba448e12011043bafa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608924
 X-GitHub-Login: martintrojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229130003.oGVrB2z_qoJQhXLawxN40MrCzLcbdyRO2RPgq67VjfY@z>
+Message-ID: <20261229130333.Z1UrpycVlQn45xyHyOjtlwtteronMSoxRUwAYyh4BZE@z>
 
-Assisted-by: pi (Gemini 4 Neon)
+Upstream: https://github.com/swayward-wm/swayward
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/sw/swaywardlock/package.nix | 111 +++++++++++++++++++++++
- 1 file changed, 111 insertions(+)
- create mode 100644 pkgs/by-name/sw/swaywardlock/package.nix
-
-diff --git a/pkgs/by-name/sw/swaywardlock/package.nix b/pkgs/by-name/sw/swaywardlock/package.nix
-new file mode 100644
-index 000000000000..05dd316988c6
---- /dev/null
-+++ b/pkgs/by-name/sw/swaywardlock/package.nix
-@@ -0,0 +1,111 @@
-+{
-+  lib,
-+  cairo,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  libGL,
-+  libxkbcommon,
-+  nix-update-script,
-+  pam,
-+  pango,
-+  pkg-config,
-+  python3,
-+  rustPlatform,
-+  scdoc,
-+  versionCheckHook,
-+  wayland,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "swaywardlock";
-+  version = "26.10.0-beta.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "swayward-wm";
-+    repo = "swaywardlock";
-+    tag = "swaywardlock-v${finalAttrs.version}";
-+    hash = "sha256-oyK0+EUW8kC6ZhRSehXWXPiFV/i23CWHTYCdUoT2OtM=";
-+  };
-+
-+  cargoHash = "sha256-1zF/iPG+aCcNiyyfBRk24Q9WOIF/Mb+Blx97nc4GagI=";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  postPatch = ''
-+    patchShebangs contrib/swaylock-to-kdl contrib/hyprlock-to-kdl
-+  '';
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    pkg-config
-+    python3
-+    scdoc
-+  ];
-+
-+  buildInputs = [
-+    cairo
-+    libGL
-+    libxkbcommon
-+    pam
-+    pango
-+    python3
-+    wayland
-+  ];
-+
-+  # Keep the package on real PAM, never the test-auth feature.
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = [ ];
-+
-+  # Full test suite runs in upstream CI.
-+  doCheck = false;
-+
-+  postInstall = ''
-+    installShellCompletion --cmd swaywardlock \
-+      --bash <($out/bin/swaywardlock completions bash) \
-+      --fish <($out/bin/swaywardlock completions fish) \
-+      --zsh <($out/bin/swaywardlock completions zsh)
-+    scdoc < docs/swaywardlock.1.scd > swaywardlock.1
-+    installManPage swaywardlock.1
-+    install -Dm755 contrib/swaylock-to-kdl $out/bin/swaywardlock-swaylock-to-kdl
-+    install -Dm755 contrib/hyprlock-to-kdl $out/bin/swaywardlock-hyprlock-to-kdl
-+    mkdir -p $out/share/doc/swaywardlock
-+    cp -r docs examples pam $out/share/doc/swaywardlock/
-+    install -m644 README.md LICENSE $out/share/doc/swaywardlock/
-+    python3 contrib/check-doc-kdl $out/bin/swaywardlock
-+    for example in examples/*.kdl; do
-+      $out/bin/swaywardlock validate -c "$example"
-+    done
-+  '';
-+
-+  env.RUSTFLAGS = toString (
-+    map (arg: "-C link-arg=" + arg) [
-+      "-Wl,--push-state,--no-as-needed"
-+      "-lEGL"
-+      "-lwayland-client"
-+      "-lwayland-egl"
-+      "-Wl,--pop-state"
-+    ]
-+  );
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "-V";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "swaywardlock-v(.*)"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "Wayland screen locker for the swayward-wm family";
-+    homepage = "https://github.com/swayward-wm/swaywardlock";
-+    changelog = "https://github.com/swayward-wm/swaywardlock/releases/tag/swaywardlock-v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ martintrojer ];
-+    mainProgram = "swaywardlock";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/608924
+base-commit: 22e101932eec5491a12524f36d599375941c9fd1
