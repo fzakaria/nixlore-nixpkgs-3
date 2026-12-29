@@ -1,42 +1,63 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.credsweeper: 1.21.0 -> 1.21.2
-Date: Tue, 29 Dec 2026 21:42:26 +0000
-Message-ID: <609142.patch.e93f282ef567@nixpkgs.nixlore.dev>
-In-Reply-To: <609142@nixpkgs.nixlore.dev>
-References: <609142@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] bitwarden-directory-connector{,-cli}: 2026.6.1 -> 2026.11.0, fix CLI, add darwin support
+Date: Tue, 29 Dec 2026 09:56:26 +0000
+Message-ID: <608865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609142/commits/e93f282ef567087c3180fd9ae9deb2f4cf487bcb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608865
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229095626.BusuXu9-x1562sZby0zD22ntBL5ON8a0LuAd4b3qXdk@z>
 
-Diff: https://github.com/Samsung/CredSweeper/compare/v1.21.0...v1.21.2
+[Changelog](https://github.com/bitwarden/directory-connector/releases/tag/v2026.11.0)
 
-Changelog: https://github.com/Samsung/CredSweeper/releases/tag/v1.21.2
+Fixes #608176
+Supersedes #608398
+
+- The service was also broken. This was masked by the above crash, both are now fixed
+- GUI went from 3.8 GB to 1.3 GB, CLI went from 1.1 GB to 270 MB
+- Moves to `pkgs/by-name` and adds NixOS tests
+- Adds macOS support and a desktop entry
+- Adds Entra ID support to the service, on top of LDAP
+
+See commit titles for the remaining changes
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/credsweeper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/credsweeper/default.nix b/pkgs/development/python-modules/credsweeper/default.nix
-index 3d4ff75bd04e..11c440fefb09 100644
---- a/pkgs/development/python-modules/credsweeper/default.nix
-+++ b/pkgs/development/python-modules/credsweeper/default.nix
-@@ -46,14 +46,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "credsweeper";
--  version = "1.21.0";
-+  version = "1.21.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Samsung";
-     repo = "CredSweeper";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1sdVGIVj/ZVojsTpA1FiE4ZD5yI1NlprHIs8b+Pznlk=";
-+    hash = "sha256-Vb1pHCPhaOsaF6o9LDO5Ng+11XqEFaFVLa9LsbrOacI=";
-   };
- 
-   build-system = [ hatchling ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/608865
+base-commit: a65b900cf5a1d3ad83c773a8abe0cd3093c4628d
