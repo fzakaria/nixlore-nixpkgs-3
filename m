@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hledger-fmt: 0.3.9 -> 0.4.1
-Date: Tue, 29 Dec 2026 15:50:07 +0000
-Message-ID: <608949.merged.1798559407@nixpkgs.nixlore.dev>
-In-Reply-To: <608949@nixpkgs.nixlore.dev>
-References: <608949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] blint: 4.0.1 -> 4.2.2
+Date: Tue, 29 Dec 2026 15:51:04 +0000
+Message-ID: <608839.rc5087881812@nixpkgs.nixlore.dev>
+In-Reply-To: <608839.rc5087022495@nixpkgs.nixlore.dev>
+References: <608839@nixpkgs.nixlore.dev> <608839.rc5087022495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608949
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608839#discussion_r5087881812
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 308ef9b958cee53e3494ef98c5ac83665671def3.
+> diff --git a/pkgs/by-name/bl/blint/package.nix b/pkgs/by-name/bl/blint/package.nix
+> @@ -48,26 +60,61 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+> +    # cache. Substitute Nixpkgs equivalents so they run in the Darwin sandbox.
+> +    substituteInPlace tests/test_binary.py \
+> +      --replace-fail '"/bin/ls"' '"${lib.getExe' coreutils "ls"}"' \
+> +      --replace-fail '"/usr/lib/libgmalloc.dylib"' '"${lib.getLib curl}/lib/libcurl.dylib"' \
+> +      --replace-fail '"/usr/bin/curl"' '"${lib.getExe curl}"' \
+> +      --replace-fail '"/usr/bin/git"' '"${lib.getExe curl}"'
+> +    substituteInPlace tests/test_cache.py tests/test_determinism.py \
+> +      --replace-fail '"/usr/bin/git"' '"${lib.getExe curl}"'
+
+I reworded it, hope this works.
