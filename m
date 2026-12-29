@@ -1,59 +1,126 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos: stop relying on /etc/NIXOS in switch-to-configuration and nixos-enter
-Date: Tue, 29 Dec 2026 11:17:53 +0000
-Message-ID: <608883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] switch-to-configuration-ng: detect NixOS using only os-release
+Date: Tue, 29 Dec 2026 11:17:54 +0000
+Message-ID: <608883.patch.50841e63ae3e@nixpkgs.nixlore.dev>
+In-Reply-To: <608883@nixpkgs.nixlore.dev>
+References: <608883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608883/commits/50841e63ae3ea2fa383923ed7dd177b5e544f586
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229111753.5TP7mZUatbdwFZQ-8T-iC5dVBMPJAMPIq9PLi2pDb3o@z>
 
-`/etc/NIXOS` does not exist when using the etc overlay and we can better rely on the standard `/etc/os-release`.
-
-Three commits:
-1. `switch-to-configuration` now only checks `ID` and `ID_LIKE` in os-release.
-2. `nixos-enter` runs before `/etc` is set up, so it now checks for the system it should enter.
-3. The installer images no longer create `/etc/NIXOS`, this made `register-nix-paths.service` fail with an immutable `/etc`.
-
-Related: #608838
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests]: `installer.simple`, `switchTest-{basics,units,user}`, `activation-etc-overlay-mutable`
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+/etc/NIXOS does not exist when using the etc overlay.
+We use the standard /etc/os-release instead.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608883
-base-commit: 42e80bdb073e6a841e528a0dac6fc8817b4ed35f
+ .../system/activation/switchable-system.nix   |  1 -
+ nixos/tests/switch-test.nix                   |  4 +-
+ .../sw/switch-to-configuration-ng/src/main.rs | 45 ++++++++++++++-----
+ 3 files changed, 35 insertions(+), 15 deletions(-)
+
+diff --git a/nixos/modules/system/activation/switchable-system.nix b/nixos/modules/system/activation/switchable-system.nix
+index 7919cc5804aa..3f770aa96718 100644
+--- a/nixos/modules/system/activation/switchable-system.nix
++++ b/nixos/modules/system/activation/switchable-system.nix
+@@ -55,7 +55,6 @@
+           wrapProgram $out/bin/switch-to-configuration \
+             --set OUT $out \
+             --set TOPLEVEL ''${!toplevelVar} \
+-            --set DISTRO_ID ${lib.escapeShellArg config.system.nixos.distroId} \
+             --set INSTALL_BOOTLOADER ${lib.escapeShellArg config.system.build.installBootLoader} \
+             --set PRE_SWITCH_CHECK ${lib.escapeShellArg config.system.preSwitchChecksScript} \
+             ${
+diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
+index 344e08afc936..5581a1057a36 100644
+--- a/nixos/tests/switch-test.nix
++++ b/nixos/tests/switch-test.nix
+@@ -1003,9 +1003,7 @@ in
+       machine.succeed(
+           "${stderrRunner} ${originalSystem}/bin/switch-to-configuration test"
+       )
+-      # This tests whether the /etc/os-release parser works which is a fallback
+-      # when /etc/NIXOS is missing. If the parser does not work, switch-to-configuration
+-      # would fail.
++      # switch-to-configuration must only rely on /etc/os-release
+       machine.succeed("rm /etc/NIXOS")
+       machine.succeed(
+           "${stderrRunner} ${otherSystem}/bin/switch-to-configuration test"
+diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
+index 0792ab481996..5c7ac401c1b3 100644
+--- a/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
++++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
+@@ -230,6 +230,15 @@ fn parse_os_release() -> Result<HashMap<String, String>> {
+     }))
+ }
+ 
++/// Whether os-release describes NixOS or a derivative of it.
++fn is_nixos(os_release: &HashMap<String, String>) -> bool {
++    ["ID", "ID_LIKE"]
++        .iter()
++        .filter_map(|key| os_release.get(*key))
++        .flat_map(|value| value.trim_matches(['"', '\'']).split_whitespace())
++        .any(|id| id == "nixos")
++}
++
+ fn do_pre_switch_check(command: &str, toplevel: &Path, action: &Action) -> Result<()> {
+     let mut cmd_split = command.split_whitespace();
+     let Some(argv0) = cmd_split.next() else {
+@@ -1813,7 +1822,6 @@ fn do_system_switch(action: Action) -> anyhow::Result<()> {
+     let old_toplevel = Path::new("/run/current-system")
+         .canonicalize()
+         .unwrap_or_else(|_| PathBuf::from("/run/current-system"));
+-    let distro_id = required_env("DISTRO_ID")?;
+     let pre_switch_check = required_env("PRE_SWITCH_CHECK")?;
+     let install_bootloader = required_env("INSTALL_BOOTLOADER")?;
+     let new_systemd = PathBuf::from(required_env("SYSTEMD")?);
+@@ -1832,16 +1840,7 @@ fn do_system_switch(action: Action) -> anyhow::Result<()> {
+ 
+     let os_release = parse_os_release().context("Failed to parse os-release")?;
+ 
+-    let distro_id_re = Regex::new(format!("^\"?{distro_id}\"?$").as_str())
+-        .context("Invalid regex for distro ID")?;
+-
+-    // This is a NixOS installation if it has /etc/NIXOS or a proper /etc/os-release.
+-    if !Path::new("/etc/NIXOS").is_file()
+-        && !os_release
+-            .get("ID")
+-            .map(|id| distro_id_re.is_match(id))
+-            .unwrap_or_default()
+-    {
++    if !is_nixos(&os_release) {
+         eprintln!("This is not a NixOS installation!");
+         die();
+     }
+@@ -2802,6 +2801,30 @@ mod tests {
+         super::loaded_from(fragment.to_str().unwrap(), super::UnitScope::User, toplevel)
+     }
+ 
++    #[test]
++    fn is_nixos() {
++        for (id, id_like, expected) in [
++            (Some("nixos"), None, true),
++            (Some("\"nixos\""), None, true),
++            (Some("\"my-distro\""), Some("nixos"), true),
++            (Some("foo"), Some("\"bar nixos\""), true),
++            (Some("debian"), None, false),
++            (Some("ubuntu"), Some("debian"), false),
++            (Some("foo"), Some("notnixos"), false),
++            (None, None, false),
++        ] {
++            let os_release = [("ID", id), ("ID_LIKE", id_like)]
++                .into_iter()
++                .filter_map(|(key, value)| Some((key.to_string(), value?.to_string())))
++                .collect();
++            assert_eq!(
++                super::is_nixos(&os_release),
++                expected,
++                "ID={id:?} ID_LIKE={id_like:?}"
++            );
++        }
++    }
++
+     #[test]
+     fn path_in_toplevel() {
+         let toplevel = Path::new("/nix/store/abc-nixos-system");
