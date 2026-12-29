@@ -1,46 +1,42 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] nixosTests.galene.stream: reduce sleep usage
-Date: Tue, 29 Dec 2026 20:23:55 +0000
-Message-ID: <609091.patch.faf2694ce32b@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] cargo-feature-combinations: 0.10.0 -> 0.11.0
+Date: Tue, 29 Dec 2026 20:23:56 +0000
+Message-ID: <609091.patch.55ac7cedc0d9@nixpkgs.nixlore.dev>
 In-Reply-To: <609091@nixpkgs.nixlore.dev>
 References: <609091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609091/commits/faf2694ce32b3e7299c30d680062413357f46eef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609091/commits/55ac7cedc0d95f76fdbf40022e69af68cdbf4d2f
 X-GitHub-Login: charmoniumQ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it less flaky, as fixed 5s sleeps after pressing F5 and
-Return could race with Firefox page loads, causing Esc to abort loading
-and leave a blank screen.
-
-Assisted-by: Antigravity (Gemini 4 Hydrogen High)
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- nixos/tests/galene.nix | 6 +++---
+ pkgs/by-name/ca/cargo-feature-combinations/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/galene.nix b/nixos/tests/galene.nix
-index 59415e02d9e4..0ce500757d09 100644
---- a/nixos/tests/galene.nix
-+++ b/nixos/tests/galene.nix
-@@ -331,14 +331,14 @@ in
-             # Reload the page, else the stream feed label doesn't show up
-             # TODO: figure out why
-             machine.send_key("f5")
--            machine.sleep(5)
-+            machine.sleep(2)
-+            machine.wait_for_text(r"(Galène|Username|Password|Connect)")
+diff --git a/pkgs/by-name/ca/cargo-feature-combinations/package.nix b/pkgs/by-name/ca/cargo-feature-combinations/package.nix
+index 36792adb0add..020952a91a6e 100644
+--- a/pkgs/by-name/ca/cargo-feature-combinations/package.nix
++++ b/pkgs/by-name/ca/cargo-feature-combinations/package.nix
+@@ -9,16 +9,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   __structuredAttrs = true;
  
-             # Log in as anon
-             machine.send_key("ret")
--            machine.sleep(5)
-+            machine.wait_for_text(r"(anon|bot)")
-             # Close "Remember credentials?" FF prompt
-             machine.send_key("esc")
--            machine.sleep(5)
+   pname = "cargo-feature-combinations";
+-  version = "0.10.0";
++  version = "0.11.0";
  
-             # Look for stream
-             machine.wait_for_text("${galeneStreamFeedLabel}")
+   src = fetchFromGitHub {
+     owner = "romnn";
+     repo = "cargo-feature-combinations";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-AUZS8HxgR97JQenjTqTUy+u7Qb1Kt+XKCpp+B51tkE8=";
++    hash = "sha256-VHJlFIZqM7ASij1rtzvrfUYnTiciJwt0z5SAR0w+jFc=";
+   };
+ 
+-  cargoHash = "sha256-iHpQH4B6UKr++1lP1KPq/UNTUFY22W+WMUrjfwU1vbo=";
++  cargoHash = "sha256-lsXAnS71uMmaemDD42TB6Kvd2DiFu7KPC6Q7EgySmFk=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
