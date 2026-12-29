@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lln-libparse: 0-unstable-2025-08-30 -> 0-unstable-2026-11-03
-Date: Tue, 29 Dec 2026 14:14:37 +0000
-Message-ID: <588993.merged.1798553677@nixpkgs.nixlore.dev>
-In-Reply-To: <588993@nixpkgs.nixlore.dev>
-References: <588993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-prose: init at 0-unstable-2026-11-12
+Date: Tue, 29 Dec 2026 14:14:53 +0000
+Message-ID: <608489.merged.1798553693@nixpkgs.nixlore.dev>
+In-Reply-To: <608489@nixpkgs.nixlore.dev>
+References: <608489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608489
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fce3103e1f3b1fdf2e0d33304e37ced625ea1e65.
+Merged into master as 058df6da4096f846ca0dcbbf514f609a9746cee6.
