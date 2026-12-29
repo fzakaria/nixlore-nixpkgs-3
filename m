@@ -1,27 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "frst-factbird" <frst-factbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/activation: warn about deprecated activation scripts
-Date: Tue, 29 Dec 2026 12:13:27 +0000
-Message-ID: <557322.rc5085613811@nixpkgs.nixlore.dev>
-In-Reply-To: <557322.rc5065884022@nixpkgs.nixlore.dev>
-References: <557322@nixpkgs.nixlore.dev> <557322.rc5065884022@nixpkgs.nixlore.dev>
+Subject: Re: claude-code: wrapper's LD_LIBRARY_PATH leaks into every command Claude Code runs and breaks programs built against an older glibc
+Date: Tue, 29 Dec 2026 12:13:50 +0000
+Message-ID: <583171.c8185098973@nixpkgs.nixlore.dev>
+In-Reply-To: <583171@nixpkgs.nixlore.dev>
+References: <583171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557322#discussion_r5085613811
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583171#issuecomment-8185098973
+X-GitHub-Login: frst-factbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/restrict-activation-scripts.nix b/nixos/modules/system/activation/restrict-activation-scripts.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +{ config, lib, ... }:
-> +
-> +let
-> +  exemptions = [
-> +    "binsh"
-> +    "etc"
-> +    "modprobe"
-> +    "specialfs"
+I'm closing this issue because my AI agent opened it without my approval, and I'm unable to delete or hide it myself.
 
-Yeah but I think we need a merge of staging-nixos first still.
+I'm very sorry for any noise this issue may have caused. I'll take preventive measures to make sure this doesn't happen again.
