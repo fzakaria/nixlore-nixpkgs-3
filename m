@@ -1,35 +1,54 @@
-From: "samuelskovbakke" <samuel@skovbakke.dk>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: remove ghastrum
-Date: Tue, 29 Dec 2026 12:21:29 +0000
-Message-ID: <608908.patch.3f00f84bf750@nixpkgs.nixlore.dev>
-In-Reply-To: <608908@nixpkgs.nixlore.dev>
-References: <608908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vkd3d-proton: fix header race in build
+Date: Tue, 29 Dec 2026 03:43:49 +0000
+Message-ID: <608793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608908/commits/3f00f84bf7502f8b190db0ee87310a075726e079
-X-GitHub-Login: samuelskovbakke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608793
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229034349.kEIO4GLwcIPMa6dmLQK7C44jEzX34hr5eriUdiD1l1Y@z>
+
+Hydra log: https://hydra.nixos.org/build/358709791/log
+
+Fixes race with patch submitted upstream https://github.com/HansKristian-Work/vkd3d-proton/pull/3605
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- maintainers/maintainer-list.nix | 6 ------
- 1 file changed, 6 deletions(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ba1c9b8ff973..c0e499e2401c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10774,12 +10774,6 @@
-     githubId = 3217744;
-     name = "Peter Ferenczy";
-   };
--  ghastrum = {
--    name = "Dennis Malmin";
--    email = "dennis.malmin@tuta.com";
--    github = "Ghastrum";
--    githubId = 276720856;
--  };
-   ghostbuster91 = {
-     name = "Kasper Kondzielski";
-     email = "kghost0@gmail.com";
+GitHub: https://github.com/NixOS/nixpkgs/pull/608793
+base-commit: 3d03e48a42aee7956d4f016980d7a2303b9e2e6c
