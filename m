@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/librenms: fix PIDFile
-Date: Tue, 29 Dec 2026 20:17:04 +0000
-Message-ID: <608999.merged.1798575424@nixpkgs.nixlore.dev>
-In-Reply-To: <608999@nixpkgs.nixlore.dev>
-References: <608999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] openssh: clean up and move to by-name
+Date: Tue, 29 Dec 2026 20:17:06 +0000
+Message-ID: <608718.rc5090668007@nixpkgs.nixlore.dev>
+In-Reply-To: <608718.patch.4a691b052484@nixpkgs.nixlore.dev>
+References: <608718@nixpkgs.nixlore.dev> <608718.patch.4a691b052484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608999
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718#discussion_r5090668007
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bcb2de157789f8d245a694818ecae1fdf9dc7d6.
+> diff --git a/pkgs/by-name/op/openssh/generic.nix b/pkgs/by-name/op/openssh/generic.nix
+> @@ -58,7 +58,13 @@ assert withAudit -> stdenv.hostPlatform.isLinux;
+>  assert withFIDO -> withSecurityKey;
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+> -  inherit pname version src;
+> +  inherit pname version;
+> +  pos = builtins.unsafeGetAttrPos "version" args;
+
+Probably should move this into `passthru` so it doesn't affect rebuilds.
