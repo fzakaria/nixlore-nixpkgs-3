@@ -1,28 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell.compiler.ghc9103DebianBinary: init
-Date: Fri, 25 Dec 2026 14:24:59 +0000
-Message-ID: <607234.rc5055521670@nixpkgs.nixlore.dev>
-In-Reply-To: <607234.patch.861029e2db21@nixpkgs.nixlore.dev>
-References: <607234@nixpkgs.nixlore.dev> <607234.patch.861029e2db21@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperhdr: switch from unused mbedtls to openssl
+Date: Tue, 29 Dec 2026 13:59:44 +0000
+Message-ID: <608529.c8187941801@nixpkgs.nixlore.dev>
+In-Reply-To: <608529@nixpkgs.nixlore.dev>
+References: <608529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607234#discussion_r5055521670
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608529#issuecomment-8187941801
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225142459.hEnRAR_FLbPYW6tA7cAtFeH1whwR04bN6_g0rCeNCFU@z>
 
-> diff --git a/pkgs/development/compilers/ghc/9.10.3-debian-binary.nix b/pkgs/development/compilers/ghc/9.10.3-debian-binary.nix
-> @@ -0,0 +1,357 @@
-> [...]
-> +      ];
-> +    };
-> +    powerpc64-linux = {
-> +      toolPrefix = "powerpc64-linux-gnu-";
-> +      src = {
-> +        urls = [
-> +          "https://deb.debian.org/debian/pool/main/g/ghc/ghc_9.10.3-4_ppc64el.deb"
-> +          "https://snapshot.debian.org/archive/debian/20261225T123334Z/pool/main/g/ghc/ghc_9.10.3-4_ppc64el.deb"
-
-I'm confused why this suddenly has an `el` suffix - is this still the same?
+late night 40C3 shenanigans, should be fixed now😆
