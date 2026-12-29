@@ -1,53 +1,19 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.castepxbin: use finalAttrs
-Date: Tue, 29 Dec 2026 17:35:33 +0000
-Message-ID: <609034.patch.9057d4a15cff@nixpkgs.nixlore.dev>
-In-Reply-To: <609034@nixpkgs.nixlore.dev>
-References: <609034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-auth: 2.57.0 -> 2.63.7
+Date: Tue, 29 Dec 2026 18:27:24 +0000
+Message-ID: <584613.c8195614356@nixpkgs.nixlore.dev>
+In-Reply-To: <584613@nixpkgs.nixlore.dev>
+References: <584613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609034/commits/9057d4a15cff8d7fca1a9db73dc00a7a81d67d00
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584613#issuecomment-8195614356
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/castepxbin/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> I could have sworn it sad \"python3Pakages\".
 
-diff --git a/pkgs/development/python-modules/castepxbin/default.nix b/pkgs/development/python-modules/castepxbin/default.nix
-index e7a737607a81..f325ca9eaa1e 100644
---- a/pkgs/development/python-modules/castepxbin/default.nix
-+++ b/pkgs/development/python-modules/castepxbin/default.nix
-@@ -8,7 +8,7 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "castepxbin";
-   version = "0.3.1";
-   pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "zhubonan";
-     repo = "castepxbin";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-M+OoKr9ODIp47gt64hf47A1PblyZpBzulKI7nEm8hdo=";
-   };
- 
-@@ -32,10 +32,10 @@ buildPythonPackage rec {
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   meta = {
--    changelog = "https://github.com/zhubonan/castepxbin/releases/tag/${src.tag}";
-+    changelog = "https://github.com/zhubonan/castepxbin/releases/tag/${finalAttrs.src.tag}";
-     description = "Collection of readers for CASTEP binary outputs";
-     homepage = "https://github.com/zhubonan/castepxbin";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
--}
-+})
+It was.
+
+![Screenshot of @thunze fixing the PR title after @sarahec requested @dshatz to. @dshatz was later confused and asked @sarahec what to fix.](https://github.com/user-attachments/assets/96222029-a9d1-492b-ad96-da296f42fd16)
