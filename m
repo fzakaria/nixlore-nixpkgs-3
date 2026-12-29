@@ -1,35 +1,115 @@
 From: "Martin Trojer" <martin.trojer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add martintrojer
-Date: Tue, 29 Dec 2026 08:29:46 +0000
-Message-ID: <608843.patch.38151ac4897f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vtmux: init at 3.8a-1
+Date: Tue, 29 Dec 2026 08:29:47 +0000
+Message-ID: <608843.patch.57215f9e07fe@nixpkgs.nixlore.dev>
 In-Reply-To: <608843@nixpkgs.nixlore.dev>
 References: <608843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608843/commits/38151ac4897f6d9d64cd59d8d4e828aa37c07cf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608843/commits/57215f9e07fe954050fc3f017d2a5aeddf31e612
 X-GitHub-Login: martintrojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/vt/vtmux/package.nix | 90 +++++++++++++++++++++++++++++++
+ 1 file changed, 90 insertions(+)
+ create mode 100644 pkgs/by-name/vt/vtmux/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ba1c9b8ff973..8d7e433047cc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18786,6 +18786,12 @@
-     githubId = 31626748;
-     name = "Martin Ramm";
-   };
-+  martintrojer = {
-+    email = "martin.trojer@gmail.com";
-+    github = "martintrojer";
-+    githubId = 1161940;
-+    name = "Martin Trojer";
+diff --git a/pkgs/by-name/vt/vtmux/package.nix b/pkgs/by-name/vt/vtmux/package.nix
+new file mode 100644
+index 000000000000..5be0009976b7
+--- /dev/null
++++ b/pkgs/by-name/vt/vtmux/package.nix
+@@ -0,0 +1,90 @@
++{
++  lib,
++  darwin,
++  fetchFromGitHub,
++  fetchurl,
++  gitMinimal,
++  nix-update-script,
++  rustPlatform,
++  stdenv,
++  versionCheckHook,
++  zig_0_17,
++}:
++
++let
++  # Must match GHOSTTY_VERSION and GHOSTTY_*_SHA256 in
++  # third_party/libghostty-rs/libghostty-vt-sys/build.rs.
++  ghosttyVersion = "1.1.0";
++
++  ghosttySourceTarball = fetchurl {
++    url = "https://release.files.ghostty.org/libghostty-vt/${ghosttyVersion}/libghostty-vt-${ghosttyVersion}.tar.gz";
++    hash = "sha256-5rx/Epm1fHTGH7+NigXMECl00KhIcx2uVou3o2Lu5XA=";
 +  };
-   marzipankaiser = {
-     email = "nixos@gaisseml.de";
-     github = "marzipankaiser";
++
++  ghosttyDepsTarball = fetchurl {
++    url = "https://release.files.ghostty.org/libghostty-vt/${ghosttyVersion}/libghostty-vt-${ghosttyVersion}-deps.tar.gz";
++    hash = "sha256-pBZaOtFhk6B0Drd9GxN51Dz9kPQtQqib90ziF5TrWsg=";
++  };
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "vtmux";
++  version = "3.8a-1";
++
++  src = fetchFromGitHub {
++    owner = "martintrojer";
++    repo = "vtmux";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-EuJGptAy7hjEqt+wO7KK0/vawIv36TiqCowDoMcV9pQ=";
++  };
++
++  cargoHash = "sha256-iPU8nvtYg/tD/thXdF002OlB5FkqkzYl69SS44FzJrQ=";
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    gitMinimal
++    zig_0_17
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    darwin.cctools
++  ];
++
++  # Zig's setup hook overrides configure/build/check/install phases; Cargo
++  # drives Zig via vtmux-ghostty-vt-sys's build.rs instead.
++  dontUseZigConfigure = true;
++  dontUseZigBuild = true;
++  dontUseZigCheck = true;
++  dontUseZigInstall = true;
++
++  cargoBuildFlags = [
++    "--package"
++    "vtmux"
++  ];
++
++  # The integration and oracle test suites require a reference tmux 3.8a build.
++  doCheck = false;
++
++  env = {
++    GHOSTTY_SOURCE_TARBALL = ghosttySourceTarball;
++    GHOSTTY_DEPS_TARBALL = ghosttyDepsTarball;
++  };
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "-V";
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Drop-in tmux 3.8a replacement in Rust on Ghostty's libghostty-vt";
++    homepage = "https://github.com/martintrojer/vtmux";
++    changelog = "https://github.com/martintrojer/vtmux/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = [
++      lib.licenses.isc
++      lib.licenses.mit
++    ];
++    maintainers = with lib.maintainers; [ martintrojer ];
++    mainProgram = "vtmux";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++})
