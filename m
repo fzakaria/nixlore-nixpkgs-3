@@ -1,19 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gildas: move env variable into env
-Date: Tue, 29 Dec 2026 21:01:30 +0000
-Message-ID: <609111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/grub: only load efi_uga on x86
+Date: Tue, 29 Dec 2026 21:10:45 +0000
+Message-ID: <609121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609111
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609121
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229210130.YmbNspg_YW1pWjYQNEd-9ocvA7PIZ62R4cNr1_bfcgs@z>
 
-Fixes future structuredAttrs migration. Should be zero rebuilds before that.
+nixos/grub: only load efi_uga on x86
 
-Cf. https://github.com/NixOS/nixpkgs/issues/205690
+This was found via auditing Aurora Linux and determining this is a pretty
+clear bug and easy fix. 'efi_uga' is not built and cannot be built for
+aarch64-linux.
+
+Assisted-by: Claude Code (Claude Opus 5.6)
+
+---
+
+I don't think docs updates are warranted, this mostly constitutes a correctness
+fix, and was otherwise basically broken.
 
 ## Things done
 
@@ -21,7 +29,7 @@ Cf. https://github.com/NixOS/nixpkgs/issues/205690
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
@@ -50,5 +58,5 @@ Cf. https://github.com/NixOS/nixpkgs/issues/205690
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609111
-base-commit: 46f35a898a1bf760b9d5e0d128ba7428082742a0
+GitHub: https://github.com/NixOS/nixpkgs/pull/609121
+base-commit: d3954e87ba569c2e3ee86ac4b1469a1d118bc0dd
