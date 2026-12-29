@@ -1,32 +1,18 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] systemd: drop journald remote tests from passthru
-Date: Tue, 29 Dec 2026 12:28:03 +0000
-Message-ID: <608913.patch.1c83febfe63f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] systemd: disable withRemote by default
+Date: Tue, 29 Dec 2026 12:33:45 +0000
+Message-ID: <608913.r6544859087@nixpkgs.nixlore.dev>
 In-Reply-To: <608913@nixpkgs.nixlore.dev>
 References: <608913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608913/commits/1c83febfe63fd97e4befdc903a1d56d09fe3993e
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608913#pullrequestreview-6544859087
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229123345.035AqEIHnFPzVrI1JNMTP9l2AORu2iedvXvE_UwOcqw@z>
 
-These now need to build a custom systemd, which we don't want to do each systemd update.
----
- pkgs/os-specific/linux/systemd/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 4b51c65795c5..3259389a3220 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -866,8 +866,6 @@ stdenv.mkDerivation (finalAttrs: {
-           initrd-network-openvpn
-           systemd-initrd-vlan
-           systemd-journal
--          systemd-journal-gateway
--          systemd-journal-upload
-           # systemd-machinectl # broken on master
-           systemd-networkd
-           systemd-networkd-bridge
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+Since this PR also causes 994 rebuilds, it may also be considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably either `staging-nixos` or `staging`).
