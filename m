@@ -1,38 +1,27 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gildas: move env variable into env
-Date: Tue, 29 Dec 2026 21:01:31 +0000
-Message-ID: <609111.patch.9a910a8d9e99@nixpkgs.nixlore.dev>
-In-Reply-To: <609111@nixpkgs.nixlore.dev>
-References: <609111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/neovim: add user documentation
+Date: Tue, 29 Dec 2026 21:01:38 +0000
+Message-ID: <608981.rc5091093242@nixpkgs.nixlore.dev>
+In-Reply-To: <608981.rc5088809317@nixpkgs.nixlore.dev>
+References: <608981@nixpkgs.nixlore.dev> <608981.rc5088809317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609111/commits/9a910a8d9e99c9c63607081f43f99165f020b8c7
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608981#discussion_r5091093242
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gildas/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> diff --git a/nixos/doc/manual/configuration/neovim.section.md b/nixos/doc/manual/configuration/neovim.section.md
+> @@ -0,0 +1,82 @@
+> [...]
+> +Plugins added here are loaded and known to Neovim. But they may still require initialization, depending on the plugin. For example, initialize the `nvim-tree-lua` like so:
+> +```lua
+> +require('nvim-tree').setup()
+> +```
+> +
+> +The respective initialization of each plugin is out of scope of this manual, please refer to the documentation of the upstream plugin.
+> +
+> +See the plugin's upstream documentation for its setup options.
 
-diff --git a/pkgs/by-name/gi/gildas/package.nix b/pkgs/by-name/gi/gildas/package.nix
-index 1431a39400c0..94000ee3dc74 100644
---- a/pkgs/by-name/gi/gildas/package.nix
-+++ b/pkgs/by-name/gi/gildas/package.nix
-@@ -58,10 +58,12 @@ stdenv.mkDerivation (finalAttrs: {
-     ncurses
-   ];
- 
--  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-unused-command-line-argument";
-+  env = {
-+    NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-unused-command-line-argument";
- 
--  # Workaround for https://github.com/NixOS/nixpkgs/issues/304528
--  CPP = if stdenv.hostPlatform.isDarwin then "${gfortran.outPath}/bin/cpp" else "cpp";
-+    # Workaround for https://github.com/NixOS/nixpkgs/issues/304528
-+    CPP = if stdenv.hostPlatform.isDarwin then "${gfortran.outPath}/bin/cpp" else "cpp";
-+  };
- 
-   configurePhase = ''
-     runHook preConfigure
+I disagree. NixOS tends to do quite some work under the hood, especially with these configuration options. A novice to NixOS, which this manual targets, would be helped with a brief hint that there is a bit more work needed
