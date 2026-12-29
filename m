@@ -1,17 +1,15 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] driftmusic: 1.7.0 -> 1.8.0
-Date: Tue, 29 Dec 2026 20:22:22 +0000
-Message-ID: <607686.c8198736530@nixpkgs.nixlore.dev>
-In-Reply-To: <607686@nixpkgs.nixlore.dev>
-References: <607686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/phylactery: move ConditionPathExists to unitConfig
+Date: Tue, 29 Dec 2026 20:22:24 +0000
+Message-ID: <608991.merged.1798575744@nixpkgs.nixlore.dev>
+In-Reply-To: <608991@nixpkgs.nixlore.dev>
+References: <608991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607686#issuecomment-8198736530
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608991
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did `dontUseCargoParallelTests=true` not fix it? I don't see it in the diff and I don't have equipment to test it right now. I think that the suggestion of a race condition could make sense considering it works under a different configuration environment.
-
-this wasn't added, I'll try that in a while
+Merged into master as ef5df5eab0eaa5f4cd62cc44178a482d057da1c2.
