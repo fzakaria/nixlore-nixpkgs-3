@@ -1,55 +1,140 @@
-From: "Ali Rizvi" <contact@frontear.dev>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iloader: 3.4.5 -> 3.4.8
-Date: Tue, 29 Dec 2026 08:16:29 +0000
-Message-ID: <608841.patch.6d1c542e519f@nixpkgs.nixlore.dev>
-In-Reply-To: <608841@nixpkgs.nixlore.dev>
-References: <608841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] squashfuse: 0.6.5 -> 0.6.6
+Date: Tue, 29 Dec 2026 08:17:22 +0000
+Message-ID: <608780.c8179210851@nixpkgs.nixlore.dev>
+In-Reply-To: <608780@nixpkgs.nixlore.dev>
+References: <608780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608841/commits/6d1c542e519f61385cf043b631450e02192ea7fd
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608780#issuecomment-8179210851
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/il/iloader/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/il/iloader/package.nix b/pkgs/by-name/il/iloader/package.nix
-index e58951003911..debb7fdd8072 100644
---- a/pkgs/by-name/il/iloader/package.nix
-+++ b/pkgs/by-name/il/iloader/package.nix
-@@ -24,13 +24,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "iloader";
--  version = "2.4.5";
-+  version = "2.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "nab138";
-     repo = "iloader";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-SRm/9ruq25yREaurbCgB5MTkUfISLAGAONbSFdAwHeM=";
-+    sha256 = "sha256-1Uzfmy5ot+/l/XF940VZ6Xi2GWTNXIQF4avuC74/UM0=";
-   };
- 
-   nodeModules = stdenv.mkDerivation {
-@@ -66,14 +66,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       runHook postInstall
-     '';
- 
--    outputHash = "sha256-/RygNjOd+O1dZsyuU/1zabcXoeDzgI9Eka1X0jjDEAw=";
-+    outputHash = "sha256-Y1EIr9RL3kMe2TQyPgZVyeod466fQ3Df2rklAb9LaGU=";
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
-   };
- 
-   cargoRoot = "src-tauri";
-   buildAndTestSubdir = "src-tauri";
--  cargoHash = "sha256-6DfYuR102Bu/+Eyca8urd/65jIHytvlqZYwsTrf+4Pk=";
-+  cargoHash = "sha256-ipnlrzP4jBBCO+0aObs4uI2Fdof6sJc1hIj+b/BCqkY=";
- 
-   doCheck = false;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 608780`
+Commit: [`e07b6acb80b86aeb1329a142a44ebc8c266f4f9b`](https://github.com/NixOS/nixpkgs/commit/e07b6acb80b86aeb1329a142a44ebc8c266f4f9b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e07b6acb80b86aeb1329a142a44ebc8c266f4f9b..pull/608780/head))
+Merge: [`6a642568d053010d543dcdbdbbc8e6581f54ea93`](https://github.com/NixOS/nixpkgs/commit/6a642568d053010d543dcdbdbbc8e6581f54ea93)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/52433729016/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- kdePackages.plasma-mobile
+:white_check_mark: 50 packages built:
+
+- apptainer
+- apptainer-overriden-nixos
+- appimageupdate
+- appimageupdate-qt
+- kara
+- kdePackages.arianna
+- kdePackages.ark
+- kdePackages.baloo
+- kdePackages.baloo-widgets
+- kdePackages.bluedevil
+- kdePackages.dolphin
+- kdePackages.dolphin-plugins
+- kdePackages.elisa
+- kdePackages.gwenview
+- kdePackages.itinerary
+- kdePackages.k3b
+- kdePackages.kdenlive
+- kdePackages.kdeplasma-addons
+- kdePackages.kfilemetadata
+- kdePackages.kfind
+- kdePackages.khelpcenter
+- kdePackages.kinfocenter
+- kdePackages.kio-extras
+- kdePackages.kio-extras-kf5
+- kdePackages.kio-fuse
+- kdePackages.koi
+- kdePackages.koko
+- kdePackages.plasma-bigscreen
+- kdePackages.plasma-browser-integration
+- kdePackages.plasma-desktop
+- kdePackages.plasma-login-manager
+- kdePackages.plasma-pa
+- haruna
+- kdePackages.plasma-setup
+- kdePackages.powerdevil
+- kdePackages.print-manager
+- kdePackages.xdg-desktop-portal-kde
+- libappimage
+- nordic
+- plasma-panel-colorizer
+- plasma-panel-spacer-extended
+- kdePackages.plasma-workspace
+- singularity
+- singularity-overriden-nixos
+- squashfuse
+- tellico
+- udocker
+- utterly-nord-plasma
+- digikam
+- previewqt
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- kdePackages.plasma-mobile
+:white_check_mark: 50 packages built:
+
+- appimageupdate
+- appimageupdate-qt
+- apptainer-overriden-nixos
+- apptainer
+- kara
+- kdePackages.arianna
+- kdePackages.ark
+- kdePackages.baloo
+- kdePackages.baloo-widgets
+- kdePackages.bluedevil
+- kdePackages.dolphin
+- kdePackages.dolphin-plugins
+- kdePackages.elisa
+- kdePackages.gwenview
+- kdePackages.itinerary
+- kdePackages.k3b
+- kdePackages.kdenlive
+- kdePackages.kdeplasma-addons
+- kdePackages.kfilemetadata
+- kdePackages.kfind
+- kdePackages.khelpcenter
+- kdePackages.kinfocenter
+- kdePackages.kio-extras
+- kdePackages.kio-extras-kf5
+- kdePackages.kio-fuse
+- kdePackages.koi
+- kdePackages.koko
+- kdePackages.plasma-bigscreen
+- kdePackages.plasma-browser-integration
+- kdePackages.plasma-desktop
+- kdePackages.plasma-login-manager
+- kdePackages.plasma-pa
+- kdePackages.plasma-setup
+- kdePackages.plasma-workspace
+- kdePackages.powerdevil
+- kdePackages.print-manager
+- kdePackages.xdg-desktop-portal-kde
+- libappimage
+- nordic
+- plasma-panel-colorizer
+- plasma-panel-spacer-extended
+- haruna
+- singularity
+- singularity-overriden-nixos
+- squashfuse
+- tellico
+- udocker
+- utterly-nord-plasma
+- digikam
+- previewqt
