@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] sing-box: 1.14.8 -> 1.14.12
-Date: Tue, 29 Dec 2026 06:30:31 +0000
-Message-ID: <608821.merged.1798525831@nixpkgs.nixlore.dev>
-In-Reply-To: <608821@nixpkgs.nixlore.dev>
-References: <608821@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gforth:_0.7.9=5F20260729_=E2=86=92_1.0.2?=
+Date: Tue, 29 Dec 2026 06:30:32 +0000
+Message-ID: <607937.r6540991623@nixpkgs.nixlore.dev>
+In-Reply-To: <607937@nixpkgs.nixlore.dev>
+References: <607937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608821
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607937#pullrequestreview-6540991623
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 2b3e32f383b898dd2d63f0133062d3f176925674.
+Approved.
+
+Reviewed-by: toastal <toastal@users.noreply.github.com>
