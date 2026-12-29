@@ -1,28 +1,45 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "martintrojer" <martintrojer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strata: init at 1.5.0
-Date: Fri, 25 Dec 2026 17:26:36 +0000
-Message-ID: <570118.rc5056284964@nixpkgs.nixlore.dev>
-In-Reply-To: <570118.patch.c6acbdae465f@nixpkgs.nixlore.dev>
-References: <570118@nixpkgs.nixlore.dev> <570118.patch.c6acbdae465f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mdroots: init at 0.4.4
+Date: Tue, 29 Dec 2026 10:05:27 +0000
+Message-ID: <608867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#discussion_r5056284964
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608867
+X-GitHub-Login: martintrojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225172636.gcRh7MoviqLM9-7n1_00oeHORA9aUgsQ8j1oA3P2T0I@z>
+Message-ID: <20261229100527.Ac_D6TTPzdWMH7luC1wVfWLNnMHKT_wFOBHT7XtVsZ4@z>
 
-> diff --git a/pkgs/by-name/st/strata/package.nix b/pkgs/by-name/st/strata/package.nix
-> @@ -0,0 +1,249 @@
-> [...]
-> +    install -Dm644 data/icons/scalable/apps/io.github.lgse.Strata.svg \
-> +      "$out/share/icons/hicolor/scalable/apps/io.github.lgse.Strata.svg"
-> +
-> +    # FileManager1 is a shared bus name: retain an opt-in template only.
-> +    install -Dm644 data/io.github.lgse.Strata.FileManager1.service \
-> +      "$out/share/strata/io.github.lgse.Strata.FileManager1.service"
-> +    substituteInPlace "$out/share/strata/io.github.lgse.Strata.FileManager1.service" \
-> +      --replace-fail /usr/bin/strata "$out/bin/strata"
+Upstream: https://github.com/martintrojer/mdroots
 
-same here
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608867
+base-commit: 6ee93eda4c7f129830b950c3c15b6af6cc5c9c31
