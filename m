@@ -1,17 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stellarium: 26.3 -> 26.4
-Date: Tue, 29 Dec 2026 13:30:49 +0000
-Message-ID: <608907.r6545557476@nixpkgs.nixlore.dev>
-In-Reply-To: <608907@nixpkgs.nixlore.dev>
-References: <608907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: fix installation with an immutable /etc
+Date: Tue, 29 Dec 2026 13:31:08 +0000
+Message-ID: <608894.closed.1798551068@nixpkgs.nixlore.dev>
+In-Reply-To: <608894@nixpkgs.nixlore.dev>
+References: <608894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608907#pullrequestreview-6545557476
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608894
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Closed without merging.
