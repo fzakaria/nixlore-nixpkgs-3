@@ -1,36 +1,57 @@
-From: "Anish Pallati" <i@anish.land>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/23] nixos/bitwarden-directory-connector-cli: reject conflicting sync options
-Date: Tue, 29 Dec 2026 22:17:39 +0000
-Message-ID: <609169.patch.8a07ad053fe8@nixpkgs.nixlore.dev>
-In-Reply-To: <609169@nixpkgs.nixlore.dev>
-References: <609169@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/23] nixos/bitwarden-directory-connector-cli: support Entra ID and multiple organizations
+Date: Tue, 29 Dec 2026 22:17:16 +0000
+Message-ID: <609169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609169/commits/8a07ad053fe85546db752e8e2cf1df776afa218c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609169
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229221716.Ha-JuJIe1GguJnNiwe_bT0NUT6ZX4V_VKzsTIHUZ_SA@z>
 
-Signed-off-by: Anish Pallati <i@anish.land>
+Depends on #608865, #609168
+
+- Adds Entra ID support to the service, on top of existing LDAP
+- Allows syncing to multiple organizations
+
+See commit titles for the remaining changes
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../services/security/bitwarden-directory-connector-cli.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-index 04453d874206..b66fe467984f 100644
---- a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-+++ b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-@@ -363,7 +363,11 @@ in
-         assertion = cfg.organizations != { };
-         message = "services.bitwarden-directory-connector-cli.organizations needs at least one organization.";
-       }
--    ];
-+    ]
-+    ++ mapAttrsToList (name: organization: {
-+      assertion = !(organization.sync.overwriteExisting && organization.sync.largeImport);
-+      message = "services.bitwarden-directory-connector-cli.organizations.${name}.sync can't use overwriteExisting and largeImport together.";
-+    }) cfg.organizations;
- 
-     users.groups."${cfg.user}" = { };
-     users.users."${cfg.user}" = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/609169
+base-commit: 3bbca27acb6d0783ee65475844168de165982f8d
