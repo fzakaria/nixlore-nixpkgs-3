@@ -9,12 +9,15 @@ X-GitHub-Login: ihatemicroslop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229123758.h6me3K9JYUJvlua83AaOrHOPSZFgXRc9ij9wDnbEHaw@z>
+Message-ID: <20261229123758.OkrRXg6g_Q8rbUpenVmipuzFnnJKTVX6e9ksdOAXpP0@z>
 
 resolves 607439
 bump ha-mcp 9.1.0 -> 10.0.0
 added email-validator and ulid-transform because new ver wouldn't build without them
 disabled tests (doCheck = false), it doesn't want to build with them
+
+this text doesn't include all the changes
+see the code
 
 ## Things done
 
