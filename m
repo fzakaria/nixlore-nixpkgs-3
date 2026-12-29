@@ -1,21 +1,22 @@
 From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] bitwarden-directory-connector{,-cli}: fix CLI and NixOS service
-Date: Tue, 29 Dec 2026 09:56:26 +0000
-Message-ID: <608865@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] bitwarden-directory-connector{,-cli}: 2026.6.1 -> 2026.11.0, add darwin support
+Date: Tue, 29 Dec 2026 22:17:11 +0000
+Message-ID: <609168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609168
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229095626.GG7KjnwUQVEQPrqgXpSuRKC1B_L075FfeBASVDIwiMA@z>
+Message-ID: <20261229221711.hr2-c7Jq2Jc3Ef7Bm_hKUt3bFiJ3qZA736jQXhxrhMg@z>
 
-Fixes #608176
-Supersedes #608398
+[Changelog](https://github.com/bitwarden/directory-connector/releases/tag/v2026.11.0)
 
-- The service was also broken. This was masked by the above crash, both are now fixed
-- GUI went from 3.8 GB to 1.3 GB, CLI went from 1.1 GB to 270 MB (numbers including a commit from #609168)
+Depends on #608865
+
+- Moves to `pkgs/by-name` and adds NixOS tests
+- Adds macOS support and a desktop entry
 
 See commit titles for the remaining changes
 
@@ -37,7 +38,7 @@ See commit titles for the remaining changes
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
+  - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -54,5 +55,5 @@ See commit titles for the remaining changes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608865
-base-commit: da4e9f3209ccdee2510f3af65ee13ca7183447d8
+GitHub: https://github.com/NixOS/nixpkgs/pull/609168
+base-commit: 3bbca27acb6d0783ee65475844168de165982f8d
