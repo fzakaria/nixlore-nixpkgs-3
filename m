@@ -1,16 +1,28 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.45.2/0.66b2
-Date: Tue, 29 Dec 2026 17:37:49 +0000
-Message-ID: <585167.c8194241585@nixpkgs.nixlore.dev>
-In-Reply-To: <585167@nixpkgs.nixlore.dev>
-References: <585167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.formbox: relax flit-core build-system
+Date: Tue, 29 Dec 2026 18:40:57 +0000
+Message-ID: <609033.c8195983301@nixpkgs.nixlore.dev>
+In-Reply-To: <609033@nixpkgs.nixlore.dev>
+References: <609033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167#issuecomment-8194241585
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609033#issuecomment-8195983301
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229173749.ep4zVAMyN4exFAuco_xDJf3Raiz7aR7pc67dY7CSoWM@z>
 
-Converting this to draft as a number of dependencies have changed, and there is an optional-dependencies group now that contains the library being instrumented. The correct thing to do here is to separate it and check if any reverse dependencies depend on the individual packages only or with the `[instruments]`, extra, which should be reflected in the corresponding nix packages.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609033`
+Commit: `dc8e997ab266c7c83136e0d7e4cdeb1afddbbde5`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.formbox
+- python315Packages.formbox
