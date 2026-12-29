@@ -1,46 +1,53 @@
-From: "whispers" <vcs@whispers.systems>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnvme: drop unused systemd dependency
-Date: Tue, 29 Dec 2026 18:24:34 +0000
-Message-ID: <609048.patch.df26c37a5500@nixpkgs.nixlore.dev>
-In-Reply-To: <609048@nixpkgs.nixlore.dev>
-References: <609048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] djv: 3.8.0 -> 3.8.1, tl-render: 0.29.0 -> 0.30.0, feather-tk: 0.21.0 -> 0.22.0
+Date: Tue, 29 Dec 2026 18:24:57 +0000
+Message-ID: <609049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609048/commits/df26c37a5500c6cabbfe8b33763112a1e4a1af28
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609049
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream dropped its usage of systemd in october 2021. references:
+- **tlrender: 0.29.0 -> 0.30.0**
+- **feather-tk: 0.21.0 -> 0.22.0**
+- **djv: 3.8.0 -> 3.8.1**
 
-- issue: https://redirect.github.com/linux-nvme/libnvme/issues/62
-- pr: https://redirect.github.com/linux-nvme/libnvme/pull/63
-- commit: https://github.com/linux-nvme/libnvme/commit/d24048bb02ec29bd2e148d56fef6d345e7ffa7a1
+## Things done
 
-diffoscope reports no meaningful change in the output, other than
-changes to self-referencing paths.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/li/libnvme/package.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libnvme/package.nix b/pkgs/by-name/li/libnvme/package.nix
-index 1eace8c42bc7..58c2925194c7 100644
---- a/pkgs/by-name/li/libnvme/package.nix
-+++ b/pkgs/by-name/li/libnvme/package.nix
-@@ -12,7 +12,6 @@
-   python3,
-   stdenv,
-   swig,
--  systemd,
-   # ImportError: cannot import name 'mlog' from 'mesonbuild'
-   withDocs ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
- }:
-@@ -49,7 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
-     keyutils
-     json_c
-     openssl
--    systemd
-     python3
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/609049
+base-commit: 2299cfa0953a4e0de05b3badb89e003dea5e1471
