@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.xdg-desktop-portal-pantheon: 8.3.0 -> 9.0.0
-Date: Tue, 09 Jun 2026 04:55:23 +0000
-Message-ID: <529768.patch.3e1e0184c1ed@nixpkgs.nixlore.dev>
-In-Reply-To: <529768@nixpkgs.nixlore.dev>
-References: <529768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex-dlls: init at 2612
+Date: Tue, 29 Dec 2026 02:36:04 +0000
+Message-ID: <596488.c8171901061@nixpkgs.nixlore.dev>
+In-Reply-To: <596488@nixpkgs.nixlore.dev>
+References: <596488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529768/commits/3e1e0184c1ed28bfa75b8b67e7253c14e5de4cce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-8171901061
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pantheon/services/xdg-desktop-portal-pantheon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Finally, got it to work!, with [this branch](https://github.com/andre4ik3/nixpkgs/commit/bc7273feff6d421a3aba3edc1162f85d0e37337d), and the following:
+```sh
+mesa="$(nix build --print-out-paths ".#mesa")"
+wine="$(nix build --print-out-paths ".#wine64Packages.staging")"
 
-diff --git a/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix b/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
-index fb9b38ad73f0..3f334618c06d 100644
---- a/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
-+++ b/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xdg-desktop-portal-pantheon";
--  version = "8.3.0";
-+  version = "9.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "portals";
-     tag = finalAttrs.version;
--    hash = "sha256-V6Y2pFZ6fFU4NAqj8xEP7tw9MhjWycjMx/6rLTPQGbk=";
-+    hash = "sha256-LtAFZXLFn+x7Myj5G2uBqQL7MO9BCKaTM8Ni0XKz79g=";
-   };
- 
-   nativeBuildInputs = [
+# to use kosmickrisp instead of moltenvk
+export VK_DRIVER_FILES="$mesa/share/vulkan/icd.d/kosmickrisp_mesa_icd.aarch64.json"
+
+sudo amfi allow "$wine/lib/wine/aarch64-unix/wine.app"
+"$wine/bin/wine" ~/Downloads/vulkancapsviewer_4.14_win64/release/vulkanCapsViewer.exe
+```
+https://github.com/user-attachments/assets/18c61d67-0b2c-45ba-84b7-1aec42c3b26f
