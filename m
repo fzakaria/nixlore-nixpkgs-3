@@ -1,100 +1,25 @@
-From: "Marie Ramlow" <marie@marie.cologne>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/victorialogs: switch from systemd-journal-upload to alloy
-Date: Tue, 29 Dec 2026 12:52:25 +0000
-Message-ID: <608920.patch.65b6962749ef@nixpkgs.nixlore.dev>
-In-Reply-To: <608920@nixpkgs.nixlore.dev>
-References: <608920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] retroarch: 1.22.2 -> 1.22.2-unstable-2026-12-28, add darwin support
+Date: Tue, 29 Dec 2026 12:52:38 +0000
+Message-ID: <608778.rc5085981287@nixpkgs.nixlore.dev>
+In-Reply-To: <608778.rc5085344039@nixpkgs.nixlore.dev>
+References: <608778@nixpkgs.nixlore.dev> <608778.rc5085344039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608920/commits/65b6962749ef984c389c0619af993fe36f1ccc1e
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608778#discussion_r5085981287
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd-journal-upload is weird and not well maintained upstream.
----
- nixos/tests/victorialogs/local-write.nix      | 20 +++++++++++-----
- .../remote-write-with-vlagent.nix             | 24 ++++++++++++-------
- 2 files changed, 29 insertions(+), 15 deletions(-)
+> diff --git a/pkgs/by-name/li/libretroPackages/mkLibretroCore.nix b/pkgs/by-name/li/libretroPackages/mkLibretroCore.nix
+> @@ -38,8 +38,8 @@ lib.extendMkDerivation {
+>        ## Setting `normalizeCore` to `true` will convert `-` to `_` on the core filename
+>        normalizeCore ? true,
+>        ## Whether to include a wrapper script which launches this core with RetroArch
+> -      ## Off on darwin, where retroarch-bare is broken
+> -      includeRetroArch ? !stdenv.hostPlatform.isDarwin,
+> +      ## Off by default, it makes the core rebuild with every retroarch-bare update
+> +      includeRetroArch ? false,
 
-diff --git a/nixos/tests/victorialogs/local-write.nix b/nixos/tests/victorialogs/local-write.nix
-index b8c8007b2ab2..3e5ee3a9f125 100644
---- a/nixos/tests/victorialogs/local-write.nix
-+++ b/nixos/tests/victorialogs/local-write.nix
-@@ -10,17 +10,25 @@
-     {
-       services.victorialogs.enable = true;
- 
--      services.journald.upload = {
--        enable = true;
--        settings = {
--          Upload.URL = "http://localhost:9428/insert/journald";
--        };
--      };
-+      services.alloy.enable = true;
-+      environment.etc."alloy/config.alloy".text = /* hcl */ ''
-+        loki.source.journal "default" {
-+          forward_to = [loki.write.endpoint.receiver]
-+        }
-+
-+        loki.write "endpoint" {
-+          endpoint {
-+            url = "http://localhost:9428/insert/loki/api/v1/push"
-+          }
-+        }
-+      '';
-+
-       environment.systemPackages = [ pkgs.curl ];
-     };
- 
-   testScript = ''
-     machine.wait_for_unit("victorialogs.service")
-+    machine.wait_for_unit("alloy.service")
- 
-     machine.succeed("echo 'meow' | systemd-cat -p info")
-     machine.wait_until_succeeds("curl --fail http://localhost:9428/select/logsql/query -d 'query=\"meow\"' | grep meow")
-diff --git a/nixos/tests/victorialogs/remote-write-with-vlagent.nix b/nixos/tests/victorialogs/remote-write-with-vlagent.nix
-index 43826cc0de02..757d1febe83c 100644
---- a/nixos/tests/victorialogs/remote-write-with-vlagent.nix
-+++ b/nixos/tests/victorialogs/remote-write-with-vlagent.nix
-@@ -34,24 +34,30 @@ in
-         };
-       };
- 
--      services.journald.upload = {
--        enable = true;
--        settings = {
--          Upload.URL = "http://localhost:9429/insert/journald";
--        };
--      };
--      environment.systemPackages = [ pkgs.curl ];
-+      services.alloy.enable = true;
-+      environment.etc."alloy/config.alloy".text = /* hcl */ ''
-+        loki.source.journal "default" {
-+          forward_to = [loki.write.endpoint.receiver]
-+        }
-+
-+        loki.write "endpoint" {
-+          endpoint {
-+            url = "http://localhost:9429/insert/loki/api/v1/push"
-+          }
-+        }
-+      '';
- 
-+      environment.systemPackages = [ pkgs.curl ];
-     };
- 
-   testScript = ''
-     server.wait_for_unit("victorialogs.service")
-     server.wait_for_open_port(9428)
- 
--    client.wait_for_unit("vlagent")
-+    client.wait_for_unit("vlagent.service")
-     client.wait_for_open_port(9429)
- 
--    client.wait_for_unit("systemd-journal-upload")
-+    client.wait_for_unit("alloy.service")
- 
-     client.succeed("echo 'meow' | systemd-cat -p info")
- 
+Makes sense, the launcher was just a shortcut for the workaround in the release notes and the code is simpler now. Done in a separate commit so it is easier to reference later if needed, thanks.
