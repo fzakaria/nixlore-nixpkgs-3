@@ -1,15 +1,16 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_cc-wrapper:_use_64=E2=80=90bit_file_and_time_ty?= =?utf-8?q?pes_on_32=E2=80=90bit_platforms?=
-Date: Tue, 29 Dec 2026 11:14:16 +0000
-Message-ID: <578642.merged.1798542856@nixpkgs.nixlore.dev>
-In-Reply-To: <578642@nixpkgs.nixlore.dev>
-References: <578642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] omniroute: 3.8.55 -> 3.8.56
+Date: Tue, 29 Dec 2026 11:14:18 +0000
+Message-ID: <608879.c8183607746@nixpkgs.nixlore.dev>
+In-Reply-To: <608879@nixpkgs.nixlore.dev>
+References: <608879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608879#issuecomment-8183607746
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e8a60a819ae799fcc3a6b4c25248fc599b948efe.
+As this program is highly dependent on constantly changing online services, I back-port it to stable. No breakage is expected.
+@NixOS/nixpkgs-merge-bot merge
