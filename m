@@ -1,44 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] npm-groovy-lint: 19.0.2 -> 19.0.3
-Date: Tue, 29 Dec 2026 17:30:44 +0000
-Message-ID: <609032.patch.3bc99aa2fd28@nixpkgs.nixlore.dev>
-In-Reply-To: <609032@nixpkgs.nixlore.dev>
-References: <609032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/k3s: preserve string types in YAML manifests
+Date: Tue, 29 Dec 2026 17:30:58 +0000
+Message-ID: <608946.r6548706392@nixpkgs.nixlore.dev>
+In-Reply-To: <608946@nixpkgs.nixlore.dev>
+References: <608946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609032/commits/3bc99aa2fd28611e3ce4c69a1a0f5cca929f19ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608946#pullrequestreview-6548706392
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/np/npm-groovy-lint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/np/npm-groovy-lint/package.nix b/pkgs/by-name/np/npm-groovy-lint/package.nix
-index a803f694438a..4d644478af3e 100644
---- a/pkgs/by-name/np/npm-groovy-lint/package.nix
-+++ b/pkgs/by-name/np/npm-groovy-lint/package.nix
-@@ -9,7 +9,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "npm-groovy-lint";
--  version = "19.0.2";
-+  version = "19.0.3";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -17,10 +17,10 @@ buildNpmPackage (finalAttrs: {
-     owner = "nvuillam";
-     repo = "npm-groovy-lint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AurNjLM/eG9s7UHxHWBnzDzuebfiCWwNHLxa4//j56I=";
-+    hash = "sha256-m3r70wJSfiiQWuVgtK2L9XfvdouyRQc6KfUXHEt6nk0=";
-   };
- 
--  npmDepsHash = "sha256-/diJDOD7aDZ3UP4leDTY51cdBlKZ83BZBMhRfn42rtQ=";
-+  npmDepsHash = "sha256-owvgkOMWlTGq0986xE2dsWB3vfomfAzc0Rk7dBTntBc=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Let me put it this way: in the past, it was common practice to omit `__structuredAttrs = true;` and `strictDeps = true;` in derivations. Nowadays, that is simply no longer the standard. Just because there is some outdated code in the repository, it doesn't mean that code always has to remain outdated. We want to continue developing `nixpkgs` incrementally. If you say, "No, I want my code to stay as it is," then that’s your prerogative. I can only suggest, "It would be better if you did it this way or that way," but I cannot force you to do so. Besides, I don’t have merge rights, so another reviewer will have to assess this regardless. Your code passes all the checks—that’s good. It solves the exact problem for which the pull request was submitted—that’s also good. What still bothers me is the code duplication. It’s really unnecessary. The rest is up to you.
