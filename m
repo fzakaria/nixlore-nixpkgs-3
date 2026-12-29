@@ -1,51 +1,55 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.loca: modernize
-Date: Tue, 29 Dec 2026 10:23:48 +0000
-Message-ID: <608869.patch.7fbfb8326aea@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.palace: modernize
+Date: Tue, 29 Dec 2026 10:23:49 +0000
+Message-ID: <608869.patch.a13c9b0fbef0@nixpkgs.nixlore.dev>
 In-Reply-To: <608869@nixpkgs.nixlore.dev>
 References: <608869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608869/commits/7fbfb8326aea60db1902ca3cc5c21e6bda3a5921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608869/commits/a13c9b0fbef0473b8f3f2366f526b800800d571f
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229102348.HSrGNaOL1BLmP6CEnWSyHS45s23RZ8E1wqT0czE30ug@z>
+Message-ID: <20261229102349.KrRa51nKFhxlINJZPKSXimlT9uiogAlkjzl7yElJ0zM@z>
 
 Assisted-by: Claude Code (claude-opus-5-6)
 ---
- pkgs/development/python-modules/loca/default.nix | 8 ++++----
+ pkgs/development/python-modules/palace/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/loca/default.nix b/pkgs/development/python-modules/loca/default.nix
-index 9f00f82f7225..5a0cd43aa06e 100644
---- a/pkgs/development/python-modules/loca/default.nix
-+++ b/pkgs/development/python-modules/loca/default.nix
-@@ -5,7 +5,7 @@
-   flit-core_3,
+diff --git a/pkgs/development/python-modules/palace/default.nix b/pkgs/development/python-modules/palace/default.nix
+index accc9bf76a80..a9ef15d156d0 100644
+--- a/pkgs/development/python-modules/palace/default.nix
++++ b/pkgs/development/python-modules/palace/default.nix
+@@ -8,7 +8,7 @@
+   alure2,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "loca";
-   version = "2.0.1";
+   pname = "palace";
+   version = "0.2.5";
    pyproject = true;
-@@ -13,11 +13,11 @@ buildPythonPackage rec {
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
    src = fetchFromSourcehut {
      owner = "~cnx";
-     repo = "loca";
+     repo = "palace";
 -    rev = version;
 +    tag = finalAttrs.version;
-     hash = "sha256-D/FkukYDAqwwa412lFKVoDb9f+BO/yzDtwE1PniN0tA=";
+     hash = "sha256-kt0Wc3XRQrSug6k2gwH1WetUWWz8AmT+Nm+FTXwZFfw=";
    };
  
--  nativeBuildInputs = [ flit-core_3 ];
-+  build-system = [ flit-core_3 ];
+@@ -38,7 +38,7 @@ buildPythonPackage rec {
  
-   doCheck = false; # all checks are static analyses
-   pythonImportsCheck = [ "loca" ];
-@@ -28,4 +28,4 @@ buildPythonPackage rec {
+   dontUseCmakeConfigure = true;
+ 
+-  propagatedBuildInputs = [ alure2 ];
++  buildInputs = [ alure2 ];
+ 
+   doCheck = false; # FIXME: tests need an audio device
+ 
+@@ -50,4 +50,4 @@ buildPythonPackage rec {
      license = lib.licenses.lgpl3Plus;
      maintainers = [ lib.maintainers.McSinyx ];
    };
