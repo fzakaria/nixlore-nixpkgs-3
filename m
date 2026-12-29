@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aioeagle: 1.1.1 -> 1.2.0
-Date: Tue, 29 Dec 2026 21:51:53 +0000
-Message-ID: <609151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aioeagle: 1.1.1 -> 1.2.0
+Date: Tue, 29 Dec 2026 21:51:54 +0000
+Message-ID: <609151.patch.5b36b2b5984e@nixpkgs.nixlore.dev>
+In-Reply-To: <609151@nixpkgs.nixlore.dev>
+References: <609151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609151/commits/5b36b2b5984e705eb65ec85d6dab81610ad0bb22
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/home-assistant-libs/aioeagle/compare/1.1.1...1.2.0
 
 Changelog: https://github.com/home-assistant-libs/aioshelly/releases/tag/1.2.0
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609151
-base-commit: 3976c64806bb44ecc0757cbeeb9395046fa5f8da
+ pkgs/development/python-modules/aioeagle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioeagle/default.nix b/pkgs/development/python-modules/aioeagle/default.nix
+index c045c9dbec7b..40c1cd60e1e2 100644
+--- a/pkgs/development/python-modules/aioeagle/default.nix
++++ b/pkgs/development/python-modules/aioeagle/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "aioeagle";
+-  version = "1.1.1";
++  version = "1.2.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "home-assistant-libs";
+     repo = "aioeagle";
+     tag = finalAttrs.version;
+-    hash = "sha256-MJTq8mWdn+QvLhagPwmdXVcGnDB8Y+2ivBFV6h9vnDU=";
++    hash = "sha256-2csLC9l6EIYSBVNGtFdkKLZVrgcmIwL3IfhPdtrEz4c=";
+   };
+ 
+   build-system = [ setuptools ];
