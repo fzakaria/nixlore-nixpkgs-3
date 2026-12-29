@@ -1,63 +1,25 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/installer: stop creating /etc/NIXOS in images
-Date: Tue, 29 Dec 2026 11:17:56 +0000
-Message-ID: <608883.patch.33315c2bd6d2@nixpkgs.nixlore.dev>
-In-Reply-To: <608883@nixpkgs.nixlore.dev>
-References: <608883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos: stop relying on /etc/NIXOS in switch-to-configuration and nixos-enter
+Date: Tue, 29 Dec 2026 19:25:35 +0000
+Message-ID: <608883.rc5090129810@nixpkgs.nixlore.dev>
+In-Reply-To: <608883.patch.50841e63ae3e@nixpkgs.nixlore.dev>
+References: <608883@nixpkgs.nixlore.dev> <608883.patch.50841e63ae3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608883/commits/33315c2bd6d2a0d9fd6fe06ff8df9f0152934350
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608883#discussion_r5090129810
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229192535.M82yFtzpMobvroGh7m2ocogM56CnttyoYwoKstp8vsU@z>
 
-With an immutable /etc, this makes register-nix-paths.service fail.
----
- nixos/modules/installer/cd-dvd/iso-image.nix | 3 +--
- nixos/modules/installer/netboot/netboot.nix  | 3 +--
- nixos/modules/installer/sd-card/sd-image.nix | 3 +--
- 3 files changed, 3 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
+> @@ -230,6 +230,15 @@ fn parse_os_release() -> Result<HashMap<String, String>> {
+>      }))
+>  }
+> 
+> +/// Whether os-release describes NixOS or a derivative of it.
+> +fn is_nixos(os_release: &HashMap<String, String>) -> bool {
+> +    ["ID", "ID_LIKE"]
 
-diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index ff3277de9409..278113f8ba09 100644
---- a/nixos/modules/installer/cd-dvd/iso-image.nix
-+++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -1026,8 +1026,7 @@ in
-         # CD in the Nix database in the tmpfs.
-         ${lib.getExe' config.nix.package.out "nix-store"} --load-db < /nix/store/nix-path-registration
- 
--        # nixos-rebuild also requires a "system" profile and an /etc/NIXOS tag.
--        touch /etc/NIXOS
-+        # nixos-rebuild also requires a "system" profile
-         ${lib.getExe' config.nix.package.out "nix-env"} -p /nix/var/nix/profiles/system --set /run/current-system
-       '';
-     };
-diff --git a/nixos/modules/installer/netboot/netboot.nix b/nixos/modules/installer/netboot/netboot.nix
-index e2e0fd78d177..ca85122ce02f 100644
---- a/nixos/modules/installer/netboot/netboot.nix
-+++ b/nixos/modules/installer/netboot/netboot.nix
-@@ -190,8 +190,7 @@ with lib;
-         # in the Nix database in the tmpfs.
-         ${lib.getExe' config.nix.package "nix-store"} --load-db < /nix/store/nix-path-registration
- 
--        # nixos-rebuild also requires a "system" profile and an /etc/NIXOS tag.
--        touch /etc/NIXOS
-+        # nixos-rebuild also requires a "system" profile
-         ${lib.getExe' config.nix.package "nix-env"} -p /nix/var/nix/profiles/system --set /run/current-system
-       '';
-     };
-diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
-index 13cf0d9424c8..d965d761ffc2 100644
---- a/nixos/modules/installer/sd-card/sd-image.nix
-+++ b/nixos/modules/installer/sd-card/sd-image.nix
-@@ -438,8 +438,7 @@ in
-         script = ''
-           ${lib.getExe' config.nix.package.out "nix-store"} --load-db < ${nixPathRegistrationFile}
- 
--          # nixos-rebuild also requires a "system" profile and an /etc/NIXOS tag.
--          touch /etc/NIXOS
-+          # nixos-rebuild also requires a "system" profile
-           ${lib.getExe' config.nix.package.out "nix-env"} -p /nix/var/nix/profiles/system --set /run/current-system
- 
-           # Prevents this from running on later boots.
+It seems that a more proper check for `ID_LIKE` would be if `"nixos"` appears at all in that key's value, at least according to https://man7.org/linux/man-pages/man5/os-release.5.html
