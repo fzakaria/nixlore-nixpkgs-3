@@ -1,54 +1,57 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "fazzi" <faaris.ansari@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpd-notification: 0.9.4 -> 0.10.0
-Date: Tue, 29 Dec 2026 20:31:52 +0000
-Message-ID: <609097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpd-notification: 0.9.4 -> 0.10.0
+Date: Tue, 29 Dec 2026 20:31:53 +0000
+Message-ID: <609097.patch.53c017ca6401@nixpkgs.nixlore.dev>
+In-Reply-To: <609097@nixpkgs.nixlore.dev>
+References: <609097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609097/commits/53c017ca6401cf84fd53f1c647e053de3bd109dd
 X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-bump to new release.
-diff: https://github.com/eworm-de/mpd-notification/compare/0.9.4...0.10.0
-
-`file` and `ffmpeg` deps have been dropped, as they are no longer used.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609097
-base-commit: 1f45ff425db004ddb65dcc1439774b4107e2e3c2
+ pkgs/by-name/mp/mpd-notification/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/mp/mpd-notification/package.nix b/pkgs/by-name/mp/mpd-notification/package.nix
+index 345fee823947..06518093125f 100644
+--- a/pkgs/by-name/mp/mpd-notification/package.nix
++++ b/pkgs/by-name/mp/mpd-notification/package.nix
+@@ -3,9 +3,7 @@
+   stdenv,
+   pkg-config,
+   fetchFromGitHub,
+-  file,
+   iniparser,
+-  ffmpeg,
+   libnotify,
+   libmpdclient,
+   discount,
+@@ -15,13 +13,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mpd-notification";
+-  version = "0.9.4";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "eworm-de";
+     repo = "mpd-notification";
+     rev = finalAttrs.version;
+-    hash = "sha256-MzQX4rR+aGUNkKCGE+NuFTOM1TnPvT1dgYqSXZOD+GA=";
++    hash = "sha256-/0vAHbyNhFk0Hw+TnhCixmdfZCyrMFeqrfsthW//ss8=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -32,8 +30,6 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     iniparser
+     libnotify
+-    file
+-    ffmpeg
+     libmpdclient
+   ]
+   ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform systemdLibs) [
