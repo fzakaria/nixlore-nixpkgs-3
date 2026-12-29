@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qpageview: 1.0.5 -> 1.0.6
-Date: Tue, 29 Dec 2026 23:28:04 +0000
-Message-ID: <602952.merged.1798586884@nixpkgs.nixlore.dev>
-In-Reply-To: <602952@nixpkgs.nixlore.dev>
-References: <602952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.alibabacloud-tea-openapi: 0.4.9 -> 0.4.10, python3Packages.alibabacloud-sas20181203: 12.3.4 -> 12.4.0
+Date: Tue, 29 Dec 2026 23:29:02 +0000
+Message-ID: <609157.merged.1798586942@nixpkgs.nixlore.dev>
+In-Reply-To: <609157@nixpkgs.nixlore.dev>
+References: <609157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602952
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609157
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d513bde51d50a3de85de15519867cbb049763a7.
+Merged into master as abed546b22ec4863324c1c83865d333a3f61ac3a.
