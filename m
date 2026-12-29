@@ -1,36 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "quentinmit" <quentinmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plus42: 1.5.5 -> 1.5.7
-Date: Tue, 29 Dec 2026 06:19:12 +0000
-Message-ID: <608822.patch.92da60cfa588@nixpkgs.nixlore.dev>
-In-Reply-To: <608822@nixpkgs.nixlore.dev>
-References: <608822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] prowlarr: 3.1.0.5799 -> 3.2.1.5871
+Date: Tue, 29 Dec 2026 06:16:44 +0000
+Message-ID: <606941.c8176489847@nixpkgs.nixlore.dev>
+In-Reply-To: <606941@nixpkgs.nixlore.dev>
+References: <606941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608822/commits/92da60cfa588522028ba56b8986ba9b14b1914c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606941#issuecomment-8176489847
+X-GitHub-Login: quentinmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229061644.X4Sgq2ShoRIlHvP9GvMt8BRhpXF5E2SwBQJ-8Yijq7w@z>
 
----
- pkgs/by-name/pl/plus42/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+prowlarr-3.2.1.5871 fails to build on 26.11 -
+```
+prowlarr> Executing dotnetConfigureHook
+prowlarr> The command could not be loaded, possibly because:
+prowlarr>   * You intended to execute a .NET application:
+prowlarr>       The application 'restore' does not exist or is not a managed .dll or .exe.
+prowlarr>   * You intended to execute a .NET SDK command:
+prowlarr>       A compatible .NET SDK was not found.
+prowlarr> 
+prowlarr> Requested SDK version: 10.0.405
+prowlarr> global.json file: /build/source-patched/global.json
+prowlarr> 
+prowlarr> Installed SDKs:
+prowlarr> 10.0.404 [/nix/store/4agch6cicwffzc4rr7cldbm0ccrq51ji-dotnet-sdk-10.0.404/share/dotnet/sdk]
+prowlarr> 
+prowlarr> Install the [10.0.405] .NET SDK or update [/build/source-patched/global.json] to match an installed SDK.
+prowlarr> 
+prowlarr> Learn about SDK resolution:
+prowlarr> https://aka.ms/dotnet/sdk-not-found
+```
 
-diff --git a/pkgs/by-name/pl/plus42/package.nix b/pkgs/by-name/pl/plus42/package.nix
-index c69a52db70c7..476e5cd3023d 100644
---- a/pkgs/by-name/pl/plus42/package.nix
-+++ b/pkgs/by-name/pl/plus42/package.nix
-@@ -11,11 +11,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "plus42";
--  version = "1.5.5";
-+  version = "1.5.7";
- 
-   src = fetchurl {
-     url = "https://thomasokken.com/plus42/upstream/plus42-upstream-${finalAttrs.version}.tgz";
--    hash = "sha256-kxtAAoTfzLUNyc+I9qHNq34MhVE7YITIQV0IZ64dp/s=";
-+    hash = "sha256-+FDBhMpE4qTedlR3Fs7kFjl/OXpvXKhty3R/2qiaho8=";
-   };
- 
-   nativeBuildInputs = [
+[Hydra history](https://hydra.nixos.org/job/nixpkgs/release-26.11/prowlarr.x86_64-linux)
