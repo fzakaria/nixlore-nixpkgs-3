@@ -1,27 +1,17 @@
 From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ifrextractor-rs: 1.6.1 -> 1.7.0
-Date: Tue, 29 Dec 2026 03:30:59 +0000
-Message-ID: <608720.c8173054889@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 03:31:07 +0000
+Message-ID: <608720.r6539627897@nixpkgs.nixlore.dev>
 In-Reply-To: <608720@nixpkgs.nixlore.dev>
 References: <608720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608720#issuecomment-8173054889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608720#pullrequestreview-6539627897
 X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 608720`
-Commit: `54156a062e6130ae09822d50497f8b84bc52f3d3`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- ifrextractor-rs
+Reviewed-by: jiegec <jiegec@users.noreply.github.com>
