@@ -1,18 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] python3Packages.{langchain,langgraph,langsmith}: update and fixes
-Date: Tue, 29 Dec 2026 15:19:38 +0000
-Message-ID: <606194.r6547010614@nixpkgs.nixlore.dev>
-In-Reply-To: <606194@nixpkgs.nixlore.dev>
-References: <606194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cook-cli: 0.42.0 -> 0.44.0
+Date: Tue, 29 Dec 2026 17:06:51 +0000
+Message-ID: <608794.merged.1798564011@nixpkgs.nixlore.dev>
+In-Reply-To: <608794@nixpkgs.nixlore.dev>
+References: <608794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194#pullrequestreview-6547010614
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608794
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229151938.9nLDAoGO5bZWIP9o5ShOMi-A5dfDuTIoEWUOhrz3zrg@z>
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 398eaa1f55ba5d7f82e2dd9189508ff4a4f8c1d7.
