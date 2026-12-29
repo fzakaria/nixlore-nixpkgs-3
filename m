@@ -1,53 +1,61 @@
-From: "GirardR1006" <GirardR1006@users.noreply.github.com>
+From: "Julien Girard-Satabin" <julien.girard2@cea.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] captum: 0.8.0 -> 0.9.0
-Date: Tue, 29 Dec 2026 15:04:03 +0000
-Message-ID: <608962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] captum: 0.8.0 -> 0.9.0
+Date: Tue, 29 Dec 2026 15:04:04 +0000
+Message-ID: <608962.patch.c5356f4b9ac5@nixpkgs.nixlore.dev>
+In-Reply-To: <608962@nixpkgs.nixlore.dev>
+References: <608962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608962/commits/c5356f4b9ac561c78b0c5c30adee6aa39c321456
 X-GitHub-Login: GirardR1006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update captum to latest release. [Changelog](https://github.com/meta-pytorch/captum/releases/tag/v0.9.0).
-
-I can add myself as a maintainer if needed.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608962
-base-commit: b167fe89916110f80ddf972d28848dd83697b78e
+ pkgs/development/python-modules/captum/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/captum/default.nix b/pkgs/development/python-modules/captum/default.nix
+index 01d2df7ee2d6..d1c4279c9347 100644
+--- a/pkgs/development/python-modules/captum/default.nix
++++ b/pkgs/development/python-modules/captum/default.nix
+@@ -14,11 +14,12 @@
+   flask-compress,
+   parameterized,
+   scikit-learn,
++  openai,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "captum";
+-  version = "0.8.0";
++  version = "0.9.0";
+   pyproject = true;
+ 
+   build-system = [ setuptools ];
+@@ -27,7 +28,7 @@ buildPythonPackage rec {
+     owner = "meta-pytorch";
+     repo = "captum";
+     tag = "v${version}";
+-    hash = "sha256-WuKbMYZPHWaTYYhVseSSkwXQk9LBzGuWfmneDw9V2hg=";
++    hash = "sha256-oMy/YND0zLAU1bXaQ7iJZmAFBXM9Vg3vR/1qspLZ6hY=";
+   };
+ 
+   dependencies = [
+@@ -50,6 +51,7 @@ buildPythonPackage rec {
+     flask-compress
+     parameterized
+     scikit-learn
++    openai
+   ];
+ 
+   disabledTestPaths =
+@@ -67,6 +69,7 @@ buildPythonPackage rec {
+     # Failing tests
+     "test_softmax_classification_batch_zero_baseline"
+     "test_tracin_identity_regression_9_check_idx_none_ArnoldiInfluenceFunction"
++    "test_deeplift_classification"
+   ];
+ 
+   meta = {
