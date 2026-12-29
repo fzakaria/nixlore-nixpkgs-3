@@ -1,17 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swaywardgreet: init at 26.12.0
-Date: Tue, 29 Dec 2026 19:07:37 +0000
-Message-ID: <608922.r6549958687@nixpkgs.nixlore.dev>
-In-Reply-To: <608922@nixpkgs.nixlore.dev>
-References: <608922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heaptrack: 1.5.0-unstable-2025-07-21 -> 1.5.0-unstable-2026-12-19
+Date: Tue, 29 Dec 2026 19:08:13 +0000
+Message-ID: <606759.c8196727399@nixpkgs.nixlore.dev>
+In-Reply-To: <606759@nixpkgs.nixlore.dev>
+References: <606759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608922#pullrequestreview-6549958687
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606759#issuecomment-8196727399
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
+Thanks! That was quick
