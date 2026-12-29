@@ -1,27 +1,21 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "seberm" <seberm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxidized: 0.38.0 -> 1.0.0
-Date: Tue, 29 Dec 2026 10:37:40 +0000
-Message-ID: <608851.c8182679712@nixpkgs.nixlore.dev>
-In-Reply-To: <608851@nixpkgs.nixlore.dev>
-References: <608851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lnd: 0.21.8-beta -> 0.22.0-beta
+Date: Tue, 29 Dec 2026 10:37:44 +0000
+Message-ID: <604385.c8182681614@nixpkgs.nixlore.dev>
+In-Reply-To: <604385@nixpkgs.nixlore.dev>
+References: <604385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608851#issuecomment-8182679712
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604385#issuecomment-8182681614
+X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I think the Go override is no longer needed because Go 1.27.5 reached master via #601400
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I built it that way on x86_64-linux with your hashes: the build and check phase pass, and `lnd --version` and `lncli --version` both report 0.22.0-beta (I haven't tested a running node).
 
-Command: `nixpkgs-review pr 608851`
-Commit: `d504c8db7bba09af543297a97e8ed16b75f02416`
+For 26.11 a `release-26.11` still has Go 1.27.4 and v1.27.5 should arrive with #606832. So, for backport the override is still needed until the #606832 is merged.
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- oxidized
+@prusnak It's a security release: https://lightning.engineering/posts/2026-12-18-lnd-0.22-launch/
