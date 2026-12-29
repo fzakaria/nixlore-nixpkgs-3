@@ -1,25 +1,18 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pytest-forked: fix with pytest 9.2
-Date: Mon, 28 Dec 2026 12:38:28 +0000
-Message-ID: <608455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oxidized: 0.38.0 -> 1.0.0
+Date: Tue, 29 Dec 2026 09:17:55 +0000
+Message-ID: <608851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608455
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608851
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228123828.8_J1UhXgQ__scUnM83q_mmKwqly0mOMyeIwJi_RnRL4@z>
+Message-ID: <20261229091755.xxyMMk34mY_yetxJ-MIjqxwrI8pgIORZIB5sJMJUYI8@z>
 
-
-pytest 9.2 changed `TestReport.nodeid` to a property backed by a `NodeId` object. `marshal` cannot serialize it, so every forked test exits with status 3 with pytest-forked 1.7.5. This breaks the packages that use `--forked` in their tests.
-
-- `python3Packages.pytest-forked: fix with pytest 9.2`: adds the fix from the unmerged upstream PR https://github.com/pytest-dev/pytest-forked/pull/112 (commit 011c39af) as a vendored patch.
-- `python3Packages.pytest-forked: enable tests`: removes `doCheck = false`. With the patch, the test suite passes (13 passed, 2 xfailed on Python 3.14 and 3.15).
-
-The change rebuilds about 4283 packages, so it targets `staging`. I built `python3Packages.pytest-forked` and `python315Packages.pytest-forked` with their tests on x86_64-linux only. I did not run `nixpkgs-review` on the reverse dependencies.
-
-This PR was prepared with the help of Claude Code (an AI assistant). I reviewed the changes and the test results.
+Changelog : https://github.com/ytti/oxidized/releases/tag/1.0.0
+Diff : https://github.com/ytti/oxidized/compare/0.38.0...1.0.0
 
 ## Things done
 
@@ -56,5 +49,5 @@ This PR was prepared with the help of Claude Code (an AI assistant). I reviewed 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608455
-base-commit: a37d11c7d86fc89193913718932f77b67a045f25
+GitHub: https://github.com/NixOS/nixpkgs/pull/608851
+base-commit: 2e08b1097274214229918537693315e15663b2f7
