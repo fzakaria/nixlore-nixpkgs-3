@@ -1,27 +1,30 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] eigen_5: enable strictDeps, structuredAttrs, clean doc; eigen{,_5}: add *ConfigModules and tests
-Date: Tue, 29 Dec 2026 11:07:27 +0000
-Message-ID: <608758.rc5085018576@nixpkgs.nixlore.dev>
-In-Reply-To: <608758.patch.4ce3f59eec2a@nixpkgs.nixlore.dev>
-References: <608758@nixpkgs.nixlore.dev> <608758.patch.4ce3f59eec2a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerion: 0.3.6 -> 0.3.7
+Date: Tue, 29 Dec 2026 16:27:43 +0000
+Message-ID: <607762.c8192218110@nixpkgs.nixlore.dev>
+In-Reply-To: <607762@nixpkgs.nixlore.dev>
+References: <607762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608758#discussion_r5085018576
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607762#issuecomment-8192218110
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229110727.PVP9EFadYaf06NqRGVCOmf11qBSYpnAkgMMKMx4j3zM@z>
 
-> diff --git a/pkgs/by-name/ei/eigen_5/package.nix b/pkgs/by-name/ei/eigen_5/package.nix
-> @@ -58,10 +63,27 @@ stdenv.mkDerivation (finalAttrs: {
->      cmake --build . -t install-doc
->    '';
->  
-> +  preFixup = lib.optionalString withDoc ''
-> +    # Remove ~100MB worth of junk
-> +    rm -rf $doc/share/doc/Eigen3/{examples,snippets,special_examples,}/CMakeFiles
+@Curious-r wants to merge this PR.
 
-wow, thanks for finding this.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Curious-r is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Curious-r is a maintainer of all touched packages on the master branch.
 
-There is also 22MB of html/eigen-doc.tgz which can be removed, and a 44MB of executables (`find . -type f -executable`). Can we remove that too ?
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
