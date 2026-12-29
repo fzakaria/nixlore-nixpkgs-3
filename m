@@ -1,30 +1,31 @@
-From: "MuntasirSZN" <MuntasirSZN@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zapfast: 0.22.1 -> 0.23.0
-Date: Tue, 29 Dec 2026 15:15:42 +0000
-Message-ID: <608968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.lerobot: 0.7.0 -> 0.7.1
+Date: Tue, 29 Dec 2026 17:08:00 +0000
+Message-ID: <609017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608968
-X-GitHub-Login: MuntasirSZN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609017
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229151542.0vDT7io6uZmWGv3biqoLHJ7u4UZXlHCnBn4wOsaF1dI@z>
 
-Update to latest zapfast
+
+Diff: https://github.com/huggingface/lerobot/compare/v0.7.0...v0.7.1
+Changelog: https://github.com/huggingface/lerobot/releases/tag/v0.7.1
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -48,5 +49,5 @@ Update to latest zapfast
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608968
-base-commit: 86951bc16d0994884610aa63ce7b47a74be83876
+GitHub: https://github.com/NixOS/nixpkgs/pull/609017
+base-commit: 398eaa1f55ba5d7f82e2dd9189508ff4a4f8c1d7
