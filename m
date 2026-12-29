@@ -1,51 +1,39 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro.emuscv: fix build on darwin
-Date: Tue, 29 Dec 2026 17:15:18 +0000
-Message-ID: <609024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.bibtexparser_2: 2.1.0 -> 2.1.1
+Date: Tue, 29 Dec 2026 17:15:19 +0000
+Message-ID: <609023.patch.29a7ebde0763@nixpkgs.nixlore.dev>
+In-Reply-To: <609023@nixpkgs.nixlore.dev>
+References: <609023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609024
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609023/commits/29a7ebde0763c4b7d91b84481126b5f99bd8a2bd
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes build on darwin, see https://github.com/NixOS/nixpkgs/pull/537214#issuecomment-8191035025
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609024
-base-commit: 41569195fdf8c41e6620968f5df4b965c9b92e51
+ pkgs/development/python-modules/bibtexparser/2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bibtexparser/2.nix b/pkgs/development/python-modules/bibtexparser/2.nix
+index 67cbb2d45bcb..3e1424b16825 100644
+--- a/pkgs/development/python-modules/bibtexparser/2.nix
++++ b/pkgs/development/python-modules/bibtexparser/2.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "bibtexparser";
+-  version = "2.1.0";
++  version = "2.1.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "sciunto-org";
+     repo = "python-bibtexparser";
+     tag = "v${version}";
+-    hash = "sha256-ZapMA1x+DUjZuq7RAK3pADuPJuvWXyEuDBfLcEf+Z7Q=";
++    hash = "sha256-raBqywO0x3AQKr3HboAkrRt/Lg6czxaHmHxyXVIu49s=";
+   };
+ 
+   build-system = [ setuptools ];
