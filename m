@@ -1,20 +1,24 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "ihatemicroslop" <ihatemicroslop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] djv: 3.8.0 -> 3.8.1, tl-render: 0.29.0 -> 0.30.0, feather-tk: 0.21.0 -> 0.22.0
-Date: Tue, 29 Dec 2026 18:24:57 +0000
-Message-ID: <609049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sockseek: 3.1.0 -> 4.1.0
+Date: Tue, 29 Dec 2026 18:44:50 +0000
+Message-ID: <609058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609049
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609058
+X-GitHub-Login: ihatemicroslop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229182457.BtV6n9gBK8cocogVNwt6p7udXSiSv00u9n6ZVasfYxQ@z>
+Message-ID: <20261229184450.RqUOj1NmeQVoEpw1oDV0fMkfuwMlRnnxfMo1i1GQRwY@z>
 
-- **tlrender: 0.29.0 -> 0.30.0**
-- **feather-tk: 0.21.0 -> 0.22.0**
-- **djv: 3.8.0 -> 3.8.1**
+sockseek 3.1.0 -> 4.1.0
+move to net .11
+refresh dependencies in deps.json
+skip generated nix settings and webui builds during the nix build
+disable deterministic source paths for the helpgenerator build
+force nuget restore evaluation for nested builds
 
+i used deepseek for writing a script to fetch the hashes
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
@@ -25,7 +29,7 @@ Message-ID: <20261229182457.BtV6n9gBK8cocogVNwt6p7udXSiSv00u9n6ZVasfYxQ@z>
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +54,5 @@ Message-ID: <20261229182457.BtV6n9gBK8cocogVNwt6p7udXSiSv00u9n6ZVasfYxQ@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609049
-base-commit: 2299cfa0953a4e0de05b3badb89e003dea5e1471
+GitHub: https://github.com/NixOS/nixpkgs/pull/609058
+base-commit: 194fa5aec8f6e3e185bb45e8cac8b9d526d4b10d
