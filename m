@@ -1,19 +1,27 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] subtitleedit: init at 5.4.0
-Date: Tue, 29 Dec 2026 19:22:28 +0000
-Message-ID: <605261.r6550146506@nixpkgs.nixlore.dev>
-In-Reply-To: <605261@nixpkgs.nixlore.dev>
-References: <605261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yams: disable python metadata check
+Date: Tue, 29 Dec 2026 19:22:45 +0000
+Message-ID: <609050.c8197128645@nixpkgs.nixlore.dev>
+In-Reply-To: <609050@nixpkgs.nixlore.dev>
+References: <609050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605261#pullrequestreview-6550146506
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609050#issuecomment-8197128645
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thanks for this! I'm glad someone was able to pick this up.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: pancaek <pancaek@users.noreply.github.com>
+Command: `nixpkgs-review pr 609050`
+Commit: `15595aac04f1dced69996cf2ae357b256b2469cb`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- yams
