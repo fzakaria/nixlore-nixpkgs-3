@@ -1,74 +1,54 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] python3Packages.fastmcp: use inherit for optional dependencies
-Date: Tue, 15 Sep 2026 07:15:09 +0000
-Message-ID: <563493.patch.cdb7ad121f30@nixpkgs.nixlore.dev>
-In-Reply-To: <563493@nixpkgs.nixlore.dev>
-References: <563493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] djv: 3.8.0 -> 3.8.1, tl-render: 0.29.0 -> 0.30.0, feather-tk: 0.21.0 -> 0.22.0
+Date: Tue, 29 Dec 2026 18:24:57 +0000
+Message-ID: <609049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493/commits/cdb7ad121f305200c7abfaf5a7546e29e132f332
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609049
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229182457.rLK8OVi1MsVktMi28CweejnJY5vvMDO2MJ_0dhfpq7s@z>
 
-Assisted-by: OpenCode (mistral-5-flash)
+- **tlrender: 0.29.0 -> 0.30.0**
+- **feather-tk: 0.21.0 -> 0.22.0**
+- **djv: 3.8.0 -> 3.8.1**
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/fastmcp/3.nix    | 16 +++++++++-------
- .../python-modules/fastmcp/default.nix           | 16 +++++++++-------
- 2 files changed, 18 insertions(+), 14 deletions(-)
-
-diff --git a/pkgs/development/python-modules/fastmcp/3.nix b/pkgs/development/python-modules/fastmcp/3.nix
-index f4a52610461f..4f2d36fd1494 100644
---- a/pkgs/development/python-modules/fastmcp/3.nix
-+++ b/pkgs/development/python-modules/fastmcp/3.nix
-@@ -86,13 +86,15 @@ buildPythonPackage (finalAttrs: {
-   ++ fastmcp-slim_3.optional-dependencies.server;
- 
-   optional-dependencies = {
--    anthropic = fastmcp-slim_3.optional-dependencies.anthropic;
--    apps = fastmcp-slim_3.optional-dependencies.apps;
--    azure = fastmcp-slim_3.optional-dependencies.azure;
--    code-mode = fastmcp-slim_3.optional-dependencies.code-mode;
--    gemini = fastmcp-slim_3.optional-dependencies.gemini;
--    openai = fastmcp-slim_3.optional-dependencies.openai;
--    tasks = fastmcp-slim_3.optional-dependencies.tasks;
-+    inherit (fastmcp-slim_3.optional-dependencies)
-+      anthropic
-+      apps
-+      azure
-+      code-mode
-+      gemini
-+      openai
-+      tasks
-+      ;
-   };
- 
-   # Upstream declares the `fastmcp` script in fastmcp-slim, but the CLI needs its `server` extra.
-diff --git a/pkgs/development/python-modules/fastmcp/default.nix b/pkgs/development/python-modules/fastmcp/default.nix
-index 96d0a02a3dae..d82c0a9e4b32 100644
---- a/pkgs/development/python-modules/fastmcp/default.nix
-+++ b/pkgs/development/python-modules/fastmcp/default.nix
-@@ -59,13 +59,15 @@ buildPythonPackage (finalAttrs: {
-   ++ fastmcp-slim.optional-dependencies.server;
- 
-   optional-dependencies = {
--    anthropic = fastmcp-slim.optional-dependencies.anthropic;
--    apps = fastmcp-slim.optional-dependencies.apps;
--    azure = fastmcp-slim.optional-dependencies.azure;
--    code-mode = fastmcp-slim.optional-dependencies.code-mode;
--    jev = fastmcp-slim.optional-dependencies.jev;
--    gemini = fastmcp-slim.optional-dependencies.gemini;
--    openai = fastmcp-slim.optional-dependencies.openai;
-+    inherit (fastmcp-slim.optional-dependencies)
-+      anthropic
-+      apps
-+      azure
-+      code-mode
-+      jev
-+      gemini
-+      openai
-+      ;
-     tasks = [ fastmcp-tasks ];
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/609049
+base-commit: 337a06916109366a44a2f341df953e6f52208051
