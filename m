@@ -1,37 +1,59 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fetchPnpmCache: init
-Date: Tue, 29 Dec 2026 12:18:01 +0000
-Message-ID: <531657.c8185206611@nixpkgs.nixlore.dev>
-In-Reply-To: <531657@nixpkgs.nixlore.dev>
-References: <531657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stellarium: 26.3 -> 26.4
+Date: Tue, 29 Dec 2026 12:18:22 +0000
+Message-ID: <608907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#issuecomment-8185206611
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608907
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From https://github.com/NixOS/nixpkgs/pull/531657#pullrequestreview-6464208817:
-> is mitm-proxy affecting other programs?
+https://github.com/Stellarium/stellarium/releases/tag/v26.4
 
-I was investigating some of the failures after moving every package to `fetchPnpmCache`, and found out `aurral` is failing in the check phase because of the proxy. Removing the proxy env vars makes the build succeed:
-```diff
-diff --git a/pkgs/by-name/au/aurral/package.nix b/pkgs/by-name/au/aurral/package.nix
-index d58797e5fab3..c242e67042e7 100644
---- a/pkgs/by-name/au/aurral/package.nix
-+++ b/pkgs/by-name/au/aurral/package.nix
-@@ -107,8 +107,8 @@ stdenv.mkDerivation (finalAttrs: {
-     export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
-     # Test forks start background workers, so bound their concurrency as well.
-     testWorkers=$((NIX_BUILD_CORES < 2 ? NIX_BUILD_CORES : 2))
--    pnpm test --maxWorkers="$testWorkers"
--    pnpm run test:integration --maxWorkers="$testWorkers"
-+    http_proxy="" https_proxy="" pnpm test --maxWorkers="$testWorkers"
-+    http_proxy="" https_proxy="" pnpm run test:integration --maxWorkers="$testWorkers"
-     runHook postCheck
-   '';
-```
-There are other packages failing, possibly for the same reason, but I haven't looked into them yet.
+Update the package to the newest release and do some cleanup:
+- set changelog link in metadata
+- remove the patch for newer Qt versions, as this has been fixed upstream
+- add `qt6.qtspeech`, which enables the speech output upstream added in 25.4
+- remove the `SOURCE_DATE_EPOCH` workaround, as upstream now sets the version explicitly
+- enable unit tests
+- use `versionCheckHook` for the version test
+- enable `strictDeps` and `__structuredAttrs`
 
-Can we add a toggle to the `mitm-cache`'s config hook that prevents it from exporting `http{,s}_proxy` and instead exports `MITM_CACHE_ADDRESS`? Or clear out these vars after the configure phase?
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608907
+base-commit: a1bf10006ede7a31963af63b87a9e5681b6ab988
