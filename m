@@ -1,23 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.45.2/0.66b2
-Date: Fri, 13 Nov 2026 16:41:27 +0000
-Message-ID: <585167.rc4566029160@nixpkgs.nixlore.dev>
-In-Reply-To: <585167.patch.99c7535a6eb5@nixpkgs.nixlore.dev>
-References: <585167@nixpkgs.nixlore.dev> <585167.patch.99c7535a6eb5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cavalcade: fix version for metadata check
+Date: Tue, 29 Dec 2026 18:37:26 +0000
+Message-ID: <609006.c8195888818@nixpkgs.nixlore.dev>
+In-Reply-To: <609006@nixpkgs.nixlore.dev>
+References: <609006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167#discussion_r4566029160
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609006#issuecomment-8195888818
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261113164127.LzwBPUz6qjfP2pH_u987vPrggg8hQfDUHSB7dGna5q4@z>
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -12914,10 +12918,6 @@ self: super: with self; {
->      callPackage ../development/python-modules/opentelemetry-instrumentation-asgi
->        { };
->  
-> -  opentelemetry-instrumentation-botocore =
+## `nixpkgs-review` result
 
-Please add an alias entry
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609006`
+Commit: `3c11d66a2dc5e3f83b8d1c600298becc473afd7b`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- cavalcade
