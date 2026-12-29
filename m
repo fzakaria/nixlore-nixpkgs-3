@@ -1,57 +1,89 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "Nathan Henrie" <nate@n8henrie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zwave-js-server: use node24, use finalAttrs pattern, add n8henrie to maintainers
-Date: Tue, 29 Dec 2026 19:56:52 +0000
-Message-ID: <609082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zwave-js-server: use node24, use finalAttrs pattern, add n8henrie to maintainers
+Date: Tue, 29 Dec 2026 19:56:53 +0000
+Message-ID: <609082.patch.4b1cdd36172d@nixpkgs.nixlore.dev>
+In-Reply-To: <609082@nixpkgs.nixlore.dev>
+References: <609082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609082/commits/4b1cdd36172d41f9d23a276789531661adae7710
 X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zwave-js-server fails to build on node 26
-
-This pins it to node 24 until upstream has updated yargs to 17.7.3
-
-Fixes https://github.com/NixOS/nixpkgs/issues/608629
-
-Also adopts the finalAttrs pattern to eliminate `rec` and adds myself to maintainership
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609082
-base-commit: c4ed71b89d926027fc2f143610fe3aeacaf5e6e3
+ pkgs/by-name/zw/zwave-js-server/package.nix | 55 ++++++++++++---------
+ 1 file changed, 31 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/by-name/zw/zwave-js-server/package.nix b/pkgs/by-name/zw/zwave-js-server/package.nix
+index af228b5eeaed..1d11f93fa994 100644
+--- a/pkgs/by-name/zw/zwave-js-server/package.nix
++++ b/pkgs/by-name/zw/zwave-js-server/package.nix
+@@ -3,35 +3,42 @@
+   buildNpmPackage,
+   fetchFromGitHub,
+   nixosTests,
++  nodejs_24,
+ }:
+ 
+-buildNpmPackage rec {
+-  pname = "zwave-js-server";
+-  version = "3.13.0";
++(buildNpmPackage.override {
++  nodejs = nodejs_24;
++})
++  (finalAttrs: {
++    pname = "zwave-js-server";
++    version = "3.13.0";
+ 
+-  src = fetchFromGitHub {
+-    owner = "zwave-js";
+-    repo = "zwave-js-server";
+-    rev = version;
+-    hash = "sha256-XPJ/t2vUObdbiEmSzY9C0SV9drYA1qU3BAX9bndJmQA=";
+-  };
++    src = fetchFromGitHub {
++      owner = "zwave-js";
++      repo = "zwave-js-server";
++      rev = finalAttrs.version;
++      hash = "sha256-XPJ/t2vUObdbiEmSzY9C0SV9drYA1qU3BAX9bndJmQA=";
++    };
+ 
+-  npmDepsHash = "sha256-WgN/f+wCBUHZ/Iay7flqVLMSqqIfAgLiV7sUtTYvoNg=";
++    npmDepsHash = "sha256-WgN/f+wCBUHZ/Iay7flqVLMSqqIfAgLiV7sUtTYvoNg=";
+ 
+-  # For some reason the zwave-js dependency is in devDependencies
+-  npmFlags = [ "--include=dev" ];
++    # For some reason the zwave-js dependency is in devDependencies
++    npmFlags = [ "--include=dev" ];
+ 
+-  passthru = {
+-    tests = {
+-      inherit (nixosTests) zwave-js;
++    passthru = {
++      tests = {
++        inherit (nixosTests) zwave-js;
++      };
+     };
+-  };
+ 
+-  meta = {
+-    changelog = "https://github.com/zwave-js/zwave-js-server/releases/tag/${version}";
+-    description = "Small server wrapper around Z-Wave JS to access it via a WebSocket";
+-    license = lib.licenses.asl20;
+-    homepage = "https://github.com/zwave-js/zwave-js-server";
+-    maintainers = with lib.maintainers; [ graham33 ];
+-  };
+-}
++    meta = {
++      changelog = "https://github.com/zwave-js/zwave-js-server/releases/tag/${finalAttrs.version}";
++      description = "Small server wrapper around Z-Wave JS to access it via a WebSocket";
++      license = lib.licenses.asl20;
++      homepage = "https://github.com/zwave-js/zwave-js-server";
++      maintainers = with lib.maintainers; [
++        graham33
++        n8henrie
++      ];
++    };
++  })
