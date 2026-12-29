@@ -1,15 +1,17 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] driftmusic: 1.7.0 -> 1.8.0
-Date: Tue, 29 Dec 2026 20:17:23 +0000
-Message-ID: <607686.c8198602690@nixpkgs.nixlore.dev>
-In-Reply-To: <607686@nixpkgs.nixlore.dev>
-References: <607686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] openssh: clean up and move to by-name
+Date: Tue, 29 Dec 2026 20:17:25 +0000
+Message-ID: <608718.rc5090672284@nixpkgs.nixlore.dev>
+In-Reply-To: <608718.patch.6f57af3aaac5@nixpkgs.nixlore.dev>
+References: <608718@nixpkgs.nixlore.dev> <608718.patch.6f57af3aaac5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607686#issuecomment-8198602690
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718#discussion_r5090672284
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alright, everything looks good to me, I'll approve again once you format and CI is $${\color{green}green}$$
+> diff --git a/pkgs/by-name/op/openssh/locale_archive.patch b/pkgs/by-name/op/openssh/locale_archive.patch
+
+Are there any rebuilds against staging if we revert this patch (which still applies)?
