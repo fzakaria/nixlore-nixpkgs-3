@@ -1,28 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.tensorflow: 2.22.0 -> 2.22.1
-Date: Sun, 27 Dec 2026 00:45:50 +0000
-Message-ID: <607834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lib1305: init at 20250415
+Date: Tue, 29 Dec 2026 11:38:44 +0000
+Message-ID: <608891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607834
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608891
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227004550.sq801wCHl_Okfd8V-BWL7ZCHxcR_x_8raig2lg2JAcE@z>
+Message-ID: <20261229113844.YcG7bRW9vvhzzb6dCJJcUM-sNk_aUjJdd7dL2rUuNkA@z>
 
-- **python3Packages.tensorflow: 2.22.0 -> 2.22.1** ([Diff](https://github.com/tensorflow/tensorflow/compare/v2.22.0...v2.22.1), [Changelog](https://github.com/tensorflow/tensorflow/releases/tag/v2.22.1))
-
-Assisted-by: OpenCode (mistral-5-flash)
+Init https://lib1305.cr.yp.to
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -50,5 +48,5 @@ Assisted-by: OpenCode (mistral-5-flash)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607834
-base-commit: 10d7eea0d1b8da74b5ec3cec600e3300094da3d6
+GitHub: https://github.com/NixOS/nixpkgs/pull/608891
+base-commit: 2299cfa0953a4e0de05b3badb89e003dea5e1471
