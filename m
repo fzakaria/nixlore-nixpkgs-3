@@ -1,15 +1,22 @@
-From: "thislooksfun" <thislooksfun@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calibre-web: 0.6.27 -> 0.6.28
-Date: Tue, 29 Dec 2026 04:57:11 +0000
-Message-ID: <605945.c8174817040@nixpkgs.nixlore.dev>
-In-Reply-To: <605945@nixpkgs.nixlore.dev>
-References: <605945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: fix dead homepages
+Date: Tue, 29 Dec 2026 04:57:59 +0000
+Message-ID: <608802.rc5082062488@nixpkgs.nixlore.dev>
+In-Reply-To: <608802.rc5082003022@nixpkgs.nixlore.dev>
+References: <608802@nixpkgs.nixlore.dev> <608802.rc5082003022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605945#issuecomment-8174817040
-X-GitHub-Login: thislooksfun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608802#discussion_r5082062488
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this eligible for a backport to 26.11?
+> diff --git a/pkgs/by-name/e-/e-imzo/package.nix b/pkgs/by-name/e-/e-imzo/package.nix
+> @@ -46,7 +46,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>      description = "For uzbek state web identity proving & key signing";
+>      mainProgram = "e-imzo";
+>      platforms = with lib.platforms; linux ++ darwin;
+> -    homepage = "https://e-imzo.soliq.uz";
+
+It seems to hang for me
