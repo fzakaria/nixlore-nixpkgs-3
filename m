@@ -1,31 +1,18 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swaywardgreet: init at 26.10.0-beta.2
-Date: Tue, 29 Dec 2026 14:42:14 +0000
-Message-ID: <608922.rc5087115830@nixpkgs.nixlore.dev>
-In-Reply-To: <608922.patch.8c44698ed4a5@nixpkgs.nixlore.dev>
-References: <608922@nixpkgs.nixlore.dev> <608922.patch.8c44698ed4a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ompl: 2.0.2 -> 2.0.3
+Date: Tue, 29 Dec 2026 18:39:15 +0000
+Message-ID: <602804.c8195937788@nixpkgs.nixlore.dev>
+In-Reply-To: <602804@nixpkgs.nixlore.dev>
+References: <602804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608922#discussion_r5087115830
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602804#issuecomment-8195937788
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229144214.xp4PggwdZY97juQOV6otngsNKIOIlFbPujlHnJDPVuw@z>
+Message-ID: <20261229183915.Wzvf4fR6V2IAoTNzJ4Ntx1RLr9YNp1rgwk78Uw1W80E@z>
 
-> diff --git a/pkgs/by-name/sw/swaywardgreet/package.nix b/pkgs/by-name/sw/swaywardgreet/package.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +      "swaywardgreet-v(.*)"
-> +    ];
-> +  };
-> +
-> +  meta = {
-> +    description = "Wayland greetd greeter for the swayward-wm family";
-> +    homepage = "https://github.com/swayward-wm/swaywardgreet";
-> +    changelog = "https://github.com/swayward-wm/swaywardgreet/releases/tag/swaywardgreet-v${finalAttrs.version}";
+~~@smancill can you review #609053 real quick? I mean to add the change to this PR, but I never got around to it before it got merged. It just needs rubber stamping I think~~
 
-```suggestion
-    changelog = "https://github.com/swayward-wm/swaywardgreet/releases/tag/swaywardgreet-${finalAttrs.src.tag}";
-```
-same as in #608924
+Nvm
