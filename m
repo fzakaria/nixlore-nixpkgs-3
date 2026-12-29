@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.triton: fix gpu tests
-Date: Tue, 29 Dec 2026 20:03:37 +0000
-Message-ID: <608995.merged.1798574617@nixpkgs.nixlore.dev>
-In-Reply-To: <608995@nixpkgs.nixlore.dev>
-References: <608995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openssh: 10.6p2 -> 10.7p2
+Date: Tue, 29 Dec 2026 20:03:44 +0000
+Message-ID: <608642.merged.1798574624@nixpkgs.nixlore.dev>
+In-Reply-To: <608642@nixpkgs.nixlore.dev>
+References: <608642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608995
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608642
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c03314c873bcd9b4cd357caa00051f42017b0105.
+Merged into staging as c210392b23556cef81f36eb754c4bae766331bd2.
