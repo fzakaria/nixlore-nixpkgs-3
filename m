@@ -1,18 +1,19 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: disable withRemote by default
-Date: Tue, 29 Dec 2026 12:33:45 +0000
-Message-ID: <608913.r6544859087@nixpkgs.nixlore.dev>
-In-Reply-To: <608913@nixpkgs.nixlore.dev>
-References: <608913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex: build DLLs for ARM64 Wine
+Date: Tue, 29 Dec 2026 15:34:14 +0000
+Message-ID: <596488.c8190662920@nixpkgs.nixlore.dev>
+In-Reply-To: <596488@nixpkgs.nixlore.dev>
+References: <596488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608913#pullrequestreview-6544859087
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-8190662920
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229123345.DC22-cXOct7knfvLMLeRGgP4KiFM6jt7ZA4VxDICTrg@z>
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-Since this PR also causes 994 rebuilds, it may also be considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably either `staging-nixos` or `staging`).
+> One thing I would like to note about [andre4ik3@3c2ae7e](https://github.com/andre4ik3/nixpkgs/commit/3c2ae7e85b0c2a6df3339f89665e81cbfee49ab9) is we can use `llvmPackages` because LLVM 23 is the default now. It’s preferred not to pin the LLVM version unless it’s _required_ to build something (typically because the package links against libclang or libLLVM and doesn’t support the newer version).
+
+Yep that's an old commit, in my tip I changed it to unpinned. I made that like a month ago before LLVM 23 was default in master
+
+Also, should I make separate PR for https://github.com/andre4ik3/nixpkgs/commit/0106d1db5424a65d84903799e7734321bfcb1831 or @reckenrode you could put it into https://github.com/NixOS/nixpkgs/pull/596152? tbh it can just be `$out/lib/wine/aarch64-unix/wine.app` instead of a for-loop with `*`
