@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qovery-cli: 1.192.0 -> 1.193.0
-Date: Tue, 29 Dec 2026 23:38:47 +0000
-Message-ID: <609166.merged.1798587527@nixpkgs.nixlore.dev>
-In-Reply-To: <609166@nixpkgs.nixlore.dev>
-References: <609166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: support darwin
+Date: Tue, 29 Dec 2026 23:39:03 +0000
+Message-ID: <604033.r6552994923@nixpkgs.nixlore.dev>
+In-Reply-To: <604033@nixpkgs.nixlore.dev>
+References: <604033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609166
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#pullrequestreview-6552994923
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b375aaa0e7887bd1152e17c9b956029725ff9d1c.
+Approved.
+
+Reviewed-by: connor-grady <connor-grady@users.noreply.github.com>
