@@ -1,90 +1,27 @@
-From: "Nathan Henrie" <nate@n8henrie.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zwave-js-server: use node24, use finalAttrs pattern, add n8henrie to maintainers
-Date: Tue, 29 Dec 2026 19:56:53 +0000
-Message-ID: <609082.patch.07edcc59b395@nixpkgs.nixlore.dev>
-In-Reply-To: <609082@nixpkgs.nixlore.dev>
-References: <609082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/neovim: add user documentation
+Date: Tue, 29 Dec 2026 20:01:39 +0000
+Message-ID: <608981.rc5090511732@nixpkgs.nixlore.dev>
+In-Reply-To: <608981.rc5088809317@nixpkgs.nixlore.dev>
+References: <608981@nixpkgs.nixlore.dev> <608981.rc5088809317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609082/commits/07edcc59b395c982253da8422b99ab9f4a659847
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608981#discussion_r5090511732
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLM policy: ChatGPT identified the node26 vs node24 issue, otherwise written by hand
----
- pkgs/by-name/zw/zwave-js-server/package.nix | 55 ++++++++++++---------
- 1 file changed, 31 insertions(+), 24 deletions(-)
+> diff --git a/nixos/doc/manual/configuration/neovim.section.md b/nixos/doc/manual/configuration/neovim.section.md
+> @@ -0,0 +1,82 @@
+> [...]
+> +Plugins added here are loaded and known to Neovim. But they may still require initialization, depending on the plugin. For example, initialize the `nvim-tree-lua` like so:
+> +```lua
+> +require('nvim-tree').setup()
+> +```
+> +
+> +The respective initialization of each plugin is out of scope of this manual, please refer to the documentation of the upstream plugin.
+> +
+> +See the plugin's upstream documentation for its setup options.
 
-diff --git a/pkgs/by-name/zw/zwave-js-server/package.nix b/pkgs/by-name/zw/zwave-js-server/package.nix
-index af228b5eeaed..1d11f93fa994 100644
---- a/pkgs/by-name/zw/zwave-js-server/package.nix
-+++ b/pkgs/by-name/zw/zwave-js-server/package.nix
-@@ -3,35 +3,42 @@
-   buildNpmPackage,
-   fetchFromGitHub,
-   nixosTests,
-+  nodejs_24,
- }:
- 
--buildNpmPackage rec {
--  pname = "zwave-js-server";
--  version = "3.13.0";
-+(buildNpmPackage.override {
-+  nodejs = nodejs_24;
-+})
-+  (finalAttrs: {
-+    pname = "zwave-js-server";
-+    version = "3.13.0";
- 
--  src = fetchFromGitHub {
--    owner = "zwave-js";
--    repo = "zwave-js-server";
--    rev = version;
--    hash = "sha256-XPJ/t2vUObdbiEmSzY9C0SV9drYA1qU3BAX9bndJmQA=";
--  };
-+    src = fetchFromGitHub {
-+      owner = "zwave-js";
-+      repo = "zwave-js-server";
-+      rev = finalAttrs.version;
-+      hash = "sha256-XPJ/t2vUObdbiEmSzY9C0SV9drYA1qU3BAX9bndJmQA=";
-+    };
- 
--  npmDepsHash = "sha256-WgN/f+wCBUHZ/Iay7flqVLMSqqIfAgLiV7sUtTYvoNg=";
-+    npmDepsHash = "sha256-WgN/f+wCBUHZ/Iay7flqVLMSqqIfAgLiV7sUtTYvoNg=";
- 
--  # For some reason the zwave-js dependency is in devDependencies
--  npmFlags = [ "--include=dev" ];
-+    # For some reason the zwave-js dependency is in devDependencies
-+    npmFlags = [ "--include=dev" ];
- 
--  passthru = {
--    tests = {
--      inherit (nixosTests) zwave-js;
-+    passthru = {
-+      tests = {
-+        inherit (nixosTests) zwave-js;
-+      };
-     };
--  };
- 
--  meta = {
--    changelog = "https://github.com/zwave-js/zwave-js-server/releases/tag/${version}";
--    description = "Small server wrapper around Z-Wave JS to access it via a WebSocket";
--    license = lib.licenses.asl20;
--    homepage = "https://github.com/zwave-js/zwave-js-server";
--    maintainers = with lib.maintainers; [ graham33 ];
--  };
--}
-+    meta = {
-+      changelog = "https://github.com/zwave-js/zwave-js-server/releases/tag/${finalAttrs.version}";
-+      description = "Small server wrapper around Z-Wave JS to access it via a WebSocket";
-+      license = lib.licenses.asl20;
-+      homepage = "https://github.com/zwave-js/zwave-js-server";
-+      maintainers = with lib.maintainers; [
-+        graham33
-+        n8henrie
-+      ];
-+    };
-+  })
+It might not be obvious to a first-time Neovim user, but it's still the responsibility of Neovim, not ours, to document that.
