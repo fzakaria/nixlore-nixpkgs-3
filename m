@@ -1,27 +1,15 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leo-lang: 3.4.0 -> 4.4.6
-Date: Tue, 29 Dec 2026 01:15:37 +0000
-Message-ID: <588521.rc5080694697@nixpkgs.nixlore.dev>
-In-Reply-To: <588521.patch.96e4b2226f77@nixpkgs.nixlore.dev>
-References: <588521@nixpkgs.nixlore.dev> <588521.patch.96e4b2226f77@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livepeer: 0.9.2 -> 0.10.0
+Date: Tue, 29 Dec 2026 01:16:01 +0000
+Message-ID: <586570.merged.1798506961@nixpkgs.nixlore.dev>
+In-Reply-To: <586570@nixpkgs.nixlore.dev>
+References: <586570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588521#discussion_r5080694697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586570
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/leo-lang/package.nix b/pkgs/by-name/le/leo-lang/package.nix
-> @@ -12,23 +13,34 @@
-> [...]
-> +    openssl
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [ curl ];
->  
-> -  buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ curl ];
-> +  preCheck = ''
-> +    export RUST_LOG=debug
-> +    export HOME=$TMPDIR
-
-There is `writableTmpDirAsHomeHook`.
+Merged into master as b5ba6e2d501712adee6ba932f70ec0bd36c4c72d.
