@@ -1,16 +1,15 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ompl: 2.0.2 -> 2.0.3
-Date: Tue, 29 Dec 2026 18:39:15 +0000
-Message-ID: <602804.c8195937788@nixpkgs.nixlore.dev>
-In-Reply-To: <602804@nixpkgs.nixlore.dev>
-References: <602804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.ymir: init at 0-unstable-2026-12-26
+Date: Tue, 29 Dec 2026 18:43:03 +0000
+Message-ID: <609044.merged.1798569783@nixpkgs.nixlore.dev>
+In-Reply-To: <609044@nixpkgs.nixlore.dev>
+References: <609044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602804#issuecomment-8195937788
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609044
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229183915.br5fUFScVlnTbC1vya7b0cPzI_-nAoNL8FL2PgjtIZU@z>
 
-@smancill can you review #609053 real quick? I mean to add the change to this PR, but I never got around to it before it got merged. It just needs rubber stamping I think
+Merged into master as d6aef3260bf0691cd3a2b44bee4c03580b369983.
