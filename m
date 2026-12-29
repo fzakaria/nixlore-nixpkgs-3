@@ -1,51 +1,53 @@
-From: "jasonfen" <jasonfen@users.noreply.github.com>
+From: "jasonfen" <jasonfen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terminal-space-program: 0.75.2 -> 1.0.0
-Date: Tue, 29 Dec 2026 20:36:28 +0000
-Message-ID: <609099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terminal-space-program: 0.75.2 -> 1.0.0
+Date: Tue, 29 Dec 2026 20:36:29 +0000
+Message-ID: <609099.patch.3de3a7d7a565@nixpkgs.nixlore.dev>
+In-Reply-To: <609099@nixpkgs.nixlore.dev>
+References: <609099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609099/commits/3de3a7d7a56557d1b3e5e0b53ecc460ef551cb45
 X-GitHub-Login: jasonfen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jasonfen/terminal-space-program/blob/v1.0.0/docs/version-history.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609099
-base-commit: ff3dab16cd79c881fe9b669fc336be9eed87eb91
+ pkgs/by-name/te/terminal-space-program/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/te/terminal-space-program/package.nix b/pkgs/by-name/te/terminal-space-program/package.nix
+index 0b6687c1ab09..4185cc2674ac 100644
+--- a/pkgs/by-name/te/terminal-space-program/package.nix
++++ b/pkgs/by-name/te/terminal-space-program/package.nix
+@@ -7,17 +7,17 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "terminal-space-program";
+-  version = "0.75.2";
++  version = "1.0.0";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jasonfen";
+     repo = "terminal-space-program";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fEATKIM65qYSR7ODNd6eq5kY8ZH3ADWXSyLbkGTXdcE=";
++    hash = "sha256-/LoI8slLngLVCPJoKMM6R/GFsgU/9FNB3CZ7IoZAAI0=";
+   };
+ 
+-  vendorHash = "sha256-DtzGzLe5HMasMZdfO3h1VTBKGFuANyQExY/2mireTEE=";
++  vendorHash = "sha256-qqywFQG/qkgIdnTnMpA5efdlnJjzzKsW5C5cOzMiTdw=";
+ 
+   ldflags = [
+     "-X github.com/jasonfen/terminal-space-program/internal/version.Version=${finalAttrs.version}"
+@@ -41,7 +41,7 @@ buildGoModule (finalAttrs: {
+     description = "Terminal-native orbital-mechanics rocket simulator";
+     homepage = "https://terminalspaceprogram.com";
+     changelog = "https://github.com/jasonfen/terminal-space-program/blob/main/docs/version-history.md";
+-    license = lib.licenses.mit;
++    license = lib.licenses.agpl3Only;
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [
+       tomasrivera
