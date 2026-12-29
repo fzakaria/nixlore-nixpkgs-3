@@ -1,13 +1,13 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neothesia: fix build by pinning ffmpeg_8
-Date: Tue, 29 Dec 2026 02:53:34 +0000
-Message-ID: <608770.c8172270122@nixpkgs.nixlore.dev>
-In-Reply-To: <608770@nixpkgs.nixlore.dev>
-References: <608770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpc: 0.35 -> 0.36
+Date: Tue, 29 Dec 2026 02:54:00 +0000
+Message-ID: <600984.c8172279109@nixpkgs.nixlore.dev>
+In-Reply-To: <600984@nixpkgs.nixlore.dev>
+References: <600984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608770#issuecomment-8172270122
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600984#issuecomment-8172279109
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,24 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 608770`
-Commit: `5ec6fff03cded5bd65bb74b12b4bc0cbb13d1694`
+Command: `nixpkgs-review pr 600984`
+Commit: `ef15b6052b8e2a8ef5b283be6ec2ee1d6051c151`
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- neothesia
-
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- neothesia
-
 ### `aarch64-darwin`
 
   ✅ 1 package built:
 
-- neothesia
+- mpc
