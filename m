@@ -1,32 +1,39 @@
 From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] writers.writeFSharp: set a writable DOTNET_CLI_HOME for the runtime wrapper
-Date: Tue, 29 Dec 2026 22:37:36 +0000
-Message-ID: <609180.patch.b4676c7135b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] writers.writeXML: init
+Date: Tue, 29 Dec 2026 22:37:37 +0000
+Message-ID: <609180.patch.90a6d6bdec8b@nixpkgs.nixlore.dev>
 In-Reply-To: <609180@nixpkgs.nixlore.dev>
 References: <609180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609180/commits/b4676c7135b3167535b9cea854a79ce510c42ceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609180/commits/90a6d6bdec8bbebd75616016b19a2ae762312d81
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229223736.ZeihX4oo-I8DK2NtvC8tZQQruIcqawVO5t90xbznENA@z>
+Message-ID: <20261229223737.N6t1MWv0OwuiiiO_lhln427_DDlyIaOsvlP9dILcvrw@z>
 
 ---
- pkgs/build-support/writers/scripts.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/build-support/writers/data.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
-index 441f47120d7f..f915065ce479 100644
---- a/pkgs/build-support/writers/scripts.nix
-+++ b/pkgs/build-support/writers/scripts.nix
-@@ -1348,6 +1348,8 @@ rec {
-       fsi = writeBash "fsi" ''
-         set -euo pipefail
-         export HOME=$NIX_BUILD_TOP/.home
-+        mkdir -p "$HOME"
-+        export DOTNET_CLI_HOME="$HOME"
-         export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
-         export DOTNET_CLI_TELEMETRY_OPTOUT=1
-         export DOTNET_NOLOGO=1
+diff --git a/pkgs/build-support/writers/data.nix b/pkgs/build-support/writers/data.nix
+index 66d201f5a6b2..de8e177be30e 100644
+--- a/pkgs/build-support/writers/data.nix
++++ b/pkgs/build-support/writers/data.nix
+@@ -48,4 +48,15 @@ in
+     ```
+   */
+   writeYAML = (pkgs.formats.yaml { }).generate;
++
++  /**
++    Writes the content to an XML file.
++
++    # Example
++
++    ```nix
++    writeXML "data.xml" { hello = "world"; }
++    ```
++  */
++  writeXML = (pkgs.formats.xml { }).generate;
+ }
