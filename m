@@ -1,16 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.qreactor: update and rename to qt-reactor 0.6.1
-Date: Tue, 29 Dec 2026 22:05:29 +0000
-Message-ID: <609126.c8201385772@nixpkgs.nixlore.dev>
-In-Reply-To: <609126@nixpkgs.nixlore.dev>
-References: <609126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] peergos: 1.43.0 -> 1.50.0
+Date: Tue, 29 Dec 2026 23:38:06 +0000
+Message-ID: <608840.r6552985808@nixpkgs.nixlore.dev>
+In-Reply-To: <608840@nixpkgs.nixlore.dev>
+References: <608840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609126#issuecomment-8201385772
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608840#pullrequestreview-6552985808
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229220529.0r3Y78Ei9Zzs15u6U1fx3kSAFiImrqbOxMBxmF927yc@z>
 
-I think we should have one commit doing the rename and one for the update.
+Approved.
+
+Reviewed-by: raspher <raspher@users.noreply.github.com>
