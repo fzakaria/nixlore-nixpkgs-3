@@ -1,33 +1,17 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.orbax-export: relax flit-core
-Date: Tue, 29 Dec 2026 10:58:27 +0000
-Message-ID: <608877.patch.c809c2b02b7b@nixpkgs.nixlore.dev>
-In-Reply-To: <608877@nixpkgs.nixlore.dev>
-References: <608877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muvm: Detect NixOS by checking /run/current-system instead
+Date: Tue, 29 Dec 2026 10:58:29 +0000
+Message-ID: <608838.c8183206111@nixpkgs.nixlore.dev>
+In-Reply-To: <608838@nixpkgs.nixlore.dev>
+References: <608838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608877/commits/c809c2b02b7ba643b0a8f17579015fcb5217a2bf
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608838#issuecomment-8183206111
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: https://github.com/NixOS/nixpkgs/issues/607761
----
- pkgs/development/python-modules/orbax-export/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> That makes sense. The reason we did it this way is so that the script only runs on NixOS, in the case someone uses muvm from nixpkgs on another system, but it's fine and TIL about etc overlay 
 
-diff --git a/pkgs/development/python-modules/orbax-export/default.nix b/pkgs/development/python-modules/orbax-export/default.nix
-index 0bbeac1778ef..c50d390d4607 100644
---- a/pkgs/development/python-modules/orbax-export/default.nix
-+++ b/pkgs/development/python-modules/orbax-export/default.nix
-@@ -39,6 +39,9 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-VE7vVk4qbxfNEbEWf+vjSLe3z1bZV13plKM9VhPdVoo=";
-   };
- 
-+  pythonRelaxBuildSystem = [
-+    "flit-core"
-+  ];
-   build-system = [
-     flit-core
-   ];
+If you still want the check to be stronger, I think you can look at the distro ID in `/etc/os-release` instead.
