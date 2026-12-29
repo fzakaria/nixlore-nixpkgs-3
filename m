@@ -1,15 +1,25 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.galene.stream: reduce sleep usage
-Date: Tue, 29 Dec 2026 18:22:25 +0000
-Message-ID: <608441.merged.1798568545@nixpkgs.nixlore.dev>
-In-Reply-To: <608441@nixpkgs.nixlore.dev>
-References: <608441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/neovim: add user documentation
+Date: Tue, 29 Dec 2026 18:22:30 +0000
+Message-ID: <608981.rc5089485533@nixpkgs.nixlore.dev>
+In-Reply-To: <608981.rc5088830565@nixpkgs.nixlore.dev>
+References: <608981@nixpkgs.nixlore.dev> <608981.rc5088830565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608441
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608981#discussion_r5089485533
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b66095f02d3051735ac401476a9043e8a6e5381.
+> diff --git a/nixos/doc/manual/configuration/neovim.section.md b/nixos/doc/manual/configuration/neovim.section.md
+> @@ -0,0 +1,82 @@
+> +# Neovim {#sec-neovim}
+> +
+> +*This section documents how to configure Neovim as a user. For information on how to package plugins and lower-level details, see the [Neovim section of the Nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#neovim).*
+> +
+> +## Install Neovim {#sec-neovim-install}
+> +
+> +Neovim is best managed through its [`programs.neovim` options](https://search.nixos.org/options?query=neovim&type=options)
+
+:+1:
