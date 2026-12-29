@@ -1,31 +1,52 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blint: fix build on darwin
-Date: Tue, 29 Dec 2026 06:15:09 +0000
-Message-ID: <608792.c8176455326@nixpkgs.nixlore.dev>
-In-Reply-To: <608792@nixpkgs.nixlore.dev>
-References: <608792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] blint: fix build on darwin
+Date: Tue, 29 Dec 2026 03:38:35 +0000
+Message-ID: <608792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608792#issuecomment-8176455326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608792
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229033835.CqYhACNz5PBtin47YZa49KB1KuGlGtZu1jZXhDLn2tk@z>
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · ee1394c2db38df628588ca0fc39e5d17fc73247d → b2f8c483f086de1c73829410162118eeb523955c
-```sh
-npb -s aarch64-darwin --base ee1394c2db38df628588ca0fc39e5d17fc73247d --head 424e40711b30f8cae4528700c75578a8a133b18b --patch 424e40711b30f8cae4528700c75578a8a133b18b...b2f8c483f086de1c73829410162118eeb523955c
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Fixing the build https://hydra.nixos.org/build/358188486
 
-### `aarch64-darwin`
+## Things done
 
-✅ → ✅ · 2 packages
-- `blint.tests`
-- `blint`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608792
+base-commit: 060cb18a61fdd3569a330ce3caff61c8dc76af71
