@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-storage-azcopy: 10.34.0 -> 10.34.4
-Date: Tue, 29 Dec 2026 08:32:34 +0000
-Message-ID: <593479.c8179570202@nixpkgs.nixlore.dev>
-In-Reply-To: <593479@nixpkgs.nixlore.dev>
-References: <593479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlights: 2026.22 -> 2026.24
+Date: Tue, 29 Dec 2026 08:32:35 +0000
+Message-ID: <608819.c8179570577@nixpkgs.nixlore.dev>
+In-Reply-To: <608819@nixpkgs.nixlore.dev>
+References: <608819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593479#issuecomment-8179570202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608819#issuecomment-8179570577
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
