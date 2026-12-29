@@ -1,17 +1,19 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.45.2/0.66b2
-Date: Tue, 29 Dec 2026 16:57:52 +0000
-Message-ID: <585167.c8193087720@nixpkgs.nixlore.dev>
-In-Reply-To: <585167@nixpkgs.nixlore.dev>
-References: <585167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] torch-mlir: init at 0-unstable-2026-12-28
+Date: Tue, 29 Dec 2026 16:57:57 +0000
+Message-ID: <608658.c8193089999@nixpkgs.nixlore.dev>
+In-Reply-To: <608658@nixpkgs.nixlore.dev>
+References: <608658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167#issuecomment-8193087720
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608658#issuecomment-8193089999
+X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like a full rebuild of `.#python3Packages.opentelemetry-api.passthru.tests.opentelemetry-api` is below ~400 packages now, which is manageable. Times 3 for all 3 active Python versions, minus 3.16, which is still fine.
+> You'll find many instances of `toPythonApplication` in `pkgs/by-name/` and use of `buildPythonPackage` in `pkgs/development/python-modules/`.
+> 
+> Regarding the clang stdenv: Try using the pattern `buildPythonPackage.override { stdenv = clangStdenv; } (finalAttrs: {`
 
-Hunting down reverse dependencies that might need relaxing could be tough, and that is where a full build would be useful, but is still very expensive.
+Thanks for the suggestion. Applied in last commit. Will squash if/when approved.
