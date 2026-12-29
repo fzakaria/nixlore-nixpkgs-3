@@ -1,33 +1,69 @@
-From: "jyap808" <jyap808@users.noreply.github.com>
+From: "Ash1421" <Ash1421@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcv-rack: fetch pffft from VCV Rack's dependency mirror
-Date: Tue, 29 Dec 2026 21:18:24 +0000
-Message-ID: <599728.rc5091248806@nixpkgs.nixlore.dev>
-In-Reply-To: <599728.rc5090967371@nixpkgs.nixlore.dev>
-References: <599728@nixpkgs.nixlore.dev> <599728.rc5090967371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fastfetch-unwrapped: 2.72.0 -> 2.73.1
+Date: Tue, 29 Dec 2026 21:21:26 +0000
+Message-ID: <609127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599728#discussion_r5091248806
-X-GitHub-Login: jyap808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609127
+X-GitHub-Login: Ash1421
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vc/vcv-rack/package.nix b/pkgs/by-name/vc/vcv-rack/package.nix
-> @@ -76,10 +77,8 @@ let
-> [...]
->      hash = "sha256-/QZFZuI5kSsEvSfMJlcqB1HiZ9Vcf3vqLqWIMEgxQK8=";
->    };
-> -  pffft-source = fetchFromBitbucket {
-> -    owner = "jpommier";
-> -    repo = "pffft";
-> -    rev = "74d7261be17cf659d5930d4830609406bd7553e3";
-> +  pffft-source = fetchzip {
-> +    url = "https://vcvrack.com/downloads/dep/pffft.zip";
+https://github.com/fastfetch-cli/fastfetch/releases/tag/2.73.1
+https://github.com/fastfetch-cli/fastfetch/releases/tag/2.73.0
 
-https://vcvrack.com/downloads/
+## Things done
 
-It’s dated Aug 19, 2020.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Unless VCV Rack decides to change something out of the blue. Plus the SHA hash is the same.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Right now you are dealing with a broken build.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `d90a093ea9c40c35a9d8e86c2b7724b5b65529dd`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- fastfetch
+- fastfetch-unwrapped
+- fetch
+- durdraw
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609127
+base-commit: 98eb0171c2c88c0c58f01995ffa749f2eb8e409c
