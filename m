@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-json-languageserver: 1.151.0 -> 1.151.1
-Date: Tue, 29 Dec 2026 12:19:48 +0000
-Message-ID: <608818.c8185252348@nixpkgs.nixlore.dev>
-In-Reply-To: <608818@nixpkgs.nixlore.dev>
-References: <608818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-html-languageserver: 1.151.0 -> 1.151.1
+Date: Tue, 29 Dec 2026 12:19:49 +0000
+Message-ID: <608820.c8185252806@nixpkgs.nixlore.dev>
+In-Reply-To: <608820@nixpkgs.nixlore.dev>
+References: <608820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608818#issuecomment-8185252348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608820#issuecomment-8185252806
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
