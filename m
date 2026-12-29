@@ -1,38 +1,33 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport staging-26.11] openssh: 10.6p2 -> 10.7p2; pull in structuredAttrs and tests for other allocators
-Date: Tue, 29 Dec 2026 21:04:44 +0000
-Message-ID: <609116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ducc0: fix build
+Date: Tue, 29 Dec 2026 22:04:55 +0000
+Message-ID: <609156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609116
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609156
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229210444.RdA4JOC1-hXC-4Zv9Q8FF_WozcN56SxuolE4XPkifcE@z>
+Message-ID: <20261229220455.SV9v-FwV1GA5iLfz5x4NBJZv1awRN9lVnbBNy0hfoTs@z>
 
-From #608642.
-
-This will require a heads up for people that we are pushing OpenSSH forward to get people better defaults for key generation (not to mention security fixes); I'll do that in the breaking changes thread on discourse.
-
-Ordinarily, we do not do this (and I'm breaking my own guideline for things with changelog entries here) but we have precedent about "greater good" algorithm security standard improvements with the recent ACME changes, see https://github.com/NixOS/nixpkgs/pull/597441.
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
+  - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
@@ -52,5 +47,5 @@ Ordinarily, we do not do this (and I'm breaking my own guideline for things with
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609116
-base-commit: 6f452e345c791d2a6286ad3134f6c16160bb3e29
+GitHub: https://github.com/NixOS/nixpkgs/pull/609156
+base-commit: da4e9f3209ccdee2510f3af65ee13ca7183447d8
