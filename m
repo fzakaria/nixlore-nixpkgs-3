@@ -1,17 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wheelwizard: 2.6.4 -> 2.6.16
+Subject: Re: [PATCH 0/1] [26.05] lnd: 0.20.8-beta -> 0.22.0-beta
 Date: Tue, 29 Dec 2026 20:26:01 +0000
-Message-ID: <601636.r6550951436@nixpkgs.nixlore.dev>
-In-Reply-To: <601636@nixpkgs.nixlore.dev>
-References: <601636@nixpkgs.nixlore.dev>
+Message-ID: <609069.merged.1798575961@nixpkgs.nixlore.dev>
+In-Reply-To: <609069@nixpkgs.nixlore.dev>
+References: <609069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601636#pullrequestreview-6550951436
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609069
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Merged into release-26.05 as 5ab92f54008bbcc7f2e3cf8a0d60d37cf54d2e6a.
