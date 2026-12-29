@@ -1,15 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/nixpkgs: split stdenv chapter into files
+Subject: Re: [PATCH 0/1] presenterm.nvim: init at 1.5.0-1 (luaPackages + vimPlugins)
 Date: Tue, 29 Dec 2026 13:01:05 +0000
-Message-ID: <608432.merged.1798549265@nixpkgs.nixlore.dev>
-In-Reply-To: <608432@nixpkgs.nixlore.dev>
-References: <608432@nixpkgs.nixlore.dev>
+Message-ID: <608492.merged.1798549265@nixpkgs.nixlore.dev>
+In-Reply-To: <608492@nixpkgs.nixlore.dev>
+References: <608492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608432
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608492
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6328c4e9660bceea601ca90c3fa41d9defe93fe5.
+Merged into master as 08b7c49c686565252cb29265afec56137d115ae6.
