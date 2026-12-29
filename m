@@ -1,12 +1,12 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] glibmm, gyp, omegat, selinux-refpolicy: fix dead homepages
-Date: Tue, 29 Dec 2026 04:37:52 +0000
-Message-ID: <608802.patch.78a8d24117b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] e-imzo, libdlcr, meterbridge: remove dead homepages
+Date: Tue, 29 Dec 2026 04:37:53 +0000
+Message-ID: <608802.patch.ea4638a83941@nixpkgs.nixlore.dev>
 In-Reply-To: <608802@nixpkgs.nixlore.dev>
 References: <608802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608802/commits/78a8d24117b2ff54baa2069b2e5db25cc9ba4dd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608802/commits/ea4638a8394105583b869c937fe9555ea3170b2e
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,75 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: pi (DeepSeek V4.1 Flash)
 ---
- pkgs/by-name/gl/glibmm_2_4/package.nix          | 2 +-
- pkgs/by-name/gl/glibmm_2_68/package.nix         | 2 +-
- pkgs/by-name/om/omegat/package.nix              | 2 +-
- pkgs/by-name/se/selinux-refpolicy/package.nix   | 2 +-
- pkgs/development/python-modules/gyp/default.nix | 2 +-
- 5 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/e-/e-imzo/package.nix      | 1 -
+ pkgs/by-name/li/libdlcr/package.nix     | 1 -
+ pkgs/by-name/me/meterbridge/package.nix | 1 -
+ 3 files changed, 3 deletions(-)
 
-diff --git a/pkgs/by-name/gl/glibmm_2_4/package.nix b/pkgs/by-name/gl/glibmm_2_4/package.nix
-index 9801de790a8c..1f054782b5a6 100644
---- a/pkgs/by-name/gl/glibmm_2_4/package.nix
-+++ b/pkgs/by-name/gl/glibmm_2_4/package.nix
-@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "C++ interface to the GLib library";
- 
--    homepage = "https://gtkmm.org/";
-+    homepage = "https://gitlab.gnome.org/GNOME/glibmm";
- 
-     license = lib.licenses.lgpl2Plus;
- 
-diff --git a/pkgs/by-name/gl/glibmm_2_68/package.nix b/pkgs/by-name/gl/glibmm_2_68/package.nix
-index 1b6cb629cdec..92f9678303b1 100644
---- a/pkgs/by-name/gl/glibmm_2_68/package.nix
-+++ b/pkgs/by-name/gl/glibmm_2_68/package.nix
-@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "C++ interface to the GLib library";
--    homepage = "https://gtkmm.org/";
-+    homepage = "https://gitlab.gnome.org/GNOME/glibmm";
-     license = lib.licenses.lgpl2Plus;
-     teams = [ lib.teams.gnome ];
-     platforms = lib.platforms.unix;
-diff --git a/pkgs/by-name/om/omegat/package.nix b/pkgs/by-name/om/omegat/package.nix
-index a521cc3c5544..4dc49e085e04 100644
---- a/pkgs/by-name/om/omegat/package.nix
-+++ b/pkgs/by-name/om/omegat/package.nix
-@@ -44,7 +44,7 @@ stdenv.mkDerivation {
-       tool with fuzzy matching, translation memory, keyword search, glossaries, and
-       translation leveraging into updated projects.
-     '';
--    homepage = "https://www.omegat.org/";
-+    homepage = "https://sourceforge.net/projects/omegat/";
+diff --git a/pkgs/by-name/e-/e-imzo/package.nix b/pkgs/by-name/e-/e-imzo/package.nix
+index e423398390c0..92423724ee50 100644
+--- a/pkgs/by-name/e-/e-imzo/package.nix
++++ b/pkgs/by-name/e-/e-imzo/package.nix
+@@ -46,7 +46,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     description = "For uzbek state web identity proving & key signing";
+     mainProgram = "e-imzo";
+     platforms = with lib.platforms; linux ++ darwin;
+-    homepage = "https://e-imzo.soliq.uz";
+     license = lib.licenses.unfree;
      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ t184256 ];
-diff --git a/pkgs/by-name/se/selinux-refpolicy/package.nix b/pkgs/by-name/se/selinux-refpolicy/package.nix
-index e57d9a84d808..6821df1919ca 100644
---- a/pkgs/by-name/se/selinux-refpolicy/package.nix
-+++ b/pkgs/by-name/se/selinux-refpolicy/package.nix
-@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [
+diff --git a/pkgs/by-name/li/libdlcr/package.nix b/pkgs/by-name/li/libdlcr/package.nix
+index 549e16ffbc67..2f7caad7775b 100644
+--- a/pkgs/by-name/li/libdlcr/package.nix
++++ b/pkgs/by-name/li/libdlcr/package.nix
+@@ -36,7 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
  
    meta = {
-     description = "SELinux Reference Policy v2";
--    homepage = "http://userspace.selinuxproject.org";
-+    homepage = "https://github.com/SELinuxProject/refpolicy";
-     platforms = lib.platforms.linux;
-     inherit (semodule-utils.meta) maintainers;
-     license = lib.licenses.gpl2Only;
-diff --git a/pkgs/development/python-modules/gyp/default.nix b/pkgs/development/python-modules/gyp/default.nix
-index 9d7fe03783d8..cc57da1c399b 100644
---- a/pkgs/development/python-modules/gyp/default.nix
-+++ b/pkgs/development/python-modules/gyp/default.nix
-@@ -42,7 +42,7 @@ buildPythonPackage {
+     description = "Dragon Labs CR-8 Host Driver and Utilities";
+-    homepage = "https://dragnlabs.com/";
+     license = lib.licenses.lgpl3;
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ noderyos ];
+diff --git a/pkgs/by-name/me/meterbridge/package.nix b/pkgs/by-name/me/meterbridge/package.nix
+index ffcfeb7b142d..af7d5f6bc073 100644
+--- a/pkgs/by-name/me/meterbridge/package.nix
++++ b/pkgs/by-name/me/meterbridge/package.nix
+@@ -33,7 +33,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    meta = {
-     description = "Tool to generate native build files";
-     mainProgram = "gyp";
--    homepage = "https://gyp.gsrc.io";
-+    homepage = "https://chromium.googlesource.com/external/gyp";
-     license = lib.licenses.bsd3;
-     maintainers = [ ];
-   };
+     description = "Various meters (VU, PPM, DPM, JF, SCO) for Jack Audio Connection Kit";
+-    homepage = "http://plugin.org.uk/meterbridge/";
+     license = lib.licenses.gpl2;
+     platforms = lib.platforms.linux;
+     maintainers = [ lib.maintainers.nico202 ];
