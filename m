@@ -1,27 +1,27 @@
 From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] lib.options: add `optionToDoc`
-Date: Tue, 29 Dec 2026 02:29:30 +0000
-Message-ID: <553364.rc5081179554@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4580522252@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4580522252@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 02:29:31 +0000
+Message-ID: <553364.rc5081179690@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4584731192@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4584731192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5081179554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5081179690
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/lib/options.nix b/lib/options.nix
-> @@ -564,66 +575,459 @@ rec {
+> @@ -564,66 +575,480 @@ rec {
 > [...]
-> +  */
-> +  optionToDoc' =
-> +    {
-> +      mode ? "input",
-> +    }:
-> +    assert elem mode [
-> +      "input"
-> +      "output"
+> +          else if hasInfix "float" name || hasInfix "number" name then
+> +            mkLeaf {
+> +              type = "number";
+> +            }
+> +          else if
+> +            hasInfix "str" name
+> +            || elem name [
+> +              "lines"
 
-fair point, i haven't tried plugging the output into rjsf / jsonforms yet (only validated against draft 2020-12 metaschema with `check-jsonschema`). probably worth toning down the PR description too since the main goal here is a clean structural replacement for `optionAttrSetToDocList` rather than solving every form UX quirk upfront
+yeah true, `package` and `path` don't round-trip cleanly through json without extra glue on the consumer side (and we already leave `functionTo` unconstrained `{}` for the same reason). mapping `lines`/`path`/`package` to `string` is a best-effort fallback rather than claiming stock form output directly evaluates back to nix - maybe we should document that limitation explicitly (or leave `package` unconstrained like `functionTo`?)
