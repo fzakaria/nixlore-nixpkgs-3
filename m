@@ -1,56 +1,27 @@
-From: "Polyfloyd" <floyd@polyfloyd.nl>
+From: "GirardR1006" <GirardR1006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/perl: Add a note about shifted line numbers
-Date: Tue, 29 Dec 2026 15:10:55 +0000
-Message-ID: <608966.patch.8e289ce0557e@nixpkgs.nixlore.dev>
-In-Reply-To: <608966@nixpkgs.nixlore.dev>
-References: <608966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] captum: 0.8.0 -> 0.9.0
+Date: Tue, 29 Dec 2026 15:11:27 +0000
+Message-ID: <608962.c8189993711@nixpkgs.nixlore.dev>
+In-Reply-To: <608962@nixpkgs.nixlore.dev>
+References: <608962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608966/commits/8e289ce0557ebf914eed455ad62f13fdd1d14471
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608962#issuecomment-8189993711
+X-GitHub-Login: GirardR1006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/perl.section.md | 15 +++++++++++++++
- doc/redirects.json                       |  3 +++
- 2 files changed, 18 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/doc/languages-frameworks/perl.section.md b/doc/languages-frameworks/perl.section.md
-index dd95f3740837..f75e8e64c954 100644
---- a/doc/languages-frameworks/perl.section.md
-+++ b/doc/languages-frameworks/perl.section.md
-@@ -154,3 +154,18 @@ The output can be pasted into `pkgs/top-level/perl-packages.nix` or wherever els
- ### Cross-compiling modules {#ssec-perl-cross-compilation}
- 
- Nixpkgs has experimental support for cross-compiling Perl modules. In many cases, it will just work out of the box, even for modules with native extensions. Sometimes, however, the Makefile.PL for a module may (indirectly) import a native module. In that case, you will need to make a stub for that module that will satisfy the Makefile.PL and install it into `lib/perl5/site_perl/cross_perl/${perl.version}`. See the `postInstall` for `DBI` for an example.
-+
-+### Shifted line numbers in tests {#ssec-perl-shifted-line-numbers}
-+
-+`buildPerlPackage` packages modules with a line inserted after any shebang to insert the path of dependencies. Some Perl modules perform unit tests that rely on exact line numbering which will be broken by this extra line.
-+
-+When encountering such a situation, the best course of action is to simply remove the offending test in the `preCheck` hook like so:
-+
-+```nix
-+{
-+  preCheck = ''
-+    # Remove tests with hardcoded line numbers.
-+    rm t/test-exact-line-numbers.t
-+  '';
-+}
-+```
-diff --git a/doc/redirects.json b/doc/redirects.json
-index d08bbf7bac4a..18021fb27466 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -1001,6 +1001,9 @@
-   "ssec-cosmic-settings-fallback": [
-     "index.html#ssec-cosmic-settings-fallback"
-   ],
-+  "ssec-perl-shifted-line-numbers": [
-+    "index.html#ssec-perl-shifted-line-numbers"
-+  ],
-   "ssec-stdenv-dependencies": [
-     "index.html#ssec-stdenv-dependencies"
-   ],
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608962`
+Commit: `c5356f4b9ac561c78b0c5c30adee6aa39c321456`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- python314Packages.captum
