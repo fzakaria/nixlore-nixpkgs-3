@@ -1,71 +1,26 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] retroarch: 1.22.2 -> 1.22.2-unstable-2026-12-28, add darwin support
-Date: Tue, 29 Dec 2026 15:13:56 +0000
-Message-ID: <608778.c8190066041@nixpkgs.nixlore.dev>
-In-Reply-To: <608778@nixpkgs.nixlore.dev>
-References: <608778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP! Enhance library.md with usage examples
+Date: Tue, 29 Dec 2026 15:14:20 +0000
+Message-ID: <608967.r6546940182@nixpkgs.nixlore.dev>
+In-Reply-To: <608967@nixpkgs.nixlore.dev>
+References: <608967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608778#issuecomment-8190066041
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608967#pullrequestreview-6546940182
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review pr 608778 --package libretro.mgba --package libretro.mgba.standalone --package libretro.mesen-s.standalone --package ludo --package libretro.twenty-fortyeight.standalone --package libretro.mesen-s --package libretro.gambatte --package retroarch-bare --package retroarch --package libretro.twenty-fortyeight --package kodi-retroarch-advanced-launchers`
-Commit: `830d234e8e3e3d43492f86a3d7b8296bccea0e6a`
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
----
-### `x86_64-linux`
-
-  ✅ 11 packages built:
-
-- kodi-retroarch-advanced-launchers
-- libretro.mgba
-- libretro.mesen-s
-- libretro.gambatte
-- libretro.twenty-fortyeight
-- ludo
-- retroarch-bare
-- libretro.mesen-s.standalone
-- libretro.mgba.standalone
-- libretro.twenty-fortyeight.standalone
-- retroarch
-
----
-### `aarch64-linux`
-
-  ✅ 11 packages built:
-
-- kodi-retroarch-advanced-launchers
-- libretro.mesen-s
-- libretro.twenty-fortyeight
-- libretro.gambatte
-- libretro.mgba
-- ludo
-- retroarch-bare
-- libretro.mesen-s.standalone
-- libretro.twenty-fortyeight.standalone
-- retroarch
-- libretro.mgba.standalone
-
----
-### `aarch64-darwin`
-
-  ✅ 11 packages built:
-
-- kodi-retroarch-advanced-launchers
-- libretro.mesen-s
-- libretro.gambatte
-- libretro.mgba
-- libretro.twenty-fortyeight
-- libretro.mesen-s.standalone
-- ludo
-- retroarch
-- retroarch-bare
-- libretro.twenty-fortyeight.standalone
-- libretro.mgba.standalone
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
