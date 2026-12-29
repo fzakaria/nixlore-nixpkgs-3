@@ -1,29 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.{distrax,rlax}: relax flit-core build-system
-Date: Tue, 29 Dec 2026 16:27:09 +0000
-Message-ID: <608998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cavalcade: fix version for metadata check
+Date: Tue, 29 Dec 2026 16:49:08 +0000
+Message-ID: <609006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608998
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609006
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229162709.SDOsds22ZyI_n7jEwgxznlm6GZsq_IMSo_BSVmS0mtQ@z>
-
-Tracking: https://github.com/NixOS/nixpkgs/issues/607761
+Message-ID: <20261229164908.KPVA6CbotoAVViWphTKILkgLlRmZoKMQA4XBO7yQu4g@z>
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- Tracking: https://github.com/NixOS/nixpkgs/issues/607761
+
+https://github.com/user-attachments/assets/bd093845-cbac-4914-beac-ae5672a4b815
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +50,5 @@ Tracking: https://github.com/NixOS/nixpkgs/issues/607761
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608998
-base-commit: e0ac71e41891a4ae05334b667e491eb2a63735b2
+GitHub: https://github.com/NixOS/nixpkgs/pull/609006
+base-commit: e6910d3bb307cb59bd272b091c6b15dc3a518aa5
