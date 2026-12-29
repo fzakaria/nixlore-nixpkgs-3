@@ -1,53 +1,67 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deadlock-mod-manager: unpin pnpm_11_27_0
-Date: Tue, 29 Dec 2026 12:14:52 +0000
-Message-ID: <608906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deadlock-mod-manager: unpin pnpm_11_27_0
+Date: Tue, 29 Dec 2026 12:14:53 +0000
+Message-ID: <608906.patch.d8b1cfc8d98d@nixpkgs.nixlore.dev>
+In-Reply-To: <608906@nixpkgs.nixlore.dev>
+References: <608906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608906/commits/d8b1cfc8d98d01f5989c74435c7227f3e3ddedee
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`deadlock-mod-manager` and `deadlock-mod-manager-cef` don't evaluate on master, because `pnpm_11_27_0` is marked insecure.
-
-It's replaced by Tauri's `--ignore-version-mismatches`, same fix as in the packages `cc-switch` and `readest`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608906
-base-commit: a1bf10006ede7a31963af63b87a9e5681b6ab988
+ pkgs/by-name/de/deadlock-mod-manager/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/de/deadlock-mod-manager/package.nix b/pkgs/by-name/de/deadlock-mod-manager/package.nix
+index 6e2e47a14ab4..3ce01f28fce7 100644
+--- a/pkgs/by-name/de/deadlock-mod-manager/package.nix
++++ b/pkgs/by-name/de/deadlock-mod-manager/package.nix
+@@ -7,7 +7,7 @@
+   cargo-tauri,
+   cef-binary,
+   nodejs,
+-  pnpm_11_27_0,
++  pnpm_11,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   pkg-config,
+@@ -114,7 +114,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     rustPlatform.cargoSetupHook
+     nodejs
+     pnpmConfigHook
+-    pnpm_11_27_0
++    pnpm_11
+     pkg-config
+     protobuf
+     wrapGAppsHook3
+@@ -169,7 +169,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       version
+       src
+       ;
+-    pnpm = pnpm_11_27_0;
++    pnpm = pnpm_11;
+     fetcherVersion = 4;
+     sourceRoot = "source";
+     hash = "sha256-qgT14GNFoBCNMOIUWkmcuTYyMJ2nPtpuZ/+VNB2YwC8=";
+@@ -207,14 +207,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "cef"
+     "--config"
+     "src-tauri/tauri.cef.conf.json"
++    # The CEF lockfile pins older Rust crates than the npm packages
++    "--ignore-version-mismatches"
+   ];
+ 
+   env = {
+     VITE_API_URL = "https://api.deadlockmods.app";
+   }
+   // lib.optionalAttrs withCef {
+-    # Makes tauri-cli skip its npm/Rust version check, as when run via pnpm upstream
+-    npm_config_user_agent = "pnpm/${pnpm_11_27_0.version} npm/? node/v${nodejs.version} linux x64";
+     CEF_PATH = "${cefDist}";
+   };
+ 
