@@ -1,44 +1,52 @@
-From: "Olaoluwa Mustapha" <37044906+OlaoluwaM@users.noreply.github.com>
+From: =?utf-8?q?Richard_Tich=C3=BD?= <tichy@artify.zone>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chore(protonmail-desktop): Update desktop app to v1.17.0
-Date: Fri, 01 Jan 2027 03:48:06 +0000
-Message-ID: <610041.patch.fd4ad9a55206@nixpkgs.nixlore.dev>
-In-Reply-To: <610041@nixpkgs.nixlore.dev>
-References: <610041@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openttd{,-jgrpp}: fix license meta
+Date: Tue, 29 Dec 2026 03:08:08 +0000
+Message-ID: <608788.patch.aea906c34b47@nixpkgs.nixlore.dev>
+In-Reply-To: <608788@nixpkgs.nixlore.dev>
+References: <608788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610041/commits/fd4ad9a552066ebb65e03f8b6a7bafeca9149570
-X-GitHub-Login: OlaoluwaM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608788/commits/aea906c34b4733f05541caa0f63b69af4cabdcc3
+X-GitHub-Login: ArtifyCZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/protonmail-desktop/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changes the simplified GPLv2-only licensing to what the README.md file
+actually states.
 
-diff --git a/pkgs/by-name/pr/protonmail-desktop/package.nix b/pkgs/by-name/pr/protonmail-desktop/package.nix
-index 6b1bfe239da4..f5aaeb0f2b30 100644
---- a/pkgs/by-name/pr/protonmail-desktop/package.nix
-+++ b/pkgs/by-name/pr/protonmail-desktop/package.nix
-@@ -10,9 +10,9 @@
- }:
- let
-   mainProgram = "proton-mail";
--  version = "1.16.1";
--  linuxHash = "sha256-rM7M2dOMJoTwRXsIKJpKTbXO+GiODQw3G6d+YxI5wZ4=";
--  darwinHash = "sha256-nmkm1txsbKpUBPtLTpjZShK6MrIgGzPpOO9G+LtAvuk=";
-+  version = "1.17.0";
-+  linuxHash = "sha256-C2bo4l62bLzl1+iILG7rgpZ2BoGV3285Jd9eTOFSpgc=";
-+  darwinHash = "sha256-QtL1Yf6J5aAoCtjCgBnXGPrErIWxk+mfloGrAug4d9o=";
- in
- stdenv.mkDerivation {
-   pname = "protonmail-desktop";
-@@ -48,7 +48,7 @@ stdenv.mkDerivation {
-   preInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-     asar extract usr/lib/proton-mail/resources/app.asar tmp
-     rm usr/lib/proton-mail/resources/app.asar
--    substituteInPlace tmp/.webpack/main/index.js \
-+    substituteInPlace tmp/.webpack/main/index.cjs \
-       --replace-fail "process.resourcesPath" "'$out/share/proton-mail'"
-     asar pack tmp/ usr/lib/proton-mail/resources/app.asar
-     rm -fr tmp
+https://github.com/OpenTTD/OpenTTD/tree/c86acf0b05839aa7b973bef5f8591a60caa8a13a#30-licensing
+---
+ pkgs/by-name/op/openttd/package.nix | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/op/openttd/package.nix b/pkgs/by-name/op/openttd/package.nix
+index 87c9431b8520..300a869cb7c8 100644
+--- a/pkgs/by-name/op/openttd/package.nix
++++ b/pkgs/by-name/op/openttd/package.nix
+@@ -187,7 +187,24 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     homepage = "https://www.openttd.org/";
+     changelog = "https://cdn.openttd.org/openttd-releases/${finalAttrs.version}/changelog.md";
+-    license = lib.licenses.gpl2Only;
++    license =
++      let
++        inherit (lib.licenses) zlib; # Needs to be qualified due to conflicting name with the package dependency
++      in
++      with lib.licenses;
++      AND [
++        # Multiple licenses apply at once, mostly due to dependency vendoring
++        gpl2Only # the applied license, with some exceptions
++        zlib # src/3rdparty/squirrel, src/3rdparty/md5
++        mit # src/3rdparty/fmt, src/3rdparty/nlohmann, src/3rdparty/opengl, src/3rdparty/openttd_social_integration_api
++        boost # src/3rdparty/catch2
++        unicodeTOU # src/3rdparty/icu
++        (OR [
++          bsd2
++          cc0
++        ]) # src/3rdparty/monocypher
++        asl20 # src/3rdparty/llvm/CheckAtomic.cmake
++      ];
+     maintainers = with lib.maintainers; [
+       artifycz
+       jcumming
