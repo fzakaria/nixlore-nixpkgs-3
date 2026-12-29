@@ -1,17 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/h2o: fix typo in CapabilityBoundingSet
-Date: Tue, 29 Dec 2026 05:13:29 +0000
-Message-ID: <608611.r6540388167@nixpkgs.nixlore.dev>
-In-Reply-To: <608611@nixpkgs.nixlore.dev>
-References: <608611@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sequoia-sq
+Date: Tue, 29 Dec 2026 05:13:31 +0000
+Message-ID: <608749.c8175162748@nixpkgs.nixlore.dev>
+In-Reply-To: <608749@nixpkgs.nixlore.dev>
+References: <608749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608611#pullrequestreview-6540388167
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608749#issuecomment-8175162748
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: toastal <toastal@users.noreply.github.com>
+Already fixed in #606973.
