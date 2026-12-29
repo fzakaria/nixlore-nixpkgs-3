@@ -1,17 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SaDaNa2026" <SaDaNa2026@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lerobot: 0.7.0 -> 0.7.1
-Date: Tue, 29 Dec 2026 17:57:25 +0000
-Message-ID: <609017.r6549107434@nixpkgs.nixlore.dev>
-In-Reply-To: <609017@nixpkgs.nixlore.dev>
-References: <609017@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.pymupdf
+Date: Tue, 29 Dec 2026 17:58:11 +0000
+Message-ID: <609003.c8194809973@nixpkgs.nixlore.dev>
+In-Reply-To: <609003@nixpkgs.nixlore.dev>
+References: <609003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609017#pullrequestreview-6549107434
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/609003#issuecomment-8194809973
+X-GitHub-Login: SaDaNa2026
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Thanks for your quick answer, and sorry that I bothered you with an issue from a different package.
