@@ -1,17 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftPackages.swiftpmHook: pass framework search paths to the linker
-Date: Tue, 29 Dec 2026 15:47:42 +0000
-Message-ID: <608940.c8191064055@nixpkgs.nixlore.dev>
-In-Reply-To: <608940@nixpkgs.nixlore.dev>
-References: <608940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] qt6: fix cross for most modules
+Date: Tue, 29 Dec 2026 15:48:04 +0000
+Message-ID: <550761.rc5087844797@nixpkgs.nixlore.dev>
+In-Reply-To: <550761.rc5066083408@nixpkgs.nixlore.dev>
+References: <550761@nixpkgs.nixlore.dev> <550761.rc5066083408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608940#issuecomment-8191064055
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r5087844797
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Technically, this is a breaking change, but we probably want to defer as late as possible, so it seems reasonable.
+> diff --git a/pkgs/development/libraries/qt-6/qtModule.nix b/pkgs/development/libraries/qt-6/qtModule.nix
+> @@ -17,6 +19,52 @@ let
+> [...]
+>    src = args.src or srcs.${pname}.src;
+> +  isCrossBuild = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+> +  # The CMake packages of build tools that modules install, and that builds
+> +  # against them have to be pointed at, see ./hooks/qt-cmake-tools-hook.sh.
+> +  # These are only the packages of runnable tools: a module's library packages,
+> +  # such as Qt6ShaderTools or Qt6UiTools, must keep coming from the module built
+> +  # for the host platform.
+> +  cmakeToolsPackages = {
 
-@Samasaur1 @booxter ?
+OK, good idea. Done.
