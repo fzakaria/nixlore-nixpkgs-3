@@ -1,57 +1,17 @@
-From: "fazzi" <faaris.ansari@proton.me>
+From: "tomhesse" <tomhesse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpd-notification: 0.9.4 -> 0.10.0
-Date: Tue, 29 Dec 2026 20:31:53 +0000
-Message-ID: <609097.patch.53c017ca6401@nixpkgs.nixlore.dev>
-In-Reply-To: <609097@nixpkgs.nixlore.dev>
-References: <609097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sonarr, radarr, prowlarr: let Nix handle updates
+Date: Tue, 29 Dec 2026 20:32:15 +0000
+Message-ID: <604374.c8198996084@nixpkgs.nixlore.dev>
+In-Reply-To: <604374@nixpkgs.nixlore.dev>
+References: <604374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609097/commits/53c017ca6401cf84fd53f1c647e053de3bd109dd
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374#issuecomment-8198996084
+X-GitHub-Login: tomhesse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpd-notification/package.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+> Tested and this PR sets everything to "External" for me. The module can already set `UPDATE__MECHANISM=external` but *arr apps ignore it due to requiring a case-sensitive "External". It's a bug for sure, but not sure what should happen to that variable when this lands.
 
-diff --git a/pkgs/by-name/mp/mpd-notification/package.nix b/pkgs/by-name/mp/mpd-notification/package.nix
-index 345fee823947..06518093125f 100644
---- a/pkgs/by-name/mp/mpd-notification/package.nix
-+++ b/pkgs/by-name/mp/mpd-notification/package.nix
-@@ -3,9 +3,7 @@
-   stdenv,
-   pkg-config,
-   fetchFromGitHub,
--  file,
-   iniparser,
--  ffmpeg,
-   libnotify,
-   libmpdclient,
-   discount,
-@@ -15,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mpd-notification";
--  version = "0.9.4";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "eworm-de";
-     repo = "mpd-notification";
-     rev = finalAttrs.version;
--    hash = "sha256-MzQX4rR+aGUNkKCGE+NuFTOM1TnPvT1dgYqSXZOD+GA=";
-+    hash = "sha256-/0vAHbyNhFk0Hw+TnhCixmdfZCyrMFeqrfsthW//ss8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -32,8 +30,6 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     iniparser
-     libnotify
--    file
--    ffmpeg
-     libmpdclient
-   ]
-   ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform systemdLibs) [
+Thanks for testing. I think keeping the variable as is for now and fixing the casing in a follow-up PR would be the best solution. When `package_info` is in place, the default `external` is redundant. It might even be a good idea to drop the `builtIn` value as this never worked on Nix-based systems because of the read-only store. The follow-up could make the option default to `null`.
