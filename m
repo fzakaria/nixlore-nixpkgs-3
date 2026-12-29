@@ -1,19 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] ollama: fix cuda build
-Date: Tue, 29 Dec 2026 13:06:23 +0000
-Message-ID: <608899.r6545243753@nixpkgs.nixlore.dev>
-In-Reply-To: <608899@nixpkgs.nixlore.dev>
-References: <608899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] treewide: fix dead homepages
+Date: Tue, 29 Dec 2026 13:06:38 +0000
+Message-ID: <608802.c8186470272@nixpkgs.nixlore.dev>
+In-Reply-To: <608802@nixpkgs.nixlore.dev>
+References: <608802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608899#pullrequestreview-6545243753
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608802#issuecomment-8186470272
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@thunze The gtkmm domain was hijacked after upstream stopped renewing it. I confirmed this with upstream a while back, see https://github.com/NixOS/nixpkgs/pull/582372
 
-This fixes `NIXPKGS_ALLOW_UNFREE=1 nix-build -A ollama.tests`.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+I missed glibmm back then.
