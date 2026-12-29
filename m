@@ -1,56 +1,39 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] eigen_5: enable strictDeps, structuredAttrs, clean doc; eigen{,_5}: add *ConfigModules and tests
-Date: Tue, 29 Dec 2026 01:02:28 +0000
-Message-ID: <608758@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] eigen_5: clean up doc output
+Date: Tue, 29 Dec 2026 01:02:33 +0000
+Message-ID: <608758.patch.4ce3f59eec2a@nixpkgs.nixlore.dev>
+In-Reply-To: <608758@nixpkgs.nixlore.dev>
+References: <608758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608758/commits/4ce3f59eec2a0a49f129b29068474cb1c5c707fa
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229010228.zBWyBMOJTUtqKmx_gthh-ox3g4XW_A-jPA_1uuWdC4w@z>
-
-No change in CA hash of `$out` of `eigen_5`.
-
-I tried to diffoscope `$doc` but it barfed on a bunch of files, which is how I found that there are a lot of build artifacts in that output. Removing `CMakeFiles` dirs saves ~100MB and brings it down to ~240MB.
-
-With the build time of the "docs" (lots of small programs) and size of the output I'm not sure sure that `withDoc ? true` as a default is the most sensible choice here.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608758
-base-commit: a2c9f8b259395ffd92036a1d779512dfcb6ed1c7
+ pkgs/by-name/ei/eigen_5/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/ei/eigen_5/package.nix b/pkgs/by-name/ei/eigen_5/package.nix
+index f2886ad5e512..fe73ba71b604 100644
+--- a/pkgs/by-name/ei/eigen_5/package.nix
++++ b/pkgs/by-name/ei/eigen_5/package.nix
+@@ -63,6 +63,16 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake --build . -t install-doc
+   '';
+ 
++  preFixup = lib.optionalString withDoc ''
++    # Remove ~100MB worth of junk
++    rm -rf $doc/share/doc/Eigen3/{examples,snippets,special_examples,}/CMakeFiles
++    find $doc -name "cmake_install.cmake" -delete
++    find $doc -name "Makefile" -delete
++    rm $doc/share/doc/Eigen3/html/eigen-doc.tgz
++    # Ensure that all examples have source file + executable + example output
++    cp ../doc/examples/*.cpp $doc/share/doc/Eigen3/examples
++  '';
++
+   # tests are super long and mostly flaky
+   doCheck = false;
+ 
