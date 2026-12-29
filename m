@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] nixos/lix-remote-build: fix broken eval
-Date: Tue, 29 Dec 2026 10:32:11 +0000
-Message-ID: <608871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/lix: add failing test
+Date: Tue, 29 Dec 2026 10:32:12 +0000
+Message-ID: <608871.patch.228b2c48c875@nixpkgs.nixlore.dev>
+In-Reply-To: <608871@nixpkgs.nixlore.dev>
+References: <608871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608871/commits/228b2c48c8756f05cdacfa2cb80ca3fac85c94d1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597618.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 543bcc83fdb7deff195cd683ea3213a30cde3787)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608871
-base-commit: ed4e6c10b520cde7d9fff00bf8a1b852c4de8c58
+ nixos/tests/lix.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/nixos/tests/lix.nix b/nixos/tests/lix.nix
+index 3cc46d9c7778..6277dff30b5b 100644
+--- a/nixos/tests/lix.nix
++++ b/nixos/tests/lix.nix
+@@ -22,6 +22,21 @@
+       nix.package = lib.mkForce pkgs.lixPackageSets.lix_2_96.lix;
+     };
+   };
++
++  nodes.build-machines = { pkgs, ... }: {
++    nix.enable = true;
++
++    nix.package = pkgs.lix;
++
++    lix.buildMachines.machines.simple = {
++      enable = true;
++      jobs = 1;
++      uri = "ssh-ng://0.0.0.0:2922";
++      system-types = [ "x86_64-linux" ];
++      ssh-public-host-key = "ssh-ed25519 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
++    };
++  };
++
+   testScript = ''
+     start_all()
+     machine.wait_for_unit("sockets.target")
