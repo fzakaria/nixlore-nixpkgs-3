@@ -1,38 +1,17 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] driftmusic: 1.7.0 -> 1.8.0
-Date: Tue, 29 Dec 2026 20:05:11 +0000
-Message-ID: <607686.rc5090545258@nixpkgs.nixlore.dev>
-In-Reply-To: <607686.patch.4239e694a449@nixpkgs.nixlore.dev>
-References: <607686@nixpkgs.nixlore.dev> <607686.patch.4239e694a449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo: fix build platform perl shebang in load_txi_modules
+Date: Tue, 29 Dec 2026 20:12:05 +0000
+Message-ID: <563049.r6550785854@nixpkgs.nixlore.dev>
+In-Reply-To: <563049@nixpkgs.nixlore.dev>
+References: <563049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607686#discussion_r5090545258
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563049#pullrequestreview-6550785854
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229200511.vN4lBwgdK_b0Vw18C7rhU0e7tFfS7F2g53MLPO6dZ1o@z>
 
-> diff --git a/pkgs/by-name/dr/driftmusic/package.nix b/pkgs/by-name/dr/driftmusic/package.nix
-> @@ -32,11 +41,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
->            yt-dlp
->          ]
->        }
-> +
-> +    installShellCompletion --cmd drift \
-> +      --bash <($out/bin/drift --completions bash) \
-> +      --zsh <($out/bin/drift --completions zsh) \
-> +      --fish <($out/bin/drift --completions fish)
+Approved.
 
-according to your changelog:
-```
-- Shell completions: `drift --completions <shell>` prints a completion script
-  for bash, zsh, fish, elvish or powershell.
-```
-and in nixpkgs, when grepping for `installShellCompletion(` we find:
-```
-# installShellCompletion [--cmd <name>] ([--bash|--fish|--nushell|--powershell|--zsh] [--name <name>] <path>)...
-```
-while I'm not sure how the function works with shells not listed there, powershell is missing so it would be nice to add it
-
-there's no `--elvish` in nixpkgs so I'm assuming it's best not to add that
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
