@@ -1,25 +1,55 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/audiobookshelf: harden systemd service
-Date: Tue, 29 Dec 2026 04:13:55 +0000
-Message-ID: <608527.rc5081794827@nixpkgs.nixlore.dev>
-In-Reply-To: <608527.patch.a1b414278bac@nixpkgs.nixlore.dev>
-References: <608527@nixpkgs.nixlore.dev> <608527.patch.a1b414278bac@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] basalt-llm: 0.11.0 -> 0.12.0
+Date: Tue, 29 Dec 2026 09:50:03 +0000
+Message-ID: <608862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608527#discussion_r5081794827
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608862
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229041355.LFfwa7vThuoERJdUokqBenY38d7xWGnk_CsTAjSRlGs@z>
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-> @@ -54,14 +50,12 @@
->    - Rebuild existing containers with `--ssh` to authorize the new key, and update scripts that read the key from the old path `/tmp/extra-container-ssh`.
->    - Before rebuilding a container that set `extra.enableSSH = true` and was built without `--ssh`, check it for unknown keys as described in the [changelog](https://github.com/extra-container/extra-container/blob/v1.1.0/CHANGELOG.md).
->  
-> +- The [audiobookshelf](#opt-services.audiobookshelf.enable) systemd service has been security hardened. If you are storing/accessing data in `/home`, you will need to adjust the `ProtectHome=` option.
 
-```suggestion
-- The [audiobookshelf](#opt-services.audiobookshelf.enable) systemd service has been security hardened. If you are storing/accessing data in `/home`, you will need to set `systemd.services.audiobookshelf.serviceConfig.ProtectHome = false` in your config otherwise audiobookshelf will silently fail to access any data.
-```
+Diff: https://github.com/jesdga95/basalt/compare/v0.11.0...v0.12.0
+Changelog: https://github.com/jesdga95/basalt/releases/tag/v0.12.0
+
+cc @ConnorBaker @SomeoneSerge @YorikSar @samuela @81reap @ethancedwards8
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608862
+base-commit: a65b900cf5a1d3ad83c773a8abe0cd3093c4628d
