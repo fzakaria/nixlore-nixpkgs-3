@@ -1,25 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] openssh: clean up and move to by-name
-Date: Tue, 29 Dec 2026 23:09:41 +0000
-Message-ID: <608718.rc5092186730@nixpkgs.nixlore.dev>
-In-Reply-To: <608718.rc5090668007@nixpkgs.nixlore.dev>
-References: <608718@nixpkgs.nixlore.dev> <608718.rc5090668007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xknxproject: 3.12.0 -> 3.12.1
+Date: Tue, 29 Dec 2026 23:33:04 +0000
+Message-ID: <609152.merged.1798587184@nixpkgs.nixlore.dev>
+In-Reply-To: <609152@nixpkgs.nixlore.dev>
+References: <609152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718#discussion_r5092186730
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609152
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229230941.E3JaDxN8EAlDBGfT8IbdEiwa7KkTahtM0J8vak81Vlo@z>
 
-> diff --git a/pkgs/by-name/op/openssh/generic.nix b/pkgs/by-name/op/openssh/generic.nix
-> @@ -58,7 +58,13 @@ assert withAudit -> stdenv.hostPlatform.isLinux;
->  assert withFIDO -> withSecurityKey;
->  
->  stdenv.mkDerivation (finalAttrs: {
-> -  inherit pname version src;
-> +  inherit pname version;
-> +  pos = builtins.unsafeGetAttrPos "version" args;
-
-Oh interesting, did not know. Makes sense, though.
+Merged into master as 0a961f2ba865a8881a7689536f72d7a37a9b0c9b.
