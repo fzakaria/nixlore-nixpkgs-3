@@ -1,28 +1,18 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] swayward: init at 26.12.2
-Date: Tue, 29 Dec 2026 14:21:42 +0000
-Message-ID: <608924.rc5086896803@nixpkgs.nixlore.dev>
-In-Reply-To: <608924.patch.322a35110e02@nixpkgs.nixlore.dev>
-References: <608924@nixpkgs.nixlore.dev> <608924.patch.322a35110e02@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 14:32:19 +0000
+Message-ID: <608924.r6546105097@nixpkgs.nixlore.dev>
+In-Reply-To: <608924@nixpkgs.nixlore.dev>
+References: <608924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608924#discussion_r5086896803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608924#pullrequestreview-6546105097
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229142142.Q00oWJ8yAbuWyJsx4ScrOvhD885LS0O_r93A8jm-gNQ@z>
+Message-ID: <20261229143219.h1Y_X0jqixDkzDfPE1DueWGxPWtR0Z6Df788GRSg_C8@z>
 
-> diff --git a/pkgs/by-name/sw/swayward/package.nix b/pkgs/by-name/sw/swayward/package.nix
-> @@ -0,0 +1,144 @@
-> [...]
-> +      --bash <($out/bin/swayward completions bash) \
-> +      --fish <($out/bin/swayward completions fish) \
-> +      --nushell <($out/bin/swayward completions nushell) \
-> +      --zsh <($out/bin/swayward completions zsh)
-> +
-> +    install -Dm755 contrib/sway-to-kdl $out/bin/swayward-sway-to-kdl
-> +    install -Dm644 resources/swayward.desktop -t $out/share/wayland-sessions
-> +    install -Dm644 resources/swayward-portals.conf -t $out/share/xdg-desktop-portal
+Changes requested.
 
-this looks like a `cmakeFlag`. maybe you want to add a `cmakeFlags` attribute.
+A some beginner mistakes, I’d say. Definitely need to be addressed.
