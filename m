@@ -1,24 +1,57 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] lidarr: fix connections to Jellyfin 12+
-Date: Tue, 29 Dec 2026 21:10:57 +0000
-Message-ID: <609122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lidarr: fix connections to Jellyfin 12+
+Date: Tue, 29 Dec 2026 21:10:58 +0000
+Message-ID: <609122.patch.3f7802b1964a@nixpkgs.nixlore.dev>
+In-Reply-To: <609122@nixpkgs.nixlore.dev>
+References: <609122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609122/commits/3f7802b1964a732b2c02a7d6d2d72f183e8fa171
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #602548.
+Jellyfin 12 dropped the /mediabrowser prefix and the
+X-MediaBrowser-Token header.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 394b1bf7d70de41cc7976b5716671f2640b02039)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609122
-base-commit: 6b74742d2134d656cdaa6a875717b4055320c0df
+ pkgs/by-name/li/lidarr/package.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/by-name/li/lidarr/package.nix b/pkgs/by-name/li/lidarr/package.nix
+index 31c09e739fe3..742ef818452e 100644
+--- a/pkgs/by-name/li/lidarr/package.nix
++++ b/pkgs/by-name/li/lidarr/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
++  fetchpatch,
+   buildDotnetModule,
+   dotnetCorePackages,
+   sqlite,
+@@ -31,6 +32,22 @@ buildDotnetModule (finalAttrs: {
+     hash = "sha256-vazxW5aYlUjXo2SNSyspc+hk1HoLHI0brbm7e/qSrk0=";
+   };
+ 
++  patches = [
++    # Fix connections to Jellyfin 12+ (https://github.com/Lidarr/Lidarr/pull/6101).
++    (fetchpatch {
++      url = "https://github.com/Lidarr/Lidarr/commit/608e166d9f678e94a1d36443b9375adc90a9fa23.patch";
++      hash = "sha256-3EaTimNFKhqwPk+LofdSPq7B/aCmuU7l8s86aeZKHfU=";
++    })
++    (fetchpatch {
++      url = "https://github.com/Lidarr/Lidarr/commit/f03db6a885f3ef1bef4b1d5c4f1e6d2a1ec8d8b6.patch";
++      hash = "sha256-JIZk1NEBhHs0hWQTqFx+evOFyziW5mwMIGPfkzT2y5w=";
++    })
++    (fetchpatch {
++      url = "https://github.com/Lidarr/Lidarr/commit/77de65260250020be99e417b027752b1f1730c08.patch";
++      hash = "sha256-xa11hiJDbzRPhzeTQrLjz0xZ6Rz4gemyl0HLC7UDdv4=";
++    })
++  ];
++
+   postPatch = ''
+     mv src/NuGet.config NuGet.Config
+     rm -r src/Runtimes
