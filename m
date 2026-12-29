@@ -1,29 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiovlc: 0.8.0 -> 0.17.6
-Date: Tue, 29 Dec 2026 22:21:46 +0000
-Message-ID: <609160.c8201789862@nixpkgs.nixlore.dev>
-In-Reply-To: <609160@nixpkgs.nixlore.dev>
-References: <609160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] kavita: 0.9.1.4 -> 0.9.2
+Date: Tue, 29 Dec 2026 22:21:59 +0000
+Message-ID: <609172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609160#issuecomment-8201789862
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609172
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #607706.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 609160`
-Commit: `f661f1ba4d8759b3eed55a745ad6337314a43635`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python314Packages.aiovlc
-- python315Packages.aiovlc
-- tests.home-assistant-components.vlc_telnet
+GitHub: https://github.com/NixOS/nixpkgs/pull/609172
+base-commit: 98f27b1973ce7c64b52ef5279b443ac8ce8a93b1
