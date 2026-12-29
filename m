@@ -1,50 +1,28 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/epmd: add socket activation test
-Date: Tue, 29 Dec 2026 20:49:57 +0000
-Message-ID: <609107.patch.b8d1ec308ff0@nixpkgs.nixlore.dev>
-In-Reply-To: <609107@nixpkgs.nixlore.dev>
-References: <609107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.mypyllant: 0.9.27 -> 0.9.28
+Date: Tue, 29 Dec 2026 20:50:02 +0000
+Message-ID: <609101.c8199456138@nixpkgs.nixlore.dev>
+In-Reply-To: <609101@nixpkgs.nixlore.dev>
+References: <609101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609107/commits/b8d1ec308ff0c0c4b4efbbf97bd84a5c17447c8f
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609101#issuecomment-8199456138
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-By: OpenAI GPT-6.2 Sol in omp/19.8.14
----
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/epmd.nix      | 11 +++++++++++
- 2 files changed, 12 insertions(+)
- create mode 100644 nixos/tests/epmd.nix
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 7a49c26188bd..d9944ca3b10a 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -629,6 +629,7 @@ in
-     imports = [ ./envoy.nix ];
-     _module.args.envoyPackage = pkgs.envoy-bin;
-   };
-+  epmd = runTest ./epmd.nix;
-   ergo = runTest ./ergo.nix;
-   ergochat = runTest ./ergochat.nix;
-   ersatztv = runTest ./ersatztv.nix;
-diff --git a/nixos/tests/epmd.nix b/nixos/tests/epmd.nix
-new file mode 100644
-index 000000000000..d7784b72b970
---- /dev/null
-+++ b/nixos/tests/epmd.nix
-@@ -0,0 +1,11 @@
-+{
-+  name = "epmd";
-+
-+  nodes.machine.services.epmd.enable = true;
-+
-+  testScript = { nodes, ... }: ''
-+    machine.wait_for_unit("epmd.socket")
-+    machine.succeed("${nodes.machine.services.epmd.package}/bin/epmd -names | grep -Fx 'epmd: up and running on port 4369 with data:'")
-+    machine.wait_for_unit("epmd.service")
-+  '';
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609101`
+Commit: `a29f562ca4ca60eb11076ea9f310ca82179ca57b`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.mypyllant
+- home-assistant-custom-components.mypyllant
