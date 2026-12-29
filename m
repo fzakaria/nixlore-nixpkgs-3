@@ -1,15 +1,18 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] picocrypt-ng: fix build with go 1.27
-Date: Tue, 29 Dec 2026 17:45:53 +0000
-Message-ID: <608858.c8194467577@nixpkgs.nixlore.dev>
-In-Reply-To: <608858@nixpkgs.nixlore.dev>
-References: <608858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] driftmusic: 1.7.0 -> 1.8.0
+Date: Tue, 29 Dec 2026 17:46:42 +0000
+Message-ID: <607686.c8194491222@nixpkgs.nixlore.dev>
+In-Reply-To: <607686@nixpkgs.nixlore.dev>
+References: <607686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608858#issuecomment-8194467577
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607686#issuecomment-8194491222
+X-GitHub-Login: Jerryx0709
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+>Shell completions: drift --completions <shell> prints a completion script
+for bash, zsh, fish, elvish or powershell.
+
+I think we can setup the completions in `postInstall` directly
