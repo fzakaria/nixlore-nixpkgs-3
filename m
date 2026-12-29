@@ -1,15 +1,19 @@
-From: "MishowHD" <MishowHD@users.noreply.github.com>
+From: "jdannenberg" <jdannenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.11] dux-shell: patch security fixes from 2.2.0
-Date: Tue, 29 Dec 2026 08:59:29 +0000
-Message-ID: <608090.c8180213766@nixpkgs.nixlore.dev>
-In-Reply-To: <608090@nixpkgs.nixlore.dev>
-References: <608090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] peergos: 1.43.0 -> 1.50.0
+Date: Tue, 29 Dec 2026 09:00:00 +0000
+Message-ID: <608840.c8180226387@nixpkgs.nixlore.dev>
+In-Reply-To: <608840@nixpkgs.nixlore.dev>
+References: <608840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608090#issuecomment-8180213766
-X-GitHub-Login: MishowHD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608840#issuecomment-8180226387
+X-GitHub-Login: jdannenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.2.0 removes the .quickshell.package module options and changes dux-files to enable the setuid pkexec wrapper by default, so it's not fully backwards-compatible; 2.2.1 is also pending in #604588. I'd keep the targeted security backport in #608090.
+So this is a manual backport done per https://github.com/NixOS/nixpkgs/pull/605389#issuecomment-8166920381.
+
+**For the commiters: Not sure everything is right commit (message) wise. I also don't understand what @nixpkgs-commit-check wants from me.**
+
+From a package maintainer / _peergos_ perspective this looks fine. @raspher  I think we should get that approved as well.
