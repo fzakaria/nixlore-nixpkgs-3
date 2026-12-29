@@ -1,16 +1,15 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] omniroute: 3.8.55 -> 3.8.56
-Date: Tue, 29 Dec 2026 11:36:45 +0000
-Message-ID: <608879.c8184170221@nixpkgs.nixlore.dev>
-In-Reply-To: <608879@nixpkgs.nixlore.dev>
-References: <608879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.azahar: init at 2127.1.1
+Date: Tue, 29 Dec 2026 11:37:20 +0000
+Message-ID: <608889.c8184184187@nixpkgs.nixlore.dev>
+In-Reply-To: <608889@nixpkgs.nixlore.dev>
+References: <608889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608879#issuecomment-8184170221
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608889#issuecomment-8184184187
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think GitHub has a hiccup in the CI checks. Let's try this again.
-@NixOS/nixpkgs-merge-bot merge
+https://github.com/user-attachments/assets/0356bd46-5304-4d28-b3d4-a8a6534aca14
