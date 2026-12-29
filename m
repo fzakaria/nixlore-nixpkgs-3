@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.furo.passthru.web: enable strictDeps, enable structuredAttrs
-Date: Tue, 29 Dec 2026 20:50:02 +0000
-Message-ID: <609103.closed.1798577402@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 20:50:04 +0000
+Message-ID: <609103.reopened.1798577404@nixpkgs.nixlore.dev>
 In-Reply-To: <609103@nixpkgs.nixlore.dev>
 References: <609103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
