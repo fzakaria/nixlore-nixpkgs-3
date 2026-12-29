@@ -1,64 +1,55 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "kinnrai" <kinnrai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.noods: init at 0-unstable-2026-06-28
-Date: Tue, 29 Dec 2026 13:56:14 +0000
-Message-ID: <608939.patch.1d5f3eee4832@nixpkgs.nixlore.dev>
-In-Reply-To: <608939@nixpkgs.nixlore.dev>
-References: <608939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swiftPackages.swiftpmHook: pass framework search paths to the linker
+Date: Tue, 29 Dec 2026 13:56:23 +0000
+Message-ID: <608940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608939/commits/1d5f3eee48322d3da1aaa2251c3964b64eff7f07
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608940
+X-GitHub-Login: kinnrai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- .../li/libretroPackages/cores/noods.nix       | 24 +++++++++++++++++++
- pkgs/by-name/li/libretroPackages/packages.nix |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/li/libretroPackages/cores/noods.nix
+I ran into this while [building `mas` from source](https://github.com/NixOS/nixpkgs/pull/573304) with Swift 6.4.2. Swift Build couldn't find `CommerceKit` even with `apple-sdk.privateFrameworksHook` enabled, so I temporarily switched to `--build-system=native` in that PR.
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/noods.nix b/pkgs/by-name/li/libretroPackages/cores/noods.nix
-new file mode 100644
-index 000000000000..da9e60460448
---- /dev/null
-+++ b/pkgs/by-name/li/libretroPackages/cores/noods.nix
-@@ -0,0 +1,24 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  mkLibretroCore,
-+}:
-+mkLibretroCore (finalAttrs: {
-+  core = "noods";
-+  version = "0-unstable-2026-06-28";
-+
-+  src = fetchFromGitHub {
-+    owner = "jonian";
-+    repo = "libretro-noods";
-+    rev = "9a2665306927ede64f4b5c109df79f4015607dbc";
-+    hash = "sha256-hr5nicSSzApmkgEjtyfn9DPtKrez/nVDiRv2VfMzzPM=";
-+  };
-+
-+  makeFlags = [ "GIT_VERSION=${builtins.substring 0 7 finalAttrs.src.rev}" ];
-+
-+  meta = {
-+    description = "Port of NooDS to libretro";
-+    homepage = "https://github.com/jonian/libretro-noods";
-+    license = lib.licenses.gpl3Plus;
-+  };
-+})
-diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
-index d030862e2ed5..351d2e08e986 100644
---- a/pkgs/by-name/li/libretroPackages/packages.nix
-+++ b/pkgs/by-name/li/libretroPackages/packages.nix
-@@ -148,6 +148,8 @@ lib.makeScope newScope (self: {
- 
-   nestopia = self.callPackage ./cores/nestopia.nix { };
- 
-+  noods = self.callPackage ./cores/noods.nix { };
-+
-   np2kai = self.callPackage ./cores/np2kai.nix { };
- 
-   nxengine = self.callPackage ./cores/nxengine.nix { };
+`makeSwiftPMFindLibs` runs before `privateFrameworksHook` adds the framework search paths during `preConfigure`. This moves flag collection from `postHooks` to `preBuildHooks` so it also picks up paths added during configuration, and forwards `-F` flags from `NIX_LDFLAGS` to the linker.
+
+I've added a regression test that links against `CommerceKit`. With the [fix for codeless bundle signing in sigtool](https://github.com/kinnrai/sigtool/commit/a6ae2bf13a7c97e1ed78449cec1479354ece22d7), I was also able to build `mas` and run all 13 tests with Swift Build.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608940
+base-commit: 2a423e655ee54d5e898f0e41c013caa8d9b17038
