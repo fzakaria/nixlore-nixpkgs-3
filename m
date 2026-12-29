@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python3Packages.fast-array-utils: 1.6.0 -> 1.7.0
-Date: Tue, 29 Dec 2026 20:23:59 +0000
-Message-ID: <609091.patch.e20e621cf14d@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python3Packages.verilogae: fix build
+Date: Tue, 29 Dec 2026 20:24:00 +0000
+Message-ID: <609091.patch.6a4d4a52cc41@nixpkgs.nixlore.dev>
 In-Reply-To: <609091@nixpkgs.nixlore.dev>
 References: <609091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609091/commits/e20e621cf14ddf46d3c9828b1b9afba55add93a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609091/commits/6a4d4a52cc4110b99f2b998dc5d6e7bd3b50b354
 X-GitHub-Login: charmoniumQ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/development/python-modules/fast-array-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/verilogae/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fast-array-utils/default.nix b/pkgs/development/python-modules/fast-array-utils/default.nix
-index 1e5a90badf48..0a5dd4e3c2ba 100644
---- a/pkgs/development/python-modules/fast-array-utils/default.nix
-+++ b/pkgs/development/python-modules/fast-array-utils/default.nix
-@@ -34,14 +34,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fast-array-utils";
--  version = "1.6.0";
-+  version = "1.7.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "scverse";
-     repo = "fast-array-utils";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-STsaA92UJN590tAcTxbmcbPKmfVxx5KyFXopBBqrMv4=";
-+    hash = "sha256-6yL1Hr9pbWJ3YkvrCZdnzgNR/VVmrVayo+Q8OfaHPbA=";
-   };
- 
-   # hatch-min-requirements tries to talk to PyPI by default. See https://github.com/tlambert03/hatch-min-requirements?tab=readme-ov-file#environment-variables.
+diff --git a/pkgs/development/python-modules/verilogae/default.nix b/pkgs/development/python-modules/verilogae/default.nix
+index b94dc0a15dc2..92645ca23277 100644
+--- a/pkgs/development/python-modules/verilogae/default.nix
++++ b/pkgs/development/python-modules/verilogae/default.nix
+@@ -8,12 +8,15 @@
+   cargo,
+   rustc,
+   pkg-config,
+-  llvmPackages,
++  llvmPackages_22,
+   libxml2,
+   ncurses,
+   zlib,
+ }:
+-
++let
++  # pin to llvmPackages_22 because it errors with 23, https://hydra.nixos.org/build/358330535/log
++  llvmPackages = llvmPackages_22;
++in
+ buildPythonPackage.override { stdenv = llvmPackages.stdenv; } rec {
+   pname = "verilogae";
+   version = "24.0.2mob-unstable-2026-12-02";
