@@ -1,15 +1,16 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "42willow" <42willow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] mattermost: 11.7.16 -> 11.7.18
-Date: Tue, 29 Dec 2026 03:10:59 +0000
-Message-ID: <608725.merged.1798513859@nixpkgs.nixlore.dev>
-In-Reply-To: <608725@nixpkgs.nixlore.dev>
-References: <608725@nixpkgs.nixlore.dev>
+Subject: Re: paperless-ngx: PDF conversion fails due to gotenberg version
+Date: Tue, 29 Dec 2026 03:11:12 +0000
+Message-ID: <598858.c8172642726@nixpkgs.nixlore.dev>
+In-Reply-To: <598858@nixpkgs.nixlore.dev>
+References: <598858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608725
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598858#issuecomment-8172642726
+X-GitHub-Login: 42willow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 35c346ddd358e403321822ce8bc5dd46e1a5fbf3.
+Gotenberg 9 was merged into the dev branch a couple days ago, yay!
+https://github.com/paperless-ngx/paperless-ngx/pull/15156
