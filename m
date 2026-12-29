@@ -1,24 +1,45 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "martintrojer" <martintrojer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niri: 26.04 -> 26.12
-Date: Tue, 29 Dec 2026 14:30:59 +0000
-Message-ID: <608936.rc5086992096@nixpkgs.nixlore.dev>
-In-Reply-To: <608936.patch.e3f4fdb6aba3@nixpkgs.nixlore.dev>
-References: <608936@nixpkgs.nixlore.dev> <608936.patch.e3f4fdb6aba3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vtmux: init at 3.8a-1
+Date: Tue, 29 Dec 2026 08:29:45 +0000
+Message-ID: <608843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608936#discussion_r5086992096
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608843
+X-GitHub-Login: martintrojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229082945.BkliCJvWyRmvnDiAtdDT09Jq3m4V63ZE0_5Zn75rtic@z>
 
-> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
-> @@ -47,16 +48,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
->        --replace-fail 'niri' "$out/bin/niri"
+Upstream: https://github.com/martintrojer/vtmux
 
-This now also patches a comment in the file.
+## Things done
 
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 
-```suggestion
-      --replace-fail 'ExecStart=niri' "ExecStart=$out/bin/niri"
-```
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608843
+base-commit: babb9022d088eef3c8425d394b2c459ee449be37
