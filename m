@@ -1,54 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama-cpu: 0.40.18 -> 0.40.19
-Date: Tue, 29 Dec 2026 11:28:30 +0000
-Message-ID: <608887.patch.948101a6718f@nixpkgs.nixlore.dev>
-In-Reply-To: <608887@nixpkgs.nixlore.dev>
-References: <608887@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] treewide: fix dead homepages
+Date: Tue, 29 Dec 2026 04:37:51 +0000
+Message-ID: <608802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608887/commits/948101a6718f791993988a0ead23bdd7c9950ac9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608802
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229043751.O9N7S3whmm0YbGIakWbRXuLN3Jyh3JUYJaxx92OQ-Tg@z>
 
-(cherry picked from commit 53c3678c24500c3415ebc39558b92625d2f9c8e4)
+Fix remaining dead or incorrect homepage metadata from #565116.
+
+## Validation
+
+```ShellSession
+$ nix-instantiate --eval --strict --json --expr 'let p = import ./. {}; in { gyp = p.python3Packages.gyp.meta.homepage or null; glibmm = p.glibmm_2_68.meta.homepage or null; omegat = p.omegat.meta.homepage or null; tcl = p.tcl.meta.homepage or null; }'
+{"glibmm":"https://gitlab.gnome.org/GNOME/glibmm","gyp":"https://chromium.googlesource.com/external/gyp","omegat":"https://sourceforge.net/projects/omegat/","tcl":"https://github.com/tcltk/tcl"}
+$ nixfmt --check $(git diff --name-only master...HEAD -- '*.nix')
+$ nix-instantiate --parse $(git diff --name-only master...HEAD -- '*.nix') >/dev/null
+```
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+AI disclosure: pi (DeepSeek V4.1 Flash)
+
 ---
- pkgs/by-name/ol/ollama/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 29b81997a140..f411a26e8be0 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -112,12 +112,12 @@ let
-   # vendored in-tree. Pre-stage the pin (tracks upstream's
-   # `LLAMA_CPP_VERSION` file) so the FetchContent step uses our copy
-   # instead of trying to clone over the network in the sandbox.
--  llamaCppVersion = "b12651";
-+  llamaCppVersion = "b12734";
-   llamaCppSrc = fetchFromGitHub {
-     owner = "ggml-org";
-     repo = "llama.cpp";
-     tag = llamaCppVersion;
--    hash = "sha256-GNdA6CFxrkFNSocjHhZT2ML53WkdvTSQBMieitPR1ts=";
-+    hash = "sha256-tC6rd5SBptt2OdWzX19V/Xr7PJVOWaUnRZEYphKAeLs=";
-   };
- 
-   wrapperOptions = [
-@@ -153,13 +153,13 @@ let
- in
- goBuild (finalAttrs: {
-   pname = "ollama";
--  version = "0.40.18";
-+  version = "0.40.19";
- 
-   src = fetchFromGitHub {
-     owner = "ollama";
-     repo = "ollama";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MO0AsCSNmrjf63NrdYzBDBL/xEftrHAacsf4gSXZf8g=";
-+    hash = "sha256-XEucojPeaE1qTlswF4S6bupHVJq7rWeaGXEXFRtvIK0=";
-   };
- 
-   vendorHash = "sha256-1mzJrZUHH2ouP6I+LVojHbft7No5AumqKZVq0I/Ubsg=";
+GitHub: https://github.com/NixOS/nixpkgs/pull/608802
+base-commit: e6c24b73e77e6466a6a6dc7c94517fd034a5ff9a
