@@ -1,43 +1,26 @@
-From: "Nazar Vinnichuk" <nazar@vinnich.uk>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.connectrpc: fix tests with pytest 9.2 and pytest-timeout 2.5
-Date: Sat, 26 Dec 2026 20:14:17 +0000
-Message-ID: <607750.patch.84cbb9a83991@nixpkgs.nixlore.dev>
-In-Reply-To: <607750@nixpkgs.nixlore.dev>
-References: <607750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.117.0 -> 0.118.0
+Date: Tue, 29 Dec 2026 20:02:45 +0000
+Message-ID: <605348.c8198211197@nixpkgs.nixlore.dev>
+In-Reply-To: <605348@nixpkgs.nixlore.dev>
+References: <605348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607750/commits/84cbb9a83991f245f10958252e54a47fdd38bb71
-X-GitHub-Login: Kharacternyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605348#issuecomment-8198211197
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229200245.CHwnRmYlc-KS3xkRjmYLAeB_mKm1mCVupzRUBEaqKK4@z>
 
----
- pkgs/development/python-modules/connectrpc/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+To solve merge conflict https://github.com/NixOS/nixpkgs/commit/2c1feed32d4ef85c62e4298c448a2056e8caae94 needs to be reverted.
 
-diff --git a/pkgs/development/python-modules/connectrpc/default.nix b/pkgs/development/python-modules/connectrpc/default.nix
-index b0c45323abb1..a112ae9b3a2d 100644
---- a/pkgs/development/python-modules/connectrpc/default.nix
-+++ b/pkgs/development/python-modules/connectrpc/default.nix
-@@ -32,11 +32,6 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-/lT/u/yyLZWkU92MgLFq6v1Jh+78O2WcW9/zqLNPTrc=";
-   };
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "timeout = 1800  # 30 min" 'timeout = "1800"'
--  '';
--
-   build-system = [ uv-build ];
- 
-   dependencies = [
-@@ -63,6 +58,8 @@ buildPythonPackage (finalAttrs: {
-     zstandard
-   ];
- 
-+  pytestFlags = [ "-oasyncio_default_fixture_loop_scope=function" ];
-+
-   disabledTestPaths = [
-     # Drives the example Flask app from the unpublished `example` workspace member.
-     "test/test_example.py"
+~~What is the better approach:~~
+~~- some committer pushing to this PR~~
+~~- opening a new PR superseding the current one~~
+
+~~I could do the latter if that's the desired route.~~
+
+While having a closer look I noticed there is one more obsolete patch and a tiny style lint `nib` pointed out, so I'll go ahead and prepare a PR to solve the conflict.
+
+Edit: new PR https://github.com/NixOS/nixpkgs/pull/609102
