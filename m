@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: systemd -> systemdLibs
-Date: Tue, 29 Dec 2026 20:25:44 +0000
-Message-ID: <609066.merged.1798575944@nixpkgs.nixlore.dev>
-In-Reply-To: <609066@nixpkgs.nixlore.dev>
-References: <609066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wheelwizard: 2.6.4 -> 2.6.16
+Date: Tue, 29 Dec 2026 20:26:01 +0000
+Message-ID: <601636.r6550951436@nixpkgs.nixlore.dev>
+In-Reply-To: <601636@nixpkgs.nixlore.dev>
+References: <601636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609066
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601636#pullrequestreview-6550951436
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5721529216cea09ca03fab53556e8fd84f0c49a.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
