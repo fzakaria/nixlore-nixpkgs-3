@@ -1,15 +1,15 @@
-From: "faetalize" <faetalize@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] waytator: 1.6.0 -> 1.7.0, only English OCR data; waytator-minimal: init at 1.7.0
-Date: Tue, 29 Dec 2026 18:04:34 +0000
-Message-ID: <595779.c8194987132@nixpkgs.nixlore.dev>
-In-Reply-To: <595779@nixpkgs.nixlore.dev>
-References: <595779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.openafs: sign kernel module
+Date: Tue, 29 Dec 2026 18:05:23 +0000
+Message-ID: <605838.c8195009842@nixpkgs.nixlore.dev>
+In-Reply-To: <605838@nixpkgs.nixlore.dev>
+References: <605838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595779#issuecomment-8194987132
-X-GitHub-Login: faetalize
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605838#issuecomment-8195009842
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sure thing.
+I mean, that wasn’t my point, and I don’t think that’s needed now, given the setup hook added in #549751.
