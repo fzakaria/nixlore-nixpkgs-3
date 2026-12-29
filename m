@@ -1,53 +1,33 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "dramforever" <dramforever@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] muvm: Detect NixOS by checking /run/current-system instead
-Date: Tue, 29 Dec 2026 07:59:35 +0000
-Message-ID: <608838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] muvm: Detect NixOS by checking /run/current-system instead
+Date: Tue, 29 Dec 2026 07:59:36 +0000
+Message-ID: <608838.patch.83df37053822@nixpkgs.nixlore.dev>
+In-Reply-To: <608838@nixpkgs.nixlore.dev>
+References: <608838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608838/commits/83df3705382242c02a0b70faa24f5e14749996f2
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The /etc/NIXOS file does not exist with etc-overlay. Detect the more relevant /run/muvm-host/run/current-system instead.
-
-cc @r-vdp for etc-overlay related thingy; no action required.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+The /etc/NIXOS file does not exist with etc-overlay. Detect the more
+relevant /run/muvm-host/run/current-system instead.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608838
-base-commit: f7f330fe6e6c72b7a968c4863ceb3fbfb02eda01
+ pkgs/by-name/mu/muvm/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/mu/muvm/package.nix b/pkgs/by-name/mu/muvm/package.nix
+index d96a391a9b7f..9bbff667f792 100644
+--- a/pkgs/by-name/mu/muvm/package.nix
++++ b/pkgs/by-name/mu/muvm/package.nix
+@@ -25,7 +25,7 @@ let
+       coreutils
+     ];
+     text = ''
+-      if [[ -f /etc/NIXOS ]]; then
++      if [[ -d /run/muvm-host/run/current-system ]]; then
+         ln -s /run/muvm-host/run/current-system /run/current-system
+         if [[ -d /run/muvm-host/run/opengl-driver ]]; then
+            ln -s /run/muvm-host/run/opengl-driver /run/opengl-driver
