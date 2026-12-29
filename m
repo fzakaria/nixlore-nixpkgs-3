@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.46.2/0.66b2
-Date: Fri, 13 Nov 2026 16:41:27 +0000
-Message-ID: <585167.rc4566029160@nixpkgs.nixlore.dev>
-In-Reply-To: <585167.patch.eb2a1ab17730@nixpkgs.nixlore.dev>
-References: <585167@nixpkgs.nixlore.dev> <585167.patch.eb2a1ab17730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioprocessing: relax flit-core build-system
+Date: Tue, 29 Dec 2026 19:36:51 +0000
+Message-ID: <609045.merged.1798573011@nixpkgs.nixlore.dev>
+In-Reply-To: <609045@nixpkgs.nixlore.dev>
+References: <609045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167#discussion_r4566029160
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609045
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261113164127.s6vOHIFJKcRSR4p4od3h3P_ZzxUttBmLYXb6WVxpzRU@z>
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -12914,10 +12918,6 @@ self: super: with self; {
->      callPackage ../development/python-modules/opentelemetry-instrumentation-asgi
->        { };
->  
-> -  opentelemetry-instrumentation-botocore =
-
-Please add an alias entry
+Merged into master as 57c9b28c968e9e4153a26d3738a82d396c2e4ccd.
