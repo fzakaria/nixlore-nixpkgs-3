@@ -1,15 +1,15 @@
-From: "raj46943122-ux" <raj46943122-ux@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: airgorah
-Date: Tue, 29 Dec 2026 14:06:50 +0000
-Message-ID: <340591.c8188141143@nixpkgs.nixlore.dev>
-In-Reply-To: <340591@nixpkgs.nixlore.dev>
-References: <340591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unar: 1.10.8 -> 1.10.8-unstable-2026-12-11, modernize
+Date: Tue, 29 Dec 2026 14:07:04 +0000
+Message-ID: <601085.merged.1798553224@nixpkgs.nixlore.dev>
+In-Reply-To: <601085@nixpkgs.nixlore.dev>
+References: <601085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340591#issuecomment-8188141143
-X-GitHub-Login: raj46943122-ux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601085
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wifi password hack
+Merged into master as b18a48fc614067cb4a7c1c0395830ba9b7e1b6f2.
