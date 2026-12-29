@@ -1,33 +1,70 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/22] bitwarden-directory-connector: enable __structuredAttrs
-Date: Tue, 29 Dec 2026 09:56:36 +0000
-Message-ID: <608865.patch.751df07be2ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/22] bitwarden-directory-connector: remove unused dependencies and workarounds
+Date: Tue, 29 Dec 2026 09:56:37 +0000
+Message-ID: <608865.patch.a378fed658f9@nixpkgs.nixlore.dev>
 In-Reply-To: <608865@nixpkgs.nixlore.dev>
 References: <608865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608865/commits/751df07be2ae1fd744efaaea77c6f3dc85ff31b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608865/commits/a378fed658f913f0bc39f278674035f463a44284
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229095636.iIWU4-_q6-ky5o42kGd_ncbqgXheRWdUh0sUmHblddE@z>
+Message-ID: <20261229095637.Rf_CWtaNkAO2mZRFFRWb0sL_cYbX0AXyPlRGrydj6yE@z>
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/bi/bitwarden-directory-connector/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../bi/bitwarden-directory-connector/package.nix | 16 ----------------
+ 1 file changed, 16 deletions(-)
 
 diff --git a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-index 6f93d186f11b..548e09b3a36d 100644
+index 548e09b3a36d..23f1440f73a9 100644
 --- a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
 +++ b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-@@ -29,6 +29,8 @@ buildNpmPackage (finalAttrs: {
-     hash = "sha256-45hQxQHkMPlVa4FkR9USpuL3ShQXcHvuZ3OVo6i9DyA=";
+@@ -4,12 +4,9 @@
+   cargo,
+   electron,
+   fetchFromGitHub,
+-  libsecret,
+   nix-update-script,
+   nixosTests,
+   nodejs-slim_26,
+-  pkg-config,
+-  python3,
+   rustc,
+   rustPlatform,
+   versionCheckHook,
+@@ -57,16 +54,9 @@ buildNpmPackage (finalAttrs: {
+     hash = "sha256-1YcdUuAAIFevZJg4dY9xEBw0TLsUFoMGoMW7ZPKbqjQ=";
    };
  
-+  __structuredAttrs = true;
-+
-   postPatch = ''
-     substituteInPlace package.json \
-       --replace-fail '"preinstall": "npm run sub:init",' "" \
+-  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+-
+-  makeCacheWritable = true;
+   npmFlags = [ "--engine-strict" ];
+   npmBuildScript = if cli then "build:cli:prod" else "build:dist";
+ 
+-  preBuild = ''
+-    ln -s ../node_modules native/node_modules
+-  '';
+-
+   postBuild = lib.optionalString cli ''
+     npm run build:native:release
+     npm run copy:native:build-cli
+@@ -117,15 +107,9 @@ buildNpmPackage (finalAttrs: {
+   ];
+   versionCheckKeepEnvironment = [ "HOME" ];
+ 
+-  buildInputs = [
+-    libsecret
+-  ];
+-
+   nativeBuildInputs = [
+     cargo
+     finalAttrs.nodejs.npm
+-    (python3.withPackages (ps: with ps; [ setuptools ]))
+-    pkg-config
+     rustc
+     rustPlatform.cargoSetupHook
+   ];
