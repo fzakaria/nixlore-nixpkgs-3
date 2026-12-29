@@ -1,43 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.attn-gym: 0.0.21 -> 0.0.22
-Date: Tue, 29 Dec 2026 22:32:24 +0000
-Message-ID: <609128.c8202046341@nixpkgs.nixlore.dev>
-In-Reply-To: <609128@nixpkgs.nixlore.dev>
-References: <609128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] inhibridge: 0.3.0 -> 0.4.1
+Date: Tue, 29 Dec 2026 22:32:28 +0000
+Message-ID: <609178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609128#issuecomment-8202046341
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609178
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #606038.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 609128`
-Commit: `8084df34cdc64660c52bda7e7e7c4782b6023890`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.attn-gym
-- python314Packages.torchtitan
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.attn-gym
-- python314Packages.torchtitan
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- python314Packages.attn-gym
+GitHub: https://github.com/NixOS/nixpkgs/pull/609178
+base-commit: 98f27b1973ce7c64b52ef5279b443ac8ce8a93b1
