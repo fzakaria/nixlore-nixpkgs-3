@@ -1,55 +1,66 @@
-From: "Itsusinn" <Itsusinn@users.noreply.github.com>
+From: "iHsin" <sun@ihsin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clash-rs: 0.12.0 -> 0.14.1
-Date: Tue, 29 Dec 2026 22:58:08 +0000
-Message-ID: <609189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clash-rs: 0.12.0 -> 0.14.1
+Date: Tue, 29 Dec 2026 22:58:09 +0000
+Message-ID: <609189.patch.520c54d8a305@nixpkgs.nixlore.dev>
+In-Reply-To: <609189@nixpkgs.nixlore.dev>
+References: <609189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609189/commits/520c54d8a3058087b7c6f3267b5aa1142231aa09
 X-GitHub-Login: Itsusinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AI-disclosure: Assisted by Antigravity (Gemini).
-
-- Changelog: https://github.com/oxi-proxy/clash-rs/compare/v0.12.0...v0.14.1
-- Releases: https://github.com/oxi-proxy/clash-rs/releases/tag/v0.14.1
-- Related: #601629, #602710
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Gemini)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609189
-base-commit: 6ded22a638ca10b1e99f2ec86accb28a8a8d0f34
+ pkgs/by-name/cl/clash-rs/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/cl/clash-rs/package.nix b/pkgs/by-name/cl/clash-rs/package.nix
+index 85af076f57c0..8c6011223827 100644
+--- a/pkgs/by-name/cl/clash-rs/package.nix
++++ b/pkgs/by-name/cl/clash-rs/package.nix
+@@ -16,13 +16,13 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "clash-rs";
+-  version = "0.12.0";
++  version = "0.14.1";
+ 
+   src = fetchFromGitHub {
+-    owner = "Watfaq-legacy";
++    owner = "oxi-proxy";
+     repo = "clash-rs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-FH0Y8KzAEYX4pJs19ycxGfMS6pY/Ln0NbsxAvBxBCz0=";
++    hash = "sha256-N+cT5CNZqVM4YMXLjxfrV4XhbQWrjs96kQpmYEyo+ew=";
+   };
+ 
+   patches = [
+@@ -30,13 +30,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ./skip-npm-ci.patch
+   ];
+ 
+-  cargoHash = "sha256-RNtseWMb9AXLiV2eoGjjrA2swV+QDm617+Ynxplcu7k=";
++  cargoHash = "sha256-W3ai9GeRyjfC4rfcawQZATi3zRFvRAIpOYM1or7mysg=";
+ 
+   npmDeps = fetchNpmDeps {
+     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
+     inherit (finalAttrs) src;
+     sourceRoot = "${finalAttrs.src.name}/clash-dashboard";
+-    hash = "sha256-qqPp+AA+UTXczM42q3yxUkYb96H9cfCaBVGMI+Zn2vU=";
++    hash = "sha256-dK9R0Vvrax2mCT5GOryAqdNpT5VJ7ZZo118ByGTCzdw=";
+   };
+ 
+   npmRoot = "clash-dashboard";
+@@ -88,7 +88,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   meta = {
+     description = "Custom protocol, rule based network proxy software";
+-    homepage = "https://github.com/Watfaq-legacy/clash-rs";
++    homepage = "https://docs.oxi-proxy.dev/clash/";
++    changelog = "https://github.com/oxi-proxy/clash-rs/releases/tag/v${finalAttrs.version}";
+     mainProgram = "clash";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ aaronjheng ];
