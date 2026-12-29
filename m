@@ -1,17 +1,25 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "secretmango" <secretmango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mautrix-*,meowlnir: fix updateScript
-Date: Tue, 29 Dec 2026 01:21:29 +0000
-Message-ID: <607095.r6538678665@nixpkgs.nixlore.dev>
-In-Reply-To: <607095@nixpkgs.nixlore.dev>
-References: <607095@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python314Packages.nkdfu
+Date: Tue, 29 Dec 2026 01:21:32 +0000
+Message-ID: <608762.c8170318996@nixpkgs.nixlore.dev>
+In-Reply-To: <608762@nixpkgs.nixlore.dev>
+References: <608762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607095#pullrequestreview-6538678665
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608762#issuecomment-8170318996
+X-GitHub-Login: secretmango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I really like this approach.
-Could the tag and update mechanism be shared between packages to avoid duplication?
-For example in #600133: Only provide the version and mkMautrixBridge handles the update script and tag?
+tagging other nitrokey app maintainers
+
+pynitrokey @panicgh
+
+nitrokey-app2 @999eagle @panicgh
+
+nitrocli @robinkrahl 
+
+nitrokey-app @KaiHa
+
+nitrokey udev rules @liamthexpl0rer
