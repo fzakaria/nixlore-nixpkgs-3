@@ -1,16 +1,16 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.45.2/0.66b2
-Date: Wed, 18 Nov 2026 20:07:23 +0000
-Message-ID: <585167.c6990160297@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 14:36:22 +0000
+Message-ID: <585167.c8188985613@nixpkgs.nixlore.dev>
 In-Reply-To: <585167@nixpkgs.nixlore.dev>
 References: <585167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167#issuecomment-6990160297
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167#issuecomment-8188985613
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261118200723.JJibkUaiTw_-5Bf08M00zdeK1dDV2jti6CaQ-kh5g9w@z>
+Message-ID: <20261229143622.jo24F3r9kxbF3ikRzLpFYTg8We_7pPD--QzCNEqMzGw@z>
 
-Apologies for the post-LGTM changes: rebased this to latest `staging` and cleaned up the Headroom relax dep that this PR makes obsolete.
+this PR is required for bumping open-webui. I would rather not merge this as I am not familiar enough with the ecosystem but I hope it can be rebased and merged by someone more aware.
