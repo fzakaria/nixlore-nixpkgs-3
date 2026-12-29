@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] trilium-server: 0.108.1 -> 0.109.0; trilium-desktop: 0.108.1 -> 0.109.0
-Date: Tue, 29 Dec 2026 21:27:58 +0000
-Message-ID: <609131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] trilium-server: 0.108.1 -> 0.109.0
+Date: Tue, 29 Dec 2026 21:27:59 +0000
+Message-ID: <609131.patch.38e5b5ca9f67@nixpkgs.nixlore.dev>
+In-Reply-To: <609131@nixpkgs.nixlore.dev>
+References: <609131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609131/commits/38e5b5ca9f67425766d062c9aa53644c09ca1154
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #607909.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit dd1b95806bdcac4bec7f4b0b17efa0b8b4238013)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609131
-base-commit: 6b74742d2134d656cdaa6a875717b4055320c0df
+ pkgs/by-name/tr/trilium-server/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/tr/trilium-server/package.nix b/pkgs/by-name/tr/trilium-server/package.nix
+index 2a7750ef7e14..42042876777d 100644
+--- a/pkgs/by-name/tr/trilium-server/package.nix
++++ b/pkgs/by-name/tr/trilium-server/package.nix
+@@ -8,12 +8,12 @@
+ }:
+ 
+ let
+-  version = "0.108.1";
++  version = "0.109.0";
+ 
+   serverSource_x64.url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-Server-v${version}-linux-x64.tar.xz";
+-  serverSource_x64.hash = "sha256-J23GCw+tWjwrBt5WfHD2BMEmGR8BSCMogNkcYfw+Ac0=";
++  serverSource_x64.hash = "sha256-eCmsviWPf3DOUKv20uI3U55yfKFkYlXr0NxqfT76fM4=";
+   serverSource_arm64.url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-Server-v${version}-linux-arm64.tar.xz";
+-  serverSource_arm64.hash = "sha256-0oIy0rvCLl5N+MZLek5hAFEg2DioJWVnYVnwmUDDDjg=";
++  serverSource_arm64.hash = "sha256-1jC57xGWasNNuKca+ycVr4rygyBog3RU5xkd2N8OYT8=";
+ 
+   serverSource =
+     if stdenv.hostPlatform.isx86_64 then
