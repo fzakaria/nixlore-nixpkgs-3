@@ -11,6 +11,7 @@ X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229104329.67de7L1nAVmoYRl0fjaBaXEwbwbnMr5uJDEOavMmRaI@z>
 
 - Can we not put changes to completely unrelated packages in the same commit? ("glibmm, gyp, omegat, selinux-refpolicy")
-- Reviewing the glibmm changes: https://gtkmm.org/ is technically not a dead link (anymore?), so the commit message shouldn't say it is imo. Although it does seem to have been replaced by some "pay to see an archived version of the old site" crap, so I definitely wouldn't oppose switching the link over to GitLab
+- Reviewing the glibmm changes: https://gtkmm.org/ is technically not a dead link (anymore?), so the commit message shouldn't say it is imo. Although some subpages seem to have been replaced by some "pay to see an archived version of the old site" crap, so I definitely wouldn't oppose switching the link over to GitLab
