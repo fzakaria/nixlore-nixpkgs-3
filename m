@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/71] Merge master into staging-nixos
-Date: Thu, 24 Dec 2026 09:07:11 +0000
-Message-ID: <606823.patch.c9a4c35bb25b@nixpkgs.nixlore.dev>
-In-Reply-To: <606823@nixpkgs.nixlore.dev>
-References: <606823@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sendspin
+Date: Tue, 29 Dec 2026 00:17:08 +0000
+Message-ID: <608399.c8168906735@nixpkgs.nixlore.dev>
+In-Reply-To: <608399@nixpkgs.nixlore.dev>
+References: <608399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/c9a4c35bb25be7f11e66fcb5c29292dc4e9c865b
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608399#issuecomment-8168906735
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c9a4c35bb25be7f11e66fcb5c29292dc4e9c865b is a merge and has no patch of its own.]
+Upstream needs to do a release
