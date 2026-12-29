@@ -1,44 +1,30 @@
-From: "kilianar" <mail@kilianar.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.numpy: remove dev outputs from runtime closure
-Date: Tue, 29 Dec 2026 20:26:10 +0000
-Message-ID: <609093.patch.de9d6590524b@nixpkgs.nixlore.dev>
-In-Reply-To: <609093@nixpkgs.nixlore.dev>
-References: <609093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: 2026.11.1 -> 2026.11.2
+Date: Tue, 29 Dec 2026 20:26:12 +0000
+Message-ID: <608415.c8198837072@nixpkgs.nixlore.dev>
+In-Reply-To: <608415@nixpkgs.nixlore.dev>
+References: <608415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609093/commits/de9d6590524b883060cf4f8e1d32f473df9346da
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608415#issuecomment-8198837072
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/numpy/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+@tree-sapii wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-index d1ae96e60386..ad08547f8aef 100644
---- a/pkgs/development/python-modules/numpy/default.nix
-+++ b/pkgs/development/python-modules/numpy/default.nix
-@@ -4,7 +4,6 @@
-   fetchFromGitHub,
-   fetchpatch,
-   python,
--  pythonAtLeast,
-   buildPythonPackage,
-   writeTextFile,
- 
-@@ -64,9 +63,11 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   postPatch = ''
--    # remove needless reference to full Python path stored in built wheel
-+    # Remove build-time store paths from numpy.show_config(), as they would
-+    # end up in the runtime closure
-     substituteInPlace numpy/meson.build \
--      --replace-fail 'py.full_path()' "'python'"
-+      --replace-fail 'py.full_path()' "'python'" \
-+      --replace-fail "dep.get_variable('pcfiledir', default_value: 'unknown')" "'unknown'"
- 
-     # Test_POWER_Features::test_features - FileNotFoundError: [Errno 2] No such file or directory: '/bin/true'
-     substituteInPlace numpy/_core/tests/test_cpu_features.py \
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tree-sapii is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: tree-sapii is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
