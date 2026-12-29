@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klipper: 0.14.0-unstable-2026-12-03 -> 0.14.0-unstable-2026-12-26
-Date: Thu, 17 Dec 2026 02:46:41 +0000
-Message-ID: <603489.patch.016a0fd3b28b@nixpkgs.nixlore.dev>
-In-Reply-To: <603489@nixpkgs.nixlore.dev>
-References: <603489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iloader: 2.4.5 -> 2.4.8
+Date: Tue, 29 Dec 2026 08:16:28 +0000
+Message-ID: <608841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603489/commits/016a0fd3b28b430c4356793e8f9ae808cc2d453d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608841
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229081628.rAc7t1AHTEF0vPQgOU7zyKmYeUYz9hsLcQcjYt77vuU@z>
+
+Apple recently changed their sign-in API which breaks iLoader's sign-in process. This has been fixed in 3.4.8.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/kl/klipper/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/kl/klipper/package.nix b/pkgs/by-name/kl/klipper/package.nix
-index 79fefd9c2489..7f70fd3b0dbf 100644
---- a/pkgs/by-name/kl/klipper/package.nix
-+++ b/pkgs/by-name/kl/klipper/package.nix
-@@ -14,13 +14,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "klipper";
--  version = "0.14.0-unstable-2026-12-03";
-+  version = "0.14.0-unstable-2026-12-26";
- 
-   src = fetchFromGitHub {
-     owner = "Klipper3d";
-     repo = "klipper";
--    rev = "f7e0207c4e82c1961476874aad070b1dfc76667e";
--    sha256 = "sha256-474thUMn6LjidFXnvFPASnFu1np3IjZP5gydkdNLHDk=";
-+    rev = "57330fa0a5b9e7d8ea73984a616f0a9f91470476";
-+    sha256 = "sha256-B/JwgO1AQKVyXP/ttO2+ptNU0cCyUvckbH2Ba66xxr8=";
-   };
- 
-   sourceRoot = "${src.name}/klippy";
+GitHub: https://github.com/NixOS/nixpkgs/pull/608841
+base-commit: 714c8468bac9c9e97fc4c22066d64d9c598d031c
