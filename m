@@ -1,27 +1,52 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "ostrolucky" <ostrolucky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fex: build DLLs for ARM64 Wine
-Date: Tue, 29 Dec 2026 02:36:04 +0000
-Message-ID: <596488.c8171901061@nixpkgs.nixlore.dev>
-In-Reply-To: <596488@nixpkgs.nixlore.dev>
-References: <596488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inadyn: Fix build with Nettle 4.0
+Date: Tue, 29 Dec 2026 09:44:45 +0000
+Message-ID: <608860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-8171901061
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608860
+X-GitHub-Login: ostrolucky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229023604.mULRMT-boocSkgEJ3wxQvikwTXQrunzDFKTcik8qqwA@z>
+Message-ID: <20261229094445.gDDxUfXJl6z0mTEw6x-8k-I3igtJJcpl-PJSTD8gUzc@z>
 
-Finally, got it to work!, with [this branch](https://github.com/andre4ik3/nixpkgs/commit/bc7273feff6d421a3aba3edc1162f85d0e37337d), and the following:
-```sh
-mesa="$(nix build --print-out-paths ".#mesa")"
-wine="$(nix build --print-out-paths ".#wine64Packages.staging")"
+## Things done
 
-# to use kosmickrisp instead of moltenvk
-export VK_DRIVER_FILES="$mesa/share/vulkan/icd.d/kosmickrisp_mesa_icd.aarch64.json"
+Fixes #608853. Inadyn build right now fails on nixpks master
 
-sudo amfi allow "$wine/lib/wine/aarch64-unix/wine.app"
-"$wine/bin/wine" ~/Downloads/vulkancapsviewer_4.14_win64/release/vulkanCapsViewer.exe
-```
-https://github.com/user-attachments/assets/18c61d67-0b2c-45ba-84b7-1aec42c3b26f
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608860
+base-commit: a65b900cf5a1d3ad83c773a8abe0cd3093c4628d
