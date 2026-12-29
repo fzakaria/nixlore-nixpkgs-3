@@ -1,51 +1,48 @@
-From: "rolfschr" <rolfschr@users.noreply.github.com>
+From: =?utf-8?q?Rolf_Schr=C3=B6der?= <rolf.schr@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geoserver: use systemd instead of qemu for tests
-Date: Tue, 29 Dec 2026 21:38:02 +0000
-Message-ID: <609137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geoserver: use systemd instead of qemu for tests
+Date: Tue, 29 Dec 2026 21:38:03 +0000
+Message-ID: <609137.patch.2e9d2c855b5d@nixpkgs.nixlore.dev>
+In-Reply-To: <609137@nixpkgs.nixlore.dev>
+References: <609137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609137/commits/2e9d2c855b5d69650e5e4e4d3853a07989cd05df
 X-GitHub-Login: rolfschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR simply replaces the qemu-based testing using the newer systemd-based (container) testing. This speeds tests up by >1min on my (relatively old machine). I had to change my nix config to make the tests running (enable `auto-allocate-uids`, `cgroups` as additional features and add `nixos-tests`, `uid-range` as additional system-features).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609137
-base-commit: 2d562457e3e14307a1a09c7d463046613626cd47
+ nixos/tests/geoserver.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/tests/geoserver.nix b/nixos/tests/geoserver.nix
+index 06bc8ec5a54c..0b7c7d27b153 100644
+--- a/nixos/tests/geoserver.nix
++++ b/nixos/tests/geoserver.nix
+@@ -22,14 +22,12 @@ in
+     maintainers = lib.teams.geospatial.members;
+   };
+ 
+-  nodes = {
++  containers = {
+     machine =
+       { pkgs, ... }:
+       {
+-        virtualisation.diskSize = 2 * 1024;
+-
+-        # The VM has several Geoserver package installations. They can't be run
+-        # in parallel but are launched sequentially during the test run.
++        # The machine has several Geoserver package installations. They can't
++        # be run in parallel but are launched sequentially during the test run.
+         # Context managers (see below) are used to start/stop them selectively.
+         environment.systemPackages = [
+           geoserver
+@@ -107,7 +105,5 @@ in
+         # Only the importer extension is available.
+         machine.succeed(f"{CURL_CMD_REST} {BASE_URL_SERVICE}/rest/imports")
+         machine.fail(f"{CURL_CMD_REST} {BASE_URL_SERVICE}/rest/monitor/requests.csv")
+-
+-
+   '';
+ }
