@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] sing-box: 1.14.7 -> 1.14.8
-Date: Tue, 29 Dec 2026 05:00:24 +0000
-Message-ID: <608808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sing-box: 1.14.7 -> 1.14.8
+Date: Tue, 29 Dec 2026 05:00:25 +0000
+Message-ID: <608808.patch.1c0bc3f834f3@nixpkgs.nixlore.dev>
+In-Reply-To: <608808@nixpkgs.nixlore.dev>
+References: <608808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608808/commits/1c0bc3f834f35d84977c0855ab048d2de42e4240
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #598244.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Diff: https://github.com/SagerNet/sing-box/compare/v1.14.7...v1.14.8
+(cherry picked from commit 4c392af95ee8b6ac799cc9faf8ab60ea2827b45a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608808
-base-commit: 9f4375965805cbc82727969e2018ec40cd0f99ac
+ pkgs/by-name/si/sing-box/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
+index 1cddf5ccd39d..cf7ea0bc75a5 100644
+--- a/pkgs/by-name/si/sing-box/package.nix
++++ b/pkgs/by-name/si/sing-box/package.nix
+@@ -19,7 +19,7 @@ assert lib.assertMsg (
+ buildGoModule (finalAttrs: {
+   pname = "sing-box";
+   # NOTE: also update cronet-go
+-  version = "1.14.7";
++  version = "1.14.8";
+ 
+   __structuredAttrs = true;
+ 
+@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
+     owner = "SagerNet";
+     repo = "sing-box";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fyeKsi8t/Cl3vSnNw0gJt97+7aYPt/iidL6lsbrqVzw=";
++    hash = "sha256-KqJyQ0AlfUpP2MW/9857FY16fcx6SPWeep0zppuJsRo=";
+   };
+ 
+   # Remove distrusted CA certificates from the embedded root stores.
+@@ -42,7 +42,7 @@ buildGoModule (finalAttrs: {
+       common/certificate/{mozilla,chrome}.go
+   '';
+ 
+-  vendorHash = "sha256-dOD9escZgUuaA17Y+SYDeP/IbPvNJ0xdZi+SCQeWfqo=";
++  vendorHash = "sha256-hvqr2E4OeW3fVr22DWKVbNZSaqQeDMi6ABMALTMi1ns=";
+ 
+   tags = [
+     "with_gvisor"
