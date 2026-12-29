@@ -1,33 +1,31 @@
-From: "jys1670" <jys1670@hotmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.sing-box: drop ineffective nginx allow/deny
-Date: Tue, 29 Dec 2026 06:14:05 +0000
-Message-ID: <608821.patch.a1377b09142d@nixpkgs.nixlore.dev>
-In-Reply-To: <608821@nixpkgs.nixlore.dev>
-References: <608821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blint: fix build on darwin
+Date: Tue, 29 Dec 2026 06:15:09 +0000
+Message-ID: <608792.c8176455326@nixpkgs.nixlore.dev>
+In-Reply-To: <608792@nixpkgs.nixlore.dev>
+References: <608792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608821/commits/a1377b09142da847719342777679bd4ac9aaa5f3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608792#issuecomment-8176455326
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: omp (claude-opus-5-6)
-(cherry picked from commit 95bad8f8e8c4a7d94824f1d22b8f370fd1fa730f)
----
- nixos/tests/sing-box.nix | 2 --
- 1 file changed, 2 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · ee1394c2db38df628588ca0fc39e5d17fc73247d → b2f8c483f086de1c73829410162118eeb523955c
+```sh
+npb -s aarch64-darwin --base ee1394c2db38df628588ca0fc39e5d17fc73247d --head 424e40711b30f8cae4528700c75578a8a133b18b --patch 424e40711b30f8cae4528700c75578a8a133b18b...b2f8c483f086de1c73829410162118eeb523955c
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-diff --git a/nixos/tests/sing-box.nix b/nixos/tests/sing-box.nix
-index 13944ab5c696..46a95dc9264a 100644
---- a/nixos/tests/sing-box.nix
-+++ b/nixos/tests/sing-box.nix
-@@ -158,8 +158,6 @@ in
-               extraConfig = ''
-                 default_type text/plain;
-                 return 200 "$server_protocol $remote_addr";
--                allow ${hosts."${server_host}"}/32;
--                deny all;
-               '';
-             };
-           };
+### `aarch64-darwin`
+
+✅ → ✅ · 2 packages
+- `blint.tests`
+- `blint`
