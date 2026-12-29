@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fractuscontext" <fractuscontext@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass: remove broken tombPluginSupport option
-Date: Tue, 29 Dec 2026 16:02:09 +0000
-Message-ID: <608984.r6547590831@nixpkgs.nixlore.dev>
-In-Reply-To: <608984@nixpkgs.nixlore.dev>
-References: <608984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex: build DLLs for ARM64 Wine
+Date: Tue, 29 Dec 2026 16:02:17 +0000
+Message-ID: <596488.rc5088004391@nixpkgs.nixlore.dev>
+In-Reply-To: <596488.rc5087613165@nixpkgs.nixlore.dev>
+References: <596488@nixpkgs.nixlore.dev> <596488.rc5087613165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608984#pullrequestreview-6547590831
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#discussion_r5088004391
+X-GitHub-Login: fractuscontext
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
+> @@ -194,41 +225,67 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      (lib.cmakeFeature "X86_DEV_ROOTFS" "${devRootFS}")
+> +  ]
+> +  ++ lib.optionals isWindows [
+> +    (lib.cmakeFeature "CMAKE_DLLTOOL" "${stdenv.cc.targetPrefix}dlltool")
+> +    (lib.cmakeFeature "CMAKE_SHARED_LINKER_FLAGS_INIT" "-static -Wl,--file-alignment=4096,/mllvm:-align-loops=1")
+> +    # The DLLs link FEX's own CRT
+> +    (lib.cmakeFeature "CMAKE_C_STANDARD_LIBRARIES" "")
+> +    (lib.cmakeFeature "CMAKE_CXX_STANDARD_LIBRARIES" "")
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+I'll look into this tomorrow-ish, it's 2am in my tz
