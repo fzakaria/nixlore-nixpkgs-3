@@ -1,36 +1,36 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rublk: 0.3.0 -> 0.3.1
-Date: Tue, 29 Dec 2026 18:46:00 +0000
-Message-ID: <608964.c8196122494@nixpkgs.nixlore.dev>
-In-Reply-To: <608964@nixpkgs.nixlore.dev>
-References: <608964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: 19.8.15 -> 19.8.16
+Date: Tue, 29 Dec 2026 18:46:14 +0000
+Message-ID: <609054.c8196128839@nixpkgs.nixlore.dev>
+In-Reply-To: <609054@nixpkgs.nixlore.dev>
+References: <609054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608964#issuecomment-8196122494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609054#issuecomment-8196128839
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-Command: `nixpkgs-review pr 608964`
-Commit: [`6da5f6171e39c4cd0a7b89aa551fe5feeee3a424`](https://github.com/NixOS/nixpkgs/commit/6da5f6171e39c4cd0a7b89aa551fe5feeee3a424) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6da5f6171e39c4cd0a7b89aa551fe5feeee3a424..pull/608964/head))
-Merge: [`70f03e17a49beb2ffdbfb15b7ebcfb7284e15381`](https://github.com/NixOS/nixpkgs/commit/70f03e17a49beb2ffdbfb15b7ebcfb7284e15381)
+Command: `nixpkgs-review pr 609054`
+Commit: [`2554a771cffd87a850b44c73aff5fc2bd222a0c1`](https://github.com/NixOS/nixpkgs/commit/2554a771cffd87a850b44c73aff5fc2bd222a0c1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2554a771cffd87a850b44c73aff5fc2bd222a0c1..pull/609054/head))
+Merge: [`1a8529805b0836422adfa2d139c966abda4fe7fa`](https://github.com/NixOS/nixpkgs/commit/1a8529805b0836422adfa2d139c966abda4fe7fa)
 
 Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/52588378052/attempts/1
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/52588600547/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
+:x: 1 package failed to build:
 
-- rublk
+- omp
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
+:x: 1 package failed to build:
 
-- rublk
+- omp
