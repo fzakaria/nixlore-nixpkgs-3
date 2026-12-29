@@ -2,14 +2,14 @@ From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.mypyllant: 0.9.23 -> 0.9.24
 Date: Tue, 29 Dec 2026 20:41:53 +0000
-Message-ID: <608704.c8199245511@nixpkgs.nixlore.dev>
+Message-ID: <608704.closed.1798576913@nixpkgs.nixlore.dev>
 In-Reply-To: <608704@nixpkgs.nixlore.dev>
 References: <608704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608704#issuecomment-8199245511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608704
 X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaced by #609101.
+Closed without merging.
