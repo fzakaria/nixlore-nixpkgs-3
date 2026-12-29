@@ -1,52 +1,73 @@
-From: "thislooksfun" <thislooksfun@users.noreply.github.com>
+From: "thislooksfun" <tlf@thislooks.fun>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/calibre-web: add options.logLevel
-Date: Tue, 29 Dec 2026 05:48:28 +0000
-Message-ID: <608816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/calibre-web: add options.logLevel
+Date: Tue, 29 Dec 2026 05:48:29 +0000
+Message-ID: <608816.patch.41fb6f07e626@nixpkgs.nixlore.dev>
+In-Reply-To: <608816@nixpkgs.nixlore.dev>
+References: <608816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608816/commits/41fb6f07e626bcb612f8f635768f3d47abe055f9
 X-GitHub-Login: thislooksfun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229054828.A3Qswweuy1Syp9K094v_H-frx47tFj9-_zo7adYF_R0@z>
 
-While it is possible to change the log level via the web interface, doing so requires the web interface to be reachable, and for the settings to be saveable, which might not be the case if you are trying to get to the debug logs. Also it isn't declarative.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+While it is possible to change the log level via the web interface,
+doing so requires the web interface to be reachable, and for the
+settings to be saveable, which might not be the case if you are trying
+to get to the debug logs. Also it isn't declarative.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608816
-base-commit: ee1394c2db38df628588ca0fc39e5d17fc73247d
+ .../modules/services/web-apps/calibre-web.nix | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/calibre-web.nix b/nixos/modules/services/web-apps/calibre-web.nix
+index b40ecea9b4c6..4bfd852373a9 100644
+--- a/nixos/modules/services/web-apps/calibre-web.nix
++++ b/nixos/modules/services/web-apps/calibre-web.nix
+@@ -9,6 +9,15 @@ let
+   cfg = config.services.calibre-web;
+   dataDir = if lib.hasPrefix "/" cfg.dataDir then cfg.dataDir else "/var/lib/${cfg.dataDir}";
+ 
++  logLevel =
++    {
++      debug = 10;
++      info = 20;
++      warning = 30;
++      error = 40;
++    }
++    .${cfg.options.logLevel} or null;
++
+   inherit (lib)
+     concatStringsSep
+     mkEnableOption
+@@ -111,6 +120,22 @@ in
+           '';
+         };
+ 
++        logLevel = mkOption {
++          type = types.nullOr (
++            types.enum [
++              "debug"
++              "info"
++              "warning"
++              "error"
++            ]
++          );
++          default = null;
++          description = ''
++            Log level
++          '';
++          example = "info";
++        };
++
+         reverseProxyAuth = {
+           enable = mkOption {
+             type = types.bool;
+@@ -167,6 +192,7 @@ in
+             "config_binariesdir = '${cfg.calibrePackage}/bin/'"
+           ]
+           ++ optional cfg.options.enableKepubify "config_kepubifypath = '${pkgs.kepubify}/bin/kepubify'"
++          ++ optional (logLevel != null) "config_log_level = '${toString logLevel}'"
+         );
+       in
+       {
