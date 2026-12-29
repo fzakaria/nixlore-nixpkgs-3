@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/23] bitwarden-directory-connector: 2026.6.1 -> 2026.11.0
-Date: Tue, 29 Dec 2026 22:17:20 +0000
-Message-ID: <609169.patch.9bd1735396f9@nixpkgs.nixlore.dev>
-In-Reply-To: <609169@nixpkgs.nixlore.dev>
-References: <609169@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] bitwarden-directory-connector: enable __structuredAttrs
+Date: Tue, 29 Dec 2026 22:17:21 +0000
+Message-ID: <609168.patch.751df07be2ae@nixpkgs.nixlore.dev>
+In-Reply-To: <609168@nixpkgs.nixlore.dev>
+References: <609168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609169/commits/9bd1735396f90ef1a7df62178f445ebba7355419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609168/commits/751df07be2ae1fd744efaaea77c6f3dc85ff31b4
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- .../bitwarden-directory-connector/default.nix |    16 +-
- .../lockfile-add-resolved.patch               | 12163 ----------------
- 2 files changed, 6 insertions(+), 12173 deletions(-)
- delete mode 100644 pkgs/tools/security/bitwarden-directory-connector/lockfile-add-resolved.patch
+ pkgs/by-name/bi/bitwarden-directory-connector/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-[nixlore: this patch is 477451 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/tools/security/bitwarden-directory-connector/default.nix b/pkgs/tools/security/bitwarden-directory-connector/default.nix
-diff --git a/pkgs/tools/security/bitwarden-directory-connector/lockfile-add-resolved.patch b/pkgs/tools/security/bitwarden-directory-connector/lockfile-add-resolved.patch
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/9bd1735396f90ef1a7df62178f445ebba7355419.patch
+diff --git a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
+index 6f93d186f11b..548e09b3a36d 100644
+--- a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
++++ b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
+@@ -29,6 +29,8 @@ buildNpmPackage (finalAttrs: {
+     hash = "sha256-45hQxQHkMPlVa4FkR9USpuL3ShQXcHvuZ3OVo6i9DyA=";
+   };
+ 
++  __structuredAttrs = true;
++
+   postPatch = ''
+     substituteInPlace package.json \
+       --replace-fail '"preinstall": "npm run sub:init",' "" \
