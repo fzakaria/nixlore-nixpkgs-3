@@ -1,58 +1,30 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/immichframe: change from spam link to legit link
-Date: Tue, 29 Dec 2026 00:21:22 +0000
-Message-ID: <608742.patch.cde0e0b246c8@nixpkgs.nixlore.dev>
-In-Reply-To: <608742@nixpkgs.nixlore.dev>
-References: <608742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2026-12-16 -> 2026-12-27
+Date: Tue, 29 Dec 2026 00:21:31 +0000
+Message-ID: <608385.c8169005355@nixpkgs.nixlore.dev>
+In-Reply-To: <608385@nixpkgs.nixlore.dev>
+References: <608385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608742/commits/cde0e0b246c87cf95c0e171f9763b465651a7091
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608385#issuecomment-8169005355
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/immichframe.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@typeparameter wants to merge this PR.
 
-diff --git a/nixos/modules/services/web-apps/immichframe.nix b/nixos/modules/services/web-apps/immichframe.nix
-index 147b9912a3b4..31acfa9ea675 100644
---- a/nixos/modules/services/web-apps/immichframe.nix
-+++ b/nixos/modules/services/web-apps/immichframe.nix
-@@ -66,7 +66,7 @@ in
-                       Consider using {option}`ApiKeyFile` instead.
- 
-                       See
--                      <https://immichframe.online/docs/getting-started/configuration#api-key-permissions>
-+                      <https://immichframe.dev/docs/getting-started/configuration#api-key-permissions>
-                       for details on what permissions this key needs.
-                     '';
-                   };
-@@ -77,7 +77,7 @@ in
-                       File containing an API key to talk to the Immich server.
- 
-                       See
--                      <https://immichframe.online/docs/getting-started/configuration#api-key-permissions>
-+                      <https://immichframe.dev/docs/getting-started/configuration#api-key-permissions>
-                       for details on what permissions this key needs.
-                     '';
-                   };
-@@ -87,7 +87,7 @@ in
- 
-             description = ''
-               Accounts configuration, multiple are permitted. See
--              <https://immichframe.online/docs/getting-started/configuration>.
-+              <https://immichframe.dev/docs/getting-started/configuration>.
-             '';
-           };
-         };
-@@ -95,7 +95,7 @@ in
-       default = { };
-       description = ''
-         Configuration for ImmichFrame. See
--        <https://immichframe.online/docs/getting-started/configuration> for
-+        <https://immichframe.dev/docs/getting-started/configuration> for
-         options and defaults.
-       '';
-     };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: typeparameter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: typeparameter is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
