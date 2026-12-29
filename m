@@ -1,17 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchbenchmark: 0-unstable-2026-03-06 -> 0-unstable-2026-08-21
-Date: Tue, 29 Dec 2026 14:36:31 +0000
-Message-ID: <592205.r6546415898@nixpkgs.nixlore.dev>
-In-Reply-To: <592205@nixpkgs.nixlore.dev>
-References: <592205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] blint: 4.0.1 -> 4.2.2
+Date: Tue, 29 Dec 2026 14:28:56 +0000
+Message-ID: <608839.rc5086971756@nixpkgs.nixlore.dev>
+In-Reply-To: <608839.patch.df7ee9b180db@nixpkgs.nixlore.dev>
+References: <608839@nixpkgs.nixlore.dev> <608839.patch.df7ee9b180db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592205#pullrequestreview-6546415898
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608839#discussion_r5086971756
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bl/blint/package.nix b/pkgs/by-name/bl/blint/package.nix
+> @@ -48,26 +60,61 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+> +    substituteInPlace tests/test_binary.py \
+> +      --replace-fail '"/bin/ls"' '"${lib.getExe' coreutils "ls"}"' \
+> +      --replace-fail '"/usr/lib/libgmalloc.dylib"' '"${lib.getLib curl}/lib/libcurl.dylib"' \
+> +      --replace-fail '"/usr/bin/curl"' '"${lib.getExe curl}"' \
+> +      --replace-fail '"/usr/bin/git"' '"${lib.getExe curl}"'
+> +    substituteInPlace tests/test_cache.py tests/test_determinism.py \
+> +      --replace-fail '"/usr/bin/git"' '"${lib.getExe curl}"'
+> +    # Upstream bug: line 275 drops existing PYTHONPATH entries needed outside a venv
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+> line 275
+
+This will very likely become stale in the future
