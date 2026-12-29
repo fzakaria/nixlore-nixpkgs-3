@@ -1,15 +1,24 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] zapp: 1.0.2 -> 1.2.1
-Date: Tue, 29 Dec 2026 12:25:54 +0000
-Message-ID: <608855.merged.1798547154@nixpkgs.nixlore.dev>
-In-Reply-To: <608855@nixpkgs.nixlore.dev>
-References: <608855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] octo-sts: 0.14.4 -> 0.15.0
+Date: Tue, 29 Dec 2026 12:26:02 +0000
+Message-ID: <608912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608855
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608912
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as c21c0623226c2f035d06b08114a7976dd5db8673.
+Bot-based backport to `release-26.11`, triggered by a label in #605816.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608912
+base-commit: c21c0623226c2f035d06b08114a7976dd5db8673
