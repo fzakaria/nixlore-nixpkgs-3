@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] picocrypt-ng: fix build with go 1.27
-Date: Tue, 29 Dec 2026 09:40:33 +0000
-Message-ID: <608858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] picocrypt-ng: fix build with go 1.27
+Date: Tue, 29 Dec 2026 09:40:34 +0000
+Message-ID: <608858.patch.236331701879@nixpkgs.nixlore.dev>
+In-Reply-To: <608858@nixpkgs.nixlore.dev>
+References: <608858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608858/commits/2363317018791791244b17ba0e0e603a99064176
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #592998.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit 797a2fed0f17aa5e3cf97abdde1cdce2d476c88d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608858
-base-commit: 2b3e32f383b898dd2d63f0133062d3f176925674
+ pkgs/by-name/pi/picocrypt-ng/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pi/picocrypt-ng/package.nix b/pkgs/by-name/pi/picocrypt-ng/package.nix
+index 026dbbad8989..e88f32c819b2 100644
+--- a/pkgs/by-name/pi/picocrypt-ng/package.nix
++++ b/pkgs/by-name/pi/picocrypt-ng/package.nix
+@@ -51,12 +51,15 @@ buildGoModule (finalAttrs: {
+     writableTmpDirAsHomeHook
+   ];
+ 
+-  # git ls-files doesn't work as source is not a git repo
+   checkFlags =
+     let
+       skippedTests = [
++        # git ls-files doesn't work as source is not a git repo
+         "TestOldVersionLiteralsAreAllowlisted"
+         "TestLinuxAppIdentityContract"
++        # Go 1.27 changed DEFLATE output, so the generated ZIP no longer exceeds 1000:1.
++        # https://go.dev/doc/go1.27#compressflatepkgcompressflate
++        "TestUnpackRejectsHighlyCompressedFileAboveFloor"
+       ];
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
