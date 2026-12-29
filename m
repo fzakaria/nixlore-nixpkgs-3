@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-html-languageserver: 1.151.0 -> 1.151.1
+Subject: Re: [PATCH 0/1] cleanuparr: 2.11.3 -> 2.11.5
 Date: Tue, 29 Dec 2026 12:28:21 +0000
-Message-ID: <608820.merged.1798547301@nixpkgs.nixlore.dev>
-In-Reply-To: <608820@nixpkgs.nixlore.dev>
-References: <608820@nixpkgs.nixlore.dev>
+Message-ID: <608880.merged.1798547301@nixpkgs.nixlore.dev>
+In-Reply-To: <608880@nixpkgs.nixlore.dev>
+References: <608880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608880
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54bb46023dbd176b1a01093bdca22372b70d59be.
+Merged into master as fab5beb4fd782bc3bd4dbd2d036e8b5eced1910d.
