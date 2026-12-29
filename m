@@ -1,19 +1,21 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{systemd,console}: fix `localectl list-keymaps` and `list-locales`
-Date: Tue, 29 Dec 2026 16:39:42 +0000
-Message-ID: <445146.c8192563189@nixpkgs.nixlore.dev>
-In-Reply-To: <445146@nixpkgs.nixlore.dev>
-References: <445146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerospace: 0.21.3-Beta -> 0.23.0-Beta
+Date: Tue, 29 Dec 2026 16:39:50 +0000
+Message-ID: <601806.c8192567417@nixpkgs.nixlore.dev>
+In-Reply-To: <601806@nixpkgs.nixlore.dev>
+References: <601806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445146#issuecomment-8192563189
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601806#issuecomment-8192567417
+X-GitHub-Login: alexandru0-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It also claims that they apply to systemd-firstboot. Has anyone contacted upstream about this docs-implementation disparity? If they are open for a patch that makes the implementation match the current docs, our side would have a much easier time because then we could get rid of the global vars and not wrap localectl.
+> merge this you lazy ass maintainer
 
-> But in the meantime, could you consider merging this with the global variables and maybe a link to an upstream issue in the comments? Because currently, using NixOS with anything other than the default (English) language and keyboard is a rabbit hole of things not working for esoteric reasons (for instance, I only learned about this PR because a broken localectl has downstream consequences in KDE Plasma).
+I have no merge rights, I sent this PR in matrix channels to commiters to request to merge it
+If you just want to insult without understanding how things works please keep them to yourself
 
-If we just ship this without reaching out to upstream, it likely won't ever get fixed. Please raise this with upstream, ideally sending a PR to fix it.
+
+The only PRs I can merge by myself are the one from ryanthm bot which uses nix-update automation which is set in place but it doesn't open a PR if a PR is already open for which targets the same version in the title (iirc) and since it's not daily but every 2weeks I think it was the last time I was checking if was working (infra which I don't control) I need to wait for the bot to pull diff and open or so we can merge without need of PRs begin open for way longer then they should
