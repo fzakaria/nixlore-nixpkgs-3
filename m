@@ -1,23 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] retroarch: 1.22.2 -> 1.22.2-unstable-2026-12-28, add darwin support
-Date: Tue, 29 Dec 2026 15:13:02 +0000
-Message-ID: <608778.rc5087459697@nixpkgs.nixlore.dev>
-In-Reply-To: <608778.rc5086672085@nixpkgs.nixlore.dev>
-References: <608778@nixpkgs.nixlore.dev> <608778.rc5086672085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inadyn: Fix build with Nettle 4.0
+Date: Tue, 29 Dec 2026 15:13:06 +0000
+Message-ID: <608860.merged.1798557186@nixpkgs.nixlore.dev>
+In-Reply-To: <608860@nixpkgs.nixlore.dev>
+References: <608860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608778#discussion_r5087459697
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608860
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-> @@ -42,6 +42,9 @@
->    The `i7` command no longer exists upstream; use `inform7` to compile projects and `inblorb` to package releases.
->    See the [upstream release notes](https://github.com/ganelson/inform/releases/tag/v10.1.2).
-> 
-> +- `libretro` cores no longer include a `retroarch-<core>` launcher, and the `includeRetroArch` option has been removed.
-> +  Use `retroarch.withCores (cores: [ cores.mgba ])` instead, or run `${lib.getExe retroarch-bare} -L ${libretro.mgba}/lib/retroarch/cores/${libretro.mgba.coreFilename}`.
-
-Good idea, that works well. Done, thanks!
+Merged into master as 86951bc16d0994884610aa63ce7b47a74be83876.
