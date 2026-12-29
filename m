@@ -1,91 +1,38 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/20] bitwarden-directory-connector-cli: fix missing native module
-Date: Tue, 29 Dec 2026 09:56:28 +0000
-Message-ID: <608865.patch.133af707baa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/20] nixos/bitwarden-directory-connector-cli: fix outdated config layout
+Date: Tue, 29 Dec 2026 09:56:29 +0000
+Message-ID: <608865.patch.03fe13354c15@nixpkgs.nixlore.dev>
 In-Reply-To: <608865@nixpkgs.nixlore.dev>
 References: <608865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608865/commits/133af707baa24d9ab7da523b3d1b03d0f7f2da39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608865/commits/03fe13354c15d6916260f3ef2a1d4bc805e638d3
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229095628.6dpGAznUc77zX4a5mMJI7HzwBdJoADcPBm3dA2cVuic@z>
+Message-ID: <20261229095629.Lp8_9U4XxLd5tubzJoyojIXplE1wNQ711umII4ubxd0@z>
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- .../bitwarden-directory-connector/default.nix | 28 +++++++++++++++----
- 1 file changed, 23 insertions(+), 5 deletions(-)
+ .../security/bitwarden-directory-connector-cli.nix         | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/security/bitwarden-directory-connector/default.nix b/pkgs/tools/security/bitwarden-directory-connector/default.nix
-index 372e913afb8c..feced1dcf0de 100644
---- a/pkgs/tools/security/bitwarden-directory-connector/default.nix
-+++ b/pkgs/tools/security/bitwarden-directory-connector/default.nix
-@@ -10,6 +10,8 @@
-   python3,
-   rustc,
-   rustPlatform,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
- }:
+diff --git a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
+index 57decbcb521d..f562c636392f 100644
+--- a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
++++ b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
+@@ -308,10 +308,9 @@ in
+           export BW_CLIENTSECRET="$(< ${escapeShellArg cfg.secrets.bitwarden.client_path_secret})"
+           ${lib.getExe cfg.package} login
  
- let
-@@ -18,6 +20,8 @@ let
-       name,
-       npmBuildScript,
-       installPhase,
-+      postBuild ? "",
-+      doInstallCheck ? false,
-     }:
-     buildNpmPackage (finalAttrs: {
-       pname = name;
-@@ -64,12 +68,23 @@ let
-       env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
-       makeCacheWritable = true;
--      inherit npmBuildScript installPhase;
-+      inherit
-+        npmBuildScript
-+        postBuild
-+        installPhase
-+        doInstallCheck
-+        ;
- 
-       preBuild = ''
-         ln -s ../node_modules native/node_modules
-       '';
- 
-+      nativeInstallCheckInputs = [
-+        versionCheckHook
-+        writableTmpDirAsHomeHook
-+      ];
-+      versionCheckKeepEnvironment = [ "HOME" ];
-+
-       buildInputs = [
-         libsecret
-       ];
-@@ -128,16 +143,19 @@ in
-   bitwarden-directory-connector-cli = common {
-     name = "bitwarden-directory-connector-cli";
-     npmBuildScript = "build:cli:prod";
-+    postBuild = ''
-+      npm run build:native:release
-+      npm run copy:native:build-cli
-+    '';
-+    doInstallCheck = true;
-     installPhase = ''
-       runHook preInstall
- 
-       mkdir -p $out/libexec/bitwarden-directory-connector
-       cp -R build-cli $out/libexec/bitwarden-directory-connector
- 
--      # needs to be wrapped with nodejs so that it can be executed
--      chmod +x $out/libexec/bitwarden-directory-connector/build-cli/bwdc.js
--      mkdir -p $out/bin
--      ln -s $out/libexec/bitwarden-directory-connector/build-cli/bwdc.js $out/bin/bitwarden-directory-connector-cli
-+      makeWrapper ${lib.getExe nodejs-slim_24} $out/bin/bitwarden-directory-connector-cli \
-+        --add-flags $out/libexec/bitwarden-directory-connector/build-cli/bwdc.js
- 
-       runHook postInstall
-     '';
+-          jq '.authenticatedAccounts[0] as $account
+-            | .[$account].directoryConfigurations.ldap |= $ldap_data
+-            | .[$account].directorySettings.organizationId |= $orgID
+-            | .[$account].directorySettings.sync |= $sync_data' \
++          jq '.directoryLdap |= $ldap_data
++            | .organizationId |= $orgID
++            | .sync |= $sync_data' \
+             --argjson ldap_data ${escapeShellArg cfg.ldap.finalJSON} \
+             --arg orgID "''${BW_CLIENTID//organization.}" \
+             --argjson sync_data ${escapeShellArg cfg.sync.finalJSON} \
