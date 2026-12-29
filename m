@@ -1,41 +1,64 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qovery-cli: 1.192.0 -> 1.193.0
-Date: Tue, 29 Dec 2026 22:13:25 +0000
-Message-ID: <609166.patch.53b74ced8a01@nixpkgs.nixlore.dev>
-In-Reply-To: <609166@nixpkgs.nixlore.dev>
-References: <609166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] bitwarden-directory-connector{,-cli}: fix CLI and NixOS service
+Date: Tue, 29 Dec 2026 09:56:26 +0000
+Message-ID: <608865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609166/commits/53b74ced8a010203654332afef05cb983a1ef39f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608865
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229095626.uRnI4JfNbIgRbyJrIG8AHWiIk9MRi-JsvN21ABmqzjA@z>
 
-Diff: https://github.com/Qovery/qovery-cli/compare/v1.192.0...v1.193.0
+[Changelog](https://github.com/bitwarden/directory-connector/releases/tag/v2026.11.0)
 
-Changelog: https://github.com/Qovery/qovery-cli/releases/tag/v1.193.0
+Fixes #608176
+Supersedes #608398
+
+- The service was also broken. This was masked by the above crash, both are now fixed
+- GUI went from 3.8 GB to 1.3 GB, CLI went from 1.1 GB to 270 MB
+- Moves to `pkgs/by-name` and adds NixOS tests
+- Adds macOS support and a desktop entry
+- Adds Entra ID support to the service, on top of existing LDAP
+- Allows syncing to multiple organizations
+
+See commit titles for the remaining changes
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/qo/qovery-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/qo/qovery-cli/package.nix b/pkgs/by-name/qo/qovery-cli/package.nix
-index 4d800da972bc..4dacb896ed8d 100644
---- a/pkgs/by-name/qo/qovery-cli/package.nix
-+++ b/pkgs/by-name/qo/qovery-cli/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "qovery-cli";
--  version = "1.192.0";
-+  version = "1.193.0";
- 
-   src = fetchFromGitHub {
-     owner = "Qovery";
-     repo = "qovery-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-y8FTbwk+s6L1KtbA0hA997fF5CyKydf1HMazJXff93w=";
-+    hash = "sha256-3x1O6G2HHC2NW+ywDJ/cE+VGytfElcJn4zMrjXfp4bo=";
-   };
- 
-   vendorHash = "sha256-OhVglbCS9IOXzkz6o6WrVFe4KzrSQdxTzpUYzNojHTQ=";
+GitHub: https://github.com/NixOS/nixpkgs/pull/608865
+base-commit: da4e9f3209ccdee2510f3af65ee13ca7183447d8
