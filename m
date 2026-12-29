@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "DarkGuibrine" <DarkGuibrine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayshot: remove otakutyrant from maintainers
-Date: Tue, 29 Dec 2026 14:52:59 +0000
-Message-ID: <608852.merged.1798555979@nixpkgs.nixlore.dev>
-In-Reply-To: <608852@nixpkgs.nixlore.dev>
-References: <608852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] keyguard: 3.11.0 -> 4.0.0
+Date: Tue, 29 Dec 2026 14:53:11 +0000
+Message-ID: <604029.c8189463468@nixpkgs.nixlore.dev>
+In-Reply-To: <604029@nixpkgs.nixlore.dev>
+References: <604029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608852
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604029#issuecomment-8189463468
+X-GitHub-Login: DarkGuibrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb73b0dfd6ad8874f55d29c8953f91cea4420590.
+The review-gha failed because of jetbrains-jdk-no-jcef-21, a keyguard dependency that is broken on master, not because of this PR. Its fix already exists in #607415. The local build of the update passed; I will run the review-gha again once the PR with the fix has been merged.
