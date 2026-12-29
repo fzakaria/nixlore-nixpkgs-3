@@ -1,21 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.datalad: 1.8.1 -> 1.9.0
-Date: Tue, 29 Dec 2026 19:50:28 +0000
-Message-ID: <609080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.furo.passthru.web: enable strictDeps, enable structuredAttrs
+Date: Tue, 29 Dec 2026 20:40:52 +0000
+Message-ID: <609103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609080
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609103
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229195028.p664_gy31tN9wHTbyXd1u-5cKDugoeudNhHPIoXtfHM@z>
+Message-ID: <20261229204052.mTFLch4nZ9apLciqh6pwidbkpdEMyQtZMwpMHCKvAwA@z>
 
-Version bump, plus:
-- Add `mainProgram`
-- `postFetch` was a no-op (due to my placing it outside fetchFromGithub), so drop
-- datalad changed its shell integration installation method, so move the shell integration out of the build and into a module. `bash` and `zsh` integration on by default to match the old derivation.
-- Enabled the shell completion tests.
+In the closure of `firefox`.
+
+No change in CA hash of the output (when cherry-picked onto master).
 
 ## Things done
 
@@ -24,13 +22,13 @@ Version bump, plus:
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
@@ -52,5 +50,5 @@ Version bump, plus:
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609080
-base-commit: c082e87475f69bc3f6b3cd95b9a70715d7d91cbe
+GitHub: https://github.com/NixOS/nixpkgs/pull/609103
+base-commit: c210392b23556cef81f36eb754c4bae766331bd2
