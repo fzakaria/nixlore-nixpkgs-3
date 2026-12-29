@@ -1,42 +1,31 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.mongodb: 2.5.10 -> 2.6.0
-Date: Tue, 29 Dec 2026 12:36:20 +0000
-Message-ID: <608812.c8185679613@nixpkgs.nixlore.dev>
-In-Reply-To: <608812@nixpkgs.nixlore.dev>
-References: <608812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] plus42: 1.5.5 -> 1.5.7
+Date: Tue, 29 Dec 2026 12:36:27 +0000
+Message-ID: <608902.r6544888368@nixpkgs.nixlore.dev>
+In-Reply-To: <608902@nixpkgs.nixlore.dev>
+References: <608902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608812#issuecomment-8185679613
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608902#pullrequestreview-6544888368
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+## `nixpkgs-review` result
 
-Command: `nixpkgs-review pr 608812`
-Commit: [`308537785f5570bc2de41710fa777fc9ab8b04c6`](https://github.com/NixOS/nixpkgs/commit/308537785f5570bc2de41710fa777fc9ab8b04c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/308537785f5570bc2de41710fa777fc9ab8b04c6..pull/608812/head))
-Merge: [`66d6e6c2b8c5be032824cb3140474629bb103aa2`](https://github.com/NixOS/nixpkgs/commit/66d6e6c2b8c5be032824cb3140474629bb103aa2)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Triggered by @piotrkwiecinski (2151333)
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/52521051937/attempts/1
+Command: `nixpkgs-review pr 608902`
+Commit: `ec4f6d5e1f11d87870be7ca1b06f594e92460e14`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 4 packages built:
 
-- php83Extensions.mongodb
-- php86Extensions.mongodb
-- php84Extensions.mongodb
-- phpExtensions.mongodb (php85Extensions.mongodb)
+  ✅ 1 package built:
 
----
-### `aarch64-linux`
-:white_check_mark: 4 packages built:
+- plus42
 
-- php83Extensions.mongodb
-- php86Extensions.mongodb
-- php84Extensions.mongodb
-- phpExtensions.mongodb (php85Extensions.mongodb)
+Reviewed-by: elfenermarcell <elfenermarcell@users.noreply.github.com>
