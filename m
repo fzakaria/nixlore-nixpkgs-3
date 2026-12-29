@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.crazy-coverage-nvim: init at 2.4.0
-Date: Tue, 29 Dec 2026 13:42:05 +0000
-Message-ID: <608500.merged.1798551725@nixpkgs.nixlore.dev>
-In-Reply-To: <608500@nixpkgs.nixlore.dev>
-References: <608500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-boot: handle empty /etc/machine-id
+Date: Tue, 29 Dec 2026 13:42:22 +0000
+Message-ID: <605193.merged.1798551742@nixpkgs.nixlore.dev>
+In-Reply-To: <605193@nixpkgs.nixlore.dev>
+References: <605193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608500
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605193
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8132c432ecb574cf52dfd9ebecefe50f86c00777.
+Merged into master as 623448eea1ca887ac896ed9d6dbc901822b4979b.
