@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] brutalmaze: unpin Python 3.12, fix build
-Date: Tue, 29 Dec 2026 10:23:47 +0000
-Message-ID: <608869.patch.f2aa76a7913a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.loca: modernize
+Date: Tue, 29 Dec 2026 10:23:48 +0000
+Message-ID: <608869.patch.7fbfb8326aea@nixpkgs.nixlore.dev>
 In-Reply-To: <608869@nixpkgs.nixlore.dev>
 References: <608869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608869/commits/f2aa76a7913a0402ca7a241420d1c2a4c8195fd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608869/commits/7fbfb8326aea60db1902ca3cc5c21e6bda3a5921
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-6)
 ---
- pkgs/by-name/br/brutalmaze/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/loca/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/br/brutalmaze/package.nix b/pkgs/by-name/br/brutalmaze/package.nix
-index f956a4444624..19baac3b3f56 100644
---- a/pkgs/by-name/br/brutalmaze/package.nix
-+++ b/pkgs/by-name/br/brutalmaze/package.nix
-@@ -1,10 +1,10 @@
- {
-   lib,
-   fetchFromSourcehut,
--  python312Packages,
-+  python3Packages,
+diff --git a/pkgs/development/python-modules/loca/default.nix b/pkgs/development/python-modules/loca/default.nix
+index 9f00f82f7225..5a0cd43aa06e 100644
+--- a/pkgs/development/python-modules/loca/default.nix
++++ b/pkgs/development/python-modules/loca/default.nix
+@@ -5,7 +5,7 @@
+   flit-core_3,
  }:
  
--python312Packages.buildPythonApplication (finalAttrs: {
-+python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "brutalmaze";
-   version = "1.1.1";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "loca";
+   version = "2.0.1";
    pyproject = true;
-@@ -21,11 +21,11 @@ python312Packages.buildPythonApplication (finalAttrs: {
-       --replace-fail "pygame" "pygame-ce"
-   '';
+@@ -13,11 +13,11 @@ buildPythonPackage rec {
+   src = fetchFromSourcehut {
+     owner = "~cnx";
+     repo = "loca";
+-    rev = version;
++    tag = finalAttrs.version;
+     hash = "sha256-D/FkukYDAqwwa412lFKVoDb9f+BO/yzDtwE1PniN0tA=";
+   };
  
--  nativeBuildInputs = with python312Packages; [
--    flit-core
-+  nativeBuildInputs = with python3Packages; [
-+    flit-core_3
-   ];
+-  nativeBuildInputs = [ flit-core_3 ];
++  build-system = [ flit-core_3 ];
  
--  propagatedBuildInputs = with python312Packages; [
-+  propagatedBuildInputs = with python3Packages; [
-     loca
-     palace
-     pygame-ce
+   doCheck = false; # all checks are static analyses
+   pythonImportsCheck = [ "loca" ];
+@@ -28,4 +28,4 @@ buildPythonPackage rec {
+     license = lib.licenses.lgpl3Plus;
+     maintainers = [ lib.maintainers.McSinyx ];
+   };
+-}
++})
