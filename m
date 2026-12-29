@@ -1,29 +1,48 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "LucasFA" <LucasFA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hdf5plugin: fix sperr test
-Date: Mon, 28 Dec 2026 16:01:31 +0000
-Message-ID: <608550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libinput: fix evaluation on BSD
+Date: Tue, 29 Dec 2026 16:26:27 +0000
+Message-ID: <608997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608550
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608997
+X-GitHub-Login: LucasFA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228160131.DHpVJ-OfkCzVXRyZvPb_aiYhsESbPd_P5pNd8yoNrzU@z>
 
-https://hydra.nixos.org/build/358632744
+lib.mesonOption asserts the arguments to be strings, hence throws when encountering the package rather than the String.
 
+# Reproduction
+```bash
+$ git fetch https://github.com/LucasFA/nixpkgs fix/libinput
+```
+Before and after this PR:
+```nix
+$ git checkout FETCH_HEAD~1
+$ NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1 nix-instantiate -A pkgsCross.x86_64-freebsd.libinput
+       error: assertion '(isString value)' failed
+       at …/nixpkgs/lib/strings.nix:2320:5:
+         2319|     assert (isString feature);
+         2320|     assert (isString value);
+             |     ^
+         2321|     "-D${feature}=${value}";
+```
+```bash
+$ git checkout FETCH_HEAD
+$ NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1 nix-instantiate -A pkgsCross.x86_64-freebsd.libinput
+/nix/store/x8hvcpsnvv2fswvq8clsaj8i7il0jars-libinput-x86_64-unknown-freebsd-1.33.1.drv!bin
+```
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [x] Follows the [automation/AI policy]: issue was found via Opus 5.6 ([more info](https://github.com/LucasFA/nixpkgs/pull/21)), nix source patch was written by the same model. Prose in this PR was written by me.
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +67,5 @@ https://hydra.nixos.org/build/358632744
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608550
-base-commit: 6bf0fe1585bfaa1d0254b81b2a3106e955a949ba
+GitHub: https://github.com/NixOS/nixpkgs/pull/608997
+base-commit: e0ac71e41891a4ae05334b667e491eb2a63735b2
