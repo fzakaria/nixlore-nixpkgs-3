@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.loca: fix build with Python 3.15
-Date: Tue, 29 Dec 2026 10:23:51 +0000
-Message-ID: <608869.patch.3c74c860763b@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.rsskey: fix build by using flit-core_3
+Date: Tue, 29 Dec 2026 10:23:52 +0000
+Message-ID: <608869.patch.9f087f766413@nixpkgs.nixlore.dev>
 In-Reply-To: <608869@nixpkgs.nixlore.dev>
 References: <608869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608869/commits/3c74c860763badfeb889ffbe43c8a792da0d2e06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608869/commits/9f087f766413db44735c455298c575ab3a6b2827
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-6)
 ---
- pkgs/development/python-modules/loca/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/rsskey/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/loca/default.nix b/pkgs/development/python-modules/loca/default.nix
-index 5a0cd43aa06e..beac786efc07 100644
---- a/pkgs/development/python-modules/loca/default.nix
-+++ b/pkgs/development/python-modules/loca/default.nix
-@@ -17,6 +17,13 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-D/FkukYDAqwwa412lFKVoDb9f+BO/yzDtwE1PniN0tA=";
+diff --git a/pkgs/development/python-modules/rsskey/default.nix b/pkgs/development/python-modules/rsskey/default.nix
+index 375e7f247927..dd566b7bd36f 100644
+--- a/pkgs/development/python-modules/rsskey/default.nix
++++ b/pkgs/development/python-modules/rsskey/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  flit-core,
++  flit-core_3,
+   feedparser,
+   httpx,
+   loca,
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     hash = "sha256-QedLuwd0ES2LWhZ72Cjh3+ZZ7HbRyNsyLN9lNFbY5dQ=";
    };
  
-+  # platform.java_ver was removed in Python 3.15 and only matters on Jython
-+  postPatch = ''
-+    substituteInPlace loca/__init__.py \
-+      --replace-fail "import java_ver, system" "import system" \
-+      --replace-fail "java_ver(osinfo=(system(), ''', '''))[-1][0]" "system()"
-+  '';
-+
-   build-system = [ flit-core_3 ];
+-  nativeBuildInputs = [ flit-core ];
++  nativeBuildInputs = [ flit-core_3 ];
  
-   doCheck = false; # all checks are static analyses
+   propagatedBuildInputs = [
+     feedparser
