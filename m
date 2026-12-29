@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/forgejo: cannot enable the dump service without its timer
-Date: Tue, 29 Dec 2026 20:41:31 +0000
-Message-ID: <598118.closed.1798576891@nixpkgs.nixlore.dev>
-In-Reply-To: <598118@nixpkgs.nixlore.dev>
-References: <598118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.timed: 3.6.24 -> 3.6.25
+Date: Tue, 29 Dec 2026 20:41:42 +0000
+Message-ID: <607730.merged.1798576902@nixpkgs.nixlore.dev>
+In-Reply-To: <607730@nixpkgs.nixlore.dev>
+References: <607730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598118
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607730
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Merged into master as 22eb6e50849a75a80bdffa1c63babf29b39f041f.
