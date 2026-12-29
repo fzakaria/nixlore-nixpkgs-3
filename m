@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lix-remote-build: fix broken eval
-Date: Tue, 29 Dec 2026 10:25:50 +0000
-Message-ID: <597618.r6543418239@nixpkgs.nixlore.dev>
-In-Reply-To: <597618@nixpkgs.nixlore.dev>
-References: <597618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-blosc2: 3.5.0 -> 3.10.0
+Date: Tue, 29 Dec 2026 10:27:23 +0000
+Message-ID: <604551.closed.1798540043@nixpkgs.nixlore.dev>
+In-Reply-To: <604551@nixpkgs.nixlore.dev>
+References: <604551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597618#pullrequestreview-6543418239
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604551
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Closed without merging.
