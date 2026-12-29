@@ -1,27 +1,30 @@
-From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] driftmusic: 1.7.0 -> 1.8.0
-Date: Tue, 29 Dec 2026 20:32:15 +0000
-Message-ID: <607686.rc5090811369@nixpkgs.nixlore.dev>
-In-Reply-To: <607686.rc5090786440@nixpkgs.nixlore.dev>
-References: <607686@nixpkgs.nixlore.dev> <607686.rc5090786440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.utitools: fix build
+Date: Tue, 29 Dec 2026 20:32:23 +0000
+Message-ID: <607462.rc5090812535@nixpkgs.nixlore.dev>
+In-Reply-To: <607462.patch.4557f4b0906d@nixpkgs.nixlore.dev>
+References: <607462@nixpkgs.nixlore.dev> <607462.patch.4557f4b0906d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607686#discussion_r5090811369
-X-GitHub-Login: Jerryx0709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607462#discussion_r5090812535
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/driftmusic/package.nix b/pkgs/by-name/dr/driftmusic/package.nix
-> @@ -32,11 +41,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
->        }
+> diff --git a/pkgs/development/python-modules/utitools/default.nix b/pkgs/development/python-modules/utitools/default.nix
+> @@ -22,6 +22,11 @@ buildPythonPackage (finalAttrs: {
+>      hash = "sha256-mx9vcMCeDTJyWJKm0Ci9IEAPCNfx9NvPGC8cuNYnH1M=";
+>    };
+> 
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail "flit_core >=3.2,<4" "flit_core"
+> +  '';
 > +
-> +    installShellCompletion --cmd drift \
-> +      --bash <($out/bin/drift --completions bash) \
-> +      --zsh <($out/bin/drift --completions zsh) \
-> +      --fish <($out/bin/drift --completions fish) \
-> +      --powershell <($out/bin/drift --completions powershell)
->    '';
 
-If it works it works I guess. Do we really want to find the reason?
+```suggestion
+  pythonRelaxBuildSystem = [
+    "flit-core"
+  ];
+```
