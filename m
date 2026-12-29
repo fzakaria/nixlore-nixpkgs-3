@@ -1,31 +1,53 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.castexprbin: relax flit-core build-system -
-Date: Tue, 29 Dec 2026 17:35:32 +0000
-Message-ID: <609034.patch.f840024331f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.castexprbin: use finalAttrs
+Date: Tue, 29 Dec 2026 17:35:33 +0000
+Message-ID: <609034.patch.e52bbe95520a@nixpkgs.nixlore.dev>
 In-Reply-To: <609034@nixpkgs.nixlore.dev>
 References: <609034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609034/commits/f840024331f01927e0b1f78129653e897a0ece85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609034/commits/e52bbe95520a43128c5b70172315ea8eabd291bf
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/castepxbin/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/castepxbin/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/castepxbin/default.nix b/pkgs/development/python-modules/castepxbin/default.nix
-index 71cc81c5c3bb..e7a737607a81 100644
+index e7a737607a81..f325ca9eaa1e 100644
 --- a/pkgs/development/python-modules/castepxbin/default.nix
 +++ b/pkgs/development/python-modules/castepxbin/default.nix
-@@ -22,6 +22,8 @@ buildPythonPackage rec {
+@@ -8,7 +8,7 @@
+   pytestCheckHook,
+ }:
  
-   build-system = [ flit-core ];
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "castepxbin";
+   version = "0.3.1";
+   pyproject = true;
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "zhubonan";
+     repo = "castepxbin";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-M+OoKr9ODIp47gt64hf47A1PblyZpBzulKI7nEm8hdo=";
+   };
  
-+  pythonRelaxBuildSystem = [ "flit-core" ];
-+
-   dependencies = [
-     numpy
-     scipy
+@@ -32,10 +32,10 @@ buildPythonPackage rec {
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   meta = {
+-    changelog = "https://github.com/zhubonan/castepxbin/releases/tag/${src.tag}";
++    changelog = "https://github.com/zhubonan/castepxbin/releases/tag/${finalAttrs.src.tag}";
+     description = "Collection of readers for CASTEP binary outputs";
+     homepage = "https://github.com/zhubonan/castepxbin";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-}
++})
