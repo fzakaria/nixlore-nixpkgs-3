@@ -1,212 +1,133 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lib.options: add `optionToDoc`
-Date: Sun, 16 Aug 2026 16:10:54 +0000
-Message-ID: <553364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.scancode-toolkit: fix build
+Date: Tue, 29 Dec 2026 03:05:34 +0000
+Message-ID: <608591.c8172522563@nixpkgs.nixlore.dev>
+In-Reply-To: <608591@nixpkgs.nixlore.dev>
+References: <608591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608591#issuecomment-8172522563
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260816161054.Q_oBjid2uynkiY-npo2tIpUgVyjEx6QAgUVNmCMqoa4@z>
 
-Adds `lib.optionToDoc` and `lib.optionToDoc'` to export evaluated Nix module options as a JSON Schema (Draft 2020-12) tree, as a hierarchical counterpart to `lib.optionAttrSetToDocList`.
+## :x: `npb` result for [#608591](https://github.com/NixOS/nixpkgs/pull/608591)
 
-Also extracts `optionToDocItem` and `foldOptionSet` so `optionAttrSetToDocList'` shares the same traversal and option extraction logic without changing its output.
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/52436641374/attempts/1
 
-Builds on ideas from [Clan's `lib/jsonschema`](https://git.clan.lol/clan/clan-core/src/branch/main/lib/jsonschema) (@hsjobeki, @hgl) and [Fediversity's `module-schema`](https://git.fediversity.eu/fediversity/module-schema) (@KiaraGrouwstra).
+#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · c1631479d09505246b9d3790f601e5b563232a3d → c1631479d09505246b9d3790f601e5b563232a3d\* (`aarch64-linux`, `x86_64-linux`)
 
-What it does:
-- emits Draft 2020-12 JSON Schema (`type`, `properties`, `items`, `additionalProperties`, `anyOf`, `oneOf`, `enum`, `required`, `default`, `examples`, `description`, `readOnly`, `$ref`, `$defs`)
-- handles recursive types (like `lib.types.json`) via RFC 6901 percent-encoded `#/$defs/...` pointers
-- supports `mode = "input"` (default: options without defaults in `required`, `coercedTo` accepts both types) and `mode = "output"` (all evaluated options in `required`, `coercedTo` resolves to `finalType`)
-- prefixes Nix-specific metadata (`x-nixType`, `x-defaultText`, `x-example`, `x-declarations`, `x-internal`, `x-visible`, `x-relatedPackages`) with `x-` by default (`xExtensions = true`, following OpenAPI extension conventions); pass `xExtensions = false` for bare names
+Expand this for more info
 
-Known limitations / scope:
-- traverses static option declarations via `type.getSubOptions` (like `optionAttrSetToDocList`), not `valueMeta`, so dynamic options declared inside submodule `config` definitions or runtime `mkIf` requiredness are not reflected
-- does not hardcode numeric `minimum`/`maximum` bounds since `lib/types.nix` does not expose `.min`/`.max` on types like `ints.between`
-- non-JSON Nix types like `package`/`path` map to `string` as a best-effort fallback (`functionTo` is left unconstrained `{}`)
-
-Example:
-```nix
-lib.optionToDoc (lib.evalModules {
-  modules = [
-    ({ lib, ... }: {
-      options.services.server = {
-        host = lib.mkOption {
-          type = lib.types.str;
-          description = "Server hostname.";
-        };
-        port = lib.mkOption {
-          type = lib.types.port;
-          default = 80;
-          description = "Listen port.";
-        };
-        tags = lib.mkOption {
-          type = lib.types.nullOr (lib.types.listOf lib.types.str);
-          default = null;
-          description = "Optional server tags.";
-        };
-        settings = lib.mkOption {
-          type = lib.types.submodule {
-            freeformType = lib.types.attrsOf lib.types.str;
-            options.level = lib.mkOption {
-              type = lib.types.enum [ "debug" "info" ];
-              default = "info";
-            };
-          };
-          default = { };
-        };
-        extraConfig = lib.mkOption {
-          type = lib.types.json;
-          default = null;
-          description = "Recursive JSON config.";
-        };
-      };
-    })
-  ];
-}).options
+To reproduce this, run:
+```sh
+npb -s aarch64-linux -s x86_64-linux --base c1631479d09505246b9d3790f601e5b563232a3d --head c1631479d09505246b9d3790f601e5b563232a3d --patch /dev/stdin <<'PATCH'
+diff --git a/pkgs/development/python-modules/extractcode/7z.nix b/pkgs/development/python-modules/extractcode/7z.nix
+index e9e92e0564c8ff6427c95da47937386c3668bb4a..d630bfa99b00bf5697a9218f3f1e483da20738e8 100644
+--- a/pkgs/development/python-modules/extractcode/7z.nix
++++ b/pkgs/development/python-modules/extractcode/7z.nix
+@@ -6,7 +6,7 @@
+   p7zip,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "extractcode-7z";
+   version = "21.5.31";
+   format = "setuptools";
+@@ -14,11 +14,16 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "aboutcode-org";
+     repo = "scancode-plugins";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-nGgFjp1N1IM/Sm4xLJw5WiZncc369/LqNcwFJBS1EQs=";
+   };
+ 
+-  sourceRoot = "${src.name}/builtins/extractcode_7z-linux";
++  sourceRoot = "${finalAttrs.src.name}/builtins/extractcode_7z-linux";
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "version='16.5.210531'" "version='${finalAttrs.version}'"
++  '';
+ 
+   propagatedBuildInputs = [ plugincode ];
+ 
+@@ -44,7 +49,7 @@ buildPythonPackage rec {
+       asl20
+       lgpl21
+     ];
+-    maintainers = [ ];
++    teams = with lib.teams; [ ngi ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})
+diff --git a/pkgs/development/python-modules/typecode/libmagic.nix b/pkgs/development/python-modules/typecode/libmagic.nix
+index e7869f01b6f6daafa512ea1466d17164cbe6aa70..a82405f3212a423f9364308ad673fefbab76ac5a 100644
+--- a/pkgs/development/python-modules/typecode/libmagic.nix
++++ b/pkgs/development/python-modules/typecode/libmagic.nix
+@@ -20,6 +20,11 @@ buildPythonPackage (finalAttrs: {
+ 
+   sourceRoot = "${finalAttrs.src.name}/builtins/typecode_libmagic-linux";
+ 
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "version='5.39.210531'" "version='${finalAttrs.version}'"
++  '';
++
+   propagatedBuildInputs = [ plugincode ];
+ 
+   preBuild = ''
+PATCH
 ```
-Output
-```json
-{
-  "$defs": {
-    "JSON value": {
-      "anyOf": [
-        { "type": "null" },
-        { "type": "boolean" },
-        { "type": "integer" },
-        { "type": "number" },
-        { "type": "string" },
-        {
-          "additionalProperties": { "$ref": "#/$defs/JSON%20value" },
-          "type": "object"
-        },
-        {
-          "items": { "$ref": "#/$defs/JSON%20value" },
-          "type": "array"
-        }
-      ]
-    }
-  },
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "properties": {
-    "services": {
-      "properties": {
-        "server": {
-          "properties": {
-            "extraConfig": {
-              "$ref": "#/$defs/JSON%20value",
-              "default": null,
-              "description": "Recursive JSON config.",
-              "readOnly": false,
-              "x-declarations": [],
-              "x-defaultText": { "_type": "literalExpression", "text": "null" },
-              "x-internal": false,
-              "x-nixType": "JSON value",
-              "x-visible": true
-            },
-            "host": {
-              "description": "Server hostname.",
-              "readOnly": false,
-              "type": "string",
-              "x-declarations": [],
-              "x-internal": false,
-              "x-nixType": "string",
-              "x-visible": true
-            },
-            "port": {
-              "default": 80,
-              "description": "Listen port.",
-              "readOnly": false,
-              "type": "integer",
-              "x-declarations": [],
-              "x-defaultText": { "_type": "literalExpression", "text": "80" },
-              "x-internal": false,
-              "x-nixType": "16 bit unsigned integer; between 0 and 65535 (both inclusive)",
-              "x-visible": true
-            },
-            "settings": {
-              "additionalProperties": { "type": "string" },
-              "default": {},
-              "properties": {
-                "level": {
-                  "default": "info",
-                  "enum": [ "debug", "info" ],
-                  "readOnly": false,
-                  "type": "string",
-                  "x-declarations": [],
-                  "x-defaultText": { "_type": "literalExpression", "text": "\"info\"" },
-                  "x-internal": false,
-                  "x-nixType": "one of \"debug\", \"info\"",
-                  "x-visible": true
-                }
-              },
-              "readOnly": false,
-              "type": "object",
-              "x-declarations": [],
-              "x-defaultText": { "_type": "literalExpression", "text": "{ }" },
-              "x-internal": false,
-              "x-nixType": "open submodule of attribute set of string",
-              "x-visible": true
-            },
-            "tags": {
-              "anyOf": [
-                { "type": "null" },
-                { "items": { "type": "string" }, "type": "array" }
-              ],
-              "default": null,
-              "description": "Optional server tags.",
-              "readOnly": false,
-              "x-declarations": [],
-              "x-defaultText": { "_type": "literalExpression", "text": "null" },
-              "x-internal": false,
-              "x-nixType": "null or (list of string)",
-              "x-visible": true
-            }
-          },
-          "required": [ "host" ],
-          "type": "object"
-        }
-      },
-      "type": "object"
-    }
-  },
-  "type": "object"
-}
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality (`lib/tests/misc.nix`, `lib/tests/modules.sh`).
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553364
-base-commit: 7407b9cfd1f2cade76d01672691dd1d0b775c905
+### `aarch64-linux`
+
+🚫 → 🚫 · 6 packages (5 unique)
+- `lookup-license` = `python314Packages.lookup-license`
+- `python314Packages.extractcode`
+- `python314Packages.scancode-toolkit`
+- `python315Packages.extractcode`
+- `sbom-compliance-tool`
+
+🚫 → ✅ · 2 packages
+- `python314Packages.typecode`
+- `python315Packages.typecode`
+
+❌ → ✅ · 4 packages
+- `python314Packages.extractcode-7z`
+- `python314Packages.typecode-libmagic`
+- `python315Packages.extractcode-7z`
+- `python315Packages.typecode-libmagic`
+
+---
+
+---
+### `x86_64-linux`
+
+🚫 → 🚫 · 6 packages (5 unique)
+- `lookup-license` = `python314Packages.lookup-license`
+- `python314Packages.extractcode`
+- `python314Packages.scancode-toolkit`
+- `python315Packages.extractcode`
+- `sbom-compliance-tool`
+
+🚫 → ✅ · 2 packages
+- `python314Packages.typecode`
+- `python315Packages.typecode`
+
+❌ → ✅ · 4 packages
+- `python314Packages.extractcode-7z`
+- `python314Packages.typecode-libmagic`
+- `python315Packages.extractcode-7z`
+- `python315Packages.typecode-libmagic`
