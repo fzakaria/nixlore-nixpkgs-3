@@ -1,17 +1,22 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mopidy-tidal: 0.3.12 -> 0.3.14
-Date: Sun, 27 Dec 2026 15:11:10 +0000
-Message-ID: <608092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] blint: 4.0.1 -> 4.2.2
+Date: Tue, 29 Dec 2026 08:10:21 +0000
+Message-ID: <608839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608092
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608839
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227151110.rY-mZBy5SJU99EoSEzJJvndThxRORib-Zafe3lVCcv4@z>
+Message-ID: <20261229081021.L-eQbL2odVU4C29GNwvFApbkU4w5dD-IuZlhO5oZkFY@z>
 
-Bump `mopidy-tidal` to `0.3.14`. Needs `tidalapi>=0.9.0` so, I rebased on top of #603509 to run nixpkgs-review.
+Changelog: https://github.com/owasp-dep-scan/blint/releases/tag/v4.2.2
+Diff: https://github.com/owasp-dep-scan/blint/compare/v4.0.1...v4.2.2
+
+Requires
+- https://github.com/nixos/nixpkgs/pull/608792
+- https://github.com/NixOS/nixpkgs/pull/608833
 
 ## Things done
 
@@ -23,8 +28,8 @@ Bump `mopidy-tidal` to `0.3.14`. Needs `tidalapi>=0.9.0` so, I rebased on top of
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -48,5 +53,5 @@ Bump `mopidy-tidal` to `0.3.14`. Needs `tidalapi>=0.9.0` so, I rebased on top of
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608092
-base-commit: d66e6faade5126d450f205f5a84136e1123b5bef
+GitHub: https://github.com/NixOS/nixpkgs/pull/608839
+base-commit: de89754303fda6afb90678e9bd93cb9053b118e1
