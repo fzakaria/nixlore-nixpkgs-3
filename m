@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] systemd: disable withRemote by default
-Date: Tue, 29 Dec 2026 15:21:15 +0000
-Message-ID: <608913.closed.1798557675@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 15:21:16 +0000
+Message-ID: <608913.reopened.1798557676@nixpkgs.nixlore.dev>
 In-Reply-To: <608913@nixpkgs.nixlore.dev>
 References: <608913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -11,6 +11,6 @@ X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229152115.Z7ypXOK-o-mCEYoEM7am-7DmngibsYeK9ixQbvKqmHM@z>
+Message-ID: <20261229152116.4QwLRUsTIidQDpPBHq0RlDlr6OBYhetB8rMUM5XYx3s@z>
 
-Closed without merging.
+Reopened.
