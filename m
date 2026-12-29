@@ -1,42 +1,52 @@
-From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.logfire-sdk: 5.5.0 -> 5.6.0
-Date: Mon, 09 Nov 2026 07:02:49 +0000
-Message-ID: <585287.patch.a41d75998098@nixpkgs.nixlore.dev>
-In-Reply-To: <585287@nixpkgs.nixlore.dev>
-References: <585287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fraunces: use installFonts, finalAttrs
+Date: Tue, 29 Dec 2026 22:53:53 +0000
+Message-ID: <609187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585287/commits/a41d7599809865ee59205bc3796c3c6365e53af0
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609187
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229225353.Y6NhePUvyzqMKnhzihiOZEco2qoS70aAWWeRDmm8dUQ@z>
 
-Diff: https://github.com/pydantic/logfire/compare/v5.5.0...v5.6.0
+## Things done
 
-Changelog: https://logfire.pydantic.dev/docs/release-notes
+- https://github.com/NixOS/nixpkgs/issues/495640
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/logfire-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/logfire-sdk/default.nix b/pkgs/development/python-modules/logfire-sdk/default.nix
-index 44dbb85a04d7..1aedec94b74d 100644
---- a/pkgs/development/python-modules/logfire-sdk/default.nix
-+++ b/pkgs/development/python-modules/logfire-sdk/default.nix
-@@ -53,14 +53,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "logfire-sdk";
--  version = "5.5.0";
-+  version = "5.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "logfire";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CtYB3Xn89Pjt5G8sTtsybis8KSA/EKj1YyTFXjJniZI=";
-+    hash = "sha256-41tNag9kLZDr8CKbc3o+SVBn1msydywRn3ljah8Unrk=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/logfire-sdk";
+GitHub: https://github.com/NixOS/nixpkgs/pull/609187
+base-commit: 861b5be17430215b674a8665b0cc41ba3327db89
