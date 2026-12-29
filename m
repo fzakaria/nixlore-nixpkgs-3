@@ -1,22 +1,23 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "martintrojer" <martintrojer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperhdr: switch from unused mbedtls to openssl
-Date: Tue, 29 Dec 2026 10:15:45 +0000
-Message-ID: <608529.r6543310799@nixpkgs.nixlore.dev>
-In-Reply-To: <608529@nixpkgs.nixlore.dev>
-References: <608529@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] swaywardgreet: init at 26.10.0-beta.2
+Date: Tue, 29 Dec 2026 12:58:02 +0000
+Message-ID: <608922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608529#pullrequestreview-6543310799
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608922
+X-GitHub-Login: martintrojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229101545.D6npPQJpsCZTIoEBK48iKaH0sSNKecZARlqSZPVTmf4@z>
+Message-ID: <20261229125802.mZY1NQVTED1nE0f6OjAtvzQIGWxl1ZvhqwlAQbVDpNo@z>
 
-Approved.
+Add `swaywardgreet`, a Wayland `greetd` greeter from the `swayward-wm` family.
 
-Builds fine. Was able to reach it's HTTPS web app and see myself in the live feed.
+- Upstream: https://github.com/swayward-wm/swaywardgreet
+- Uses `rustPlatform.buildRustPackage`, `__structuredAttrs = true`, `strictDeps = true`, `versionCheckHook`, and `nix-update-script`.
+- Installs shell completions, man page, `libexec/swaywardgreet-session`, and validates example KDL configs during `postInstall`.
+- Tested locally with `nix-build -A swaywardgreet` (Linux `x86_64-linux`).
 
-I don't know much about this software so not sure if anything else should be tested :D
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608922
+base-commit: 22e101932eec5491a12524f36d599375941c9fd1
