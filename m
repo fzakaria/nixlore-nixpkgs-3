@@ -1,28 +1,57 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Polyfloyd" <floyd@polyfloyd.nl>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] blint: 4.0.1 -> 4.2.2
-Date: Tue, 29 Dec 2026 14:33:50 +0000
-Message-ID: <608839.rc5087022495@nixpkgs.nixlore.dev>
-In-Reply-To: <608839.patch.cd2b1faa559a@nixpkgs.nixlore.dev>
-References: <608839@nixpkgs.nixlore.dev> <608839.patch.cd2b1faa559a@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/perl: Add a note about shifted line numbers
+Date: Tue, 29 Dec 2026 15:10:55 +0000
+Message-ID: <608966.patch.b180cfb070de@nixpkgs.nixlore.dev>
+In-Reply-To: <608966@nixpkgs.nixlore.dev>
+References: <608966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608839#discussion_r5087022495
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608966/commits/b180cfb070de53f6b71a57253ab912f6e5b48c4f
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229143350.yhPzMcwBwEJZNIQYtlrJLk5ycRdqb-fM2bW-WbqBdHM@z>
+Message-ID: <20261229151055.s6gNQJDrf8k89ES8qdfR1vj-RuLIV0y9iCMlnlxpMvU@z>
 
-> diff --git a/pkgs/by-name/bl/blint/package.nix b/pkgs/by-name/bl/blint/package.nix
-> @@ -48,26 +60,61 @@ python3Packages.buildPythonApplication (finalAttrs: {
-> [...]
-> +    # cache. Substitute Nixpkgs equivalents so they run in the Darwin sandbox.
-> +    substituteInPlace tests/test_binary.py \
-> +      --replace-fail '"/bin/ls"' '"${lib.getExe' coreutils "ls"}"' \
-> +      --replace-fail '"/usr/lib/libgmalloc.dylib"' '"${lib.getLib curl}/lib/libcurl.dylib"' \
-> +      --replace-fail '"/usr/bin/curl"' '"${lib.getExe curl}"' \
-> +      --replace-fail '"/usr/bin/git"' '"${lib.getExe curl}"'
-> +    substituteInPlace tests/test_cache.py tests/test_determinism.py \
-> +      --replace-fail '"/usr/bin/git"' '"${lib.getExe curl}"'
+---
+ doc/languages-frameworks/perl.section.md | 15 +++++++++++++++
+ doc/redirects.json                       |  3 +++
+ 2 files changed, 18 insertions(+)
 
-Why are we substituting `git` with `curl`?
+diff --git a/doc/languages-frameworks/perl.section.md b/doc/languages-frameworks/perl.section.md
+index dd95f3740837..f75e8e64c954 100644
+--- a/doc/languages-frameworks/perl.section.md
++++ b/doc/languages-frameworks/perl.section.md
+@@ -154,3 +154,18 @@ The output can be pasted into `pkgs/top-level/perl-packages.nix` or wherever els
+ ### Cross-compiling modules {#ssec-perl-cross-compilation}
+ 
+ Nixpkgs has experimental support for cross-compiling Perl modules. In many cases, it will just work out of the box, even for modules with native extensions. Sometimes, however, the Makefile.PL for a module may (indirectly) import a native module. In that case, you will need to make a stub for that module that will satisfy the Makefile.PL and install it into `lib/perl5/site_perl/cross_perl/${perl.version}`. See the `postInstall` for `DBI` for an example.
++
++### Shifted line numbers in tests {#ssec-perl-shifted-line-numbers}
++
++`buildPerlPackage` packages modules with a line inserted after any shebang to insert the path of dependencies. Some Perl modules perform unit tests that rely on exact line numbering which will be broken by this extra line.
++
++When encountering such a situation, the best course of action is to simply remove the offending test in the `preCheck` hook like so:
++
++```nix
++{
++  preCheck = ''
++    # Remove tests with hardcoded line numbers.
++    rm t/test-exact-line-numbers.t
++  '';
++}
++```
+diff --git a/doc/redirects.json b/doc/redirects.json
+index d08bbf7bac4a..18021fb27466 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -1001,6 +1001,9 @@
+   "ssec-cosmic-settings-fallback": [
+     "index.html#ssec-cosmic-settings-fallback"
+   ],
++  "ssec-perl-shifted-line-numbers": [
++    "index.html#ssec-perl-shifted-line-numbers"
++  ],
+   "ssec-stdenv-dependencies": [
+     "index.html#ssec-stdenv-dependencies"
+   ],
