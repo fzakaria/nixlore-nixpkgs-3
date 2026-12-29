@@ -1,30 +1,18 @@
 From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jellyfin-mpv-shim: support darwin
-Date: Mon, 28 Dec 2026 19:57:20 +0000
-Message-ID: <604033.rc5078206827@nixpkgs.nixlore.dev>
-In-Reply-To: <604033.patch.592ed890eb0f@nixpkgs.nixlore.dev>
-References: <604033@nixpkgs.nixlore.dev> <604033.patch.592ed890eb0f@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 23:39:03 +0000
+Message-ID: <604033.r6552994923@nixpkgs.nixlore.dev>
+In-Reply-To: <604033@nixpkgs.nixlore.dev>
+References: <604033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#discussion_r5078206827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#pullrequestreview-6552994923
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228195720.lDuz4QfBqgVYD_VMxEJ9ELcEhADpuvheX-wi6dhnUB4@z>
+Message-ID: <20261229233903.SFfV1zzW3VmkisfsWNExhblfVz_brf04B7t_0MlnDIY@z>
 
-> diff --git a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
-> @@ -18,30 +19,35 @@ python3Packages.buildPythonApplication (finalAttrs: {
-> [...]
-> -    python-mpv-jsonipc
-> -    requests
-> +  dependencies =
-> +    with python3Packages;
-> +    [
-> +      jellyfin-apiclient-python
-> +      python3Packages.mpv
-> +      pillow
+Approved.
 
-```suggestion
-```
-nit
+Reviewed-by: connor-grady <connor-grady@users.noreply.github.com>
