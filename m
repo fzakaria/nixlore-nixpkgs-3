@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hyprlock: 0.9.7 -> 0.9.8
-Date: Tue, 29 Dec 2026 13:25:31 +0000
-Message-ID: <608186.merged.1798550731@nixpkgs.nixlore.dev>
-In-Reply-To: <608186@nixpkgs.nixlore.dev>
-References: <608186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] htp: init at 1.19
+Date: Tue, 29 Dec 2026 13:25:32 +0000
+Message-ID: <608082.merged.1798550732@nixpkgs.nixlore.dev>
+In-Reply-To: <608082@nixpkgs.nixlore.dev>
+References: <608082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608186
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608082
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7aa4dbf9a33fe2f13e599c7fc26c26ae269b24cc.
+Merged into master as 50f1b395f6d7bfa12c8a805f0074015f84f797e7.
