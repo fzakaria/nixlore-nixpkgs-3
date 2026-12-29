@@ -1,40 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ginkogruen" <ginkogruen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.my-pv: 0.0.18 -> 0.0.21
-Date: Tue, 29 Dec 2026 15:41:40 +0000
-Message-ID: <608977.patch.1704c75785bd@nixpkgs.nixlore.dev>
-In-Reply-To: <608977@nixpkgs.nixlore.dev>
-References: <608977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: 1.19.2 -> 1.20.0
+Date: Tue, 29 Dec 2026 15:42:14 +0000
+Message-ID: <605561.c8190905136@nixpkgs.nixlore.dev>
+In-Reply-To: <605561@nixpkgs.nixlore.dev>
+References: <605561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608977/commits/1704c75785bd269f8fbff6c1bba3fcf95f138943
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605561#issuecomment-8190905136
+X-GitHub-Login: ginkogruen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/my-pv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@llakala 
+I've had a test fail one time on `aarch64-darwin` but after that I couldn't replicate it again (I do have the sandbox disabled I think as it currently is broken for me). Do I disable that one as well?
 
-diff --git a/pkgs/development/python-modules/my-pv/default.nix b/pkgs/development/python-modules/my-pv/default.nix
-index 99ad3540032e..4b5dc0c3ea51 100644
---- a/pkgs/development/python-modules/my-pv/default.nix
-+++ b/pkgs/development/python-modules/my-pv/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "my-pv";
--  version = "0.0.18";
-+  version = "0.0.21";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.14";
-@@ -21,7 +21,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "my-PV";
-     repo = "py-mypv";
-     tag = finalAttrs.version;
--    hash = "sha256-gnEnF5escpUfeCPEAA3P76oJoMNunmIshFZER01KU2M=";
-+    hash = "sha256-WSzJ+PuHnQCqLnfawZByCg5YUa08rn8HvW6Pyvt9PM8=";
-   };
- 
-   pythonRelaxBuildSystem = [ "hatchling" ];
+```sh
+error: builder for '/nix/store/2w95sggdgn6fvplhzqxq54xir9apjqmz-gleam-1.20.0-rc3.drv' failed with exit code 101;
+       last 25 log lines:
+       > test tests::escript_without_main_function ... ok
+       > test tests::export_package_interface_generates_file_at_given_path ... ok
+       >    Compiled in 0.80s
+       > test tests::escript_with_wrong_arity_main_function ... ok
+       > test tests::test_deno_specific_configuration ... ok
+       > Hello, Joe!
+       > test tests::escript_success ... ok
+       >     Checked in 0.37s
+       > test tests::package_interface ... ok
+       >
+       > failures:
+       >
+       > ---- tests::unicode_path stdout ----
+       >
+       > thread 'tests::unicode_path' (4808990) panicked at test-commands/src/tests.rs:339:6:
+       > called `Result::unwrap()` on an `Err` value: Error { kind: NotFound, message: "Path \"/nix/var/nix/b/5gjw8yclcl98qczlcgbbsnrvyb/source/test-commands/packages/hello_joe/build/prod/erlang/hello_joe/ebin/hello_joe@@main.bea#\" does not exist or you don't have access!" }
+       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+       >
+       >
+       > failures:
+       >     tests::unicode_path
+       >
+       > test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 1.15s
+       >
+       > error: test failed, to rerun pass `-p test-commands --lib`
+       For full logs, run:
+             nix log /nix/store/2w95sggdgn6fvplhzqxq54xir9apjqmz-gleam-1.20.0-rc3.drv```
