@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starlark: 0-unstable-2026-12-16 -> 0-unstable-2026-12-21
-Date: Tue, 29 Dec 2026 23:23:25 +0000
-Message-ID: <608942.c8203243753@nixpkgs.nixlore.dev>
-In-Reply-To: <608942@nixpkgs.nixlore.dev>
-References: <608942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrord: 3.298.0 -> 3.301.1
+Date: Tue, 29 Dec 2026 23:23:26 +0000
+Message-ID: <609037.c8203244081@nixpkgs.nixlore.dev>
+In-Reply-To: <609037@nixpkgs.nixlore.dev>
+References: <609037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608942#issuecomment-8203243753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609037#issuecomment-8203244081
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
