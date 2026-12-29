@@ -1,39 +1,31 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "DaGenix" <DaGenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] treewide: fix meta.mainProgram values
-Date: Tue, 29 Dec 2026 04:55:54 +0000
-Message-ID: <608806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nethack: Fix cross compiling and various updates
+Date: Tue, 29 Dec 2026 05:06:51 +0000
+Message-ID: <608810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608806
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608810
+X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229045554.2pHT1FaB98d5r5xc_Ag1s3btQFx0Sp48gWnBEAz2C3o@z>
 
-Fix `meta.mainProgram` values tracked in #298509 so they point to installed executables, omit it where packages only provide multiple peer tools, and cover platform- or feature-dependent variants.
+We get nethack to start building with libuuid which I understand is useful for save games and bones files. This is a bit tricky since the build system attempts to detect libuuid and the method that it uses to do so won't work with nix. So, what we do is we add libuuid to buildInputs and then hack the build scripts so that they no longer attempt to find libuuid. Previously, the fallback in that case would be to skip libuuid - but we hack it to instead default to using it. If this were to break in the future, builds would fail as opposed to defaulting to skipping it again.
 
-Note: `libgpg-error` is intentionally excluded because changing its `meta.mainProgram` caused mass rebuild
+We change how the makedefs, dlb, and tilemap programs are installed. Previously, we'd always install them when not cross-compiling into $out/libexec/nethack/. These programs are useful when cross compiling but I don't think are needed when just playing the game - so always including them bloats the closure size. Instead, we only install them if the "includeTools" option is set. We then set this when we need to build a native version when cross compiling but leave it unset otherwise. The result should be that we have a smaller closure size for the native install. The downside is that we may have to build nethack an extra time when cross compiling - since the version of nethack that includes the tools won't be in the nixpkgs cache. I think this is a reasonable tradeoff to reduce the closure size for most users.
 
-## Validation
-
-```ShellSession
-$ nix-instantiate --eval --strict --json --expr 'let p = import ./. {}; in { open-scq30 = p.open-scq30.meta.mainProgram; connmanMinimal = p.connmanMinimal.meta.mainProgram or null; ktls-utils = p.ktls-utils.meta.mainProgram or null; certi = p.certi.meta.mainProgram; }'
-{"certi":"certi.py","connmanMinimal":"connmand","ktls-utils":"tlshd","open-scq30":"openscq30-gui"}
-$ nixfmt --check $(git diff --name-only master...HEAD -- '*.nix')
-$ nix-instantiate --parse $(git diff --name-only master...HEAD -- '*.nix') >/dev/null
-```
+We also update our patches to the build scripts to find "ranlib" when cross compiling.
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -58,8 +50,6 @@ $ nix-instantiate --parse $(git diff --name-only master...HEAD -- '*.nix') >/dev
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-AI disclosure: pi (DeepSeek V4.1 Flash)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608806
+GitHub: https://github.com/NixOS/nixpkgs/pull/608810
 base-commit: 7f945f577ade9e33d89e4d2b7a05e34c44f2d456
