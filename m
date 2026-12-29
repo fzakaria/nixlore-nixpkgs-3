@@ -1,51 +1,32 @@
-From: "tylerjl" <tylerjl@users.noreply.github.com>
+From: "Tyler Langlois" <tjl@byu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mopidy-youtube: add maintainer tylerjl
-Date: Tue, 29 Dec 2026 00:55:49 +0000
-Message-ID: <608752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mopidy-youtube: add maintainer tylerjl
+Date: Tue, 29 Dec 2026 00:55:50 +0000
+Message-ID: <608752.patch.ff72c579c595@nixpkgs.nixlore.dev>
+In-Reply-To: <608752@nixpkgs.nixlore.dev>
+References: <608752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608752/commits/ff72c579c595d5325cd8b19d73e253db13c31d98
 X-GitHub-Login: tylerjl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adopting this package since I actively use it and have some downstream updates to upstream, etc.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608752
-base-commit: 247b1218a93c00e06729a8ee725e7d12d477b9ea
+ pkgs/applications/audio/mopidy/youtube.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/audio/mopidy/youtube.nix b/pkgs/applications/audio/mopidy/youtube.nix
+index dc9aaaaaae7a..4fc71e7b717d 100644
+--- a/pkgs/applications/audio/mopidy/youtube.nix
++++ b/pkgs/applications/audio/mopidy/youtube.nix
+@@ -67,6 +67,8 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+     description = "Mopidy extension for playing music from YouTube";
+     homepage = "https://github.com/natumbri/mopidy-youtube";
+     license = lib.licenses.asl20;
+-    maintainers = [ ];
++    maintainers = [
++      lib.maintainers.tylerjl
++    ];
+   };
+ })
