@@ -1,38 +1,35 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release.nix: restore devenv and cachix as channel blockers
-Date: Tue, 29 Dec 2026 23:07:28 +0000
-Message-ID: <609195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release.nix: restore devenv and cachix as channel blockers
+Date: Tue, 29 Dec 2026 23:07:29 +0000
+Message-ID: <609195.patch.c74fa47b32bc@nixpkgs.nixlore.dev>
+In-Reply-To: <609195@nixpkgs.nixlore.dev>
+References: <609195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609195/commits/c74fa47b32bcf71efc8117658b3f1c7afb2f19e7
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #588573 (release.nix: clean up channel blockers and add reasons)
-- #606560 (Build failure: devenv)
-- #607650 (devenv: fix build)
-
+Refs: https://github.com/NixOS/nixpkgs/pull/588573
+Refs: https://github.com/NixOS/nixpkgs/issues/606560
+Refs: https://github.com/NixOS/nixpkgs/pull/607650
 Assisted-by: Codex (GPT-6)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux (`nix-build pkgs/top-level/release.nix -A tested`)
-- Tested, as applicable:
-  - [x] `nixfmt --check pkgs/top-level/release.nix`
-  - [x] `nix-instantiate --eval --strict --json pkgs/top-level/release.nix -A tested.constituents`
-  - [x] `nix-instantiate --eval --strict --json nixos/release-combined.nix -A nixpkgs.tested.constituents`
-  - [x] `cachix --version` (`1.15.0`), `devenv version` (`2.5.0`) on `x86_64-linux`
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609195
-base-commit: 3c7269ed8b2e7ac4587640ffd38fc3038c63cd19
+ pkgs/top-level/release.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 93f48d0ca2d7..db658408cb61 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -143,6 +143,8 @@ let
+         (onSupported "stdenv")
+         (onSupported "nix")
+         (onSupported "git")
++        (onSupported "cachix")
++        (onSupported "devenv")
+ 
+         # Depends on packages that need to be built on Linux
+         (onSupportedDarwin "darwin.linux-builder")
