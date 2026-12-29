@@ -1,19 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niri: 26.04 -> 26.12
-Date: Tue, 29 Dec 2026 14:50:00 +0000
-Message-ID: <608936.r6546603421@nixpkgs.nixlore.dev>
-In-Reply-To: <608936@nixpkgs.nixlore.dev>
-References: <608936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerospace: 0.21.3-Beta -> 0.23.0-Beta
+Date: Tue, 29 Dec 2026 14:50:16 +0000
+Message-ID: <601806.r6546607499@nixpkgs.nixlore.dev>
+In-Reply-To: <601806@nixpkgs.nixlore.dev>
+References: <601806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608936#pullrequestreview-6546603421
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601806#pullrequestreview-6546607499
+X-GitHub-Login: alexandru0-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM and builds correctly locally.
-
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+Reviewed-by: alexandru0-dev <alexandru0-dev@users.noreply.github.com>
