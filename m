@@ -1,10 +1,12 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nightjar: 8.1.6 -> 8.1.7
-Date: Tue, 29 Dec 2026 03:14:20 +0000
-Message-ID: <608790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nightjar: 8.1.6 -> 8.1.7
+Date: Tue, 29 Dec 2026 03:14:21 +0000
+Message-ID: <608790.patch.884870ccf578@nixpkgs.nixlore.dev>
+In-Reply-To: <608790@nixpkgs.nixlore.dev>
+References: <608790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608790/commits/884870ccf578aa9ffa5d26debe4ca5f00047f294
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,55 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/RamazanKara/nightjar/releases/tag/v8.1.7
 Diff: https://github.com/RamazanKara/nightjar/compare/v8.1.6...v8.1.7
-
-### LLM Disclosure
-
-I used Claude Code to assess the Pyrowave patching
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608790
-base-commit: 3a5590542c091a6b97b1bf052b951116e77f55e6
+ pkgs/by-name/ni/nightjar/package.nix  | 6 +++---
+ pkgs/by-name/ni/nightjar/pyrowave.nix | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nightjar/package.nix b/pkgs/by-name/ni/nightjar/package.nix
+index e1d787878ffd..4fb7f725ffb6 100644
+--- a/pkgs/by-name/ni/nightjar/package.nix
++++ b/pkgs/by-name/ni/nightjar/package.nix
+@@ -74,7 +74,7 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nightjar";
+-  version = "8.1.6";
++  version = "8.1.7";
+ 
+   __structuredAttrs = true;
+ 
+@@ -82,7 +82,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "RamazanKara";
+     repo = "nightjar";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-E2x2DHkFoGcQefsMvT0HUxtup8E89b6uppZFun7udno=";
++    hash = "sha256-b33PA9Mz23y7aG5T2QPVkEb5MgZPjtko3AkwJO0ewAQ=";
+     # patched SDL, can't use sdl3 from nixpkgs
+     fetchSubmodules = true;
+   };
+@@ -130,7 +130,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ]
+   ++ dlopenLibs;
+ 
+-  cargoHash = "sha256-4y54+cPRTL7dME2Eqwrdre6Xk65rriuF6CBXcOhItl0=";
++  cargoHash = "sha256-/jvuEymnDXSYe9g1KZTjNynw/Jd1MtoDrOYZueg6j5M=";
+ 
+   nativeCheckInputs = [
+     util-linux
+diff --git a/pkgs/by-name/ni/nightjar/pyrowave.nix b/pkgs/by-name/ni/nightjar/pyrowave.nix
+index 1c1c3cd03a7c..443ed8557e35 100644
+--- a/pkgs/by-name/ni/nightjar/pyrowave.nix
++++ b/pkgs/by-name/ni/nightjar/pyrowave.nix
+@@ -31,8 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -s ${vulkan-volk.src} Granite/third_party/volk
+     ln -s ${vulkan-headers.src} Granite/third_party/khronos/vulkan-headers
+ 
+-    for patch in ${nightjar-src}/app/src/main/jni/pyrowave-renderer/patches/*.patch; do
+-      patch -p1 < $patch
++    for patch in $(sed -n 's/^patches=//p' ${nightjar-src}/protocol/desktop-media/pyrowave-sdk.pin | tr , '\n' | grep -v ^0002-); do
++      patch -p1 < ${nightjar-src}/app/src/main/jni/pyrowave-renderer/patches/$patch.patch
+     done
+   '';
+ 
