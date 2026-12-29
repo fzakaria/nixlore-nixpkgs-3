@@ -1,38 +1,28 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/22] nixos/bitwarden-directory-connector-cli: fix outdated config layout
-Date: Tue, 29 Dec 2026 09:56:29 +0000
-Message-ID: <608865.patch.03fe13354c15@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/22] bitwarden-directory-connector: 2026.6.1 -> 2026.11.0
+Date: Tue, 29 Dec 2026 09:56:30 +0000
+Message-ID: <608865.patch.9bd1735396f9@nixpkgs.nixlore.dev>
 In-Reply-To: <608865@nixpkgs.nixlore.dev>
 References: <608865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608865/commits/03fe13354c15d6916260f3ef2a1d4bc805e638d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608865/commits/9bd1735396f90ef1a7df62178f445ebba7355419
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229095629.7xlFptAg66vPeimnRus6JSDxj-Ww0RRgLxdW5VpVMQQ@z>
+Message-ID: <20261229095630.JvPRpmTQWnRdkpp1VVCzKDdCd9BkUB4vfZYpd-GZeIA@z>
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- .../security/bitwarden-directory-connector-cli.nix         | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ .../bitwarden-directory-connector/default.nix |    16 +-
+ .../lockfile-add-resolved.patch               | 12163 ----------------
+ 2 files changed, 6 insertions(+), 12173 deletions(-)
+ delete mode 100644 pkgs/tools/security/bitwarden-directory-connector/lockfile-add-resolved.patch
 
-diff --git a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-index 57decbcb521d..f562c636392f 100644
---- a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-+++ b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-@@ -308,10 +308,9 @@ in
-           export BW_CLIENTSECRET="$(< ${escapeShellArg cfg.secrets.bitwarden.client_path_secret})"
-           ${lib.getExe cfg.package} login
- 
--          jq '.authenticatedAccounts[0] as $account
--            | .[$account].directoryConfigurations.ldap |= $ldap_data
--            | .[$account].directorySettings.organizationId |= $orgID
--            | .[$account].directorySettings.sync |= $sync_data' \
-+          jq '.directoryLdap |= $ldap_data
-+            | .organizationId |= $orgID
-+            | .sync |= $sync_data' \
-             --argjson ldap_data ${escapeShellArg cfg.ldap.finalJSON} \
-             --arg orgID "''${BW_CLIENTID//organization.}" \
-             --argjson sync_data ${escapeShellArg cfg.sync.finalJSON} \
+[nixlore: this patch is 477451 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/tools/security/bitwarden-directory-connector/default.nix b/pkgs/tools/security/bitwarden-directory-connector/default.nix
+diff --git a/pkgs/tools/security/bitwarden-directory-connector/lockfile-add-resolved.patch b/pkgs/tools/security/bitwarden-directory-connector/lockfile-add-resolved.patch
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/9bd1735396f90ef1a7df62178f445ebba7355419.patch
