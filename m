@@ -1,56 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwjs: 0.120.0 -> 0.123.0
-Date: Tue, 29 Dec 2026 04:35:03 +0000
-Message-ID: <608801.patch.8192d0ca51fa@nixpkgs.nixlore.dev>
-In-Reply-To: <608801@nixpkgs.nixlore.dev>
-References: <608801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwjs: 0.120.0 -> 0.123.0
+Date: Tue, 29 Dec 2026 04:35:04 +0000
+Message-ID: <608677.c8174369050@nixpkgs.nixlore.dev>
+In-Reply-To: <608677@nixpkgs.nixlore.dev>
+References: <608677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608801/commits/8192d0ca51fafce6c1ae3413d2a07326696e8584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608677#issuecomment-8174369050
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 095299e3d4e53d0ca471eda156a2d5b442756f93)
----
- pkgs/by-name/nw/nwjs/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/nw/nwjs/package.nix b/pkgs/by-name/nw/nwjs/package.nix
-index c28d5675fd77..118fceea53d2 100644
---- a/pkgs/by-name/nw/nwjs/package.nix
-+++ b/pkgs/by-name/nw/nwjs/package.nix
-@@ -114,7 +114,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nwjs";
--  version = "0.120.0";
-+  version = "0.123.0";
- 
-   src =
-     let
-@@ -183,19 +183,19 @@ stdenv.mkDerivation (finalAttrs: {
-       {
-         normal-arm64 = fetchurl {
-           url = mkUrl "normal" "arm64";
--          hash = "sha256-ItV8H4ARgevqMNJP/1c61X2K5JiryPfTRsxhcoTcjns=";
-+          hash = "sha256-BQSwEY7HiCZbz6FKJBXCRvL+UwCaI26S9Ksm/m8dOsw=";
-         };
-         normal-x64 = fetchurl {
-           url = mkUrl "normal" "x64";
--          hash = "sha256-p1AsJInaVzHQIPMuD4zcT5a5IBLeU6og2gWtgquP2/U=";
-+          hash = "sha256-aeBwrTzlYRa++EFGM2tCRA0HWPgzcNMIZjTBjWKNLjs=";
-         };
-         sdk-arm64 = fetchurl {
-           url = mkUrl "sdk" "arm64";
--          hash = "sha256-hUsz4wkJaO76/18HwZVRmqPuIvSGdptGgXBjQdjKXkA=";
-+          hash = "sha256-Aup2iT64F2bPO5wUQighWrNnNUiq3QAf5p0Ds0LrrR4=";
-         };
-         sdk-x64 = fetchurl {
-           url = mkUrl "sdk" "x64";
--          hash = "sha256-l7rvsXldwXo7jkXrwDYXZ93VKqM5oBXGJ6Q4HWlF/p8=";
-+          hash = "sha256-cdrgA9UF1RHjgiLPsBhJmqfTtBwg1Dap9HYr5hBa724=";
-         };
-       };
- 
+Successfully created backport PR for `release-26.11`:
+- #608801
