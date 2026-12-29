@@ -1,38 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.alibabacloud-sas20181203: 12.3.4 -> 12.4.0
-Date: Tue, 29 Dec 2026 22:06:55 +0000
-Message-ID: <609157.patch.9f6f5ba18208@nixpkgs.nixlore.dev>
-In-Reply-To: <609157@nixpkgs.nixlore.dev>
-References: <609157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.alibabacloud-cs20151215: 7.5.0 -> 7.6.0
+Date: Tue, 29 Dec 2026 22:07:03 +0000
+Message-ID: <609158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609157/commits/9f6f5ba182084fa8d688e721f12e9c86d3632cbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609158
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/alibabacloud-sas20181203/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/alibabacloud-sas20181203/default.nix b/pkgs/development/python-modules/alibabacloud-sas20181203/default.nix
-index 29b8d21a1153..943f5fff2375 100644
---- a/pkgs/development/python-modules/alibabacloud-sas20181203/default.nix
-+++ b/pkgs/development/python-modules/alibabacloud-sas20181203/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "alibabacloud-sas20181203";
--  version = "12.3.4";
-+  version = "12.4.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "alibabacloud_sas20181203";
-     inherit (finalAttrs) version;
--    hash = "sha256-STs3ofrdHsrhJx10CqfYhTQnmJtHyd73o1pkUNif4/g=";
-+    hash = "sha256-XVFuGox5p6HXDrdQATRNfPj66q87idH6qCTqPeKCbxQ=";
-   };
- 
-   build-system = [ setuptools ];
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609158
+base-commit: da4e9f3209ccdee2510f3af65ee13ca7183447d8
