@@ -1,15 +1,19 @@
-From: "flaviut" <flaviut@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] clion: 2026.3.2 -> 2026.3.2.1
-Date: Tue, 29 Dec 2026 14:58:02 +0000
-Message-ID: <608948.c8189602812@nixpkgs.nixlore.dev>
-In-Reply-To: <608948@nixpkgs.nixlore.dev>
-References: <608948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] ollama: 0.40.19 -> 0.40.21
+Date: Tue, 29 Dec 2026 14:58:14 +0000
+Message-ID: <608944.r6546721659@nixpkgs.nixlore.dev>
+In-Reply-To: <608944@nixpkgs.nixlore.dev>
+References: <608944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608948#issuecomment-8189602812
-X-GitHub-Login: flaviut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608944#pullrequestreview-6546721659
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Tested on my NixOS system, and `NIXPKGS_ALLOW_UNFREE=1 nix-build -A ollama.tests` passes.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
