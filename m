@@ -1,42 +1,54 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pymupdf: disable test_4392 on Python 3.15
-Date: Tue, 29 Dec 2026 18:49:28 +0000
-Message-ID: <609060.patch.558f0010b445@nixpkgs.nixlore.dev>
-In-Reply-To: <609060@nixpkgs.nixlore.dev>
-References: <609060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.executorch: 1.6.0 -> 1.7.0
+Date: Tue, 29 Dec 2026 18:49:56 +0000
+Message-ID: <609061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609060/commits/558f0010b4451a8b133dabb43791d69af646fb63
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609061
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test_4392 expects no warnings, but typing.ByteString is deprecated
----
- pkgs/development/python-modules/pymupdf/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Diff: https://github.com/pytorch/executorch/compare/v1.6.0...v1.7.0
+Changelog: https://github.com/pytorch/executorch/releases/tag/v1.7.0
 
-diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-index f0ac072cf123..aa9b5333d539 100644
---- a/pkgs/development/python-modules/pymupdf/default.nix
-+++ b/pkgs/development/python-modules/pymupdf/default.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   fetchpatch,
-   python,
-+  pythonAtLeast,
-   toPythonModule,
- 
-   # build-system
-@@ -163,6 +164,10 @@ buildPythonPackage (finalAttrs: {
-     "test_5001"
-     # Warnings text not empty
-     "test_5049"
-+  ]
-+  ++ lib.optionals (pythonAtLeast "3.15") [
-+    # https://github.com/pymupdf/PyMuPDF/issues/5407
-+    "test_4392"
-   ];
- 
-   disabledTestPaths = [
+cc @nixos/cuda-maintainers
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609061
+base-commit: d1aefa98432cf36e54aac257badafbb045f3639a
