@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] bitwarden-directory-connector{,-cli}: fix description
+Subject: [PATCH 13/23] nixos/bitwarden-directory-connector-cli: inherit maintainers from package
 Date: Tue, 29 Dec 2026 22:17:29 +0000
-Message-ID: <609168.patch.781d40086d52@nixpkgs.nixlore.dev>
-In-Reply-To: <609168@nixpkgs.nixlore.dev>
-References: <609168@nixpkgs.nixlore.dev>
+Message-ID: <609169.patch.f9885159823a@nixpkgs.nixlore.dev>
+In-Reply-To: <609169@nixpkgs.nixlore.dev>
+References: <609169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609168/commits/781d40086d52c4aaaa01d3d94d9354777c7f5549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609169/commits/f9885159823a238e92df2d649c759c5e8953c04f
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/bi/bitwarden-directory-connector/package.nix | 2 +-
+ .../services/security/bitwarden-directory-connector-cli.nix     | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-index 7bcf42f80fad..09a6fec352d1 100644
---- a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-+++ b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-@@ -176,7 +176,7 @@ buildNpmPackage (finalAttrs: {
+diff --git a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
+index f562c636392f..c0d72fbc07b9 100644
+--- a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
++++ b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
+@@ -334,5 +334,5 @@ in
+     };
    };
  
-   meta = {
--    description = "LDAP connector for Bitwarden";
-+    description = "Sync users and groups from LDAP, Entra ID, and other directories to Bitwarden";
-     homepage = "https://github.com/bitwarden/directory-connector";
-     changelog = "https://github.com/bitwarden/directory-connector/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl3Only;
+-  meta.maintainers = with maintainers; [ Silver-Golden ];
++  meta = { inherit (pkgs.bitwarden-directory-connector-cli.meta) maintainers; };
+ }
