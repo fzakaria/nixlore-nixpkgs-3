@@ -1,35 +1,57 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fex-dlls: init at 2612
-Date: Tue, 08 Dec 2026 14:45:38 +0000
-Message-ID: <596488.rc4842519440@nixpkgs.nixlore.dev>
-In-Reply-To: <596488.patch.6bd6a5a3e04d@nixpkgs.nixlore.dev>
-References: <596488@nixpkgs.nixlore.dev> <596488.patch.6bd6a5a3e04d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ansible: don't package bytecode of modules
+Date: Tue, 29 Dec 2026 14:06:28 +0000
+Message-ID: <608943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#discussion_r4842519440
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608943
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208144538.1-U7Z-COh3KOeZuyTGpoYSCFPMkHbll0ybdKagvLsTk@z>
 
-> diff --git a/pkgs/by-name/fe/fex-dlls/package.nix b/pkgs/by-name/fe/fex-dlls/package.nix
-> @@ -0,0 +1,154 @@
-> [...]
-> +      extraArgs = [
-> +        "--version-regex"
-> +        "^FEX-(\\d+(?:\\.\\d+)?)$"
-> +      ];
-> +    };
-> +
-> +    meta = meta // {
-> +      platforms = [ "aarch64-darwin" ];
+The Ansible derivation packages Python source code that it executes on the managed hosts. As part of the build process, these python sources are compiled. But because the host running Ansible never executes these, this is essentially wasted space, about 250 MB.
 
-```suggestion
-      platforms = [
-        "aarch64-darwin"
-        "aarch64-linux"
-      ];
-```
+Found out about this while playing disk space golf on a tools container image.
 
-I assume we also want to support aarch64-linux? Does it require any other patches, or is the same build effectively good for both? I confirmed it built, but my builder is a VM. I’m not able to test with games.
+I also checked for not compiling these files in the first place, but it seems to be a bit too elaborate to be worth the effort.
+
+Assisted-by: Claude Code (Claude Opus 5.6)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608943
+base-commit: d4dcde92a55f80bc1743ca079dbaf2338ee80c45
