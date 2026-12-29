@@ -1,41 +1,37 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faugus-launcher: 2.7.2 -> 2.7.4
-Date: Tue, 29 Dec 2026 16:52:49 +0000
-Message-ID: <609011.patch.1023e0fe0e0a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: 2.7.2 -> 2.7.4
+Date: Tue, 29 Dec 2026 16:59:42 +0000
+Message-ID: <609011.c8193139528@nixpkgs.nixlore.dev>
 In-Reply-To: <609011@nixpkgs.nixlore.dev>
 References: <609011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609011/commits/1023e0fe0e0ad5aa2571dd18d47ae4cef9284ad8
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609011#issuecomment-8193139528
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229165942.1M0r3rXw0IdmlaqsoOkDr3L5ul4Oi1o0hpysvZTA-Ws@z>
 
-Diff: https://github.com/Faugus/faugus-launcher/compare/2.7.2...2.7.4
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/Faugus/faugus-launcher/releases/tag/2.7.4
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 609011`
+Commit: [`f6e90d398dc0c96ba452edf8263c2bd98337110e`](https://github.com/NixOS/nixpkgs/commit/f6e90d398dc0c96ba452edf8263c2bd98337110e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f6e90d398dc0c96ba452edf8263c2bd98337110e..pull/609011/head))
+Merge: [`9f14fe51cdf7eec6c9bb73adfb97ca256a065704`](https://github.com/NixOS/nixpkgs/commit/9f14fe51cdf7eec6c9bb73adfb97ca256a065704)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/52568472410/attempts/1
+
 ---
- pkgs/by-name/fa/faugus-launcher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/fa/faugus-launcher/package.nix b/pkgs/by-name/fa/faugus-launcher/package.nix
-index 64d7ed1e9c79..023803298d73 100644
---- a/pkgs/by-name/fa/faugus-launcher/package.nix
-+++ b/pkgs/by-name/fa/faugus-launcher/package.nix
-@@ -32,13 +32,13 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "faugus-launcher";
--  version = "2.7.2";
-+  version = "2.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "Faugus";
-     repo = "faugus-launcher";
-     tag = finalAttrs.version;
--    hash = "sha256-MbSrbjEH0dmp+b2Vp8LVmhijuvkcCTXcakp7I0izj14=";
-+    hash = "sha256-B9E0nfqtyJR6ZLbP2NkZmisaFdzd/22DTE0AbaCIOoM=";
-   };
- 
-   postPatch = ''
+- faugus-launcher
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- faugus-launcher
