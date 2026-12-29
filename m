@@ -1,22 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: disable withRemote by default
-Date: Tue, 29 Dec 2026 15:34:06 +0000
-Message-ID: <608913.rc5087692999@nixpkgs.nixlore.dev>
-In-Reply-To: <608913.patch.967e3dd77096@nixpkgs.nixlore.dev>
-References: <608913@nixpkgs.nixlore.dev> <608913.patch.967e3dd77096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conveyorbelt: init at 1.2.2
+Date: Tue, 29 Dec 2026 15:34:11 +0000
+Message-ID: <608100.r6547205217@nixpkgs.nixlore.dev>
+In-Reply-To: <608100@nixpkgs.nixlore.dev>
+References: <608100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608913#discussion_r5087692999
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608100#pullrequestreview-6547205217
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-journal-upload.nix b/nixos/tests/systemd-journal-upload.nix
-> @@ -15,6 +15,7 @@
->    nodes.server =
->      { lib, nodes, ... }:
->      {
-> +      systemd.package = pkgs.systemd.override { withRemote = true; };
+Approved.
 
-Please remove these journal tests then from systemd.nixosTests. We shouldn't add another systemd compilation to testing a systemd update.
+Reviewed-by: shivaraj-bh <shivaraj-bh@users.noreply.github.com>
