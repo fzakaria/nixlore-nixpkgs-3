@@ -1,39 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langgraph-checkpoint: 4.4.1 -> 4.4.2
-Date: Tue, 29 Dec 2026 02:42:58 +0000
-Message-ID: <608783.patch.8f78556239a7@nixpkgs.nixlore.dev>
-In-Reply-To: <608783@nixpkgs.nixlore.dev>
-References: <608783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [Backport release-26.11] paseo: 0.20.3 -> 0.22.4
+Date: Tue, 29 Dec 2026 02:43:32 +0000
+Message-ID: <608784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608783/commits/8f78556239a74d37fac2dc4bace316497a32c5f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608784
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/langgraph-checkpoint/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- **paseo: 0.20.3 -> 0.21.1**
+- **paseo: 0.21.1 -> 0.21.3**
+- **paseo: 0.21.3 -> 0.21.5**
+- **paseo: 0.21.5 -> 0.21.6**
+- **paseo: 0.21.6 -> 0.22.0**
+- **paseo: 0.22.0 -> 0.22.2**
+- **paseo: 0.22.2 -> 0.22.3**
+- **paseo: 0.22.3 -> 0.22.4**
 
-diff --git a/pkgs/development/python-modules/langgraph-checkpoint/default.nix b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-index 158a10a2a94f..493e365745c6 100644
---- a/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-+++ b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "langgraph-checkpoint";
--  version = "4.4.1";
-+  version = "4.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langgraph";
-     tag = "checkpoint==${finalAttrs.version}";
--    hash = "sha256-c/d1e6WwqSbJWTtyR0mgvnU2zy5rtcPZGqfu5LSc+Ow=";
-+    hash = "sha256-25AKGs6Zy4id30PmuPPg6vQqq1mbHmL6HF6z/yHS53U=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/libs/checkpoint";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/608784
+base-commit: f7c22734ff6a46b16a0aa748c0d00b394f151ba5
