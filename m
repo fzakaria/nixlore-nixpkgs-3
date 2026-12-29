@@ -1,51 +1,25 @@
-From: "Anish Pallati" <i@anish.land>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/23] bitwarden-directory-connector: add updateScript and changelog
-Date: Tue, 29 Dec 2026 22:17:24 +0000
-Message-ID: <609169.patch.43055252625f@nixpkgs.nixlore.dev>
-In-Reply-To: <609169@nixpkgs.nixlore.dev>
-References: <609169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deno: 2.9.8 -> 2.9.9; rusty-v8: 150.4.0 -> 158.0.0
+Date: Tue, 29 Dec 2026 22:17:25 +0000
+Message-ID: <600794.rc5091782444@nixpkgs.nixlore.dev>
+In-Reply-To: <600794.rc5056437452@nixpkgs.nixlore.dev>
+References: <600794@nixpkgs.nixlore.dev> <600794.rc5056437452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609169/commits/43055252625fa31cd44fbf1889dee1f31f206b74
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600794#discussion_r5091782444
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- .../by-name/bi/bitwarden-directory-connector/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/de/deno/rusty-v8/default.nix b/pkgs/by-name/de/deno/rusty-v8/default.nix
+> @@ -132,11 +132,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>          "rustc_version=\"${rustc.version}\""
+>          "rust_sysroot_absolute=\"${rustToolchain}\""
+>          "rust_bindgen_root=\"${rustToolchain}\""
+> +        "v8_metagen_libclang_so=\"${lib.getLib llvmPackages.libclang}/lib/libclang${stdenv.hostPlatform.extensions.sharedLibrary}\""
+> +        "v8_metagen_libclang_bindings_dir=\"${llvmPackages.libclang.src}/clang/bindings/python\""
+> +        # nixpkgs' rustc stdlib 1.99 still depends on these, unlike upstream's 1.100.
 
-diff --git a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-index 850169d016ac..4b430ec4fe92 100644
---- a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-+++ b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-@@ -5,6 +5,7 @@
-   electron,
-   fetchFromGitHub,
-   libsecret,
-+  nix-update-script,
-   nixosTests,
-   nodejs-slim_26,
-   pkg-config,
-@@ -126,13 +127,17 @@ buildNpmPackage (finalAttrs: {
-     rustPlatform.cargoSetupHook
-   ];
- 
--  passthru.tests = {
--    inherit (nixosTests) bitwarden-directory-connector bitwarden-directory-connector-cli;
-+  passthru = {
-+    tests = {
-+      inherit (nixosTests) bitwarden-directory-connector bitwarden-directory-connector-cli;
-+    };
-+    updateScript = nix-update-script { };
-   };
- 
-   meta = {
-     description = "LDAP connector for Bitwarden";
-     homepage = "https://github.com/bitwarden/directory-connector";
-+    changelog = "https://github.com/bitwarden/directory-connector/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [
-       Silver-Golden
+The computer (LLM) lied to me. It's not the rustc version but the difference in backtrace support (we have it enabled while upstream disables it).
+Comment updated in the newer version.
