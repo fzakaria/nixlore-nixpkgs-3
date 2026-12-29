@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopac: 23.2.6 -> 23.3.0
-Date: Tue, 29 Dec 2026 20:35:36 +0000
-Message-ID: <609098.patch.7e439a5881f3@nixpkgs.nixlore.dev>
-In-Reply-To: <609098@nixpkgs.nixlore.dev>
-References: <609098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: 32.1 -> 32.2
+Date: Tue, 29 Dec 2026 20:35:45 +0000
+Message-ID: <608898.merged.1798576545@nixpkgs.nixlore.dev>
+In-Reply-To: <608898@nixpkgs.nixlore.dev>
+References: <608898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609098/commits/7e439a5881f38cf8ad9aa6dcb2f49e4f756f731a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608898
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mopac/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/mo/mopac/package.nix b/pkgs/by-name/mo/mopac/package.nix
-index 230f64f02573..304e00403501 100644
---- a/pkgs/by-name/mo/mopac/package.nix
-+++ b/pkgs/by-name/mo/mopac/package.nix
-@@ -13,13 +13,13 @@ assert blas.isILP64 == lapack.isILP64;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mopac";
--  version = "23.2.6";
-+  version = "23.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "openmopac";
-     repo = "mopac";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-F9EMcqeK2u7gN73HDto+ZI0ENSsmSPSZJwUzLsgzqGk=";
-+    hash = "sha256-bmJvnWdmBR8VCAHHYbUDiwADSYD1LXA3ib+5iMyZ0Co=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as ff3dab16cd79c881fe9b669fc336be9eed87eb91.
