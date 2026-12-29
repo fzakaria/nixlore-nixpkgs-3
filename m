@@ -1,15 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.mypyllant: 0.9.27 -> 0.9.28
-Date: Tue, 29 Dec 2026 22:13:08 +0000
-Message-ID: <609101.merged.1798582388@nixpkgs.nixlore.dev>
-In-Reply-To: <609101@nixpkgs.nixlore.dev>
-References: <609101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.matchparen-nvim: init at 2.6.0
+Date: Tue, 29 Dec 2026 22:13:13 +0000
+Message-ID: <609119.c8201579085@nixpkgs.nixlore.dev>
+In-Reply-To: <609119@nixpkgs.nixlore.dev>
+References: <609119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609101
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609119#issuecomment-8201579085
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bbca27acb6d0783ee65475844168de165982f8d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609119 --package vimPlugins.matchparen-nvim`
+Commit: `8926e3eb8e301eda78713e81391ff6b3fe4f172d`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.matchparen-nvim
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.matchparen-nvim
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- vimPlugins.matchparen-nvim
