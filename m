@@ -1,166 +1,31 @@
-From: "Dietrich Daroch" <Dietrich@Daroch.me>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unsynapsed: init at v0.6.0
-Date: Mon, 28 Dec 2026 22:09:00 +0000
-Message-ID: <608687.patch.5114e68f0a2c@nixpkgs.nixlore.dev>
-In-Reply-To: <608687@nixpkgs.nixlore.dev>
-References: <608687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unsynapsed: init at 0.6.0
+Date: Tue, 29 Dec 2026 20:38:07 +0000
+Message-ID: <608687.rc5090864879@nixpkgs.nixlore.dev>
+In-Reply-To: <608687.patch.5114e68f0a2c@nixpkgs.nixlore.dev>
+References: <608687@nixpkgs.nixlore.dev> <608687.patch.5114e68f0a2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608687/commits/5114e68f0a2cda2a7bfccbabaecd092c57cae8d9
-X-GitHub-Login: Dietr1ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608687#discussion_r5090864879
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229203807.uTIps6OHYeKRsK4Kr9mLHka28JyeUL6MdeAshsWIw2g@z>
 
-Initialise package for UnSynapsed at v0.6.0
+> diff --git a/pkgs/by-name/un/unsynapsed/package.nix b/pkgs/by-name/un/unsynapsed/package.nix
+> @@ -0,0 +1,136 @@
+> [...]
+> +  ];
+> +  runtimeLibPath = lib.makeLibraryPath runtimeLibs;
+> +in
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "unsynapsed";
+> +  version = "0.6.0";
+> +
+> +  strictDeps = true;
 
-- Verified it run
-- Needs a NixOS module to easily define required udev rules
+```suggestion
 
-Assisted-by: DeepSeek Harness 0.2.3-alpha.4 (deepseek-flash)
----
- pkgs/by-name/un/unsynapsed/package.nix | 135 +++++++++++++++++++++++++
- 1 file changed, 135 insertions(+)
- create mode 100644 pkgs/by-name/un/unsynapsed/package.nix
-
-diff --git a/pkgs/by-name/un/unsynapsed/package.nix b/pkgs/by-name/un/unsynapsed/package.nix
-new file mode 100644
-index 000000000000..875a6f741c7c
---- /dev/null
-+++ b/pkgs/by-name/un/unsynapsed/package.nix
-@@ -0,0 +1,135 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  nix-update-script,
-+  pkg-config,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  libGL,
-+  libxkbcommon,
-+  wayland,
-+  libx11,
-+  libxcursor,
-+  libxi,
-+  libxrandr,
-+  libxrender,
-+  libxcb,
-+  pipewire,
-+  sqlite,
-+  runCommand,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+let
-+  runtimeLibs = [
-+    libGL
-+    libxkbcommon
-+    wayland
-+    libx11
-+    libxcursor
-+    libxi
-+    libxrandr
-+    libxrender
-+    libxcb
-+    pipewire
-+  ];
-+  runtimeLibPath = lib.makeLibraryPath runtimeLibs;
-+in
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "unsynapsed";
-+  version = "0.6.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "remesis";
-+    repo = "UnSynapsed";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-DzYEbrujDv0W4H5/pRMA2TO5mQvXE7hGi8J1wbY6RaA=";
-+  };
-+
-+  cargoHash = "sha256-IUqdlc8U7kDrCZ9TEjgtOjDOOX+cTAQdIM63wN7Oo9k=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    copyDesktopItems
-+  ];
-+
-+  # Most of these are loaded with dlopen at runtime, so they need an explicit
-+  # RPATH in addition to being present in the closure.
-+  buildInputs = runtimeLibs ++ [ sqlite ];
-+
-+  # NOTE: This validates real runtime linking
-+  preCheck = ''
-+    export LD_LIBRARY_PATH=${runtimeLibPath}''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
-+  '';
-+
-+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
-+
-+  postInstall = ''
-+    install -Dm644 LICENSE $out/share/licenses/${finalAttrs.pname}/LICENSE
-+    install -Dm644 assets/sidewinder.png $out/share/icons/hicolor/256x256/apps/unsynapsed.png
-+
-+    mkdir -p $out/lib/udev/rules.d
-+    install -m644 devices/*-unsynapsed-*.rules $out/lib/udev/rules.d/
-+
-+    docdir=$out/share/doc/${finalAttrs.pname}
-+    for file in \
-+      README.md \
-+      CONTRIBUTING.md \
-+      assets/unicode-license.txt \
-+      assets/languages/flags/LICENSE.md \
-+      assets/languages/fonts/OFL.txt \
-+      assets/devices/README.md \
-+      assets/audio/README.md \
-+      integrations/wayland/README.md
-+    do
-+      install -Dm644 "$file" "$docdir/$file"
-+    done
-+    cp -r docs "$docdir/"
-+    mkdir -p "$docdir/devices"
-+    install -m644 devices/*-unsynapsed-*.rules "$docdir/devices/"
-+  '';
-+
-+  postFixup = ''
-+    patchelf $out/bin/UnSynapsed --add-rpath ${runtimeLibPath}
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      # NOTE: Wayland clients expect the APP_ID match the name of the desktop file.
-+      name = "io.github.remesis.UnSynapsed";
-+      desktopName = "UnSynapsed";
-+
-+      comment = finalAttrs.meta.description;
-+      exec = finalAttrs.meta.mainProgram;
-+
-+      icon = "unsynapsed";
-+      categories = [
-+        "Settings"
-+        "HardwareSettings"
-+      ];
-+      terminal = false;
-+    })
-+  ];
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.catalog = runCommand "${finalAttrs.pname}-catalog-test" { } ''
-+      export HOME=$TMPDIR
-+      ${finalAttrs.finalPackage}/bin/UnSynapsed --catalog > $out
-+      test -s $out
-+    '';
-+  };
-+
-+  meta = {
-+    description = "Offline control panel for Razer devices";
-+    homepage = "https://github.com/remesis/UnSynapsed";
-+    changelog = "https://github.com/remesis/UnSynapsed/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ Dietr1ch ];
-+    mainProgram = "UnSynapsed";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+```
+This is default in `buildRustPackage`
