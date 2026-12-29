@@ -1,19 +1,76 @@
-From: "dwoffinden" <dwoffinden@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hledger-fmt: 0.3.9 -> 0.4.1
-Date: Tue, 29 Dec 2026 15:35:54 +0000
-Message-ID: <608949.r6547228631@nixpkgs.nixlore.dev>
-In-Reply-To: <608949@nixpkgs.nixlore.dev>
-References: <608949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.doclang: 0.8.1 -> 0.12.0
+Date: Tue, 29 Dec 2026 15:36:35 +0000
+Message-ID: <584476.c8190733425@nixpkgs.nixlore.dev>
+In-Reply-To: <584476@nixpkgs.nixlore.dev>
+References: <584476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608949#pullrequestreview-6547228631
-X-GitHub-Login: dwoffinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584476#issuecomment-8190733425
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-@NixOS/nixpkgs-merge-bot merge
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: dwoffinden <dwoffinden@users.noreply.github.com>
+Command: `nixpkgs-review pr 584476`
+Commit: `71145837b9b7359ef8982f3e6c094a1258bf0b45`
+
+---
+### `x86_64-linux`
+
+  ✅ 12 packages built:
+
+- docling (python314Packages.docling)
+- docling-serve (python314Packages.docling-serve)
+- python314Packages.deepsearch-toolkit
+- python314Packages.doclang
+- python314Packages.docling-core
+- python314Packages.docling-jobkit
+- python314Packages.docling-mcp
+- python314Packages.docling-parse
+- python314Packages.docling-slim
+- python314Packages.llama-index-node-parser-docling
+- python314Packages.llama-index-readers-docling
+- python315Packages.doclang
+
+---
+### `aarch64-linux`
+
+  ✅ 12 packages built:
+
+- docling (python314Packages.docling)
+- docling-serve (python314Packages.docling-serve)
+- python314Packages.deepsearch-toolkit
+- python314Packages.doclang
+- python314Packages.docling-core
+- python314Packages.docling-jobkit
+- python314Packages.docling-mcp
+- python314Packages.docling-parse
+- python314Packages.docling-slim
+- python314Packages.llama-index-node-parser-docling
+- python314Packages.llama-index-readers-docling
+- python315Packages.doclang
+
+---
+### `aarch64-darwin`
+
+  ❌ 5 packages failed to build:
+
+- docling (python314Packages.docling)
+- python314Packages.docling-jobkit
+- python314Packages.docling-mcp
+- python314Packages.docling-slim
+- python314Packages.llama-index-readers-docling
+
+  ✅ 6 packages built:
+
+- python314Packages.deepsearch-toolkit
+- python314Packages.doclang
+- python314Packages.docling-core
+- python314Packages.docling-parse
+- python314Packages.llama-index-node-parser-docling
+- python315Packages.doclang
