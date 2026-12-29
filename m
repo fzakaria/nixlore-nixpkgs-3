@@ -1,38 +1,38 @@
 From: "VuiMuich" <vuimuich@quantentunnel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] tlrender: 0.29.0 -> 0.30.0
-Date: Tue, 29 Dec 2026 18:24:58 +0000
-Message-ID: <609049.patch.65411bfe21e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] feather-tk: 0.21.0 -> 0.22.0
+Date: Tue, 29 Dec 2026 18:24:59 +0000
+Message-ID: <609049.patch.0d2fd35d6904@nixpkgs.nixlore.dev>
 In-Reply-To: <609049@nixpkgs.nixlore.dev>
 References: <609049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609049/commits/65411bfe21e4833ffa661c72009e30cdae28a38b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609049/commits/0d2fd35d690488afc79cee24b61381edd4252ee8
 X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tl/tlrender/package.nix | 4 ++--
+ pkgs/by-name/fe/feather-tk/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/tl/tlrender/package.nix b/pkgs/by-name/tl/tlrender/package.nix
-index 2957a4aeabb3..2c4009b3b2b0 100644
---- a/pkgs/by-name/tl/tlrender/package.nix
-+++ b/pkgs/by-name/tl/tlrender/package.nix
-@@ -52,13 +52,13 @@
+diff --git a/pkgs/by-name/fe/feather-tk/package.nix b/pkgs/by-name/fe/feather-tk/package.nix
+index 1bbba5c42627..a481b1eaf166 100644
+--- a/pkgs/by-name/fe/feather-tk/package.nix
++++ b/pkgs/by-name/fe/feather-tk/package.nix
+@@ -29,13 +29,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "tlrender";
--  version = "0.29.0";
-+  version = "0.30.0";
+   pname = "feather-tk";
+-  version = "0.21.0";
++  version = "0.22.0";
  
    src = fetchFromGitHub {
      owner = "grizzlypeak3d";
-     repo = "tlRender";
+     repo = "feather-tk";
      tag = finalAttrs.version;
--    hash = "sha256-nnYTQZCoH4N/k7HCWZ3ilAg6p9xticVpm4iylgc+Wog=";
-+    hash = "sha256-H59BdA0UpaM/MSGXdeWreeDYWFj0Pz+Dzh2x90IcDXs=";
+-    hash = "sha256-OwRFzfbs8pG0i0E3aAc6SddMpOUCfS9wJJE0Ilj0lD8=";
++    hash = "sha256-9an38PojEQr+SCDoUos8uWe2C9WvVFdIuAquBV7zicw=";
    };
  
    nativeBuildInputs = [
