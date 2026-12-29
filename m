@@ -1,55 +1,46 @@
 From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] surrealdb-rocksdb: init at 11.0.0-4-unstable-2026-04-27
-Date: Tue, 29 Dec 2026 21:31:16 +0000
-Message-ID: <609133.patch.85d70fdf42f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] doc/release-note: add notable change re: surrealdb and surrealdb-surrealkv
+Date: Tue, 29 Dec 2026 21:31:17 +0000
+Message-ID: <609133.patch.c189502c910f@nixpkgs.nixlore.dev>
 In-Reply-To: <609133@nixpkgs.nixlore.dev>
 References: <609133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609133/commits/85d70fdf42f6ea9899fecef51c3d73b81ab778b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609133/commits/c189502c910f766ddd2e096f0432ca309d960e17
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`surrealdb` with the rocksdb backend no longer builds/compiles with the
-official releases of `rocksdb` since `surrealdb@3.1.0` [1].
-
-Discovered upstream added custom bindings to support "UDT-aware range delete
-bindings" [2], which is only found in their fork of `rocksdb`. Specifically,
-in the `cloud/11.0.0-4` branch [3,4].
+* upstream has removed support for `rocksdb` starting with `4.x` release
+  line (see: https://surrealdb.com/releases/4.0)
+* explain reason for divergence in versions between surrealdb and surrealdb-surrealkv
 
 Related to:
-  [1] https://github.com/surrealdb/surrealdb/blob/v3.1.0/Cargo.lock#L7349
-  [2] https://github.com/surrealdb/rust-rocksdb/pull/8
-  [3] https://github.com/surrealdb/rocksdb/commit/c61f6b921d6f1db0bfa1d6f5490f942ebd8ee286
-  [4] https://github.com/surrealdb/rocksdb/pull/1
-
-(cherry picked from commit 6c9158cf191107cc8c476080a253c80e4fb60790)
+  https://github.com/NixOS/nixpkgs/pull/584181#issuecomment-8198803364
 ---
- pkgs/by-name/su/surrealdb-rocksdb/package.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
- create mode 100644 pkgs/by-name/su/surrealdb-rocksdb/package.nix
+ doc/release-notes/rl-2611.section.md | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/by-name/su/surrealdb-rocksdb/package.nix b/pkgs/by-name/su/surrealdb-rocksdb/package.nix
-new file mode 100644
-index 000000000000..3d94896ceef9
---- /dev/null
-+++ b/pkgs/by-name/su/surrealdb-rocksdb/package.nix
-@@ -0,0 +1,16 @@
-+{
-+  rocksdb,
-+  fetchFromGitHub,
-+  ...
-+}@args:
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index da0bdf96f9e7..30e7c2c57430 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -163,6 +163,17 @@
+ 
+ - `hurl` has been updated to `8.x.x` which has some breaking changes. See [upstream changelog](https://github.com/Orange-OpenSource/hurl/releases/tag/8.0.0) for details.
+ 
++- `surrealdb`: Upstream has dropped support for `rocksdb` (and other KV stores) in favor of `surrealkv`
++  as part of `4.0.0` release. `4.x` will automatically migrate alternative KV store at startup.
 +
-+(rocksdb.override (builtins.removeAttrs args [ "rocksdb" ])).overrideAttrs rec {
-+  pname = "rocksdb";
-+  version = "11.0.0-4-unstable-2026-04-27";
-+  src = fetchFromGitHub {
-+    owner = "surrealdb";
-+    repo = pname;
-+    rev = "c61f6b921d6f1db0bfa1d6f5490f942ebd8ee286";
-+    hash = "sha256-SINfQtDNnqaDNnvBosqJsB3PcwUqMv4Zeay0zLJjbGg=";
-+  };
-+}
++  To allow for a transition period and give users time to backup any data before migrating, `surrealdb`
++  and `surrealdb-surrealkv` versions will diverge. `surrealdb` will follow the `3.x` maintenance release line, while
++  `surrealdb-surrealkv` will follow the latest release from upstream. Refer to upstream documentation:
++  * [SurrealDB 4.0](https://surrealdb.com/releases/4.0#4-0-0--one-storage-engine-from-server-to-browser)
++  * [3.x to 4.0](https://surrealdb.com/docs/build/migrating/from-old-surrealdb-versions/3x-to-4x)
++  * [Opting in to the upgrade](https://surrealdb.com/docs/build/migrating/from-old-surrealdb-versions/3x-to-4x#opting-in-to-the-upgrade)
++  * [Moving a RocksDB database to SurrealKV](https://surrealdb.com/docs/manage/self-hosted/deployment-models#moving-a-rocksdb-database-to-surrealkv)
++
+ - `logseq` has been updated to version 1.0.0, which upstream renamed to `logseq-og`. Due to the rename, the config directory moved to `$HOME/.logseq-og`. Users will need to point `logseq-og` to their Markdown files again, or move `$HOME/.logseq` to the new config location.
+ 
+ - `amtterm` has been updated to 1.8. `amtterm` and `amtider` now connect with TLS on port 16995 by default, and verify the certificate only when given `-C <cacert>`. Use `-P` to connect without TLS on port 16994 as before, for AMT that doesn't have TLS configured. AMT accepts only TLS from CSME 16.1 on. `amttool` no longer verifies certificates for HTTPS connections.
