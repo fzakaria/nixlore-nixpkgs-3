@@ -1,31 +1,24 @@
-From: "saveriogzz" <saveriogzz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ioskeley-mono: v2.1.0 -> 2.2.0
-Date: Tue, 29 Dec 2026 21:44:52 +0000
-Message-ID: <609143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cvxopt: fix build on darwin
+Date: Tue, 29 Dec 2026 23:12:24 +0000
+Message-ID: <609197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609143
-X-GitHub-Login: saveriogzz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609197
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229214452.53Hiz2FKerkYb-FcXZ2VjnjMwP3BlRN5lYwglwFl_js@z>
 
-Assisted-by: Claude Code (Claude Opus 5.5)
 
 ## Things done
 
-* Bumped ioskeley-mono to new version 2.2.0
-* `version` drops the `v` and the URL adds it, so the download is unchanged
-  * this follows nixpkgs' version convention and makes nix-update work for future bumps
-  * side effect: package names change from ioskeley-mono-v2.2.0 to ioskeley-mono-2.2.0
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -53,5 +46,5 @@ Assisted-by: Claude Code (Claude Opus 5.5)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609143
+GitHub: https://github.com/NixOS/nixpkgs/pull/609197
 base-commit: ca361e913b03f6799c27c7a05ad5959a69c6c076
