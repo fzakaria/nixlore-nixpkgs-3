@@ -1,56 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "alejandro-angulo" <alejandro-angulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] python3Packages.python-roborock: 7.26.1 -> 7.41.0
-Date: Mon, 28 Dec 2026 04:02:49 +0000
-Message-ID: <608326.c8138586523@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 00:11:54 +0000
+Message-ID: <608326.rc5080283065@nixpkgs.nixlore.dev>
 In-Reply-To: <608326@nixpkgs.nixlore.dev>
 References: <608326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326#issuecomment-8138586523
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326#discussion_r5080283065
+X-GitHub-Login: alejandro-angulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228040249.-PSy0fseNGhwWaJCDsxA3588LqQB2laraGUgT-twnmw@z>
+Message-ID: <20261229001154.GN4Dc8qMBm0hDRwnBLFovhCW7sJRdpUW3OGyu-LnlxQ@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+> @@ -215,6 +215,12 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>      # Upstream PR: https://github.com/home-assistant/core/pull/198171
+>      ./patches/pyotp-2.12.patch
+> +
+> +    # python-roborock 7.41.0 added new state/error/mode codes that the status
+> +    # sensor exposes as enum options. HA 2026.12.3 pins python-roborock==7.26.1,
+> +    # so this is a downstream compatibility patch. Remove once HA pins
+> +    # python-roborock >= 7.41.0.
+> +    ./patches/roborock-python-7.41-snapshot.patch
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 608326`
-Commit: `e03a092c8a816384075d89fea58a5a7dac716325`
-
----
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- tests.home-assistant-components.roborock
-
-  ✅ 1 package built:
-
-- python314Packages.python-roborock
-
----
-
-tests.home-assistant-components.roborock
-<pre>    request[KEY_HASS_USER] = refresh_token.user
-
-tests/components/roborock/test_diagnostics.py::test_diagnostics
-  /build/source/homeassistant/components/http/auth.py:148: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
-  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
-    request[KEY_HASS_REFRESH_TOKEN_ID] = refresh_token.id
-
-tests/components/roborock/test_diagnostics.py::test_diagnostics
-  /build/source/homeassistant/components/http/auth.py:250: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
-  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
-    request[KEY_AUTHENTICATED] = authenticated
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
---------------------------- snapshot report summary ----------------------------
-1 snapshot failed. 140 snapshots passed. 121 snapshots unused.
-
-Re-run pytest with --snapshot-update to delete unused snapshots.
-=========================== short test summary info ============================
-FAILED tests/components/roborock/test_sensor.py::test_sensors - AssertionError: assert [+ received] == [- snapshot]
-=========== 1 failed, 312 passed, 2463 warnings in 97.73s (0:01:37) ============</pre>
+kinda hacky imo but it cleans up the build failure
