@@ -1,19 +1,23 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.furo.passthru.web: enable strictDeps, enable structuredAttrs
-Date: Tue, 29 Dec 2026 20:46:27 +0000
-Message-ID: <609103.r6551170171@nixpkgs.nixlore.dev>
-In-Reply-To: <609103@nixpkgs.nixlore.dev>
-References: <609103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] systemd: disable withRemote by default
+Date: Tue, 29 Dec 2026 20:45:16 +0000
+Message-ID: <608913.rc5090929214@nixpkgs.nixlore.dev>
+In-Reply-To: <608913.patch.1c83febfe63f@nixpkgs.nixlore.dev>
+References: <608913@nixpkgs.nixlore.dev> <608913.patch.1c83febfe63f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609103#pullrequestreview-6551170171
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608913#discussion_r5090929214
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -149,7 +149,7 @@
+>    withPolkit ? true,
+>    withPortabled ? true,
+>    withQrencode ? true,
+> -  withRemote ? true,
+> +  withRemote ? false,
 
-The PR's base branch is set to `master`, but this PR causes 6584 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+I'm not sure if it's worth making this a tristate, where `true/false` is as it currently exists, and `"minimal"` sets `-Dremote=auto` without adding the `minihttpd` dep.
