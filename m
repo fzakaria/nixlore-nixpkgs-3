@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] clion: 2026.3.2 -> 2026.3.2.1
-Date: Tue, 29 Dec 2026 14:29:01 +0000
-Message-ID: <608948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clion: 2026.3.2 -> 2026.3.2.1
+Date: Tue, 29 Dec 2026 14:29:02 +0000
+Message-ID: <608948.patch.7db426505643@nixpkgs.nixlore.dev>
+In-Reply-To: <608948@nixpkgs.nixlore.dev>
+References: <608948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608948/commits/7db4265056435d693ba0e861ff2ec91b96bde225
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #606756.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6ef01b409c9b62da7716ab8592585c0390cb1bcd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608948
-base-commit: 2a6117b041e513791107a8986677c477099a4871
+ pkgs/by-name/cl/clion/version.json | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/cl/clion/version.json b/pkgs/by-name/cl/clion/version.json
+index 59800c595b51..aa43a6cdd8be 100644
+--- a/pkgs/by-name/cl/clion/version.json
++++ b/pkgs/by-name/cl/clion/version.json
+@@ -1,18 +1,18 @@
+ {
+-  "version": "2026.3.2",
+-  "buildNumber": "263.9005.81",
++  "version": "2026.3.2.1",
++  "buildNumber": "263.9005.122",
+   "urls": {
+     "x86_64-linux": {
+-      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2.tar.gz",
+-      "hash": "sha256-npIXgZWAtQ6z3usyLIoD0jZXZmmRIlgVAzeBAgxd9LQ="
++      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2.1.tar.gz",
++      "hash": "sha256-XUn88xin/hTAe7gjRTuqcsn8RiqkgKEFgFIpV94XFlA="
+     },
+     "aarch64-linux": {
+-      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2-aarch64.tar.gz",
+-      "hash": "sha256-S/TvCWXhW32Fwz4vK0mi3A85cNMTewTD2+3NwAyus8c="
++      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2.1-aarch64.tar.gz",
++      "hash": "sha256-+n2ZwK4V1l+dTtnvf8EPb7O2Ei87Y2ve1BgP7Pbh4I8="
+     },
+     "aarch64-darwin": {
+-      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2-aarch64.dmg",
+-      "hash": "sha256-9z9+jHIxis9PXMn4HePZSiN1UV3MDJu33YSIbVLZk64="
++      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2.1-aarch64.dmg",
++      "hash": "sha256-1DT5AknI5fG4B+mIYYgKIUuwps2+U/hNJ9Kx6KUwOsQ="
+     }
+   }
+ }
