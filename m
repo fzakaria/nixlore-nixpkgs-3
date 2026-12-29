@@ -1,30 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mirrord: 3.298.0 -> 3.301.1
-Date: Tue, 29 Dec 2026 23:23:26 +0000
-Message-ID: <609037.c8203244081@nixpkgs.nixlore.dev>
-In-Reply-To: <609037@nixpkgs.nixlore.dev>
-References: <609037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-26.11 iteration 2 - 2026-12-24
+Date: Tue, 29 Dec 2026 23:24:08 +0000
+Message-ID: <606832.c8203260176@nixpkgs.nixlore.dev>
+In-Reply-To: <606832@nixpkgs.nixlore.dev>
+References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609037#issuecomment-8203244081
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832#issuecomment-8203260176
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aaronjheng wants to merge this PR.
+> * [ ]  `harfbuzz` fails a test on darwin (only; and retrying won't help)
+>       https://hydra.nixos.org/build/358722705#tabs-buildsteps
+>       Maintainers: @Chaostheorie
+>       ~10k jobs has been blocked by that
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: aaronjheng is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I'll take a look at it today/tomorrow. I don't have a darwin host so reproducing this will be a bit difficult.
