@@ -1,12 +1,12 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/35] virtualbox: fix meta.mainProgram
-Date: Tue, 29 Dec 2026 04:56:17 +0000
-Message-ID: <608806.patch.50c348ec86e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/35] xcode-install: add meta.mainProgram
+Date: Tue, 29 Dec 2026 04:56:18 +0000
+Message-ID: <608806.patch.088ecd7ae515@nixpkgs.nixlore.dev>
 In-Reply-To: <608806@nixpkgs.nixlore.dev>
 References: <608806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608806/commits/50c348ec86e46405331b6f0b6fe650f359b0c3f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608806/commits/088ecd7ae515a3ea7f33d9de6b2f6ef51a632780
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: pi (DeepSeek V4.1 Flash)
 ---
- pkgs/by-name/vi/virtualbox/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/xc/xcode-install/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/vi/virtualbox/package.nix b/pkgs/by-name/vi/virtualbox/package.nix
-index 63b3c37fce56..b7ca658c9841 100644
---- a/pkgs/by-name/vi/virtualbox/package.nix
-+++ b/pkgs/by-name/vi/virtualbox/package.nix
-@@ -439,6 +439,6 @@ stdenv_32bit.mkDerivation (finalAttrs: {
-       parthy
-     ];
-     platforms = [ "x86_64-linux" ];
--    mainProgram = "VirtualBox";
-+    mainProgram = if headless then "VBoxManage" else "VirtualBox";
-   };
- })
+diff --git a/pkgs/by-name/xc/xcode-install/package.nix b/pkgs/by-name/xc/xcode-install/package.nix
+index 04aeb82b1b11..7820e5bd7d04 100644
+--- a/pkgs/by-name/xc/xcode-install/package.nix
++++ b/pkgs/by-name/xc/xcode-install/package.nix
+@@ -12,6 +12,7 @@ bundlerApp {
+   passthru.updateScript = bundlerUpdateScript "xcode-install";
+ 
+   meta = {
++    mainProgram = "xcversion";
+     description = "Install and update your Xcodes automatically";
+     homepage = "https://github.com/xcpretty/xcode-install";
+     platforms = lib.platforms.unix;
