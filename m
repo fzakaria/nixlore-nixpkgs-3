@@ -1,54 +1,21 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cavalcade: fix version for metadata check
-Date: Tue, 29 Dec 2026 16:49:08 +0000
-Message-ID: <609006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NixOS test framework: Add macOS VMs
+Date: Tue, 29 Dec 2026 16:55:03 +0000
+Message-ID: <429189.c8193007206@nixpkgs.nixlore.dev>
+In-Reply-To: <429189@nixpkgs.nixlore.dev>
+References: <429189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609006
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429189#issuecomment-8193007206
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229164908.KPVA6CbotoAVViWphTKILkgLlRmZoKMQA4XBO7yQu4g@z>
 
-## Things done
+I've done a bit of exploration to the point where I was frustrated by the paranoid access control Apple have implemented to forbid launching a macOS VM without a real user at the hardware.
 
-- Tracking: https://github.com/NixOS/nixpkgs/issues/607761
+I believe it could still be made to work using something that hooks into the user session to forward the capability to run VMs somehow, but the friction exceeded my pain threshold, as my usage of the platform is actually quite limited. 
 
-https://github.com/user-attachments/assets/bd093845-cbac-4914-beac-ae5672a4b815
+Alternatively, one could take the `darwin` thing more literally and try to run their open source stuff, which could be sufficient for some use cases.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/609006
-base-commit: e6910d3bb307cb59bd272b091c6b15dc3a518aa5
+Afaict both directions are worth pursuing.
