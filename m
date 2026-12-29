@@ -1,70 +1,62 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/23] nautilus: 51.1 -> 51.2
-Date: Tue, 29 Dec 2026 22:18:33 +0000
-Message-ID: <609170.patch.0014983d6898@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/23] orca: 51.1 -> 51.2
+Date: Tue, 29 Dec 2026 22:18:34 +0000
+Message-ID: <609170.patch.8d984215eb34@nixpkgs.nixlore.dev>
 In-Reply-To: <609170@nixpkgs.nixlore.dev>
 References: <609170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609170/commits/0014983d689837f93cdb43f042548f8515a23900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609170/commits/8d984215eb34ea5afc3f46b457323f34d7dec379
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/nautilus/-/compare/51.1...51.2
+https://gitlab.gnome.org/GNOME/orca/-/compare/51.1...51.2
 
-(cherry picked from commit cc968107dad2fe6a6c841182076d1aba34ddc1a3)
+(cherry picked from commit 2a76f11221af42e1b50f45e40d2e79f3fa822d6e)
 ---
- pkgs/by-name/na/nautilus/package.nix | 19 ++-----------------
- 1 file changed, 2 insertions(+), 17 deletions(-)
+ pkgs/by-name/or/orca/package.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/na/nautilus/package.nix b/pkgs/by-name/na/nautilus/package.nix
-index aee80e18b6e7..a4b448912d24 100644
---- a/pkgs/by-name/na/nautilus/package.nix
-+++ b/pkgs/by-name/na/nautilus/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
+diff --git a/pkgs/by-name/or/orca/package.nix b/pkgs/by-name/or/orca/package.nix
+index 007a9676d271..af515751738f 100644
+--- a/pkgs/by-name/or/orca/package.nix
++++ b/pkgs/by-name/or/orca/package.nix
+@@ -4,6 +4,7 @@
+   buildPackages,
+   pkg-config,
    fetchurl,
--  fetchpatch,
++  fetchpatch,
    meson,
    ninja,
-   pkg-config,
-@@ -46,7 +45,7 @@
+   wrapGAppsHook3,
+@@ -34,13 +35,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nautilus";
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "orca";
 -  version = "51.1";
 +  version = "51.2";
  
-   outputs = [
-     "out"
-@@ -56,26 +55,12 @@ stdenv.mkDerivation (finalAttrs: {
+   pyproject = false;
  
    src = fetchurl {
-     url = "mirror://gnome/sources/nautilus/${lib.versions.major finalAttrs.version}/nautilus-${finalAttrs.version}.tar.xz";
--    hash = "sha256-pwO8FS0Y0WHZ2rlX4jkKNuYka7XCTeexXJYk/PovKBY=";
-+    hash = "sha256-EeN4REHNWaRpa0ftRY3dqs9bG2FvcWhtZzj9uqSAnbE=";
+     url = "mirror://gnome/sources/orca/${lib.versions.major finalAttrs.version}/orca-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-IoKTlEdOn95/3UawOpjJqY61lRBrIftxr9vi+CQ2B3s=";
++    hash = "sha256-UFHISiiS2A3th2QE27cSt9v3uSdu5W/t/99m30Dw4tI=";
    };
  
    patches = [
-     # Allow changing extension directory using environment variable.
-     ./extension_dir.patch
--
--    # Required for the next patch to apply
--    (fetchpatch {
--      name = "remove-unused-headers-in-nautilus-file-operations.patch";
--      url = "https://gitlab.gnome.org/GNOME/nautilus/-/commit/d50d83122c512a5b2bbe31f1ca23e1ef2d777182.patch";
--      includes = [ "src/nautilus-file-operations.c" ];
--      hash = "sha256-JFBAg3TQlt048GxatCYJGtd/AXKQBSOBswFW0aPZm+I=";
--    })
--    # https://gitlab.gnome.org/GNOME/nautilus/-/merge_requests/2179
--    (fetchpatch {
--      name = "CVE-2026-111802.patch";
--      url = "https://gitlab.gnome.org/GNOME/nautilus/-/commit/0aa4ddabb73287612c3effa3b84955e0afca2e14.patch";
--      hash = "sha256-mWRAtldofAzIm/OVocFUC2VnlO3k19xhZeHKN/1pEZ4=";
--    })
+@@ -48,6 +49,12 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+       pgrep = "${procps}/bin/pgrep";
+       xkbcomp = "${xkbcomp}/bin/xkbcomp";
+     })
++    # Fix extension import unit test
++    # Upstream MR: https://gitlab.gnome.org/GNOME/orca/-/merge_requests/312
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/orca/-/commit/23c5eb3681891929aedb2aacc7ccded0cd31917e.patch";
++      hash = "sha256-0xZU3jtCy6I1lWiRkJfBmyE+LgDIpxAWs2DUI/J3vmw=";
++    })
    ];
  
-   nativeBuildInputs = [
+   cargoRoot = "subprojects/mathcat-py";
