@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libretro.{melonds,np2kai}: fix loading and darwin build
-Date: Tue, 29 Dec 2026 02:29:01 +0000
-Message-ID: <608225.merged.1798511341@nixpkgs.nixlore.dev>
-In-Reply-To: <608225@nixpkgs.nixlore.dev>
-References: <608225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] lib.options: add `optionToDoc`
+Date: Tue, 29 Dec 2026 02:29:03 +0000
+Message-ID: <553364.rc5081177139@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4580362347@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4580362347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608225
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5081177139
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c75857a9b626fbe06cdb78cf3e1d2bdbded4f08.
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -564,66 +575,459 @@ rec {
+> [...]
+> +    with configurable schema generation parameters.
+> +
+> +    # Inputs
+>  
+> -        subOptions =
+> +    `mode` (optional, default `"input"`)
+> +
+> +    : When `"input"`, only options without defaults are marked in `required`.
+
+Fixed in b220ba6abc34426cb2515844adeedea6e0e8e0b7
