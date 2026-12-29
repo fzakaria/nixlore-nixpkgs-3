@@ -1,39 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.email-validator: 2.3.0 -> 2.4.0
-Date: Tue, 29 Dec 2026 04:44:30 +0000
-Message-ID: <608803.patch.3275027ca9c0@nixpkgs.nixlore.dev>
-In-Reply-To: <608803@nixpkgs.nixlore.dev>
-References: <608803@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/7]_cc-wrapper:_use_64=E2=80=90bit_file_and_time_ty?= =?utf-8?q?pes_on_32=E2=80=90bit_platforms?=
+Date: Tue, 29 Dec 2026 04:46:21 +0000
+Message-ID: <578642.c8174598514@nixpkgs.nixlore.dev>
+In-Reply-To: <578642@nixpkgs.nixlore.dev>
+References: <578642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608803/commits/3275027ca9c033982ab26655b38f6031b799a16d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642#issuecomment-8174598514
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/JoshData/python-email-validator/releases/tag/v2.4.0
----
- pkgs/development/python-modules/email-validator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/email-validator/default.nix b/pkgs/development/python-modules/email-validator/default.nix
-index 840b8dfcfd8a..169ea8e7b698 100644
---- a/pkgs/development/python-modules/email-validator/default.nix
-+++ b/pkgs/development/python-modules/email-validator/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "email-validator";
--  version = "2.3.0";
-+  version = "2.4.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     pname = "email_validator";
-     inherit version;
--    hash = "sha256-n8BcN/L2z0Of9BT4/EbZF5KZdKgiRMIOsQIxumDFRCY=";
-+    hash = "sha256-vkh7xQvDvYMqmFFaVaFWSdm+wG2VT6F4ZjGQcUtsTuE=";
-   };
- 
-   dependencies = [
+The current HEAD of this branch + https://github.com/NixOS/nixpkgs/pull/608803 builds all the way up to Steam (with all the staging changes and none of the rebuild avoidance hacks). I think we should be good here.
