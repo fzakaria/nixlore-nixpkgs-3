@@ -1,27 +1,27 @@
-From: "alejandro-angulo" <alejandro-angulo@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-roborock: 7.26.1 -> 7.41.0
-Date: Tue, 29 Dec 2026 00:11:54 +0000
-Message-ID: <608326.rc5080283065@nixpkgs.nixlore.dev>
-In-Reply-To: <608326.patch.94c8b56fcc16@nixpkgs.nixlore.dev>
-References: <608326@nixpkgs.nixlore.dev> <608326.patch.94c8b56fcc16@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] iperf2: 2.2.1 -> 2.2.2
+Date: Tue, 29 Dec 2026 00:11:57 +0000
+Message-ID: <595379.c8168786580@nixpkgs.nixlore.dev>
+In-Reply-To: <595379@nixpkgs.nixlore.dev>
+References: <595379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326#discussion_r5080283065
-X-GitHub-Login: alejandro-angulo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595379#issuecomment-8168786580
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-> @@ -215,6 +215,12 @@ python3Packages.buildPythonApplication rec {
-> [...]
->      # Upstream PR: https://github.com/home-assistant/core/pull/198171
->      ./patches/pyotp-2.12.patch
-> +
-> +    # python-roborock 7.41.0 added new state/error/mode codes that the status
-> +    # sensor exposes as enum options. HA 2026.12.3 pins python-roborock==7.26.1,
-> +    # so this is a downstream compatibility patch. Remove once HA pins
-> +    # python-roborock >= 7.41.0.
-> +    ./patches/roborock-python-7.41-snapshot.patch
+## `nixpkgs-review` result
 
-kinda hacky imo but it cleans up the build failure
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595379`
+Commit: `d359235a6ad3e127c2c96969bca1f261a0f3dec2`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- iperf2
