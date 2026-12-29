@@ -1,10 +1,12 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aurelia: 0.7.1 -> 0.8.0
-Date: Tue, 29 Dec 2026 02:15:06 +0000
-Message-ID: <608779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aurelia: 0.7.1 -> 0.8.0
+Date: Tue, 29 Dec 2026 02:15:07 +0000
+Message-ID: <608779.patch.9dab1e8b3dc9@nixpkgs.nixlore.dev>
+In-Reply-To: <608779@nixpkgs.nixlore.dev>
+References: <608779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608779/commits/9dab1e8b3dc9f17b42a97e86e9581df0a3a321b5
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Drackrath/Aurelia/releases/tag/v0.8.0
 Diff: https://github.com/Drackrath/Aurelia/compare/v0.7.1...v0.8.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608779
-base-commit: de9c262812ff3d5a3830f5d4d509048340bea8b7
+ pkgs/by-name/au/aurelia/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/au/aurelia/package.nix b/pkgs/by-name/au/aurelia/package.nix
+index 04a355c84fbc..b8451fe98c8b 100644
+--- a/pkgs/by-name/au/aurelia/package.nix
++++ b/pkgs/by-name/au/aurelia/package.nix
+@@ -16,7 +16,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "aurelia";
+-  version = "0.7.1";
++  version = "0.8.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "Drackrath";
+     repo = "Aurelia";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GJCpr9r+SrD5hQLT8yOxMLg2v8ECw7zzErvtY7USbeA=";
++    hash = "sha256-SEHQO7EqYQdM3NuMuUzxS8XHacBnS64tx71s1RyLYOg=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     zstd
+   ];
+ 
+-  cargoHash = "sha256-uB1Ht2D0YVc0+gcKT/npxUioup1R/yeUrZg4/MnI54w=";
++  cargoHash = "sha256-hqYKNlPEdmZtJRK258Gg7vc2F01q5O6kMZOkJ0fTXbQ=";
+ 
+   nativeCheckInputs = [
+     cacert
