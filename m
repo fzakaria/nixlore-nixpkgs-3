@@ -1,24 +1,64 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jys1670" <jys1670@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] sing-box: 1.14.8 -> 1.14.12
-Date: Tue, 29 Dec 2026 06:14:03 +0000
-Message-ID: <608821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sing-box: 1.14.8 -> 1.14.12
+Date: Tue, 29 Dec 2026 06:14:04 +0000
+Message-ID: <608821.patch.17eeb7f04671@nixpkgs.nixlore.dev>
+In-Reply-To: <608821@nixpkgs.nixlore.dev>
+References: <608821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608821/commits/17eeb7f04671a67350431d8a77459b4300689a6f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #608505.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 94fd31827253e0b880aeadd630da5803da711747)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608821
-base-commit: 1e62d536c81ef59ff0b7c77e76152897778bcc51
+ pkgs/by-name/si/sing-box/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
+index cf7ea0bc75a5..d426e81dc713 100644
+--- a/pkgs/by-name/si/sing-box/package.nix
++++ b/pkgs/by-name/si/sing-box/package.nix
+@@ -19,7 +19,7 @@ assert lib.assertMsg (
+ buildGoModule (finalAttrs: {
+   pname = "sing-box";
+   # NOTE: also update cronet-go
+-  version = "1.14.8";
++  version = "1.14.12";
+ 
+   __structuredAttrs = true;
+ 
+@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
+     owner = "SagerNet";
+     repo = "sing-box";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KqJyQ0AlfUpP2MW/9857FY16fcx6SPWeep0zppuJsRo=";
++    hash = "sha256-CcU9GuVO1aWV5kJ7lrA555YpBuV3Zqf0lmMTdj/PZO0=";
+   };
+ 
+   # Remove distrusted CA certificates from the embedded root stores.
+@@ -42,7 +42,7 @@ buildGoModule (finalAttrs: {
+       common/certificate/{mozilla,chrome}.go
+   '';
+ 
+-  vendorHash = "sha256-hvqr2E4OeW3fVr22DWKVbNZSaqQeDMi6ABMALTMi1ns=";
++  vendorHash = "sha256-q2vvJn8kZ12ZQW/AcHoLN01EnQ175cHFhtl0Y1DFGYk=";
+ 
+   tags = [
+     "with_gvisor"
+@@ -53,12 +53,11 @@ buildGoModule (finalAttrs: {
+     "with_acme"
+     "with_clash_api"
+     "with_tailscale"
+-    "with_ccm"
+-    "with_ocm"
+     "with_cloudflared"
+     "with_usbip"
+     "with_openvpn"
+     "with_openconnect"
++    "http2legacy"
+     "badlinkname"
+     "tfogo_checklinkname0"
+   ]
