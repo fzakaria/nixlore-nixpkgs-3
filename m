@@ -1,15 +1,18 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 74/74] Merge master into staging-nixos
-Date: Thu, 24 Dec 2026 09:07:14 +0000
-Message-ID: <606823.patch.6dc5a0e638e7@nixpkgs.nixlore.dev>
-In-Reply-To: <606823@nixpkgs.nixlore.dev>
-References: <606823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-26.11 iteration 2 - 2026-12-24
+Date: Tue, 29 Dec 2026 06:10:07 +0000
+Message-ID: <606832.c8176343823@nixpkgs.nixlore.dev>
+In-Reply-To: <606832@nixpkgs.nixlore.dev>
+References: <606832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/6dc5a0e638e766b0b2ea05139fbb853299b8d9e0
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832#issuecomment-8176343823
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6dc5a0e638e766b0b2ea05139fbb853299b8d9e0 is a merge and has no patch of its own.]
+- [ ] `harfbuzz` fails a test on darwin (only; and retrying won't help)
+  https://hydra.nixos.org/build/358722705#tabs-buildsteps
+  Maintainers: @Chaostheorie
+  ~10k jobs has been blocked by that
