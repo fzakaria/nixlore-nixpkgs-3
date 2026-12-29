@@ -1,16 +1,16 @@
-From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
+From: "socatlolmeow" <socatlolmeow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] driftmusic: 1.7.0 -> 1.8.0
-Date: Tue, 29 Dec 2026 19:18:43 +0000
-Message-ID: <607686.c8197018657@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2026 19:33:12 +0000
+Message-ID: <607686.c8197423263@nixpkgs.nixlore.dev>
 In-Reply-To: <607686@nixpkgs.nixlore.dev>
 References: <607686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607686#issuecomment-8197018657
-X-GitHub-Login: Jerryx0709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607686#issuecomment-8197423263
+X-GitHub-Login: socatlolmeow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229191843.7SdbqP-mr4jupjb5CesQdvNQa6F7oKD5jL_-FMcQG3A@z>
+Message-ID: <20261229193312.xC7HIg8PTVy0o2Mk8mRdlxZ0ouo7pXCoxmd0LsWmPWs@z>
 
-Yeah that’d probably work
+alr, I tested it for myself and it works. Will push now
