@@ -1,76 +1,31 @@
-From: "Saverio Guzzo" <saveriog@spotify.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ioskeley-mono: v2.1.0 -> v2.2.0
-Date: Tue, 29 Dec 2026 21:44:53 +0000
-Message-ID: <609143.patch.7ba1d348b6a6@nixpkgs.nixlore.dev>
-In-Reply-To: <609143@nixpkgs.nixlore.dev>
-References: <609143@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.validate-pyproject-schema-store?= =?utf-8?q?:_2026.12.27_->_2026.1=E2=80=A6?=
+Date: Tue, 29 Dec 2026 23:06:16 +0000
+Message-ID: <609146.c8202843406@nixpkgs.nixlore.dev>
+In-Reply-To: <609146@nixpkgs.nixlore.dev>
+References: <609146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609143/commits/7ba1d348b6a6bb4d54c361d6d3ffe1e44a1ac977
-X-GitHub-Login: saveriogzz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609146#issuecomment-8202843406
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/ioskeley-mono/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/data/fonts/ioskeley-mono/default.nix b/pkgs/data/fonts/ioskeley-mono/default.nix
-index 675f037b1075..dac3816567a6 100644
---- a/pkgs/data/fonts/ioskeley-mono/default.nix
-+++ b/pkgs/data/fonts/ioskeley-mono/default.nix
-@@ -9,7 +9,7 @@
- }:
- 
- let
--  version = "v2.1.0";
-+  version = "v2.2.0";
- 
-   mkFont =
-     {
-@@ -57,38 +57,38 @@ in
- {
-   # Standard
-   standard = mkFont {
--    hash = "sha256-1WGAPwbfSG3fpssUTnHCTVI8eKNHSHWHdfdq4JUQ9ls=";
-+    hash = "sha256-kZjfHO6jgTxvoO8IY1vbVOfwfyOK+G7yMvBHAbWQJTA=";
-   };
- 
-   # Term
-   term = mkFont {
-     variant = "Term";
--    hash = "sha256-Ei6cRAMC9C62X8coHsTMvfPZfloiUp+A4HeT89df3pk=";
-+    hash = "sha256-YBEV7pIOzc0zbmjnAEL0EXJ1/X0J/BOBsIyP3lP484A=";
-   };
- 
-   # Term Nerd Font
-   term-nf = mkFont {
-     variant = "Term";
-     isNF = true;
--    hash = "sha256-joAhNADErBErDqTrNelJ0ulGZCN/OUZ1SMYyU++7l6U=";
-+    hash = "sha256-5rEQuzmTEW35FxGdPCnqtZGzdXltxQVdRp2F6LAMI74=";
-   };
- 
-   # NL
-   nl = mkFont {
-     variant = "NL";
--    hash = "sha256-3zqO7W23Zcdz7L8cO0A8oAH0PQqYUNwKiKnAmN/Ja8s=";
-+    hash = "sha256-hENSJWqYBRhISIxTs5+fff1mzMbBhCZcdkzn3hqOoC4=";
-   };
- 
-   # NL Nerd Font
-   nl-nf = mkFont {
-     variant = "NL";
-     isNF = true;
--    hash = "sha256-3eTVqMlLx/AF3aoTbQ68Qzhr5nQzWIKt4HWZZsH2yE0=";
-+    hash = "sha256-liQriPHtNy0gPDNu6sw2cO3MrMy9aDAa5Qj7beNMuns=";
-   };
- 
-   # Nerd Font Standard
-   nf = mkFont {
-     isNF = true;
--    hash = "sha256-b0mqhLeDT+uYPYiOKB+cxc5M1TtFkICKAmlcmW3IjDg=";
-+    hash = "sha256-58wKG9DnaGKBdqjhue3hd9QEIHTBB6u4vExKCFKTt5g=";
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609146`
+Commit: `1588ace8cfb6f23dec5bf3779bc690db3744c2aa`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- python314Packages.validate-pyproject-schema-store
+- python314Packages.validate-pyproject
+- python315Packages.validate-pyproject-schema-store
+- python315Packages.validate-pyproject
+- python314Packages.ini2toml
