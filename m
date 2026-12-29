@@ -1,27 +1,19 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/neovim: add user documentation
-Date: Tue, 29 Dec 2026 20:01:39 +0000
-Message-ID: <608981.rc5090511732@nixpkgs.nixlore.dev>
-In-Reply-To: <608981.rc5088809317@nixpkgs.nixlore.dev>
-References: <608981@nixpkgs.nixlore.dev> <608981.rc5088809317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.odep: add (0.2.2)
+Date: Tue, 29 Dec 2026 20:02:04 +0000
+Message-ID: <525689.r6550661216@nixpkgs.nixlore.dev>
+In-Reply-To: <525689@nixpkgs.nixlore.dev>
+References: <525689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608981#discussion_r5090511732
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525689#pullrequestreview-6550661216
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/neovim.section.md b/nixos/doc/manual/configuration/neovim.section.md
-> @@ -0,0 +1,82 @@
-> [...]
-> +Plugins added here are loaded and known to Neovim. But they may still require initialization, depending on the plugin. For example, initialize the `nvim-tree-lua` like so:
-> +```lua
-> +require('nvim-tree').setup()
-> +```
-> +
-> +The respective initialization of each plugin is out of scope of this manual, please refer to the documentation of the upstream plugin.
-> +
-> +See the plugin's upstream documentation for its setup options.
+Approved.
 
-It might not be obvious to a first-time Neovim user, but it's still the responsibility of Neovim, not ours, to document that.
+You may want to rephrase the commit message so as to comply with guidelines.
+
+Reviewed-by: vbgl <vbgl@users.noreply.github.com>
