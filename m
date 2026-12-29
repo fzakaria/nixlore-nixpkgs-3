@@ -1,66 +1,27 @@
-From: "iHsin" <sun@ihsin.dev>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clash-rs: 0.12.0 -> 0.14.1
-Date: Tue, 29 Dec 2026 22:58:09 +0000
-Message-ID: <609189.patch.520c54d8a305@nixpkgs.nixlore.dev>
-In-Reply-To: <609189@nixpkgs.nixlore.dev>
-References: <609189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mobapp-game: init at 0.9.8
+Date: Tue, 29 Dec 2026 22:58:12 +0000
+Message-ID: <600533.rc5092102032@nixpkgs.nixlore.dev>
+In-Reply-To: <600533.rc5069753369@nixpkgs.nixlore.dev>
+References: <600533@nixpkgs.nixlore.dev> <600533.rc5069753369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609189/commits/520c54d8a3058087b7c6f3267b5aa1142231aa09
-X-GitHub-Login: Itsusinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600533#discussion_r5092102032
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Antigravity (Gemini)
----
- pkgs/by-name/cl/clash-rs/package.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/by-name/mo/mobapp-game/package.nix b/pkgs/by-name/mo/mobapp-game/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +    install -Dm644 packaging/freedesktop/io.github.vipaol.mobapp-game.desktop \
+> +      "$out"/share/applications/io.github.vipaol.mobapp-game.desktop
+> +    install -Dm644 packaging/freedesktop/io.github.vipaol.mobapp-game.metainfo.xml \
+> +      "$out"/share/metainfo/io.github.vipaol.mobapp-game.metainfo.xml
+> +    install -Dm644 packaging/freedesktop/io.github.vipaol.mobapp-game.mime.xml \
+> +      "$out"/share/mime/packages/io.github.vipaol.mobapp-game.xml
+> +    install -Dm644 packaging/freedesktop/io.github.vipaol.mobapp-game.png \
+> +      "$out"/share/icons/hicolor/256x256/apps/io.github.vipaol.mobapp-game.png
 
-diff --git a/pkgs/by-name/cl/clash-rs/package.nix b/pkgs/by-name/cl/clash-rs/package.nix
-index 85af076f57c0..8c6011223827 100644
---- a/pkgs/by-name/cl/clash-rs/package.nix
-+++ b/pkgs/by-name/cl/clash-rs/package.nix
-@@ -16,13 +16,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "clash-rs";
--  version = "0.12.0";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
--    owner = "Watfaq-legacy";
-+    owner = "oxi-proxy";
-     repo = "clash-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FH0Y8KzAEYX4pJs19ycxGfMS6pY/Ln0NbsxAvBxBCz0=";
-+    hash = "sha256-N+cT5CNZqVM4YMXLjxfrV4XhbQWrjs96kQpmYEyo+ew=";
-   };
- 
-   patches = [
-@@ -30,13 +30,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ./skip-npm-ci.patch
-   ];
- 
--  cargoHash = "sha256-RNtseWMb9AXLiV2eoGjjrA2swV+QDm617+Ynxplcu7k=";
-+  cargoHash = "sha256-W3ai9GeRyjfC4rfcawQZATi3zRFvRAIpOYM1or7mysg=";
- 
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-     inherit (finalAttrs) src;
-     sourceRoot = "${finalAttrs.src.name}/clash-dashboard";
--    hash = "sha256-qqPp+AA+UTXczM42q3yxUkYb96H9cfCaBVGMI+Zn2vU=";
-+    hash = "sha256-dK9R0Vvrax2mCT5GOryAqdNpT5VJ7ZZo118ByGTCzdw=";
-   };
- 
-   npmRoot = "clash-dashboard";
-@@ -88,7 +88,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   meta = {
-     description = "Custom protocol, rule based network proxy software";
--    homepage = "https://github.com/Watfaq-legacy/clash-rs";
-+    homepage = "https://docs.oxi-proxy.dev/clash/";
-+    changelog = "https://github.com/oxi-proxy/clash-rs/releases/tag/v${finalAttrs.version}";
-     mainProgram = "clash";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ aaronjheng ];
+I don't think so. Almost all Gradle packages in nixpkgs use a custom installPhase. Even the nixpkgs manual for Gradle uses a custom installPhase. Gradle usually does not have an install commnad, which is why most packages use their own installPhase.
