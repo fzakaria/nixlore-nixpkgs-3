@@ -1,50 +1,71 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] erlang: add dedicated epmd output and nixos test for epmd service
-Date: Tue, 29 Dec 2026 20:49:55 +0000
-Message-ID: <609107@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/epmd: add socket activation test
+Date: Tue, 29 Dec 2026 20:49:57 +0000
+Message-ID: <609107.patch.e7da9914969a@nixpkgs.nixlore.dev>
+In-Reply-To: <609107@nixpkgs.nixlore.dev>
+References: <609107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609107/commits/e7da9914969a34412e6722dad8991da1c3bedc05
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229204955.nsw7IGohX5QAmiTRWX-ZfRfD4nlciIsoic26Q5lsyhE@z>
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-By: OpenAI GPT-6.2 Sol in omp/19.8.14
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609107
-base-commit: 426b50f0fbc93f4d2e914de052029e0ce83b9093
+ nixos/tests/all-tests.nix                             |  1 +
+ nixos/tests/epmd.nix                                  | 11 +++++++++++
+ .../interpreters/erlang/generic-builder.nix           |  2 ++
+ 3 files changed, 14 insertions(+)
+ create mode 100644 nixos/tests/epmd.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7a49c26188bd..d9944ca3b10a 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -629,6 +629,7 @@ in
+     imports = [ ./envoy.nix ];
+     _module.args.envoyPackage = pkgs.envoy-bin;
+   };
++  epmd = runTest ./epmd.nix;
+   ergo = runTest ./ergo.nix;
+   ergochat = runTest ./ergochat.nix;
+   ersatztv = runTest ./ersatztv.nix;
+diff --git a/nixos/tests/epmd.nix b/nixos/tests/epmd.nix
+new file mode 100644
+index 000000000000..d7784b72b970
+--- /dev/null
++++ b/nixos/tests/epmd.nix
+@@ -0,0 +1,11 @@
++{
++  name = "epmd";
++
++  nodes.machine.services.epmd.enable = true;
++
++  testScript = { nodes, ... }: ''
++    machine.wait_for_unit("epmd.socket")
++    machine.succeed("${nodes.machine.services.epmd.package}/bin/epmd -names | grep -Fx 'epmd: up and running on port 4369 with data:'")
++    machine.wait_for_unit("epmd.service")
++  '';
++}
+diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
+index 4d77b446481d..798e5f89bc93 100644
+--- a/pkgs/development/interpreters/erlang/generic-builder.nix
++++ b/pkgs/development/interpreters/erlang/generic-builder.nix
+@@ -33,6 +33,7 @@
+   makeWrapper,
+   ncurses,
+   nix-update-script,
++  nixosTests,
+   openjdk11,
+   openssl,
+   perl,
+@@ -158,6 +159,7 @@ stdenv.mkDerivation {
+   '';
+ 
+   passthru = {
++    tests = { inherit (nixosTests) epmd; };
+     updateScript = nix-update-script {
+       extraArgs = [
+         "--version-regex"
