@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/23] bitwarden-directory-connector: enable __structuredAttrs
-Date: Tue, 29 Dec 2026 22:17:26 +0000
-Message-ID: <609169.patch.751df07be2ae@nixpkgs.nixlore.dev>
-In-Reply-To: <609169@nixpkgs.nixlore.dev>
-References: <609169@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] bitwarden-directory-connector: add desktop entry and icons
+Date: Tue, 29 Dec 2026 22:17:27 +0000
+Message-ID: <609168.patch.9617e9d91a48@nixpkgs.nixlore.dev>
+In-Reply-To: <609168@nixpkgs.nixlore.dev>
+References: <609168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609169/commits/751df07be2ae1fd744efaaea77c6f3dc85ff31b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609168/commits/9617e9d91a483773a818edbe32a68b4babdf765f
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,62 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/bi/bitwarden-directory-connector/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../bitwarden-directory-connector/package.nix | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-index 6f93d186f11b..548e09b3a36d 100644
+index a096ba4944fd..462323670a69 100644
 --- a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
 +++ b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-@@ -29,6 +29,8 @@ buildNpmPackage (finalAttrs: {
-     hash = "sha256-45hQxQHkMPlVa4FkR9USpuL3ShQXcHvuZ3OVo6i9DyA=";
-   };
+@@ -2,9 +2,11 @@
+   lib,
+   buildNpmPackage,
+   cargo,
++  copyDesktopItems,
+   darwin,
+   electron,
+   fetchFromGitHub,
++  makeDesktopItem,
+   nix-update-script,
+   nixosTests,
+   nodejs-slim_26,
+@@ -106,6 +108,11 @@ buildNpmPackage (finalAttrs: {
+         mkdir -p $out/share/bitwarden-directory-connector
+         cp -r dist/*-unpacked/resources $out/share/bitwarden-directory-connector
  
-+  __structuredAttrs = true;
++        for icon in resources/icons/*.png; do
++          install -Dm444 "$icon" \
++            "$out/share/icons/hicolor/$(basename "$icon" .png)/apps/bitwarden-directory-connector.png"
++        done
 +
-   postPatch = ''
-     substituteInPlace package.json \
-       --replace-fail '"preinstall": "npm run sub:init",' "" \
+         makeWrapper ${lib.getExe electron} $out/bin/bitwarden-directory-connector \
+           --add-flags $out/share/bitwarden-directory-connector/resources/app.asar \
+           --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+@@ -124,6 +131,17 @@ buildNpmPackage (finalAttrs: {
+         runHook postInstall
+       '';
+ 
++  desktopItems = lib.optionals (!cli) [
++    (makeDesktopItem {
++      name = "bitwarden-directory-connector";
++      desktopName = "Bitwarden Directory Connector";
++      comment = finalAttrs.meta.description;
++      exec = "bitwarden-directory-connector";
++      icon = "bitwarden-directory-connector";
++      categories = [ "Utility" ];
++    })
++  ];
++
+   doInstallCheck = cli;
+   nativeInstallCheckInputs = [
+     versionCheckHook
+@@ -136,6 +154,9 @@ buildNpmPackage (finalAttrs: {
+     finalAttrs.nodejs.npm
+     rustc
+     rustPlatform.cargoSetupHook
++  ]
++  ++ lib.optionals (!cli && stdenv.hostPlatform.isLinux) [
++    copyDesktopItems
+   ];
+ 
+   passthru = {
