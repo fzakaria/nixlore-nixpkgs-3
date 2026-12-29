@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopass-jsonapi: 1.18.0 -> 1.18.2
-Date: Tue, 29 Dec 2026 19:30:31 +0000
-Message-ID: <609076.patch.708765512b46@nixpkgs.nixlore.dev>
-In-Reply-To: <609076@nixpkgs.nixlore.dev>
-References: <609076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maka{,-desktop}: init at 0.2.2
+Date: Tue, 29 Dec 2026 19:31:06 +0000
+Message-ID: <574603.c8197367682@nixpkgs.nixlore.dev>
+In-Reply-To: <574603@nixpkgs.nixlore.dev>
+References: <574603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609076/commits/708765512b46e7f14dcf99ea42efaefb6ef53ccc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574603#issuecomment-8197367682
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gopass-jsonapi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/gopass-jsonapi/package.nix b/pkgs/by-name/go/gopass-jsonapi/package.nix
-index 3b6400ac3f1b..d2cb066af953 100644
---- a/pkgs/by-name/go/gopass-jsonapi/package.nix
-+++ b/pkgs/by-name/go/gopass-jsonapi/package.nix
-@@ -25,16 +25,16 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "gopass-jsonapi";
--  version = "1.18.0";
-+  version = "1.18.2";
- 
-   src = fetchFromGitHub {
-     owner = "gopasspw";
-     repo = "gopass-jsonapi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8Ey027s0Er8i4RkLR4Gs+XcxH+Inz/FBzQ2LENiUc9k=";
-+    hash = "sha256-K76ekfoyovyn9iHm3cBqLH6hyqjpk3qFCI8Y3Y6tiFE=";
-   };
- 
--  vendorHash = "sha256-T4xewjq/3fpHPR4MTkeNgrzlHbk89TNnh4uYCLG1bH0=";
-+  vendorHash = "sha256-+A6pKJJlwFw6kwXZxcxrRGnAtO3Q4XkPRgraNYdIqv8=";
- 
-   subPackages = [ "." ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 574603 --tests`
+Commit: [`b9e2060468507e202ea82e27089e6ab7a9c3d64e`](https://github.com/NixOS/nixpkgs/commit/b9e2060468507e202ea82e27089e6ab7a9c3d64e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b9e2060468507e202ea82e27089e6ab7a9c3d64e..pull/574603/head))
+Merge: [`a7a2a09907cc8c8a4efdf3c6f9870def564fe9e0`](https://github.com/NixOS/nixpkgs/commit/a7a2a09907cc8c8a4efdf3c6f9870def564fe9e0)
+
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/52594501175/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- maka
+- maka-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- maka
+- maka-desktop
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- maka
+- maka-desktop
