@@ -1,25 +1,28 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/userborn: fix the legacy import breaking existing systems
-Date: Tue, 29 Dec 2026 18:06:41 +0000
-Message-ID: <609043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mcstatus: 15.0.1 -> 15.0.2
+Date: Tue, 29 Dec 2026 18:14:46 +0000
+Message-ID: <609047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609043
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609047
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229180641.094AIHqK16AuFTrPLeruxUBAjYolGs526MTp0UhZsrU@z>
 
-Skip the import if the old state directory exists, and never import ranges
-that are already in use.
+Fixes a pretty important security vulnerability
 
-See https://github.com/NixOS/nixpkgs/pull/608279#discussion_r5088964882
+> Mcstatus HTML and ANSI transformers used to not escape incoming MOTD, which means if you display the output of mcstatus, **anybody could put malicious `<script>` or `<img src=x onerror="...">` on your website.**
+>
+> The same goes for the ANSI transformer; if anybody sends raw ANSI sequences as MOTD, they used to display as-is. Both of these issues are fixed.
+
+Changelog: https://github.com/py-mine/mcstatus/releases/tag/v15.0.2
+Diff: https://github.com/py-mine/mcstatus/compare/v15.0.1...v15.0.2
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [x] Follows the [automation/AI policy]. No AI used
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
@@ -27,8 +30,8 @@ See https://github.com/NixOS/nixpkgs/pull/608279#discussion_r5088964882
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -51,5 +54,5 @@ See https://github.com/NixOS/nixpkgs/pull/608279#discussion_r5088964882
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609043
-base-commit: 146f1d37f5f7a949ec06d89febbc10dfdcb91550
+GitHub: https://github.com/NixOS/nixpkgs/pull/609047
+base-commit: 10d7eea0d1b8da74b5ec3cec600e3300094da3d6
