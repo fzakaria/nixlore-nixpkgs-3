@@ -1,45 +1,20 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] knotless, knotless-claude-review: init at 0.22.0
-Date: Tue, 29 Dec 2026 22:23:20 +0000
-Message-ID: <602799.c8201827510@nixpkgs.nixlore.dev>
-In-Reply-To: <602799@nixpkgs.nixlore.dev>
-References: <602799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] [Backport release-26.11] gnome: 51.1 -> 51.2
+Date: Tue, 29 Dec 2026 22:23:44 +0000
+Message-ID: <609170.r6552251271@nixpkgs.nixlore.dev>
+In-Reply-To: <609170@nixpkgs.nixlore.dev>
+References: <609170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602799#issuecomment-8201827510
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609170#pullrequestreview-6552251271
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
-
-Command: `nixpkgs-review pr 602799`
-Commit: [`dabf668f35c93bd543f8cf0c0dc8761a7f4063f8`](https://github.com/NixOS/nixpkgs/commit/dabf668f35c93bd543f8cf0c0dc8761a7f4063f8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dabf668f35c93bd543f8cf0c0dc8761a7f4063f8..pull/602799/head))
-Merge: [`a39de6c226ecb923bd9dfb525240401fc7d98721`](https://github.com/NixOS/nixpkgs/commit/a39de6c226ecb923bd9dfb525240401fc7d98721)
-
-Triggered by @esteve (33620)
-Logs: https://github.com/esteve/nixpkgs-review-gha/actions/runs/52621213014/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- knotless
-- knotless-claude-review
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- knotless
-- knotless-claude-review
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 2 packages built:
-
-- knotless
-- knotless-claude-review
+The PR's base branch is set to `release-26.11`, and this PR causes 503 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-26.11`).
+If it does not cause a mass rebuild, this message can be ignored.
