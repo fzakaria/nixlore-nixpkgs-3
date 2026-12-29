@@ -1,36 +1,67 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nightjar: 8.1.6 -> 8.1.7
-Date: Tue, 29 Dec 2026 03:52:23 +0000
-Message-ID: <608790.c8173495787@nixpkgs.nixlore.dev>
-In-Reply-To: <608790@nixpkgs.nixlore.dev>
-References: <608790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mani: 0.35.1 -> 0.36.0
+Date: Tue, 29 Dec 2026 03:52:41 +0000
+Message-ID: <608603.c8173501961@nixpkgs.nixlore.dev>
+In-Reply-To: <608603@nixpkgs.nixlore.dev>
+References: <608603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608790#issuecomment-8173495787
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608603#issuecomment-8173501961
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :white_check_mark: `npb` result for [#608603](https://github.com/NixOS/nixpkgs/pull/608603)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/52443116186/attempts/1
 
-Command: `nixpkgs-review pr 608790`
-Commit: [`884870ccf578aa9ffa5d26debe4ca5f00047f294`](https://github.com/NixOS/nixpkgs/commit/884870ccf578aa9ffa5d26debe4ca5f00047f294) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/884870ccf578aa9ffa5d26debe4ca5f00047f294..pull/608790/head))
-Merge: [`2c586cc793c8149df910e875a172bbe3ad9ddb50`](https://github.com/NixOS/nixpkgs/commit/2c586cc793c8149df910e875a172bbe3ad9ddb50)
+#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · bb79dab4b1b60e3d846f706001db277f66d0c522 → bb79dab4b1b60e3d846f706001db277f66d0c522\* (`aarch64-linux`, `x86_64-linux`)
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/52439382874/attempts/1
+Expand this for more info
 
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- nightjar
+To reproduce this, run:
+```sh
+npb -s aarch64-linux -s x86_64-linux --base bb79dab4b1b60e3d846f706001db277f66d0c522 --head bb79dab4b1b60e3d846f706001db277f66d0c522 --patch /dev/stdin <<'PATCH'
+diff --git a/pkgs/by-name/ma/mani/package.nix b/pkgs/by-name/ma/mani/package.nix
+index a96929e6983fd46338de3f9584d9457a6083fe62..8ea5b657b4d55d7e24ef6354957a3740004752c7 100644
+--- a/pkgs/by-name/ma/mani/package.nix
++++ b/pkgs/by-name/ma/mani/package.nix
+@@ -9,13 +9,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "mani";
+-  version = "0.35.1";
++  version = "0.36.0";
+ 
+   src = fetchFromGitHub {
+     owner = "alajmo";
+     repo = "mani";
+     tag = "v${finalAttrs.version}";
+-    sha256 = "sha256-CnnhaielLlDU0yg7WH4/9nu+aM2/W3rqVi9J17pNCBk=";
++    sha256 = "sha256-Zs3enH6BicArrGWpizlxhAuae3hwmk9vL8vAfDS3n/I=";
+   };
+ 
+   vendorHash = "sha256-Cq24FnP59COpBZQZwsSNZvLJZv7u68Cmaj/hhpKiYp4=";
+PATCH
+```
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- nightjar
+✅ → ✅ · 1 package
+- `mani`
+
+---
+
+---
+### `x86_64-linux`
+
+✅ → ✅ · 1 package
+- `mani`
